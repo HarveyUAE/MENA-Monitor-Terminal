@@ -87,13 +87,17 @@ def test_empty_evidence_does_not_reset_clock(tmp_path, monkeypatch):
 
 
 def scenario_set(**extra):
+    return scenario_base() | extra
+
+
+def scenario_base():
     return dict(asOf="19 Dec 2026", method="Desk assessment by Claude from the cited sources; probabilities are "
                 "judgments. Cases are conditional on the Iran set's current base case.",
                 review=dict(by="Desk (Claude)"), currentState="Old state.",
                 history=[dict(d="2026-12-19", p=dict(base=46, esc=38, settle=16))],
                 changes=[dict(d="2026-12-19", text="No change.")],
                 cases=[dict(id="base", name="Armed stalemate", prob=46, signposts=[dict(text="Talks", status="watch")]),
-                       dict(id="esc", name="Escalation", prob=38), dict(id="settle", name="Settlement", prob=16)], **extra)
+                       dict(id="esc", name="Escalation", prob=38), dict(id="settle", name="Settlement", prob=16)])
 
 
 def scenario_review(made=NOW - timedelta(hours=1), published=None, proposed=None, **extra):
@@ -155,3 +159,77 @@ def test_refresh_publishes_scenarios_daily(tmp_path, monkeypatch):
     fresh(NOW + timedelta(days=1))
     risk.refresh(tmp_path, model, NOW + timedelta(days=1), set())    # no usable review is not a failure
     assert read()["cases"][0]["prob"] == 43
+
+
+def profile(**extra):
+    base = dict(id="AE", name="UAE", asOf="27 Nov 2026", summary="Old desk text.", politics="Old politics.",
+                exposure=dict(hormuz="medium — old", redsea="low — old", oilPrice="mixed — old"),
+                watch=["Old item"], keyActors=[dict(name="MBZ", role="President", stance="Old stance")],
+                whatMoves=[dict(driver="Fujairah", channel="oil", sensitivity="high", why="Old why")],
+                economy=dict(notes="Old note", gdp2026="n/a"), sources=[dict(t="Old", url="https://old.example")])
+    return {**base, **extra}
+
+
+PROFILE_ROWS = [dict(ROW, title="Tanker hit off Fujairah", note="Four tankers were hit near Fujairah on 22 Dec.")]
+
+
+def reply(**extra):
+    return reply_base() | extra
+
+
+def reply_base():
+    return dict(summary="Tanker attacks near Fujairah put UAE export routes at risk.", politics="Leadership is stable.",
+                exposure=dict(hormuz="high — four tankers were hit nearby", redsea="moderate — wrong word",
+                              oilPrice="mixed — revenue up, volumes at risk"),
+                watch=["Fujairah loadings", "Escort capacity", "Insurance premiums"],
+                actors={"0": "Backs Gulf maritime coalition."}, moves={"0": "Fujairah is the bypass for Hormuz.", "5": "x"},
+                economyNote="", refs=[1])
+
+
+def test_profile_update_rules():
+    prof = profile()
+    assert risk.update_profile(prof, reply(), PROFILE_ROWS, NOW, "google/gemini-flash-latest")
+    assert prof["summary"].startswith("Tanker attacks") and prof["politics"] == "Leadership is stable."
+    assert prof["exposure"]["hormuz"].startswith("high") and prof["exposure"]["redsea"] == "low — old"
+    assert prof["watch"][0] == "Fujairah loadings" and prof["keyActors"][0]["stance"].startswith("Backs")
+    assert prof["whatMoves"][0]["why"].startswith("Fujairah is") and prof["economy"]["notes"] == "Old note"
+    assert prof["sources"] == [dict(t="Reuters: Tanker hit off Fujairah", url=ROW["url"])]
+    assert prof["asOf"] == "20 Dec 2026" and prof["review"]["status"] == "Automated, no human review"
+    made_up = profile()
+    assert not risk.update_profile(made_up, reply(summary="At least 9 tankers were hit."), PROFILE_ROWS, NOW, "m")
+    assert made_up["summary"] == "Old desk text."                     # numbers must come from the reports
+    uncited = profile()
+    assert not risk.update_profile(uncited, reply(refs=[]), PROFILE_ROWS, NOW, "m")
+    one = profile()
+    assert risk.update_profile(one, reply(politics="Eleven ministers resigned in 9 days."), PROFILE_ROWS, NOW, "m")
+    assert one["politics"] == "Old politics."                         # a field that fails keeps its prior text
+
+
+def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
+    regional_reply = fixture(tmp_path, monkeypatch)
+    doc = json.loads((tmp_path / 'desk.json').read_text())
+    doc["cols"]["profiles"] = [[k, profile(id=k)] for k in ("AE", "SA")]
+    doc["cols"]["snapshot"][0][1]["levelsAssessedAt"] = risk.iso(NOW)        # regional not due
+    doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)                  # countries not due
+    (tmp_path / 'desk.json').write_text(json.dumps(doc))
+    monkeypatch.setattr(risk, 'country_reports', lambda *args: dict(AE=PROFILE_ROWS, SA=PROFILE_ROWS))
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(profiles=dict(AE=reply(), SA=reply()))), "gemini"
+    risk.refresh(tmp_path, model, NOW, set())
+    rows = dict(json.loads((tmp_path / 'desk.json').read_text())['cols']['profiles'])
+    assert rows["AE"]["review"]["by"] == "gemini" and rows["SA"]["summary"].startswith("Tanker")
+    assert model.complete.call_count == 1
+    (tmp_path / 'feed.json').write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(NOW + timedelta(days=2)))))
+    with pytest.raises(risk.DraftError, match="regional"):             # the stub answers with profiles, not levels
+        risk.refresh(tmp_path, model, NOW + timedelta(days=2), set())
+    assert model.complete.call_count == 2                             # regional came due; profiles wait a week
+
+
+def test_holds_reach_profiles_and_scenario_sources():
+    held = "https://held.example/a"
+    prof = profile(sources=[dict(t="Held", url=held), dict(t="Kept", url="https://ok.example")])
+    scen = scenario_set(changes=[dict(d="2026-12-20", text="x", src=[held, "https://ok.example"])],
+                        stateRefs=[dict(url=held)])
+    doc = dict(cols=dict(profiles=[["AE", prof]], scenarios=[["iran", scen]]))
+    assert apply_holds(doc, {held}) == 3
+    assert held not in json.dumps(doc) and prof["review"]["status"].startswith("Evidence withdrawn")

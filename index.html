@@ -5420,7 +5420,7 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};const name=p.nam
   <div class="profile-tools">
     <select class="btn sm" id="profileJump" aria-label="Jump to country section"><option value="">Jump to section</option></select>
     <button type="button" class="btn sm" id="profileFollow" data-country="${esc(id)}">Watch</button>
-    <span class="mute">${p.asOf?"Profile · "+esc(p.asOf):""}</span>
+    <span class="mute">${p.asOf?"Profile · "+esc(p.asOf)+(p.review?.status?" · "+esc(p.review.status):""):""}</span>
   </div>
   ${p.summary?`<p class="bl" style="margin-top:10px">${esc(p.summary)}</p>`:sc?.note?`<p class="bl" style="margin-top:10px">${esc(sc.note)}</p>`:`<p class="mute">A full country profile is unavailable. Recent reporting and nearby risk areas are shown below.</p>`}
   ${p.politics?`<p><b>Politics:</b> ${esc(p.politics)}</p>`:""}
