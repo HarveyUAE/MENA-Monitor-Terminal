@@ -365,3 +365,17 @@ def test_scenario_text_rewrite():
     reply["cases"]["esc"]["signposts"] = []
     assert not risk.update_scenario_text(thin, reply, CTX_ROWS, NOW, "gemini")
     assert thin["cases"][0].get("narrative") is None                # nothing applied when one case fails
+
+
+def test_scenario_text_backs_off_a_failing_set(monkeypatch):
+    monkeypatch.setattr(risk, "evidence_for", lambda key, buckets: CTX_ROWS)
+    rows = [["iran", scenario_set()], ["redsea", scenario_set()]]
+    bad = scen_text_reply()
+    bad["cases"]["esc"]["signposts"] = []
+    model = Mock()
+    model.complete.side_effect = [(json.dumps(scen_text_reply()), "gemini"), (json.dumps(bad), "gemini")]
+    out = risk.scenario_text(rows, {}, model, NOW)
+    assert out[0][1]["textAssessedAt"] == risk.iso(NOW) and out[1][1]["textTriedAt"] == risk.iso(NOW)
+    model.complete.reset_mock()
+    again = risk.scenario_text(out, {}, model, NOW + timedelta(hours=2))
+    assert model.complete.call_count == 0 and again[1][1].get("textAssessedAt") is None
