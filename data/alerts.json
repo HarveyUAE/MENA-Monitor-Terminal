@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T22:31:02Z",
+ "generated": "2026-12-22T22:45:50Z",
  "alerts": [
   {
    "key": "1473b8f1b4",
@@ -122,38 +122,35 @@
    "url": "https://www.aa.com.tr/en/middle-east/israeli-drones-hit-homes-in-southern-lebanon-as-warplanes-strike-bint-jbeil-district/4167896"
   },
   {
-   "key": "114c0370b6",
-   "eventId": "114c0370b6",
-   "title": "IRGC says four Iranians killed in Iraq strike, vows ‘harsh’ response to US",
-   "theatre": "iran",
+   "key": "7c467e4f67",
+   "eventId": "7c467e4f67",
+   "title": "IDF shoots dead Palestinian teen in West Bank, claims he threw explosive at troops",
+   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "IQ",
-    "IR",
-    "US"
+    "IL",
+    "PS"
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
+    "status": "claimed",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab Times",
-     "Rudaw"
+     "Haaretz"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "speaker": "IRGC",
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-22T20:45:00Z",
-   "updated": "2026-12-22T21:40:57Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSWNqeUZoX0dXd1hqUi1xb0JOdmQxdzBBZ2R4UkVUVkpZM1EtR1lVcG5wZng2c1VFdTVfSlAtTXVUT3dUc1ZJaXlZclRzZzdXUkc3akxBSC1CT1JtRG1Jb1dqMVIwQzdBbXhyZGE4c0IzZUJGVzZJdWlQbFR1WU5VMzlNOEtBN3JlSzJOMHRmMEN5YXFLNlM2ZXd1N2JOemNVeVhqMmZ5ZXVwUS1CTTB6ajJRbTdJTVA4WERNcjVOU3VLY2c?oc=5"
+   "first": "2026-12-22T21:37:32Z",
+   "updated": "2026-12-22T21:37:32Z",
+   "url": "https://www.haaretz.com/west-bank/2026-12-22/ty-article/.premium/idf-shoots-dead-palestinian-teen-in-west-bank-claims-he-threw-explosive/000001a2-9fa5-d1d0-a7b7-dfbd3a300000"
   },
   {
    "key": "07643f7d67",
@@ -214,6 +211,40 @@
    "first": "2026-12-22T21:24:29Z",
    "updated": "2026-12-22T21:24:29Z",
    "url": "https://www.aa.com.tr/en/middle-east/us-military-disables-cargo-ship-after-it-attempted-to-violate-blockade-against-iran/4167878"
+  },
+  {
+   "key": "30d9526972",
+   "eventId": "d62fd80915",
+   "title": "Three Iranians killed in drone strike in Iraq",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US",
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 15,
+    "origins": 2,
+    "independentCount": 8,
+    "label": "Confirmed by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T09:08:27Z",
+   "updated": "2026-12-22T21:17:10Z",
+   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
   },
   {
    "key": "9f991fe628",
@@ -339,35 +370,6 @@
    "url": "https://www.aa.com.tr/en/middle-east/israeli-army-kills-palestinian-teenager-injures-9-others-in-occupied-west-bank-raid/4167841"
   },
   {
-   "key": "bc0218e690",
-   "eventId": "bc0218e690",
-   "title": "Israeli military kills child during raid on Tubas",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T20:34:47Z",
-   "updated": "2026-12-22T20:34:47Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-kills-child-during-raid-tubas"
-  },
-  {
    "key": "cbab37dcf5",
    "eventId": "cbab37dcf5",
    "title": "10 children with cancer die amid Houthi siege of Yemen’s Taiz: Health official",
@@ -441,17 +443,17 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "News of Bahrain",
-     "The New Arab"
+     "Saudi Gazette"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 6,
-    "label": "Reported by 6 independent newsrooms"
+    "independentCount": 5,
+    "label": "Reported by 5 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -489,40 +491,6 @@
    "first": "2026-12-22T20:03:02Z",
    "updated": "2026-12-22T20:03:02Z",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNWdTUlpQQzI5Y19GUXJtN2Q0UnpoZ29jR3FwNHlaa3ZJLXc3NTNqTWZyN2NScHFWN2JnTTdEalk5OEwxeDNxbmppdHRVNUlrOVJES1NGSTUyWWNYS1dyNmIyTEJiZmFsY0Y4XzdYQldQV3BwVllZTVhXOFEwc2N2Y1czSU5BeThaSTcxOG9YenJEd2NLc3F6a0F6cEY3a2FVcmFleE1OQU8?oc=5"
-  },
-  {
-   "key": "30d9526972",
-   "eventId": "d62fd80915",
-   "title": "Three Iranians killed in drone strike in Iraq",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US",
-    "AE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 12,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 15,
-    "origins": 2,
-    "independentCount": 9,
-    "label": "Confirmed by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T09:08:27Z",
-   "updated": "2026-12-22T19:59:47Z",
-   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
   },
   {
    "key": "fd84319af0",
@@ -650,7 +618,7 @@
    "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
   },
   {
-   "key": "7620bca230",
+   "key": "531ad5de13",
    "eventId": "16e785223d",
    "title": "GCC Secretary-General Condemns Repeated Iranian Attacks on Kuwait",
    "theatre": "gulf",
@@ -681,7 +649,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T08:57:56Z",
+   "first": "2026-12-22T09:34:47Z",
    "updated": "2026-12-22T18:52:13Z",
    "url": "https://english.aawsat.com/node/5355621"
   },
@@ -932,6 +900,37 @@
    "first": "2026-12-22T15:30:28Z",
    "updated": "2026-12-22T15:30:28Z",
    "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
+  },
+  {
+   "key": "cca1f7fa76",
+   "eventId": "cca1f7fa76",
+   "title": "Gaza Death Toll Rises to 74,956 Since Start of Israeli Offensive",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T15:23:40Z",
+   "updated": "2026-12-22T15:23:40Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
   }
  ]
 }
