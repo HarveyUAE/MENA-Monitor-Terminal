@@ -1,87 +1,106 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T20:01:13Z",
- "expiresAt": "2026-12-21T23:01:13Z",
+ "generatedAt": "2026-12-22T02:24:53Z",
+ "expiresAt": "2026-12-22T05:24:53Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Militia Rallies and Deadly Blast in Iraq Raise Security Risks",
+   "headline": "Iranian Strike Claims on Kuwait Base Elevate Regional Defense Alert",
    "what": {
-    "text": "Iran International reported three Iranians died in a reported US strike in Iraq, while Kurdistan24 reported thousands of Kataib Hezbollah backers rallied in Baghdad around Abu Hussein al-Hamidawi.",
+    "text": "Iran's Revolutionary Guards claimed they attacked an air base in Kuwait, while Kuwaiti air defences responded to hostile missile and drone attacks, according to The Spectator Index and Gulf News.",
     "refs": [
-     1,
-     0
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If militia mobilization expands following fatalities among Iranian nationals, Iraq could face renewed domestic political friction and security strains surrounding foreign military personnel.",
+    "text": "If attacks on Kuwaiti territory continue, regional defense alignments and security postures could harden, potentially provoking broader military responses, per reporting by Gulf News and Al Jazeera.",
     "refs": [
-     0,
-     1
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Official findings or statements from Iraqi security commands and Iranian consular authorities clarifying the blast would test escalation risks.",
+    "text": "Official statements from Kuwait's armed forces or further operational claims by Iran's Revolutionary Guards will test whether cross-border escalation widens, per The Spectator Index and Gulf News.",
     "refs": [
-     1,
-     2
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Iraq Explores LNG Imports Amid Iranian Sanctions Headwinds",
+   "headline": "Hormuz Tanker Mine Incidents Stir Maritime and Crude Inflation Risks",
    "what": {
-    "text": "IraqiNews reported Iraq is eyeing gas imports from Qatar and Oman via its first LNG terminal, while Upstream Online reported Iran approved a US-sanctioned official to lead its oil ministry.",
+    "text": "Iran reported two tankers ablaze after striking mines near the Strait of Hormuz and claimed downing a US drone nearby, according to Anadolu Agency and Gulf News.",
     "refs": [
-     3,
-     4
+     7,
+     0
     ]
    },
    "why": {
-    "text": "If Iraq secures Qatari and Omani LNG, it could diversify regional gas flows and reduce exposure to operational and financial risks tied to sanctioned Iranian energy channels.",
+    "text": "If maritime disruptions in Hormuz escalate, heightened shipping risks could offset rising supply and sustain crude-driven inflation concerns, according to Reuters and Bloomberg.",
     "refs": [
-     3,
-     4
+     1,
+     5
     ]
    },
    "watch": {
-    "text": "Announcements of formal bilateral import terms or project agreements between Iraqi, Qatari, or Omani authorities would signal progress on LNG procurement.",
+    "text": "Subsequent shipping advisories near Hormuz and upcoming oil market analysis will test whether transport risks constrain flows, per Gulf News and Bloomberg.",
     "refs": [
-     3
+     0,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.kurdistan24.net/en/story/961856/baghdad-protest-grows-as-kataib-hezbollah-backers-fill-street",
-   "title": "Baghdad Protest Grows as Kataib Hezbollah Backers Fill Street",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-21T19:44:10Z"
+   "url": "https://gulfnews.com/world/mena/iran-claims-shooting-down-another-us-mqm-170-drone-near-hormuz-1.500792047",
+   "title": "Iran claims shooting down another US MQM-170 drone near Hormuz",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-22T01:50:07Z"
   },
   {
-   "url": "https://www.iranintl.com/en/202612211687",
-   "title": "Three Iranians killed in reported US strike on vehicle in southern Iraq",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-21T19:32:03Z"
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5",
+   "title": "Oil holds steady as Middle East risks offset rising supply",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-22T01:28:09Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-consul-three-iranians-dead-car-explosion-iraq",
-   "title": "Iranian consul: Three Iranians dead in car explosion in Iraq",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-21T19:30:51Z"
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n57uw3sulr2x",
+   "title": "Iran's Revolutionary Guards say they attacked an air base in Kuwait",
+   "publisher": "The Spectator Index",
+   "publishedAt": "2026-12-22T01:16:00Z"
   },
   {
-   "url": "https://www.iraqinews.com/iraq/iraq-eyes-qatari-and-omani-gas-imports-through-first-lng-terminal/",
-   "title": "Iraq eyes Qatari and Omani gas imports through first LNG terminal",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-21T18:30:59Z"
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022",
+   "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-22T00:38:47Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNREFwUnNINW9kWkNVblhhWTVoWnBLWlVQa3hmUExFQnE1TURFM2JZcFNwNElyVWRrWFRSNWM5OGxOUUN6UDlieUV4Xzh2a3Q3TjFHdXJ3RlVEZ0JxNl9YY29UNWJHaDVQbFVxQkZKdkxKN2s4djNNTDdwUVdfRWpLYzBLQVJxMWJWZVdtOWlxbk1VWXMxNENBNUQ2U1ViR1RBNjdNcGlvSVlUcVg4YzBBaVVjSXprTUtzWkVTQnlOdF9QZkw5UjNF?oc=5",
-   "title": "Iran rubberstamps appointment of US-sanctioned official to head oil ministry",
-   "publisher": "Upstream Online (via Google News)",
-   "publishedAt": "2026-12-21T17:11:11Z"
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss",
+   "title": "Sirens sound as Kuwait comes under Iranian attack",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-22T00:20:07Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/gold-holds-loss-as-rally-in-crude-oil-revives-inflation-risks",
+   "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-21T23:45:50Z"
+  },
+  {
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/latest-oil-market-news-and-analysis-for-dec-22",
+   "title": "Latest Oil Market News and Analysis for Dec. 22",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-21T23:02:32Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPSFdjakVLTkRRLWUybXVNakdtUEl2bFltQmRYTmQyVGtiUkZhWjIxVWl2bFZCbVFWN2JWbXpGVENaMEoteVVfbXo1b0w2OV83cVdwNFNMM1BPazljeWJYcExKdE1vVDd5OEdVZGJwYjZ6VVVpcUxHZWVUckRONDBXZ2gya1FZRVRWamkyN3EwNjllWWYwenlrVm93bVVkdXRsb052SUZLR2RKNTZRZHJKVy1oWW5wM244VUhFNGtzUThjZWhNcFNGdnNhVXNCS3c?oc=5",
+   "title": "Iran reports 2 oil tankers ablaze after striking naval mines near Strait of Hormuz",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-21T22:36:51Z"
   }
  ]
 }
