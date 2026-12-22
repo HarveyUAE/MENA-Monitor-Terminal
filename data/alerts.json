@@ -1,6 +1,128 @@
 {
- "generated": "2026-12-22T07:30:47Z",
+ "generated": "2026-12-22T07:45:43Z",
  "alerts": [
+  {
+   "key": "09ffed5ed9",
+   "eventId": "09ffed5ed9",
+   "title": "Girl, woman among 11 Palestinians killed in Israeli attacks across Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Palestine News Network"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:43:00Z",
+   "updated": "2026-12-22T07:43:00Z",
+   "url": "https://english.pnn.ps/news/48427"
+  },
+  {
+   "key": "5c3462ffc1",
+   "eventId": "0b90b8589a",
+   "title": "2 more violating tankers catch fire in Hormuz after mines hit",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 3,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T05:14:36Z",
+   "updated": "2026-12-22T07:37:07Z",
+   "url": "https://en.mehrnews.com/news/250283/2-more-violating-tankers-catch-fire-in-Hormuz-after-mines-hit"
+  },
+  {
+   "key": "73b205d679",
+   "eventId": "73b205d679",
+   "title": "QatarEnergy to supply KOGAS with LNG from 2028 under 3-year deal",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T07:28:43Z",
+   "updated": "2026-12-22T07:28:43Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOEluYnRMTWhtUmlKM290QjgycjltWEVad2M1bzN4UVVmYVBFM1J5cG5uV1FSSDJLS2IxeUZ3YzFXVmw4a0hsRUFscFRJa0d3MUNNQWVZWTZEVzdJNWF6d0N0WDc2ZnBFTGx6SWFVWm9jWm1hOHBhd0RCUmYtSnllczdqQ1ZWaVRZbmEycHE0QUdPdGs4SE1pQ080dTVkTjhMN0FpNjlUMkJMbjc3?oc=5"
+  },
+  {
+   "key": "65a3001d22",
+   "eventId": "65a3001d22",
+   "title": "Iran hits Kuwaiti air base, Iranians killed in Iraq strike",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:24:47Z",
+   "updated": "2026-12-22T07:24:47Z",
+   "url": "https://www.newarab.com/news/iran-hits-kuwaiti-air-base-iranians-killed-iraq-strike"
+  },
   {
    "key": "3b2568fee6",
    "eventId": "3b2568fee6",
@@ -98,38 +220,73 @@
    "url": "https://www.aa.com.tr/en/economy/turkish-benchmark-stock-index-down-at-tuesday-s-open/4166793"
   },
   {
-   "key": "7bc8e4e81a",
-   "eventId": "7bc8e4e81a",
-   "title": "Iran's Rezaei accuses country's enemies of resorting to 'hasty assassinations,' vows revenge",
-   "theatre": "iran",
-   "tag": "Conflict",
+   "key": "4b2720a928",
+   "eventId": "4b2720a928",
+   "title": "Eisenkot To Meet Trump on Iran, US Congress Passes China Chip Curbs",
+   "theatre": "gulf",
+   "tag": "Politics",
    "countries": [
+    "IL",
+    "US",
+    "AE",
+    "CN",
     "IR"
    ],
-   "severity": 2,
+   "severity": 3,
    "evidence": {
-    "status": "claimed",
+    "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post"
+     "Bloomberg"
     ],
     "outlets": 1,
     "origins": 0,
-    "speaker": "Iran's Rezaei",
     "independentCount": 1,
-    "label": "Claim, not confirmed"
+    "label": "Single source"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-22T06:37:36Z",
+   "updated": "2026-12-22T07:09:19Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-22/horizons-middle-east-africa-12-22-2026-video"
+  },
+  {
+   "key": "df19696af7",
+   "eventId": "df19696af7",
+   "title": "Axios: US Confirms Dhi Qar Strike; Iran Vows Revenge",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Axios: US",
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-22T06:59:23Z",
-   "updated": "2026-12-22T06:59:23Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-918960"
+   "first": "2026-12-22T06:57:05Z",
+   "updated": "2026-12-22T06:57:05Z",
+   "url": "https://www.kurdistan24.net/en/story/961920/axios-us-confirms-dhi-qar-strike-iran-vows-revenge"
   },
   {
-   "key": "e3867d2bee",
+   "key": "1abe92a468",
    "eventId": "e3867d2bee",
    "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
    "theatre": "hormuz",
@@ -137,28 +294,27 @@
    "countries": [
     "GB",
     "IQ",
-    "IR",
-    "OM"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Gulf News"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "independentCount": 3,
     "label": "Confirmed by 3 newsrooms"
    },
-   "phase": "sustained",
+   "phase": "developing",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-21T12:17:05Z",
+   "first": "2026-12-22T06:35:23Z",
    "updated": "2026-12-22T06:56:56Z",
    "url": "https://www.jpost.com/middle-east/article-918959"
   },
@@ -323,37 +479,6 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-22/us-clears-12-billion-sale-of-missile-warning-systems-to-saudis"
   },
   {
-   "key": "4b2720a928",
-   "eventId": "4b2720a928",
-   "title": "Congress Passes AI Chip Curbs, Eisenkot Set To Meet Trump, More",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T06:37:36Z",
-   "updated": "2026-12-22T06:37:36Z",
-   "url": "https://www.bloomberg.com/news/audio/2026-12-22/congress-passes-ai-chip-curbs-eisenkot-set-to-meet-trump-more"
-  },
-  {
    "key": "44dcebce95",
    "eventId": "44dcebce95",
    "title": "Yemen’s children paying highest price of military escalation: UNICEF",
@@ -394,7 +519,7 @@
     "AE",
     "IR",
     "BH",
-    "GB"
+    "EG"
    ],
    "severity": 4,
    "evidence": {
@@ -600,7 +725,7 @@
     "independentCount": 2,
     "label": "Confirmed by 2 newsrooms"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-22T05:35:18Z",
@@ -634,41 +759,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-22T05:42:12Z",
    "updated": "2026-12-22T05:42:12Z",
    "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/22/us-implicated-in-iraq-drone-strike-un-picks-interim-leader-and-lebanon-arrests-nine-over-port-explosion/"
-  },
-  {
-   "key": "5c3462ffc1",
-   "eventId": "0b90b8589a",
-   "title": "2 more violating tankers catch fire in Hormuz after mines hit",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T05:14:36Z",
-   "updated": "2026-12-22T05:32:00Z",
-   "url": "https://en.mehrnews.com/news/250283/2-more-violating-tankers-catch-fire-in-Hormuz-after-mines-hit"
   },
   {
    "key": "00ddd1b012",
@@ -853,95 +949,6 @@
    "first": "2026-12-21T18:43:40Z",
    "updated": "2026-12-21T18:43:40Z",
    "url": "https://www.al-monitor.com/originals/2026/12/blast-near-tehran-tests-irans-rival-spy-agencies-revives-israeli-assassination"
-  },
-  {
-   "key": "dc899bda94",
-   "eventId": "dc899bda94",
-   "title": "Eisenkot: We will not allow Iran to have nuclear weapon",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T16:39:46Z",
-   "updated": "2026-12-21T16:39:46Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eisenkot-we-will-not-allow-iran-have-nuclear-weapon"
-  },
-  {
-   "key": "8922f884b2",
-   "eventId": "8922f884b2",
-   "title": "Three More Ships Attacked as Gulf Shipping Security Crisis Deepens",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-21T16:18:40Z",
-   "updated": "2026-12-21T16:18:40Z",
-   "url": "https://gcaptain.com/three-more-ships-attacked-as-gulf-shipping-security-crisis-deepens/"
-  },
-  {
-   "key": "3a66f8726f",
-   "eventId": "3a66f8726f",
-   "title": "Saudi Arabia attacks vessels in Yemen as insecurity spreads",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Lloyd's List"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T16:04:26Z",
-   "updated": "2026-12-21T16:04:26Z",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUdSTEpzU1l2QnhlVVc1YTZZaUxsaGEyYmpXakdlQUZUREkxNi1mZjlSdFQtekFOUGFNSzJZLTFoamJZd2tKQjdYa1ltczFLWHpYX3RPWDFmOFlmMUxiRG50dWVMbkNLdHg3ZVA1RnNleTJ1WDNreGtqV0UxOXYwbXAxdW1RUTk4aFhPQmM1aF9ndm9ocjE5VGtXZWo?oc=5"
   }
  ]
 }
