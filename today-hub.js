@@ -148,7 +148,20 @@
     };
   }
 
+  function riskMoves(score) {
+    const [previous,current] = arr(score?.history).filter(r=>r?.o && /^\d{4}-\d{2}-\d{2}$/.test(r.d))
+      .sort((a,b)=>a.d.localeCompare(b.d)).slice(-2);
+    if (!current || previous.d===current.d) return null;
+    const moves = arr(score.countries).flatMap(({id,name})=>{
+      const a=previous.o[id], b=current.o[id];
+      if (![a,b].every(n=>Number.isFinite(n)&&n>=0&&n<=10)) return [];
+      const delta=Math.round((b-a)*100)/100;
+      return delta ? [{id,name,delta}] : [];
+    }).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3);
+    return moves.length ? {from:previous.d,to:current.d,moves} : null;
+  }
   const pure = {
+    riskMoves,
     editorialBrief,
     attentionSeries,
     attentionSparkSvg,
@@ -642,7 +655,9 @@
   function renderEditorialBrief() {
     const mount = document.getElementById("todayEditorial");
     if (!cfg || !mount) return;
-    const model = editorialBrief(cfg.editorialInputs());
+    const inputs=cfg.editorialInputs(), model = editorialBrief(inputs);
+    const risk = !model.followed && riskMoves(inputs.score);
+    const stamp = d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"});
     const link = ({text,href}) => {
       const url = /^#(?:brief|overview|event|wires|markets|alerts|theatres|scorecards|countries|situation|scenarios|following)(?:$|[/?])/.test(href) ? href : safeUrl(href);
       const label = esc(text);
@@ -659,7 +674,7 @@
           ${updates.length ? `<ul>${updates.map(row => `<li>${link(row)}</li>`).join("")}</ul>` :
             '<p>No material developments available in this briefing.</p>'}
         </section>
-        <section><h3>Why it matters</h3>
+        <section><h3>Desk assessment</h3>
           ${implication ? `<small>Automated desk brief · <time datetime="${esc(implication.date)}">${esc(implication.date)}</time></small>
             <p>${link({...implication,text:clip(implication.text,220)})}</p>` : '<p>Desk assessment unavailable.</p>'}
         </section>
@@ -667,12 +682,14 @@
           ${watch ? `<p>${link(watch)}</p>` : '<p>No upcoming item available.</p>'}
         </section>
       </div>
-      <section class="today-editorial-follow" aria-label="Personalized briefing">
-        <h3>My watchlist</h3>
-        <p>${followed ? link(followed) : esc(cfg.watchlistEmpty() ?
-          "Follow a topic to see matching news here." : "No watchlist matches in the past 24 hours.")}</p>
-        <a href="#following">Open watchlist</a>
-      </section>`;
+      ${followed ? `<section class="today-editorial-follow" aria-label="Personalized briefing">
+        <h3>My watchlist</h3><p>${link(followed)}</p><a href="#following">Open watchlist</a>
+      </section>` : risk ? `<section class="risk-moves" aria-label="Largest country risk changes in points">
+        <h3>Risk changes</h3><small>${stamp(risk.from)} → ${stamp(risk.to)}</small>
+        ${risk.moves.map(m=>`<a href="#scorecards/${encodeURIComponent(m.id)}">${esc(m.name)}
+          <b class="${m.delta>0?"higher":"lower"}">${m.delta>0?"+":""}${m.delta.toFixed(2)}</b></a>`).join("")}
+        <a href="#scorecards">All scores →</a>
+      </section>` : ""}`;
     if (mount.dataset.h !== html) {
       mount.innerHTML = html;
       mount.dataset.h = html;

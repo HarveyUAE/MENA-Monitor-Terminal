@@ -26,7 +26,7 @@ try {
     const brief = page.locator("#todayEditorial");
     await brief.getByRole("heading",{name:"60-second briefing"}).waitFor();
     assert.deepEqual(await brief.locator(".today-editorial-grid h3").allTextContents(),
-      ["What changed","Why it matters","Watch next"]);
+      ["What changed","Desk assessment","Watch next"]);
     const assessment = brief.getByRole("link",{name:"A dated policy assessment."});
     await assessment.waitFor();
     assert.equal(await assessment.getAttribute("href"),"#brief/"+assessmentDate);

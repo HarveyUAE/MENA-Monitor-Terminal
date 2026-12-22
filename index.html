@@ -611,9 +611,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="today-dense.css?v=5cb06311">
 <link rel="stylesheet" href="today-hub.css?v=1831795d">
 <link rel="stylesheet" href="edition.css?v=55582ffb">
-<link rel="stylesheet" href="edition-today.css?v=4d5e8f97">
-<link rel="stylesheet" href="edition-news.css?v=8ef8090f">
-<link rel="stylesheet" href="edition-analysis.css?v=dfa8f1a0">
+<link rel="stylesheet" href="edition-today.css?v=94e72da5">
+<link rel="stylesheet" href="edition-news.css?v=279299db">
+<link rel="stylesheet" href="edition-analysis.css?v=6e8fc206">
+<link rel="stylesheet" href="navigation-refine.css?v=3dff65b9">
 </head>
 <body>
 
@@ -632,24 +633,29 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <div class="terminal-actions">
 
     <a class="btn sm ask-chip" id="askChip" href="#ask">Ask AI</a>
-    <button class="btn sm" id="openCmd" type="button">Search <kbd>/</kbd></button>
+    <button class="btn sm" id="openCmd" type="button">Search <kbd aria-hidden="true">/</kbd></button>
     <details class="terminal-menu my-menu" id="myMenu">
       <summary class="btn sm" aria-label="Watchlist and alerts">Watchlist<span class="nav-alert-mark" data-nav-badge="alerts" role="img" hidden></span></summary>
-      <div class="my-pop" aria-label="My monitor"><a href="#alerts" data-v="alerts">Alerts</a><a href="#following" data-v="following">Watchlist</a></div>
+      <div class="my-pop" aria-label="My monitor"><a href="#following" data-v="following">Watchlist</a><a href="#alerts" data-v="alerts">Alerts</a></div>
     </details>
     <details class="terminal-menu" id="deskMenu">
       <summary class="btn sm" aria-label="More sections and settings">More</summary>
       <aside class="rail" aria-label="More sections and settings">
-  <nav class="nav" id="nav" aria-label="More sections"></nav>
-  <a class="btn sm" href="trust/">Trust</a>
-  <button class="btn sm" id="openKbd" type="button">Keyboard shortcuts</button>
-  <details class="dispBox">
-    <summary>Display &amp; Density</summary>
-    <div class="themeT" role="group" aria-label="Color scheme"><span>Scheme</span><button data-cs="light dark">Auto</button><button data-cs="light">Light</button><button data-cs="dark">Dark</button><button data-cs="terminal" title="Near-black with amber accents">Terminal</button></div>
-    <div class="themeT" role="group" aria-label="Density"><span>Density</span><button data-den="compact">Compact</button><button data-den="comfy">Standard</button><button data-den="reading">Reading</button></div>
-  </details>
-  <div class="install" id="installBox" hidden><button class="btn sm pri" id="installBtn">Install as Mac app</button><p class="note" style="color:#8fa6bc">Adds live TV player windows and desktop alerts.</p></div>
-  <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><div class="tz"><span>Tehran</span><span id="clkT">--:--</span></div><div class="tz"><span>Jerusalem</span><span id="clkJ">--:--</span></div><div class="tz"><span>Cairo</span><span id="clkC">--:--</span></div></div>
+        <nav class="nav" id="nav" aria-label="More sections"></nav>
+        <div class="nav-utilities">
+          <a class="btn sm" href="trust/">Trust</a>
+          <button class="btn sm" id="openKbd" type="button">Keyboard shortcuts</button>
+          <details class="dispBox">
+            <summary>Display &amp; density</summary>
+            <div class="themeT" role="group" aria-label="Color scheme"><span>Scheme</span><button data-cs="light dark">Auto</button><button data-cs="light">Light</button><button data-cs="dark">Dark</button><button data-cs="terminal" title="Near-black with amber accents">Terminal</button></div>
+            <div class="themeT" role="group" aria-label="Density"><span>Density</span><button data-den="compact">Compact</button><button data-den="comfy">Standard</button><button data-den="reading">Reading</button></div>
+          </details>
+          <details class="dispBox">
+            <summary>Regional clocks</summary>
+            <div class="clock"><div><span>Gulf</span><b id="clkG">--:--</b></div><div><span>UTC</span><b id="clkU">--:--</b></div><div class="tz"><span>Tehran</span><span id="clkT">--:--</span></div><div class="tz"><span>Jerusalem</span><span id="clkJ">--:--</span></div><div class="tz"><span>Cairo</span><span id="clkC">--:--</span></div></div>
+          </details>
+          <div class="install" id="installBox" hidden><button class="btn sm pri" id="installBtn">Install as Mac app</button><p class="note">Adds live TV player windows and desktop alerts.</p></div>
+        </div>
       </aside>
     </details>
   </div>
@@ -664,6 +670,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a>
       <a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></div>
+    <a href="#method/freshness" id="todaySanctionsWarning" hidden>Sanctions feed delayed</a>
     <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <section class="card today-editorial" id="todayEditorial" aria-label="60-second briefing"></section>
@@ -728,7 +735,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <a class="more" href="#reports">Research archive →</a>
       </div>
     </div>
-    <p class="note pad stale" id="todaySanctionsWarning" role="status" hidden></p>
     <ul class="ts-lights" id="tsLights" aria-label="Select a priority theatre by risk level, from 1 to 5"></ul>
     <div class="hub-sec-lights" id="tsSecondary" role="group" aria-label="Secondary theatres"></div>
     <div class="hub-dive-picker-row">
@@ -1113,7 +1119,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
       <a class="btn sm" href="#signals">Sources</a>
     </div>
-    <p class="desk-caption" id="newsModeNote" aria-live="polite"></p>
+    <p class="sr-only" id="newsModeNote" aria-live="polite"></p>
     <div class="wire-status" data-wire-status>
       <span data-wire-state role="status">Checking the wire…</span>
       
@@ -1126,14 +1132,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <section class="card c12 news-desk" aria-label="Latest news">
       <div class="news-bar">
         <input id="nq" type="search" placeholder="Search stories" aria-label="Search stories" autocomplete="off">
+        <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
         <div class="news-triage" id="nTriage" role="group" aria-label="Show">
           <button type="button" class="btn sm" data-triage="signal" title="Severity 3 and up includes unverified claims. Severity 2 requires two independent reporting origins." aria-pressed="true">Signal</button>
           <button type="button" class="btn sm" data-triage="all" aria-pressed="false">All</button>
           <button type="button" class="btn sm" data-triage="unread" aria-pressed="false">Unread</button>
         </div>
-        <button type="button" class="btn sm nfil-toggle" id="nfilToggle" aria-expanded="false" aria-controls="nfilBody">Filters</button>
         <button class="btn sm" type="button" id="summarizePanel" title="Three stories from this view. AI can select from up to five headlines and excerpts." disabled aria-controls="panelReadout" aria-expanded="false">Brief me</button>
-        <button class="btn sm" type="button" id="newsArchive" hidden aria-haspopup="dialog" title="Search the full headline archive using these keywords">Search 7 days</button>
         <p id="newsCount" role="status"></p>
         <details class="news-more" id="nMore">
           <summary class="btn sm" aria-label="More actions: timeline, mark caught up, mark visible read, saved searches" title="More actions">⋯</summary>
@@ -1156,6 +1161,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
             </details>
           </div>
         </details>
+        <button class="btn sm" type="button" id="newsArchive" hidden aria-haspopup="dialog" title="Search the full headline archive using these keywords">Search 7 days</button>
       </div>
       <div class="nfil-body" id="nfilBody">
         <label>Published <select class="btn sm" id="nHours"><option value="0">Any time</option><option value="1">Last hour</option><option value="6">Last 6 hours</option><option value="24">Last 24 hours</option><option value="72">Last 72 hours</option></select></label>
@@ -1528,13 +1534,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="market-observations.js?v=7f41d85b"></script>
 <script src="commodities.js?v=f6111038"></script>
 <script src="data-health.js?v=8c9956b8"></script>
-<script src="situation.js?v=d90d0692"></script>
+<script src="situation.js?v=0d598c15"></script>
 <script src="map-data.js?v=5156977e"></script>
 <script src="map.js?v=4264b20c"></script>
-<script src="today-hub.js?v=80f435d3"></script>
+<script src="today-hub.js?v=d1bffa11"></script>
 <script src="start-view.js?v=a0463573" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
-<script src="mobile-nav.js?v=78afefbf" defer onerror="this.remove()"></script>
+<script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -4134,14 +4140,14 @@ function renderTheatres(){
     const data=lvl(id);
     const trend=data.basis==="structural"?"Structural":data.trend?arrowT(data.trend)+" "+cwWord(data.trend):"—";
     return `<tr data-th="${esc(id)}">
-      <td><button class="theatre-name" type="button" aria-haspopup="dialog">${esc(name)}</button>
-      <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""} · <a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Deep dive into ${esc(name)}">Deep dive</a></div></td>
+      <th scope="row"><button class="theatre-name" type="button" aria-haspopup="dialog">${esc(name)}</button>
+      <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""} · <a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Deep dive into ${esc(name)}">Deep dive</a></div></th>
       <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
       <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td>
     </tr>`;
   }).join("");
   $("thGrid").innerHTML=`<div class="card scroll noclip" tabindex="0" role="region" aria-label="Theatres risk table">
-    <table class="t thtab"><thead><tr><th>Theatre</th><th>Level</th><th>Latest review</th><th>Latest assessment</th><th>Channels</th></tr></thead>
+    <table class="t thtab"><thead><tr><th scope="col">Theatre</th><th scope="col">Level</th><th scope="col">Latest review</th><th scope="col">Latest assessment</th><th scope="col">Channels</th></tr></thead>
     <tbody>${body||'<tr><td class="empty" colspan="5">No matching theatres. Select All to reset.</td></tr>'}</tbody></table></div>
     <div class="card" id="lvLog" hidden></div>`;
   renderLevelLog();
@@ -5759,7 +5765,7 @@ window.MenaTodayHub?.start({
     return {
       brief:briefs[0],deskBriefs:allBriefs(),today,yesterday:dubaiISO(-1),
       changes:window.MenaChanges?.items(),reviewed:window.MenaChanges?.reviewedAt(),
-      calendar:next&&{text:fmtD(next.date)+" · "+next.title,href:"#markets"},
+      score,calendar:next&&{text:fmtD(next.date)+" · "+next.title,href:"#markets/calendar"},
       followed:followed&&{text:followed.title,href:window.MenaBriefings?.wireHref(followed.url)||followed.url},
     };
   },

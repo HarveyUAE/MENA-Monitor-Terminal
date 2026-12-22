@@ -1,5 +1,5 @@
 /* Editorial surfaces. Load after the base terminal styles. */
-:where([data-view="wires"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
+:where([data-view="wires"], [data-view="signals"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
   --en-ground: #08121e;
   --en-panel: #101f30;
   --en-rule: #2b4054;
@@ -11,7 +11,7 @@
 }
 
 :root:is([data-theme="light"], :has(> head > meta[name="color-scheme"][content="light"]))
-  :where([data-view="wires"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
+  :where([data-view="wires"], [data-view="signals"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
   --en-ground: #f6f4ee;
   --en-panel: #fffdf8;
   --en-rule: #d4dce0;
@@ -57,7 +57,7 @@ html.term [data-view="wires"] #feed .sc-lead {
 html.term [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) {
   background: var(--en-panel);
   border-block-start: 2px solid var(--en-gold);
-  border-radius: 10px 10px 0 0;
+  border-radius: 0;
 }
 
 html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-title:not(.btn):not(.more) {
@@ -99,17 +99,30 @@ html.term [data-view="wires"] #feed .sc:focus-within {
   background: color-mix(in srgb, var(--en-teal) 5%, var(--en-panel));
 }
 
-[data-view="wires"] #feed :is(.sc-lead, .sc-wire) .sc-act { opacity: 1; }
 [data-view="wires"] #feed .sc-save[aria-pressed="true"] { color: var(--en-gold); }
+
+html.term [data-view="wires"] #newsModeNote { display: block; }
+html.term [data-view="wires"] .news-bar #nq { margin-inline-end: 0; }
+html.term [data-view="wires"] #newsPulse { gap: 5px 8px; padding-block: 9px; }
+[data-view="wires"] #newsPulse .pulse-chart { block-size: 38px; }
+
+html.term [data-view="signals"] .os-tools {
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--en-panel);
+}
+
+html.term [data-view="signals"] #osRows li { padding-block: 8px; }
+[data-view="signals"] #osRows li:focus-within { background: var(--en-panel); }
 
 [data-view="reports"] :is(#guideLibrary, #issueDossiers, #researchLibrary, #guideSheet, #rbody),
 [data-view="brief"] :is(#bBody, .side > .card) {
   background: var(--en-panel);
   border-color: var(--en-rule);
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
-[data-view="reports"] :is(#guideLibrary, #researchLibrary) { margin-block-end: 16px; }
+[data-view="reports"] :is(#guideLibrary, #researchLibrary) { margin-block-end: 8px; }
 
 [data-view="reports"] :is(#guideLibrary, #issueDossiers, #researchLibrary, #guideSheet, #rbody)
   :is(h2, h3),
@@ -119,13 +132,25 @@ html.term [data-view="wires"] #feed .sc:focus-within {
   letter-spacing: -.015em;
 }
 
-[data-view="reports"] #guideLibrary .guide-grid a {
-  background: var(--en-ground);
-  border-color: var(--en-rule);
-  border-radius: 10px;
+[data-view="reports"] #guideLibrary .guide-grid {
+  gap: 0 16px;
+  border-block-start: 1px solid var(--en-rule);
 }
 
-[data-view="reports"] #guideLibrary .guide-grid a strong,
+[data-view="reports"] #guideLibrary .guide-grid a {
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--en-rule);
+  border-radius: 0;
+  padding-inline: 2px;
+}
+
+[data-view="reports"] #guideLibrary .guide-grid a strong {
+  color: var(--en-ink);
+  font: 600 15px/1.32 var(--en-serif);
+  overflow-wrap: anywhere;
+}
+
 [data-view="reports"] :is(#rfeed, #dossierEvidence) .item .t {
   color: var(--en-ink);
   font: 600 17px/1.35 var(--en-serif);
@@ -148,14 +173,14 @@ html.term [data-view="wires"] #feed .sc:focus-within {
 }
 
 [data-view="reports"] #issueDossiers {
-  margin-block-end: 16px;
+  margin-block-end: 8px;
   border-inline-start: 2px solid var(--en-gold);
 }
 
 [data-view="reports"] #issueDossiers > summary {
   color: var(--en-gold);
   cursor: pointer;
-  font: 600 20px/1.25 var(--en-serif);
+  font: 600 16px/1.25 var(--en-serif);
 }
 
 [data-view="reports"] #dossierForm label {
@@ -169,23 +194,23 @@ html.term [data-view="wires"] #feed .sc:focus-within {
 [data-view="reports"] #dossierTopic { min-inline-size: 0; max-inline-size: 100%; }
 [data-view="reports"] #dossierEvidence .note { max-inline-size: 70ch; }
 
-[data-view="brief"] #bBody {
-  padding-inline: clamp(16px, 3vw, 38px);
+html.term [data-view="brief"] #bBody {
+  padding-inline: clamp(12px, 2vw, 28px);
   border-block-start: 2px solid var(--en-gold);
 }
 
-[data-view="brief"] #bBody .bl {
+html.term [data-view="brief"] #bBody .bl {
   max-inline-size: 58ch;
   padding-inline-start: 16px;
   border: 0;
   border-inline-start: 2px solid var(--en-gold);
   color: var(--en-ink);
-  font: 500 clamp(20px, 2.2vw, 31px)/1.37 var(--en-serif);
+  font: 500 clamp(17px, 1.6vw, 22px)/1.4 var(--en-serif);
   text-wrap: pretty;
 }
 
-[data-view="brief"] #bBody .bsec { padding-block: 18px; border-color: var(--en-rule); }
-[data-view="brief"] #bBody .bsec h3 { font-size: 22px; }
+[data-view="brief"] #bBody .bsec { border-color: var(--en-rule); }
+[data-view="brief"] #bBody .bsec h3 { font-size: 20px; }
 [data-view="brief"] #bBody .bsec li { line-height: 1.58; }
 [data-view="brief"] :is(#bBody, #bSrcCard) :is(.fn, .srclink) { color: var(--en-teal); }
 [data-view="brief"] #bSrc li::marker { color: var(--en-gold); }
@@ -193,11 +218,12 @@ html.term [data-view="wires"] #feed .sc:focus-within {
 html.term .story-panel .rd-head {
   background: var(--en-panel);
   border-block-end-color: var(--en-rule);
+  padding-block: 6px 10px;
 }
 
 html.term .story-panel .rd-head h2 {
   color: var(--en-ink);
-  font: 600 clamp(25px, 3vw, 42px)/1.12 var(--en-serif);
+  font: 650 clamp(23px, 2.25vw, 34px)/1.16 var(--font-reading);
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
 }
@@ -209,16 +235,19 @@ html.term .story-panel .rd-head h2 {
 }
 
 html.term :is(.story-view, .story-panel) .story-summary-block {
-  padding: 12px 15px;
-  background: var(--en-panel);
-  border: 1px solid var(--en-rule);
+  padding: 2px 0 2px 12px;
+  border: 0;
   border-inline-start: 2px solid var(--en-gold);
-  border-radius: 10px;
+  border-radius: 0;
 }
 
-html.term :is(.story-view, .story-panel) .story-summary {
+html.term .story-view .story-summary {
   color: var(--en-ink);
   font: 400 17px/1.55 var(--en-serif);
+}
+
+html.term .story-panel .story-summary {
+  font-family: var(--font-reading);
 }
 
 :is(.story-view, .story-panel) :is(.story-attribution, .rd-byline, .rd-tl-meta) {
@@ -237,14 +266,26 @@ html.term :is(.story-view, .story-panel) .story-summary {
   font-family: var(--en-serif);
 }
 
-:is([data-view="wires"] #feed, [data-view="reports"] #issueDossiers,
-    [data-view="brief"] #bBody, .story-view, .story-panel)
+:is([data-view="wires"], [data-view="signals"], [data-view="reports"],
+    [data-view="brief"], .story-view, .story-panel)
   :is(a, button, summary, input, select):focus-visible {
   outline: 2px solid var(--en-teal);
   outline-offset: 3px;
 }
 
 @media (max-width: 760px) {
+  html.term [data-view="wires"] .news-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  [data-view="wires"] .news-bar #nfilToggle { grid-column: 3; }
+  [data-view="wires"] .news-bar #newsCount { grid-column: 2; }
+  [data-view="wires"] .news-bar #summarizePanel { grid-column: 2; }
+  [data-view="wires"] .news-bar #nMore { grid-area: 2 / 3; }
+  [data-view="wires"] #nMore .news-more-panel {
+    inline-size: min(380px, calc(100vw - 32px));
+  }
+
   html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc :is(.sc-title, .sc-sum) {
     -webkit-line-clamp: unset;
   }

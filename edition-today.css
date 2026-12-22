@@ -151,3 +151,27 @@ html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
   #todayEditorial .today-editorial-grid > section:first-child li:first-child { font-size: 1.55rem; }
   #todayEditorial .today-editorial-follow p { flex-basis: 100%; }
 }
+#todayEditorial .risk-moves {
+  grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:5px 18px;
+  padding-top:7px; border-top:1px solid #78a8ae50; font-size:13px;
+}
+#todayEditorial .risk-moves :is(small,h3) {margin:0}
+#todayEditorial .risk-moves a {white-space:nowrap;text-decoration:none}
+#todayEditorial .risk-moves a:hover {text-decoration:underline}
+#todayEditorial .risk-moves b {font:500 13px var(--font-data)}
+#todayEditorial .risk-moves .higher {color:#ffb697}
+#todayEditorial .risk-moves :is(.lower,a:last-child) {color:#65e0ca}
+@media(max-width:760px){
+  #todayEditorial .risk-moves {gap:5px 12px}
+  #todayEditorial .risk-moves a {padding-block:4px}
+}
+#mainc #todaySanctionsWarning:not([hidden]) {
+  color:var(--ed-gold); font-size:13px; font-weight:500; text-underline-offset:3px;
+  margin-inline-end:auto; padding:4px 6px;
+}
+#mainc #todaySanctionsWarning::before {content:"△ ";font-weight:600}
+@media (min-width:761px) {
+  html.term #mainc .today-head {flex-wrap:wrap}
+  html.term[data-density="compact"] #mainc #todayEditorial {padding-block:10px;gap:6px}
+  #todayEditorial::before {opacity:.55}
+}

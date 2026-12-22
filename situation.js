@@ -235,11 +235,14 @@
     function renderHome() {
       if (!homeActive()) return;
       const riskEventsEl = byId("riskEvents");
-      if (!riskEventsEl) return;
       const health = coverage(watchScope);
       const warning=byId("todaySanctionsWarning");
-      warning.textContent=health.sanctions;
-      warning.hidden=!health.sanctions;
+      const gap=window.MenaDataHealth.sanctions(snapshot,loadFailed);
+      warning.title=gap || "";
+      warning.setAttribute("aria-label",(gap || "")+" · Open data health");
+      warning.textContent="Sanctions coverage limited";
+      warning.hidden=!gap;
+      if (!riskEventsEl) return;
       if (byId("riskCoverage")) showCoverage(byId("riskCoverage"), health);
       if ($riskCheck) {
         $riskCheck.disabled = Boolean(loading);

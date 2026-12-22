@@ -41,3 +41,12 @@ test("a wire edition keeps the latest available desk assessment and its own date
   assert.equal(model.updates[0].text,title);
   assert.deepEqual(model.implication,{text:"Possible policy response",date:yesterday,href:"#brief/"+yesterday});
 });
+test("risk moves compare the last two distinct releases and exclude missing observations",()=>{
+  const {riskMoves}=globalThis.MenaTodayHub.pure;
+  const s={countries:["A","B","C"].map(id=>({id,name:id})),history:[
+    {d:"2026-02-10",o:{A:4.1,B:6,C:null}},{d:"2026-02-01",o:{A:4,B:6.5,C:5}}
+  ]};
+  assert.deepEqual(riskMoves(s).moves.map(m=>[m.id,m.delta]),[["B",-.5],["A",.1]]);
+  assert.equal(riskMoves(null),null);
+  assert.equal(riskMoves({...s,history:s.history.slice(0,1)}),null);
+});

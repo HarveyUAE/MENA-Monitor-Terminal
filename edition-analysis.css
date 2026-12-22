@@ -1,6 +1,5 @@
 /* Analysis workspaces. Shared chrome and theme switching live in the edition shell. */
-html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"]) {
-  --analysis-base: light-dark(#f5f1e9, #08121e);
+html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="countries"], [data-view="exposure"], [data-view="theatres"]) {
   --analysis-panel: light-dark(#fffdf8, #101f30);
   --analysis-inset: light-dark(#eeeee8, #0c1928);
   --analysis-rule: light-dark(#d5dcd9, #2b4053);
@@ -9,7 +8,7 @@ html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="s
   --analysis-teal: light-dark(#086b61, #65e0ca);
   --analysis-gold: light-dark(#815314, var(--ed-gold, #f4c47b));
   --analysis-serif: var(--ed-serif, "Source Serif 4", Georgia, serif);
-  --analysis-gap: clamp(12px, 1.6vw, 22px);
+  --analysis-gap: clamp(8px, 1vw, 14px);
 }
 
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="theatres"]) > .grid {
@@ -42,24 +41,25 @@ html.term [data-view="markets"] .futures-board {
   border: 1px solid var(--analysis-rule);
   border-radius: 10px;
 }
-html.term [data-view="markets"] .futures-strip { gap: 1px; background: var(--analysis-rule); }
+html.term [data-view="markets"] .futures-strip { gap: 0; background: var(--analysis-rule); }
 html.term .view[data-view="markets"] .futures-strip a {
   background: var(--analysis-inset);
-  padding: clamp(12px, 1.5vw, 20px);
-  gap: 5px 10px;
+  padding: 7px 12px;
+  gap: 3px 8px;
 }
+html.term [data-view="markets"] .futures-strip a:last-child { border-inline-end: 0; }
 html.term .view[data-view="markets"] .futures-strip a:hover { background: var(--analysis-panel); }
 html.term .view[data-view="markets"] .futures-strip a .num {
   color: var(--analysis-text);
-  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
-  letter-spacing: -.035em;
+  font-size: clamp(1.125rem, 1.65vw, 1.6rem);
+  letter-spacing: -.025em;
   line-height: 1.12;
 }
 html.term [data-view="markets"] .futures-strip .num strong { font-size: .75rem; letter-spacing: normal; }
 html.term [data-view="markets"] .futures-strip svg { color: var(--analysis-teal); }
 html.term [data-view="markets"] .market-rows tbody :is(td, th),
-html.term [data-view="markets"] .market-study tbody :is(td, th) { padding: 10px 12px; }
-html.term [data-view="markets"] .market-basis { margin-block: 0; padding: 12px; color: var(--analysis-muted); }
+html.term [data-view="markets"] .market-study tbody :is(td, th) { padding: 5px 9px; }
+html.term [data-view="markets"] .market-basis { margin-block: 0; padding: 6px 9px; color: var(--analysis-muted); }
 html.term [data-view="markets"] .market-study td { white-space: nowrap; }
 html.term [data-view="markets"] .market-study small { color: var(--analysis-muted); margin-top: 3px; }
 
@@ -69,13 +69,20 @@ html.term [data-view="scenarios"] #scBarCard {
   background: var(--analysis-inset);
   border-radius: 10px;
 }
+html.term [data-view="scenarios"] #scBarCard #scMethod {
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+html.term [data-view="scenarios"] #scBarCard #scMethod:not(.stale-flag) { color: var(--analysis-muted); }
+html.term [data-view="scenarios"] #scBasis > summary.ch { min-height: 40px; }
+html.term [data-view="scenarios"] #scBasis > summary h2::before { content: none; }
 html.term [data-view="scenarios"] #scCases { gap: var(--analysis-gap); align-items: stretch; }
 html.term [data-view="scenarios"] #scCases > .case {
   background: var(--analysis-panel);
   border: 1px solid var(--analysis-rule);
   border-block-start: 3px solid var(--c, var(--analysis-teal));
   border-radius: 10px;
-  padding: clamp(14px, 1.7vw, 24px);
+  padding: clamp(12px, 1.15vw, 16px);
 }
 html.term [data-view="scenarios"] #scCases .top h2 {
   color: var(--analysis-text);
@@ -86,8 +93,8 @@ html.term [data-view="scenarios"] #scCases .case-estimate {
   gap: 6px 10px;
   color: var(--analysis-text);
   background: var(--analysis-inset);
-  border-radius: 10px;
-  padding: 9px 12px;
+  border-radius: 5px;
+  padding: 5px 8px;
 }
 html.term [data-view="scenarios"] #scCases .pp-pct {
   color: var(--analysis-gold);
@@ -101,10 +108,10 @@ html.term [data-view="scenarios"] #ranges .row { grid-template-columns: minmax(9
 
 /* Country risk: keep matrix navigation legible beside the profile and radar. */
 html.term [data-view="scorecards"] .heatwrap { min-width: 0; overflow-x: auto; }
-html.term [data-view="scorecards"] #heat { border-spacing: 4px; }
-html.term [data-view="scorecards"] #heat :is(td, th) { border-radius: 6px; }
+html.term [data-view="scorecards"] #heat { border-spacing: 3px; }
+html.term [data-view="scorecards"] #heat :is(td, th) { border-radius: 4px; }
 html.term [data-view="scorecards"] #heat tbody td:not(:first-child) { font-size: .9rem; font-weight: 600; }
-html.term [data-view="scorecards"] #heat tbody :is(th, td):first-child {
+html.term [data-view="scorecards"] #heat :is(thead, tbody) :is(th, td):first-child {
   position: sticky;
   inset-inline-start: 0;
   background: var(--analysis-panel);
@@ -117,18 +124,35 @@ html.term .view:is([data-view="scorecards"], [data-view="scenarios"]) :is(#radar
 }
 html.term [data-view="scorecards"] #prof :is(h3, dt) { color: var(--analysis-teal); }
 
+/* Economic data: align comparable figures and keep country labels distinct. */
+html.term [data-view="countries"] .country-controls { margin-block: 6px 8px; }
+html.term [data-view="countries"] #countryMatrix table.t :is(th, td) { padding-block: 6px; }
+html.term [data-view="countries"] #countryMatrix #countryHead th {
+  background: var(--analysis-inset);
+  color: var(--analysis-muted);
+}
+html.term [data-view="countries"] #cty tr:nth-child(even) { background: var(--analysis-inset); }
+html.term [data-view="countries"] #cty th[scope="row"] { background: transparent; color: var(--analysis-text); }
+html.term [data-view="countries"] #cty .t-meta { color: var(--analysis-muted); }
+
 /* Exposure: keep selection controls together and allow evidence columns to breathe. */
 html.term [data-view="exposure"] [data-ex-root] { display: grid; gap: var(--analysis-gap); }
-html.term [data-view="exposure"] :is(.ex-filters, .ex-sec) {
+html.term [data-view="exposure"] #exposureMount :is(.ex-filters, .ex-sec) {
   background: var(--analysis-panel);
   border: 1px solid var(--analysis-rule);
-  border-radius: 10px;
-  padding: clamp(12px, 1.8vw, 24px);
+  border-radius: 6px;
+  margin: 0;
+  padding: 8px 10px;
 }
-html.term [data-view="exposure"] .ex-filters { background: var(--analysis-inset); }
+html.term [data-view="exposure"] #exposureMount .ex-filters { background: var(--analysis-inset); }
 html.term [data-view="exposure"] .ex-sec h3 { color: var(--analysis-text); font: 600 1.35rem/1.2 var(--analysis-serif); }
-html.term [data-view="exposure"] .ex-pick { gap: 7px; }
+html.term [data-view="exposure"] .ex-head { gap: 4px 8px; margin-block-end: 4px; }
+html.term [data-view="exposure"] #exposureMount .ex-pick { gap: 2px 4px; }
 html.term [data-view="exposure"] .ex-pick .ex-lab { color: var(--analysis-muted); }
+html.term [data-view="exposure"] #exposureMount .ex-chip:focus-visible {
+  outline: 2px solid var(--analysis-teal);
+  outline-offset: 1px;
+}
 html.term [data-view="exposure"] .ex-table td.n { font-size: 1.04rem; font-weight: 600; }
 html.term [data-view="exposure"] .ex-case .n { color: var(--analysis-gold); }
 html.term [data-view="exposure"] .ex-scroll { overflow-x: auto; }
@@ -139,8 +163,16 @@ html.term [data-view="theatres"] #thGrid > .scroll {
   border-radius: 10px;
   overflow-x: auto;
 }
-html.term [data-view="theatres"] .thtab { min-width: 720px; }
-html.term [data-view="theatres"] .thtab tbody td { padding: 12px 14px; vertical-align: top; }
+html.term [data-view="theatres"] #thGrid .thtab tbody :is(th, td) { padding: 7px 10px; vertical-align: top; }
+html.term [data-view="theatres"] .thtab th[scope="row"] {
+  background: transparent;
+  text-align: start;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 html.term [data-view="theatres"] .thtab .theatre-name {
   color: var(--analysis-text);
   text-align: start;
@@ -149,12 +181,43 @@ html.term [data-view="theatres"] .thtab .theatre-name {
 html.term [data-view="theatres"] .thtab .th-now { line-height: 1.55; }
 html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); }
 
+@media (min-width: 761px) {
+  html.term [data-view="countries"] #countryMatrix :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: end; }
+}
+
+@media (max-width: 960px) {
+  html.term [data-view="exposure"] #exposureMount .ex-table .ex-change { grid-column: auto; }
+  html.term [data-view="exposure"] #exposureMount .ex-table .ex-trend { grid-column: 2; justify-self: end; }
+  html.term [data-view="exposure"] #exposureMount .ex-table .dims { white-space: normal; }
+  html.term [data-view="theatres"] #thGrid .thtab tr[data-th] { gap: 4px 8px; }
+  html.term [data-view="theatres"] #thGrid .thtab tr[data-th] :is(th, td) { border: 0; padding: 0; }
+  html.term [data-view="theatres"] #thGrid .thtab th[scope="row"] { width: auto; }
+}
+
 @media (max-width: 760px) {
   html.term [data-view="scenarios"] #scCases > .case,
   html.term [data-view="scorecards"] > .grid > :is(.c7, .c5) { grid-column: 1 / -1; }
-  html.term [data-view="markets"] .market-rows tbody :is(td, th) { padding: 8px 6px; }
+  html.term [data-view="markets"] .market-rows tbody :is(td, th) { padding: 5px 6px; }
+  html.term .view[data-view="markets"] .futures-strip a { padding: 5px 8px; gap: 0 5px; }
   html.term [data-view="markets"] .futures-strip .num { white-space: normal; }
+  html.term [data-view="scenarios"] #scJump button { padding-block: 6px; min-block-size: 32px; }
   html.term [data-view="scenarios"] #ranges .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  html.term [data-view="exposure"] .ex-head { flex-wrap: wrap; }
-  html.term [data-view="theatres"] .thtab tbody td { padding: 10px; }
+  html.term [data-view="countries"] #countryMatrix #cty :is(th, td) { padding: 0; }
+  html.term [data-view="countries"] #cty tr { gap: 3px 8px; }
+  html.term [data-view="countries"] #cty td:nth-child(n+4) { grid-template-columns: minmax(76px, 28%) minmax(0, 1fr); }
+  html.term [data-view="exposure"] .ex-pick:not(:has([data-ex="countries"])) .ex-lab { flex: 0 0 78px; min-width: 0; }
+}
+/* Reflow the event study by instrument while keeping its column headers accessible. */
+@media(max-width:760px){
+  html.term #marketStudyResults .market-study table {display:block; min-width:0; width:100%}
+  #marketStudyResults thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #marketStudyResults tbody {display:block}
+  #marketStudyResults tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+  html.term #marketStudyResults tbody :is(th,td) {white-space:normal;text-align:left;overflow-wrap:anywhere;padding:6px 8px;width:auto}
+  #marketStudyResults th[scope="row"] {grid-column:1/-1;font-weight:600}
+  #marketStudyResults td::before {display:block;color:var(--mute);font:500 12px/1.5 var(--font-reading)}
+  #marketStudyResults td:nth-child(2)::before {content:"Before"}
+  #marketStudyResults td:nth-child(3)::before {content:"Event day"}
+  #marketStudyResults td:nth-child(4)::before {content:"Day +1"}
+  #marketStudyResults td:nth-child(5)::before {content:"Day +7"}
 }

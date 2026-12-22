@@ -17,7 +17,11 @@ try {
   await page.route("**/data/situation.json*", route => route.fulfill({json:situation}));
   await page.goto(new URL("#situation/sanctions/7d",base).href);
   await page.locator("#sitSanctionsWarning").filter({hasText:"OFAC"}).waitFor();
-  await page.goto(new URL("#method/freshness",base).href);
+  await page.goto(new URL("#overview",base).href);
+  const warning = page.locator("#todaySanctionsWarning");
+  await warning.waitFor();
+  assert.match(await warning.getAttribute("title"), /OFAC/);
+  await warning.click();
   const center = page.locator("#dataHealthCenter");
   await center.locator("summary").filter({hasText:/\d+\/\d+ usable/}).waitFor();
   await center.locator("summary").filter({hasText:"official source checks"}).click();
