@@ -282,3 +282,44 @@ def test_refresh_reviews_context_after_other_reviews(tmp_path, monkeypatch):
     ctx = json.loads((tmp_path / 'desk.json').read_text())['cols']['context'][0][1]
     assert ctx["review"]["by"] == "gemini" and ctx["theatres"]["gulf"]["deskView"].startswith("Iraq's")
     assert apply_holds(dict(cols=dict(context=[["theatres", ctx]])), {CTX_ROWS[0]["url"]}) == 2
+
+
+def choke(**extra):
+    return {**dict(ladder="Conditional", status="disrupted", figure="Old figure.", since="2026-11-27",
+                   criteria=[dict(t="Old fact", url="https://old.example")], history=[],
+                   insurance=dict(t="Old cover", url="https://old.example", stale=False)), **extra}
+
+
+CHOKE_ROWS = [dict(ROW, id=1, title="Tanker sunk off Djibouti", note="A tanker was sunk 33 nm off Djibouti.", grade="A2"),
+              dict(ROW, id=2, url="https://example.com/2", title="War-risk cover rises", note="Premiums rose to 1% of hull value.")]
+
+
+def choke_reply(**extra):
+    return {**dict(ladder="Restricted", status="restricted", figure="A tanker was sunk 33 nm off Djibouti.",
+                   criteria=[dict(t="Tanker sunk 33 nm off Djibouti.", ref=1), dict(t="Premiums rose to 1% of hull value.", ref=2),
+                             dict(t="Traffic fell 50%.", ref=1)],
+                   insurance=dict(t="War-risk premiums rose to 1% of hull value.", ref=2), refs=[1, 2]), **extra}
+
+
+def test_chokepoint_rules():
+    point = choke()
+    assert risk.update_choke(point, choke_reply(), CHOKE_ROWS, NOW)
+    assert point["ladder"] == "Restricted" and point["history"][-1]["level"] == "Restricted" and point["since"] == "2026-12-20"
+    assert [c["url"] for c in point["criteria"]] == [ROW["url"], "https://example.com/2"]   # ungrounded fact dropped
+    assert point["insurance"]["t"].startswith("War-risk") and point["status"] == "restricted"
+    jump = choke(ladder="Open")
+    assert risk.update_choke(jump, choke_reply(ladder="Restricted"), CHOKE_ROWS, NOW)
+    assert jump["ladder"] == "Open"                                    # never two steps at once
+    thin = choke()
+    assert not risk.update_choke(thin, choke_reply(criteria=[dict(t="Tanker sunk.", ref=1)]), CHOKE_ROWS, NOW)
+    assert thin["figure"] == "Old figure."
+
+
+def test_chokepoints_publish_on_snapshot():
+    snap = dict(updated=OLD, chokepoints=dict(babelmandeb=choke(), suez=choke(ladder="Open")))
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(chokepoints=dict(babelmandeb=choke_reply()))), "gemini"
+    out = risk.chokepoints(snap, dict(redsea=CHOKE_ROWS), model, NOW)
+    assert out["chokepointsAssessedAt"] == risk.iso(NOW) and out["chokepoints"]["babelmandeb"]["ladder"] == "Restricted"
+    assert out["chokepoints"]["suez"]["figure"] == "Old figure." and snap["chokepoints"]["babelmandeb"]["ladder"] == "Conditional"
+    assert apply_holds(dict(cols=dict(snapshot=[["latest", out]])), {ROW["url"]}) >= 1

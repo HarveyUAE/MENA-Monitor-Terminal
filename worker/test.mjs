@@ -112,9 +112,12 @@ test("cron dispatches secondary collectors only at their UTC slots", async () =>
   const secondary = async time => (await dispatchRefresh(env, new Date(time))).slice(2);
   assert.deepEqual(await secondary("2026-12-03T06:00:00Z"), [["refresh-research.yml", 204]]);
   assert.deepEqual(await secondary("2026-12-03T06:15:00Z"), [["refresh-calendar.yml", 204]]);
-  assert.deepEqual(await secondary("2026-12-03T09:30:00Z"), [["refresh-commodities.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T09:15:00Z"), [["theatre-levels.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T09:30:00Z"),
+    [["refresh-commodities.yml", 204], ["ai-drafts.yml", 204], ["staleness.yml", 204]]);
   assert.deepEqual(await secondary("2026-12-03T09:45:00Z"), [["refresh-signals.yml", 204]]);
-  assert.deepEqual(await secondary("2026-12-03T10:30:00Z"), []);
+  assert.deepEqual(await secondary("2026-12-03T10:30:00Z"), [["ai-drafts.yml", 204], ["staleness.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T10:15:00Z"), []);
   for (let hour = 1; hour < 24; hour += 3) {
     const time = "2026-12-03T" + String(hour).padStart(2, "0") + ":45:00Z";
     assert.deepEqual(await secondary(time), [["refresh-signals.yml", 204], ["refresh-tv.yml", 204]]);
