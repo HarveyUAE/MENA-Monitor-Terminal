@@ -1,6 +1,64 @@
 {
- "generated": "2026-12-22T20:30:51Z",
+ "generated": "2026-12-22T20:43:03Z",
  "alerts": [
+  {
+   "key": "bc0218e690",
+   "eventId": "bc0218e690",
+   "title": "Israeli military kills child by during raid on Tubas",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T20:34:47Z",
+   "updated": "2026-12-22T20:34:47Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-kills-child-during-raid-tubas"
+  },
+  {
+   "key": "cbab37dcf5",
+   "eventId": "cbab37dcf5",
+   "title": "10 children with cancer die amid Houthi siege of Yemen’s Taiz: Health official",
+   "theatre": "redsea",
+   "tag": "Humanitarian",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T20:28:04Z",
+   "updated": "2026-12-22T20:28:04Z",
+   "url": "https://www.aa.com.tr/en/middle-east/10-children-with-cancer-die-amid-houthi-siege-of-yemen-s-taiz-health-official/4167821"
+  },
   {
    "key": "b458280f0b",
    "eventId": "b458280f0b",
@@ -132,7 +190,6 @@
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IL",
     "IQ",
     "IR",
     "US"
@@ -570,39 +627,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/22/irans-irgc-says-it-hits-us-patriot-missile-site-at-kuwait-military?traffic_source=rss"
   },
   {
-   "key": "736ed328b7",
-   "eventId": "736ed328b7",
-   "title": "Gadi Eisenkot to push Donald Trump for Gaza plan timeline, coordination on Iran strategy",
-   "theatre": "iran",
-   "tag": "Diplomacy",
-   "countries": [
-    "IL",
-    "PS",
-    "US",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-22T18:42:02Z",
-   "updated": "2026-12-22T18:49:26Z",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBkb3NIM21Ua0g2SkVvdjJ2ZlFJaVBNa3RqbnBYQ2UtaVctX0VDaG9PSjdZNjNGRkdWZEUzUE1lVDNGQ2JlMDVBR3djUy0wbUVWNng3TUFibDloYW1w?oc=5"
-  },
-  {
    "key": "3bc0bff596",
    "eventId": "3bc0bff596",
    "title": "Israeli attack kills nurse, injures 4 healthcare workers near Gaza City clinic",
@@ -631,96 +655,6 @@
    "first": "2026-12-22T18:47:01Z",
    "updated": "2026-12-22T18:47:01Z",
    "url": "https://www.aa.com.tr/en/middle-east/israeli-attack-kills-nurse-injures-4-healthcare-workers-near-gaza-city-clinic/4167763"
-  },
-  {
-   "key": "8556eb7234",
-   "eventId": "8556eb7234",
-   "title": "Evening recap: Macron defends his record in Lebanon, sketches post-UNIFIL future; Eisenkot meets Trump; Hezbollah blocks Ring and Beshara al-Khoury",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "FR",
-    "IL",
-    "LB",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "L'Orient Today"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T18:42:08Z",
-   "updated": "2026-12-22T18:42:08Z",
-   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPb21XTDk1NFlwc0VFZ0pDalc5b2R3RW5WVUljc21jSER4eDdPQ2c1Z3BVMWxNN1lTSGU0cU1EVGtCOV80Rlo4WVI0ZXpESGVSSHNxQ3NfZUhIUWNnSnlfeGN3clljNDI5M1VTOEVXU0RmTHloNW00SmU4VEdtZzNFSE01dmlEdFZBdXpOQ3Y0VHNIV2pENjN6dVk2Mkh2QjlIdm9kbTdfNWFldG15cTRuOHd0aEVvVllaNGxmSEw4bG1LMWhnQUMxay1QYnJlcjdYek94Uy1QY2FPTjVIa1BmWnRDQm4tQmVXVTh4MXF2S2lCYnZmS3dQa0lGZkRURHM0cWRaQ1JCUVgzZXFOMDlhY3JoYXhYYjZnOEMxZVVQWUZ0Zw?oc=5"
-  },
-  {
-   "key": "5c4dd5d7f2",
-   "eventId": "5c4dd5d7f2",
-   "title": "Stocks slide as AI sentiment falters again, Middle East attacks push up oil prices",
-   "theatre": "opec",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T18:40:48Z",
-   "updated": "2026-12-22T18:40:48Z",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
-  },
-  {
-   "key": "5d89bf2b97",
-   "eventId": "5d89bf2b97",
-   "title": "UN reports ‘clear progress’ in talks with Iran on Strait of Hormuz mechanism",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T18:35:59Z",
-   "updated": "2026-12-22T18:35:59Z",
-   "url": "https://www.aa.com.tr/en/middle-east/un-reports-clear-progress-in-talks-with-iran-on-strait-of-hormuz-mechanism/4167750"
   },
   {
    "key": "15bf9d615b",
@@ -790,22 +724,23 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS"
+    "PS",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 2,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -942,6 +877,68 @@
    "first": "2026-12-22T09:18:13Z",
    "updated": "2026-12-22T16:01:23Z",
    "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
+  },
+  {
+   "key": "d5284b3fc2",
+   "eventId": "d5284b3fc2",
+   "title": "Tanker Hit by Unidentified Projectile at Saudi Arabia’s Jazan Oil Terminal",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "SA",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T08:25:00Z",
+   "updated": "2026-12-22T15:49:42Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/"
+  },
+  {
+   "key": "83101f2d49",
+   "eventId": "83101f2d49",
+   "title": "Four oil violating tankers explode in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:42:57Z",
+   "updated": "2026-12-22T15:36:31Z",
+   "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
   }
  ]
 }
