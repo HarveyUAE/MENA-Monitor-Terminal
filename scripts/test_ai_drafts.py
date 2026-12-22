@@ -501,3 +501,11 @@ def test_insights_retry_once_with_the_same_evidence(tmp_path):
     else:
         raise AssertionError("invalid cards should fail")
     assert models.calls == 2 and path.read_bytes() == original
+
+
+def test_extract_json_removes_em_dashes_but_keeps_ranges():
+    reply = '{"exposure": {"hormuz": "medium — tankers hit"}, "note": "strikes go on — no deal", "range": "85–105"}'
+    got = extract_json(reply)
+    assert got["exposure"]["hormuz"] == "medium: tankers hit"
+    assert got["note"] == "strikes go on, no deal"
+    assert got["range"] == "85–105"
