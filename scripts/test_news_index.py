@@ -148,12 +148,12 @@ class SlimIndex(unittest.TestCase):
     def test_large_index_keeps_summaries_and_only_complete_resolvable_timelines(self):
         feed = self.feed()
         event = feed["events"][0]
-        event["note"] = {"text": "x" * 210000}
+        event["note"] = {"text": "x" * (N.INDEX_BUDGET + 10_000)}
         event["summary"] = {"text": "Tanker sinks", "url": feed["items"][0]["url"]}
         doc = N.build(feed, NOW)
         self.assertEqual(doc["details"], "feed.json")
         self.assertEqual(doc["events"][0]["summary"], event["summary"])
-        self.assertEqual(len(event["note"]["text"]), 210000)
+        self.assertEqual(len(event["note"]["text"]), N.INDEX_BUDGET + 10_000)
         self.assertEqual([doc["items"][p["i"]]["url"] for p in doc["events"][0]["timeline"]],
                          [p["url"] for p in event["timeline"]])
 
@@ -165,11 +165,12 @@ class SlimIndex(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "news.json")
             N.refresh(feed, path, NOW)
-            self.assertLess(os.path.getsize(path), 200_000)
+            self.assertLess(os.path.getsize(path), N.INDEX_BUDGET)
             with open(path, encoding="utf-8") as f:
                 doc = json.load(f)
         self.assertEqual([e["key"] for e in doc["events"]], [e["key"] for e in feed["events"]])
         self.assertGreaterEqual(sum(bool(e.get("summary")) for e in doc["events"]), .75 * len(doc["events"]))
+        self.assertTrue(any(e.get("note") and e.get("severity") and e.get("theatre") for e in doc["events"]))
         reports = {r["url"]: r for r in feed["items"]}
         for item in doc["items"]:
             for key in ("t", "title", "source", "theatre", "grade", "eventKey", "reportingOrigin", "approvedUpdate"):

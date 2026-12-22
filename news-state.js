@@ -23,14 +23,15 @@
 
   const defaultState = () => ({
     tag: "All", theatre: "all", label: "all", country: "all", triage: "signal", q: "", hours: 0, start: 0,
-    hideAgg: false, primaryOnly: false, multi: false,
+    hideAgg: false, primaryOnly: false, multi: false, exp: "all", lens: "", confirmedOnly: false,
   });
   const clone = state => ({ ...defaultState(), ...state });
   const same = (a, b) => Object.keys(defaultState()).every(key => a[key] === b[key]);
 
   /* The number of filters that differ from the default, as shown on the Filters button. */
   function activeCount(state) {
-    return [state.multi, state.tag !== "All", state.theatre !== "all", state.label !== "all", state.country !== "all",
+    return [state.multi, state.confirmedOnly, state.exp !== "all", state.lens !== "",
+      state.tag !== "All", state.theatre !== "all", state.label !== "all", state.country !== "all",
       state.triage !== "signal", state.hours, state.hideAgg, state.primaryOnly, state.q.trim().length > 0].filter(Boolean).length;
   }
 
@@ -62,6 +63,9 @@
     state.hideAgg = params.get("noagg") === "1";
     state.primaryOnly = params.get("primary") === "1";
     state.multi = params.get("multi") === "1";
+    if (params.get("exp") === "gulf") state.exp = "gulf";
+    if (params.get("lens") === "energy") state.lens = "energy";
+    state.confirmedOnly = params.get("ev") === "confirmed";
     let mode = null, story = null;
     if (path[1] === "saved") state.triage = "saved";
     else if (MODES.includes(path[1])) mode = path[1];
@@ -89,6 +93,9 @@
     if (s.hideAgg) params.set("noagg", "1");
     if (s.primaryOnly) params.set("primary", "1");
     if (s.multi) params.set("multi", "1");
+    if (s.exp === "gulf") params.set("exp", "gulf");
+    if (s.lens === "energy") params.set("lens", "energy");
+    if (s.confirmedOnly) params.set("ev", "confirmed");
     if (story) {
       if (s.triage === "saved") params.set("triage", "saved");
       if (MODES.includes(mode)) params.set("mode", mode);
@@ -178,8 +185,21 @@
     // filteredEvents deliberately retains the complete cluster for the reader.
     // Only count the reports that passed the active filters.
     const included = new Set(pool);
-    const L = state.theatre === "all" ? pool : rows.flatMap(c => c.items.filter(x => included.has(x)));
-    let cl = rows.filter(c => !state.primaryOnly || deps.eventPrimaryRecords(c).length);
+    const isConfirmed = c => {
+      const ev = c.ranked?.evidence;
+      if (!ev || ev.partisanOnly) return false;
+      return Boolean(ev.official || (ev.status === "confirmed" && Number(ev.independentCount ?? ev.newsrooms) >= 2));
+    };
+    let cl = rows.filter(c => {
+      if (state.primaryOnly && !deps.eventPrimaryRecords(c).length) return false;
+      if (state.confirmedOnly && !isConfirmed(c)) return false;
+      if (state.exp === "gulf" && c.ranked?.exposure !== "gulf-direct" && !["gulf", "hormuz"].includes(eventTheatre(c))) return false;
+      if (state.lens === "energy" && !["Energy", "Shipping"].includes(deps.topicOf(c.lead?.tag))
+          && !["hormuz", "redsea", "opec"].includes(eventTheatre(c))) return false;
+      return true;
+    });
+    const L = (state.theatre === "all" && state.exp === "all" && !state.lens && !state.confirmedOnly && !state.primaryOnly)
+      ? pool : cl.flatMap(c => c.items.filter(x => included.has(x)));
     const updated = c => Math.max(...(c.matchItems || c.items).map(x => Date.parse(x.t) || 0));
     const beforeSignal = cl.length;
     if (signalOn) cl = SL.signal(cl);
@@ -211,7 +231,8 @@
     }
     const q = state.q.trim();
     const unfiltered = state.theatre === "all" && state.tag === "All" && state.label === "all" && state.country === "all" &&
-      !q && !state.hours && !state.multi && !state.hideAgg && !state.primaryOnly;
+      !q && !state.hours && !state.multi && !state.hideAgg && !state.primaryOnly &&
+      state.exp === "all" && !state.lens && !state.confirmedOnly;
     const num = n => n.toLocaleString("en-GB");
     const stories = n => `${num(n)} ${n === 1 ? "story" : "stories"}`, reports = n => `${num(n)} ${n === 1 ? "report" : "reports"}`;
     const count = {

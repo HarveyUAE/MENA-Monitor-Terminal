@@ -230,3 +230,17 @@ def test_no_small_toll_no_transitive_crash_links_and_no_peer_conflicts():
     [group] = link_incidents([GULF, dict(BBC, t=NOW.isoformat()),
                               dict(SHORT, t=(NOW-timedelta(hours=13)).isoformat())], [], NOW)
     assert set(group["keys"]) == {"gulf", "bbc"}
+
+
+def test_named_facility_strike_creates_possible_link_without_false_cross_place_match():
+    same = [
+        "Drone strike hits oil terminal near Jeddah, sparking fire",
+        "Projectile strikes Jeddah oil terminal causing minor damage",
+    ]
+    [group] = link(same, [1, 6])
+    assert group["kind"] == "possible" and not group["ai"]
+    assert "Jeddah" in group["reason"] and "oil terminal" in group["reason"]
+    # Different places or conflicting facilities must not link.
+    assert not link([same[0], "Projectile strikes Yanbu oil terminal causing minor damage"], [1, 3])
+    assert not link([same[0], "Projectile strikes Jeddah refinery causing minor damage"], [1, 3])
+

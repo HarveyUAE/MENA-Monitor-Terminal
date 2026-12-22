@@ -66,3 +66,16 @@ class RegionalNews(unittest.TestCase):
         self.assertEqual([x["url"][-1] for x in result["items"]], list("1234"))
         self.assertEqual(sum(h["count"] for h in result["health"]), 4)
         self.assertEqual(replay(rows[:1], blocked=["https://www.lemonde.fr/0"])["items"], [])
+
+    def test_theatre_mapping_and_event_cross_links_preserve_evidence(self):
+        self.assertEqual(r.theatre_for_place("Hormuz"), "hormuz")
+        self.assertEqual(r.theatre_for_place("UAE"), "gulf")
+        self.assertEqual(r.theatre_for_place("Lebanon"), "lebanon")
+        result = replay([article("Explosion dans le port de Beyrouth", "lebanon-1")])
+        self.assertEqual(result["items"][0]["theatre"], "lebanon")
+        ev = {"key": "k1", "theatre": "lebanon", "evidence": {"independentCount": 1, "status": "reported"}}
+        r.attach_to_events([ev], result)
+        self.assertEqual(len(ev["regionalLinks"]), 1)
+        self.assertEqual(ev["regionalLinks"][0]["lang"], "fr")
+        self.assertEqual(ev["evidence"], {"independentCount": 1, "status": "reported"})
+

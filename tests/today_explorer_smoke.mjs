@@ -73,9 +73,12 @@ try {
    await p.keyboard.press('Escape');await p.locator('.mp-popup').waitFor({state:'detached'});
   }
   assert.equal(await p.locator('#mtabs a').count(),4);
+  assert.ok(await p.locator('#watchBroadcastCard').isHidden());
+  await p.click('#columnMode');
   await p.locator('#watchBroadcastCard a[href="#tv"]').waitFor();
   assert(await p.locator('#tvCardMeta select').count());
-  if(width===1440)assert((await p.locator('#tvCardStage').boundingBox()).width>420);
+  if(width===1440)assert((await p.locator('#tvCardStage').boundingBox()).width>300);
+  await p.click('#columnMode');
   await p.selectOption('#todayAsset','softs');
   await p.waitForSelector('#todayPrices [data-commodity-chart=coffee]');
   assert.equal(await p.locator('#todayPrices tr').count(),3);

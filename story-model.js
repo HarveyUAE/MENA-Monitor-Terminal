@@ -81,6 +81,7 @@
       const raw=r?.evidence || (c.items.every(y=>["state","partisan"].includes(y.label)) ? {status:"claimed",partisanOnly:true} : null);
       const evidence=window.MenaStoryCard.normalizeEvidence(raw);
       const ev=evidence&&E.EVIDENCE_WORD[evidence.status]?{...evidence,tip:E.evidenceTip(evidence),independent:evidence.independentCount}:null;
+      const note = !E.siteFeed?.curatedOnly && r ? window.MenaStoryReader?.supportedNote?.(r, c.items, E.safeUrl) : null;
       let text=null;
       if(summary&&!ev?.partisanOnly){
         const update=window.MenaNewsEvidence.visibleEventUpdate(c.items,E.feedEvent(x.eventKey),E.approvedNews,x);
@@ -92,6 +93,7 @@
           const preview=story?"":previewText(x);
           if(story)text={text:E.tidyText(story.text),by:story.publisher+(story.note?` (${story.note})`:""),kind:"publisher"};
           else if(preview)text={text:preview,by:E.outletName(x),kind:"preview"};
+          else if(note?.summary)text={text:E.tidyText(note.summary),by:"AI brief",kind:"ai"};
         }
       }
       const countries=(r?.impact?.countries||r?.countries||[...new Set(c.items.flatMap(E.wireCountries))]).filter(id=>E.CNAME[id]);
@@ -121,7 +123,7 @@
       const others=outlets.filter(o=>o!==E.outletName(x));
       return {key:E.itemKey(x),eventId:E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,url:x.url,href:reader&&coverage&&eventKey?E.NV.storyHref(eventKey):coverage||"",
         theatre:E.TM[th]?{id:th,name:MenaTaxonomy.name(th,E.TM[th][1]),short:MenaTaxonomy.short(th,E.TM[th][1])}:null,topic:E.topicLabel(x.tag),
-        sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,evidence:ev,reports:c.items.length,outlets,independent:ev?.independent,
+        sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,why:!ev?.partisanOnly&&note?.why?E.tidyText(note.why):"",exposure:r?.exposure||"",evidence:ev,reports:c.items.length,outlets,independent:ev?.independent,
         time:latest,first:earliest,updated:c.items.length>1&&Date.parse(latest)-Date.parse(earliest)>10*60e3,
         spark:spark?.buckets,sparkTitle:spark?.title,chips,also:others.slice(0,3),alsoMore:Math.max(0,others.length-3),
         read:E.isRead(x),isNew:!!E.isNew(latest),saved:E.isSaved(x),watch:!!E.kwHit(x)||watchRules.length>0,watchWhy:watchRules,mapHref:links?.map||"",lead:E.outletName(x)};

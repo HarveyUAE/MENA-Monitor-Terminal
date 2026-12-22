@@ -587,7 +587,7 @@
         body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
       } else {
         body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : '<p class="chg-note chg-above">All changes are in the Gulf briefing.</p>'}${preview.length < items.length
-          ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
+          ? `<div class="chg-foot"><button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length + " →"}</button></div>` : ""}`;
       }
       const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
       const gaps = S.cur.meta.situationLoaded ? "" : '<p class="chg-note chg-warn">Primary records (UKMTO, OFAC) did not load, so they are not in this comparison.</p>';

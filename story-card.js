@@ -29,7 +29,8 @@
     if (!Number.isFinite(t)) return "";
     const m = (now - t) / 6e4;
     if (m < 1) return "now";
-    if (m < 60) return Math.round(m) + "m";
+    const mins = Math.round(m);
+    if (mins < 60) return mins + "m";
     if (m < 2880) return Math.round(m / 60) + "h";
     return new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   }
@@ -43,6 +44,8 @@
     return ev;
   }
 
+  const clipWord = (s, max) => { const t = String(s || "").trim(); return t.length > max ? t.slice(0, max - 1).trimEnd() + "\u2026" : t; };
+
   function evidenceShort(ev, n) {
     ev = normalizeEvidence(ev);
     const k = Number(n) || 1;
@@ -51,10 +54,19 @@
     switch (ev.status) {
       case "confirmed":
         if (ev.official) return { text: "Official record", status: "confirmed" };
-        return { text: rooms > 1 ? "Confirmed by " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
-      case "attributed": return { text: "Attributed, unconfirmed", status: "attributed" };
-      case "claimed": return { text: ev.partisanOnly ? "Unverified claim · " + (ev.sourceScope || "Partisan or state media only") + " · 0 independent reporting origins" : "Claimed, unconfirmed", status: "claimed" };
-      default: return { text: rooms > 1 || k > 1 ? "Reported, not confirmed" : "Single source", status: "reported" };
+        return { text: rooms > 1 ? "Confirmed \u00b7 " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
+      case "attributed":
+        return { text: ev.speaker ? "Attributed \u00b7 " + clipWord(ev.speaker, 16) : "Attributed", status: "attributed" };
+      case "claimed": {
+        if (!ev.partisanOnly) return { text: "Claim \u00b7 unconfirmed", status: "claimed" };
+        const scope = ev.sourceScope === "State media only" ? "State only"
+          : ev.sourceScope === "Partisan media only" ? "Partisan only" : "State/partisan";
+        return { text: "Unverified \u00b7 " + scope, status: "claimed" };
+      }
+      default:
+        if (rooms > 1) return { text: rooms + " newsrooms \u00b7 unconfirmed", status: "reported" };
+        if (k > 1) return { text: "1 origin \u00b7 " + k + " outlets", status: "reported" };
+        return { text: "Single source", status: "reported" };
     }
   }
 
@@ -106,7 +118,9 @@
   function evidenceHtml(m) {
     const e = evidenceShort(m.evidence, m.reports);
     const ev = normalizeEvidence(m.evidence);
-    const tip = ev?.partisanOnly ? e.text + ". Repeated coverage does not establish the incident." : ev?.tip || "How many reports carry this story. No independent confirmation is computed for it.";
+    const tip = ev?.partisanOnly
+      ? `Unverified claim \u00b7 ${ev.sourceScope || "Partisan or state media only"} \u00b7 0 independent reporting origins. Repeated coverage does not establish the incident.`
+      : ev?.tip || "How many reports carry this story. No independent confirmation is computed for it.";
     return `<span class="ev-chip sc-ev${e.status ? " ev-" + e.status : ""}" title="${esc(tip)}">${esc(e.text)}</span>`;
   }
 
@@ -132,8 +146,13 @@
   function summaryHtml(m) {
     const s = m.summary;
     if (!s || !s.text) return "";
-    const by = s.by ? `<span class="sc-by">${esc(s.by)}</span>` : "";
+    const by = s.by ? `<span class="sc-by${s.kind === "ai" ? " sc-by-ai" : ""}">${esc(s.by)}</span>` : "";
     return `<p class="sc-sum" dir="auto"${s.claimId ? ` data-claim-id="${esc(s.claimId)}"` : ""}>${by}${by ? " " : ""}${esc(s.text)}</p>`;
+  }
+
+  function whyHtml(m, variant) {
+    if (!m.why || (variant !== "lead" && !(variant === "row" && Number(m.sev) >= 4))) return "";
+    return `<p class="sc-why" dir="auto" title="AI-drafted impact note grounded in this story&#39;s reports"><span>Impact</span> ${esc(m.why)}</p>`;
   }
 
   function alsoHtml(m) {
@@ -149,7 +168,8 @@
     const sev = Math.max(0, Math.min(5, Number(m.sev) || 0));
     const cls = ["sc", "sc-" + variant, "sev" + sev, m.read ? "read" : "", m.isNew ? "new" : "", m.watch ? "hit" : "", o.cls || ""].filter(Boolean).join(" ");
     const attrs = `data-news-key="${esc(m.key)}"${m.eventId ? ` data-event-id="${esc(m.eventId)}"` : ""} data-sev="${sev}"${o.attrs ? " " + o.attrs : ""}`;
-    const chips = (m.chips || []).map(chipHtml).join("");
+    const gulfBadge = m.exposure === "gulf-direct" && sev >= 3 ? `<span class="sc-chip sc-gulf" title="Direct Gulf state or maritime chokepoint exposure">Gulf direct</span>` : "";
+    const chips = gulfBadge + (m.chips || []).map(chipHtml).join("");
     const newDot = m.isNew && !m.read ? `<span class="sc-new" title="Reported since your last visit">New</span>` : "";
     const why = Array.isArray(m.watchWhy) ? m.watchWhy.filter(Boolean) : [];
     const watchText = "Watchlist" + (why.length ? ": " + why.slice(0, 2).join(", ") + (why.length > 2 ? " +" + (why.length - 2) : "") : "");
@@ -165,7 +185,7 @@
       const outlets = names ? `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${names}${rest > 0 ? " +" + rest : ""}</span>` : "";
       return `<li class="${cls}" ${attrs}><div class="sc-when">${newDot}${timeHtml(m, now)}</div><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3><div class="sc-foot"><div class="sc-meta">${outlets}${m.theatre && m.theatre.name ? `<span class="sc-th">${esc(m.theatre.name)}</span>` : ""}</div>${actionsHtml(m)}</div>${o.detail || ""}</div><div class="sc-side">${sevHtml(m)}${evidenceHtml(m)}</div></li>`;
     }
-    return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div>${o.detail || ""}</div>` +
+    return `<li class="${cls}" ${attrs}><div class="sc-body"><h3 class="sc-h">${titleHtml(m, o)}</h3>${summaryHtml(m)}${whyHtml(m, variant)}<div class="sc-foot"><div class="sc-chips">${watch}${chips}</div>${actionsHtml(m)}</div>${o.detail || ""}</div>` +
       `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;
   }
 

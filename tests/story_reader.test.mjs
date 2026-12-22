@@ -136,3 +136,46 @@ test("incident comparisons stay separate from related topics and never traverse 
     "a withheld lead cannot be replaced by another headline from the same story");
   assert.deepEqual(SR.incidentStories(feed,[items[0],items[1],items[3],items[5]],h.safeUrl),[]);
 });
+
+test("3-slot scorecard renders Impact, Verification and Velocity and escapes hostile input", () => {
+  const model = {
+    scope: "Hormuz",
+    event: { severity: 4, exposure: "gulf-direct", phase: "developing" },
+    evidence: { status: "confirmed", independentCount: 2, label: "Confirmed by 2 newsrooms" },
+    sources: [
+      src(1, "2026-12-16T08:00:00Z", { publisher: "Reuters", label: "wire" }),
+      src(2, "2026-12-16T10:00:00Z", { publisher: "Gulf News", label: "regional" }),
+    ],
+  };
+  const html = SR.scorecardHtml(model, h);
+  assert.match(html, /class="rd-scorecard"/);
+  assert.match(html, /Sev 4 · Serious/);
+  assert.match(html, /Gulf Direct/);
+  assert.match(html, /2 independent \/ 2 outlets/);
+  assert.match(html, /Developing/);
+  assert.match(html, /2h span/);
+  assert.match(html, /data-rd-jump="rdTlH"/);
+});
+
+test("regionalHtml renders separate original-language links and drops unsafe URLs", () => {
+  const html = SR.regionalHtml({
+    regionalLinks: [
+      { lang: "ar", title: "ارتفاع أسعار النفط", url: "https://www.aljazeera.net/news/1", source: "Al Jazeera", place: "Hormuz", t: "2026-12-16T10:00:00Z" },
+      { lang: "fr", title: "Bad link", url: "javascript:alert(1)", source: "Le Monde" },
+    ],
+  }, h);
+  assert.match(html, /class="rd-regional"/);
+  assert.match(html, /Separate from English corroboration/);
+  assert.match(html, /lang="ar" dir="auto"/);
+  assert.doesNotMatch(html, /javascript:/);
+});
+
+test("coverageHtml orders authoritative source types ahead of aggregators", () => {
+  const html = SR.coverageHtml({
+    sources: [
+      src(1, "2026-12-16T08:00:00Z", { publisher: "Agg", label: "aggregator" }),
+      src(2, "2026-12-16T09:00:00Z", { publisher: "Reuters", label: "wire" }),
+    ],
+  }, h);
+  assert.ok(html.indexOf("Reuters") < html.indexOf("Agg"));
+});

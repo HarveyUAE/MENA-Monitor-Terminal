@@ -48,10 +48,9 @@ for (const width of [1440, 390]) {
   const card = page.locator("#feed .sc[data-event-id]").first();
   const id = await card.getAttribute("data-event-id");
   const story = "#wires/story/" + id;
-  /* Impact, evidence and links sit in the collapsed "Evidence and context" section; open it like a reader would. */
+  /* Impact, evidence and links are open by default inside the Story Reader intelligence scorecard. */
   const reader = async () => {
-    await page.waitForSelector("#storyReader:not([hidden]) .rd-more-detail");
-    await page.evaluate(() => { document.querySelector("#storyReader .rd-more-detail").open = true; });
+    await page.waitForSelector("#storyReader:not([hidden]) .rd-scorecard");
     await page.waitForSelector("#storyReader:not([hidden]) .rd-impact");
   };
   const openReader = async () => { await page.goto(new URL(story, base).href); await reader(); };
@@ -116,8 +115,7 @@ for (const width of [1440, 390]) {
   // The pin may sit anywhere on the canvas (and under the list overlay on a phone), so click through the DOM.
   await page.locator('.mp-popup a.pri[href^="#event/wire/"]').evaluate(a => a.click());
   await page.waitForFunction(() => location.hash.startsWith("#event/wire/"));
-  await page.waitForSelector("#eventBriefBody .rd-more-detail");
-  await page.evaluate(() => { document.querySelector("#eventBriefBody .rd-more-detail").open = true; });
+  await page.waitForSelector("#eventBriefBody .rd-scorecard");
   await page.waitForSelector("#eventBriefBody .rd-impact");
   await page.goBack();
   await page.waitForFunction(() => location.hash.startsWith("#map/"));
@@ -199,14 +197,14 @@ for (const width of [1440, 390]) {
   await page.goto(new URL("#overview", base).href);
   await page.waitForSelector("#g60List h3 a, #todayLead h3 a");
   await page.locator("#g60List h3 a, #todayLead h3 a").first().click();
-  await page.waitForSelector("#storyReader .rd-more-detail");
+  await page.waitForSelector("#storyReader .rd-scorecard");
   assert.equal(new URL(page.url()).hash, "#overview");
   await page.click("#storyReaderClose");
   await page.locator("#storyReader").waitFor({state:"hidden"});
   ok("Today lead story opens and closes in place");
   // A "What changed" row opens the reader too (the event-timeline list that repeated it is gone from Today).
   await page.locator("#todayChanges a[href^='#event/']").first().click();
-  await page.waitForSelector("#storyReader .rd-more-detail");
+  await page.waitForSelector("#storyReader .rd-scorecard");
   assert.equal(new URL(page.url()).hash, "#overview");
   await page.click("#storyReaderClose");
   await page.locator("#storyReader").waitFor({state:"hidden"});

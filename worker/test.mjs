@@ -965,4 +965,16 @@ test("road casualty reports are not categorised as Gulf conflict", () => {
   const [row] = wireItems(["Gulf News","https://example.org/feed","regional","B3"],
     [{title:"12 dead, 31 injured in Sharjah bus-truck collision on Emirates Road",link:"https://example.org/report",date:iso(5)}]);
   assert.equal(row.tag,"Humanitarian");
+  assert.equal(row.severity,2);
 });
+
+test("civil collapses stay Humanitarian capped at severity 2 and podcast summaries are dropped", () => {
+  const [collapse] = wireItems(["Reuters","https://example.org/feed","global","A2"],
+    [{title:"Gold mine shaft collapse kills 14 miners in Sudan's Kassala",link:"https://example.org/mine",date:iso(5)}]);
+  assert.equal(collapse.tag,"Humanitarian");
+  assert.equal(collapse.severity,2);
+  const dropped = wireItems(["Arab News","https://example.org/feed","regional","B3"],
+    [{title:"Iran talks and Gulf shipping update",desc:"Today on Trending Middle East: our panel discusses oil.",link:"https://example.org/pod",date:iso(5)}]);
+  assert.equal(dropped.length,0);
+});
+

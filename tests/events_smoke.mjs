@@ -61,7 +61,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await lead.waitFor();
   check((await lead.getAttribute('href')).startsWith('#event/'), `${name}: Today lead opens internal coverage in one click`);
   await lead.click();
-  await page.locator('details.rd-more-detail > summary').first().click();
+  await page.locator('.rd-scorecard').first().waitFor();
   await page.getByRole('heading', {name:'How it developed'}).waitFor();
   await page.locator('#storyReaderClose').click();
   await lead.waitFor();
@@ -88,7 +88,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   const expectedHref = `#event/wire/${encodeURIComponent(leadUrl)}`;
   check(await headline.getAttribute('href') === expectedHref, `${name}: ranked headline links directly to its matching internal briefing`);
   await headline.click();
-  await page.locator('details.rd-more-detail > summary').first().click();
+  await page.locator('.rd-scorecard').first().waitFor();
   await page.getByRole('heading', {name:'How it developed'}).waitFor();
   check(await page.locator(`.rd-coverage a[href="${relatedUrl}"]`).count() === 1, `${name}: briefing includes the grouped report`);
   // Focus on return to Today is covered by the Today lead above; this list is lifted out of the page here.

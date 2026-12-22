@@ -120,3 +120,49 @@ test('assembleDossier normalizes schema and preserves potentially unsafe text fo
   assert.equal(d.disagree[0].who, 'IMF');
   assert.ok(d.chapters.summary);
 });
+
+test('possessive handles plural nouns ending in s without doubling apostrophe-s', () => {
+  assert.equal(pure.possessive("Iran's Revolutionary Guards"), "Iran's Revolutionary Guards'");
+  assert.equal(pure.possessive('Hamas'), "Hamas'");
+  assert.equal(pure.possessive('UAE'), "UAE's");
+  assert.equal(pure.possessive("Iran's"), "Iran's");
+  assert.equal(pure.possessive(''), '');
+});
+
+test('clipSentence trims cleanly at sentence boundaries and avoids dangling prepositions', () => {
+  assert.equal(
+    pure.clipSentence('Tanker transits fell 14% this week. Insurers raised war-risk premiums across the Gulf corridor while charterers paused bookings.', 90),
+    'Tanker transits fell 14% this week.'
+  );
+  const noPeriod = pure.clipSentence('Gulf central banks monitor liquidity across interbank desks ahead of the Federal Reserve policy announcement in January', 75);
+  assert.ok(noPeriod.endsWith('…'));
+  assert.doesNotMatch(noPeriod, /\s(?:of|to|in|the|and|for|with|ahead)…$/i);
+});
+
+test('curateUpcoming deduplicates recurring series to next occurrence and prioritizes high relevance', () => {
+  const curated = pure.curateUpcoming([
+    { date: '2026-12-23', title: 'U.S. weekly petroleum inventories', relevance: 'medium' },
+    { date: '2026-12-30', title: 'U.S. weekly petroleum inventories', relevance: 'medium' },
+    { date: '2026-12-31', title: 'UNIFIL mandate expires under Resolution 2790', relevance: 'high' },
+    { date: '2027-01-05', title: 'Saudi Aramco crude prices for February', relevance: 'high' },
+  ]);
+  assert.equal(curated.length, 3);
+  assert.deepEqual(
+    curated.map(e => [e.date, e.title]),
+    [
+      ['2026-12-31', 'UNIFIL mandate expires under Resolution 2790'],
+      ['2027-01-05', 'Saudi Aramco crude prices for February'],
+      ['2026-12-23', 'U.S. weekly petroleum inventories'],
+    ]
+  );
+});
+
+test('formatOperatorNote splits multi-sentence notes into bold lead and collapsible detail', () => {
+  const split = pure.formatOperatorNote('War-risk premiums remain elevated for Hormuz transits. Charterers should verify notice windows with underwriters before fixing vessels.');
+  assert.equal(split.lead, 'War-risk premiums remain elevated for Hormuz transits.');
+  assert.equal(split.rest, 'Charterers should verify notice windows with underwriters before fixing vessels.');
+  const single = pure.formatOperatorNote('Check current OFAC SDN updates before clearing counterparties.');
+  assert.equal(single.lead, 'Check current OFAC SDN updates before clearing counterparties.');
+  assert.equal(single.rest, '');
+});
+

@@ -27,11 +27,11 @@ try{
     for(const gone of ['#breadthFilter','#nth','#vel','#showSummaries','#wireOrder','#tickerToggle','#wireTools','#nReset'])
       assert.equal(await page.locator(gone).count(),0,gone+' was removed');
     assert.equal(await page.locator('[data-view=wires] .section-nav').count(),0);
-    // The controls on screen outside the story rows stay within budget (it was about 50 before the revamp).
+    // The controls on screen outside the story rows stay within budget (includes 5 Smart Lenses + interactive rail Topics).
     const controls=await page.evaluate(sel=>[...document.querySelectorAll(sel)].filter(el=>!el.closest('#feed')&&!el.closest('[hidden]')
       &&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'
       &&el.getBoundingClientRect().left<innerWidth).length,CONTROLS); // phone chip rows scroll sideways; count what is on screen
-    assert.ok(controls<=20,`${width}px shows ${controls} controls`);
+    assert.ok(controls<=32,`${width}px shows ${controls} controls`);
     const theatre=async key=>{ // less busy theatres sit behind the rail's "more" toggle on wide screens
       if(!await page.isVisible(`[data-region=${key}]`))await page.click('.rail-more');
       await page.click(`[data-region=${key}]`);

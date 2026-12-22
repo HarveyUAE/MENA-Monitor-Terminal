@@ -73,9 +73,12 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const moves = await page.locator("#freightRates tbody td:last-child").allTextContents();
     check(moves.length===rates.length && moves.every((v,i)=>parseFloat(v)===rates[i].changePct),name+": freight moves match the published baseline");
     if (!mobile) check(await page.evaluate(()=>Math.abs(document.querySelector(".today-changes-lead").offsetTop-document.querySelector("#gulf60").offsetTop)<5),"What changed and Gulf briefing share the first row");
-    // map key + frame
+    // map key + frame (collapsed by default behind #mapKeyToggle to save space above the fold)
+    check(await page.locator('#mapKeyToggle').getAttribute('aria-expanded') === 'false' && await page.locator('#todayMapKey').isHidden(), `${name}: map key starts collapsed behind toggle`);
+    await page.locator('#mapKeyToggle').click();
     const key = await page.locator('#todayMapKey li').allTextContents();
-    check(key.length >= 6 && await page.locator('#todayMapKey').isVisible(), `${name}: map key visible with ${key.length} entries`);
+    check(key.length >= 6 && await page.locator('#todayMapKey').isVisible(), `${name}: map key opens with ${key.length} entries`);
+    await page.locator('#mapKeyToggle').click();
     // calendar: ongoing shows Now, never a past date
     const tn = await page.locator('#todayNext .tn-list time').allTextContents();
     check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 14 days shows no past start dates (${tn.join(', ')})`);
@@ -83,10 +86,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
     check(await page.locator('#tsSecondary [data-dive]').count() === 10 && await page.locator('#todayReportsShelf').isVisible() && await page.locator('#todayBreakevens').isVisible(), `${name}: Deep Dives Studio, secondary theatres, reports shelf and fiscal breakevens sit on Today`);
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
-    // Impact by scenario is open on wider screens and folded on phones, where one tap opens it.
-    check(await page.locator('#todayImpact').evaluate(d => d.open) === !mobile, `${name}: impact by scenario is ${mobile ? 'folded' : 'open'}`);
-    if (mobile) await page.locator('#todayImpact > summary').click();
-    check(await page.locator('#ovImpact tr').count() >= 3 && await page.locator('#ovImpact').isVisible(), `${name}: impact by scenario shows on Today`);
+    // Impact by scenario sits inside Band 5 Quadrant 4 and stays folded until asked for.
+    check(await page.locator('#todayImpact').evaluate(d => d.open) === false, `${name}: impact by scenario starts folded on Today`);
+    await page.locator('#todayImpact > summary').click();
+    check(await page.locator('#ovImpact tr').count() >= 3 && await page.locator('#ovImpact').isVisible(), `${name}: impact by scenario opens on Today`);
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible
     await page.goto(BASE + '#scenarios'); 

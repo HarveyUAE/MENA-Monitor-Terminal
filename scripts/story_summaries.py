@@ -81,6 +81,16 @@ def plain(value):
     return " ".join(text.replace(" ", " ").split())
 
 
+DANGLING_TAIL = re.compile(
+    r"\b(?:of|to|in|on|at|for|with|from|by|as|into|over|under|about|between|after|before|during|through|against|"
+    r"the|a|an|and|or|but|that|which|who|whose|its|their|our|his|her)$",
+    re.I)
+PROMO_INTRO = re.compile(
+    r"^(?:today on |welcome to |in this episode\b|here are (?:the )?(?:\w+|\d+) (?:key )?(?:issues|things|questions) to watch\b)"
+    r"|\bhere are (?:six|five|four|three|\d+) key issues to watch\b",
+    re.I)
+
+
 def complete(text):
     """Cut a clipped description back to its last full sentence, or to its last whole word with an ellipsis."""
     clipped = bool(TAIL.search(text))
@@ -101,6 +111,8 @@ def complete(text):
     # The last word of a clipped teaser is often cut mid-word ("expandin"), so drop it.
     words = cut.rsplit(" ", 1)[0] if " " in cut else cut
     words = words.rstrip(" ,;:–—-")
+    while " " in words and DANGLING_TAIL.search(words):
+        words = words.rsplit(" ", 1)[0].rstrip(" ,;:–—-")
     if len(text) > MAX_CHARS:
         # Our own cut must not drop a qualifier that changes the meaning of the sentence it ends.
         rest = re.split(r"(?<=[.!?])\s", text[len(words):], maxsplit=1)[0]
@@ -112,11 +124,11 @@ def complete(text):
 def clean_lede(text, title=""):
     """Readable publisher text, or "" when what is left is too short, boilerplate or only the headline again."""
     text = plain(text)
-    # A live-blog invitation is navigation, not a report.
-    text = re.sub(r"^Follow\b[^.!?]{0,90}\blive[ -]?blog\b[^.!?]*[.!?]\s*", "", text, flags=re.I)
+    # A live-blog invitation is navigation, not a report (including bracket-closed promos).
+    text = re.sub(r"^\[?\s*Follow\b[^.!?\]]{0,120}\blive[ -]?blog\b[^.!?\]]*[\].!?]+\s*", "", text, flags=re.I)
     text = re.sub(r"\s*(?:\bRead (?:more|full)\b|\bContinue reading\b|The post .* appeared first on ).*$", "", text,
                   flags=re.I | re.S).strip()
-    if not text or FURNITURE.search(text) or re.search(r"[�֐-ࣿ]", text):
+    if not text or FURNITURE.search(text) or PROMO_INTRO.search(text) or re.search(r"[֐-ࣿ]", text):
         return ""
     text = AGENCY.sub("", text)
     text = DATELINE.sub("", text, count=1).lstrip("[ ")
