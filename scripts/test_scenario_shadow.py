@@ -56,6 +56,15 @@ class ReviewRules(unittest.TestCase):
         small = self.review(proposal(46, 38, 16, refs=()), [row(1)])
         self.assertEqual(small["proposed"]["esc"], 38)
 
+    def test_state_line_needs_evidence_and_grounded_numbers(self):
+        good = self.review(proposal(46, 38, 16, state={"text": "Strikes hit a tanker.", "refs": [1]}), [row(1)])
+        self.assertEqual(good["state"]["text"], "Strikes hit a tanker.")
+        self.assertEqual(good["state"]["refs"][0]["url"], "https://example.com/1")
+        weak = self.review(proposal(46, 38, 16, state={"text": "Strikes hit a tanker.", "refs": [1]}), [row(1, grade="C3")])
+        self.assertNotIn("state", weak)
+        made_up = self.review(proposal(46, 38, 16, state={"text": "Strikes hit 9 tankers.", "refs": [1]}), [row(1)])
+        self.assertNotIn("state", made_up)
+
     def test_signpost_changes_need_evidence(self):
         posts = [{"case": "settle", "n": 1, "status": "seen", "refs": [1]},
                  {"case": "base", "n": 1, "status": "seen", "refs": [2]}]

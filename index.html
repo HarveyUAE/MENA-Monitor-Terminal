@@ -779,10 +779,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       </section>
       <section class="card hub-pulse" id="todayInsightsPulse" aria-label="Live desk pulse" hidden></section>
     </div>
-    <section class="card today-impl desk-panel" id="todayImpl" data-desk="snapshot" aria-labelledby="todayImplTitle">
+    <section class="card today-impl desk-panel" id="todayImpl" data-desk="briefs" aria-labelledby="todayImplTitle">
       <div class="today-section-head"><h2 id="todayImplTitle">Risk notes for operators</h2><a class="more" href="#brief">Daily brief</a></div>
       <p class="assessment-date"></p>
-      <p class="desk-caption">For shipping, insurance and compliance teams. Snapshot commentary. Check current conditions and official notices before acting.</p>
+      <p class="desk-caption">What today's AI daily brief means for deal, shipping, insurance and compliance teams. Check current conditions and official notices before acting.</p>
       <ul class="list" id="soWhat"></ul>
     </section>
   </div>
@@ -2015,17 +2015,22 @@ function renderWatchMarkets(kpis){
 /* The snapshot can predate a new theatre assessment. Keep its wording and
    evidence available, but never promote it to a current instruction. */
 function renderRiskNotes(){
-  const notes=arr(snap?.soWhat).filter(x=>typeof x?.t==="string"&&x.t.trim());
-  $("soWhat").innerHTML=notes.map((x,i)=>{
-    const url=safeUrl(x.url);
-    const topic=/\b(?:OFAC|sanctions?|delist)/i.test(x.t)?"Compliance · Sanctions and counterparty screening":
-      /tanker|vessel|shipping|strait|port\b/i.test(x.t.slice(0,140))?"Shipping · Route and vessel exposure":
-      /insurance|cover\b|charter|war.risk/i.test(x.t)?"Marine insurance · Cover and charter terms":
-      /tanker|vessel|shipping|strait|port\b/i.test(x.t)?"Shipping · Route and vessel exposure":
-      "Regional risk · Note "+(i+1);
-    const source=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./,""))} ↗</a>`:"No source linked";
-    return `<li><div class="op-note-head"><strong>${esc(topic)}</strong><small>Source · ${source}</small></div><p class="op-note-body">${esc(x.t)}</p></li>`;
-  }).join("")||'<li class="empty">No regional assessment notes available.</li>';
+  // Operator notes come from the newest AI daily brief (Gemini), not from the frozen desk snapshot.
+  const box=$("soWhat");if(!box)return;
+  const b=allBriefs().find(x=>x?.implications&&(arr(x.implications.investors).length||arr(x.implications.policy).length));
+  const line=$("todayImpl")?.querySelector(".assessment-date");
+  if(!b){box.innerHTML='<li class="empty">Risk notes appear with the next AI daily brief.</li>';if(line)line.textContent="";return}
+  const today=new Date(Date.now()+144e5).toISOString().slice(0,10);
+  if(line)line.textContent="AI daily brief · "+(b.date===today?"Today":fmtD(b.date))+" · Automated, no human review";
+  const groups=[["Investors and deal teams",b.implications.investors],["Policy and operations",b.implications.policy]];
+  const items=groups.flatMap(([g,xs])=>arr(xs).filter(t=>typeof t==="string"&&t.trim()).slice(0,3).map(t=>[g,t]));
+  const html=items.map(([g,t])=>{
+    const topic=/\b(?:OFAC|sanctions?|delist|correspondent|compliance)/i.test(t)?"Compliance · Sanctions and counterparty screening":
+      /insurance|premium|cover\b|charter|war.risk/i.test(t)?"Marine insurance · Cover and charter terms":
+      /tanker|vessel|shipping|strait|port\b|loading|routing/i.test(t)?"Shipping · Route and vessel exposure":g;
+    return `<li><div class="op-note-head"><strong>${esc(topic)}</strong><small><a href="#brief/${esc(b.date)}">Brief ↗</a></small></div><p class="op-note-body">${esc(t)}</p></li>`;
+  }).join("")||'<li class="empty">No risk notes in the latest brief.</li>';
+  if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}
 }
 function quoteSeries(x){
   const series=MenaMarketChart.snapshot(x);
@@ -3984,7 +3989,7 @@ function briefIdentity(b){
   return {kind:"Daily brief",note:"Compiled from public reporting",title:b.title||"Daily brief"};
 }
 /* Today: the latest brief as a compact panel. Shown only while the brief is from today or yesterday (Dubai). */
-function renderTodayBrief(){const card=$("todayBrief"),body=$("todayBriefBody");if(!card||!body)return;
+function renderTodayBrief(){renderRiskNotes();const card=$("todayBrief"),body=$("todayBriefBody");if(!card||!body)return;
   window.MenaTodayHub?.renderEditorialBrief?.();
   const b=briefs[0];
   card.hidden=!(b?.bottomLine&&[dubaiISO(),dubaiISO(-1)].includes(b.date));
@@ -4410,8 +4415,8 @@ function renderOverviewChanges({notify=true}={}){
   const panel=$("ovChanges");if(!panel)return;const insight=insightMarkup("watch");
   if(insight){if(panel.innerHTML!==insight)panel.innerHTML=insight;return}
   if(!snap){panel.innerHTML='<p class="mute">Regional assessment unavailable.</p>';return}
-  const first=arr(snap.soWhat).find(s=>s.t);
-  panel.innerHTML=`<p>${esc(first?.t||snap.headline||"No regional assessment available.")} ${first?evidenceLink(first.url,"Evidence"):""}</p>`;
+  const b=allBriefs()[0];
+  panel.innerHTML=b?.bottomLine?`<p>${esc(b.bottomLine)} <a href="#brief/${esc(b.date)}">Brief</a></p>`:'<p class="mute">Regional assessment unavailable.</p>';
 }
 
 function renderFresh(state){const f=$("fresh"),bar=$("freshBar");const put=h=>{f.innerHTML=h;if(bar)bar.hidden=!h};if(state==="nodb"){put(`<span class="dot"></span>Analysis is unavailable in this view`);return}if(state==="slow"&&!snap){put(`<span class="dot stale"></span>Analysis is temporarily unavailable`);return}put("");if(!snap){renderOverviewChanges();return}renderOverviewChanges()}
@@ -5095,7 +5100,7 @@ function siteCollections(){
     if(url&&x.title&&!merged.has(url)&&retainNews(x).length)merged.set(url,[id,x]);
   };
   for(const x of siteFeed?.items||[])add(x.url,x);
-  if(!siteFeed?.curatedOnly)for(const [id,x] of cols.news||[])add(id,x);
+  // Stories and their summaries come only from the wire (Gemini notes); the desk's own Claude-written news list is not shown.
   for(const x of siteFeed?.curatedOnly?[]:liveWireItems){
     if(Date.now()-Date.parse(x.t)<LIVE_HISTORY)add(x.url,x);
   }

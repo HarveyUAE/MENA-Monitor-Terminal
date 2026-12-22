@@ -1,5 +1,9 @@
-"""Refresh country scores and regional levels independently from the news collection clock."""
+"""Refresh country scores, regional levels and scenario odds independently from the news collection clock.
+
+All three are written by Gemini (with the open-model fallback in ai_drafts.py); no Claude routine feeds them.
+"""
 import json
+import re
 from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
@@ -13,6 +17,11 @@ from sync_desk import _parse_ts, record_level_history, stamp_level_changes
 DATA = Path(__file__).resolve().parents[1] / "data"
 COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".split())
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
+SCENARIO_INTERVAL = timedelta(hours=20)
+SCENARIO_REVIEW_AGE = timedelta(hours=8)
+SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
+                   "probabilities are whole numbers that add up to 100, no case moves more than 15 points in a review, "
+                   "and a move of 5 points or more needs a source graded B3 or better or two independent sources.")
 
 
 def source(row):
@@ -150,6 +159,79 @@ def regional(snapshot, evidence, models, now):
     return dict(snapshot, theatres=result, levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
 
 
+def scenario_moves(cases, before, after):
+    moved, kept = [], []
+    for case in cases:
+        cid, name = case["id"], case.get("name") or case["id"]
+        if after[cid] == before[cid]:
+            kept.append(f"{name} unchanged at {after[cid]}")
+        else:
+            moved.append(f"{name} {before[cid]}\u2192{after[cid]}")
+    if not moved:
+        return "No change (" + "/".join(str(after[c["id"]]) for c in cases) + ")."
+    return "; ".join(moved + kept) + "."
+
+
+def scenarios(rows, review, now):
+    """Publish the Gemini scenario review (data/scenario-shadow.json) onto the scenario sets.
+
+    Pure: returns a new list of [id, set] rows. A set is updated only when the review is fresh, passed its
+    rules and was made against the figures published now; any other set keeps its prior release.
+    """
+    made = parse_time(review.get("generatedAt")) if isinstance(review, dict) else None
+    if review.get("method") != 1 or not made or not timedelta(0) <= now - made <= SCENARIO_REVIEW_AGE:
+        raise DraftError("No fresh scenario review")
+    out, done, day = deepcopy(rows), 0, iso(now)[:10]
+    results = review.get("sets") if isinstance(review.get("sets"), dict) else {}
+    for row in out:
+        key, scen = row[0], row[1]
+        result = results.get(key)
+        if not (isinstance(scen, dict) and isinstance(result, dict) and isinstance(result.get("proposed"), dict)):
+            continue
+        cases = scen.get("cases") or []
+        before = {c["id"]: c.get("prob") for c in cases}
+        after = result["proposed"]
+        if result.get("published") != before or set(after) != set(before) or sum(after.values()) != 100:
+            continue
+        notes = result.get("cases") or {}
+        for case in cases:
+            new, old = after[case["id"]], before[case["id"]]
+            case["trend"] = "up" if new > old else "down" if new < old else "flat"
+            case["prob"] = new
+            note = (notes.get(case["id"]) or {}).get("note")
+            if note:
+                case["lastNote"] = note
+        for post in result.get("signposts") or []:
+            case = next((c for c in cases if c["id"] == post.get("case")), None)
+            signs = (case or {}).get("signposts") or []
+            if type(post.get("n")) is int and 1 <= post["n"] <= len(signs) and post.get("proposed"):
+                signs[post["n"]-1]["status"] = post["proposed"]
+                if post.get("refs"):
+                    signs[post["n"]-1]["url"] = post["refs"][0]["url"]
+        order = sorted(cases, key=lambda c: (after[c["id"]] == before[c["id"]], -abs(after[c["id"]]-before[c["id"]])))
+        reasons = [notes[c["id"]]["note"] for c in order if (notes.get(c["id"]) or {}).get("note")][:2]
+        refs = [r["url"] for c in order for r in (notes.get(c["id"]) or {}).get("refs") or []]
+        text = " ".join([scenario_moves(cases, before, after), *reasons])
+        scen["changes"] = [*[c for c in scen.get("changes") or [] if c.get("d") != day][-59:],
+                           {"d": day, "text": text, "src": list(dict.fromkeys(refs))[:4]}]
+        scen["history"] = [*[h for h in scen.get("history") or [] if h.get("d") != day][-119:],
+                           {"d": day, "p": dict(after)}]
+        state = result.get("state") or {}
+        if state.get("text"):
+            scen["currentState"] = state["text"]
+            scen["stateRefs"] = state.get("refs") or []
+        rest = [part for part in re.split(r"(?<=\.)\s+", scen.get("method") or "")
+                if part and "Claude" not in part and not part.startswith("Automated daily review")]
+        scen["method"] = " ".join([SCENARIO_METHOD, *rest])
+        scen.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now),
+                    review={"by": str(review.get("model") or "AI model"), "date": day,
+                            "status": "Automated, no human review"})
+        done += 1
+    if not done:
+        raise DraftError("No scenario set passed review")
+    return out
+
+
 def refresh(data, models, now, holds):
     def read(name):
         return json.loads((data / (name + ".json")).read_text())
@@ -161,13 +243,17 @@ def refresh(data, models, now, holds):
     archive = read("wire-archive")
     snap = levels.snapshot_of(doc)
     score = dict(doc["cols"]["scorecards"])["latest"]
+    scen_rows = doc["cols"].get("scenarios") or []
+    scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
+    scen_stamp = iso(min(scen_stamps)) if scen_stamps and None not in scen_stamps else None
     failed = []
     for kind, baseline, stamp, interval in (
         ("regional", snap, snap.get("levelsAssessedAt") or snap.get("updated"), timedelta(hours=4)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
+        ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
     ):
         previous = _parse_ts(stamp)
-        if previous and now-interval < previous <= now:
+        if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows):
             continue
         try:
             if kind == "regional":
@@ -175,13 +261,29 @@ def refresh(data, models, now, holds):
                 for key, rows in evidence.items():
                     evidence[key] = [r for r in rows if not sports_feature(r["title"])]
                 new = regional(snap, evidence, models, now)
-            else:
+            elif kind == "countries":
                 new = countries(score, country_reports(feed, archive, now, holds), models, now)
-        except (DraftError, KeyError, TypeError, ValueError, AttributeError) as error:
+            else:
+                path = data / "scenario-shadow.json"
+                new = scenarios(scen_rows, json.loads(path.read_text()) if path.exists() else {}, now)
+        except DraftError as error:
+            if kind == "scenarios":
+                # The review runs every six hours; until a usable one exists the prior odds stand.
+                print(f"::notice::Scenario odds kept: {error}.")
+                continue
+            failed.append(kind)
+            print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
+            continue
+        except (KeyError, TypeError, ValueError, AttributeError) as error:
             failed.append(kind)
             print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
             continue
         prior = deepcopy(doc)
+        if kind == "scenarios":
+            doc["cols"]["scenarios"] = new
+            write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
+            print(f"Published scenarios review at {iso(now)}")
+            continue
         baseline.update(new)
         if kind == "regional":
             stamp_level_changes(prior, doc)
