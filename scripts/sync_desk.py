@@ -225,6 +225,23 @@ def apply_holds(doc, holds):
                     del card["src"][dim]
                     card.setdefault("why", {})[dim] = "Source withdrawn pending review."
                     removed += 1
+    for _, prof in _rows(cols.get("profiles")):
+        sources = prof.get("sources") or []
+        keep = [row for row in sources if not mentions_held(row, holds)]
+        if len(keep) != len(sources):
+            prof["sources"] = keep
+            prof["review"] = {**(prof.get("review") or {}), "status": "Evidence withdrawn pending review"}
+            removed += len(sources) - len(keep)
+    for _, scen in _rows(cols.get("scenarios")):
+        for change in scen.get("changes") or []:
+            urls = change.get("src") or []
+            keep = [u for u in urls if not mentions_held({"url": u}, holds)]
+            if len(keep) != len(urls):
+                change["src"] = keep
+                removed += len(urls) - len(keep)
+        if mentions_held(scen.get("stateRefs"), holds):
+            scen["stateRefs"] = [r for r in scen["stateRefs"] if not mentions_held(r, holds)]
+            removed += 1
     for key in (*ITEM_COLLECTIONS, *DOCUMENT_COLLECTIONS):
         rows = cols.get(key)
         if not isinstance(rows, list):

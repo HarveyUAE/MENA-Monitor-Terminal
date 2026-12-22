@@ -1,4 +1,4 @@
-"""Refresh country scores, regional levels and scenario odds independently from the news collection clock.
+"""Refresh country scores, profiles, regional levels and scenario odds independently from the news collection clock.
 
 All three are written by Gemini (with the open-model fallback in ai_drafts.py); no Claude routine feeds them.
 """
@@ -17,6 +17,10 @@ from sync_desk import _parse_ts, record_level_history, stamp_level_changes
 DATA = Path(__file__).resolve().parents[1] / "data"
 COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".split())
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
+PROFILE_INTERVAL = timedelta(days=7)
+PROFILE_BATCH = 4
+EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
+                  "oilPrice": ("benefits", "mixed", "hurt")}
 SCENARIO_INTERVAL = timedelta(hours=20)
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
 SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
@@ -159,6 +163,91 @@ def regional(snapshot, evidence, models, now):
     return dict(snapshot, theatres=result, levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
 
 
+def profile_prompt(profiles, reports):
+    data = {}
+    for key, prof in profiles.items():
+        data[key] = {"name": prof.get("name"), "prior": {k: prof.get(k) for k in
+                     ("summary", "politics", "exposure", "watch", "keyActors", "whatMoves")},
+                     "priorEconomyNote": (prof.get("economy") or {}).get("notes"),
+                     "reports": [{k: v for k, v in r.items() if k != "url"} for r in reports.get(key, [])]}
+    return """Update each country profile from the past week's reports. Write for investors, risk analysts and
+shipping or energy desks. Use only the reports given; keep a prior judgment when the reports do not change it.
+Every number you write must appear in the reports you cite. For each country return:
+- summary: two or three plain sentences, at most 480 characters, on where the country stands now and why it matters;
+- politics: one sentence, at most 200 characters;
+- exposure: hormuz and redsea each starting with high, medium, low or none; oilPrice starting with benefits, mixed
+  or hurt; then a dash and a short reason, at most 160 characters each;
+- watch: three or four short items, at most 110 characters each, to watch in the coming weeks;
+- actors: the stance of each prior key actor by its position in the prior list (0 first), at most 150 characters;
+- moves: an updated why for each prior "what moves it" row by its position, at most 200 characters;
+- economyNote: at most 240 characters on the economy, or empty if the reports say nothing new;
+- refs: the report ids you relied on.
+Return exactly {"profiles":{"AE":{"summary":"...","politics":"...","exposure":{"hormuz":"...","redsea":"...",
+"oilPrice":"..."},"watch":["..."],"actors":{"0":"..."},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
+Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+def update_profile(prof, opinion, rows, now, model):
+    """Apply one country's reply to its profile in place. Returns True when the profile was reviewed.
+
+    A field changes only when it is well formed and every number in it appears in the cited reports; any other
+    field keeps its prior text. The profile counts as reviewed only when its summary was rewritten from cited reports.
+    """
+    if not isinstance(opinion, dict):
+        return False
+    refs = levels.cited(opinion.get("refs"), {r["id"]: r for r in rows})
+    ok = lambda text: bool(text) and levels.grounded(text, refs)
+    summary = tidy(opinion.get("summary"), 520)
+    if not (refs and ok(summary)):
+        return False
+    prof["summary"] = summary
+    politics = tidy(opinion.get("politics"), 220)
+    if ok(politics):
+        prof["politics"] = politics
+    exposure = opinion.get("exposure") if isinstance(opinion.get("exposure"), dict) else {}
+    for key, words in EXPOSURE_WORDS.items():
+        text = tidy(exposure.get(key), 180)
+        if ok(text) and text.split()[0].strip(":,;—–-").lower() in words:
+            prof.setdefault("exposure", {})[key] = text
+    watch = [tidy(x, 120) for x in opinion.get("watch") or [] if isinstance(x, str)]
+    watch = [x for x in watch if ok(x)][:4]
+    if len(watch) >= 2:
+        prof["watch"] = watch
+    for field, source, limit in (("stance", "actors", 160), ("why", "moves", 220)):
+        rows_out = prof.get("keyActors" if source == "actors" else "whatMoves") or []
+        given = opinion.get(source) if isinstance(opinion.get(source), dict) else {}
+        for index, text in given.items():
+            text = tidy(text, limit)
+            if str(index).isdigit() and int(index) < len(rows_out) and isinstance(rows_out[int(index)], dict) and ok(text):
+                rows_out[int(index)][field] = text
+    note = tidy(opinion.get("economyNote"), 260)
+    if ok(note):
+        prof.setdefault("economy", {})["notes"] = note
+    prof["sources"] = [{"t": f"{r['publisher']}: {r['title']}", "url": r["url"]} for r in refs[:6]]
+    prof.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now),
+                review={"by": model, "date": iso(now)[:10], "status": "Automated, no human review"})
+    return True
+
+
+def profiles(rows, reports, models, now):
+    """Review every country profile with Gemini, in batches. Returns new rows; unreviewed profiles keep their text."""
+    out = deepcopy(rows)
+    by_id = {key: prof for key, prof in out if isinstance(prof, dict)}
+    if not by_id:
+        raise DraftError("No country profiles")
+    keys = [k for k in by_id if reports.get(k)]
+    reviewed = 0
+    for start in range(0, len(keys), PROFILE_BATCH):
+        batch = {k: by_id[k] for k in keys[start:start+PROFILE_BATCH]}
+        text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000)
+        replies = extract_json(text).get("profiles") or {}
+        for key, prof in batch.items():
+            reviewed += update_profile(prof, replies.get(key), reports[key], now, model)
+    if reviewed < len(by_id) // 2:
+        raise DraftError(f"Only {reviewed} of {len(by_id)} profiles had cited reports")
+    return out
+
+
 def scenario_moves(cases, before, after):
     moved, kept = [], []
     for case in cases:
@@ -244,18 +333,25 @@ def refresh(data, models, now, holds):
     snap = levels.snapshot_of(doc)
     score = dict(doc["cols"]["scorecards"])["latest"]
     scen_rows = doc["cols"].get("scenarios") or []
+    prof_rows = doc["cols"].get("profiles") or []
+    prof_stamps = [_parse_ts(p.get("assessedAt") or p.get("asOf")) for _, p in prof_rows if isinstance(p, dict)]
+    prof_stamp = iso(max(prof_stamps)) if prof_stamps and None not in prof_stamps else None
     scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
     scen_stamp = iso(min(scen_stamps)) if scen_stamps and None not in scen_stamps else None
-    failed = []
+    failed, model_runs = [], 0
     for kind, baseline, stamp, interval in (
         ("regional", snap, snap.get("levelsAssessedAt") or snap.get("updated"), timedelta(hours=4)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
+        ("profiles", None, prof_stamp, PROFILE_INTERVAL),
     ):
         previous = _parse_ts(stamp)
-        if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows):
+        if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
+                or (kind == "profiles" and (not prof_rows or model_runs)):
+            # Profiles wait for a run with no other model review, so one step stays inside its time limit.
             continue
         try:
+            model_runs += kind in ("regional", "countries")
             if kind == "regional":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 for key, rows in evidence.items():
@@ -263,6 +359,8 @@ def refresh(data, models, now, holds):
                 new = regional(snap, evidence, models, now)
             elif kind == "countries":
                 new = countries(score, country_reports(feed, archive, now, holds), models, now)
+            elif kind == "profiles":
+                new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
             else:
                 path = data / "scenario-shadow.json"
                 new = scenarios(scen_rows, json.loads(path.read_text()) if path.exists() else {}, now)
@@ -279,10 +377,10 @@ def refresh(data, models, now, holds):
             print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
             continue
         prior = deepcopy(doc)
-        if kind == "scenarios":
-            doc["cols"]["scenarios"] = new
+        if kind in ("scenarios", "profiles"):
+            doc["cols"][kind] = new
             write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
-            print(f"Published scenarios review at {iso(now)}")
+            print(f"Published {kind} review at {iso(now)}")
             continue
         baseline.update(new)
         if kind == "regional":
