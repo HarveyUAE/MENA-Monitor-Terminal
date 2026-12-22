@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-22T11:00:49Z",
+ "generated": "2026-12-22T11:15:44Z",
  "alerts": [
+  {
+   "key": "16e785223d",
+   "eventId": "16e785223d",
+   "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T21:48:00Z",
+   "updated": "2026-12-22T11:17:10Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022"
+  },
+  {
+   "key": "6faaa8f1eb",
+   "eventId": "6faaa8f1eb",
+   "title": "Iraqi anger mounts over deadly strike on Iranian operatives",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T11:12:40Z",
+   "updated": "2026-12-22T11:12:40Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/22/iraqi-anger-mounts-over-deadly-strike-on-iranian-operatives/"
+  },
   {
    "key": "1f506738c7",
    "eventId": "1f506738c7",
@@ -36,6 +100,106 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/21/iraq-strike-kataib-hezbollah-us/"
   },
   {
+   "key": "259cbd4a24",
+   "eventId": "259cbd4a24",
+   "title": "Saudi, Italian defense ministers discuss strengthening military cooperation",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "IT",
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T10:54:26Z",
+   "updated": "2026-12-22T10:54:26Z",
+   "url": "https://saudigazette.com.sa/article/667140/saudi-arabia/saudi-italian-defense-ministers-discuss-strengthening-military-cooperation"
+  },
+  {
+   "key": "0afb7c88fd",
+   "eventId": "b47831a98d",
+   "title": "Iraq PM says drone hit vehicle after report of US strike targeting Iranians",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IQ",
+    "US",
+    "PK",
+    "AE",
+    "EG"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Khaleej Times"
+    ],
+    "outlets": 12,
+    "origins": 2,
+    "speaker": "Iraq PM",
+    "independentCount": 7,
+    "label": "Attributed to Iraq PM, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-21T19:32:03Z",
+   "updated": "2026-12-22T10:54:11Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/iraq-pm-says-drone-hit-vehicle-after-report-us-strike-targeting-iranians"
+  },
+  {
+   "key": "90e581800b",
+   "eventId": "90e581800b",
+   "title": "Saudi air defenses intercept Houthi missile, drones launched toward Riyadh, eastern and western regions",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette",
+     "The Peninsula"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T09:41:11Z",
+   "updated": "2026-12-22T10:49:55Z",
+   "url": "https://saudigazette.com.sa/article/667139/saudi-arabia/saudi-air-defenses-intercept-houthi-missile-drones-launched-toward-riyadh-eastern-and-western-regions"
+  },
+  {
    "key": "2b3205db04",
    "eventId": "2b3205db04",
    "title": "Clashes, Road Blockades as Hezbollah Supporters Continue Protests in Beirut",
@@ -64,72 +228,6 @@
    "first": "2026-12-22T10:48:01Z",
    "updated": "2026-12-22T10:48:01Z",
    "url": "https://yemenonline.info/middle-east/14933"
-  },
-  {
-   "key": "f9fc197287",
-   "eventId": "f9fc197287",
-   "title": "How Turkey's new hybrid missile could give it an edge in the space race",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T10:47:50Z",
-   "updated": "2026-12-22T10:47:50Z",
-   "url": "https://www.middleeasteye.net/news/how-turkey-new-hybrid-missile-could-give-it-edge-space-race"
-  },
-  {
-   "key": "0afb7c88fd",
-   "eventId": "b47831a98d",
-   "title": "Iraq PM says drone hit vehicle after report of US strike targeting Iranians",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IQ",
-    "US",
-    "PK",
-    "AE",
-    "EG"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Khaleej Times"
-    ],
-    "outlets": 11,
-    "origins": 2,
-    "speaker": "Iraq PM",
-    "independentCount": 6,
-    "label": "Attributed to Iraq PM, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-21T19:32:03Z",
-   "updated": "2026-12-22T10:46:31Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iraq-pm-says-drone-hit-vehicle-after-report-us-strike-targeting-iranians"
   },
   {
    "key": "3b10b2106a",
@@ -285,37 +383,37 @@
    "url": "https://yemenonline.info/middle-east/14932"
   },
   {
-   "key": "16e785223d",
-   "eventId": "16e785223d",
+   "key": "c214650db6",
+   "eventId": "c214650db6",
    "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "KW",
     "IR",
+    "KW",
     "US",
     "IL"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 20,
+    "newsrooms": 15,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Gulf News"
     ],
-    "outlets": 20,
-    "origins": 2,
+    "outlets": 15,
+    "origins": 1,
     "speaker": "Iran's Revolutionary Guards",
-    "independentCount": 16,
+    "independentCount": 12,
     "label": "Attributed to Iran's Revolutionary Guards, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-21T21:48:00Z",
+   "first": "2026-12-21T23:03:10Z",
    "updated": "2026-12-22T10:27:12Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
   },
@@ -399,17 +497,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Gulf News"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -719,38 +817,6 @@
    "url": "https://www.iranintl.com/en/202612224682"
   },
   {
-   "key": "8f4881db3f",
-   "eventId": "8f4881db3f",
-   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Arab News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T22:49:16Z",
-   "updated": "2026-12-22T09:41:11Z",
-   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
-  },
-  {
    "key": "6b0c79d7f1",
    "eventId": "e3867d2bee",
    "title": "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces",
@@ -878,68 +944,6 @@
    "first": "2026-12-22T07:46:29Z",
    "updated": "2026-12-22T09:15:52Z",
    "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
-  },
-  {
-   "key": "4262525282",
-   "eventId": "4262525282",
-   "title": "US Statement: Defense Deal with Saudi Arabia Includes Early-Warning Satellites",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T09:13:53Z",
-   "updated": "2026-12-22T09:13:53Z",
-   "url": "https://english.aawsat.com/node/5355523"
-  },
-  {
-   "key": "09ffed5ed9",
-   "eventId": "09ffed5ed9",
-   "title": "Girl, woman among 11 Palestinians killed in Israeli attacks across Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Palestine News Network"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T07:43:00Z",
-   "updated": "2026-12-22T07:43:00Z",
-   "url": "https://english.pnn.ps/news/48427"
   }
  ]
 }
