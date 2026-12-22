@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-22T23:15:48Z",
+ "generated": "2026-12-22T23:30:47Z",
  "alerts": [
+  {
+   "key": "469393b69f",
+   "eventId": "469393b69f",
+   "title": "Lebanon charges 50, including ex-PM, with murder over 2020 Beirut blast; Hezbollah not blamed",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T23:15:00Z",
+   "updated": "2026-12-22T23:15:00Z",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbkZrYmlwOUZiZUV5YzFGRTVCRXZuSlM1dlRCRVVHOWx0dTJYeVhreERDNlZUVWxWcVNhclF4cWtuS0Ztb3lKVWx6cDJ6SkRGMlBFXzJUU0d6LUg5S1RRSmYwRDVFYkQ4S1hQdEF3U1l6RWozX3RTZXI5S1dYUFRXdE8zSDNaeW5uZGlmQUp6cWJVNEtmUFZQRlJ6VERKT3NzeTdZcnk4MVlpaTlWY0hJbnFDeXBOcnEwSmdHRTh30gHDAUFVX3lxTFBCblR6S29zWEMwblVQMDNsWFBhaEVlaU5iZzl0bHFnam4wU21pUXNuY1Jfd2tXdXFyODdMbnFuV3ktaEJoczZ0VldfUE9nMWtkQmltUHhwTEpPT0tTQ0QtZ3kzdC1DeHUybFQ0Y3psYkhtQVdqcjNzQlo2U3BWUTN6dTlNS3lrdERhSUd5c2VTTF9BdGxSSnc2OERhWklxbnZkUWxObTlJTmhZdzhVcXBFNDhTVW55M3VWMENrX04xTVRwYw?oc=5"
+  },
   {
    "key": "eef55bc96f",
    "eventId": "eef55bc96f",
@@ -31,6 +61,38 @@
    "first": "2026-12-22T23:07:58Z",
    "updated": "2026-12-22T23:07:58Z",
    "url": "https://maritime-executive.com/article/irgc-strikes-basra-shipping-in-bid-to-protect-its-position-in-iraq"
+  },
+  {
+   "key": "fcca054b23",
+   "eventId": "fcca054b23",
+   "title": "US disables ship accused of trying to breach Iran ports blockade",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "US disables ship",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T22:55:56Z",
+   "updated": "2026-12-22T22:55:56Z",
+   "url": "https://gulfnews.com/world/mena/us-disables-ship-accused-of-trying-to-breach-iran-ports-blockade-1.500793226"
   },
   {
    "key": "f13728ee8e",
@@ -187,6 +249,34 @@
    "url": "https://www.hellenicshippingnews.com/speculators-reduce-net-long-positions-in-brent-7/"
   },
   {
+   "key": "5c4dd5d7f2",
+   "eventId": "5c4dd5d7f2",
+   "title": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
+   "theatre": "opec",
+   "tag": "Conflict",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T21:55:07Z",
+   "updated": "2026-12-22T21:55:07Z",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
+  },
+  {
    "key": "ebe43756ab",
    "eventId": "ebe43756ab",
    "title": "Israeli drones hit homes in southern Lebanon as warplanes strike Bint Jbeil district",
@@ -300,7 +390,7 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T21:24:29Z",
@@ -842,96 +932,6 @@
    "first": "2026-12-22T16:23:29Z",
    "updated": "2026-12-22T16:23:29Z",
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
-  },
-  {
-   "key": "83101f2d49",
-   "eventId": "83101f2d49",
-   "title": "Four oil violating tankers explode in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T14:42:57Z",
-   "updated": "2026-12-22T15:36:31Z",
-   "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
-  },
-  {
-   "key": "fc1801eaa2",
-   "eventId": "fc1801eaa2",
-   "title": "Attacks on Ships Near the Strait of Hormuz Average About One a Day",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T15:30:28Z",
-   "updated": "2026-12-22T15:30:28Z",
-   "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
-  },
-  {
-   "key": "cca1f7fa76",
-   "eventId": "cca1f7fa76",
-   "title": "Gaza Death Toll Rises to 74,956 Since Start of Israeli Offensive",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T15:23:40Z",
-   "updated": "2026-12-22T15:23:40Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
   }
  ]
 }
