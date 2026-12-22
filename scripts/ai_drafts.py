@@ -462,8 +462,9 @@ def insight_sources(feed, situation, now, holds):
     return sorted(markets + other, key=lambda row: row["publishedAt"], reverse=True)
 
 
-def insight_prompt(sources):
-    rows = [{"id": i, **{key: row[key] for key in ("publisher", "publishedAt", "title", "tag", "note")}}
+def insight_prompt(sources, now):
+    rows = [{"id": i, "recent": now - parse_time(row["publishedAt"]) <= INSIGHT_FRESH_AGE,
+             **{key: row[key] for key in ("publisher", "origin", "publishedAt", "title", "tag", "note")}}
             for i, row in enumerate(sources, 1)]
     return (
         "Prepare two compact, distinct cards for readers of a Middle East and North Africa terminal. "
@@ -480,7 +481,9 @@ def insight_prompt(sources):
         "Do not imply the step is scheduled unless sourced. No market calls, numerical forecasts, "
         "confidence scores or invented levels. Retain uncertainty and distinguish claims from verified facts. "
         "Cite one or two source ids per line, including for the next indicator. Use at least two reporting "
-        "origins per card. Translate relevant non-English reporting into English.\n"
+        "origins per card (distinct origin values, even when publishers differ). "
+        "Every what line must cite a recent=true row. For markets, what must also cite a market-tagged row. "
+        "Only use numbers from the titles or notes cited on that line. Translate relevant non-English reporting into English.\n"
         'Return {"watch":{"headline":"...","what":{"text":"...","refs":[1]},"why":{"text":"...","refs":[1,2]},'
         '"watch":{"text":"...","refs":[2]}},"markets":{...same fields...}}.\n'
         "Source data (JSON): " + json.dumps(rows, ensure_ascii=False)
@@ -541,10 +544,24 @@ def update_insights(path, feed, situation, models, now, holds, force=False):
         return "too few reporting origins"
     if not any(now - parse_time(row["publishedAt"]) <= INSIGHT_FRESH_AGE for row in sources):
         return "no recent reports"
-    raw, model = models.complete(insight_prompt(sources), max_tokens=6000)
-    cards = valid_insights(extract_json(raw), sources, now)
-    if not cards:
-        raise DraftError("Dashboard insights failed validation")
+    prompt = insight_prompt(sources, now)
+    for attempt in range(2):
+        raw, model = models.complete(prompt, max_tokens=6000)
+        try:
+            cards = valid_insights(extract_json(raw), sources, now)
+        except DraftError:
+            if attempt:
+                raise
+            cards = {}
+        if cards:
+            break
+        if attempt:
+            raise DraftError("Dashboard insights failed validation twice")
+        prompt = (
+            "The previous response did not validate. Return only JSON. Focus on one well-supported "
+            "watch card, omit numbers and cite two distinct origins across its lines. "
+            "Use a recent source for what. Omit unsupported cards.\n" + prompt
+        )
     # Store only sources displayed by the cards. Remap ids when the model cited a subset.
     used = sorted({ref for card in cards.values() for field in INSIGHT_FIELDS for ref in card[field]["refs"]})
     lookup = {ref: idx for idx, ref in enumerate(used)}

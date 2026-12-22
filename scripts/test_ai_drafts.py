@@ -209,7 +209,7 @@ def test_insights_skip_card_with_invalid_or_missing_references():
 
 def test_insight_artifact_preserves_evidence_on_failure_and_uses_short_expiry(tmp_path):
     path = tmp_path / "ai-insights.json"
-    models = FakeModels([json.dumps(insight_reply()), "not json"])
+    models = FakeModels([json.dumps(insight_reply()), "not json", "not json"])
     assert ai_drafts.update_insights(path, insight_fixture(), {}, models, NOW, {"https://wire.example/held"}) == "written"
     text = path.read_text()
     data = json.loads(text)
@@ -223,7 +223,7 @@ def test_insight_artifact_preserves_evidence_on_failure_and_uses_short_expiry(tm
         pass
     else:
         raise AssertionError("Unusable output should fail validation")
-    assert path.read_text() == text and models.calls == 2
+    assert path.read_text() == text and models.calls == 3
 
 
 DESK = {"cols": {
@@ -469,3 +469,26 @@ def test_one_slot_for_matched_incident_in_briefs_and_insights():
     feed = {"items":[first, other, possible]}
     for sources in (ai_drafts.brief_sources(feed, {}, NOW), ai_drafts.insight_sources(feed, {}, NOW, set())):
         assert {s["url"] for s in sources} == {first["url"], possible["url"]}
+
+
+def test_insights_retry_once_with_the_same_evidence(tmp_path):
+    path = tmp_path / "ai-insights.json"
+    feed = insight_fixture()
+    holds = {"https://wire.example/held"}
+    sources = ai_drafts.insight_sources(feed, {}, NOW, holds)
+    prompt = ai_drafts.insight_prompt(sources, NOW)
+    assert '"recent": true' in prompt and '"origin":' in prompt
+    invalid = insight_reply()
+    invalid["markets"]["headline"] = "Unsupported 987654321"
+    models = FakeModels([json.dumps(invalid), json.dumps(insight_reply())])
+    assert ai_drafts.update_insights(path, feed, {}, models, NOW, holds) == "written"
+    assert models.calls == 2
+    original = path.read_bytes()
+    models = FakeModels(["{}", "{}"])
+    try:
+        ai_drafts.update_insights(path, feed, {}, models, NOW, holds, force=True)
+    except DraftError as exc:
+        assert "validation twice" in str(exc)
+    else:
+        raise AssertionError("invalid cards should fail")
+    assert models.calls == 2 and path.read_bytes() == original
