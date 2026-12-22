@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-22T02:15:50Z",
+ "generated": "2026-12-22T02:30:46Z",
  "alerts": [
+  {
+   "key": "bd9e0ccb5d",
+   "eventId": "bd9e0ccb5d",
+   "title": "Iran claims missile strike on US Patriot system in Kuwait after alleged Jask attack",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW",
+    "US",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Gulf News"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "Iran",
+    "independentCount": 4,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T00:00:00Z",
+   "updated": "2026-12-22T02:27:01Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/iran-claims-missile-strike-on-us-patriot-system-in-kuwait-after-alleged-jask-attack-1.500792062"
+  },
   {
    "key": "4b22e57b36",
    "eventId": "4b22e57b36",
@@ -98,41 +133,6 @@
    "url": "https://www.iranintl.com/en/202612227969"
   },
   {
-   "key": "bd9e0ccb5d",
-   "eventId": "bd9e0ccb5d",
-   "title": "Iran claims missile strike on US Patriot system in Kuwait after alleged Jask attack",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "KW",
-    "US",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Gulf News"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Iran",
-    "independentCount": 4,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T00:00:00Z",
-   "updated": "2026-12-22T01:16:00Z",
-   "url": "https://gulfnews.com/world/gulf/kuwait/iran-claims-missile-strike-on-us-patriot-system-in-kuwait-after-alleged-jask-attack-1.500792062"
-  },
-  {
    "key": "16e785223d",
    "eventId": "16e785223d",
    "title": "Kuwait's army says it is responding to hostile drone, missile threats",
@@ -166,6 +166,37 @@
    "first": "2026-12-21T21:48:00Z",
    "updated": "2026-12-22T00:38:47Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-918937"
+  },
+  {
+   "key": "8f4881db3f",
+   "eventId": "8f4881db3f",
+   "title": "Coalition hits Houthis in Taiz, knocks down missile, drones targeting Saudi Arabia",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T22:49:16Z",
+   "updated": "2026-12-22T00:22:35Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTjJHZjduYk5heWdzYW5BT3NrWlEzd3dvSFg4aEg1dzZsSWxucTdwckJlZV96dGF4NGxmc2xmVzdHV1RSTHFscEZ2RkU4bmlwRUhUbmVfRklFeTJ1WmRRbGdMbkRhTm45ZDRROHZoWVA2alo4WHY0UmY0NmFpZ3ZhbTZFQVlLV20zZjJoOU11ODk2b2hRY1ZmcGdMaDlubVdVUzRxNVRIVHN4cFVYZExUalFrZFhnVmJFbUFmcnVKbk5heVU?oc=5"
   },
   {
    "key": "57f2251d39",
@@ -227,36 +258,6 @@
    "first": "2026-12-21T22:50:00Z",
    "updated": "2026-12-21T22:50:00Z",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkxCeVowMnNQcTZHZWkzZjJtYWp2dGFwYlhuRnd4MGNZZEJmU0ljVkdQMElKeDNRNUM3cjlkNzZ3QTVfa205eF9MNjNrcmgyV2FvUkJueVJvNFo5TUcxMzZibkRHUXRXLUUySmZWMklvWDdfbHdWZGNTaE1hRnQ0YWE1Yml3NlMyYW9Eb29KSmw2cXFEU3NMTnVIYWdNeEl2Ml9tYmk1UUNTTnpGSWMwTzZyQ1hxdXdzNFBOY2ZTYmY2VTdDM2RlRA?oc=5"
-  },
-  {
-   "key": "8f4881db3f",
-   "eventId": "8f4881db3f",
-   "title": "Saudi-led coalition says it intercepted drones targeting Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-21T22:49:16Z",
-   "updated": "2026-12-21T22:49:16Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-drones-targeting-riyadh"
   },
   {
    "key": "ce277b64c6",
@@ -539,7 +540,7 @@
    "url": "https://en.mehrnews.com/news/250277/Iran-to-take-UAE-s-admission-of-involvement-in-attack-to-UNSC"
   },
   {
-   "key": "42c6577222",
+   "key": "30b51a9703",
    "eventId": "4de3aee278",
    "title": "France's Barrot first FM to enter Gaza since war",
    "theatre": "levant",
@@ -552,22 +553,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Asharq Al-Awsat"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 0,
-    "independentCount": 10,
-    "label": "Confirmed by 10 newsrooms"
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-21T10:40:00Z",
+   "first": "2026-12-21T10:40:24Z",
    "updated": "2026-12-21T16:47:53Z",
    "url": "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
   },
