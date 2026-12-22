@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T22:15:47Z",
+ "generated": "2026-12-22T22:31:02Z",
  "alerts": [
   {
    "key": "1473b8f1b4",
@@ -389,42 +389,12 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T20:28:04Z",
    "updated": "2026-12-22T20:28:04Z",
    "url": "https://www.aa.com.tr/en/middle-east/10-children-with-cancer-die-amid-houthi-siege-of-yemen-s-taiz-health-official/4167821"
-  },
-  {
-   "key": "d6142cab15",
-   "eventId": "d6142cab15",
-   "title": "EU Expands Shadow Fleet Crackdown With Russian Tanker Insurance Restrictions",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "RU"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T20:19:08Z",
-   "updated": "2026-12-22T20:19:08Z",
-   "url": "https://gcaptain.com/eu-expands-shadow-fleet-crackdown-with-russian-tanker-insurance-restrictions/"
   },
   {
    "key": "b458280f0b",
@@ -521,6 +491,40 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNWdTUlpQQzI5Y19GUXJtN2Q0UnpoZ29jR3FwNHlaa3ZJLXc3NTNqTWZyN2NScHFWN2JnTTdEalk5OEwxeDNxbmppdHRVNUlrOVJES1NGSTUyWWNYS1dyNmIyTEJiZmFsY0Y4XzdYQldQV3BwVllZTVhXOFEwc2N2Y1czSU5BeThaSTcxOG9YenJEd2NLc3F6a0F6cEY3a2FVcmFleE1OQU8?oc=5"
   },
   {
+   "key": "30d9526972",
+   "eventId": "d62fd80915",
+   "title": "Three Iranians killed in drone strike in Iraq",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US",
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 12,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 15,
+    "origins": 2,
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T09:08:27Z",
+   "updated": "2026-12-22T19:59:47Z",
+   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
+  },
+  {
    "key": "fd84319af0",
    "eventId": "fd84319af0",
    "title": "Iran Reports US Attacks on Vessels to IMO as It Seeks to Pressure Blockade",
@@ -582,40 +586,6 @@
    "first": "2026-12-22T11:48:58Z",
    "updated": "2026-12-22T19:05:00Z",
    "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "30d9526972",
-   "eventId": "d62fd80915",
-   "title": "Three Iranians killed in drone strike in Iraq",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US",
-    "AE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 12,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 15,
-    "origins": 2,
-    "independentCount": 9,
-    "label": "Confirmed by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T09:08:27Z",
-   "updated": "2026-12-22T19:01:37Z",
-   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
   },
   {
    "key": "e1c512a1be",
@@ -932,6 +902,36 @@
    "first": "2026-12-22T14:42:57Z",
    "updated": "2026-12-22T15:36:31Z",
    "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "fc1801eaa2",
+   "eventId": "fc1801eaa2",
+   "title": "Attacks on Ships Near the Strait of Hormuz Average About One a Day",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T15:30:28Z",
+   "updated": "2026-12-22T15:30:28Z",
+   "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
   }
  ]
 }
