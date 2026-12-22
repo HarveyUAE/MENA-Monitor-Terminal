@@ -194,6 +194,38 @@ html.term [data-view="signals"] #osRows li { padding-block: 8px; }
 [data-view="reports"] #dossierTopic { min-inline-size: 0; max-inline-size: 100%; }
 [data-view="reports"] #dossierEvidence .note { max-inline-size: 70ch; }
 
+#dossierEvidence .dossier-basis,
+#dossierEvidence .dossier-group-head p {
+  margin: 0;
+  color: var(--en-muted);
+  font: 400 13px/1.45 var(--font-reading);
+}
+
+#dossierEvidence .dossier-basis { padding: 0 12px 8px; }
+
+#dossierEvidence .dossier-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 12px;
+  padding: 0 12px 8px;
+}
+
+#dossierEvidence .dossier-group-head {
+  padding: 6px 0;
+  border-block: 1px solid var(--en-rule);
+}
+
+#dossierEvidence .dossier-group-head h3 {
+  margin: 0 0 3px;
+  font: 600 16px/1.25 var(--en-serif);
+}
+
+[data-view="reports"] #dossierEvidence .item {
+  padding: 8px 0;
+}
+
+#dossierEvidence .meta time { white-space: nowrap; }
+
 html.term [data-view="brief"] #bBody {
   padding-inline: clamp(12px, 2vw, 28px);
   border-block-start: 2px solid var(--en-gold);

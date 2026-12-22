@@ -611,8 +611,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="today-dense.css?v=5cb06311">
 <link rel="stylesheet" href="today-hub.css?v=1831795d">
 <link rel="stylesheet" href="edition.css?v=55582ffb">
-<link rel="stylesheet" href="edition-today.css?v=94e72da5">
-<link rel="stylesheet" href="edition-news.css?v=279299db">
+<link rel="stylesheet" href="edition-today.css?v=252a1092">
+<link rel="stylesheet" href="edition-news.css?v=bb1c4ebf">
 <link rel="stylesheet" href="edition-analysis.css?v=6e8fc206">
 <link rel="stylesheet" href="navigation-refine.css?v=3dff65b9">
 </head>
@@ -1501,7 +1501,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="taxonomy.js?v=9e4c2f18"></script>
 <script src="terminal-flow.js?v=337920f0"></script>
 <script src="english-coverage.js?v=01cead8b"></script>
-<script src="changes.js?v=119d283f" defer onerror="this.remove()"></script>
+<script src="changes.js?v=598f3f89" defer onerror="this.remove()"></script>
 <script src="events.js?v=968fb5ea" defer onerror="this.remove()"></script>
 <script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
 <script src="tv.js?v=2f1746b9" defer onerror="this.remove()"></script>
@@ -1526,18 +1526,18 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="briefings.js?v=b1f11b46"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
-<script src="issue-dossiers.js?v=727c455f"></script>
+<script src="issue-dossiers.js?v=d40e3850"></script>
 <script src="forecast-audit.js?v=ec243ad7"></script>
 <script src="following.js?v=877d5a5c"></script>
 <script src="market-chart.js?v=efce7945"></script>
 <script src="ask-evidence.js?v=e2b0c7ef"></script>
-<script src="market-observations.js?v=7f41d85b"></script>
-<script src="commodities.js?v=f6111038"></script>
-<script src="data-health.js?v=8c9956b8"></script>
+<script src="market-observations.js?v=24b3c2d7"></script>
+<script src="commodities.js?v=89006bf7"></script>
+<script src="data-health.js?v=e4bb84f9"></script>
 <script src="situation.js?v=0d598c15"></script>
 <script src="map-data.js?v=5156977e"></script>
 <script src="map.js?v=4264b20c"></script>
-<script src="today-hub.js?v=d1bffa11"></script>
+<script src="today-hub.js?v=a306ba71"></script>
 <script src="start-view.js?v=a0463573" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
 <script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
@@ -3463,15 +3463,23 @@ function renderIssueDossier(){
     matchesTheatre:researchForTheatre,safeUrl,canonicalUrl:canonicalWireUrl});
   const scope=[TM[theatre]?.[1],topic].filter(Boolean).join(" · ");
   $("dossierStatus").textContent=!model?"Choose a theatre, enter a topic, or combine both.":
-    model.research.length||model.reports.length?scope+" · Latest matching sources":
+    model.research.length||model.reports.length?scope+" · Latest matching items shown":
     "No matching evidence for "+scope+".";
-  const section=(title,rows)=>`<section aria-label="${esc(title)}"><div class="ch"><h3>${esc(title)}</h3></div>
+  const dateLabel=date=>`<time datetime="${esc(date)}">${esc(fmtD(date))}</time>`;
+  const section=(title,rows,{publishers,unknownPublishers,earliest,latest})=>{
+    const span=earliest===latest?dateLabel(latest):`${dateLabel(earliest)} – ${dateLabel(latest)}`;
+    const totals=`${rows.length} ${rows.length===1?"item":"items"} · ${publishers} named ${publishers===1?"publisher":"publishers"}`;
+    return `<section aria-label="${esc(title)}"><div class="dossier-group-head"><h3>${esc(title)}</h3>
+      ${rows.length?`<p>${totals}${unknownPublishers?` · ${unknownPublishers} with no publisher listed`:""} · ${span}</p>`:""}</div>
     <ul class="list">${rows.length?rows.map(row=>`<li class="item">
       <a class="t" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${esc(row.title)} ↗</a>
-      <div class="meta">${[row.publisher,fmtD(row.date),row.label].filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join("")}</div>
+      <div class="meta"><span>${esc(row.publisher||"Publisher unlisted")}</span>${dateLabel(row.date)}${row.label?`<span>${esc(row.label)}</span>`:""}</div>
       ${row.excerpt?`<p class="note">${esc(row.excerpt)}</p>`:""}</li>`).join(""):'<li class="empty">No matching sources in this collection.</li>'}</ul></section>`;
+  };
   const markup=(model?.research.length||model?.reports.length)?
-    section("Research",model.research)+section("Related reporting",model.reports)+
+    '<p class="dossier-basis">Publication dates in UTC. Publishers may share a reporting origin.</p>'+
+    '<div class="dossier-groups">'+section("Curated research",model.research,model.breakdown.research)+
+    section("Linked reports",model.reports,model.breakdown.reports)+'</div>'+
     (theatre?`<div class="pad">${theatreGuideLink(theatre)}</div>`:""):"";
   if(dossierMarkup!==markup){dossierMarkup=markup;$("dossierEvidence").innerHTML=markup}
 }
@@ -5703,7 +5711,7 @@ var liveBrent=null;
 function liveBrentNow(){
   const q=liveBrent;if(!q)return null;
   const age=Date.now()-q.at;if(!(age>=0)||age>4*864e5)return null;
-  const stamp=new Date(q.at),ch=q.change;
+  const stamp=new Date(q.at),ch=q.retained||age>3600e3?null:q.change;
   const move=Number.isFinite(ch)?(ch>0?"+":ch<0?"\u2212":"")+Math.abs(ch).toFixed(2)+"%":"";
   return {value:q.price,move,dir:Number.isFinite(ch)?Math.sign(ch):0,moveWords:Number.isFinite(ch)?(ch>0?"up ":ch<0?"down ":"flat ")+Math.abs(ch).toFixed(2)+"%":"change unavailable",
     stamp:fmtD(stamp.toISOString().slice(0,10))+" "+stamp.toISOString().slice(11,16)+" UTC",late:q.retained||age>3600e3,

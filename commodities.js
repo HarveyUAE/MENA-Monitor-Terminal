@@ -75,11 +75,12 @@
       const trend=Array.isArray(q.trend)?q.trend.filter(Number.isFinite):[];
       const low=Math.min(...trend),span=Math.max(...trend)-low;
       const points=trend.map((value,i)=>[100*i/Math.max(1,trend.length-1),span?29-26*(value-low)/span:16].join(",")).join(" ");
-      const move=Number.isFinite(q.change)?(q.change>0?"+":"")+q.change.toFixed(2)+"%":"—";
-      return `<a target="_blank" rel="noopener" href="${url}" data-move="${Math.sign(q.change)}">
+      const change=delayed?null:q.change;
+      const move=Number.isFinite(change)?(change>0?"+":"")+change.toFixed(2)+"%":"—";
+      return `<a target="_blank" rel="noopener" href="${url}" data-move="${Math.sign(change)}">
         <b>${name} <small>USD/${symbol==="GC"?"troy oz":"bbl"}</small></b>
         <span class="num">${q.price.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})} <strong>${move}</strong></span>
-        <svg viewBox="0 0 100 32" aria-hidden="true"><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <svg viewBox="0 0 100 32" aria-hidden="true">${delayed?"":`<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/>`}</svg>
         <small>${delayed?`<span class="age-badge">${delayed}</span> · `:""}${esc(shortDate(stamp.toISOString().slice(0,10)))} · ${time}</small></a>`;
     }
     async function refreshBoard() {
@@ -103,7 +104,7 @@
         if(data?.version===1 && Array.isArray(data.series)) {
           rows=data.series.filter(row=>ids.includes(row?.id)).map(row=>({
             ...row,name:["brent","wti"].includes(row.id)?row.title+" spot":row.title,monthly:row.frequency==="Monthly",
-            points:observations(row.observations).filter(([day])=>Date.parse(day)<=Date.now()),
+            points:observations(row.observations).filter(([day])=>dateStamp(day)<=Date.now()),
             url:row.seriesUrl || row.sourceUrl,
             rate:row.unit==="%",
             note:notes[row.id]||row.type,
@@ -118,25 +119,13 @@
       return loading;
     }
     const date=(day,row)=>shortDate(day,row.monthly);
-    // A gap in the series must not turn a multi-period move into a daily or monthly change.
-    function step(row) {
-      const p=row.points, a=p.at(-2), b=p.at(-1);
-      if(!a||!b||!(a[1]>0)) return "";
-      const gap=(Date.parse(b[0])-Date.parse(a[0]))/864e5;
-      if(row.monthly ? gap<28||gap>31 : gap>4)return "";
-      const d=row.rate?Math.round((b[1]-a[1])*100):(b[1]/a[1]-1)*100;
-      if(!row.rate&&Math.abs(d)<0.05) return row.monthly?" · flat m/m":" · flat d/d";
-      const text=row.rate?(d>0?"+":"")+d+" bp":(d>0?"+":"\u2212")+Math.abs(d).toFixed(1)+"%";
-      return ` · <span class="step" data-direction="${d>0?"up":d<0?"down":""}">${text} ${row.monthly?"m/m":"d/d"}</span>`;
-    }
     // Monthly observations are dated on the first of the period they cover.
-    function stale(row,last) {
-      const now=new Date(), asOf=new Date(last[0]);
+    function ageLabel(row,last,now) {
+      const asOf=new Date(last[0]);
       const months=(now.getUTCFullYear()-asOf.getUTCFullYear())*12+now.getUTCMonth()-asOf.getUTCMonth();
       const days=Math.floor((now-asOf)/864e5);
       const age=row.monthly ? (months>1 ? months+" months old" : "") : (days>3 ? days+" days old" : "");
-      const label=[row.status==="retained"?"Retained":"",age].filter(Boolean).join(" · ");
-      return label?` · <span class="age-badge">${label}</span>`:"";
+      return [row.status==="retained"?"Retained":"",age].filter(Boolean).join(" · ");
     }
     function render() {
       const overview=panel.closest("[data-market]")?.dataset.market==="overview";
@@ -154,20 +143,22 @@
       if(!study.closest("[hidden]"))renderStudy();
     }
     function renderRows(target,keys,selectedPeriod="war") {
+      const now=new Date();
       const list=keys.map(id=>rows.find(row=>row.id===id) || (softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
       const html=list.length?list.map(row=>{
         if(!row.points.length)return `<tr><th scope="row">${esc(row.name)}</th><td colspan="2" class="mute">Unavailable</td></tr>`;
         const last=row.points.at(-1);
         // Rates move in basis points; a percent change of a rate would mislead.
-        const result=comparison({...row,prewar:baseline(row)},selectedPeriod);
+        const age=ageLabel(row,last,now);
+        const result=age?null:comparison({...row,prewar:baseline(row)},selectedPeriod);
         const change=result?(row.rate?Math.round(result.change):result.change):null;
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
-          <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])+step(row)}
-          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${stale(row,last)}</small></td>
+          <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])}
+          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
-          ${result?`<small>${esc(date(result.base[0],row))}</small>`:""}</td></tr>`;
+          ${result?`<small>vs ${esc(date(result.base[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(target.innerHTML!==html)target.innerHTML=html;
     }
@@ -183,10 +174,10 @@
         const asset=back?`<a href="${esc(routeFor(row.id,day,back))}">${esc(row.name)}</a>`:esc(row.name);
         const observed=result.base?`${format.format(result.base[1])} ${esc(row.unit||"pts")}<small>${dated(row,result.base)}</small>`:"—";
         return `<tr><th scope="row">${asset}<small>${link(row.url,row.sourceLabel||row.source||"Source unavailable")}${row.status==="retained"?" · retained":""}</small></th><td>${observed}</td>${result.results.map(reading=>
-          reading?`<td>${reading.change>0?"+":""}${reading.change.toFixed(2)}%<small>${format.format(reading.point[1])} ${esc(row.unit||"pts")} · ${dated(row,reading.point)}</small></td>`:"<td>—</td>").join("")}</tr>`;
+          reading?`<td>${reading.change>0?"+":""}${reading.change.toFixed(2)}${row.rate?" bp":"%"}<small>${format.format(reading.point[1])} ${esc(row.unit||"pts")} · ${dated(row,reading.point)}</small></td>`:"<td>—</td>").join("")}</tr>`;
       }).join("");
       return body?`<div class="scroll market-study" tabindex="0" role="region" aria-label="Market observations around selected date"><table class="t">
-        <thead><tr><th scope="col">Instrument</th><th scope="col">Before</th><th scope="col">Event day</th><th scope="col">Day +1</th><th scope="col">Day +7</th></tr></thead>
+        <thead><tr><th scope="col">Instrument</th><th scope="col">Pre-event reference</th><th scope="col">Event day</th><th scope="col">Day +1</th><th scope="col">Day +7</th></tr></thead>
         <tbody>${body}</tbody></table></div>`:"<p class=\"mute\">No daily observations available.</p>";
     }
     function renderStudy(){
@@ -257,7 +248,7 @@
         const row=rows.find(series=>series.id===id),point=row?.points.at(-1);
         if(!point)return null;
         return {point,points:row.points,title:row.title,type:row.type,unit:row.unit,sourceLabel:row.sourceLabel||row.source,url:row.url,checkedAt:row.checkedAt,retained:row.status==="retained",status:row.status==="retained"?"Last successful data retained":
-          Math.floor((Date.now()-Date.parse(point[0]))/86400000)>3?"Delayed observation":"Latest published observation"};
+          ageLabel(row,point,new Date())?"Delayed observation":"Latest published observation"};
       },
       async eventContext(day,back,topic) {
         await load();

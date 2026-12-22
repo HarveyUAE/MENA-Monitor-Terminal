@@ -7,7 +7,7 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:900}});
   await page.clock.setFixedTime(new Date("2026-12-22T13:30:00Z"));
   await page.route(url=>url.origin!==base.origin,route=>route.abort());
-  await page.goto(new URL("#markets",base).href);
+  await page.goto(new URL("#markets",base).href,{waitUntil:"domcontentloaded"});
   const brent=page.locator("#marketStudyResults tr").filter({hasText:"Brent crude spot"});
   await brent.waitFor();
   assert.match(await brent.textContent(),/27 Feb 2026/);
@@ -17,9 +17,16 @@ try{
   await page.locator("#marketStudyResults tr").filter({hasText:/^TASI/}).getByText("21 Dec 2026").waitFor();
   await page.locator("#commodityPeriod").selectOption("7");
   assert.equal(await page.locator("#marketCommodities thead th").last().textContent(),"1W change");
+  const spot=page.locator("#commodityRows tr").filter({hasText:"Brent crude spot"});
+  await spot.locator(".age-badge").getByText(/days old/).waitFor();
+  assert.equal((await spot.locator("td").last().innerText()).trim(),"—");
+  await page.locator("#commodityPeriod").selectOption("30");
+  const gas=page.locator("#commodityRows tr").filter({hasText:/TTF/});
+  await gas.getByText("vs Oct 2026").waitFor();
+  assert.match(await gas.innerText(),/USD\/MMBtu[\s\S]*Monthly avg · Nov 2026/);
   await page.locator("#indexPeriod").selectOption("1");
   assert.equal(await page.locator("#mkIdx thead th").last().textContent(),"1D return");
-  await page.goto(new URL("#markets/chokepoints",base).href);
+  await page.goto(new URL("#markets/chokepoints",base).href,{waitUntil:"domcontentloaded"});
   const portwatch=page.locator("#chokepointDetails [data-portwatch]");
   await portwatch.getByText("All tracked vessel transits / week").waitFor();
   assert.match(await portwatch.textContent(),/7 Dec 2026 – 13 Dec 2026/);

@@ -121,6 +121,17 @@
     };
   }
 
+  function wireContext({publisher,evidence}) {
+    const status = evidence?.status;
+    const label = status==="claimed" ? "Unverified claim" :
+      status==="attributed" ? "Attributed claim" :
+      evidence?.partisanOnly ? "Unverified" :
+      status==="confirmed" && evidence?.official ? "Official source" :
+      status==="confirmed" && evidence?.independentCount>=2 ? "Multiple newsrooms" :
+      status==="reported" ? "Unconfirmed" : "";
+    return [...new Set([publisher,label,evidence?.sourceScope].filter(Boolean))].join(" · ");
+  }
+
   function editorialBrief({brief, deskBriefs, today, yesterday, changes, calendar, followed, reviewed}) {
     const edition = [today,yesterday].includes(brief?.date) ? brief : null;
     const briefHref = edition ? "#brief/" + edition.date : "#brief";
@@ -130,6 +141,7 @@
     const material = arr(changes).filter(row => row.severity >= 3 && row.title && !clipped.test(row.title));
     const updates = (material.length ? material.map(row => ({
       text:row.title, href:row.href || "#overview/changes",
+      ...(row.type==="wire" ? {context:wireContext(row)} : {}),
     })) : arr(section?.points).filter(point => point.t).map(point => ({
       text:point.t, href:briefHref,
     }))).slice(0,2);
@@ -244,12 +256,13 @@
       const items = [];
       for (const [sym, label, unit] of [["CL", "WTI futures", "$/bbl"], ["GC", "Gold futures", "$/oz"]]) {
         const q = quotes[sym];
-        if (!q || !Number.isFinite(q.price)) continue;
-        const ch = Number(q.change);
+        if (!q || !Number.isFinite(q.price) || !Number.isFinite(q.at) || q.at<=0 || q.at*1000>Date.now()) continue;
+        const late = q.retained || Date.now()-q.at*1000>3600e3;
+        const ch = late ? null : q.change;
         const hasMove = Number.isFinite(ch);
         const dir = ch > 0.05 ? "up" : ch < -0.05 ? "dn" : "flat";
         const move = hasMove ? `${ch > 0 ? "+" : ""}${ch.toFixed(2)}%` : "";
-        const trend = arr(q.trend).slice(-24).map((v, i) => [i, Number(v)]).filter(p => Number.isFinite(p[1]));
+        const trend = late ? [] : arr(q.trend).slice(-24).map((v, i) => [i, v]).filter(p => Number.isFinite(p[1]));
         const spark = trend.length >= 3 ? attentionSparkSvg(trend, dir === "dn" ? "var(--amber)" : "var(--data)") : "";
         const url = typeof window.menaFuturesUrl === "function" ? window.menaFuturesUrl(sym) : "";
         const stamp = new Date(q.at*1000);
@@ -671,7 +684,7 @@
       <div class="today-editorial-grid">
         <section><h3>What changed</h3>
           ${sinceReview ? '<small>Since your last review</small>' : ""}
-          ${updates.length ? `<ul>${updates.map(row => `<li>${link(row)}</li>`).join("")}</ul>` :
+          ${updates.length ? `<ul>${updates.map(row => `<li>${link(row)}${row.context ? `<small class="brief-origin" dir="auto">${esc(row.context)}</small>` : ""}</li>`).join("")}</ul>` :
             '<p>No material developments available in this briefing.</p>'}
         </section>
         <section><h3>Desk assessment</h3>

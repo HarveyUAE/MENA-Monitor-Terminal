@@ -56,7 +56,8 @@
   const horizons=[["1","1D"],["7","1W"],["30","1M"],["ytd","YTD"],["365","1Y"],["war","Pre-war"]];
   function comparison(row,period){
     const latest=row.points.at(-1);
-    if(!latest||row.labels?.[latest[0]])return null;
+    const latestDate=dateStamp(latest?.[0]);
+    if(!Number.isFinite(latestDate)||!Number.isFinite(latest[1])||row.labels?.[latest[0]])return null;
     let base=row.prewar;
     if(period==="ytd"){
       const year=Number(latest[0].slice(0,4));
@@ -64,20 +65,25 @@
       base=row.monthly?row.points.find(([d])=>d===String(year-1)+"-12-01"):
         row.points.findLast(([d])=>dateStamp(d)<=target&&dateStamp(d)>=target-4*day);
     }else if(period!=="war"){
+      if(!["1","7","30","365"].includes(period))return null;
       const days=Number(period);
-      if(![1,7,30,365].includes(days)||row.monthly&&days<30)return null;
-      const target=dateStamp(latest[0])-days*day;
-      const tolerance=(row.monthly?16:4)*day;
+      if(row.monthly&&days<30)return null;
+      const target=latestDate-days*day;
       if(row.monthly){
-        const dt=new Date(dateStamp(latest[0]));
+        const dt=new Date(latestDate);
         const month=dt.getUTCMonth()-(days===30?1:12);
         base=row.points.find(([d])=>dateStamp(d)===Date.UTC(dt.getUTCFullYear(),month,1));
       }else{
-        base=row.points.findLast(([d])=>d<latest[0]&&dateStamp(d)<=target&&dateStamp(d)>=target-tolerance);
+        const earliest=days===1?latestDate-4*day:target-4*day;
+        base=row.points.findLast(([d])=>dateStamp(d)<=target&&dateStamp(d)>=earliest);
       }
     }
-    if(!base||base[0]>=latest[0]||row.labels?.[base[0]]||(!row.rate&&base[1]<=0))return null;
-    return {base,latest,change:move(base,latest,row.rate)};
+    const baseDate=dateStamp(base?.[0]);
+    if(!Number.isFinite(baseDate)||baseDate>=latestDate||!Number.isFinite(base[1])||
+       row.labels?.[base[0]]||(!row.rate&&base[1]<=0))return null;
+    if(period==="war"&&(row.monthly?base[0]!=="2026-01-01":base[0]>"2026-02-27"))return null;
+    const change=move(base,latest,row.rate);
+    return Number.isFinite(change)?{base,latest,change}:null;
   }
   const eventWindows=[0,1,7];
   function eventStudy(row,date,today=new Date().toISOString().slice(0,10)){

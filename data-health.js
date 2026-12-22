@@ -55,8 +55,23 @@
   }
 
   function render(element, {feed, desk, situation:status}, esc) {
-    const count = value => Number.isInteger(value) ? value : "—";
+    const isCount = value => Number.isInteger(value) && value >= 0;
+    const count = value => isCount(value) ? value : "—";
+    const validRatio = (value, total) => isCount(value) && isCount(total) && value <= total;
+    const ratio = (value, total, label, fallback = "Coverage unavailable") => validRatio(value, total)
+      ? `${value} of ${total} ${label}` : fallback;
+    const summary = (title, value, total, label) => {
+      const meter = validRatio(value, total) && total > 0
+        ? `<meter aria-hidden="true" min="0" max="${total}" value="${value}" style="inline-size:5rem;block-size:.65rem"></meter>` : "";
+      return `<summary style="padding-block:.25rem;cursor:pointer">${title}
+        <span class="note" style="display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;margin:0;padding-inline-start:1rem">
+          ${meter}<span>${ratio(value, total, label)}</span>
+        </span>
+      </summary>`;
+    };
     const feeds = feed?.sources;
+    const official = status.sources.filter(source => source.kind === "official");
+    const succeeded = sources => sources.filter(source => source.status === "ok").length;
     const newsHealth = Object.values(feed?.health || {}).sort((a,b) =>
       (b.fails || 0) - (a.fails || 0));
     const time = value => esc(formatTime(value));
@@ -64,28 +79,31 @@
     const table = (label, rows) => `<div class="scroll" tabindex="0" role="region" aria-label="${label}"><table class="t"><tbody>${rows.join("")}</tbody></table></div>`;
     const html = `
       ${status.warning ? `<p class="stale">${esc(status.warning)}</p>` : ""}
-      <details><summary>News coverage and feed checks${feeds ? ` · ${count(feeds.usable)}/${count(feeds.configured)} usable` : ""}</summary>
+      <details>${summary("News coverage and feed checks", feeds?.usable, feeds?.configured, "configured feeds usable")}
         ${table("News coverage",[
-          row("Configured feeds", count(feeds?.configured)), row("Reachable feeds", count(feeds?.reachable)),
-          row("Usable feeds", count(feeds?.usable)), row("Last attempt", time(feed?.coverage?.attemptedAt || feed?.checkedAt)),
+          row("Attempted feeds", ratio(feeds?.attempted, feeds?.configured, "configured feeds", count(feeds?.attempted))),
+          row("Reachable feeds", ratio(feeds?.reachable, feeds?.attempted, "attempted feeds", count(feeds?.reachable))),
+          row("Usable feeds", ratio(feeds?.usable, feeds?.reachable, "reachable feeds", count(feeds?.usable))),
+          row("Standby feeds", count(feeds?.standby)),
+          row("Last attempt", time(feed?.coverage?.attemptedAt || feed?.checkedAt)),
           row("Last success", time(feed?.lastSuccessfulCheck)),
           row("Collector state", esc(feed?.coverage?.state || "Unavailable")),
           ...newsHealth.map(source => row(source.name, `${esc(source.status || "Unknown")} · Last success ${time(source.lastOk)}`)),
         ])}
       </details>
-      <details><summary>Situation and official source checks${status.sources.length ?
-        ` · ${status.sources.filter(source => source.status === "ok").length}/${status.sources.length} checked` : ""}</summary>
+      <details>${summary("Situation and official source checks", succeeded(status.sources),
+        status.checkedAt ? status.sources.length : null, "monitored sources checked successfully")}
         ${table("Situation coverage",[
           row("Last completed snapshot", time(status.checkedAt)),
           row("Latest request", status.failed ? "Failed" : status.checkedAt ? "Snapshot available" : "Pending"),
+          row("Successful official checks", ratio(succeeded(official), status.checkedAt ? official.length : null, "official sources")),
           ...status.sources.map(source => row(source.name, `${esc(sourceState[source.status] || "Unknown")} ·
             ${esc((source.scopes || []).join(", "))} · Checked ${time(source.checkedAt)} · Last success ${time(source.lastSuccessAt)}`)),
         ])}
       </details>
-      <details><summary>Assessments and desk publication times${status.checkedAt ?
-        ` · ${status.matched}/${status.total} drafts match current evidence` : ""}</summary>
+      <details>${summary("Assessments and desk publication times", status.matched,
+        status.checkedAt ? status.total : null, "timeline events have drafts matching current evidence")}
         ${table("Assessment and desk clocks",[
-          row("Drafts matching current evidence", status.checkedAt ? `${status.matched} of ${status.total}` : "Unavailable"),
           row("Latest matching draft", time(status.assessedAt)),
           ...deskClocks(desk).map(([label, stamp]) => row(label, time(stamp))),
         ])}

@@ -175,3 +175,7 @@ html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
   html.term[data-density="compact"] #mainc #todayEditorial {padding-block:10px;gap:6px}
   #todayEditorial::before {opacity:.55}
 }
+#todayEditorial .today-editorial-grid .brief-origin {
+  display:block; margin:3px 0 0; font:500 12px/1.3 var(--font-reading);
+  color:#c2d4d3; letter-spacing:normal; overflow-wrap:anywhere;
+}

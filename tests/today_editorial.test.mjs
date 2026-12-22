@@ -50,3 +50,10 @@ test("risk moves compare the last two distinct releases and exclude missing obse
   assert.equal(riskMoves(null),null);
   assert.equal(riskMoves({...s,history:s.history.slice(0,1)}),null);
 });
+test("briefing separates publisher from the status of the underlying claim",()=>{
+  const row={type:"wire",severity:4,title:"Reported incident",publisher:"Local desk"};
+  const context=evidence=>editorialBrief({changes:[{...row,evidence}]}).updates[0].context;
+  assert.equal(context({status:"claimed",independentCount:8}),"Local desk · Unverified claim");
+  assert.equal(context({status:"confirmed",independentCount:2}),"Local desk · Multiple newsrooms");
+  assert.equal(context({status:"reported",partisanOnly:true,sourceScope:"State media only"}),"Local desk · Unverified · State media only");
+});

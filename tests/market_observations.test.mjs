@@ -71,3 +71,23 @@ test("event study preserves dates, skips missing sessions and rejects future obs
   assert.equal(eventStudy(series,"2026-02-31","2026-03-10"),null);
   assert.equal(eventStudy({...series,monthly:true},"2026-02-28","2026-03-10"),null);
 });
+
+test("comparison rejects invalid endpoints and oversized previous-close gaps",()=>{
+  const last=["2026-03-06",84];
+  for(const base of [["2026-03-01",80],["2026-02-30",80],["2026-03-05",NaN],["2026-03-05",0]]){
+    assert.equal(comparison({points:[base,last]},"1"),null);
+  }
+  assert.equal(comparison({points:[["2026-03-02",80],last]},"1").base[0],"2026-03-02");
+  assert.equal(comparison({points:[["2026-02-27",80],["2026-03-06",Infinity]]},"7"),null);
+  assert.equal(comparison({points:[last],prewar:["2026-02-28",80]},"war"),null);
+});
+
+test("actual monthly benchmarks use the preceding monthly average and skip estimated readings",()=>{
+  const {series}=data("commodities");
+  const ttf=series.find(row=>row.id==="ttf").observations.filter(([d])=>d<="2026-11-01");
+  const row={monthly:true,points:ttf};
+  assert.deepEqual(comparison(row,"30").base,ttf.at(-2));
+  assert.equal(comparison(row,"ytd").base[0],"2025-12-01");
+  const lng=series.find(row=>row.id==="japan-lng").observations;
+  assert.equal(comparison({monthly:true,points:lng,labels:{[lng.at(-1)[0]]:"estimate"}},"30"),null);
+});

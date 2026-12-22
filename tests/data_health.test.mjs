@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import "../data-health.js";
 
-const {currentAssessment, deskClocks, sanctions, situation} = globalThis.MenaDataHealth;
+const {currentAssessment, deskClocks, sanctions, situation, render} = globalThis.MenaDataHealth;
 const now = Date.parse("2026-12-22T13:20:00Z");
 const current = "2026-12-22T13:15:00Z";
 const older = "2026-12-18T23:30:00Z";
@@ -36,4 +36,31 @@ test("desk edition and independent collection clocks use their own dates", () =>
   assert.equal(clocks["Regional outlook"],clocks["Desk edition"]);
   assert.equal(clocks["Daily brief"],"2026-12-22T13:15:00.000Z");
   assert.equal(clocks["Scenario assessment"],null);
+});
+
+function coverageHtml(feed, status = situation(null, {}, false)) {
+  const element = {querySelectorAll: () => []};
+  render(element, {feed, situation: status}, String);
+  return element.innerHTML;
+}
+
+test("coverage uses the published counts at each stage of collection", () => {
+  const feed = {sources:{configured:12, attempted:10, reachable:8, usable:5}, health:{one:{status:"ok",name:"One"}}};
+  const html = coverageHtml(feed);
+  assert.match(html, /<meter aria-hidden="true" min="0" max="12" value="5"/);
+  assert.match(html, /5 of 12 configured feeds usable/);
+  assert.match(html, /10 of 12 configured feeds/);
+  assert.match(html, /8 of 10 attempted feeds/);
+  assert.match(html, /5 of 8 reachable feeds/);
+});
+
+test("missing, empty and inconsistent denominators do not render a meter", () => {
+  assert.doesNotMatch(coverageHtml(null), /<meter/);
+  const empty = coverageHtml({sources:{configured:0, attempted:0, reachable:0, usable:0}});
+  assert.match(empty, /0 of 0 configured feeds usable/);
+  assert.doesNotMatch(empty, /<meter/);
+  assert.match(coverageHtml({sources:{configured:2, usable:3}}), /Coverage unavailable/);
+  assert.doesNotMatch(coverageHtml({sources:{configured:2, usable:3}}), /<meter/);
+  assert.match(coverageHtml({sources:{configured:2, usable:0}}), /max="2" value="0"/);
+  assert.match(coverageHtml({sources:{reachable:6}}), /Reachable feeds<\/th><td>6<\/td>/);
 });
