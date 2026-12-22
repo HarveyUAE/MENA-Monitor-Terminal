@@ -1,6 +1,165 @@
 {
- "generated": "2026-12-22T13:32:08Z",
+ "generated": "2026-12-22T13:45:44Z",
  "alerts": [
+  {
+   "key": "80937f14d4",
+   "eventId": "00ddd1b012",
+   "title": "Report: Iranian scientist killed in Tehran led chemical weapons program",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IQ",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz",
+     "Arab Times"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-21T17:54:47Z",
+   "updated": "2026-12-22T13:48:33Z",
+   "url": "https://www.haaretz.com/middle-east-news/iran/2026-12-22/ty-article/report-iranian-scientist-killed-in-tehran-led-chemical-weapons-program/000001a2-9ca9-d738-adb7-feeb55170000"
+  },
+  {
+   "key": "674489246c",
+   "eventId": "8ad4c65158",
+   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IQ",
+    "AE",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab News"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:16:06Z",
+   "updated": "2026-12-22T13:41:18Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
+  },
+  {
+   "key": "65c15b095a",
+   "eventId": "65c15b095a",
+   "title": "Gulf shipping risks rise after fresh attacks reported on three vessels",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T13:40:00Z",
+   "updated": "2026-12-22T13:40:00Z",
+   "url": "https://www.arabtimesonline.com/news/gulf-shipping-risks-rise-after-fresh-attacks-reported-on-three-vessels/"
+  },
+  {
+   "key": "6826aa6c76",
+   "eventId": "6826aa6c76",
+   "title": "Reports: Three killed in IDF strike in Gaza City",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T13:31:43Z",
+   "updated": "2026-12-22T13:31:43Z",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPT3ZpemR1U1RFNzFmRGNTMWlOczdwUl9TZ1doakIzTV9rM0FnZU5kbVZuaXdGOWd6SzNDN0d1Tkd1Y0JsTnd5UXNtSDFLYVpKa3NoWklaZHpmNGVHSVUxM005X05sMkZqamMxcEVKSGEzQ3JCbW1Qa200UU40ZlpDTnNCT0t1WVZIbXB2cGRUV3gtYWpVRXphSA?oc=5"
+  },
+  {
+   "key": "34dac3164b",
+   "eventId": "34dac3164b",
+   "title": "Egypt: President El-Sisi Meets Suez Canal Authority Chairman, Chairman of South Red Sea Shipyard Company",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "EG"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Zawya"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T13:31:00Z",
+   "updated": "2026-12-22T13:31:00Z",
+   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOTW4yOUJaOGlrUzVMTUN3dFdDMERmaEQxU0tiX1QtNnVhdklmQVR5dEM2UUc0Ry1rYnRKOWg1MmJ3UjRFdUh5cU5KdFJwYzc0MzgyVVVTUVZTVWYzaUNWVUwzTkhReWplRHZDUVRQNWhrUlA0RUVQMElFRElvZEhIWjN4Q09nbFZ1emhDX0pQWDRKSzVKZnZXNmZrNzhSVUVPbVVYY2ZIZ2htWWZSLW1JZlZ3eVFkdmVHc01EcVI0UTU0ZFZaNXB4dUlIUGVvNXFUdVJCdVBpNHNscm1laVVqOVdzVzFmNnhjVjYyNEdSZFh0ek56VE5FMWJ5OHY2UXlp?oc=5"
+  },
   {
    "key": "8f4881db3f",
    "eventId": "8f4881db3f",
@@ -321,6 +480,36 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYTRVdlJmUnkzcVhLTktuZnNiQUNheHh3am5GVjVxQ1hvT2RoaVQ1VGRsV1I3SWdnQV95N1pCVVBsZW9WTFp0OFU2bDhkT3YzdExRbW56dERkSEplR2tqRWR4R05WTGQtOW11VXNEa2dyLXRtS1Z2SWY3TlVQWnpXampFUjR0RkdGd210YTJkbk9BRzY0dmhtSzJmVk9xaTNfcmJF?oc=5"
   },
   {
+   "key": "165eea0685",
+   "eventId": "165eea0685",
+   "title": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.00%",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Investing.com"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T12:57:51Z",
+   "updated": "2026-12-22T12:57:51Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOM2NQLXlWZEI2Znlad1NXNVlwRlFQV3VIcWlzenM2cFA1QnNKYl9CSDg1a0tEMFQwUV90MklMSGE4Wm1LYmhnTVVJdHNuQjJYU09LM0sxVk1DUXdTRlNJYURGYVhNVlFhUW5HT0xqS09rZDRCLTRtOXI3aEZtYTNldTEtREdTQnltZjNaMjhrVjJ5Wm5CMmNNcUlCS19Lc0xnTXRmdFlQSDBLeGNwMmV1VHV0WFpQNjhMV2RiT1VWeGU3RHQ1akE?oc=5"
+  },
+  {
    "key": "2b6029702f",
    "eventId": "2b6029702f",
    "title": "Lebanon has arrested nine former military and security officials in co",
@@ -364,17 +553,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Gulf News"
     ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
+    "outlets": 8,
+    "origins": 1,
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -382,36 +571,6 @@
    "first": "2026-12-22T06:19:49Z",
    "updated": "2026-12-22T12:56:37Z",
    "url": "https://www.jpost.com/middle-east/article-918959"
-  },
-  {
-   "key": "165eea0685",
-   "eventId": "165eea0685",
-   "title": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.00%",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Investing.com"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T12:52:27Z",
-   "updated": "2026-12-22T12:52:27Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOM2NQLXlWZEI2Znlad1NXNVlwRlFQV3VIcWlzenM2cFA1QnNKYl9CSDg1a0tEMFQwUV90MklMSGE4Wm1LYmhnTVVJdHNuQjJYU09LM0sxVk1DUXdTRlNJYURGYVhNVlFhUW5HT0xqS09rZDRCLTRtOXI3aEZtYTNldTEtREdTQnltZjNaMjhrVjJ5Wm5CMmNNcUlCS19Lc0xnTXRmdFlQSDBLeGNwMmV1VHV0WFpQNjhMV2RiT1VWeGU3RHQ1akE?oc=5"
   },
   {
    "key": "b0ade1b985",
@@ -631,40 +790,6 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/22/iraqi-anger-mounts-over-deadly-strike-on-iranian-operatives/"
   },
   {
-   "key": "2cc23926fc",
-   "eventId": "8ad4c65158",
-   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IQ",
-    "AE",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Hurriyet Daily News"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T07:46:29Z",
-   "updated": "2026-12-22T12:33:58Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
-  },
-  {
    "key": "659c108404",
    "eventId": "659c108404",
    "title": "Second Iranian-owned bank in London seeks administration after UK sanctions",
@@ -718,7 +843,7 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-22T11:35:29Z",
@@ -791,109 +916,12 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919011"
   },
   {
-   "key": "b9bfd4b0bd",
-   "eventId": "b9bfd4b0bd",
-   "title": "French Presidential Security Vehicle Kills Moroccan Man After Dropping Macron in Versailles",
-   "theatre": "maghreb",
-   "tag": "Conflict",
-   "countries": [
-    "FR",
-    "MA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Morocco World News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T12:16:40Z",
-   "updated": "2026-12-22T12:16:40Z",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOX2wtMzBLbVpDMW1nRDJZYzMtQ3BjWl9xcWFIZUR6eTZNcTdPRGtYUzZ0dF9xWkphNE9LRm1QSDdwY3labEZGcGdmdWtpb2o4cXQ1M1R3NHBsS0lSdnFjNFc5Rm13amNUVWJ4OVhuZHZnMFpKRTdrdlVFU3d2M0dEQ1FiVDRXdDRNYkJpV0FXbGpaTEpEZS1IN0VSMThwdXBTZ0RERTBBSE9zSDEyRmZKT21HNm1OLUI3d1JDUXNRQXV5UzgzdzNoWXBSVUh1QzRrZ2pub2VUUQ?oc=5"
-  },
-  {
-   "key": "43655d2e7a",
-   "eventId": "43655d2e7a",
-   "title": "Israeli forces besiege Balata camp, arrest dozens in West Bank raids",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T12:12:37Z",
-   "updated": "2026-12-22T12:12:37Z",
-   "url": "https://www.aljazeera.com/news/2026/12/22/israeli-forces-besiege-balata-camp-arrest-dozens-in-west-bank-raids?traffic_source=rss"
-  },
-  {
-   "key": "7194d1e2a2",
-   "eventId": "7194d1e2a2",
-   "title": "Yemen's Houthis say 13 killed in Saudi strike on Sanaa outskirts",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T11:47:32Z",
-   "updated": "2026-12-22T12:08:29Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-13-killed-saudi-strike-sanaa-outskirts"
-  },
-  {
-   "key": "eb3bf62f3e",
-   "eventId": "eb3bf62f3e",
-   "title": "Israeli PM Eisenkot readies for Trump talks",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "US"
-   ],
+   "key": "b24a753a93",
+   "eventId": "b24a753a93",
+   "title": "Oil prices rise as Middle East shipping risks dent supply optimism",
+   "theatre": "opec",
+   "tag": "Shipping",
+   "countries": [],
    "severity": 2,
    "evidence": {
     "status": "reported",
@@ -901,51 +929,19 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Semafor"
+     "Reuters"
     ],
     "outlets": 1,
-    "origins": 0,
+    "origins": 1,
     "independentCount": 1,
     "label": "Single source"
    },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-22T12:04:52Z",
-   "updated": "2026-12-22T12:04:52Z",
-   "url": "https://www.semafor.com/article/12/22/2026/israeli-prime-minister-gadi-eisenkot-readies-for-trump-talks"
-  },
-  {
-   "key": "acd7d9b811",
-   "eventId": "acd7d9b811",
-   "title": "How Iran is keeping trade flowing despite US blockade",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "RU",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T12:00:01Z",
-   "updated": "2026-12-22T12:00:01Z",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/how-iran-is-keeping-trade-flowing-despite-us-blockade"
+   "first": "2026-12-22T12:23:18Z",
+   "updated": "2026-12-22T12:23:18Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmZZeFBxZ1VIQVVBSk1CLTk4eTVNWnBrRi1oX2JFLU5vYUVpbS12QmxFVHBSTklEcm9haFVjQ0tSa1JhaDNGMEFBUC1rdHdId0otTDJfVzJ1ZlNuNzRucEdCa1B0RHNkWXEzUjBSU0MyOEIyT0pPS2o5Z0ZiQ3F1QmVDSUhpQ0RyenlKV0MzcjIxUmVFYk9nX1BaOVNyREZhemFWNHhYaGF6ZGM?oc=5"
   }
  ]
 }
