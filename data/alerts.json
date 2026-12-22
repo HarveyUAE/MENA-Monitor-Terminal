@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-22T19:54:41Z",
+ "generated": "2026-12-22T20:00:57Z",
  "alerts": [
+  {
+   "key": "000c7d7328",
+   "eventId": "000c7d7328",
+   "title": "Iraq’s Oil Smuggling Crackdown Could Make or Break Its Prime Minister",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T20:00:00Z",
+   "updated": "2026-12-22T20:00:00Z",
+   "url": "https://oilprice.com/Geopolitics/Middle-East/Iraqs-Oil-Smuggling-Crackdown-Could-Make-or-Break-Its-Prime-Minister.html"
+  },
   {
    "key": "6c32f90792",
    "eventId": "6c32f90792",
@@ -65,6 +95,38 @@
    "url": "https://maritime-executive.com/article/iran-reports-us-attacks-on-vessels-to-imo-as-it-seeks-to-pressure-blockade"
   },
   {
+   "key": "a8dcb099df",
+   "eventId": "a8dcb099df",
+   "title": "Jerusalem Daily: French FM visits Gaza crossing",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "FR",
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T19:39:23Z",
+   "updated": "2026-12-22T19:39:23Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/jerusalem-daily-french-fm-visits-gaza-crossing?traffic_source=rss"
+  },
+  {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
    "title": "US okays possible sale to Saudi Arabia of missile warning, satellite control systems",
@@ -96,6 +158,37 @@
    "first": "2026-12-22T06:55:54Z",
    "updated": "2026-12-22T19:39:00Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWFZaRzdCV3RWVTdTdzJLM1g3Q3AwY1lnb05OWGs0WE5tYVhVc2JwQmFFNjJ3UmZRT1dwMjJDZ1hIT0hEeUZMQmZmUzd5Rnp4ZDdDcGhCM3ZyZnpOU0t6ZTNUMEkzYzNZenJBVEhNZVEyLTN4a0dnSlpqTHdPaGpYeFpCSUphbzB1aDNLTWthaFJKUFR3aGZia0hiX1lVbURjVS1XaFZ1X0ozdl9GWHUyTHlqci3SAboBQVVfeXFMT2FwRWtDNWlHVDdBVmdrZG9TaHJ4blRHeWhPSXV0dUt2bmlyWVNnTzFBOEo2YXl3QllDSWN4UU1Hb0pqU08ybEJLR0stTnRPbENWX2FXQ0NhQW9id1h2QWNubzE2eWdxdU5DMmFTUUMyTUYxY0R0TkdlZDNPanVZc2NfV1JwZVhON3ZWcEFMWnhnVDVKZ1A0Tlc0cDljY0llYW1hYWhKSlJTSndWRjZ1azdud21Ob2U5WU5B?oc=5"
+  },
+  {
+   "key": "b458280f0b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The Peninsula"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:02:42Z",
+   "updated": "2026-12-22T19:37:33Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
    "key": "5bfbc2b10d",
@@ -190,35 +283,6 @@
    "url": "https://www.bloomberg.com/news/videos/2026-12-22/miller-expects-successful-eisenkot-trump-meeting-video"
   },
   {
-   "key": "ac343a5271",
-   "eventId": "ac343a5271",
-   "title": "LNG carrier jointly owned by Qatar’s Nakilat hit by ‘unidentified object’ in Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T19:09:59Z",
-   "updated": "2026-12-22T19:09:59Z",
-   "url": "https://www.aa.com.tr/en/middle-east/lng-carrier-jointly-owned-by-qatar-s-nakilat-hit-by-unidentified-object-in-gulf/4167778"
-  },
-  {
    "key": "b9a6536299",
    "eventId": "b9a6536299",
    "title": "Israel Kills Islamic Jihad, Hamas Commanders",
@@ -280,34 +344,6 @@
    "first": "2026-12-22T11:48:58Z",
    "updated": "2026-12-22T19:05:00Z",
    "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "b458280f0b",
-   "eventId": "b458280f0b",
-   "title": "Nakilat announces LNG carrier Al Shamal struck by unidentified object while sailing in Arabian Gulf",
-   "theatre": "opec",
-   "tag": "Energy",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Peninsula"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T19:02:42Z",
-   "updated": "2026-12-22T19:02:42Z",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORHAxLXU5cWtwWjNzbm04VTZsNDhkOFoxRWJqWHVCdjJmcEpMQkxnSnFwM1R4S296andxeWEtUFBMSGRjVFZyeExFcEhEaGF1aTRFVTRoQ3hhc1ZETWhQWThtY0wzNEVCZUJJVDA0SDUzMWVKTVpFUnRDNXlsWUVCb1BtemZHOVRXUmF2TUNDbDlPRHM3OGFETWZON0QyWDhHdFdrZkt2WGJ1UDA4bzJsTFJ5WUk0NlBXaHExOW53YzdEYVBaZnBPSThrWnI3WVBPeDlyWUtOQ0Q0XzUwYkJ5LXFn?oc=5"
   },
   {
    "key": "a8bd6e8038",
@@ -466,9 +502,9 @@
    "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
   },
   {
-   "key": "a574822b8f",
+   "key": "ecb415fcd2",
    "eventId": "16e785223d",
-   "title": "Kuwait intercepts Iranian drone, missiles over one week after last attack",
+   "title": "Kuwait condemns Iran attacks after IRGC says it hit US Patriot missile site",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -482,24 +518,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 18,
+    "newsrooms": 17,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 18,
+    "outlets": 17,
     "origins": 0,
-    "independentCount": 16,
-    "label": "Confirmed by 16 newsrooms"
+    "independentCount": 15,
+    "label": "Confirmed by 15 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T06:48:54Z",
+   "first": "2026-12-22T07:46:55Z",
    "updated": "2026-12-22T18:52:13Z",
-   "url": "https://www.khaleejtimes.com/world/gulf/kuwait-intercepts-iranian-drone-missiles-december-22"
+   "url": "https://www.aljazeera.com/news/2026/12/22/irans-irgc-says-it-hits-us-patriot-missile-site-at-kuwait-military?traffic_source=rss"
   },
   {
    "key": "736ed328b7",
@@ -627,39 +663,6 @@
    "url": "https://www.aa.com.tr/en/middle-east/un-reports-clear-progress-in-talks-with-iran-on-strait-of-hormuz-mechanism/4167750"
   },
   {
-   "key": "642a4f3623",
-   "eventId": "642a4f3623",
-   "title": "Eisenkot to gift Trump olive tree crafted from Hamas rockets atop rock from Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-22T17:55:34Z",
-   "updated": "2026-12-22T18:33:34Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVG80QjJIN0hiV1hhY252NE4wSmppY2kzalNuQmpIWjc3UWNBeWdCMTBhejMzRDhMU0NOd3BLYmlwMEtrSS14VnNvYnBkNFMtRWxSdEtxSURLMkJPQ3Q5T2RZM2p4NGViNW9uWnlxV0dGUTJvZTFkX1ZRNGN2TWRPUWJpeTBhQWRheEdCYzRYdU1CX2d3QkgzLXNNYXllS19EQ3lidEthbVhVdkxacjQzREZwcVZDbzU5aHZfS1NRcFc1N0Yz?oc=5"
-  },
-  {
    "key": "15bf9d615b",
    "eventId": "15bf9d615b",
    "title": "2026 Year in Review: How closure of the Strait of Hormuz disrupted the global economy",
@@ -718,37 +721,6 @@
    "first": "2026-12-22T15:50:33Z",
    "updated": "2026-12-22T18:01:51Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/fifth-baby-dies-from-cold-as-israel-restricts-aid-to-gaza?traffic_source=rss"
-  },
-  {
-   "key": "2b824fa3f2",
-   "eventId": "2b824fa3f2",
-   "title": "Eisenkopt To Give Trump Sculpture Honoring Son Killed In Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "i24NEWS"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T17:58:30Z",
-   "updated": "2026-12-22T17:58:30Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNFZqWGlnckVrdEo3MUM2cXJSUF94N2cxQnZkd1NRWmxEamxRU2ZTM09VOFJjQ01wY3lzRGZIajJmRVdTV184dUsyMjBkSnJHMVdXbjRRdm9fTnF2WDVIcFRxN2dseU1zRHh4eDlneTQ4azFCUzVjNEV1UEszLWNVeTBnampBMXY5YzVVT1Y0cXdRS2k4V1hfQWl0eGg2QjBTU29va19nT19oeWJDa2FfVl9EbWE?oc=5"
   },
   {
    "key": "09ffed5ed9",
@@ -943,6 +915,35 @@
    "first": "2026-12-22T08:25:00Z",
    "updated": "2026-12-22T15:49:42Z",
    "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/"
+  },
+  {
+   "key": "83101f2d49",
+   "eventId": "83101f2d49",
+   "title": "Four oil violating tankers explode in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:42:57Z",
+   "updated": "2026-12-22T15:36:31Z",
+   "url": "https://en.mehrnews.com/news/250298/Four-oil-violating-tankers-explode-in-Strait-of-Hormuz"
   }
  ]
 }
