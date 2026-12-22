@@ -1,6 +1,167 @@
 {
- "generated": "2026-12-22T14:30:47Z",
+ "generated": "2026-12-22T14:46:01Z",
  "alerts": [
+  {
+   "key": "f757f14001",
+   "eventId": "f757f14001",
+   "title": "Another offending tanker catches fire in Strait of Hormuz: Iranian Navy",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T09:39:09Z",
+   "updated": "2026-12-22T14:42:57Z",
+   "url": "https://en.irna.ir/news/86356754/Another-offending-tanker-catches-fire-in-Strait-of-Hormuz-Iranian"
+  },
+  {
+   "key": "b363804a52",
+   "eventId": "269c11f0e9",
+   "title": "Three Iranians killed in drone strike in Iraq",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US",
+    "IL",
+    "LB",
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times",
+     "Reuters"
+    ],
+    "outlets": 11,
+    "origins": 2,
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-21T21:00:59Z",
+   "updated": "2026-12-22T14:38:51Z",
+   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
+  },
+  {
+   "key": "82527a87e2",
+   "eventId": "d9adc44c58",
+   "title": "UAE strongly condemns Houthi attack on Jazan Port",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "IR",
+    "KW",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Maritime Executive"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T19:13:42Z",
+   "updated": "2026-12-22T14:31:45Z",
+   "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-houthi-attack-on-jazan-port-1.500791948"
+  },
+  {
+   "key": "bee3e72b7b",
+   "eventId": "bee3e72b7b",
+   "title": "Worsening conditions in Gaza, West Bank require $4.6 billion in aid: UN",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UN News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T14:31:19Z",
+   "updated": "2026-12-22T14:31:19Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5BaGNNTmQ4VjVsdG02RERYeWxMdE45Yzdzc0YwZTNLTUJkWVE3eXg0SHM4NmVRN2NMQm52QWZ0eFlFNC01RmNLdGk0ekJ1V0hkYjJ6VkNiUQ?oc=5"
+  },
+  {
+   "key": "0854f7e173",
+   "eventId": "0854f7e173",
+   "title": "Kenya Opens Public Consultations on Proposed Tax Treaty With Morocco",
+   "theatre": "maghreb",
+   "tag": "Negotiations",
+   "countries": [
+    "MA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Morocco World News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T14:26:15Z",
+   "updated": "2026-12-22T14:26:15Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOT1I0eFBTV01TZE0yOV9qdDd0WnkwY1ZDbC1ZR05QcHZMUVd2cV84M09iS2dHV1RmUzRjczNsUXVLQkNjNDB3c2ZaUFI4Vi1JN0JmaUYxX3EwRm5NLTlUc0lyU3JoYmxhWm16RWg5cE5BS2hSVVcxb2hENldmdlItdFZ0ZGVnUEVCVWV1bHRLTHdWRDhWTmFsOGJiRXVNRF9rYVVxWmZvNXdiUFNwTVlFTm96RjlsM1BI?oc=5"
+  },
   {
    "key": "f62b4f7398",
    "eventId": "f62b4f7398",
@@ -185,76 +346,37 @@
    "url": "https://www.middleeasteye.net/news/oman-threatens-deport-former-guantanamo-bay-detainees-yemen"
   },
   {
-   "key": "82527a87e2",
-   "eventId": "d9adc44c58",
-   "title": "UAE strongly condemns Houthi attack on Jazan Port",
-   "theatre": "redsea",
+   "key": "7620bca230",
+   "eventId": "7620bca230",
+   "title": "GCC Secretary-General Condemns Repeated Iranian Attacks on Kuwait",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "SA",
-    "YE",
-    "AE",
     "IR",
     "KW",
-    "GB"
+    "SA"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Maritime Executive"
+     "Asharq Al-Awsat",
+     "Saudi Gazette"
     ],
-    "outlets": 8,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-21T19:13:42Z",
-   "updated": "2026-12-22T14:18:00Z",
-   "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-houthi-attack-on-jazan-port-1.500791948"
-  },
-  {
-   "key": "b363804a52",
-   "eventId": "269c11f0e9",
-   "title": "Three Iranians killed in drone strike in Iraq",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US",
-    "IL",
-    "LB",
-    "AE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times",
-     "Reuters"
-    ],
-    "outlets": 11,
-    "origins": 2,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-21T21:00:59Z",
-   "updated": "2026-12-22T14:15:11Z",
-   "url": "https://www.ft.com/content/29854c6c-72c0-421f-a583-62d4f7ea1e6f?syn-25a6b1a6=1"
+   "first": "2026-12-22T08:57:56Z",
+   "updated": "2026-12-22T14:15:36Z",
+   "url": "https://english.aawsat.com/node/5355621"
   },
   {
    "key": "b9fd5d7970",
@@ -441,40 +563,6 @@
    "first": "2026-12-22T13:31:43Z",
    "updated": "2026-12-22T13:48:05Z",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaTNrcHdmdVdadHgxdS1CZ18yRTJVZUY5S1UzUUNCdnN2N2JqMEdJNWxlU3p0T0o5dV9wcDkxRjJEeG1xa29JQzNQVkFNdXBDUThlU2wzU3BhUlF5UDNDbTltc19jQ3RQLWFERUl4VG9ieE01T00wTG1CeGUyNFZNSXFuaUxYQzJJRWtnREMtaFBBd190VTJ2eWJhSHI4bFQ4WUZ3ZFhQb0ozclhxSnJYVi1ZTUM1NF83NXdTNTFmN0c?oc=5"
-  },
-  {
-   "key": "d1e2f95d76",
-   "eventId": "d1e2f95d76",
-   "title": "Revolutionary Guards, Iraq militia commander killed in Iraq attack, regional officials and Iranian media say",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "AE",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "regional officials and Iranian media",
-    "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T10:46:31Z",
-   "updated": "2026-12-22T13:43:32Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/revolutionary-guards-iraq-militia-commander-killed-iraq-attack-regional-officials"
   },
   {
    "key": "674489246c",
@@ -703,7 +791,7 @@
   {
    "key": "8f4881db3f",
    "eventId": "8f4881db3f",
-   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
+   "title": "Saudi-led coalition says destroyed drone heading towards western Saudi Arabia",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -712,25 +800,26 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
+    "status": "attributed",
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
+     "Khaleej Times",
+     "Al Jazeera English"
     ],
-    "outlets": 6,
+    "outlets": 9,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "speaker": "Saudi-led coalition",
+    "independentCount": 8,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-21T22:49:16Z",
    "updated": "2026-12-22T13:30:04Z",
-   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-22-2026"
   },
   {
    "key": "d50fd7498f",
@@ -854,102 +943,6 @@
    "first": "2026-12-22T13:13:31Z",
    "updated": "2026-12-22T13:13:31Z",
    "url": "https://www.iraqinews.com/iraq/two-tankers-targeted-near-basra-oil-terminal-sts-suspended-december-22-2026/"
-  },
-  {
-   "key": "16e785223d",
-   "eventId": "16e785223d",
-   "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IR",
-    "QA",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-21T21:48:00Z",
-   "updated": "2026-12-22T13:13:01Z",
-   "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022"
-  },
-  {
-   "key": "9252d23d27",
-   "eventId": "9252d23d27",
-   "title": "Another commercial vessel struck in Gulf of Oman",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T13:07:19Z",
-   "updated": "2026-12-22T13:07:19Z",
-   "url": "https://en.mehrnews.com/news/250296/Another-commercial-vessel-struck-in-Gulf-of-Oman"
-  },
-  {
-   "key": "410b239aa0",
-   "eventId": "410b239aa0",
-   "title": "London protesters target Israeli donut shop over military links",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T13:04:39Z",
-   "updated": "2026-12-22T13:04:39Z",
-   "url": "https://www.newarab.com/news/london-protesters-target-israeli-donut-shop-over-military-links"
   }
  ]
 }
