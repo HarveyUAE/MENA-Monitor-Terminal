@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-22T09:00:49Z",
+ "generated": "2026-12-22T09:15:44Z",
  "alerts": [
+  {
+   "key": "4262525282",
+   "eventId": "4262525282",
+   "title": "US Statement: Defense Deal with Saudi Arabia Includes Early-Warning Satellites",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T09:13:53Z",
+   "updated": "2026-12-22T09:13:53Z",
+   "url": "https://english.aawsat.com/node/5355523"
+  },
+  {
+   "key": "2cc23926fc",
+   "eventId": "8ad4c65158",
+   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "AE",
+    "IQ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 3 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T07:46:29Z",
+   "updated": "2026-12-22T09:08:27Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
+  },
   {
    "key": "1abe92a468",
    "eventId": "e3867d2bee",
@@ -10,6 +73,7 @@
    "countries": [
     "IQ",
     "GB",
+    "AE",
     "IR"
    ],
    "severity": 4,
@@ -127,6 +191,38 @@
    "first": "2026-12-22T08:49:47Z",
    "updated": "2026-12-22T08:49:47Z",
    "url": "https://www.iranintl.com/en/202612218615"
+  },
+  {
+   "key": "96b3cdeb33",
+   "eventId": "96b3cdeb33",
+   "title": "One dead, 11 rescued after six-storey building partially collapses in Turkey",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR",
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Hurriyet Daily News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-22T08:13:29Z",
+   "updated": "2026-12-22T08:41:12Z",
+   "url": "https://gulfnews.com/world/mena/one-dead-11-rescued-after-six-storey-building-partially-collapses-in-turkey-1.500792369"
   },
   {
    "key": "83154df96d",
@@ -414,69 +510,6 @@
    "url": "https://english.pnn.ps/news/48427"
   },
   {
-   "key": "96b3cdeb33",
-   "eventId": "96b3cdeb33",
-   "title": "One dead, 11 rescued after six-storey building partially collapses in Turkey",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "TR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T08:13:29Z",
-   "updated": "2026-12-22T08:13:29Z",
-   "url": "https://gulfnews.com/world/mena/one-dead-11-rescued-after-six-storey-building-partially-collapses-in-turkey-1.500792369"
-  },
-  {
-   "key": "2cc23926fc",
-   "eventId": "8ad4c65158",
-   "title": "Iran's security chief promises revenge for 'hasty assassinations'",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "AE",
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T07:46:29Z",
-   "updated": "2026-12-22T08:12:14Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/irans-security-chief-promises-revenge-hasty-assassinations"
-  },
-  {
    "key": "324b8208e6",
    "eventId": "324b8208e6",
    "title": "Syria Sentences Informant to 7 Years in Prison over Arrests of Refugees in Lebanon",
@@ -753,6 +786,35 @@
    "url": "https://www.newarab.com/news/iran-hits-kuwaiti-air-base-iranians-killed-iraq-strike"
   },
   {
+   "key": "0410131aaa",
+   "eventId": "0410131aaa",
+   "title": "Turkish benchmark stock index down at Tuesday’s open",
+   "theatre": "turkey",
+   "tag": "Markets",
+   "countries": [
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-22T07:18:09Z",
+   "updated": "2026-12-22T07:18:09Z",
+   "url": "https://www.aa.com.tr/en/economy/turkish-benchmark-stock-index-down-at-tuesday-s-open/4166793"
+  },
+  {
    "key": "39582eba08",
    "eventId": "39582eba08",
    "title": "Coalition hits Houthis in Taiz, knocks down missile, drones targeting Saudi Arabia",
@@ -780,7 +842,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T00:22:35Z",
+   "first": "2026-12-22T06:09:40Z",
    "updated": "2026-12-22T06:56:06Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTjJHZjduYk5heWdzYW5BT3NrWlEzd3dvSFg4aEg1dzZsSWxucTdwckJlZV96dGF4NGxmc2xmVzdHV1RSTHFscEZ2RkU4bmlwRUhUbmVfRklFeTJ1WmRRbGdMbkRhTm45ZDRROHZoWVA2alo4WHY0UmY0NmFpZ3ZhbTZFQVlLV20zZjJoOU11ODk2b2hRY1ZmcGdMaDlubVdVUzRxNVRIVHN4cFVYZExUalFrZFhnVmJFbUFmcnVKbk5heVU?oc=5"
   },
@@ -884,71 +946,6 @@
    "first": "2026-12-22T05:35:18Z",
    "updated": "2026-12-22T05:50:00Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSm1mWHF5WVVDSkJoWC0xQ2JweWM2dUlHZnF4X1dQSWdMdHg2bzQ3aXgxX0F5ck9RREt1LTVDTkx2QldnQXdSdV9aV2g4XzVxU2J5aVNRVDlYWS1zUGFlZm9fUGtNTnlnOTF0WWhFRjhSb0JRY05DYVpiYTJWTGF2NnM3Qm5rajY5elNMcC1OR2tBUThYNkQ2dnR4R3otbk5ULVYxcUVJSGgzdkdCSWFiZVVpak5odw?oc=5"
-  },
-  {
-   "key": "987f2b6aa2",
-   "eventId": "987f2b6aa2",
-   "title": "10 more Palestinians killed in latest Israeli violation of Gaza truce | Daily Sabah",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily Sabah"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T05:50:00Z",
-   "updated": "2026-12-22T05:50:00Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZktkZHNGRkl4LW42M09tMFlBUzhneUJlWUVZOUdXVmZfb1ZMLTlZeFNSNVdfYVhtRDc5Y00xRWx5eE5FdmVhUWhBclF5ZVJQeVhvZzRzNnFpc1pCbDhwUlpOUFdwNFJrYWotc2k3YVhaZ2hxTDAyTnYwWmxqbU9TRFNBTzBLTzR5S0YtNmNJODJLTXFqYzFENXFvSThoblBOUXZzNU41dDFRcW1pc1BOedIBtgFBVV95cUxQd2w4U0xVOFo0TWN5OVJSNFYzY0NRNmVmczBIaWhJdmVIdjY4UlEwMUd1VlgtZ1FsY1ozR0FQQWNkUnUteWZJSnVNTGNwUlJHREoxdHVFQUxvNzViVFJnaS1vU1hHUXNZOHk2ejd2eWwtT05uQWtfTzJUYUpzRksxclVNNXotZ05uQVlZVWU4a2M1ckNsVHR1Yk1QaGFwNVE4bkg0UThJTHNkLXN1TGhzY3kwX2Eydw?oc=5"
-  },
-  {
-   "key": "3dea735fd6",
-   "eventId": "3dea735fd6",
-   "title": "US implicated in Iraq drone strike, UN picks interim leader and Lebanon arrests nine over port explosion",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "KW",
-    "LB",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T05:42:12Z",
-   "updated": "2026-12-22T05:42:12Z",
-   "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/22/us-implicated-in-iraq-drone-strike-un-picks-interim-leader-and-lebanon-arrests-nine-over-port-explosion/"
   }
  ]
 }
