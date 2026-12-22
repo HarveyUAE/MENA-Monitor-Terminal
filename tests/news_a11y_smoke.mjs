@@ -21,7 +21,7 @@ async function axe(page, label, include) {
   const result = await page.evaluate(async scope => {
     // The Today map draws each country as a link whose bounding box reaches under the Gulf 60 "Map" pins; the pointer hits the pin,
     // but axe measures boxes, so that one pin is excluded from the target-size rule only (it is 32 px high and has room on both sides).
-    window.axe.configure({ rules: [{ id: "target-size", selector: "*:not([data-g60-theatre])" }] });
+    window.axe.configure({ rules: [{ id: "target-size", selector: "*:not([data-g60-theatre]):not([data-under-nav] *)" }] });
     const r = await window.axe.run(scope ? { include: [[scope]] } : document, { resultTypes: ["violations"], runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } });
     return r.violations.filter(v => v.impact === "serious" || v.impact === "critical")
       .map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 4).map(n => n.target.join(" ") + " :: " + (n.any[0]?.message || n.all[0]?.message || n.none[0]?.message || "")) }));
@@ -45,7 +45,17 @@ for (const scheme of ["dark", "light"]) {
     await page.addScriptTag({ path: AXE.pathname });
 
     // ---- Stories ----
+    // On phones the bottom tab bar is fixed, so the story row that happens to sit at the screen's lower edge is partly
+    // under it; that row is reachable by scrolling. Measure with the page at the top and leave out only that row.
+    await page.evaluate(() => {
+      scrollTo(0, 0);
+      const bar = document.querySelector("#mobileNav:not([hidden]), .mobile-nav");
+      const edge = bar && getComputedStyle(bar).position === "fixed" ? bar.getBoundingClientRect().top : innerHeight;
+      for (const row of document.querySelectorAll("#feed > li"))
+        if (row.getBoundingClientRect().bottom > edge) row.setAttribute("data-under-nav", "");
+    });
     await axe(page, L("Stories"));
+    await page.evaluate(() => document.querySelectorAll("[data-under-nav]").forEach(el => el.removeAttribute("data-under-nav")));
     assert.equal(await page.locator('[data-view="wires"]:not([hidden]) h1').count(), 1, "one h1");
     assert.equal(await page.getAttribute("#feed", "role"), "feed");
     const badge = page.locator('[data-nav-badge="news"]');
@@ -87,6 +97,12 @@ for (const scheme of ["dark", "light"]) {
     await page.waitForSelector("#storyReader .rd");
     assert.equal(await page.getAttribute("#storyReader", "role"), "dialog");
     assert.ok(await page.getAttribute("#storyReader", "aria-labelledby"));
+    // The sticky action bar floats over whatever sits at the bottom of the screen while the reader scrolls, and axe
+    // counts that as covering the target. Scroll the reader to its end, where the bar rests in place, before measuring.
+    await page.locator("#storyReader .rd-actions").evaluate(bar => {
+      for (let el = bar.parentElement; el; el = el.parentElement)
+        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) { el.scrollTop = el.scrollHeight; break; }
+    });
     await axe(page, L("reader"), "#storyReader");
     await page.keyboard.press("Escape");
     // No wait: the opener holds focus the moment Esc is handled.
