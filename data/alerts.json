@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-22T23:47:50Z",
+ "generated": "2026-12-23T00:00:47Z",
  "alerts": [
+  {
+   "key": "155224d02c",
+   "eventId": "155224d02c",
+   "title": "Iran says 3rd oil tanker caught fire after striking naval mine east of Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T23:53:33Z",
+   "updated": "2026-12-22T23:53:33Z",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWlgtMkkxSXVhdFVKUzluV0JEcVRPRmFaMlNjMXYzSjRiR2sxWGpuQ2tOR2ljTEhLWFo0TlFfX051aFp5OUNWYk5QM01KZkdZLXRNTWJtNnVtdjlUejBpQk82NjBPWEZseE50ZDhwM3dZTG1Held6Yjk1TG5KdlV0RlNJN0lzQkQzd0tyR01sWVM2V255bWVMb29KOVRpcE1MSWI2ZDJCNER2STQwMEZ2Nml4ZWNCbHNienNpdUFJYUpzRHp6MkI3Z3ZYbElZLVN1cTZZMkV3?oc=5"
+  },
+  {
+   "key": "1473b8f1b4",
+   "eventId": "1473b8f1b4",
+   "title": "UN reports ‘clear progress’ on Hormuz mechanism after Tehran talks",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-22T22:12:46Z",
+   "updated": "2026-12-22T23:45:19Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-reports-clear-progress-hormuz-mechanism-after-tehran-talks"
+  },
   {
    "key": "469393b69f",
    "eventId": "469393b69f",
@@ -159,35 +219,6 @@
    "url": "https://english.aawsat.com/node/5355756"
   },
   {
-   "key": "1473b8f1b4",
-   "eventId": "1473b8f1b4",
-   "title": "UN reports ‘clear progress’ on Hormuz mechanism after Tehran talks",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T22:12:46Z",
-   "updated": "2026-12-22T22:12:46Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-reports-clear-progress-hormuz-mechanism-after-tehran-talks"
-  },
-  {
    "key": "ed09583663",
    "eventId": "d77bfa572e",
    "title": "Tanker hit near Iraq’s Basrah Oil Terminal, UKMTO says",
@@ -219,92 +250,6 @@
    "first": "2026-12-22T09:39:31Z",
    "updated": "2026-12-22T22:12:09Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5"
-  },
-  {
-   "key": "324c21998e",
-   "eventId": "324c21998e",
-   "title": "Speculators reduce net-long positions in Brent",
-   "theatre": "opec",
-   "tag": "Energy",
-   "countries": [],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hellenic Shipping News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T22:00:02Z",
-   "updated": "2026-12-22T22:00:02Z",
-   "url": "https://www.hellenicshippingnews.com/speculators-reduce-net-long-positions-in-brent-7/"
-  },
-  {
-   "key": "5c4dd5d7f2",
-   "eventId": "5c4dd5d7f2",
-   "title": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
-   "theatre": "opec",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T21:55:07Z",
-   "updated": "2026-12-22T21:55:07Z",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcVM3V3BVbUxUZ3VzVW1Pdm9lN2d1QTNScGdsVTFZajg0OHQ1R0lJWkJWTTNPZHptbGhkYXZnZzJXQjVmcVJsODNzRTVyUVpYNEZvUmotVk95VGI1dGxJUE52WWNwZ1NzbG1sM1hpQnNnMjl3amNMMnJ3VTQ2TXZrbXVjVQ?oc=5"
-  },
-  {
-   "key": "ebe43756ab",
-   "eventId": "ebe43756ab",
-   "title": "Israeli drones hit homes in southern Lebanon as warplanes strike Bint Jbeil district",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-22T21:50:47Z",
-   "updated": "2026-12-22T21:50:47Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-drones-hit-homes-in-southern-lebanon-as-warplanes-strike-bint-jbeil-district/4167896"
   },
   {
    "key": "1cf77d03a1",
@@ -400,35 +345,6 @@
    "first": "2026-12-22T20:50:00Z",
    "updated": "2026-12-22T20:50:00Z",
    "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests"
-  },
-  {
-   "key": "cbab37dcf5",
-   "eventId": "cbab37dcf5",
-   "title": "10 children with cancer die amid Houthi siege of Yemen’s Taiz: Health official",
-   "theatre": "redsea",
-   "tag": "Humanitarian",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T20:28:04Z",
-   "updated": "2026-12-22T20:28:04Z",
-   "url": "https://www.aa.com.tr/en/middle-east/10-children-with-cancer-die-amid-houthi-siege-of-yemen-s-taiz-health-official/4167821"
   },
   {
    "key": "b458280f0b",
@@ -719,23 +635,22 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "IR"
+    "PS"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -930,6 +845,100 @@
    "first": "2026-12-22T15:30:28Z",
    "updated": "2026-12-22T15:30:28Z",
    "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
+  },
+  {
+   "key": "cca1f7fa76",
+   "eventId": "cca1f7fa76",
+   "title": "Gaza Death Toll Rises to 74,956 Since Start of Israeli Offensive",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T15:23:40Z",
+   "updated": "2026-12-22T15:23:40Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
+  },
+  {
+   "key": "4c7d653c48",
+   "eventId": "4c7d653c48",
+   "title": "At least four oil tankers hit off Iraq, UAE as attacks on Gulf shipping escalate",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:38:04Z",
+   "updated": "2026-12-22T14:57:48Z",
+   "url": "https://www.jpost.com/middle-east/article-919027"
+  },
+  {
+   "key": "6c1076b57e",
+   "eventId": "6c1076b57e",
+   "title": "Four Ships Attacked off UAE and Iraq as Maritime Confrontation Grows",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T14:43:03Z",
+   "updated": "2026-12-22T14:43:03Z",
+   "url": "https://www.kurdistan24.net/en/story/962053/four-ships-attacked-off-uae-and-iraq-as-maritime-confrontation-grows"
   }
  ]
 }
