@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-23T15:45:49Z",
+ "generated": "2026-12-23T16:00:51Z",
  "alerts": [
+  {
+   "key": "1ef6eaa7c4",
+   "eventId": "1ef6eaa7c4",
+   "title": "Saudi Crown Prince Congratulates Prime Minister of Commonwealth of Dominica on Re-election",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T15:47:55Z",
+   "updated": "2026-12-23T15:47:55Z",
+   "url": "https://english.aawsat.com/node/5356079"
+  },
   {
    "key": "acd451b27c",
    "eventId": "acd451b27c",
@@ -94,6 +124,37 @@
    "first": "2026-12-23T15:37:56Z",
    "updated": "2026-12-23T15:37:56Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVBQYmVWVU5ONGZHQ0M3akh2dUFqM2pXSTdLeXZ2ekNhdG1mWVhuT2F4N21kYlNQUUNpakdUandkVmM4UlEwaHJQVk1lY3BBeGNtNFB1UVdodk1Gd2JXdE8tMDNOWkhHNTFVVFdMT1hfZV9ZV3pTalR3WEhINnJ1UzF2TV9hTkhPZjU2RkVVbFphUkM0NVBBc1Y3dFhtWTVMeUlFYmtDQnQ1YzFyWWhLV05SLTk?oc=5"
+  },
+  {
+   "key": "90223c213c",
+   "eventId": "90223c213c",
+   "title": "Two oil tankers attacked off Iraq's Basra port",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Kurdistan24"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T13:34:00Z",
+   "updated": "2026-12-23T15:33:38Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5"
   },
   {
    "key": "60fd5fe18a",
@@ -284,67 +345,6 @@
    "url": "https://www.middleeasteye.net/news/egypt-refuses-entry-hundreds-approved-urgent-medical-evacuation-gaza"
   },
   {
-   "key": "e2beba1466",
-   "eventId": "e2beba1466",
-   "title": "Syria Sentences Ex-officer to Death for Prison Atrocities",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "SY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T13:55:27Z",
-   "updated": "2026-12-23T15:09:17Z",
-   "url": "https://english.aawsat.com/node/5356062"
-  },
-  {
-   "key": "90223c213c",
-   "eventId": "90223c213c",
-   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T13:34:00Z",
-   "updated": "2026-12-23T15:07:08Z",
-   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
-  },
-  {
    "key": "e248373b78",
    "eventId": "e248373b78",
    "title": "Two vessels in Iraqi waters targeted amid growing maritime attacks",
@@ -466,38 +466,6 @@
    "first": "2026-12-23T14:35:13Z",
    "updated": "2026-12-23T14:35:13Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-natural-gas-carrier-catches-fire-after-hitting-sea-mine-in-hormuz/4168863"
-  },
-  {
-   "key": "05264c33b3",
-   "eventId": "05264c33b3",
-   "title": "IDF, Shin Bet kill Palestinian Islamic Jihad's naval chief in Gaza City strike",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The Times of Israel"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T13:57:06Z",
-   "updated": "2026-12-23T14:30:01Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1FRk1RbEJ3RG93RnFfWGJjQTZqTFJkT1A5eVVHbzBTNzA0OHJ4dnF5blNtaDJ6VTVVSFJ1MzdKWTBXQW1wSzhKbXR2N2pXeTUtek90c01IM0tsNUJoaGU5TVhvN0RDbzBrSkJVMUpR?oc=5"
   },
   {
    "key": "6d67087c44",
@@ -622,37 +590,6 @@
    "first": "2026-12-23T14:01:42Z",
    "updated": "2026-12-23T14:01:42Z",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBndk1QZjdFN3QxQlRsY0lQajhnTkxFZ3FmVVVyLVVmQzZONnVmLXJsdzZmR0t4QVBDSGtYRFR2S1QwOG0tT2I4RjBLZ2djbW94U1FnOGRidWZ5ZnI2b3pyUVFsaGduVlNlbkJPY1Z3?oc=5"
-  },
-  {
-   "key": "d1902bb6f5",
-   "eventId": "d1902bb6f5",
-   "title": "Iran's Oil Blockade Could Reignite the War, DBS Warns",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "OilPrice"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T14:00:00Z",
-   "updated": "2026-12-23T14:00:00Z",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Oil-Blockade-Could-Reignite-the-War-DBS-Warns.html"
   },
   {
    "key": "fff11df363",
@@ -933,6 +870,70 @@
    "first": "2026-12-23T11:15:33Z",
    "updated": "2026-12-23T11:15:33Z",
    "url": "https://iranwire.com/en/news/161966-iran-human-rights-says-at-least-136-protesters-from-late-2025-uprising-face-execution/"
+  },
+  {
+   "key": "882f58354b",
+   "eventId": "882f58354b",
+   "title": "IDF confirms strike on underground Hezbollah missile plant deep inside Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "IDF",
+    "independentCount": 2,
+    "label": "Attributed to IDF, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T10:46:48Z",
+   "updated": "2026-12-23T11:02:59Z",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeGctS0pyQ0NPaU1RYzAzQy1XdGhpSk42Z3VpSE8tTnlyMFc2R1BKWXVrSXdXb3NIcmRtNzhNYko4MDZIQ3BmUklrOENEUG40Nm4zanZkSUl1SVRIQ3RrVjNxOXFQWU4tNXF5UnBBbFkwT3JBVGFCbzFBeTlaMkFUQ3NUZDIyZ0xLNTlMVWUwNkxZYWpEZkE3YVVVZ3g3ZF9QTU1ZRVktbXRkcjlMVENJQUx6ZEFBRDR0NkEtT3JrcXdRdw?oc=5"
+  },
+  {
+   "key": "3b0b94cac3",
+   "eventId": "3b0b94cac3",
+   "title": "Iraq taps Iran-allied militia chief to help halt escalating strikes on oil tankers - analysis",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T10:41:46Z",
+   "updated": "2026-12-23T10:41:46Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919118"
   }
  ]
 }
