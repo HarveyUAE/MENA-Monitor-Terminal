@@ -31,8 +31,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Offline unit tests
-        run: python -m unittest discover -s scripts -p test_connector_shadow.py
-      - name: Run Exa-only discovery shadow
+        run: |
+          python -m unittest discover -s scripts -p test_connector_shadow.py
+          python -m unittest discover -s scripts -p test_official_matches.py
+      - name: Match official feeds, then ask Exa about the rest
         env:
           MENA_CONNECTOR_SHADOW_ENABLED: ${{ vars.MENA_CONNECTOR_SHADOW_ENABLED }}
           MENA_FMP_SHADOW_ENABLED: ${{ vars.MENA_FMP_SHADOW_ENABLED }}
@@ -43,10 +45,16 @@ jobs:
         run: |
           args=()
           if [ "$MODE" = live ]; then args+=(--live); fi
-          python scripts/connector_shadow.py --output "$RUNNER_TEMP/connector-shadow.json" "${args[@]}"
+          python scripts/connector_shadow.py --output "$RUNNER_TEMP/connector-shadow.json" --scorecard "$RUNNER_TEMP/connector-scorecard.json" "${args[@]}"
       - name: Retain metadata-only shadow results
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: connector-shadow
           path: ${{ runner.temp }}/connector-shadow.json
           retention-days: 1
+      - name: Keep the scorecard for the 30-event review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: connector-scorecard
+          path: ${{ runner.temp }}/connector-scorecard.json
+          retention-days: 90
