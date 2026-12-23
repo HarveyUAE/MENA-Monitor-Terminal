@@ -1,44 +1,44 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T19:30:41Z",
- "expiresAt": "2026-12-23T22:30:41Z",
+ "generatedAt": "2026-12-23T20:30:38Z",
+ "expiresAt": "2026-12-23T23:30:38Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf Tanker Attacks and Energy Transport Risks",
+   "headline": "Iraq and Regional Partners Pursue Gulf Diplomacy",
    "what": {
-    "text": "Middle East Eye reported that Qatar condemned an Iranian attack on a tanker, while Shafaq News reported that Iraqi oil exports continue despite tanker attacks near Basra.",
+    "text": "Anadolu Agency reports that Russia and Iraq called for diplomatic efforts to prevent renewed conflict in the Persian Gulf.",
+    "refs": [
+     1
+    ]
+   },
+   "why": {
+    "text": "Renewed diplomatic consultations could signal an effort by Baghdad and international partners to safeguard regional stability and national sovereignty.",
     "refs": [
      0,
      1
     ]
    },
-   "why": {
-    "text": "Further maritime incidents could heighten diplomatic tensions among Gulf states and disrupt commercial navigation near export terminals.",
+   "watch": {
+    "text": "Official communiques or joint statements from Iraqi talks with foreign envoys would show whether diplomatic consensus emerges.",
     "refs": [
      0
-    ]
-   },
-   "watch": {
-    "text": "Subsequent official statements on navigation security and updates regarding crude loading operations will show the extent of regional disruption.",
-    "refs": [
-     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/qatar-condemns-iranian-attack-tanker",
-   "title": "Qatar condemns Iranian attack on tanker",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-23T19:11:38Z"
+   "url": "https://shafaq.com/en/Iraq/Al-Zaidi-stresses-Iraqi-sovereignty-in-talks-with-UK-envoy",
+   "title": "Al-Zaidi stresses Iraqi sovereignty in talks with UK envoy",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-23T20:11:04Z"
   },
   {
-   "url": "https://shafaq.com/en/Economy/Iraqi-oil-exports-continue-despite-Basra-tanker-attacks-5",
-   "title": "Iraqi oil exports continue despite Basra tanker attacks",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-23T19:07:51Z"
+   "url": "https://www.aa.com.tr/en/middle-east/russia-iraq-urge-diplomatic-efforts-to-prevent-renewed-fighting-in-persian-gulf/4169157",
+   "title": "Russia, Iraq urge diplomatic efforts to prevent renewed fighting in Persian Gulf",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-23T19:46:53Z"
   }
  ]
 }
