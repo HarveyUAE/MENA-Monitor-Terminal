@@ -29,7 +29,7 @@ html.term [data-view="wires"] .news-head .wire-details { margin: 0; }
 .news-lenses { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel); overflow-x: auto; scrollbar-width: none; }
 .news-lenses::-webkit-scrollbar { display: none; }
 .lens-label { font: 600 12px/1 var(--font-data); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); flex: none; margin-inline-end: 2px; }
-.lens-pill { flex: none; border: 1px solid var(--line); background: var(--panel2); color: var(--mute); border-radius: 999px; padding: 3px 11px; min-block-size: 28px; font: 500 14px/1.2 var(--font-reading); cursor: pointer; white-space: nowrap; transition: border-color .12s, color .12s, background .12s; }
+.lens-pill { flex: none; border: 1px solid var(--line); background: var(--panel2); color: var(--mute); border-radius: 999px; padding: 3px 11px; min-block-size: 28px; font: 500 12px/1.2 var(--font-reading); cursor: pointer; white-space: nowrap; transition: border-color .12s, color .12s, background .12s; }
 .lens-pill:hover, .lens-pill:focus-visible { color: var(--ink); border-color: var(--data); }
 .lens-pill[aria-pressed="true"] { color: var(--data); border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, var(--panel)); font-weight: 600; }
 .news-active { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -413,8 +413,8 @@ html.term #wireRegions button.rail-more { padding-left:8px; color:var(--data) }
 #newsMix b { background:color-mix(in srgb,var(--mute) 80%,var(--panel)) }
 #newsMix:empty { display:none }
 html.term #feed .sl-head { background:var(--panel2); padding:7px 14px; border-bottom:1px solid var(--line); align-items:center }
-html.term #feed .sl-head h3 { color:var(--ink); font-size:16px }
-html.term #feed .sl-head .mute { font:500 14px var(--font-data) }
+html.term #feed .sl-head h3 { color:var(--ink); font-size:14px }
+html.term #feed .sl-head .mute { font:500 12px var(--font-data) }
 html.term #feed .sl-head .sl-unread { color:var(--data) }
 html.term #feed .sc-act:has(.sc-save[aria-pressed=true]) { opacity:1 }
 html.term #feed .sc-act .sc-save[aria-pressed=true] { color:var(--amber) }

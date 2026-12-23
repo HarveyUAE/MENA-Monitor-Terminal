@@ -462,7 +462,7 @@ html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr) minmax
 
 /* Reserve the desktop footprint while the market feed and briefing load. */
 @media (min-width: 1100px) {
-  html.term #regionalTape { min-height: 70px; }
+  html.term #regionalTape { min-height: 86px; }
   html.term:not([data-focus]) #todayFirst { min-height: 495px; }
   html.term #todayStrip { min-height: 245px; }
 }

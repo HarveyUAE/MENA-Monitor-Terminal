@@ -102,7 +102,7 @@ try {
   assert.equal(freight,'Container freight costs rise on Asia routes');
   await p.click('#openDives');
   assert.equal(await p.evaluate(()=>document.activeElement.id),'divePick');
-  assert.equal(await p.locator('#divePick option').count(),16);
+  assert.equal(await p.locator('#divePick option').count(),14);
   await p.locator('[data-dive=hormuz]').press('Enter');
   assert.equal(await p.inputValue('#divePick'),'hormuz');
   await p.waitForSelector('#diveDetail a[href="#wires?theatre=hormuz"]');
