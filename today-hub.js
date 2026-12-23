@@ -790,8 +790,12 @@
       return url ? `<a dir="auto" href="${esc(url)}">${label}</a>` : `<span dir="auto">${label}</span>`;
     };
     const {updates, briefHref, edition, implication, watch, followed, sinceReview} = model;
-    const html = `
-      <header class="today-editorial-head"><h2>60-second briefing</h2>
+    // One line on the page; the button opens the rest.
+    const line = (edition && !edition.wire && edition.title) || updates[0]?.text || "No briefing published yet.";
+    const open = mount.querySelector("details")?.open;
+    const html = `<details><summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 10-13h-7z" fill="currentColor"/></svg>
+      <h2>60-second briefing</h2><span class="minute-line" dir="auto">${esc(line)}</span><span class="minute-read" aria-hidden="true"></span></summary>
+      <header class="today-editorial-head">
         ${edition ? `<a href="${esc(briefHref)}">${edition.wire ? "Wire brief" : "Daily brief"} · <time datetime="${esc(edition.date)}">${esc(edition.date)}</time></a>` : ""}
       </header>
       <div class="today-editorial-grid">
@@ -815,9 +819,10 @@
         ${risk.moves.map(m=>`<a href="#scorecards/${encodeURIComponent(m.id)}">${esc(m.name)}
           <b class="${m.delta>0?"higher":"lower"}">${m.delta>0?"+":""}${m.delta.toFixed(2)}</b></a>`).join("")}
         <a href="#scorecards">All scores →</a>
-      </section>` : ""}`;
+      </section>` : ""}</details>`;
     if (mount.dataset.h !== html) {
       mount.innerHTML = html;
+      mount.querySelector("details").open = Boolean(open);
       mount.dataset.h = html;
     }
   }
@@ -905,7 +910,7 @@
     // In-place Story Reader intercept on Today links (preserving href for middle-click/new tab/SEO).
     document.addEventListener("click", e => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      const a = e.target.closest('.view[data-view="overview"] a:is([href^="#event/"],[href^="#wires/story/"])');
+      const a = e.target.closest(':is(.view[data-view="overview"], html.theatre-open .theatre-panel) a:is([href^="#event/"],[href^="#wires/story/"])');
       if (!a) return;
       const href = a.getAttribute("href") || "";
       if (!/^#(?:event\/|wires\/story\/)/.test(href)) return;
