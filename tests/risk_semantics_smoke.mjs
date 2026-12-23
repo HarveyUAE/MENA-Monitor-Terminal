@@ -52,7 +52,7 @@ try{
     });
     for(const id of ["redsea","hormuz"]){
       const row=page.locator(`#g60List [data-theatre="${id}"]`);
-      assert.equal(await row.locator(".event-severity").innerText(),"Event 4 · Serious");
+      assert.equal(await row.locator(".event-severity").innerText(),"Severity 4 · Serious");
       assert.equal(await row.locator(`a[href="#theatres/${id}"]`).innerText(),"Theatre 5 · Active conflict");
     }
     assert.match(await page.locator("#tsLights").textContent(),/4 → 5 · Changed in the last 24h/);

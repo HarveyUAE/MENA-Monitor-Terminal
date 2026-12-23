@@ -33,7 +33,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
     await page.clock.setFixedTime(new Date(+new Date(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.click('[data-panel="all"]');
     await page.locator('#todayLead h3 a').first().waitFor();
     check(await page.locator('#gulf60 a[href="#wires?triage=all"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
@@ -116,7 +115,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(B.rows >= 8 && /Brent/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent line (${B.rows} rows)`);
     // Order: the brief beside the map and What changed/OSINT, then Deep Dives Studio, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.click('[data-panel="all"]');
     await page.locator('#tsLights button[data-dive]').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
@@ -149,10 +147,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       check(await page.evaluate(() => Math.abs(document.querySelector("#watchBroadcastCard").getBoundingClientRect().top - document.querySelector("#gulf60").getBoundingClientRect().top) < 40), "TV toggle swaps Live TV into row 1");
       await page.locator("#columnMode").click();
     }
-    // The risk lights moved below the markets and the 60-second brief on 22 Dec (tests/today_editorial_smoke.mjs checks that order).
+    // Panel order on Today is checked in tests/today_layout_smoke.mjs.
     check(ST.tapeInView, `${name}: Brent and the regional indicators are on the first screen`);
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
-    check(ST.heads.join('|') === 'What changed|More developments', `${name}: headings (${ST.heads})`);
+    check(ST.heads.join('|') === 'What changed|Regional roundup', `${name}: headings (${ST.heads})`);
     const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];
     check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
       `${name}: six theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);

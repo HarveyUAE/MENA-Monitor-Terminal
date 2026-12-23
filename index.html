@@ -620,6 +620,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
+<link rel="stylesheet" href="today-layout.css?v=8ffc36d9">
 </head>
 <body>
 
@@ -675,7 +676,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a>
       <a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></div>
-    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" id="jumpBrief" type="button" aria-controls="todayEditorial">60-sec brief ↓</button><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
+    <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <div class="quote-row">
   <nav id="regionalTape" aria-label="Regional indicators" aria-busy="true"><p class="ts-item ts-brent" id="tsBrent"><span class="ts-k">Brent</span> <b class="num">–</b></p><span class="tape-rest" id="tapeRest"><button type="button" class="tape-hold" disabled tabindex="-1" aria-hidden="true"><span>&nbsp;</span><b>&nbsp;</b><small>&nbsp;</small></button></span></nav>
@@ -726,55 +727,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
 
-  <section class="intel-board" aria-label="Theatre intelligence" id="intelBoard"></section>
-
-  <div class="today-split pulse-grid">
-    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
-      <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
-        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf &amp; Egypt</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">All markets →</a></div>
-      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
-      <div id="todayBenchmarks" class="scroll" hidden>
-        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
-        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
-      </div>
-    </section>
-    <section class="card today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
-      <div class="today-section-head"><h2 id="todayScenTitle">Scenario outlook</h2><a class="more" href="#scenarios">All scenarios →</a></div>
-      <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
-      <nav class="pulse-analysis" aria-label="Related analysis">
-        <a href="#scorecards">Country risk</a>
-        <a href="#exposure">Sector exposure</a>
-        <a href="#reports">Research archive</a>
-      </nav>
-    </section>
-  </div>
-
-  <section class="card today-editorial" id="todayEditorial" tabindex="-1" aria-label="60-second briefing"></section>
-
-  <div class="today-utility">
-    <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
-      <div class="today-section-head"><h2 id="todayRiskTitle">Country risk</h2><div class="hub-risk-controls" id="todayRiskControls"></div><a class="more" href="#scorecards">Full table →</a></div>
-      <div class="pad today-rank desk-panel" data-desk="scores"><p class="assessment-date"></p><p class="today-rank-note" id="todayRankNote"></p><div id="rankMini"></div></div>
-    </section>
-    <section class="card" aria-labelledby="todayNextTitle">
-      <div class="today-section-head"><h2 id="todayNextTitle">Upcoming decisions</h2><a class="more" href="#markets/calendar">Full calendar</a></div>
-      <div class="today-mount" id="todayNext" data-mount="next"><p class="empty">Loading the calendar…</p></div>
-    </section>
-    <section class="card" aria-labelledby="todayWatchTitle">
-      <div class="today-section-head"><h2 id="todayWatchTitle">Situations you follow</h2><a class="more" href="#following">Manage</a></div>
-      <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
-    </section>
-  </div>
-
-  <nav id="deskPanels" class="desk-switch" aria-label="Today panels">
-    <button data-panel="theatres" aria-pressed="true">Theatre risk</button>
-    <button data-panel="brief">Brief &amp; risk notes</button>
-    <button data-panel="indicators">Indicators &amp; TV</button>
-    <button data-panel="regional">More developments</button>
-    <button data-panel="all">Show all</button>
-  </nav>
   <!-- Band 3: Crown-Jewel Deep Dives & Theatre Intelligence Studio -->
-  <section data-panel-group="theatres" class="card today-strip hub-dive-studio" id="todayStrip" aria-label="Deep dives and theatre intelligence">
+  <section class="card today-strip hub-dive-studio" id="todayStrip" aria-label="Deep dives and theatre intelligence">
     <div class="hub-studio-head">
       <h2>Theatre risk levels</h2>
       <a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a>
@@ -798,8 +752,33 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </details>
   </section>
 
+  <section class="intel-board" aria-label="Latest by corridor" id="intelBoard"></section>
+
+  <div class="today-split pulse-grid">
+    <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
+      <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
+        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf &amp; Egypt</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">All markets →</a></div>
+      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
+      <div id="todayBenchmarks" class="scroll" hidden>
+        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
+        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
+      </div>
+    </section>
+    <section class="card today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
+      <div class="today-section-head"><h2 id="todayScenTitle">Scenario outlook</h2><a class="more" href="#scenarios">All scenarios →</a></div>
+      <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
+      <nav class="pulse-analysis" aria-label="Related analysis">
+        <a href="#scorecards">Country risk</a>
+        <a href="#exposure">Sector exposure</a>
+        <a href="#reports">Research archive</a>
+      </nav>
+    </section>
+  </div>
+
+
+
   <!-- Band 4: Executive Synthesis Row (AI Daily Brief · Desk Pulse · Operator Notes) -->
-  <div data-panel-group="brief" class="hub-exec-row">
+  <div class="hub-exec-row">
     <div class="hub-brief-col">
       <section class="card today-aibrief" id="todayBrief" aria-labelledby="todayBriefTitle" hidden>
         <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg><span id="todayBriefKind">Daily brief</span></h2><span class="hub-cadence is-live" id="todayBriefCadence">Live · 15m</span><time id="todayBriefDate"></time><a id="todayBriefLink" class="more" href="#brief">Read the brief →</a></div>
@@ -816,7 +795,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 
   <!-- Band 5: Geoeconomic & Risk Cockpit (2x2 balanced grid: Chokepoints · Breakevens · Markets · Scenarios) -->
-  <div data-panel-group="indicators" class="hub-geo-grid">
+  <div class="hub-geo-grid">
     <section class="card freight" id="todayChokeFreight" aria-labelledby="freightHeading">
       <div class="today-section-head"><h2 id="freightHeading">Chokepoints &amp; global freight</h2><a class="more" href="#markets/chokepoints">Transit evidence →</a></div>
       <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
@@ -846,8 +825,23 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
 
+  <div class="today-utility">
+    <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
+      <div class="today-section-head"><h2 id="todayRiskTitle">Country risk</h2><div class="hub-risk-controls" id="todayRiskControls"></div><a class="more" href="#scorecards">Full table →</a></div>
+      <div class="pad today-rank desk-panel" data-desk="scores"><p class="assessment-date"></p><p class="today-rank-note" id="todayRankNote"></p><div id="rankMini"></div></div>
+    </section>
+    <section class="card" aria-labelledby="todayNextTitle">
+      <div class="today-section-head"><h2 id="todayNextTitle">Upcoming decisions</h2><a class="more" href="#markets/calendar">Full calendar</a></div>
+      <div class="today-mount" id="todayNext" data-mount="next"><p class="empty">Loading the calendar…</p></div>
+    </section>
+    <section class="card" aria-labelledby="todayWatchTitle">
+      <div class="today-section-head"><h2 id="todayWatchTitle">Situations you follow</h2><a class="more" href="#following">Manage</a></div>
+      <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
+    </section>
+  </div>
+
   <!-- Band 6: Forward Outlook, 20-Country Risk Scorecard, Calendar & Roundup -->
-  <div data-panel-group="indicators" class="today-split">
+  <div class="today-split">
     <section class="card pulse-impact" aria-labelledby="impactTitle">
       <div class="today-section-head"><h2 id="impactTitle">Scenario impacts</h2><a class="more" href="#scenarios">Full analysis →</a></div>
       <div class="hub-scen-controls" id="todayScenControls"></div>
@@ -857,9 +851,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 
   <!-- Band 6: 20-Country Risk Scorecard, Upcoming Decisions, Watchlist & Roundup -->
-  <div data-panel-group="regional" class="today-hero regional-roundup">
+  <div class="today-hero regional-roundup">
     <section class="card today-briefing" aria-labelledby="todayLeadTitle">
-      <div class="today-section-head"><h2 id="todayLeadTitle">More developments</h2><a class="more" href="#wires/wire">Full wire →</a></div>
+      <div class="today-section-head"><h2 id="todayLeadTitle">Regional roundup</h2><a class="more" href="#wires/wire">Full wire →</a></div>
       <p class="desk-caption" id="roundupScope"></p>
       <div id="todayLead" aria-busy="true">
         <p class="empty">Loading the latest developments…</p>
@@ -1577,7 +1571,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="data-health.js?v=e4bb84f9"></script>
 <script src="situation.js?v=73d1a317"></script>
 <script src="map-data.js?v=ae71548e"></script>
-<script src="map.js?v=afb49dd5"></script>
+<script src="map.js?v=76a31f0b"></script>
 <script src="today-hub.js?v=dbcad434"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
@@ -1901,11 +1895,6 @@ function route(){
     });
   }
   if(v==="overview"&&parts[1]==="live-tv")$("watchBroadcastCard").hidden=false;
-  if(v==="overview"){
-    const target=({"live-tv":"watchBroadcastCard",changes:"todayChanges",next:"todayNext"})[parts[1]];
-    const group=target&&$(target)?.closest("[data-panel-group]");
-    if(group?.hidden)selectDeskPanel(group.dataset.panelGroup);
-  }
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
     const detail=v==="overview"&&parts[1]==="map"?$("overviewMapMount").closest("section"):v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
@@ -2123,11 +2112,17 @@ let mkArmed=false,mkVisible=false;
 /* Measuring the strip forces a layout of the whole page, so many updates in one frame share one measurement. */
 let tapeFrame=0;
 const syncTapePager=()=>{if(!tapeFrame)tapeFrame=requestAnimationFrame(measureTape)};
+/* Tiles fill in at different times (Brent's live quote last). Until the reader moves the strip, keep it at its start so
+   scroll snapping never parks it past Brent. */
+let tapeTouched=false;
+{const tape=$("regionalTape");if(tape)for(const type of ["pointerdown","wheel","touchstart","keydown","focusin"])tape.addEventListener(type,()=>{tapeTouched=true},{passive:true});
+ $("nextQuotes")?.addEventListener("click",()=>{tapeTouched=true});}
 const measureTape=()=>{
   tapeFrame=0;
   if(curView()!=="overview")return;
   const tape=$("regionalTape"),btn=$("nextQuotes");
   if(!tape||!btn)return;
+  if(!tapeTouched&&tape.scrollLeft)tape.scrollLeft=0;
   const kids=tape.querySelectorAll("[data-kpi], [data-hub-quote]").length;
   const overflow=kids>=2&&tape.scrollWidth>tape.clientWidth+2;
   const atEnd=tape.scrollLeft>=tape.scrollWidth-tape.clientWidth-2;
@@ -3761,24 +3756,33 @@ window.menaSiteJson("data/primary-records.json",{maxAgeMs:36e5}).then(doc=>{
 const profileDay=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Dubai"});
 const profileTime=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
 const coverageGroups=MenaTaxonomy.data.coverageGroups;
+/* Stories already in Gulf headlines or What changed are not repeated in the corridor lists below them. */
+const shownTitle=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function shownAbove(){
+  const seen=new Set();
+  for(const a of document.querySelectorAll("#g60List a.g60-t, #todayChanges a.chg-title")){
+    seen.add(shownTitle(a.textContent));
+    const href=a.getAttribute("href");if(href)seen.add(href);
+  }
+  return seen;
+}
 function renderIntelBoard(){
   const board=$("intelBoard");
+  if(!board||!window.MenaTodayHub)return;
+  const seen=shownAbove();
   const cards=coverageGroups.map(group=>{
-    const stories=MenaTodayHub.pure.theatreStories(news,group);
+    const stories=MenaTodayHub.pure.theatreStories(news,group).filter(({row})=>!seen.has(shownTitle(row.title))&&!seen.has(MenaBriefings.wireHref(row.url)||row.url));
     const route="#theatres/"+group.id+"/news/region";
-    const levels=group.theatres.map(key=>`<a href="#theatres/${key}">${esc(MenaTaxonomy.short(key))} ${lvBadge(key)}</a>`).join("");
     const leads=MenaTodayHub.pure.theatreLeads(stories,group).map(({row,stamp})=>{
       const link=MenaBriefings.wireHref(row.url);
       return `<a href="${esc(link||row.url)}" title="${esc(row.title)}"><span dir="auto">${esc(row.title)}</span><time datetime="${new Date(stamp).toISOString()}" title="${esc(gulfTime(stamp))}">${esc(fmtT(stamp))}</time></a>`;
     }).join("");
     return `<article class="card intel-card" data-corridor="${group.id}">
-      <header><h3><a href="${route}">${esc(group.name)}</a></h3><a href="${route}">Timeline →</a></header>
-      <div class="intel-body"><a class="sea-photo" href="${route}" aria-label="Open ${esc(group.name)} timeline" title="Illustrative image"></a>
-      <div class="intel-levels">${levels}<a href="${esc(MenaTaxonomy.mapHref(group.id))}">Shipping map →</a></div>
-      <div class="intel-headlines">${leads||'<span class="mute">No dated stories available.</span>'}</div></div>
+      <header><h3><a href="${route}">${esc(group.name)}</a></h3><span class="intel-links"><a href="${esc(MenaTaxonomy.mapHref(group.id))}">Shipping map</a></span><a href="${route}">Timeline →</a></header>
+      <div class="intel-body"><div class="intel-headlines">${leads||'<span class="mute">No dated stories available.</span>'}</div></div>
     </article>`;
   }).join("");
-  const html=`<h2>Theatre intelligence</h2>`+cards;
+  const html=`<h2>Latest by corridor</h2>`+cards;
   if(board.dataset.content===html)return;
   const focused=board.contains(document.activeElement)?document.activeElement.getAttribute("href"):null;
   board.innerHTML=html;
@@ -3786,6 +3790,8 @@ function renderIntelBoard(){
   if(focused)board.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
 }
 document.addEventListener("mena:feed-updated",renderIntelBoard);
+{let intelFrame=0;const again=()=>{if(!intelFrame)intelFrame=requestAnimationFrame(()=>{intelFrame=0;renderIntelBoard()})};
+ for(const id of ["g60List","todayChanges"]){const el=$(id);if(el)new MutationObserver(again).observe(el,{childList:true})}}
 function refreshTheatreNews(){
   const panel=$("profileNews");
   if(!panel)return;
@@ -4696,7 +4702,6 @@ function setColumnMode(on){
   first.classList.toggle("tv-top",on);
   first.classList.toggle("three-columns",!on);
   btn.setAttribute("aria-pressed",String(on));
-  $("deskPanels").querySelector('[data-panel="indicators"]').textContent=on?"Indicators & changes":"Indicators & TV";
   btn.setAttribute("aria-label",on?"Dock What changed beside map":"Dock Live TV beside map");
   const svg=btn.querySelector("svg")?.outerHTML||"";
   btn.innerHTML=`${svg} ${on?"Changes":"TV"}`;
@@ -4829,7 +4834,8 @@ function renderTodayNext(){
   const dayLab=d=>{const dt=new Date(d+"T00:00:00Z");return dt.getUTCDate()+" "+dt.toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})};
   const rawCal=calendarItems(14);
   const cal=window.MenaTodayHub?.pure?.curateUpcoming?window.MenaTodayHub.pure.curateUpcoming(rawCal):rawCal;
-  const calHtml=cal.length?`<ul class="tn-list">${cal.slice(0,5).map(e=>`<li><time datetime="${e.date}">${e.date<today?"Now":dayLab(e.date)}</time><span class="tn-t">${safeUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(clip(e.title,110))}</a>`:esc(clip(e.title,110))}${e.context?`<span class="tn-ctx mute"> · ${esc(clip(e.context,90))}</span>`:""}</span><small>${esc([e.date<today&&e.endDate?"Until "+dayLab(e.endDate):"",calendarStatus[e.status]||""].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>`:`<p class="empty">${events?"No scheduled events in the next 14 days.":calendarFailed?"Calendar temporarily unavailable.":"Checking the calendar…"}</p>`;
+  /* The five most relevant dates, read in date order. */
+  const calHtml=cal.length?`<ul class="tn-list">${cal.slice(0,5).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>`<li><time datetime="${e.date}">${e.date<today?"Now":dayLab(e.date)}</time><span class="tn-t">${safeUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(clip(e.title,110))}</a>`:esc(clip(e.title,110))}${e.context?`<span class="tn-ctx mute"> · ${esc(clip(e.context,90))}</span>`:""}</span><small>${esc([e.date<today&&e.endDate?"Until "+dayLab(e.endDate):"",calendarStatus[e.status]||""].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>`:`<p class="empty">${events?"No scheduled events in the next 14 days.":calendarFailed?"Calendar temporarily unavailable.":"Checking the calendar…"}</p>`;
   const watched=Object.entries(scenSets).flatMap(([id,set])=>arr(set.keyDates).filter(k=>
     /^\d{4}-\d{2}-\d{2}$/.test(k.date)&&k.date>=today&&k.date<=end&&
     !cal.some(e=>e.date===k.date&&[...toks(k.label)].filter(word=>toks(e.title).has(word)).length>=3))
@@ -4885,33 +4891,6 @@ $("tsSecondary").addEventListener("click",event=>{
   const button=event.target.closest("[data-dive]");
   if(button){$("dossierFold").open=true;$("dossierName").textContent=TM[button.dataset.dive][1]}
 });
-function selectDeskPanel(key){
-  for(const button of $("deskPanels").children)
-    button.setAttribute("aria-pressed",String(button.dataset.panel===key));
-  if(key==="all")$("dossierFold").open=true;
-  for(const group of document.querySelectorAll("[data-panel-group]"))
-    group.hidden=key!=="all" && group.dataset.panelGroup!==key;
-}
-$("deskPanels").addEventListener("click",event=>{
-  const button=event.target.closest("[data-panel]");
-  if(button)selectDeskPanel(button.dataset.panel);
-});
-selectDeskPanel("theatres");
-$("jumpBrief").addEventListener("click",()=>{
-  const brief=$("todayEditorial");
-  brief.scrollIntoView({block:"start"});
-  brief.focus({preventScroll:true});
-});
-$("openDives").addEventListener("click",()=>{
-  if(document.documentElement.dataset.focus){
-    delete document.documentElement.dataset.focus;
-    const tf=$("toggleFocus");if(tf)tf.setAttribute("aria-pressed","false");
-  }
-  if($("todayStrip").hidden)selectDeskPanel("theatres");
-  $("dossierFold").open=true;
-  $("deskPanels").scrollIntoView({block:"start"});
-  divePick.focus({preventScroll:true});
-});
 function renderTodayStrip(){
   renderIntelBoard();
   const at=regionalStamp();
@@ -4949,11 +4928,13 @@ function renderTodayStrip(){
   syncTapePager();
 }
 /* The brief's three developments. Today's other sections leave these out, so no headline is shown twice. */
+/* Enough rows to fill the first screen beside the map; rows after the lead are one-line compact items. */
+const G60_LIMIT=8;
 function g60Rows(){
   const source=window.MenaEvents;if(!source?.ready())return [];
   const ranked=source.gulfFirst?source.gulfFirst(source.latest()):source.latest();
   const recent=ranked.filter(r=>Date.now()-Date.parse(r.last)<36*36e5&&Number(r.severity||0)>=3);
-  return source.distinctRows?source.distinctRows(recent,3,{incidents:true}):recent.slice(0,3);
+  return source.distinctRows?source.distinctRows(recent,G60_LIMIT,{incidents:true}):recent.slice(0,G60_LIMIT);
 }
 /* Selecting a development highlights its geography on the compact map beside the brief. */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g60-theatre]");if(!b)return;
@@ -5027,7 +5008,7 @@ function renderGulf60(){
     const n=Number(row.severity),theatreLevel=lv(theatre);
     const ev=MenaStoryCard.normalizeEvidence(row.evidence);
     const eventLabel=MenaStoryCard.severityLabel(n)+(n>=3&&ev&&ev.status!=="confirmed"?" if confirmed":"");
-    const eventRisk=eventLabel?`<span class="event-severity" title="Potential consequences if accurate. Evidence is assessed separately.">Event ${n} · ${eventLabel}</span>`:"";
+    const eventRisk=eventLabel?`<span class="event-severity" title="Potential consequences if accurate. Evidence is assessed separately.">Severity ${n} · ${eventLabel}</span>`:"";
     const theatreRisk=place&&theatreLevel?`<a class="g60-theatre" href="#theatres/${esc(theatre)}" title="${esc(place[1])}">Theatre ${theatreLevel} · ${RN[theatreLevel]}</a>`:"";
     const event=feedEvent(eventId),items=wireEvents().find(group=>group.lead.eventKey===event?.key)?.items||[];
     const update=event?window.MenaNewsEvidence.eventUpdates(items,event,{title:row.title})[0]:null;
@@ -5040,13 +5021,13 @@ function renderGulf60(){
       const outlet=source.leadReport(other)?.source||other.sources?.[0]||"Source unavailable";
       return `<div><a href="${esc(source.coverageHref(other))}">${esc(other.title)}</a><small>${esc(outlet)} · ${esc(fmtAgo(other.last))} · ${esc(other.evidence?.label||"Verification unavailable")}</small></div>`;
     }).join("")}</details>`:"";
-    return `<li class="g60-dev${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(theatre||"")}">
+    return `<li class="g60-dev${idx?" is-compact":""}${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(theatre||"")}">
       <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.last)}</div>
       <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
       ${whyLine}
       <div class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):esc(source.leadReport(row)?.source||"Source unavailable")}</div>
       <div class="g60-risk">${eventRisk}${theatreRisk}</div>
-      ${nextCheck(row,shownLinks)}${alternatives}
+      ${idx===0?nextCheck(row,shownLinks):""}${alternatives}
       ${implication?`<details class="gulf-update"><summary>Source update</summary>${implication}</details>`:""}${pin}
     </li>`;
   }).join("")||`<li class="empty">${source?.failed?.()?"The ranked feed is unavailable right now.":source?.ready()?"No material developments in the last 36 hours.":"Loading…"}</li>`;

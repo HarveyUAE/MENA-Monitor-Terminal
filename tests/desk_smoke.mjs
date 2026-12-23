@@ -16,7 +16,6 @@ try{
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     await page.goto(base.href);
-    await page.click('[data-panel="all"]');
     await page.waitForSelector('#g60List h3 a');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     assert.ok(await page.locator('#todayDesk').isHidden(),'no More panels drawer');
