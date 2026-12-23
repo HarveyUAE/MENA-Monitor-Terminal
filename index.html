@@ -620,7 +620,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
-<link rel="stylesheet" href="today-layout.css?v=9493caef">
+<link rel="stylesheet" href="today-layout.css?v=0deff1a8">
 </head>
 <body>
 
@@ -1455,6 +1455,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </div></main>
 </div>
 <aside class="theatre-panel" id="theatrePanel" aria-labelledby="tpTitle" hidden></aside>
+<dialog class="desk-dialog theatre-sheet" id="theatreSheet" hidden aria-labelledby="tpTitle"></dialog>
 <dialog class="desk-dialog drawer" id="drawer" hidden aria-labelledby="drTitle">
   <header class="overlay-head">
     <div class="overlay-title"><p class="overlay-kind" id="drKind">Reader</p><h2 id="drTitle" tabindex="-1">Reader</h2></div>
@@ -1866,7 +1867,7 @@ function route(){
   else if(dialog?.id==="cmd")closeCmd();
   else if(dialog?.id==="kbdDlg")closeKbd();
   else if(dialog?.id==="exportDialog")closeExport();
-  else if(dialog?.id==="newsCoverage")hideDeskDialog(dialog,{restore:false});
+  else if(["newsCoverage","theatreSheet"].includes(dialog?.id))hideDeskDialog(dialog,{restore:false});
   const parts=location.hash.slice(1).split("?")[0].split("/");document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);document.documentElement.removeAttribute("data-boot-view");markNav();$("deskMenu").open=false;$("myMenu").open=false;
   if(v==="markets")showMarketSection(parts);
   if(v==="countries")showCountrySection(parts);
@@ -3650,6 +3651,7 @@ function setDrawerFrame(frame){
 function openDrawer(kind,html,wide){
   const dialog=$("drawer"),body=$("drB"),frame=drawerFrame(kind,html,wide);
   if(!dialog.open){
+    hideDeskDialog($("theatreSheet"),{restore:false}); // Closing the drawer brings the theatre back.
     if(activeModal())return;
     drawerHistory.length=0;
     setDrawerFrame(frame);
@@ -3679,10 +3681,10 @@ function closeDrawer({navigating=false}={}){
   const returnToEvent=!navigating && terminalFlow.isChartReturn(chartBack);
   hideDeskDialog(dialog,{restore:!navigating && !returnToEvent});
   /* A route-backed drawer must not leave its hash behind: replaceState restores the parent view without a hashchange. */
-  if(!navigating&&panelRoute())terminalFlow.replaceCurrent("#overview");
   if(!navigating&&!returnToEvent){const m=location.hash.match(/^#(country|scorecards|theatres)\/[^/]+(?:\/news(?:\/region)?)?$/);if(m)terminalFlow.replaceCurrent("#"+(m[1]==="theatres"?"theatres":"scorecards"))}
   drawerHistory.length=0;
   $("drB").replaceChildren();
+  if(!navigating&&!returnToEvent&&panelRoute())syncTheatrePanel();
   if(returnToEvent)history.back();
 }
 $("drBack").addEventListener("click",()=>{
@@ -3928,7 +3930,7 @@ function openTheatre(id,showNews=false,combined=false){
   refreshTheatreAnalysis();
   refreshTheatreNews();
 }
-/* Theatre panel: on Today a theatre opens beside the page (wide screens) or in the drawer over it (narrower ones).
+/* Theatre panel: on Today a theatre opens beside the page (wide screens) or in a sheet over it (narrower ones; full screen on phones).
    Its address is #overview/theatre/<id>/<news|region|analysis>, so Back closes it and the link can be shared. */
 const panelWide=matchMedia("(min-width:1280px)");
 const theatreFromLink=href=>{
@@ -3944,19 +3946,23 @@ function panelRoute(){
 const panelHash=({id,mode})=>`#overview/theatre/${id}/${mode}`;
 let panelOrigin=null;
 function syncTheatrePanel(){
-  const target=panelRoute(),docked=!!target&&panelWide.matches,panel=$("theatrePanel"),wasOpen=!panel.hidden;
-  panel.hidden=!docked;
-  document.documentElement.classList.toggle("theatre-open",docked);
-  if(docked){
-    panel.style.setProperty("--tp-top",(document.querySelector(".terminal-bar")?.offsetHeight||53)+"px");
-    if($("drawer").open&&$("profileNews"))hideDeskDialog($("drawer"),{restore:false});
-    renderTheatrePanel();
-    if(!wasOpen)$("tpTitle")?.focus({preventScroll:true});
-  }else{
-    panel.replaceChildren();panel._rendered="";
-    if(target)openTheatre(target.id,target.mode!=="analysis",target.mode==="region");
+  const open=!!panelRoute(),docked=open&&panelWide.matches,panel=$("theatrePanel"),sheet=$("theatreSheet"),root=document.documentElement;
+  const wasDocked=root.classList.contains("theatre-open"),wasOpen=wasDocked||sheet.open;
+  panel.hidden=!open;
+  root.classList.toggle("theatre-open",docked);
+  if(!open||docked){
+    hideDeskDialog(sheet,{restore:false});
+    if(panel.parentNode===sheet)sheet.before(panel);
   }
-  if(wasOpen!==docked)dispatchEvent(new Event("resize"));
+  if(!open){panel.replaceChildren();panel._rendered=""}
+  else{
+    if(docked)panel.style.setProperty("--tp-top",(document.querySelector(".terminal-bar")?.offsetHeight||53)+"px");
+    else if(panel.parentNode!==sheet)sheet.append(panel);
+    renderTheatrePanel();
+    if(!docked)showDeskDialog(sheet,$("tpTitle"));
+    if(!wasOpen||wasDocked!==docked)$("tpTitle")?.focus({preventScroll:true});
+  }
+  if(wasDocked!==docked)dispatchEvent(new Event("resize"));
 }
 function showTheatre(target,origin){
   if(panelRoute()){terminalFlow.replaceCurrent(panelHash(target));syncTheatrePanel()}
@@ -4046,6 +4052,7 @@ $("theatrePanel").addEventListener("click",event=>{
   watch=adding?[...watch,id]:watch.filter(x=>x!==id);
   store.set("menaWatch",watch);syncWatchlistV1("theatres",id,adding);renderTheatres();renderTheatrePanel();
 });
+bindDeskDialog($("theatreSheet"),closeTheatrePanel);
 $("theatrePanel").addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();event.stopPropagation();closeTheatrePanel()}});
 function openChallenge(target,label){const mine=challenges.filter(c=>c.target===target);const canRemote=!!(dbRef&&myId);
   openDrawer("Assessment feedback",`<h2 class="rt" id="drT">Challenge: ${esc(label)}</h2><p>State what you think is wrong and why, ideally with a source.${canRemote?" This sends your feedback to the project. Use public sources and omit personal details.":" Save a note in this browser or continue to GitHub to file a public report. Omit personal or confidential details."}</p><form id="chForm"><label for="chText" class="mute t-body">Your challenge</label><textarea id="chText" required maxlength="1500" placeholder="e.g. Escalation is under-weighted: the WSJ reports plans to resume strikes after the midterms…"></textarea><label for="chUrl" class="mute t-body" style="display:block;margin-top:8px">Supporting link (optional, https)</label><input id="chUrl" type="text" style="width:100%" placeholder="https://"><div class="acts2"><button class="btn pri" type="submit">${canRemote?"Submit challenge":"Save note locally"}</button><button class="btn" type="button" id="chGh">Open as GitHub Issue ↗</button></div></form>${mine.length?`<h3 class="sub">Existing challenges on this item</h3><ul class="rel">${mine.map(c=>`<li>${esc(c.text)}<div class="mute">${esc(fmtD(c.ts))} · ${c.status==="answered"?"Answered":"Open"}</div>${c.response?`<div class="why" style="margin:6px 0 0"><b>Response:</b> ${esc(c.response)}</div>`:""}</li>`).join("")}</ul>`:""}`);
