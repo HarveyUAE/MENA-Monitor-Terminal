@@ -12,8 +12,17 @@ const fails = [];
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
 
 const ROOT_DIR = process.env.SERVE_ROOT || process.env.ROOT || process.cwd();
-const CUR_ESC = (() => { try { const d = JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')); const row = d.cols.scenarios.find(r => r[0] === 'iran'); return Number(row[1].cases.find(c => c.id === 'esc').prob); } catch { return 32; } })();
-const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: 30, settle: 22 }, redsea: { base: 50, esc: 36, settle: 14 } }, scores: { KW: { o: 5.0, security: 5 } },
+// The seeded "last visit" is built from the odds the repo publishes now, so the check follows the scenario reviews:
+// Iran escalation is seeded 8 points away (a material change), and every Red Sea case 1 point away inside its own
+// ICD 203 band (not a change).
+const CUR = (() => { try { const d = JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')); return Object.fromEntries(d.cols.scenarios.map(([k, s]) => [k, Object.fromEntries(s.cases.map(c => [c.id, Number(c.prob)]))])); } catch { return { iran: { base: 46, esc: 32, settle: 22 }, redsea: { base: 50, esc: 36, settle: 14 } }; } })();
+const CUR_ESC = CUR.iran.esc;
+const SEEN_ESC = CUR_ESC > 8 ? CUR_ESC - 8 : CUR_ESC + 8;
+const WEP_FLOORS = [95, 80, 55, 45, 20, 5, 1];
+const bandOf = p => { const n = Math.max(1, Math.min(99, p)); const i = WEP_FLOORS.findIndex(f => n >= f); return i < 0 ? WEP_FLOORS.length - 1 : i; };
+const nudge = p => (p > 1 && bandOf(p - 1) === bandOf(p) ? p - 1 : p + 1);
+const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { ...CUR.iran, esc: SEEN_ESC },
+  redsea: Object.fromEntries(Object.entries(CUR.redsea).map(([id, p]) => [id, nudge(p)])) }, scores: { KW: { o: 5.0, security: 5 } },
   theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
 const LAST_DAY_RECORDS = [
   { id: '11111111111111111111', title: 'Recent UKMTO advisory', hours: 2 },
@@ -124,7 +133,7 @@ async function openDesk(page) {
     const more = page.locator('#todayChanges .chg-more[aria-expanded="false"]');
     if (await more.count()) await more.click();
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
-    check(rows.some(r => /Escalation/.test(r.t) && new RegExp('30.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc 30 -> current % listed`);
+    check(rows.some(r => /Escalation/.test(r.t) && new RegExp(SEEN_ESC + '.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc ${SEEN_ESC} -> current ${CUR_ESC}% listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);
     check(!rows.some(r => r.type === 'scen' && /Red Sea/.test(r.t)), `${name}: a 1 point move inside the same ICD 203 band is not a change`);
     const graded = await page.$$eval('#todayChanges .chg-row[data-type="scen"]', els => els.map(e => e.querySelector('.chg-grade')?.textContent || ''));
