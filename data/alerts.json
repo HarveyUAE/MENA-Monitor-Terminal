@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T12:15:45Z",
+ "generated": "2026-12-23T12:31:10Z",
  "alerts": [
   {
    "key": "4265f06d94",
@@ -9,16 +9,110 @@
    "tag": "Politics",
    "countries": [
     "IL",
-    "US"
+    "US",
+    "TR"
    ],
    "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T12:10:37Z",
+   "updated": "2026-12-23T12:22:08Z",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-23/israeli-prime-minister-gadi-eisenkot-faces-dc-balancing-act"
+  },
+  {
+   "key": "f8c274d8db",
+   "eventId": "f8c274d8db",
+   "title": "Iraq forms two committees after tanker attacks and warns armed groups to obey state",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Kurdistan24"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T08:18:57Z",
+   "updated": "2026-12-23T12:16:26Z",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUnV1dDlXNFpFd05VSGV1MFB3ODBycFZGZzdyY01KNjJWdUlEbHRtTERjUnprZVNXbDZZdmxpUGVzVU5HSUtURTdrVGExdWJuelZ2NTNIbFk2TkhaenZYRzh0Q1NMSEUwbGg3Q0JZT29VUlZ0NlFLRnBEazZDSzNXR3VmMUxXUkw5TGp0eHZTYjZYbjlSdFhlenBNc1JCN2RXZGc4NzFTU3JMRjRWUnJiSm80MmFFU29ZWUJ6WlVRSkRsUmdnZ2lNUXdiUDVTNjR4dmc?oc=5"
+  },
+  {
+   "key": "0a0abff074",
+   "eventId": "0a0abff074",
+   "title": "Two more violating tankers catch fire in Strait of Hormuz: IRGC Navy",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 3 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T00:00:00Z",
+   "updated": "2026-12-23T12:16:17Z",
+   "url": "https://en.irna.ir/news/86357345/Two-more-violating-tankers-catch-fire-in-Strait-of-Hormuz-IRGC"
+  },
+  {
+   "key": "b1bd0964e8",
+   "eventId": "b1bd0964e8",
+   "title": "Iraq arrests Maysan power station manager, jails oil official",
+   "theatre": "iraq",
+   "tag": "Energy",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg"
+     "Shafaq News"
     ],
     "outlets": 1,
     "origins": 0,
@@ -28,9 +122,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-23T12:10:37Z",
-   "updated": "2026-12-23T12:10:37Z",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-23/israeli-prime-minister-gadi-eisenkot-faces-dc-balancing-act"
+   "first": "2026-12-23T12:15:09Z",
+   "updated": "2026-12-23T12:15:09Z",
+   "url": "https://shafaq.com/en/society/Iraq-arrests-Maysan-power-station-manager-jails-oil-official"
   },
   {
    "key": "8063f6c120",
@@ -254,7 +348,7 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc05iVTNRMUdST3lEM0VheW9sTFNJRXRHT1lzOHhVWUhmV3hrUjAyd0pJaTN1eTllSEtBRjBvX0xrMFFsakpOX18xb1RSNF9JMEplMHNPblczUlJ6UG9pbVhQRVBqdk1wVkZJemNZcGx0YmdOTkFUTTB1RTdERk9acGNVQ1dPMEhtdjRIU1RtU3hNa3V1azJFU2w4Y0lXUlNYb3ZteU9sWFNSTG83M0ZOR1ktWTJGcHJ0MlpTX0Zn?oc=5"
   },
   {
-   "key": "18ec42fa5d",
+   "key": "850a3aaabc",
    "eventId": "18ec42fa5d",
    "title": "Spain boycotts 2027 Eurovision contest over Israel's presence",
    "theatre": "levant",
@@ -273,7 +367,7 @@
      "Reuters",
      "The New Arab"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "independentCount": 2,
     "label": "Confirmed by 2 newsrooms"
@@ -281,9 +375,9 @@
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-23T11:44:54Z",
+   "first": "2026-12-23T11:09:43Z",
    "updated": "2026-12-23T11:46:26Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/spain-boycotts-2027-eurovision-contest-over-israels-presence"
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVloYW9Pa2pxSU9ReDNfTTNvUHpJbUtxVFFJWE0tcWJhRlhmZmtZR2I5ZDkxUFJSbjZqUS1WNkRCMDlBU2JnOXFhRVBZeDFSbnBNaDdQYVhaSzhMQkZCV2dmT05kY2tRc3l2by1CSW41ZERienFLSGhrUU80eW44SmZtWXZKSTZhRzh6eEhrMGtmY01FYU5lOXBUdGJQTlNWbXBORFp5bHFLR1huM25vYlY1a1Q?oc=5"
   },
   {
    "key": "b458280f0b",
@@ -467,37 +561,6 @@
    "first": "2026-12-23T11:10:50Z",
    "updated": "2026-12-23T11:10:50Z",
    "url": "https://www.middleeasteye.net/news/israel-racist-attacks-leave-palestinians-traumatised-and-fearful"
-  },
-  {
-   "key": "1e2c3bbde8",
-   "eventId": "1e2c3bbde8",
-   "title": "Israeli bus drivers threaten strike after Arab colleague attacked",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor",
-     "L'Orient Today"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T10:30:24Z",
-   "updated": "2026-12-23T11:03:35Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/israeli-bus-drivers-threaten-strike-after-arab-colleague-attacked"
   },
   {
    "key": "882f58354b",
@@ -746,6 +809,37 @@
    "url": "https://yemenonline.info/special-reports/14953"
   },
   {
+   "key": "8145f71e49",
+   "eventId": "8145f71e49",
+   "title": "Iraqi leader tells US not to use country to attack neighbors after lethal drone strike",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T10:42:00Z",
+   "updated": "2026-12-23T10:42:00Z",
+   "url": "https://www.egyptindependent.com/iraqi-leader-tells-us-not-to-use-country-to-attack-neighbors-after-lethal-drone-strike/"
+  },
+  {
    "key": "3b0b94cac3",
    "eventId": "3b0b94cac3",
    "title": "Iraq taps Iran-allied militia chief to help halt escalating strikes on oil tankers - analysis",
@@ -840,97 +934,6 @@
    "first": "2026-12-22T21:53:49Z",
    "updated": "2026-12-23T10:32:50Z",
    "url": "https://gulfnews.com/world/mena/tanker-attacks-escalate-off-basra-as-drones-hit-iraqs-oil-shipping-hub-1.500793358"
-  },
-  {
-   "key": "ffc336ed1f",
-   "eventId": "ffc336ed1f",
-   "title": "Israel strikes several areas in south Lebanon; 2 strikes target Shaara in Bekaa",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "L'Orient Today"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T10:26:54Z",
-   "updated": "2026-12-23T10:26:54Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV19HMEVTZnNhcm5nODRyVkViTjJNZ3BpSE5VR21vLThkVWtJV2hic29HZzFXMmw5SWIxdkg5OEx5S24zUkxOa1o3WEVzSk5DcjktWUoxWExROUpKZXVYYlZyYXBVZnU4NFlWU2RaNFlIdml0cEF4aTVTeHhkSWwxd21QYWpyYkItb2JrY1Q0cm8xdkh2emJzZlNJUGltUkVNRHFkMW1yeS1Ebzk3S3NqVG1pdnlaSlVvY0ZudnMzXzZKM252bFNXM0xzVQ?oc=5"
-  },
-  {
-   "key": "a6f4251dcf",
-   "eventId": "a6f4251dcf",
-   "title": "Salam warns blocking Beirut’s roads, burning its trees will 'only sow discord'; army denies firing on Hezbollah protesters in Sin al-Fil",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "L'Orient Today"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T10:25:35Z",
-   "updated": "2026-12-23T10:25:35Z",
-   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPZHFsZUVrRWxYZmliQTlWbkVZcEF0bmd1cEdzbkpyOWZHUXZ5SmU2V3ZCcHV3M09ZbUZYSGx4QWltbDhIeHByMnhDSW8tS2N6NTBMdjNfLWpSdURiWER0WmNGMjA2RW1UVkRPZUMyeU1pS25Zd1lSRGEyMmNLYnFERURuNUtHTTlwNTVsZ0JpUWR1X3IzRWMxY09zd0c0OVRmd1J3clBWR0dyXzRfRTJPXzVVLTNtYnQwVjhnQl9GSWlZNFdJa3d6SjdjZTExQ093Q3hoZVREOVRZZ2RBenlEYmJJYmtZallOTkdQbWNEOHFscFdlTnhxTnRObVJhekwwVVFZcEZsSi15MjdB?oc=5"
-  },
-  {
-   "key": "06383cfa30",
-   "eventId": "06383cfa30",
-   "title": "Israeli warplanes carry out 2 airstrikes in eastern Lebanon despite ceasefire",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T10:21:00Z",
-   "updated": "2026-12-23T10:21:00Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-warplanes-carry-out-2-airstrikes-in-eastern-lebanon-despite-ceasefire/4168422"
   }
  ]
 }
