@@ -1,6 +1,101 @@
 {
- "generated": "2026-12-23T16:00:51Z",
+ "generated": "2026-12-23T16:15:52Z",
  "alerts": [
+  {
+   "key": "d6e44dcb34",
+   "eventId": "8f4881db3f",
+   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T06:55:54Z",
+   "updated": "2026-12-23T16:13:22Z",
+   "url": "https://english.aawsat.com/node/5355874"
+  },
+  {
+   "key": "90223c213c",
+   "eventId": "90223c213c",
+   "title": "Two oil tankers attacked off Iraq's Basra port",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Kurdistan24"
+    ],
+    "outlets": 8,
+    "origins": 1,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T13:34:00Z",
+   "updated": "2026-12-23T16:13:15Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5"
+  },
+  {
+   "key": "fd46cfad9b",
+   "eventId": "fd46cfad9b",
+   "title": "US oil majors eye return to Iraq reshaped by Chinese investment",
+   "theatre": "iraq",
+   "tag": "Energy",
+   "countries": [
+    "CN",
+    "IQ",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Amwaj.media"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T16:11:15Z",
+   "updated": "2026-12-23T16:11:15Z",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcVc0YUJaNkhYbU9GOXJrLXVsSngwOVEzUUNNQTdxTmVDdUVBenNlTVAtdWtpTTdIUHR2QVhHM3pwS1VaeE1SV05zSVV2Q08wckZzQ0EyUHltZlNIM0kzU1RiVUR2QThzRlQ5aEtZTDBrUVZ0ekdXbGhPUFR0b0MwNFdFdWc2V0s1b0pQb2VNS2FPelQ1bFh5bjRsOWZYMXlRa0E?oc=5"
+  },
   {
    "key": "1ef6eaa7c4",
    "eventId": "1ef6eaa7c4",
@@ -126,35 +221,35 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVBQYmVWVU5ONGZHQ0M3akh2dUFqM2pXSTdLeXZ2ekNhdG1mWVhuT2F4N21kYlNQUUNpakdUandkVmM4UlEwaHJQVk1lY3BBeGNtNFB1UVdodk1Gd2JXdE8tMDNOWkhHNTFVVFdMT1hfZV9ZV3pTalR3WEhINnJ1UzF2TV9hTkhPZjU2RkVVbFphUkM0NVBBc1Y3dFhtWTVMeUlFYmtDQnQ1YzFyWWhLV05SLTk?oc=5"
   },
   {
-   "key": "90223c213c",
-   "eventId": "90223c213c",
-   "title": "Two oil tankers attacked off Iraq's Basra port",
-   "theatre": "iraq",
-   "tag": "Shipping",
+   "key": "0af8fe3252",
+   "eventId": "0af8fe3252",
+   "title": "Iran's new oil minister wins record backing as war, blockade squeeze revenues",
+   "theatre": "iran",
+   "tag": "Sanctions",
    "countries": [
-    "IQ"
+    "IR",
+    "US"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Kurdistan24"
+     "Amwaj.media"
     ],
-    "outlets": 7,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T13:34:00Z",
-   "updated": "2026-12-23T15:33:38Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5"
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T15:31:13Z",
+   "updated": "2026-12-23T15:31:13Z",
+   "url": "https://amwaj.media/en/media-monitor/irans-new-oil-minister-wins-record-backing-as-war-blockade-squeeze-revenues"
   },
   {
    "key": "60fd5fe18a",
@@ -375,38 +470,6 @@
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZDZ4LTF1WGFVYnlYcUpHLTJVY0VuU1ZiSDZ3REluVnJkcjByY0lnYmVSNnJCaGtzZ2RRZEV3TENaS0pOVjJBU3BLSk1Mak1ZbTNSWWlfamszZnFVeHh4NVBxeld5dUh2REpTRDVtZVZzc1JWQ05SZWozY0k2S1RDSFBPOHY0RjNJVU04WnFNOE1DN2QxbXpQMzJtaHh4WUlKV1BfOEk1OWYzQTVGM0JuclR3WHgxOUdjeHJTbw?oc=5"
   },
   {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-23T15:04:37Z",
-   "url": "https://english.aawsat.com/node/5355874"
-  },
-  {
    "key": "a8cad30a80",
    "eventId": "a8cad30a80",
    "title": "Israel warns of renewed fighting if Hezbollah moves to seize state institutions — report",
@@ -527,71 +590,6 @@
    "url": "https://iranwire.com/en/news/161982-student-arrested-during-trip-to-iran-amid-protests-ordered-to-report-to-prison-within-five-days/"
   },
   {
-   "key": "d18bdf6261",
-   "eventId": "d18bdf6261",
-   "title": "UN Fact-Finding Mission Says Crackdown in Iran Has Intensified Ahead of Protest Anniversary",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UN Fact-Finding Mission",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T14:15:18Z",
-   "updated": "2026-12-23T14:15:18Z",
-   "url": "https://iranwire.com/en/news/161981-un-fact-finding-mission-says-crackdown-in-iran-has-intensified-ahead-of-protest-anniversary/"
-  },
-  {
-   "key": "da8b697629",
-   "eventId": "da8b697629",
-   "title": "Gadi Eisenkot, Donald Trump bypass West Bank issues, discuss Iran, Lebanon, Gaza, Syria, aid",
-   "theatre": "levant",
-   "tag": "Markets",
-   "countries": [
-    "IL",
-    "IR",
-    "LB",
-    "PS",
-    "SY",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T14:01:42Z",
-   "updated": "2026-12-23T14:01:42Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBndk1QZjdFN3QxQlRsY0lQajhnTkxFZ3FmVVVyLVVmQzZONnVmLXJsdzZmR0t4QVBDSGtYRFR2S1QwOG0tT2I4RjBLZ2djbW94U1FnOGRidWZ5ZnI2b3pyUVFsaGduVlNlbkJPY1Z3?oc=5"
-  },
-  {
    "key": "fff11df363",
    "eventId": "fff11df363",
    "title": "Türkiye, Saudi Arabia seek closer defense ties through joint production",
@@ -622,36 +620,6 @@
    "first": "2026-12-23T06:36:00Z",
    "updated": "2026-12-23T13:39:05Z",
    "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
-  },
-  {
-   "key": "52f273c01b",
-   "eventId": "52f273c01b",
-   "title": "Yemeni army says 300 Houthis killed, 500 injured in Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Yemeni army",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T13:35:11Z",
-   "updated": "2026-12-23T13:35:11Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-300-houthis-killed-500-injured-in-taiz/4168754"
   },
   {
    "key": "5298cf639b",
@@ -934,6 +902,37 @@
    "first": "2026-12-23T10:41:46Z",
    "updated": "2026-12-23T10:41:46Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919118"
+  },
+  {
+   "key": "70da5a79d4",
+   "eventId": "70da5a79d4",
+   "title": "Iran is attacking ships off the coast of Iraq, Baghdad wants it to stop",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T10:41:46Z",
+   "updated": "2026-12-23T10:41:46Z",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
   }
  ]
 }
