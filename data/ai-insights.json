@@ -1,67 +1,91 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T12:30:41Z",
- "expiresAt": "2026-12-23T15:30:41Z",
+ "generatedAt": "2026-12-23T13:30:49Z",
+ "expiresAt": "2026-12-23T16:30:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US and Israel Navigate Strategic Alignment on Regional Threats",
+   "headline": "US and Israeli talks address potential Syria withdrawal and Iran",
    "what": {
-    "text": "AP News reported Donald Trump stated he and Israeli Prime Minister Gadi Eisenkot have no immediate plan for Iran, as Bloomberg reported Eisenkot faces a balancing act in Washington.",
+    "text": "Al Jazeera reports Donald Trump placed an Israeli withdrawal from Syria on the table after talks with Eisenkot, while AP reports Trump said they have no immediate plan for Iran.",
     "refs": [
-     2,
-     0
+     3,
+     6
     ]
    },
    "why": {
-    "text": "If Washington and Israel do not formalize a joint Iran approach, Israeli actions targeting regional adversaries could complicate broader Middle East stability and diplomatic coordination.",
+    "text": "If a Syria withdrawal is pursued while direct action on Iran remains on hold, regional deterrence postures could shift, reflecting Eisenkot's reported warning on regime change.",
     "refs": [
-     2,
-     4
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "Subsequent diplomatic communiqués or statements from upcoming bilateral engagements in Washington may reveal any shift in strategic plans regarding Iran.",
+    "text": "Follow-up diplomatic statements or official policy announcements from US and Israeli officials regarding Syria or posture toward Iran.",
     "refs": [
-     0,
-     5
+     3,
+     6
     ]
    }
   },
   "markets": {
-   "headline": "European Gas Jumps After LNG Tanker Incidents Near Hormuz",
+   "headline": "Maritime incidents reported in Arabian Gulf and Strait of Hormuz",
    "what": {
-    "text": "OilPrice reported European gas prices jumped after two LNG tankers were hit near Hormuz, while News of Bahrain reported a Nakilat LNG carrier was damaged in the Arabian Gulf.",
+    "text": "UKMTO reported an attack incident on an LNG tanker in the southern Arabian Gulf, while Gulf Daily News reported Nakilat confirmed an incident involving its Al Shamal vessel.",
     "refs": [
-     3,
-     6
+     2,
+     5
     ]
    },
    "why": {
-    "text": "Persistent security incidents near the Strait of Hormuz could raise maritime risk premiums and disrupt regional gas flows if carriers re-evaluate aging or vulnerable fleets.",
+    "text": "If maritime incidents in Gulf waters escalate, regional shipping routes could face increased disruption, though Goldman reported Middle East oil exports have held up despite a Hormuz slowdown.",
     "refs": [
-     3,
-     7
+     1,
+     5
     ]
    },
    "watch": {
-    "text": "Incident alerts from UKMTO and damage reports from Gulf shipping operators will show whether commercial vessel transits face ongoing operational constraints.",
+    "text": "Forthcoming UKMTO security notifications and incident updates regarding tanker traffic east of the Strait of Hormuz.",
     "refs": [
-     1,
-     6
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-23/israeli-prime-minister-gadi-eisenkot-faces-dc-balancing-act",
-   "title": "Israeli Prime Minister Gadi Eisenkot Faces DC Balancing Act",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-23T12:10:37Z"
+   "url": "https://shafaq.com/en/Middle-East/Israel-s-Eisenkot-calls-regime-change-in-Iran-a-strategic-mistake",
+   "title": "Israel's Eisenkot calls regime change in Iran a strategic mistake",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-23T13:01:16Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents?incident=4c2446db-a24f-4a19-b632-f142d30e3ae3",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Middle-East-Oil-Exports-Hold-Up-Despite-Hormuz-Slowdown.html",
+   "title": "Goldman: Middle East Oil Exports Hold Up Despite Hormuz Slowdown",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-23T13:00:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTUpOQTJuNVRyVGh4RnM2WXFJNHFtbWtwRXVZem54VG41Mjc5cl85ZThFaWxrU1FmRGppRk9HVlREazBPTFVaUExEQ2dKYmJVamNyOXhmel8wMS1KWExRdTNoXzNaWVBUQXVIdkctZENsRlVkV2hTbTU3aFVYNzNpZl9PYU9zRWNWT1lzVkNvUEpiVEZuRnA2RER1OGZxTi1NV0Y3OVN5Zw?oc=5",
+   "title": "Nakilat says its Al Shamal vessel had incident in Arabian Gulf",
+   "publisher": "Gulf Daily News (Bahrain) (via Google News)",
+   "publishedAt": "2026-12-23T12:56:00Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/23/after-eisenkot-talks-trump-puts-israeli-withdrawal-from-syria-on-the-table?traffic_source=rss",
+   "title": "After Eisenkot talks, Trump puts Israeli withdrawal from Syria on the table",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-23T12:55:20Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86357526/Three-more-violating-tankers-catch-fire-east-of-Strait-of-Hormuz",
+   "title": "Three more violating tankers catch fire east of Strait of Hormuz",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-23T12:48:25Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#4c2446db-a24f-4a19-b632-f142d30e3ae3",
    "title": "UKMTO #265 · Attack · Southern Arabian Gulf",
    "publisher": "UKMTO",
    "publishedAt": "2026-12-23T12:09:58Z"
@@ -71,36 +95,6 @@
    "title": "Remembering Clint Eastwood, Trump says he and Eisenkot have ‘no immediate plan’ for Iran",
    "publisher": "AP News (via Google News)",
    "publishedAt": "2026-12-23T12:07:00Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Energy-General/European-Gas-Prices-Jump-as-Two-LNG-Tankers-Are-Hit-Near-Hormuz.html",
-   "title": "European Gas Prices Jump as Two LNG Tankers Are Hit Near Hormuz",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-23T12:00:00Z"
-  },
-  {
-   "url": "https://english.aawsat.com/node/5355986",
-   "title": "Israel Says it Hit Hezbollah Arms Storage Site in Bekaa",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-23T11:55:32Z"
-  },
-  {
-   "url": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel",
-   "title": "Eisenkot meeting shows Trump ready to move on from Netanyahu",
-   "publisher": "The Guardian",
-   "publishedAt": "2026-12-23T11:55:29Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQTBYdzhkTi1IQ0xRd2R6c25Eak96QldUcHFKUDVlYkpTTkpuZHEzUzhMMGQtc0tVaThkZzZQc3dHRFRVZU8zbGVOQnBDQzBLZk5YNVVjc0g1aXk1cGFrNzB5Q2toS3R4UkZNellQd0loZjRFOWFENV9rWVB4TU9hNGl1RjhwX2wwckR0MQ?oc=5",
-   "title": "Nakilat LNG Carrier Damaged in Arabian Gulf",
-   "publisher": "News of Bahrain (via Google News)",
-   "publishedAt": "2026-12-23T11:37:00Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-23/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet",
-   "title": "Mideast LNG Export Recovery Hinges on Aging and Vulnerable Fleet",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-23T10:52:52Z"
   }
  ]
 }
