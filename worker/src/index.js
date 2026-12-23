@@ -652,7 +652,7 @@ function editorialKeep(title, source) {
   if (STRATEGIC_ECONOMICS.test(title)) return true;
   return !(supervisorySource || (supervisoryTitle && SUPERVISORY_ACTION.test(title)));
 }
-const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["redsea", /\b(Houthi\w*|Red Sea|Bab el-Mandeb|Yemen\w*|Sanaa|Aden|Suez|Djibouti|Eritrea\w*)\b/gi],
+const THEATRES = [["hormuz", /\b(Hormuz|Fujairah|Ras Laffan)\b/gi], ["redsea", /\b(Houthi\w*|Red Sea|Bab el-Mandeb|Yemen\w*|Sanaa|Aden|Suez|Djibouti|Eritrea\w*)\b/gi],
   ["iran", /\b(Iran\w*|Tehran|IRGC|Khamenei|nuclear)\b/gi],
   ["levant", /\b(Israel\w*|Gaza|West Bank|Netanyahu|IDF|Jordan\w*|Hamas|Palestin\w*)\b/gi], ["lebanon", /\b(Leban\w*|Hezbollah|Beirut|UNIFIL|Syria\w*|Damascus|Aleppo|Idlib)\b/gi],
   ["iraq", /\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra)\b/gi],
@@ -779,10 +779,11 @@ export const relevanceKeep = (title, source, url, summary) => relevanceDecision(
 
 // Theatre from the headline first. The summary is used only when the headline names no theatre but carries a
 // region anchor or a market-transmission term. No match falls back to the Gulf theatre.
-function classifyTheatre(title, desc) {
+export function classifyTheatre(title, desc) {
   let best = classify(title, THEATRES, "");
   if (!best && (STATE_ANCHOR.test(title) || CITY_ANCHOR.test(title) || TRANSMISSION.test(title))) best = classify(desc, THEATRES, "");
-  return best || "gulf";
+  if (/^UKMTO #?[\d-]+ · /.test(title)) return best === "redsea" || best === "nile" ? best : "hormuz";   // filed by its place
+  return best || (/\b(?:UKMTO|JMIC)\b/i.test(title) ? "hormuz" : "gulf");
 }
 
 const LIVE_COVERAGE_PATH = /\/live(?:\/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)/i;

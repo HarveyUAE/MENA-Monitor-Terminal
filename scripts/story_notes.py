@@ -23,6 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from digest_quality import MINES, unattributed_mine  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 NOTES_PATH = DATA / "story-notes.json"
@@ -229,6 +231,8 @@ def story_block(sid, event, reports):
     lines = [f"[{sid}] Headline: {clean(event.get('title'), 300)}",
              f"Current theatre: {event.get('theatre') or 'none'}; topic: {event.get('tag') or 'none'}"]
     summary = event.get("summary")
+    if any(MINES.search(f"{row.get('title')} {row.get('summary') or ''}") for row in [event, *reports]):
+        lines.append("Rule for this story: that a mine hit a ship is one side's claim. Name who says so in each sentence that mentions it.")
     for row in reports[:REPORTS_PER_STORY]:
         source = clean(row.get("source"), 80)
         when = str(row.get("t") or "")[:16]
@@ -249,6 +253,8 @@ def valid_note(raw, event, reports):
     if not (SUMMARY_CHARS[0] <= len(summary) <= SUMMARY_CHARS[1] and WHY_CHARS[0] <= len(why) <= WHY_CHARS[1]):
         return None
     if any(re.search(r"https?://|www\.|[<>{}]", text) for text in (summary, why)):
+        return None
+    if any(unattributed_mine(x) for text in (summary, why) for x in re.split(r"(?<=[.!?])\s+", text)):
         return None
     # Publisher names (France 24) and the clock cannot substantiate a casualty count.
     source = " ".join([clean(event.get("title"), 300),

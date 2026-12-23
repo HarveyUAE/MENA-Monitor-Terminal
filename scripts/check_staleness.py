@@ -96,6 +96,32 @@ def scenario_checks(path, limit, now):
     return problems
 
 
+# A file stays fresh while any one of its sources answers, so each source is also held to its own limit.
+SOURCES = (
+    ("situation.json", lambda d: {k: s.get("lastSuccessAt") for k, s in (d.get("sources") or {}).items()}, 24),
+    ("signals.json", lambda d: {s.get("name") or s.get("id"): s.get("checked") for s in d.get("sources") or []}, 48),
+    # A calendar source keeps the time of its last good read while it is failing.
+    ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items()}, 72),
+    ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),
+    ("commodities.json", lambda d: {s.get("id"): s.get("lastSuccessAt") for s in d.get("series") or []}, 72),
+)
+
+
+def source_checks(data, now):
+    problems = []
+    for file, stamps, limit in SOURCES:
+        try:
+            found = stamps(json.loads((data / file).read_text(encoding="utf8")))
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue  # an unreadable file is already reported by its own check
+        for name, value in found.items():
+            stamp = parse_time(value, now)
+            if stamp and now - stamp > timedelta(hours=limit):
+                problems.append(f"source {name} (data/{file}): last updated {stamp.isoformat()} "
+                                f"({int((now - stamp).total_seconds() // 60)} minutes ago, limit {limit * 60})")
+    return problems
+
+
 def consistency_checks(data, now):
     """Figures that two parts of the page quote from one source must agree: the brief's scenario odds with the
     scenario sets, and the Hormuz tile on the Today ticker with IMF PortWatch (brief_odds.py keeps them in step)."""
@@ -170,6 +196,16 @@ def main(now=None):
     if (data / "news.json").exists():
         problem = check("data/news.json", data / "news.json", ("lastSuccessfulCheck",), feed_limit, now)
         problems += [problem] if problem else []
+    # Files added after the others: a missing one is not stale.
+    quotes = lambda d: [q.get("checkedAt") for q in d.values() if isinstance(q, dict)]
+    rates = lambda d: [r.get("asOf") for r in d.get("rates") or [] if isinstance(r, dict)]
+    for file, keys, limit in (("market-quotes.json", (quotes,), timedelta(hours=3)),
+                              ("shipping.json", (rates,), timedelta(days=21)),
+                              ("layers/gps.json", ("generatedAt",), timedelta(hours=12))):
+        if (data / file).exists():
+            problem = check(f"data/{file}", data / file, keys, limit, now)
+            problems += [problem] if problem else []
+    problems += source_checks(data, now)
     problems += scenario_checks(data / "desk.json", hours("SCENARIO_MAX_HOURS", "48"), now)
     # The daily brief is dated by its Gulf day, so 36 hours after the end of that day means a morning was missed.
     briefs = lambda d: [body.get("date") for _, body in desk_rows(d, "briefs")]
@@ -197,9 +233,9 @@ def main(now=None):
 
 
 def repeat_review(report, previous):
-    """Only identical overdue scenario assessments may share an existing incident."""
+    """Only identical overdue scenario assessments and single failed sources may share an existing incident."""
     pattern = re.compile(
-        r"- data/desk\.json scenarios\.([\w-]+): last updated ([\dT:+.-]+) "
+        r"- (data/desk\.json scenarios\.[\w-]+|source .+? \(data/[\w-]+\.json\)): last updated ([\dT:+.-]+) "
         r"\(\d+ minutes ago, limit (\d+)\)"
     )
 

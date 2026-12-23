@@ -543,7 +543,7 @@ NOISE = re.compile(
 )
 
 THEATRES = [
-    ("hormuz", r"\b(Hormuz|UKMTO|JMIC|Khasab|Fujairah|Ras Laffan|Strait of Hormuz)\b"),
+    ("hormuz", r"\b(Hormuz|Khasab|Fujairah|Ras Laffan|Strait of Hormuz)\b"),
     ("redsea", r"\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Jazan|Yanbu|Aden|Suez|Djibouti|Eritrea\w*)\b"),
     ("iran", r"\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Pezeshkian|Isfahan|Natanz|Fordow|nuclear)\b"),
     ("levant", r"\b(Israel\w*|Gaza|West Bank|Netanyahu|Jerusalem|IDF|Knesset|Jordan\w*|Amman|Hamas|Palestin\w*|Cyprus|Eastern Mediterranean|Leviathan|Karish|EastMed)\b"),
@@ -732,6 +732,10 @@ def relevance_keep(title, source="", url="", summary="", label=""):
     return relevance_decision(title, source, url, summary, label)[0]
 
 
+UKMTO_NOTICE = re.compile(r"UKMTO #?([\d-]+) · ")
+MARITIME_OFFICE = re.compile(r"\b(?:UKMTO|JMIC)\b", re.I)
+
+
 def classify_theatre(title, desc):
     """Theatre from the headline first. The summary is consulted only when the headline names no theatre but
     does carry a region anchor or a market-transmission term, so a passing mention in a summary cannot move an
@@ -739,15 +743,18 @@ def classify_theatre(title, desc):
     best = classify_scored(title, "", THEATRES, "")
     if not best and (STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title)):
         best = classify_scored("", desc, THEATRES, "")
+    if UKMTO_NOTICE.match(title):   # filed by its place alone; the Gulf and the Gulf of Oman belong to the Hormuz file
+        return best if best in ("redsea", "nile") else "hormuz"
     if best:
         return best
-    return "gulf"
+    # A shipping notice that names no other area is about the approaches these offices watch.
+    return "hormuz" if MARITIME_OFFICE.search(title) else "gulf"
 
 
 def theatre_matched(title, desc=""):
     """True when a theatre rule matched the headline (or, as classify_theatre allows, the summary). False means the
     theatre is the Gulf fallback and must not count as Gulf exposure."""
-    if classify_scored(title, "", THEATRES, ""):
+    if classify_scored(title, "", THEATRES, "") or MARITIME_OFFICE.search(title):
         return True
     return bool(classify_scored("", desc, THEATRES, "")) and bool(
         STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title))
@@ -1396,6 +1403,9 @@ def grade_rank(x):
 
 
 def conflict(left, right):
+    a, b = UKMTO_NOTICE.match(left), UKMTO_NOTICE.match(right)
+    if a and b and a[1] != b[1]:   # each UKMTO number is a separate incident, however alike the wording
+        return True
     return location_conflict(left, right) or headline_conflict(left, right)
 
 

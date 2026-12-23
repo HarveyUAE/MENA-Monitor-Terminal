@@ -42,7 +42,7 @@ Open **News → Coverage** to inspect the past 6, 24 or 72 hours. Pick a time ba
 | Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes | The Cloudflare Worker cron dispatches the workflow every 15 minutes; GitHub's own schedule is an hourly fallback (`:07`). The workflow runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Regional and scenario assessments | Regional levels, scenario probabilities and the AI daily brief | Regional levels every four hours; scenario odds daily; deep brief from 05:00 Dubai, refreshed after nine hours | All written by Gemini, with an open-model fallback and no Claude input. [`scripts/refresh_risk.py`](scripts/refresh_risk.py) reviews levels and publishes the daily scenario review from [`scripts/scenario_shadow.py`](scripts/scenario_shadow.py); [`scripts/brief_fallback.py`](scripts/brief_fallback.py) makes the newest Gemini brief the day's edition. Rules are applied in code before anything is published. |
 | Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Every six hours | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
-| Country risk | 20-country, six-dimension scorecards and country profiles | Scores every five days; profiles weekly | Gemini reviews each dimension against the past week's reports in [`scripts/refresh_risk.py`](scripts/refresh_risk.py); each move needs a dated source and is limited to one point. Profiles are rewritten from cited reports only, and any field whose numbers are not in those reports keeps its prior text. A partial candidate leaves the prior scorecard and its date in place. |
+| Country risk | 20-country, six-dimension scorecards and country profiles | Scores every five days; profiles weekly | Gemini reviews each dimension against the past week's reports in [`scripts/refresh_risk.py`](scripts/refresh_risk.py); each move needs a dated source and is limited to one point. Profiles are rewritten from cited reports only, and any field whose numbers are not in those reports is cleared. A new scorecard is published when at least 15 of the 20 countries have supported reviews; the others keep their scores. |
 | Markets and research | Commodities, calendar and research publications | Twice daily, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
 | Live TV | 12 regional and business broadcasters with live YouTube embeds, plus 3 link-out only (15 in the directory) | Live | Today starts muted on an approved broadcaster stream or a privacy-enhanced YouTube embed. The TV wall is click-to-play with optional direct streams and ownership labels. |
 
@@ -119,7 +119,7 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 
 ## Standards & disclaimer
 
-Analysis draws exclusively on cited public sources and uses ICD 203 words of estimative probability and NATO Admiralty-style source reliability / information credibility grades. Automated feeds aggregated via Google News are capped at `C3` unless from a recognised wire. Nothing in this terminal constitutes credit ratings or investment advice.
+Analysis draws exclusively on cited public sources and uses ICD 203 words of estimative probability and Admiralty-style grades. Each grade is set per publisher: it describes the source, and the credibility of each separate report is not assessed. Automated feeds aggregated via Google News are capped at `C3` unless from a recognised wire. Nothing in this terminal constitutes credit ratings or investment advice.
 
 ## Automated theatre levels (shadow)
 
@@ -189,7 +189,7 @@ To review an updated chapter, check each linked document directly, including per
 | `AI_PROVIDERS` | Repository variable, optional | `gemini,openrouter` (order tried) |
 | `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
 
-Every draft is checked before it is written. Each brief point and assessment line must cite a real source, or it is dropped. A percentage is allowed only if it matches a desk scenario probability, so the model cannot invent one. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
+Every draft is checked before it is written. Each brief point and the "what" line of an assessment must cite a real source, or it is dropped; its "why" and "watch" lines may stand without one. A percentage is allowed only if it matches a desk scenario probability or appears in a cited report. A line that gives a mine as the cause of a ship attack must name who says so, because that cause is disputed. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
 
 
 ### Editorial evidence review
