@@ -152,7 +152,7 @@
 
   function whyHtml(m, variant) {
     if (!m.why || (variant !== "lead" && !(variant === "row" && Number(m.sev) >= 4))) return "";
-    return `<p class="sc-why" dir="auto" title="AI-drafted impact note grounded in this story&#39;s reports"><span>Impact</span> ${esc(m.why)}</p>`;
+    return `<p class="sc-why" dir="auto" title="AI-drafted impact note grounded in this story&#39;s reports"><span>AI impact</span> ${esc(m.why)}</p>`;
   }
 
   function alsoHtml(m) {

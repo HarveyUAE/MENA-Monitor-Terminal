@@ -36,7 +36,6 @@ html.term [data-market] .market-rows th small { line-height: 1.2; }
 html.term [data-market] .market-panel .market-basis { font-size: 12px; line-height: 1.35; }
 .market-study table { min-width: 36rem; }
 .market-study td small, .market-study th small { display: block; font-weight: normal; }
-#marketStudyDate { color-scheme: dark; }
 html.term [data-market=overview] :is(#marketIndices,#marketCommodities):has(.scroll .empty) .scroll { min-block-size: 286px; }
 @media (max-width: 540px) {
   html.term [data-market=overview] :is(#marketIndices,#marketCommodities):has(.scroll .empty) .scroll { min-block-size: 347px; }

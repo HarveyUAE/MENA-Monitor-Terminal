@@ -131,7 +131,8 @@
       return loading;
     }
     const date=(day,row)=>shortDate(day,row.monthly);
-    const dubai=at=>new Date(at*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai";
+    // The day and the time of a quote must be in one time zone: at 21:00 UTC it is already tomorrow in Dubai.
+    const dubai=at=>new Date(at*1000).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"}).replace(","," ·")+" Dubai";
     // Monthly observations are dated on the first of the period they cover.
     function ageLabel(row,last,now) {
       const asOf=new Date(last[0]);
@@ -171,7 +172,7 @@
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
           <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])}
-          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${row.live?" · "+dubai(row.live.at):row.type==="Futures"?" settlement":""}${row.live?.contract?" · "+esc(row.live.contract):""}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
+          <small>${row.monthly?"Monthly avg · ":""}${row.live?dubai(row.live.at):esc(date(last[0],row))+(row.type==="Futures"?" settlement":"")}${row.live?.contract?" · "+esc(row.live.contract):""}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
           ${session!==null?"<small>on the session</small>":result?`<small>vs ${esc(date(result.base[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
