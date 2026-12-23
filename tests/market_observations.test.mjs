@@ -35,17 +35,22 @@ test("futures expire after one hour and cannot regress or silently survive a fai
 });
 const data=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url)));
 test("Hormuz daily tanker estimate keeps its source period and excludes weekly all-vessel counts",()=>{
-  const {kpis,transits}=Object.fromEntries(data("desk").cols.snapshot).latest;
-  const estimate=kpis.find(k=>k.id==="hormuz");
+  const {transits}=Object.fromEntries(data("desk").cols.snapshot).latest;
+  // Pinned to the Vortexa estimate: since #229 the live tile reads IMF PortWatch, so the data file no longer holds it.
+  const estimate={id:"hormuz",value:"26+",unit:"/day",source:"Vortexa via Bloomberg",
+    url:"https://gcaptain.com/hormuz-tanker-traffic-rises-this-month-even-as-attacks-increase/"};
   const facts=hormuzTransit(estimate,transits.sources);
   assert.equal(facts.unit,"tankers/day");
   assert.equal(facts.period,"1–19 Nov");
   assert.equal(facts.qualified,true);
   assert.match(facts.method,/7-day average/);
   assert.equal(hormuzTransit({...estimate,url:"https://portwatch.imf.org/"},transits.sources).period,undefined);
-  const weekly=data("portwatch").rows.find(row=>row.name==="Strait of Hormuz");
-  assert.equal(weekly.current,26);
-  assert.notEqual(String(weekly.current),estimate.value);
+  // The PortWatch tile is a weekly all-vessel count: never read as a daily tanker estimate.
+  const weekly={id:"hormuz",value:"26",unit:" vessels/week",source:"IMF PortWatch",url:"https://portwatch.imf.org/"};
+  const portwatch=hormuzTransit(weekly,transits.sources);
+  assert.equal(portwatch.unit," vessels/week");
+  assert.equal(portwatch.period,undefined);
+  assert.equal(portwatch.qualified,false);
 });
 
 test("market comparisons use dated real spot prices, skip wide gaps and use basis points for rates",()=>{
