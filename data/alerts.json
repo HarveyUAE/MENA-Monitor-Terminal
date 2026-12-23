@@ -1,6 +1,127 @@
 {
- "generated": "2026-12-23T22:15:52Z",
+ "generated": "2026-12-23T22:30:47Z",
  "alerts": [
+  {
+   "key": "0d4739be5e",
+   "eventId": "0d4739be5e",
+   "title": "Football: Ronaldo strikes as Al Nassr win Saudi Super Cup",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T22:25:29Z",
+   "updated": "2026-12-23T22:25:29Z",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdGgtckNkMGdoTmpVWXJvYVpBS0NYTWVTNG9HWVBUWk5XMU5SQUdZSFRJTllKX2Q2ZHBoSEdUdS1qdHg1aDhvUFlLZ0ppR0NaV3hUTlQ5Y3ZBZkdvdGhmcnpKTE13a0xMdFp4M05HZTN4V2c3OEZucXYtSTBUNlZsZWtUZHl3SlpvWUFwdjRLUGpiYkk?oc=5"
+  },
+  {
+   "key": "0bbf7c08f1",
+   "eventId": "0bbf7c08f1",
+   "title": "PMF commander rejects reported demands over tanker attacks",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T22:25:24Z",
+   "updated": "2026-12-23T22:25:24Z",
+   "url": "https://shafaq.com/en/Iraq/PMF-commander-rejects-reported-demands-over-tanker-attacks"
+  },
+  {
+   "key": "10c824d5f9",
+   "eventId": "10c824d5f9",
+   "title": "Gulf oil exports recover despite tanker attacks — but Hormuz shipping comes at a price",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T22:12:00Z",
+   "updated": "2026-12-23T22:12:00Z",
+   "url": "https://gulfnews.com/business/energy/gulf-oil-exports-recover-despite-tanker-attacks-but-hormuz-shipping-comes-at-a-price-1.500793699"
+  },
+  {
+   "key": "31f423e0df",
+   "eventId": "31f423e0df",
+   "title": "Fuel prices drop as Trump cools Iran war fears, crude falls nearly 4%",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T21:52:00Z",
+   "updated": "2026-12-23T21:52:00Z",
+   "url": "https://gulfnews.com/business/energy/fuel-prices-drop-as-trump-cools-iran-war-fears-crude-falls-3-1.500794276"
+  },
   {
    "key": "855875e9c4",
    "eventId": "855875e9c4",
@@ -168,17 +289,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 1,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -310,68 +431,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
   },
   {
-   "key": "444d1468d7",
-   "eventId": "4a15354001",
-   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T13:57:56Z",
-   "updated": "2026-12-23T20:47:12Z",
-   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
-  },
-  {
-   "key": "775cfe68f9",
-   "eventId": "775cfe68f9",
-   "title": "Hegseth denies pushing for new Iran strikes to pay mortgage on Tennessee home",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Hegseth",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T20:41:19Z",
-   "updated": "2026-12-23T20:41:19Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hegseth-denies-pushing-new-iran-strikes-pay-mortgage-tennessee-home"
-  },
-  {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
    "title": "Coalition: Air defences intercept and destroy UAV launched by terrorist Houthi militia toward Riyadh Region",
@@ -427,7 +486,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-23T20:19:02Z",
@@ -688,6 +747,37 @@
    "url": "https://www.kurdistan24.net/en/story/962272/iraq-forms-two-committees-to-investigate-attacks-on-oil-tankers-and-security-targets"
   },
   {
+   "key": "444d1468d7",
+   "eventId": "4a15354001",
+   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T13:57:56Z",
+   "updated": "2026-12-23T17:19:47Z",
+   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
+  },
+  {
    "key": "f5bee54c4c",
    "eventId": "f5bee54c4c",
    "title": "Three tankers struck, damaged near Iraqi coast",
@@ -782,6 +872,36 @@
    "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
   },
   {
+   "key": "054d8c9382",
+   "eventId": "054d8c9382",
+   "title": "UKMTO reports projectile strike on tanker off Iraq",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T16:43:44Z",
+   "updated": "2026-12-23T16:43:44Z",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBmbGctZ1VPNklLcmROWHl1R1h6eU1xSThLZVA5WjAtSXJBNVRaYWVmYTcxVkRZYmQ5UFpQUlB0NWZEb0gwS2c4cDRpRGRmbVBYNHc?oc=5"
+  },
+  {
    "key": "f2a2541752",
    "eventId": "83101f2d49",
    "title": "Iran Reports Another Oil Tanker Ablaze Near the Strait of Hormuz",
@@ -810,130 +930,6 @@
    "first": "2026-12-23T10:00:00Z",
    "updated": "2026-12-23T16:30:09Z",
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Reports-Another-Oil-Tanker-Ablaze-Near-the-Strait-of-Hormuz.html"
-  },
-  {
-   "key": "ef3ef66d00",
-   "eventId": "ef3ef66d00",
-   "title": "UKMTO #259 · Attack · Northern Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IQ",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T06:03:33Z",
-   "updated": "2026-12-23T16:25:14Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=61747889-5225-4b26-b896-167fb8bea568"
-  },
-  {
-   "key": "5517081847",
-   "eventId": "5517081847",
-   "title": "Shipowners refuse Fujairah orders as Iranian attacks trigger charter disputes",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Lloyd's List"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T15:37:56Z",
-   "updated": "2026-12-23T15:37:56Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVBQYmVWVU5ONGZHQ0M3akh2dUFqM2pXSTdLeXZ2ekNhdG1mWVhuT2F4N21kYlNQUUNpakdUandkVmM4UlEwaHJQVk1lY3BBeGNtNFB1UVdodk1Gd2JXdE8tMDNOWkhHNTFVVFdMT1hfZV9ZV3pTalR3WEhINnJ1UzF2TV9hTkhPZjU2RkVVbFphUkM0NVBBc1Y3dFhtWTVMeUlFYmtDQnQ1YzFyWWhLV05SLTk?oc=5"
-  },
-  {
-   "key": "e248373b78",
-   "eventId": "e248373b78",
-   "title": "Two vessels in Iraqi waters targeted amid growing maritime attacks",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T15:05:18Z",
-   "updated": "2026-12-23T15:05:18Z",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZDZ4LTF1WGFVYnlYcUpHLTJVY0VuU1ZiSDZ3REluVnJkcjByY0lnYmVSNnJCaGtzZ2RRZEV3TENaS0pOVjJBU3BLSk1Mak1ZbTNSWWlfamszZnFVeHh4NVBxeld5dUh2REpTRDVtZVZzc1JWQ05SZWozY0k2S1RDSFBPOHY0RjNJVU04WnFNOE1DN2QxbXpQMzJtaHh4WUlKV1BfOEk1OWYzQTVGM0JuclR3WHgxOUdjeHJTbw?oc=5"
-  },
-  {
-   "key": "70da5a79d4",
-   "eventId": "70da5a79d4",
-   "title": "Iran is attacking ships off the coast of Iraq, Baghdad wants it to stop",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T14:33:15Z",
-   "updated": "2026-12-23T14:33:15Z",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
   }
  ]
 }
