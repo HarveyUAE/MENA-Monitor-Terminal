@@ -13,6 +13,9 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -148,6 +151,44 @@ def consistency_checks(data, now):
     return [f"figures disagree: {line}" for line in found]
 
 
+def worker_answer(url):
+    """(status, parsed body) from the Worker, or (0, None) when it does not answer in three tries."""
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": "mena-risk-terminal/1.0"})
+            with urllib.request.urlopen(request, timeout=15) as response:
+                return response.status, json.loads(response.read(2_000_000))
+        except urllib.error.HTTPError as error:
+            status = error.code
+        except (OSError, ValueError):
+            status = 0
+        if attempt < 2:
+            time.sleep(3)
+    return status, None
+
+
+def worker_checks(base, now):
+    """(problems, notices) for the live Worker. It starts this check as well as the refreshes, so a run that GitHub's own
+    schedule starts is the one that finds the Worker stopped or its GitHub token expired."""
+    status, health = worker_answer(base + "/health")
+    if not isinstance(health, dict):
+        return [f"Worker /health does not answer (status {status}): live headlines and the refresh schedule may be down"], []
+    problems, notices = [], []
+    last = health.get("lastDispatch") or {}
+    started = parse_time(last.get("at"), now)
+    if not health.get("refresh"):
+        problems.append("Worker has no GitHub token, so it cannot start the refresh jobs")
+    elif not started or now - started > timedelta(minutes=50):
+        problems.append(f"Worker last started the refresh jobs at {last.get('at') or 'an unknown time'} (limit 50 minutes)")
+    elif last.get("failed") and last.get("failed") == last.get("total"):
+        problems.append("Worker could not start any refresh job on its last run: its GitHub token may have expired")
+    # The map loses two layers, but nothing published is wrong, so this is a notice and not an incident.
+    status, aircraft = worker_answer(base + "/adsb/mil")
+    if not isinstance(aircraft, dict) or not isinstance(aircraft.get("ac"), list):
+        notices.append(f"Aircraft layers on the map have no data: the Worker's /adsb/mil answers {status}")
+    return problems, notices
+
+
 def hours(name, default):
     return timedelta(hours=float(os.environ.get(name, default)))
 
@@ -182,7 +223,7 @@ def main(now=None):
         check("data/desk.json snapshot", data / "desk.json", (snapshot,), hours("SNAPSHOT_MAX_HOURS", "8"), now),
         check("data/desk.json scorecards.latest", data / "desk.json", (scores,), hours("SCORES_MAX_HOURS", "168"), now),
         # Collectors, with room for a few missed runs: situation every 15 minutes, research every 2 hours,
-        # TV every 3 hours, calendar every 6 hours, commodities twice a day, theatre levels and AI brief every 6 hours.
+        # TV every 3 hours, calendar every 6 hours, commodities four times a day, theatre levels and AI brief every 6 hours.
         check("data/situation.json", data / "situation.json", ("checkedAt",), timedelta(hours=3), now),
         check("data/research.json", data / "research.json", ("checkedAt", "updated"), timedelta(hours=12), now),
         check("data/tv.json", data / "tv.json", ("updated",), timedelta(hours=12), now),
@@ -212,6 +253,11 @@ def main(now=None):
     problem = check("data/desk.json briefs (daily brief)", data / "desk.json", (briefs,), hours("BRIEF_MAX_HOURS", "36"), now)
     problems += [problem] if problem else []
     problems += consistency_checks(data, now)
+    if os.environ.get("CHECK_WORKER"):
+        found, notices = worker_checks(os.environ["CHECK_WORKER"].rstrip("/"), now)
+        problems += found
+        for notice in notices:
+            print(f"::warning::{notice}")
     # Story notes: the headline job rewrites the file every run, and new stories arrive every hour, so a newest note
     # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
     if (data / "story-notes.json").exists():
@@ -221,7 +267,7 @@ def main(now=None):
                               hours("NOTES_MAX_HOURS", "12"), now)):
             problems += [problem] if problem else []
     for problem in problems:
-        print(f"::error::{'' if problem.startswith('figures disagree') else 'Stale data: '}{problem}")
+        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ')) else 'Stale data: '}{problem}")
     if not problems:
         print("All published data files are within their freshness limits.")
     report = os.environ.get("STALENESS_REPORT")

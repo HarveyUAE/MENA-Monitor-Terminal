@@ -14,6 +14,14 @@ def scan_at(moment, cells):
     return {"at": gps_scan.iso(moment), "aircraft": 0, "cells": cells}
 
 
+class CurrentAircraft(unittest.TestCase):
+    def test_old_positions_and_parked_aircraft_are_not_counted(self):
+        self.assertTrue(gps_scan.current({"alt_baro": 30000, "seen_pos": 60}))
+        self.assertFalse(gps_scan.current({"alt_baro": 30000, "seen_pos": 61}))
+        self.assertFalse(gps_scan.current({"alt_baro": 30000, "seen": 300}))
+        self.assertFalse(gps_scan.current({"alt_baro": "ground", "seen_pos": 1}))
+
+
 class FeatureThresholds(unittest.TestCase):
     def flagged(self, total, bad):
         return gps_scan.features([scan_at(NOW, {"10,20": [total, bad]})])

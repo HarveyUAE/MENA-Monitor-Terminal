@@ -258,3 +258,37 @@ def test_quotes_freight_and_gps_are_checked_once_they_exist(tmp_path, monkeypatc
         write(path, doc)
         assert cs.main(NOW) == 1 and f"data/{name}.json" in capsys.readouterr().out
         path.unlink()
+
+
+def test_every_limit_catches_a_dead_collector(tmp_path, monkeypatch, capsys):
+    """Each file frozen for ten days is reported by name, so loosening one limit by mistake fails here."""
+    monkeypatch.setattr(cs, "ROOT", tmp_path)
+    old = stamp(timedelta(days=10, hours=1))
+    for name, doc in {"feed": {"lastSuccessfulCheck": old}, "situation": {"checkedAt": old}, "signals": {"sources": [{"checked": old}]},
+                      "portwatch": {"checked": old, "through": stamp(timedelta(days=3))}, "research": {"checkedAt": old}, "tv": {"updated": old},
+                      "calendar": {"checkedAt": old}, "commodities": {"series": [{"lastSuccessAt": old}]},
+                      "theatre-levels": {"generatedAt": old}, "ai-brief": {"generatedAt": old}}.items():
+        write_all(tmp_path, **{name: doc})
+        assert cs.main(NOW) == 1, name
+        assert f"data/{name}.json: last updated" in capsys.readouterr().out
+    write_all(tmp_path, portwatch={"checked": stamp(timedelta(hours=1)), "through": old})
+    assert cs.main(NOW) == 1 and "PortWatch observation" in capsys.readouterr().out
+
+
+def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
+    fresh = {"at": stamp(timedelta(minutes=10)), "failed": 0, "total": 4}
+
+    def checks(aircraft=(200, {"ac": []}), **health):
+        replies = {"/health": (200, {"refresh": True, "lastDispatch": fresh, **health}), "/adsb/mil": aircraft}
+        monkeypatch.setattr(cs, "worker_answer", lambda url: replies[url.removeprefix("https://w.example")])
+        return cs.worker_checks("https://w.example", NOW)
+    assert checks() == ([], [])
+    assert "limit 50 minutes" in checks(lastDispatch={**fresh, "at": stamp(timedelta(hours=2))})[0][0]
+    assert "unknown time" in checks(lastDispatch=None)[0][0]
+    assert "expired" in checks(lastDispatch={**fresh, "failed": 4})[0][0]
+    assert checks(lastDispatch={**fresh, "failed": 1})[0] == []        # one refused job is not an outage
+    assert "no GitHub token" in checks(refresh=False)[0][0]
+    problems, notices = checks(aircraft=(502, None))
+    assert problems == [] and "502" in notices[0]
+    monkeypatch.setattr(cs, "worker_answer", lambda url: (0, None))
+    assert "does not answer" in cs.worker_checks("https://w.example", NOW)[0][0]

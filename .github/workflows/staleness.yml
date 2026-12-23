@@ -36,6 +36,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           STALENESS_REPORT: ${{ runner.temp }}/staleness.md
+          # The live Worker: its last start of the refresh jobs, and the aircraft route.
+          CHECK_WORKER: https://mena-desk.mena-terminal.workers.dev
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           status=0
