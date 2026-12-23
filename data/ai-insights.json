@@ -1,91 +1,45 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T07:30:39Z",
- "expiresAt": "2026-12-23T10:30:39Z",
+ "generatedAt": "2026-12-23T08:30:55Z",
+ "expiresAt": "2026-12-23T11:30:55Z",
  "model": "google/gemini-flash-latest",
  "cards": {
-  "watch": {
-   "headline": "Diplomatic Signals and US Meetings Reopen Syria Dialogue Prospects",
+  "markets": {
+   "headline": "Gulf Maritime Incidents Escalate Across Key Energy Transit Chokepoints",
    "what": {
-    "text": "Reuters reports the Israeli prime minister expressed openness to dialogue with Syria following a meeting with Donald Trump.",
+    "text": "Doha News reports Nakilat's LNG carrier Al Shamal was hit in the Arabian Gulf, and Mehr News reports a third oil tanker caught fire after striking a mine in the Strait of Hormuz.",
     "refs": [
+     0,
      1
     ]
    },
    "why": {
-    "text": "If discussions advance, regional security alignments could evolve, particularly if Washington does not press for an Israeli pullback from Syria.",
-    "refs": [
-     1,
-     3
-    ]
-   },
-   "watch": {
-    "text": "Future official statements on Syria contacts or resets in US-Israel ties would indicate whether formal diplomatic steps emerge.",
+    "text": "If attacks persist against commercial vessels, energy freight rates and maritime war-risk insurance premiums for Gulf shipping could increase significantly.",
     "refs": [
      0,
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Drone Attacks on Basra Shipping Hub Threaten Gulf Crude Flows",
-   "what": {
-    "text": "Gulf News reports that tanker attacks have escalated off Basra after drones struck Iraq's oil shipping hub.",
-    "refs": [
-     5
-    ]
-   },
-   "why": {
-    "text": "If strikes and interdictions expand across Gulf transit routes, maritime transport risks and export disruptions could increase for regional energy trade.",
-    "refs": [
-     4,
-     5
+     1
     ]
    },
    "watch": {
-    "text": "Reports from Iraqi committees investigating the tanker strikes and outcomes from an official visit to Iran will clarify security responses.",
+    "text": "Further incident reports, shipping operator transit adjustments, or naval notices regarding navigation safety in the Strait of Hormuz.",
     "refs": [
-     2
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.bloomberg.com/news/videos/2026-12-23/efron-eisenkot-has-opportunity-to-reset-us-israel-ties-video",
-   "title": "Efron: Eisenkot Has Opportunity to Reset US-Israel Ties",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-23T06:54:26Z"
+   "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/",
+   "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "publisher": "Doha News",
+   "publishedAt": "2026-12-23T08:08:57Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/israel-open-syria-dialogue-israeli-pm-says-after-meeting-trump",
-   "title": "Israel open to Syria dialogue, Israeli PM says after meeting Trump",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-23T06:46:29Z"
-  },
-  {
-   "url": "https://www.iraqinews.com/iraq/al-zaidi-orders-two-committees-iran-visit-after-tanker-strikes-december-22-2026/",
-   "title": "Al Zaidi orders two committees and Iran visit after tanker strikes",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-23T06:41:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRUFMeDZ0SHlweXFnbE1EaXYxSDh1UmE0YmV3R0tDOUQxMFVqTjNWcjZrQ0pSaERrVjBMR2pPWnRjWU42cnpHc3JKYjdIT2xNMGs5d1NBNFJoQklvRTNaSzlIRVlmVEhjOF9qZDBsNzA0OTgzM2JoYWRoS0dkc05mVEhKSXc4cVhUNHdmOFJOY0QtYWtOMkVNaGR6dUxtUkx5S0JoMU9vWUxlVEE?oc=5",
-   "title": "Trump didn’t press for Syria pullback at meeting, Eisenkot says",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-23T06:29:09Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1EWHh3ODN4WHNQVTQtMDVuOE9BSHhJci02ZlJxaWxVS2FOQmRlcEtaVU9Ubi1zQVBEN0hUd3dmRHhxUmFsd1pXM3JncC1YRDY3R0VnZ2wzRksyNVo4eWVMWjVZNVA?oc=5",
-   "title": "US disables cargo ship attempting to breach Iran blockade amid rising maritime attacks",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-12-23T06:25:25Z"
-  },
-  {
-   "url": "https://gulfnews.com/world/mena/tanker-attacks-escalate-off-basra-as-drones-hit-iraqs-oil-shipping-hub-1.500793358",
-   "title": "Tanker attacks escalate off Basra as drones hit Iraq's oil shipping hub",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-23T03:48:47Z"
+   "url": "https://en.mehrnews.com/news/250306/Third-oil-tanker-hits-mine-burns-in-Strait-of-Hormuz",
+   "title": "Third oil tanker hits mine, burns in Strait of Hormuz",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-23T07:41:02Z"
   }
  ]
 }
