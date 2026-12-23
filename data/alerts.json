@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-23T05:30:44Z",
+ "generated": "2026-12-23T06:00:56Z",
  "alerts": [
+  {
+   "key": "d9173fd15c",
+   "eventId": "d9173fd15c",
+   "title": "Lebanon: Pro-Hezbollah protesters block roads, leading to school closures",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T05:32:07Z",
+   "updated": "2026-12-23T05:32:07Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TTG9ZQWVGTE5ZLW0yZURidTAzSmk3QW1yeWU4T3pfWlo3TFJTeTBUUGNQckZVUHdUT0k5QU45SzVuS2NFekpOTEYxUnY3LVpLU2dZSA?oc=5"
+  },
   {
    "key": "34c6b0b899",
    "eventId": "34c6b0b899",
@@ -62,6 +92,37 @@
    "first": "2026-12-23T05:09:59Z",
    "updated": "2026-12-23T05:09:59Z",
    "url": "https://www.kurdistan24.net/en/story/962140/tasnim-iraqs-radars-were-down-during-dhi-qar-strike"
+  },
+  {
+   "key": "6977f57ca7",
+   "eventId": "6977f57ca7",
+   "title": "UAE President announces 2027 as Year of Resilience",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "AE"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T05:00:13Z",
+   "updated": "2026-12-23T05:09:53Z",
+   "url": "https://www.khaleejtimes.com/uae/uae-president-announces-2027-as-year-of-resilience"
   },
   {
    "key": "b9fd5d7970",
@@ -472,36 +533,35 @@
    "url": "https://maritime-executive.com/article/iran-reports-us-attacks-on-vessels-to-imo-as-it-seeks-to-pressure-blockade"
   },
   {
-   "key": "881be1d6b3",
-   "eventId": "881be1d6b3",
-   "title": "Houthis and Yemen government trade blame after strike kills 17",
+   "key": "c29cbbf5e8",
+   "eventId": "c29cbbf5e8",
+   "title": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "YE",
-    "SA"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "BBC News",
-     "Reuters"
+     "Associated Press"
     ],
-    "outlets": 6,
-    "origins": 2,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Houthi health official",
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T11:48:58Z",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:05:00Z",
    "updated": "2026-12-22T19:05:00Z",
-   "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss"
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnowSkNEcWY0N1BUTjZ0TFR2T0ZHWW1pdWJPaE03SG5uLTNSaW15ZDFhT0FBem5aal9wNVUwZndlMFJfVWlpOGZxcXd0cnhlY0ZmZGJwZ2M5aWx0UGZJVkpVM2N5aFdocnVueE5BcmJRODJyb3ZUV2Z2RVQ1TjNFeTF0TmlYLXZWd0lYMHFLNFNiYl9QcE8wcUluTFlBLWtZNXFWRmhjUEtqY09rVXJmN2d0SEZhWHUzM3hURUJmSVpMRUxzRGpESWJ3?oc=5"
   },
   {
    "key": "54c77b24e2",
@@ -535,14 +595,14 @@
    "url": "https://english.aawsat.com/node/5355756"
   },
   {
-   "key": "bf20fe005e",
+   "key": "552edb6a6b",
    "eventId": "16e785223d",
    "title": "GCC Secretary-General Condemns Repeated Iranian Attacks on Kuwait",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "KW",
     "IR",
+    "KW",
     "AE",
     "JO",
     "QA",
@@ -551,22 +611,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Khaleej Times"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-22T11:17:10Z",
+   "first": "2026-12-22T13:13:12Z",
    "updated": "2026-12-22T18:52:13Z",
    "url": "https://english.aawsat.com/node/5355621"
   },
@@ -661,6 +721,38 @@
    "first": "2026-12-22T07:43:00Z",
    "updated": "2026-12-22T17:15:14Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss"
+  },
+  {
+   "key": "881be1d6b3",
+   "eventId": "881be1d6b3",
+   "title": "Houthis and Yemen government trade blame after strike kills 17",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T11:48:58Z",
+   "updated": "2026-12-22T17:11:51Z",
+   "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "43e32bc472",
@@ -847,98 +939,6 @@
    "first": "2026-12-22T15:23:40Z",
    "updated": "2026-12-22T15:23:40Z",
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
-  },
-  {
-   "key": "4c7d653c48",
-   "eventId": "4c7d653c48",
-   "title": "At least four oil tankers hit off Iraq, UAE as attacks on Gulf shipping escalate",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T14:38:04Z",
-   "updated": "2026-12-22T14:57:48Z",
-   "url": "https://www.jpost.com/middle-east/article-919027"
-  },
-  {
-   "key": "6c1076b57e",
-   "eventId": "6c1076b57e",
-   "title": "Four Ships Attacked off UAE and Iraq as Maritime Confrontation Grows",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T14:43:03Z",
-   "updated": "2026-12-22T14:43:03Z",
-   "url": "https://www.kurdistan24.net/en/story/962053/four-ships-attacked-off-uae-and-iraq-as-maritime-confrontation-grows"
-  },
-  {
-   "key": "aa1223c648",
-   "eventId": "aa1223c648",
-   "title": "“No to Execution Tuesdays” Campaign Enters 152nd Week With Hunger Strikes in 67 Iranian Prisons",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T14:35:58Z",
-   "updated": "2026-12-22T14:35:58Z",
-   "url": "https://iranwire.com/en/news/161925-no-to-execution-tuesdays-campaign-enters-152nd-week-with-hunger-strikes-in-67-iranian-prisons/"
   }
  ]
 }
