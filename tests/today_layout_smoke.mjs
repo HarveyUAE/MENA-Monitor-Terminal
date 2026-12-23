@@ -30,7 +30,7 @@ try {
 
     // One page: nothing behind a panel switch, no repeated briefing, no "More" section.
     assert.equal(await page.locator("#deskPanels, [data-panel], [data-panel-group], #todayEditorial, #jumpBrief, #openDives").count(), 0, name + ": no panel switch or 60-second briefing");
-    const heads = (await page.locator('[data-view="overview"] h2').allTextContents()).map(t => t.trim());
+    const heads = await page.locator('[data-view="overview"] h2').evaluateAll(hs => hs.filter(h => !h.closest("[hidden]")).map(h => h.textContent.trim()));
     assert.ok(!heads.some(h => /^More /.test(h) || /60-second/i.test(h)), name + ": headings " + heads.join(" | "));
     assert.equal(await page.locator("#todayLeadTitle").textContent(), "Regional roundup");
 

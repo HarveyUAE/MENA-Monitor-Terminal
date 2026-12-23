@@ -60,6 +60,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       } else {
         check(!T.stripStale && !T.scStale, `${name}: nothing is flagged stale on a fresh day`);
         // Where views differ now lives in Today's Deep Dives Studio
+        if (!await page.locator('#dossierFold').evaluate(d => d.open)) await page.locator('#dossierFold > summary').click();
         await page.locator('#diveDetail [data-dive-tab="disagree"]').click();
         await page.locator('#ddPanel-disagree').waitFor({ state: 'visible' });
         const D = await page.evaluate(() => {

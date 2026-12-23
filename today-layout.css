@@ -58,3 +58,6 @@ html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-u
   html.term #mainc #todayFirst .g60-dev.is-compact .g60-k { min-height: 34px; }
   html.term #mainc #todayFirst .g60-dev.is-compact .g60-pin { min-block-size: 32px; }
 }
+
+/* Country risk rows are buttons: give each a 24px target (WCAG 2.5.8). */
+html.term #mainc .today-utility #rankMini .rrow { min-block-size: 24px; min-height: 24px; }
