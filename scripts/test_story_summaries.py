@@ -6,6 +6,23 @@ import story_summaries as s
 NOW = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
 
 
+def test_maritime_summary_cannot_describe_a_different_incident():
+    iraq = "Tanker struck by unknown projectiles off coast of Iraq, UKMTO announces"
+    uae = "Tanker catches fire after projectile strike off UAE coast"
+    wrong = ("An LNG tanker was also struck by an unknown projectile on its port side "
+             "seven nautical miles southeast of Khor Fakkan in the United Arab Emirates.")
+    right = ("A tanker was struck by unknown projectiles near Faw, prompting the maritime "
+             "authority to warn merchant vessels to proceed with caution.")
+    rows = [row(iraq, "https://example.org/iraq", text=wrong),
+            row(uae, "https://example.org/uae", text=wrong)]
+    feed = {"items": rows, "events": [{"key": "k1", "title": iraq}]}
+    assert not s.build(feed, now=NOW, limit=0)["stories"]
+    stale = {"stories": {"k1": s.entry(rows[0], wrong, "publisher")}}
+    assert s.attach(feed, stale) == 0
+    rows[0]["summary"] = right
+    assert s.build(feed, now=NOW, limit=0)["stories"]["k1"]["text"] == right
+
+
 def row(title, url, key="k1", source="The National", text="", label="regional", grade="B2", t="2026-12-14T10:00:00Z", **extra):
     out = {"title": title, "url": url, "eventKey": key, "source": source, "label": label, "grade": grade, "t": t}
     if text:

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Safely sync data/desk.json from claude/desk-data without clobbering newer enrichment on main."""
+"""Merge a candidate data/desk.json into main without clobbering newer enrichment, and enforce holds.
+
+The site no longer reads the Claude analysis branch. The 15-minute job runs this with --holds-only, which
+applies editorial holds and moves older briefs to the archive. Merging a candidate file is kept for manual use.
+"""
 import json
 import os
 import sys
@@ -36,12 +40,13 @@ def _parse_ts(val):
 
 
 def _latest_ts(doc):
-    stamps = [_parse_ts(doc.get("asOf"))]
+    return _parse_ts(doc.get("asOf")) or _snapshot_ts(doc) or datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def _snapshot_ts(doc):
     snap_rows = _cols(doc).get("snapshot") or []
-    if snap_rows and isinstance(snap_rows[0], list) and len(snap_rows[0]) > 1 and isinstance(snap_rows[0][1], dict):
-        stamps.append(_parse_ts(snap_rows[0][1].get("updated")))
-    valid = [t for t in stamps if t is not None]
-    return max(valid) if valid else datetime(1970, 1, 1, tzinfo=timezone.utc)
+    snap = dict(_rows(snap_rows)).get("latest", {})
+    return _parse_ts(snap.get("updated")) or _parse_ts(snap.get("asOf"))
 
 
 def _newer(current, incoming, envelope_newer):
@@ -52,13 +57,24 @@ def _newer(current, incoming, envelope_newer):
     return not old or new > old or (new == old and envelope_newer)
 
 
-def _merge_rows(old_rows, new_rows, envelope_newer, accept=None):
+def _merge_rows(old_rows, new_rows, envelope_newer, accept=None, *, clock=_newer):
     merged = dict(old_rows)
     for key, row in new_rows:
         old = merged.get(key)
-        if old is None or (_newer(old, row, envelope_newer) and (accept is None or accept(old, row))):
+        if old is None or (clock(old, row, envelope_newer) and (accept is None or accept(old, row))):
             merged[key] = row
     return [[key, row] for key, row in merged.items()]
+
+
+def _brief_newer(current, incoming, envelope_newer):
+    def version(row):
+        return next((stamp for field in ("publishedAt", "generatedAt", "date")
+                     if (stamp := _parse_ts(row.get(field)))), None)
+
+    old, new = version(current), version(incoming)
+    if new and old and new != old:
+        return new > old
+    return bool(new and not old) or (old == new and envelope_newer)
 
 
 def _complete_scorecard(old, new):
@@ -138,6 +154,12 @@ def merge_desk(current, incoming):
     for key in dict.fromkeys([*preferred, *other]):
         use = preferred if _rows(preferred.get(key)) or not _rows(other.get(key)) else other
         cols[key] = deepcopy(use[key] if key in use else other[key])
+    if _rows(old.get("briefs")) or _rows(new.get("briefs")):
+        cols["briefs"] = sorted(_merge_rows(_rows(old.get("briefs")), _rows(new.get("briefs")),
+                                           envelope_newer, clock=_brief_newer), reverse=True)
+    if _rows(old.get("snapshot")) or _rows(new.get("snapshot")):
+        cols["snapshot"] = deepcopy(_merge_rows(_rows(old.get("snapshot")), _rows(new.get("snapshot")),
+                                                envelope_newer))
     for key in KEYED_MERGE:
         if _rows(old.get(key)) or _rows(new.get(key)):
             rule = _complete_scorecard if key == "scorecards" else None
@@ -203,6 +225,35 @@ def apply_holds(doc, holds):
                     del card["src"][dim]
                     card.setdefault("why", {})[dim] = "Source withdrawn pending review."
                     removed += 1
+    for _, snap in _rows(cols.get("snapshot")):
+        for point in (snap.get("chokepoints") or {}).values() if isinstance(snap.get("chokepoints"), dict) else ():
+            facts = point.get("criteria") if isinstance(point, dict) else None
+            if isinstance(facts, list) and mentions_held(facts, holds):
+                point["criteria"] = [f for f in facts if not mentions_held(f, holds)]
+                removed += len(facts) - len(point["criteria"])
+    for _, prof in _rows(cols.get("profiles")):
+        sources = prof.get("sources") or []
+        keep = [row for row in sources if not mentions_held(row, holds)]
+        if len(keep) != len(sources):
+            prof["sources"] = keep
+            prof["review"] = {**(prof.get("review") or {}), "status": "Evidence withdrawn pending review"}
+            removed += len(sources) - len(keep)
+    for _, ctx in _rows(cols.get("context")):
+        for th in (ctx.get("theatres") or {}).values() if isinstance(ctx.get("theatres"), dict) else ():
+            views = th.get("disagree") if isinstance(th, dict) else None
+            if isinstance(views, list) and mentions_held(views, holds):
+                th["disagree"] = [v for v in views if not mentions_held(v, holds)]
+                removed += len(views) - len(th["disagree"])
+    for _, scen in _rows(cols.get("scenarios")):
+        for change in scen.get("changes") or []:
+            urls = change.get("src") or []
+            keep = [u for u in urls if not mentions_held({"url": u}, holds)]
+            if len(keep) != len(urls):
+                change["src"] = keep
+                removed += len(urls) - len(keep)
+        if mentions_held(scen.get("stateRefs"), holds):
+            scen["stateRefs"] = [r for r in scen["stateRefs"] if not mentions_held(r, holds)]
+            removed += 1
     for key in (*ITEM_COLLECTIONS, *DOCUMENT_COLLECTIONS):
         rows = cols.get(key)
         if not isinstance(rows, list):
@@ -325,16 +376,18 @@ def warn_if_heavy(path=MAIN_PATH, limit=DESK_SIZE_WARN_BYTES):
 
 
 def enforce_holds_on_main(holds):
-    """Apply the holds to the already published desk, so a hold takes effect even when no candidate arrives."""
-    if not holds or not os.path.exists(MAIN_PATH):
+    """Apply the holds to the published desk and archive older briefs, with no candidate file."""
+    if not os.path.exists(MAIN_PATH):
         return 0
     with open(MAIN_PATH, encoding="utf8") as source:
         cur = json.load(source)
-    removed = apply_holds(cur, holds) if isinstance(cur, dict) else 0
-    if isinstance(cur, dict):
-        archive_old_briefs(cur, holds)
-    if removed:
+    if not isinstance(cur, dict):
+        return 0
+    removed = apply_holds(cur, holds) if holds else 0
+    moved = archive_old_briefs(cur, holds)
+    if removed or moved:
         write_json(MAIN_PATH, cur, separators=(",", ":"), newline=False)
+    if removed:
         print(f"Held URLs: removed {removed} row(s) from data/desk.json.")
     return removed
 
@@ -342,7 +395,10 @@ def enforce_holds_on_main(holds):
 def main():
     holds = held_news_urls()
     if len(sys.argv) < 2:
-        print("Usage: sync_desk.py <candidate_desk_json>", file=sys.stderr)
+        print("Usage: sync_desk.py <candidate_desk_json> | --holds-only", file=sys.stderr)
+        return 0
+    if sys.argv[1] == "--holds-only":
+        enforce_holds_on_main(holds)
         return 0
     cand_path = sys.argv[1]
     if not os.path.exists(cand_path) or os.path.getsize(cand_path) == 0:

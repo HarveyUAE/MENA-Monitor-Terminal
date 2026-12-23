@@ -69,7 +69,8 @@
     function previewText(row){
       if(!row?.sourceId||row.approvedUpdate||!E.safeUrl(row.url))return "";
       const preview=E.siteFeed?.publisherPreviews?.[row.sourceId];
-      return preview&&preview[0]===row.sourceVersion&&preview[1]===row.title&&typeof preview[2]==="string"?E.tidyText(preview[2]):"";
+      return preview&&preview[0]===row.sourceVersion&&preview[1]===row.title&&typeof preview[2]==="string"&&
+        (window.MenaWireClusters?.summaryMatches(row.title,preview[2])??true)?E.tidyText(preview[2]):"";
     }
     function storyModel(c,{summary=true,reader=false}={}){
       const x=c.lead,r=c.ranked,th=r?.theatre&&E.TM[r.theatre]?r.theatre:x.theatre;
@@ -84,7 +85,9 @@
       const note = !E.siteFeed?.curatedOnly && r ? window.MenaStoryReader?.supportedNote?.(r, c.items, E.safeUrl) : null;
       let text=null;
       if(summary&&!ev?.partisanOnly){
-        const update=window.MenaNewsEvidence.visibleEventUpdate(c.items,E.feedEvent(x.eventKey),E.approvedNews,x);
+        const matches=row=>{const claim=E.approvedNews(row);
+          return claim&&(window.MenaWireClusters?.summaryMatches(x.title,claim.text,row.title)??true)};
+        const update=!c.splitEvent&&window.MenaNewsEvidence.visibleEventUpdate(c.items,E.feedEvent(x.eventKey),matches,x);
         const approved=update&&E.approvedNews(update);
         if(approved){const cites=window.MenaNewsEvidence.citations(update).map(s=>s.publisher.replace(/\s*\(via Google News\)$/i,""));
           text={text:approved.text,by:cites.length?cites.join(", "):"Reviewed update",claimId:approved.claimId,kind:"reviewed"}}
@@ -121,7 +124,7 @@
       const spark=storySpark(c.items);
       const watchRules=window.MenaWatchlist&&!window.MenaWatchlist.isEmpty()?[...new Set(window.MenaWatchlist.match(c.items.map(i=>i.title).join(". "),{theatre:th,countries,topic:E.topicOf(x.tag),label:x.label}).map(h=>h.label))]:[];
       const others=outlets.filter(o=>o!==E.outletName(x));
-      return {key:E.itemKey(x),eventId:E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,url:x.url,href:reader&&coverage&&eventKey?E.NV.storyHref(eventKey):coverage||"",
+      return {key:E.itemKey(x),eventId:c.splitEvent?"":E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,url:x.url,href:reader&&coverage&&eventKey&&!c.splitEvent?E.NV.storyHref(eventKey):coverage||"",
         theatre:E.TM[th]?{id:th,name:MenaTaxonomy.name(th,E.TM[th][1]),short:MenaTaxonomy.short(th,E.TM[th][1])}:null,topic:E.topicLabel(x.tag),
         sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,why:!ev?.partisanOnly&&note?.why?E.tidyText(note.why):"",exposure:r?.exposure||"",evidence:ev,reports:c.items.length,outlets,independent:ev?.independent,
         time:latest,first:earliest,updated:c.items.length>1&&Date.parse(latest)-Date.parse(earliest)>10*60e3,

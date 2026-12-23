@@ -17,8 +17,7 @@ try{
     await page.waitForSelector('#g60List h3 a');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     assert.ok(await page.locator('#todayDesk').isHidden(),'no More panels drawer');
-    assert.ok(await page.locator('#watchBroadcastCard').isHidden(),'Live TV stays hidden until docked');
-    for(const id of ['todayScen','todayMkt','todayImpl','todayRisk']){
+    for(const id of ['todayScen','watchBroadcastCard','todayMkt','todayImpl','todayRisk']){
       await page.locator('#'+id).scrollIntoViewIfNeeded();
       assert.ok(await page.locator('#'+id).isVisible(),id+' visible');
     }
@@ -35,16 +34,13 @@ try{
     assert.ok(Math.max(...ages)-Math.min(...ages)<=3*864e5,'no stale index rows ('+dates.join(', ')+')');
     // Country risk shows each score's move since the previous assessment.
     assert.ok(await page.locator('#rankMini .rk-d').count()>=8,'country risk rows carry their change');
-    // Live TV: docking via the TV toggle reveals the card and one click switches the autoplaying player.
-    await page.locator('#columnMode').click();
-    assert.ok(await page.locator('#watchBroadcastCard').isVisible(),'Live TV docks on demand');
+    // Live TV: one click switches the autoplaying player.
     const chip=page.locator('#watchBroadcastCard .tv-quick [data-tv-pick][aria-pressed="false"]').first();
     await chip.waitFor();
     const pick=await chip.getAttribute('data-tv-pick');
     await chip.click();
     assert.equal(await page.evaluate(()=>window.MenaTV.state().channel),pick,'a channel chip switches the player');
     assert.equal(await page.locator('#watchBroadcastCard :is(iframe,video)').count(),1,'one active player');
-    await page.locator('#columnMode').click();
     const item=page.locator('#soWhat li').first();
     if(await item.locator('summary').count()){
       assert.ok(await item.locator('details p').isHidden(),'automated wording stays collapsed');

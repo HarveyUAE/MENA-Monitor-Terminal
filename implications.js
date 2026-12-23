@@ -107,7 +107,10 @@
   }
 
   function pickIndicators(set, scn, text) {
-    const all = Array.isArray(set?.indicators) ? set.indicators.filter(i => i && typeof i.name === "string") : [];
+    // Automated rewrites wrote seen, watch and absent before 23 Dec 2026; read them as the red, amber, green scale.
+    const scale = {seen:"red", watch:"amber", absent:"green"};
+    const all = Array.isArray(set?.indicators) ? set.indicators.filter(i => i && typeof i.name === "string")
+      .map(i => scale[i.status] ? {...i, status:scale[i.status]} : i) : [];
     const hit = all.filter(ind => {
       const rule = IND_RULES.find(r => r.scn === scn && r.name.test(ind.name));
       return rule && rule.text.test(text);

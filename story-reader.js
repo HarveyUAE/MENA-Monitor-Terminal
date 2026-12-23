@@ -436,9 +436,9 @@
       el.setAttribute("role", "dialog");
       el.setAttribute("aria-labelledby", "storyReaderTitle");
       el.tabIndex = -1;
-      el.innerHTML = '<header class="rd-head"><span class="rd-grab" aria-hidden="true"></span><div class="rd-head-row"><p class="rd-scope" id="storyReaderScope"></p>'
-        + '<div class="rd-head-actions"><button type="button" class="btn sm" data-rd-step="-1" aria-label="Previous story">\u2039</button>'
-        + '<button type="button" class="btn sm" data-rd-step="1" aria-label="Next story">\u203a</button>'
+      el.innerHTML = '<header class="rd-head"><span class="rd-grab" aria-hidden="true"></span><div class="rd-head-row"><button type="button" class="btn sm" data-rd-back hidden>← Back</button><p class="rd-scope" id="storyReaderScope"></p>'
+        + '<div class="rd-head-actions"><span class="rd-position"></span><button type="button" class="btn sm" data-rd-step="-1" aria-label="Previous story" title="Previous story [">\u2039</button>'
+        + '<button type="button" class="btn sm" data-rd-step="1" aria-label="Next story" title="Next story ]">\u203a</button>'
         + '<button type="button" class="btn sm" id="storyReaderClose" aria-label="Close story reader">Close</button></div></div>'
         + '<h2 id="storyReaderTitle" tabindex="-1" dir="auto">Loading story</h2></header><div class="rd-body" id="storyReaderBody"></div>';
       d.body.append(el);
@@ -510,7 +510,7 @@
       const node = ensure();
       if (!node) return null;
       onClose = close;
-      if (node.hidden) opener = origin || doc().activeElement;
+      if (node.hidden || origin) setOpener(origin || doc().activeElement);
       node.hidden = false;
       doc().documentElement.classList.add("reader-open");
       syncSheet();
@@ -526,9 +526,15 @@
         for (const n of doc().querySelectorAll(sel)) { if (n.contains(el)) continue; if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert"); }
       }
     }
+    function setOpener(node) {
+      opener?.removeAttribute("data-reader-active");
+      opener = node;
+      if (opener?.matches("a[href]")) opener.setAttribute("data-reader-active", "");
+    }
     function hide() {
       if (!el || el.hidden) return false;
       el.hidden = true;
+      opener?.removeAttribute("data-reader-active");
       doc().documentElement.classList.remove("reader-open", "reader-sheet");
       setInert(false);
       bodyEl.replaceChildren();
@@ -542,7 +548,7 @@
     return {
       ensure, show, hide, returnFocus, isOpen: () => !!el && !el.hidden, isSheet,
       body: () => { ensure(); return bodyEl; }, title: () => { ensure(); return titleEl; }, scope: () => { ensure(); return scopeEl; },
-      node: () => el, setOpener: (n) => { opener = n; }, opener: () => opener,
+      node: () => el, setOpener, opener: () => opener,
     };
   })();
 

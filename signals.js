@@ -198,7 +198,7 @@
   let loading = false, last = 0;
   function paint(mount, data) {
     const end = Date.parse(data?.through);
-    mount.innerHTML = '<div class="pw-head"><strong>Weekly ship transits</strong><a target="_blank" rel="noopener" href="https://portwatch.imf.org/">IMF PortWatch</a></div>';
+    mount.innerHTML = '<div class="pw-head"><strong>All tracked vessel transits / week</strong><a target="_blank" rel="noopener" href="https://portwatch.imf.org/">IMF PortWatch</a></div>';
     const note = text => {
       const p = document.createElement("p");
       p.textContent = text;
@@ -209,8 +209,10 @@
       note("Transit data unavailable. Check IMF PortWatch.");
       return;
     }
-    const delayed = !data.ok || Date.now()-Date.parse(data.checked)>3*3600000 || Date.now()-end>10*day;
-    const range = note((delayed?"Last available · ":"")+"7 days to "+date.format(end)+" vs prior week");
+    const checked=Date.parse(data.checked);
+    const delayed = !data.ok || !Number.isFinite(checked) || Date.now()-checked>3*3600000 || Date.now()-end>10*day;
+    const span = offset => date.format(end-(offset+6)*day)+" – "+date.format(end-offset*day);
+    const range = note((delayed?"Last available · ":"")+span(0)+" vs "+span(7)+" (UTC)");
     if (delayed) range.className = "os-warning";
     const table = document.createElement("table");
     table.setAttribute("aria-label","Estimated weekly ship transits");
@@ -229,7 +231,8 @@
       tr.insertCell().textContent = change===null ? "—" : (change>0?"+":"")+change+"%";
     }
     mount.append(table);
-    note("AIS estimates can miss ships. Tanker-only daily figures use a different method.");
+    const checkedText=Number.isFinite(checked)?" Source checked "+date.format(checked)+".":"";
+    note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed. The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
   }
   async function refresh(){
     if(loading || document.hidden || Date.now()-last<300000 ||

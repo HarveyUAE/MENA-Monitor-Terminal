@@ -27,14 +27,17 @@ def test_fills_a_missing_day_with_the_model_brief():
     assert d["cols"]["briefs"][0][1]["title"] == "Tanker strikes spread"   # newer draft replaced the earlier one
 
 
-def test_never_replaces_a_desk_brief():
-    d = desk("2026-12-21")
-    assert bf.fill(d, ai(), NOW) is None
-    assert d["cols"]["briefs"][0][1]["title"] == "Desk brief"
+def test_replaces_a_brief_written_elsewhere():
+    d = desk("2026-12-21", "2026-12-19")
+    assert bf.fill(d, ai(), NOW) == "2026-12-21"
+    assert [r[0] for r in d["cols"]["briefs"]] == ["2026-12-21", "2026-12-19"]
+    assert d["cols"]["briefs"][0][1]["aiModel"].startswith("google/")
+    assert d["cols"]["briefs"][1][1]["title"] == "Desk brief"            # earlier days are left alone
 
 
-def test_waits_until_nine_dubai():
-    assert bf.fill(desk(), ai(), datetime(2026, 12, 21, 4, 30, tzinfo=timezone.utc)) is None
+def test_publishes_as_soon_as_a_draft_for_today_exists():
+    early = datetime(2026, 12, 21, 2, 30, tzinfo=timezone.utc)           # 06:30 Dubai
+    assert bf.fill(desk(), ai(made="2026-12-21T01:00:00Z"), early) == "2026-12-21"
 
 
 def test_rejects_wrong_day_stale_source_only_or_held():

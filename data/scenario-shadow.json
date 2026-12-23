@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-22T00:59:30Z",
+ "generatedAt": "2026-12-23T03:17:08Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 1,
@@ -17,88 +17,111 @@
     "settle": 16
    },
    "proposed": {
-    "base": 41,
-    "esc": 43,
+    "base": 51,
+    "esc": 33,
     "settle": 16
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 41,
-     "note": "Kuwait intercepted hostile missile and drone attacks, while the IRGC claimed striking a US Patriot system at a Kuwait airbase, testing the limits of armed stalemate.",
+     "prob": 51,
+     "note": "Trump ruled out immediate strikes on Iran per Bloomberg and Financial Times, while UKMTO and Maritime Executive reported continuing strikes on Gulf shipping, reinforcing an armed stalemate.",
      "refs": [
       {
-       "title": "Kuwaiti air defences respond to hostile missile, drone attacks",
-       "url": "https://gulfnews.com/world/gulf/kuwait/kuwaiti-air-defences-respond-to-hostile-missile-drone-attacks-1.500792022",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-22T00:38:47Z",
+       "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
+       "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-22T20:50:00Z",
        "grade": "B3"
       },
       {
-       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T23:49:41Z",
-       "grade": "B3"
+       "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T21:44:45Z",
+       "grade": "A2"
       },
       {
-       "title": "Sirens in Kuwait after it says air defences intercepted hostile targets",
-       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkxCeVowMnNQcTZHZWkzZjJtYWp2dGFwYlhuRnd4MGNZZEJmU0ljVkdQMElKeDNRNUM3cjlkNzZ3QTVfa205eF9MNjNrcmgyV2FvUkJueVJvNFo5TUcxMzZibkRHUXRXLUUySmZWMklvWDdfbHdWZGNTaE1hRnQ0YWE1Yml3NlMyYW9Eb29KSmw2cXFEU3NMTnVIYWdNeEl2Ml9tYmk1UUNTTnpGSWMwTzZyQ1hxdXdzNFBOY2ZTYmY2VTdDM2RlRA?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-21T22:50:00Z",
-       "grade": "B3"
+       "title": "Trump: No Plan to Strike Iran Now, Trump Weighs Chip Bill, More",
+       "url": "https://www.bloomberg.com/news/audio/2026-12-23/trump-no-plan-to-strike-iran-now-trump-weighs-chip-bill-more",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-23T01:12:26Z",
+       "grade": "B2"
       }
      ]
     },
     "esc": {
-     "prob": 43,
-     "note": "Iran's Revolutionary Guards claimed striking a US Patriot system at a Kuwait airbase amid sirens in Kuwait, and a strike in Iraq killed three Iranians and a commander, sharply raising escalation risks.",
+     "prob": 33,
+     "note": "Escalation risks eased after Trump confirmed no immediate plan for military action against Iran, reported by AP News, Bloomberg, and Financial Times.",
      "refs": [
       {
-       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T23:49:41Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Sirens in Kuwait after it says air defences intercepted hostile targets",
-       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUkxCeVowMnNQcTZHZWkzZjJtYWp2dGFwYlhuRnd4MGNZZEJmU0ljVkdQMElKeDNRNUM3cjlkNzZ3QTVfa205eF9MNjNrcmgyV2FvUkJueVJvNFo5TUcxMzZibkRHUXRXLUUySmZWMklvWDdfbHdWZGNTaE1hRnQ0YWE1Yml3NlMyYW9Eb29KSmw2cXFEU3NMTnVIYWdNeEl2Ml9tYmk1UUNTTnpGSWMwTzZyQ1hxdXdzNFBOY2ZTYmY2VTdDM2RlRA?oc=5",
+       "title": "Trump says he and Israel's Eisenkot have ‘no immediate plan’ for new military action against Iran",
+       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMzM0eEFlamJsZVN3d2lJZEljTjBBM2g4Z1BFRWZnbHBBdWdPeFp6NEIyZ1lWNFlzazRBMkN5S0FoVFlRR2NZdDQ5TTNQU05SSkh4eVh3SmlyS3hzMXJjNzBDcWpPQjlrVWlPWlNLMVhxbUdod25kNXduSXVSN291d3BHa0NtQjVXZFl1ZzZKZ0NzdEd0MWdIR1VlSl9QQQ?oc=5",
        "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-21T22:50:00Z",
+       "publishedAt": "2026-12-23T01:50:00Z",
        "grade": "B3"
       },
       {
-       "title": "Kataeb Hezbollah commander, 3 Iranians killed in Iraq drone strike: sources",
-       "url": "https://www.al-monitor.com/originals/2026/12/kataeb-hezbollah-commander-3-iranians-killed-iraq-drone-strike-sources",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-21T20:30:37Z",
-       "grade": "B3"
+       "title": "Trump: No Plan to Strike Iran Now, Trump Weighs Chip Bill, More",
+       "url": "https://www.bloomberg.com/news/audio/2026-12-23/trump-no-plan-to-strike-iran-now-trump-weighs-chip-bill-more",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-23T01:12:26Z",
+       "grade": "B2"
+      },
+      {
+       "title": "Trump says ‘no immediate plan’ to take new military action in Iran with Israel",
+       "url": "https://www.ft.com/content/2d65f671-24d0-4da1-8c87-6622fef0db52?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-23T00:45:15Z",
+       "grade": "B2"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "Direct strikes against Kuwait and ongoing tanker attacks in the Gulf of Oman keep de-escalation distant as US and Israeli leaders prepare further talks on the conflict.",
+     "note": "Negotiated settlement remains stalled as Maritime Executive and UKMTO report persistent attacks on commercial vessels with no talks reported.",
      "refs": [
       {
-       "title": "Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlZjdHJyLVBYc0cyRU4tR0o3QkRuaEt1dmgtTUk0NHF3MmpqUm43VHIxSFAtSEMzaU1OZ1JyVG9UdTFyWWFyenZScHJSSlM0bHNSalFyd0NqOFAtdUw0UXQ3ZzZYY29mVEhCVnd1b3hlNzVjNWZSOHQ2azFzOGg4TTJKYm1ieVlWb2t4Ui1xM0Uxa0ttdjdBZ3BrQU9VVHZFaGRqSEhIMDczN3VsY1RjZE44OWxfUXFkMkE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-21T23:49:41Z",
+       "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
+       "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-22T20:50:00Z",
        "grade": "B3"
       },
       {
-       "title": "Trump, Israel’s Eisenkot Set to Discuss Iran, Regional Security",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-21/trump-israel-s-eisenkot-set-to-discuss-iran-regional-security",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T22:15:31Z",
-       "grade": "B2"
+       "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T21:44:45Z",
+       "grade": "A2"
       }
      ]
     }
    },
    "signposts": [],
+   "state": {
+    "text": "Donald Trump stated there is no immediate plan for military action against Iran, according to Financial Times and Bloomberg. Meanwhile, UKMTO and Maritime Executive report ongoing projectile and drone attacks against shipping in Gulf waters.",
+    "refs": [
+     {
+      "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
+      "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests",
+      "publisher": "Maritime Executive",
+      "publishedAt": "2026-12-22T20:50:00Z"
+     },
+     {
+      "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+      "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1",
+      "publisher": "UKMTO",
+      "publishedAt": "2026-12-22T21:44:45Z"
+     },
+     {
+      "title": "Trump: No Plan to Strike Iran Now, Trump Weighs Chip Bill, More",
+      "url": "https://www.bloomberg.com/news/audio/2026-12-23/trump-no-plan-to-strike-iran-now-trump-weighs-chip-bill-more",
+      "publisher": "Bloomberg",
+      "publishedAt": "2026-12-23T01:12:26Z"
+     }
+    ]
+   },
    "title": "US–Iran war: the next three months",
    "names": {
     "base": "Armed stalemate",
@@ -121,80 +144,89 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Maritime Executive and Bloomberg report a Houthi strike on Jazan port killed a worker, while Al-Monitor notes claims on Jeddah. Cross-border strikes continue without triggering an export outage.",
+     "note": "Houthis targeted Jazan port and Aramco while Saudi air defenses intercepted a drone, and coalition airstrikes backed an offensive in Taiz amid ongoing maritime incidents, according to The Jerusalem Post and Asharq Al-Awsat.",
      "refs": [
       {
-       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
-       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-21T21:43:00Z",
+       "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
+       "url": "https://english.aawsat.com/node/5355756",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-22T18:53:35Z",
        "grade": "B3"
       },
       {
-       "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
-       "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T17:28:48Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Why Saudi Arabia’s Jazan port, key maritime hub, is in Houthis’ crosshairs",
-       "url": "https://www.al-monitor.com/originals/2026/12/why-saudi-arabias-jazan-port-key-maritime-hub-houthis-crosshairs",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-21T14:06:53Z",
+       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
+       "url": "https://www.jpost.com/middle-east/article-919017",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-22T13:10:31Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 40,
-     "note": "Bloomberg reports Houthis stepped up infrastructure strikes, with Jazan port hit and claims against Jeddah port noted by Al-Monitor, though key thresholds like Yanbu export outages remain unmet.",
+     "note": "Attacks on shipping and Houthi claims of targeting Aramco and Jazan port were reported by Bloomberg and The Jerusalem Post, but confirmed export shutdowns or shifts in control of Aden have not occurred.",
      "refs": [
       {
-       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
-       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-21T21:43:00Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Key Saudi Port Hit As Houthis Step Up Infrastructure Strikes",
-       "url": "https://www.bloomberg.com/news/newsletters/2026-12-21/key-saudi-port-hit-as-houthis-step-up-infrastructure-strikes",
+       "title": "Latest Oil Market News and Analysis for Dec. 23",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-22/latest-oil-market-news-and-analysis-for-dec-23",
        "publisher": "Bloomberg",
-       "publishedAt": "2026-12-21T17:28:48Z",
+       "publishedAt": "2026-12-22T23:02:40Z",
        "grade": "B2"
       },
       {
-       "title": "Why Saudi Arabia’s Jazan port, key maritime hub, is in Houthis’ crosshairs",
-       "url": "https://www.al-monitor.com/originals/2026/12/why-saudi-arabias-jazan-port-key-maritime-hub-houthis-crosshairs",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-21T14:06:53Z",
+       "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
+       "url": "https://www.jpost.com/middle-east/article-919017",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-22T13:10:31Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "No truce is in effect as Maritime Executive reports a fatal Houthi strike on Jazan port and Lloyd's List reports Saudi attacks on vessels in Yemen.",
+     "note": "Prospects for a truce remain absent as coalition airstrikes supported a Taiz offensive and an attack in Sanaa killed 17 people, according to Asharq Al-Awsat and AP News.",
      "refs": [
       {
-       "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
-       "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-21T21:43:00Z",
+       "title": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
+       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnowSkNEcWY0N1BUTjZ0TFR2T0ZHWW1pdWJPaE03SG5uLTNSaW15ZDFhT0FBem5aal9wNVUwZndlMFJfVWlpOGZxcXd0cnhlY0ZmZGJwZ2M5aWx0UGZJVkpVM2N5aFdocnVueE5BcmJRODJyb3ZUV2Z2RVQ1TjNFeTF0TmlYLXZWd0lYMHFLNFNiYl9QcE8wcUluTFlBLWtZNXFWRmhjUEtqY09rVXJmN2d0SEZhWHUzM3hURUJmSVpMRUxzRGpESWJ3?oc=5",
+       "publisher": "AP News (via Google News)",
+       "publishedAt": "2026-12-22T19:05:00Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi Arabia attacks vessels in Yemen as insecurity spreads",
-       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbUdSTEpzU1l2QnhlVVc1YTZZaUxsaGEyYmpXakdlQUZUREkxNi1mZjlSdFQtekFOUGFNSzJZLTFoamJZd2tKQjdYa1ltczFLWHpYX3RPWDFmOFlmMUxiRG50dWVMbkNLdHg3ZVA1RnNleTJ1WDNreGtqV0UxOXYwbXAxdW1RUTk4aFhPQmM1aF9ndm9ocjE5VGtXZWo?oc=5",
-       "publisher": "Lloyd's List (via Google News)",
-       "publishedAt": "2026-12-21T16:04:26Z",
+       "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
+       "url": "https://english.aawsat.com/node/5355756",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-22T18:53:35Z",
        "grade": "B3"
       }
      ]
     }
    },
    "signposts": [],
+   "state": {
+    "text": "The Saudi-led coalition conducted airstrikes backing an offensive in Taiz and intercepted a drone, while Houthis claimed strikes on Jazan port and Aramco facilities, according to Asharq Al-Awsat and The Jerusalem Post. Attacks on Middle East shipping were also reported by UKMTO and Bloomberg.",
+    "refs": [
+     {
+      "title": "UKMTO #263 · Advisory · Gulf of Oman",
+      "url": "https://www.ukmto.org/recent-incidents#f105c142-bb7e-4bb0-9f13-43231f331b9f",
+      "publisher": "UKMTO",
+      "publishedAt": "2026-12-22T21:22:05Z"
+     },
+     {
+      "title": "Latest Oil Market News and Analysis for Dec. 23",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/latest-oil-market-news-and-analysis-for-dec-23",
+      "publisher": "Bloomberg",
+      "publishedAt": "2026-12-22T23:02:40Z"
+     },
+     {
+      "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
+      "url": "https://english.aawsat.com/node/5355756",
+      "publisher": "Asharq Al-Awsat",
+      "publishedAt": "2026-12-22T18:53:35Z"
+     }
+    ]
+   },
    "title": "Houthi–Saudi and the Red Sea: next three months",
    "names": {
     "base": "Contained attrition",

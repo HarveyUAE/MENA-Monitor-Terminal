@@ -215,6 +215,32 @@ def test_competing_shipping_reports_stay_separate():
     assert b == c and len({a, b, d}) == 3
 
 
+def test_projectile_reports_split_by_incident_location_despite_shared_country_tags():
+    titles = [
+        "Tanker hit by unidentified projectile off Iraq, UKMTO reports",
+        "Tanker hit by unidentified projectile at Saudi Arabia’s Jazan oil terminal, UKMTO reports",
+        "Tanker hit by unidentified projectile off UAE coast, UKMTO reports",
+        "Tanker hit by unidentified projectile off Iraq’s Faw, UKMTO reports",
+    ]
+    rows = [dict(title=title, t=f.iso(NOW), grade="B3", source="Same outlet",
+                 url=f"https://example.org/{i}", theatre="hormuz", tag="Shipping",
+                 countries=["GB", "IQ", "AE", "SA"]) for i, title in enumerate(titles)]
+    grouped = f.group_stories(rows)
+    assert all(row in grouped for row in rows[:3])
+    f.cluster_events(grouped)
+    assert len({row["eventKey"] for row in grouped}) == 3
+    if rows[3] in grouped:
+        assert rows[3]["eventKey"] == rows[0]["eventKey"]
+
+    # A retained story ID or an unlocated report must not bridge conflicting locations.
+    for row in rows:
+        row["story"] = "old-story"
+    rows.insert(1, dict(rows[0], title="Tanker hit by unidentified projectile, UKMTO reports",
+                        url="https://example.org/unlocated"))
+    f.cluster_events(rows)
+    assert len({row["eventKey"] for row in rows if row["url"].endswith(("/0", "/1", "/2"))}) == 3
+
+
 def test_event_synonyms_are_contextual():
     assert "prison" in f.event_tokens("Detention facility in Yemen")
     assert "prison" not in f.event_tokens("Court extends detention of opposition leader")

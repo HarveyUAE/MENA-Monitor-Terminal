@@ -365,13 +365,11 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
   #regionalTape .tape-rest button .spark {display:none}
 }
 #nextQuotes {display:none}
-@media(max-width:1100px) {
-  .quote-row {display:flex}
-  #regionalTape {min-width:0;flex:1}
-  #nextQuotes:not([hidden]) {
-    display:block;flex:0 0 32px;margin-block-end:6px;border:1px solid var(--line);border-left:0;
-    background:var(--panel2);color:var(--data);font:20px/1 var(--font-reading);cursor:pointer
-  }
+.quote-row {display:flex}
+#regionalTape {min-width:0;flex:1}
+#nextQuotes:not([hidden]) {
+  display:block;flex:0 0 32px;margin-block-end:6px;border:1px solid var(--line);border-left:0;
+  background:var(--panel2);color:var(--data);font:20px/1 var(--font-reading);cursor:pointer
 }
 @media(max-width:600px) {
   #regionalTape .ts-brent button {gap:2px 5px;padding-inline:6px}

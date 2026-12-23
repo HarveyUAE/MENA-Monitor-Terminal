@@ -27,7 +27,8 @@ try{
     for(const gone of ['#breadthFilter','#nth','#vel','#showSummaries','#wireOrder','#tickerToggle','#wireTools','#nReset'])
       assert.equal(await page.locator(gone).count(),0,gone+' was removed');
     assert.equal(await page.locator('[data-view=wires] .section-nav').count(),0);
-    // The controls on screen outside the story rows stay within budget (includes 5 Smart Lenses + interactive rail Topics).
+    // The controls on screen outside the story rows stay within budget (it was about 50 before the revamp).
+    // 21 since the storyline jump menu joined the view; 32 with the five quick lenses and rail topics.
     const controls=await page.evaluate(sel=>[...document.querySelectorAll(sel)].filter(el=>!el.closest('#feed')&&!el.closest('[hidden]')
       &&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'
       &&el.getBoundingClientRect().left<innerWidth).length,CONTROLS); // phone chip rows scroll sideways; count what is on screen

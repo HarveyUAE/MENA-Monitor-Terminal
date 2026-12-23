@@ -373,3 +373,4 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
   .rd-scorecard { grid-template-columns:1fr; gap:8px; }
   .rd-sc-cell + .rd-sc-cell { border-inline-start:0; padding-inline-start:0; border-top:1px solid var(--line); padding-top:8px; }
 }
+.rd-out-reports li > a { display: inline-block; min-block-size: 24px; }

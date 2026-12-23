@@ -3,6 +3,8 @@ name: Tests
 on:
   pull_request:
   push:
+    # Branches with a pull request already run on pull_request; pushing there ran every job twice.
+    branches: [main]
     paths:
       - "scripts/**"
       - "worker/**"
@@ -14,6 +16,11 @@ on:
 
 permissions:
   contents: read
+
+# A newer push to the same pull request replaces the run still in progress.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tests:
@@ -46,17 +53,27 @@ jobs:
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3]
-    timeout-minutes: 25
+    timeout-minutes: 15
     continue-on-error: true
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "20"
+      - name: Cache the Playwright browser
+        id: pw-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-chromium-${{ runner.os }}
       - name: Install Playwright (not a project dependency)
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
-          npx playwright install --with-deps chromium
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Browser smokes
         env:
           SMOKE_SHARD: ${{ matrix.shard }}

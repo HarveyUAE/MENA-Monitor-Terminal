@@ -1,8 +1,9 @@
-name: Shadow theatre levels
+name: Shadow theatre levels and scenario review
 
 # Compares model-proposed theatre levels, with the published rules applied in code, against the
 # published ones, and re-weighs the published scenarios the same way. Writes data/theatre-levels.json
-# and data/scenario-shadow.json only; published levels and scenarios are not changed.
+# and data/scenario-shadow.json. refresh_risk.py (in refresh-headlines.yml) publishes a fresh,
+# rule-passing scenario review onto the scenario sets once a day.
 on:
   schedule:
     - cron: "29 */6 * * *"
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   levels:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -42,7 +43,7 @@ jobs:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/theatre_levels.py ${{ inputs.force && '--force' || '' }}
       - name: Review scenarios
-        # Same shadow rule: writes data/scenario-shadow.json only; published scenarios are not changed.
+        # Writes data/scenario-shadow.json; refresh_risk.py publishes it onto the scenarios once a day.
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

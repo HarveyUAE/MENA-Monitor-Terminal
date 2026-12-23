@@ -9,6 +9,27 @@
   const plain = text => String(text || "").normalize("NFKC").toLowerCase()
     .replace(/[‘’]/g,"'").replace(/[‐‑–—−]/g,"-").replace(/\s+/g," ").trim();
   const outlet = text => plain(text).replace(/\s*\(via google news\)$/, "").trim();
+  // Keep these incident-location aliases in sync with scripts/maritime_incidents.py.
+  const vessel = /\b(?:tankers?|vessels?|ships?|freighters?|bulk carriers?)\b/i;
+  const incident = /\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fire|explosion)\b/i;
+  const locations = [
+    /\b(?:(?:off|near|in|at|of|ne|nw|se|sw)\s+(?:the\s+)?iraq\b|iraqi coast|(?:al[- ]?)?faw\b|(?:umm qasr|basra)\b)/i,
+    /\b(?:(?:off|near|in|at|of)\s+(?:the\s+)?(?:uae|united arab emirates)\b|(?:uae|emirati) coast|(?:khor\s*fakkan|fujairah|jebel ali)\b)/i,
+    /\b(?:(?:off|near|in|at|of)\s+saudi arabia\b|saudi coast|(?:jaz[ai]n|yanbu|ras tanura)\b)/i,
+    /\b(?:(?:off|near|in|at)\s+oman\b|omani coast|(?:duqm|sohar|salalah)\b)/i,
+    /\b(?:(?:off|near|in|at)\s+iran\b|iranian coast|(?:bandar abbas|kharg island)\b)/i,
+    /\b(?:(?:off|near|in|at)\s+yemen\b|yemeni coast|(?:hodeidah|mukalla)\b)/i,
+  ];
+  const locationMask = text => locations.reduce((mask, re, i) => re.test(text) ? mask | (1 << i) : mask, 0);
+  const incidentLocations = title => vessel.test(title) && incident.test(title) ? locationMask(title) : 0;
+  function locationConflict(left, right) {
+    const a = incidentLocations(left), b = incidentLocations(right);
+    return Boolean(a && b && !(a & b));
+  }
+  function summaryMatches(headline, text, reportTitle=headline) {
+    const places = incidentLocations(headline);
+    return !places || Boolean(places & incidentLocations(reportTitle)) && !(locationMask(text) & ~places);
+  }
   function headlineKey(row) {
     let title = plain(row?.title);
     const source = outlet(row?.source);
@@ -81,7 +102,17 @@
       }
       for(const [key,items] of published){
         const event=ranked.get(key);
-        add(items,items.find(row=>row.title===event?.title)||pickLead(items),event);
+        const groups=[];
+        for(const row of items){
+          const group=groups.find(rows=>rows.every(member=>!locationConflict(row.title,member.title)));
+          if(group)group.push(row);
+          else groups.push([row]);
+        }
+        const split=groups.length>1 || items.some(row=>locationConflict(row.title,event?.title));
+        for(const rows of groups){
+          add(rows,(!split && rows.find(row=>row.title===event?.title))||pickLead(rows),split?undefined:event);
+          if(split)out.at(-1).splitEvent=true;
+        }
       }
       const fallback=[];
       for(const x of L){
@@ -90,6 +121,7 @@
         let best=null,score=0;
         for(const group of fallback){
           if(Math.abs(group.t-t)>48*HOUR)continue;
+          if(group.items.some(member=>locationConflict(x.title,member.title)))continue;
           if(key||group.key){
             if(key&&key===group.key){best=group;break}
             continue;
@@ -122,7 +154,7 @@
     }
     return {eventKey,reportingOrigin,pickLead,eventHeadline,sameHeadlineEvent,headlineSimilarity,clusterNews,wireEvents,filteredEvents,invalidate};
   }
-  const api={create,headlineKey,sameHeadline};
+  const api={create,headlineKey,sameHeadline,locationConflict,summaryMatches};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

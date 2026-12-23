@@ -1,5 +1,9 @@
-"""Refresh country scores and regional levels independently from the news collection clock."""
+"""Refresh country scores, profiles, regional levels and scenario odds independently from the news collection clock.
+
+All three are written by Gemini (with the open-model fallback in ai_drafts.py); no Claude routine feeds them.
+"""
 import json
+import re
 from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
@@ -8,11 +12,35 @@ import theatre_levels as levels
 from ai_drafts import DraftError, Models, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
 from fetch_feeds import held_news_urls, news_url_allowed, sports_feature, tag_geo
+from scenario_shadow import evidence_for
 from sync_desk import _parse_ts, record_level_history, stamp_level_changes
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".split())
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
+PROFILE_INTERVAL = timedelta(days=7)
+PROFILE_BATCH = 4
+EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
+                  "oilPrice": ("benefits", "mixed", "hurt")}
+CONTEXT_INTERVAL = timedelta(days=7)
+CONTEXT_BATCH = 4
+STANCES = ("hawkish", "dovish", "neutral", "market")
+SUPPORTS = ("base", "esc", "settle", "none")
+CHOKE_INTERVAL = timedelta(hours=20)
+CHOKE_THEATRES = {"hormuz": ("hormuz", "gulf"), "babelmandeb": ("redsea", "horn"), "suez": ("redsea", "nile", "eastmed")}
+LADDER = ("Open", "Conditional", "Restricted", "Closed")
+CHOKE_STATUS = ("open", "recovering", "disrupted", "restricted", "closed")
+SCENARIO_INTERVAL = timedelta(hours=20)
+SCENARIO_TEXT_INTERVAL = timedelta(days=7)
+SCENARIO_TEXT_RETRY = timedelta(hours=1)
+SIGN_STATUS = ("seen", "watch", "absent")
+# Scenario indicators use the site's red, amber, green scale; the rewrite prompt asks in the signpost words.
+INDICATOR_STATUS = {"seen": "red", "watch": "amber", "absent": "green", "red": "red", "amber": "amber", "green": "green"}
+ASSUMPTION_STATUS = ("holding", "strained", "broken")
+SCENARIO_REVIEW_AGE = timedelta(hours=8)
+SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
+                   "probabilities are whole numbers that add up to 100, no case moves more than 15 points in a review, "
+                   "and a move of 5 points or more needs a source graded B3 or better or two independent sources.")
 
 
 def source(row):
@@ -49,12 +77,16 @@ foreign incidents or lack of reporting do not justify a change. Changes are limi
 dimension per review. Use integer scores from 1 to 10. Explain the main risk or why to hold in one
 short sentence, without numbers. Cite relevant local report IDs even for holds when available.
 Use changes only for changed dimensions, with a short, specific reason and the local report ID.
-For no changes use an empty object. Return exactly this shape for all supplied country codes:
-{"countries":{"AE":{"note":"...","refs":[1],"changes":{"energy":{"value":6,"ref":1,"why":"..."}}}}}
+For no changes use an empty object. Under holds, give every dimension you did not change one short sentence of
+at most 200 characters, in your own words, on why its score stands now, with the report ID that supports it
+(leave ref out when no report does, and then write no numbers). Return exactly this shape for all supplied
+country codes:
+{"countries":{"AE":{"note":"...","refs":[1],"changes":{"energy":{"value":6,"ref":1,"why":"..."}},
+"holds":{"political":{"why":"...","ref":2},"fx":{"why":"..."}}}}}
 Anchors and evidence: """ + json.dumps([anchors, data], ensure_ascii=False)
 
 
-def update_country(card, opinion, rows, prior_date):
+def update_country(card, opinion, rows, prior_date, review_day=None):
     if not isinstance(opinion, dict) or not isinstance(opinion.get("changes"), dict):
         raise DraftError("Incomplete country response")
     available = {r["id"]: r for r in rows}
@@ -80,6 +112,30 @@ def update_country(card, opinion, rows, prior_date):
         if row not in refs:
             refs.append(row)
         changed.append(dim)
+    # Every dimension the review held gets this review's reason, so no older analysis stays on the card. A reason
+    # backed by a report takes that report's link and date; one without is an automated judgment dated today.
+    holds = opinion.get("holds") if isinstance(opinion.get("holds"), dict) else {}
+    restated = []
+    for dim in DIMS:
+        hold = holds.get(dim)
+        if dim in changed or not isinstance(hold, dict):
+            continue
+        row = available.get(ref_id(hold.get("ref")))
+        reason = tidy(hold.get("why"), 220)
+        if not (reason and levels.grounded(reason, [row] if row else [])):
+            continue
+        card["why"][dim] = reason
+        if row:
+            card.setdefault("src", {})[dim] = row["url"]
+            card["basisDates"][dim] = row["publishedAt"][:10]
+            if row not in refs:
+                refs.append(row)
+        else:
+            card.setdefault("src", {}).pop(dim, None)
+            if review_day:
+                card["basisDates"][dim] = review_day
+        restated.append(dim)
+    card["restatedDimensions"] = restated
     card["reviewSources"] = [source(r) for r in refs]
     card["confidence"] = "moderate" if len({r["origin"].casefold() for r in refs}) >= 2 else "low"
     card["note"] = (note if refs and levels.grounded(note, refs) else
@@ -101,7 +157,7 @@ def countries(old, reports, models, now):
         used.append(model)
         for c in batch:
             before = sum(c[d]*out["weights"][d] for d in DIMS)
-            supported += update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"])
+            supported += update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
             after = sum(c[d]*out["weights"][d] for d in DIMS)
             c["trend"] = "up" if after > before else "down" if after < before else "flat"
             totals[c["id"]] = round(after, 2)
@@ -109,7 +165,7 @@ def countries(old, reports, models, now):
         raise DraftError("Insufficient country evidence")
     day = iso(now)[:10]
     out.update(asOf=iso(now), confidence="moderate" if supported == 20 else "low",
-               method="Automated review every five days of six weighted dimensions. Each move requires a dated source and is limited to one point. Unchanged inputs retain their original basis dates.",
+               method="Automated review every five days of six weighted dimensions. Each move requires a dated source and is limited to one point. Every reason is restated at each review, with its source where one exists.",
                review={"by": ", ".join(dict.fromkeys(used)), "date": day, "status": "Automated, no human review"})
     out["history"] = [*old.get("history", [])[-51:], {"d": day, "o": totals}]
     moves = sum(len(c["revisedDimensions"]) for c in cards)
@@ -150,6 +206,519 @@ def regional(snapshot, evidence, models, now):
     return dict(snapshot, theatres=result, levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
 
 
+def profile_prompt(profiles, reports):
+    data = {}
+    for key, prof in profiles.items():
+        data[key] = {"name": prof.get("name"), "prior": {k: prof.get(k) for k in
+                     ("summary", "politics", "exposure", "watch", "keyActors", "whatMoves")},
+                     "priorEconomyNote": (prof.get("economy") or {}).get("notes"),
+                     "reports": [{k: v for k, v in r.items() if k != "url"} for r in reports.get(key, [])]}
+    return """Update each country profile from the past week's reports. Write for investors, risk analysts and
+shipping or energy desks. Use only the reports given; keep a prior judgment when the reports do not change it.
+Every number you write must appear in the reports you cite. For each country return:
+- summary: two or three plain sentences, at most 480 characters, on where the country stands now and why it matters;
+- politics: one sentence, at most 200 characters;
+- exposure: hormuz and redsea each starting with high, medium, low or none; oilPrice starting with benefits, mixed
+  or hurt; then a colon and a short reason, at most 160 characters each;
+- watch: three or four short items, at most 110 characters each, to watch in the coming weeks;
+- actors: the stance of every prior key actor by its position in the prior list (0 first), at most 150 characters;
+- moves: a why for every prior "what moves it" row by its position, at most 200 characters;
+- economyNote: at most 240 characters on the economy, or empty if the reports say nothing new;
+- refs: the report ids you relied on.
+Return exactly {"profiles":{"AE":{"summary":"...","politics":"...","exposure":{"hormuz":"...","redsea":"...",
+"oilPrice":"..."},"watch":["..."],"actors":{"0":"..."},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
+Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+def update_profile(prof, opinion, rows, now, model):
+    """Apply one country's reply to its profile in place. Returns True when the profile was reviewed.
+
+    A field changes only when it is well formed and every number in it appears in the cited reports; any other
+    field keeps its prior text. The profile counts as reviewed only when its summary was rewritten from cited reports.
+    """
+    if not isinstance(opinion, dict):
+        return False
+    refs = levels.cited(opinion.get("refs"), {r["id"]: r for r in rows})
+    ok = lambda text: bool(text) and levels.grounded(text, refs)
+    summary = tidy(opinion.get("summary"), 520)
+    if not (refs and ok(summary)):
+        return False
+    prof["summary"] = summary
+    # Fields the review does not restate are cleared rather than left with older analysis.
+    for field in ("politics", "watch"):
+        prof.pop(field, None)
+    prof["exposure"] = {}
+    for row in prof.get("keyActors") or []:
+        row.pop("stance", None)
+    for row in prof.get("whatMoves") or []:
+        row.pop("why", None)
+    if isinstance(prof.get("economy"), dict):
+        prof["economy"].pop("notes", None)
+    politics = tidy(opinion.get("politics"), 220)
+    if ok(politics):
+        prof["politics"] = politics
+    exposure = opinion.get("exposure") if isinstance(opinion.get("exposure"), dict) else {}
+    for key, words in EXPOSURE_WORDS.items():
+        text = tidy(exposure.get(key), 180)
+        if ok(text) and text.split()[0].strip(":,;—–-").lower() in words:
+            prof.setdefault("exposure", {})[key] = text
+    watch = [tidy(x, 120) for x in opinion.get("watch") or [] if isinstance(x, str)]
+    watch = [x for x in watch if ok(x)][:4]
+    if len(watch) >= 2:
+        prof["watch"] = watch
+    for field, source, limit in (("stance", "actors", 160), ("why", "moves", 220)):
+        rows_out = prof.get("keyActors" if source == "actors" else "whatMoves") or []
+        given = opinion.get(source) if isinstance(opinion.get(source), dict) else {}
+        for index, text in given.items():
+            text = tidy(text, limit)
+            if str(index).isdigit() and int(index) < len(rows_out) and isinstance(rows_out[int(index)], dict) and ok(text):
+                rows_out[int(index)][field] = text
+    note = tidy(opinion.get("economyNote"), 260)
+    if ok(note):
+        prof.setdefault("economy", {})["notes"] = note
+    prof["sources"] = [{"t": f"{r['publisher']}: {r['title']}", "url": r["url"]} for r in refs[:6]]
+    prof.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now),
+                review={"by": model, "date": iso(now)[:10], "status": "Automated, no human review"})
+    return True
+
+
+def profiles(rows, reports, models, now):
+    """Review every country profile with Gemini, in batches. Returns new rows; unreviewed profiles keep their text."""
+    out = deepcopy(rows)
+    by_id = {key: prof for key, prof in out if isinstance(prof, dict)}
+    if not by_id:
+        raise DraftError("No country profiles")
+    keys = [k for k in by_id if reports.get(k)]
+    reviewed = 0
+    for start in range(0, len(keys), PROFILE_BATCH):
+        batch = {k: by_id[k] for k in keys[start:start+PROFILE_BATCH]}
+        text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000)
+        replies = extract_json(text).get("profiles") or {}
+        for key, prof in batch.items():
+            reviewed += update_profile(prof, replies.get(key), reports[key], now, model)
+    if reviewed < len(by_id) // 2:
+        raise DraftError(f"Only {reviewed} of {len(by_id)} profiles had cited reports")
+    return out
+
+
+def context_prompt(theatres, evidence):
+    data = {key: {"prior": {k: th.get(k) for k in ("deskView", "actors")},
+                  "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")}
+                              for r in evidence.get(key, [])[:20]]} for key, th in theatres.items()}
+    return """Update the context for each regional theatre from the past week's reports. Write for investors,
+risk analysts and shipping or energy desks. Use only the reports given; keep a prior judgment the reports do not
+change. Every number you write must appear in the reports you cite. For each theatre return:
+- view: two plain sentences, at most 420 characters: the overall judgment now and why, with a confidence word;
+- actors: every prior actor by position in the prior list (0 first), rewritten in your own words, each with aims,
+  redlines and leverage of at most 150 characters; leave out an actor that no longer matters;
+- views: two or three differing readings from different reports: ref (one report id), view (at most 200
+  characters, what that report argues), stance (hawkish, dovish, neutral or market), supports (base, esc, settle or
+  none), confidence (low, moderate or high);
+- refs: the report ids you relied on.
+Return exactly {"theatres":{"gulf":{"view":"...","actors":{"0":{"aims":"...","redlines":"...","leverage":"..."}},
+"views":[{"ref":1,"view":"...","stance":"market","supports":"base","confidence":"moderate"}],"refs":[1]}}}
+Theatres and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+def update_context(th, opinion, rows, now):
+    """Apply one theatre's reply in place. Returns True when its overall view was rewritten from cited reports."""
+    if not isinstance(opinion, dict):
+        return False
+    lookup = {r["id"]: r for r in rows}
+    refs = levels.cited(opinion.get("refs"), lookup)
+    view = tidy(opinion.get("view"), 440)
+    if not (refs and view and levels.grounded(view, refs)):
+        return False
+    th["deskView"] = view
+    actors, kept = th.get("actors") or [], []
+    for index, update in (opinion.get("actors") or {}).items() if isinstance(opinion.get("actors"), dict) else ():
+        if not (str(index).isdigit() and int(index) < len(actors) and isinstance(update, dict)):
+            continue
+        fields = {f: tidy(update.get(f), 170) for f in ("aims", "redlines", "leverage")}
+        fields = {f: t for f, t in fields.items() if t and levels.grounded(t, refs)}
+        if "aims" in fields:
+            kept.append({"name": actors[int(index)].get("name"), **fields})
+    # An actor the review did not restate is dropped rather than left with older analysis.
+    th["actors"] = kept
+    views = []
+    for item in opinion.get("views") or []:
+        row = lookup.get(item.get("ref")) if isinstance(item, dict) and type(item.get("ref")) is int else None
+        text = tidy(item.get("view"), 220) if row else ""
+        if not (text and levels.grounded(text, [row]) and item.get("stance") in STANCES
+                and item.get("supports") in SUPPORTS and item.get("confidence") in ("low", "moderate", "high")):
+            continue
+        if any(v["url"] == row["url"] for v in views):
+            continue
+        views.append({"who": row["publisher"], "view": text, "url": row["url"], "stance": item["stance"],
+                      "supports": item["supports"], "confidence": item["confidence"],
+                      "evidence": tidy(row["title"], 200)})
+    if len(views) >= 2:
+        th["disagree"] = views[:3]
+    th.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now))
+    return True
+
+
+def context(doc_ctx, evidence, models, now):
+    """Review every theatre's context with Gemini. Returns a new context document."""
+    out = deepcopy(doc_ctx)
+    theatres = out.get("theatres") if isinstance(out.get("theatres"), dict) else {}
+    keys = [k for k, th in theatres.items() if isinstance(th, dict) and evidence.get(k)]
+    reviewed, used = 0, []
+    for start in range(0, len(keys), CONTEXT_BATCH):
+        batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH]}
+        text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000)
+        used.append(model)
+        replies = extract_json(text).get("theatres") or {}
+        for key, th in batch.items():
+            reviewed += update_context(th, replies.get(key), evidence[key], now)
+    if reviewed < max(1, len(theatres) // 2):
+        raise DraftError(f"Only {reviewed} of {len(theatres)} theatres had cited reports")
+    out.update(asOf=iso(now)[:10], review={"by": ", ".join(dict.fromkeys(used)), "date": iso(now)[:10],
+                                          "status": "Automated, no human review"})
+    return out
+
+
+def choke_evidence(buckets, key):
+    rows, seen = [], set()
+    for theatre in CHOKE_THEATRES[key]:
+        for row in buckets.get(theatre, []):
+            if row["url"] not in seen:
+                seen.add(row["url"])
+                rows.append(row)
+    rows.sort(key=lambda r: r["publishedAt"], reverse=True)
+    return [dict(r, id=i) for i, r in enumerate(rows[:24], 1)]
+
+
+def choke_prompt(points, evidence):
+    data = {key: {"prior": {k: point.get(k) for k in ("ladder", "status", "figure")},
+                  "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")}
+                              for r in evidence[key]]} for key, point in points.items()}
+    return """Review each shipping chokepoint from the past week's reports, for shipping, energy and insurance desks.
+The ladder is Open, Conditional, Restricted, Closed. Move at most one step, and only when the reports you cite show it.
+Every number you write must appear in the reports you cite. For each chokepoint return:
+- ladder: one of Open, Conditional, Restricted, Closed;
+- status: one of open, recovering, disrupted, restricted, closed;
+- figure: one sentence, at most 200 characters, on where traffic and risk stand now;
+- criteria: three to six facts, each at most 220 characters, each with ref (one report id); a fact may name its
+  report's date;
+- insurance: one sentence on war-risk cover with ref, or omit it if no report covers insurance;
+- refs: the report ids you relied on overall.
+Return exactly {"chokepoints":{"hormuz":{"ladder":"Restricted","status":"restricted","figure":"...",
+"criteria":[{"t":"...","ref":1}],"insurance":{"t":"...","ref":2},"refs":[1,2]}}}
+Chokepoints and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+def dated(rows):
+    """The cited rows with their publication day added to the text, so a fact may give the date of its report."""
+    out = []
+    for row in rows:
+        stamp = parse_time(row.get("publishedAt"))
+        day = f" {stamp.day} {stamp:%b %Y} {stamp:%Y-%m-%d}" if stamp else ""
+        out.append(dict(row, note=(row.get("note") or "") + day))
+    return out
+
+
+def update_choke(point, opinion, rows, now):
+    """Apply one chokepoint's reply in place. Returns True when its facts were rewritten from cited reports."""
+    if not isinstance(opinion, dict):
+        return False
+    lookup = {r["id"]: r for r in dated(rows)}
+    refs = levels.cited(opinion.get("refs"), lookup)
+    criteria = []
+    for item in opinion.get("criteria") or []:
+        row = lookup.get(item.get("ref")) if isinstance(item, dict) and type(item.get("ref")) is int else None
+        text = tidy(item.get("t"), 240) if row else ""
+        if text and levels.grounded(text, [row]):
+            criteria.append({"t": text, "url": row["url"]})
+    figure = tidy(opinion.get("figure"), 220)
+    if not (refs and len(criteria) >= 2 and figure and levels.grounded(figure, refs)):
+        return False
+    point.update(figure=figure, criteria=criteria[:6])
+    ladder, prior = opinion.get("ladder"), point.get("ladder")
+    if ladder in LADDER and prior in LADDER and abs(LADDER.index(ladder) - LADDER.index(prior)) == 1 \
+            and levels.evidence_ok(refs):
+        point["ladder"], point["since"] = ladder, iso(now)[:10]
+        point["history"] = [*(point.get("history") or [])[-29:],
+                            {"d": iso(now)[:10], "level": ladder, "url": refs[0]["url"], "why": figure}]
+    if opinion.get("status") in CHOKE_STATUS:
+        point["status"] = opinion["status"]
+    cover = opinion.get("insurance") if isinstance(opinion.get("insurance"), dict) else {}
+    row = lookup.get(cover.get("ref")) if type(cover.get("ref")) is int else None
+    text = tidy(cover.get("t"), 240) if row else ""
+    if text and levels.grounded(text, [row]):
+        point["insurance"] = {"t": text, "url": row["url"], "stale": False}
+    elif isinstance(point.get("insurance"), dict):
+        point["insurance"]["stale"] = True
+    point["assessedAt"] = iso(now)
+    return True
+
+
+def chokepoints(snapshot, buckets, models, now):
+    """Review the chokepoint notes with Gemini. Returns a new snapshot; unreviewed chokepoints keep their notes."""
+    out = deepcopy(snapshot)
+    points = {k: v for k, v in (out.get("chokepoints") or {}).items() if k in CHOKE_THEATRES and isinstance(v, dict)}
+    evidence = {k: choke_evidence(buckets, k) for k in points}
+    points = {k: v for k, v in points.items() if evidence[k]}
+    if not points:
+        raise DraftError("No chokepoint evidence")
+    text, model = models.complete(choke_prompt(points, evidence), max_tokens=10000)
+    replies = extract_json(text).get("chokepoints") or {}
+    done = sum(update_choke(point, replies.get(key), evidence[key], now) for key, point in points.items())
+    if not done:
+        raise DraftError("No chokepoint passed review")
+    out.update(chokepointsAssessedAt=iso(now), chokepointsModel=model)
+    return out
+
+
+def scenario_text_prompt(scen, rows):
+    cases = [{"id": c["id"], "name": c.get("name"), "threshold": c.get("threshold"), "prob": c.get("prob"),
+              "priorNarrative": c.get("narrative"), "priorMarkets": c.get("markets"), "impactKeys": list(c.get("impact") or {})}
+             for c in scen["cases"]]
+    frame = {"question": scen.get("question"), "horizon": scen.get("horizon"), "cases": cases,
+             "assumptions": [{"id": a.get("id"), "text": a.get("text")} for a in scen.get("keyAssumptions") or []],
+             "indicators": [{"name": i.get("name"), "threshold": i.get("threshold")} for i in scen.get("indicators") or []],
+             "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")} for r in rows]}
+    return """Rewrite the analysis for this scenario set from the past week's reports, for investors, risk analysts and
+shipping or energy desks. The question, cases, thresholds, assumptions and indicators are fixed; write everything else
+fresh in your own words. Every number you write must appear in the reports you cite or in that case's prior text.
+Return:
+- cases: for each case id: narrative (at most 300 characters, what this case looks like from today), markets (at most
+  160 characters), impact (one line of at most 160 characters for each impact key), signposts (three to six things
+  to watch, each {"text": at most 180 characters, "status": seen, watch or absent, "ref": one report id});
+- assumptions: for each assumption id: status (holding, strained or broken) and note (at most 200 characters) with ref;
+- indicators: for each indicator by position (0 first): current (at most 160 characters) and status (seen, watch or
+  absent) with ref;
+- decisions: investors and policy, two or three items each of at most 220 characters;
+- keyDates: up to five upcoming dated events from the reports, each {"date": "YYYY-MM-DD", "label": at most 140
+  characters, "ref": id};
+- confidence: one sentence of at most 180 characters on how far the evidence goes;
+- refs: the report ids you relied on.
+Return one JSON object with exactly these keys, shaped like {"cases":{"<case id>":{"narrative":"...","markets":"...",
+"impact":{"<key>":"..."},"signposts":[{"text":"...","status":"watch","ref":1}]}},"assumptions":{"<assumption id>":
+{"status":"holding","note":"...","ref":1}},"indicators":{"0":{"current":"...","status":"seen","ref":1}},
+"decisions":{"investors":["..."],"policy":["..."]},"keyDates":[{"date":"2027-01-15","label":"...","ref":1}],
+"confidence":"...","refs":[1]}. Scenario set: """ + json.dumps(frame, ensure_ascii=False)
+
+
+def keyed(value, names=None):
+    """A reply's per-item object as a dict: models sometimes return a list of objects carrying their id (or name)."""
+    if isinstance(value, dict):
+        out = dict(value)
+    elif isinstance(value, list):
+        out = {}
+        for i, item in enumerate(value):
+            if isinstance(item, dict):
+                key = item.get("id", item.get("index", item.get("position", i)))
+                out[str(key)] = item
+    else:
+        return {}
+    for key, name in (names or {}).items():
+        if key not in out and name in out:
+            out[key] = out[name]
+    return out
+
+
+def ref_id(value):
+    """A cited report id, accepting "12" as well as 12."""
+    if type(value) is int:
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    return None
+
+
+def update_scenario_text(scen, reply, rows, now, model):
+    """Apply one set's rewrite in place. Returns True when every case got a grounded narrative and signposts.
+
+    Fixed framing (question, cases, thresholds, resolution, assumptions and indicator names) is kept. Everything the
+    reply covers is replaced; time-bound lists the reply leaves out are cleared rather than left as older analysis.
+    """
+    if not isinstance(reply, dict):
+        print("::notice::scenario text reply was not a JSON object")
+        return False
+    lookup = {r["id"]: r for r in dated(rows)}
+    refs = levels.cited(reply.get("refs"), lookup)
+    if not refs:
+        # A reply that cites reports item by item but leaves out the overall list still has its sources.
+        found = [ref_id(item.get("ref")) for c in keyed(reply.get("cases")).values() if isinstance(c, dict)
+                 for item in c.get("signposts") or [] if isinstance(item, dict)]
+        refs = levels.cited(found, lookup)
+    if not refs:
+        print("::notice::scenario text reply cited no report")
+        return False
+    cases = keyed(reply.get("cases"), {c["id"]: c.get("name") for c in scen["cases"] if c.get("name")})
+    planned = {}
+    for case in scen["cases"]:
+        new = cases.get(case["id"]) if isinstance(cases.get(case["id"]), dict) else {}
+        # A case's own framing (its threshold, probability and price ranges) may be restated.
+        prior = {"title": "", "note": " ".join(str(case.get(k) or "") for k in ("narrative", "markets", "threshold"))
+                 + f" {case.get('prob')}% " + json.dumps(case.get("impact") or {}, ensure_ascii=False)
+                 + " " + json.dumps(scen.get("ranges") or {}, ensure_ascii=False)}
+        basis = refs + [prior]
+        narrative = tidy(new.get("narrative"), 320)
+        posts = []
+        for post in new.get("signposts") or []:
+            row = lookup.get(ref_id(post.get("ref"))) if isinstance(post, dict) else None
+            text = tidy(post.get("text"), 200) if row else ""
+            if text and post.get("status") in SIGN_STATUS and levels.grounded(text, [row, prior]):
+                posts.append({"text": text, "status": post["status"], "url": row["url"]})
+        if not (narrative and levels.grounded(narrative, basis) and len(posts) >= 2):
+            print(f"::notice::{case['id']}: narrative {'ok' if narrative and levels.grounded(narrative, basis) else 'missing or ungrounded'}, "
+                  f"{len(posts)} usable signposts of {len(new.get('signposts') or [])}")
+            return False
+        markets = tidy(new.get("markets"), 180)
+        impact = {k: tidy(v, 180) for k, v in (new.get("impact") or {}).items()
+                  if k in (case.get("impact") or {}) and isinstance(v, str) and levels.grounded(tidy(v, 180), basis)}
+        planned[case["id"]] = dict(narrative=narrative, signposts=posts[:6],
+                                   markets=markets if markets and levels.grounded(markets, basis) else None, impact=impact)
+    for case in scen["cases"]:
+        plan = planned[case["id"]]
+        case.update(narrative=plan["narrative"], signposts=plan["signposts"])
+        if plan["markets"]:
+            case["markets"] = plan["markets"]
+        if plan["impact"]:
+            case["impact"] = {**case.get("impact", {}), **plan["impact"]}
+    notes = keyed(reply.get("assumptions"))
+    for a in scen.get("keyAssumptions") or []:
+        new = notes.get(str(a.get("id"))) or notes.get(a.get("id"))
+        new = new if isinstance(new, dict) else {}
+        row = lookup.get(ref_id(new.get("ref")))
+        note = tidy(new.get("note"), 220) if row else ""
+        if note and levels.grounded(note, [row]) and new.get("status") in ASSUMPTION_STATUS:
+            a.update(note=note, status=new["status"], url=row["url"])
+        else:
+            a.pop("note", None)
+    given = keyed(reply.get("indicators"))
+    for index, ind in enumerate(scen.get("indicators") or []):
+        new = given.get(str(index)) if isinstance(given.get(str(index)), dict) else {}
+        row = lookup.get(ref_id(new.get("ref")))
+        current = tidy(new.get("current"), 180) if row else ""
+        if current and levels.grounded(current, [row]) and new.get("status") in INDICATOR_STATUS:
+            ind.update(current=current, status=INDICATOR_STATUS[new["status"]], source=row["url"])
+        else:
+            ind.update(current="No new report this week.", status="amber")
+            ind.pop("source", None)
+    decisions = reply.get("decisions") if isinstance(reply.get("decisions"), dict) else {}
+    scen["decisions"] = {k: [t for t in (tidy(x, 240) for x in decisions.get(k) or [] if isinstance(x, str))
+                             if t and levels.grounded(t, refs)][:3] for k in ("investors", "policy")}
+    dates = []
+    for item in reply.get("keyDates") or []:
+        row = lookup.get(ref_id(item.get("ref"))) if isinstance(item, dict) else None
+        when = parse_time(str(item.get("date") or "") + "T00:00:00Z") if row else None
+        label = tidy(item.get("label"), 160) if row else ""
+        if when and when >= now - timedelta(days=1) and label and levels.grounded(label, [row]):
+            dates.append({"date": iso(when)[:10], "label": label, "url": row["url"]})
+    scen["keyDates"] = sorted(dates, key=lambda d: d["date"])[:5]
+    confidence = tidy(reply.get("confidence"), 200)
+    scen["confidenceWhy"] = confidence if confidence and levels.grounded(confidence, refs) else \
+        "Automated review of the past week's reports; see the cited sources."
+    if isinstance(scen.get("ranges"), dict):
+        scen["ranges"]["note"] = "Ranges for the end of the horizon under each case, fixed with the scenario framework."
+    scen.update(textAssessedAt=iso(now), textModel=model)
+    return True
+
+
+def scenario_text(rows, buckets, models, now):
+    """Rewrite each scenario set's analysis with Gemini. Returns new rows; a set that fails keeps its text."""
+    out = deepcopy(rows)
+    done = 0
+    for key, scen in out:
+        if not isinstance(scen, dict) or not scen.get("cases"):
+            continue
+        fresh = _parse_ts(scen.get("textAssessedAt"))
+        tried = _parse_ts(scen.get("textTriedAt"))
+        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL) or (tried and now - tried < SCENARIO_TEXT_RETRY):
+            continue
+        evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
+        if not evidence:
+            continue
+        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000)
+        try:
+            passed = update_scenario_text(scen, extract_json(text), evidence, now, model)
+        except DraftError as error:
+            print(f"::notice::{key}: scenario text reply unreadable ({str(error)[:120]})")
+            passed = False
+        done += passed
+        if not passed:
+            # Retried after SCENARIO_TEXT_RETRY (an hour) rather than on every 15-minute cycle.
+            scen["textTriedAt"] = iso(now)
+            print(f"::warning::{key}: scenario text review rejected; keeping the prior text")
+    return out
+
+
+def scenario_moves(cases, before, after):
+    moved, kept = [], []
+    for case in cases:
+        cid, name = case["id"], case.get("name") or case["id"]
+        if after[cid] == before[cid]:
+            kept.append(f"{name} unchanged at {after[cid]}")
+        else:
+            moved.append(f"{name} {before[cid]}\u2192{after[cid]}")
+    if not moved:
+        return "No change (" + "/".join(str(after[c["id"]]) for c in cases) + ")."
+    return "; ".join(moved + kept) + "."
+
+
+def scenarios(rows, review, now):
+    """Publish the Gemini scenario review (data/scenario-shadow.json) onto the scenario sets.
+
+    Pure: returns a new list of [id, set] rows. A set is updated only when the review is fresh, passed its
+    rules and was made against the figures published now; any other set keeps its prior release.
+    """
+    made = parse_time(review.get("generatedAt")) if isinstance(review, dict) else None
+    if review.get("method") != 1 or not made or not timedelta(0) <= now - made <= SCENARIO_REVIEW_AGE:
+        raise DraftError("No fresh scenario review")
+    out, done, day = deepcopy(rows), 0, iso(now)[:10]
+    results = review.get("sets") if isinstance(review.get("sets"), dict) else {}
+    for row in out:
+        key, scen = row[0], row[1]
+        result = results.get(key)
+        if not (isinstance(scen, dict) and isinstance(result, dict) and isinstance(result.get("proposed"), dict)):
+            continue
+        cases = scen.get("cases") or []
+        before = {c["id"]: c.get("prob") for c in cases}
+        after = result["proposed"]
+        if result.get("published") != before or set(after) != set(before) or sum(after.values()) != 100:
+            continue
+        notes = result.get("cases") or {}
+        for case in cases:
+            new, old = after[case["id"]], before[case["id"]]
+            case["trend"] = "up" if new > old else "down" if new < old else "flat"
+            case["prob"] = new
+            note = (notes.get(case["id"]) or {}).get("note")
+            if note:
+                case["lastNote"] = note
+        for post in result.get("signposts") or []:
+            case = next((c for c in cases if c["id"] == post.get("case")), None)
+            signs = (case or {}).get("signposts") or []
+            if type(post.get("n")) is int and 1 <= post["n"] <= len(signs) and post.get("proposed"):
+                signs[post["n"]-1]["status"] = post["proposed"]
+                if post.get("refs"):
+                    signs[post["n"]-1]["url"] = post["refs"][0]["url"]
+        order = sorted(cases, key=lambda c: (after[c["id"]] == before[c["id"]], -abs(after[c["id"]]-before[c["id"]])))
+        reasons = [notes[c["id"]]["note"] for c in order if (notes.get(c["id"]) or {}).get("note")][:2]
+        refs = [r["url"] for c in order for r in (notes.get(c["id"]) or {}).get("refs") or []]
+        text = " ".join([scenario_moves(cases, before, after), *reasons])
+        scen["changes"] = [*[c for c in scen.get("changes") or [] if c.get("d") != day][-59:],
+                           {"d": day, "text": text, "src": list(dict.fromkeys(refs))[:4]}]
+        scen["history"] = [*[h for h in scen.get("history") or [] if h.get("d") != day][-119:],
+                           {"d": day, "p": dict(after)}]
+        state = result.get("state") or {}
+        if state.get("text"):
+            scen["currentState"] = state["text"]
+            scen["stateRefs"] = state.get("refs") or []
+        rest = [part for part in re.split(r"(?<=\.)\s+", scen.get("method") or "")
+                if part and "Claude" not in part and not part.startswith("Automated daily review")]
+        scen["method"] = " ".join([SCENARIO_METHOD, *rest])
+        scen.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now),
+                    review={"by": str(review.get("model") or "AI model"), "date": day,
+                            "status": "Automated, no human review"})
+        done += 1
+    if not done:
+        raise DraftError("No scenario set passed review")
+    return out
+
+
 def refresh(data, models, now, holds):
     def read(name):
         return json.loads((data / (name + ".json")).read_text())
@@ -161,27 +730,90 @@ def refresh(data, models, now, holds):
     archive = read("wire-archive")
     snap = levels.snapshot_of(doc)
     score = dict(doc["cols"]["scorecards"])["latest"]
-    failed = []
+    scen_rows = doc["cols"].get("scenarios") or []
+    prof_rows = doc["cols"].get("profiles") or []
+    ctx_rows = doc["cols"].get("context") or []
+    ctx_doc = dict(ctx_rows).get("theatres") if all(isinstance(r, list) and len(r) == 2 for r in ctx_rows) else None
+    # Only a Gemini review's own stamp counts, so text written before the switch is reviewed straight away.
+    ctx_stamps = [_parse_ts(t.get("assessedAt")) for t in ((ctx_doc or {}).get("theatres") or {}).values()
+                  if isinstance(t, dict) and t.get("assessedAt")]
+    ctx_stamp = iso(max(ctx_stamps)) if ctx_stamps else None
+    prof_stamps = [_parse_ts(p.get("assessedAt")) for _, p in prof_rows if isinstance(p, dict) and p.get("assessedAt")]
+    prof_stamp = iso(max(prof_stamps)) if prof_stamps else None
+    scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
+    scen_stamp = iso(min(scen_stamps)) if scen_stamps and None not in scen_stamps else None
+    # A set still showing the pre-Gemini "where we are now" line is refreshed as soon as a review supplies one.
+    shadow_path = data / "scenario-shadow.json"
+    shadow = json.loads(shadow_path.read_text()) if shadow_path.exists() else {}
+    # Due when any set's analysis is a week old, except a set that failed within the last six hours.
+    text_due = [b for _, b in scen_rows if isinstance(b, dict)
+                and not (_parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
+                and not (_parse_ts(b.get("textTriedAt")) and now - _parse_ts(b["textTriedAt"]) < SCENARIO_TEXT_RETRY)]
+    text_stamp = None if text_due else iso(now)
+    if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
+           for key, body in scen_rows):
+        scen_stamp = None
+    failed, model_runs = [], 0
     for kind, baseline, stamp, interval in (
         ("regional", snap, snap.get("levelsAssessedAt") or snap.get("updated"), timedelta(hours=4)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
+        ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
+        ("profiles", None, prof_stamp, PROFILE_INTERVAL),
+        ("context", None, ctx_stamp, CONTEXT_INTERVAL),
+        ("chokepoints", snap, snap.get("chokepointsAssessedAt"), CHOKE_INTERVAL),
+        ("scenario_text", None, text_stamp, SCENARIO_TEXT_INTERVAL),
     ):
         previous = _parse_ts(stamp)
-        if previous and now-interval < previous <= now:
+        if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
+                or (kind == "profiles" and (not prof_rows or model_runs)) \
+                or (kind == "context" and (not ctx_doc or model_runs)) \
+                or (kind == "chokepoints" and (not snap.get("chokepoints") or model_runs)) \
+                or (kind == "scenario_text" and (not scen_rows or model_runs)):
+            # Profiles wait for a run with no other model review, so one step stays inside its time limit.
             continue
         try:
+            model_runs += kind in ("regional", "countries", "profiles", "context", "chokepoints")
             if kind == "regional":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 for key, rows in evidence.items():
                     evidence[key] = [r for r in rows if not sports_feature(r["title"])]
                 new = regional(snap, evidence, models, now)
-            else:
+            elif kind == "countries":
                 new = countries(score, country_reports(feed, archive, now, holds), models, now)
-        except (DraftError, KeyError, TypeError, ValueError, AttributeError) as error:
+            elif kind == "profiles":
+                new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
+            elif kind == "scenario_text":
+                buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now)
+                new = scenario_text(doc["cols"].get("scenarios") or [], {k: [r for r in v if not sports_feature(r["title"])]
+                                                for k, v in buckets.items()}, models, now)
+            elif kind == "chokepoints":
+                buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now)
+                new = chokepoints(snap, {k: [r for r in rows if not sports_feature(r["title"])]
+                                         for k, rows in buckets.items()}, models, now)
+            elif kind == "context":
+                evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
+                new = context(ctx_doc, {k: [r for r in rows if not sports_feature(r["title"])]
+                                        for k, rows in evidence.items()}, models, now)
+            else:
+                new = scenarios(doc["cols"].get("scenarios") or [], shadow, now)
+        except DraftError as error:
+            if kind == "scenarios":
+                # The review runs every six hours; until a usable one exists the prior odds stand.
+                print(f"::notice::Scenario odds kept: {error}.")
+                continue
+            failed.append(kind)
+            print(f"::warning::{kind} review rejected ({type(error).__name__}: {str(error)[:160]}). Keeping prior release.")
+            continue
+        except (KeyError, TypeError, ValueError, AttributeError) as error:
             failed.append(kind)
             print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
             continue
         prior = deepcopy(doc)
+        if kind in ("scenarios", "profiles", "context", "scenario_text"):
+            doc["cols"]["scenarios" if kind == "scenario_text" else kind] = [["theatres", new]] if kind == "context" else new
+            write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
+            print(f"Published {kind} review at {iso(now)}")
+            continue
         baseline.update(new)
         if kind == "regional":
             stamp_level_changes(prior, doc)

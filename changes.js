@@ -162,6 +162,7 @@
       const url = safeExt(lead.url) || safeExt(arr(e.items)[0]);
       return {
         key: e.key, title: e.title || "", kind: e.material.kind, label: e.material.label || "", gulf: !!e.material.gulf,
+        publisher: lead.title === e.title ? lead.source : "",
         first: e.first || "", at: e.last || e.first || "", theatre: e.theatre || "", countries: arr(e.countries),
         href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
         grade: gradeOf(lead.grade), severity: Math.min(5, Math.max(1, Number(e.severity) || 3)),
@@ -172,11 +173,13 @@
        not already carry, so the log also flags a serious story that has no material label. */
     const haveWire = new Set(cur.wire.map(w => w.key));
     const evidenceByKey = new Map(arr(feed?.events).map(e => [e.key, e.evidence]));
+    const publisherByUrl = new Map(arr(feed?.items).filter(r=>r.url).map(r=>[r.url,r.source]));
     for (const a of arr(alerts?.alerts).filter(a => a?.key && !window.MenaEnglish?.sportsFeature?.(a.title) && !haveWire.has(a.key)).slice(0, MAX_WIRE_CHANGES)) {
       const url = safeExt(a.url);
       cur.wire.push({
         key: a.key, title: a.title || "", kind: "alert", label: a.label || a.tag || "", gulf: false, first: a.first || "", at: a.updated || a.first || "",
         theatre: a.theatre || "", countries: arr(a.countries),
+        publisher: publisherByUrl.get(a.url),
         href: (url && window.MenaBriefings?.wireHref?.(url)) || url || "#wire", external: !window.MenaBriefings?.wireHref?.(url) && isExternalUrl(url),
         grade: "", severity: Math.min(5, Math.max(1, Number(a.severity) || 3)), evidence: evidenceByKey.get(a.key) || a.evidence || null,
       });
@@ -384,6 +387,7 @@
       if (!change) continue;
       add({
         type: "wire", typeLabel: change, key: "wire:" + w.key, severity: w.severity, title: w.title, label: w.title, evidence: w.evidence,
+        publisher: w.publisher,
         href: w.href, external: w.external, at: w.at, atWord: ts(w.at) - ts(w.first) < 10 * 60e3 ? "First reported" : "Updated",
         prov: { kind: "automated", asOf: cur.meta.wireAsOf },
         theatre: w.theatre, country: w.countries.find(c => GCC.has(c)) || w.countries[0] || "", tag: w.label, grade: w.grade, eventId: w.key,
@@ -586,8 +590,8 @@
       if (!items.length) {
         body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
       } else {
-        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : '<p class="chg-note chg-above">All changes are in the Gulf briefing.</p>'}${preview.length < items.length
-          ? `<div class="chg-foot"><button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length + " →"}</button></div>` : ""}`;
+        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : '<p class="chg-note chg-above">All changes are in the Gulf headlines.</p>'}${preview.length < items.length
+          ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
       }
       const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
       const gaps = S.cur.meta.situationLoaded ? "" : '<p class="chg-note chg-warn">Primary records (UKMTO, OFAC) did not load, so they are not in this comparison.</p>';

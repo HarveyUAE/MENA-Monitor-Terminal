@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import "../market-observations.js";
-const {quote,futures,evaluate}=globalThis.MenaObservations;
+const {quote,futures,evaluate,hormuzTransit,comparison,eventStudy}=globalThis.MenaObservations;
 const now=Date.parse("2026-12-21T20:45:00Z");
 const spot={value:83.33,observedAt:"2026-12-15",checkedAt:new Date(now).toISOString()};
 const q={at:now/1000-600,price:88.70};
@@ -31,4 +32,62 @@ test("futures expire after one hour and cannot regress or silently survive a fai
     assert.equal(evaluate(futures(kept),now).status,"Retained");
     assert.equal(evaluate(futures(quote(kept,q,now)),now).usable,true);
   }
+});
+const data=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url)));
+test("Hormuz daily tanker estimate keeps its source period and excludes weekly all-vessel counts",()=>{
+  const {kpis,transits}=Object.fromEntries(data("desk").cols.snapshot).latest;
+  const estimate=kpis.find(k=>k.id==="hormuz");
+  const facts=hormuzTransit(estimate,transits.sources);
+  assert.equal(facts.unit,"tankers/day");
+  assert.equal(facts.period,"1–19 Nov");
+  assert.equal(facts.qualified,true);
+  assert.match(facts.method,/7-day average/);
+  assert.equal(hormuzTransit({...estimate,url:"https://portwatch.imf.org/"},transits.sources).period,undefined);
+  const weekly=data("portwatch").rows.find(row=>row.name==="Strait of Hormuz");
+  assert.equal(weekly.current,26);
+  assert.notEqual(String(weekly.current),estimate.value);
+});
+
+test("market comparisons use dated real spot prices, skip wide gaps and use basis points for rates",()=>{
+  const brent=data("commodities").series.find(row=>row.id==="brent");
+  const points=brent.observations.filter(([d])=>d<="2026-03-06");
+  const result=comparison({points},"7");
+  assert.equal(result.base[0],"2026-02-27");
+  assert.equal(result.latest[0],"2026-03-06");
+  assert.ok(result.change>0);
+  assert.equal(comparison({points:[["2026-01-01",1],["2026-03-06",2]]},"7"),null);
+  const rate=comparison({rate:true,points:[["2026-03-05",3.5],["2026-03-06",3.75]]},"1");
+  assert.equal(rate.change,25);
+  assert.equal(comparison({monthly:true,points},"7"),null);
+});
+
+test("event study preserves dates, skips missing sessions and rejects future observations",()=>{
+  const brent=data("commodities").series.find(row=>row.id==="brent");
+  const series={points:brent.observations};
+  const study=eventStudy(series,"2026-02-28","2026-03-10");
+  assert.equal(study.base[0],"2026-02-27");
+  assert.deepEqual(study.results.map(result=>result?.point[0]),[undefined,"2026-03-02","2026-03-09"]);
+  assert.equal(eventStudy(series,"2026-02-28","2026-03-06").results[2],null);
+  assert.equal(eventStudy(series,"2026-02-31","2026-03-10"),null);
+  assert.equal(eventStudy({...series,monthly:true},"2026-02-28","2026-03-10"),null);
+});
+
+test("comparison rejects invalid endpoints and oversized previous-close gaps",()=>{
+  const last=["2026-03-06",84];
+  for(const base of [["2026-03-01",80],["2026-02-30",80],["2026-03-05",NaN],["2026-03-05",0]]){
+    assert.equal(comparison({points:[base,last]},"1"),null);
+  }
+  assert.equal(comparison({points:[["2026-03-02",80],last]},"1").base[0],"2026-03-02");
+  assert.equal(comparison({points:[["2026-02-27",80],["2026-03-06",Infinity]]},"7"),null);
+  assert.equal(comparison({points:[last],prewar:["2026-02-28",80]},"war"),null);
+});
+
+test("actual monthly benchmarks use the preceding monthly average and skip estimated readings",()=>{
+  const {series}=data("commodities");
+  const ttf=series.find(row=>row.id==="ttf").observations.filter(([d])=>d<="2026-11-01");
+  const row={monthly:true,points:ttf};
+  assert.deepEqual(comparison(row,"30").base,ttf.at(-2));
+  assert.equal(comparison(row,"ytd").base[0],"2025-12-01");
+  const lng=series.find(row=>row.id==="japan-lng").observations;
+  assert.equal(comparison({monthly:true,points:lng,labels:{[lng.at(-1)[0]]:"estimate"}},"30"),null);
 });

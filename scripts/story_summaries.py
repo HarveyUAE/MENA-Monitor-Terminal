@@ -30,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from news_evidence import FURNITURE, LIVE, alignment_terms
+from maritime_incidents import summary_matches
 
 VERSION = 1
 MAX_CHARS = 320
@@ -142,8 +143,10 @@ def clean_lede(text, title=""):
     return text
 
 
-def aligned(text, title, titles=()):
+def aligned(text, title, titles=(), lead=""):
     """The text names something specific from its own report's headline, or two things from the story's."""
+    if not summary_matches(title or "", text) or not summary_matches(lead, text, title or ""):
+        return False
     body = alignment_terms(text)
     if (alignment_terms(title or "") & body) - GENERIC:
         return True
@@ -263,7 +266,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             if row.get("contentOnly") and not row.get("snippet"):
                 continue
             text = clean_lede(row.get("snippet") or row.get("summary"), row.get("title", ""))
-            if text and aligned(text, row.get("title", ""), titles):
+            if text and aligned(text, row.get("title", ""), titles, lead_title):
                 chosen = entry(row, text, "publisher")
                 break
         if not chosen:
@@ -272,7 +275,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
                 if not cached or cached.get("title") != row.get("title", ""):
                     continue
                 text = clean_lede((cached or {}).get("text"), row.get("title", "")) if cached else ""
-                if text and aligned(text, row.get("title", ""), titles):
+                if text and aligned(text, row.get("title", ""), titles, lead_title):
                     chosen = entry(row, text, "article")
                     break
         if chosen:
@@ -309,7 +312,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             title = row.get("title", "")
             cleaned = clean_lede(description, title)
             lead, members = groups[key]
-            if cleaned and aligned(cleaned, title, [lead, *(m.get("title") for m in members)]):
+            if cleaned and aligned(cleaned, title, [lead, *(m.get("title") for m in members)], lead):
                 return job, description
             return job, article_excerpt(page, title)
         except Exception:      # a page that cannot be read leaves the story without a summary
@@ -328,7 +331,7 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             cache[url] = {"text": text[:1000], "at": iso(now), "title": row.get("title", "")}
             lead_title, rows = groups[key]
             cleaned = clean_lede(text, row.get("title", ""))
-            if cleaned and aligned(cleaned, row.get("title", ""), {lead_title, *(r.get("title") for r in rows)}):
+            if cleaned and aligned(cleaned, row.get("title", ""), {lead_title, *(r.get("title") for r in rows)}, lead_title):
                 out[key] = entry(row, cleaned, "article")
     live = {resolved_url(row, google) for row in items}
     return {"version": VERSION, "updated": iso(now), "stories": out,
@@ -350,18 +353,23 @@ def attach(feed, doc):
     have = 0
     for event in feed.get("events") or ():
         members = sorted(rows.get(event.get("key"), []), key=lambda r: str(r.get("t") or ""), reverse=True)
+        lead = event.get("title") or ""
         choice = None
         for row in members:
             claim = row.get("approvedUpdate")
-            if isinstance(claim, dict) and claim.get("text"):
+            if isinstance(claim, dict) and claim.get("text") and summary_matches(
+                    lead, str(claim["text"]), row.get("title") or ""):
                 choice = entry(row, str(claim["text"]), "reviewed")
                 break
-        if not choice and event.get("key") in stories:
-            choice = dict(stories[event["key"]])
+        candidate = stories.get(event.get("key"))
+        if not choice and candidate and summary_matches(lead, candidate["text"], candidate.get("title") or ""):
+            choice = dict(candidate)
         if not choice:
             for row in members:
                 value = previews.get(row.get("sourceId"))
-                if isinstance(value, (list, tuple)) and len(value) >= 3 and str(value[2]).strip():
+                if (isinstance(value, (list, tuple)) and len(value) >= 3 and str(value[2]).strip()
+                        and summary_matches(lead, str(value[2]), row.get("title") or "")
+                        and summary_matches(row.get("title") or "", str(value[2]))):
                     choice = entry(row, str(value[2]).strip(), "preview")
                     break
         if choice:

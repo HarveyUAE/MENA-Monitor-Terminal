@@ -61,8 +61,11 @@
     const reports = [lead, ...rows].filter(row=>row?.url);
     const keys = new Set(reports.map(row=>row.eventKey).filter(Boolean));
     const headline = value => String(value||"").trim().toLowerCase().replace(/\s+/g," ");
+    const aligned = (title, text, reportTitle=title) =>
+      window.MenaWireClusters?.summaryMatches(title, text, reportTitle) ?? true;
     const matches = (story,row) => story?.url===row.url && usable(story) &&
       (!story.title || !row.title || headline(story.title)===headline(row.title)) &&
+      aligned(row.title,story.text) && aligned(lead?.title,story.text,row.title || "") &&
       !/^follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(story.text.trim());
     // Prefer the selected report even when another outlet supplied the event summary.
     const preferred = [...keys].map(key=>data.stories[key]);

@@ -1,0 +1,130 @@
+/* Shared header and disclosures */
+html.term .terminal-bar .terminal-brand { gap: 7px; }
+.terminal-bar .edition-logo { inline-size: 25px; block-size: 25px; }
+@media(min-width:1200px){html.term #mtabs .ed-icon {display:block; width:15px; height:15px}}
+html.term #mtabs a {
+  min-block-size: 36px;
+  padding: 0 10px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+html.term #mtabs a[aria-current] {
+  background: color-mix(in srgb, var(--data) 9%, transparent);
+  box-shadow: inset 0 -2px var(--data);
+}
+html.term .terminal-actions :is(.btn, summary) { white-space: nowrap; }
+html.term .terminal-actions #openCmd { padding-inline: 9px; }
+#openCmd kbd {
+  margin-inline-start: 4px;
+  padding-inline: 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.terminal-menu > summary::after {
+  content: "";
+  inline-size: 5px;
+  block-size: 5px;
+  margin-inline: 6px 1px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.terminal-menu[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+html.term .terminal-actions .terminal-menu[open] > summary,
+html.term #deskMenu:has(#nav [data-v="tv"][aria-current]) > summary {
+  background: var(--panel2);
+  color: var(--data);
+}
+html.term .terminal-actions #askChip::before { content: none; }
+html.term .terminal-actions #askChip:is(:hover, :focus-visible) { color: var(--ink); }
+
+#deskMenu > .rail {
+  width: min(320px, calc(100vw - 34px));
+  max-height: calc(100dvh - var(--terminal-height) - env(safe-area-inset-top, 0px) - 14px);
+  padding: 8px;
+  border-radius: 9px;
+  overscroll-behavior: contain;
+  box-shadow: 0 10px 28px #0004;
+}
+html.term #deskMenu #nav { gap: 2px 4px; }
+html.term #deskMenu #nav a {
+  display: flex;
+  align-items: center;
+  min-block-size: 36px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+#deskMenu #nav svg { display: none; }
+.nav-utilities {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 4px;
+  margin-block-start: 5px;
+  padding-block-start: 5px;
+  border-block-start: 1px solid var(--line);
+}
+html.term .nav-utilities > :is(.btn, #openKbd),
+html.term .nav-utilities .dispBox > summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 34px;
+  margin: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mute);
+  font-size: 13px;
+  text-decoration: none;
+}
+html.term .nav-utilities > .btn:hover,
+html.term .nav-utilities .dispBox > summary:hover {
+  background: var(--panel2);
+  color: var(--ink);
+}
+.nav-utilities .dispBox, .nav-utilities .install {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nav-utilities .clock { margin: 0 8px; padding: 6px 0; border: 0; }
+.nav-utilities .install .note { color: var(--mute); }
+.terminal-bar :is(a, button, summary):focus-visible,
+html.term #mobileNav :focus-visible {
+  outline: 2px solid var(--data);
+  outline-offset: -2px;
+}
+
+@media (min-width: 1150px) {
+  html.term { --terminal-height: 52px; }
+  html.term .terminal-bar { gap: 0 20px; }
+}
+
+@media (max-width: 700px) {
+  html.term { --mobile-nav-height: 52px; }
+  html.term .terminal-actions .terminal-menu > summary {
+    min-block-size: 42px;
+    padding-inline: 7px;
+  }
+  html.term #deskMenu:has(#nav [data-v="ask"][aria-current]) > summary {
+    background: var(--panel2);
+    color: var(--data);
+  }
+  html.term:has(#mobileNav) { scroll-padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px)); }
+  #mobileNav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  #mobileNav :is(a, button) {
+    min-block-size: calc(var(--mobile-nav-height) - 1px);
+    gap: 4px;
+  }
+  html.term #mobileNav .on {
+    background: color-mix(in srgb, var(--data) 10%, transparent);
+    box-shadow: inset 0 2px var(--data);
+  }
+  html.term #deskMenu #nav a,
+  html.term .nav-utilities > :is(.btn, #openKbd),
+  html.term .nav-utilities .dispBox > summary { min-block-size: 44px; }
+}

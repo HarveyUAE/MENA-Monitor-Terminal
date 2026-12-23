@@ -136,9 +136,9 @@
     }
     function publishedGroup(urls, items) {
       const matchedUrls = new Set(urls.map(canonicalUrl).filter(Boolean));
-      const keys = new Set(items.flatMap(row => row.eventKey && matchedUrls.has(canonicalUrl(row.url)) ? [row.eventKey] : []));
-      if (!keys.size) return [];
-      return items.filter(row => keys.has(row.eventKey)).flatMap(retainNews);
+      const leads = items.filter(row => row.eventKey && matchedUrls.has(canonicalUrl(row.url)));
+      return items.filter(row => leads.some(lead => row.eventKey===lead.eventKey &&
+        !window.MenaWireClusters?.locationConflict(lead.title,row.title))).flatMap(retainNews);
     }
     window.MenaBriefings.comparisonPanel=comparisonPanel;
     function comparisonPanel(event,items){
@@ -166,8 +166,13 @@
         (lead.eventKey && (row.key === lead.eventKey || row.aliases?.includes(lead.eventKey))) ||
         (lead.eventId && (row.eventId === lead.eventId || row.key === lead.eventId))
       )) : null;
-      const evFromFeed = matchEv(events);
-      const evFromMem = group.ranked || matchEv(window.MenaEvents?.latest?.());
+      const conflict = window.MenaWireClusters?.locationConflict;
+      const found = matchEv(events);
+      // A feed event about a different place than the lead headline is not this story.
+      const mixed = conflict && found && (conflict(lead.title,found.title) ||
+        feed?.items?.some(row=>row.eventKey===lead.eventKey && conflict(lead.title,row.title)));
+      const evFromFeed = mixed ? null : found;
+      const evFromMem = mixed ? null : group.ranked || matchEv(window.MenaEvents?.latest?.());
       const baseRow = evFromFeed || evFromMem;
       const mergedRow = baseRow && evFromMem && baseRow !== evFromMem ? {
         ...evFromMem,
@@ -187,6 +192,8 @@
         ? (Array.isArray(event?.regionalLinks) && event.regionalLinks.length ? event.regionalLinks
           : (Array.isArray(feed?.regional?.items) ? feed.regional.items.filter(r => r && (r.theatre === (event?.theatre || lead.theatre))).slice(0, 3) : []))
         : [];
+      const alignedUpdates = updates.filter(row=>window.MenaWireClusters?.summaryMatches(
+        lead.title,window.MenaNewsEvidence.update(row).text,row.title)??true);
       return {
         history: archive ? "" : coverageHistory(feed,event),
         event, updates, ...connections(archive ? null : feed,sources),
@@ -208,7 +215,7 @@
         // AI-drafted note (scripts/story_notes.py): shown only where the publishers give no summary, and labelled.
         note, significance: note?.why || "",
         summary: window.MenaStorySummary?.forRows(group.items, lead) || null,
-        analysis:updates.length ? `<h2 class="sr-only">Reported updates</h2>${updates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
+        analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
         development:group.development,
         evidence:event?.evidence, linkStory:event||null,
@@ -304,6 +311,15 @@
             <p class="rd-note"><b>Why linked</b> · ${esc(reason)}</p>
           </li>`;
         }).join("")}</ul></details>`;
+    }
+    function nextStories(model) {
+      if (!model.neighbours?.length) return "";
+      return `<section class="rd-next" aria-label="Related developments">
+        <button type="button" data-rd-jump="rdRelH">Related developments (${model.neighbours.length}) →</button>
+        ${model.neighbours.slice(0,2).map(({lead,shared})=>`<a href="${esc(wireHref(lead.url))}">
+          <span class="rd-match">${esc(shownPublisher(lead.source))} · ${shared.length?esc(shared.slice(0,2).join(" · ")):"Shared topic"}</span>
+          <span dir="auto">${esc(lead.title)}</span></a>`).join("")}
+      </section>`;
     }
     function renderRelated(model) {
       const related = findReports(model);
@@ -405,6 +421,7 @@
         if (key && !seen.has(key)) { seen.add(key); parts.push(sentence); }
       }
       text=parts.join(" ");
+      if (window.MenaWireClusters?.summaryMatches(title,text)===false) return "";
       const norm=v=>String(v||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
       const head=norm(title), body=norm(text);
       if (text.length<40 || !body || head && (body===head || body.startsWith(head) && body.length-head.length<30)) return "";
@@ -462,8 +479,6 @@
       const guide = window.MenaTheatreGuides?.guideHref(model.topic,"origins");
       const {count,outlets}=coverageCounts(model);
       const publisher=shownPublisher(lead?.publisher || model.sourceName);
-      const shortPub=publisher && publisher.length>18 ? publisher.slice(0,17).trimEnd()+"\u2026" : publisher;
-      const primaryCta=shortPub ? `Read at ${shortPub} \u2197` : "Read full article";
       const storyLinks=model.linkStory && window.MenaStoryLinks?.for ? window.MenaStoryLinks.for(model.linkStory) : null;
       const mapHref=storyLinks?.map && /^#[\w\-./?=&%:,~]*$/.test(storyLinks.map) ? storyLinks.map : "";
       const askText=(model.summary?.text || (model.updates?.[0] && window.MenaNewsEvidence.update(model.updates[0])?.text) || model.title).slice(0,600);
@@ -523,6 +538,7 @@
         ${significance}
         ${inputs}
         ${renderIncidents(model.incidents)}
+        ${nextStories(model)}
         ${SR.activityHtml(model,h)}
         ${model.comparison||""}
         ${SR.regionalHtml ? SR.regionalHtml(model,h) : ""}
@@ -543,7 +559,7 @@
           <p class="rd-links">${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>
         </section>
         <div class="rd-actions" role="group" aria-label="Story actions">
-          ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">${esc(primaryCta)}</a>`:""}
+          ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article${publisher?`<small class="rd-publisher">${esc(publisher)}</small>`:""}</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}
           ${mapHref?`<a class="btn" href="${esc(mapHref)}" aria-label="Show story on map">Map</a>`:""}
           <button class="btn" type="button" data-askabout="${esc(model.title)}" data-asksum="${esc(askText)}">Ask AI</button>
@@ -553,11 +569,10 @@
       if (panel) {
         host.body.scrollTop=0;
         const panelEl=SR.panel.node();
-        // Inline stories opened from Today have no underlying list to step through.
-        const cards=[...document.querySelectorAll('#feed a.sc-title[href^="#wires/story/"]')];
-        const at=cards.findIndex(card=>card.getAttribute("href").split("?")[0]===hash.split("?")[0]);
+        const {cards,at}=storySequence(hash);
+        panelEl.querySelector(".rd-position").textContent=at>=0 && cards.length>1 ? (at+1)+" / "+cards.length : "";
         for(const step of panelEl.querySelectorAll("[data-rd-step]")) {
-          step.hidden=inlinePanelMode || at<0;
+          step.hidden=at<0 || cards.length<2;
           step.disabled=!cards[at+Number(step.dataset.rdStep)];
         }
         if (!panelEl.contains(document.activeElement)) host.title.focus({preventScroll:true});
@@ -577,7 +592,8 @@
     async function getWire(groupUrl, curatedOnly, published, events, policy) {
       const ranked = publishedGroup([groupUrl], published);
       const lead = ranked.find(row=>canonicalUrl(row.url)===groupUrl);
-      if (lead) return {group:{items:ranked,lead,development:events?.find(row=>row.key===lead.eventKey)?.development}};
+      if (lead) return {group:{items:ranked,lead,development:events?.find(row=>row.key===lead.eventKey &&
+        !window.MenaWireClusters?.locationConflict(lead.title,row.title))?.development}};
       const group = curatedOnly ? null : wireGroup(groupUrl);
       if (group) return {group};
       const current = [...(curatedOnly ? [] : liveNews()),...published];
@@ -620,6 +636,7 @@
     }
     let inlinePanelMode = false;
     function closePanel() {
+      trail.length=0;
       /* Close and hand focus back now, not after the history change settles: the opener must hold focus as soon as Esc is pressed. */
       if (SR.panel.isOpen()) { SR.panel.hide(); SR.panel.returnFocus(document.querySelector(inlinePanelMode ? '[data-view="overview"] h1' : '[data-view="wires"] h1')); }
       if (inlinePanelMode) {
@@ -633,13 +650,42 @@
       const query = location.hash.split("?")[1];
       location.replace("#wires" + (query ? "?" + query : ""));
     }
+    // Follow the visible order of each desk. Duplicate mentions on Today count once.
+    function storySequence(hash) {
+      const cards=[...document.querySelectorAll(inlinePanelMode
+        ? '[data-view="overview"] a:is([href^="#event/"],[href^="#wires/story/"])'
+        : '#feed a.sc-title[href^="#wires/story/"]')];
+      const seen=new Set();
+      const visible=cards.filter(link=>{
+        const href=link.getAttribute("href").split("?")[0];
+        if (!link.getClientRects().length || seen.has(href)) return false;
+        seen.add(href);
+        return true;
+      });
+      return {cards:visible,at:visible.findIndex(link=>link.getAttribute("href").split("?")[0]===hash.split("?")[0])};
+    }
     function stepStory(direction) {
-      if (inlinePanelMode) return;
-      const here = location.hash.split("?")[0];
-      const links = [...document.querySelectorAll('#feed a.sc-title[href^="#wires/story/"]')];
-      const at = links.findIndex(a => a.getAttribute("href").split("?")[0] === here);
-      const target = links[at < 0 ? (direction>0 ? 0 : links.length-1) : at + direction];
-      if (target) { target.scrollIntoView({block:"nearest"}); target.click(); }
+      const {cards,at}=storySequence(activeRoute);
+      const target=at>=0 && cards[at+direction];
+      if (!target) return;
+      target.scrollIntoView({block:"nearest"});
+      // The list is inert on phones, so a programmatic click can't stand in for navigation.
+      if (inlinePanelMode) openPanelImpl(target.getAttribute("href"),target);
+      else {
+        trail.length=0;
+        SR.panel.setOpener(target);
+        terminalFlow.replaceCurrent(target.getAttribute("href"));
+        enter();
+      }
+    }
+    // Related links stay inside the reader. Close always returns to the original desk.
+    const trail=[];
+    function visitStory(href) {
+      if (inlinePanelMode) enter({overrideHref:href,force:true});
+      else {
+        terminalFlow.replaceCurrent(href);
+        enter({force:true});
+      }
     }
     function resolveEventUrl(id, feed, published) {
       const idxDoc = window.MenaNewsIndex?.peek?.();
@@ -669,6 +715,7 @@
       else if (!overrideHref && route) { inlinePanelMode = false; }
       if (!route || hash===activeRoute && !force) {
         if (!route) {
+          trail.length=0;
           inlinePanelMode=false;
           generation++;
           activeRoute="";
@@ -690,12 +737,16 @@
         body.replaceChildren();
         host=panelHost();
         const first=!SR.panel.isOpen();
-        SR.panel.show({origin:originEl||document.activeElement,close:closePanel});
+        SR.panel.show({origin:originEl,close:closePanel});
+        const previous=SR.panel.node().querySelector("[data-rd-back]");
+        previous.hidden=!trail.length;
+        previous.title=trail.at(-1)?.title || "";
         host.title.textContent="Loading story";
         host.scope.textContent="";
         host.body.innerHTML='<p class="empty" role="status">Loading coverage…</p>';
         if (first) host.title.focus({preventScroll:true});
       } else {
+        trail.length=0;
         if (SR.panel.isOpen()) SR.panel.hide();
         title.textContent="Full coverage";
         title.dir="auto";
@@ -768,6 +819,21 @@
     });
     copyLink.addEventListener("click",()=>copyText(location.href));
     const readerClick=event=>{
+      if (event.target.closest("[data-rd-back]") && trail.length) {
+        visitStory(trail.pop().hash);
+        return;
+      }
+      const related=event.target.closest('#storyReader :is(.rd-next,#eventRelated,.rd-incidents) a[href^="#event/wire/"]');
+      if (related && !event.defaultPrevented && !event.button && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey
+          && (inlinePanelMode || !related.closest(".rd-incidents"))) {
+        event.preventDefault();
+        const href=related.getAttribute("href");
+        const filters=location.hash.includes("?") ? location.hash.slice(location.hash.indexOf("?")) : "";
+        trail.push({hash:activeRoute,title:SR.panel.title().textContent});
+        if (trail.length>30) trail.shift();
+        visitStory(inlinePanelMode ? href : href.replace("#event/wire/","#wires/story/")+filters);
+        return;
+      }
       const menu=event.currentTarget.querySelector(".event-more[open]");
       if (menu && !menu.contains(event.target)) menu.open=false;
       const jump=event.target.closest("[data-rd-jump]");
@@ -804,7 +870,8 @@
     document.addEventListener("click",event=>{
       const link=event.target.closest?.('a[href^="#wires/story/"]');
       if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (!SR.panel.isOpen() || link.closest("#storyReader")) return;
+      if (!SR.panel.isOpen() || inlinePanelMode || link.closest("#storyReader")) return;
+      trail.length=0;
       event.preventDefault();
       SR.panel.setOpener(link);
       terminalFlow.replaceCurrent(link.getAttribute("href"));
@@ -840,6 +907,7 @@
     });
     openPanelImpl = (href, originEl) => {
       if (!readRoute(href)) return false;
+      trail.length=0;
       enter({force: true, overrideHref: href, originEl});
       return true;
     };

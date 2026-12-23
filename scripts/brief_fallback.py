@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""Publish the Gemini brief as the day's edition when the desk brief has not arrived.
+"""Publish the Gemini brief as the day's edition.
 
-The desk's daily brief is written by a Claude routine at 06:40 Dubai and copied to the site by a sync about an
-hour later. When that brief is missing (for example while Claude's usage limit is reached), the day had no
-edition in the Brief view and its archive. From 09:00 Dubai this step puts the open-model brief that the
-ai-drafts workflow already writes (data/ai-brief.json) into data/desk.json as that day's edition, marked with its
-model, so the Brief view and archive keep a daily edition.
+Every AI text on the site comes from Gemini (or the open-model fallback in ai_drafts.py); no Claude routine
+writes to it. The ai-drafts workflow writes data/ai-brief.json, and this step puts that brief into
+data/desk.json as the day's edition, marked with its model, so the Brief view, the Today card and the archive
+all read one daily edition.
 
-It never replaces a desk brief: it only fills a day that has none, and refreshes its own automated edition for
-that day when ai-drafts writes a newer draft. When the desk brief for that day arrives
-later, the desk sync replaces the briefs collection and the desk's own edition wins. A draft that cites a held
-URL, a source-only fallback (no model), or a draft for another day is not used.
+A newer valid draft for the same day replaces the earlier edition, and an edition written by anything other
+than this step for that day is replaced too. A draft that cites a held URL, a source-only fallback (no model),
+a draft older than MAX_AGE or a draft for another day is not used.
 """
 import json
 import os
@@ -22,7 +20,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 DUBAI = timezone(timedelta(hours=4))
-FROM_HOUR = 9           # Dubai time; the desk brief and its sync normally land by about 07:40
 MAX_AGE = timedelta(hours=18)
 NOTE = "AI daily brief: written by an AI model from public reporting. No one reviewed it before it went up. Check the linked sources."
 TITLE = "AI daily brief"
@@ -87,22 +84,21 @@ def tidy(edition, prob_sets=(), theatres=None):
 
 
 def fill(desk, ai, now, holds=frozenset(), mentions_held=None, theatres=None):
-    """Add today's open-model brief to desk briefs when the desk has none for today. Returns the date added."""
+    """Make today's Gemini brief the day's edition in desk briefs. Returns the date changed, or None."""
     today = now.astimezone(DUBAI)
-    if today.hour < FROM_HOUR:
-        return None
     day = today.date().isoformat()
     cols = desk.get("cols") if isinstance(desk, dict) else None
     if not isinstance(cols, dict):
         return None
     briefs = cols.get("briefs") if isinstance(cols.get("briefs"), list) else []
     today_rows = [row for row in briefs if isinstance(row, list) and row and row[0] == day]
-    # A desk brief for today always stands. An automated edition published earlier today is replaced by a newer draft.
-    if any(not (len(row) > 1 and isinstance(row[1], dict) and row[1].get("automatedNote")) for row in today_rows):
-        return None
-    earlier = parse_time(today_rows[0][1].get("generatedAt")) if today_rows else None
+    # Only our own edition counts as earlier work; any other edition for today is replaced by a valid draft.
+    ours = [row for row in today_rows if len(row) > 1 and isinstance(row[1], dict) and row[1].get("automatedNote")]
+    if len(ours) != len(today_rows):
+        ours = []
+    earlier = parse_time(ours[0][1].get("generatedAt")) if ours else None
     # An automated edition published before the repetition check or the new label is tidied in place.
-    if today_rows:
+    if ours:
         tidied = tidy(today_rows[0][1], scenario_odds(desk), theatres)
         if tidied != today_rows[0][1]:
             today_rows[0][1].clear()
@@ -139,9 +135,9 @@ def main():
     day = fill(desk, ai, datetime.now(timezone.utc), held_news_urls(), mentions_held, wire_theatres())
     if day:
         write_json(DATA / "desk.json", desk, separators=(",", ":"), newline=False)
-        print(f"::notice::No desk brief for {day}; published the open-model brief as that day's edition.")
+        print(f"::notice::Published the Gemini brief as the edition for {day}.")
     else:
-        print("Brief fallback: not needed or no usable draft.")
+        print("Daily brief: no newer usable draft.")
     return 0
 
 

@@ -15,6 +15,19 @@ def doc(updated, levels, extra=None):
     return {"asOf": updated, "cols": {"snapshot": [["latest", {"updated": updated, "theatres": th}]]}}
 
 
+class DeskClocks(unittest.TestCase):
+    def test_new_envelope_does_not_roll_back_independent_collections(self):
+        current = doc("2026-12-19T10:00:00Z", {"iraq": 4})
+        current["cols"]["briefs"] = [["2026-12-21", {"generatedAt": "2026-12-21T12:00:00Z"}]]
+        incoming = doc("2026-12-18T10:00:00Z", {"iraq": 2})
+        incoming["asOf"] = "2026-12-22T10:00:00Z"
+        incoming["cols"]["briefs"] = [["2026-12-21", {"generatedAt": "2026-12-21T09:00:00Z"}]]
+        result = sync_desk.merge_desk(current, incoming)
+        self.assertEqual(result["asOf"], incoming["asOf"])
+        self.assertEqual(result["cols"]["snapshot"], current["cols"]["snapshot"])
+        self.assertEqual(result["cols"]["briefs"], current["cols"]["briefs"])
+
+
 class ProfileMerge(unittest.TestCase):
     def test_invalid_country_does_not_replace_valid_profile(self):
         old = {"id": "KW", "asOf": "2026-11-27", "economy": {"debt": "20%"}}

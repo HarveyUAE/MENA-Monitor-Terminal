@@ -182,6 +182,23 @@ class Models:
         raise DraftError("; ".join(errors) or "No provider configured")
 
 
+def dedash(value):
+    """Replace em dashes in model text: the site's house style uses none.
+
+    "medium — reason" becomes "medium: reason"; any other spaced em or en dash, or an em dash between words,
+    becomes a comma. En dashes in ranges such as 85–105 stay.
+    """
+    if isinstance(value, dict):
+        return {k: dedash(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [dedash(v) for v in value]
+    if not isinstance(value, str) or "—" not in value and " – " not in value:
+        return value
+    value = re.sub(r"^(\s*[\w-]+)\s+[—–]\s+", r"\1: ", value)
+    value = re.sub(r"\s*—\s*|\s+–\s+", ", ", value)
+    return re.sub(r",\s*,", ",", value)
+
+
 def extract_json(text):
     """Read the first JSON object in a reply, allowing code fences or a reasoning preamble."""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
@@ -191,7 +208,7 @@ def extract_json(text):
         try:
             value, _ = json.JSONDecoder().raw_decode(text[start:])
             if isinstance(value, dict):
-                return value
+                return dedash(value)
         except ValueError:
             pass
         start = text.find("{", start + 1)
@@ -329,10 +346,10 @@ def update_assessments(situation, store, models, now, limit, desk=None, holds=fr
     situation = {**situation, "events": [event for event in situation.get("events", [])
                                          if all(news_url_allowed(row, holds) for row in event.get("reports", []))]}
     events = {event["id"]: event for event in situation.get("events", [])}
-    # Drop drafts for events that have left the retained window.
-    entries = {key: value for key, value in entries.items() if key in events}
-    todo = [event for event in situation.get("events", [])
-            if entries.get(event["id"], {}).get("evidenceVersion") != event["evidenceVersion"]]
+    # Publish drafts only against current evidence, even if regeneration fails or is deferred.
+    entries = {key: value for key, value in entries.items()
+               if key in events and value.get("evidenceVersion") == events[key]["evidenceVersion"]}
+    todo = [event for key, event in events.items() if key not in entries]
     written, failures = 0, []
     for event in todo[:limit]:
         try:

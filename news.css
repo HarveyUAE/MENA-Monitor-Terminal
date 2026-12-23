@@ -582,3 +582,10 @@ html.term #feed .sc-incident > div { border:0; padding-inline:0 }
 /* Allow conditional severity to wrap while keeping evidence pills single-line and crisp. */
 .sc .sc-sevtext { white-space: normal; overflow-wrap: anywhere; }
 .sc .sc-top { flex-wrap: wrap; }
+
+/* Lenses sit in the news bar on wide screens so they cost no extra row above the stories; below that they take their own row. */
+.news-bar .news-lenses { order: 1; flex: 1 0 100%; min-inline-size: 0; padding: 0; border: 0; background: none; }
+@media (min-width: 1200px) { .news-bar .news-lenses { order: 0; flex: 0 1 auto; } }
+@media (max-width: 760px) { .news-bar .news-lenses { grid-column: 1 / -1; } }
+/* One row at this width: the lenses take the space left over and scroll inside it, so late-arriving text never wraps the bar. */
+@media (min-width: 1200px) { .news-bar { flex-wrap: nowrap; } .news-bar .news-lenses { flex: 1 1 0; } .news-bar #newsCount { flex: none; } }

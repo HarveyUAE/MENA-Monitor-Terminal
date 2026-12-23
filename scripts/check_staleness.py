@@ -107,6 +107,12 @@ def main(now=None):
     data = ROOT / "data"
     snapshot = lambda d: [body.get("levelsAssessedAt") or body.get("updated") or body.get("asOf") for key, body in desk_rows(d, "snapshot") if key == "latest"]
     scores = lambda d: [body.get("asOf") for key, body in desk_rows(d, "scorecards") if key == "latest"]
+    profiles = lambda d: [body.get("assessedAt") for _, body in desk_rows(d, "profiles")]
+    contexts = lambda d: [t.get("assessedAt") for _, body in desk_rows(d, "context")
+                          for t in (body.get("theatres") or {}).values() if isinstance(t, dict)]
+    chokes = lambda d: [body.get("chokepointsAssessedAt") for key, body in desk_rows(d, "snapshot") if key == "latest"]
+    desk_written = lambda d: [*snapshot(d), *[b.get("generatedAt") for _, b in desk_rows(d, "briefs")],
+                              *[b.get("assessedAt") for _, b in desk_rows(d, "scenarios")]]
     series = lambda d: [s.get("lastSuccessAt") or s.get("checkedAt") for s in d.get("series", []) if isinstance(s, dict)]
     successful_sources = lambda d: [s.get("checked") for s in d.get("sources", []) if isinstance(s, dict)]
     problems = [p for p in (
@@ -114,7 +120,13 @@ def main(now=None):
         check("data/portwatch.json", data / "portwatch.json", ("checked",), timedelta(hours=3), now),
         check("PortWatch observation", data / "portwatch.json", ("through",), timedelta(days=10), now),
         check("data/feed.json", data / "feed.json", ("lastSuccessfulCheck",), feed_limit, now),
-        check("data/desk.json", data / "desk.json", ("asOf", "updated"), desk_limit, now),
+        # The desk's own asOf was set by the retired Claude sync; the Gemini reviews stamp their own sections.
+        check("data/desk.json", data / "desk.json", (desk_written,), desk_limit, now),
+        check("data/desk.json profiles (newest Gemini review)", data / "desk.json", (profiles,),
+              hours("PROFILES_MAX_HOURS", "192"), now),
+        check("data/desk.json context (newest Gemini review)", data / "desk.json", (contexts,),
+              hours("CONTEXT_MAX_HOURS", "192"), now),
+        check("data/desk.json chokepoints", data / "desk.json", (chokes,), hours("CHOKEPOINTS_MAX_HOURS", "48"), now),
         check("data/desk.json snapshot", data / "desk.json", (snapshot,), hours("SNAPSHOT_MAX_HOURS", "8"), now),
         check("data/desk.json scorecards.latest", data / "desk.json", (scores,), hours("SCORES_MAX_HOURS", "168"), now),
         # Collectors, with room for a few missed runs: situation every 15 minutes, research every 2 hours,

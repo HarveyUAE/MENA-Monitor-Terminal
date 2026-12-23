@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Shadow scenario review: a model re-weighs each published scenario set and code applies the rules.
+"""Scenario review: a Gemini model re-weighs each published scenario set and code applies the rules.
 
-Nothing here changes the published scenarios. The result goes to data/scenario-shadow.json so the
-desk and the automated review can be compared on the Methodology page before any switch is made.
+The result goes to data/scenario-shadow.json. scripts/refresh_risk.py publishes a fresh, rule-passing
+result onto the scenario sets once a day; nothing here writes the published scenarios directly.
 
 Rules enforced in code:
   - the case probabilities are whole numbers that add up to 100;
@@ -11,7 +11,8 @@ Rules enforced in code:
     evidence rule (one source graded B3 or better, or two independent sources; partisan or state
     media alone do not count);
   - a signpost changes status only with cited reports that pass the same rule;
-  - numbers in a note must appear in the reports it cites.
+  - numbers in a note must appear in the reports it cites;
+  - the "where we are now" line needs cited reports that pass the evidence rule, and is dropped otherwise.
 A set that breaks a rule is shown as not reviewed this run, with the reason.
 """
 import argparse
@@ -100,6 +101,12 @@ def review(scenario, proposal, rows_by_id):
         return result
     result["proposed"] = probs
 
+    state = proposal.get("state") if isinstance(proposal.get("state"), dict) else {}
+    text, rows = tidy(state.get("text"), 500), cited(state.get("refs"), rows_by_id)
+    if text and rows and evidence_ok(rows) and grounded(text, rows):
+        result["state"] = {"text": text, "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt")}
+                                                  for r in rows[:3]]}
+
     asked = proposal.get("signposts") if isinstance(proposal.get("signposts"), list) else []
     answers = {(a.get("case"), a.get("n")): a for a in asked if isinstance(a, dict)}
     for post in signposts_of(scenario):
@@ -129,9 +136,11 @@ def build_prompt(key, scenario, rows):
         f"alone do not count. No case may move more than {MAX_STEP} points. If the reports change nothing, "
         "keep the published figures. For each case give refs (report ids) and a note of at most 240 "
         "characters on what moved it, with no numbers that are not in the cited reports. List only the "
-        "signposts whose status the reports change, with refs.\n"
+        "signposts whose status the reports change, with refs. Also give state: one or two plain sentences, at "
+        "most 400 characters, on where things stand now, with refs, and no numbers that are not in those reports.\n"
         'Reply as {"cases":{"<id>":{"prob":50,"refs":[1],"note":"..."}},'
-        '"signposts":[{"case":"<id>","n":1,"status":"seen","refs":[1]}]}'
+        '"signposts":[{"case":"<id>","n":1,"status":"seen","refs":[1]}],'
+        '"state":{"text":"...","refs":[1]}}'
     )
 
 

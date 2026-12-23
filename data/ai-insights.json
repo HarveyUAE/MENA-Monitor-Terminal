@@ -1,50 +1,50 @@
 {
  "version": 1,
- "generatedAt": "2026-12-22T08:47:19Z",
- "expiresAt": "2026-12-22T11:47:19Z",
+ "generatedAt": "2026-12-23T04:30:39Z",
+ "expiresAt": "2026-12-23T07:30:39Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Kuwait Base Strike Elevates Regional Security Concerns",
+   "headline": "US diplomatic demands test Israeli military posture across MENA",
    "what": {
-    "text": "Iran's IRGC said it hit a US Patriot site at a Kuwait base, while Kuwait warned Iranian attacks violate international law, according to Al Jazeera and Anadolu Agency.",
+    "text": "Bloomberg reports Trump met Israeli PM Eisenkot, while Reuters reports Trump backs Israel against Hamas but expects an Israeli military pullback from Syria.",
     "refs": [
-     3,
-     0
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If military installations face repeated strikes, regional states could pursue expanded missile defenses, following Saudi requests for US warning satellites.",
+    "text": "If Israel faces US pressure to adjust foreign deployments, Prime Minister Eisenkot could see political strains compound amid anti-government protests reported by Al Jazeera.",
     "refs": [
-     0,
-     1
+     4,
+     5
     ]
    },
    "watch": {
-    "text": "Face-to-face talks between Donald Trump and Gadi Eisenkot addressing Iran, Lebanon, and Gaza could indicate upcoming policy and security directions, per Naharnet.",
+    "text": "Reports on Israeli army plans to reduce troop presence in southern Lebanon could show the extent of regional force adjustments.",
     "refs": [
-     5
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Tanker Incident Near Jazan Pressures Gulf Equities",
+   "headline": "Attacks near Basra and Oman maritime enforcement threaten Gulf flows",
    "what": {
-    "text": "Arab Times reported a tanker was hit by a projectile at Saudi Arabia's Jazan oil terminal, while Reuters reported most Gulf bourses dropped over maritime risks.",
+    "text": "Gulf News reports drone strikes hit Iraq's oil shipping hub near Basra, while Arab Times reports US forces disabled a Panama-flagged vessel in the Gulf of Oman over blockade violations.",
     "refs": [
-     2,
-     4
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If attacks on tankers near regional terminals continue, elevated maritime shipping risks could further dampen investor sentiment across Gulf stock markets.",
+    "text": "If commercial hubs face recurring strikes and blockade enforcement widens, regional crude loading operations and maritime transit corridors could see elevated disruption risks.",
     "refs": [
-     2,
-     4
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Talks in Moscow between Arab and Russian officials addressing regional crises and maritime security may clarify diplomatic measures, according to Ahram Online.",
+    "text": "Further announcements following reported United Nations talks in Tehran regarding a Hormuz mechanism could clarify the security framework for regional navigation.",
     "refs": [
      6
     ]
@@ -53,46 +53,46 @@
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/kuwait-warns-continued-iranian-attacks-threaten-regional-security-violate-international-law/4166971",
-   "title": "Kuwait warns continued Iranian attacks threaten regional security, violate international law",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-22T08:34:40Z"
+   "url": "https://gulfnews.com/world/mena/tanker-attacks-escalate-off-basra-as-drones-hit-iraqs-oil-shipping-hub-1.500793358",
+   "title": "Tanker attacks escalate off Basra as drones hit Iraq's oil shipping hub",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-23T03:48:47Z"
   },
   {
-   "url": "https://www.newarab.com/news/us-approves-possible-sale-saudi-ballistic-missile-warning",
-   "title": "US approves possible sale to Saudi of ballistic missile warning",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-22T08:29:09Z"
+   "url": "https://www.bloomberg.com/news/videos/2026-12-23/trump-meets-with-israeli-pm-eisenkot-video",
+   "title": "Trump Meets with Israeli PM Eisenkot",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-23T03:36:15Z"
   },
   {
-   "url": "https://www.arabtimesonline.com/news/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-oil-terminal/",
-   "title": "Tanker Hit by Unidentified Projectile at Saudi Arabia’s Jazan Oil Terminal",
+   "url": "https://www.arabtimesonline.com/news/us-forces-disable-panama-flagged-vessel-in-gulf-of-oman-over-iran-blockade-violations/",
+   "title": "US Forces Disable Panama-Flagged Vessel in Gulf of Oman Over Iran Blockade Violations",
    "publisher": "Arab Times",
-   "publishedAt": "2026-12-22T08:25:00Z"
+   "publishedAt": "2026-12-23T03:07:00Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/22/irans-irgc-says-it-hits-us-patriot-missile-site-at-kuwait-military?traffic_source=rss",
-   "title": "Iran’s IRGC says it hit US Patriot missile site at Kuwait military base",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-22T08:14:20Z"
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-plans-to-reduce-troop-presence-in-southern-lebanon-report/4167957",
+   "title": "Israeli army plans to reduce troop presence in southern Lebanon: Report",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-23T02:41:04Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNU84akVoM1V0NVJTa29Vc0lqYk5MUV9YMUs2X2F0dDhnbU81aHhockZWZ25UWjAtR1VOTy11bUd6RERDczJkLU9jYU1xaVJkLWltSll0aDd6TnJZNWdHcjlJUU5XcHM2RUJiQUhwdjBJVUZqTFlwcklycFE1RzFEUVJ4T1JzbXBPTXpIZXZIZ3hxRlZkWS1uNF9tSjh1Rnh2YV9BZ0wxaW8yUlhhX3dpWDRWTk1JM2lfVTJ3S1h5aDRZZ2xRRVVfTXAzbXA?oc=5",
-   "title": "Most Gulf bourses in red as investors grow wary of maritime risks, Saudi-Houthi conflict",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN2dqRmlUbzh4NGtxTjllM1ZWSV9xc2ZTN0FBVEJCb21BWWo5OGhsNFlRY1BYUjRnb0I4WlQtTEhSQ0hiNkUtZUc3S3hsaE0wbnNoTnRncXQySkt5alcwYzFwaFJpV2FWcEZ2NXBtcGtZMlRrNFdHT0FPcEhVQjZybUU5RGx2YnI0NHFNak8zNnYwVkxqUm1BSVNOeG9aTlB0aXNLdmFfZ1c2STZZVVQ0NkdpT3Q?oc=5",
+   "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
    "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-22T08:10:32Z"
+   "publishedAt": "2026-12-23T02:24:33Z"
   },
   {
-   "url": "https://mobile.naharnet.com/stories/en/324597-trump-and-eisenkot-to-discuss-lebanon-iran-and-gaza-in-their-first-face-to-face-talks",
-   "title": "Trump and Eisenkot to discuss Lebanon, Iran, and Gaza in their first face-to-face talks",
-   "publisher": "Naharnet",
-   "publishedAt": "2026-12-22T08:00:53Z"
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/23-12-msv-eisenkot-protests-ashdod?traffic_source=rss",
+   "title": "Anti-Eisenkot government protests in Israel",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-23T01:48:47Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbXIwaXUyeldBQVVoUVFUd1VCdlFGYS1FOVZvODZVUUZ6VTQzODc2NkRYbjRudzR6NXBhajE3OWRjLWVaYUROZWV6WUhYRTB6by1yOUZWSzlKX2VyZFhrX1dBcXktRVIyQkJkaFRIMjN3SkhWMGF2eHdMMVluWThRLUtrbGJLZmpqLXJLTFJlMDFKUUxVTE1sMElYd014bXota0ZPWGhJS0JBRWtSR1BJTy1B?oc=5",
-   "title": "Egypt FM heads to Moscow for Arab-Russian talks on Palestine, regional crises and maritime security",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-22T07:42:46Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-reports-clear-progress-hormuz-mechanism-after-tehran-talks",
+   "title": "UN reports ‘clear progress’ on Hormuz mechanism after Tehran talks",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-22T22:12:46Z"
   }
  ]
 }

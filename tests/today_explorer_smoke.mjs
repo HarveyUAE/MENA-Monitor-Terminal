@@ -73,12 +73,10 @@ try {
    await p.keyboard.press('Escape');await p.locator('.mp-popup').waitFor({state:'detached'});
   }
   assert.equal(await p.locator('#mtabs a').count(),4);
-  assert.ok(await p.locator('#watchBroadcastCard').isHidden());
-  await p.click('#columnMode');
   await p.locator('#watchBroadcastCard a[href="#tv"]').waitFor();
   assert(await p.locator('#tvCardMeta select').count());
-  if(width===1440)assert((await p.locator('#tvCardStage').boundingBox()).width>300);
-  await p.click('#columnMode');
+  // The player fills its Today column (one of three at 1440px since 22 Dec), so it stays watchable without a fixed width.
+  if(width===1440)assert.ok(await p.locator('#tvCardStage').evaluate(el=>{const w=el.getBoundingClientRect().width,c=el.closest('.card').getBoundingClientRect().width;return w>=300&&w>=c-40}));
   await p.selectOption('#todayAsset','softs');
   await p.waitForSelector('#todayPrices [data-commodity-chart=coffee]');
   assert.equal(await p.locator('#todayPrices tr').count(),3);

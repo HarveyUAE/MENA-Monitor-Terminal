@@ -35,7 +35,9 @@ def write_all(root, **override):
     docs = {
         "feed": {"lastSuccessfulCheck": ago(minutes=10)},
         "desk": {"asOf": ago(hours=5), "cols": {
-            "snapshot": [["latest", {"asOf": ago(hours=5)}]],
+            "snapshot": [["latest", {"asOf": ago(hours=5), "chokepointsAssessedAt": ago(hours=20)}]],
+            "profiles": [["AE", {"assessedAt": ago(days=2)}], ["SA", {"asOf": "27 Nov 2026"}]],
+            "context": [["theatres", {"theatres": {"gulf": {"assessedAt": ago(days=3)}}}]],
             "scorecards": [["latest", {"asOf": ago(days=3)}]],
             "scenarios": [["iran", {"asOf": ago(hours=20)}], ["redsea", {"asOf": ago(hours=20)}]],
             "briefs": [["2026-12-06", {"date": "2026-12-06"}], ["2026-12-05", {"date": "2026-12-05"}]],
@@ -60,7 +62,10 @@ def test_main_exit_codes(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cs, "ROOT", tmp_path)
     docs = write_all(tmp_path)
     assert cs.main(NOW) == 0
-    write_all(tmp_path, desk={"asOf": stamp(timedelta(days=5)), "cols": docs["desk"]["cols"]})
+    # The desk counts as written when its newest Gemini section was; its own asOf no longer moves.
+    old = stamp(timedelta(days=5))
+    cols = dict(docs["desk"]["cols"], snapshot=[["latest", {"asOf": old, "chokepointsAssessedAt": stamp(timedelta(hours=5))}]])
+    write_all(tmp_path, desk={"asOf": old, "cols": cols})
     assert cs.main(NOW) == 1
     assert "data/desk.json:" in capsys.readouterr().out
     write_all(tmp_path)

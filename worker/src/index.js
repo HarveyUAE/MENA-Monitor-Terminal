@@ -388,6 +388,9 @@ export async function dispatchRefresh(env, scheduledAt) {
   if (minute === 45 && hour % 3 === 1) workflows.push("refresh-tv.yml");
   if (minute === 15 && hour % 6 === 0) workflows.push("refresh-calendar.yml");
   if (minute === 30 && (hour === 9 || hour === 16)) workflows.push("refresh-commodities.yml");
+  // GitHub's own schedule dropped hours of these runs on 22 Dec; each job skips work that is still fresh.
+  if (minute === 30) workflows.push("ai-drafts.yml", "staleness.yml");
+  if (minute === 15 && hour % 6 === 3) workflows.push("theatre-levels.yml");
   const results = [];
   for (const wf of new Set(workflows)) {
     try {

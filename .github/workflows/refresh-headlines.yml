@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - scripts/fetch_feeds.py
+      - scripts/maritime_incidents.py
       - scripts/news_evidence.py
       - scripts/story_summaries.py
       - scripts/story_notes.py
@@ -68,30 +69,23 @@ jobs:
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/story_notes.py
-      - name: Pick up the latest desk analysis
+      - name: Apply editorial holds and archive older briefs
+        # The Claude analysis branch is no longer read: every AI text on the site comes from the
+        # Gemini jobs below and in ai-drafts.yml. This step only enforces holds and moves old briefs out.
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
-        run: |
-          candidate=$(mktemp)
-          if ! git fetch --depth 1 origin claude/desk-data; then
-            echo "::warning::Analysis fetch failed. Keeping previous assessments."
-          elif ! git show FETCH_HEAD:data/desk.json > "$candidate"; then
-            echo "::warning::Analysis file missing upstream. Keeping previous assessments."
-            : > "$candidate"
-          fi
-          # Apply editorial holds even if the analysis branch is unavailable.
-          python scripts/sync_desk.py "$candidate"
+        run: python scripts/sync_desk.py --holds-only
       - name: Update Gulf index closes (hourly, public delayed quotes)
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/gulf_indices.py
-      - name: Fill a missing daily brief with the open-model draft
-        # Only from 09:00 Dubai, only for a day with no desk brief; the desk's own edition replaces it if it arrives.
+      - name: Publish the Gemini daily brief as the day's edition
+        # The newest valid Gemini draft for today becomes the edition; a later draft replaces an earlier one.
         continue-on-error: true
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/brief_fallback.py
-      - name: Review regional levels and country scores when due
+      - name: Review regional levels, country scores and scenarios when due
         id: risk
         timeout-minutes: 9
         continue-on-error: true

@@ -356,3 +356,13 @@ html.term .card.ask{padding:12px}
  #aq,#noteQuery{font-size:16px}
  #aq{min-height:136px}
 }
+html.term[data-density="reading"] { --desk-gap:12px; --gap:12px; --fs-md:16px; }
+html.term[data-density="reading"] :is(.item,.pad,.ch) { padding:12px 15px; }
+html.term[data-density="reading"] :is(.item,.pad,.case,.guide-sheet) :is(p,li,.t) {
+  font-size: max(16px,1rem); line-height:1.6; overflow-wrap:anywhere;
+}
+html.term[data-density="reading"] :is(.note,.mute,.meta) { font-size:14px; line-height:1.5; }
+html.term[data-density="reading"] table.t :is(th,td) { padding-block:9px; }
+html.term :is(.kpi,table.t,.clock,.case) { font-variant-numeric:tabular-nums; }
+html.term :is(a,button,summary,input,select):focus-visible { outline:2px solid var(--data); outline-offset:2px; }
+html.term :is([dir="rtl"],:lang(ar)) { line-height:1.65; letter-spacing:normal; }

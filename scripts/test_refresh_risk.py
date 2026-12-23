@@ -74,6 +74,19 @@ def test_moves_require_valid_citations_and_bounded_steps():
     assert ROW["url"] not in json.dumps(card)
 
 
+def test_held_dimensions_get_this_reviews_reason():
+    card = dict(energy=4, political=3, fx=2, why=dict(energy="Old", political="Old", fx="Old"),
+                src=dict(fx="https://old.example"))
+    risk.update_country(card, dict(note="Review", refs=[1], changes={}, holds=dict(
+        political=dict(why="Leadership stable.", ref="1"), fx=dict(why="Peg holds."),
+        energy=dict(why="Lost 700 ships."))), [ROW], OLD, "2026-12-23")
+    assert card["why"]["political"] == "Leadership stable." and card["src"]["political"] == ROW["url"]
+    assert card["basisDates"]["political"] == "2026-12-20"
+    assert card["why"]["fx"] == "Peg holds." and "fx" not in card["src"] and card["basisDates"]["fx"] == "2026-12-23"
+    assert card["why"]["energy"] == "Old"                              # ungrounded number: prior reason kept
+    assert card["restatedDimensions"] == ["political", "fx"]
+
+
 def test_empty_evidence_does_not_reset_clock(tmp_path, monkeypatch):
     fixture(tmp_path, monkeypatch)
     model = Mock()
@@ -84,3 +97,316 @@ def test_empty_evidence_does_not_reset_clock(tmp_path, monkeypatch):
     with pytest.raises(risk.DraftError, match="regional, countries"):
         risk.refresh(tmp_path, model, NOW, set())
     assert path.read_bytes() == old
+
+
+def scenario_set(**extra):
+    return scenario_base() | extra
+
+
+def scenario_base():
+    return dict(asOf="19 Dec 2026", method="Desk assessment by Claude from the cited sources; probabilities are "
+                "judgments. Cases are conditional on the Iran set's current base case.",
+                review=dict(by="Desk (Claude)"), currentState="Old state.",
+                history=[dict(d="2026-12-19", p=dict(base=46, esc=38, settle=16))],
+                changes=[dict(d="2026-12-19", text="No change.")],
+                cases=[dict(id="base", name="Armed stalemate", prob=46, signposts=[dict(text="Talks", status="watch")]),
+                       dict(id="esc", name="Escalation", prob=38), dict(id="settle", name="Settlement", prob=16)])
+
+
+def scenario_review(made=NOW - timedelta(hours=1), published=None, proposed=None, **extra):
+    ref = dict(title="Report", url="https://example.com/r", publisher="Reuters", publishedAt=risk.iso(NOW))
+    return dict(method=1, generatedAt=risk.iso(made), model="google/gemini-flash-latest", sets=dict(iran=dict(
+        published=published or dict(base=46, esc=38, settle=16), proposed=proposed or dict(base=43, esc=41, settle=16),
+        cases=dict(esc=dict(note="Reuters reports strikes spread.", refs=[ref])),
+        signposts=[dict(case="base", n=1, proposed="seen", refs=[ref])],
+        state=dict(text="Strikes spread to Basra.", refs=[ref]), **extra)))
+
+
+def test_scenario_review_publishes_gemini_odds():
+    rows = [["iran", scenario_set()]]
+    out = risk.scenarios(rows, scenario_review(), NOW)
+    scen = out[0][1]
+    assert [c["prob"] for c in scen["cases"]] == [43, 41, 16]
+    assert [c["trend"] for c in scen["cases"]] == ["down", "up", "flat"]
+    assert scen["cases"][0]["signposts"][0]["status"] == "seen"
+    assert scen["changes"][-1]["text"].startswith("Armed stalemate 46\u219243; Escalation 38\u219241; Settlement unchanged at 16.")
+    assert "Reuters reports strikes spread." in scen["changes"][-1]["text"]
+    assert scen["history"][-1] == dict(d="2026-12-20", p=dict(base=43, esc=41, settle=16))
+    assert scen["currentState"] == "Strikes spread to Basra."
+    assert "Claude" not in scen["method"] and "conditional on the Iran set" in scen["method"]
+    assert scen["review"]["by"].startswith("google/") and scen["asOf"] == "20 Dec 2026"
+    assert rows[0][1]["cases"][0]["prob"] == 46                      # pure: input untouched
+    again = risk.scenarios(out, scenario_review(published=dict(base=43, esc=41, settle=16),
+                                               proposed=dict(base=43, esc=41, settle=16)), NOW)
+    assert len(again[0][1]["history"]) == 2 and again[0][1]["changes"][-1]["text"].startswith("No change (43/41/16)")
+
+
+def test_scenario_review_needs_a_fresh_matching_result():
+    rows = [["iran", scenario_set()]]
+    with pytest.raises(risk.DraftError):
+        risk.scenarios(rows, scenario_review(made=NOW - timedelta(hours=9)), NOW)
+    with pytest.raises(risk.DraftError):                              # made against other published odds
+        risk.scenarios(rows, scenario_review(published=dict(base=50, esc=34, settle=16)), NOW)
+    with pytest.raises(risk.DraftError):                              # rules failed in the review
+        risk.scenarios(rows, scenario_review(proposed=None) | dict(sets=dict(iran=dict(proposed=None))), NOW)
+
+
+def test_refresh_publishes_scenarios_daily(tmp_path, monkeypatch):
+    reply = fixture(tmp_path, monkeypatch)
+    doc = json.loads((tmp_path / 'desk.json').read_text())
+    doc["cols"]["scenarios"] = [["iran", scenario_set()]]
+    (tmp_path / 'desk.json').write_text(json.dumps(doc))
+    (tmp_path / 'scenario-shadow.json').write_text(json.dumps(scenario_review()))
+    model = Mock()
+    model.complete.return_value = json.dumps(reply), "test"
+    risk.refresh(tmp_path, model, NOW, set())
+    read = lambda: json.loads((tmp_path / 'desk.json').read_text())['cols']['scenarios'][0][1]
+    assert read()["cases"][0]["prob"] == 43 and read()["assessedAt"] == risk.iso(NOW)
+    (tmp_path / 'scenario-shadow.json').write_text(json.dumps(scenario_review(
+        made=NOW + timedelta(hours=5), published=dict(base=43, esc=41, settle=16), proposed=dict(base=40, esc=44, settle=16))))
+    fresh = lambda at: (tmp_path / 'feed.json').write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(at))))
+    fresh(NOW + timedelta(hours=6))
+    risk.refresh(tmp_path, model, NOW + timedelta(hours=6), set())
+    assert read()["cases"][0]["prob"] == 43                           # once a day
+    (tmp_path / 'scenario-shadow.json').write_text(json.dumps({}))
+    fresh(NOW + timedelta(days=1))
+    risk.refresh(tmp_path, model, NOW + timedelta(days=1), set())    # no usable review is not a failure
+    assert read()["cases"][0]["prob"] == 43
+
+
+def profile(**extra):
+    base = dict(id="AE", name="UAE", asOf="27 Nov 2026", summary="Old desk text.", politics="Old politics.",
+                exposure=dict(hormuz="medium — old", redsea="low — old", oilPrice="mixed — old"),
+                watch=["Old item"], keyActors=[dict(name="MBZ", role="President", stance="Old stance")],
+                whatMoves=[dict(driver="Fujairah", channel="oil", sensitivity="high", why="Old why")],
+                economy=dict(notes="Old note", gdp2026="n/a"), sources=[dict(t="Old", url="https://old.example")])
+    return {**base, **extra}
+
+
+PROFILE_ROWS = [dict(ROW, title="Tanker hit off Fujairah", note="Four tankers were hit near Fujairah on 22 Dec.")]
+
+
+def reply(**extra):
+    return reply_base() | extra
+
+
+def reply_base():
+    return dict(summary="Tanker attacks near Fujairah put UAE export routes at risk.", politics="Leadership is stable.",
+                exposure=dict(hormuz="high — four tankers were hit nearby", redsea="moderate — wrong word",
+                              oilPrice="mixed — revenue up, volumes at risk"),
+                watch=["Fujairah loadings", "Escort capacity", "Insurance premiums"],
+                actors={"0": "Backs Gulf maritime coalition."}, moves={"0": "Fujairah is the bypass for Hormuz.", "5": "x"},
+                economyNote="", refs=[1])
+
+
+def test_profile_update_rules():
+    prof = profile()
+    assert risk.update_profile(prof, reply(), PROFILE_ROWS, NOW, "google/gemini-flash-latest")
+    assert prof["summary"].startswith("Tanker attacks") and prof["politics"] == "Leadership is stable."
+    assert prof["exposure"]["hormuz"].startswith("high") and "redsea" not in prof["exposure"]
+    assert prof["watch"][0] == "Fujairah loadings" and prof["keyActors"][0]["stance"].startswith("Backs")
+    assert prof["whatMoves"][0]["why"].startswith("Fujairah is") and "notes" not in prof["economy"]
+    assert prof["sources"] == [dict(t="Reuters: Tanker hit off Fujairah", url=ROW["url"])]
+    assert prof["asOf"] == "20 Dec 2026" and prof["review"]["status"] == "Automated, no human review"
+    made_up = profile()
+    assert not risk.update_profile(made_up, reply(summary="At least 9 tankers were hit."), PROFILE_ROWS, NOW, "m")
+    assert made_up["summary"] == "Old desk text."                     # numbers must come from the reports
+    uncited = profile()
+    assert not risk.update_profile(uncited, reply(refs=[]), PROFILE_ROWS, NOW, "m")
+    one = profile()
+    assert risk.update_profile(one, reply(politics="Eleven ministers resigned in 9 days."), PROFILE_ROWS, NOW, "m")
+    assert "politics" not in one                                      # a field that fails is cleared, not left stale
+
+
+def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
+    regional_reply = fixture(tmp_path, monkeypatch)
+    doc = json.loads((tmp_path / 'desk.json').read_text())
+    doc["cols"]["profiles"] = [[k, profile(id=k)] for k in ("AE", "SA")]
+    doc["cols"]["snapshot"][0][1]["levelsAssessedAt"] = risk.iso(NOW)        # regional not due
+    doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)                  # countries not due
+    (tmp_path / 'desk.json').write_text(json.dumps(doc))
+    monkeypatch.setattr(risk, 'country_reports', lambda *args: dict(AE=PROFILE_ROWS, SA=PROFILE_ROWS))
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(profiles=dict(AE=reply(), SA=reply()))), "gemini"
+    risk.refresh(tmp_path, model, NOW, set())
+    rows = dict(json.loads((tmp_path / 'desk.json').read_text())['cols']['profiles'])
+    assert rows["AE"]["review"]["by"] == "gemini" and rows["SA"]["summary"].startswith("Tanker")
+    assert model.complete.call_count == 1
+    (tmp_path / 'feed.json').write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(NOW + timedelta(days=2)))))
+    with pytest.raises(risk.DraftError, match="regional"):             # the stub answers with profiles, not levels
+        risk.refresh(tmp_path, model, NOW + timedelta(days=2), set())
+    assert model.complete.call_count == 2                             # regional came due; profiles wait a week
+
+
+def test_holds_reach_profiles_and_scenario_sources():
+    held = "https://held.example/a"
+    prof = profile(sources=[dict(t="Held", url=held), dict(t="Kept", url="https://ok.example")])
+    scen = scenario_set(changes=[dict(d="2026-12-20", text="x", src=[held, "https://ok.example"])],
+                        stateRefs=[dict(url=held)])
+    doc = dict(cols=dict(profiles=[["AE", prof]], scenarios=[["iran", scen]]))
+    assert apply_holds(doc, {held}) == 3
+    assert held not in json.dumps(doc) and prof["review"]["status"].startswith("Evidence withdrawn")
+
+
+def theatre(**extra):
+    return {**dict(asOf="27 Nov 2026", deskView="Old view.", actors=[dict(name="Baghdad", aims="Old", redlines="Old", leverage="Old")],
+                   disagree=[dict(who="Old", view="Old", url="https://old.example")]), **extra}
+
+
+CTX_ROWS = [dict(ROW, id=1, title="Tanker hit off Basra", note="Two tankers were hit off Basra.", publisher="Reuters"),
+            dict(ROW, id=2, url="https://example.com/2", title="Iraq vows to stop attacks", note="Baghdad pledged action.",
+                 publisher="Al-Monitor")]
+
+
+def ctx_reply(**extra):
+    return {**dict(view="Iraq's exports face direct threat after two tankers were hit (moderate confidence).",
+                   actors={"0": dict(aims="Keep exports moving.", redlines="Strikes on Basra terminals.", leverage="Oil revenue.")},
+                   views=[dict(ref=1, view="Attacks are spreading south.", stance="hawkish", supports="esc", confidence="moderate"),
+                          dict(ref=2, view="Baghdad can contain militias.", stance="dovish", supports="base", confidence="low"),
+                          dict(ref=9, view="Unknown report.", stance="neutral", supports="base", confidence="low")],
+                   refs=[1, 2]), **extra}
+
+
+def test_context_update_rules():
+    th = theatre()
+    assert risk.update_context(th, ctx_reply(), CTX_ROWS, NOW)
+    assert th["deskView"].startswith("Iraq's exports") and th["actors"][0]["aims"] == "Keep exports moving."
+    assert [v["who"] for v in th["disagree"]] == ["Reuters", "Al-Monitor"] and th["asOf"] == "20 Dec 2026"
+    one = theatre()
+    assert risk.update_context(one, ctx_reply(views=[dict(ref=1, view="Attacks spread.", stance="hawkish", supports="esc",
+                                                          confidence="moderate")]), CTX_ROWS, NOW)
+    assert one["disagree"][0]["who"] == "Old"                          # one reading is not a disagreement
+    made_up = theatre()
+    assert not risk.update_context(made_up, ctx_reply(view="At least 5 tankers were hit."), CTX_ROWS, NOW)
+    assert made_up["deskView"] == "Old view."
+
+
+def test_refresh_reviews_context_after_other_reviews(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    doc = json.loads((tmp_path / 'desk.json').read_text())
+    doc["cols"]["context"] = [["theatres", dict(asOf="2026-11-27", theatres=dict(iraq=theatre(), gulf=theatre()))]]
+    doc["cols"]["snapshot"][0][1]["levelsAssessedAt"] = risk.iso(NOW)
+    doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
+    (tmp_path / 'desk.json').write_text(json.dumps(doc))
+    monkeypatch.setattr(risk.levels, 'gather_evidence', lambda *args: dict(iraq=CTX_ROWS, gulf=CTX_ROWS))
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(theatres=dict(iraq=ctx_reply(), gulf=ctx_reply()))), "gemini"
+    risk.refresh(tmp_path, model, NOW, set())
+    ctx = json.loads((tmp_path / 'desk.json').read_text())['cols']['context'][0][1]
+    assert ctx["review"]["by"] == "gemini" and ctx["theatres"]["gulf"]["deskView"].startswith("Iraq's")
+    assert apply_holds(dict(cols=dict(context=[["theatres", ctx]])), {CTX_ROWS[0]["url"]}) == 2
+
+
+def choke(**extra):
+    return {**dict(ladder="Conditional", status="disrupted", figure="Old figure.", since="2026-11-27",
+                   criteria=[dict(t="Old fact", url="https://old.example")], history=[],
+                   insurance=dict(t="Old cover", url="https://old.example", stale=False)), **extra}
+
+
+CHOKE_ROWS = [dict(ROW, id=1, title="Tanker sunk off Djibouti", note="A tanker was sunk 33 nm off Djibouti.", grade="A2"),
+              dict(ROW, id=2, url="https://example.com/2", title="War-risk cover rises", note="Premiums rose to 1% of hull value.")]
+
+
+def choke_reply(**extra):
+    return {**dict(ladder="Restricted", status="restricted", figure="A tanker was sunk 33 nm off Djibouti.",
+                   criteria=[dict(t="Tanker sunk 33 nm off Djibouti.", ref=1), dict(t="Premiums rose to 1% of hull value.", ref=2),
+                             dict(t="Traffic fell 50%.", ref=1)],
+                   insurance=dict(t="War-risk premiums rose to 1% of hull value.", ref=2), refs=[1, 2]), **extra}
+
+
+def test_chokepoint_rules():
+    point = choke()
+    assert risk.update_choke(point, choke_reply(), CHOKE_ROWS, NOW)
+    assert point["ladder"] == "Restricted" and point["history"][-1]["level"] == "Restricted" and point["since"] == "2026-12-20"
+    assert [c["url"] for c in point["criteria"]] == [ROW["url"], "https://example.com/2"]   # ungrounded fact dropped
+    assert point["insurance"]["t"].startswith("War-risk") and point["status"] == "restricted"
+    jump = choke(ladder="Open")
+    assert risk.update_choke(jump, choke_reply(ladder="Restricted"), CHOKE_ROWS, NOW)
+    assert jump["ladder"] == "Open"                                    # never two steps at once
+    thin = choke()
+    assert not risk.update_choke(thin, choke_reply(criteria=[dict(t="Tanker sunk.", ref=1)]), CHOKE_ROWS, NOW)
+    assert thin["figure"] == "Old figure."
+
+
+def test_chokepoints_publish_on_snapshot():
+    snap = dict(updated=OLD, chokepoints=dict(babelmandeb=choke(), suez=choke(ladder="Open")))
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(chokepoints=dict(babelmandeb=choke_reply()))), "gemini"
+    out = risk.chokepoints(snap, dict(redsea=CHOKE_ROWS), model, NOW)
+    assert out["chokepointsAssessedAt"] == risk.iso(NOW) and out["chokepoints"]["babelmandeb"]["ladder"] == "Restricted"
+    assert out["chokepoints"]["suez"]["figure"] == "Old figure." and snap["chokepoints"]["babelmandeb"]["ladder"] == "Conditional"
+    assert apply_holds(dict(cols=dict(snapshot=[["latest", out]])), {ROW["url"]}) >= 1
+
+
+def test_chokepoint_fact_may_give_its_report_date():
+    point = choke()
+    reply = choke_reply(criteria=[dict(t="On 20 Dec a tanker was sunk 33 nm off Djibouti.", ref=1),
+                                  dict(t="Premiums rose to 1% of hull value (20 Dec).", ref=2)])
+    assert risk.update_choke(point, reply, CHOKE_ROWS, NOW)
+    assert len(point["criteria"]) == 2
+
+
+def scen_text_reply(**extra):
+    post = lambda ref: dict(text="Tanker hit off Basra.", status="seen", ref=ref)
+    return {**dict(cases={c: dict(narrative="Two tankers were hit off Basra.", markets="Brent firm.",
+                                  impact={"Banks": "Liquidity holds."}, signposts=[post(1), post(2)])
+                          for c in ("base", "esc", "settle")},
+                   assumptions={"a1": dict(status="strained", note="Baghdad pledged action.", ref=2)},
+                   indicators={"0": dict(current="Two tankers hit.", status="seen", ref=1)},
+                   decisions=dict(investors=["Check Basra exposure."], policy=["Watch Baghdad."]),
+                   keyDates=[dict(date="2026-12-28", label="Baghdad talks", ref=2), dict(date="2026-12-01", label="Old", ref=2)],
+                   confidence="Two reports agree.", refs=[1, 2]), **extra}
+
+
+def test_scenario_text_rewrite():
+    scen = scenario_set(keyAssumptions=[dict(id="a1", text="No regime war", note="Old note", status="holding"),
+                                        dict(id="a2", text="Other", note="Old")],
+                        indicators=[dict(name="Tankers hit", threshold="5 a week", current="Old"), dict(name="X", current="Old")],
+                        keyDates=[dict(date="2026-12-01", label="Old")], confidenceWhy="Old",
+                        ranges=dict(note="Desk judgment", rows=[]))
+    for c in scen["cases"]:
+        c.update(narrative="Old", markets="Old", impact={"Banks": "Old"})
+    assert risk.update_scenario_text(scen, scen_text_reply(), CTX_ROWS, NOW, "gemini")
+    base = scen["cases"][0]
+    assert base["narrative"].startswith("Two tankers") and len(base["signposts"]) == 2 and base["impact"]["Banks"] == "Liquidity holds."
+    assert scen["keyAssumptions"][0]["status"] == "strained" and "note" not in scen["keyAssumptions"][1]
+    assert scen["indicators"][0]["current"] == "Two tankers hit." and scen["indicators"][1]["current"].startswith("No new report")
+    assert scen["indicators"][0]["status"] == "red" and scen["indicators"][1]["status"] == "amber"
+    assert [d["label"] for d in scen["keyDates"]] == ["Baghdad talks"] and "Old" not in scen["confidenceWhy"]
+    assert "Desk" not in scen["ranges"]["note"] and scen["textModel"] == "gemini"
+    thin = scenario_set()
+    reply = scen_text_reply()
+    reply["cases"]["esc"]["signposts"] = []
+    assert not risk.update_scenario_text(thin, reply, CTX_ROWS, NOW, "gemini")
+    assert thin["cases"][0].get("narrative") is None                # nothing applied when one case fails
+
+
+def test_scenario_text_accepts_lists_and_string_refs():
+    scen = scenario_set(keyAssumptions=[dict(id="a1", text="No regime war")],
+                        indicators=[dict(name="Tankers hit", threshold="5 a week")])
+    reply = scen_text_reply()
+    cases = []
+    for cid, case in reply["cases"].items():
+        case["signposts"] = [dict(p, ref=str(p["ref"])) for p in case["signposts"]]
+        cases.append(dict(case, id=cid))
+    reply.update(cases=cases, assumptions=[dict(reply["assumptions"]["a1"], id="a1")],
+                 indicators=[dict(reply["indicators"]["0"], ref="1")])
+    assert risk.update_scenario_text(scen, reply, CTX_ROWS, NOW, "gemini")
+    assert scen["cases"][0]["narrative"].startswith("Two tankers") and scen["keyAssumptions"][0]["status"] == "strained"
+    assert scen["indicators"][0]["current"] == "Two tankers hit."
+
+
+def test_scenario_text_backs_off_a_failing_set(monkeypatch):
+    monkeypatch.setattr(risk, "evidence_for", lambda key, buckets: CTX_ROWS)
+    rows = [["iran", scenario_set()], ["redsea", scenario_set()]]
+    bad = scen_text_reply()
+    bad["cases"]["esc"]["signposts"] = []
+    model = Mock()
+    model.complete.side_effect = [(json.dumps(scen_text_reply()), "gemini"), (json.dumps(bad), "gemini")]
+    out = risk.scenario_text(rows, {}, model, NOW)
+    assert out[0][1]["textAssessedAt"] == risk.iso(NOW) and out[1][1]["textTriedAt"] == risk.iso(NOW)
+    model.complete.reset_mock()
+    again = risk.scenario_text(out, {}, model, NOW + timedelta(minutes=40))
+    assert model.complete.call_count == 0 and again[1][1].get("textAssessedAt") is None
+    no_refs = scen_text_reply(refs=[])
+    assert risk.update_scenario_text(scenario_set(), no_refs, CTX_ROWS, NOW, "gemini")   # sources taken from signposts

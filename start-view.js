@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var VIEWS = [
-    ["Today's developments", "The Gulf briefing and changes in the last 24 hours.", "#overview"],
+    ["Today's developments", "Gulf headlines and changes in the last 24 hours.", "#overview"],
     ["News", "Compare reporting, scan headlines and check public sources.", "#wires"],
     ["Situation timeline", "Follow Hormuz, the Red Sea and sanctions day by day.", "#situation"],
     ["Regional map", "Explore developments by location and time.", "#map/24h/conflict"],
@@ -65,7 +65,7 @@
     b.title = "Start with a view"; b.addEventListener("click", open);
     host.insertBefore(b, host.firstChild);
   }
-  /* Focus mode: Today shows only the map and the Gulf briefing. Stored in the browser; Esc or the button turns it off. */
+  /* Focus mode: Today shows only the map and the Gulf headlines. Stored in the browser; Esc or the button turns it off. */
   var FOCUS = "menaFocus.v1";
   function setFocus(on) {
     document.documentElement.toggleAttribute("data-focus", on);
@@ -78,7 +78,7 @@
     if (!host || document.getElementById("toggleFocus")) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "btn sm"; b.id = "toggleFocus"; b.textContent = "Focus";
-    b.setAttribute("aria-pressed", "false"); b.title = "Show only the map and the Gulf briefing on Today";
+    b.setAttribute("aria-pressed", "false"); b.title = "Show only the map and the Gulf headlines on Today";
     b.addEventListener("click", function () { setFocus(!document.documentElement.hasAttribute("data-focus")); });
     host.insertBefore(b, host.firstChild);
     document.addEventListener("keydown", function (e) {

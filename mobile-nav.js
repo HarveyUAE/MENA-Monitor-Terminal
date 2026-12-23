@@ -12,26 +12,51 @@
   nav.id="mobileNav";
   nav.className="mobile-nav";
   nav.setAttribute("aria-label","Quick navigation");
+  const primary=document.getElementById("mtabs");
+  const header=primary.closest("header");
   for(const [name,id,path] of items){
     const search=id==="search";
     const el=document.createElement(search?"button":"a");
     el.dataset.mn=id;
-    if(search) el.onclick=()=>document.getElementById("openCmd").click();
+    if(search){
+      el.type="button";
+      el.setAttribute("aria-haspopup","dialog");
+      el.addEventListener("click",()=>{
+        el.focus({preventScroll:true});
+        document.getElementById("openCmd").click();
+      });
+    }
     else el.href=id==="map"?"#overview/map":"#"+id;
-    el.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${path}"/></svg>${name}`;
+    el.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>${name}`;
     nav.append(el);
   }
-  document.body.append(nav);
+  header.after(nav);
+  const links=nav.querySelectorAll("a");
   const sync=()=>{
-    const current=document.querySelector("#mtabs [aria-current]");
-    for(const el of nav.querySelectorAll("a")){
-      const active=el.dataset.mn===(location.hash==="#overview/map"?"map":current?.dataset.v);
-      el.classList.toggle("on",active);
-      if(active)el.setAttribute("aria-current",current.getAttribute("aria-current"));
-      else el.removeAttribute("aria-current");
+    const current=primary.querySelector("[aria-current]");
+    const route=location.hash.slice(1).split("?")[0];
+    const map=route==="map"||route.startsWith("map/")||route==="overview/map";
+    for(const link of links){
+      const state=map
+        ? link.dataset.mn==="map" && "page"
+        : link.dataset.mn===current?.dataset.v && current.getAttribute("aria-current");
+      link.classList.toggle("on",Boolean(state));
+      if(state)link.setAttribute("aria-current",state);
+      else link.removeAttribute("aria-current");
     }
   };
-  new MutationObserver(sync).observe(document.getElementById("mtabs"),{subtree:true,attributes:true,attributeFilter:["aria-current"]});
+  new MutationObserver(sync).observe(primary,{subtree:true,attributes:true,attributeFilter:["aria-current"]});
   window.addEventListener("hashchange",sync);
   sync();
+
+  // Escape closes the innermost disclosure and returns focus to its summary.
+  for(const panel of header.querySelectorAll("#myMenu, #deskMenu .dispBox")){
+    panel.addEventListener("keydown",event=>{
+      if(event.key!=="Escape"||!panel.open)return;
+      event.preventDefault();
+      event.stopPropagation();
+      panel.open=false;
+      panel.querySelector("summary").focus();
+    });
+  }
 })();

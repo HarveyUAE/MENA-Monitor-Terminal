@@ -119,7 +119,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         order: [top('#gulf60'), top('.today-changes-lead'), top('#todayStrip'), top('.today-briefing')],
         mapBeside: Math.abs(top('#gulf60') - top('.today-map')) < 40 || innerWidth < 900,
         changesBeside: innerWidth >= 1100 && Math.abs(top('#gulf60') - top('.today-changes-lead')) < 40,
-        stripInView: innerWidth < 1280 || top('#todayStrip') < innerHeight,
+        tapeInView: top('#regionalTape') < innerHeight,
         changeTitleW: document.querySelector('.today-changes-lead .chg-title')?.getBoundingClientRect().width ?? Infinity,
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
         lights: [...document.querySelectorAll('#tsLights button[data-dive]')].map(a => ({ id: a.dataset.dive, text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
@@ -136,7 +136,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       check(await page.evaluate(() => Math.abs(document.querySelector("#watchBroadcastCard").getBoundingClientRect().top - document.querySelector("#gulf60").getBoundingClientRect().top) < 40), "TV toggle swaps Live TV into row 1");
       await page.locator("#columnMode").click();
     }
-    check(ST.stripInView, `${name}: the risk lights and Brent are on the first screen`);
+    // The risk lights moved below the markets and the 60-second brief on 22 Dec (tests/today_editorial_smoke.mjs checks that order).
+    check(ST.tapeInView, `${name}: Brent and the regional indicators are on the first screen`);
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.heads.join('|') === 'What changed|More developments', `${name}: headings (${ST.heads})`);
     const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];
