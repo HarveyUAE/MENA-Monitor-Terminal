@@ -99,7 +99,7 @@ def scenario_checks(path, limit, now):
 # A file stays fresh while any one of its sources answers, so each source is also held to its own limit.
 SOURCES = (
     ("situation.json", lambda d: {k: s.get("lastSuccessAt") for k, s in (d.get("sources") or {}).items()}, 24),
-    ("signals.json", lambda d: {s.get("name") or s.get("id"): s.get("checked") for s in d.get("sources") or []}, 48),
+    ("signals.json", lambda d: {f"{s.get('name')} {s.get('kind') or ''}".strip(): s.get("checked") for s in d.get("sources") or []}, 48),
     # A calendar source keeps the time of its last good read while it is failing.
     ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items()}, 72),
     ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),

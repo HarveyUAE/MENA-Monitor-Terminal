@@ -235,7 +235,7 @@ def test_one_failed_source_is_reported_while_the_others_answer(tmp_path, monkeyp
     fresh, old = stamp(timedelta(minutes=20)), stamp(timedelta(days=5))
     failing = {
         "situation": {"checkedAt": fresh, "sources": {"ukmto": {"lastSuccessAt": fresh}, "ofac": {"lastSuccessAt": old}}},
-        "signals": {"sources": [{"name": "UN", "checked": fresh}, {"name": "energy", "checked": old}]},
+        "signals": {"sources": [{"name": "Bellingcat", "kind": "social", "checked": old}, {"name": "Bellingcat", "kind": "web", "checked": fresh}]},
         "calendar": {"checkedAt": fresh, "sources": {"fed": {"checkedAt": fresh}, "opec": {"checkedAt": old}}},
         "research": {"checkedAt": fresh, "sources": [{"name": "Chatham House", "lastSuccessfulCheck": old}]},
         "commodities": {"series": [{"id": "brent", "lastSuccessAt": fresh}, {"id": "maize", "lastSuccessAt": old}]}}
