@@ -53,7 +53,7 @@
     const out=wlBlank();
     for (const g of WL_GROUPS) {
       const list=Array.isArray(raw?.[g]) ? raw[g] : [];
-      for (const v of list) if (typeof v==="string" && wlValid[g](g==="keywords"?v.trim():v) && !out[g].some(x=>x.toLowerCase()===v.toLowerCase())) out[g].push(g==="keywords"?v.trim():v);
+      for (const raw of list) { const v=g==="theatres"?window.MenaTaxonomy.canon(raw):raw; if (typeof v==="string" && wlValid[g](g==="keywords"?v.trim():v) && !out[g].some(x=>x.toLowerCase()===v.toLowerCase())) out[g].push(g==="keywords"?v.trim():v); }
     }
     out.keywords=out.keywords.slice(0,30);
     out.searches=SS.clean(raw?.searches);

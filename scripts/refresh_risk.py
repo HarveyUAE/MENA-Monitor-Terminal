@@ -27,7 +27,7 @@ CONTEXT_BATCH = 4
 STANCES = ("hawkish", "dovish", "neutral", "market")
 SUPPORTS = ("base", "esc", "settle", "none")
 CHOKE_INTERVAL = timedelta(hours=20)
-CHOKE_THEATRES = {"hormuz": ("hormuz", "gulf"), "babelmandeb": ("redsea", "horn"), "suez": ("redsea", "nile", "eastmed")}
+CHOKE_THEATRES = {"hormuz": ("hormuz", "gulf"), "babelmandeb": ("redsea",), "suez": ("redsea", "nile")}
 LADDER = ("Open", "Conditional", "Restricted", "Closed")
 CHOKE_STATUS = ("open", "recovering", "disrupted", "restricted", "closed")
 SCENARIO_INTERVAL = timedelta(hours=20)

@@ -9,7 +9,8 @@ from news_evidence import terms
 # Require a subject specific to a chapter. A country name alone never matches.
 RULES = {
     "levant": [(r"eisenkot|knesset|confidence vote|israel.s new (?:pm|government|prime minister)", "summary"),
-               (r"hamas|hostages?|gaza ceasefire|october 7", "origins")],
+               (r"hamas|hostages?|gaza ceasefire|october 7", "origins"),
+               (r"offshore gas|gas exports?|gas pipeline", "gas")],
     "hormuz": [(r"strait of hormuz|hormuz|tanker[s]?|shipping|transits?", "summary")],
     "redsea": [(r"houthis?|ansar allah", "actors"),
                (r"shipping|cargo|merchant vessels?|suez canal", "spillovers")],
@@ -20,12 +21,11 @@ RULES = {
     "sudan": [(r"rsf|saf|rapid support forces|humanitarian aid|darfur", "actors")],
     "iraq": [(r"oil|crude|revenue|federal budget|fiscal", "summary")],
     "libya": [(r"ceasefire|political deadlock|libyan elections?", "summary")],
-    "nile": [(r"gerd|renaissance dam|nile dam", "summary")],
+    "nile": [(r"gerd|renaissance dam|nile dam", "summary"),
+             (r"ankara declaration|ethiopian sea access|somaliland port", "horn")],
     "opec": [(r"production cuts?|output targets?|oil quotas?", "summary")],
     "syria": [(r"assad|interim government|constitutional declaration", "origins")],
     "maghreb": [(r"western sahara|polisario", "summary")],
-    "eastmed": [(r"offshore gas|gas exports?|gas pipeline", "summary")],
-    "horn": [(r"ankara declaration|ethiopian sea access|somaliland port", "summary")],
     "gulf": [(r"gulf (?:economies|growth|gdp)|gcc (?:economies|growth|gdp)", "summary")],
     "turkey": [(r"turkish mediation|ankara mediates|türkiye mediates", "summary")],
 }

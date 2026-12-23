@@ -36,7 +36,7 @@ STATUSES = ("seen", "watch", "absent")
 # Theatres whose reports bear on each scenario set; an unknown set reads the Gulf theatres.
 SET_THEATRES = {
     "iran": ("iran", "hormuz", "gulf", "opec"),
-    "redsea": ("redsea", "horn", "gulf", "opec"),
+    "redsea": ("redsea", "gulf", "opec"),
 }
 DEFAULT_THEATRES = ("gulf", "hormuz", "redsea")
 
