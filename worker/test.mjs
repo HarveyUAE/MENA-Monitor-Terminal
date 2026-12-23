@@ -1073,3 +1073,28 @@ test("a failing shared count falls back to the edge counters, and an oversized q
   assert.deepEqual(statuses, [200, 200, 200, 429]);
   assert.equal((await askPost(env, {...ASK_BODY, padding: "x".repeat(300000)}, "22.0.0.2")).status, 400);
 });
+
+test("the cron renews an ageing aircraft copy, retries a refusal on the next run, and the newest copy wins", async () => {
+  await settle(); store.clear(); adsbRestReset();
+  const {obj, posts} = {posts: [], obj: new Map()};
+  const bound = {...env, GITHUB_TOKEN: "", NEWS_WIRE: {idFromName: n => n, get: () => ({fetch: async (url, init) => {
+    if (!url.endsWith("/aircraft")) return Response.json({collection: {}});
+    if (init?.method === "POST") { posts.push(1); obj.set("a", JSON.parse(init.body)); return Response.json({ok: true}); }
+    return Response.json(obj.get("a") || null);
+  }})}};
+  const run = async minute => { await worker.scheduled({scheduledTime: Date.UTC(2026, 11, 23, 10, minute)}, bound, ctx); await settle(); await settle(); };
+  const aged = minutes => ({fetchedAt: new Date(Date.now() - minutes * 60e3).toISOString(), data: {ac: [{hex: "old"}]}});
+  upstreamReply = () => new Response(null, {status: 429});
+  obj.set("a", aged(20)); await run(3);
+  assert.equal(posts.length, 0);
+  adsbRestReset();
+  upstreamReply = () => Response.json({ac: [{hex: "new"}]});
+  await run(6);
+  assert.equal(obj.get("a").data.ac[0].hex, "new", "renewed on the next run, not twelve minutes later");
+  store.clear(); await run(9);
+  assert.equal(posts.length, 1, "a recent copy costs no request");
+  // This data centre holds an older copy than the shared one.
+  store.set("https://mena-cache.internal/adsbgood/mil", JSON.stringify(aged(90)));
+  adsbRestReset(); upstreamReply = () => new Response(null, {status: 429});
+  assert.equal((await (await get("/adsb/mil", bound)).json()).ac[0].hex, "new");
+});

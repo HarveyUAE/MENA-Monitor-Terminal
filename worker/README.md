@@ -47,7 +47,7 @@ Or, with Node installed: `cd worker && npx wrangler deploy`, then `npx wrangler 
 
 ## Logs and traces
 
-Workers Logs holds one JSON object per event, so it can be filtered by field: `wire` (each collection: accepted, reports, direct, failed, ms), `ask` (mode, status, firstByteMs, contextChars), `ask_refused` (limit), and the failures `ask_quota_failed`, `dispatch_failed`, `route_failed`, `wire_refresh_failed` and `history_write_failed`. No event holds an address, a question or a key. Traces are on for one request in ten.
+Workers Logs holds one JSON object per event, so it can be filtered by field: `wire` (each collection: accepted, reports, direct, failed, ms), `ask` (mode, status, firstByteMs, contextChars), `ask_refused` (limit), and the failures `ask_quota_failed`, `dispatch_failed`, `route_failed`, `aircraft_stale`, `aircraft_failed`, `wire_refresh_failed` and `history_write_failed`. No event holds an address, a question or a key. Traces are on for one request in ten.
 
 ## Limits and safeguards
 
