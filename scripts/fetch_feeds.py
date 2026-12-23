@@ -429,8 +429,14 @@ PITCH_INCIDENT = re.compile(r"\b(?:pitch[- ]inva(?:sions?|ders?)|invad(?:e[sd]?|
 PUBLIC_DANGER = re.compile(r"\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massacre|strike[s]?|missiles?|shoot\w*|gunfire|troops|airstrikes?|stampede|blast\w*|explosion\w*)\b", re.I)
 
 
+# In a match report "strikes", "attack" and "shoot" are play; only words for real harm keep the headline.
+MATCH_REPORT = re.compile(r"^(?:football|soccer|cricket|tennis)\s*:|\b(?:Pro League|Super Cup|Champions League)\b", re.I)
+MATCH_DANGER = re.compile(r"\b(?:kill\w*|injur\w*|dead|deaths?|dies|died|bomb\w*|massacre|missiles?|drones?|gunfire|gunm[ae]n|troops|airstrikes?|air strikes?|stampede|blast\w*|explosion\w*)\b", re.I)
+
+
 def sports_feature(title):
-    return bool(PITCH_INCIDENT.search(title) and not PUBLIC_DANGER.search(title))
+    return bool(PITCH_INCIDENT.search(title) and not PUBLIC_DANGER.search(title)
+                or MATCH_REPORT.search(title) and not MATCH_DANGER.search(title))
 
 
 def wire_noise(title, label=""):
