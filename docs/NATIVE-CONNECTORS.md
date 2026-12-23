@@ -1,40 +1,37 @@
 # Native connector shadow backend
 
-The scheduled headline collector and Cloudflare Worker remain the production source of truth. This independent GitHub Actions job uses provider REST APIs directly; ChatGPT, MCP sessions and browser logins are not required at runtime. No new Worker, datastore or package dependency is needed for phase one.
+Exa is the only discovery provider. **Every candidate is an unverified lead. It provides no corroboration and is not production-ready evidence.** The collector never opens candidate pages or requests article content. The workflow does not pass a Firecrawl secret, and the collector ignores any leftover key.
 
-## Deployment and configuration
+The scheduled headline collector and Cloudflare Worker remain the production sources of truth. This standalone job uses direct REST calls without ChatGPT, MCP, browser sessions or a new datastore. It cannot add primary records, update evidence labels, feed a model, publish prices or change feed freshness.
 
-1. Merge the reviewed change; CI runs the mock tests with no provider credentials or network calls.
-2. Open repository Settings → Secrets and variables → Actions. If the standalone API accounts permit the intended automated usage and redistribution, set repository (or independently restricted environment) secrets `EXA_API_KEY` and `FIRECRAWL_API_KEY`. Do not paste keys into chat, YAML, logs or repository files. ChatGPT OAuth connections do not supply standalone developer keys.
-3. Optional: set `FMP_API_KEY` and the repository variable `MENA_FMP_SHADOW_ENABLED=true` only if the market-data plan permits this backend use. It retrieves a single Brent futures quote for validation; it does not export or publish the price, assert a contract month, or replace EIA spot data.
-4. In Actions → Native connector shadow → Run workflow, choose **plan**. The report lists up to ten event IDs, their version and theatre. This incurs zero provider requests, even if secrets exist.
-5. Confirm API allowances, latest terms, access and funding limits. Enable `MENA_CONNECTOR_SHADOW_ENABLED=true` as a repository variable only after that check. The job then runs daily at 05:47 UTC (09:47 UAE), or manually in **live** mode. Missing keys leave the evidence collector inert. Removing the enable flag disables all provider calls and scheduled executions. No branch other than main can invoke this workflow's live job.
-6. Inspect the Actions summary log and one-day metadata-only artifact. This is a public repository: the artifact is not private. It excludes article body, snippets, titles, numerical prices and API keys. It may contain public record URLs and content hashes; do not enable the job unless provider terms allow that use. Do not publish raw provider responses. The only workflow token permission is contents:read.
+## Review and configuration
 
-Direct developer docs:
-- Exa: https://exa.ai/docs/reference/search — POST /search, authentication via x-api-key.
-- Firecrawl: https://docs.firecrawl.dev/api-reference/endpoint/scrape — POST /v2/scrape, Bearer key. Uses basic proxy, Web Bot Auth/robots compliance, no cache storage, no browser actions, no paywall workaround.
-- FMP: https://site.financialmodelingprep.com/developer/docs/quickstart and https://site.financialmodelingprep.com/developer/docs/stable/commodities-quote — stable quote endpoint, apikey parameter (never logged).
-- Waldo: https://www.waldo.fyi/changelog/public-rest-api-early-access. API access is independently provisioned; its Nov 2026 changelog states new account agent API access starts on the Adveron waitlist. Deferred; the existing open-source signal collector remains independent. Do not assume the chat trial is an API entitlement.
+- The job runs only on main with read-only repository contents permission. Manual dispatch defaults to **plan**, which makes zero provider calls even with credentials. The existing 05:47 UTC schedule skips the job unless the repository variable `MENA_CONNECTOR_SHADOW_ENABLED` equals `true`. Live requests require both that flag and live mode. Leave the flag off during review.
+- Discovery requires the standalone `EXA_API_KEY` Actions secret. ChatGPT access does not supply an API key. A missing or blank key on an otherwise eligible live run gives `exa_key_missing` and zero requests, including FMP. Never put keys in code, logs or chat.
+- The separate market probe requires `MENA_FMP_SHADOW_ENABLED=true` and `FMP_API_KEY` in addition to the live gate. It checks one Brent futures quote without publishing the price, verifying a contract month or replacing EIA spot data. Waldo remains deferred.
+- Before any separately approved live trial, verify account access, automated use rights, permission to retain public URLs and metadata, billing units and provider-enforced spending limits. Keep auto-recharge off. See [Exa search](https://exa.ai/docs/reference/search) and [FMP commodity quotes](https://site.financialmodelingprep.com/developer/docs/stable/commodities-quote).
 
-## Fail closed and cost controls
+## Request limits and failure handling
 
-- One execution selects up to ten digest-eligible recent events with no primary record, using stable event IDs and evidence revisions and round-robin theatre diversity. Rejects stale or degraded snapshots; skips all requests if a valid editorial hold exists or hold configuration is invalid.
-- Exa returns at most five candidate public-record URLs from an explicit, initially small domain list; one Firecrawl fetch per selected event at most. No arbitrary domains, URLs with credentials or token query parameters, non-HTTPS candidates, or forwarded credential redirects. Source metadata must match exact selected URL; partial, mismatched or short body is rejected. Firecrawl content remains in memory only; a hash is not evidence of an isolated article. Every success is explicitly `retrieved_review_required`.
-- Each run has at most ten Exa requests, ten Firecrawl requests and one optional FMP quote request. A provider error opens the evidence circuit; no retries. At one scheduled run/day this is a maximum of about 300 Exa + 300 Firecrawl requests per 30 days; these are **request counts**, not confirmed billed credits or cost. Manual live reruns add requests. This is not a persistent daily/monthly spend ledger; configure provider-enforced budgets before enabling and do not enable autorecharge for the trial. The configured workflow has no write token and no changes to the published data files.
-- The report never establishes an independent source, adds a primary record, changes evidence labels, feeds an AI model or alters countries, scenarios, alerts, market quotes, or feed freshness. Source-family validation, event/date matching and editorial review remain necessary. Arabic/Persian/Turkish/French candidate retrieval cannot count as independent confirmation automatically.
-- No page body is committed to Git; no vendor errors or secrets are printed. The design rejects unknown query-bearing URLs rather than widening permission. Additional primary-record domains/ID query parameters require explicit public-source validation and a code review.
+Stale or degraded snapshots, active editorial holds and invalid hold configuration block all requests. The collector selects up to ten recent digest-eligible events without primary records, deduplicating by event ID and rotating across theatres.
 
-## Validation / next release
+Each event permits one Exa search using the event title, publication window and reviewed domain list. At most five results are considered per event. Only HTTPS record URLs on exact approved hosts pass, with no embedded credentials and only approved record identifier queries. Provider redirects are blocked. A search failure opens the circuit (`circuit_open`), stopping further requests including the optional probe. There are no retries.
 
-Run locally from repo root:
+The run budget is ten Exa searches and at most one separate FMP request. Thirty scheduled runs allow up to 300 searches and 30 optional quote requests. Manual live runs add to these counts. Billing may differ from request counts. There is no persistent spend ledger.
+
+## Artifact and validation
+
+Treat the one-day Actions artifact as public. Schema version 2 reports discovery attempts in `requests.exa` and probe attempts in `fmp.requests`. Plan rows contain event ID, evidence revision and theatre. Live event rows use `unverified_discovery`, `no_candidate` or `provider_error`. Each candidate carries its URL, provider-reported date and precision, `status: unverified_discovery`, `corroboration: false` and `productionReady: false`. A missing date stays unknown. There is no scrape result, article hash, body, title, snippet, raw response, provider error text, secret or numerical quote. The workflow writes only a temporary report with `productionWrites: false`.
+
+Run offline from the repository root with the default plan mode.
+
 ```sh
 python -m unittest discover -s scripts -p test_connector_shadow.py
 python scripts/connector_shadow.py --feed data/feed.json --output /tmp/connector-plan.json
 ```
 
-Audit 30 selected events over five or more theatres against a frozen baseline before enabling production use. Verify source/date accuracy, event match, deduplication, article boundaries (including infinite-scroll and duplicate body), language and attribution. Confirm separate developer account usage. Compare the existing top-ten evidence-quality metric separately: no shadow retrieval satisfies its editorial gate. Do not automate publishing until zero observed false independent confirmations, zero accepted adjacent-story contamination and appropriate editorial review. A subsequent reviewed change can integrate eligible references through the existing source-version/hold-aware evidence pipeline; the current implementation is deliberately native but shadow-only.
+Before considering production integration, audit 30 selected events across at least five theatres against a frozen baseline. Independently check source family, event and date match, duplication, article boundaries, language and attribution. Compare the existing top-ten evidence-quality metric separately. Require editorial review, zero observed false independent confirmations and zero accepted adjacent-story contamination. Any integration needs a separate reviewed change respecting evidence versions and holds.
 
-## Operational rollback
+## Rollback
 
-Set `MENA_CONNECTOR_SHADOW_ENABLED=false`, remove provider credentials if desired, and disable this isolated workflow. The existing Worker, RSS/headline schedules and risk engine continue unchanged.
+Setting `MENA_CONNECTOR_SHADOW_ENABLED=false` disables all provider calls and skips scheduled jobs. The existing Worker, headline schedules and risk engine continue unchanged.
