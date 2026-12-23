@@ -1,60 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T00:30:41Z",
- "expiresAt": "2026-12-23T03:30:41Z",
+ "generatedAt": "2026-12-23T01:30:47Z",
+ "expiresAt": "2026-12-23T04:30:47Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US-Israel Talks Address Regional Security and Syria",
+   "headline": "US Posture on Iran and Regional Ground Tensions",
    "what": {
-    "text": "Associated Press reports Donald Trump and Israel's Eisenkot met for their first face-to-face talks, discussing Iran, Gaza, and Syria.",
-    "refs": [
-     3
-    ]
-   },
-   "why": {
-    "text": "According to Arab News, Trump stated Syria wants Israel off its land; sustained US pressure could lead the Israeli defense establishment to weigh a Syria security deal.",
-    "refs": [
-     0,
-     4
-    ]
-   },
-   "watch": {
-    "text": "Official announcements or defense decisions from Israel regarding the terms of a potential security arrangement with Syria.",
-    "refs": [
-     4
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Strait of Hormuz Incidents Test Shipping Mechanism",
-   "what": {
-    "text": "Anadolu Agency reports Iran stated a 3rd oil tanker caught fire after striking a naval mine east of the Strait of Hormuz.",
-    "refs": [
-     1
-    ]
-   },
-   "why": {
-    "text": "Gulf News reports UN progress with Iran on a Strait of Hormuz shipping mechanism; recurrent vessel attacks could threaten maritime navigation and impede bilateral terms.",
+    "text": "The Guardian reported Donald Trump stated there is no immediate plan for action against Iran, while Anadolu Agency reported Hezbollah supporters clashed with Lebanese security forces in Beirut.",
     "refs": [
      1,
      2
     ]
    },
-   "watch": {
-    "text": "Official updates from the UN or Iran regarding the adoption of a Strait of Hormuz shipping mechanism.",
+   "why": {
+    "text": "A pause in direct US military action toward Iran may shift immediate security friction toward regional proxies and contested border areas, including Syria where Trump expects an Israeli pullback.",
     "refs": [
-     2
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Diplomatic statements regarding an Israeli pullback from Syria and further official US policy statements on Iran.",
+    "refs": [
+     0,
+     3
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Persian Gulf Shipping Disruptions and Tanker Incidents",
+   "what": {
+    "text": "Iran stated a 3rd tanker caught fire after striking a mine east of Hormuz, per Anadolu Agency, while Gulf News reported the US disabled a vessel accused of attempting to breach a blockade of Iranian ports.",
+    "refs": [
+     4,
+     6
+    ]
+   },
+   "why": {
+    "text": "Repeated maritime strikes and enforcement actions near key waterways and terminals could disrupt regional crude flows, elevate maritime freight risk, and challenge Strait of Hormuz transit mechanisms.",
+    "refs": [
+     5,
+     7
+    ]
+   },
+   "watch": {
+    "text": "Further maritime security incident reports from UKMTO in the Northern Arabian Gulf and updates on UN talks with Iran concerning the Strait of Hormuz.",
+    "refs": [
+     5,
+     8
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMnVNS1B5ZVBKanlEUGIwZmtMNUJLeXJMNG1MMGxKejhobzRIS2YzcjdSVEtFcTNSb2Y0WkNtc3BsMUdYQlc0Tjd4dmQwT2hCclR1bXBmWDN3dmd2cDVtY1BRQy1vUHpPSzY5LTZWa0ZpcVBQNHl5azVNekMxdzItMWRlV2diZTdVWjlWNnhTZWt0M3FXS1k0S3RXRFE?oc=5",
-   "title": "Trump says Syria wants Israel to ‘get off their land’",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-23T00:12:20Z"
+   "url": "https://www.bloomberg.com/news/audio/2026-12-23/trump-no-plan-to-strike-iran-now-trump-weighs-chip-bill-more",
+   "title": "Trump: No Plan to Strike Iran Now, Trump Weighs Chip Bill, More",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-23T01:12:26Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/hezbollah-supporters-clash-with-lebanese-security-forces-in-beirut/4167951",
+   "title": "Hezbollah supporters clash with Lebanese security forces in Beirut",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-23T01:10:29Z"
+  },
+  {
+   "url": "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago",
+   "title": "Trump says ‘no immediate plan’ for Iran action after first meeting with Eisenkot",
+   "publisher": "The Guardian",
+   "publishedAt": "2026-12-23T00:57:38Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN2dqRmlUbzh4NGtxTjllM1ZWSV9xc2ZTN0FBVEJCb21BWWo5OGhsNFlRY1BYUjRnb0I4WlQtTEhSQ0hiNkUtZUc3S3hsaE0wbnNoTnRncXQySkt5alcwYzFwaFJpV2FWcEZ2NXBtcGtZMlRrNFdHT0FPcEhVQjZybUU5RGx2YnI0NHFNak8zNnYwVkxqUm1BSVNOeG9aTlB0aXNLdmFfZ1c2STZZVVQ0NkdpT3Q?oc=5",
+   "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-23T00:32:04Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWlgtMkkxSXVhdFVKUzluV0JEcVRPRmFaMlNjMXYzSjRiR2sxWGpuQ2tOR2ljTEhLWFo0TlFfX051aFp5OUNWYk5QM01KZkdZLXRNTWJtNnVtdjlUejBpQk82NjBPWEZseE50ZDhwM3dZTG1Held6Yjk1TG5KdlV0RlNJN0lzQkQzd0tyR01sWVM2V255bWVMb29KOVRpcE1MSWI2ZDJCNER2STQwMEZ2Nml4ZWNCbHNienNpdUFJYUpzRHp6MkI3Z3ZYbElZLVN1cTZZMkV3?oc=5",
@@ -69,16 +91,22 @@
    "publishedAt": "2026-12-22T23:45:19Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMzM0eEFlamJsZVN3d2lJZEljTjBBM2g4Z1BFRWZnbHBBdWdPeFp6NEIyZ1lWNFlzazRBMkN5S0FoVFlRR2NZdDQ5TTNQU05SSkh4eVh3SmlyS3hzMXJjNzBDcWpPQjlrVWlPWlNLMVhxbUdod25kNXduSXVSN291d3BHa0NtQjVXZFl1ZzZKZ0NzdEd0MWdIR1VlSl9QQQ?oc=5",
-   "title": "Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first face-to-face talks",
-   "publisher": "AP News (via Google News)",
-   "publishedAt": "2026-12-22T23:27:00Z"
+   "url": "https://gulfnews.com/world/mena/us-disables-ship-accused-of-trying-to-breach-iran-ports-blockade-1.500793226",
+   "title": "US disables ship accused of trying to breach Iran ports blockade",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-22T22:55:56Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE85eTRPQ0pMY0Q3SVZfVjJ4YmR6a25vMW5MQnVQRi1HVko5TnJBZTBUVmFpcGVVTWtWc3RNaDMyMTNMR3lFaTFnZEJkVkNJVWFxRGtpaG0xdEl3cVVjelNsYW14Yy1XM2xSWUgtVVhR?oc=5",
-   "title": "Israeli defense establishment weighs Syria security deal amid US pressure",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-22T20:51:56Z"
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5",
+   "title": "Tanker hit near Iraq’s Basrah Oil Terminal, UKMTO says",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-22T22:12:09Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1",
+   "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-22T21:44:45Z"
   }
  ]
 }
