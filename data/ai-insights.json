@@ -1,44 +1,44 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T18:30:43Z",
- "expiresAt": "2026-12-23T21:30:43Z",
+ "generatedAt": "2026-12-23T19:30:41Z",
+ "expiresAt": "2026-12-23T22:30:41Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf Shipping Tensions Rise Following Tanker Incidents",
+   "headline": "Gulf Tanker Attacks and Energy Transport Risks",
    "what": {
-    "text": "The National reported that Qatar condemned an Iranian attack on a liquefied natural gas tanker named Al Shamal.",
+    "text": "Middle East Eye reported that Qatar condemned an Iranian attack on a tanker, while Shafaq News reported that Iraqi oil exports continue despite tanker attacks near Basra.",
     "refs": [
+     0,
      1
     ]
    },
    "why": {
-    "text": "Regional diplomatic relations could worsen if repeated maritime strikes and mine incidents lead to broader disruption of Gulf energy transport routes.",
+    "text": "Further maritime incidents could heighten diplomatic tensions among Gulf states and disrupt commercial navigation near export terminals.",
     "refs": [
-     1,
      0
     ]
    },
    "watch": {
-    "text": "Official statements or security advisories from Iranian authorities and regional governments concerning vessel navigation in the Strait of Hormuz.",
+    "text": "Subsequent official statements on navigation security and updates regarding crude loading operations will show the extent of regional disruption.",
     "refs": [
-     0
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-more-oil-tankers-hit-mines-in-strait-of-hormuz/4169071",
-   "title": "Iran says 2 more oil tankers hit mines in Strait of Hormuz",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T18:06:35Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/qatar-condemns-iranian-attack-tanker",
+   "title": "Qatar condemns Iranian attack on tanker",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-23T19:11:38Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/23/live-qatar-lng-vessel-gulf/",
-   "title": "Middle East latest: Qatar condemns Iranian attack on LNG tanker Al Shamal",
-   "publisher": "The National",
-   "publishedAt": "2026-12-23T17:38:15Z"
+   "url": "https://shafaq.com/en/Economy/Iraqi-oil-exports-continue-despite-Basra-tanker-attacks-5",
+   "title": "Iraqi oil exports continue despite Basra tanker attacks",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-23T19:07:51Z"
   }
  ]
 }
