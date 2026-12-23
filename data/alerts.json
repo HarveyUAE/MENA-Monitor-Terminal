@@ -1,6 +1,160 @@
 {
- "generated": "2026-12-23T13:45:48Z",
+ "generated": "2026-12-23T14:01:10Z",
  "alerts": [
+  {
+   "key": "d1902bb6f5",
+   "eventId": "d1902bb6f5",
+   "title": "Iran's Oil Blockade Could Reignite the War, DBS Warns",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T14:00:00Z",
+   "updated": "2026-12-23T14:00:00Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Oil-Blockade-Could-Reignite-the-War-DBS-Warns.html"
+  },
+  {
+   "key": "decafabffb",
+   "eventId": "decafabffb",
+   "title": "Top Islamic Jihad commander killed in Gaza City strike — IDF",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T13:59:39Z",
+   "updated": "2026-12-23T13:59:39Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQaXpocXpxS1ZjdXNuSnoxUFJwZHYxVGFqMnF3Z1ZvRHdNb0pQVi1nUVgxeHJXUm12U2lndTVoZ0hfekxPeUxOaVVLOUFfRTFiLVpINXpMWktuLXptMEtJTGtZRTdjUE5iR3NjQjVYWXU3VmE5TFRmWjdMR2dUc2NGYVpUSDdqODZ0dnJoSmVvUVpZYnVtWXp5ZjR5VjRhdy1YOU44QWRPTQ?oc=5"
+  },
+  {
+   "key": "444d1468d7",
+   "eventId": "444d1468d7",
+   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T13:57:56Z",
+   "updated": "2026-12-23T13:57:56Z",
+   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
+  },
+  {
+   "key": "90223c213c",
+   "eventId": "90223c213c",
+   "title": "Two oil tankers attacked off Iraq's Basra port",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T13:34:00Z",
+   "updated": "2026-12-23T13:54:46Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-oil-tankers-attacked-iraqs-basra-port"
+  },
+  {
+   "key": "237a6396d1",
+   "eventId": "237a6396d1",
+   "title": "Kuwait thwarts terrorist plot, arrests man belonging to Daesh",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "IQ",
+    "KW",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T13:48:26Z",
+   "updated": "2026-12-23T13:48:26Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/kuwait-man-arrested-terrorist-plot-daesh-december-23"
+  },
   {
    "key": "94f4b59769",
    "eventId": "94f4b59769",
@@ -30,6 +184,36 @@
    "first": "2026-12-23T12:39:52Z",
    "updated": "2026-12-23T13:42:30Z",
    "url": "https://en.mehrnews.com/news/250315/Iran-voices-solidarity-with-Cuba-against-US-threats"
+  },
+  {
+   "key": "52f273c01b",
+   "eventId": "52f273c01b",
+   "title": "Yemeni army says 300 Houthis killed, 500 injured in Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Yemeni army",
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T13:35:11Z",
+   "updated": "2026-12-23T13:35:11Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-300-houthis-killed-500-injured-in-taiz/4168754"
   },
   {
    "key": "2fc1948fa6",
@@ -64,39 +248,9 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Israeli-National-Security-Minister-Storms-Jerusalem-Old-City-60442"
   },
   {
-   "key": "90223c213c",
-   "eventId": "90223c213c",
-   "title": "Two oil tankers attacked off Iraq’s Basra port",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T13:34:00Z",
-   "updated": "2026-12-23T13:34:00Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOakhqS29GM2kydk1sLW1ySnZTalUxRGpMRFBkVDhOV2ZsdllrTU9XM1ZpSDB2SFhvMHlWRXM4RV9XZmhNWDNzTk1zcW1CM3p2bkZvN3VhWDRuZ2dDbFNJaG9NOXNMTVFRekcxRDlKMlQyekh2dS1vMUN2eFd1ZDZQcHVWRzVpVTR1QU1wUkZjRFFvMU5lcGlNMlFwcEtsUnU1VXpFV3RpY9IBrAFBVV95cUxPTGo5Z1YweHdnaG82eDhIYVhfVmNEcDVQMnd0dVFHb1pXckVwYURrbUg4djU4UnUwMDV0eGxOcU1iTktZMF8zV0txalNGdkxuM2pXREVmakQteHlUUmRDcjJBOFVfRXpsVGZTUW0wWDh0aXRtaVE1YzYtTmY4bHNlXzdjSzVRajUwQ0IwXzhyb29yYW9BMVBreGFiN29CS0t3OHBzbW5fR3kzTUNq?oc=5"
-  },
-  {
-   "key": "fdb8f9b5c0",
-   "eventId": "fdb8f9b5c0",
-   "title": "Turkey, Saudi seek joint production of fighter jets and drones",
+   "key": "fff11df363",
+   "eventId": "fff11df363",
+   "title": "Türkiye, Saudi Arabia seek closer defense ties through joint production",
    "theatre": "turkey",
    "tag": "Conflict",
    "countries": [
@@ -106,24 +260,24 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The New Arab",
-     "News of Bahrain"
+     "Hurriyet Daily News",
+     "The New Arab"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T11:24:08Z",
-   "updated": "2026-12-23T13:29:34Z",
-   "url": "https://www.newarab.com/news/turkey-saudi-seek-joint-production-fighter-jets-and-drones"
+   "label": "",
+   "first": "2026-12-23T06:36:00Z",
+   "updated": "2026-12-23T13:30:00Z",
+   "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
   },
   {
    "key": "46c3447619",
@@ -778,162 +932,6 @@
    "first": "2026-12-22T22:17:03Z",
    "updated": "2026-12-23T12:11:20Z",
    "url": "https://www.bloomberg.com/news/videos/2026-12-23/trump-meets-eisenkot-says-no-immediate-plan-to-hit-iran-video"
-  },
-  {
-   "key": "4265f06d94",
-   "eventId": "4265f06d94",
-   "title": "Israeli Prime Minister Gadi Eisenkot Faces DC Balancing Act",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T12:10:37Z",
-   "updated": "2026-12-23T12:10:37Z",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-23/israeli-prime-minister-gadi-eisenkot-faces-dc-balancing-act"
-  },
-  {
-   "key": "ef3ef66d00",
-   "eventId": "ef3ef66d00",
-   "title": "UKMTO #259 · Attack · Northern Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IQ",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T06:03:33Z",
-   "updated": "2026-12-23T12:09:58Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=61747889-5225-4b26-b896-167fb8bea568"
-  },
-  {
-   "key": "5ce92a54e0",
-   "eventId": "5ce92a54e0",
-   "title": "Gaza Health Ministry: 6 Palestinians Martyred, 23 Injured in 24 Hours",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T12:06:40Z",
-   "updated": "2026-12-23T12:06:40Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Health-Ministry-6-Palestinians-Martyred-23-Injured-in-24-Hours-60440"
-  },
-  {
-   "key": "34e880a511",
-   "eventId": "34e880a511",
-   "title": "Omani university female student killed in car crash on way to exam",
-   "theatre": "gulf",
-   "tag": "Humanitarian",
-   "countries": [
-    "AE",
-    "OM"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T12:02:55Z",
-   "updated": "2026-12-23T12:02:55Z",
-   "url": "https://gulfnews.com/world/gulf/oman/omani-university-female-student-killed-in-car-crash-on-way-to-exam-1.500793963"
-  },
-  {
-   "key": "68963275d5",
-   "eventId": "68963275d5",
-   "title": "Two LNG Tanker Attacks Near Hormuz Jolt European Gas Market",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "NL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Bloomberg"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T02:34:00Z",
-   "updated": "2026-12-23T12:00:00Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVDZTQ2NWbXhKakJSSHZRN1g0WGNpU2hfby1WdlFMMFRKNFJiSzgtblJlSFFMZ2N6cDNYdEhmMlpseTdNWWhIdjFvaVFVSFRlRElvQWYwZWlIVjRQOFJpcnBHVWgwQ1BhV19icXF5OE1VQ2E5V0dGbXA5am1zV1pNLUNjaWNBQzRuTXFXLVRkYVVZUENOOE5jd3B2eG01OVkwcUtvT1RXdGRNQng2ZkRicXNzTEo?oc=5"
   }
  ]
 }
