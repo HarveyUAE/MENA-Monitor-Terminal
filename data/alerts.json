@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T03:30:44Z",
+ "generated": "2026-12-23T03:45:44Z",
  "alerts": [
   {
    "key": "04874692b3",
@@ -126,41 +126,6 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/23-12-msv-eisenkot-protests-ashdod?traffic_source=rss"
   },
   {
-   "key": "d1e2f95d76",
-   "eventId": "d1e2f95d76",
-   "title": "Revolutionary Guards, Iraq militia commander killed in Iraq attack, regional officials and Iranian media say",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "AE",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Gulf News"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "regional officials and Iranian media",
-    "independentCount": 2,
-    "label": "Attributed to regional officials and Iranian media, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T10:46:31Z",
-   "updated": "2026-12-23T01:15:33Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/revolutionary-guards-iraq-militia-commander-killed-iraq-attack-regional-officials"
-  },
-  {
    "key": "2b3205db04",
    "eventId": "2b3205db04",
    "title": "Clashes, Road Blockades as Hezbollah Supporters Continue Protests in Beirut",
@@ -236,17 +201,17 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 11,
+    "newsrooms": 12,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "Financial Times"
     ],
-    "outlets": 15,
+    "outlets": 16,
     "origins": 2,
     "speaker": "Iran",
-    "independentCount": 8,
+    "independentCount": 9,
     "label": "Attributed to Iran, not independently confirmed"
    },
    "phase": "sustained",
@@ -943,6 +908,38 @@
    "first": "2026-12-22T15:23:40Z",
    "updated": "2026-12-22T15:23:40Z",
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
+  },
+  {
+   "key": "4c7d653c48",
+   "eventId": "4c7d653c48",
+   "title": "At least four oil tankers hit off Iraq, UAE as attacks on Gulf shipping escalate",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:38:04Z",
+   "updated": "2026-12-22T14:57:48Z",
+   "url": "https://www.jpost.com/middle-east/article-919027"
   }
  ]
 }
