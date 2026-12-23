@@ -25,6 +25,7 @@ const FIRMS_BOX = "-18,12,63,42"; // west,south,east,north
 const DEV_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const ADSB_GOOD_TTL = 7200; // seconds a last good aircraft copy is kept (the map shows its age)
 const ADSB_TTL = {mil: 180, emg: 600, point: 300}; // seconds a fresh copy is served without calling adsb.lol (500 requests/day per address)
+const ADSB_SHARED_MS = 11 * 60000; // age at which the cron renews the shared military copy
 const ADSB_REST_MS = 60000; // after an upstream 429 a target rests this long
 const adsbRest = new Map(); // target -> epoch ms until which upstream is not called (per isolate)
 export const resetAdsbBreaker = () => adsbRest.clear();
@@ -113,8 +114,7 @@ export default {
     if (at.getUTCMinutes() % 15 === 0) ctx.waitUntil(dispatchRefresh(env, at));
     if (env.NEWS_WIRE) {
       ctx.waitUntil(sharedWire(env, true));
-      // 120 requests a day keep the shared aircraft copy current without nearing adsb.lol's 500.
-      if (at.getUTCMinutes() % 12 === 0) ctx.waitUntil(adsb("/adsb/mil", {}, ctx, env).catch(() => {}));
+      ctx.waitUntil(refreshAircraft(env, ctx));
     }
   },
 };
@@ -148,6 +148,16 @@ async function upstream(url, init = {}) {
 }
 
 // ---------- aircraft ----------
+// Keep the shared copy under 12 minutes old: about 120 requests a day, well below adsb.lol's 500. A refused request is
+// tried again on the next run three minutes later, not 12, so one rate limit no longer ages the map by a whole turn.
+async function refreshAircraft(env, ctx) {
+  try {
+    const held = await (await adsbObject(env).fetch("https://wire.internal/aircraft")).json();
+    if (Date.now() - Date.parse(held?.fetchedAt) < ADSB_SHARED_MS) return;
+    const res = await adsb("/adsb/mil", {}, ctx, env);
+    if (!res.ok || (await res.json()).stale) log("aircraft_stale", {fetchedAt: held?.fetchedAt || null});
+  } catch (error) { log("aircraft_failed", {error: safe(error)}); }
+}
 const adsbObject = env => env?.NEWS_WIRE?.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
 async function adsb(path, cors, ctx, env) {
   let target, ttl = ADSB_TTL.point;
@@ -163,12 +173,12 @@ async function adsb(path, cors, ctx, env) {
   const fresh = await cacheGet("adsb/" + target);
   if (fresh) return json(fresh, cors, ttl);
   let good = await cacheGet("adsbgood/" + target);
-  // adsb.lol limits requests by address, and data centres share addresses. When this one holds no copy, use the
-  // military picture another data centre fetched, as long as it is still inside the same two-hour limit.
-  if (!good && target === "mil" && adsbObject(env)) {
+  // adsb.lol limits requests by address, and data centres share addresses. Use the military picture another data centre
+  // fetched when it is newer than the one held here, as long as it is still inside the same two-hour limit.
+  if (target === "mil" && adsbObject(env)) {
     try {
       const held = await (await adsbObject(env).fetch("https://wire.internal/aircraft")).json();
-      if (held?.data?.ac && Date.now() - Date.parse(held.fetchedAt) < ADSB_GOOD_TTL * 1000) good = held;
+      if (held?.data?.ac && Date.now() - Date.parse(held.fetchedAt) < ADSB_GOOD_TTL * 1000 && !(good && good.fetchedAt >= held.fetchedAt)) good = held;
     } catch { /* the direct request below still runs */ }
   }
   const stale = () => json({...good.data, stale: true, fetchedAt: good.fetchedAt}, cors, 0);
@@ -1206,7 +1216,7 @@ export class NewsWire {
     if (url.pathname === "/aircraft") {
       if (request.method !== "POST") return Response.json(await this.state.storage.get("aircraft") || null);
       const body = await request.text();
-      if (body.length < 120000) await this.state.storage.put("aircraft", JSON.parse(body));
+      if (body.length < 1000000) await this.state.storage.put("aircraft", JSON.parse(body));
       return Response.json({ok:true});
     }
     if (url.pathname === "/health") {
