@@ -434,3 +434,13 @@ def test_scenario_text_backs_off_a_failing_set(monkeypatch):
     assert model.complete.call_count == 0 and again[1][1].get("textAssessedAt") is None
     no_refs = scen_text_reply(refs=[])
     assert risk.update_scenario_text(scenario_set(), no_refs, CTX_ROWS, NOW, "gemini")   # sources taken from signposts
+
+
+def test_levels_ask_the_strongest_model_and_retry_a_light_one_sooner():
+    models = risk.Models(env={"GEMINI_API_KEY": "k"})
+    before = list(models.gemini_models), models.timeout
+    with risk.strongest(models):
+        assert models.gemini_models == list(risk.LEVEL_MODELS)
+    assert (models.gemini_models, models.timeout) == before
+    assert risk.level_interval({"levelsModel": "google/gemini-3.5-flash-lite"}) == timedelta(hours=1)
+    assert risk.level_interval({"levelsModel": "google/gemini-pro-latest"}) == timedelta(hours=4)

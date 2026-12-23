@@ -729,6 +729,30 @@ def scenarios(rows, review, now):
     return out
 
 
+# The levels are the site's headline judgment, so they ask the strongest model first and fall back in order.
+LEVEL_MODELS = ("gemini-pro-latest", "gemini-flash-latest", "gemini-3.5-flash-lite")
+LEVEL_TIMEOUT = 150
+
+
+class strongest:
+    """Use the level models for one review, then restore the run's own order."""
+    def __init__(self, models):
+        self.models = models
+
+    def __enter__(self):
+        self.held = getattr(self.models, "gemini_models", None), getattr(self.models, "timeout", None)
+        self.models.gemini_models, self.models.timeout = list(LEVEL_MODELS), LEVEL_TIMEOUT
+        return self.models
+
+    def __exit__(self, *_):
+        self.models.gemini_models, self.models.timeout = self.held
+
+
+def level_interval(snap):
+    """Four hours, or one when only a light model was free last time."""
+    return timedelta(hours=1 if "lite" in str(snap.get("levelsModel")) else 4)
+
+
 def refresh(data, models, now, holds):
     def read(name):
         return json.loads((data / (name + ".json")).read_text())
@@ -766,7 +790,7 @@ def refresh(data, models, now, holds):
     failed, model_runs = [], 0
     for kind, baseline, stamp, interval in (
         ("regional", snap, (snap.get("levelsAssessedAt") or snap.get("updated"))
-         if snap.get("levelsMethod") == levels.METHOD else None, timedelta(hours=4)),
+         if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
         ("profiles", None, prof_stamp, PROFILE_INTERVAL),
@@ -788,7 +812,8 @@ def refresh(data, models, now, holds):
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 for key, rows in evidence.items():
                     evidence[key] = [r for r in rows if not sports_feature(r["title"])]
-                new = regional(snap, evidence, models, now)
+                with strongest(models):
+                    new = regional(snap, evidence, models, now)
             elif kind == "countries":
                 new = countries(score, country_reports(feed, archive, now, holds), models, now)
             elif kind == "profiles":
