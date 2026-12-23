@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T14:30:41Z",
- "expiresAt": "2026-12-23T17:30:41Z",
+ "generatedAt": "2026-12-23T15:30:39Z",
+ "expiresAt": "2026-12-23T18:30:39Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanese Political Tensions Raise Escalation Risks with Israel",
+   "headline": "Beirut Unrest and Israeli Warnings Heighten Conflict Risk",
    "what": {
-    "text": "The Times of Israel reports Israel warned of renewed fighting if Hezbollah moves to seize state institutions, as Al Jazeera English reports Hezbollah supporters blocked traffic in Beirut.",
+    "text": "Asharq Al-Awsat reported that Hezbollah riots paralyzed Beirut, while The Times of Israel reported that Israel warned of renewed fighting if Hezbollah moves to seize state institutions.",
     "refs": [
-     0,
+     1,
      2
     ]
    },
    "why": {
-    "text": "Mounting civil paralysis and any move by Hezbollah toward state institutions could trigger renewed military conflict between Israel and the group.",
+    "text": "If street unrest leads to attempted takeovers of state institutions, it could trigger renewed Israeli military strikes and further destabilize Lebanese political stability.",
     "refs": [
-     0,
+     1,
      2
     ]
    },
    "watch": {
-    "text": "Official statements from the Israeli government or Lebanese authorities regarding institutional security will test whether the standoff escalates into clashes.",
+    "text": "Diplomatic and security monitors will watch for official Lebanese government statements and any operational military announcements from Israel.",
     "refs": [
-     0,
+     1,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Gulf Tanker Incidents Highlight Maritime Transit Risks",
+   "headline": "Maritime Attacks in Basra and Hormuz Threaten Gulf Energy Transit",
    "what": {
-    "text": "Iraq said 2 oil tankers were targeted south of Basra port, per Anadolu Agency, while Nakilat stated its vessel Al Shamal had an Arabian Gulf incident, per Gulf Daily News.",
+    "text": "The Arab Weekly reported two oil tankers were attacked off Basra port, while Anadolu Agency reported Iran said a natural gas carrier caught fire after striking a sea mine in Hormuz.",
     "refs": [
-     1,
-     4
-    ]
-   },
-   "why": {
-    "text": "Escalating security incidents against tankers could prompt insurers to raise marine premiums and disrupt navigation, even if Middle East oil exports currently hold up.",
-    "refs": [
-     1,
+     0,
      3
     ]
    },
-   "watch": {
-    "text": "Subsequent security notices from Iraqi maritime authorities or further incident reports from Gulf vessel operators will indicate if shipping routes face ongoing disruption.",
+   "why": {
+    "text": "If maritime attacks continue across Gulf chokepoints, shipping insurance costs could rise and disrupt regional tanker traffic, even as Middle East oil exports have reportedly held up.",
     "refs": [
-     1,
+     0,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Traders will watch for maritime transit advisories and updated tanker tracking data on Middle East export volumes through the Strait of Hormuz.",
+    "refs": [
+     3,
      4
     ]
    }
@@ -55,34 +55,34 @@
  },
  "sources": [
   {
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRHJpWm8yNmU5aldxa1RiTUJFSWpJSDdsWEh1ci1VWmVVdGFWeWZyd2N6Qml0NmM3YjVHbUo2cG5iNEQ3blVoNUo2MXdDVmFyMERKN2lBeVFUREFOMWZDVGNvT3ZlUzl5LXl3bnh2OWkxVHBXVzJIOEh0c2tSRC14eTV1ZWhrMlE?oc=5",
+   "title": "Two oil tankers attacked off Basra port amid Iraq tensions",
+   "publisher": "The Arab Weekly (via Google News)",
+   "publishedAt": "2026-12-23T15:07:08Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5356054",
+   "title": "Hezbollah Riots Paralyze Beirut as Trees Are Set Ablaze",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-23T14:47:37Z"
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVTJ4X0F5SXdwSnhaU1J5c3FiclBWaHg0OVgyTEU4V0tTd3dtLXVmcFdWYzR4TkotdWxVNU5kSmpJRll3Y3VtbjlFMDZLMmZIMG41UV9yeVg5ckQtYU5SWlZtMFRQeGZBTTliT1ZMUjV6TEVsZ3FrLVhFemVsSXhJQmNuWWQ5R3RfcTdwTm9QNzJQMFd2WGNtb0NadHJZNWhScGkxdzRKWTVrQXNIV2E4T0lsYlUwcnhS0gG-AUFVX3lxTE9YSGZyNTBNT3NueHRuRk9DX2JNMWxpTkpqQ1pCNnZaVUdKeW9YdWZFdFhtSDIzWG40ZXhNMUdDNXk2SXhteGpBRFpxTHA1bW1zX1VMMUVXQ2pXTHU4QllMWDMwMzZMdmJQV3hIblVyMTRYUGd5dXkxVmQtZWV0YnlZVnhWY0dmSWRfaGpLaWRaVW9RUzVadVZSeXFCMUNMcG5PenhiYk9IUENiRkVMVWlXQWtsT2dkcWVKUUNlQXc?oc=5",
    "title": "Israel warns of renewed fighting if Hezbollah moves to seize state institutions — report",
    "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-23T14:06:48Z"
+   "publishedAt": "2026-12-23T14:40:36Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iraq-says-2-oil-tankers-targeted-in-territorial-waters-south-of-basra-port/4168819",
-   "title": "Iraq says 2 oil tankers targeted in territorial waters south of Basra port",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-natural-gas-carrier-catches-fire-after-hitting-sea-mine-in-hormuz/4168863",
+   "title": "Iran says natural gas carrier catches fire after hitting sea mine in Hormuz",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T14:01:26Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/hezbollah-supporters-cripple-traffic-in-beirut-with-roadblock-protests?traffic_source=rss",
-   "title": "Hezbollah supporters cripple traffic in Beirut with roadblock protests",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-23T13:27:48Z"
+   "publishedAt": "2026-12-23T14:35:13Z"
   },
   {
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Middle-East-Oil-Exports-Hold-Up-Despite-Hormuz-Slowdown.html",
    "title": "Goldman: Middle East Oil Exports Hold Up Despite Hormuz Slowdown",
    "publisher": "OilPrice",
    "publishedAt": "2026-12-23T13:00:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTUpOQTJuNVRyVGh4RnM2WXFJNHFtbWtwRXVZem54VG41Mjc5cl85ZThFaWxrU1FmRGppRk9HVlREazBPTFVaUExEQ2dKYmJVamNyOXhmel8wMS1KWExRdTNoXzNaWVBUQXVIdkctZENsRlVkV2hTbTU3aFVYNzNpZl9PYU9zRWNWT1lzVkNvUEpiVEZuRnA2RER1OGZxTi1NV0Y3OVN5Zw?oc=5",
-   "title": "Nakilat says its Al Shamal vessel had incident in Arabian Gulf",
-   "publisher": "Gulf Daily News (Bahrain) (via Google News)",
-   "publishedAt": "2026-12-23T12:56:00Z"
   }
  ]
 }
