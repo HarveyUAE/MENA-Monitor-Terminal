@@ -28,6 +28,15 @@ test('attentionSparkSvg supports both {v} objects and [x, v] tuples, and skips e
   assert.match(fromTuple, /latest 72, peak 75/);
 });
 
+test('a price line uses its own range, so a 4% fall is not drawn flat', () => {
+  const heights = svg => [...svg.match(/ d="(M[^"]*)" fill="none"/)[1].matchAll(/[ML][\d.]+ ([\d.]+)/g)].map(m => Number(m[1]));
+  const drop = svg => { const y = heights(svg); return y.at(-1) - y[0]; };
+  const prices = [[0, 75], [1, 74], [2, 72]];
+  assert.ok(drop(pure.attentionSparkSvg(prices, 'var(--data)', true)) > 12);
+  assert.ok(drop(pure.attentionSparkSvg(prices)) < 1);
+  assert.match(pure.attentionSparkSvg(prices, 'var(--data)', true), /Price \(3d\): latest 72, high 75/);
+});
+
 test('formatPortwatchDelta computes signed percentages and handles missing baselines', () => {
   assert.deepEqual(pure.formatPortwatchDelta({ name: 'Hormuz', current: 26, prior: 19 }), {
     name: 'Hormuz',
