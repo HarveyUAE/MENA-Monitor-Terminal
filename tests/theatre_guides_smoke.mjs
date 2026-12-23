@@ -55,12 +55,12 @@ try {
       await page.waitForURL("**/#reports/theatre/iran/disagreements");
     }
     await page.goto(new URL("#reports",base).href);
-    await page.getByRole("link",{name:/Maghreb and Western Sahara/}).click();
-    await page.getByRole("heading",{name:"Maghreb and Western Sahara",exact:true}).waitFor();
+    await page.getByRole("link",{name:/Libya and the Maghreb/}).click();
+    await page.getByRole("heading",{name:"Libya and the Maghreb",exact:true}).waitFor();
     await page.getByRole("link",{name:"Theatre profile",exact:true}).click();
     await page.getByRole("dialog").getByText(/Maghreb/).first().waitFor();
     await page.goBack();
-    await page.getByRole("heading",{name:"Maghreb and Western Sahara",exact:true}).waitFor();
+    await page.getByRole("heading",{name:"Libya and the Maghreb",exact:true}).waitFor();
     await page.goto(new URL("#theatres",base).href);
     const links=page.locator("#thGrid tr[data-th] .th-dive");
     await links.first().waitFor();
