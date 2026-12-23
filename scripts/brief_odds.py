@@ -174,7 +174,10 @@ def hormuz_kpi(portwatch, now):
             "source": "IMF PortWatch", "url": "https://portwatch.imf.org/", "asOf": through.date().isoformat(),
             "delta": f"All vessel types, week to {when}, against {row['prior']} the week before. PortWatch counts "
                      "ships broadcasting their position, so it can miss transits made with transponders off.",
-            "note": f"week to {when}"}
+            "note": f"week to {when}",
+            # Two weekly PortWatch points: the Today strip and the chart need a series, and the old tanker-per-day
+            # history must not be drawn on the same line as an all-vessel weekly count.
+            "spark": [[(through - timedelta(days=7)).date().isoformat(), row["prior"]], [through.date().isoformat(), row["current"]]]}
 
 
 def sync_kpis(desk, portwatch, now):
@@ -186,8 +189,7 @@ def sync_kpis(desk, portwatch, now):
     for item in snapshot.get("kpis") or []:
         if isinstance(item, dict) and item.get("id") == "hormuz":
             before = dict(item)
-            for key in ("spark", "tone"):
-                item.pop(key, None)
+            item.pop("tone", None)
             item.update(fresh)
             return item != before
     return False

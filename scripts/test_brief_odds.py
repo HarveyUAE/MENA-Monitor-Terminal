@@ -49,7 +49,8 @@ def test_hormuz_tile_reads_portwatch():
     assert B.sync_kpis(desk, pw, NOW) and not B.sync_kpis(desk, pw, NOW)
     tile = desk["cols"]["snapshot"][0][1]["kpis"][0]
     assert tile["value"] == "26" and tile["unit"] == " vessels/week" and tile["source"] == "IMF PortWatch"
-    assert tile["asOf"] == "2026-12-20" and "spark" not in tile and "against 24" in tile["delta"]
+    assert tile["asOf"] == "2026-12-20" and "against 24" in tile["delta"]
+    assert tile["spark"] == [["2026-12-13", 24], ["2026-12-20", 26]]
     assert B.kpi_mismatches(desk, pw, NOW) == []
     old = dict(pw, through="2026-11-20")
     assert B.hormuz_kpi(old, NOW) is None and B.kpi_mismatches(desk, old, NOW) == []
