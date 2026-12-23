@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-23T01:16:05Z",
+ "generated": "2026-12-23T01:30:59Z",
  "alerts": [
+  {
+   "key": "6102edaa14",
+   "eventId": "6102edaa14",
+   "title": "Trump answers questions on Iran, Syria, US aid, and Netanyahu’s street protests; Eisenkot silent after brief statement",
+   "theatre": "iran",
+   "tag": "Humanitarian",
+   "countries": [
+    "IL",
+    "IR",
+    "SY",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T01:14:12Z",
+   "updated": "2026-12-23T01:14:12Z",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPb0NVQ3JQYzlDNk9yQkhsdGZmZEVvWG56TFVIYTJVSHloU01BSVNOY3dPME1FOFJPazdvaWhuVmVGYmlobExYXzhXeTNJanNUNmhMaUtFMkFlX2toQ05GRmxJMmJLUnZxQ1l1NWg4QzNuNFpGTTRPX2FyODNlSjhaT1pGWWMxbUY4NEdEWm5QTTdNZE5RS2J2eUFhbzlBV2JiclUtZTkwcjRKMFF2TVBxaFlMbUpOeng1RTlqYmJ1VWptSTctOVl1TjFRZGMyXzZialVLckctSDk3XzZf0gHiAUFVX3lxTE1tTlNSdnh2c1dFelgyQzE5RF9XYlhlNGw0c3gwZVBTb2dqQlBjYmJoTnJjZUxndTdzMWJKT2d3cGxBSXRTLTJQQXdKNXVETGtpSlU0T1NnNU1wM2lnVXlUUG1BeTBMQXZTLU5saUhQUWo5MzVQOHM3bE9QT1N3YmJLVnZhTWkyLW00UUtDREtaUE13SXEwSnFxb2RfQmtBS0tkb2N5a2ZiRk43ckdkREtteF9Ubm1yaUNfQktNWUUyajNBVHNaZWNxMWpzbzZ0MTZyTVVKNDlPTXBscmM2N00tSUE?oc=5"
+  },
   {
    "key": "8537e6a917",
    "eventId": "8537e6a917",
@@ -292,17 +325,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "News of Bahrain"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -312,7 +345,7 @@
    "url": "https://english.aawsat.com/node/5355756"
   },
   {
-   "key": "505fb07469",
+   "key": "8cd7ebc630",
    "eventId": "d77bfa572e",
    "title": "Tanker hit near Iraq’s Basrah Oil Terminal, UKMTO says",
    "theatre": "iraq",
@@ -334,13 +367,13 @@
     "outlets": 4,
     "origins": 0,
     "speaker": "UKMTO",
-    "independentCount": 3,
+    "independentCount": 2,
     "label": "Attributed to UKMTO, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T10:15:25Z",
+   "first": "2026-12-22T16:01:23Z",
    "updated": "2026-12-22T22:12:09Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5"
   },
@@ -699,23 +732,22 @@
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "IR"
+    "PS"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -910,37 +942,6 @@
    "first": "2026-12-22T15:30:28Z",
    "updated": "2026-12-22T15:30:28Z",
    "url": "https://iranwire.com/en/news/161929-attacks-on-ships-near-the-strait-of-hormuz-average-about-one-a-day/"
-  },
-  {
-   "key": "cca1f7fa76",
-   "eventId": "cca1f7fa76",
-   "title": "Gaza Death Toll Rises to 74,956 Since Start of Israeli Offensive",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T15:23:40Z",
-   "updated": "2026-12-22T15:23:40Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-956-Since-Start-of-Israeli-Offensive-60399"
   }
  ]
 }
