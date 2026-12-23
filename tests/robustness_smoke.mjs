@@ -198,7 +198,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 {
   /* The site shows one Brent figure, the commodities series, so the alert is driven from that. */
   let brent = 91;
-  const ctx = await makeContext({ overrides: { '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const spot = d.series.find(x => x.id === 'brent');
+  const ctx = await makeContext({ overrides: { '/data/market-quotes.json': () => ({}), '/data/commodities.json': () => { const d = readJson('data/commodities.json'); const spot = d.series.find(x => x.id === 'brent');
     spot.status = 'fresh';
     spot.observations = [[FIXED.toISOString().slice(0,10), brent]]; return d; } } });
   await ctx.addInitScript(() => {

@@ -25,7 +25,7 @@ try{
   await page.route(u=>u.origin!==base.origin,r=>r.abort());
   await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
   await page.route("**/data/commodities.json*",r=>r.fulfill({json:{version:1,series:[{
-    id:"brent",title:"Brent",sourceLabel:"EIA via FRED",unit:"USD/bbl",status:"retained",
+    id:"brent",title:"Brent",sourceLabel:"Yahoo Finance",unit:"USD/bbl",status:"retained",
     checkedAt:"2026-12-21T18:52:59Z",observations:[["2026-12-15",83.33]]
   }]}}));
   let bz={at:now/1000-600,price:88.70};
@@ -36,19 +36,19 @@ try{
   await spot.filter({hasText:"Retained"}).waitFor();
   await future.filter({hasText:"Breached"}).waitFor();
   const text=await spot.textContent();
-  for(const part of ["83.33","Brent spot","$/bbl","EIA via FRED","15 Dec 2026","Source checked","Rule checked","Evaluation paused"])assert.ok(text.includes(part),text);
+  for(const part of ["83.33","Brent futures","$/bbl","Yahoo Finance","15 Dec 2026","Source checked","Rule checked","Evaluation paused"])assert.ok(text.includes(part),text);
   assert.doesNotMatch(text,/\bOK\b|Breached|\$91/);
-  assert.match(await future.textContent(),/88\.70[\s\S]+Yahoo Finance BZ=F[\s\S]+00:35 Dubai/);
+  assert.match(await future.textContent(),/88\.70[\s\S]+Yahoo Finance[\s\S]+00:35 Dubai/);
   assert.equal(await page.locator('#afMetric option[value="kpi:brent-futures"]').count(),1);
   await page.selectOption("#afMetric","kpi:brent");
   assert.match(await page.textContent("#afCur"),/Retained.*83\.33/);
   const notes=()=>page.evaluate(()=>window.notes);
   assert.equal((await notes()).length,1);
-  assert.match((await notes())[0],/Futures above 88.*BZ=F/);
+  assert.match((await notes())[0],/Futures above 88.*Yahoo Finance/);
   assert.doesNotMatch(await page.evaluate(()=>MenaChanges.digestText()),/Spot above 80/);
   const context=await page.evaluate(()=>JSON.stringify(marketRecords()));
-  assert.match(context,/Brent spot.*83\.33.*EIA via FRED.*2026-12-15.*Retained/);
-  assert.match(context,/Brent futures.*88\.7.*Yahoo Finance BZ=F.*20:35:00/);
+  assert.match(context,/Brent futures.*83\.33.*Yahoo Finance.*2026-12-15.*Retained/);
+  assert.match(context,/Brent futures.*88\.7.*Yahoo Finance.*20:35:00/);
   assert.doesNotMatch(context,/\$91/);
   async function poll(minute,price){
     const when=now+minute*60000;

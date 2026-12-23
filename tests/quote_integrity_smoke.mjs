@@ -26,7 +26,7 @@ try {
     await page.route("**/data/market-quotes.json*",r=>r.fulfill({json:futures?
       {BZ:{price:87.97,change:.19,at:now.getTime()/1000-600}}:{}}));
     await page.route("**/data/commodities.json*",r=>r.fulfill({json:{version:1,series:[
-      {id:"brent",title:"Brent",unit:"USD/bbl",sourceLabel:"EIA via FRED",observations:[["2026-02-27",71.32],["2026-12-15",83.33]]},
+      {id:"brent",title:"Brent",unit:"USD/bbl",sourceLabel:"Yahoo Finance",observations:[["2026-02-27",71.32],["2026-12-15",83.33]]},
       {id:"japan-lng",title:"Japan LNG imports",unit:"USD/MMBtu",frequency:"Monthly",observations:[
         ["2026-01-01",11.25],["2026-10-01",16.2],["2026-11-01",16.66]]}
     ]}}));
@@ -42,11 +42,11 @@ try {
     assert.match(await spot.innerText(),/15 Dec/);
     await spot.click();
     await page.locator("#marketChartBody svg").waitFor();
-    assert.equal(await page.locator("#drTitle").textContent(),"Brent spot");
+    assert.equal(await page.locator("#drTitle").textContent(),"Brent");
     assert.match(await page.locator("#marketChartBody").textContent(),/83\.33/);
     await page.click("#drX");
     if(!futures){await page.close();continue}
-    await page.locator("#regionalTape [data-kpi=jkm]").filter({hasText:"NE Asia LNG survey"}).waitFor();
+    await page.locator("#regionalTape [data-kpi=jkm]").filter({hasText:"Asian LNG (JKM)"}).waitFor();
     assert.match(await page.locator("#regionalTape [data-kpi=hormuz]").textContent(),/Nov 2026 · 7-day avg/);
     assert.doesNotMatch(await page.locator("#regionalTape [data-kpi=egp]").textContent(),/monthly/i);
     await page.goto(new URL("#markets",base).href);

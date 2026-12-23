@@ -598,7 +598,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=5dc66803">
+<link rel="stylesheet" href="terminal.css?v=2feec3e7">
 <link rel="stylesheet" href="overlays.css?v=bcfdfe56">
 <link rel="stylesheet" href="reading.css?v=1040ca05">
 <link rel="stylesheet" href="theatre-guides.css?v=19de07db">
@@ -1528,7 +1528,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="english-coverage.js?v=01cead8b"></script>
 <script src="changes.js?v=d5cfcbbc" defer onerror="this.remove()"></script>
 <script src="events.js?v=968fb5ea" defer onerror="this.remove()"></script>
-<script src="implications.js?v=83c007d4" defer onerror="this.remove()"></script>
+<script src="implications.js?v=55c9cfc5" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cf8f2389" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=ff3505b9" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
@@ -1541,7 +1541,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="site-data.js?v=04394fed"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=dd377cd0"></script>
-<script src="story-links.js?v=e439600b"></script>
+<script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=1d34723f"></script>
 <script src="news-state.js?v=201204e4"></script>
@@ -1555,14 +1555,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="forecast-audit.js?v=ec243ad7"></script>
 <script src="following.js?v=cd56db6d"></script>
 <script src="market-chart.js?v=efce7945"></script>
-<script src="ask-evidence.js?v=443076cc"></script>
-<script src="market-observations.js?v=24b3c2d7"></script>
-<script src="commodities.js?v=8a2b85de"></script>
+<script src="ask-evidence.js?v=b5f142fc"></script>
+<script src="market-observations.js?v=4ba7ed87"></script>
+<script src="commodities.js?v=7a1119f1"></script>
 <script src="data-health.js?v=e4bb84f9"></script>
 <script src="situation.js?v=474751cc"></script>
 <script src="map-data.js?v=ae71548e"></script>
 <script src="map.js?v=eca38f0a"></script>
-<script src="today-hub.js?v=a4ecc69c"></script>
+<script src="today-hub.js?v=e7a39a2f"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
 <script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
@@ -1812,7 +1812,7 @@ function markNav(){
 const VIEWS=[...document.querySelectorAll(".view")].map(v=>v.dataset.view);
 /* Links to a theatre that was merged into another open the one that now covers it. */
 function canonHash(){
-  const moved=location.hash.replace(/^(#theatres\/)([a-z]+)/,(m,p,id)=>p+MenaTaxonomy.canon(id)).replace(/([?&](?:theatre|scope)=)([a-z]+)/g,(m,p,id)=>p+MenaTaxonomy.canon(id));
+  const moved=location.hash.replace(/^(#(?:theatres|reports\/theatre)\/)([a-z]+)/,(m,p,id)=>p+MenaTaxonomy.canon(id)).replace(/([?&](?:theatre|scope)=)([a-z]+)/g,(m,p,id)=>p+MenaTaxonomy.canon(id));
   if(moved!==location.hash)history.replaceState(history.state,"",moved);
 }
 canonHash();addEventListener("hashchange",canonHash);
@@ -1950,7 +1950,7 @@ const basisPill=id=>lvl(id).basis==="structural"?`<span class="pill struct" titl
 /* ---------- overview ---------- */
 function renderSignals(){const el=$("signals");if(!el)return;const s=arr(snap?.signals).slice(0,4);el.innerHTML=s.length?s.map((x,i)=>{const n=Math.max(1,Math.min(5,Number(x.level)||3));return `<li><button class="sig" data-url="${esc(safeUrl(x.url)||"")}" data-title="${esc(x.text)}"><span class="lv" style="background:${RC[n]};color:${RI[n]}" aria-label="Level ${n}">${n}</span><span>${esc(x.text)}</span></button></li>`}).join(""):`<li class="empty">No signals yet.</li>`}
 function sparkSvg(pts,tone,kid){const P=arr(pts).map(p=>Array.isArray(p)?[p[0],Number(p[1])]:[null,Number(p?.v)]).filter(p=>isFinite(p[1]));if(P.length<2)return `<div class="spark"></div>`;const ts=P.map((p,i)=>{const d=new Date(String(p[0]).length===7?p[0]+"-15":p[0]).getTime();return isFinite(d)?d:i});const t0=Math.min(...ts),t1=Math.max(...ts)||1;const v=P.map(p=>p[1]);const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const xy=P.map((p,i)=>[t1>t0?((ts[i]-t0)/(t1-t0))*100:(i/(P.length-1))*100,26-((p[1]-mn)/r)*22]);const d=xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");const c=tone==="bad"?"var(--bad)":tone==="good"?"var(--good)":"var(--data)";const ann=arr(snap?.annotations).filter(a=>!a.for||a.for.includes(kid)).map(a=>new Date(a.d).getTime()).filter(t=>t>=t0&&t<=t1&&t1>t0).slice(0,3).map(t=>`<line x1="${((t-t0)/(t1-t0)*100).toFixed(1)}" x2="${((t-t0)/(t1-t0)*100).toFixed(1)}" y1="0" y2="30" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join("");return `<svg class="spark" viewBox="0 -2 100 32" preserveAspectRatio="none" aria-hidden="true">${ann}<path d="${d} L100 30 L0 30Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-const KSHORT={brent:"Brent spot",hormuz:"Hormuz tanker transits",strikes:"Ships struck",warrisk:"War-risk premium",jkm:"NE Asia LNG survey",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
+const KSHORT={brent:"Brent futures",hormuz:"Hormuz tanker transits",strikes:"Ships struck",warrisk:"War-risk premium",jkm:"Asian LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
 function marketLabel(x,labels=MK_LAB){
   return x.id==="hormuz"&&x.label?x.label:labels[x.id]||x.label;
 }
@@ -1963,7 +1963,7 @@ function marketTiming(x){
 /* What a headline market figure rests on, shown on its face rather than in a tooltip: the day (or month) it was observed,
    who published it, the reading its change is measured against, and, when it is older than the site's last refresh, that it
    is the latest available and why. A monthly or weekly series is named as such so an old date does not read as a fault. */
-const MK_LAG_WHY={brent:"EIA posts the daily spot price a few days late",jkm:"Published as a weekly survey",hormuz:"No newer comparable transit count",strikes:"No newer comparable count",egp:"No newer rate reported",irr:"No newer open-market rate reported",warrisk:"No newer quotes reported"};
+const MK_LAG_WHY={brent:"The market has not settled since",jkm:"The market has not settled since",hormuz:"No newer comparable transit count",strikes:"No newer comparable count",egp:"No newer rate published",irr:"No newer open-market rate reported",warrisk:"No newer quotes reported"};
 const mkShortSource=s=>{let t=String(s||"").split(/[;(]/)[0].trim();if(t.length>30)t=t.replace(/\s+via\s+.*/i,"");return t.length>30?t.slice(0,30).replace(/\s+\S*$/,""):t};
 const transitAverage=x=>x?.id==="hormuz"&&/7[- ]day (?:avg|average)/i.test(x.delta||"");
 const hormuzFacts=x=>MenaObservations.hormuzTransit(x,arr(snap?.transits?.sources));
@@ -1983,25 +1983,32 @@ function mkFacts(x,refreshAt){
   const refMs=Date.parse(refreshed||"");
   const lagDays=isFinite(obsEnd)&&isFinite(refMs)?Math.floor((refMs-obsEnd)/864e5):null;
   const behind=lagDays!=null&&lagDays>=1;
-  const why=x?.id==="brent"&&!/EIA/.test(x?.source||"")?"No newer settle reported":MK_LAG_WHY[x?.id]||"No newer reading published";
+  const why=MK_LAG_WHY[x?.id]||"No newer reading published";
   const lag=behind?`Latest available. ${why}; the site refreshed ${ptDate(String(refreshed).slice(0,10))}.`:"";
   return {pts,obs,obsText,monthly,prev,source:mkShortSource(x?.source),fullSource:x?.source||"",behind,lag,lagShort:x?.retained?"Retained":behind?"latest available":"",
     baseline:prev?`vs ${ptDate(prev[0])} reading`:"no earlier reading"};
 }
-/* The dated EIA spot series is the basis for the dashboard's spot references. */
+/* The front-month contract is the one Brent figure on the site: the delayed quote, or the last settlement. */
+const liveKpis={};
 let brentFailed=false;
 const brentRef=()=>{
   const o=fiscalBrent;if(!o?.point||!Number.isFinite(o.point[1]))return null;
-  const [date,value]=o.point,label=o.sourceLabel||"EIA via FRED";
+  const [date,value]=o.point,label=o.sourceLabel||"Yahoo Finance";
   return {date,value,label,retained:o.retained,checkedAt:o.checkedAt,text:"$"+value.toFixed(2),note:label+", "+fmtD(date)+(o.retained?" · Retained":""),url:o.url};
 };
 window.MenaBrentRef=()=>{const r=brentRef();return r?{value:r.value,note:r.note}:null};
 function brentKpi(x){
-  const r=brentRef(),base={...x,id:"brent",label:"Brent spot",unit:"$/bbl",source:"EIA via FRED",url:r?.url,delta:"",note:"",tone:"neutral",observedAt:"",quoteDate:"",asOf:"",date:""};
+  const r=brentRef(),base={...x,id:"brent",label:"Brent futures",unit:"$/bbl",source:"Yahoo Finance",url:r?.url,delta:"",note:"",tone:"neutral",observedAt:"",quoteDate:"",asOf:"",date:""};
   if(!r)return {...base,value:"–",spark:[]};
-  return {...base,source:r.label,value:r.value.toFixed(2),observedAt:r.date,retained:r.retained,checkedAt:r.checkedAt,frequency:"Daily spot",spark:fiscalBrent.points.slice(-20).map(p=>[p[0],p[1]])};
+  return {...base,source:r.label,value:r.value.toFixed(2),observedAt:r.date,retained:r.retained,checkedAt:r.checkedAt,frequency:"Daily settlement",spark:fiscalBrent.points.slice(-20).map(p=>[p[0],p[1]])};
 }
-const withBrent=kpis=>arr(kpis).map(x=>x?.id==="brent"?brentKpi(x):x);
+/* Asian LNG and the Egyptian pound now have daily feeds, so the desk's typed-in reading is only a fallback. */
+function liveKpi(x){
+  const o=liveKpis[x.id];if(!o?.point)return x;
+  return {...x,label:o.title,value:o.point[1].toFixed(2),source:o.sourceLabel,url:o.url,delta:"",note:"",observedAt:o.point[0],quoteDate:"",asOf:"",date:"",
+    retained:o.retained,checkedAt:o.checkedAt,frequency:"Daily settlement",spark:o.points.slice(-20).map(p=>[p[0],p[1]])};
+}
+const withBrent=kpis=>arr(kpis).map(x=>x?.id==="brent"?brentKpi(x):x?liveKpi(x):x);
 /* Brent rows inside scenario ranges carry the desk's own "now"; show the same figure as everywhere else once it has loaded. */
 function reconcileRanges(){
   const r=brentRef();if(!r)return;
@@ -2049,7 +2056,7 @@ function renderRiskNotes(){
 }
 function quoteSeries(x){
   const series=MenaMarketChart.snapshot(x);
-  if(series && x.id==="jkm")series.name=KSHORT.jkm+" · "+x.label;
+  if(series && x.id==="jkm")series.name=KSHORT.jkm;
   if(series && x.id==="hormuz"){
     const facts=hormuzFacts(x);
     series.name+=" · "+mkFacts(x).obsText;
@@ -2088,7 +2095,7 @@ const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)
 const lazyViz=(el,fn)=>{if(!el)return;if(!("IntersectionObserver" in window)){fn(el);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(el)}},{rootMargin:"300px"});io.observe(el)};
 const MK_IDS=["jkm","hormuz","strikes","egp","irr"];
 /* An older date on a slow series is its normal publishing rhythm, not a fault; say which. */
-const MK_CADENCE={jkm:"weekly survey",egp:"latest published",irr:"latest published"};
+const MK_CADENCE={jkm:"last settlement",egp:"latest published",irr:"latest published"};
 const MK_LAB=KSHORT;
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
 let mkArmed=false,mkVisible=false;
@@ -2731,7 +2738,7 @@ let att=null;const attDays=()=>arr(att?.days).length;const attCount=id=>{const d
 
 /* ---------- Market charts ---------- */
 function openChartCard(id){
-  if(id==="brent")return commodities.open("brent");
+  if(id==="brent"||liveKpis[id]?.point)return commodities.open(id);
   const row=arr(snap?.kpis).find(item=>item.id===id);
   if(!row)return;
   const series=quoteSeries(row);
@@ -2760,10 +2767,10 @@ function citedBreakeven(id){
 function renderBreakevens(){
   const table=$("mkBreakeven"),brent=fiscalBrent?.point?.[1];
   const vintage=fiscalData?fmtP(fiscalData.vintage):"";
-  const spot=Number.isFinite(brent)?`Brent spot reference $${brent.toFixed(2)}/bbl · ${fmtD(fiscalBrent.point[0])}${fiscalBrent.status==="Latest published observation"?"":" · "+fiscalBrent.status}`:"Brent spot reference unavailable";
+  const spot=Number.isFinite(brent)?`Brent futures $${brent.toFixed(2)}/bbl · ${fmtD(fiscalBrent.point[0])}${fiscalBrent.status==="Latest published observation"?"":" · "+fiscalBrent.status}`:"Brent price unavailable";
   $("mkBeSub").textContent=(fiscalData?`${fiscalData.year} IMF projections · ${vintage} vintage · `:"")+spot;
   table.innerHTML=`<thead><tr><th scope="col">Exporter</th><th scope="col">Projected fiscal breakeven</th>
-    <th scope="col">Brent spot vs. breakeven</th><th scope="col">Source</th></tr></thead><tbody>`+EXPORTERS_LIST.map(([id,name])=>{
+    <th scope="col">Brent vs. breakeven</th><th scope="col">Source</th></tr></thead><tbody>`+EXPORTERS_LIST.map(([id,name])=>{
     const country=`<button class="fn fiscal-country" data-prof="${id}">${esc(name)}</button>`;
     const be=citedBreakeven(id);
     if(!be)return `<tr><td>${country}</td><td class="mute">Estimate unavailable</td><td>—</td><td>—</td></tr>`;
@@ -2775,13 +2782,13 @@ function renderBreakevens(){
   renderBeChart(brent,vintage);
   window.MenaTodayHub?.renderTodayBreakevens?.();
 }
-/* Bars: projected fiscal breakeven per exporter, sorted high to low. The line is Brent spot (EIA via FRED), the same series the table uses.
+/* Bars: projected fiscal breakeven per exporter, sorted high to low. The line is front-month Brent, the same series the table uses.
    Bars above the line are hatched and say "above Brent" in words; the table below stays the text alternative. */
 function renderBeChart(brent,vintage){const box=$("mkBeChart");if(!box)return;
   const rows=EXPORTERS_LIST.map(([id,name])=>({id,name,be:citedBreakeven(id)})).filter(r=>r.be).sort((a,b)=>b.be.val-a.be.val);
   if(!rows.length||!Number.isFinite(brent)){box.innerHTML="";return}
   const mx=Math.max(brent,...rows.map(r=>r.be.val))*1.08,pos=v=>(v/mx*100).toFixed(1)+"%",over=rows.filter(r=>r.be.val>brent);
-  box.innerHTML=`<p class="be-key">Line: Brent spot $${brent.toFixed(2)}/bbl, EIA, ${esc(fmtD(fiscalBrent.point[0]))}. Hatched bars: breakeven above Brent.</p><div role="img" aria-label="${esc(`Fiscal breakeven oil price by exporter, IMF ${vintage} vintage, against Brent spot $${brent.toFixed(2)}. Above Brent: ${over.map(r=>r.name).join(", ")||"none"}.`)}">${rows.map(r=>`<div class="be-row"><span>${esc(r.name)}</span><div class="be-track"><i class="be-bar${r.be.val>brent?" over":""}" style="inline-size:${pos(r.be.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div><b class="num">$${r.be.val.toFixed(0)}${r.be.val>brent?" · above Brent":""}</b></div>`).join("")}</div>`}
+  box.innerHTML=`<p class="be-key">Line: Brent futures $${brent.toFixed(2)}/bbl, ${esc(fmtD(fiscalBrent.point[0]))}. Hatched bars: breakeven above Brent.</p><div role="img" aria-label="${esc(`Fiscal breakeven oil price by exporter, IMF ${vintage} vintage, against Brent futures $${brent.toFixed(2)}. Above Brent: ${over.map(r=>r.name).join(", ")||"none"}.`)}">${rows.map(r=>`<div class="be-row"><span>${esc(r.name)}</span><div class="be-track"><i class="be-bar${r.be.val>brent?" over":""}" style="inline-size:${pos(r.be.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div><b class="num">$${r.be.val.toFixed(0)}${r.be.val>brent?" · above Brent":""}</b></div>`).join("")}</div>`}
 let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span class="t-data ${Number(v)<0?"pct-neg":"pct-pos"}">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;
 const num=v=>v==null?'<span class="mute">—</span>':`<span class="t-data">${Number(v).toLocaleString("en-GB",{maximumFractionDigits:2})}</span>`;
 // Session status, previous close and the pre-war anchor come from the collector.
@@ -2987,17 +2994,17 @@ function renderLayers(){if(!$("layers"))return;$("layers").innerHTML=[["theatres
 $("layers")?.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;layers[b.dataset.ly]=!layers[b.dataset.ly];store.set("menaLayers",layers);renderLayers();drawMap()});
 
 /* ---------- alerts ---------- */
-const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures (BZ=F, USD/bbl)"]);arr(scen?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
+const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures, delayed quote (USD/bbl)"]);arr(scen?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
 const numOf=s=>{if(s==null)return null;const raw=String(s).trim().replace(/[\u2212\u2014]/g,"-").replace(/,/g,"");if(!raw)return null;const parts=raw.split(/(?<=\d)[–-]/);const tail=parts[parts.length-1];const m=tail.match(/-?\d+(?:\.\d+)?\s*(bn|b|m|k)?/i);if(!m)return null;let x=parseFloat(m[0]);if(!isFinite(x))return null;const suf=(m[1]||"").toLowerCase();if(suf==="bn"||suf==="b")x*=1e9;else if(suf==="m")x*=1e6;else if(suf==="k")x*=1e3;return x};
 function marketObservation(id,now=Date.now()){
   if(id==="brent-futures")return MenaObservations.evaluate(MenaObservations.futures(latestMarketQuotes.BZ),now);
   const k=arr(snap?.kpis).find(x=>x.id===id);
   const obs=k?.observedAt||k?.quoteDate||k?.asOf||k?.date||mkFacts(k).obs;
   const observation=MenaObservations.evaluate({
-    label:k?.label||(id==="brent"?"Brent spot":id),value:numOf(k?.value),unit:k?.unit||"",
+    label:k?.label||(id==="brent"?"Brent futures":id),value:numOf(k?.value),unit:k?.unit||"",
     source:k?.source||"Source unavailable",observedAt:String(obs||""),checkedAt:k?.checkedAt,
     retained:k?.retained||k?.status==="retained",
-    frequency:k?.frequency||(id==="jkm"?"Weekly survey":id==="hormuz"&&transitAverage(k)?"7-day average":"Published snapshot")
+    frequency:k?.frequency||(id==="hormuz"&&transitAverage(k)?"7-day average":"Published snapshot")
   },now);
   return id==="hormuz"&&k&&hormuzFacts(k).qualified?{...observation,status:"Estimate or bound",usable:false}:observation;
 }
@@ -4755,15 +4762,16 @@ function renderTodayStrip(){
   selectDive(divePick.value);
   if(focused)lights.querySelector(`[data-dive="${focused}"]`)?.focus({preventScroll:true});
   const r=brentRef(),fut=liveBrentNow();
-  /* Lead with the live futures quote when there is one; the dated EIA spot figure stays beside it as the reference. */
+  /* The live futures quote, with the last settlement beside it, which opens the chart. */
   const spotStatus=r?MenaObservations.freshness({value:r.value,observedAt:r.date,retained:r.retained}):"";
   const brentStale=fut?fut.late:!!spotStatus;
-  const spot=r?`<button type="button" class="ts-spot" data-kpi="brent" title="${esc(r.note)}">EIA spot ${r.text} · ${esc(ptDate(r.date))}${spotStatus?"<br>"+spotStatus:""}<span class="sr-only"> per barrel, ${esc(r.note)}. Open spot chart.</span></button>`:"";
+  const settled=fiscalBrent?.settled;
+  const spot=settled?`<button type="button" class="ts-spot" data-kpi="brent">Settled $${settled[1].toFixed(2)} · ${esc(ptDate(settled[0]))}<span class="sr-only"> per barrel. Open Brent chart.</span></button>`:"";
   const stale=brentStale?(liveBrent?.retained?"Retained":"Stale"):"Delayed";
-  set(brent,fut?`<a class="ts-future" href="${esc(window.menaFuturesUrl("BZ"))}" target="_blank" rel="noopener" title="${esc("Yahoo Finance · BZ=F · "+fut.stamp)}">
+  set(brent,fut?`<a class="ts-future" href="${esc(window.menaFuturesUrl("BZ"))}" target="_blank" rel="noopener" title="${esc("Yahoo Finance · "+(liveBrent.contract?liveBrent.contract+" contract · ":"")+fut.stamp)}">
     <span class="ts-k">Brent futures · $/bbl</span><b>$${fut.value.toFixed(2)}</b>${fut.move?`<span class="ts-move" data-move="${fut.dir}">${esc(fut.move)}</span>`:""}
-    <small>${esc(fut.clock)} · ${stale}</small><span class="sr-only"> Yahoo Finance BZ=F, session change.</span></a>${spot}`
-    :`<button type="button" class="ts-btn" data-kpi="brent" ${r?"":"disabled"}><span class="ts-k">Brent spot · $/bbl</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small><span class="sr-only"> Open spot chart.</span></button>${brentStale?` <span class="ts-stale" role="status">${spotStatus}</span>`:""}`);
+    <small>${esc(fut.clock)} · ${stale}</small><span class="sr-only"> Yahoo Finance, session change.</span></a>${spot}`
+    :`<button type="button" class="ts-btn" data-kpi="brent" ${r?"":"disabled"}><span class="ts-k">Brent futures · $/bbl</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small><span class="sr-only"> Open Brent chart.</span></button>${brentStale?` <span class="ts-stale" role="status">${spotStatus}</span>`:""}`);
   if(strip)strip.dataset.stale=snapStale||brentStale?"dated":"fresh";
   syncTapePager();
 }
@@ -5419,7 +5427,7 @@ const ISCALE={seen:"red",watch:"amber",absent:"green"};
 function renderScExtra(s){const ind=arr(s.indicators).map(i=>ISCALE[i.status]?{...i,status:ISCALE[i.status]}:i),kd=arr(s.keyDates),dec=s.decisions||{};const has=ind.length||kd.length||arr(dec.policy).length||arr(dec.investors).length;$("scExtraCount").textContent=[ind.length&&ind.length+" indicators",kd.length&&kd.length+" dates"].filter(Boolean).join(" · ");
   $("scExtraCard").hidden=!has;if(!has)return;
   const now=Date.now();
-  $("scExtra").innerHTML=`${ind.length?`<div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>At assessment</th><th>Threshold</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr data-ind="${esc(i.name)}"><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="At assessment">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the EIA dated spot price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}, a physical benchmark that is published with a lag and often differs from the front-month contract.</div>`:""}</td><td data-l="Threshold">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
+  $("scExtra").innerHTML=`${ind.length?`<div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>At assessment</th><th>Threshold</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr data-ind="${esc(i.name)}"><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="At assessment">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the latest front-month futures price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}.</div>`:""}</td><td data-l="Threshold">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="margin-top:2px">${isFinite(dd)?(dd===1?"tomorrow":dd===-1?"yesterday":dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
   ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For market and risk analysis</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
 function soWhat(b){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
@@ -5782,7 +5790,8 @@ getSiteJson("data/fiscal-breakevens.json").then(data=>{
   renderC();
 });
 let commodityCheckedAt;
-const refreshFiscalBrent=()=>commodities.latest("brent").then(observation=>{
+const refreshFiscalBrent=()=>Promise.all(["brent","jkm","egp"].map(id=>commodities.latest(id))).then(([observation,jkm,egp])=>{
+  Object.assign(liveKpis,{jkm,egp});
   commodityCheckedAt=observation?.checkedAt;
   fiscalBrent=observation;brentFailed=!observation;applyBrent();
   renderBreakevens();
@@ -5790,7 +5799,7 @@ const refreshFiscalBrent=()=>commodities.latest("brent").then(observation=>{
 });
 refreshFiscalBrent();
 /* Today's live Brent: the delayed front-month futures quote the Markets board shows (data/market-quotes.json, refreshed by the
-   headlines job). Without a quote from the last four days the strip falls back to the EIA spot figure. */
+   headlines job). Without a quote from the last four days the strip falls back to the last settlement. */
 var liveBrent=null;
 function liveBrentNow(){
   const q=liveBrent;if(!q)return null;

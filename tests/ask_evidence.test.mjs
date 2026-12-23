@@ -67,3 +67,10 @@ test("repeated gaps are stated once and an emptied section loses its heading",()
   assert.match(result.a,/Reported claims\nShips were hit \[4\]/);
   assert.doesNotMatch(result.a,/Market observations|99|98 ships|\$11|\u2014/);
 });
+
+test("a date that matches the cited record does not count as an unsupported figure",()=>{
+  const at={...report,n:1,k:"Reported claim",t:"Two tankers hit by naval mines in Hormuz",at:"2026-12-22T21:51:00Z"};
+  const warnings=line=>validate("Reported claims\n"+line,[at]).warnings;
+  for(const ok of ["2 tankers hit mines on 22 Dec 2026 [1].","Tankers hit mines on 23 December [1].","Tankers hit mines on December 22, 2026 [1].","Tankers hit mines, 2026-12-22T21:51:00Z [1]."])assert.equal(warnings(ok),0,ok);
+  for(const bad of ["Tankers hit mines on 21 Dec 2026 [1].","Tankers hit mines on 22 Dec 2025 [1].","3 tankers hit mines on 22 Dec 2026 [1]."])assert.equal(warnings(bad),1,bad);
+});

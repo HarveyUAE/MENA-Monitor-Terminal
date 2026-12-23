@@ -166,7 +166,9 @@ def daily_closes(payload, symbol, currency, offset, now=None):
 
 
 def vendor_url(key):
-    return f"https://www.mubasher.info/markets/{VENUES[key][0]}/"
+    # The Kuwait market page charts only the All-Share index. The Premier index has its own page.
+    page = "indices/01" if key == "kw_premier" else ""
+    return f"https://www.mubasher.info/markets/{VENUES[key][0]}/{page}"
 
 
 def vendor_closes(key, body, now):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish EIA daily spot, U.S. dollar rate and World Bank monthly benchmark histories."""
+"""Publish daily settlement histories, EIA spot oil, U.S. dollar rates and the monthly benchmarks no free daily feed covers."""
 import csv
 import io
 import math
@@ -8,19 +8,50 @@ from datetime import date, datetime, timedelta, timezone
 
 from event_monitor import ROOT, load_json, write_json
 from fetch_feeds import fetch, iso
-from pink_sheet import BENCHMARKS as MONTHLY, LINK as PINK_LINK, PAGE as PINK_PAGE, monthly_prices
+from market_quotes import LIVE, NAMES, contract_symbol, daily_history, splice
+from pink_sheet import BENCHMARKS as PINK, LINK as PINK_LINK, PAGE as PINK_PAGE, monthly_prices
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
 OUTPUT = ROOT / "data/commodities.json"
 BENCHMARKS = {
-    "brent": ("Brent crude", "DCOILBRENTEU", "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"),
-    "wti": ("WTI crude", "DCOILWTICO", "https://www.eia.gov/dnav/pet/hist/RWTCd.htm"),
+    "brent-spot": ("Brent crude spot", "DCOILBRENTEU", "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"),
+    "wti-spot": ("WTI crude spot", "DCOILWTICO", "https://www.eia.gov/dnav/pet/hist/RWTCd.htm"),
     # Dollar rates: the peg anchor for the UAE, Saudi, Qatari, Bahraini and Omani central banks.
     "fed-upper": ("Fed funds target (upper)", "DFEDTARU", "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"),
     "iorb": ("Interest on reserve balances", "IORB", "https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm"),
     "sofr": ("SOFR", "SOFR", "https://www.newyorkfed.org/markets/reference-rates/sofr"),
 }
+# id: (title, unit, live quote key or None, daily history symbol). A row without a live quote shows its last settlement.
+DAILY = {
+    "brent": ("Brent crude", "USD/bbl", "BZ", None),
+    "wti": ("WTI crude", "USD/bbl", "CL", None),
+    "dubai-crude": ("Dubai crude", "USD/bbl", None, "DCB=F"),
+    "ttf": ("Dutch TTF gas", "EUR/MWh", "TTF", None),
+    "jkm": ("Asian LNG (JKM)", "USD/MMBtu", None, "JKM=F"),
+    "henry-hub": ("Henry Hub gas", "USD/MMBtu", "NG", None),
+    "wheat": ("US HRW wheat", "USD/metric ton", "KE", None),
+    "maize": ("Maize", "USD/metric ton", "ZC", None),
+    "soybeans": ("Soybeans", "USD/metric ton", "ZS", None),
+    "palm-oil": ("Palm oil", "USD/metric ton", None, "CPO=F"),
+    "coffee": ("Arabica coffee", "USD/kg", "KC", None),
+    "cocoa": ("Cocoa", "USD/kg", "CC", None),
+    "sugar": ("World sugar", "USD/kg", "SB", None),
+    "gold": ("Gold", "USD/troy oz", "GC", None),
+    "silver": ("Silver", "USD/troy oz", "SI", None),
+    "copper": ("Copper", "USD/metric ton", "HG", None),
+    "aluminium": ("Aluminium", "USD/metric ton", "ALI", None),
+    "iron-ore": ("Iron ore", "USD/metric ton", None, "TIO=F"),
+    "urea": ("Urea, Brazil", "USD/metric ton", None, "UFB=F"),
+    "egp": ("Egyptian pound", "EGP per USD", "EGP", None),
+    "try": ("Turkish lira", "TRY per USD", "TRY", None),
+    "ils": ("Israeli shekel", "ILS per USD", "ILS", None),
+}
+HISTORY_DAYS = 550   # covers the one-year comparison and the pre-war baseline
+# Exchange suffixes for the named contract behind a live quote, used where Yahoo's continuous history is short or stale.
+SUFFIX = {"BZ": "NYM", "NG": "NYM", "ALI": "CMX", "CC": "NYB"}
+# Read monthly: no free daily price exists for these.
+MONTHLY = {key: row for key, row in PINK.items() if key not in DAILY}
 RATE_SOURCES = {
     "fed-upper": ("Board of Governors of the Federal Reserve System via FRED", "Federal Reserve via FRED", "Policy rate"),
     "iorb": ("Board of Governors of the Federal Reserve System via FRED", "Federal Reserve via FRED", "Policy rate"),
@@ -76,6 +107,42 @@ def collect(key, previous, now):
                 "lastSuccessAt": previous.get("lastSuccessAt"), "observations": prior}
 
 
+def collect_daily(key, previous, now, quotes):
+    title, unit, quote, symbol = DAILY[key]
+    symbol, currency, factor = LIVE[quote] if quote else (symbol, "USD", 1)
+    info = {
+        "id": key, "title": title, "type": "Exchange rate" if symbol.endswith("=X") else "Futures", "frequency": "Daily",
+        "unit": unit, "source": "Yahoo Finance, daily settlement", "sourceLabel": "Yahoo Finance",
+        "sourceUrl": f"https://finance.yahoo.com/quote/{symbol}/", "checkedAt": iso(now), **({"quote": quote} if quote else {}),
+    }
+    prior = previous.get("observations", []) if previous.get("unit") == unit and previous.get("frequency") == "Daily" else []
+    try:
+        try:
+            history = daily_history(symbol, currency, factor, now.date())
+        except (KeyError, ValueError):   # Yahoo keeps no continuous history for cocoa; its named contract has one
+            if quote not in SUFFIX:
+                raise
+            history = []
+        contract = (quotes.get(quote) or {}).get("contract", "") if quote in SUFFIX else ""
+        if contract:
+            month, year = contract.split()
+            named = contract_symbol(quote, SUFFIX[quote], int(year), NAMES.index(month) + 1)
+            try:
+                history = splice(history, daily_history(named, currency, factor, now.date()))
+            except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+                print(f"{named}: {type(error).__name__}: {error}")
+        history = [row for row in history if row[0] >= (now.date() - timedelta(days=HISTORY_DAYS)).isoformat()]
+        if len(history) < 200:
+            raise ValueError("Historical response is incomplete")
+        if prior and history[-1][0] < prior[-1][0]:
+            raise ValueError("Latest observation moved backwards")
+        return {**info, "status": "ok", "lastSuccessAt": iso(now), "observations": history}
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        print(f"{key}: {type(error).__name__}: {error}")
+        return {**info, "status": "retained" if prior else "unavailable",
+                "lastSuccessAt": previous.get("lastSuccessAt") if prior else None, "observations": prior}
+
+
 def collect_monthly(previous, now):
     checked = iso(now)
     release, observed, url = None, {}, None
@@ -110,10 +177,12 @@ def collect_monthly(previous, now):
 
 def main():
     previous = {row["id"]: row for row in load_json(OUTPUT).get("series", [])}
+    quotes = load_json(ROOT / "data/market-quotes.json")
     now = datetime.now(timezone.utc)
     with ThreadPoolExecutor(max_workers=len(BENCHMARKS)+1) as pool:
         monthly = pool.submit(collect_monthly, previous, now)
-        rows = list(pool.map(lambda key: collect(key, previous.get(key, {}), now), BENCHMARKS))
+        rows = list(pool.map(lambda key: collect_daily(key, previous.get(key, {}), now, quotes), DAILY))
+        rows.extend(pool.map(lambda key: collect(key, previous.get(key, {}), now), BENCHMARKS))
         rows.extend(monthly.result())
     write_json(OUTPUT, {"version": 1, "series": rows})
     print(" | ".join(f"{row['id']}: {row['status']} ({len(row['observations'])} observations)" for row in rows))

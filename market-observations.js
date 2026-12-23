@@ -26,7 +26,7 @@
     return last?{...last,retained:true}:null;
   }
   function futures(q){
-    return {label:"Brent futures",unit:"USD/bbl",source:"Yahoo Finance BZ=F",
+    return {label:"Brent futures",unit:"USD/bbl",source:"Yahoo Finance",
       value:q?.price,observedAt:q?.at?new Date(q.at*1000).toISOString():"",
       frequency:"Delayed futures",retained:!!q?.retained,checkedAt:q?.checkedAt};
   }

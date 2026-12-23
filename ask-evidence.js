@@ -43,6 +43,26 @@
   const amounts=text=>[...String(text).replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/−/g,"-")
     .matchAll(/(?<![\d.])[-+]?\d+(?:\.\d+)?\s*(?:%|percent\b)?/gi)]
     .map(m=>m[0].trim().replace(/\s*(?:percent|%)$/i,"%"));
+  /* The model is told to date its claims, and a record's date lives in its own field, not its headline. A date that matches
+     a cited record (UTC or Dubai day) is therefore supported; any other date is left in place and checked like a figure. */
+  const MONTH="jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+  const DATE=/\b\d{4}-\d{2}-\d{2}(?:T[\d:.]+(?:Z|[+-]\d\d:\d\d)?)?|\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:,?\s+(\d{4}))?\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4})\b)?/gi;
+  const recordDays=r=>{
+    const at=String(r.at||""),ms=Date.parse(at);
+    if(!Number.isFinite(ms))return [];
+    return at.includes("T")?[ms,ms+4*3600e3].map(t=>new Date(t).toISOString().slice(0,10)):[at.slice(0,10)];
+  };
+  function withoutCitedDates(body,cited){
+    const days=cited.flatMap(recordDays);
+    return body.replace(DATE,(match,d1,m1,y1,m2,d2,y2)=>{
+      const day=d1||d2,month=m1||m2,year=y1||y2;
+      const iso=month?"-"+String(MONTH.indexOf(month.toLowerCase())+1).padStart(2,"0")+"-"+day.padStart(2,"0"):match.slice(0,10);
+      return days.some(x=>month?x.endsWith(iso)&&(!year||x.startsWith(year)):x===iso)?" ":match;
+    });
+  }
+  // "Two tankers" in a headline supports "2 tankers" in the answer.
+  const WORDS="zero one two three four five six seven eight nine ten eleven twelve".split(" ");
+  const spelled=text=>(String(text).toLowerCase().match(/[a-z]+/g)||[]).map(w=>WORDS.indexOf(w)).filter(n=>n>0).map(String);
   function validate(text,records){
     const refs=references(records),byId=new Map(refs.map(r=>[r.n,r]));
     let section="",warnings=0;
@@ -59,7 +79,7 @@
       const body=claim.replace(/\[\d+\]/g,"");
       if(ids.some(id=>!byId.has(id))||/\[[^\]]*\d/.test(body))return warn("The reference is not in the source list.");
       const cited=ids.map(n=>byId.get(n));
-      const numbers=amounts(body);
+      const numbers=amounts(withoutCitedDates(body,cited));
       const forecast=/forecast/.test(section);
       const fact=/fact|observation/.test(section);
       const recordsOfType=k=>cited.filter(r=>r.k===k);
@@ -100,7 +120,7 @@
       }
       if(/\bbrent\b/i.test(body)&&/\b(now|today|current(?:ly)?|live)\b/i.test(body))
         return warn("A current Brent price requires a dated market observation.");
-      const supported=new Set(cited.flatMap(r=>amounts(r.t)));
+      const supported=new Set(cited.flatMap(r=>[...amounts(r.t),...spelled(r.t)]));
       if(numbers.some(n=>!supported.has(n)))return warn("The figures are not in the cited records.");
       return line;
     }).filter(line=>line!==null);
