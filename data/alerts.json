@@ -1,6 +1,98 @@
 {
- "generated": "2026-12-23T16:15:52Z",
+ "generated": "2026-12-23T16:30:49Z",
  "alerts": [
+  {
+   "key": "efa54751a0",
+   "eventId": "83101f2d49",
+   "title": "Third oil tanker hits mine, burns in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 4 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T07:41:02Z",
+   "updated": "2026-12-23T16:30:09Z",
+   "url": "https://en.mehrnews.com/news/250306/Third-oil-tanker-hits-mine-burns-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "ef3ef66d00",
+   "eventId": "ef3ef66d00",
+   "title": "UKMTO #259 · Attack · Northern Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IQ",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T06:03:33Z",
+   "updated": "2026-12-23T16:25:14Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=61747889-5225-4b26-b896-167fb8bea568"
+  },
+  {
+   "key": "7aa7f48dfb",
+   "eventId": "7aa7f48dfb",
+   "title": "Egypt refuses entry to hundreds approved for urgent medical evacuation from Gaza",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "EG",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T16:22:03Z",
+   "updated": "2026-12-23T16:22:03Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/egypt-refuses-entry-hundreds-approved-urgent-medical-evacuation-gaza"
+  },
   {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
@@ -65,6 +157,36 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5"
   },
   {
+   "key": "098af9de82",
+   "eventId": "098af9de82",
+   "title": "Vandals Strike Historic Ezidi Shrine In Western Kurdistan For Second Time",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T16:12:25Z",
+   "updated": "2026-12-23T16:12:25Z",
+   "url": "https://www.kurdistan24.net/en/story/962326/vandals-strike-historic-ezidi-shrine-in-western-kurdistan-for-second-time"
+  },
+  {
    "key": "fd46cfad9b",
    "eventId": "fd46cfad9b",
    "title": "US oil majors eye return to Iraq reshaped by Chinese investment",
@@ -125,6 +247,37 @@
    "first": "2026-12-23T15:47:55Z",
    "updated": "2026-12-23T15:47:55Z",
    "url": "https://english.aawsat.com/node/5356079"
+  },
+  {
+   "key": "f63ae40834",
+   "eventId": "f63ae40834",
+   "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New York Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T15:43:28Z",
+   "updated": "2026-12-23T15:43:28Z",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB1YTg2MmM1cHNFTERhU1o5OXRST2FtNERNNWJCb3E0MFhGckFrNlR3YzFxZzR3UENHcUJnSlFXTDVaenZxWnpxNHltRjAtS1Nhc21Od3laUFNzbE9pX3huT29oOXJDY1cyczdpU3BUeV9maWJLYllVQlVBVlE1OXc?oc=5"
   },
   {
    "key": "acd451b27c",
@@ -281,9 +434,9 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-arabia-offers-host-talks-two-state-solution"
   },
   {
-   "key": "d63bc2f661",
+   "key": "f13728ee8e",
    "eventId": "0c4c0ab913",
-   "title": "Oil falls 3% after Trump says no immediate plans for Iran strikes",
+   "title": "Trump Says No Immediate Iran Strike Plan as Tanker Attacks Push Oil Higher",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -291,30 +444,30 @@
     "IR",
     "IL",
     "AE",
-    "CN",
-    "LB"
+    "CN"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 18,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "Bloomberg"
+     "Bloomberg",
+     "Financial Times"
     ],
     "outlets": 18,
     "origins": 2,
+    "speaker": "Trump",
     "independentCount": 17,
-    "label": "Confirmed by 17 newsrooms"
+    "label": "Attributed to Trump, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-23T00:39:40Z",
+   "first": "2026-12-23T00:57:38Z",
    "updated": "2026-12-23T15:26:37Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/oil-falls-3-after-trump-says-no-immediate-plans-iran-strikes"
+   "url": "https://www.bloomberg.com/news/videos/2026-12-23/horizons-middle-east-africa-12-23-2026-video"
   },
   {
    "key": "598075b210",
@@ -410,36 +563,6 @@
    "url": "https://yemenonline.info/special-reports/14955"
   },
   {
-   "key": "7dec2040e8",
-   "eventId": "7dec2040e8",
-   "title": "Egypt refuses entry to hundreds approved for urgent medical evacuation from Gaza",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "EG",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T15:09:19Z",
-   "updated": "2026-12-23T15:09:19Z",
-   "url": "https://www.middleeasteye.net/news/egypt-refuses-entry-hundreds-approved-urgent-medical-evacuation-gaza"
-  },
-  {
    "key": "e248373b78",
    "eventId": "e248373b78",
    "title": "Two vessels in Iraqi waters targeted amid growing maritime attacks",
@@ -499,95 +622,6 @@
    "first": "2026-12-23T14:40:36Z",
    "updated": "2026-12-23T14:40:36Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVTJ4X0F5SXdwSnhaU1J5c3FiclBWaHg0OVgyTEU4V0tTd3dtLXVmcFdWYzR4TkotdWxVNU5kSmpJRll3Y3VtbjlFMDZLMmZIMG41UV9yeVg5ckQtYU5SWlZtMFRQeGZBTTliT1ZMUjV6TEVsZ3FrLVhFemVsSXhJQmNuWWQ5R3RfcTdwTm9QNzJQMFd2WGNtb0NadHJZNWhScGkxdzRKWTVrQXNIV2E4T0lsYlUwcnhS0gG-AUFVX3lxTE9YSGZyNTBNT3NueHRuRk9DX2JNMWxpTkpqQ1pCNnZaVUdKeW9YdWZFdFhtSDIzWG40ZXhNMUdDNXk2SXhteGpBRFpxTHA1bW1zX1VMMUVXQ2pXTHU4QllMWDMwMzZMdmJQV3hIblVyMTRYUGd5dXkxVmQtZWV0YnlZVnhWY0dmSWRfaGpLaWRaVW9RUzVadVZSeXFCMUNMcG5PenhiYk9IUENiRkVMVWlXQWtsT2dkcWVKUUNlQXc?oc=5"
-  },
-  {
-   "key": "af97797c9b",
-   "eventId": "af97797c9b",
-   "title": "Iran says natural gas carrier catches fire after hitting sea mine in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T14:35:13Z",
-   "updated": "2026-12-23T14:35:13Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-natural-gas-carrier-catches-fire-after-hitting-sea-mine-in-hormuz/4168863"
-  },
-  {
-   "key": "6d67087c44",
-   "eventId": "6d67087c44",
-   "title": "Israeli forces abduct 5 people in Syria’s Quneitra",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T14:22:56Z",
-   "updated": "2026-12-23T14:22:56Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-abduct-5-people-in-syria-s-quneitra/4168851"
-  },
-  {
-   "key": "823be10bdd",
-   "eventId": "823be10bdd",
-   "title": "Student Arrested During Trip to Iran Amid Protests Ordered to Report to Prison Within Five Days",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T14:17:52Z",
-   "updated": "2026-12-23T14:17:52Z",
-   "url": "https://iranwire.com/en/news/161982-student-arrested-during-trip-to-iran-amid-protests-ordered-to-report-to-prison-within-five-days/"
   },
   {
    "key": "fff11df363",
@@ -653,38 +687,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5"
   },
   {
-   "key": "efa54751a0",
-   "eventId": "83101f2d49",
-   "title": "Third oil tanker hits mine, burns in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "OM",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "OilPrice"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T07:41:02Z",
-   "updated": "2026-12-23T12:48:25Z",
-   "url": "https://en.mehrnews.com/news/250306/Third-oil-tanker-hits-mine-burns-in-Strait-of-Hormuz"
-  },
-  {
    "key": "b56e7c02dd",
    "eventId": "b56e7c02dd",
    "title": "Iranian UN-Recognized Refugee in Turkey Faces Deportation and Possible Execution in Iran",
@@ -745,38 +747,6 @@
    "first": "2026-12-23T08:18:57Z",
    "updated": "2026-12-23T12:16:26Z",
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUnV1dDlXNFpFd05VSGV1MFB3ODBycFZGZzdyY01KNjJWdUlEbHRtTERjUnprZVNXbDZZdmxpUGVzVU5HSUtURTdrVGExdWJuelZ2NTNIbFk2TkhaenZYRzh0Q1NMSEUwbGg3Q0JZT29VUlZ0NlFLRnBEazZDSzNXR3VmMUxXUkw5TGp0eHZTYjZYbjlSdFhlenBNc1JCN2RXZGc4NzFTU3JMRjRWUnJiSm80MmFFU29ZWUJ6WlVRSkRsUmdnZ2lNUXdiUDVTNjR4dmc?oc=5"
-  },
-  {
-   "key": "ef3ef66d00",
-   "eventId": "ef3ef66d00",
-   "title": "UKMTO #259 · Attack · Northern Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IQ",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T06:03:33Z",
-   "updated": "2026-12-23T12:09:58Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=61747889-5225-4b26-b896-167fb8bea568"
   },
   {
    "key": "99a0ee1e52",
@@ -933,6 +903,39 @@
    "first": "2026-12-23T10:41:46Z",
    "updated": "2026-12-23T10:41:46Z",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
+  },
+  {
+   "key": "a1d534099e",
+   "eventId": "4a15354001",
+   "title": "Iraq to send delegation to Iran over oil tanker attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "IraqiNews"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T09:22:46Z",
+   "updated": "2026-12-23T10:32:50Z",
+   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks"
   }
  ]
 }
