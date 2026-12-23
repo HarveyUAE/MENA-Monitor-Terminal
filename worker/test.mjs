@@ -1015,3 +1015,61 @@ test("civil collapses stay Humanitarian capped at severity 2 and podcast summari
   assert.equal(dropped.length,0);
 });
 
+
+const quotaEnv = async (extra = {}) => {
+  const {DatabaseSync} = await import("node:sqlite");
+  const db = new DatabaseSync(":memory:");
+  const sql = {exec: (query, ...params) => { const q = db.prepare(query); return /^\s*SELECT/i.test(query) ? {toArray: () => q.all(...params)} : (q.run(...params), {toArray: () => []}); }};
+  const obj = new mod.NewsWire({waitUntil: ctx.waitUntil, storage: {sql, get: async () => undefined, put: async () => {}}});
+  return {db, env: {...env, NEWS_WIRE: {idFromName: n => n, get: () => ({fetch: (url, init) => obj.fetch(new Request(url, init))})}, ...extra}};
+};
+
+test("ask limits are shared by every data centre and survive an empty edge cache", async () => {
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  const {db, env: shared} = await quotaEnv({ASK_DAILY_CAP: "5"});
+  const statuses = [];
+  for (let i = 0; i < 4; i++) { store.clear(); statuses.push((await askPost(shared, undefined, "20.0.0.1")).status); }
+  assert.deepEqual(statuses, [200, 200, 200, 429], "clearing the cache between questions no longer resets the count");
+  assert.equal((await askPost(shared, undefined, "20.0.0.2")).status, 200);
+  assert.equal((await askPost(shared, undefined, "20.0.0.3")).status, 200);
+  const full = await askPost(shared, undefined, "20.0.0.4");
+  assert.deepEqual([full.status, (await full.json()).limit], [429, "site"]);
+  const health = await (await get("/health", shared)).json();
+  assert.deepEqual(health.askToday, {used: 5, cap: 5}, "refused questions are not counted");
+  assert.doesNotMatch(JSON.stringify(db.prepare("SELECT * FROM ask_count").all()), /20\.0\.0/, "no address is stored");
+});
+
+test("parallel questions cannot share the last place", async () => {
+  store.clear();
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  const {env: shared} = await quotaEnv();
+  const statuses = await Promise.all(Array.from({length: 8}, () => askPost(shared, undefined, "21.0.0.1").then(r => r.status)));
+  assert.equal(statuses.filter(s => s === 200).length, 3);
+});
+
+test("counts expire, and one IPv6 network is one visitor", async () => {
+  const {takeQuestion, visitorOf} = await import("./src/quota.js");
+  const {DatabaseSync} = await import("node:sqlite");
+  const db = new DatabaseSync(":memory:");
+  const sql = {exec: (query, ...params) => { const q = db.prepare(query); return /^\s*SELECT/i.test(query) ? {toArray: () => q.all(...params)} : (q.run(...params), {toArray: () => []}); }};
+  assert.equal(visitorOf("2001:db8:0:1::5"), visitorOf("2001:0db8:0:0001:ffff::9"));
+  assert.notEqual(visitorOf("2001:db8:0:1::5"), visitorOf("2001:db8:0:2::5"));
+  assert.equal(visitorOf("1.2.3.4"), "1.2.3.4");
+  const limits = {perMinute: 1, perDay: 2, site: 9}, at = Date.UTC(2026, 11, 23, 10);
+  assert.equal(await takeQuestion(sql, "2001:db8:0:1::5", limits, at), null);
+  assert.equal(await takeQuestion(sql, "2001:db8:0:1::6", limits, at), "minute");
+  assert.equal(await takeQuestion(sql, "2001:db8:0:1::6", limits, at + 61e3), null);
+  assert.equal(await takeQuestion(sql, "2001:db8:0:1::6", limits, at + 122e3), "day");
+  assert.equal(await takeQuestion(sql, "2001:db8:0:1::6", limits, at + 864e5), null);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM ask_salt").get().n, 1);
+});
+
+test("a failing shared count falls back to the edge counters, and an oversized question is refused unread", async () => {
+  store.clear();
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  const broken = {...env, NEWS_WIRE: {idFromName: n => n, get: () => ({fetch: async () => { throw new Error("down"); }})}};
+  const statuses = [];
+  for (let i = 0; i < 4; i++) statuses.push((await askPost(broken, undefined, "22.0.0.1")).status);
+  assert.deepEqual(statuses, [200, 200, 200, 429]);
+  assert.equal((await askPost(env, {...ASK_BODY, padding: "x".repeat(300000)}, "22.0.0.2")).status, 400);
+});
