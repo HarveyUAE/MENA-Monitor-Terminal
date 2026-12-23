@@ -28,6 +28,13 @@ try {
       if (url.includes("data/situation.json")) return route.fulfill({json:{events:[]}});
       return route.continue();
     });
+    // Registered before the page's own listeners, so a test can make one hashchange arrive late.
+    await page.addInitScript(()=>addEventListener("hashchange",e=>{
+      if(!window.holdHashchange)return;
+      window.holdHashchange=false;
+      e.stopImmediatePropagation();
+      setTimeout(()=>dispatchEvent(new HashChangeEvent("hashchange",{oldURL:e.oldURL,newURL:e.newURL})),500);
+    }));
     const mapRoute = base+"#map/24h/w-shipping/26.5,56.3,5?event=";
     await page.goto(mapRoute+"former-4",{waitUntil:"domcontentloaded"});
     const ring = page.locator(fallback?"#mapFallback .arrival-ring":"#mapCanvas .arrival-ring");
@@ -51,7 +58,13 @@ try {
       await page.locator(".mp-popup .mp-reports").waitFor();
       await page.keyboard.press("Escape");
       await page.locator(".mp-popup").waitFor({state:"detached"});
-      await page.goto(mapRoute+"durable-2");
+      // On a busy page the hashchange can arrive after a delayed save of the map view: the save must not drop the
+      // link's story.
+      await page.evaluate(hash=>{
+        window.holdHashchange=true;
+        document.getElementById("mapWindowSel").dispatchEvent(new Event("change",{bubbles:true}));
+        location.hash=hash;
+      },new URL(mapRoute+"durable-2").hash);
       await page.locator(".mp-popup .mp-reports").waitFor();
       await page.setViewportSize({width:390,height:844});
       await panel.locator(".mp-reports summary").click();
