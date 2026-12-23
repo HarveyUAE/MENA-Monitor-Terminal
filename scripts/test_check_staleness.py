@@ -215,3 +215,14 @@ def test_brief_odds_that_disagree_with_the_scenarios_fail(tmp_path, monkeypatch)
     (tmp_path / "desk.json").write_text(json.dumps(desk))
     found = C.consistency_checks(tmp_path, datetime(2026, 12, 23, tzinfo=timezone.utc))
     assert found == ["figures disagree: Armed stalemate: brief says 46%, scenarios say 51%"]
+
+
+def test_ai_brief_panel_odds_are_checked_too(tmp_path):
+    import check_staleness as C
+    desk = {"cols": {"scenarios": [["iran", {"history": [{"p": {"base": 46}}],
+                                             "cases": [{"id": "base", "name": "Armed stalemate", "prob": 51}]}]],
+                     "briefs": [["2026-12-23", {"keyJudgments": [{"t": "Armed stalemate holds at 51%."}]}]]}}
+    (tmp_path / "desk.json").write_text(json.dumps(desk))
+    (tmp_path / "ai-brief.json").write_text(json.dumps({"brief": {"keyJudgments": [{"t": "Armed stalemate holds at 46%."}]}}))
+    found = C.consistency_checks(tmp_path, datetime(2026, 12, 23, tzinfo=timezone.utc))
+    assert found == ["figures disagree: AI daily brief panel: Armed stalemate: brief says 46%, scenarios say 51%"]

@@ -225,13 +225,27 @@ def main():
     tile = sync_kpis(desk, portwatch, now)
     if moved or tile:
         write_json(DATA / "desk.json", desk, separators=(",", ":"), newline=False)
+    # The Today AI daily brief panel reads data/ai-brief.json, a second copy of the brief: keep its odds in step too.
+    ai_moved = 0
+    try:
+        ai = json.loads((DATA / "ai-brief.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        ai = None
+    ai_brief = ai.get("brief") if isinstance(ai, dict) else None
+    if isinstance(ai_brief, dict):
+        before += [f"AI daily brief panel: {line}" for line in mismatches(ai_brief, scenarios)]
+        ai_moved = sync_odds(ai_brief, scenarios)
+        if ai_moved:
+            write_json(DATA / "ai-brief.json", ai, indent=1)
     for line in before:
         print(f"::notice::Brief odds updated. {line}")
     if tile:
         print("::notice::Hormuz tile updated from IMF PortWatch.")
-    if not (moved or tile):
+    if not (moved or tile or ai_moved):
         print("Brief odds and Hormuz tile already match their sources.")
     left = (mismatches(edition, scenarios) if edition else []) + kpi_mismatches(desk, portwatch, now)
+    if isinstance(ai_brief, dict):
+        left += [f"AI daily brief panel: {line}" for line in mismatches(ai_brief, scenarios)]
     for line in left:
         print(f"::warning::Figures still disagree after the update: {line}")
     return 0
