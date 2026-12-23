@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-23T17:17:06Z",
+ "generated": "2026-12-23T17:30:55Z",
  "alerts": [
+  {
+   "key": "b4fb093de0",
+   "eventId": "b4fb093de0",
+   "title": "UN reports record-high Israeli occupier attacks in West Bank in 2026",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T17:26:04Z",
+   "updated": "2026-12-23T17:26:04Z",
+   "url": "https://www.aa.com.tr/en/world/un-reports-record-high-israeli-occupier-attacks-in-west-bank-in-2026/4169028"
+  },
+  {
+   "key": "a1d534099e",
+   "eventId": "4a15354001",
+   "title": "Iraq to send delegation to Iran over oil tanker attacks",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "IraqiNews"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Reported by 6 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T09:22:46Z",
+   "updated": "2026-12-23T17:19:47Z",
+   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks"
+  },
   {
    "key": "25aa874803",
    "eventId": "25aa874803",
@@ -15,65 +78,31 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Arab News"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "developing",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-23T16:13:15Z",
-   "updated": "2026-12-23T17:15:14Z",
+   "updated": "2026-12-23T17:17:26Z",
    "url": "https://www.jpost.com/middle-east/article-919169"
   },
   {
-   "key": "a1d534099e",
-   "eventId": "4a15354001",
-   "title": "Iraq to send delegation to Iran over oil tanker attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "GB",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "IraqiNews"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T09:22:46Z",
-   "updated": "2026-12-23T17:12:22Z",
-   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks"
-  },
-  {
-   "key": "444d1468d7",
-   "eventId": "444d1468d7",
-   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
+   "key": "f5bee54c4c",
+   "eventId": "f5bee54c4c",
+   "title": "Three tankers struck, damaged near Iraqi coast",
    "theatre": "iraq",
-   "tag": "Conflict",
+   "tag": "Shipping",
    "countries": [
     "IQ"
    ],
@@ -84,49 +113,50 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Kurdistan24"
+     "The Jerusalem Post"
     ],
     "outlets": 1,
     "origins": 0,
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "sustained",
+   "phase": "breaking",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T13:57:56Z",
-   "updated": "2026-12-23T17:06:39Z",
-   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
+   "label": "Shipping and energy",
+   "first": "2026-12-23T17:15:14Z",
+   "updated": "2026-12-23T17:15:14Z",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBJU1BybDdmb0U3cXU1Y0ljM3AwRWp5cjMxQlQyZHBUbDVpSy1RM2JhQURKZDczYVNEOEVrM1hGdWxkYlN1bEF5cDZMOVdyUm5NbW01YTFib2xuZHo1?oc=5"
   },
   {
-   "key": "60fd5fe18a",
-   "eventId": "60fd5fe18a",
-   "title": "Saudi Arabia hosts Arab digital government talks",
-   "theatre": "gulf",
-   "tag": "Negotiations",
+   "key": "45593258a1",
+   "eventId": "45593258a1",
+   "title": "UKMTO says another vessel hit near Iraq’s Basra",
+   "theatre": "iraq",
+   "tag": "Shipping",
    "countries": [
-    "SA"
+    "GB",
+    "IQ"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 2,
+    "confirmers": [],
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "speaker": "UKMTO",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-23T15:29:04Z",
-   "updated": "2026-12-23T16:56:58Z",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeEFHblF5c0Uzd2x2RkE3bEo3T1ZvYmJuSm1wX0dlb2F6WTZ0Y2d6SkdZWTJhdUR1WFE1dUNmTWY3TnhzWlBmcndSX2w1VG5xaXh3N1hLN3hrdEthMGRMX3BuOUlOZXpqaDJFc21Vdjc2QWtLMnVxU2preGVLVFlzVnFrRmZqVlhKOUFjWUxIWGZDMkxWaXF5NkNB?oc=5"
+   "first": "2026-12-23T17:12:22Z",
+   "updated": "2026-12-23T17:12:22Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-another-vessel-hit-near-iraqs-basra"
   },
   {
    "key": "dbcd88b7e7",
@@ -388,14 +418,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
      "Shafaq News"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 3,
     "label": "Confirmed by 3 newsrooms"
@@ -405,7 +435,7 @@
    "label": "Shipping and energy",
    "first": "2026-12-23T13:34:00Z",
    "updated": "2026-12-23T16:13:15Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-oil-tankers-attacked-iraqs-basra-port"
   },
   {
    "key": "098af9de82",
@@ -622,37 +652,6 @@
    "first": "2026-12-23T15:31:13Z",
    "updated": "2026-12-23T15:31:13Z",
    "url": "https://amwaj.media/en/media-monitor/irans-new-oil-minister-wins-record-backing-as-war-blockade-squeeze-revenues"
-  },
-  {
-   "key": "598075b210",
-   "eventId": "598075b210",
-   "title": "Gaza donor Fergie Chambers sues Irish authorities over raid",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T15:23:25Z",
-   "updated": "2026-12-23T15:23:25Z",
-   "url": "https://www.newarab.com/news/gaza-donor-fergie-chambers-sues-irish-authorities-over-raid"
   },
   {
    "key": "e248373b78",
