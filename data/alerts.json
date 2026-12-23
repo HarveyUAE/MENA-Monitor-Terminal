@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:30:51Z",
+ "generated": "2026-12-23T21:45:56Z",
  "alerts": [
   {
    "key": "82b2c0e7c0",
@@ -31,6 +31,38 @@
    "first": "2026-12-23T21:34:45Z",
    "updated": "2026-12-23T21:34:45Z",
    "url": "https://yemenonline.info/middle-east/14966"
+  },
+  {
+   "key": "5298cf639b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Doha News"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:37:33Z",
+   "updated": "2026-12-23T21:29:09Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
    "key": "fc9f5a99fb",
@@ -96,7 +128,7 @@
   {
    "key": "6264a6b5b3",
    "eventId": "6264a6b5b3",
-   "title": "Iran army destroys US MQ-1 drone east of Strait of Hormuz",
+   "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -105,23 +137,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
-    "outlets": 2,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
+    "speaker": "state media",
+    "independentCount": 1,
+    "label": "Reported by 3 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-23T11:59:56Z",
    "updated": "2026-12-23T20:59:38Z",
-   "url": "https://en.mehrnews.com/news/250314/Iran-army-destroys-US-MQ-1-drone-east-of-Strait-of-Hormuz"
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
   },
   {
    "key": "444d1468d7",
@@ -341,129 +375,6 @@
    "first": "2026-12-23T16:13:15Z",
    "updated": "2026-12-23T19:50:40Z",
    "url": "https://www.jpost.com/middle-east/article-919169"
-  },
-  {
-   "key": "ef7ea6b0ee",
-   "eventId": "ef7ea6b0ee",
-   "title": "UN reports 2026 record year for Israeli settler attacks in West Bank",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T19:45:27Z",
-   "updated": "2026-12-23T19:45:27Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-reports-2026-record-year-israeli-settler-attacks-west-bank"
-  },
-  {
-   "key": "69eb9593c7",
-   "eventId": "69eb9593c7",
-   "title": "Israeli occupation forces thrust into Syria's Daraa and Quneitra, detain five civilians",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Peninsula"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T19:43:41Z",
-   "updated": "2026-12-23T19:43:41Z",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOeklkeFFqUFVqMS13bUlPc0hrZU5XTHNtVkhTcXlYdGpwNlUzamk5STRGWm9TS09qWUE5azdwcXlOLUNXbG9XTm1qZHJ6VG5WQXNpQzN2NUl1dVFjWlJQeWFseVZ4bmpPWGVtNHlTMVRnYUxET1VMVFdqUWVUejc4T0tac2FubnFfUlB3UFdpMFBUY1czVVk2aXlNOGhJYnIwc3U1YTVQZWlzS2tPNDhjNFRQM2FzTXpXN3N6YXdaYVd5dVhfUG42cjFhR2dfRTA?oc=5"
-  },
-  {
-   "key": "79dad60997",
-   "eventId": "79dad60997",
-   "title": "Maritime attacks not launched from within Iraq: Investigative committee",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T19:40:19Z",
-   "updated": "2026-12-23T19:40:19Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5KTFRUdTJJUFl4WWdKNEwwdzRqYno3NmxtdWE3NzRJcGhFMWtBcjgxeS1yaFpnTkhGY0xRNk04bXBGaWp3WUwxLWcxMVkwcDhJUC1YVjB6OGJsUVdGRU1QY0ZBSQ?oc=5"
-  },
-  {
-   "key": "5298cf639b",
-   "eventId": "b458280f0b",
-   "title": "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Doha News"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 9,
-    "label": "Confirmed by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:37:33Z",
-   "updated": "2026-12-23T18:50:32Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5"
   },
   {
    "key": "60a1f18fa9",
@@ -932,6 +843,97 @@
    "first": "2026-12-23T06:36:00Z",
    "updated": "2026-12-23T13:39:05Z",
    "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
+  },
+  {
+   "key": "b56e7c02dd",
+   "eventId": "b56e7c02dd",
+   "title": "Iranian UN-Recognized Refugee in Turkey Faces Deportation and Possible Execution in Iran",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "TR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T12:31:59Z",
+   "updated": "2026-12-23T12:31:59Z",
+   "url": "https://iranwire.com/en/features/161973-iranian-un-recognized-refugee-in-turkey-faces-deportation-and-possible-execution-in-iran/"
+  },
+  {
+   "key": "99a0ee1e52",
+   "eventId": "68963275d5",
+   "title": "Two LNG Tanker Attacks Near Hormuz Jolt European Gas Market",
+   "theatre": "hormuz",
+   "tag": "Energy",
+   "countries": [
+    "NL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "OilPrice"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T08:55:01Z",
+   "updated": "2026-12-23T12:00:00Z",
+   "url": "https://gcaptain.com/two-lng-tanker-attacks-near-hormuz-jolt-european-gas-market/"
+  },
+  {
+   "key": "84da892eb4",
+   "eventId": "84da892eb4",
+   "title": "Two oil tankers hit mines near Khasab, east of Musandam",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T09:54:10Z",
+   "updated": "2026-12-23T09:54:10Z",
+   "url": "https://en.mehrnews.com/news/250311/Two-oil-tankers-hit-mines-near-Khasab-east-of-Musandam"
   }
  ]
 }
