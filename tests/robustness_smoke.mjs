@@ -32,12 +32,14 @@ const browser = await chromium.launch({
 });
 
 /* A context that serves the repo from disk. `overrides` maps a pathname to a function returning a JSON body. External hosts are blocked. */
-async function makeContext({ vp = { width: 1440, height: 900 }, mobile = false, overrides = {}, counts = null, external = false, js = true } = {}) {
+async function makeContext({ vp = { width: 1440, height: 900 }, mobile = false, overrides = {}, counts = null, external = false, js = true, delay = 0 } = {}) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, ignoreHTTPSErrors: true, timezoneId: 'Asia/Dubai', javaScriptEnabled: js });
   if (!external) await ctx.route(url => url.origin !== ORIGIN, route => route.abort());
-  await ctx.route(url => url.origin === ORIGIN, route => {
+  await ctx.route(url => url.origin === ORIGIN, async route => {
     const url = new URL(route.request().url());
     let p = url.pathname; if (p.endsWith('/')) p += 'index.html';
+    // A slow network: the page and its code arrive first, the data later, as on a phone on a weak signal.
+    if (delay && p.startsWith('/data/')) await new Promise(r => setTimeout(r, delay));
     if (counts && /^\/data\/(desk|feed|situation)\.json$/.test(p)) counts[p.slice(6, -5)]++;
     if (overrides[p]) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(overrides[p]()) });
     const f = path.join(ROOT, p);
@@ -250,7 +252,12 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await page.waitForTimeout(300);
   check((await visit()) === v0, 'review shortcut: u also undoes within the window');
   // single-key shortcuts off
-  await page.evaluate(() => { location.hash = '#overview'; });
+  // Wait for the route to run: it closes open dialogs, so a ? pressed before it lands is undone by it.
+  await page.evaluate(() => new Promise(done => {
+    if (location.hash === '#overview') return done();
+    addEventListener('hashchange', () => setTimeout(done, 50), { once: true });
+    location.hash = '#overview';
+  }));
   await page.keyboard.press('?');
   const kbd = page.locator('#kbdDlg');
   await kbd.waitFor({ state: 'visible' });
@@ -328,15 +335,17 @@ const CLS_PROBE = () => {
   new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; window.__shifts.push([Math.round(e.startTime), e.value, (e.sources || []).slice(0, 3).map(s => name(s.node) + ` y${Math.round(s.previousRect.y)}→${Math.round(s.currentRect.y)}` + (Math.round(s.previousRect.x) !== Math.round(s.currentRect.x) ? ` x${Math.round(s.previousRect.x)}→${Math.round(s.currentRect.x)}` : '')).join(', ')]); } }).observe({ type: 'layout-shift', buffered: true });
 };
 /* ---- 11. layout shift on cold load ---- */
-for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.25]]) {
-  const ctx = await makeContext({ vp, mobile });
+for (const [name, vp, mobile, limit, delay] of [['desktop', { width: 1440, height: 900 }, false, 0.1, 0], ['mobile', { width: 390, height: 844 }, true, 0.25, 0],
+  ['desktop slow data', { width: 1440, height: 900 }, false, 0.1, 1500], ['mobile slow data', { width: 390, height: 844 }, true, 0.25, 1500]]) {
+  const ctx = await makeContext({ vp, mobile, delay });
   const page = await ctx.newPage();
   await page.addInitScript(CLS_PROBE);
   await page.goto(BASE, { waitUntil: 'load' });
   await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 });
   await page.waitForTimeout(3000);
-  const { cls } = await page.evaluate(() => ({ cls: window.__cls }));
-  check(cls < limit, `layout shift: ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})`);
+  const { cls, shifts } = await page.evaluate(() => ({ cls: window.__cls, shifts: window.__shifts }));
+  const worst = shifts.sort((a, b) => b[1] - a[1]).slice(0, 4).map(s => `${s[1].toFixed(3)}@${s[0]}ms ${s[2]}`).join(' | ');
+  check(cls < limit, `layout shift: ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})${cls >= 0.02 ? ' worst: ' + worst : ''}`);
   await page.close(); await ctx.close();
 }
 // News and Markets open steady too: their lists and tables draw into space that is already held for them.
