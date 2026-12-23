@@ -9,7 +9,9 @@ Rules enforced in code (the same ones the Methodology page states):
   - evidence: one source graded B3 or better, or two independent sources; partisan or state media
     alone cannot raise a level;
   - chokepoint floor: Conditional 3, Restricted 4, Closed 5;
-  - a level comes down only after its criterion has not been met for 14 days.
+  - breadth: level 4 needs reports from two days, level 5 from three, each with two independent sources or one
+    official record; a claim that falls short is lowered to the level its reports support;
+  - a level comes down only after its criterion has not been met for 5 days.
 """
 import argparse
 import json
@@ -21,34 +23,45 @@ from pathlib import Path
 from ai_drafts import (NUMBERS, DraftError, Models, extract_json, iso, load_json, now_utc, parse_time,
                        tidy, write_json)
 from digest_quality import independent_sources
+from theatre_merge import canon
 from fetch_feeds import THEATRES, held_news_urls, mentions_held, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 THEATRE_IDS = tuple(sorted(key for key, _ in THEATRES))
 # Must match LVDEF[1..5] in index.html (a test checks this).
 CRITERIA = (
-    "No material incidents; shocks are absorbed without policy change.",
-    "Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact "
-    "and trade, energy and markets are not yet affected.",
-    "Repeated incidents or a live political or security crisis. Buffers are being drawn down and "
-    "policy is reacting, but effects on trade, energy or capital flows stay contained.",
-    "Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that "
-    "disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a "
-    "key variable.",
-    "Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under "
-    "regular attack, or mass-casualty fighting.",
+    "No material incidents. Shocks are absorbed without policy change.",
+    "Rising tension, hostile rhetoric or isolated incidents. Trade, energy and markets are not affected.",
+    "Repeated incidents or a live political, security or economic crisis inside the theatre. Policy is reacting, but trade, energy and capital flows still work.",
+    "Sustained armed violence or repeated strikes inside the theatre, or a blockade, closure or sanctions still in force that are disrupting its own trade, energy flows or payments.",
+    "War on the theatre's own territory or waters: fighting or strikes on most days of the past week that kill people or stop trade on a large scale. One strike, a price rise or a war next door does not count.",
 )
+# What counts as inside each theatre. An event elsewhere, however serious, is not evidence for it.
+SCOPE = {
+    "hormuz": "the Strait of Hormuz, its approaches and the Gulf of Oman shipping lanes",
+    "iran": "Iranian territory, waters and airspace, Iran's nuclear file and the blockade of its ports",
+    "gulf": "the territory and economies of Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman, and OPEC+ policy. "
+            "Attacks on ships at sea belong to hormuz or redsea unless a Gulf state's port, terminal or land was hit",
+    "redsea": "Yemen, the Red Sea, Bab el-Mandeb, the Gulf of Aden and Houthi exchanges with Saudi Arabia",
+    "levant": "Israel, Gaza, the West Bank and Jordan, and Eastern Mediterranean gas",
+    "lebanon": "Lebanon and Syria, including the Golan",
+    "iraq": "Iraqi territory, its oil terminals and the waters off Basra",
+    "sudan": "Sudan and South Sudan",
+    "turkey": "Turkey's politics, economy and forces",
+    "libya": "Libya, Tunisia, Algeria, Morocco and Western Sahara",
+    "nile": "Egypt, Ethiopia, Eritrea and Somalia. The Sudan war belongs to sudan",
+}
 CHOKE = {"hormuz": ("hormuz",), "redsea": ("babelmandeb", "suez")}
 LADDER_FLOOR = {"Open": 0, "Conditional": 3, "Restricted": 4, "Closed": 5}
-HOLD = timedelta(days=14)
+HOLD = timedelta(days=5)
 EVIDENCE_WINDOW = timedelta(days=7)
-PER_THEATRE = 14
+PER_THEATRE = 24
 MIN_INTERVAL = timedelta(hours=5, minutes=30)
 HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
 MODEL_TIMEOUT = 200
 # Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
-METHOD = 2
+METHOD = 3
 HISTORY_WINDOW = timedelta(days=120)
 WEAK_LABELS = {"partisan", "state", "social", "osint"}
 CHANNELS = {"energy", "shipping", "trade", "capital", "security"}
@@ -74,6 +87,20 @@ def evidence_ok(rows):
     return len({name.casefold() for name in independent_sources(candidates)}) >= 2
 
 
+def supported(claim, rows):
+    """The highest level up to the claim that the cited reports are broad enough to carry."""
+    days = {row["publishedAt"][:10] for row in rows}
+    names = [{"source": row["origin"], "title": row.get("title") or "", "summary": row.get("note")}
+             for row in rows if not is_weak(row)]
+    broad = (len({name.casefold() for name in independent_sources(names)}) >= 2
+             or any(row["grade"][:1] == "A" and not is_weak(row) for row in rows))
+    if claim >= 5 and len(days) >= 3 and broad:
+        return 5
+    if claim >= 4 and len(days) >= 2 and broad:
+        return 4
+    return min(claim, 3)
+
+
 def gather_evidence(feed, archive, situation, holds, now):
     """Return {theatre: [rows]} with ids unique across theatres."""
     candidates = []
@@ -82,7 +109,7 @@ def gather_evidence(feed, archive, situation, holds, now):
             "title": row.get("title"), "url": row.get("url"), "publisher": row.get("source"),
             "publishedAt": row.get("publishedAt") or row.get("t"), "origin": row.get("reportingOrigin"),
             "grade": row.get("grade"), "label": row.get("label"), "story": row.get("story"),
-            "note": row.get("summary"), "theatre": row.get("theatre"),
+            "note": row.get("summary"), "theatre": row.get("theatre"), "severity": row.get("severity"),
         })
     for event in situation.get("events", []):
         reports = event.get("reports", [])
@@ -113,10 +140,11 @@ def gather_evidence(feed, archive, situation, holds, now):
         note = re.sub(r"\s+", " ", str(row["note"] or "")).strip()[:200]
         clean = {"title": title, "url": link, "publisher": publisher, "publishedAt": iso(published),
                  "origin": row["origin"] or publisher.split(" (via ", 1)[0], "grade": row["grade"] or "",
-                 "label": row["label"] or "", "story": row["story"], "note": note}
+                 "label": row["label"] or "", "story": row["story"], "note": note,
+                 "severity": row.get("severity") if isinstance(row.get("severity"), (int, float)) else 0}
         matched = {key for key, rx in THEATRES if re.search(rx, f"{title} {note}", re.I)}
         # The collector files unmatched items under "gulf", so trust that tag only when nothing else matches.
-        tag = row["theatre"]
+        tag = canon(row["theatre"])
         if tag in buckets and (tag != "gulf" or not matched):
             matched.add(tag)
         for key in matched:
@@ -125,7 +153,8 @@ def gather_evidence(feed, archive, situation, holds, now):
     number = 0
     for key in THEATRE_IDS:
         ranked = sorted(buckets[key], key=lambda r: r["publishedAt"], reverse=True)
-        ranked.sort(key=lambda r: (not strong(r), GRADE_RANK.get(r["grade"][:1], 3)))
+        # The criteria turn on the gravest events, so those reach the model before routine business news.
+        ranked.sort(key=lambda r: (not strong(r), -min(r["severity"], 4), GRADE_RANK.get(r["grade"][:1], 3)))
         picked, stories = [], {}
         for row in ranked:
             story = row["story"]
@@ -164,7 +193,9 @@ def decide(prior, proposal, rows_by_id, floor, now):
         elif not evidence_ok(rows):
             reasons.append(f"evidence rule failed for proposed level {level}")
         else:
-            claim = level
+            claim = supported(level, rows)
+            if claim < level:
+                reasons.append(f"lowered from {level}: too few days or independent sources for that level")
             met = max(row["publishedAt"] for row in rows)
             for step in range(1, claim + 1):
                 last_met[str(step)] = max(last_met.get(str(step), ""), met)
@@ -221,13 +252,17 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         rows = [{k: row[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")}
                 for row in evidence[key]]
         body = json.dumps(rows, ensure_ascii=False) if rows else 'No reports this week: reply {"level": null}.'
-        blocks.append(f"## {key}\n{body}")
+        blocks.append(f"## {key}\nCovers: {SCOPE[key]}.\n{body}")
     return (
         "Rate each theatre from 1 to 5 against these criteria, using only its numbered reports.\n"
         f"{table}\n"
-        "Rules: take the highest level whose criterion is met by the reports you cite. A criterion needs "
-        "at least one source graded B3 or better, or two independent sources; partisan or state media "
-        "alone cannot raise a level.\n"
+        "Rules: rate only what is happening inside the area the theatre covers. Ignore spillover, price effects, "
+        "statements, anniversaries and wars in other theatres, even when a report mentions them. Take the highest "
+        "level whose criterion is met by the reports you cite. Drones or missiles intercepted over a state's territory "
+        "count as strikes on it. A blockade, siege or occupation counts every day the reports show it still in force, "
+        "even with no new incident. Level 5 needs reports of fighting or strikes from at least three different days, level 4 from "
+        "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "
+        "better, or two independent sources; partisan or state media alone cannot raise a level.\n"
         "For each theatre give: level; criterion (one sentence on how the cited reports meet it); refs "
         "(report ids from that theatre only); trend (up, down or flat); flag (alert, opp or null); line "
         "(at most 280 characters, what is happening now, attributed); gulf (channel: energy, shipping, "

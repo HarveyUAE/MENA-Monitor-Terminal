@@ -68,12 +68,12 @@
   },
   {
    "id": "lebanon",
-   "name": "Lebanon and Hezbollah",
-   "short": "Lebanon",
+   "name": "Lebanon and Syria",
+   "short": "Lebanon and Syria",
    "kind": "Conflict",
    "map": {
-    "lon": 35.8,
-    "lat": 33.9,
+    "lon": 36.6,
+    "lat": 34.4,
     "zoom": 5.5,
     "layer": "default"
    },
@@ -97,38 +97,6 @@
    "area": "Sudan",
    "tvScope": "all",
    "scenario": null
-  },
-  {
-   "id": "syria",
-   "name": "Syria's transition",
-   "short": "Syria",
-   "kind": "Transition",
-   "map": {
-    "lon": 38.6,
-    "lat": 35.2,
-    "zoom": 5.5,
-    "layer": "default"
-   },
-   "storyline": "lebanon-syria",
-   "area": "Levant & Iraq",
-   "tvScope": "levant",
-   "scenario": null
-  },
-  {
-   "id": "opec",
-   "name": "OPEC+ and oil policy",
-   "short": "OPEC+",
-   "kind": "Geoeconomics",
-   "map": {
-    "lon": 46.7,
-    "lat": 24.7,
-    "zoom": 5.5,
-    "layer": "default"
-   },
-   "storyline": "oil-policy",
-   "area": "Gulf",
-   "tvScope": "hormuz",
-   "scenario": "iran"
   },
   {
    "id": "iraq",
@@ -164,7 +132,7 @@
   },
   {
    "id": "gulf",
-   "name": "Gulf states and markets",
+   "name": "Gulf states, oil and markets",
    "short": "Gulf states",
    "kind": "Geoeconomics",
    "map": {
@@ -180,13 +148,13 @@
   },
   {
    "id": "libya",
-   "name": "Libya",
-   "short": "Libya",
+   "name": "Libya and the Maghreb",
+   "short": "Libya and Maghreb",
    "kind": "Fragmentation",
    "map": {
-    "lon": 17.5,
-    "lat": 27.5,
-    "zoom": 5.5,
+    "lon": 8.0,
+    "lat": 29.5,
+    "zoom": 4.8,
     "layer": "default"
    },
    "storyline": "north-africa",
@@ -202,22 +170,6 @@
    "map": {
     "lon": 35.1,
     "lat": 17.0,
-    "zoom": 5.5,
-    "layer": "default"
-   },
-   "storyline": "north-africa",
-   "area": "North Africa",
-   "tvScope": "all",
-   "scenario": null
-  },
-  {
-   "id": "maghreb",
-   "name": "Morocco, Algeria, Western Sahara",
-   "short": "Maghreb",
-   "kind": "Rivalry",
-   "map": {
-    "lon": -6.5,
-    "lat": 29.5,
     "zoom": 5.5,
     "layer": "default"
    },
@@ -269,17 +221,14 @@
    "id": "lebanon-syria",
    "name": "Lebanon and Syria",
    "theatres": [
-    "lebanon",
-    "syria"
+    "lebanon"
    ],
    "thematic": true
   },
   {
    "id": "oil-policy",
    "name": "Oil, OPEC+ and markets",
-   "theatres": [
-    "opec"
-   ],
+   "theatres": [],
    "thematic": true
   },
   {
@@ -295,8 +244,7 @@
    "theatres": [
     "sudan",
     "nile",
-    "libya",
-    "maghreb"
+    "libya"
    ],
    "thematic": true
   },
@@ -335,8 +283,7 @@
    "label": "Levant",
    "theatres": [
     "levant",
-    "lebanon",
-    "syria"
+    "lebanon"
    ]
   }
  },
@@ -354,6 +301,9 @@
  ],
  "merged": {
   "eastmed": "levant",
-  "horn": "nile"
+  "horn": "nile",
+  "opec": "gulf",
+  "syria": "lebanon",
+  "maghreb": "libya"
  }
 }

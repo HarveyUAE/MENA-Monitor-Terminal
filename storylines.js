@@ -24,13 +24,13 @@
       keywords: ["houthi", "red sea", "bab el-mandeb", "sanaa", "yemen", "suez"] },
     { id: "israel-gaza", name: nm("israel-gaza", "Israel, Gaza and the West Bank"), theatres: ["levant"],
       keywords: ["gaza", "west bank", "netanyahu", "eisenkot", "idf", "hamas"] },
-    { id: "lebanon-syria", name: nm("lebanon-syria", "Lebanon and Syria"), theatres: ["lebanon", "syria"],
+    { id: "lebanon-syria", name: nm("lebanon-syria", "Lebanon and Syria"), theatres: ["lebanon"],
       keywords: ["lebanon", "hezbollah", "beirut", "syria", "damascus"] },
-    { id: "oil-policy", name: nm("oil-policy", "Oil, OPEC+ and markets"), theatres: ["opec"],
-      keywords: ["opec", "brent", "crude", "oil price", "central bank", "interest rate"] },
+    { id: "oil-policy", name: nm("oil-policy", "Oil, OPEC+ and markets"), theatres: [],
+      keywords: ["opec", "brent", "crude", "oil price", "oil output", "oil export", "oil market", "barrels", "natural gas", "central bank", "interest rate"] },
     { id: "iraq", name: nm("iraq", "Iraq"), theatres: ["iraq"], keywords: ["iraq", "baghdad", "erbil"] },
-    { id: "north-africa", name: nm("north-africa", "Sudan, Egypt and North Africa"), theatres: ["sudan", "nile", "libya", "maghreb"],
-      keywords: ["sudan", "rsf", "egypt", "libya", "gerd"] },
+    { id: "north-africa", name: nm("north-africa", "Sudan, Egypt and North Africa"), theatres: ["sudan", "nile", "libya"],
+      keywords: ["sudan", "rsf", "egypt", "libya", "gerd", "algeria", "morocco", "tunisia"] },
     { id: "turkey", name: nm("turkey", "Turkey"), theatres: ["turkey"], keywords: ["turkey", "türkiye", "ankara", "erdogan"] }
   ];
   const UNASSIGNED = { id: "unassigned", name: "Unassigned" };

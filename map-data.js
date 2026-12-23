@@ -122,7 +122,7 @@ window.MENA_MAP_DATA = (() => {
   const theatres = {
     levant: [35.2, 31.9], gulf: [52.0, 25.5], iran: [53.7, 32.4], redsea: [40.0, 17.0], iraq: [43.7, 33.2],
     hormuz: [56.25, 26.57], lebanon: [35.86, 33.85], libya: [17.2, 26.3], nile: [33.0, 17.0], sudan: [30.2, 12.86],
-    turkey: [35.24, 38.96], maghreb: [-2.0, 32.0], syria: [38.99, 34.8], emed: [33.5, 33.5],
+    turkey: [35.24, 38.96], emed: [33.5, 33.5],
   };
 
   const chokepoints = [
@@ -130,7 +130,7 @@ window.MENA_MAP_DATA = (() => {
     ["Bab el-Mandeb", 43.33, 12.58, "Southern gate to the Red Sea and the Suez route.", "redsea"],
     ["Suez Canal", 32.33, 30.60, "Links the Red Sea and the Mediterranean; SUMED pipeline runs alongside.", "redsea"],
     ["Bosphorus", 29.06, 41.12, "Black Sea outlet for Russian, Kazakh and Caspian crude.", "turkey"],
-    ["Strait of Gibraltar", -5.60, 35.95, "Atlantic entrance to the Mediterranean.", "maghreb"],
+    ["Strait of Gibraltar", -5.60, 35.95, "Atlantic entrance to the Mediterranean.", "libya"],
   ];
 
   const energy = [

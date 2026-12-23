@@ -84,12 +84,12 @@ def pick_place(title, lang):
 
 PLACE_THEATRE = {
     "Hormuz": "hormuz", "Red Sea": "redsea", "Suez": "redsea", "Gaza": "gaza",
-    "Lebanon": "lebanon", "Syria": "syria", "Iraq": "iraq", "Iran": "iran",
+    "Lebanon": "lebanon", "Syria": "lebanon", "Iraq": "iraq", "Iran": "iran",
     "Israel": "israel", "Palestine": "gaza", "Yemen": "redsea", "Sudan": "sudan",
     "Turkey": "turkey", "Jordan": "jordan", "Saudi Arabia": "gulf", "UAE": "gulf",
     "Qatar": "gulf", "Kuwait": "gulf", "Bahrain": "gulf", "Oman": "gulf",
-    "Egypt": "egypt", "Libya": "libya", "Tunisia": "maghreb", "Algeria": "maghreb",
-    "Morocco": "maghreb",
+    "Egypt": "egypt", "Libya": "libya", "Tunisia": "libya", "Algeria": "libya",
+    "Morocco": "libya",
 }
 
 

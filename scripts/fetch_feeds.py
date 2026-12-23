@@ -545,19 +545,16 @@ NOISE = re.compile(
 THEATRES = [
     ("hormuz", r"\b(Hormuz|UKMTO|JMIC|Khasab|Fujairah|Ras Laffan|Strait of Hormuz)\b"),
     ("redsea", r"\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Jazan|Yanbu|Aden|Suez|Djibouti|Eritrea\w*)\b"),
-    ("opec", r"\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Aramco OSP)\b"),
     ("iran", r"\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Pezeshkian|Isfahan|Natanz|Fordow|nuclear)\b"),
     ("levant", r"\b(Israel\w*|Gaza|West Bank|Netanyahu|Jerusalem|IDF|Knesset|Jordan\w*|Amman|Hamas|Palestin\w*|Cyprus|Eastern Mediterranean|Leviathan|Karish|EastMed)\b"),
-    ("lebanon", r"\b(Lebanon|Lebanese|Hezbollah|Beirut|UNIFIL|Litani)\b"),
-    ("syria", r"\b(Syria\w*|Damascus|Aleppo|Idlib|Latakia|Golan)\b"),
+    ("lebanon", r"\b(Lebanon|Lebanese|Hezbollah|Beirut|UNIFIL|Litani|Syria\w*|Damascus|Aleppo|Idlib|Latakia|Golan)\b"),
     ("iraq", r"\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra|Kirkuk)\b"),
     ("sudan", r"\b(Sudan\w*|Khartoum|RSF|SAF|Darfur|El Fasher|Port Sudan)\b"),
     ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Ankara|PKK|lira)\b"),
-    ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC)\b"),
+    ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC|Morocco|Moroccan|Algeria\w*|Tunisia\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
     ("nile", r"\b(Egypt\w*|Cairo|Nile|GERD|Aswan|Egyptian pound|Somali\w*|Ethiopia\w*|Addis Ababa|Mogadishu)\b"),
-    ("maghreb", r"\b(Morocco|Moroccan|Algeria\w*|Tunisia\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
     # A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
-    ("gulf", r"\b(Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses))\b"),
+    ("gulf", r"\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses))\b"),
 ]
 # Topic tags. Internal keys stay stable for stored data; the front end shows Conflict as Security, Shipping as
 # Maritime and Markets as Macro and markets. There is no catch-all: an item that fits no topic is "Other" and the
@@ -738,14 +735,13 @@ def relevance_keep(title, source="", url="", summary="", label=""):
 def classify_theatre(title, desc):
     """Theatre from the headline first. The summary is consulted only when the headline names no theatre but
     does carry a region anchor or a market-transmission term, so a passing mention in a summary cannot move an
-    unrelated story. With no match the fallback is the Gulf theatre (the front end has no generic theatre),
-    or opec for an oil headline."""
+    unrelated story. With no match the fallback is the Gulf theatre (the front end has no generic theatre)."""
     best = classify_scored(title, "", THEATRES, "")
     if not best and (STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title)):
         best = classify_scored("", desc, THEATRES, "")
     if best:
         return best
-    return "opec" if re.search(r"\b(oil|crude|LNG|OPEC\+?|Brent)\b", title, re.I) else "gulf"
+    return "gulf"
 
 
 def theatre_matched(title, desc=""):
@@ -1885,7 +1881,7 @@ def material_kind(members, countries, theatre, tag_, sev, profile, lead=None):
     kinetic = any(re.search(r"\b" + KINETIC + r"\b", t, re.I) for t in titles)
     if gcc and sev >= 3 and kinetic and tag_ == "Conflict":
         return "gcc-security"
-    if sev >= 4 and (theatre in {"hormuz", "redsea", "opec"} or tag_ in {"Shipping", "Energy"}) and (
+    if sev >= 4 and (theatre in {"hormuz", "redsea"} or tag_ in {"Shipping", "Energy"}) and (
             lead is None or ENERGY_OR_SHIPPING.search(titles[0]) or kinetic):
         return "shipping-energy"
     if tag_ == "Sanctions" and sev >= 3 and (gcc or "IR" in countries) and any(
@@ -1894,7 +1890,7 @@ def material_kind(members, countries, theatre, tag_, sev, profile, lead=None):
     return None
 
 
-GULF_THEATRES = {"gulf", "hormuz", "redsea", "opec"}
+GULF_THEATRES = {"gulf", "hormuz", "redsea"}
 
 
 def touches_gulf(kind, countries, theatre, profile=None):
@@ -1911,12 +1907,17 @@ EXPOSURE_FACTOR = {"gulf-direct": 1.35, "gulf-transmission": 1.15, "regional": 1
 ENERGY_OR_SHIPPING = re.compile(r"\b(?:oil|crude|Brent|LNG|gas field|refiner\w*|pipelines?|tankers?|shipping|vessels?|freight|OPEC\+?)\b", re.I)
 
 
+# Oil prices and OPEC+ policy sit in the Gulf theatre, but a price headline that names no Gulf state is transmission.
+OIL_POLICY = re.compile(r"\b(?:OPEC\+?|Brent|WTI|oil quota|production ceiling|output cut|crude price|oil price)s?(?!\w)", re.I)
+
+
 def exposure_of(countries, theatre, tag_, assigned=True, title=""):
     """How directly a story touches the Gulf: gulf-direct (GCC territory, waters or assets), gulf-transmission
     (oil, shipping, Iran, the Red Sea route) or regional. An unmatched story's Gulf fallback theatre does not count."""
-    if GCC_STATES.intersection(countries or ()) or (assigned and theatre in {"gulf", "hormuz"}):
+    if GCC_STATES.intersection(countries or ()) or (
+            assigned and (theatre == "hormuz" or theatre == "gulf" and not OIL_POLICY.search(title or ""))):
         return "gulf-direct"
-    if (assigned and theatre in {"redsea", "opec", "iran"}) or tag_ in {"Energy", "Shipping"} or "IR" in (countries or ()) \
+    if (assigned and theatre in {"redsea", "iran"}) or tag_ in {"Energy", "Shipping"} or "IR" in (countries or ()) \
             or ENERGY_OR_SHIPPING.search(title or ""):
         return "gulf-transmission"
     return "regional"

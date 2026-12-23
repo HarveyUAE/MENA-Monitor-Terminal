@@ -110,7 +110,7 @@ test("cron dispatches secondary collectors only at their UTC slots", async () =>
   const env = {GITHUB_TOKEN: "t", GITHUB_REPO: "o/r"};
   upstreamReply = () => new Response(null, {status: 204});
   const secondary = async time => (await dispatchRefresh(env, new Date(time))).slice(2);
-  assert.deepEqual(await secondary("2026-12-03T06:00:00Z"), [["refresh-research.yml", 204]]);
+  assert.deepEqual(await secondary("2026-12-03T06:00:00Z"), [["refresh-research.yml", 204], ["daily-brief.yml", 204]]);
   assert.deepEqual(await secondary("2026-12-03T06:15:00Z"), [["refresh-calendar.yml", 204]]);
   assert.deepEqual(await secondary("2026-12-03T09:15:00Z"), [["theatre-levels.yml", 204]]);
   assert.deepEqual(await secondary("2026-12-03T09:30:00Z"),

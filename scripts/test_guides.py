@@ -8,7 +8,7 @@ from fetch_feeds import Holds, held_guide_sources, moderation_url
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "guides"
 ID = re.compile(r"^[a-z][a-z0-9-]+$")
-EXPECTED = set("iran hormuz redsea levant lebanon sudan syria opec iraq turkey gulf libya nile maghreb".split())
+EXPECTED = set("iran hormuz redsea levant lebanon sudan iraq turkey gulf libya nile".split())
 
 
 def load(name):
@@ -17,7 +17,7 @@ def load(name):
 
 def test_all_guides_are_indexed_and_claim_references_resolve():
     guides = load("index")["guides"]
-    assert len(guides) == 14
+    assert len(guides) == 11
     assert {row["id"] for row in guides} == EXPECTED
     for menu in guides:
         guide = load(menu["id"])

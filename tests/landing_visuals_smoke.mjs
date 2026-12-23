@@ -86,7 +86,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 14 days shows no past start dates (${tn.join(', ')})`);
     // P2
     check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
-    check(await page.locator('#tsSecondary [data-dive]').count() === 8 && await page.locator('#todayReportsShelf').isVisible() && await page.locator('#todayBreakevens').isVisible(), `${name}: Deep Dives Studio, secondary theatres, reports shelf and fiscal breakevens sit on Today`);
+    check(await page.locator('#tsSecondary [data-dive]').count() === 5 && await page.locator('#todayReportsShelf').isVisible() && await page.locator('#todayBreakevens').isVisible(), `${name}: Deep Dives Studio, secondary theatres, reports shelf and fiscal breakevens sit on Today`);
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
     // Impact by scenario sits inside Band 5 Quadrant 4 and stays folded until asked for.
     check(await page.locator('#todayImpact').evaluate(d => d.open) === false, `${name}: impact by scenario starts folded on Today`);

@@ -31,7 +31,7 @@ try {
     });
     await page.goto(new URL("#reports",base).href);
     await page.getByRole("heading",{name:"Theatre guides",exact:true}).waitFor();
-    assert.equal(await page.locator("#guideLibrary a[href^='#reports/theatre/']").count(),14);
+    assert.equal(await page.locator("#guideLibrary a[href^='#reports/theatre/']").count(),11);
     assert(loaded.every(path=>path.endsWith("/index.json")),"the guide library should not load all dossiers");
     const first=page.getByRole("link",{name:/The US–Iran war and Israel's role/});
     await first.focus();
@@ -55,17 +55,17 @@ try {
       await page.waitForURL("**/#reports/theatre/iran/disagreements");
     }
     await page.goto(new URL("#reports",base).href);
-    await page.getByRole("link",{name:/Maghreb and Western Sahara/}).click();
-    await page.getByRole("heading",{name:"Maghreb and Western Sahara",exact:true}).waitFor();
+    await page.getByRole("link",{name:/Libya and the Maghreb/}).click();
+    await page.getByRole("heading",{name:"Libya and the Maghreb",exact:true}).waitFor();
     await page.getByRole("link",{name:"Theatre profile",exact:true}).click();
     await page.getByRole("dialog").getByText(/Maghreb/).first().waitFor();
     await page.goBack();
-    await page.getByRole("heading",{name:"Maghreb and Western Sahara",exact:true}).waitFor();
+    await page.getByRole("heading",{name:"Libya and the Maghreb",exact:true}).waitFor();
     await page.goto(new URL("#theatres",base).href);
     const links=page.locator("#thGrid tr[data-th] .th-dive");
     await links.first().waitFor();
     const targets=await links.evaluateAll(els=>els.map(a=>[a.closest("tr").dataset.th,a.hash]));
-    assert.equal(targets.length,14);
+    assert.equal(targets.length,11);
     for(const [id,hash] of targets)assert.equal(hash,"#reports/theatre/"+id);
     await page.locator('#thGrid [data-th="iran"] .th-dive').click();
     await page.waitForURL("**/#reports/theatre/iran");

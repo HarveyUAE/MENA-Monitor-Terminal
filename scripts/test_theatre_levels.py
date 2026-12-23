@@ -40,7 +40,7 @@ class DecideTests(unittest.TestCase):
         return tl.decide(before, proposal, {r["id"]: r for r in rows}, floor, NOW)
 
     def test_raise_with_strong_source(self):
-        result = self.decide(prior(3), claim(4), [row(1)])
+        result = self.decide(prior(3), claim(4, (1, 2)), [row(1, "A1"), row(2, published=ago(days=1))])
         self.assertEqual(result["level"], 4)
         self.assertEqual(result["lastMet"]["4"], ago(hours=2))
         self.assertIn("criterion 4 met", result["reasons"])
@@ -50,18 +50,32 @@ class DecideTests(unittest.TestCase):
         two = [row(1, "C3", origin="A"), row(2, "C3", origin="B")]
         self.assertIsNone(self.decide(prior(3), claim(5, (1, 2)), two)["level"])
         two[1]["title"] = "Witnesses report damage after air strike"
-        self.assertEqual(self.decide(prior(3), claim(5, (1, 2)), two)["level"], 5)
+        self.assertEqual(self.decide(prior(3), claim(3, (1, 2)), two)["level"], 3)
         partisan = [row(1, "C3", "partisan", "A"), row(2, "C3", "state", "B")]
         self.assertEqual(self.decide(prior(3), claim(5, (1, 2)), partisan)["level"], None)
         # A report belonging to another theatre is not in rows_by_id and cannot support a claim.
         self.assertEqual(self.decide(prior(3), claim(5, (99,)), [row(1)])["level"], None)
 
-    def test_fourteen_day_hold(self):
-        held = self.decide(prior(5, met_days=10), claim(3), [row(1)])
+    def test_breadth_caps_a_claim(self):
+        days = lambda *n: [row(i, "B2", origin=o, title=f"Report {o}", published=ago(days=d)) for i, (o, d) in enumerate(zip("ABC", n), 1)]
+        level = lambda rows, top=5: self.decide(prior(2), claim(top, [r["id"] for r in rows]), rows)["level"]
+        self.assertEqual(level(days(0, 1, 2)), 5)
+        self.assertEqual(level(days(0, 1, 1)), 4)
+        self.assertEqual(level(days(0, 0, 0)), 3)
+        self.assertEqual(level(days(0, 1, 2), 4), 4)
+        one = days(0, 1, 2)
+        for r in one:
+            r["origin"], r["title"] = "Reuters", "Strike reported"
+        self.assertEqual(level(one), 3)
+        one[0]["grade"] = "A1"   # an official record stands on its own
+        self.assertEqual(level(one), 5)
+
+    def test_five_day_hold(self):
+        held = self.decide(prior(5, met_days=4), claim(3), [row(1)])
         self.assertEqual(held["level"], 5)
         self.assertTrue(held["reasons"][0].startswith("held at 5"))
-        self.assertEqual(self.decide(prior(5, met_days=15), claim(3), [row(1)])["level"], 3)
-        self.assertEqual(self.decide(prior(5, met_days=15), None, [])["level"], None)
+        self.assertEqual(self.decide(prior(5, met_days=6), claim(3), [row(1)])["level"], 3)
+        self.assertEqual(self.decide(prior(5, met_days=6), None, [])["level"], None)
 
     def test_floor_and_since(self):
         result = self.decide(prior(4), claim(2), [row(1)], floor=4)
@@ -144,8 +158,8 @@ class RunTests(unittest.TestCase):
         self.assertEqual(self.run_check(), "written")
         out = json.loads((self.dir / "theatre-levels.json").read_text())
         self.assertEqual(set(out["theatres"]), set(tl.THEATRE_IDS))
-        self.assertEqual(out["theatres"]["iraq"]["level"], 4)
-        self.assertEqual(out["summary"], {"agree": 0, "higher": 2, "lower": 0, "unassessed": 12})  # iraq claim, hormuz floor
+        self.assertEqual(out["theatres"]["iraq"]["level"], 3)
+        self.assertEqual(out["summary"], {"agree": 1, "higher": 1, "lower": 0, "unassessed": 9})  # iraq claim capped at 3, hormuz floor
         self.assertEqual(out["history"], [])  # a first rating is not a change
         self.assertEqual((self.dir / "desk.json").read_bytes(), desk)
 

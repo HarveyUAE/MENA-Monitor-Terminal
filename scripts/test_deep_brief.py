@@ -1,0 +1,111 @@
+"""The deep brief keeps fact and analysis apart, sends a bad line back once, and never publishes an unsupported one."""
+import json
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+import deep_brief as deep
+from ai_drafts import DraftError, iso, without_repeats
+
+NOW = datetime(2026, 12, 23, 4, tzinfo=timezone.utc)
+PLACES = {"iran": "Tehran", "gulf": "Kuwait", "levant": "Gaza", "iraq": "Basra", "sudan": "Darfur"}
+TARGETS = {"Tehran": "refinery", "Kuwait": "airbase", "Gaza": "hospital", "Basra": "terminal", "Darfur": "convoy"}
+
+
+def report(i, theatre, place, tag="Conflict"):
+    return {"t": iso(NOW - timedelta(hours=2)), "title": f"Strike number {i}1 hits {place} {TARGETS[place]} {i}", "source": "Reuters",
+            "url": f"https://example.com/{theatre}/{i}", "label": "regional", "theatre": theatre, "tag": tag, "grade": "B2",
+            "summary": f"A strike hit the {place} {TARGETS[place]}, number {i}1 this month, officials in {place} said on Tuesday.",
+            "eventKey": f"{theatre}{i}", "severity": 4}
+
+
+def store(tmp_path):
+    items = [report(i, theatre, place) for theatre, place in PLACES.items() for i in range(1, 4)]
+    files = {"feed": {"items": items, "events": []}, "desk": {"cols": {}}, "wire-archive": {}, "calendar": {}, "calendar-regional": []}
+    for name, data in files.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+
+
+class Model:
+    """Answers each section from the reports in its prompt, with one bad line, then an overview."""
+    def __init__(self, title="Strikes hit targets from Tehran to Darfur"):
+        self.calls, self.repairs, self.title = 0, 0, title
+
+    def complete(self, prompt, max_tokens):
+        self.calls += 1
+        place = next((p for p in PLACES.values() if f"hits {p}" in prompt), "Tehran")
+        if "failed a check" in prompt:
+            self.repairs += 1
+            assert "numbers not in the cited reports: 999" in prompt or "no report" in prompt
+            return json.dumps({"points": [{"t": f"A strike hit the third {place} {TARGETS[place]}, officials said.", "why": "It could raise insurance costs.", "s": [3]}]}), "m"
+        if "You are the editor" in prompt:
+            return json.dumps({
+                "title": self.title, "titleS": [1, 2, 3, 4, 5, 6, 7, 8, 9], "bottomLine": "Strikes hit several depots. That could raise costs for the Gulf.", "bottomS": [1],
+                "change": "The strikes are wider than before.", "changeS": [1], "onePara": "Depots were hit across the region.", "oneS": [1],
+                "keyJudgments": [{"t": "More strikes are likely this week.", "conf": "moderate", "why": "Several depots were hit.", "flip": "A truce.", "s": [1]},
+                                 {"t": "A wider war is unlikely.", "conf": "low", "why": "No troops have moved.", "flip": "A mobilisation.", "s": [4]},
+                                 {"t": "Losses will likely reach 77 depots.", "conf": "low", "why": "x", "flip": "y", "s": [2]}],
+                "gulf": [{"channel": "energy", "t": "Fuel supply could tighten.", "s": [1]}], "investors": [{"t": "Insurers may raise premiums.", "s": [2]}],
+                "policy": [], "overrated": [], "underrated": [], "watch": ["Whether strikes resume."], "questions": ["Who fired?"]}), "m"
+        return json.dumps({"points": [
+            {"t": f"Officials in {place} said a strike hit {TARGETS[place]} 1.", "why": "This could disrupt supply.", "s": [1]},
+            {"t": f"A second {place} {TARGETS[place]} burned after a strike.", "why": "Prices rose.", "s": [2]},
+            {"t": f"A strike hit the third {place} {TARGETS[place]}, killing 999.", "why": "It could raise insurance costs.", "s": [3]}]}), "m"
+
+
+def test_sections_are_checked_repaired_and_assembled(tmp_path):
+    store(tmp_path)
+    model = Model()
+    assert deep.write_brief(tmp_path, model, NOW, set()) == "written"
+    saved = json.loads((tmp_path / "ai-brief.json").read_text())
+    brief = saved["brief"]
+    assert (saved["version"], brief["depth"], brief["date"]) == (2, "deep", "2026-12-23")
+    assert len(brief["sections"]) == 5 and model.repairs == 5
+    text = json.dumps(brief)
+    assert "999" not in text and "77" not in text
+    points = brief["sections"][0]["points"]
+    assert points[0]["why"] and "why" not in points[1]           # an unconditional reading is dropped, the fact stays
+    assert all(0 <= s < len(brief["sources"]) for section in brief["sections"] for p in section["points"] for s in p["s"])
+    assert [j["conf"] for j in brief["keyJudgments"]] == ["moderate", "low"]
+    assert without_repeats(brief) == brief                        # publishing leaves the analysis in place
+    assert deep.write_brief(tmp_path, model, NOW + timedelta(hours=2), set()) == "fresh"
+
+
+def test_a_weak_overview_keeps_the_previous_brief(tmp_path):
+    store(tmp_path)
+    (tmp_path / "feed.json").write_text(json.dumps({"items": [report(1, "iran", "Tehran"), report(2, "iran", "Tehran")]}))
+    with pytest.raises(DraftError, match="checked points"):
+        deep.write_brief(tmp_path, Model(), NOW, set())
+    assert not (tmp_path / "ai-brief.json").exists()
+
+
+def test_an_ungrounded_title_falls_back_to_a_real_headline(tmp_path):
+    store(tmp_path)
+    deep.write_brief(tmp_path, Model(title="Zanzibar falls to 500 raiders"), NOW, set())
+    assert json.loads((tmp_path / "ai-brief.json").read_text())["brief"]["title"].startswith("Strike number")
+
+
+def test_checks_name_the_fault():
+    rows = [{"title": "Houthis claim attack on Jazan port", "note": "", "publisher": "Reuters", "state": False}]
+    assert deep.problems("The Houthis hit Jazan port.", [0], rows) == ["the reports are claims or denials, but the line states them as fact"]
+    assert not deep.problems("The Houthis claimed an attack on Jazan port.", [0], rows)
+    assert "numbers" in deep.problems("The Houthis claimed 40 attacks on Jazan port.", [0], rows)[0]
+    assert "Zanzibar" in deep.problems("The Houthis claimed an attack near Zanzibar.", [0], rows)[0]
+    assert deep.why_problems("Prices rose.", [0], rows) == ["analysis must be conditional (could, may, likely, if)"]
+
+
+def test_due_times():
+    deep_doc = lambda made, day: {"generatedAt": iso(made), "brief": {"depth": "deep", "date": day}}
+    morning = datetime(2026, 12, 23, 1, 5, tzinfo=timezone.utc)   # 05:05 in Dubai
+    assert deep.due(deep_doc(morning - timedelta(hours=11), "2026-12-22"), morning, False)
+    assert not deep.due(deep_doc(morning - timedelta(hours=9), "2026-12-22"), morning - timedelta(hours=1), False)
+    assert not deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=8), False)
+    assert deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=9), False)
+    assert deep.due({"generatedAt": iso(morning - timedelta(hours=2)), "brief": {"date": "2026-12-23"}}, morning, False)
+
+
+def test_suspected_attackers_are_not_stated_as_settled():
+    rows = [{"title": "Tanker struck by unknown projectile off Basra", "note": "Experts say Iran is likely behind it.", "publisher": "Reuters", "state": False}]
+    stated = deep.problems("Iranian forces are attacking tankers off Basra.", [0], rows)
+    assert any("suspected" in p for p in stated)
+    assert not deep.problems("Experts said Iran was likely behind the attack on a tanker off Basra.", [0], rows)

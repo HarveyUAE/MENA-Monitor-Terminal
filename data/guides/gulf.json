@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "gulf",
-  "title": "GCC economic spillovers",
-  "question": "How does the same shock affect Gulf public finances, business and households differently?",
+  "title": "GCC economies and oil policy",
+  "question": "How do OPEC+ policy and the war shock reach Gulf public finances, business and households?",
   "reviewed": "2026-12-12",
   "sources": {
     "imf": {
@@ -27,6 +27,30 @@
       "date": "2026",
       "kind": "Dataset",
       "url": "https://unctad.org/system/files/official-document/rmt2026overview_en.pdf",
+      "language": "en"
+    },
+    "june": {
+      "title": "Ministerial meeting, June 2026",
+      "publisher": "OPEC",
+      "date": "2026-06-07",
+      "kind": "Document",
+      "url": "https://www.opec.org/pr-detail/605-7-june-2026.html",
+      "language": "en"
+    },
+    "nov": {
+      "title": "Ministerial meeting, November 2026",
+      "publisher": "OPEC",
+      "date": "2026-11-29",
+      "kind": "Document",
+      "url": "https://www.opec.org/pr-detail/628-29-november-2026.html",
+      "language": "en"
+    },
+    "market": {
+      "title": "Oil Market Report",
+      "publisher": "International Energy Agency",
+      "date": "2026-12-11",
+      "kind": "Dataset",
+      "url": "https://www.iea.org/reports/oil-market-report-december-2026",
       "language": "en"
     }
   },
@@ -90,6 +114,53 @@
       ]
     },
     {
+      "id": "oil-policy",
+      "title": "OPEC+ and oil supply",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "Read the collective target, any voluntary adjustment and estimates of actual crude production as distinct quantities. The 29 November statement reaffirmed the cooperation framework and monitoring mandate. Check the applicable member table and effective month for a supply assessment.",
+          "sources": [
+            "nov",
+            "june",
+            "market"
+          ]
+        },
+        {
+          "text": "The December 2016 Declaration of Cooperation linked OPEC and non-OPEC partners. The framework coordinates targets and monitoring while members retain their national production decisions and face different fiscal needs and operating constraints.",
+          "sources": [
+            "nov",
+            "june"
+          ]
+        },
+        {
+          "text": "The wider ministerial group sets the framework. The Joint Ministerial Monitoring Committee reviews market conditions and production. National producers operate the wells and export terminals. IEA market reporting supplies an independent way to examine actual production and inventories.",
+          "sources": [
+            "june",
+            "nov",
+            "market"
+          ]
+        },
+        {
+          "text": "A gap between target and output can reflect compensation for earlier overproduction, capacity limits or disruptions. A tanker loading is an export observation. It becomes evidence about production only when viewed alongside storage, refinery demand and the correct product definition.",
+          "sources": [
+            "june",
+            "nov",
+            "market",
+            "energy"
+          ]
+        },
+        {
+          "text": "Look for an effective-date change in the official target and a durable move in measured production. If exports recover while production stays flat, check inventories or a reopening route before calling it a coordinated supply increase.",
+          "sources": [
+            "nov",
+            "market",
+            "energy"
+          ]
+        }
+      ]
+    },
+    {
       "id": "outlook",
       "title": "What could change next",
       "reviewed": "2026-12-12",
@@ -107,6 +178,15 @@
   ],
   "milestones": [
     {
+      "id": "gulf-oil-policy-2016-12-10-1",
+      "date": "2016-12-10",
+      "title": "Cooperation framework",
+      "text": "OPEC and non-OPEC producers sign the Declaration of Cooperation.",
+      "sources": [
+        "nov"
+      ]
+    },
+    {
       "id": "gulf-2025-12-06-1",
       "date": "2025-12-06",
       "title": "Pre-war macro baseline",
@@ -123,11 +203,28 @@
       "sources": [
         "transits"
       ]
+    },
+    {
+      "id": "gulf-oil-policy-2026-06-07-2",
+      "date": "2026-06-07",
+      "title": "Target and monitoring reaffirmed",
+      "text": "The ministerial statement extends the agreed overall crude level through year-end 2026.",
+      "sources": [
+        "june"
+      ]
+    },
+    {
+      "id": "gulf-oil-policy-2026-11-29-3",
+      "date": "2026-11-29",
+      "title": "Framework reaffirmed",
+      "text": "The ministerial meeting reiterates the monitoring arrangements.",
+      "sources": [
+        "nov"
+      ]
     }
   ],
   "related": [
     "hormuz",
-    "iran",
-    "opec"
+    "iran"
   ]
 }

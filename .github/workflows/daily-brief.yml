@@ -1,0 +1,50 @@
+name: Deep daily brief
+
+# Gemini writes the day's brief section by section (scripts/deep_brief.py), first due at 05:00 Dubai and refreshed
+# nine hours later. A run that is not due ends in seconds. brief_fallback.py, in refresh-headlines.yml, publishes it.
+# If this fails for 14 hours, ai-drafts.yml writes the short brief instead. No Claude task feeds the site.
+on:
+  schedule:
+    - cron: "9 1-13 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Write a new brief now, even if today's is recent"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Write the brief
+        timeout-minutes: 24
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AI_MODELS: ${{ vars.AI_MODELS }}
+          DEEP_GEMINI_MODELS: ${{ vars.DEEP_GEMINI_MODELS }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/deep_brief.py ${{ inputs.force && '--force' || '' }}
+      - name: Publish the brief
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai-brief.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh the deep daily brief"
+          bash scripts/publish_snapshot.sh

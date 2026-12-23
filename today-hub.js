@@ -255,7 +255,7 @@
   let currentDiveId = "gulf", diveToken = 0, secOpen = false;
   const guideCache = new Map();
 
-  const SECONDARY_THEATRES = ["lebanon", "sudan", "syria", "opec", "turkey", "libya", "nile", "maghreb"];
+  const SECONDARY_THEATRES = ["lebanon", "sudan", "turkey", "libya", "nile"];
   const PRIORITY_THEATRES = ["gulf", "hormuz", "iran", "redsea", "iraq", "levant"];
 
   const safeAgo = iso => {

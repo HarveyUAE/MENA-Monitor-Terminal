@@ -964,8 +964,8 @@ def drop_implication_repeats(brief):
 def without_repeats(brief, prob_sets=()):
     """Return a published brief with repeated points and sentences removed, and judgments that mix scenario sets
     dropped. Used again when it is published."""
-    if not isinstance(brief, dict) or not isinstance(brief.get("sections"), list):
-        return brief
+    if not isinstance(brief, dict) or not isinstance(brief.get("sections"), list) or brief.get("depth") == "deep":
+        return brief  # deep_brief.py removes its own repeats and keeps analysis that builds on a point
     out = {**brief, "sections": drop_repeats(brief["sections"], sentences(brief.get("bottomLine")))}
     if isinstance(out.get("keyJudgments"), list):
         judgments = []
