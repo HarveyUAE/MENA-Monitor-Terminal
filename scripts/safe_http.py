@@ -10,6 +10,7 @@ import functools
 import http.client
 import ipaddress
 import socket
+import time
 import urllib.error
 import urllib.request
 import zlib
@@ -17,6 +18,7 @@ from urllib.parse import urlsplit
 
 MAX_BODY_BYTES = 8_000_000
 MAX_DECOMPRESSED_BYTES = 32_000_000
+MAX_BODY_SECONDS = 60
 
 
 class FetchError(OSError):
@@ -160,12 +162,24 @@ def bounded_decompress(data, encoding, limit=MAX_DECOMPRESSED_BYTES):
     return out
 
 
-def read_capped(response, limit):
-    """Read at most ``limit`` bytes and raise, rather than silently truncate, when the body is longer."""
-    data = response.read(limit + 1)
+def read_capped(response, limit, seconds=MAX_BODY_SECONDS):
+    """Read at most ``limit`` bytes and raise, rather than silently truncate, when the body is longer.
+
+    The socket timeout restarts with every byte received, so a server that sends one at a time could hold a job
+    for hours. ``seconds`` limits the whole body."""
+    deadline = time.monotonic() + seconds
+    data = bytearray()
+    while len(data) <= limit:
+        # read1 returns what has arrived; read would wait inside one call for the whole chunk.
+        chunk = response.read1(min(65536, limit + 1 - len(data)))
+        if not chunk:
+            break
+        data += chunk
+        if time.monotonic() > deadline:
+            raise FetchError(f"response not finished after {seconds} seconds")
     if len(data) > limit:
         raise FetchError(f"response larger than {limit} bytes")
-    return data
+    return bytes(data)
 
 
 def open_url(request, timeout=25):

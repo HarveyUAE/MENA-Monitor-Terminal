@@ -45,6 +45,25 @@ jobs:
       - name: Syntax check inline scripts in index.html
         run: python3 scripts/check_inline_scripts.py index.html
 
+  # Blocking, unlike the other browser checks: it needs no CDN, and a failure means publisher text can run as script.
+  injection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Install Playwright (not a project dependency)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Publisher text cannot inject markup
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fsS -o /dev/null http://localhost:8765/ && break; sleep 0.5; done
+          node tests/injection_smoke.mjs http://localhost:8765/
+
   # Non-blocking at first (continue-on-error): browser smokes are slower and depend on a CDN and Chromium.
   # Once they have run green for a while, drop continue-on-error to make them a required check.
   browser-smokes:

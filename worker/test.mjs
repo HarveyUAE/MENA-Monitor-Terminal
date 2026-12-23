@@ -17,7 +17,7 @@ globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), ini
 const mod = await import("./src/index.js");
 const worker = mod.default;
 // Aircraft copies are also held in memory, so an emptied cache has to empty both.
-store.clear = () => { Map.prototype.clear.call(store); mod.clearAdsbMemory(); };
+store.clear = () => { Map.prototype.clear.call(store); mod.clearMemory(); };
 const {ASK_SYSTEM, askInput} = mod;
 const {wireNoise, firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
 // One Google News query for the fallback tests. The shipped WIRE_FEEDS no longer contain any.
@@ -697,6 +697,11 @@ test("a rate-limited data centre serves the aircraft copy another one fetched", 
   await settle();
   store.clear(); adsbRestReset();
   upstreamReply = () => new Response(null, {status:429});
+  calls.length = 0;
+  assert.equal((await (await get("/adsb/mil", shared)).json()).stale, undefined);
+  assert.equal(calls.length, 0, "a copy fetched moments ago elsewhere is current here too");
+  disk.get("aircraft").fetchedAt = new Date(Date.now() - 300e3).toISOString();
+  store.clear(); adsbRestReset();
   const r = await get("/adsb/mil", shared), body = await r.json();
   assert.equal(r.status, 200);
   assert.equal(body.stale, true);
@@ -744,7 +749,7 @@ test("shared collector coordinates cold reads, persists across restarts and expi
   obj = new mod.NewsWire(state);
   assert.deepEqual(await (await read()).json(), editions[0]);
   assert.equal(calls.length,WIRE_FEEDS.length + 1);
-  const shared = {...env, NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:url=>obj.fetch(new Request(url))})}};
+  const shared = {...env, NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:(url,init)=>obj.fetch(new Request(url,init))})}};
   await get("/wire",shared);
   await settle();
   const url = editions[0].items[0].url;
@@ -794,7 +799,7 @@ test("SQLite headline history retains earlier wording, bounds writes, expires an
     return {toArray:()=>rows};
   }};
   const obj = new mod.NewsWire({storage:{get:async()=>undefined,sql}});
-  const cfg = {...env,NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:url=>obj.fetch(new Request(url))})}};
+  const cfg = {...env,NEWS_WIRE:{idFromName:n=>n,get:()=>({fetch:(url,init)=>obj.fetch(new Request(url,init))})}};
   const x = {url:"https://example.org/test",title:"Coalition schedules confidence vote",source:"Example",t:iso(2),theatre:"Israel"};
   const now = Date.now();
   const search = async (q,e=cfg) => (await get("/wire/search?q="+encodeURIComponent(q),e)).json();
@@ -963,8 +968,9 @@ test("search spans fresh scheduled-only and uncapped fast reports without inflat
   assert.equal(edition.sources.omitted,run*10-250);
   assert.equal((await read("health")).contributingFeeds,run);
   assert.ok(!edition.items.some(x=>x.source===regional.source));
-  assert.deepEqual((await read("search?q=Sudan")).items.map(x=>x.url),[regional.url]);
-  const iran = (await read("search?q=Iran")).items;
+  const find = async q => (await obj.fetch(new Request("https://wire.internal/search", {method:"POST", body:JSON.stringify({q, ip:"40.0.0.1"})}))).json();
+  assert.deepEqual((await find("Sudan")).items.map(x=>x.url),[regional.url]);
+  const iran = (await find("Iran")).items;
   assert.equal(iran.length,50);
   assert.equal(iran[0].url,"https://example.org/0");
   assert.equal(iran.at(-1).url,"https://example.org/49");
@@ -1103,24 +1109,37 @@ test("the cron renews an ageing aircraft copy, retries a refusal on the next run
   assert.equal((await (await get("/adsb/mil", bound)).json()).ac[0].hex, "new");
 });
 
-test("history search is limited per visitor and stops at a daily row budget", async t => {
-  let now = Date.UTC(2026, 11, 23, 10);
+test("history search is limited per visitor, and the day's rows survive the object leaving memory", async t => {
+  const {DatabaseSync} = await import("node:sqlite");
+  let now = Date.UTC(2026, 11, 23, 10), scans = 0, rowsRead = 10;
   t.mock.method(Date, "now", () => now);
-  let scans = 0, rowsRead = 10;
-  const sql = {exec: query => ({toArray: () => { if (/sqlite_master/.test(query)) return [{name: "headlines"}]; scans++; return []; }, rowsRead})};
-  const obj = new mod.NewsWire({storage: {get: async () => undefined, sql}});
-  const cfg = {...env, NEWS_WIRE: {idFromName: n => n, get: () => ({fetch: url => obj.fetch(new Request(url))})}};
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE headlines (url TEXT, title TEXT, source TEXT, published TEXT, theatre TEXT, seen INTEGER)");
+  const sql = {exec: (query, ...params) => {
+    if (/WITH revisions/.test(query)) scans++;
+    const rows = db.prepare(query).all(...params);
+    return {toArray: () => rows, rowsRead};
+  }};
+  const urls = [];
+  // A new object for every request: nothing may depend on memory.
+  const cfg = {...env, NEWS_WIRE: {idFromName: n => n, get: () => ({fetch: (url, init) => { urls.push(url);
+    return new mod.NewsWire({storage: {get: async () => undefined, sql}}).fetch(new Request(url, init)); }})}};
   const search = async ip => (await worker.fetch(new Request("https://w.example/wire/search?q=iran", {headers: {"CF-Connecting-IP": ip}}), cfg, ctx)).status;
   const statuses = [];
-  for (let i = 0; i < 22; i++) statuses.push(await search("2001:db8:0:1::" + i));
-  assert.deepEqual(statuses.slice(18), [200, 200, 429, 429], "one IPv6 network is one visitor");
-  assert.equal(scans, 20, "a refused search reads nothing");
+  for (let i = 0; i < 12; i++) statuses.push(await search("2001:db8:0:1::" + i));
+  assert.deepEqual(statuses.slice(8), [200, 200, 429, 429], "one IPv6 network is one visitor");
+  assert.equal(scans, 10, "a refused search does not read the table");
   assert.equal(await search("30.0.0.1"), 200, "other visitors are unaffected");
-  now += 60000; rowsRead = 2000000;
+  let answered = 10;
+  for (let m = 0; m < 10; m++) { now += 60000; for (let i = 0; i < 10; i++) if (await search("2001:db8:0:1::1") === 200) answered++; }
+  assert.equal(answered, 60, "one visitor cannot use up everyone's day");
+  rowsRead = 2000000;
   assert.equal(await search("30.0.0.1"), 200);
   assert.equal(await search("30.0.0.2"), 429, "the day's rows are spent");
-  now += 86400000;
+  now += 86400000; rowsRead = 10;
   assert.equal(await search("30.0.0.2"), 200);
+  assert.ok(!urls.some(u => /iran|30\.0|2001/.test(u)), "neither the words nor the address reach a logged URL");
+  assert.doesNotMatch(JSON.stringify(db.prepare("SELECT * FROM ask_count").all()), /30\.0|2001/, "no address is stored");
 });
 
 // caches.default is a no-op on *.workers.dev, where this worker is served.
@@ -1133,6 +1152,9 @@ test("limits hold when the edge cache stores nothing", async t => {
   calls.length = 0;
   for (let i = 0; i < 3; i++) { await get("/adsb/emg"); await settle(); }
   assert.equal(calls.length, 3, "three squawk codes, asked for once");
+  calls.length = 0;
+  for (let i = 0; i < 3; i++) { await get("/outages"); await settle(); }
+  assert.equal(calls.length, 1, "keyed upstreams are not asked once per visitor");
   // A date no other test uses, so the count for the day starts at zero.
   t.mock.method(Date.prototype, "toISOString", () => "2099-01-01T00:00:00.000Z");
   upstreamReply = () => new Response("data: {}\n\n");
@@ -1154,4 +1176,12 @@ test("a long answer may outlast the wait for its first byte", async t => {
   while (!expire) await new Promise(r => setImmediate(r));
   t.mock.timers.tick(30001);
   assert.equal((await waiting).status, 502, "a model that never starts is still given up on");
+});
+
+test("a hold also covers other copies of the held headline", () => {
+  const row = (url, title) => ({url, title});
+  const data = {items: [row("https://news.google.com/rss/articles/x", "Ministry denies closing the port - Example"),
+    row("https://example.org/port", "Ministry denies closing the port"), row("https://example.org/other", "Another report entirely here")]};
+  const kept = applyHolds(data, {MENA_HELD_NEWS_URLS: JSON.stringify(["https://news.google.com/rss/articles/x"])}).items;
+  assert.deepEqual(kept.map(r => r.url), ["https://example.org/other"]);
 });

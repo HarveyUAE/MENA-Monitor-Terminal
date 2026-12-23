@@ -1,5 +1,5 @@
 import {recordEdition,searchHistory} from "./history.js";
-import {takeQuestion,questionsToday,visitorOf} from "./quota.js";
+import {takeQuestion,questionsToday,takeSearch,addSearchRows} from "./quota.js";
 // MENA Risk Terminal edge worker (Cloudflare Workers, no dependencies).
 //
 // Routes (all GET unless noted; every response carries CORS for ALLOWED_ORIGIN):
@@ -28,7 +28,7 @@ const ADSB_TTL = {mil: 180, emg: 600, point: 300}; // seconds a fresh copy is se
 const ADSB_SHARED_MS = 11 * 60000; // age at which the cron renews the shared military copy
 const ADSB_REST_MS = 60000; // after an upstream 429 a target rests this long
 const adsbRest = new Map(); // target -> epoch ms until which upstream is not called (per isolate)
-export const resetAdsbBreaker = () => { adsbRest.clear(); adsbMemory.clear(); pointWindow.count = 0; };
+export const resetAdsbBreaker = () => { adsbRest.clear(); memory.clear(); pointWindow.count = 0; };
 const ADSB_PROBES = ["mil", "emg", "sqk/7500", "sqk/7600", "sqk/7700"];
 // The system prompts live here, not in the page: the browser sends only structured data (a question and desk
 // context, or news records) and cannot supply or replace the instructions. index.html keeps a copy for the
@@ -49,14 +49,19 @@ const ASK_TOTAL_MS = 120000; // and to finish, so a long answer is not cut off a
 const POINT_MISSES_PER_HOUR = 30; // distinct /adsb/point upstream calls this data centre will make per hour
 // The edge cache does nothing on *.workers.dev, so every limit counted there needs a copy in memory as well.
 const pointWindow = {hour: 0, count: 0};
-const adsbMemory = new Map(); // key -> {until, data}: the aircraft copies, for the same reason
-const ADSB_MEMORY_ENTRIES = 60;
-export const clearAdsbMemory = () => adsbMemory.clear();
+const memory = new Map(); // key -> {until, data}: a copy of each cached upstream answer, for the same reason
+const MEMORY_ENTRIES = 60;
+export const clearMemory = () => memory.clear();
+const remember = (key, data, seconds) => {
+  memory.delete(key);
+  memory.set(key, {until: Date.now() + seconds * 1000, data});
+  if (memory.size > MEMORY_ENTRIES) memory.delete(memory.keys().next().value);
+};
+const remembered = key => { const held = memory.get(key); return held && held.until > Date.now() ? held.data : null; };
 const UPSTREAM_MS = 12000;
 // Each history search reads the whole seven-day table, and the free plan allows five million rows a day across
 // the account. Running out would also stop the news collector and the Ask AI count.
-const SEARCHES_PER_MINUTE = 20; // per visitor
-const SEARCH_ROWS_PER_DAY = 2000000;
+const SEARCH_LIMITS = {perMinute: 10, perDay: 60, rowsPerDay: 2000000}; // the first two are per visitor
 
 export default {
   async fetch(request, env, ctx) {
@@ -90,8 +95,8 @@ export default {
         if (query.length < 3 || query.length > 100 || query.split(/\s+/).length > 8)
           return json({error:"Use 3 to 100 characters and up to eight terms"},cors,0,400);
         const stub = env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
-        const res = await stub.fetch("https://wire.internal/search?q=" + encodeURIComponent(query) +
-          "&visitor=" + encodeURIComponent(visitorOf(request.headers.get("CF-Connecting-IP") || "unknown")));
+        const res = await stub.fetch("https://wire.internal/search", {method: "POST", // in the body, so neither is logged with the URL
+          body: JSON.stringify({q: query, ip: request.headers.get("CF-Connecting-IP") || "unknown"})});
         if (res.status === 429) return json({error:"rate_limited"},cors,0,429);
         if (!res.ok) return json({error:"History unavailable"},cors,0,503);
         const history = await res.json();
@@ -146,12 +151,15 @@ function json(data, cors, maxAge, status = 200) {
 
 // Edge cache keyed on a synthetic URL so different routes never collide.
 async function cached(key, seconds, ctx, produce, shouldCache = () => true) {
+  const held = remembered("route/" + key);
+  if (held) return held;
   const cache = caches.default;
   const req = new Request("https://mena-cache.internal/" + key);
   const hit = await cache.match(req);
   if (hit) return hit.json();
   const data = await produce();
   if (shouldCache(data)) {
+    remember("route/" + key, data, seconds);
     ctx.waitUntil(cache.put(req, new Response(JSON.stringify(data), {headers: {"Cache-Control": `public, max-age=${seconds}`}})));
   }
   return data;
@@ -195,6 +203,7 @@ async function adsb(path, cors, ctx, env) {
     try {
       const held = await (await adsbObject(env).fetch("https://wire.internal/aircraft")).json();
       if (held?.data?.ac && Date.now() - Date.parse(held.fetchedAt) < ADSB_GOOD_TTL * 1000 && !(good && good.fetchedAt >= held.fetchedAt)) good = held;
+      if (good && Date.now() - Date.parse(good.fetchedAt) < ttl * 1000) return json(good.data, cors, 60);
     } catch { /* the direct request below still runs */ }
   }
   const stale = () => json({...good.data, stale: true, fetchedAt: good.fetchedAt}, cors, 0);
@@ -255,17 +264,13 @@ async function adsbEmergencies() {
 }
 
 async function cacheGet(key) {
-  const held = adsbMemory.get(key);
-  if (held && held.until > Date.now()) return held.data;
+  const held = remembered(key);
+  if (held) return held;
   const hit = await caches.default.match(new Request("https://mena-cache.internal/" + key));
   return hit ? hit.json() : null;
 }
 function cachePut(key, data, seconds) {
-  if (key.startsWith("adsb")) {
-    adsbMemory.delete(key);
-    adsbMemory.set(key, {until: Date.now() + seconds * 1000, data});
-    if (adsbMemory.size > ADSB_MEMORY_ENTRIES) adsbMemory.delete(adsbMemory.keys().next().value);
-  }
+  if (key.startsWith("adsb")) remember(key, data, seconds); // the counters and the last dispatch belong to every copy
   return caches.default.put(new Request("https://mena-cache.internal/" + key),
     new Response(JSON.stringify(data), {headers: {"Cache-Control": `public, max-age=${seconds}`}}));
 }
@@ -554,13 +559,20 @@ export function heldUrls(env) {
   if (!Array.isArray(values) || !values.every(v => typeof v === "string" && moderationUrl(v))) throw new Error("Invalid MENA_HELD_NEWS_URLS");
   return new Set(values.map(moderationUrl));
 }
+const titleKey = title => {
+  const text = String(title || "").replace(/\s+[-|–—]\s+[^-|–—]{2,60}$/, "").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, "");
+  return text.length >= 12 ? text : "";
+};
 export function applyHolds(data, env) {
   const holds = heldUrls(env);
   if (!holds.size) return data;
-  const items = data.items.filter(item => {
+  const held = item => {
     const key = moderationUrl(item.url);
-    return !holds.has(key) && !holds.has(key.split("#", 1)[0]);
-  });
+    return holds.has(key) || holds.has(key.split("#", 1)[0]);
+  };
+  // The same headline at another address is the same story, as in title_key() of the collector.
+  const titles = new Set(data.items.filter(held).map(item => titleKey(item.title)).filter(Boolean));
+  const items = data.items.filter(item => !held(item) && !titles.has(titleKey(item.title)));
   return {...data, items, count: Math.min(items.length, 250)};
 }
 
@@ -1225,17 +1237,6 @@ export class NewsWire {
     }
   }
 
-  // Held in memory only: no address is stored, and an object busy enough to need the limit is not evicted.
-  searchRefused(visitor, now = Date.now()) {
-    const day = Math.floor(now / 86400000), minute = Math.floor(now / 60000);
-    if (this.searches?.day !== day) this.searches = {day, rows: 0};
-    if (this.searches.minute !== minute) { this.searches.minute = minute; this.searches.visitors = new Map(); }
-    if (this.searches.rows >= SEARCH_ROWS_PER_DAY) return true;
-    const used = this.searches.visitors.get(visitor) || 0;
-    this.searches.visitors.set(visitor, used + 1);
-    return used >= SEARCHES_PER_MINUTE;
-  }
-
   refresh() {
     if (!this.pending) {
       this.pending = this.rebuild().finally(() => { this.pending = null; });
@@ -1278,8 +1279,9 @@ export class NewsWire {
       });
     }
     if (url.pathname === "/search") {
-      if (this.searchRefused(url.searchParams.get("visitor") || "unknown")) return Response.json({error:"rate_limited"},{status:429});
-      const items = searchHistory(this.state.storage.sql,url.searchParams.get("q"),Date.now(),rows=>{ this.searches.rows += rows; });
+      const {sql} = this.state.storage, {q, ip} = await request.json();
+      if (await takeSearch(sql, String(ip), SEARCH_LIMITS)) return Response.json({error:"rate_limited"},{status:429});
+      const items = searchHistory(sql, String(q), Date.now(), rows => addSearchRows(sql, rows));
       return Response.json({windowHours:168,count:items.length,items});
     }
     const scheduled = url.pathname === "/refresh";

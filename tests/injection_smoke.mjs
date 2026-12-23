@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 const base = new URL(process.argv[2] || "http://localhost:8765/");
 const root = new URL("../", import.meta.url);
 const MARKUP = `"'><img src=x data-injected onerror=window.__ran=1>`;
+const LIVE = "Live wire row";
 const VIEWS = ["overview", "overview/changes", "wires", "situation", "signals", "theatres", "theatres/hormuz", "theatres/iran/news",
   "countries", "scorecards", "scorecards/SA", "scenarios", "markets", "markets/calendar", "exposure", "map", "brief", "reports",
   "alerts", "tv", "method", "method/freshness", "method/sources", "ask", "following"];
@@ -23,6 +24,13 @@ function poison(value, change, key = "") {
   if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, poison(v, change, k)]));
   return typeof value !== "string" || IDS.test(key) || /^\d{4}-\d\d-\d\d/.test(value) ? value : change(value);
 }
+// The live wire comes from the Worker, straight from publishers' feeds.
+function liveWire(mode) {
+  const now = new Date().toISOString();
+  const rows = JSON.parse(readFileSync(new URL("data/feed.json", root), "utf8")).items.slice(0, 60);
+  return { generatedAt: now, sources: { configured: 39, attempted: 32, reachable: 32 }, items: rows.map((row, i) =>
+    poison({ ...row, title: `${LIVE} ${i} ${row.title}`, t: now, publishedAt: now, url: `https://example.org/live/${i}` }, MODES[mode])) };
+}
 const found = page => page.evaluate(() => [
   ...(window.__ran ? ["a script ran"] : []),
   ...[...document.querySelectorAll("[data-injected],a[href^='javascript:' i],iframe[src^='javascript:' i]")].slice(0, 5)
@@ -31,7 +39,10 @@ const found = page => page.evaluate(() => [
 
 async function check(browser, mode) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.route(url => url.origin !== base.origin, route => route.abort());
+  await page.route(url => url.origin !== base.origin, route => {
+    if (new URL(route.request().url()).pathname !== "/wire") return route.abort();
+    return route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: liveWire(mode) });
+  });
   await page.route("**/data/**/*.json*", route => {
     const file = new URL("." + new URL(route.request().url()).pathname, root);
     if (!existsSync(file)) return route.fulfill({ status: 404 });
@@ -40,7 +51,7 @@ async function check(browser, mode) {
   await page.goto(base.href);
   await page.waitForTimeout(2500);
   const problems = [];
-  let escaped = 0;
+  let escaped = 0, live = 0;
   for (const view of VIEWS) {
     await page.evaluate(v => { location.hash = v; }, view);
     await page.waitForTimeout(350);
@@ -51,11 +62,15 @@ async function check(browser, mode) {
     await page.waitForTimeout(200);
     for (const hit of await found(page)) problems.push(`${mode} · ${view} · ${hit}`);
     if (await page.evaluate(() => document.body.textContent.includes("data-injected"))) escaped++;
+    if (await page.evaluate(text => document.body.innerText.includes(text), LIVE)) live++;
     await page.keyboard.press("Escape");
   }
+  if (mode !== "links") assert.ok(live, "live wire rows were displayed"); // rows without a usable link are dropped
   // The check itself must be able to fail.
   await page.evaluate(html => document.body.insertAdjacentHTML("beforeend", "<p>" + html), MARKUP);
+  await page.waitForTimeout(300);
   assert.ok((await found(page)).length, "the detector sees injected markup");
+  assert.ok(!await page.evaluate(() => window.__ran), "the content policy stops an injected handler");
   if (mode === "text") assert.ok(escaped > 10, `the altered text was displayed (${escaped} views)`);
   await page.close();
   return problems;

@@ -1106,6 +1106,24 @@ def test_refresh_publishes_wire_with_and_without_evidence(tmp_path, monkeypatch)
     assert "regional" not in degraded
 
 
+def test_a_hold_also_covers_background_reading(tmp_path, monkeypatch):
+    import regional_news
+
+    target = tmp_path / "feed.json"
+    now = F.iso(datetime.now(timezone.utc))
+    rows = [F.background_row(item(title, "Reuters", url, t=now, publishedAt=now)) for title, url in (
+        ("What is the Strait of Hormuz?", "https://example.org/held"), ("What is the Rafah crossing?", "https://example.org/fine"))]
+    report = item("Libya election commission extends voter registration", "Associated Press", "https://apnews.com/article/polling",
+                  t=now, publishedAt=now)
+    target.write_text(json.dumps({"items": [], "background": rows}))
+    monkeypatch.setattr(regional_news, "collect", lambda *args, **kwargs: {"health": [], "items": []})
+    monkeypatch.setattr(F, "FEED_OUT", str(target))
+    monkeypatch.setenv("MENA_HELD_NEWS_URLS", '["https://example.org/held"]')
+    monkeypatch.setattr(F, "collect", lambda *_: ([report], len(F.FEEDS), len(F.FEEDS)))
+    F.refresh_headlines()
+    assert [row["url"] for row in json.loads(target.read_text())["background"]] == ["https://example.org/fine"]
+
+
 def test_digest_peak_and_clock():
     keep, meta = F.digest_decision({}, (0, 0), (4, 100), NOW, "a")
     assert keep
