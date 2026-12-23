@@ -577,7 +577,7 @@
     enhancePriorityLights();
     const myTok = ++diveToken;
     let guide = guideCache.get(id) || null;
-    if (!guide && cfg.getJson && document.getElementById("diveDetail")?.getClientRects().length) {
+    if (!guide && cfg.getJson && document.getElementById("diveDetail")?.closest(".view")?.hidden === false) {
       // Paint immediately with desk data, then enrich once the lazy guide JSON resolves.
       paintDossier(buildDossier(id, null));
       guide = await cfg.getJson(`data/guides/${id}.json`, { maxAgeMs: 300000 }).catch(() => null);
@@ -761,6 +761,12 @@
     }
   }
 
+  // One data push announces itself as desk, events and feed: draw once for all three.
+  let renderFrame = 0;
+  function renderSoon() {
+    if (!renderFrame) renderFrame = requestAnimationFrame(() => { renderFrame = 0; renderAll(); });
+  }
+
   function renderAll() {
     if (!cfg) return;
     renderEditorialBrief();
@@ -839,9 +845,7 @@
       if (cfg?.openStoryInDrawer?.(href, a)) e.preventDefault();
     });
 
-    document.addEventListener("mena:desk-updated", renderAll);
-    document.addEventListener("mena:events-updated", renderAll);
-    document.addEventListener("mena:feed-updated", renderAll);
+    for (const type of ["mena:desk-updated", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, renderSoon);
     document.addEventListener("mena:changes", () => {
       renderAlertPill();
       renderEditorialBrief();

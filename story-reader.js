@@ -2,16 +2,15 @@
  * drawer. Two containers share this markup: a side panel (desktop) or full-screen sheet (phone) over the News list
  * (#wires/story/<key>), and the page host (#event/...) used by Today, Map, Following and Changes.
  *
- * Reading order, headline down: what happened (attributed summary) > why it matters (impact: theatre, markets, scenario,
- * countries, then the So what join) > evidence (label, independent outlets, source types, primary records) > how it
- * developed (milestones oldest to newest, toggle to every report) > who is reporting (outlets and their reports) >
- * background and related > actions (sticky).
+ * Reading order, headline down: status line > what happened (attributed summary) > why it matters > reports (one list:
+ * who reported, when, and what changed) > impact (theatre, markets, scenario, countries, So what) > related and
+ * background > how it was assessed (folded) > actions (sticky). Each fact appears once.
  *
  * The pure builders below take a model from briefings.js and a helper bag `h` ({esc, time, timeTag, link, shownPublisher,
  * safeUrl, evidenceText, evidenceTip}) so they run in node. Every dynamic value passes through h.esc; links pass h.safeUrl.
  * Cross-tab routes come from window.MenaStoryLinks.for(story) (story-links.js); absent, the
  * reader shows only the links it can build itself.
- * Exports: window.MenaStoryReader = {milestones, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel, ...}. */
+ * Exports: window.MenaStoryReader = {milestones, timelineHtml, impactHtml, evidenceHtml, typeMix, panel, ...}. */
 (function (root, factory) {
   const api = factory(root);
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -20,7 +19,7 @@
   "use strict";
 
   const KIND_LABEL = {
-    first: "First report", confirmation: "Second newsroom reports", official: "Official record",
+    first: "First report", confirmation: "Second newsroom", official: "Official record",
     correction: "Correction", "number-change": "Figure changed", update: "Report", latest: "Latest report",
   };
   const TYPE_LABEL = {
@@ -187,43 +186,46 @@
       return `<span title="${esc(tip)}"><i style="height:${count ? Math.max(10, Math.round(count * 100 / peak)) : 0}%"></i></span>`;
     }).join("");
     const range = esc(fmt(a.first) + " – " + fmt(a.last) + " Dubai");
-    return `<button type="button" class="rd-activity" data-rd-jump="rdTlH" aria-label="Reports per ${esc(label)} ${range}. Open timeline. Counts starting ${esc(fmt(a.start))} Dubai: ${a.bins.join(", ")}">
+    return `<div class="rd-activity" role="img" aria-label="Reports per ${esc(label)} ${range}. Counts starting ${esc(fmt(a.start))} Dubai: ${a.bins.join(", ")}">
       <span>Reports per ${esc(label)}</span><span class="rd-bars">${bars}</span>
-      <span class="rd-range">${range}</span></button>`;
+      <span class="rd-range">${range}</span></div>`;
   }
 
+  /* One list of reports, oldest first: outlet, headline, type and what each milestone added. */
   function timelineHtml(model, h) {
     const all = milestones(model);
     if (!all.length) return "";
     const { esc } = h;
     const ms = all.filter((e) => e.milestone).length;
     const single = all.length === 1;
+    // A short list is shown whole; the milestone view only earns its place on long ones.
+    const folded = all.length > 5 && all.length > ms;
     let lastDay = "", lastMilestoneDay = "";
     const items = all.map((e) => {
       let when = "";
       const c = e.t && h.clock ? h.clock(e.t, e.precision) : null;
       if (c) {
         // The first report on a new day may itself be hidden in milestones mode.
-        const showDate = c.day !== lastDay || (e.milestone && c.day !== lastMilestoneDay);
+        const showDate = c.day !== lastDay || (folded && e.milestone && c.day !== lastMilestoneDay);
         if (e.milestone) lastMilestoneDay = c.day;
         lastDay = c.day;
         when = `<time datetime="${esc(e.t)}" title="${esc(c.title)}">${showDate ? `<span class="rd-d">${esc(c.date)}</span>` : ""}${c.hm ? `<span class="rd-h">${esc(c.hm)}</span>` : ""}</time>`;
       } else if (e.t) when = h.timeTag({ publishedAt: e.t, precision: e.precision });
       const lang = e.language === "ar" ? ' lang="ar" dir="rtl"' : "";
       const title = `<span${lang}>${esc(e.title)}</span>`;
-      const meta = [e.publisher ? esc(h.shownPublisher(e.publisher)) : "", e.delta ? `<span class="rd-delta">${esc(e.delta)}</span>` : ""].filter(Boolean).join(" \u00b7 ");
-      const more = e.milestone && e.after > 0 ? `<p class="rd-tl-more">${e.after} more ${e.after === 1 ? "report" : "reports"} follow${e.after === 1 ? "s" : ""}</p>` : "";
+      const kind = !single && e.kind !== "update" ? KIND_LABEL[e.kind] || "" : "";
+      const meta = [TYPE_LABEL[e.label] ? esc(TYPE_LABEL[e.label]) : "", kind ? `<span class="rd-tl-kind">${esc(kind)}</span>` : "",
+        e.delta ? `<span class="rd-delta">${esc(e.delta)}</span>` : ""].filter(Boolean).join(" \u00b7 ");
+      const more = folded && e.milestone && e.after > 0 ? `<p class="rd-tl-more">${e.after} more ${e.after === 1 ? "report follows" : "reports follow"}</p>` : "";
       return `<li class="rd-tl-item" data-kind="${esc(e.kind)}" data-ms="${e.milestone ? 1 : 0}"><span class="rd-tl-dot" aria-hidden="true"></span>`
-        + `<div class="rd-tl-when">${when}</div><div class="rd-tl-what"><strong class="rd-tl-kind">${esc(KIND_LABEL[e.kind] || "Report")}</strong>`
-        + `<p class="rd-tl-title">${h.link({ url: e.url }, title)}</p><p class="rd-tl-meta">${meta}</p>${more}</div></li>`;
+        + `<div class="rd-tl-when">${when}</div><div class="rd-tl-what"><p class="rd-tl-src"><strong>${esc(e.publisher ? h.shownPublisher(e.publisher) : "Unnamed source")}</strong>${meta ? ` <span class="rd-tl-meta">${meta}</span>` : ""}</p>`
+        + `<p class="rd-tl-title">${h.link({ url: e.url }, title)}</p>${more}</div></li>`;
     }).join("");
-    const toggle = !single && all.length > ms
-      ? `<div class="rd-toggle" role="group" aria-label="Timeline detail"><button type="button" data-rd-tl="milestones" aria-pressed="true">Milestones (${ms})</button>`
-        + `<button type="button" data-rd-tl="all" aria-pressed="false">All reports (${all.length})</button></div>` : "";
-    const lede = single ? '<p class="rd-note">Only one report so far. The timeline fills as outlets follow.</p>'
-      : '<p class="rd-note">Oldest first · Dubai time. Updates track publication, not the time of the event.</p>';
-    return `<section class="rd-sec rd-timeline" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">How it developed</h3>${toggle}</div>${lede}`
-      + `<ol class="rd-tl" data-mode="milestones">${items}</ol></section>`;
+    const toggle = folded
+      ? `<div class="rd-toggle" role="group" aria-label="Report list"><button type="button" data-rd-tl="milestones" aria-pressed="true">Key reports (${ms})</button>`
+        + `<button type="button" data-rd-tl="all" aria-pressed="false">All (${all.length})</button></div>` : "";
+    return `<section class="rd-sec rd-timeline rd-coverage" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">${single ? "Report" : "Reports"}</h3>${toggle}</div>`
+      + `${all.length > 7 ? activityHtml(model, h) : ""}<ol class="rd-tl" data-mode="${folded ? "milestones" : "all"}">${items}</ol></section>`;
   }
 
   /* Why it matters: the impact block the collector computed (theatre, markets, scenarios, countries), as linked rows.
@@ -270,7 +272,7 @@
       const out = [["situation", "Situation timeline"], ["tv", "Watch coverage"], ["changes", "Changes log"]]
         .filter(([k]) => ok(links[k]))
         .map(([k, label]) => `<a class="rd-pill" href="${esc(links[k])}">${esc(label)}</a>`);
-      if (out.length) rows.push(["Also in the terminal", out.join(" ")]);
+      if (out.length) rows.push(["More", out.join(" ")]);
       const f = links.follow || {};
       const btn = (group, value, label) => `<button type="button" class="rd-pill rd-follow" data-wl-follow="${esc(group + "|" + value)}" aria-pressed="false">${esc(label)}</button>`;
       /* The theatre is the primary follow; countries and entities sit behind one compact "Follow..." menu. */
@@ -291,7 +293,7 @@
     const ev = model.evidence;
     const parts = [];
     if (ev && h.evidenceText) {
-      parts.push(`<p class="rd-ev-line"><span class="ev-chip ev-${esc(ev.status || "")}">${esc(h.evidenceText(ev))}</span></p>`);
+      parts.push(`<p class="rd-ev-line">${esc(h.evidenceText(ev))}</p>`);
       if (h.evidenceTip) parts.push(`<p class="rd-note">${esc(h.evidenceTip(ev))}</p>`);
     }
     const reporting = (model.sources || []).filter((r) => r.kind !== "official");
@@ -315,64 +317,40 @@
     }
     if (facts.length) parts.push(`<dl class="rd-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
     parts.push('<p class="rd-note">Evidence is computed from who reports and how, never from the claim itself. MENA Monitor has not independently verified this story.</p>');
-    return `<section class="rd-sec rd-evidence" aria-labelledby="rdEvH"><div class="rd-sec-head"><h3 id="rdEvH">Evidence</h3></div>${parts.join("")}${model.methodHtml || ""}</section>`;
+    return `<details class="rd-sec rd-evidence"><summary id="rdEvH">How this was assessed</summary>${parts.join("")}${model.methodHtml || ""}</details>`;
   }
 
   const SEV_WORD = ["", "Routine", "Notable", "Significant", "Serious", "Critical"];
-  const EXPOSURE_WORD = { "gulf-direct": "Gulf Direct", transmission: "Transmission", regional: "Regional" };
-  const PHASE_WORD = { breaking: "Breaking", developing: "Developing", sustained: "Sustained", fading: "Fading" };
-  const GROUP_ORDER = { official: 0, wire: 1, global: 2, regional: 3, business: 4, analysis: 5, state: 6, partisan: 7, aggregator: 8 };
+  const EXPOSURE_WORD = { "gulf-direct": "Gulf direct", "gulf-transmission": "Gulf knock-on" };
 
-  /* 3-slot intelligence scorecard header: Impact (severity + exposure), Verification (evidence pill + source mix), Velocity (phase + span). */
+  /* One status line: how serious, who it reaches, how well it is supported, and how much reporting there is. */
   function scorecardHtml(model, h) {
     const { esc } = h;
     const ev = model.event || {};
     const rows = Array.isArray(model.sources) ? model.sources : [];
-    if (!ev.severity && !model.evidence && !rows.length) return "";
-    const sev = Math.max(0, Math.min(5, Number(ev.severity) || 0));
     const evObj = model.evidence || ev.evidence || null;
-    const unconfirmed = sev >= 3 && evObj && evObj.status !== "confirmed";
-    const sevLabel = sev ? `Sev ${sev} \u00b7 ${SEV_WORD[sev]}${unconfirmed ? " if confirmed" : ""}` : "Unrated";
-    const exp = EXPOSURE_WORD[ev.exposure] || model.scope || "";
-    const impactSlot = `<div class="rd-sc-cell"><span class="rd-sc-k">Impact</span>`
-      + `<strong class="rd-sc-v rd-sev${sev ? " sev" + sev : ""}">${esc(sevLabel)}</strong>`
-      + `${exp ? `<span class="rd-sc-sub${ev.exposure === "gulf-direct" ? " rd-sc-gulf" : ""}">${esc(exp)}</span>` : ""}</div>`;
-
+    if (!ev.severity && !evObj && !rows.length) return "";
+    const sev = Math.max(0, Math.min(5, Number(ev.severity) || 0));
     const reporting = rows.filter((r) => r.kind !== "official");
-    const outlets = new Set(reporting.map((r) => h.shownPublisher(r.publisher)).filter(Boolean)).size || (rows.length ? 1 : 0);
-    const labelStatus = t => /^confirmed/i.test(t) ? "confirmed" : /account|attributed/i.test(t) ? "attributed" : /unverified|claim|state|partisan/i.test(t) ? "claimed" : "reported";
-    const shortEv = evObj?.status && root?.MenaStoryCard?.evidenceShort ? root.MenaStoryCard.evidenceShort(evObj, reporting.length || rows.length)
-      : (evObj?.label ? { text: evObj.label, status: evObj.status || labelStatus(evObj.label) }
-        : (evObj?.status ? { text: evObj.status, status: evObj.status } : { text: rows.length + (rows.length === 1 ? " report" : " reports"), status: "" }));
-    const ind = Number(evObj?.independentCount ?? evObj?.newsrooms) || 0;
-    const mix = typeMix(rows);
-    const miniBar = mix.length
-      ? `<span class="rd-mix rd-mix-sm" aria-hidden="true">${mix.map((m) => `<span class="rd-seg rd-t-${esc(m.type)}" style="flex:${m.count}"></span>`).join("")}</span>`
-      : "";
-    const verifySub = outlets
-      ? `${ind > 0 && !evObj?.partisanOnly ? `${ind} independent / ` : ""}${outlets} ${outlets === 1 ? "outlet" : "outlets"}`
-      : "No outlets listed";
-    const verifySlot = `<div class="rd-sc-cell"><span class="rd-sc-k">Verification</span>`
-      + `<span class="ev-chip${shortEv.status ? " ev-" + esc(shortEv.status) : ""}">${esc(shortEv.text)}</span>`
-      + `${miniBar}<span class="rd-sc-sub">${esc(verifySub)}</span></div>`;
-
-    const times = rows.map((r) => stamp(r.publishedAt)).filter(Number.isFinite);
-    const firstMs = times.length ? Math.min(...times) : stamp(ev.first || model.publishedAt);
-    const lastMs = times.length ? Math.max(...times) : stamp(ev.last || model.publishedAt);
-    const phase = PHASE_WORD[String(ev.phase || "").toLowerCase()] || (rows.length > 1 ? "Developing" : "Single report");
-    let spanText = "";
-    if (Number.isFinite(firstMs) && Number.isFinite(lastMs) && lastMs - firstMs >= 60000) {
-      const mins = Math.round((lastMs - firstMs) / 60000);
-      spanText = mins < 60 ? `${mins}m span` : mins < 1440 ? `${Math.round(mins / 60)}h span` : `${Math.round(mins / 1440)}d span`;
-    } else if (Number.isFinite(firstMs) && h.clock) {
-      const c = h.clock(new Date(firstMs).toISOString());
-      if (c) spanText = `${c.date}${c.hm ? " " + c.hm : ""} Dubai`;
+    const cells = [];
+    if (sev) {
+      const unconfirmed = sev >= 3 && evObj && evObj.status !== "confirmed";
+      const word = SEV_WORD[sev] + (unconfirmed ? " if confirmed" : "");
+      cells.push(`<strong class="rd-sc-v rd-sev sev${sev}" title="Severity ${sev} of 5">${esc(word)}</strong>`);
     }
-    const velocitySlot = `<div class="rd-sc-cell"><span class="rd-sc-k">Velocity</span>`
-      + `<strong class="rd-sc-v">${esc(phase)}</strong>`
-      + `<span class="rd-sc-sub">${esc(spanText || (rows.length + " reports"))}${rows.length ? ` · <button type="button" class="rd-sc-jump" data-rd-jump="rdTlH">Timeline</button>` : ""}</span></div>`;
-
-    return `<section class="rd-scorecard" aria-label="Story intelligence scorecard">${impactSlot}${verifySlot}${velocitySlot}</section>`;
+    if (EXPOSURE_WORD[ev.exposure]) cells.push(`<span class="rd-sc-sub${ev.exposure === "gulf-direct" ? " rd-sc-gulf" : ""}">${esc(EXPOSURE_WORD[ev.exposure])}</span>`);
+    const labelStatus = t => /^confirmed/i.test(t) ? "confirmed" : /account|attributed/i.test(t) ? "attributed" : /unverified|claim|state|partisan/i.test(t) ? "claimed" : "reported";
+    const short = evObj?.status && root?.MenaStoryCard?.evidenceShort ? root.MenaStoryCard.evidenceShort(evObj, reporting.length || rows.length)
+      : evObj?.label ? { text: evObj.label, status: evObj.status || labelStatus(evObj.label) }
+        : evObj?.status ? { text: evObj.status, status: evObj.status } : null;
+    if (short) cells.push(`<span class="ev-chip${short.status ? " ev-" + esc(short.status) : ""}">${esc(short.text)}</span>`);
+    if (rows.length > 1) {
+      const times = rows.map((r) => stamp(r.publishedAt)).filter(Number.isFinite);
+      const mins = times.length > 1 ? Math.round((Math.max(...times) - Math.min(...times)) / 60000) : 0;
+      const span = mins < 1 ? "" : mins < 60 ? ` in ${mins}m` : mins < 2880 ? ` in ${Math.round(mins / 60)}h` : ` in ${Math.round(mins / 1440)}d`;
+      cells.push(`<button type="button" class="rd-sc-jump" data-rd-jump="rdTlH">${rows.length} reports${span}</button>`);
+    }
+    return cells.length ? `<div class="rd-scorecard" role="group" aria-label="Story status">${cells.join("")}</div>` : "";
   }
 
   /* Original-language reporting in the same theatre, kept strictly separate from English corroboration. */
@@ -388,36 +366,6 @@
     return `<details class="rd-regional"><summary>Original reporting in this theatre (${esc(langs)} \u00b7 ${rows.length})</summary>`
       + `<p class="rd-note">Separate from English corroboration and story counts. Links open the original publisher.</p>`
       + `<ul class="rd-reg-list">${list}</ul></details>`;
-  }
-
-  function coverageHtml(model, h) {
-    const { esc } = h;
-    const reporting = (model.sources || []).filter((r) => r.kind !== "official");
-    const rows = reporting.length ? reporting : model.sources || [];
-    if (!rows.length) return "";
-    const by = new Map();
-    for (const r of rows) {
-      const name = h.shownPublisher(r.publisher) || "Unnamed source";
-      if (!by.has(name)) by.set(name, []);
-      by.get(name).push(r);
-    }
-    const groups = [...by].map(([name, list]) => {
-      list.sort((a, b) => stamp(a.publishedAt) - stamp(b.publishedAt));
-      const label = (list.find((r) => r.label && TYPE_LABEL[r.label]) || {}).label || "";
-      const rank = Object.hasOwn(GROUP_ORDER, label) ? GROUP_ORDER[label] : 9;
-      return { name, list, label, rank, first: stamp(list[0].publishedAt) };
-    }).sort((a, b) => (a.rank - b.rank) || (Number.isNaN(a.first) - Number.isNaN(b.first)) || a.first - b.first);
-    const one = (g) => {
-      const type = g.list.find((r) => r.label && TYPE_LABEL[r.label]);
-      const score = g.list.map((r) => model.scores && model.scores.get && model.scores.get(r.url)).find(Number.isInteger);
-      const reports = g.list.map((r) => `<li>${h.link(r, `<span${r.language === "ar" ? ' lang="ar" dir="rtl"' : ""}>${esc(r.title)}</span>`)} <span class="rd-sub">${h.timeTag(r)}</span></li>`).join("");
-      return `<li class="rd-out"><div class="rd-out-head"><strong>${esc(g.name)}</strong>${type ? `<span class="rd-type">${esc(TYPE_LABEL[type.label])}</span>` : ""}`
-        + `<span class="rd-sub">${g.list.length} ${g.list.length === 1 ? "report" : "reports"}${Number.isInteger(score) ? ` \u00b7 source score ${score}/100` : ""}</span></div><ul class="rd-out-reports">${reports}</ul></li>`;
-    };
-    const shown = groups.slice(0, 6), rest = groups.slice(6);
-    return `<section class="rd-sec rd-coverage" aria-labelledby="rdCovH"><div class="rd-sec-head"><h3 id="rdCovH">Who is reporting</h3><span class="rd-sub">${groups.length} ${groups.length === 1 ? "outlet" : "outlets"}, grouped by source type</span></div>`
-      + `<ul class="rd-outs">${shown.map(one).join("")}</ul>`
-      + (rest.length ? `<details class="rd-more-outlets"><summary>${rest.length} more ${rest.length === 1 ? "outlet" : "outlets"}</summary><ul class="rd-outs">${rest.map(one).join("")}</ul></details>` : "") + "</section>";
   }
 
   /* ---------- panel chrome (DOM only) ---------- */
@@ -541,7 +489,11 @@
       return true;
     }
     function returnFocus(fallback) {
-      const target = opener && opener.isConnected && opener.getClientRects().length ? opener : fallback;
+      // The list may have been redrawn while the story was open: the same link in its new row is the way back.
+      const usable = (n) => n && n.isConnected && n.getClientRects().length;
+      const href = opener?.getAttribute?.("href");
+      const twin = !usable(opener) && href ? [...doc().querySelectorAll(".view:not([hidden]) a[href]")].find((a) => a.getAttribute("href") === href && usable(a)) : null;
+      const target = usable(opener) ? opener : twin || fallback;
       opener = null;
       if (target) target.focus({ preventScroll: true });
     }
@@ -564,5 +516,5 @@
     });
   }
 
-  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });

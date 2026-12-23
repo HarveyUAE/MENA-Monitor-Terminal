@@ -59,8 +59,10 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     try {
       if (path === "/health") {
+        const news = env.NEWS_WIRE && await newsHealth(env).catch(() => ({status: "unavailable"}));
+        const {dispatch, ...newsStatus} = news || {};
         return json({ok: true, ask: !!env.GEMINI_API_KEY, firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
-          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: await cacheGet("last-dispatch").catch(() => null), wire: true, ...(env.NEWS_WIRE && {wireMode:"shared", news:await newsHealth(env).catch(()=>({status:"unavailable"}))}), ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
+          adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: dispatch || await cacheGet("last-dispatch").catch(() => null), wire: true, ...(news && {wireMode:"shared", news:newsStatus}), ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
       }
       if (path === "/wire/search" && request.method === "GET" && env.NEWS_WIRE) {
         const query = (url.searchParams.get("q") || "").trim();
@@ -409,8 +411,13 @@ export async function dispatchRefresh(env, scheduledAt) {
   }
   // Booleans and timestamps only, shown on /health so an expired token is visible.
   const failed = results.filter(([, status]) => status !== 204).length;
-  try { await cachePut("last-dispatch", {at: new Date().toISOString(), ok: failed === 0, failed, total: results.length}, 86400); }
-  catch { /* best effort */ }
+  const dispatch = {at: new Date().toISOString(), ok: failed === 0, failed, total: results.length};
+  // The edge cache is per data centre, so /health could show a run from hours ago. The shared object holds one record.
+  try {
+    if (env.NEWS_WIRE) await env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"))
+      .fetch("https://wire.internal/dispatch", {method: "POST", body: JSON.stringify(dispatch)});
+    else await cachePut("last-dispatch", dispatch, 86400);
+  } catch { /* best effort */ }
   return results;
 }
 
@@ -470,6 +477,8 @@ export const WIRE_FEEDS = [
   ["Gulf News", "https://gulfnews.com/stories.rss?section=business", "business", "B3"],
   ["Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=business", "business", "B3"],
   ["Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=world", "regional", "B3"],
+  // Arab News and The New Arab answer this worker with 403. Keep them: the failure is what recovers their reports
+  // from the scheduled wire.
   ["Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"],
   ["Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=middle-east", "state", "C3"],
   ["The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"],
@@ -491,15 +500,16 @@ export const WIRE_FEEDS = [
   ["Libya Herald", "https://libyaherald.com/feed/", "regional", "C3"],
   ["Hurriyet Daily News", "https://www.hurriyetdailynews.com/rss/news", "regional", "C3"],
   ["Enab Baladi", "https://english.enabbaladi.net/feed/", "regional", "C3"],
-  // Verified English, publisher-operated analysis feeds.  Keep these aligned with
+  ["Shafaq News", "https://www.shafaq.com/rss/en", "regional", "C3"],
+  ["Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"],
+  // Verified English, publisher-operated analysis feeds. The Diplomat and Geopolitical Monitor publish too slowly to
+  // need a three-minute check and stay on the scheduled wire. Keep these aligned with
   // scripts/fetch_feeds.py so the live wire does not lose the scheduled wire's coverage.
   ["ECFR", "https://ecfr.eu/feed/", "analysis", "B3"],
   ["Stimson Center", "https://www.stimson.org/feed/", "analysis", "B3"],
   ["World Politics Review", "https://www.worldpoliticsreview.com/feed/", "analysis", "B3"],
-  ["Geopolitical Monitor", "https://www.geopoliticalmonitor.com/feed/", "analysis", "C3"],
   ["Responsible Statecraft", "https://responsiblestatecraft.org/feeds/feed.rss", "analysis", "C3"],
   ["War on the Rocks", "https://warontherocks.com/feed/", "analysis", "C3"],
-  ["The Diplomat", "https://thediplomat.com/feed/", "analysis", "C3"],
 ];
 const TRUSTED = new Set(["Reuters", "AP News", "Associated Press", "AFP", "Bloomberg", "Financial Times", "The Wall Street Journal",
   "The New York Times", "The Washington Post", "The Guardian", "BBC", "BBC News", "CNN", "Politico", "Axios", "Al Jazeera English",
@@ -1035,8 +1045,8 @@ async function newsHealth(env) {
   // /read. Never include an edition (or held articles) in health output.
   const data=await res.json();
   if (!["warming","current","stale","degraded"].includes(data?.status)) return {status:"warming"};
-  const {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports,contributingFeeds,omitted}=data;
-  return {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports,contributingFeeds,omitted};
+  const {status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports,contributingFeeds,omitted,dispatch}=data;
+  return {dispatch,status,healthyAgeSeconds,lastAttempt,editionAt,sequence,reports,configured,direct,quiet,failed,scheduledReports,contributingFeeds,omitted};
 }
 
 async function sharedWire(env, refresh = false) {
@@ -1114,12 +1124,17 @@ export class NewsWire {
   async fetch(request) {
     await this.ready;
     const url = new URL(request.url);
+    if (url.pathname === "/dispatch" && request.method === "POST") {
+      await this.state.storage.put("dispatch", await request.json());
+      return Response.json({ok:true});
+    }
     if (url.pathname === "/health") {
       // Read only persisted state. A health probe must never trigger collection.
       const {accepted,attemptedAt,healthyAt,sequence,lastAttemptAccepted}=this.snapshot;
       const age=healthyAt ? Math.floor((Date.now()-healthyAt)/1000) : null;
       const s=accepted?.sources;
       return Response.json({
+        dispatch:await this.state.storage.get("dispatch"),
         status:age===null?(attemptedAt?"degraded":"warming"):age>=540?"stale":!lastAttemptAccepted||healthyAt!==attemptedAt?"degraded":"current",
         healthyAgeSeconds:age, lastAttempt:attemptedAt?new Date(attemptedAt).toISOString():null,
         editionAt:accepted?.generatedAt || null, sequence:sequence||0,

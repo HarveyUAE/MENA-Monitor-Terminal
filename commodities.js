@@ -259,8 +259,11 @@
           return `<p>${last?`Wheat before the event month · ${format.format(last[1])} USD/metric ton · ${shortDate(last[0],true)}`:"Wheat observation unavailable."}</p>
             <a class="btn sm" href="${esc(routeFor("wheat",day,back))}">Wheat chart</a>`;
         }
-        return `<p class="note">Anchored to the coverage date (UTC). Moves use the last available reading within four days before that date. Days +1 and +7 may roll forward by up to three days.</p>
-          ${studyTable(day,oilSeries(),back)}
+        // Prices for a story's own day arrive later. Until one exists, offer the charts instead of a table of dashes.
+        const series=oilSeries();
+        const priced=series.some(row=>{const r=eventStudy(row,day);return r&&(r.base||r.results.some(Boolean))});
+        return `${priced?`<p class="note">Moves are measured from the last reading in the four days before the coverage date (UTC).</p>
+          ${studyTable(day,series,back)}`:""}
           <a class="btn sm" href="${esc(routeFor("compare",day,back))}">Compare oil</a>
           <a class="btn sm" href="${esc(routeFor("gas",day,back))}">Monthly gas charts</a>`;
       },

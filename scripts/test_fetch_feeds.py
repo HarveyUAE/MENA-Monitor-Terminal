@@ -219,6 +219,75 @@ class Relevance(unittest.TestCase):
         self.assertTrue(F.relevance_keep("Egypt's inflation slows to 11% in November - Business - Egypt", "Ahram Online (via Google News)", ""))
 
 
+class CardQuality(unittest.TestCase):
+    """Faults seen on the live site on 23 December 2026."""
+
+    def report(self, i, title, hour, summary="", grade="B3", tag="Conflict", source=None):
+        t = datetime(2026, 12, 22, tzinfo=timezone.utc) + timedelta(hours=hour)
+        return {"title": title, "grade": grade, "summary": summary, "tag": tag, "source": source or f"Outlet {i}", "_ts": t}
+
+    def test_police_round_ups_leave_the_wire(self):
+        for title in ("42 wanted suspects and violators arrested in Bneid Al-Gar, Kuwait City campaign",
+                      "Kuwait raids Bnied Al-Gar and city shops; wanted persons, visa violators arrested"):
+            self.assertFalse(F.editorial_keep(title), title)
+        self.assertTrue(F.editorial_keep("Wanted individuals killed in attack on Kuwait border post"))
+
+    def test_year_in_review_is_not_a_serious_event(self):
+        for title in ("AI is everywhere, from Iran airstrikes to muddy fields: 2026 in review",
+                      "2026 Year in Review: How closure of the Strait of Hormuz disrupted the global economy"):
+            self.assertLessEqual(F.severity_of(title), 2, title)
+            self.assertFalse(F.digest_eligible({"title": title}))
+        self.assertTrue(F.digest_eligible({"title": "US strike in Iraq under review by Congress"}))
+
+    def test_beirut_port_blast_case_is_politics(self):
+        self.assertEqual(F.report_tag("Lebanese ex-president Michel Aoun slams port blast findings", ""), "Politics")
+        self.assertEqual(F.report_tag("Port explosion halts tanker loading at Fujairah", ""), "Shipping")
+
+    def test_lead_prefers_its_own_summary_and_a_plain_headline(self):
+        rows = [self.report(1, "Middle East latest: Saudi Arabia intercepts Houthi missile", 1, "Text"),
+                self.report(2, "GCC Secretary-General Condemns Repeated Iranian Attacks on Kuwait", 2),
+                self.report(3, "UAE strongly condemns Iranian missile and drone attack on Kuwait", 3, "The UAE condemned the attack.")]
+        self.assertIs(F.lead_report(rows), rows[2])
+        rows.append(self.report(4, "Kuwait says air defences responding to missile and drone attack", 4))
+        self.assertIs(F.lead_report(rows), rows[3], "the event leads over reactions to it")
+
+    def test_an_arms_sale_is_not_an_attack(self):
+        self.assertLessEqual(F.severity_of("US approves $12bn Saudi missile warning system sale"), 3)
+
+    def test_long_story_is_led_from_its_latest_hours(self):
+        rows = [self.report(1, "Eisenkot seeks US reset in Trump talks over Iran", 0, "Text")]
+        rows += [self.report(i, "Trump says no immediate plan to strike Iran after meeting Eisenkot", 14 + i / 10) for i in range(2, 7)]
+        rows.append(self.report(9, "Eisenkot welcomed at Mar-a-Lago", 15))
+        self.assertIs(F.lead_report(rows), rows[1])
+        self.assertIs(F.lead_report(rows[:4]), rows[0], "a short story keeps its first strong report")
+
+    def test_statement_keeps_only_its_own_speakers_summary(self):
+        from maritime_incidents import summary_matches
+        head = "GCC Secretary-General Condemns Repeated Iranian Attacks on Kuwait"
+        self.assertFalse(summary_matches(head, "The UAE on Tuesday condemned an Iranian attack on Kuwait.", "UAE condemns attack on Kuwait"))
+        self.assertTrue(summary_matches(head, "The GCC chief condemned the attack on Kuwait.", "Gulf bloc condemns attack"))
+        self.assertTrue(summary_matches(head, "Text from the same report.", head))
+
+    def test_gulf_reports_keep_a_place_on_a_heavy_news_day(self):
+        row = lambda i, title, source: {"url": f"https://e.test/{i}", "title": title, "source": source}
+        selected = [row(i, f"Israel strikes Gaza {i}", "Busy Outlet") for i in range(20)] + [row(20, "UAE raises rates", "Gulf News")]
+        out_of_room = [row(30, "UAE signs oil deal", "Gulf News"), row(31, "Oman budget deficit narrows", "Oman Observer"),
+                       row(32, "Bahrain seeks debt refinancing", "GDN"), row(33, "Israel strikes Gaza again", "Busy Outlet")]
+        with patch.object(F, "MAX_ITEMS", 21):
+            kept = {r["title"] for r in F.gulf_floor(selected, out_of_room, keep=lambda r: r["url"].endswith("/19"))}
+        self.assertEqual(len(kept), 21)
+        self.assertIn("Bahrain seeks debt refinancing", kept)
+        self.assertIn("Oman budget deficit narrows", kept)
+        self.assertNotIn("UAE signs oil deal", kept, "the state with least coverage comes first")
+        self.assertIn("Israel strikes Gaza 19", kept, "a protected report stays")
+
+    def test_each_gulf_paper_without_a_feed_has_its_own_search(self):
+        for host in ("thepeninsulaqatar.com", "kuwaittimes.com", "timesofoman.com", "gdnonline.com"):
+            urls = [f[1] for f in F.FEEDS if host in f[1]]
+            self.assertEqual(urls, [F.G + f"site:{host}+when:2d"])
+
+
+
 class FeedConfig(unittest.TestCase):
     def test_gulf_news_is_kept_through_section_feeds(self):
         urls = {f[1] for f in F.FEEDS if f[0] == "Gulf News"}

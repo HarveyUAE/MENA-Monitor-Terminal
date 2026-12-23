@@ -26,7 +26,20 @@
     const a = incidentLocations(left), b = incidentLocations(right);
     return Boolean(a && b && !(a & b));
   }
+  // "GCC Secretary-General condemns..." must not carry a summary of what the UAE said.
+  const statement = /^(.{2,60}?)\s+(?:strongly |firmly |again )?(?:condemns?|condemned|denounces?|slams?|welcomes?|deplores?)\b/i;
+  const speakerFiller = new Set(["the","and","of","for","general","secretary","minister","ministry","foreign","president","council","former","ex"]);
+  const words = value => String(value || "").toLowerCase().match(/[a-z]+/g) || [];
+  function statementSpeaker(headline) {
+    const match = statement.exec(String(headline || "").trim());
+    return match ? words(match[1]).filter(w => w.length > 1 && !speakerFiller.has(w)) : [];
+  }
   function summaryMatches(headline, text, reportTitle=headline) {
+    const speaker = statementSpeaker(headline);
+    if (speaker.length && String(reportTitle).trim().toLowerCase() !== String(headline).trim().toLowerCase()) {
+      const body = new Set(words(text));
+      if (!speaker.some(w => body.has(w))) return false;
+    }
     const places = incidentLocations(headline);
     return !places || Boolean(places & incidentLocations(reportTitle)) && !(locationMask(text) & ~places);
   }

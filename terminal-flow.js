@@ -64,6 +64,8 @@
   }
 
   function restoreList(list,saved) {
+    // A list that was at its top still is: touching scrollTop here would force a layout for nothing.
+    if(!saved.top && !saved.key)return;
     list.scrollTop=saved.top;
     const row=saved.key&&keyedRow(list,saved.key);
     if(!row)return;
@@ -80,7 +82,7 @@
     const active=document.activeElement;
     const hash=location.hash;
     const restoreFocus=list.contains(active);
-    const state=reset?{top:0}:listPosition(list,restoreFocus?active.closest(rowSelector):null);
+    const state=reset||!markup.has(list)?{top:0}:listPosition(list,restoreFocus?active.closest(rowSelector):null);
     const view=routeView(), focus=focusKey(active,view);
     // Reset before replacing the rows. Writing scrollTop just after innerHTML
     // forces layout of the entire new feed before its ARIA updates finish.

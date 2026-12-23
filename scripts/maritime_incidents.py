@@ -37,8 +37,22 @@ def location_conflict(left, right):
     return bool(a and b and a.isdisjoint(b))
 
 
+# "GCC Secretary-General condemns..." must not carry a summary of what the UAE said. Keep in step with wire-clusters.js.
+STATEMENT = re.compile(r"^(.{2,60}?)\s+(?:strongly |firmly |again )?(?:condemns?|condemned|denounces?|slams?|welcomes?|deplores?)\b", re.I)
+SPEAKER_FILLER = {"the", "and", "of", "for", "general", "secretary", "minister", "ministry", "foreign", "president", "council", "former", "ex"}
+
+
+def statement_speaker(headline):
+    match = STATEMENT.match(str(headline or "").strip())
+    return {w for w in re.findall(r"[a-z]+", match[1].lower()) if len(w) > 1} - SPEAKER_FILLER if match else set()
+
+
 def summary_matches(headline, text, report_title=""):
     """Reject excerpts about another incident, even within the same article."""
+    speaker = statement_speaker(headline)
+    if speaker and report_title and report_title.strip().lower() != str(headline).strip().lower() and not (
+            speaker & set(re.findall(r"[a-z]+", str(text).lower()))):
+        return False
     places = incident_locations(headline)
     if not places:
         return True

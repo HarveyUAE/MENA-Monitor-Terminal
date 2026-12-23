@@ -286,7 +286,7 @@ html.term .story-panel .story-summary {
   color: var(--en-muted);
 }
 
-:is(.story-view, .story-panel) :is(.story-attribution a, .rd-out a, .rd-tl-title a) {
+:is(.story-view, .story-panel) :is(.story-attribution a, .rd-tl-title a) {
   color: var(--en-teal);
   text-decoration: underline;
   text-decoration-thickness: 1px;

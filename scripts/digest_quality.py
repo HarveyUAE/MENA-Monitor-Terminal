@@ -170,8 +170,11 @@ def independent_sources(rows):
 LIVE = re.compile(r"\blive (?:updates?|blog|briefing|coverage)\b|\blive\s*[:|]|^watch live\b|^opinion\b|\bnews roundup\b", re.I)
 
 
+YEAR_REVIEW = re.compile(r"\b20\d\d:? (?:in review|year in review)\b|\byear[- ]in[- ]review\b|^(?:recap|review)(?: of)? 20\d\d\b", re.I)
+
+
 def retrospective_feature(title):
-    return bool(re.search(r"\b(?:theat(?:re|er)|documentary|memoir|exhibition|stage play)\b", title, re.I)
+    return bool(YEAR_REVIEW.search(title)) or bool(re.search(r"\b(?:theat(?:re|er)|documentary|memoir|exhibition|stage play)\b", title, re.I)
                 and re.search(r"\b(?:tell(?:s|ing)? (?:(?:their|her|his) )?stor(?:y|ies)|recount\w*|recall\w*|look(?:s)? back)\b", title, re.I))
 
 
