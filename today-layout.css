@@ -41,7 +41,7 @@ html.term .intel-board .intel-card { overflow: hidden; }
 .intel-card header a { display: inline-flex; align-items: center; min-block-size: 24px; }
 html.term .intel-card header { padding-block: 5px; }
 html.term .intel-card .intel-body {
-  display: grid; grid-template: "photo line line" auto "photo facts news" 1fr / 144px 176px minmax(0, 1fr);
+  display: grid; grid-template: "photo line line" auto "photo facts news" 1fr / 124px 168px minmax(0, 1fr);
   gap: 6px 12px; align-items: stretch; padding: 0 10px 8px 0;
 }
 html.term .intel-card .sea-photo {
@@ -61,9 +61,9 @@ html.term #mainc #intelBoard .intel-levels a b { color: var(--ink); font: 600 13
 html.term #mainc #intelBoard .intel-levels a b.num { font-family: var(--font-data); }
 .intel-levels .badge { white-space: nowrap; }
 html.term .intel-card .intel-headlines { grid-area: news; gap: 0; padding-left: 12px; }
-html.term #mainc #intelBoard .intel-headlines a { flex: 1 1 0; min-block-size: 37px; padding: 0; }
+html.term #mainc #intelBoard .intel-headlines a { flex: 1 1 auto; min-block-size: 37px; padding: 1px 0; }
 html.term #mainc #intelBoard .intel-headlines a { font-size: 13px; line-height: 1.3; }
-.intel-headlines a span { flex: 1 1 0; min-inline-size: 0; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.intel-headlines a span { flex: 1 1 0; min-inline-size: 0; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 .intel-headlines time { flex: none; min-inline-size: 3ch; text-align: end; }
 
 /* Scenario outlook: the band-change chip wraps under its label instead of running out of the column. */
@@ -111,17 +111,22 @@ html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
   html.term #todayStrip #tsLights [data-dive] .risk-steps { grid-area: steps; }
   html.term #todayStrip #tsLights [data-dive] small { grid-area: move; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html.term #todayStrip #tsLights [data-dive] > b { grid-area: level; }
-  /* Brief and risk notes side by side at one height; the desk pulse is a strip under both. */
-  .hub-exec-row > .hub-brief-col { display: contents; }
+  /* Brief and risk notes side by side at one height. A full brief fills its side, so the desk pulse is a strip under both;
+     a short wire brief leaves room, so the pulse sits under it. */
+  .hub-exec-row > .hub-brief-col { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; }
+  .hub-exec-row #todayBrief { flex: 1; }
   .hub-exec-row:has(#todayBrief[hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .hub-exec-row > #todayImpl { order: 1; }
-  .hub-exec-row #todayInsightsPulse { order: 2; grid-column: 1 / -1; }
   .hub-pulse { padding-block: 6px; }
-  .hub-pulse-grid { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
-  .hub-pulse-card { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
-  .hub-pulse-card .hub-pulse-h { grid-column: 2 / -1; margin: 0; }
-  .hub-pulse-card .hub-pulse-b { grid-column: 2; }
-  .hub-pulse-card .hub-pulse-w { grid-column: 3; }
+  .hub-exec-row:is(:has(#todayBrief[hidden]), :has(#todayBrief .kj)) {
+    > .hub-brief-col { display: contents; }
+    > #todayImpl { order: 1; }
+    #todayInsightsPulse { order: 2; grid-column: 1 / -1; }
+    .hub-pulse-grid { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+    .hub-pulse-card { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
+    .hub-pulse-h { grid-column: 2 / -1; margin: 0; }
+    .hub-pulse-b { grid-column: 2; }
+    .hub-pulse-w { grid-column: 3; }
+  }
   .today-aibrief .tab-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px 20px; padding-block: 8px; }
   .today-aibrief .tab-lead .kj { gap: 5px; }
   .today-aibrief .tab-lead .kj li { display: block; }
@@ -135,9 +140,9 @@ html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
   html.term .hub-exec-row #soWhat { padding-block: 0 6px; }
   html.term .hub-exec-row #soWhat li { padding-block: 6px; }
 
-  /* Chokepoints: status sits above each strait's weekly count, one column per strait. */
-  .hub-geo-grid .ladder-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px 10px; }
-  .hub-geo-grid .ladder-mini a { grid-template-columns: minmax(0, 1fr); gap: 3px; min-block-size: 0; padding: 2px 8px; align-content: start; }
+  /* Chokepoints: one line per strait. */
+  .hub-geo-grid .ladder-mini { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 10px; }
+  .hub-geo-grid .ladder-mini a { grid-template-columns: 100px 80px minmax(0, 1fr); gap: 10px; align-items: center; min-block-size: 25px; padding: 0; }
   .hub-geo-grid .hub-pw { padding-block: 6px; }
   .hub-geo-grid .hub-pw-cell { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 8px; padding-block: 4px; }
   .hub-geo-grid .hub-pw-name { grid-column: 1 / -1; }
