@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T13:28:06Z",
+ "generated": "2026-12-23T13:31:00Z",
  "alerts": [
   {
    "key": "89abed6027",
@@ -231,14 +231,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "Asharq Al-Awsat"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
     "independentCount": 5,
     "label": "Confirmed by 5 newsrooms"
@@ -591,6 +591,43 @@
    "url": "https://shafaq.com/en/society/Iraq-arrests-Maysan-power-station-manager-jails-oil-official"
   },
   {
+   "key": "b6036830fc",
+   "eventId": "0c4c0ab913",
+   "title": "Trump Meets Eisenkot, Says No Immediate Plan to Hit Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "US",
+    "IR",
+    "IL",
+    "PS",
+    "AE",
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 25,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "France 24"
+    ],
+    "outlets": 25,
+    "origins": 2,
+    "speaker": "No Immediate Plan to Hit Iran",
+    "independentCount": 23,
+    "label": "Attributed to No Immediate Plan to Hit Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T22:17:03Z",
+   "updated": "2026-12-23T12:11:20Z",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-23/trump-meets-eisenkot-says-no-immediate-plan-to-hit-iran-video"
+  },
+  {
    "key": "ef3ef66d00",
    "eventId": "ef3ef66d00",
    "title": "UKMTO #259 · Attack · Northern Arabian Gulf",
@@ -901,37 +938,6 @@
    "first": "2026-12-23T10:42:51Z",
    "updated": "2026-12-23T11:02:59Z",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeGctS0pyQ0NPaU1RYzAzQy1XdGhpSk42Z3VpSE8tTnlyMFc2R1BKWXVrSXdXb3NIcmRtNzhNYko4MDZIQ3BmUklrOENEUG40Nm4zanZkSUl1SVRIQ3RrVjNxOXFQWU4tNXF5UnBBbFkwT3JBVGFCbzFBeTlaMkFUQ3NUZDIyZ0xLNTlMVWUwNkxZYWpEZkE3YVVVZ3g3ZF9QTU1ZRVktbXRkcjlMVENJQUx6ZEFBRDR0NkEtT3JrcXdRdw?oc=5"
-  },
-  {
-   "key": "3b0b94cac3",
-   "eventId": "3b0b94cac3",
-   "title": "Iraq taps Iran-allied militia chief to help halt escalating strikes on oil tankers - analysis",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T10:41:46Z",
-   "updated": "2026-12-23T10:41:46Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919118"
   }
  ]
 }
