@@ -1,44 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T05:30:51Z",
- "expiresAt": "2026-12-23T08:30:51Z",
+ "generatedAt": "2026-12-23T06:30:49Z",
+ "expiresAt": "2026-12-23T09:30:49Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Iraq Engages Iran and Launches Inquiry After Tanker Attacks",
+   "headline": "Diplomatic Openings on Syria and Regional Security Pressures",
    "what": {
-    "text": "Rudaw reports that Iraq is set to send Hadi Amiri to Iran following an increase in tanker attacks off Basra.",
+    "text": "Arab News reported the Israeli PM is open to Syria dialogue after meeting Trump, while Reuters reported Trump expects an Israeli pullback from Syria.",
     "refs": [
-     0
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If high-level discussions between Baghdad and Tehran take place, the dialogue could potentially influence maritime security measures surrounding crude tankers in the area.",
+    "text": "Any pullback or security agreement could alter border dynamics, though wider regional hostilities could complicate formal negotiations.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "watch": {
-    "text": "Findings from the investigation ordered by the Iraqi prime minister into tanker attacks, reported by Anadolu Agency, could clarify responsibility for the incidents.",
+    "text": "Announcements of bilateral contacts, UN engagement on regional developments, or official statements on an Israeli withdrawal.",
     "refs": [
-     1
+     1,
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Tanker Strikes and Mine Incidents Escalate in Gulf Waters",
+   "what": {
+    "text": "Gulf News reported tanker attacks escalated off Basra after drone strikes, while Anadolu Agency reported Iran stated a 3rd tanker caught fire after hitting a naval mine.",
+    "refs": [
+     4,
+     5
+    ]
+   },
+   "why": {
+    "text": "If drone and mine attacks against tankers persist near export hubs, commercial vessel safety could deteriorate, potentially disrupting regional energy transit.",
+    "refs": [
+     3,
+     4
+    ]
+   },
+   "watch": {
+    "text": "Subsequent security notices from the UKMTO and findings by maritime experts regarding vessel incidents off Iraq and Oman.",
+    "refs": [
+     3,
+     6
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ0NhWV9ZbEd2SHI0bVNLMVVKLWZ2N2xFaWhnSlhxOU5CSjlFbTRoVDY4S2N1X1ltV0t6TWNRNFo2WEE0aFdPck9rRk11bjlQcG9XMUZCSUVfTm9Ea1h3MU00QnRzUVA3c1FZSEtuN2ExMlVtUXI0dnQzN2FwNmRSMFlBVUZwVE1iNlRqSkMyWnA1UXRua3E3SV9wcEt0QzdDcmtrZ3ExbWZzRVlKeXVKRDNFVUtwSTBzV2FBdW10SC1VZw?oc=5",
-   "title": "Iraq to send Hadi Amiri to Iran over surge in tanker attacks off Basra",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-12-23T04:40:32Z"
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdXZyZ3lDNjVDZDFhclJ5N2dHVi05RWdKdThEZHN2ODhXa0w3cGtfR3dPRWRkUEFDTVVuSEsxUHlmRENZM213OVU5b0thVFloXzkzcnJibmpTNDRSZW9XWUsySHBmSU9iRkhoOVI2aks0RGgwQkMxdmNTU0EwOXJ3NDVtVldTdlZVeEVZa1FKZFZWTGlKb3I4X1R4TGczZ1d3OU5yemg4Zk9kbnF4NHBz?oc=5",
+   "title": "Israel open to Syria dialogue, Israeli PM says after meeting Trump",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-23T06:10:46Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iraqi-prime-minister-orders-probe-into-attacks-on-oil-tankers/4167964",
-   "title": "Iraqi prime minister orders probe into attacks on oil tankers",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T04:19:00Z"
+   "url": "https://en.irna.ir/news/86357210/Araghchi-meets-UN-deputy-chief-to-discuss-regional-developments",
+   "title": "Araghchi meets UN deputy chief to discuss regional developments",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-23T06:06:43Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN2dqRmlUbzh4NGtxTjllM1ZWSV9xc2ZTN0FBVEJCb21BWWo5OGhsNFlRY1BYUjRnb0I4WlQtTEhSQ0hiNkUtZUc3S3hsaE0wbnNoTnRncXQySkt5alcwYzFwaFJpV2FWcEZ2NXBtcGtZMlRrNFdHT0FPcEhVQjZybUU5RGx2YnI0NHFNak8zNnYwVkxqUm1BSVNOeG9aTlB0aXNLdmFfZ1c2STZZVVQ0NkdpT3Q?oc=5",
+   "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-23T06:02:23Z"
+  },
+  {
+   "url": "https://www.kurdistan24.net/en/story/962162/maritime-experts-suspect-irans-involvement-in-tanker-attacks-off-iraqs-coast",
+   "title": "Maritime Experts Suspect Iran's Involvement in Tanker Attacks off Iraq's Coast",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-23T05:45:22Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/tanker-attacks-escalate-off-basra-as-drones-hit-iraqs-oil-shipping-hub-1.500793358",
+   "title": "Tanker attacks escalate off Basra as drones hit Iraq's oil shipping hub",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-23T03:48:47Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQMVRqdm4ySWRJbGRuLUc3RnJBZDVjVEh2QlE5OXRsSlNfRGNiaUVFTHc0VGVpaTlTeldLUE4xaDEtM1NXdGI4ci1ta2NmSDltNklwejdseTNGWkNlNzZPczZQVXhLcWJ1VVo1UXRkUFQxVm1IT0xYT0dDSkcwOGNBS2ZtSTV3RkdKaXlybE5Kc0twYllaVFp1R1ZFWWpzc3U3Y2UzTXhTZ29GeDNGVkxzWVhWOWJpX0VoSWlHTmZsMzNwY3VZM29fY1dpejNaWkdhekhV?oc=5",
+   "title": "Iran says 3rd oil tanker caught fire after striking naval mine east of Strait of Hormuz",
+   "publisher": "Anadolu Agency (via Google News)",
+   "publishedAt": "2026-12-23T03:42:22Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/bulk-carrier-involved-in-maritime-security-incident-off-oman-ukmto-says-1.500793312",
+   "title": "Bulk carrier involved in maritime security incident off Oman, UKMTO says",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-23T02:46:39Z"
   }
  ]
 }
