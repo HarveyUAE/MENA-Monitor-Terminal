@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T11:42:11Z",
+ "generated": "2026-12-23T11:45:45Z",
  "alerts": [
   {
    "key": "b458280f0b",
@@ -246,6 +246,37 @@
    "first": "2026-12-23T11:10:50Z",
    "updated": "2026-12-23T11:10:50Z",
    "url": "https://www.middleeasteye.net/news/israel-racist-attacks-leave-palestinians-traumatised-and-fearful"
+  },
+  {
+   "key": "1e2c3bbde8",
+   "eventId": "1e2c3bbde8",
+   "title": "Israeli bus drivers threaten strike after Arab colleague attacked",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor",
+     "L'Orient Today"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T10:30:24Z",
+   "updated": "2026-12-23T11:03:35Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/israeli-bus-drivers-threaten-strike-after-arab-colleague-attacked"
   },
   {
    "key": "882f58354b",
@@ -589,13 +620,12 @@
   {
    "key": "8063f6c120",
    "eventId": "8063f6c120",
-   "title": "Israeli attacks kill at least four people in Gaza",
+   "title": "Israeli attacks kill at least five people in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
-    "PS",
-    "US"
+    "PS"
    ],
    "severity": 3,
    "evidence": {
@@ -651,36 +681,6 @@
    "first": "2026-12-22T21:53:49Z",
    "updated": "2026-12-23T10:32:50Z",
    "url": "https://gulfnews.com/world/mena/tanker-attacks-escalate-off-basra-as-drones-hit-iraqs-oil-shipping-hub-1.500793358"
-  },
-  {
-   "key": "1e2c3bbde8",
-   "eventId": "1e2c3bbde8",
-   "title": "Israeli bus drivers threaten strike after Arab colleague attacked",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T10:30:24Z",
-   "updated": "2026-12-23T10:30:24Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/israeli-bus-drivers-threaten-strike-after-arab-colleague-attacked"
   },
   {
    "key": "ffc336ed1f",
@@ -902,7 +902,7 @@
   {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
-   "title": "Houthis launch drone towards Riyadh, Saudi-led coalition says",
+   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -911,26 +911,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
+    "status": "confirmed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
+     "The National",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 6,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-22T06:55:54Z",
    "updated": "2026-12-23T10:05:00Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-23-2026"
+   "url": "https://english.aawsat.com/node/5355874"
   }
  ]
 }
