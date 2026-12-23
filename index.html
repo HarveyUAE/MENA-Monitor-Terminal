@@ -43,7 +43,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <meta name="color-scheme" content="light dark">
 <script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split(/[\/?]/)[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
 <style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none!important}</style>
-<script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal"}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal";document.documentElement.dataset.theme=s==="terminal"?"dark":s}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
 /* Shared provenance helper (package A). Every module guards for its absence and falls back to plain text. */
 (function(){
@@ -103,8 +103,8 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 .research-directory .item{padding:6px 0}.research-directory .item p{margin:2px 0 0}
 
 :root{color-scheme:light dark;--target-size:24px}
-:root:has(> head > meta[name="color-scheme"][content="light"]),:root[data-theme=light]{color-scheme:light}
-:root:has(> head > meta[name="color-scheme"][content="dark"]),:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 @media(pointer:coarse){:root{--target-size:44px}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -600,13 +600,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </style>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="terminal.css?v=eebb8409">
-<link rel="stylesheet" href="overlays.css?v=bcfdfe56">
+<link rel="stylesheet" href="terminal.css?v=5768e875">
+<link rel="stylesheet" href="overlays.css?v=b5c8dd1d">
 <link rel="stylesheet" href="reading.css?v=1040ca05">
 <link rel="stylesheet" href="theatre-guides.css?v=19de07db">
 <link rel="stylesheet" href="changes.css?v=e2a29844" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=3995cbc4" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=f3ade721">
+<link rel="stylesheet" href="compact.css?v=14bf5a81">
 <link rel="stylesheet" href="news-nav.css?v=a7b2c77a">
 <link rel="stylesheet" href="story.css?v=636ac688">
 <link rel="stylesheet" href="markets.css?v=1133c2db">
@@ -616,13 +616,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="today-hub.css?v=0c411d21">
 <link rel="stylesheet" href="edition.css?v=fcd40006">
 <link rel="stylesheet" href="edition-today.css?v=d27c1267">
-<link rel="stylesheet" href="edition-news.css?v=df40d81e">
+<link rel="stylesheet" href="edition-news.css?v=2abf48fd">
 <link rel="stylesheet" href="edition-analysis.css?v=ab4523a5">
-<link rel="stylesheet" href="navigation-refine.css?v=972880b0">
+<link rel="stylesheet" href="navigation-refine.css?v=22af25ac">
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
-<link rel="stylesheet" href="today-layout.css?v=8eb70691">
+<link rel="stylesheet" href="today-layout.css?v=4ad2064d">
 <link rel="stylesheet" href="today-glance.css?v=afe55841">
 </head>
 <body>
@@ -1552,6 +1552,15 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 </dialog>
 
+<script>
+/* Page state the styles need, kept as classes on <html>. A page-level :has() rule restyles the whole page on every change. */
+(()=>{
+  const root=document.documentElement,wide=".view:is([data-view=overview],[data-view=markets],[data-view=scorecards],[data-view=tv],[data-view=map],[data-view=situation],[data-view=wires]):not([hidden])";
+  const watch=(nodes,attr,name,active)=>{const set=()=>root.classList.toggle(name,!!document.querySelector(active)),o=new MutationObserver(set);set();for(const n of document.querySelectorAll(nodes))o.observe(n,{attributes:true,attributeFilter:[attr]})};
+  watch(".desk-dialog","open","dialog-open",".desk-dialog[open]");
+  watch(".view","hidden","wide-view",wide);
+})();
+</script>
 <script src="country-risk.js?v=64790337"></script>
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=9e60a53c"></script>
@@ -1595,7 +1604,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="today-hub.js?v=86ab369f"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
-<script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
+<script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -1710,7 +1719,7 @@ let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let briefArchive=[],briefArchiveRequest=null,briefArchiveDone=false;
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
 let cscheme=(()=>{try{const v=localStorage.getItem("color-scheme")||"dark";return v==="light"||v==="dark"||v==="terminal"?v:"light dark"}catch(e){return "light dark"}})();
-const applyScheme=()=>{const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=cscheme==="terminal"?"dark":cscheme;if(cscheme==="terminal")document.documentElement.dataset.skin="terminal";else delete document.documentElement.dataset.skin;document.querySelectorAll("[data-cs]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cs===cscheme)));document.dispatchEvent(new Event("mena:scheme"))};
+const applyScheme=()=>{const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=cscheme==="terminal"?"dark":cscheme;if(cscheme==="light dark")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=cscheme==="terminal"?"dark":cscheme;if(cscheme==="terminal")document.documentElement.dataset.skin="terminal";else delete document.documentElement.dataset.skin;document.querySelectorAll("[data-cs]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cs===cscheme)));document.dispatchEvent(new Event("mena:scheme"))};
 let density=store.get("menaDensity","compact");
 const applyDensity=()=>{
   if(density==="compact" || density==="reading")document.documentElement.dataset.density=density;

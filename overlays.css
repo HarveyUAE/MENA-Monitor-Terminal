@@ -5,7 +5,7 @@
   --overlay-backdrop: rgb(11 16 13 / 52%);
 }
 
-html:has(.desk-dialog[open]) {
+html.dialog-open {
   overflow: hidden;
 }
 

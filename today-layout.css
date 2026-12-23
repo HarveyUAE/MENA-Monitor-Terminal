@@ -78,7 +78,7 @@ html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-u
   html.term #mainc #todayFirst .today-changes-lead .today-mount { max-block-size: none !important; overflow: visible !important; }
   html.term #mainc #todayFirst #gulf60 { overflow: visible; }
   /* Keep the footer links above the bottom bar. */
-  html.term:has(#mobileNav) .terminal-foot { padding-block-end: calc(var(--mobile-nav-height, 52px) + env(safe-area-inset-bottom, 0px) + 12px); }
+  html.term.has-mnav .terminal-foot { padding-block-end: calc(var(--mobile-nav-height, 52px) + env(safe-area-inset-bottom, 0px) + 12px); }
   /* Thumb-sized Map buttons on compact rows, clear of the headline below them. */
   html.term #mainc #todayFirst .g60-dev.is-compact .g60-k { min-height: 34px; }
   html.term #mainc #todayFirst .g60-dev.is-compact .g60-pin { min-block-size: 32px; }

@@ -130,9 +130,9 @@ html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[ar
 }
 @media(max-width:700px){
  /* Keep the static navigation in the same bottom row while quick navigation loads. */
- body:not(:has(#mobileNav)) #mtabs {position:fixed;inset:auto 0 0;overflow-x:auto;background:var(--panel);z-index:30}
- body:has(#mobileNav) :is(#mtabs,#openCmd) {display:none}
- html.term:has(#mobileNav) {scroll-padding-top:var(--terminal-height);scroll-padding-bottom:64px}
+ html:not(.has-mnav) body #mtabs {position:fixed;inset:auto 0 0;overflow-x:auto;background:var(--panel);z-index:30}
+ html.has-mnav body :is(#mtabs,#openCmd) {display:none}
+ html.term.has-mnav {scroll-padding-top:var(--terminal-height);scroll-padding-bottom:64px}
  html.term #mobileNav .on {color:var(--data);box-shadow:inset 0 2px var(--data)}
  html.term .today-first .today-g60 {grid-area:1/1}
  html.term #g60List[aria-busy]{min-block-size:390px}

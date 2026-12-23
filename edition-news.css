@@ -10,7 +10,7 @@
   --en-serif: var(--ed-serif, "Source Serif 4", Georgia, serif);
 }
 
-:root:is([data-theme="light"], :has(> head > meta[name="color-scheme"][content="light"]))
+:root[data-theme="light"]
   :where([data-view="wires"], [data-view="signals"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
   --en-ground: #f6f4ee;
   --en-panel: #fffdf8;

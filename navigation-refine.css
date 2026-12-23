@@ -111,7 +111,7 @@ html.term #mobileNav :focus-visible {
     background: var(--panel2);
     color: var(--data);
   }
-  html.term:has(#mobileNav) { scroll-padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px)); }
+  html.term.has-mnav { scroll-padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px)); }
   #mobileNav {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);

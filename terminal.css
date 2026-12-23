@@ -220,7 +220,7 @@ html .main, html.watch-active .main {
 }
 html .inner, html.watch-active .inner { max-width: 1720px; }
 /* Data views may use the width; reading views keep 1720px. */
-html:has(.view:is([data-view="overview"], [data-view="markets"], [data-view="scorecards"], [data-view="tv"], [data-view="map"], [data-view="situation"], [data-view="wires"]):not([hidden])) .inner { max-width: 2240px; }
+html.wide-view .inner { max-width: 2240px; }
 
 .watch-tv-stage {
   position: relative;
