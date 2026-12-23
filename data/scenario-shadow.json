@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-22T19:35:37Z",
+ "generatedAt": "2026-12-23T03:17:08Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 2,
-  "differ": 0,
+  "agree": 1,
+  "differ": 1,
   "unreviewed": 0
  },
  "sets": {
@@ -17,108 +17,108 @@
     "settle": 16
    },
    "proposed": {
-    "base": 46,
-    "esc": 38,
+    "base": 51,
+    "esc": 33,
     "settle": 16
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 46,
-     "note": "UKMTO logged attacks off Khor Fakkan, while The National reported tanker strikes spreading to Iraq's Basra, showing persistent maritime disruption without a multi-day air campaign.",
+     "prob": 51,
+     "note": "Trump ruled out immediate strikes on Iran per Bloomberg and Financial Times, while UKMTO and Maritime Executive reported continuing strikes on Gulf shipping, reinforcing an armed stalemate.",
      "refs": [
       {
-       "title": "UKMTO #261 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents#313fa1f4-13e7-4527-ae53-3b5a616dc0d9",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T08:58:00Z",
-       "grade": "A2"
-      },
-      {
-       "title": "UKMTO #262 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents#1cbea1f8-0e6b-4620-a396-c630f41baeda",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T11:16:11Z",
-       "grade": "A2"
-      },
-      {
-       "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
-       "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-22T14:02:24Z",
+       "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
+       "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-22T20:50:00Z",
        "grade": "B3"
+      },
+      {
+       "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T21:44:45Z",
+       "grade": "A2"
+      },
+      {
+       "title": "Trump: No Plan to Strike Iran Now, Trump Weighs Chip Bill, More",
+       "url": "https://www.bloomberg.com/news/audio/2026-12-23/trump-no-plan-to-strike-iran-now-trump-weighs-chip-bill-more",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-23T01:12:26Z",
+       "grade": "B2"
       }
      ]
     },
     "esc": {
-     "prob": 38,
-     "note": "Maritime experts suspect Iran in ship attacks off Iraq and Iran vowed a response to killings in Iraq, but The Jerusalem Post reported Israel fears Washington will provide only defensive assistance.",
+     "prob": 33,
+     "note": "Escalation risks eased after Trump confirmed no immediate plan for military action against Iran, reported by AP News, Bloomberg, and Financial Times.",
      "refs": [
       {
-       "title": "Iran says attack that killed Iranians in Iraq will not go unanswered",
-       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa2RzdTZDWG50MlRZNURSSUQ1UlNuWWI4aEhjV0FJbFdnZ1pqSldJa3BxRHk0cGtuUV96WFY5T3pMOXFlTE1oYWxZMUFXRlBJZS1vNWpNUlJxOG13QXBWb2QxUzF6TEVrbldCN0N3VzRfSDJwb29jNmN0VlhHVjFWalBod0VDY3RJaE8tR21GMDNHNHZzRWdQM2g2RGJBOFlaNFRtUzRlUklqMW1KQlE?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-22T19:01:37Z",
+       "title": "Trump says he and Israel's Eisenkot have ‘no immediate plan’ for new military action against Iran",
+       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMzM0eEFlamJsZVN3d2lJZEljTjBBM2g4Z1BFRWZnbHBBdWdPeFp6NEIyZ1lWNFlzazRBMkN5S0FoVFlRR2NZdDQ5TTNQU05SSkh4eVh3SmlyS3hzMXJjNzBDcWpPQjlrVWlPWlNLMVhxbUdod25kNXduSXVSN291d3BHa0NtQjVXZFl1ZzZKZ0NzdEd0MWdIR1VlSl9QQQ?oc=5",
+       "publisher": "AP News (via Google News)",
+       "publishedAt": "2026-12-23T01:50:00Z",
        "grade": "B3"
       },
       {
-       "title": "Machine guns in Tehran’s streets, snipers on rooftops: Israel’s defense establishment sizes up Iran",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-919041",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-22T17:59:03Z",
-       "grade": "B3"
+       "title": "Trump: No Plan to Strike Iran Now, Trump Weighs Chip Bill, More",
+       "url": "https://www.bloomberg.com/news/audio/2026-12-23/trump-no-plan-to-strike-iran-now-trump-weighs-chip-bill-more",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-23T01:12:26Z",
+       "grade": "B2"
       },
       {
-       "title": "Iran Likely Behind Ship Attacks off Iraq, Say Maritime Experts",
-       "url": "https://english.aawsat.com/node/5355721",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-22T16:39:05Z",
-       "grade": "B3"
+       "title": "Trump says ‘no immediate plan’ to take new military action in Iran with Israel",
+       "url": "https://www.ft.com/content/2d65f671-24d0-4da1-8c87-6622fef0db52?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-23T00:45:15Z",
+       "grade": "B2"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "AP News and Asharq Al-Awsat reported US lawmakers summoned Pentagon officials to testify on the conflict, while no reports indicated diplomatic progress or an easing of the blockade.",
+     "note": "Negotiated settlement remains stalled as Maritime Executive and UKMTO report persistent attacks on commercial vessels with no talks reported.",
      "refs": [
       {
-       "title": "Democrats are calling Hegseth and other Pentagon officials to testify about the Iran war",
-       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcFZUeFBsQ2gzX091eTB0MEFtLUpJVFBqRF9IMDVDWlB6Vm5fRUNYVGpWZlI2RlVXcFdFYWhnTVhFTHhWVjhuRG52ZGF5M1J1RE9fSFc3alBsN0ZHaGpGTnhPbUJNeFNGbkMwZG9CekF3UENpckd6Mm1TQXN0ODIwOExfb2dzSGJvYTFKN1NRcnlaSE9VRjNNRWpZSzE5TndxZmVZU0I0bw?oc=5",
-       "publisher": "AP News (via Google News)",
-       "publishedAt": "2026-12-22T18:00:00Z",
+       "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
+       "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests",
+       "publisher": "Maritime Executive",
+       "publishedAt": "2026-12-22T20:50:00Z",
        "grade": "B3"
       },
       {
-       "title": "Pentagon Chief Summoned to Testify Before US Senate on Iran War",
-       "url": "https://english.aawsat.com/node/5355723",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-22T16:42:59Z",
-       "grade": "B3"
+       "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-22T21:44:45Z",
+       "grade": "A2"
       }
      ]
     }
    },
    "signposts": [],
    "state": {
-    "text": "UKMTO reported attacks on an LNG tanker and cargo ship off Khor Fakkan, as The National reported strikes on tankers spreading to Iraq's Basra. Meanwhile, Reuters reported Iran vowed that an attack killing Iranians in Iraq will not go unanswered, and The Jerusalem Post reported Israeli defense officials fear Washington will stick to defensive assistance.",
+    "text": "Donald Trump stated there is no immediate plan for military action against Iran, according to Financial Times and Bloomberg. Meanwhile, UKMTO and Maritime Executive report ongoing projectile and drone attacks against shipping in Gulf waters.",
     "refs": [
      {
-      "title": "UKMTO #261 · Attack · Gulf of Oman",
-      "url": "https://www.ukmto.org/recent-incidents#313fa1f4-13e7-4527-ae53-3b5a616dc0d9",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-22T08:58:00Z"
+      "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
+      "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests",
+      "publisher": "Maritime Executive",
+      "publishedAt": "2026-12-22T20:50:00Z"
      },
      {
-      "title": "UKMTO #262 · Attack · Gulf of Oman",
-      "url": "https://www.ukmto.org/recent-incidents#1cbea1f8-0e6b-4620-a396-c630f41baeda",
+      "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+      "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1",
       "publisher": "UKMTO",
-      "publishedAt": "2026-12-22T11:16:11Z"
+      "publishedAt": "2026-12-22T21:44:45Z"
      },
      {
-      "title": "Iran says attack that killed Iranians in Iraq will not go unanswered",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa2RzdTZDWG50MlRZNURSSUQ1UlNuWWI4aEhjV0FJbFdnZ1pqSldJa3BxRHk0cGtuUV96WFY5T3pMOXFlTE1oYWxZMUFXRlBJZS1vNWpNUlJxOG13QXBWb2QxUzF6TEVrbldCN0N3VzRfSDJwb29jNmN0VlhHVjFWalBod0VDY3RJaE8tR21GMDNHNHZzRWdQM2g2RGJBOFlaNFRtUzRlUklqMW1KQlE?oc=5",
-      "publisher": "Reuters (via Google News)",
-      "publishedAt": "2026-12-22T19:01:37Z"
+      "title": "Trump: No Plan to Strike Iran Now, Trump Weighs Chip Bill, More",
+      "url": "https://www.bloomberg.com/news/audio/2026-12-23/trump-no-plan-to-strike-iran-now-trump-weighs-chip-bill-more",
+      "publisher": "Bloomberg",
+      "publishedAt": "2026-12-23T01:12:26Z"
      }
     ]
    },
@@ -144,15 +144,8 @@
    "cases": {
     "base": {
      "prob": 48,
-     "note": "Coalition airstrikes and Houthi drone launches continue, with UKMTO reporting an incident off Jizan and the coalition intercepting a drone, keeping conflict contained within attrition patterns.",
+     "note": "Houthis targeted Jazan port and Aramco while Saudi air defenses intercepted a drone, and coalition airstrikes backed an offensive in Taiz amid ongoing maritime incidents, according to The Jerusalem Post and Asharq Al-Awsat.",
      "refs": [
-      {
-       "title": "UKMTO #260 · Attack · Southern Red Sea",
-       "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T07:51:43Z",
-       "grade": "A2"
-      },
       {
        "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
        "url": "https://english.aawsat.com/node/5355756",
@@ -171,14 +164,14 @@
     },
     "esc": {
      "prob": 40,
-     "note": "UKMTO reported an incident involving a tanker off Jizan and Houthis claimed attacks on Jazan port and Aramco facilities, but no major export shutdown or port capture has occurred.",
+     "note": "Attacks on shipping and Houthi claims of targeting Aramco and Jazan port were reported by Bloomberg and The Jerusalem Post, but confirmed export shutdowns or shifts in control of Aden have not occurred.",
      "refs": [
       {
-       "title": "UKMTO #260 · Attack · Southern Red Sea",
-       "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T07:51:43Z",
-       "grade": "A2"
+       "title": "Latest Oil Market News and Analysis for Dec. 23",
+       "url": "https://www.bloomberg.com/news/articles/2026-12-22/latest-oil-market-news-and-analysis-for-dec-23",
+       "publisher": "Bloomberg",
+       "publishedAt": "2026-12-22T23:02:40Z",
+       "grade": "B2"
       },
       {
        "title": "Yemen's Houthis say they attacked Saudi Arabia's Jazan port, Aramco energy facilities",
@@ -191,27 +184,20 @@
     },
     "settle": {
      "prob": 12,
-     "note": "Truce prospects remain distant as coalition airstrikes continue in Taiz and an attack near Sanaa killed 17 people, with Houthis and the Yemeni government trading blame.",
+     "note": "Prospects for a truce remain absent as coalition airstrikes supported a Taiz offensive and an attack in Sanaa killed 17 people, according to Asharq Al-Awsat and AP News.",
      "refs": [
+      {
+       "title": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
+       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnowSkNEcWY0N1BUTjZ0TFR2T0ZHWW1pdWJPaE03SG5uLTNSaW15ZDFhT0FBem5aal9wNVUwZndlMFJfVWlpOGZxcXd0cnhlY0ZmZGJwZ2M5aWx0UGZJVkpVM2N5aFdocnVueE5BcmJRODJyb3ZUV2Z2RVQ1TjNFeTF0TmlYLXZWd0lYMHFLNFNiYl9QcE8wcUluTFlBLWtZNXFWRmhjUEtqY09rVXJmN2d0SEZhWHUzM3hURUJmSVpMRUxzRGpESWJ3?oc=5",
+       "publisher": "AP News (via Google News)",
+       "publishedAt": "2026-12-22T19:05:00Z",
+       "grade": "B3"
+      },
       {
        "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
        "url": "https://english.aawsat.com/node/5355756",
        "publisher": "Asharq Al-Awsat",
        "publishedAt": "2026-12-22T18:53:35Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Houthis and Yemen government trade blame after strike kills 17",
-       "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-22T17:11:51Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Attack in Sanaa kills 17, Houthis and Saudi-backed Yemeni government trade blame",
-       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdVFmelZ2Z25RMUd3U2wtTFhfZTB6TFI5YlAzQnh4MDZiRk1XNjNqclkzNlhhY1Exb0JLMXB0azJvSndLMFRZc0ZabkkzQVY1V21lTTRCZXNyZlFNaEFGSXBLMElfYkZnWlo2Y1dMVEFsdVpFdThGUXNpdDhleFR2ZklfWmpPbjh6S2M4RHJ4Q0VDV1gwX1lRdTJ6LW1FaUJuQzZQWkhNMzlGRk82RW9lMm9CLUl4aElQNHVrMW9JLTNIZVFt?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-22T16:14:54Z",
        "grade": "B3"
       }
      ]
@@ -219,19 +205,19 @@
    },
    "signposts": [],
    "state": {
-    "text": "The Saudi-led coalition conducted airstrikes in Taiz and intercepted a drone, while an attack near Sanaa killed 17 people as both sides traded blame. Meanwhile, UKMTO reported a tanker incident northwest of Jizan, and Houthis claimed attacks on Jizan port and Aramco energy facilities.",
+    "text": "The Saudi-led coalition conducted airstrikes backing an offensive in Taiz and intercepted a drone, while Houthis claimed strikes on Jazan port and Aramco facilities, according to Asharq Al-Awsat and The Jerusalem Post. Attacks on Middle East shipping were also reported by UKMTO and Bloomberg.",
     "refs": [
      {
-      "title": "UKMTO #260 · Attack · Southern Red Sea",
-      "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124",
+      "title": "UKMTO #263 · Advisory · Gulf of Oman",
+      "url": "https://www.ukmto.org/recent-incidents#f105c142-bb7e-4bb0-9f13-43231f331b9f",
       "publisher": "UKMTO",
-      "publishedAt": "2026-12-22T07:51:43Z"
+      "publishedAt": "2026-12-22T21:22:05Z"
      },
      {
-      "title": "Houthis and Yemen government trade blame after strike kills 17",
-      "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
-      "publisher": "BBC News",
-      "publishedAt": "2026-12-22T17:11:51Z"
+      "title": "Latest Oil Market News and Analysis for Dec. 23",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/latest-oil-market-news-and-analysis-for-dec-23",
+      "publisher": "Bloomberg",
+      "publishedAt": "2026-12-22T23:02:40Z"
      },
      {
       "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
