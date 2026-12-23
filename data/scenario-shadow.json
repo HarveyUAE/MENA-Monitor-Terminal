@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-23T09:18:31Z",
+ "generatedAt": "2026-12-23T15:15:55Z",
  "model": "google/gemini-flash-latest",
  "summary": {
-  "agree": 1,
-  "differ": 1,
+  "agree": 0,
+  "differ": 2,
   "unreviewed": 0
  },
  "sets": {
@@ -25,86 +25,93 @@
    "cases": {
     "base": {
      "prob": 51,
-     "note": "Stalemate strengthens as Trump said there is no immediate plan to hit Iran while intermittent projectile strikes on vessels continue near Basra and the Gulf of Oman, per Bloomberg and UKMTO.",
+     "note": "Donald Trump stated there are no immediate plans for US strikes on Iran, per The Guardian and Bloomberg, while UKMTO reports an LNG tanker was struck in the Gulf, keeping the conflict in an armed stalemate.",
      "refs": [
       {
-       "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
-       "url": "https://www.ukmto.org/recent-incidents?incident=8f876344-d0e3-41ae-80d3-3d201e0febd1",
+       "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
+       "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
+       "publisher": "The Guardian",
+       "publishedAt": "2026-12-23T14:22:17Z",
+       "grade": "B3"
+      },
+      {
+       "title": "UKMTO #265 · Attack · Southern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents?incident=4c2446db-a24f-4a19-b632-f142d30e3ae3",
        "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T21:44:45Z",
+       "publishedAt": "2026-12-23T12:09:58Z",
        "grade": "A1"
       },
       {
-       "title": "UKMTO #262 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T11:16:11Z",
-       "grade": "A1"
-      },
-      {
-       "title": "European Gas Fluctuates as US Rules Out Immediate Strike on Iran",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-23/european-gas-fluctuates-as-us-rules-out-immediate-strike-on-iran",
+       "title": "Stocks Steady Ahead of PCE; Trump Says No Immediate Plans to Strike Iran",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-23/bloomberg-brief-12-23-2026-video",
        "publisher": "Bloomberg",
-       "publishedAt": "2026-12-23T07:51:04Z",
+       "publishedAt": "2026-12-23T13:53:40Z",
        "grade": "B2"
       }
      ]
     },
     "esc": {
      "prob": 33,
-     "note": "Prospects of an immediate full-scale war eased after Trump said there is no plan to attack Iran right away, despite ongoing tanker strikes in the region, according to Bloomberg.",
+     "note": "Prospects for an immediate full-scale war softened after Donald Trump stated there are no immediate plans for US strikes on Iran, according to reports by The Guardian, Bloomberg, and Al-Monitor.",
      "refs": [
       {
-       "title": "European Gas Fluctuates as US Rules Out Immediate Strike on Iran",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-23/european-gas-fluctuates-as-us-rules-out-immediate-strike-on-iran",
+       "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
+       "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
+       "publisher": "The Guardian",
+       "publishedAt": "2026-12-23T14:22:17Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Stocks Steady Ahead of PCE; Trump Says No Immediate Plans to Strike Iran",
+       "url": "https://www.bloomberg.com/news/videos/2026-12-23/bloomberg-brief-12-23-2026-video",
        "publisher": "Bloomberg",
-       "publishedAt": "2026-12-23T07:51:04Z",
+       "publishedAt": "2026-12-23T13:53:40Z",
        "grade": "B2"
       },
       {
-       "title": "Trump Meets Eisenkot, Says No Immediate Plan to Hit Iran",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-23/trump-meets-eisenkot-says-no-immediate-plan-to-hit-iran-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-23T06:01:47Z",
-       "grade": "B2"
+       "title": "Oil falls 3% after Trump says no immediate plans for Iran strikes",
+       "url": "https://www.al-monitor.com/originals/2026/12/oil-falls-3-after-trump-says-no-immediate-plans-iran-strikes",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-23T13:41:11Z",
+       "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "Negotiated de-escalation remains unchanged with no reports of talks or signed frameworks easing the naval blockade.",
+     "note": "Iraq tapped an envoy to visit Tehran to help halt tanker strikes according to The Jerusalem Post, but no negotiated framework has been signed to lift the blockade.",
      "refs": [
       {
-       "title": "European Gas Fluctuates as US Rules Out Immediate Strike on Iran",
-       "url": "https://www.bloomberg.com/news/articles/2026-12-23/european-gas-fluctuates-as-us-rules-out-immediate-strike-on-iran",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-23T07:51:04Z",
-       "grade": "B2"
+       "title": "Iraq taps Iran-allied militia chief to help halt escalating strikes on oil tankers - analysis",
+       "url": "https://www.jpost.com/middle-east/iran-news/article-919118",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-23T10:41:46Z",
+       "grade": "B3"
       }
      ]
     }
    },
    "signposts": [],
    "state": {
-    "text": "US President Donald Trump stated there is no immediate plan to strike Iran, even as maritime projectile attacks continue against commercial vessels in the Gulf of Oman and near Iraq's Basrah Oil Terminal, according to Bloomberg and UKMTO.",
+    "text": "Donald Trump said there are no immediate plans for US strikes on Iran, according to The Guardian and Bloomberg. Meanwhile, Gulf maritime incidents continue after an LNG tanker was struck by a projectile, per UKMTO and Reuters, while Iraq dispatches an envoy to Tehran to seek a halt to tanker attacks, per The Jerusalem Post.",
     "refs": [
      {
-      "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
-      "url": "https://www.ukmto.org/recent-incidents?incident=8f876344-d0e3-41ae-80d3-3d201e0febd1",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-22T21:44:45Z"
+      "title": "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5",
+      "publisher": "Reuters (via Google News)",
+      "publishedAt": "2026-12-23T10:55:07Z"
      },
      {
-      "title": "UKMTO #262 · Attack · Gulf of Oman",
-      "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-22T11:16:11Z"
+      "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
+      "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
+      "publisher": "The Guardian",
+      "publishedAt": "2026-12-23T14:22:17Z"
      },
      {
-      "title": "European Gas Fluctuates as US Rules Out Immediate Strike on Iran",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-23/european-gas-fluctuates-as-us-rules-out-immediate-strike-on-iran",
-      "publisher": "Bloomberg",
-      "publishedAt": "2026-12-23T07:51:04Z"
+      "title": "UKMTO #265 · Attack · Southern Arabian Gulf",
+      "url": "https://www.ukmto.org/recent-incidents?incident=4c2446db-a24f-4a19-b632-f142d30e3ae3",
+      "publisher": "UKMTO",
+      "publishedAt": "2026-12-23T12:09:58Z"
      }
     ]
    },
@@ -122,101 +129,94 @@
     "settle": 12
    },
    "proposed": {
-    "base": 48,
-    "esc": 40,
+    "base": 41,
+    "esc": 47,
     "settle": 12
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 48,
-     "note": "The National reported Saudi forces intercepted a Houthi missile and drone, while Asharq Al-Awsat reported coalition airstrikes backing a Taiz offensive, keeping the conflict in contained attrition.",
+     "prob": 41,
+     "note": "Financial Times reports Houthi forces have all but encircled Aden, and The National reports escalating attacks on Saudi territory, increasing crisis risks at the expense of contained attrition.",
      "refs": [
       {
-       "title": "Middle East latest: Saudi Arabia intercepts Houthi missile and drone in western region",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/23/live-saudi-arabia-houthis/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-23T04:14:39Z",
-       "grade": "B3"
+       "title": "The battle that could decide Yemen’s future",
+       "url": "https://www.ft.com/content/25dc66ad-2f89-4e09-b119-9bf270186318?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-23T11:00:02Z",
+       "grade": "B2"
       },
       {
-       "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
-       "url": "https://english.aawsat.com/node/5355756",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-22T18:53:35Z",
+       "title": "Saudi Arabia steps up European defence diplomacy amid escalating Houthi attacks",
+       "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/saudi-arabia-steps-up-european-defence-diplomacy-amid-escalating-houthi-attacks/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-23T10:42:20Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 40,
-     "note": "UKMTO reported projectile strikes damaging vessels off Khor Fakkan, but reports do not show an export outage at Yanbu or Houthi forces seizing Aden.",
+     "prob": 47,
+     "note": "Financial Times reports Houthi forces have all but encircled Aden. The National reports Saudi Arabia is intensifying defence diplomacy with European partners amid escalating Houthi attacks.",
      "refs": [
       {
-       "title": "UKMTO #262 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T11:16:11Z",
-       "grade": "A1"
+       "title": "The battle that could decide Yemen’s future",
+       "url": "https://www.ft.com/content/25dc66ad-2f89-4e09-b119-9bf270186318?syn-25a6b1a6=1",
+       "publisher": "Financial Times",
+       "publishedAt": "2026-12-23T11:00:02Z",
+       "grade": "B2"
       },
       {
-       "title": "UKMTO #261 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents?incident=313fa1f4-13e7-4527-ae53-3b5a616dc0d9",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-22T08:58:00Z",
-       "grade": "A1"
+       "title": "Saudi Arabia steps up European defence diplomacy amid escalating Houthi attacks",
+       "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/saudi-arabia-steps-up-european-defence-diplomacy-amid-escalating-houthi-attacks/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-23T10:42:20Z",
+       "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 12,
-     "note": "A truce remains absent as The National reported cross-border fire, Asharq Al-Awsat reported coalition airstrikes in Taiz, and BBC News reported deadly strikes in Sanaa.",
+     "note": "Published level maintained as no reports indicate progress toward a ceasefire, with Asharq Al-Awsat and The National reporting ongoing cross-border missile and drone attacks.",
      "refs": [
       {
-       "title": "Middle East latest: Saudi Arabia intercepts Houthi missile and drone in western region",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/23/live-saudi-arabia-houthis/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-23T04:14:39Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi-Led Coalition Backs Taiz Offensive Against Houthis with Targeted Airstrikes",
-       "url": "https://english.aawsat.com/node/5355756",
+       "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
+       "url": "https://english.aawsat.com/node/5355874",
        "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-22T18:53:35Z",
+       "publishedAt": "2026-12-23T06:03:08Z",
        "grade": "B3"
       },
       {
-       "title": "Houthis and Yemen government trade blame after strike kills 17",
-       "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
-       "publisher": "BBC News",
-       "publishedAt": "2026-12-22T17:11:51Z",
-       "grade": "B2"
+       "title": "Saudi Arabia steps up European defence diplomacy amid escalating Houthi attacks",
+       "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/saudi-arabia-steps-up-european-defence-diplomacy-amid-escalating-houthi-attacks/",
+       "publisher": "The National",
+       "publishedAt": "2026-12-23T10:42:20Z",
+       "grade": "B3"
       }
      ]
     }
    },
    "signposts": [],
    "state": {
-    "text": "The National reported Saudi Arabia intercepted a Houthi missile and drone, while Asharq Al-Awsat reported coalition airstrikes in Taiz. UKMTO reported strikes on vessels off Khor Fakkan, and BBC News reported deadly strikes in Sanaa, indicating active conflict continues without a truce or export outage.",
+    "text": "Financial Times reports that Houthi forces have all but encircled Aden. Meanwhile, Asharq Al-Awsat and The National report Saudi interceptions of a cruise missile and drone launched toward western Saudi Arabia as Riyadh pursues European defence diplomacy amid escalating attacks.",
     "refs": [
      {
-      "title": "UKMTO #262 · Attack · Gulf of Oman",
-      "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-22T11:16:11Z"
+      "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
+      "url": "https://english.aawsat.com/node/5355874",
+      "publisher": "Asharq Al-Awsat",
+      "publishedAt": "2026-12-23T06:03:08Z"
      },
      {
-      "title": "UKMTO #261 · Attack · Gulf of Oman",
-      "url": "https://www.ukmto.org/recent-incidents?incident=313fa1f4-13e7-4527-ae53-3b5a616dc0d9",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-22T08:58:00Z"
+      "title": "The battle that could decide Yemen’s future",
+      "url": "https://www.ft.com/content/25dc66ad-2f89-4e09-b119-9bf270186318?syn-25a6b1a6=1",
+      "publisher": "Financial Times",
+      "publishedAt": "2026-12-23T11:00:02Z"
      },
      {
-      "title": "Middle East latest: Saudi Arabia intercepts Houthi missile and drone in western region",
-      "url": "https://www.thenationalnews.com/news/mena/2026/12/23/live-saudi-arabia-houthis/",
+      "title": "Saudi Arabia steps up European defence diplomacy amid escalating Houthi attacks",
+      "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/saudi-arabia-steps-up-european-defence-diplomacy-amid-escalating-houthi-attacks/",
       "publisher": "The National",
-      "publishedAt": "2026-12-23T04:14:39Z"
+      "publishedAt": "2026-12-23T10:42:20Z"
      }
     ]
    },
