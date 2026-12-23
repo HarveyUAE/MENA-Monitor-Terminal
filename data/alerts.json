@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-23T04:30:53Z",
+ "generated": "2026-12-23T04:45:45Z",
  "alerts": [
+  {
+   "key": "b9fd5d7970",
+   "eventId": "b9fd5d7970",
+   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "AE",
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Gulf News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:02:24Z",
+   "updated": "2026-12-23T04:40:32Z",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
+  },
   {
    "key": "c0a401c744",
    "eventId": "c0a401c744",
@@ -76,17 +111,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "News of Bahrain"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -94,41 +129,6 @@
    "first": "2026-12-22T06:55:54Z",
    "updated": "2026-12-23T04:14:39Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/23/live-saudi-arabia-houthis/"
-  },
-  {
-   "key": "b9fd5d7970",
-   "eventId": "b9fd5d7970",
-   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "AE",
-    "GB",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Maritime Executive"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T14:02:24Z",
-   "updated": "2026-12-23T03:48:47Z",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
   },
   {
    "key": "ffc4cf8567",
