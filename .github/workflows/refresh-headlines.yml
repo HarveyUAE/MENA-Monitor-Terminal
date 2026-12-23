@@ -12,6 +12,7 @@ on:
       - scripts/story_summaries.py
       - scripts/story_notes.py
       - scripts/note_checks.py
+      - scripts/note_conflicts.py
       - scripts/gulf_indices.py
       - scripts/brief_fallback.py
       - scripts/news_index.py
@@ -83,6 +84,18 @@ jobs:
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/note_checks.py
+      - name: Look for contradictions between the top stories' notes (measurement only)
+        # At most one call a run, only when two summaries have not been compared before. Writes only
+        # data/note-conflicts.json.
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AI_MODELS: ${{ vars.AI_MODELS }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+        run: python scripts/note_conflicts.py
       - name: Apply editorial holds and archive older briefs
         # The Claude analysis branch is no longer read: every AI text on the site comes from the
         # Gemini jobs below and in ai-drafts.yml. This step only enforces holds and moves old briefs out.
@@ -125,6 +138,7 @@ jobs:
           if [ -f data/summaries.json ]; then git add data/summaries.json; fi
           if [ -f data/story-notes.json ]; then git add data/story-notes.json; fi
           if [ -f data/note-checks.json ]; then git add data/note-checks.json; fi
+          if [ -f data/note-conflicts.json ]; then git add data/note-conflicts.json; fi
           if [ -f data/evidence-quality.json ]; then git add data/evidence-quality.json; fi
           if [ -f data/level-history.json ]; then git add data/level-history.json; fi
           if [ -f data/briefs-archive.json ]; then git add data/briefs-archive.json; fi
