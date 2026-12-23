@@ -217,11 +217,21 @@ def main():
         portwatch = {}
     now = datetime.now(timezone.utc)
     edition = latest_edition(desk)
-    moved = sync_odds(edition, (desk.get("cols") or {}).get("scenarios")) if edition else 0
+    scenarios = (desk.get("cols") or {}).get("scenarios")
+    before = mismatches(edition, scenarios) if edition else []
+    moved = sync_odds(edition, scenarios) if edition else 0
     tile = sync_kpis(desk, portwatch, now)
     if moved or tile:
         write_json(DATA / "desk.json", desk, separators=(",", ":"), newline=False)
-    print(f"Brief odds updated: {moved}. Hormuz tile updated: {'yes' if tile else 'no'}.")
+    for line in before:
+        print(f"::notice::Brief odds updated. {line}")
+    if tile:
+        print("::notice::Hormuz tile updated from IMF PortWatch.")
+    if not (moved or tile):
+        print("Brief odds and Hormuz tile already match their sources.")
+    left = (mismatches(edition, scenarios) if edition else []) + kpi_mismatches(desk, portwatch, now)
+    for line in left:
+        print(f"::warning::Figures still disagree after the update: {line}")
     return 0
 
 

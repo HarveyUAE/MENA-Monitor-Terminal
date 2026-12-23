@@ -178,7 +178,7 @@ def main(now=None):
                               hours("NOTES_MAX_HOURS", "12"), now)):
             problems += [problem] if problem else []
     for problem in problems:
-        print(f"::error::Stale data: {problem}")
+        print(f"::error::{'' if problem.startswith('figures disagree') else 'Stale data: '}{problem}")
     if not problems:
         print("All published data files are within their freshness limits.")
     report = os.environ.get("STALENESS_REPORT")

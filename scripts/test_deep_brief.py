@@ -102,6 +102,12 @@ def test_due_times():
     assert not deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=8), False)
     assert deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=9), False)
     assert deep.due({"generatedAt": iso(morning - timedelta(hours=2)), "brief": {"date": "2026-12-23"}}, morning, False)
+    # A scenario that moves into another likelihood band redoes today's brief, after the hour's retry wait.
+    written = dict(deep_doc(morning, "2026-12-23"), scenarioBands={"iran:base": "roughly even chance"})
+    assert not deep.due(written, morning + timedelta(hours=2), False, {"iran:base": "roughly even chance"})
+    assert deep.due(written, morning + timedelta(hours=2), False, {"iran:base": "likely"})
+    assert not deep.due(written, morning + timedelta(minutes=30), False, {"iran:base": "likely"})
+    assert deep.scenario_bands({"cols": {"scenarios": [["iran", {"cases": [{"id": "base", "prob": 58}]}]]}}) == {"iran:base": "likely"}
 
 
 def test_suspected_attackers_are_not_stated_as_settled():
