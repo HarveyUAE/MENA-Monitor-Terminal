@@ -5580,7 +5580,7 @@ async function workerSample(prompt,{signal,onText,parts}={}){
   if(!parts)throw Error("ask needs structured input");
   const turnstile=await turnstileToken();
   const r=await fetch(ASK_WORKER+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(turnstile?{...parts,turnstile}:parts),signal,credentials:"omit"});
-  if(r.status===429)throw Object.assign(Error("rate limited"),{code:"rate_limited"});
+  if(r.status===429)throw Object.assign(Error("rate limited"),{code:"rate_limited",limit:(await r.json().catch(()=>null))?.limit});
   if(!r.ok||!r.body)throw Error("ask failed "+r.status);
   const reader=r.body.getReader(),dec=new TextDecoder();let buf="",text="",finish="";
   for(;;){
@@ -5702,7 +5702,7 @@ $("ago").addEventListener("click",async()=>{
   }catch(err){
     if(ctl!==request)return;
     out.hidden=true;
-    $("astate").textContent=err?.code==="rate_limited"?"Too many requests. Retry in a minute.":
+    $("astate").textContent=err?.code==="rate_limited"?(err.limit==="day"?"You have used today's 20 questions. The allowance resets at 04:00 Dubai time.":err.limit==="site"?"Ask AI has reached today's limit for all readers. It resets at 04:00 Dubai time.":"Too many requests. Retry in a minute."):
       err?.code==="not_granted"?"Permission was declined.":"Answer unavailable. Try again.";
   }finally{
     if(ctl===request){ctl=null;updateQuestion()}
