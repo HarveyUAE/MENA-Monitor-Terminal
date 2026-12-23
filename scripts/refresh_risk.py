@@ -34,6 +34,8 @@ SCENARIO_INTERVAL = timedelta(hours=20)
 SCENARIO_TEXT_INTERVAL = timedelta(days=7)
 SCENARIO_TEXT_RETRY = timedelta(hours=1)
 SIGN_STATUS = ("seen", "watch", "absent")
+# Scenario indicators use the site's red, amber, green scale; the rewrite prompt asks in the signpost words.
+INDICATOR_STATUS = {"seen": "red", "watch": "amber", "absent": "green", "red": "red", "amber": "amber", "green": "green"}
 ASSUMPTION_STATUS = ("holding", "strained", "broken")
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
 SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
@@ -75,12 +77,16 @@ foreign incidents or lack of reporting do not justify a change. Changes are limi
 dimension per review. Use integer scores from 1 to 10. Explain the main risk or why to hold in one
 short sentence, without numbers. Cite relevant local report IDs even for holds when available.
 Use changes only for changed dimensions, with a short, specific reason and the local report ID.
-For no changes use an empty object. Return exactly this shape for all supplied country codes:
-{"countries":{"AE":{"note":"...","refs":[1],"changes":{"energy":{"value":6,"ref":1,"why":"..."}}}}}
+For no changes use an empty object. Under holds, give every dimension you did not change one short sentence of
+at most 200 characters, in your own words, on why its score stands now, with the report ID that supports it
+(leave ref out when no report does, and then write no numbers). Return exactly this shape for all supplied
+country codes:
+{"countries":{"AE":{"note":"...","refs":[1],"changes":{"energy":{"value":6,"ref":1,"why":"..."}},
+"holds":{"political":{"why":"...","ref":2},"fx":{"why":"..."}}}}}
 Anchors and evidence: """ + json.dumps([anchors, data], ensure_ascii=False)
 
 
-def update_country(card, opinion, rows, prior_date):
+def update_country(card, opinion, rows, prior_date, review_day=None):
     if not isinstance(opinion, dict) or not isinstance(opinion.get("changes"), dict):
         raise DraftError("Incomplete country response")
     available = {r["id"]: r for r in rows}
@@ -106,6 +112,30 @@ def update_country(card, opinion, rows, prior_date):
         if row not in refs:
             refs.append(row)
         changed.append(dim)
+    # Every dimension the review held gets this review's reason, so no older analysis stays on the card. A reason
+    # backed by a report takes that report's link and date; one without is an automated judgment dated today.
+    holds = opinion.get("holds") if isinstance(opinion.get("holds"), dict) else {}
+    restated = []
+    for dim in DIMS:
+        hold = holds.get(dim)
+        if dim in changed or not isinstance(hold, dict):
+            continue
+        row = available.get(ref_id(hold.get("ref")))
+        reason = tidy(hold.get("why"), 220)
+        if not (reason and levels.grounded(reason, [row] if row else [])):
+            continue
+        card["why"][dim] = reason
+        if row:
+            card.setdefault("src", {})[dim] = row["url"]
+            card["basisDates"][dim] = row["publishedAt"][:10]
+            if row not in refs:
+                refs.append(row)
+        else:
+            card.setdefault("src", {}).pop(dim, None)
+            if review_day:
+                card["basisDates"][dim] = review_day
+        restated.append(dim)
+    card["restatedDimensions"] = restated
     card["reviewSources"] = [source(r) for r in refs]
     card["confidence"] = "moderate" if len({r["origin"].casefold() for r in refs}) >= 2 else "low"
     card["note"] = (note if refs and levels.grounded(note, refs) else
@@ -127,7 +157,7 @@ def countries(old, reports, models, now):
         used.append(model)
         for c in batch:
             before = sum(c[d]*out["weights"][d] for d in DIMS)
-            supported += update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"])
+            supported += update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
             after = sum(c[d]*out["weights"][d] for d in DIMS)
             c["trend"] = "up" if after > before else "down" if after < before else "flat"
             totals[c["id"]] = round(after, 2)
@@ -135,7 +165,7 @@ def countries(old, reports, models, now):
         raise DraftError("Insufficient country evidence")
     day = iso(now)[:10]
     out.update(asOf=iso(now), confidence="moderate" if supported == 20 else "low",
-               method="Automated review every five days of six weighted dimensions. Each move requires a dated source and is limited to one point. Unchanged inputs retain their original basis dates.",
+               method="Automated review every five days of six weighted dimensions. Each move requires a dated source and is limited to one point. Every reason is restated at each review, with its source where one exists.",
                review={"by": ", ".join(dict.fromkeys(used)), "date": day, "status": "Automated, no human review"})
     out["history"] = [*old.get("history", [])[-51:], {"d": day, "o": totals}]
     moves = sum(len(c["revisedDimensions"]) for c in cards)
@@ -563,10 +593,11 @@ def update_scenario_text(scen, reply, rows, now, model):
         new = given.get(str(index)) if isinstance(given.get(str(index)), dict) else {}
         row = lookup.get(ref_id(new.get("ref")))
         current = tidy(new.get("current"), 180) if row else ""
-        if current and levels.grounded(current, [row]) and new.get("status") in SIGN_STATUS:
-            ind.update(current=current, status=new["status"], source=row["url"])
+        if current and levels.grounded(current, [row]) and new.get("status") in INDICATOR_STATUS:
+            ind.update(current=current, status=INDICATOR_STATUS[new["status"]], source=row["url"])
         else:
-            ind.update(current="No new report this week.", status="watch")
+            ind.update(current="No new report this week.", status="amber")
+            ind.pop("source", None)
     decisions = reply.get("decisions") if isinstance(reply.get("decisions"), dict) else {}
     scen["decisions"] = {k: [t for t in (tidy(x, 240) for x in decisions.get(k) or [] if isinstance(x, str))
                              if t and levels.grounded(t, refs)][:3] for k in ("investors", "policy")}
