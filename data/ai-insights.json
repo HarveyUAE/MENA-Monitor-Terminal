@@ -1,44 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T21:30:41Z",
- "expiresAt": "2026-12-24T00:30:41Z",
+ "generatedAt": "2026-12-23T22:30:39Z",
+ "expiresAt": "2026-12-24T01:30:39Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Yemen Appeals to UN Security Council Over Taiz Blockade",
+   "headline": "Security Postures Evolve Along Negev Border and in Gaza",
    "what": {
-    "text": "Yemen urged the United Nations Security Council to press Houthis to lift the siege of Taiz, Anadolu Agency reported.",
+    "text": "Anadolu Agency reports Israel has started setting up its first security outpost in the Negev near Egypt, while a Board of Peace official told Al Jazeera an international force will deploy to Gaza by February.",
     "refs": [
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If diplomatic pressure mounts, it could potentially ease access for critical fuel and medical aid to local facilities facing shortages.",
+    "text": "If outpost construction and international deployment advance, regional border management could shift under new security arrangements between Israel, Egypt, and Gaza.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Any formal response or resolution from the United Nations Security Council would indicate whether international pressure takes effect.",
+    "text": "Official statements from Cairo regarding border security or formal announcements detailing the mandate and rollout of the Gaza international force.",
     "refs": [
-     0
+     0,
+     1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Conflicting Reports on Iraqi Crude Exports After Tanker Strikes",
+   "what": {
+    "text": "Al Jazeera reports drone strikes on three tankers near Basra halted oil exports, while Middle East Eye reports Iraq's oil ministry says exports continue.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "why": {
+    "text": "If drone strikes disrupt southern maritime routes, crude liftings from Basra could face operational delays and higher maritime insurance costs.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Loading notices from Basra terminal operators or updated export volume statements from Iraq's oil ministry.",
+    "refs": [
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/yemen-urges-un-security-council-to-press-houthis-to-lift-siege-of-taiz/4169203",
-   "title": "Yemen urges UN Security Council to press Houthis to lift siege of Taiz",
+   "url": "https://www.aa.com.tr/en/middle-east/israel-begins-establishing-first-security-outpost-in-negev-near-egyptian-border-report/4169252",
+   "title": "Israel begins establishing first security outpost in Negev near Egyptian border: Report",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T20:52:02Z"
+   "publishedAt": "2026-12-23T22:13:25Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZzhWNDNPTmF5SVM4SDNyLVlnWWZWd0lCRFdrV0dXOEQzckVMbWVkeDlMN3U3UFF1R2ozVFRPQWRVek5QNy02STdrYmtEMW9SWkVqbG8wYUhJMnplWGpaelpUend5VEFTV09UR0dZVElhaFpYSWFpY1BGbGdFd0U4VFRxcHVldDFsOS1PN1NUdHp6STg2b1hUUTBxRmg3VVdOY1hldVUwc1ExVnhydDhlOGU2TWZJS3V0T0dJV0ZlMmoyY3lmbVB0RUpNcWdweHdvc0NqMw?oc=5",
-   "title": "Taiz hospitals days from running out of fuel, medicine, officials warn, as Houthi siege tightens",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-23T19:34:56Z"
+   "url": "https://www.aljazeera.com/news/2026/12/23/international-force-to-deploy-to-gaza-by-february-board-of-peace-official?traffic_source=rss",
+   "title": "International force to deploy to Gaza by February: Board of Peace official",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-23T21:43:13Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iraqs-oil-exports-continue-despite-tanker-attacks-oil-ministry-says",
+   "title": "Iraq's oil exports continue despite tanker attacks, oil ministry says",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-23T20:47:12Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
+   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-23T19:50:40Z"
   }
  ]
 }
