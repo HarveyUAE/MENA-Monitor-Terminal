@@ -13,7 +13,7 @@ const fixture = name => JSON.parse(readFileSync(new URL("../data/" + name + ".js
 const feed = fixture("feed");
 const now = new Date(Date.parse(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
-const ORDER = ["#todayFirst", "#todayStrip", "#intelBoard", ".pulse-grid", ".hub-exec-row", ".hub-geo-grid", ".today-utility", ".pulse-impact", ".today-briefing"];
+const ORDER = ["#todayFirst", "#intelBoard", "#todayStrip", ".pulse-grid", ".hub-exec-row", ".hub-geo-grid", ".today-utility", ".pulse-impact", ".today-briefing"];
 try {
   for (const [name, viewport, mobile] of [["desktop", {width: 1440, height: 900}, false], ["phone", {width: 390, height: 844}, true]]) {
     const ctx = await browser.newContext({viewport, isMobile: mobile, hasTouch: mobile});
@@ -34,7 +34,7 @@ try {
     assert.ok(!heads.some(h => /^More /.test(h) || /60-second/i.test(h)), name + ": headings " + heads.join(" | "));
     assert.equal(await page.locator("#todayLeadTitle").textContent(), "Regional roundup");
 
-    // Reading order: first screen, then theatre risk, corridor news, markets and scenarios, brief, indicators and TV, utilities, roundup.
+    // Reading order: first screen, then theatre intelligence, theatre risk, markets and scenarios, brief, indicators and TV, utilities, roundup.
     const tops = await page.evaluate(sels => sels.map(sel => document.querySelector(sel)?.getBoundingClientRect().top ?? NaN), ORDER);
     assert.ok(tops.every(Number.isFinite), name + ": every panel present " + tops);
     assert.deepEqual([...tops].sort((a, b) => a - b), tops, name + ": panels in reading order " + tops.map(Math.round));
@@ -49,10 +49,21 @@ try {
     });
     assert.ok(tape.scroll === 0 && tape.visible, name + ": Brent is in view at the start of the strip " + JSON.stringify(tape));
 
-    // Headlines: more than one row, one name for the event scale, no photos in the corridor cards.
+    // Headlines: more than one row, one name for the event scale.
     if (await page.locator(".event-severity").count())
       assert.match(await page.locator(".event-severity").first().innerText(), /^Severity \d · /i);
-    assert.equal(await page.locator("#intelBoard .sea-photo, #intelBoard .badge").count(), 0, name + ": corridor cards carry no photos or repeated level badges");
+    // Theatre intelligence: each card has its picture, a level badge per theatre, strait status and weekly ships.
+    assert.equal(await page.locator("#intelBoard > h2").textContent(), "Theatre intelligence");
+    assert.equal(await page.locator("#intelBoard .sea-photo:visible").count(), 2, name + ": both theatre cards show their picture");
+    assert.ok((await page.locator("#intelBoard .sea-photo").first().evaluate(el => getComputedStyle(el).backgroundImage)).includes("sea-lanes.webp"));
+    assert.equal(await page.locator("#intelBoard .badge").count(), 3, name + ": Hormuz, Iran and Red Sea levels");
+    assert.equal(await page.locator("#intelBoard .intel-levels .num").count(), 2, name + ": weekly ship counts");
+    if (!mobile) {
+      // Panels that share a row share a height, and the page stays short.
+      const heights = await page.evaluate(() => [["[data-corridor=hormuz]", "[data-corridor=redsea]"], ["#todayMkt", "#todayScen"], ["#todayBrief", "#todayImpl"], ["#todayChokeFreight", "#todayBreakevens", "#watchBroadcastCard"]]
+        .map(row => row.map(sel => document.querySelector(sel)).filter(el => el?.offsetHeight).map(el => el.offsetHeight)));
+      for (const row of heights) assert.ok(Math.max(...row) - Math.min(...row) <= 2, "even rows " + JSON.stringify(heights));
+    }
     const repeats = await page.evaluate(() => {
       const norm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const above = new Set([...document.querySelectorAll("#g60List a.g60-t, #todayChanges a.chg-title")].map(a => norm(a.textContent)));

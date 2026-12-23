@@ -620,7 +620,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
-<link rel="stylesheet" href="today-layout.css?v=ef65d40a">
+<link rel="stylesheet" href="today-layout.css?v=40f2cfcf">
 </head>
 <body>
 
@@ -727,6 +727,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
 
+  <section class="intel-board" aria-label="Theatre intelligence" id="intelBoard"></section>
+
   <!-- Band 3: Crown-Jewel Deep Dives & Theatre Intelligence Studio -->
   <section class="card today-strip hub-dive-studio" id="todayStrip" aria-label="Deep dives and theatre intelligence">
     <div class="hub-studio-head">
@@ -751,8 +753,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="hub-reports-shelf" id="todayReportsShelf"></div>
     </details>
   </section>
-
-  <section class="intel-board" aria-label="Latest by corridor" id="intelBoard"></section>
 
   <div class="today-split pulse-grid">
     <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
@@ -789,7 +789,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <section class="card today-impl desk-panel" id="todayImpl" data-desk="briefs" aria-labelledby="todayImplTitle">
       <div class="today-section-head"><h2 id="todayImplTitle">Risk notes for operators</h2><a class="more" href="#brief">Daily brief</a></div>
       <p class="assessment-date"></p>
-      <p class="desk-caption">What today's AI daily brief means for deal, shipping, insurance and compliance teams. Check current conditions and official notices before acting.</p>
+      <p class="desk-caption">Check current conditions and official notices before acting.</p>
       <ul class="list" id="soWhat"></ul>
     </section>
   </div>
@@ -840,17 +840,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
 
-  <!-- Band 6: Forward Outlook, 20-Country Risk Scorecard, Calendar & Roundup -->
-  <div class="today-split">
+  <!-- Band 6: Scenario impacts and the regional roundup, side by side on wide screens -->
+  <div class="today-split today-outlook">
     <section class="card pulse-impact" aria-labelledby="impactTitle">
       <div class="today-section-head"><h2 id="impactTitle">Scenario impacts</h2><a class="more" href="#scenarios">Full analysis →</a></div>
       <div class="hub-scen-controls" id="todayScenControls"></div>
       <div class="hub-scen-indicators" id="todayScenIndicators"></div>
       <details class="today-impact" id="todayImpact"><summary class="bt-h">Impact by scenario</summary><div class="scroll" tabindex="0" role="region" aria-label="Impact by scenario"><table class="impact" id="ovImpact"></table></div></details>
     </section>
-  </div>
-
-  <!-- Band 6: 20-Country Risk Scorecard, Upcoming Decisions, Watchlist & Roundup -->
   <div class="today-hero regional-roundup">
     <section class="card today-briefing" aria-labelledby="todayLeadTitle">
       <div class="today-section-head"><h2 id="todayLeadTitle">Regional roundup</h2><a class="more" href="#wires/wire">Full wire →</a></div>
@@ -859,6 +856,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <p class="empty">Loading the latest developments…</p>
       </div>
     </section>
+  </div>
   </div>
 
   <!-- Minimal hidden legacy mount kept for smoke-test compatibility & deferred event timeline module. -->
@@ -1572,7 +1570,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=73d1a317"></script>
 <script src="map-data.js?v=ae71548e"></script>
 <script src="map.js?v=529bfb2b"></script>
-<script src="today-hub.js?v=dbcad434"></script>
+<script src="today-hub.js?v=e368eec8"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
 <script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
@@ -2057,7 +2055,7 @@ function renderRiskNotes(){
   const today=new Date(Date.now()+144e5).toISOString().slice(0,10);
   if(line)line.textContent="AI daily brief · "+(b.date===today?"Today":fmtD(b.date))+" · Automated, no human review";
   const groups=[["Investors and deal teams",b.implications.investors],["Policy and operations",b.implications.policy]];
-  const items=groups.flatMap(([g,xs])=>arr(xs).filter(t=>typeof t==="string"&&t.trim()).slice(0,3).map(t=>[g,t]));
+  const items=groups.flatMap(([g,xs])=>arr(xs).filter(t=>typeof t==="string"&&t.trim()).slice(0,2).map(t=>[g,t]));
   const html=items.map(([g,t])=>{
     const topic=/\b(?:OFAC|sanctions?|delist|correspondent|compliance)/i.test(t)?"Compliance · Sanctions and counterparty screening":
       /insurance|premium|cover\b|charter|war.risk/i.test(t)?"Marine insurance · Cover and charter terms":
@@ -3768,6 +3766,18 @@ function shownAbove(){
   }
   return seen;
 }
+/* Status and weekly ship counts for the straits on each corridor: [chokepoint id, label, PortWatch row name]. */
+const CORRIDOR_STRAITS={hormuz:[["hormuz","Strait","Strait of Hormuz"]],redsea:[["babelmandeb","Bab el-Mandeb","Bab el-Mandeb Strait"],["suez","Suez","Suez Canal"]]};
+let corridorTransits=null;
+window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard()}}).catch(()=>{});
+function corridorFacts(id){
+  const straits=CORRIDOR_STRAITS[id]||[];
+  const count=name=>corridorTransits?.rows.find(r=>r.name===name)?.current;
+  const period=corridorTransits?.through?`IMF PortWatch, all ships, 7 days to ${corridorTransits.through}`:"";
+  const status=([cp,label])=>`<li><a href="#markets/chokepoints">${esc(label)} <b>${esc(cpSt(cp)?.[0]||"–")}</b></a></li>`;
+  const ships=(names,label)=>{const ns=names.map(count);return `<li><a href="#markets/chokepoints" title="${esc(period)}">${esc(label)} <b class="num">${ns.every(Number.isFinite)?ns.map(n=>n.toLocaleString("en-GB")).join(" / "):"–"}</b></a></li>`};
+  return straits.map(status).join("")+ships(straits.map(x=>x[2]),"Ships a week");
+}
 function renderIntelBoard(){
   const board=$("intelBoard");
   if(!board||!window.MenaTodayHub)return;
@@ -3775,16 +3785,21 @@ function renderIntelBoard(){
   const cards=coverageGroups.map(group=>{
     const stories=MenaTodayHub.pure.theatreStories(news,group).filter(({row})=>!seen.has(shownTitle(row.title))&&!seen.has(MenaBriefings.wireHref(row.url)||row.url));
     const route="#theatres/"+group.id+"/news/region";
+    const levels=group.theatres.map(key=>`<li><a href="#theatres/${key}">${esc(MenaTaxonomy.short(key))} ${lvBadge(key)}</a></li>`).join("");
+    const line=group.theatres.map(key=>lvl(key).line).find(Boolean)||"";
     const leads=MenaTodayHub.pure.theatreLeads(stories,group).map(({row,stamp})=>{
       const link=MenaBriefings.wireHref(row.url);
       return `<a href="${esc(link||row.url)}" title="${esc(row.title)}"><span dir="auto">${esc(row.title)}</span><time datetime="${new Date(stamp).toISOString()}" title="${esc(gulfTime(stamp))}">${esc(fmtT(stamp))}</time></a>`;
     }).join("");
     return `<article class="card intel-card" data-corridor="${group.id}">
       <header><h3><a href="${route}">${esc(group.name)}</a></h3><span class="intel-links"><a href="${esc(MenaTaxonomy.mapHref(group.id))}">Shipping map</a></span><a href="${route}">Timeline →</a></header>
-      <div class="intel-body"><div class="intel-headlines">${leads||'<span class="mute">No dated stories available.</span>'}</div></div>
+      <div class="intel-body"><a class="sea-photo" href="${route}" tabindex="-1" aria-hidden="true" title="Illustrative image"></a>
+      <p class="intel-line" title="${esc(line)}">${esc(line||"No current assessment summary.")}</p>
+      <ul class="intel-levels">${levels}${corridorFacts(group.id)}</ul>
+      <div class="intel-headlines">${leads||'<span class="mute">No dated stories available.</span>'}</div></div>
     </article>`;
   }).join("");
-  const html=`<h2>Latest by corridor</h2>`+cards;
+  const html=`<h2>Theatre intelligence</h2>`+cards;
   if(board.dataset.content===html)return;
   const focused=board.contains(document.activeElement)?document.activeElement.getAttribute("href"):null;
   board.innerHTML=html;
@@ -4183,9 +4198,9 @@ function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].
   for(const x of src){const th=stamped?x.th:byUrl.get(x.url);if(!th||!MenaTaxonomy.theatre(th))continue;found++;counts.set(th,(counts.get(th)||0)+1)}
   if(!src.length||found<Math.max(3,src.length*0.5))return [];
   return [...counts].sort((a,c)=>c[1]-a[1]||lv(c[0])-lv(a[0])).map(([id,n])=>({id,n,name:MenaTaxonomy.short(id),level:lv(id)}))}
-function briefTheatreBar(b,max=6){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
+function briefTheatreBar(b,max=6,brief=false){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
   const col=r=>r.level?RC[r.level]:"var(--mute)";const word=r=>r.level?`level ${r.level}, ${RN[r.level]}`:"level not assessed";
-  return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· length is the share of reports; colour and L show today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" aria-label="${esc(`${r.name}, ${word(r)}, ${r.n} reports`)}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n} ${r.n===1?"report":"reports"}</span></a></li>`).join("")}</ul></div>`}
+  return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· length is the share of reports; colour and L show today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" aria-label="${esc(`${r.name}, ${word(r)}, ${r.n} reports`)}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n}${brief?"":r.n===1?" report":" reports"}</span></a></li>`).join("")}</ul></div>`}
 function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(String(k.t).match(/\b\d{1,3}(?=\s?%)/g)||[]).map(Number)));if(!quoted.size)return "";
   for(const [id,set] of Object.entries(scenSets)){const cs=arr(set.cases).filter(c=>typeof c.prob==="number");const sum=cs.reduce((a,c)=>a+c.prob,0);
     if(cs.length<2||Math.abs(sum-100)>0.5||![...quoted].every(p=>cs.some(c=>c.prob===p)))continue;
@@ -4208,8 +4223,8 @@ function renderTodayBrief(){renderRiskNotes();const card=$("todayBrief"),body=$(
   $("todayBriefLink").href="#brief/"+b.date;
   const t=$("todayBriefDate");t.textContent=b.date===dubaiISO()?"Today":fmtD(b.date);t.setAttribute("datetime",b.date);
   // The headline and judgments only: the facts behind them already lead the Gulf briefing above this panel.
-  const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,3),src=arr(b.sources).length;
-  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(title)}</a><p class="tab-bl-lead">${esc(b.bottomLine)}</p>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:""}</div><div class="tab-side">${briefTheatreBar(b,5)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">${esc(note)} · no human review${src?` · ${src} source${src===1?"":"s"}`:""}</p>`;
+  const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,2),src=arr(b.sources).length;
+  const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(title)}</a><p class="tab-bl-lead">${esc(b.bottomLine)}</p>${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map(k=>`<li>${confChip(k.conf)}<span>${esc(k.t)}</span></li>`).join("")}</ul>`:""}</div><div class="tab-side">${briefTheatreBar(b,5,true)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">${esc(note)} · no human review${src?` · ${src} source${src===1?"":"s"}`:""}</p>`;
   if(body.dataset.h!==html){body.innerHTML=html;body.dataset.h=html}
   window.MenaTodayHub?.renderAll?.()}
 function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selDate)||list[0];if(!b){renderTodayBrief();$("bTitle").textContent="Daily brief";$("bDate").textContent=$("bReview").textContent="";$("bTag").hidden=true;$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
@@ -4629,7 +4644,7 @@ function renderOverviewChanges({notify=true}={}){
 }
 
 function renderFresh(state){const f=$("fresh"),bar=$("freshBar");const put=h=>{f.innerHTML=h;if(bar)bar.hidden=!h};if(state==="nodb"){put(`<span class="dot"></span>Analysis is unavailable in this view`);return}if(state==="slow"&&!snap){put(`<span class="dot stale"></span>Analysis is temporarily unavailable`);return}put("");if(!snap){renderOverviewChanges();return}renderOverviewChanges()}
-function renderSnap(){if(snap)snap={...snap,kpis:arr(snap.kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k).unit}:k)};renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
+function renderSnap(){if(snap)snap={...snap,kpis:arr(snap.kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k).unit}:k)};renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderIntelBoard();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
 /* ---------- provenance, Today, command line (package A) ---------- */
 const PIPE_DESK="automated analysis";
 function provInfo(section){
