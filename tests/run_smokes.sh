@@ -17,6 +17,12 @@ export ROOT="$PWD" SERVE_ROOT="$PWD"
 failed=()
 # Each CI runner gets a disjoint subset. A local run still executes every file.
 files=(tests/*smoke*.mjs)
+# On CI the injection check has a job of its own, and it is too long to share a runner.
+if [ -n "${SMOKE_SHARDS:-}" ]; then
+  kept=()
+  for file in "${files[@]}"; do [ "$file" = tests/injection_smoke.mjs ] || kept+=("$file"); done
+  files=("${kept[@]}")
+fi
 for ((i=${SMOKE_SHARD:-0}; i<${#files[@]}; i+=${SMOKE_SHARDS:-1})); do
   file=${files[i]}
   name=$(basename "$file" .mjs)
