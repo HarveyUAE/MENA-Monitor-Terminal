@@ -534,7 +534,7 @@ class OutletFilter(unittest.TestCase):
         tender = item("Morocco tenders Casablanca airport airfield packages", "MEED", "https://a.example/tender")
         other = item("Five tips for Morocco airport passengers", "MEED", "https://a.example/tips")
         [row] = F.merge([tender, other], [], NOW)
-        self.assertEqual((row["url"], row["theatre"], row["tag"]), (tender["url"], "maghreb", "Markets"))
+        self.assertEqual((row["url"], row["theatre"], row["tag"]), (tender["url"], "libya", "Markets"))
 
     def test_collector_applies_the_gate_to_publishers(self):
         feed = ("The National", "https://feed.example/rss", "regional", "B3")
@@ -1321,7 +1321,7 @@ class WireCoverage(unittest.TestCase):
         self.assertEqual(stats["entries"], stats["candidates"] + stats["invalidDates"] + sum(stats["excluded"].values()))
         self.assertEqual(stats["excluded"], dict(expired=1, invalidLink=1, no_title_anchor=1, hard_exclude=1, editorial=1))
         self.assertEqual(stats["latestPublishedAt"], F.iso(NOW))
-        self.assertEqual([(x["theatre"], x["tag"]) for x in reports], [("maghreb", "Energy")])
+        self.assertEqual([(x["theatre"], x["tag"]) for x in reports], [("libya", "Energy")])
 
     def test_stale_direct_document_does_not_disable_discovery(self):
         [feed] = [row for row in F.FEEDS if row[0] == "Morocco World News"]

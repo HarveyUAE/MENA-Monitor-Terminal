@@ -7,7 +7,7 @@ const now=Date.parse("2026-12-21T20:45:00Z");
 const desk=JSON.parse(readFileSync("data/desk.json"));
 const snapshot=desk.cols.snapshot[0][1];
 snapshot.kpis.find(k=>k.id==="brent").value="91";
-snapshot.theatres.opec.line="Brent climbed toward $91.";
+snapshot.theatres.gulf.line="Brent climbed toward $91.";
 desk.cols.alerts=[["config",{rules:[
   {id:"spot",label:"Spot above 80",metric:"kpi:brent",op:">",value:80},
   {id:"future",label:"Futures above 88",metric:"kpi:brent-futures",op:">",value:88}

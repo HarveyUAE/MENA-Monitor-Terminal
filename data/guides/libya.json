@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "libya",
-  "title": "Libya's divided institutions",
-  "question": "Why can an oil recovery coexist with political deadlock?",
+  "title": "Libya and the Maghreb",
+  "question": "Why can oil recover while politics stays deadlocked, and what shapes a Western Sahara settlement?",
   "reviewed": "2026-12-12",
   "sources": {
     "ceasefire": {
@@ -43,6 +43,30 @@
       "date": "2026-10-30",
       "kind": "Document",
       "url": "https://unsmil.unmissions.org/en/unsmil-mandate",
+      "language": "en"
+    },
+    "icj": {
+      "title": "Western Sahara advisory opinion",
+      "publisher": "International Court of Justice",
+      "date": "1975-10-16",
+      "kind": "Document",
+      "url": "https://www.icj-cij.org/case/61",
+      "language": "en"
+    },
+    "un": {
+      "title": "Resolution 2797",
+      "publisher": "UN Security Council",
+      "date": "2025-10-31",
+      "kind": "Document",
+      "url": "https://digitallibrary.un.org/record/4093660/files/S_RES_2797_%282025%29-EN.pdf",
+      "language": "en"
+    },
+    "mission": {
+      "title": "MINURSO background",
+      "publisher": "UN peacekeeping",
+      "date": "Rolling",
+      "kind": "Document",
+      "url": "https://minurso.unmissions.org/en/background",
       "language": "en"
     }
   },
@@ -121,6 +145,50 @@
       ]
     },
     {
+      "id": "maghreb",
+      "title": "The Maghreb and Western Sahara",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The Western Sahara dispute connects self-determination, Morocco's autonomy proposal, the Polisario Front and Algeria's role in the UN process. An external government's statement has a different effect from a Security Council decision or a mutually accepted settlement.",
+          "sources": [
+            "un",
+            "icj",
+            "mission"
+          ]
+        },
+        {
+          "text": "The ICJ's 1975 advisory opinion considered historical legal ties and their relationship to decolonisation and self-determination. The UN established MINURSO in 1991 in support of a settlement process. Later Security Council language reflects efforts to reach a negotiated political outcome.",
+          "sources": [
+            "icj",
+            "mission",
+            "un"
+          ]
+        },
+        {
+          "text": "Morocco advances autonomy under its sovereignty. The Polisario Front represents an opposing position in the UN process. Resolution 2797 explicitly includes Algeria and Mauritania in the envoy's consultations, alongside Morocco and the Polisario Front.",
+          "sources": [
+            "un",
+            "mission"
+          ]
+        },
+        {
+          "text": "An endorsement of autonomy as a negotiating basis and an agreement to the final status are distinct. The Council calls for a mutually acceptable political solution that provides for self-determination. Compare a new national recognition statement with the exact Council text and subsequent negotiation steps.",
+          "sources": [
+            "un",
+            "icj"
+          ]
+        },
+        {
+          "text": "Track the envoy's consultations and any agreed meeting format or written arrangements. Material effects would include a jointly accepted basis for negotiations or sustained changes in cross-border cooperation. One diplomatic endorsement can shift politics while the status dispute persists.",
+          "sources": [
+            "un",
+            "mission"
+          ]
+        }
+      ]
+    },
+    {
       "id": "outlook",
       "title": "What could change next",
       "reviewed": "2026-12-12",
@@ -137,6 +205,24 @@
     }
   ],
   "milestones": [
+    {
+      "id": "libya-maghreb-1975-10-16-1",
+      "date": "1975-10-16",
+      "title": "ICJ advisory opinion",
+      "text": "The court addresses legal ties and self-determination.",
+      "sources": [
+        "icj"
+      ]
+    },
+    {
+      "id": "libya-maghreb-1991-2",
+      "date": "1991",
+      "title": "UN mission established",
+      "text": "MINURSO is created to support the settlement process.",
+      "sources": [
+        "mission"
+      ]
+    },
     {
       "id": "libya-2020-10-23-1",
       "date": "2020-10-23",
@@ -174,6 +260,15 @@
       ]
     },
     {
+      "id": "libya-maghreb-2025-10-31-3",
+      "date": "2025-10-31",
+      "title": "Security Council adopts resolution 2797",
+      "text": "The resolution supports the envoy's work and sets out principles for negotiations.",
+      "sources": [
+        "un"
+      ]
+    },
+    {
       "id": "libya-2026-10-30-5",
       "date": "2026-10-30",
       "title": "UN mandate renewed",
@@ -184,7 +279,6 @@
     }
   ],
   "related": [
-    "opec",
-    "maghreb"
+    "gulf"
   ]
 }

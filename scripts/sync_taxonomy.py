@@ -19,8 +19,8 @@ TEMPLATE = """/* Generated from data/taxonomy.json by scripts/sync_taxonomy.py. 
   const data = __DATA__;
   const byId = new Map(data.theatres.map((t) => [t.id, t]));
   const lines = new Map(data.storylines.map((s) => [s.id, s]));
-  const theatre = (id) => byId.get(id) || null;
   const canon = (id) => (Object.hasOwn(data.merged || {}, id) ? data.merged[id] : id);
+  const theatre = (id) => byId.get(canon(id)) || null; // stored data can still name a merged theatre
   const name = (id, fallback) => (byId.get(id) ? byId.get(id).name : fallback === undefined ? id : fallback);
   const short = (id, fallback) => (byId.get(id) ? byId.get(id).short : fallback === undefined ? id : fallback);
   const storyline = (id) => lines.get(id) || null;

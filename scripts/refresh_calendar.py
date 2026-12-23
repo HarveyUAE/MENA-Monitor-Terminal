@@ -136,7 +136,7 @@ def eia_schedule(html, today):
         release = exceptions.get(baseline, baseline)
         if release >= today:
             rows.append(event(f"eia-{baseline}", release, "U.S. weekly petroleum inventories",
-                              "U.S. Energy Information Administration", EIA, "opec",
+                              "U.S. Energy Information Administration", EIA, "gulf",
                               "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
                               status="scheduled", relevance="medium"))
     return rows
@@ -165,7 +165,7 @@ def opec_schedule(html, today, loader=fetch):
     if day <= announced or day < today:
         return []
     return [event(f"opec-ministerial-{match[1]}", day, "OPEC+ ministerial meeting", "OPEC", url,
-                  "opec", "Production policy and baselines across participating exporters.")]
+                  "gulf", "Production policy and baselines across participating exporters.")]
 
 
 GULF_BANKS = "https://www.centralbank.ae/en/"
@@ -190,7 +190,7 @@ def aramco_osp(today, months=2):
         nxt_year, nxt_month = (year + 1, 1) if month == 12 else (year, month + 1)
         if day >= today and len(rows) < months:
             rows.append(event(f"aramco-osp-{nxt_year}-{nxt_month:02d}", day,
-                              f"Saudi Aramco crude prices for {calendar.month_name[nxt_month]}", "Saudi Aramco", ARAMCO, "opec",
+                              f"Saudi Aramco crude prices for {calendar.month_name[nxt_month]}", "Saudi Aramco", ARAMCO, "gulf",
                               "Aramco usually publishes next month's official selling prices for Asia, Europe and the US early in the month, "
                               "often around the 5th; the exact day is not announced. A cut or rise shows how Riyadh reads demand.",
                               status="tentative"))

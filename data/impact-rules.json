@@ -89,8 +89,7 @@
    "why": "Oil price risk",
    "text": "\\b(?:brent|crude|oil prices?|opec|barrels?)\\b|\\btankers?\\b",
    "theatres": [
-    "hormuz",
-    "opec"
+    "hormuz"
    ]
   },
   {
@@ -140,29 +139,20 @@
   "hormuz": [
    "hormuz",
    "gulf",
-   "opec",
    "iran"
   ],
   "iran": [
    "iran",
    "gulf",
-   "opec",
    "hormuz"
   ],
   "gulf": [
    "gulf",
-   "opec",
    "hormuz",
    "iran"
   ],
-  "opec": [
-   "opec",
-   "gulf",
-   "hormuz"
-  ],
   "sanctions": [
    "gulf",
-   "opec",
    "iran",
    "hormuz"
   ],

@@ -195,7 +195,7 @@
       if (state.confirmedOnly && !isConfirmed(c)) return false;
       if (state.exp === "gulf" && c.ranked?.exposure !== "gulf-direct" && !["gulf", "hormuz"].includes(eventTheatre(c))) return false;
       if (state.lens === "energy" && !["Energy", "Shipping"].includes(deps.topicOf(c.lead?.tag))
-          && !["hormuz", "redsea", "opec"].includes(eventTheatre(c))) return false;
+          && !["hormuz", "redsea"].includes(eventTheatre(c))) return false;
       return true;
     });
     const L = (state.theatre === "all" && state.exp === "all" && !state.lens && !state.confirmedOnly && !state.primaryOnly)

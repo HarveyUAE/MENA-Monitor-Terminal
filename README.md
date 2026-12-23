@@ -2,7 +2,7 @@
 
 **Live site:** [harveyuae.github.io/MENA-Monitor-Terminal](https://harveyuae.github.io/MENA-Monitor-Terminal/)
 
-Geopolitical and market risk across 20 MENA economies and 14 active theatres — live headlines, maritime chokepoints, ICD-203 probabilistic scenarios, 20-country risk scorecards, where published views differ, Gulf markets, regulatory wires, and a 4-screen live TV watch wall in one zero-build web application.
+Geopolitical and market risk across 20 MENA economies and 11 active theatres — live headlines, maritime chokepoints, ICD-203 probabilistic scenarios, 20-country risk scorecards, where published views differ, Gulf markets, regulatory wires, and a 4-screen live TV watch wall in one zero-build web application.
 
 ## Reading the region
 
@@ -96,7 +96,7 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 
 - **Command centre**: Market tape with interactive chart cards (rebase, CSV/PNG export), interactive MENA risk map, live alert rules (with local rules + browser notifications), 7-day risk calendar (`.ics` export), chokepoint status ladder, 60-second BLUF morning read, and customizable grid layout.
 - **20-country risk scorecards & deep links**: All 20 MENA economies scored across 6 weighted dimensions (political, security, macro, FX, energy, credit) with radar charts, country comparisons, PDF one-pagers, and shareable `#country/<ISO2>` URLs.
-- **14-theatre context**: Actors, redlines, leverage, dated differences between published views, and desk views across Hormuz, Iran, Red Sea, Levant, Gulf markets, Iraq, Lebanon, Sudan, Syria, OPEC+, Turkey, Libya, Egypt with the Nile and the Horn, and Maghreb. Retired theatre ids are mapped to the theatre that now covers them in `data/taxonomy.json` (`merged`).
+- **11-theatre context**: Actors, redlines, leverage, dated differences between published views, and desk views across Hormuz, Iran, the Red Sea, Israel and Gaza, the Gulf states with oil and markets, Iraq, Lebanon and Syria, Sudan, Turkey, Libya and the Maghreb, and Egypt with the Nile and the Horn. Retired theatre ids are mapped to the theatre that now covers them in `data/taxonomy.json` (`merged`).
 - **Live TV wall**: official YouTube embeds (youtube-nocookie, muted by default) with funding labels, scope-aware channel choice, and opt-in direct streams for three channels.
 
 ## Files
@@ -119,7 +119,7 @@ Analysis draws exclusively on cited public sources and uses ICD 203 words of est
 
 ## Automated theatre levels (shadow)
 
-`python scripts/theatre_levels.py` asks the model for a level per theatre, then code applies the published rules: the evidence rule, the chokepoint floor and the 14-day hold. The result is compared with the published level under **Methodology → Theatre levels**. It does not change any published level. Use `--dry-run` to print without writing and `--force` to ignore the five-and-a-half-hour interval. The **Shadow theatre levels** workflow runs it with the `GEMINI_API_KEY` secret. Published level moves are logged in `data/level-history.json` and listed on the Theatres view.
+`python scripts/theatre_levels.py` asks the model for a level per theatre, then code applies the published rules: the evidence and breadth rules, the chokepoint floor and the 5-day hold. The result is compared with the published level under **Methodology → Theatre levels**. It does not change any published level. Use `--dry-run` to print without writing and `--force` to ignore the five-and-a-half-hour interval. The **Shadow theatre levels** workflow runs it with the `GEMINI_API_KEY` secret. Published level moves are logged in `data/level-history.json` and listed on the Theatres view.
 
 ## Situation monitor pilot
 

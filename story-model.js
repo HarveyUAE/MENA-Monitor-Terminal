@@ -146,7 +146,7 @@
     const isMarketStory=r=>{
       const mk=E.arr(r.impact?.markets);
       if(!mk.length)return false;
-      return ["Energy","Shipping","Markets"].includes(r.tag)||["hormuz","opec"].includes(r.theatre)||MARKET_RE.test(r.title||"")||mk.some(m=>m.id!=="brent");
+      return ["Energy","Shipping","Markets"].includes(r.tag)||r.theatre==="hormuz"||MARKET_RE.test(r.title||"")||mk.some(m=>m.id!=="brent");
     };
     function renderMarketNews(){
       const panel=E.$("marketNews");if(!panel)return;

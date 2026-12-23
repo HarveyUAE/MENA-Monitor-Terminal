@@ -13,6 +13,7 @@ from ai_drafts import DraftError, Models, extract_json, iso, now_utc, parse_time
 from atomic_io import write_json
 from fetch_feeds import held_news_urls, news_url_allowed, sports_feature, tag_geo
 from scenario_shadow import evidence_for
+from theatre_merge import retire
 from sync_desk import _parse_ts, record_level_history, stamp_level_changes
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -177,6 +178,8 @@ def countries(old, reports, models, now):
 def regional(snapshot, evidence, models, now):
     """Run the published criteria against the live baseline. Never copy shadow levels."""
     old = snapshot["theatres"]
+    # Levels set under an earlier scale are not held or compared: the first review on a new scale starts clean.
+    rescaled = snapshot.get("levelsMethod") != levels.METHOD
     if set(old) != set(levels.THEATRE_IDS):
         raise DraftError("Incomplete theatre baseline")
     result, used = {}, []
@@ -188,21 +191,28 @@ def regional(snapshot, evidence, models, now):
         for key in keys:
             proposal = proposals[key]
             prior = deepcopy(old[key])
+            if rescaled:
+                prior["lastMet"] = {}
             if "lastMet" not in prior:
                 prior["lastMet"] = {str(prior["level"]): snapshot["updated"]}
             lookup = {row["id"]: row for row in evidence[key]}
             assessed = levels.decide(prior, proposal, lookup, levels.chokepoint_floor(key, snapshot), now)
             refs = assessed.pop("refs")
-            if not refs:
+            if not refs or assessed["level"] is None:
                 result[key] = dict(prior, basis="structural", assessedAt=prior.get("assessedAt", snapshot["updated"]))
                 continue
             new = assessed["level"]
             line = levels.optional_fields(proposal, lookup)["line"] or refs[0]["title"]
             result[key] = dict(level=new, lastMet=assessed["lastMet"], assessedAt=iso(now),
                                line=line, reasons=assessed["reasons"], refs=[source(r) for r in refs],
-                               trend="up" if new > prior["level"] else "down" if new < prior["level"] else "flat")
-    if sum(v.get("assessedAt") == iso(now) for v in result.values()) < 12:
+                               trend="flat" if rescaled else "up" if new > prior["level"] else "down" if new < prior["level"] else "flat")
+    if sum(v.get("assessedAt") == iso(now) for v in result.values()) < len(result) * 3 // 4:
         raise DraftError("Insufficient regional evidence")
+    if rescaled:
+        for row in result.values():
+            row.pop("prev", None)
+            row.pop("changedAt", None)
+        snapshot = dict(snapshot, levelsMethod=levels.METHOD, levelsMethodAt=iso(now))
     return dict(snapshot, theatres=result, levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
 
 
@@ -723,7 +733,7 @@ def refresh(data, models, now, holds):
     def read(name):
         return json.loads((data / (name + ".json")).read_text())
 
-    doc, feed = read("desk"), read("feed")
+    doc, feed = retire(read("desk")), read("feed")
     checked = parse_time(feed.get("lastSuccessfulCheck"))
     if feed.get("curatedOnly") or not checked or not now-timedelta(minutes=90) <= checked <= now:
         raise DraftError("Held or stale evidence. Keeping prior release.")
@@ -755,7 +765,8 @@ def refresh(data, models, now, holds):
         scen_stamp = None
     failed, model_runs = [], 0
     for kind, baseline, stamp, interval in (
-        ("regional", snap, snap.get("levelsAssessedAt") or snap.get("updated"), timedelta(hours=4)),
+        ("regional", snap, (snap.get("levelsAssessedAt") or snap.get("updated"))
+         if snap.get("levelsMethod") == levels.METHOD else None, timedelta(hours=4)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
         ("profiles", None, prof_stamp, PROFILE_INTERVAL),
@@ -816,7 +827,8 @@ def refresh(data, models, now, holds):
             continue
         baseline.update(new)
         if kind == "regional":
-            stamp_level_changes(prior, doc)
+            if levels.snapshot_of(prior).get("levelsMethod") == levels.METHOD:
+                stamp_level_changes(prior, doc)
             record_level_history(doc, path=data / "level-history.json", now=now)
         write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
         print(f"Published {kind} review at {iso(now)}")

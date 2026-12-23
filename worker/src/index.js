@@ -651,14 +651,14 @@ function editorialKeep(title, source) {
   return !(supervisorySource || (supervisoryTitle && SUPERVISORY_ACTION.test(title)));
 }
 const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["redsea", /\b(Houthi\w*|Red Sea|Bab el-Mandeb|Yemen\w*|Sanaa|Aden|Suez|Djibouti|Eritrea\w*)\b/gi],
-  ["opec", /\b(OPEC\+?|Brent|oil price|crude price)\b/gi], ["iran", /\b(Iran\w*|Tehran|IRGC|Khamenei|nuclear)\b/gi],
-  ["levant", /\b(Israel\w*|Gaza|West Bank|Netanyahu|IDF|Jordan\w*|Hamas|Palestin\w*)\b/gi], ["lebanon", /\b(Leban\w*|Hezbollah|Beirut|UNIFIL)\b/gi],
-  ["syria", /\b(Syria\w*|Damascus|Aleppo|Idlib)\b/gi], ["iraq", /\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra)\b/gi],
+  ["iran", /\b(Iran\w*|Tehran|IRGC|Khamenei|nuclear)\b/gi],
+  ["levant", /\b(Israel\w*|Gaza|West Bank|Netanyahu|IDF|Jordan\w*|Hamas|Palestin\w*)\b/gi], ["lebanon", /\b(Leban\w*|Hezbollah|Beirut|UNIFIL|Syria\w*|Damascus|Aleppo|Idlib)\b/gi],
+  ["iraq", /\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra)\b/gi],
   ["sudan", /\b(Sudan\w*|Khartoum|RSF|Darfur|El Fasher)\b/gi], ["turkey", /\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Ankara)\b/gi],
-  ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar)\b/gi],
-  ["nile", /\b(Egypt\w*|Cairo|Nile|GERD|Somali\w*|Ethiopia\w*)\b/gi], ["maghreb", /\b(Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
+  ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar|Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
+  ["nile", /\b(Egypt\w*|Cairo|Nile|GERD|Somali\w*|Ethiopia\w*)\b/gi],
   // A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
-  ["gulf", /\b(Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses)|DFSA|DIFC|ADGM)\b/gi]];
+  ["gulf", /\b(OPEC\+?|Brent|oil price|crude price|Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses)|DFSA|DIFC|ADGM)\b/gi]];
 // Same topics and order as TAGS in scripts/fetch_feeds.py. The front end shows Conflict as Security, Shipping as
 // Maritime and Markets as Macro and markets. A headline that matches none is "Other", not Diplomacy.
 const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|air defen[cs]e\w*|offensive\w*|heavy losses|mercenar\w*|militia\w*|settlers?|settler violence|smuggl\w*|security forces|Gaza force|stabili[sz]ation force|ISF|scorched earth|insurgency|ambush\w*)\b/gi],
@@ -776,11 +776,11 @@ export function relevanceDecision(title, source = "", url = "", summary = "") {
 export const relevanceKeep = (title, source, url, summary) => relevanceDecision(title, source, url, summary)[0];
 
 // Theatre from the headline first. The summary is used only when the headline names no theatre but carries a
-// region anchor or a market-transmission term. No match falls back to the Gulf theatre (opec for an oil headline).
+// region anchor or a market-transmission term. No match falls back to the Gulf theatre.
 function classifyTheatre(title, desc) {
   let best = classify(title, THEATRES, "");
   if (!best && (STATE_ANCHOR.test(title) || CITY_ANCHOR.test(title) || TRANSMISSION.test(title))) best = classify(desc, THEATRES, "");
-  return best || (/\b(oil|crude|LNG|OPEC\+?|Brent)\b/i.test(title) ? "opec" : "gulf");
+  return best || "gulf";
 }
 
 const LIVE_COVERAGE_PATH = /\/live(?:\/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)/i;

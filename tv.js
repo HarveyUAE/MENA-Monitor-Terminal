@@ -30,7 +30,7 @@
     hormuz: { label: tvLabel("hormuz", "Strait of Hormuz"), channels: ["Al Jazeera English", "Asharq Bloomberg"], theatres: ["hormuz", "iran", "gulf"], re: /hormuz|persian gulf|tanker|iran/i },
     redsea: { label: tvLabel("redsea", "Red Sea and the Houthis"), channels: ["Al Hadath", "Al Jazeera Arabic", "Al Jazeera English"], theatres: ["redsea"], re: /red sea|houthi|suez|bab el|aden|yemen/i },
     sanctions: { label: tvLabel("sanctions", "Gulf sanctions"), channels: ["Bloomberg TV", "Asharq Bloomberg", "CNBC Arabia", "Al Jazeera English"], theatres: null, tag: "Sanctions", re: /sanction|ofac|treasury|designat/i },
-    levant: { label: tvLabel("levant", "Levant"), channels: ["Al Jazeera English", "i24NEWS English"], theatres: ["levant", "lebanon", "syria"], re: /lebanon|syria|gaza|israel|hezbollah/i },
+    levant: { label: tvLabel("levant", "Levant"), channels: ["Al Jazeera English", "i24NEWS English"], theatres: ["levant", "lebanon"], re: /lebanon|syria|gaza|israel|hezbollah/i },
   };
 
   const SELF = document.currentScript;

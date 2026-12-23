@@ -26,7 +26,7 @@
   const UTC = new Intl.DateTimeFormat("en-GB", {
     day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"UTC"
   });
-  const energyScopes = new Set(["hormuz","redsea","iran","opec"]);
+  const energyScopes = new Set(["hormuz","redsea","iran"]);
   const isOilStory = row => /\b(?:opec|brent|wti|crude oil|oil prices?|oil exports?)\b/i.test(row.title || "");
 
   // implications.js is normally loaded by index.html; load it here too so the page works without that tag.

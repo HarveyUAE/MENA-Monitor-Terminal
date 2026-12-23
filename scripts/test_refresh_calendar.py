@@ -90,8 +90,8 @@ class CalendarTest(unittest.TestCase):
 
 
 class RegionalFileTest(unittest.TestCase):
-    THEATRES = {"hormuz", "iran", "redsea", "levant", "lebanon", "sudan", "syria", "opec", "iraq", "turkey",
-                "gulf", "libya", "nile", "maghreb"}
+    THEATRES = {"hormuz", "iran", "redsea", "levant", "lebanon", "sudan", "iraq", "turkey",
+                "gulf", "libya", "nile"}
 
     def test_every_hand_entered_row_is_dated_sourced_and_placed(self):
         import json

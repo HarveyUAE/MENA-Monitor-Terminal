@@ -757,7 +757,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a>
       <a class="risk-clock" id="riskClock" href="#method/freshness"></a>
       <div class="hub-studio-actions">
-        <label for="divePick" class="watch-sr">All 14 theatres</label>
+        <label for="divePick" class="watch-sr">All 11 theatres</label>
         <select class="btn sm hub-dive-select" id="divePick" aria-label="Choose a theatre for a deep dive"></select>
         <a class="more" href="#method">Method</a>
         <a class="more" href="#theatres">All theatres →</a>
@@ -765,7 +765,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </div>
     <ul class="ts-lights" id="tsLights" aria-label="Select a priority theatre by risk level, from 1 to 5"></ul>
     <div class="hub-sec-bar">
-      <button type="button" class="hub-sec-toggle" id="tsSecToggle" aria-expanded="false" aria-controls="tsSecondary">Other 8 theatres <span aria-hidden="true">▾</span></button>
+      <button type="button" class="hub-sec-toggle" id="tsSecToggle" aria-expanded="false" aria-controls="tsSecondary">Other 5 theatres <span aria-hidden="true">▾</span></button>
       <div class="hub-sec-lights" id="tsSecondary" role="group" aria-label="Secondary theatres" hidden></div>
     </div>
     <div id="diveDetail" aria-live="polite" aria-atomic="true"></div>
@@ -1341,10 +1341,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <section class="card about-card" id="aboutCard" aria-labelledby="aboutTitle">
     <div class="ch"><h2 id="aboutTitle">About MENA Monitor</h2></div>
     <div class="about-body">
-      <p><b>MENA Monitor</b> is a free, independent monitor of Gulf and wider Middle East risk. It keeps a dated position on 14 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
+      <p><b>MENA Monitor</b> is a free, independent monitor of Gulf and wider Middle East risk. It keeps a dated position on 11 theatres and 20 economies, with scenarios, signposts and the market moves that follow, built only from public sources. It is not investment advice or a credit rating.</p>
       <p><b>Who runs it.</b> It is maintained by the owner of the <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal" rel="noopener">public GitHub repository</a>, where every change to the code and the rules is recorded. Analysis, scores and briefs are written by an automated pipeline from cited sources and are not reviewed by a person before they publish.</p>
       <p><b>How often it updates.</b> Headlines about every 15 minutes, regional levels every four hours, scenarios about daily, country scores every five days, and market data several times a day. Each figure shows its own date, and the Data freshness table flags anything late.</p>
-      <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. A level comes down only after 14 days without its criterion. <a href="#method">Theatre levels</a> lists every criterion.</p>
+      <p><b>How levels are set.</b> Each theatre takes the highest level whose written criterion is met, on dated reporting from a well-graded source or two independent ones. Only events inside the theatre count, and a level comes down after 5 days without its criterion. <a href="#method">Theatre levels</a> lists every criterion.</p>
       <p><b>Follow it.</b> <a href="feed.xml">Atom feed</a> of material events and the daily brief, for any feed reader.</p>
     </div>
   </section>
@@ -1367,8 +1367,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <li><b>Event severity.</b> Routine, Notable, Significant, Serious and Critical describe one event. Theatre levels describe the broader situation. The last change can predate an unchanged review.</li>
 <li><b>News evidence.</b> Severity estimates consequences if the report is accurate. Explicit claim or allegation wording without casualties caps severity at 3. A state outlet can still report a Serious incident. Signal includes eligible events at 3–5 even when unverified. Automated brief and market summaries require separate source approval.</li>
 <li><b>Publisher coverage.</b> “Confirmed by N newsrooms” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
+<li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement or a war next door does not raise a level.</li>
+<li><b>Breadth.</b> Level 4 needs reports from at least two days and level 5 from at least three, with two independent sources or an official record. A claim that falls short is lowered.</li>
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. Other criteria can raise the theatre above this minimum.</li>
-<li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 14 days, so one quiet day does not reset it.</li>
+<li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 5 days, so one quiet day does not reset it.</li>
 <li><b>Markers.</b> ▲/▼ direction of the last level change on Today or latest review in Theatres · Risk alert: credible risk of moving up within about 30 days · Resolution opportunity: credible chance of moving down · ◎ Convergence: three or more distinct, sourced event types (for example military, maritime, energy, diplomatic) in the last 24 hours · ◇ Structural: previous assessment retained until sufficient evidence is available · Change badge: the level moved.</li>
 </ul><div id="lvShadow" style="padding:0 16px 14px" hidden></div><div id="scShadow" style="padding:0 16px 14px" hidden></div></div>
     <div class="card"><div class="ch"><h2>Words of estimative probability</h2><p>ICD 203; lower bound inclusive</p></div><table class="mtable"><thead><tr><th>Term</th><th>Range</th></tr></thead><tbody id="wepT"></tbody></table></div>
@@ -1521,32 +1523,32 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </dialog>
 
 <script src="country-risk.js?v=64790337"></script>
-<script src="taxonomy.js?v=2d2bc3e8"></script>
+<script src="taxonomy.js?v=eb48f127"></script>
 <script src="terminal-flow.js?v=ae8ccf30"></script>
 <script src="english-coverage.js?v=01cead8b"></script>
 <script src="changes.js?v=d5cfcbbc" defer onerror="this.remove()"></script>
 <script src="events.js?v=968fb5ea" defer onerror="this.remove()"></script>
 <script src="implications.js?v=83c007d4" defer onerror="this.remove()"></script>
-<script src="tv.js?v=2f1746b9" defer onerror="this.remove()"></script>
+<script src="tv.js?v=cf8f2389" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=ff3505b9" defer onerror="this.remove()"></script>
-<script src="storylines.js?v=4ce4c8d5"></script>
+<script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=f32cf3fd"></script>
 <script src="news-evidence.js?v=3f7cac02"></script>
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=1465d902"></script>
 <script src="wire-clusters.js?v=76e1e017"></script>
-<script src="story-model.js?v=3bd76f3e"></script>
+<script src="story-model.js?v=accae4e3"></script>
 <script src="site-data.js?v=04394fed"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=dd377cd0"></script>
 <script src="story-links.js?v=e439600b"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=1d34723f"></script>
-<script src="news-state.js?v=27524671"></script>
+<script src="news-state.js?v=201204e4"></script>
 <script src="news-coverage.js?v=e93eb6de"></script>
 <script src="news-view.js?v=cbc50129"></script>
 <script src="story-reader.js?v=0efb4117"></script>
-<script src="briefings.js?v=ebf1d79d"></script>
+<script src="briefings.js?v=17d4b74c"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1558,9 +1560,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=8a2b85de"></script>
 <script src="data-health.js?v=e4bb84f9"></script>
 <script src="situation.js?v=474751cc"></script>
-<script src="map-data.js?v=d92401ae"></script>
-<script src="map.js?v=252a0bdf"></script>
-<script src="today-hub.js?v=45a3c6a5"></script>
+<script src="map-data.js?v=ae71548e"></script>
+<script src="map.js?v=eca38f0a"></script>
+<script src="today-hub.js?v=a4ecc69c"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
 <script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
@@ -1922,16 +1924,13 @@ const T=[
 ["iran",taxName("iran"),taxKind("iran"),taxLonLat("iran"),"US–Iran war since 28 Feb 2026; April ceasefire and June MoU collapsed; US blockade of Iranian ports; mediation via Qatar, Oman and Pakistan.",["Mediation rounds and terms","US force posture and NOTAMs","Congressional action on war powers","IAEA access"]],
 ["redsea",taxName("redsea"),taxKind("redsea"),taxLonLat("redsea"),"Houthi attacks rerouted shipping; Suez is recovering partly because Saudi exports moved to Red Sea ports; Houthi–Saudi hostilities resumed in 2026.",["Suez daily transits","Houthi claims on Saudi targets","Container-line routing"]],
 ["levant",taxName("levant"),taxKind("levant"),taxLonLat("levant"),"Gaza ceasefire under strain; phase two of the US-backed plan stalled; Israel's caretaker government after an inconclusive 27 Oct election.",["Strikes and casualties","Phase-two talks","Knesset coalition deadlines"]],
-["lebanon",taxName("lebanon"),taxKind("lebanon"),taxLonLat("lebanon"),"The 2026 Lebanon war left Hezbollah disarmament unresolved and reconstruction unfunded.",["Israeli strikes in Lebanon","Disarmament steps","Reconstruction pledges"]],
+["lebanon",taxName("lebanon"),taxKind("lebanon"),taxLonLat("lebanon"),"Hezbollah's disarmament and Lebanon's unfunded reconstruction, next to Syria's post-Assad transition, sanctions relief and competing Turkish, Israeli and Gulf roles.",["Israeli strikes in Lebanon and Syria","Disarmament steps","Syria sanctions licences","Gulf investment and reconstruction pledges"]],
 ["sudan",taxName("sudan"),taxKind("sudan"),taxLonLat("sudan"),"SAF–RSF war since April 2023; RSF took El Fasher in Oct 2025; external backers and Red Sea port deals raise the stakes.",["Defections and front lines","Drone strikes on cities","Port and basing deals"]],
-["syria",taxName("syria"),taxKind("syria"),taxLonLat("syria"),"Post-Assad government, sanctions easing since 2025, competing Turkish, Israeli and Gulf roles.",["Sanctions licences","Turkish posture in the south","Gulf investment"]],
-["opec",taxName("opec"),taxKind("opec"),taxLonLat("opec"),"Most quota increases stayed on paper because members behind Hormuz cannot ship; the 2027 capacity review is delayed.",["Monthly targets decision","Aramco OSPs","Spare capacity behind Hormuz"]],
 ["iraq",taxName("iraq"),taxKind("iraq"),taxLonLat("iraq"),"Oil-funded budget, Hormuz-dependent exports, armed factions and US–Iran crossfire.",["Basra loadings","Kirkuk–Ceyhan pipeline","Militia strikes"]],
 ["turkey",taxName("turkey"),taxKind("turkey"),taxLonLat("turkey"),"A mediator with limited leverage; lira and reserves under pressure; stalled PKK process.",["Reserve levels","Mediation role","Syrian south posture"]],
-["gulf",taxName("gulf"),taxKind("gulf"),taxLonLat("gulf"),"The Gulf states themselves: attacks and air-defence incidents on their territory, and their sovereign finance, capital markets and corporate activity under war conditions: issuance, IPOs, SWF moves and bank funding.",["Sukuk and bond issuance","IPO calendar and SWF activity","Equity indices and CDS"]],
-["libya",taxName("libya"),taxKind("libya"),taxLonLat("libya"),"Rival governments; output swings with blockades and central-bank fights.",["NOC output","Central bank disputes","Russian presence"]],
-["nile",taxName("nile"),taxKind("nile"),taxLonLat("nile"),"Egypt's water security and economy, Ethiopia's dam, and the port and basing race from Eritrea to Somalia.",["Egypt gas imports and reserves","GERD release data","Eritrea–Ethiopia border","Basing and port deals"]],
-["maghreb",taxName("maghreb"),taxKind("maghreb"),taxLonLat("maghreb"),"Closed border, Western Sahara, competition for European energy deals.",["MINURSO resolutions","Algerian gas contracts","Sahel spillover"]]];
+["gulf",taxName("gulf"),taxKind("gulf"),taxLonLat("gulf"),"The Gulf states themselves: attacks on their territory, oil output and OPEC+ policy, and their sovereign finance, capital markets and bank funding under war conditions.",["OPEC+ targets and Aramco prices","Sukuk and bond issuance","IPO calendar and SWF activity","Equity indices and CDS"]],
+["libya",taxName("libya"),taxKind("libya"),taxLonLat("libya"),"Libya's rival governments and contested oil revenue, Tunisia's economy, and the Morocco–Algeria split over Western Sahara and European gas.",["NOC output and central bank disputes","Rival Libyan appointments","Algerian gas contracts","Western Sahara and MINURSO"]],
+["nile",taxName("nile"),taxKind("nile"),taxLonLat("nile"),"Egypt's water security and economy, Ethiopia's dam, and the port and basing race from Eritrea to Somalia.",["Egypt gas imports and reserves","GERD release data","Eritrea–Ethiopia border","Basing and port deals"]]];
 const TM=Object.fromEntries(T.map(t=>[t[0],t]));
 const CP=[["hormuz","Hormuz",[56.5,26.6]],["babelmandeb","Bab el-Mandeb",[43.4,12.6]],["suez","Suez",[32.5,30.2]]];
 const ST={open:["Open",1],recovering:["Recovering",2],disrupted:["Disrupted",3],restricted:["Severely restricted",4],closed:["Closed",5]};
@@ -1944,7 +1943,7 @@ const lvBadge=id=>{const n=lv(id);return `<span class="badge" style="background:
 const flagPill=id=>{const f=lvl(id).flag;return f==="alert"?'<span class="flag alert" title="CrisisWatch-style conflict risk alert">Risk alert</span>':f==="opp"?'<span class="flag opp" title="Resolution opportunity">Resolution opportunity</span>':""};
 const convPill=id=>{const c=lvl(id).converge;return c?`<span class="convb" title="${esc(c.why||"")}">◎ Convergence · ${arr(c.types).length} event types</span>`:""};
 const cwWord=t=>t==="up"?"Worsening":t==="down"?"Improving":"Unchanging";
-const CHN={gulf:["Sovereign credit","Equities","Banks"],hormuz:["Oil","LNG","Shipping"],iran:["Oil","Sovereign credit","FX"],redsea:["Shipping","Oil"],levant:["Sovereign credit","FX"],lebanon:["Sovereign credit"],sudan:["Commodities"],syria:["Reconstruction"],opec:["Oil"],iraq:["Oil","Sovereign credit"],turkey:["FX","Sovereign credit"],libya:["Oil"],nile:["FX","Food","Gas"],maghreb:["Gas","Power"]};
+const CHN={gulf:["Oil","Sovereign credit","Equities"],hormuz:["Oil","LNG","Shipping"],iran:["Oil","Sovereign credit","FX"],redsea:["Shipping","Oil"],levant:["Sovereign credit","FX"],lebanon:["Sovereign credit","Reconstruction"],sudan:["Commodities"],iraq:["Oil","Sovereign credit"],turkey:["FX","Sovereign credit"],libya:["Oil","Gas"],nile:["FX","Food","Gas"]};
 const chnChips=id=>CHN[id]?`<span class="chn" title="Market channel">${CHN[id].map(x=>`<span>${x}</span>`).join("")}</span>`:"";
 const basisPill=id=>lvl(id).basis==="structural"?`<span class="pill struct" title="Structural assessment: no fresh reporting this cycle">Structural</span>`:"";
 
@@ -2073,11 +2072,11 @@ function renderTape(){
   }).join(""):'<p class="empty">No indicators yet.</p>';
 }
 /* ---------- theatre level definitions ---------- */
-const LVDEF=["No current risk assessment.","No material incidents; shocks are absorbed without policy change.","Rising tension, hostile rhetoric or isolated incidents. Visible stress, but buffers are intact and trade, energy and markets are not yet affected.","Repeated incidents or a live political or security crisis. Buffers are being drawn down and policy is reacting, but effects on trade, energy or capital flows stay contained.","Sustained armed violence, or state action (strikes, blockade, seizures or sanctions) that disrupts trade, energy flows or payments, with a real risk of spread or loss of control of a key variable.","Open war or sustained cross-border strikes on a state's territory, a chokepoint closed or under regular attack, or mass-casualty fighting."];
+const LVDEF=["No current risk assessment.", "No material incidents. Shocks are absorbed without policy change.", "Rising tension, hostile rhetoric or isolated incidents. Trade, energy and markets are not affected.", "Repeated incidents or a live political, security or economic crisis inside the theatre. Policy is reacting, but trade, energy and capital flows still work.", "Sustained armed violence inside the theatre, or state action such as strikes, a blockade or sanctions that is disrupting its own trade, energy flows or payments now.", "War on the theatre's own territory or waters: fighting or strikes on most days of the past week that kill people or stop trade on a large scale. One strike, a price rise or a war next door does not count."];
 
 /* Level change log (published) and the automated shadow check. Both stay hidden if the file is absent. */
 const thName=id=>(T.find(t=>t[0]===id)||[id,id])[1];
-function renderLevelLog(){if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const rows=arr(d?.changes).filter(r=>TM[r.theatre]&&Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length;box.innerHTML=rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
+function renderLevelLog(){if(curView()!=="theatres")return;const box=$("lvLog");if(!box)return;window.menaSiteJson("data/level-history.json",{maxAgeMs:3e5}).then(d=>{const from=Date.parse(snap?.levelsMethodAt||"")||0,rows=arr(d?.changes).filter(r=>TM[r.theatre]&&Date.parse(r.at)>=from&&Date.now()-Date.parse(r.at)<30*864e5);box.hidden=!rows.length&&Date.now()-from>=30*864e5;box.innerHTML=!rows.length&&!box.hidden?`<p class="note pad">The level scale was tightened on ${esc(fmtD(snap.levelsMethodAt.slice(0,10)))}. Earlier levels are not comparable.</p>`:rows.length?`<div class="ch"><h2>Level changes</h2><p>Last 30 days</p></div><ul class="note" style="padding:6px 16px 12px 32px;margin:0;display:grid;gap:4px">${rows.slice(0,30).map(r=>`<li><b>${esc(thName(r.theatre))}</b>: ${esc(r.from)} → ${esc(r.to)} · <span title="${esc(isoT(r.at))}">${esc(agoT(r.at))}</span></li>`).join("")}</ul>`:""})}
 function renderShadow(){const box=$("lvShadow");if(!box)return;window.menaSiteJson("data/theatre-levels.json",{maxAgeMs:3e5}).then(d=>{const fresh=d?.version===1&&d.method===2&&Date.now()-Date.parse(d.generatedAt)<864e5;box.hidden=!fresh;if(!fresh)return;const diff=Object.entries(d.theatres||{}).filter(([id,r])=>TM[id]&&r.published!=null&&r.level!=null&&r.level!==r.published),s=d.summary||{};
   box.innerHTML=`<h3 style="margin:0 0 4px">Automated level check (comparison only, not published)</h3><p class="note" style="margin:0 0 6px">${esc(agoT(d.generatedAt))} · ${esc(s.agree||0)} agree, ${esc(s.higher||0)} higher, ${esc(s.lower||0)} lower, ${esc(s.unassessed||0)} not rated</p>${diff.length?`<ul class="note" style="padding:0 0 0 18px;margin:0;display:grid;gap:8px;overflow-wrap:anywhere">${diff.map(([id,r])=>`<li><b>${esc(thName(id))}</b>: published ${esc(r.published)}, automated ${esc(r.level)}<br>${esc(arr(r.reasons)[0]||"")}${arr(r.refs).slice(0,3).map(x=>" · "+link(x.url,x.publisher)).join("")}</li>`).join("")}</ul>`:""}`})}
 /* Scenario review on the open model: shown beside the level check, comparison only. Lists the sets where a case would move 5 points or more. */
@@ -4077,12 +4076,12 @@ function theatreGuideLink(id,label="Theatre guide",chapter){
 // Prefer explicit assignments, then match specific names in the headline only.
 const researchTerms={
   iran:/\b(?:Iran(?:ian)?|Tehran)\b/i, hormuz:/\bHormuz\b/i, redsea:/\b(?:Red Sea|Houthis?|Bab el-Mandeb)\b/i,
-  levant:/\b(?:Israel(?:i)?|Gaza|West Bank|Palestin(?:e|ian)|East(?:ern)? Med(?:iterranean)?)\b/i, lebanon:/\b(?:Lebanon|Lebanese|Hezbollah)\b/i,
-  sudan:/\b(?:Sudan(?:ese)?|Darfur)\b/i, syria:/\bSyria(?:n)?\b/i, opec:/\bOPEC\b/i,
+  levant:/\b(?:Israel(?:i)?|Gaza|West Bank|Palestin(?:e|ian)|East(?:ern)? Med(?:iterranean)?)\b/i, lebanon:/\b(?:Lebanon|Lebanese|Hezbollah|Syria(?:n)?)\b/i,
+  sudan:/\b(?:Sudan(?:ese)?|Darfur)\b/i,
   iraq:/\bIraq(?:i)?\b/i, turkey:/\b(?:Turkey|Turkish|Türkiye)\b/i,
-  gulf:/\b(?:Gulf states|GCC|UAE|Emirates|Saudi Arabia|Kuwait|Qatar|Oman|Bahrain)\b/i,
-  libya:/\bLibya(?:n)?\b/i,
-  nile:/\b(?:Egypt(?:ian)?|Nile|GERD|Renaissance Dam|Horn of Africa|Somalia|Somaliland|Eritrea|Ethiopia)\b/i, maghreb:/\b(?:Maghreb|Morocco|Algeria|Western Sahara)\b/i
+  gulf:/\b(?:Gulf states|OPEC|GCC|UAE|Emirates|Saudi Arabia|Kuwait|Qatar|Oman|Bahrain)\b/i,
+  libya:/\b(?:Libya(?:n)?|Maghreb|Morocco|Algeria|Tunisia|Western Sahara)\b/i,
+  nile:/\b(?:Egypt(?:ian)?|Nile|GERD|Renaissance Dam|Horn of Africa|Somalia|Somaliland|Eritrea|Ethiopia)\b/i
 };
 const researchForTheatre=(x,id)=>x.theatre?x.theatre===id:researchTerms[id]?.test(x.title);
 function guideResearch(id){
@@ -4820,7 +4819,7 @@ function nextCheck(row,shownLinks){
   if(type==="rate-decision"||/interest rate|central bank|inflation/i.test(title))return link("markets/calendar","Check the next decision date");
   if(/crude|brent|oil price|opec|natural gas/i.test(title))return link("markets/commodities","Compare energy prices");
   if(row.evidence?.status==="attributed"){
-    const region=["redsea","gulf","iran","sudan","syria","lebanon"].includes(row.theatre)?MenaTaxonomy.areaOf(row.theatre):"";
+    const region=["redsea","gulf","iran","sudan","lebanon"].includes(row.theatre)?MenaTaxonomy.areaOf(row.theatre):"";
     if(region)return link("signals/area="+encodeURIComponent(region),"Check open sources · "+region);
   }
   const country=arr(score?.countries).find(c=>arr(row.countries).includes(c.id)&&c.name&&title.toLowerCase().includes(c.name.toLowerCase()));
@@ -4923,8 +4922,8 @@ document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{document.dispat
 
 /* ---------- command line ---------- */
 const CTRY_ALIAS={UAE:"AE",EMIRATES:"AE",KSA:"SA",SAUDI:"SA"};
-const THEATRE_ALIAS={HORMUZ:"hormuz",REDSEA:"redsea",RS:"redsea",HOUTHI:"redsea",HOUTHIS:"redsea",LEVANT:"levant",GAZA:"levant",EASTMED:"levant",NILE:"nile",GERD:"nile",MAGHREB:"maghreb",HORN:"nile",OPEC:"opec",GULF:"gulf",SUEZ:"redsea"};
-const CTRY_THEATRE={IR:"iran",IQ:"iraq",LB:"lebanon",SY:"syria",SD:"sudan",LY:"libya",TR:"turkey",IL:"levant",YE:"redsea"};
+const THEATRE_ALIAS={HORMUZ:"hormuz",REDSEA:"redsea",RS:"redsea",HOUTHI:"redsea",HOUTHIS:"redsea",LEVANT:"levant",GAZA:"levant",EASTMED:"levant",NILE:"nile",GERD:"nile",MAGHREB:"libya",HORN:"nile",OPEC:"gulf",GULF:"gulf",SUEZ:"redsea"};
+const CTRY_THEATRE={IR:"iran",IQ:"iraq",LB:"lebanon",SY:"lebanon",SD:"sudan",LY:"libya",TR:"turkey",IL:"levant",YE:"redsea"};
 const SCOPE_OF={hormuz:"hormuz",iran:"hormuz",redsea:"redsea",gulf:"sanctions"};
 function resolveTarget(tok){
   if(!tok)return null;

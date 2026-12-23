@@ -16,19 +16,43 @@ ROW = dict(title="Reports of attacks in Iran", url="https://example.com/report",
            publishedAt=risk.iso(NOW), publisher="Reuters", origin="Reuters", note="Air strikes reported")
 
 
-def fixture(tmp_path, monkeypatch):
-    snap = dict(updated=OLD, theatres={k: dict(level=3) for k in risk.levels.THEATRE_IDS})
+ROW_BEFORE = dict(ROW, id=2, url="https://example.com/before", publishedAt=risk.iso(NOW - timedelta(days=1)))
+
+
+def fixture(tmp_path, monkeypatch, method=risk.levels.METHOD):
+    snap = dict(updated=OLD, levelsMethod=method, theatres={k: dict(level=3) for k in risk.levels.THEATRE_IDS})
     cards = [dict(id=k, name=k, why={}, **dict.fromkeys(risk.DIMS, 4)) for k in sorted(risk.COUNTRIES)]
     score = dict(asOf=OLD, countries=cards, anchors={}, weights=dict.fromkeys(risk.DIMS, 1/6))
     doc = dict(cols=dict(snapshot=[["latest", snap]], scorecards=[["latest", score]]))
     for name, obj in [('desk', doc), ('feed', dict(lastSuccessfulCheck=risk.iso(NOW))),
                       ('wire-archive', {}), ('situation', {})]:
         (tmp_path / (name+'.json')).write_text(json.dumps(obj))
-    monkeypatch.setattr(risk.levels, 'gather_evidence', lambda *args: dict.fromkeys(snap["theatres"], [ROW]))
+    monkeypatch.setattr(risk.levels, 'gather_evidence', lambda *args: dict.fromkeys(snap["theatres"], [ROW, ROW_BEFORE]))
     monkeypatch.setattr(risk, 'country_reports', lambda *args: dict.fromkeys(risk.COUNTRIES, [ROW]))
-    reply = dict(theatres=dict.fromkeys(snap["theatres"], dict(level=4, criterion="Attack", refs=[1])),
+    reply = dict(theatres=dict.fromkeys(snap["theatres"], dict(level=4, criterion="Attack", refs=[1, 2])),
                  countries=dict.fromkeys(risk.COUNTRIES, dict(note="Hold", refs=[1], changes={})))
     return reply
+
+
+def test_a_new_scale_starts_clean_and_merged_theatres_do_not_block_it(tmp_path, monkeypatch):
+    reply = fixture(tmp_path, monkeypatch, method=None)
+    path = tmp_path / "desk.json"
+    doc = json.loads(path.read_text())
+    snap = risk.levels.snapshot_of(doc)
+    snap["levelsAssessedAt"] = risk.iso(NOW - timedelta(minutes=20))   # recent, but on the old scale
+    held = dict(level=5, lastMet={"5": risk.iso(NOW)}, prev=4, changedAt=risk.iso(NOW - timedelta(days=1)))
+    snap["theatres"]["iran"] = dict(held)
+    snap["theatres"]["syria"] = dict(held)                             # stored before the theatre was merged
+    path.write_text(json.dumps(doc))
+    model = Mock()
+    model.complete.return_value = json.dumps(reply), "test"
+    risk.refresh(tmp_path, model, NOW, set())
+    snap = risk.levels.snapshot_of(json.loads(path.read_text()))
+    assert "syria" not in snap["theatres"]
+    iran = snap["theatres"]["iran"]
+    assert (iran["level"], iran["trend"], "prev" in iran) == (4, "flat", False)
+    assert (snap["levelsMethod"], snap["levelsMethodAt"]) == (risk.levels.METHOD, risk.iso(NOW))
+    assert not (tmp_path / "level-history.json").exists() or json.loads((tmp_path / "level-history.json").read_text())["changes"] == []
 
 
 def test_clocks_and_retry(tmp_path, monkeypatch):
