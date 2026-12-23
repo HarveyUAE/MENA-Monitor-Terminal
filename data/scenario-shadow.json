@@ -2,7 +2,7 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-23T15:15:55Z",
+ "generatedAt": "2026-12-23T21:17:30Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 0,
@@ -12,21 +12,28 @@
  "sets": {
   "iran": {
    "published": {
-    "base": 46,
-    "esc": 38,
+    "base": 51,
+    "esc": 33,
     "settle": 16
    },
    "proposed": {
-    "base": 51,
-    "esc": 33,
+    "base": 56,
+    "esc": 28,
     "settle": 16
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 51,
-     "note": "Donald Trump stated there are no immediate plans for US strikes on Iran, per The Guardian and Bloomberg, while UKMTO reports an LNG tanker was struck in the Gulf, keeping the conflict in an armed stalemate.",
+     "prob": 56,
+     "note": "Gulf News and The Guardian report Donald Trump ruled out immediate strikes on Iran, while Amwaj.media and The New York Times report the US blockade persists as shipping attacks continue, reinforcing an ongoing armed stalemate.",
      "refs": [
+      {
+       "title": "Middle East conflict update for UAE residents: Trump, Iran, tanker attacks and Israel strikes",
+       "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-23T16:56:03Z",
+       "grade": "B3"
+      },
       {
        "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
        "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
@@ -35,25 +42,25 @@
        "grade": "B3"
       },
       {
-       "title": "UKMTO #265 · Attack · Southern Arabian Gulf",
-       "url": "https://www.ukmto.org/recent-incidents?incident=4c2446db-a24f-4a19-b632-f142d30e3ae3",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-23T12:09:58Z",
-       "grade": "A1"
-      },
-      {
-       "title": "Stocks Steady Ahead of PCE; Trump Says No Immediate Plans to Strike Iran",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-23/bloomberg-brief-12-23-2026-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-23T13:53:40Z",
-       "grade": "B2"
+       "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB1YTg2MmM1cHNFTERhU1o5OXRST2FtNERNNWJCb3E0MFhGckFrNlR3YzFxZzR3UENHcUJnSlFXTDVaenZxWnpxNHltRjAtS1Nhc21Od3laUFNzbE9pX3huT29oOXJDY1cyczdpU3BUeV9maWJLYllVQlVBVlE1OXc?oc=5",
+       "publisher": "The New York Times (via Google News)",
+       "publishedAt": "2026-12-23T15:43:28Z",
+       "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 33,
-     "note": "Prospects for an immediate full-scale war softened after Donald Trump stated there are no immediate plans for US strikes on Iran, according to reports by The Guardian, Bloomberg, and Al-Monitor.",
+     "prob": 28,
+     "note": "Khaleej Times, Gulf News, and The Guardian report Donald Trump said there are no immediate plans for further military action against Iran, reducing the immediate likelihood of a renewed full-scale war.",
      "refs": [
+      {
+       "title": "Middle East conflict update for UAE residents: Trump, Iran, tanker attacks and Israel strikes",
+       "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-23T16:56:03Z",
+       "grade": "B3"
+      },
       {
        "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
        "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
@@ -62,30 +69,37 @@
        "grade": "B3"
       },
       {
-       "title": "Stocks Steady Ahead of PCE; Trump Says No Immediate Plans to Strike Iran",
-       "url": "https://www.bloomberg.com/news/videos/2026-12-23/bloomberg-brief-12-23-2026-video",
-       "publisher": "Bloomberg",
-       "publishedAt": "2026-12-23T13:53:40Z",
-       "grade": "B2"
-      },
-      {
-       "title": "Oil falls 3% after Trump says no immediate plans for Iran strikes",
-       "url": "https://www.al-monitor.com/originals/2026/12/oil-falls-3-after-trump-says-no-immediate-plans-iran-strikes",
-       "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-23T13:41:11Z",
+       "title": "Oil prices drop about 3% after Trump rules out immediate military action against Iran",
+       "url": "https://www.khaleejtimes.com/business/oil-prices-drop-about-3-after-trump-rules-out-immediate-military-action-against-iran",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-23T18:00:24Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
      "prob": 16,
-     "note": "Iraq tapped an envoy to visit Tehran to help halt tanker strikes according to The Jerusalem Post, but no negotiated framework has been signed to lift the blockade.",
+     "note": "The New York Times and Amwaj.media report the US blockade continues to squeeze Iran, with Lloyd's List reporting ongoing shipping disruptions and no indications of a negotiated de-escalation framework.",
      "refs": [
       {
-       "title": "Iraq taps Iran-allied militia chief to help halt escalating strikes on oil tankers - analysis",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-919118",
-       "publisher": "The Jerusalem Post",
-       "publishedAt": "2026-12-23T10:41:46Z",
+       "title": "Shipowners refuse Fujairah orders as Iranian attacks trigger charter disputes",
+       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVBQYmVWVU5ONGZHQ0M3akh2dUFqM2pXSTdLeXZ2ekNhdG1mWVhuT2F4N21kYlNQUUNpakdUandkVmM4UlEwaHJQVk1lY3BBeGNtNFB1UVdodk1Gd2JXdE8tMDNOWkhHNTFVVFdMT1hfZV9ZV3pTalR3WEhINnJ1UzF2TV9hTkhPZjU2RkVVbFphUkM0NVBBc1Y3dFhtWTVMeUlFYmtDQnQ1YzFyWWhLV05SLTk?oc=5",
+       "publisher": "Lloyd's List (via Google News)",
+       "publishedAt": "2026-12-23T15:37:56Z",
+       "grade": "B3"
+      },
+      {
+       "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB1YTg2MmM1cHNFTERhU1o5OXRST2FtNERNNWJCb3E0MFhGckFrNlR3YzFxZzR3UENHcUJnSlFXTDVaenZxWnpxNHltRjAtS1Nhc21Od3laUFNzbE9pX3huT29oOXJDY1cyczdpU3BUeV9maWJLYllVQlVBVlE1OXc?oc=5",
+       "publisher": "The New York Times (via Google News)",
+       "publishedAt": "2026-12-23T15:43:28Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Iran's new oil minister wins record backing as war, blockade squeeze revenues",
+       "url": "https://amwaj.media/en/media-monitor/irans-new-oil-minister-wins-record-backing-as-war-blockade-squeeze-revenues",
+       "publisher": "Amwaj.media",
+       "publishedAt": "2026-12-23T15:31:13Z",
        "grade": "B3"
       }
      ]
@@ -93,25 +107,25 @@
    },
    "signposts": [],
    "state": {
-    "text": "Donald Trump said there are no immediate plans for US strikes on Iran, according to The Guardian and Bloomberg. Meanwhile, Gulf maritime incidents continue after an LNG tanker was struck by a projectile, per UKMTO and Reuters, while Iraq dispatches an envoy to Tehran to seek a halt to tanker attacks, per The Jerusalem Post.",
+    "text": "Donald Trump stated there are no immediate plans for military action against Iran, according to The Guardian and Gulf News. However, the US blockade persists and commercial tankers continue to face attacks off Iraq and the United Arab Emirates, according to UKMTO and The Jerusalem Post.",
     "refs": [
      {
-      "title": "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5",
-      "publisher": "Reuters (via Google News)",
-      "publishedAt": "2026-12-23T10:55:07Z"
+      "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
+      "url": "https://www.jpost.com/middle-east/article-919169",
+      "publisher": "The Jerusalem Post",
+      "publishedAt": "2026-12-23T17:15:14Z"
      },
      {
-      "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
-      "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
-      "publisher": "The Guardian",
-      "publishedAt": "2026-12-23T14:22:17Z"
-     },
-     {
-      "title": "UKMTO #265 · Attack · Southern Arabian Gulf",
-      "url": "https://www.ukmto.org/recent-incidents?incident=4c2446db-a24f-4a19-b632-f142d30e3ae3",
+      "title": "UKMTO #266 · Attack · Northern Arabian Gulf",
+      "url": "https://www.ukmto.org/recent-incidents?incident=db65c443-a7b6-470d-803b-92359090b22c",
       "publisher": "UKMTO",
-      "publishedAt": "2026-12-23T12:09:58Z"
+      "publishedAt": "2026-12-23T16:25:14Z"
+     },
+     {
+      "title": "Middle East conflict update for UAE residents: Trump, Iran, tanker attacks and Israel strikes",
+      "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368",
+      "publisher": "Gulf News",
+      "publishedAt": "2026-12-23T16:56:03Z"
      }
     ]
    },
@@ -124,20 +138,20 @@
   },
   "redsea": {
    "published": {
-    "base": 48,
-    "esc": 40,
+    "base": 41,
+    "esc": 47,
     "settle": 12
    },
    "proposed": {
-    "base": 41,
-    "esc": 47,
+    "base": 36,
+    "esc": 52,
     "settle": 12
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 41,
-     "note": "Financial Times reports Houthi forces have all but encircled Aden, and The National reports escalating attacks on Saudi territory, increasing crisis risks at the expense of contained attrition.",
+     "prob": 36,
+     "note": "Houthi encirclement of Aden reported by the Financial Times and escalating strikes on Saudi territory reported by The National reduce the likelihood that the conflict remains contained.",
      "refs": [
       {
        "title": "The battle that could decide Yemen’s future",
@@ -156,8 +170,8 @@
      ]
     },
     "esc": {
-     "prob": 47,
-     "note": "Financial Times reports Houthi forces have all but encircled Aden. The National reports Saudi Arabia is intensifying defence diplomacy with European partners amid escalating Houthi attacks.",
+     "prob": 52,
+     "note": "The Financial Times reported that Houthi forces have all but encircled Aden, while The National reported escalating Houthi attacks on Saudi territory, raising the likelihood of a crisis.",
      "refs": [
       {
        "title": "The battle that could decide Yemen’s future",
@@ -177,15 +191,8 @@
     },
     "settle": {
      "prob": 12,
-     "note": "Published level maintained as no reports indicate progress toward a ceasefire, with Asharq Al-Awsat and The National reporting ongoing cross-border missile and drone attacks.",
+     "note": "The National reported escalating Houthi attacks on Saudi territory, offering no evidence of progress toward a ceasefire.",
      "refs": [
-      {
-       "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5355874",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-23T06:03:08Z",
-       "grade": "B3"
-      },
       {
        "title": "Saudi Arabia steps up European defence diplomacy amid escalating Houthi attacks",
        "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/saudi-arabia-steps-up-european-defence-diplomacy-amid-escalating-houthi-attacks/",
@@ -198,14 +205,8 @@
    },
    "signposts": [],
    "state": {
-    "text": "Financial Times reports that Houthi forces have all but encircled Aden. Meanwhile, Asharq Al-Awsat and The National report Saudi interceptions of a cruise missile and drone launched toward western Saudi Arabia as Riyadh pursues European defence diplomacy amid escalating attacks.",
+    "text": "The Financial Times reported that Houthi forces have all but encircled the government's de facto capital Aden. Meanwhile, The National reported that Saudi Arabia is stepping up European defence diplomacy amid escalating Houthi attacks on its territory.",
     "refs": [
-     {
-      "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-      "url": "https://english.aawsat.com/node/5355874",
-      "publisher": "Asharq Al-Awsat",
-      "publishedAt": "2026-12-23T06:03:08Z"
-     },
      {
       "title": "The battle that could decide Yemen’s future",
       "url": "https://www.ft.com/content/25dc66ad-2f89-4e09-b119-9bf270186318?syn-25a6b1a6=1",
