@@ -16,6 +16,8 @@ globalThis.fetch = async (url, init = {}) => { calls.push({url: String(url), ini
 
 const mod = await import("./src/index.js");
 const worker = mod.default;
+// Aircraft copies are also held in memory, so an emptied cache has to empty both.
+store.clear = () => { Map.prototype.clear.call(store); mod.clearAdsbMemory(); };
 const {ASK_SYSTEM, askInput} = mod;
 const {wireNoise, firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
 // One Google News query for the fallback tests. The shipped WIRE_FEEDS no longer contain any.
@@ -322,12 +324,14 @@ test("wire uses the scheduled full feed when Google News times out on a cold cac
   assert.equal(stale.items.length, 0);
 });
 
-test("adsb serves the last good copy as stale on upstream 429 and rests the target", async () => {
+test("adsb serves the last good copy as stale on upstream 429 and rests the target", async t => {
   store.clear(); calls.length = 0; adsbRestReset();
   upstreamReply = () => new Response(JSON.stringify({ac: [{hex: "abc"}]}));
   assert.equal((await get("/adsb/mil")).status, 200);
   await settle();
-  store.delete("https://mena-cache.internal/adsb/mil"); // fresh copy expired, good copy remains
+  const later = Date.now() + 200000; // the fresh copy has expired, the good copy remains
+  t.mock.method(Date, "now", () => later);
+  store.delete("https://mena-cache.internal/adsb/mil");
   upstreamReply = () => new Response("slow down", {status: 429});
   const r = await get("/adsb/mil");
   assert.equal(r.status, 200);
@@ -1097,4 +1101,57 @@ test("the cron renews an ageing aircraft copy, retries a refusal on the next run
   store.set("https://mena-cache.internal/adsbgood/mil", JSON.stringify(aged(90)));
   adsbRestReset(); upstreamReply = () => new Response(null, {status: 429});
   assert.equal((await (await get("/adsb/mil", bound)).json()).ac[0].hex, "new");
+});
+
+test("history search is limited per visitor and stops at a daily row budget", async t => {
+  let now = Date.UTC(2026, 11, 23, 10);
+  t.mock.method(Date, "now", () => now);
+  let scans = 0, rowsRead = 10;
+  const sql = {exec: query => ({toArray: () => { if (/sqlite_master/.test(query)) return [{name: "headlines"}]; scans++; return []; }, rowsRead})};
+  const obj = new mod.NewsWire({storage: {get: async () => undefined, sql}});
+  const cfg = {...env, NEWS_WIRE: {idFromName: n => n, get: () => ({fetch: url => obj.fetch(new Request(url))})}};
+  const search = async ip => (await worker.fetch(new Request("https://w.example/wire/search?q=iran", {headers: {"CF-Connecting-IP": ip}}), cfg, ctx)).status;
+  const statuses = [];
+  for (let i = 0; i < 22; i++) statuses.push(await search("2001:db8:0:1::" + i));
+  assert.deepEqual(statuses.slice(18), [200, 200, 429, 429], "one IPv6 network is one visitor");
+  assert.equal(scans, 20, "a refused search reads nothing");
+  assert.equal(await search("30.0.0.1"), 200, "other visitors are unaffected");
+  now += 60000; rowsRead = 2000000;
+  assert.equal(await search("30.0.0.1"), 200);
+  assert.equal(await search("30.0.0.2"), 429, "the day's rows are spent");
+  now += 86400000;
+  assert.equal(await search("30.0.0.2"), 200);
+});
+
+// caches.default is a no-op on *.workers.dev, where this worker is served.
+test("limits hold when the edge cache stores nothing", async t => {
+  await settle(); store.clear(); calls.length = 0; adsbRestReset();
+  t.mock.method(caches.default, "put", async () => {});
+  upstreamReply = () => new Response(JSON.stringify({ac: []}));
+  for (let i = 0; i < 35; i++) { await get(`/adsb/point/${10 + i}/41/100`); await settle(); }
+  assert.equal(calls.length, 30);
+  calls.length = 0;
+  for (let i = 0; i < 3; i++) { await get("/adsb/emg"); await settle(); }
+  assert.equal(calls.length, 3, "three squawk codes, asked for once");
+  // A date no other test uses, so the count for the day starts at zero.
+  t.mock.method(Date.prototype, "toISOString", () => "2099-01-01T00:00:00.000Z");
+  upstreamReply = () => new Response("data: {}\n\n");
+  let answered = 0;
+  for (let i = 0; i < 50; i++) if ((await askPost(env, undefined, "31.0.0." + i)).status === 200) answered++;
+  assert.equal(answered, 40);
+});
+
+test("a long answer may outlast the wait for its first byte", async t => {
+  t.mock.timers.enable({apis: ["setTimeout"]});
+  let signal;
+  upstreamReply = (url, init) => { signal = init.signal; return new Response("data: {}\n\n"); };
+  assert.equal((await askPost((await quotaEnv()).env, undefined, "32.0.0.1")).status, 200);
+  t.mock.timers.tick(60000);
+  assert.equal(signal.aborted, false);
+  let expire;
+  upstreamReply = (url, init) => new Promise((_, reject) => { expire = init.signal; init.signal.addEventListener("abort", () => reject(init.signal.reason)); });
+  const waiting = askPost((await quotaEnv()).env, undefined, "32.0.0.2");
+  while (!expire) await new Promise(r => setImmediate(r));
+  t.mock.timers.tick(30001);
+  assert.equal((await waiting).status, 502, "a model that never starts is still given up on");
 });

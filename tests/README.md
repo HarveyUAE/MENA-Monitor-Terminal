@@ -55,6 +55,8 @@ Set `SMOKE_CPU_THROTTLE=4` to run any of these with the CPU throttled four times
 
 After editing any script or stylesheet, run `python3 scripts/bump_asset_versions.py` to refresh the `?v=` tags in `index.html` (`--check` lists stale ones; a pytest guards it).
 
+`injection_smoke.mjs` puts markup and script links into every string of every data file, opens each view and fails if any of it becomes an element. Add new views to its `VIEWS` list.
+
 ## All smokes in one go (also run in CI)
 
 `bash tests/run_smokes.sh [outDir]` starts a static server on port 8765, runs every `tests/*smoke*.mjs` headless with `ROOT` and `SERVE_ROOT` set, and lists the failures at the end. Playwright must be installed (`npm i --no-save playwright && npx playwright install chromium`).

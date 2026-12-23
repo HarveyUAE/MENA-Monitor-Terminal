@@ -1,5 +1,5 @@
 import {recordEdition,searchHistory} from "./history.js";
-import {takeQuestion,questionsToday} from "./quota.js";
+import {takeQuestion,questionsToday,visitorOf} from "./quota.js";
 // MENA Risk Terminal edge worker (Cloudflare Workers, no dependencies).
 //
 // Routes (all GET unless noted; every response carries CORS for ALLOWED_ORIGIN):
@@ -28,7 +28,7 @@ const ADSB_TTL = {mil: 180, emg: 600, point: 300}; // seconds a fresh copy is se
 const ADSB_SHARED_MS = 11 * 60000; // age at which the cron renews the shared military copy
 const ADSB_REST_MS = 60000; // after an upstream 429 a target rests this long
 const adsbRest = new Map(); // target -> epoch ms until which upstream is not called (per isolate)
-export const resetAdsbBreaker = () => adsbRest.clear();
+export const resetAdsbBreaker = () => { adsbRest.clear(); adsbMemory.clear(); pointWindow.count = 0; };
 const ADSB_PROBES = ["mil", "emg", "sqk/7500", "sqk/7600", "sqk/7700"];
 // The system prompts live here, not in the page: the browser sends only structured data (a question and desk
 // context, or news records) and cannot supply or replace the instructions. index.html keeps a copy for the
@@ -42,7 +42,21 @@ const ASK_PER_DAY = 20;
 const ASK_GLOBAL_PER_DAY = 300; // overridden by the ASK_DAILY_CAP variable
 const ASK_ISOLATE_PER_MINUTE = 120; // fail-safe cap per isolate, for where the edge cache is a no-op (*.workers.dev)
 const askWindow = {minute: 0, count: 0};
+const ASK_FALLBACK_PER_DAY = 40; // per isolate, when neither the shared count nor ASK_KV answers
+const askFallback = {day: "", count: 0};
+const ASK_FIRST_BYTE_MS = 30000; // how long the model may take to start answering
+const ASK_TOTAL_MS = 120000; // and to finish, so a long answer is not cut off at the first limit
 const POINT_MISSES_PER_HOUR = 30; // distinct /adsb/point upstream calls this data centre will make per hour
+// The edge cache does nothing on *.workers.dev, so every limit counted there needs a copy in memory as well.
+const pointWindow = {hour: 0, count: 0};
+const adsbMemory = new Map(); // key -> {until, data}: the aircraft copies, for the same reason
+const ADSB_MEMORY_ENTRIES = 60;
+export const clearAdsbMemory = () => adsbMemory.clear();
+const UPSTREAM_MS = 12000;
+// Each history search reads the whole seven-day table, and the free plan allows five million rows a day across
+// the account. Running out would also stop the news collector and the Ask AI count.
+const SEARCHES_PER_MINUTE = 20; // per visitor
+const SEARCH_ROWS_PER_DAY = 2000000;
 
 export default {
   async fetch(request, env, ctx) {
@@ -76,7 +90,9 @@ export default {
         if (query.length < 3 || query.length > 100 || query.split(/\s+/).length > 8)
           return json({error:"Use 3 to 100 characters and up to eight terms"},cors,0,400);
         const stub = env.NEWS_WIRE.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
-        const res = await stub.fetch("https://wire.internal/search?q=" + encodeURIComponent(query));
+        const res = await stub.fetch("https://wire.internal/search?q=" + encodeURIComponent(query) +
+          "&visitor=" + encodeURIComponent(visitorOf(request.headers.get("CF-Connecting-IP") || "unknown")));
+        if (res.status === 429) return json({error:"rate_limited"},cors,0,429);
         if (!res.ok) return json({error:"History unavailable"},cors,0,503);
         const history = await res.json();
         try { return json(applyHolds(history,env),cors,0); }
@@ -142,7 +158,7 @@ async function cached(key, seconds, ctx, produce, shouldCache = () => true) {
 }
 
 async function upstream(url, init = {}) {
-  const r = await fetch(url, {...init, headers: {"User-Agent": "mena-risk-terminal-worker/1.0", ...(init.headers || {})}});
+  const r = await fetch(url, {signal: AbortSignal.timeout(UPSTREAM_MS), ...init, headers: {"User-Agent": "mena-risk-terminal-worker/1.0", ...(init.headers || {})}});
   if (!r.ok) throw Object.assign(new Error(`${new URL(url).host} ${r.status}`), {status: r.status});
   return r;
 }
@@ -213,6 +229,9 @@ export function pointTarget(lat, lon, nm) {
 
 // Best-effort cap on distinct point lookups that reach adsb.lol (about 500 requests a day per address).
 async function pointBudgetSpent() {
+  const hour = Math.floor(Date.now() / 3600000);
+  if (pointWindow.hour !== hour) { pointWindow.hour = hour; pointWindow.count = 0; }
+  if (++pointWindow.count > POINT_MISSES_PER_HOUR) return true;
   const key = "ptbudget/" + Math.floor(Date.now() / 3600000);
   try {
     const used = Number(await cacheGet(key)) || 0;
@@ -236,10 +255,17 @@ async function adsbEmergencies() {
 }
 
 async function cacheGet(key) {
+  const held = adsbMemory.get(key);
+  if (held && held.until > Date.now()) return held.data;
   const hit = await caches.default.match(new Request("https://mena-cache.internal/" + key));
   return hit ? hit.json() : null;
 }
 function cachePut(key, data, seconds) {
+  if (key.startsWith("adsb")) {
+    adsbMemory.delete(key);
+    adsbMemory.set(key, {until: Date.now() + seconds * 1000, data});
+    if (adsbMemory.size > ADSB_MEMORY_ENTRIES) adsbMemory.delete(adsbMemory.keys().next().value);
+  }
   return caches.default.put(new Request("https://mena-cache.internal/" + key),
     new Response(JSON.stringify(data), {headers: {"Cache-Control": `public, max-age=${seconds}`}}));
 }
@@ -350,6 +376,8 @@ async function globalDailyCapHit(env) {
       return false;
     } catch { /* fall back to the edge cache counter */ }
   }
+  if (askFallback.day !== day) { askFallback.day = day; askFallback.count = 0; }
+  if (++askFallback.count > ASK_FALLBACK_PER_DAY) return true;
   try {
     const key = "askcap/" + day;
     const used = Number(await cacheGet(key)) || 0;
@@ -439,13 +467,15 @@ async function ask(request, env, cors, origin) {
   }
   const started = Date.now();
   const model = env.GEMINI_MODEL || "gemini-flash-latest";
+  const firstByte = new AbortController();
+  const timer = setTimeout(() => firstByte.abort(new DOMException("No answer in time", "TimeoutError")), input.panel ? 10000 : ASK_FIRST_BYTE_MS);
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
     method: "POST",
     headers: {"Content-Type": "application/json", Authorization: `Bearer ${env.GEMINI_API_KEY}`},
-    signal: AbortSignal.timeout(input.panel ? 10000 : 30000),
+    signal: AbortSignal.any([firstByte.signal, AbortSignal.timeout(input.panel ? 10000 : ASK_TOTAL_MS)]),
     body: JSON.stringify({model, stream: true, temperature: input.panel ? 0 : 0.3, max_tokens: input.maxTokens, ...(model === "gemini-helium" ? {reasoning_effort: "medium"} : {}),
       messages: [{role: "system", content: input.system}, {role: "user", content: input.user}]}),
-  });
+  }).finally(() => clearTimeout(timer));
   log("ask", {mode: input.panel ? "panel" : "ask", status: r.status, firstByteMs: Date.now() - started, contextChars: input.user.length});
   if (!r.ok || !r.body) return json({error: "model unavailable", status: r.status}, cors, 0, 502);
   // Pass the model's server-sent events straight through to the page.
@@ -1195,6 +1225,17 @@ export class NewsWire {
     }
   }
 
+  // Held in memory only: no address is stored, and an object busy enough to need the limit is not evicted.
+  searchRefused(visitor, now = Date.now()) {
+    const day = Math.floor(now / 86400000), minute = Math.floor(now / 60000);
+    if (this.searches?.day !== day) this.searches = {day, rows: 0};
+    if (this.searches.minute !== minute) { this.searches.minute = minute; this.searches.visitors = new Map(); }
+    if (this.searches.rows >= SEARCH_ROWS_PER_DAY) return true;
+    const used = this.searches.visitors.get(visitor) || 0;
+    this.searches.visitors.set(visitor, used + 1);
+    return used >= SEARCHES_PER_MINUTE;
+  }
+
   refresh() {
     if (!this.pending) {
       this.pending = this.rebuild().finally(() => { this.pending = null; });
@@ -1237,7 +1278,8 @@ export class NewsWire {
       });
     }
     if (url.pathname === "/search") {
-      const items = searchHistory(this.state.storage.sql,url.searchParams.get("q"),Date.now());
+      if (this.searchRefused(url.searchParams.get("visitor") || "unknown")) return Response.json({error:"rate_limited"},{status:429});
+      const items = searchHistory(this.state.storage.sql,url.searchParams.get("q"),Date.now(),rows=>{ this.searches.rows += rows; });
       return Response.json({windowHours:168,count:items.length,items});
     }
     const scheduled = url.pathname === "/refresh";
