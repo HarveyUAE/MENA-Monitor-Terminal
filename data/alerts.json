@@ -1,6 +1,101 @@
 {
- "generated": "2026-12-23T11:45:45Z",
+ "generated": "2026-12-23T11:57:05Z",
  "alerts": [
+  {
+   "key": "995ecc17e8",
+   "eventId": "995ecc17e8",
+   "title": "Israel Says it Hit Hezbollah Arms Storage Site in Bekaa",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "LB",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Naharnet"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Israel",
+    "independentCount": 2,
+    "label": "Attributed to Israel, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T11:18:12Z",
+   "updated": "2026-12-23T11:55:32Z",
+   "url": "https://english.aawsat.com/node/5355986"
+  },
+  {
+   "key": "98a82d9b50",
+   "eventId": "98a82d9b50",
+   "title": "Eisenkot meeting shows Trump ready to move on from Netanyahu",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T11:55:29Z",
+   "updated": "2026-12-23T11:55:29Z",
+   "url": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel"
+  },
+  {
+   "key": "1143873068",
+   "eventId": "1143873068",
+   "title": "World Bank projects one of Lebanon’s steepest GDP declines since 2019",
+   "theatre": "lebanon",
+   "tag": "Markets",
+   "countries": [
+    "LB"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T11:47:40Z",
+   "updated": "2026-12-23T11:47:40Z",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc05iVTNRMUdST3lEM0VheW9sTFNJRXRHT1lzOHhVWUhmV3hrUjAyd0pJaTN1eTllSEtBRjBvX0xrMFFsakpOX18xb1RSNF9JMEplMHNPblczUlJ6UG9pbVhQRVBqdk1wVkZJemNZcGx0YmdOTkFUTTB1RTdERk9acGNVQ1dPMEhtdjRIU1RtU3hNa3V1azJFU2w4Y0lXUlNYb3ZteU9sWFNSTG83M0ZOR1ktWTJGcHJ0MlpTX0Zn?oc=5"
+  },
   {
    "key": "b458280f0b",
    "eventId": "b458280f0b",
@@ -33,32 +128,34 @@
    "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
   },
   {
-   "key": "c4cf0e515a",
+   "key": "44ea1afea9",
    "eventId": "c4cf0e515a",
    "title": "First commercial flight departs from Rene Mouawad airport in Lebanon",
    "theatre": "lebanon",
-   "tag": "Markets",
+   "tag": "Other",
    "countries": [
-    "LB"
+    "LB",
+    "EG"
    ],
    "severity": 1,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
+    "status": "confirmed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "Ahram Online"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-23T10:26:58Z",
+   "first": "2026-12-23T10:06:36Z",
    "updated": "2026-12-23T11:24:15Z",
    "url": "https://www.aljazeera.com/news/2026/12/23/first-commercial-flight-departs-from-rene-mouawad-airport-in-lebanon?traffic_source=rss"
   },
@@ -121,39 +218,6 @@
    "first": "2026-12-23T11:21:45Z",
    "updated": "2026-12-23T11:21:45Z",
    "url": "https://iranwire.com/en/news/161968-i-could-be-one-of-the-murdered-protesters-iranian-artist-continues-hunger-strike/"
-  },
-  {
-   "key": "995ecc17e8",
-   "eventId": "995ecc17e8",
-   "title": "Israel says launched new strikes on Hezbollah's 'weapons site' in east Bekaa",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "LB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Naharnet"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Israel",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T11:18:12Z",
-   "updated": "2026-12-23T11:18:12Z",
-   "url": "https://www.naharnet.com/stories/en/324627-israel-says-launched-new-strikes-on-hezbollah-s-weapons-site-in-east-bekaa"
   },
   {
    "key": "c95ac62806",
@@ -868,68 +932,6 @@
    "first": "2026-12-23T10:10:19Z",
    "updated": "2026-12-23T10:10:19Z",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNOGxHYUpVYUpWS1ZFb2Jlb1JMUEY4TEpBQzRpdHJIRDhaT0hrQ1l4ejIzTHdxTTctWndGV3R1TXczOXJTeFZjUkhkZDdZNXNiN3Q4X1ZnRHFjWkhIcXNJaWJaUG41dUlUMXlIWmJuNVZsb0xHOXBnem1HSXFlVXljV0k5R05qV3I5dTNyT1laZGJtZw?oc=5"
-  },
-  {
-   "key": "f5aa7bc25d",
-   "eventId": "f5aa7bc25d",
-   "title": "Morocco Records Nearly 1,800 Sports Hooliganism Arrests in 2026",
-   "theatre": "libya",
-   "tag": "Other",
-   "countries": [
-    "MA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Morocco World News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T10:10:18Z",
-   "updated": "2026-12-23T10:10:18Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTzhvblZkTHlSLUtHUFpibGVRSGlhUzFXNTNaZmlRdTZLQ1k1WmxNNGpYRXh5S0lBOXZKLUZWZS1KbTE3Q05fQXZkbXllNHVWSTgwbUJTU0kwNENRb2tyQ1RXSUJ0bC01UWVyN25wU0k5R3QwUG1rcTh4YTNhNTA1bDdLQXJ5T1VTeVBaTXBCZG5DY3FSTkowQlR2dVVfRHRCb19TenlnRFdHOEhUbG5PYw?oc=5"
-  },
-  {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-23T10:05:00Z",
-   "url": "https://english.aawsat.com/node/5355874"
   }
  ]
 }
