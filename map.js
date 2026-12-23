@@ -30,7 +30,9 @@
   // The Today card opens on the Gulf-weighted frame (Levant, Egypt and the Red Sea to Oman and Iran) so the UAE and Oman are not cropped.
   // The whole region stays one step away: Explore map opens the full map, whose Reset and "Whole region" jump use MENA_BOUNDS.
   const TODAY_BOUNDS = [[24, 10], [63.5, 40]], TODAY_BOUNDS_NARROW = [[31, 11], [61, 35]];
-  const todayBounds = () => matchMedia("(max-width: 520px)").matches ? TODAY_BOUNDS_NARROW : TODAY_BOUNDS;
+  // The short map in Today's first row on wide screens: Suez to Hormuz, Bab el-Mandeb to the northern Gulf.
+  const TODAY_BOUNDS_SHORT = [[30, 13], [62, 34]];
+  const todayBounds = () => matchMedia("(max-width: 520px)").matches ? TODAY_BOUNDS_NARROW : matchMedia("(min-width: 1024px)").matches ? TODAY_BOUNDS_SHORT : TODAY_BOUNDS;
   // Region quick-jumps: [key, label, bounds].
   const REGIONS = [
     ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
@@ -1364,6 +1366,7 @@
   function updateOpenHref() {
     if (!compact()) return;
     $("watchOpenMap").href = mapHash();
+    if ($("glanceMap")) $("glanceMap").href = mapHash();
   }
   // Items inside the current map view, used by the "In view" toggle and the landing map's status.
   const inViewOnly = () => state.inView || compact();

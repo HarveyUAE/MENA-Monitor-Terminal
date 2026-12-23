@@ -2,6 +2,7 @@
 // and the folded summary paragraph. The page is served from the repo with a fixed AI brief in desk.json.
 // Usage: SERVE_ROOT=<repo> node tests/ai_brief_smoke.mjs [baseUrl] [outDir]   (page routes, no http server needed)
 // Exit code = number of failed checks.
+import {openPanel} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,6 +57,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
     await page.clock.setFixedTime(clock);
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await openPanel(page, 'brief');
     const panel = page.locator('#todayBrief');
     await panel.waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
     check(await panel.isVisible(), `${name}: Today shows the AI daily brief panel`);
@@ -99,7 +101,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const page = await ctx.newPage();
     await page.clock.setFixedTime(clock);
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor().catch(() => {});
+    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
+    await openPanel(page, 'brief');
     check(await page.locator('#todayBrief').isHidden(), 'an old brief is not offered on Today');
     await ctx.close();
   }

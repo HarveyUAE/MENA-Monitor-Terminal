@@ -30,7 +30,7 @@ html.term .today-head > div { gap: 12px; }
 }
 
 /* Gulf headlines and What changed: a mark, the headline, its age. The story card holds the rest. */
-html.term #mainc #gulf60 :is(.desk-caption, .g60-asof), html.term #mainc #g60List .g60-dev > :not(.g60-head, .g60-age) { display: none; }
+html.term #mainc #gulf60 :is(.desk-caption, .g60-asof), html.term #mainc #g60List .g60-dev > :not(.g60-head, .g60-age, .g60-ev) { display: none; }
 html.term #mainc #todayFirst #g60List { padding: 0 12px; }
 html.term #mainc #todayFirst #g60List .g60-dev, html.term #mainc #todayFirst #g60List .g60-dev.is-compact {
   display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 9px 0; margin: 0; border: 0; background: none;
@@ -207,3 +207,22 @@ html.term .tp-title { justify-content: flex-start; align-items: center; }
   html.term.theatre-open #mainc #intelBoard h3 a { font-size: 15px; }
   html.term.theatre-open .intel-card :is(.intel-facts, .intel-news) { padding-inline-start: 12px !important; }
 }
+
+/* Brent in the header line; a quiet mark on headlines nobody has confirmed */
+html.term .today-head .glance-brent { min-block-size: 24px; border-block: 0; border-inline-end: 0; background: none; color: var(--ink); font: 400 13px/1.4 var(--font-reading); white-space: nowrap; cursor: pointer; }
+#deskPanels { scroll-margin-block-start: 64px; }
+html.term .today-head .glance-brent[hidden] { display: none; }
+.glance-brent:is(:hover, :focus-visible) { text-decoration: underline; }
+.glance-brent :is([data-move="1"], [data-move="up"]) { color: var(--good); }
+.glance-brent :is([data-move="-1"], [data-move="down"]) { color: var(--bad); }
+.glance-brent small { color: var(--mute); }
+html.term #mainc #todayFirst #g60List .g60-dev > .g60-ev { grid-area: 1 / 3; margin-block-start: 19px; justify-self: end; color: var(--amber); font-size: 11px; line-height: 1.4; }
+html.term #mainc #todayFirst #g60List .g60-dev > .g60-age { justify-self: end; align-self: start; }
+.sc-table .band-move { display: block; margin-inline-start: 22px; font-size: 11.5px; font-weight: 400; }
+/* The map fills its card and no more, so its pop-ups open in view and it stays put when the menu leaves the card. */
+@media (min-width: 1024px) {
+  html.term #mainc #todayFirst #overviewMapMount .map-shell { flex: 1 1 0; min-block-size: 0; block-size: auto; overflow: hidden; }
+  html.term #mainc #todayFirst #overviewMapMount #mapCanvas { block-size: 100%; min-block-size: 0; }
+}
+/* Room for three headlines while they load, so a phone's page does not jump when they arrive. */
+@media (max-width: 760px) { html.term #mainc #todayFirst #g60List[aria-busy] { min-block-size: 174px; } }

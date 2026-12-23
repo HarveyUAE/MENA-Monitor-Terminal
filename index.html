@@ -621,7 +621,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
 <link rel="stylesheet" href="today-layout.css?v=8eb70691">
-<link rel="stylesheet" href="today-glance.css?v=c8ab499c">
+<link rel="stylesheet" href="today-glance.css?v=afe55841">
 </head>
 <body>
 
@@ -675,6 +675,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   <header class="today-head">
     <div><h1 tabindex="-1">MENA at a glance</h1><time id="todayDate"></time><time id="shortDate"></time>
       <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
+      <button type="button" class="glance-brent" id="glanceBrent" aria-controls="regionalTape" hidden></button>
       <span class="gulf-hours" id="gulfHours"></span>
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a>
       <a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></div>
@@ -703,7 +704,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
           <button class="btn sm" type="button" data-watch-scope="redsea" aria-pressed="false">Red Sea &amp; Suez</button>
           <button class="btn sm" type="button" data-watch-scope="sanctions" aria-pressed="false">Gulf sanctions</button>
         </div>
-        <a class="btn sm" href="#map">Open the full map →</a>
+        <button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst" title="Swap What changed and Live TV" aria-label="Dock Live TV beside map"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="M12 3v14M2 10h10"/></svg> Show live TV</button>
+        <a class="btn sm" id="glanceMap" href="#map">Open the full map →</a>
         <label for="watchWindow" class="watch-sr">Map and developments time window</label>
         <select class="btn sm" id="watchWindow"><option value="24h">24h</option><option value="72h">72h</option><option value="7d">7d</option></select>
       </div>
@@ -721,7 +723,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <span id="todayPeriod">Last 24 hours</span>
         <span class="today-count" id="todayChangesCount"></span>
         <span class="today-actions" id="todayChangesActions"></span>
-        <button id="columnMode" class="btn sm" type="button" aria-pressed="false" aria-controls="todayFirst" title="Swap What changed and Live TV" aria-label="Dock Live TV beside map"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="M12 3v14M2 10h10"/></svg> TV</button>
         </div></details>
       </div>
       <div class="today-mount" id="todayChanges" data-mount="changes"><p class="empty" data-a-fallback>Loading the change log…</p></div>
@@ -1588,7 +1589,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="data-health.js?v=e4bb84f9"></script>
 <script src="situation.js?v=73d1a317"></script>
 <script src="map-data.js?v=ae71548e"></script>
-<script src="map.js?v=529bfb2b"></script>
+<script src="map.js?v=cb93c03c"></script>
 <script src="today-hub.js?v=631a4184"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
@@ -4789,7 +4790,7 @@ function setColumnMode(on){
   btn.setAttribute("aria-pressed",String(on));
   btn.setAttribute("aria-label",on?"Dock What changed beside map":"Dock Live TV beside map");
   const svg=btn.querySelector("svg")?.outerHTML||"";
-  btn.innerHTML=`${svg} ${on?"Changes":"TV"}`;
+  btn.innerHTML=`${svg} ${on?"Show What changed":"Show live TV"}`;
   if(_changesCard&&_tvCard){
     if(on){
       _changesAnchor.after(_tvCard);
@@ -4987,9 +4988,10 @@ $("deskPanels").addEventListener("click",event=>{
   const button=event.target.closest("[data-panel]");
   if(button)selectDeskPanel(button.dataset.panel);
 });
+$("glanceBrent").onclick=()=>{selectDeskPanel("indicators");$("deskPanels").scrollIntoView({block:"start"});$("deskPanels").querySelector('[data-panel="indicators"]').focus({preventScroll:true})};
 for(const menu of document.querySelectorAll(".glance-menu")){
   menu.addEventListener("keydown",event=>{if(event.key==="Escape"&&menu.open){event.stopPropagation();menu.open=false;menu.querySelector("summary").focus()}});
-  document.addEventListener("click",event=>{if(!menu.contains(event.target))menu.open=false});
+  document.addEventListener("click",event=>{if(!event.composedPath().includes(menu))menu.open=false});
 }
 /* Saudi, Dubai and Abu Dhabi exchanges share these hours on weekdays. Public holidays are not in our data, so this names hours, not a live state. */
 function renderGulfHours(){
@@ -5033,6 +5035,9 @@ function renderTodayStrip(){
     <small>${esc(fut.clock)} · ${stale}</small><span class="sr-only"> Yahoo Finance, session change.</span></a>${spot}`
     :`<button type="button" class="ts-btn" data-kpi="brent" ${r?"":"disabled"}><span class="ts-k">Brent futures · $/bbl</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small><span class="sr-only"> Open Brent chart.</span></button>${brentStale?` <span class="ts-stale" role="status">${spotStatus}</span>`:""}`);
   if(strip)strip.dataset.stale=snapStale||brentStale?"dated":"fresh";
+  const line=$("glanceBrent"),price=fut?fut.value:Number(r?.value);
+  line.hidden=!Number.isFinite(price);
+  if(!line.hidden)set(line,`Brent <b>$${price.toFixed(2)}</b>${fut?.move?` <span data-move="${fut.dir}">${esc(fut.move)}</span>`:""}${brentStale?` <small>${fut?stale:"Stale"}</small>`:""}<span class="sr-only"> a barrel. Open indicators.</span>`);
   syncTapePager();
 }
 /* The brief's three developments. Today's other sections leave these out, so no headline is shown twice. */
@@ -5132,7 +5137,7 @@ function renderGulf60(){
     return `<li class="g60-dev${idx?" is-compact":""}${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(theatre||"")}">
       <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.last)}</div>
       <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
-      <time class="g60-age" datetime="${esc(row.last||row.first||"")}" aria-hidden="true">${esc(fmtT(row.last||row.first))}</time>
+      <time class="g60-age" datetime="${esc(row.last||row.first||"")}" aria-hidden="true">${esc(fmtT(row.last||row.first))}</time>${MenaStoryCard.normalizeEvidence(row.evidence)?.status==="confirmed"?"":`<span class="g60-ev" title="${esc(row.evidence?evidenceTip(row.evidence):"No independent confirmation is recorded.")}">Unconfirmed</span>`}
       ${whyLine}
       <div class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):esc(source.leadReport(row)?.source||"Source unavailable")}</div>
       <div class="g60-risk">${eventRisk}${theatreRisk}</div>
@@ -5407,7 +5412,7 @@ function scMiniAll(){
     const s=scen;if(!s)return "";
     const {cs,valid}=normCases();if(!valid)return "<p>Scenario estimates unavailable</p>";
     return `<table class="sc-table"><caption class="watch-sr">${esc(SCSHORT[shown]||s.title)}: model estimates</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Probability</th><th scope="col">Key takeaways</th></tr></thead><tbody>${cs.map(c=>
-      `<tr><th scope="row"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="color:${tone(c)}"><path d="M1 8h3v5H1zM5.5 5h3v8h-3zM10 1h3v12h-3z" fill="currentColor"/></svg><span>${esc(c.name)}</span></th>
+      `<tr><th scope="row"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="color:${tone(c)}"><path d="M1 8h3v5H1zM5.5 5h3v8h-3zM10 1h3v12h-3z" fill="currentColor"/></svg><span>${esc(c.name)}</span>${bandChip(bandMove(s.history,c.id,c.prob))}</th>
       <td><span class="sc-prob" style="--c:${tone(c)}" title="${esc(wep(c.prob))}">${esc(c.prob)}%</span><span class="watch-sr wep"> ${esc(wep(c.prob))}</span></td><td><p title="${esc(c.narrative||"")}">${esc(c.narrative||"")}</p></td></tr>`).join("")}</tbody></table>
       <p class="assessment-date">Automated judgment · ${esc(MenaProv.assessment("scenarios",s.asOf))} · ${esc(s.horizon||"")}${scenarioCondition(s)?" · "+scenarioCondition(s):""}</p>`;
   });

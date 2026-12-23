@@ -1,4 +1,5 @@
 // Run against the local static server with CHROMIUM_PATH set when needed.
+import {openPanel} from './lib/today_panels.mjs';
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {chromium} from "playwright";
@@ -19,7 +20,7 @@ try {
     await page.waitForSelector("#tsLights button");
     assert.equal(await page.locator(".intel-card:visible").count(),2);
     for(const [key,label] of [["hormuz","Iran & Strait of Hormuz"],["redsea","Red Sea & Yemen"]]){
-      assert.equal(await page.getAttribute(`[data-corridor="${key}"] header > a`,"href"),"#theatres/"+key+"/news/region");
+      assert.equal(await page.getAttribute(`[data-corridor="${key}"] h3 a`,"href"),"#theatres/"+key+"/news/region");
       await page.goto(base.href+"#theatres/"+key+"/news/region"); // Opening it from Today: theatre_panel_smoke.mjs
       await page.waitForSelector("#theatrePanel .tp-story");
       assert.equal(await page.textContent("#tpTitle"),label);
@@ -31,10 +32,11 @@ try {
       await page.click("#tpClose");
       await page.goto(base.href+"#overview");
     }
-    // Every Today panel is open on the page: no panel switch, no hidden group.
-    assert.equal(await page.locator("#deskPanels, [data-panel], [data-panel-group]").count(),0);
-    for(const panel of ["#intelBoard","#todayStrip","#todayImpl","#todayChokeFreight","#todayBreakevens","#watchBroadcastCard","#todayRisk","#todayNext","#todayWatchlist",".pulse-impact",".today-briefing"])
-      assert(await page.locator(panel).first().evaluate(el=>!el.closest("[hidden]")),panel);
+    // Every lower panel opens from one of the four tabs.
+    for(const [tab,panels] of Object.entries({brief:["#todayImpl"],indicators:["#todayChokeFreight","#todayBreakevens","#watchBroadcastCard","#todayRisk","#todayNext","#todayWatchlist",".pulse-impact"],regional:[".today-briefing"],theatres:["#intelBoard","#todayStrip"]})){
+      await openPanel(page,tab);
+      for(const panel of panels)assert(await page.locator(panel).first().isVisible(),tab+" "+panel);
+    }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const compact=await page.evaluate(()=>document.body.scrollHeight);
     await page.locator('#todayFirst a[aria-label="Strait of Hormuz context"]:visible').first().waitFor();
@@ -49,7 +51,9 @@ try {
     await page.evaluate(()=>document.dispatchEvent(new Event("mena:feed-updated")));
     await page.click("#theatrePanel .tp-story[href^='#event/']");
     await page.waitForSelector(".rd-links a[href='#theatres/hormuz/news']");
-    await page.goBack();
+    // Beside the page the story opens as a side card; under the sheet it opens its own page.
+    if(width>=1280)await page.click("#storyReaderClose");
+    else await page.goBack();
     await page.waitForSelector("#theatrePanel .tp-story");
     await page.click(".tp-foot a");
     await page.click("#newsActive a[href='#theatres/hormuz/news']");

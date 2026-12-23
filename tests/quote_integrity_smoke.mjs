@@ -1,3 +1,4 @@
+import {openPanel} from './lib/today_panels.mjs';
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -33,6 +34,7 @@ try {
         ["2026-01-01",11.25],["2026-10-01",16.2],["2026-11-01",16.66]]}
     ]}}));
     await page.goto(base.href);
+    await openPanel(page,"indicators");
     const spot=page.locator("#tsBrent [data-kpi=brent]");
     await spot.filter({hasText:/83\.33/}).waitFor();
     const front=page.locator("#tsBrent a");

@@ -1,6 +1,7 @@
 // Package B smoke: change log (menaSeen.v1 diff, mark reviewed, digest) and watchlist (menaWatchlist.v1).
 // Usage: node tests/changes_smoke.mjs [baseUrl] [outDir]   (serve the repo at baseUrl first)
 // Exit code = number of failed checks. Screenshots: changes-{desktop,mobile}.png, following-{desktop,mobile}.png
+import {openPanel, openMenu} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -31,6 +32,7 @@ async function openDesk(page) {
   const desk = page.locator('#todayDesk');
   // The old "More panels" drawer is hidden now; its useful panels sit on Today itself.
   if (await desk.count() && await desk.isVisible() && !await desk.evaluate(el => el.open)) await desk.locator(':scope > summary').click();
+  await openMenu(page, 'changesMenu'); // The log's tools sit in its 24h menu.
 }
 
 (async () => {
@@ -100,6 +102,7 @@ async function openDesk(page) {
       check(!/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
         firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
       'desktop: first visit uses a 24-hour window independent of wire catch-up time');
+      await openPanel(page, 'indicators');
       await page.locator('#todayWatchlist').getByRole('button', { name: 'Follow Strait of Hormuz', exact: true }).click();
       check(await page.evaluate(() => window.MenaFollowing.selectedTopics().includes('hormuz') &&
         document.activeElement.dataset.followTopic === 'hormuz' && document.activeElement.getAttribute('aria-pressed') === 'true'),
@@ -167,6 +170,7 @@ async function openDesk(page) {
     await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ n: document.querySelectorAll('#todayChanges .chg-row').length, count: window.MenaChanges.count(), ev: window.__chg, empty: document.querySelector('#todayChanges .chg-empty')?.textContent || '', seen: JSON.parse(localStorage.getItem('menaSeen.v1')) }));
     check(after.n === 0 && after.count === 0 && /No material change/.test(after.empty), `${name}: after Mark all reviewed the log is empty`);
+    await openPanel(page, 'indicators');
     check(await page.locator("#todayWatchlist").isVisible(), name + " cleared log brings followed topics into view");
     check(await page.locator("#jumpChanges b").textContent() === "0", name + " reviewed count updates in the mobile shortcut");
     check(after.ev.includes(0) && after.seen?.scen?.iran?.esc != null, `${name}: mena:changes fired with 0 and baseline written`);

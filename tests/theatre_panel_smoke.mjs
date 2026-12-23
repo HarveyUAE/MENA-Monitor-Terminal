@@ -15,11 +15,11 @@ const open=async width=>{
   await page.route(url=>url.origin!==base.origin,r=>r.abort());
   await page.clock.setFixedTime(new Date(Date.parse(feed.lastSuccessfulCheck||feed.checkedAt)+900000));
   await page.goto(new URL("#overview",base).href);
-  await page.locator("[data-corridor=hormuz] .intel-headlines a").first().waitFor();
+  await page.locator("[data-corridor=hormuz] .intel-news a").first().waitFor();
   return {page,errors};
 };
 const hash=page=>new URL(page.url()).hash;
-const timeline='[data-corridor="hormuz"] header > a';
+const timeline='[data-corridor="hormuz"] h3 a';
 try{
   for(const width of [1280,1440,1672]){
     const {page,errors}=await open(width);
@@ -46,7 +46,7 @@ try{
     await page.click('.tp-tabs a:has-text("Analysis")');
     await page.locator(".tp-analysis").waitFor();
     assert.equal(hash(page),"#overview/theatre/hormuz/analysis");
-    await page.click('[data-corridor="redsea"] header > a');
+    await page.click('[data-corridor="redsea"] h3 a');
     await page.locator('#tpTitle:has-text("Red Sea & Yemen")').waitFor();
     await page.click('#tsLights [data-dive="iraq"]');
     assert.equal(hash(page),"#overview/theatre/iraq/news");
@@ -68,13 +68,16 @@ try{
     await page.keyboard.press("Escape");
     assert.equal(hash(page),"#overview");
     assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/hormuz/news/region");
-    // A story leaves Today; Back brings the panel back.
+    // A story opens its card at the side; closing it returns to the same story in the panel.
     await page.click(timeline);
-    await page.locator('#theatrePanel .tp-story[href^="#"]').first().click();
-    await page.waitForFunction(()=>!location.hash.startsWith("#overview"));
-    await page.locator("#theatrePanel").waitFor({state:"hidden"}); // The view changes just after the address does.
-    await page.goBack();
-    await page.locator("#theatrePanel .tp-story").first().waitFor();
+    const story=page.locator('#theatrePanel .tp-story[href^="#event/"]').first(),href=await story.getAttribute("href");
+    await story.click();
+    await page.locator("#storyReader .rd-byline, #storyReader .rd-scorecard").first().waitFor();
+    assert.equal(hash(page),"#overview/theatre/hormuz/region","the page stays put");
+    await page.locator("#storyReaderClose").click();
+    await page.locator("#storyReader").waitFor({state:"hidden"});
+    assert.ok(await page.locator("#theatrePanel .tp-story").first().isVisible());
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),href);
     // The full page link still goes to Theatres.
     await page.click("#theatrePanel [data-full]");
     await page.waitForFunction(()=>location.hash==="#theatres/hormuz/news/region");
