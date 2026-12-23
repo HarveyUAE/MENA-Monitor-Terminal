@@ -34,6 +34,8 @@ SCENARIO_INTERVAL = timedelta(hours=20)
 SCENARIO_TEXT_INTERVAL = timedelta(days=7)
 SCENARIO_TEXT_RETRY = timedelta(hours=1)
 SIGN_STATUS = ("seen", "watch", "absent")
+# Scenario indicators use the site's red, amber, green scale; the rewrite prompt asks in the signpost words.
+INDICATOR_STATUS = {"seen": "red", "watch": "amber", "absent": "green", "red": "red", "amber": "amber", "green": "green"}
 ASSUMPTION_STATUS = ("holding", "strained", "broken")
 SCENARIO_REVIEW_AGE = timedelta(hours=8)
 SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's reports, with the rules applied in code: "
@@ -591,10 +593,11 @@ def update_scenario_text(scen, reply, rows, now, model):
         new = given.get(str(index)) if isinstance(given.get(str(index)), dict) else {}
         row = lookup.get(ref_id(new.get("ref")))
         current = tidy(new.get("current"), 180) if row else ""
-        if current and levels.grounded(current, [row]) and new.get("status") in SIGN_STATUS:
-            ind.update(current=current, status=new["status"], source=row["url"])
+        if current and levels.grounded(current, [row]) and new.get("status") in INDICATOR_STATUS:
+            ind.update(current=current, status=INDICATOR_STATUS[new["status"]], source=row["url"])
         else:
-            ind.update(current="No new report this week.", status="watch")
+            ind.update(current="No new report this week.", status="amber")
+            ind.pop("source", None)
     decisions = reply.get("decisions") if isinstance(reply.get("decisions"), dict) else {}
     scen["decisions"] = {k: [t for t in (tidy(x, 240) for x in decisions.get(k) or [] if isinstance(x, str))
                              if t and levels.grounded(t, refs)][:3] for k in ("investors", "policy")}

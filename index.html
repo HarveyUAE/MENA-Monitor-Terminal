@@ -1517,7 +1517,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="english-coverage.js?v=01cead8b"></script>
 <script src="changes.js?v=d5cfcbbc" defer onerror="this.remove()"></script>
 <script src="events.js?v=968fb5ea" defer onerror="this.remove()"></script>
-<script src="implications.js?v=d22ef2c1" defer onerror="this.remove()"></script>
+<script src="implications.js?v=908e8352" defer onerror="this.remove()"></script>
 <script src="tv.js?v=2f1746b9" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=ff3505b9" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=3c4d52d2"></script>
@@ -5369,7 +5369,8 @@ document.addEventListener("click",e=>{
   $("scPick").querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
 });
 const IST={green:1,amber:3,red:5};
-function renderScExtra(s){const ind=arr(s.indicators),kd=arr(s.keyDates),dec=s.decisions||{};const has=ind.length||kd.length||arr(dec.policy).length||arr(dec.investors).length;$("scExtraCount").textContent=[ind.length&&ind.length+" indicators",kd.length&&kd.length+" dates"].filter(Boolean).join(" · ");
+const ISCALE={seen:"red",watch:"amber",absent:"green"};
+function renderScExtra(s){const ind=arr(s.indicators).map(i=>ISCALE[i.status]?{...i,status:ISCALE[i.status]}:i),kd=arr(s.keyDates),dec=s.decisions||{};const has=ind.length||kd.length||arr(dec.policy).length||arr(dec.investors).length;$("scExtraCount").textContent=[ind.length&&ind.length+" indicators",kd.length&&kd.length+" dates"].filter(Boolean).join(" · ");
   $("scExtraCard").hidden=!has;if(!has)return;
   const now=Date.now();
   $("scExtra").innerHTML=`${ind.length?`<div class="scroll" tabindex="0" role="region" aria-label="Scenario indicators"><table class="t stack"><thead><tr><th>Indicator</th><th>At assessment</th><th>Threshold</th><th>Status</th></tr></thead><tbody>${ind.map(i=>`<tr data-ind="${esc(i.name)}"><td data-l="Indicator"><b>${esc(i.name)}</b>${i.case?`<div class="mute">Points to: ${esc(i.case)}</div>`:""}</td><td data-l="At assessment">${esc(i.current)}${/brent/i.test(i.name||"")&&/front.?month|futures|settle/i.test((i.name||"")+" "+(i.current||""))?`<div class="mute">Futures settle from the cited report. The Brent figure elsewhere on this site is the EIA dated spot price${brentRef()?` (${esc(brentRef().text)} on ${esc(fmtD(brentRef().date))})`:""}, a physical benchmark that is published with a lag and often differs from the front-month contract.</div>`:""}</td><td data-l="Threshold">${esc(i.threshold)}</td><td data-l="Status" style="white-space:nowrap"><span class="idot" style="--c:${RC[IST[i.status]||3]}"></span>${esc(i.status||"—")}${safeUrl(i.url||i.source)?` <button class="fn" data-url="${esc(i.url||i.source)}" data-title="${esc(i.name)}">[src]</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
