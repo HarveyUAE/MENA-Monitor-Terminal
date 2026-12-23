@@ -84,7 +84,7 @@ test("comparison rejects invalid endpoints and oversized previous-close gaps",()
 
 test("actual monthly benchmarks use the preceding monthly average and skip estimated readings",()=>{
   const {series}=data("commodities");
-  const ttf=series.find(row=>row.id==="ttf").observations.filter(([d])=>d<="2026-11-01");
+  const ttf=series.find(row=>row.id==="thermal-coal").observations.filter(([d])=>d<="2026-11-01");
   const row={monthly:true,points:ttf};
   assert.deepEqual(comparison(row,"30").base,ttf.at(-2));
   assert.equal(comparison(row,"ytd").base[0],"2025-12-01");

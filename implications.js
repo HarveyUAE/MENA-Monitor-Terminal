@@ -174,7 +174,7 @@
         const m = mid(r[id]), p = prob(id);
         if (m != null && Number.isFinite(p)) { sum += m * p; weight += p; }
       }
-      /* Brent shows the one site-wide figure (dated EIA spot) once it has loaded, not the desk's own mark. */
+      /* Brent shows the one site-wide figure (front-month futures) once it has loaded, not the desk's own mark. */
       const ref = /^brent/i.test(r.asset) ? window.MenaBrentRef?.() : null;
       return {asset:r.asset, unit:r.unit, now:ref ? ref.value : r.now, nowNote:ref ? ref.note : r.nowNote, esc:r.esc, escProb:prob("esc"),
         weighted:weight ? sum / weight : null, base:r.base, settle:r.settle};

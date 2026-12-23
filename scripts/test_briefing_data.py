@@ -18,7 +18,7 @@ class PriceSeries(unittest.TestCase):
     def test_upstream_failure_keeps_last_success_and_observations(self):
         previous = {"lastSuccessAt": "2026-12-01T10:00:00Z", "observations": [["2026-11-28", 90]]}
         with patch("refresh_commodities.fetch", side_effect=OSError("unavailable")):
-            data = collect("brent", previous, NOW)
+            data = collect("brent-spot", previous, NOW)
         self.assertEqual(data["status"], "retained")
         self.assertEqual(data["observations"], previous["observations"])
         self.assertEqual(data["lastSuccessAt"], previous["lastSuccessAt"])
@@ -35,7 +35,7 @@ class PriceSeries(unittest.TestCase):
 
     def test_oil_keeps_its_unit_and_source(self):
         with patch("refresh_commodities.fetch", side_effect=OSError("unavailable")):
-            data = collect("wti", {}, NOW)
+            data = collect("wti-spot", {}, NOW)
         self.assertEqual((data["unit"], data["sourceLabel"], data["status"]), ("USD/bbl", "EIA via FRED", "unavailable"))
 
 

@@ -465,7 +465,7 @@ export async function dispatchRefresh(env, scheduledAt) {
   // Stagger with GitHub's 00:17, 03:17, ... schedule.
   if (minute === 45 && hour % 3 === 1) workflows.push("refresh-tv.yml");
   if (minute === 15 && hour % 6 === 0) workflows.push("refresh-calendar.yml");
-  if (minute === 30 && (hour === 9 || hour === 16)) workflows.push("refresh-commodities.yml");
+  if (minute === 30 && [0, 5, 9, 16].includes(hour)) workflows.push("refresh-commodities.yml");
   // GitHub's own schedule dropped hours of these runs on 22 Dec; each job skips work that is still fresh.
   if (minute === 30) workflows.push("ai-drafts.yml", "staleness.yml");
   // 05:00 to 18:00 Dubai. The job writes a brief only when one is due.

@@ -678,8 +678,8 @@
     const mx = Math.max(brent, ...rows.map(r => r.val)) * 1.08;
     const pos = v => ((v / mx) * 100).toFixed(1) + "%";
     const overCount = rows.filter(r => r.over).length;
-    if (sub) sub.textContent = `${fiscal.year || 2026} IMF · Brent spot $${brent.toFixed(2)} · ${overCount} above breakeven`;
-    box.innerHTML = `<p class="be-key">Line: Brent spot $${brent.toFixed(2)}/bbl (EIA). Hatched bars need higher oil to balance the budget.</p>
+    if (sub) sub.textContent = `${fiscal.year || 2026} IMF · Brent $${brent.toFixed(2)} · ${overCount} above breakeven`;
+    box.innerHTML = `<p class="be-key">Line: Brent $${brent.toFixed(2)}/bbl. Hatched bars need higher oil to balance the budget.</p>
       <div class="hub-be-bars">${rows.map(r => `<div class="be-row">
         <button type="button" class="hub-be-country" data-c="${esc(r.id)}">${esc(r.name)}</button>
         <div class="be-track"><i class="be-bar${r.over ? " over" : ""}" style="inline-size:${pos(r.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div>

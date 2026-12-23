@@ -2,19 +2,21 @@
   "use strict";
 
   const groups={
-    energy:["brent","wti","dubai-crude","ttf","japan-lng","henry-hub","thermal-coal"],
+    energy:["brent","wti","dubai-crude","ttf","jkm","henry-hub","japan-lng","thermal-coal","brent-spot","wti-spot"],
     food:["wheat","maize","rice","soybeans","palm-oil"],
     softs:["coffee","cocoa","sugar"],
     metals:["gold","silver","copper","aluminium","iron-ore","nickel"],
     fertiliser:["urea","phosphate"],
     rates:["fed-upper","iorb","sofr"],
+    fx:["egp","try","ils"],
   };
-  const categories={all:"All",energy:"Energy",food:"Food",softs:"Coffee, cocoa & sugar",metals:"Metals",fertiliser:"Fertiliser",rates:"Dollar rates"};
+  const categories={all:"All",energy:"Energy",food:"Food",softs:"Coffee, cocoa & sugar",metals:"Metals",fertiliser:"Fertiliser",rates:"Dollar rates",fx:"Currencies"};
   // Gulf pegs: the UAE central bank anchors its base rate to IORB; other pegged banks follow Fed decisions.
   const notes={"japan-lng":"Landed imports; latest two monthly figures are estimates.",
+    "brent-spot":"Published by the EIA about a week late.","wti-spot":"Published by the EIA about a week late.",
     "iorb":"The UAE central bank anchors its base rate to this rate.",
     "fed-upper":"Gulf central banks with dollar pegs usually move with the Fed."};
-  const comparisons={compare:["brent","wti"],gas:["ttf","japan-lng"]};
+  const comparisons={compare:["brent","wti"],gas:["ttf","jkm"]};
   const ids=Object.values(groups).flat();
   const softNames={coffee:"Arabica coffee",cocoa:"Cocoa",sugar:"World sugar"};
   const format=new Intl.NumberFormat("en-GB",{maximumFractionDigits:2});
@@ -44,17 +46,18 @@
     board.setAttribute("aria-label","Energy and gold futures");
     document.querySelector(".market-tape").before(board);
     const history=document.createElement("details");
-    history.innerHTML='<summary class="market-snapshots-summary">Dated snapshots · spot oil, shipping, FX and growth</summary>';
+    history.innerHTML='<summary class="market-snapshots-summary">Dated snapshots · shipping, FX and growth</summary>';
     const tape=document.getElementById("tape");
     tape.before(history);history.append(tape);
-    const contracts={BZ:"Brent",CL:"WTI",GC:"Gold"};
+    const contracts={BZ:"Brent",CL:"WTI",TTF:"Dutch gas",GC:"Gold"};
+    const contractUnit={BZ:"USD/bbl",CL:"USD/bbl",TTF:"EUR/MWh",GC:"USD/troy oz"};
     let quotes={};
     // Keep futures moves separate from spot and monthly series. News links
     // search the wire by asset rather than attributing a move to a headline.
     const context=`<nav class="move-context" aria-label="Market context"><b>Follow the moves</b>
-      <a href="#wires?q=oil">Oil news</a><a href="#markets/chart/compare">Brent vs WTI spot</a>
+      <a href="#wires?q=oil">Oil news</a><a href="#markets/chart/compare">Brent vs WTI</a>
       <a href="#markets/breakevens">Fiscal breakevens</a><a href="#wires?q=gold">Gold news</a></nav>`;
-    const pendingTile=symbol=>`<a class="futures-pending" aria-disabled="true"><b>${contracts[symbol]} <small>USD/${symbol==="GC"?"troy oz":"bbl"}</small></b>
+    const pendingTile=symbol=>`<a class="futures-pending" aria-disabled="true"><b>${contracts[symbol]} <small>${contractUnit[symbol]}</small></b>
         <span class="num">— <strong>&nbsp;</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true"></svg>
         <small>Loading quote…</small></a>`;
@@ -70,7 +73,9 @@
       if(!Number.isFinite(q?.price)||!Number.isFinite(q.at)||q.at<=0||q.at*1000>Date.now()+120000)
         return `<a href="${url}" target="_blank" rel="noopener"><b>${name}</b><span class="num">—</span><small>Unavailable · Check source</small></a>`;
       const stamp=new Date(q.at*1000);
-      const delayed=MenaObservations.freshness({value:q.price,observedAt:stamp.toISOString(),retained:q.retained,frequency:"Delayed futures"});
+      // Dutch gas trades thinly on this exchange, so a gap of a few hours between prices is normal.
+      const thin=symbol==="TTF"&&!q.retained&&Date.now()-stamp<6*3600e3;
+      const delayed=thin?"":MenaObservations.freshness({value:q.price,observedAt:stamp.toISOString(),retained:q.retained,frequency:"Delayed futures"});
       const time=stamp.toISOString().slice(11,16)+" UTC";
       const trend=Array.isArray(q.trend)?q.trend.filter(Number.isFinite):[];
       const low=Math.min(...trend),span=Math.max(...trend)-low;
@@ -78,10 +83,10 @@
       const change=delayed?null:q.change;
       const move=Number.isFinite(change)?(change>0?"+":"")+change.toFixed(2)+"%":"—";
       return `<a target="_blank" rel="noopener" href="${url}" data-move="${Math.sign(change)}">
-        <b>${name} <small>USD/${symbol==="GC"?"troy oz":"bbl"}</small></b>
+        <b>${name} <small>${contractUnit[symbol]}</small></b>
         <span class="num">${q.price.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})} <strong>${move}</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true">${delayed?"":`<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/>`}</svg>
-        <small>${delayed?`<span class="age-badge">${delayed}</span> · `:""}${esc(shortDate(stamp.toISOString().slice(0,10)))} · ${time}</small></a>`;
+        <small>${delayed?`<span class="age-badge">${delayed}</span> · `:""}${q.contract?esc(q.contract)+" · ":""}${esc(shortDate(stamp.toISOString().slice(0,10)))} · ${time}</small></a>`;
     }
     async function refreshBoard() {
       if(document.hidden||!["#markets","#markets/"].includes(location.hash))return;
@@ -97,14 +102,21 @@
     document.addEventListener("visibilitychange",refreshBoard);
     setInterval(refreshBoard,120000);
     refreshBoard();
+    /* A row with a live contract ends on its delayed quote. The settled history stays separate for event studies, which
+       must not measure a move from a price that is still changing. */
+    function withLive(settled,q) {
+      const usable=MenaObservations.quote(null,q),day=usable&&new Date(usable.at*1000).toISOString().slice(0,10);
+      if(!usable||settled.length&&day<settled.at(-1)[0])return {points:settled,settled};
+      return {points:[...settled.filter(([d])=>d<day),[day,usable.price]],settled,live:usable};
+    }
     function load() {
       if (loading) return loading;
       if (Date.now()-loadedAt<300000) return Promise.resolve(rows);
-      loading=getJson("data/commodities.json",true).catch(()=>null).then(data=>{
+      loading=Promise.all([getJson("data/commodities.json",true).catch(()=>null),window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000}).catch(()=>null)]).then(([data,live])=>{
         if(data?.version===1 && Array.isArray(data.series)) {
           rows=data.series.filter(row=>ids.includes(row?.id)).map(row=>({
-            ...row,name:["brent","wti"].includes(row.id)?row.title+" spot":row.title,monthly:row.frequency==="Monthly",
-            points:observations(row.observations).filter(([day])=>dateStamp(day)<=Date.now()),
+            ...row,name:row.title,monthly:row.frequency==="Monthly",
+            ...withLive(observations(row.observations).filter(([day])=>dateStamp(day)<=Date.now()),row.quote&&live?.[row.quote]),
             url:row.seriesUrl || row.sourceUrl,
             rate:row.unit==="%",
             note:notes[row.id]||row.type,
@@ -119,6 +131,7 @@
       return loading;
     }
     const date=(day,row)=>shortDate(day,row.monthly);
+    const dubai=at=>new Date(at*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai";
     // Monthly observations are dated on the first of the period they cover.
     function ageLabel(row,last,now) {
       const asOf=new Date(last[0]);
@@ -130,7 +143,7 @@
     function render() {
       const overview=panel.closest("[data-market]")?.dataset.market==="overview";
       if(filter.options.length)filter.options[0].textContent=overview?"Highlights":"All";
-      const focus=["brent","wti","ttf","gold","wheat"];
+      const focus=["brent","wti","ttf","jkm","gold","wheat"];
       const keys=groups[filter.value] || (overview?focus:ids);
       for(const control of panel.querySelectorAll(".market-comparisons [data-commodity-chart]")){
         const pair=comparisons[control.dataset.commodityChart];
@@ -152,18 +165,19 @@
         const age=ageLabel(row,last,now);
         // A rolling change from an old reading misleads; a change from the fixed pre-war date stays true when dated.
         const result=row.status==="retained"||age&&selectedPeriod!=="war"?null:comparison({...row,prewar:baseline(row)},selectedPeriod);
-        const change=result?(row.rate?Math.round(result.change):result.change):null;
+        const session=selectedPeriod==="1"&&Number.isFinite(row.live?.change)?row.live.change:null;
+        const change=session??(result?(row.rate?Math.round(result.change):result.change):null);
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
           <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])}
-          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
+          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${row.live?" · "+dubai(row.live.at):row.type==="Futures"?" settlement":""}${row.live?.contract?" · "+esc(row.live.contract):""}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
-          ${result?`<small>vs ${esc(date(result.base[0],row))}</small>`:""}</td></tr>`;
+          ${session!==null?"<small>on the session</small>":result?`<small>vs ${esc(date(result.base[0],row))}</small>`:""}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(target.innerHTML!==html)target.innerHTML=html;
     }
-    const oilSeries=()=>rows.filter(row=>comparisons.compare.includes(row.id));
+    const oilSeries=()=>rows.filter(row=>comparisons.compare.includes(row.id)).map(row=>({...row,points:row.settled}));
     function studyTable(day,series,back){
       const dated=(row,point)=>{
         const src=row.sources?.[point[0]];
@@ -195,7 +209,7 @@
       }
       const equities=window.menaVerifiedEquitySeries?.()||[];
       study.innerHTML=studyTable(day,[...oilSeries(),...equities])+
-        '<p class="note">Daily spot oil and verified index closes only. Intraday prices, monthly benchmarks and unverified closes are excluded.</p>';
+        '<p class="note">Daily oil settlements and verified index closes only. Intraday prices, monthly benchmarks and unverified closes are excluded.</p>';
     }
     function show(id,day,back,mark) {
       const keys=Object.hasOwn(comparisons,id)?comparisons[id]:[id];
@@ -254,7 +268,7 @@
         await load();
         const row=rows.find(series=>series.id===id),point=row?.points.at(-1);
         if(!point)return null;
-        return {point,points:row.points,title:row.title,type:row.type,unit:row.unit,sourceLabel:row.sourceLabel||row.source,url:row.url,checkedAt:row.checkedAt,retained:row.status==="retained",status:row.status==="retained"?"Last successful data retained":
+        return {point,points:row.points,settled:row.settled.at(-1)||null,live:row.live||null,title:row.title,type:row.type,unit:row.unit,sourceLabel:row.sourceLabel||row.source,url:row.url,checkedAt:row.checkedAt,retained:row.status==="retained",status:row.status==="retained"?"Last successful data retained":
           ageLabel(row,point,new Date())?"Delayed observation":"Latest published observation"};
       },
       async eventContext(day,back,topic) {
@@ -263,7 +277,7 @@
         if(topic==="food") {
           const wheat=rows.find(row=>row.id==="wheat");
           const last=wheat?.points.filter(([month])=>month.slice(0,7)<day.slice(0,7)).at(-1);
-          return `<p>${last?`Wheat before the event month · ${format.format(last[1])} USD/metric ton · ${shortDate(last[0],true)}`:"Wheat observation unavailable."}</p>
+          return `<p>${last?`Wheat before the event month · ${format.format(last[1])} USD/metric ton · ${shortDate(last[0],wheat.monthly)}`:"Wheat observation unavailable."}</p>
             <a class="btn sm" href="${esc(routeFor("wheat",day,back))}">Wheat chart</a>`;
         }
         // Prices for a story's own day arrive later. Until one exists, offer the charts instead of a table of dashes.
@@ -272,7 +286,7 @@
         return `${priced?`<p class="note">Moves are measured from the last reading in the four days before the coverage date (UTC).</p>
           ${studyTable(day,series,back)}`:""}
           <a class="btn sm" href="${esc(routeFor("compare",day,back))}">Compare oil</a>
-          <a class="btn sm" href="${esc(routeFor("gas",day,back))}">Monthly gas charts</a>`;
+          <a class="btn sm" href="${esc(routeFor("gas",day,back))}">Gas charts</a>`;
       },
     };
   };

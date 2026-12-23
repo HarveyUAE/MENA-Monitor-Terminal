@@ -112,14 +112,17 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.goto(BASE + '#markets/breakevens'); await page.locator('#marketFinance[open]').waitFor();
     await page.locator('#mkBeChart .be-row').first().waitFor();
     const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBeChart .be-row').length, key: document.querySelector('.be-key')?.textContent }));
-    check(B.rows >= 8 && /Brent spot/.test(B.key) && /EIA/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent spot line (${B.rows} rows)`);
+    check(B.rows >= 8 && /Brent/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent line (${B.rows} rows)`);
     // Order: the brief beside the map and What changed/OSINT, then Deep Dives Studio, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#tsLights button[data-dive]').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
-    const [obsDate, obsValue] = brentSeries.observations.at(-1);
-    const brentText = '$' + obsValue.toFixed(2);
+    const [obsDate, settled] = brentSeries.observations.at(-1);
+    // The site shows one Brent: the delayed quote when it is newer than the last settlement.
+    const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
+    const obsValue = live && new Date(live.at * 1000).toISOString().slice(0, 10) >= obsDate ? live.price : settled;
+    const brentText = '$' + settled.toFixed(2);
     await page.locator('.today-changes-lead :is(.chg-title, .chg-empty)').first().waitFor();
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
@@ -152,10 +155,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
       `${name}: six theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
     const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-    // With a futures quote from the last four days the strip leads with it and keeps the EIA spot figure beside it.
+    // With a futures quote from the last four days the strip leads with it and keeps the last settlement beside it.
     const bz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
     const liveQuote = Number.isFinite(bz?.price) && Date.now() - bz.at * 1000 < 4 * 864e5;
-    check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /EIA spot/.test(ST.brent) : /EIA via FRED/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
+    check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /Settled/.test(ST.brent) : /Settled|Yahoo/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
     check(ST.brentInTape, `${name}: Brent leads Today's top strip of indicators`);
     const brentGap = await page.evaluate(() => {
       const button = document.querySelector('#tsBrent [data-kpi="brent"]');

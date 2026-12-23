@@ -28,7 +28,7 @@
   /* Instruments the Markets tab can chart (data/commodities.json series ids) and the section each belongs to. */
   const INSTRUMENTS = {
     brent: ["Brent crude", "commodities"], wti: ["WTI crude", "commodities"], "dubai-crude": ["Dubai crude", "commodities"],
-    ttf: ["Dutch TTF gas", "commodities"], "japan-lng": ["LNG (Japan landed)", "commodities"], "henry-hub": ["Henry Hub gas", "commodities"],
+    ttf: ["Dutch TTF gas", "commodities"], jkm: ["Asian LNG", "commodities"], "japan-lng": ["LNG (Japan landed)", "commodities"], "henry-hub": ["Henry Hub gas", "commodities"],
     wheat: ["Wheat", "commodities"], gold: ["Gold", "commodities"], silver: ["Silver", "commodities"], copper: ["Copper", "commodities"],
     urea: ["Urea", "commodities"], "fed-upper": ["Fed funds rate", "commodities"], iorb: ["IORB", "commodities"], sofr: ["SOFR", "commodities"],
   };

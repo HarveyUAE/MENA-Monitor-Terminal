@@ -2,13 +2,14 @@ name: Refresh commodities
 
 on:
   schedule:
-    - cron: "13 9,16 * * *"
+    - cron: "13 0,5,9,16 * * *"
   push:
     branches: [main]
     paths:
       - scripts/refresh_commodities.py
       - scripts/refresh_shipping.py
       - scripts/pink_sheet.py
+      - scripts/market_quotes.py
       - .github/workflows/refresh-commodities.yml
   workflow_dispatch:
 

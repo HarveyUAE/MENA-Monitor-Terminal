@@ -21,11 +21,11 @@ try {
     assert.match(await page.locator('.futures-strip .num').first().textContent(),/—/);
     assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
     assert.match(await page.locator('.futures-board').innerText(),/Delayed futures[\s\S]*Yahoo Finance[\s\S]*UTC/);
-    assert.equal(await page.locator('.futures-strip a').filter({hasText:"Unavailable"}).count(),2);
+    assert.equal(await page.locator('.futures-strip a').filter({hasText:"Unavailable"}).count(),3);
     assert.equal(await page.locator('.move-context a[href^="#wires?q="]').count(),2);
     await page.locator('#mkIdx tbody tr:first-child small a').first().waitFor();
     await page.locator('#commodityRows button[data-commodity-chart=brent]').waitFor();
-    assert.match(await page.locator('#commodityRows').textContent(),/spot[\s\S]*USD\/bbl[\s\S]*EIA via FRED[\s\S]*Monthly avg/);
+    assert.match(await page.locator('#commodityRows').textContent(),/Brent crude[\s\S]*USD\/bbl[\s\S]*Yahoo Finance[\s\S]*settlement/);
     for(const order of ['gain','loss']){
       await page.selectOption('#indexOrder',order);
       const numbers=(await page.locator('#mkIdx tbody td:last-child > span').allTextContents()).map(x=>parseFloat(x)).filter(Number.isFinite);
@@ -54,7 +54,7 @@ try {
         assert.equal(await page.locator('#commodityRows tr').count(),3);
         for(const id of ['coffee','cocoa','sugar']){
           const row=page.locator(`#commodityRows tr:has([data-commodity-chart="${id}"])`);
-          assert.match(await row.textContent(),/USD\/kg[\s\S]*World Bank[\s\S]*Monthly avg/);
+          assert.match(await row.textContent(),/USD\/kg[\s\S]*Yahoo Finance[\s\S]*settlement/);
           assert.match(await row.locator('small a').getAttribute('href'),/^https:\/\//);
         }
         await page.selectOption('#commodityFilter','all');
@@ -139,7 +139,7 @@ try {
     await chart.locator("#drawer #drTitle").filter({hasText:"Brent"}).waitFor();
     await chart.selectOption("#marketChartRange","30");
     await chart.selectOption("#marketChartView","table");
-    assert.deepEqual(await cells.allTextContents(),["1 Nov 2026","Brent spot","80","2 Oct 2026","Brent spot","77"]);
+    assert.deepEqual(await cells.allTextContents(),["1 Nov 2026","Brent","80","2 Oct 2026","Brent","77"]);
     await chart.close();
   }
   // Source gaps must not turn a previous observation into a fresh price.
