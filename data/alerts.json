@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-23T11:30:57Z",
+ "generated": "2026-12-23T11:42:11Z",
  "alerts": [
+  {
+   "key": "b458280f0b",
+   "eventId": "b458280f0b",
+   "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:02:42Z",
+   "updated": "2026-12-23T11:37:00Z",
+   "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
+  },
   {
    "key": "c4cf0e515a",
    "eventId": "c4cf0e515a",
@@ -30,6 +61,37 @@
    "first": "2026-12-23T10:26:58Z",
    "updated": "2026-12-23T11:24:15Z",
    "url": "https://www.aljazeera.com/news/2026/12/23/first-commercial-flight-departs-from-rene-mouawad-airport-in-lebanon?traffic_source=rss"
+  },
+  {
+   "key": "fdb8f9b5c0",
+   "eventId": "fdb8f9b5c0",
+   "title": "Turkey, Saudi seek joint production of fighter jets and drones",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "TR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T11:24:08Z",
+   "updated": "2026-12-23T11:24:08Z",
+   "url": "https://www.newarab.com/news/turkey-saudi-seek-joint-production-fighter-jets-and-drones"
   },
   {
    "key": "99612c989a",
@@ -250,37 +312,6 @@
    "url": "https://english.aawsat.com/node/5355966"
   },
   {
-   "key": "b458280f0b",
-   "eventId": "b458280f0b",
-   "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:02:42Z",
-   "updated": "2026-12-23T11:00:36Z",
-   "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
-  },
-  {
    "key": "311d29ec0d",
    "eventId": "311d29ec0d",
    "title": "General Catalyst held talks with Qataris on investment, Doha office",
@@ -314,7 +345,7 @@
    "key": "9a62485c3a",
    "eventId": "9a62485c3a",
    "title": "Mideast LNG Export Recovery Hinges on Aging and Vulnerable Fleet",
-   "theatre": "opec",
+   "theatre": "gulf",
    "tag": "Energy",
    "countries": [],
    "severity": 2,
@@ -780,7 +811,7 @@
    "key": "d38065261c",
    "eventId": "d38065261c",
    "title": "Morocco’s AMMC, UAE CMA Sign Agreement to Strengthen Capital Market Cooperation",
-   "theatre": "maghreb",
+   "theatre": "libya",
    "tag": "Markets",
    "countries": [
     "AE",
@@ -842,8 +873,8 @@
    "key": "f5aa7bc25d",
    "eventId": "f5aa7bc25d",
    "title": "Morocco Records Nearly 1,800 Sports Hooliganism Arrests in 2026",
-   "theatre": "maghreb",
-   "tag": "Politics",
+   "theatre": "libya",
+   "tag": "Other",
    "countries": [
     "MA"
    ],
@@ -871,7 +902,7 @@
   {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
-   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
+   "title": "Houthis launch drone towards Riyadh, Saudi-led coalition says",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -880,57 +911,26 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
+    "status": "attributed",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "Khaleej Times"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
+    "speaker": "Saudi-led coalition",
+    "independentCount": 6,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-22T06:55:54Z",
    "updated": "2026-12-23T10:05:00Z",
-   "url": "https://english.aawsat.com/node/5355874"
-  },
-  {
-   "key": "5462d989d9",
-   "eventId": "5462d989d9",
-   "title": "Gaza fears return to full-scale war after Trump-Eisenkot talks",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T10:00:43Z",
-   "updated": "2026-12-23T10:00:43Z",
-   "url": "https://www.newarab.com/news/gaza-fears-return-full-scale-war-after-trump-eisenkot-talks"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-23-2026"
   }
  ]
 }
