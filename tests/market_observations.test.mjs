@@ -34,23 +34,25 @@ test("futures expire after one hour and cannot regress or silently survive a fai
   }
 });
 const data=name=>JSON.parse(readFileSync(new URL("../data/"+name+".json",import.meta.url)));
-test("Hormuz daily tanker estimate keeps its source period and excludes weekly all-vessel counts",()=>{
-  const {transits}=Object.fromEntries(data("desk").cols.snapshot).latest;
-  // Pinned to the Vortexa estimate: since #229 the live tile reads IMF PortWatch, so the data file no longer holds it.
-  const estimate={id:"hormuz",value:"26+",unit:"/day",source:"Vortexa via Bloomberg",
-    url:"https://gcaptain.com/hormuz-tanker-traffic-rises-this-month-even-as-attacks-increase/"};
+test("Hormuz daily tanker estimate keeps its source period, and the Today tile reads the weekly PortWatch count",()=>{
+  const {kpis,transits}=Object.fromEntries(data("desk").cols.snapshot).latest;
+  // A daily tanker estimate (Vortexa, 1–19 Nov) keeps its own period and method.
+  const vortexa=transits.sources.find(row=>/Vortexa/.test(row.source));
+  const estimate={id:"hormuz",value:vortexa.value,unit:"/day",url:vortexa.url,source:vortexa.source};
   const facts=hormuzTransit(estimate,transits.sources);
   assert.equal(facts.unit,"tankers/day");
   assert.equal(facts.period,"1–19 Nov");
   assert.equal(facts.qualified,true);
   assert.match(facts.method,/7-day average/);
   assert.equal(hormuzTransit({...estimate,url:"https://portwatch.imf.org/"},transits.sources).period,undefined);
-  // The PortWatch tile is a weekly all-vessel count: never read as a daily tanker estimate.
-  const weekly={id:"hormuz",value:"26",unit:" vessels/week",source:"IMF PortWatch",url:"https://portwatch.imf.org/"};
-  const portwatch=hormuzTransit(weekly,transits.sources);
-  assert.equal(portwatch.unit," vessels/week");
-  assert.equal(portwatch.period,undefined);
-  assert.equal(portwatch.qualified,false);
+  // The Today tile is the weekly all-vessel count from IMF PortWatch (scripts/brief_odds.py keeps it in step),
+  // never read as tankers a day.
+  const tile=kpis.find(k=>k.id==="hormuz");
+  const weekly=data("portwatch").rows.find(row=>row.name==="Strait of Hormuz");
+  assert.equal(tile.source,"IMF PortWatch");
+  assert.equal(tile.value,String(weekly.current));
+  assert.equal(hormuzTransit(tile,transits.sources).unit.trim(),"vessels/week");
+  assert.equal(hormuzTransit(tile,transits.sources).period,undefined);
 });
 
 test("market comparisons use dated real spot prices, skip wide gaps and use basis points for rates",()=>{
