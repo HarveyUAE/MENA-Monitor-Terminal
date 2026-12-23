@@ -1,6 +1,103 @@
 {
- "generated": "2026-12-23T15:17:28Z",
+ "generated": "2026-12-23T15:30:49Z",
  "alerts": [
+  {
+   "key": "60fd5fe18a",
+   "eventId": "60fd5fe18a",
+   "title": "Saudi Arabia offers to host talks for two-state solution",
+   "theatre": "gulf",
+   "tag": "Negotiations",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T15:29:04Z",
+   "updated": "2026-12-23T15:29:04Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-arabia-offers-host-talks-two-state-solution"
+  },
+  {
+   "key": "ca7140c977",
+   "eventId": "0c4c0ab913",
+   "title": "Oil falls 3% after Trump says no immediate plans for Iran strikes",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "US",
+    "IR",
+    "IL",
+    "SY",
+    "PS",
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 23,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Bloomberg"
+    ],
+    "outlets": 23,
+    "origins": 2,
+    "independentCount": 22,
+    "label": "Confirmed by 22 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T23:08:59Z",
+   "updated": "2026-12-23T15:26:37Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/oil-falls-3-after-trump-says-no-immediate-plans-iran-strikes"
+  },
+  {
+   "key": "99a3e7c77f",
+   "eventId": "99a3e7c77f",
+   "title": "Iraq proposes regional delegation to mediate between Washington and Tehran",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T15:14:52Z",
+   "updated": "2026-12-23T15:14:52Z",
+   "url": "https://shafaq.com/en/Iraq/Iraq-proposes-regional-delegation-to-mediate-between-Washington-and-Tehran"
+  },
   {
    "key": "a5c379f2de",
    "eventId": "a5c379f2de",
@@ -123,6 +220,68 @@
    "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
   },
   {
+   "key": "e248373b78",
+   "eventId": "e248373b78",
+   "title": "Two vessels in Iraqi waters targeted amid growing maritime attacks",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T15:05:18Z",
+   "updated": "2026-12-23T15:05:18Z",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZDZ4LTF1WGFVYnlYcUpHLTJVY0VuU1ZiSDZ3REluVnJkcjByY0lnYmVSNnJCaGtzZ2RRZEV3TENaS0pOVjJBU3BLSk1Mak1ZbTNSWWlfamszZnFVeHh4NVBxeld5dUh2REpTRDVtZVZzc1JWQ05SZWozY0k2S1RDSFBPOHY0RjNJVU04WnFNOE1DN2QxbXpQMzJtaHh4WUlKV1BfOEk1OWYzQTVGM0JuclR3WHgxOUdjeHJTbw?oc=5"
+  },
+  {
+   "key": "d6e44dcb34",
+   "eventId": "8f4881db3f",
+   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T06:55:54Z",
+   "updated": "2026-12-23T15:04:37Z",
+   "url": "https://english.aawsat.com/node/5355874"
+  },
+  {
    "key": "a8cad30a80",
    "eventId": "a8cad30a80",
    "title": "Israel warns of renewed fighting if Hezbollah moves to seize state institutions — report",
@@ -152,42 +311,6 @@
    "first": "2026-12-23T14:40:36Z",
    "updated": "2026-12-23T14:40:36Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVTJ4X0F5SXdwSnhaU1J5c3FiclBWaHg0OVgyTEU4V0tTd3dtLXVmcFdWYzR4TkotdWxVNU5kSmpJRll3Y3VtbjlFMDZLMmZIMG41UV9yeVg5ckQtYU5SWlZtMFRQeGZBTTliT1ZMUjV6TEVsZ3FrLVhFemVsSXhJQmNuWWQ5R3RfcTdwTm9QNzJQMFd2WGNtb0NadHJZNWhScGkxdzRKWTVrQXNIV2E4T0lsYlUwcnhS0gG-AUFVX3lxTE9YSGZyNTBNT3NueHRuRk9DX2JNMWxpTkpqQ1pCNnZaVUdKeW9YdWZFdFhtSDIzWG40ZXhNMUdDNXk2SXhteGpBRFpxTHA1bW1zX1VMMUVXQ2pXTHU4QllMWDMwMzZMdmJQV3hIblVyMTRYUGd5dXkxVmQtZWV0YnlZVnhWY0dmSWRfaGpLaWRaVW9RUzVadVZSeXFCMUNMcG5PenhiYk9IUENiRkVMVWlXQWtsT2dkcWVKUUNlQXc?oc=5"
-  },
-  {
-   "key": "b6036830fc",
-   "eventId": "0c4c0ab913",
-   "title": "Oil falls 3% after Trump says no immediate plans for Iran strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "US",
-    "IR",
-    "IL",
-    "AE",
-    "CN",
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 20,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "France 24"
-    ],
-    "outlets": 20,
-    "origins": 2,
-    "independentCount": 19,
-    "label": "Confirmed by 19 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T22:17:03Z",
-   "updated": "2026-12-23T14:36:35Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/oil-falls-3-after-trump-says-no-immediate-plans-iran-strikes"
   },
   {
    "key": "af97797c9b",
@@ -407,38 +530,6 @@
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Oil-Blockade-Could-Reignite-the-War-DBS-Warns.html"
   },
   {
-   "key": "237a6396d1",
-   "eventId": "237a6396d1",
-   "title": "Kuwait thwarts terrorist plot, arrests man belonging to Daesh",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "IQ",
-    "KW",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T13:48:26Z",
-   "updated": "2026-12-23T13:48:26Z",
-   "url": "https://www.khaleejtimes.com/world/gulf/kuwait-man-arrested-terrorist-plot-daesh-december-23"
-  },
-  {
    "key": "a0dfe0b88f",
    "eventId": "a0dfe0b88f",
    "title": "‘Writing off Netanyahu is a mistake’: In Israel, street protests weaken Eisenkot",
@@ -529,68 +620,6 @@
    "first": "2026-12-23T13:35:11Z",
    "updated": "2026-12-23T13:35:11Z",
    "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-300-houthis-killed-500-injured-in-taiz/4168754"
-  },
-  {
-   "key": "46c3447619",
-   "eventId": "46c3447619",
-   "title": "Iran attacks threaten Gulf oil exports as shipping strikes escalate",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Lloyd's List"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T13:28:09Z",
-   "updated": "2026-12-23T13:28:09Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUnpvSDJ1UTNGVDBidDZUWGhXQXYzVEhkX2R4NkFNdWJTcGxrNk9pLTM2WE9VOWowLU1xUm1vb3Q2OVhJakhBdW1SaTVCcGdka2tuaHQwR19fOXRFQW84emFUV2dNNWVaeXNvX2lkbHN4T01idmhRVVZxTl8xYm13bTF6S21nUmtHWWFPNmJJWk1ubm1nOGFxQ1BrTU1xOU1lNHJoQW9ERQ?oc=5"
-  },
-  {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-23T12:59:47Z",
-   "url": "https://english.aawsat.com/node/5355874"
   },
   {
    "key": "5298cf639b",
@@ -904,39 +933,6 @@
    "first": "2026-12-23T10:41:46Z",
    "updated": "2026-12-23T10:41:46Z",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
-  },
-  {
-   "key": "a1d534099e",
-   "eventId": "4a15354001",
-   "title": "Iraq to send delegation to Iran over oil tanker attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "IraqiNews"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T09:22:46Z",
-   "updated": "2026-12-23T10:32:50Z",
-   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks"
   }
  ]
 }
