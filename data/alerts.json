@@ -1,34 +1,35 @@
 {
- "generated": "2026-12-23T23:15:55Z",
+ "generated": "2026-12-23T23:30:47Z",
  "alerts": [
   {
    "key": "6e1961abb4",
    "eventId": "6e1961abb4",
-   "title": "Libya reopens crude oil pipeline after 53-day shutdown",
+   "title": "Libya reopens Al-Hamada–AZ Zawiya oil pipeline, resumes operations",
    "theatre": "libya",
    "tag": "Energy",
    "countries": [
     "LY"
    ],
-   "severity": 2,
+   "severity": 1,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
-    "outlets": 1,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
    "first": "2026-12-23T22:50:39Z",
-   "updated": "2026-12-23T22:50:39Z",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQUnpKVnRvX1NBb05nbXlNWEQ0Q3JyRUpSZjB6YW9DNlcxTnR3QUIzeHQ5UG9DZjdBcm9KTGpHYklfa3JJZHNyRzNoMEQ1ekcyal9uWEVjQnZXSWRVY2F3UnZob2xDS3kzUGk0UGt6QzNoTzdUTjhkX0VYOHh3YzgyTF9zaVlPTXBUTUVFZFdHRlVOeHJV?oc=5"
+   "updated": "2026-12-23T23:14:00Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbEtzeFB4bkhmbnFzUkhLYTdnemw0OEQxV0UtUkVYbEg1X1hnWHQxTGVZbU5YYXpmWEQzaDZhNFlKMmFsQkVzTEFhQ25OX2ZCZWJoMHJ6YzBIUmdObEJmRm0tODdtZnVKeWJ4cXZmUFNpTVEtQXhFUWphaFIxZ3l3ZlZ4a0FXdUVHR19Dalp3eWRfV2lTS0p5RXpNTXUxajZIeGpmZnl5WWMxcV9hM3c?oc=5"
   },
   {
    "key": "e145003822",
@@ -118,6 +119,37 @@
    "first": "2026-12-23T22:25:24Z",
    "updated": "2026-12-23T22:25:24Z",
    "url": "https://shafaq.com/en/Iraq/PMF-commander-rejects-reported-demands-over-tanker-attacks"
+  },
+  {
+   "key": "50275c7119",
+   "eventId": "50275c7119",
+   "title": "Syria’s chemical weapons attacks: A breakthrough for justice in France",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "FR",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Atlantic Council"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T22:12:06Z",
+   "updated": "2026-12-23T22:12:06Z",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ2MyMkVJc3JITkRUbWM3TlRhRWdCZlp3RW9MaGZkbU1Td3RsOU9IUFl2SlZJQ09NYXRjTklpUjV2ZDB0bm91cmhKM1FYMkZqc3BfR1Z2Rnp0SkM2UGxZQTRyN01xaDdTbDN3SXNwVDRTaEpmVVBRc3lmeTZ5a2ptLUZ5OVVfMFlMT25KZkp2WUt2S2lRd0ZOOVFHVW1oMF9zQWh4NGlCME9aSk5vb1ExT3hB?oc=5"
   },
   {
    "key": "10c824d5f9",
@@ -488,37 +520,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
   },
   {
-   "key": "444d1468d7",
-   "eventId": "4a15354001",
-   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T13:57:56Z",
-   "updated": "2026-12-23T20:47:12Z",
-   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
-  },
-  {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
    "title": "Coalition: Air defences intercept and destroy UAV launched by terrorist Houthi militia toward Riyadh Region",
@@ -868,6 +869,37 @@
    "url": "https://www.kurdistan24.net/en/story/962272/iraq-forms-two-committees-to-investigate-attacks-on-oil-tankers-and-security-targets"
   },
   {
+   "key": "444d1468d7",
+   "eventId": "4a15354001",
+   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T13:57:56Z",
+   "updated": "2026-12-23T17:19:47Z",
+   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
+  },
+  {
    "key": "f5bee54c4c",
    "eventId": "f5bee54c4c",
    "title": "Three tankers struck, damaged near Iraqi coast",
@@ -896,37 +928,6 @@
    "first": "2026-12-23T17:15:14Z",
    "updated": "2026-12-23T17:15:14Z",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBJU1BybDdmb0U3cXU1Y0ljM3AwRWp5cjMxQlQyZHBUbDVpSy1RM2JhQURKZDczYVNEOEVrM1hGdWxkYlN1bEF5cDZMOVdyUm5NbW01YTFib2xuZHo1?oc=5"
-  },
-  {
-   "key": "45593258a1",
-   "eventId": "45593258a1",
-   "title": "UKMTO says another vessel hit near Iraq’s Basra",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T17:12:22Z",
-   "updated": "2026-12-23T17:12:22Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-another-vessel-hit-near-iraqs-basra"
   }
  ]
 }
