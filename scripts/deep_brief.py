@@ -553,7 +553,19 @@ def assemble(points, overview, numbers, day):
         "watch": overview["watch"], "questions": overview["questions"], "sources": sources}
 
 
-def due(current, now, force):
+def scenario_bands(desk):
+    """Each scenario case's likelihood band on the desk now, e.g. {"iran:base": "roughly even chance"}."""
+    from brief_odds import band
+    out = {}
+    for row in ((desk.get("cols") or {}).get("scenarios") or []) if isinstance(desk, dict) else []:
+        if isinstance(row, list) and len(row) > 1 and isinstance(row[1], dict):
+            for case in row[1].get("cases") or []:
+                if isinstance(case, dict) and isinstance(case.get("prob"), (int, float)) and case.get("id"):
+                    out[f"{row[0]}:{case['id']}"] = band(case["prob"])
+    return out
+
+
+def due(current, now, force, bands=None):
     if force:
         return True
     made, local = parse_time(current.get("generatedAt")), now.astimezone(DUBAI)
@@ -564,14 +576,20 @@ def due(current, now, force):
         return True
     if brief.get("date") != local.date().isoformat():
         return local.hour >= MORNING
+    # A scenario that moved into another likelihood band changes the day's judgments, not just a figure in them,
+    # so today's brief is written again rather than only having its percentages updated (brief_odds.py).
+    written = current.get("scenarioBands")
+    if bands and isinstance(written, dict) and any(written.get(k) not in (None, v) for k, v in bands.items()):
+        return True
     return now - made >= REFRESH
 
 
 def write_brief(data_dir, models, now, holds, force=False):
     path = data_dir / "ai-brief.json"
-    if not due(load_json(path, {}), now, force):
+    desk = load_json(data_dir / "desk.json", {})
+    if not due(load_json(path, {}), now, force, scenario_bands(desk)):
         return "fresh"
-    feed, desk = load_json(data_dir / "feed.json", {}), load_json(data_dir / "desk.json", {})
+    feed = load_json(data_dir / "feed.json", {})
     numbers, market_reports = figures(data_dir, now)
     count = attack_count(feed, load_json(data_dir / "wire-archive.json", {}), now)
     if count:
@@ -600,7 +618,7 @@ def write_brief(data_dir, models, now, holds, force=False):
     brief = assemble(points, overview, numbers, now.astimezone(DUBAI).date().isoformat())
     model = ", ".join(m for m in dict.fromkeys(used) if m != "no reports")
     write_json(path, {"version": 2, "groundingVersion": 1, "generatedAt": iso(now), "model": model, "window": "24h",
-                      "sourceCount": len(brief["sources"]), "brief": brief,
+                      "sourceCount": len(brief["sources"]), "brief": brief, "scenarioBands": scenario_bands(desk),
                       "note": "AI-drafted from public reporting. Check the linked sources."})
     words = sum(len(p["t"].split()) + len(p.get("why", "").split()) for s in brief["sections"] for p in s["points"])
     print(f"Deep brief: {len(brief['sections'])} sections, {sum(len(s['points']) for s in brief['sections'])} points, "

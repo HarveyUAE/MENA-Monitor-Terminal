@@ -97,6 +97,8 @@ jobs:
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/refresh_risk.py
+      - name: Keep the brief's scenario odds and the Hormuz tile in step with their sources
+        run: python scripts/brief_odds.py
       - name: Publish headlines and desk data
         run: |
           git config user.name "github-actions[bot]"

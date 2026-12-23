@@ -205,3 +205,13 @@ def test_only_repeated_overdue_reviews_are_deduplicated(tmp_path, monkeypatch):
                     "data/desk.json scenarios.iran: timestamp 2027 is in the future"):
         mixed = current + "- " + problem + "\n"
         assert not cs.repeat_review(mixed, mixed)
+
+
+def test_brief_odds_that_disagree_with_the_scenarios_fail(tmp_path, monkeypatch):
+    import check_staleness as C
+    desk = {"cols": {"scenarios": [["iran", {"history": [{"p": {"base": 46}}],
+                                             "cases": [{"id": "base", "name": "Armed stalemate", "prob": 51}]}]],
+                     "briefs": [["2026-12-23", {"keyJudgments": [{"t": "Armed stalemate holds at 46%."}]}]]}}
+    (tmp_path / "desk.json").write_text(json.dumps(desk))
+    found = C.consistency_checks(tmp_path, datetime(2026, 12, 23, tzinfo=timezone.utc))
+    assert found == ["figures disagree: Armed stalemate: brief says 46%, scenarios say 51%"]
