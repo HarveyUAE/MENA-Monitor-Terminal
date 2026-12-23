@@ -74,6 +74,19 @@ def test_moves_require_valid_citations_and_bounded_steps():
     assert ROW["url"] not in json.dumps(card)
 
 
+def test_held_dimensions_get_this_reviews_reason():
+    card = dict(energy=4, political=3, fx=2, why=dict(energy="Old", political="Old", fx="Old"),
+                src=dict(fx="https://old.example"))
+    risk.update_country(card, dict(note="Review", refs=[1], changes={}, holds=dict(
+        political=dict(why="Leadership stable.", ref="1"), fx=dict(why="Peg holds."),
+        energy=dict(why="Lost 700 ships."))), [ROW], OLD, "2026-12-23")
+    assert card["why"]["political"] == "Leadership stable." and card["src"]["political"] == ROW["url"]
+    assert card["basisDates"]["political"] == "2026-12-20"
+    assert card["why"]["fx"] == "Peg holds." and "fx" not in card["src"] and card["basisDates"]["fx"] == "2026-12-23"
+    assert card["why"]["energy"] == "Old"                              # ungrounded number: prior reason kept
+    assert card["restatedDimensions"] == ["political", "fx"]
+
+
 def test_empty_evidence_does_not_reset_clock(tmp_path, monkeypatch):
     fixture(tmp_path, monkeypatch)
     model = Mock()
