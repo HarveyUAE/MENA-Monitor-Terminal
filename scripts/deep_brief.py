@@ -308,7 +308,7 @@ def section_prompt(name, about, reports, state, covered=()):
         "Write it conditionally (could, may, likely, if). Use no number that is not in the cited reports.\n"
         "- s: the numbers of the reports it rests on, two or more where several outlets report it.\n"
         "Do not repeat a development in two points. Leave out anything minor, and any story with no bearing on the region's security, "
-        "politics or economy. Do not overstate: 'no immediate plans' is not 'ruled out', and a claim is not a fact.\n"
+        "politics or economy, such as another country's domestic policy. Do not overstate: 'no immediate plans' is not 'ruled out', and a claim is not a fact.\n"
         + (f"Other sections already cover these, so leave them out: {json.dumps(list(covered), ensure_ascii=False)}\n" if covered else "") +
         'Reply as {"points":[{"t":"...","why":"...","s":[1,2]}]}'
     )
@@ -335,7 +335,8 @@ def synthesis_prompt(points, context):
         "- title: the day's main development and its direction, sentence case, under 95 characters, with a verb.\n"
         "- bottomLine: three sentences, 60 to 95 words: the most important development, what connects it to the others, and what it could "
         "mean for the Gulf.\n"
-        "- change: two sentences on what is different from the previous brief, or that the picture is unchanged and why.\n"
+        "- change: two sentences on what is different from the previous brief, or that the picture is unchanged and why. "
+        "Call something new or wider only if previousBrief, including its covered list, and the scenario states do not already show it.\n"
         "- onePara: five or six sentences for email covering the day across regions, in different words from bottomLine.\n"
         "- keyJudgments: 4 to 6. Each has t (one sentence using ICD 203 words: almost certainly, very likely, likely, roughly even chance, "
         "unlikely, very unlikely), conf (low, moderate or high), why (one or two sentences: the evidence and the main assumption) and flip "
@@ -411,7 +412,9 @@ def desk_state(desk, now):
             "levels": {canon(k): v.get("level") for k, v in (snapshot.get("theatres") or {}).items() if canon(k) == k},
             "chokepoints": {k: v.get("ladder") for k, v in (snapshot.get("chokepoints") or {}).items()},
             "previousBrief": {"date": previous.get("date"), "bottomLine": previous.get("bottomLine"),
-                              "judgments": [k.get("t") for k in previous.get("keyJudgments") or [] if isinstance(k, dict)][:5]}}
+                              "judgments": [k.get("t") for k in previous.get("keyJudgments") or [] if isinstance(k, dict)][:5],
+                              "covered": [(sentences(p.get("t")) or [""])[0] for s in previous.get("sections") or [] if isinstance(s, dict)
+                                          for p in s.get("points") or [] if isinstance(p, dict)][:30]}}
 
 
 def upcoming(data_dir, now):
@@ -504,7 +507,7 @@ def synthesise(models, points, context, numbers):
         print(f"  Overview attempt {attempt + 1}: score {score}, {len(faults)} items refused ({model})")
         for key, found in list(faults.items())[:14]:
             print(f"    {key}: {'; '.join(found)[:200]}")
-        if result["title"][0] and result["bottomLine"][0] and len(result["keyJudgments"]) >= 3 and len(faults) <= 4:
+        if result["title"][0] and result["bottomLine"][0] and result["onePara"][0] and len(result["keyJudgments"]) >= 3 and len(faults) <= 4:
             break
         prompt = (synthesis_prompt(points, context) + "\n\nA first attempt failed these checks. Avoid them: "
                   + json.dumps(faults, ensure_ascii=False)[:3000])
