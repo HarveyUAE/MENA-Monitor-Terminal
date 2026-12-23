@@ -1,98 +1,44 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T04:30:39Z",
- "expiresAt": "2026-12-23T07:30:39Z",
+ "generatedAt": "2026-12-23T05:30:51Z",
+ "expiresAt": "2026-12-23T08:30:51Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US diplomatic demands test Israeli military posture across MENA",
+   "headline": "Iraq Engages Iran and Launches Inquiry After Tanker Attacks",
    "what": {
-    "text": "Bloomberg reports Trump met Israeli PM Eisenkot, while Reuters reports Trump backs Israel against Hamas but expects an Israeli military pullback from Syria.",
+    "text": "Rudaw reports that Iraq is set to send Hadi Amiri to Iran following an increase in tanker attacks off Basra.",
     "refs": [
-     1,
-     4
+     0
     ]
    },
    "why": {
-    "text": "If Israel faces US pressure to adjust foreign deployments, Prime Minister Eisenkot could see political strains compound amid anti-government protests reported by Al Jazeera.",
+    "text": "If high-level discussions between Baghdad and Tehran take place, the dialogue could potentially influence maritime security measures surrounding crude tankers in the area.",
     "refs": [
-     4,
-     5
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Reports on Israeli army plans to reduce troop presence in southern Lebanon could show the extent of regional force adjustments.",
+    "text": "Findings from the investigation ordered by the Iraqi prime minister into tanker attacks, reported by Anadolu Agency, could clarify responsibility for the incidents.",
     "refs": [
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Attacks near Basra and Oman maritime enforcement threaten Gulf flows",
-   "what": {
-    "text": "Gulf News reports drone strikes hit Iraq's oil shipping hub near Basra, while Arab Times reports US forces disabled a Panama-flagged vessel in the Gulf of Oman over blockade violations.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "why": {
-    "text": "If commercial hubs face recurring strikes and blockade enforcement widens, regional crude loading operations and maritime transit corridors could see elevated disruption risks.",
-    "refs": [
-     0,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Further announcements following reported United Nations talks in Tehran regarding a Hormuz mechanism could clarify the security framework for regional navigation.",
-    "refs": [
-     6
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/world/mena/tanker-attacks-escalate-off-basra-as-drones-hit-iraqs-oil-shipping-hub-1.500793358",
-   "title": "Tanker attacks escalate off Basra as drones hit Iraq's oil shipping hub",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-23T03:48:47Z"
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ0NhWV9ZbEd2SHI0bVNLMVVKLWZ2N2xFaWhnSlhxOU5CSjlFbTRoVDY4S2N1X1ltV0t6TWNRNFo2WEE0aFdPck9rRk11bjlQcG9XMUZCSUVfTm9Ea1h3MU00QnRzUVA3c1FZSEtuN2ExMlVtUXI0dnQzN2FwNmRSMFlBVUZwVE1iNlRqSkMyWnA1UXRua3E3SV9wcEt0QzdDcmtrZ3ExbWZzRVlKeXVKRDNFVUtwSTBzV2FBdW10SC1VZw?oc=5",
+   "title": "Iraq to send Hadi Amiri to Iran over surge in tanker attacks off Basra",
+   "publisher": "Rudaw (via Google News)",
+   "publishedAt": "2026-12-23T04:40:32Z"
   },
   {
-   "url": "https://www.bloomberg.com/news/videos/2026-12-23/trump-meets-with-israeli-pm-eisenkot-video",
-   "title": "Trump Meets with Israeli PM Eisenkot",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-23T03:36:15Z"
-  },
-  {
-   "url": "https://www.arabtimesonline.com/news/us-forces-disable-panama-flagged-vessel-in-gulf-of-oman-over-iran-blockade-violations/",
-   "title": "US Forces Disable Panama-Flagged Vessel in Gulf of Oman Over Iran Blockade Violations",
-   "publisher": "Arab Times",
-   "publishedAt": "2026-12-23T03:07:00Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-plans-to-reduce-troop-presence-in-southern-lebanon-report/4167957",
-   "title": "Israeli army plans to reduce troop presence in southern Lebanon: Report",
+   "url": "https://www.aa.com.tr/en/middle-east/iraqi-prime-minister-orders-probe-into-attacks-on-oil-tankers/4167964",
+   "title": "Iraqi prime minister orders probe into attacks on oil tankers",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T02:41:04Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN2dqRmlUbzh4NGtxTjllM1ZWSV9xc2ZTN0FBVEJCb21BWWo5OGhsNFlRY1BYUjRnb0I4WlQtTEhSQ0hiNkUtZUc3S3hsaE0wbnNoTnRncXQySkt5alcwYzFwaFJpV2FWcEZ2NXBtcGtZMlRrNFdHT0FPcEhVQjZybUU5RGx2YnI0NHFNak8zNnYwVkxqUm1BSVNOeG9aTlB0aXNLdmFfZ1c2STZZVVQ0NkdpT3Q?oc=5",
-   "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-23T02:24:33Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/23-12-msv-eisenkot-protests-ashdod?traffic_source=rss",
-   "title": "Anti-Eisenkot government protests in Israel",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-23T01:48:47Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-reports-clear-progress-hormuz-mechanism-after-tehran-talks",
-   "title": "UN reports ‘clear progress’ on Hormuz mechanism after Tehran talks",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-22T22:12:46Z"
+   "publishedAt": "2026-12-23T04:19:00Z"
   }
  ]
 }

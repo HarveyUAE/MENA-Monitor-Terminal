@@ -1,7 +1,7 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-22T23:30:39Z",
+ "generatedAt": "2026-12-23T05:30:51Z",
  "model": "google/gemini-flash-latest",
  "window": "24h",
  "sourceCount": 45,
@@ -11,26 +11,22 @@
    0,
    1,
    2,
-   3
+   6
   ],
-  "title": "Tanker strikes escalate across Gulf waters as regional confrontations broaden",
-  "bottomLine": "A gas tanker sustained a hit from an unknown projectile off Khor Fakkan, UAE, while an incident was also reported involving a cargo ship ten nautical miles east of the port. Saudi Arabia condemned repeated Iranian drone and missile strikes directed at Kuwait, following an intercepted missile attack that Iran's Guards stated targeted a U.S. Patriot system.",
-  "onePara": "A gas tanker sustained a hit from an unknown projectile off Khor Fakkan, UAE, while an incident was also reported involving a cargo ship ten nautical miles east of the port. Saudi Arabia condemned repeated Iranian drone and missile strikes directed at Kuwait, following an intercepted missile attack that Iran's Guards stated targeted a U.S. Patriot system. Maritime experts assessed that Iran is likely behind maritime strikes off Iraq intended to pressure Baghdad and disrupt oil transit. Libya's High State Council in Tripoli formally rejected the appointment of Saddam Haftar as army chief.",
+  "title": "UKMTO #264 · Attack · Northern Arabian Gulf",
+  "bottomLine": "UKMTO recorded projectile strikes on tankers 32 nautical miles southeast of Al Faw, near the Basrah Oil Terminal, and in the northern Arabian Gulf. The Saudi Foreign Ministry condemned repeated Iranian missile and drone strikes directed against Kuwait.",
+  "onePara": "UKMTO recorded projectile strikes on tankers 32 nautical miles southeast of Al Faw, near the Basrah Oil Terminal, and in the northern Arabian Gulf. The Saudi Foreign Ministry condemned repeated Iranian missile and drone strikes directed against Kuwait. Maritime analysts assessed that Iran is targeting oil tankers off Iraq to pressure Baghdad and disrupt regional exports. Israeli forces raided the Balata refugee camp in the occupied West Bank and dismantled an unauthorized settler outpost.",
   "keyJudgments": [
    {
-    "t": "An armed stalemate between the United States and Iran remains the most likely outcome at 46% (roughly even chance) as tit-for-tat maritime strikes persist without formal war declarations.",
+    "t": "Renewed maritime disruption across Gulf waterways indicates a roughly even chance (46% under armed stalemate) that low-level asymmetric attrition will persist without immediate full-scale escalation.",
     "conf": "moderate"
    },
    {
-    "t": "Renewed full-scale war between the United States and Iran is unlikely at 38%, though direct friction in Iraqi territory and Gulf shipping lanes keeps miscalculation risks elevated.",
+    "t": "Iranian forces or aligned groups are likely to continue targeting maritime transit near Iraq and the Strait of Hormuz to pressure US blockade operations.",
     "conf": "moderate"
    },
    {
-    "t": "Contained attrition in the Red Sea is likely at 48% as cross-border missile launches and retaliatory airstrikes continue around Yemen and Saudi Arabia.",
-    "conf": "moderate"
-   },
-   {
-    "t": "A Red Sea export crisis is an outside risk at 40% (unlikely) as commercial vessels face persistent missile and projectile threats off southern Saudi Arabia.",
+    "t": "Houthi aerial strikes into western Saudi Arabia and the southern Red Sea will very likely sustain regional shipping volatility, aligning with a 48% likelihood of contained attrition.",
     "conf": "moderate"
    }
   ],
@@ -39,10 +35,19 @@
     "h": "What changed since yesterday",
     "points": [
      {
-      "t": "A gas tanker sustained a hit from an unknown projectile off Khor Fakkan, UAE, while an incident was also reported involving a cargo ship ten nautical miles east of the port.",
+      "t": "UKMTO recorded projectile strikes on tankers 32 nautical miles southeast of Al Faw, near the Basrah Oil Terminal, and in the northern Arabian Gulf.",
       "s": [
        0,
-       1
+       1,
+       2
+      ]
+     },
+     {
+      "t": "US military forces disabled a Panama-flagged commercial vessel in the Gulf of Oman for violating the blockade on Iran, marking the eighth such interdiction since July.",
+      "s": [
+       3,
+       4,
+       5
       ]
      }
     ]
@@ -51,16 +56,9 @@
     "h": "Iran and the Gulf",
     "points": [
      {
-      "t": "Saudi Arabia condemned repeated Iranian drone and missile strikes directed at Kuwait, following an intercepted missile attack that Iran's Guards stated targeted a U.S. Patriot system.",
+      "t": "The Saudi Foreign Ministry condemned repeated Iranian missile and drone strikes directed against Kuwait.",
       "s": [
-       2,
-       3
-      ]
-     },
-     {
-      "t": "Three informed sources cited by Axios stated that an Iranian scientist assassinated in a Tehran suburb led the country's chemical weapons project.",
-      "s": [
-       4
+       6
       ]
      }
     ]
@@ -69,82 +67,73 @@
     "h": "Shipping and energy",
     "points": [
      {
-      "t": "Maritime experts assessed that Iran is likely behind maritime strikes off Iraq intended to pressure Baghdad and disrupt oil transit.",
+      "t": "Maritime analysts assessed that Iran is targeting oil tankers off Iraq to pressure Baghdad and disrupt regional exports.",
       "s": [
-       5
+       7,
+       8
+      ]
+     },
+     {
+      "t": "UKMTO tracked a tanker incident 35 nautical miles northwest of Jizan in the southern Red Sea alongside an attack on a Saudi port.",
+      "s": [
+       9,
+       10
+      ]
+     },
+     {
+      "t": "A bulk carrier reported an encounter involving military forces in the Gulf of Oman without suffering casualties.",
+      "s": [
+       11
       ]
      }
     ]
    },
    {
-    "h": "Africa",
+    "h": "Levant",
     "points": [
      {
-      "t": "Libya's High State Council in Tripoli formally rejected the appointment of Saddam Haftar as army chief.",
+      "t": "Israeli forces raided the Balata refugee camp in the occupied West Bank and dismantled an unauthorized settler outpost.",
       "s": [
-       6
+       12
       ]
      }
     ]
    }
   ],
-  "gulf": [],
+  "gulf": [
+   {
+    "channel": "security",
+    "t": "Kuwait and Saudi Arabia could deploy additional air defense assets following ballistic and drone threats across their borders.",
+    "s": [
+     13,
+     6
+    ]
+   }
+  ],
   "implications": {
    "investors": [
-    "Escalating tanker attacks off Khor Fakkan and Basrah could increase marine hull and cargo insurance war-risk premiums across Middle Eastern waters.",
-    "Energy market volatility may persist if transit risks through the Strait of Hormuz and Gulf of Oman disrupt regional crude loadings."
+    "Heightened risk of physical strikes near Al Faw and Khor Fakkan could lift war-risk insurance premiums for regional voyages.",
+    "Energy commodity prices may experience elevated volatility if attacks spread closer to southern Iraqi crude loading infrastructure."
    ],
    "policy": [
-    "Washington could face pressure to reinforce defensive naval escorts in response to Iranian mine deployment and drone strikes.",
-    "Kuwait and Saudi Arabia may seek expanded integrated air and missile defense coordination to counter recurring cross-border strikes."
+    "Washington faces pressure over naval blockade enforcement in the Gulf of Oman following formal Iranian protests to the IMO.",
+    "Baghdad must navigate domestic pressure and bilateral diplomacy after the targeting of IRGC figures within Iraqi territory."
    ]
   },
   "watch": [
-   "Retaliatory actions from Tehran or allied Iraqi militias following the fatal strike on Iranian personnel in Iraq.",
-   "Further U.S. naval interdictions of commercial cargo vessels attempting to bypass maritime restrictions in the Gulf of Oman.",
-   "Outcomes and joint statements from the meeting between Israeli Prime Minister Eisenkot and Donald Trump in Florida.",
-   "Houthi missile and drone launches targeting energy infrastructure or ports along Saudi Arabia's Red Sea coast."
+   "Outcome of Eisenkot's planned meetings with Trump in Florida.",
+   "Potential IRGC retaliatory measures against US personnel or regional infrastructure in Iraq.",
+   "Follow-on interdictions by US naval units enforcing the maritime blockade in the Gulf of Oman.",
+   "Further Houthi drone or missile launches toward western Saudi Arabian ports and logistics nodes."
   ],
   "questions": [
-   "Will Iranian retaliation for the strike in Iraq target U.S. military bases directly or focus on commercial maritime traffic?",
-   "How rapidly will Gulf insurers adjust hull war-risk premiums for vessels calling at Basrah and UAE bunkering anchorages?"
+   "Will Iraqi maritime authorities alter security perimeters around the Basrah Oil Terminal?",
+   "How will the IMO address Iran's formal protest over US naval interdictions in international waters?"
   ],
   "sources": [
    {
-    "t": "UKMTO: UKMTO #262 · Attack · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#1cbea1f8-0e6b-4620-a396-c630f41baeda"
-   },
-   {
-    "t": "L'Orient Today (via Google News): 'Unknown projectile' hits gas tanker off UAE says UKMTO",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVjBmelVFaVJTc3dJRmxVdkVFcHhtcm80dWNCSXhDNkU5TjY5TWZnQi12MWxRUUxENFdjNkZUdE5ZYkIzREVObVduWC04SnlqR1lXVDlmOS0xVjdFYnVZRkloUlhXTDN6NzVJdXh1OEJDZmNMSG5hRVZlMEt4eHZjM3MtMUg5WWNKdmlXRmEyallqb3ltdFh0RzN3SklYQUlEa21uOTJ4Ulh1QQ?oc=5"
-   },
-   {
-    "t": "Saudi Gazette: Saudi Arabia slams repeated Iranian attacks on Kuwait",
-    "url": "https://saudigazette.com.sa/article/667150/saudi-arabia/saudi-arabia-slams-repeated-iranian-attacks-on-kuwait"
-   },
-   {
-    "t": "Ahram Online (via Google News): Kuwait intercepts missile attack as Iran's Guards say targeted US Patriot system - Region - World",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8wX0NhMGZ0WWlKZlZYMWJ2VkJGN1lOUGF3UXZ0eV8wdGVJOXg5Z1d1cTlXMkxCYl80X3VLWEFyTHBxd1R2SFh5dTE2X1ZyQmhkeEp3ck5UWmw?oc=5"
-   },
-   {
-    "t": "Jordan News: Axios: Iranian Chemical Weapons Project Official Assassinated",
-    "url": "https://www.jordannews.jo/Section-111/All/Axios-Iranian-Chemical-Weapons-Project-Official-Assassinated-60395"
-   },
-   {
-    "t": "The New Arab: Iran likely behind ship attacks off Iraq: maritime experts",
-    "url": "https://www.newarab.com/news/iran-likely-behind-ship-attacks-iraq-maritime-experts"
-   },
-   {
-    "t": "The New Arab: Libya's Tripoli parliament rejects appointment of army chief",
-    "url": "https://www.newarab.com/news/libyas-tripoli-parliament-rejects-appointment-army-chief"
-   },
-   {
     "t": "UKMTO: UKMTO #264 · Attack · Northern Arabian Gulf",
     "url": "https://www.ukmto.org/recent-incidents#8f876344-d0e3-41ae-80d3-3d201e0febd1"
-   },
-   {
-    "t": "UKMTO: UKMTO #261 · Attack · Gulf of Oman",
-    "url": "https://www.ukmto.org/recent-incidents#313fa1f4-13e7-4527-ae53-3b5a616dc0d9"
    },
    {
     "t": "UKMTO: UKMTO #259 · Attack · Northern Arabian Gulf",
@@ -155,8 +144,48 @@
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5"
    },
    {
-    "t": "The Jerusalem Post: At least four oil tankers hit off Iraq, UAE as attacks on Gulf shipping escalate",
-    "url": "https://www.jpost.com/middle-east/article-919027"
+    "t": "gCaptain: U.S. Forces Disable Panama-Flagged Ship in Eighth Blockade Enforcement Strike Since July",
+    "url": "https://gcaptain.com/u-s-forces-disable-panama-flagged-ship-in-eighth-blockade-enforcement-strike-since-july/"
+   },
+   {
+    "t": "Arab Times: US Forces Disable Panama-Flagged Vessel in Gulf of Oman Over Iran Blockade Violations",
+    "url": "https://www.arabtimesonline.com/news/us-forces-disable-panama-flagged-vessel-in-gulf-of-oman-over-iran-blockade-violations/"
+   },
+   {
+    "t": "Yemen Online: US Strike Disables Ship That \"Attempted to Violate Blockade of Iran\"",
+    "url": "https://yemenonline.info/middle-east/14948"
+   },
+   {
+    "t": "Saudi Gazette: Saudi Arabia slams repeated Iranian attacks on Kuwait",
+    "url": "https://saudigazette.com.sa/article/667150/saudi-arabia/saudi-arabia-slams-repeated-iranian-attacks-on-kuwait"
+   },
+   {
+    "t": "Maritime Executive: IRGC Strikes Basra Shipping in Bid to Protect its Position in Iraq",
+    "url": "https://maritime-executive.com/article/irgc-strikes-basra-shipping-in-bid-to-protect-its-position-in-iraq"
+   },
+   {
+    "t": "The New Arab: Iran likely behind ship attacks off Iraq: maritime experts",
+    "url": "https://www.newarab.com/news/iran-likely-behind-ship-attacks-iraq-maritime-experts"
+   },
+   {
+    "t": "UKMTO: UKMTO #260 · Attack · Southern Red Sea",
+    "url": "https://www.ukmto.org/recent-incidents#f77ff9b5-5867-4314-8ab5-6da580f78124"
+   },
+   {
+    "t": "Rigzone (via Google News): Saudi Port Attacked as Houthis Step Up Strikes",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMnlMLTFwdWxqc1AyLVZTWWNkWEdraXNRQTZfeXJfSGJ3ZUczMkFCRlN2QkMzWGZ0NVpuRFNTeVZnRE5EeTktU25WV1FoUjY1VWFEVjlVLUVZMGNZTktFUzRQRFpfWEtBNXQzMGVJYmplLUF1LUgwX21WVlZmRUZobTJUdFRYYWp0WVFHRy1Qd1dnZ2xiM3dWemt4dzN1ejdwVko2amlVdHhxeVVT?oc=5"
+   },
+   {
+    "t": "UKMTO: UKMTO #263 · Advisory · Gulf of Oman",
+    "url": "https://www.ukmto.org/recent-incidents#f105c142-bb7e-4bb0-9f13-43231f331b9f"
+   },
+   {
+    "t": "The New Arab: Israel raids West Bank refugee camp, dismantles settler outpost",
+    "url": "https://www.newarab.com/news/israel-raids-west-bank-refugee-camp-dismantles-settler-outpost"
+   },
+   {
+    "t": "The National: Middle East latest: Saudi Arabia intercepts Houthi missile and drone in western region",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/23/live-saudi-arabia-houthis/"
    }
   ]
  },
