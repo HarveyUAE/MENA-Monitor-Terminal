@@ -32,13 +32,12 @@ jobs:
           python-version: "3.12"
       - name: Offline unit tests
         run: python -m unittest discover -s scripts -p test_connector_shadow.py
-      - name: Run standalone shadow collector
+      - name: Run Exa-only discovery shadow
         env:
           MENA_CONNECTOR_SHADOW_ENABLED: ${{ vars.MENA_CONNECTOR_SHADOW_ENABLED }}
           MENA_FMP_SHADOW_ENABLED: ${{ vars.MENA_FMP_SHADOW_ENABLED }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
-          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           MODE: ${{ inputs.mode || 'live' }}
         run: |

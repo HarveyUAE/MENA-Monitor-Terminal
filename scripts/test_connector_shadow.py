@@ -1,14 +1,15 @@
 import json
 import unittest
 from datetime import datetime, timedelta, timezone
-from unittest.mock import patch
+from pathlib import Path
+from unittest.mock import Mock, patch
 
 import connector_shadow as c
 
 NOW = datetime(2026, 12, 23, 18, tzinfo=timezone.utc)
 URL = "https://www.spa.gov.sa/en/N2763298"
 QATAR = "https://www.qatarenergy.qa/en/MediaCenter/Pages/newsdetails.aspx?ItemId=3933"
-ENV = {"MENA_CONNECTOR_SHADOW_ENABLED": "true", "EXA_API_KEY": "test-exa", "FIRECRAWL_API_KEY": "test-firecrawl"}
+ENV = {"MENA_CONNECTOR_SHADOW_ENABLED": "true", "EXA_API_KEY": "test-exa"}
 
 
 def event(i, theatre="gulf", **extra):
@@ -23,17 +24,15 @@ def feed(events=None, **extra):
 
 def mocked(url, headers, body=None):
     if url == c.EXA:
-        return {"results": [{"url": URL, "publishedDate": "2026-12-23"}, {"url": "https://evil.example/secret"},
+        return {"results": [{"url": URL, "publishedDate": "2026-12-23",
+                             "title": "private title", "text": "article body", "highlights": ["excerpt"]}, {"url": "https://evil.example/secret"},
                             {"url": URL}, {"url": QATAR, "publishedDate": "2026-06-01"}], "highlights": ["never export"]}
-    if url == c.FIRECRAWL:
-        return {"success": True, "data": {"markdown": "SECRET ARTICLE BODY " * 20,
-                                         "metadata": {"statusCode": 200, "sourceURL": URL, "language": "en"}}}
     raise AssertionError("unexpected request")
 
 
 class ConnectorTest(unittest.TestCase):
     def test_disabled_never_calls(self):
-        for env, live in ((ENV, False), ({}, True)):
+        for env, live in ((ENV, False), ({"EXA_API_KEY": "test-exa"}, True)):
             out = c.evaluate(feed(), NOW, env, live, lambda *args: self.fail("network call"))
             self.assertEqual(out["status"], "plan_only")
             self.assertFalse(out["productionWrites"])
@@ -64,38 +63,79 @@ class ConnectorTest(unittest.TestCase):
             self.assertIsNone(c.candidate_url(u))
         self.assertEqual(c.candidate_url(QATAR + "#x"), QATAR)
 
-    def test_success_no_article_content_and_no_confirmation(self):
-        out = c.evaluate(feed(), NOW, ENV, True, mocked)
-        self.assertEqual(out["requests"], {"exa": 1, "firecrawl": 1})
-        row = out["events"][0]
-        self.assertEqual(row["status"], "retrieved_review_required")
-        self.assertEqual(len(row["candidates"]), 1)
-        self.assertFalse(row["result"]["articleBoundaryVerified"])
-        self.assertNotIn("SECRET ARTICLE BODY", json.dumps(out))
-        self.assertNotIn("test-firecrawl", json.dumps(out))
-        self.assertFalse(out["productionWrites"])
+    def test_exa_only_even_with_obsolete_secret(self):
+        for env in (ENV, {**ENV, "FIRECRAWL_API_KEY": "obsolete-secret"}):
+            send = Mock(side_effect=mocked)
+            out = c.evaluate(feed(), NOW, env, True, send)
+            send.assert_called_once()
+            endpoint, headers, body = send.call_args.args
+            self.assertEqual(endpoint, "https://api.exa.ai/search")
+            self.assertEqual(headers["x-api-key"], "test-exa")
+            self.assertEqual(body["numResults"], 5)
+            self.assertNotIn("obsolete-secret", repr(send.call_args))
+            self.assertEqual(out["requests"], {"exa": 1})
+            self.assertEqual(out["events"], [{
+                "eventId": "event_001", "evidenceRevision": "revision_001", "theatre": "gulf",
+                "status": "unverified_discovery",
+                "candidates": [{"url": URL, "publishedDate": "2026-12-23T00:00:00Z", "datePrecision": "day",
+                                "status": "unverified_discovery", "corroboration": False, "productionReady": False}],
+            }])
+            for value in ("obsolete-secret", "test-exa", "private title", "article body", "excerpt", "never export"):
+                self.assertNotIn(value, json.dumps(out))
+            self.assertFalse(out["productionWrites"])
 
-    def test_wrong_final_url_and_partial_rejected(self):
-        for meta in ({"statusCode": 200, "sourceURL": URL, "url": "https://www.spa.gov.sa/en/OTHER"},
-                     {"statusCode": 200, "sourceURL": URL, "partial": True},
-                     {"statusCode": 403, "sourceURL": URL}):
-            response = {"success": True, "data": {"markdown": "A" * 300, "metadata": meta}}
-            out = c.firecrawl_fetch({"url": URL}, "key", lambda *a: response)
-            self.assertEqual(out["status"], "rejected_metadata_or_body")
+    def test_workflow_excludes_firecrawl_and_endpoint_is_blocked(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/connector-shadow.yml"
+        source = workflow.read_text().lower()
+        self.assertNotIn("firecrawl", source)
+        self.assertIn("secrets.exa_api_key", source)
+        with patch.object(c.safe_http, "build_opener") as opener:
+            with self.assertRaises(ValueError):
+                c.request_json("https://api.firecrawl.dev/v2/scrape", {})
+            opener.assert_not_called()
+
+    def test_empty_and_bounded_results(self):
+        for count in (0, 8):
+            results = [{"url": URL + str(i)} for i in range(count)]
+            out = c.evaluate(feed(), NOW, ENV, True, lambda *args: {"results": results})
+            row = out["events"][0]
+            self.assertEqual(len(row["candidates"]), min(count, 5))
+            self.assertEqual(row["status"], "unverified_discovery" if count else "no_candidate")
 
     def test_provider_failure_circuit_and_max_calls(self):
         out = c.evaluate(feed([event(1), event(2)]), NOW, ENV, True,
                          lambda *args: (_ for _ in ()).throw(OSError("sensitive error")))
         self.assertEqual(out["status"], "circuit_open")
-        self.assertEqual(out["requests"], {"exa": 1, "firecrawl": 0})
+        self.assertEqual(out["requests"], {"exa": 1})
         self.assertNotIn("sensitive error", json.dumps(out))
-        out = c.evaluate(feed([event(i) for i in range(30)]), NOW, ENV, True, mocked)
-        self.assertEqual(out["requests"], {"exa": 10, "firecrawl": 10})
+        send = Mock(side_effect=mocked)
+        out = c.evaluate(feed([event(i) for i in range(30)]), NOW, ENV, True, send)
+        self.assertEqual(out["requests"], {"exa": 10})
+        self.assertEqual(send.call_count, 10)
 
-    def test_no_keys(self):
-        out = c.evaluate(feed(), NOW, {"MENA_CONNECTOR_SHADOW_ENABLED": "true"}, True,
-                         lambda *args: self.fail("network call"))
-        self.assertEqual(out["status"], "provider_keys_missing")
+    def test_optional_quote_only_after_successful_search_phase(self):
+        env = {**ENV, "MENA_FMP_SHADOW_ENABLED": "true", "FMP_API_KEY": "test-fmp"}
+        send = Mock(return_value={"results": None})
+        out = c.evaluate(feed([event(1), event(2)]), NOW, env, True, send)
+        self.assertEqual(out["status"], "circuit_open")
+        send.assert_called_once()
+        self.assertEqual(out["fmp"]["requests"], 0)
+
+        send = Mock(side_effect=[{"results": []}, []])
+        out = c.evaluate(feed(), NOW, env, True, send)
+        self.assertEqual([call.args[0].split("?")[0] for call in send.call_args_list], [c.EXA, c.FMP])
+        self.assertEqual(out["fmp"]["requests"], 1)
+
+    def test_missing_exa_fails_closed_even_with_other_keys(self):
+        for credentials in ({}, {"EXA_API_KEY": ""}, {"EXA_API_KEY": "   "}):
+            env = {"MENA_CONNECTOR_SHADOW_ENABLED": "true", "FIRECRAWL_API_KEY": "obsolete-secret",
+                   "MENA_FMP_SHADOW_ENABLED": "true", "FMP_API_KEY": "test-fmp", **credentials}
+            out = c.evaluate(feed(), NOW, env, True, lambda *args: self.fail("network call"))
+            self.assertEqual(out["status"], "exa_key_missing")
+            self.assertEqual(out["requests"], {"exa": 0})
+            self.assertEqual(out["events"], [])
+            self.assertEqual(out["fmp"]["requests"], 0)
+            self.assertFalse(out["productionWrites"])
 
     def test_fmp_no_quote_redistribution(self):
         data = [{"symbol": "BZUSD", "price": 88.67, "timestamp": NOW.timestamp()}]

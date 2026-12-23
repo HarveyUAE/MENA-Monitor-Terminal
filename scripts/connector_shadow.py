@@ -1,6 +1,5 @@
 """Native, bounded, non-publishing provider benchmark. No ChatGPT dependency."""
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -15,7 +14,6 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import safe_http
 
 EXA = "https://api.exa.ai/search"
-FIRECRAWL = "https://api.firecrawl.dev/v2/scrape"
 FMP = "https://financialmodelingprep.com/stable/quote"
 MAX_EVENTS = 10
 MAX_RESULTS = 5
@@ -42,7 +40,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def request_json(url, headers, body=None):
     """Send credentials only to fixed HTTPS provider endpoints, never to candidate URLs."""
     parts = urlsplit(url)
-    if url not in (EXA, FIRECRAWL) and not (
+    if url != EXA and not (
         urlunsplit((parts.scheme, parts.netloc, parts.path, "", "")) == FMP
         and not parts.fragment
     ):
@@ -172,34 +170,11 @@ def exa_search(event, api_key, send=request_json):
         if (not url or url in seen or (date and not last - timedelta(days=3) <= date <= last + timedelta(days=1))):
             continue
         seen.add(url)
-        rows.append({"url": url, "publishedDate": iso(date) if date else None,
+        rows.append({"status": "unverified_discovery", "corroboration": False, "productionReady": False,
+                     "url": url, "publishedDate": iso(date) if date else None,
                      "datePrecision": "day" if isinstance(row.get("publishedDate"), str)
                      and len(row["publishedDate"]) == 10 else "provider_reported" if date else "unknown"})
     return rows
-
-
-def firecrawl_fetch(candidate, api_key, send=request_json):
-    url = candidate_url(candidate["url"])
-    if not url:
-        raise ValueError("unapproved candidate")
-    body = {"url": url, "formats": ["markdown"], "onlyMainContent": True,
-            "timeout": 15000, "maxAge": 0, "proxy": "basic", "storeInCache": False, "webBotAuth": True}
-    response = send(FIRECRAWL, {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}, body)
-    data = response.get("data") if isinstance(response, dict) and response.get("success") is True else None
-    if not isinstance(data, dict) or not isinstance(data.get("metadata"), dict):
-        raise ValueError("malformed scrape response")
-    meta = data["metadata"]
-    md = data.get("markdown")
-    # A canonical or final URL mismatch may signal a redirect or adjacent infinite-scroll article.
-    candidates = [meta.get(k) for k in ("sourceURL", "url", "canonicalUrl") if meta.get(k)]
-    if (meta.get("statusCode") != 200 or meta.get("partial") or meta.get("error")
-            or not candidates or any(candidate_url(v) != url for v in candidates)
-            or not isinstance(md, str) or len(md.strip()) < 120):
-        return {"status": "rejected_metadata_or_body"}
-    # No article body, excerpts, search highlights, publisher titles or personal data leave memory.
-    return {"status": "retrieved_review_required", "bodySha256": hashlib.sha256(md.encode()).hexdigest(),
-            "bodyCharacters": len(md), "language": str(meta.get("language") or "")[:32],
-            "articleBoundaryVerified": False}
 
 
 def fmp_probe(api_key, now, send=request_json):
@@ -225,11 +200,11 @@ def fmp_probe(api_key, now, send=request_json):
 
 def evaluate(feed, now, env, live=False, send=request_json):
     events, state = plan_events(feed, now, env.get("MENA_HELD_NEWS_URLS", ""))
-    # Only source metadata + hashes go into the public repository's short-lived Actions artifact.
-    out = {"schemaVersion": 1, "mode": "shadow_live" if live else "plan", "status": state,
+    # Only source metadata go into the public repository's short-lived Actions artifact.
+    out = {"schemaVersion": 2, "mode": "shadow_live" if live else "plan", "status": state,
            "checkedAt": feed.get("checkedAt") if isinstance(feed, dict) else None,
            "generatedAt": iso(now), "eligibleSelected": len(events),
-           "requests": {"exa": 0, "firecrawl": 0}, "events": [],
+           "requests": {"exa": 0}, "events": [],
            "fmp": {"status": "not_run", "requests": 0},
            "waldo": {"status": "deferred_standalone_api_access"},
            "productionWrites": False}
@@ -240,28 +215,22 @@ def evaluate(feed, now, env, live=False, send=request_json):
         out["status"] = "plan_only"
         out["events"] = [{k: e[k] for k in ("eventId", "evidenceRevision", "theatre")} for e in events]
         return out
-    exa, fire = env.get("EXA_API_KEY"), env.get("FIRECRAWL_API_KEY")
-    if not exa or not fire:
-        out["status"] = "provider_keys_missing"
-    else:
-        # Circuit breaker stops further requests after any provider failure or quota error.
-        for event in events:
-            row = {k: event[k] for k in ("eventId", "evidenceRevision", "theatre")}
-            row["candidates"] = []
-            out["events"].append(row)
-            try:
-                out["requests"]["exa"] += 1
-                row["candidates"] = exa_search(event, exa, send)
-                if not row["candidates"]:
-                    row["status"] = "no_candidate"
-                    continue
-                out["requests"]["firecrawl"] += 1
-                row["result"] = firecrawl_fetch(row["candidates"][0], fire, send)
-                row["status"] = row["result"]["status"]
-            except (OSError, ValueError, TypeError, KeyError):
-                row["status"] = "provider_error"
-                out["status"] = "circuit_open"
-                break
+    exa = (env.get("EXA_API_KEY") or "").strip()
+    if not exa:
+        out["status"] = "exa_key_missing"
+        return out
+    for event in events:
+        row = {k: event[k] for k in ("eventId", "evidenceRevision", "theatre")}
+        row["candidates"] = []
+        out["events"].append(row)
+        try:
+            out["requests"]["exa"] += 1
+            row["candidates"] = exa_search(event, exa, send)
+            row["status"] = "unverified_discovery" if row["candidates"] else "no_candidate"
+        except (OSError, ValueError, TypeError, KeyError):
+            row["status"] = "provider_error"
+            out["status"] = "circuit_open"
+            return out
     if env.get("MENA_FMP_SHADOW_ENABLED") == "true":
         out["fmp"] = fmp_probe(env.get("FMP_API_KEY"), now, send)
     return out
