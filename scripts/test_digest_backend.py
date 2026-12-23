@@ -343,3 +343,11 @@ def test_ukmto_notices_are_filed_by_place_and_kept_apart():
     assert f.classify_theatre("Ship attacked, UKMTO says", "") == "hormuz"
     assert f.conflict("UKMTO #259 · Attack · Northern Arabian Gulf", "UKMTO #264 · Attack · Northern Arabian Gulf")
     assert not f.conflict("UKMTO #259 · Attack · Northern Arabian Gulf", "UKMTO #259 · Attack · Northern Arabian Gulf")
+
+
+def test_match_reports_are_not_strikes():
+    assert f.sports_feature("Football: Ronaldo strikes as Al Nassr win Saudi Super Cup")
+    assert f.sports_feature("Al-Hilal thrashes Al-Riyadh to seize outright Saudi Pro League lead")
+    for title in ("Football: 12 killed in stampede outside Baghdad stadium", "MSF condemns deadly drone attack on Sudan market, football pitch",
+                  "Arab League condemns strikes on Kuwait"):
+        assert not f.sports_feature(title)
