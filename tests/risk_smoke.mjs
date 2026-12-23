@@ -65,7 +65,7 @@ try{
     await page.locator('.th-more').first().click();
     assert.equal(await page.locator('.th-now.open').count(),1);
     await page.locator('.theatre-name').first().press('Enter');
-    await page.waitForSelector('#drawer[open]');
+    await page.waitForSelector('#theatrePanel .tp-analysis');
     assert.deepEqual(errors,[]);
     await page.close();
     console.log('Passed',width);

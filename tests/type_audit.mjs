@@ -252,7 +252,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       ['shortcuts', 'dialog#kbdDlg[open]', async () => { await page.evaluate(() => openKbd()); }],
       ['export dialog', 'dialog#exportDialog[open]', async () => { await go('brief'); await page.locator('.view[data-view="brief"] .exp').click(); }],
       ['country drawer', 'dialog#drawer[open]', async () => { await page.evaluate(() => openCountry('AE')); }],
-      ['theatre drawer', 'dialog#drawer[open]', async () => { await go('theatres'); await page.locator('.view[data-view="theatres"] tr[data-th] td').first().click(); }],
+      ['theatre panel', '#theatrePanel:not([hidden])', async () => { await go('theatres'); await page.locator('.view[data-view="theatres"] tr[data-th] td').first().click(); }],
       ['chart drawer', 'dialog#drawer[open]', async () => { await go('markets'); await page.locator('.view[data-view="markets"] [data-equity-chart]').first().click(); }],
       ['what is new drawer', 'dialog#drawer[open]', async () => { await go('overview'); await page.evaluate(() => openNewList('news')); }],
       ['toast', '.toast', async () => { await go('brief'); await page.locator('#bEmail').click(); }],
