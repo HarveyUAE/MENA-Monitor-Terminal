@@ -1,6 +1,160 @@
 {
- "generated": "2026-12-23T13:32:24Z",
+ "generated": "2026-12-23T13:45:48Z",
  "alerts": [
+  {
+   "key": "94f4b59769",
+   "eventId": "94f4b59769",
+   "title": "Iran voices solidarity with Cuba against US threats",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T12:39:52Z",
+   "updated": "2026-12-23T13:42:30Z",
+   "url": "https://en.mehrnews.com/news/250315/Iran-voices-solidarity-with-Cuba-against-US-threats"
+  },
+  {
+   "key": "2fc1948fa6",
+   "eventId": "2fc1948fa6",
+   "title": "Israeli National Security Minister Storms Jerusalem Old City",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "SY",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T12:18:04Z",
+   "updated": "2026-12-23T13:35:06Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Israeli-National-Security-Minister-Storms-Jerusalem-Old-City-60442"
+  },
+  {
+   "key": "90223c213c",
+   "eventId": "90223c213c",
+   "title": "Two oil tankers attacked off Iraq’s Basra port",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T13:34:00Z",
+   "updated": "2026-12-23T13:34:00Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOakhqS29GM2kydk1sLW1ySnZTalUxRGpMRFBkVDhOV2ZsdllrTU9XM1ZpSDB2SFhvMHlWRXM4RV9XZmhNWDNzTk1zcW1CM3p2bkZvN3VhWDRuZ2dDbFNJaG9NOXNMTVFRekcxRDlKMlQyekh2dS1vMUN2eFd1ZDZQcHVWRzVpVTR1QU1wUkZjRFFvMU5lcGlNMlFwcEtsUnU1VXpFV3RpY9IBrAFBVV95cUxPTGo5Z1YweHdnaG82eDhIYVhfVmNEcDVQMnd0dVFHb1pXckVwYURrbUg4djU4UnUwMDV0eGxOcU1iTktZMF8zV0txalNGdkxuM2pXREVmakQteHlUUmRDcjJBOFVfRXpsVGZTUW0wWDh0aXRtaVE1YzYtTmY4bHNlXzdjSzVRajUwQ0IwXzhyb29yYW9BMVBreGFiN29CS0t3OHBzbW5fR3kzTUNq?oc=5"
+  },
+  {
+   "key": "fdb8f9b5c0",
+   "eventId": "fdb8f9b5c0",
+   "title": "Turkey, Saudi seek joint production of fighter jets and drones",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "TR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "News of Bahrain"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T11:24:08Z",
+   "updated": "2026-12-23T13:29:34Z",
+   "url": "https://www.newarab.com/news/turkey-saudi-seek-joint-production-fighter-jets-and-drones"
+  },
+  {
+   "key": "46c3447619",
+   "eventId": "46c3447619",
+   "title": "Iran attacks threaten Gulf oil exports as shipping strikes escalate",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Lloyd's List"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T13:28:09Z",
+   "updated": "2026-12-23T13:28:09Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUnpvSDJ1UTNGVDBidDZUWGhXQXYzVEhkX2R4NkFNdWJTcGxrNk9pLTM2WE9VOWowLU1xUm1vb3Q2OVhJakhBdW1SaTVCcGdka2tuaHQwR19fOXRFQW84emFUV2dNNWVaeXNvX2lkbHN4T01idmhRVVZxTl8xYm13bTF6S21nUmtHWWFPNmJJWk1ubm1nOGFxQ1BrTU1xOU1lNHJoQW9ERQ?oc=5"
+  },
   {
    "key": "89abed6027",
    "eventId": "89abed6027",
@@ -231,14 +385,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "Asharq Al-Awsat"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
     "independentCount": 5,
     "label": "Confirmed by 5 newsrooms"
@@ -313,9 +467,9 @@
    "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-former-defence-minister-sentenced-to-seven-years-in-corruption-case-1.500793990"
   },
   {
-   "key": "6106d6a217",
+   "key": "efa54751a0",
    "eventId": "83101f2d49",
-   "title": "Third violating tanker catches fire in Strait of Hormuz: Iranian Navy",
+   "title": "Third oil tanker hits mine, burns in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -340,9 +494,39 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-23T06:17:36Z",
+   "first": "2026-12-23T07:41:02Z",
    "updated": "2026-12-23T12:48:25Z",
-   "url": "https://en.irna.ir/news/86357217/Third-violating-tanker-catches-fire-in-Strait-of-Hormuz-Iranian"
+   "url": "https://en.mehrnews.com/news/250306/Third-oil-tanker-hits-mine-burns-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "fbbaf767d9",
+   "eventId": "fbbaf767d9",
+   "title": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.52%",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Investing.com"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T12:46:39Z",
+   "updated": "2026-12-23T12:46:39Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOeVF4R21ZRTBuRmJ0ZGVvdEhYNmNuUmVLTmlZZ0lSTkJDTVdrTk1aVlA3dGR4MmdSVE90MUl3TU9iR192Z3BxQUIxdFBSU2g5bzlnZHg0WUs5MXNSZHJHdENOakxmWnRSU1B1TjVhMUp2Ui1YWWFYdjJJa0tFZTRDRDNOVUpxT3l3SnNhbDViMDRXaTEtTjhyWnBzN2lMaWZacWtLS3c1Z2ozSEFHR0VlTHZOTTN5MWNNSUVfODRFMVNRQnBXa2c?oc=5"
   },
   {
    "key": "6e5f9392c0",
@@ -467,38 +651,6 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSWNkRi0zRDcxUHAyOHk4MmZiVlRTWE5LTVZ0ZTNsdnVEOE5MMFlyS3dTT2VCTnZtNmxRT1djc3c4cHVjUm1qNTJtdFVDOE1qOG12dUtNay0xcndkOVRVaHIxU1hhM19OSVpFS0lWWEREU0VUblY4MUZLTnZXMjFXSVZ2b1pmTTlCZzVxM0N4d0VWd0dQdHI0eWhkaVI1LTRjSHc?oc=5"
   },
   {
-   "key": "4265f06d94",
-   "eventId": "4265f06d94",
-   "title": "Israeli Prime Minister Gadi Eisenkot Faces DC Balancing Act",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "US",
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T12:10:37Z",
-   "updated": "2026-12-23T12:22:08Z",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-23/israeli-prime-minister-gadi-eisenkot-faces-dc-balancing-act"
-  },
-  {
    "key": "ca7a59fca2",
    "eventId": "ca7a59fca2",
    "title": "UAE oil sector expands integrated services as Adnoc Drilling wins $1.2 billion deal",
@@ -607,14 +759,14 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 26,
+    "newsrooms": 25,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "France 24"
     ],
-    "outlets": 26,
+    "outlets": 25,
     "origins": 2,
     "speaker": "No Immediate Plan to Hit Iran",
     "independentCount": 24,
@@ -626,6 +778,37 @@
    "first": "2026-12-22T22:17:03Z",
    "updated": "2026-12-23T12:11:20Z",
    "url": "https://www.bloomberg.com/news/videos/2026-12-23/trump-meets-eisenkot-says-no-immediate-plan-to-hit-iran-video"
+  },
+  {
+   "key": "4265f06d94",
+   "eventId": "4265f06d94",
+   "title": "Israeli Prime Minister Gadi Eisenkot Faces DC Balancing Act",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T12:10:37Z",
+   "updated": "2026-12-23T12:10:37Z",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-23/israeli-prime-minister-gadi-eisenkot-faces-dc-balancing-act"
   },
   {
    "key": "ef3ef66d00",
@@ -751,193 +934,6 @@
    "first": "2026-12-23T02:34:00Z",
    "updated": "2026-12-23T12:00:00Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVDZTQ2NWbXhKakJSSHZRN1g0WGNpU2hfby1WdlFMMFRKNFJiSzgtblJlSFFMZ2N6cDNYdEhmMlpseTdNWWhIdjFvaVFVSFRlRElvQWYwZWlIVjRQOFJpcnBHVWgwQ1BhV19icXF5OE1VQ2E5V0dGbXA5am1zV1pNLUNjaWNBQzRuTXFXLVRkYVVZUENOOE5jd3B2eG01OVkwcUtvT1RXdGRNQng2ZkRicXNzTEo?oc=5"
-  },
-  {
-   "key": "98a82d9b50",
-   "eventId": "98a82d9b50",
-   "title": "Eisenkot meeting shows Trump ready to move on from Netanyahu",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T11:55:29Z",
-   "updated": "2026-12-23T11:55:29Z",
-   "url": "https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel"
-  },
-  {
-   "key": "1143873068",
-   "eventId": "1143873068",
-   "title": "World Bank projects one of Lebanon’s steepest GDP declines since 2019",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "L'Orient Today"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T11:47:40Z",
-   "updated": "2026-12-23T11:47:40Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc05iVTNRMUdST3lEM0VheW9sTFNJRXRHT1lzOHhVWUhmV3hrUjAyd0pJaTN1eTllSEtBRjBvX0xrMFFsakpOX18xb1RSNF9JMEplMHNPblczUlJ6UG9pbVhQRVBqdk1wVkZJemNZcGx0YmdOTkFUTTB1RTdERk9acGNVQ1dPMEhtdjRIU1RtU3hNa3V1azJFU2w4Y0lXUlNYb3ZteU9sWFNSTG83M0ZOR1ktWTJGcHJ0MlpTX0Zn?oc=5"
-  },
-  {
-   "key": "850a3aaabc",
-   "eventId": "18ec42fa5d",
-   "title": "Spain boycotts 2027 Eurovision contest over Israel's presence",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T11:40:23Z",
-   "updated": "2026-12-23T11:46:26Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVloYW9Pa2pxSU9ReDNfTTNvUHpJbUtxVFFJWE0tcWJhRlhmZmtZR2I5ZDkxUFJSbjZqUS1WNkRCMDlBU2JnOXFhRVBZeDFSbnBNaDdQYVhaSzhMQkZCV2dmT05kY2tRc3l2by1CSW41ZERienFLSGhrUU80eW44SmZtWXZKSTZhRzh6eEhrMGtmY01FYU5lOXBUdGJQTlNWbXBORFp5bHFLR1huM25vYlY1a1Q?oc=5"
-  },
-  {
-   "key": "fdb8f9b5c0",
-   "eventId": "fdb8f9b5c0",
-   "title": "Turkey, Saudi seek joint production of fighter jets and drones",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T11:24:08Z",
-   "updated": "2026-12-23T11:24:08Z",
-   "url": "https://www.newarab.com/news/turkey-saudi-seek-joint-production-fighter-jets-and-drones"
-  },
-  {
-   "key": "c95ac62806",
-   "eventId": "c95ac62806",
-   "title": "Iran Human Rights Says at Least 136 Protesters From Late 2025 Uprising Face Execution",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran Human Rights",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T11:15:33Z",
-   "updated": "2026-12-23T11:15:33Z",
-   "url": "https://iranwire.com/en/news/161966-iran-human-rights-says-at-least-136-protesters-from-late-2025-uprising-face-execution/"
-  },
-  {
-   "key": "882f58354b",
-   "eventId": "882f58354b",
-   "title": "IDF confirms strike on underground Hezbollah missile plant deep inside Lebanon",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "IDF",
-    "independentCount": 2,
-    "label": "Attributed to IDF, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T10:42:51Z",
-   "updated": "2026-12-23T11:02:59Z",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeGctS0pyQ0NPaU1RYzAzQy1XdGhpSk42Z3VpSE8tTnlyMFc2R1BKWXVrSXdXb3NIcmRtNzhNYko4MDZIQ3BmUklrOENEUG40Nm4zanZkSUl1SVRIQ3RrVjNxOXFQWU4tNXF5UnBBbFkwT3JBVGFCbzFBeTlaMkFUQ3NUZDIyZ0xLNTlMVWUwNkxZYWpEZkE3YVVVZ3g3ZF9QTU1ZRVktbXRkcjlMVENJQUx6ZEFBRDR0NkEtT3JrcXdRdw?oc=5"
   }
  ]
 }
