@@ -143,7 +143,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   await ctx.route(url => url.origin === ORIGIN && /\/data\/feed\.json/.test(url.pathname), route => route.fulfill({ status: 503, body: '' }), { times: 1000 });
   const { page, errors } = await open(ctx);
   await page.waitForFunction(() => /temporarily unavailable/.test(document.getElementById('todayLead')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
-  const text = await page.locator('#todayLead').innerText();
+  const text = await page.locator('#todayLead').textContent(); // below the fold, so not laid out: innerText is empty
   check(/The ranked feed is temporarily unavailable/.test(text), `feed failure: Today reads "${text.replace(/\s+/g, ' ').slice(0, 80)}"`);
   check(!errors.length, 'feed failure: no page errors');
   await page.close(); await ctx.close();

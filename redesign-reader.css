@@ -32,21 +32,6 @@ html.term #storyReader .rd-head h2 {
 #storyReader .story-summary { font-size: 16px; line-height: 1.5; }
 #storyReader .rd-actions { z-index: 4; }
 #storyReader .rd-actions .btn, #storyReader .event-more > summary { border-radius: 5px; }
-.story-view .rd-next { justify-items: stretch; }
-.story-view .rd-next button { justify-self: start; }
-.story-view .rd-next a {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  align-items: center;
-  padding-block: 5px;
-  gap: 2px 10px;
-  font-weight: 550;
-  text-decoration: none;
-}
-.story-view .rd-next a + a { border-block-start: 1px solid var(--line); }
-.story-view .rd-next a::after { grid-area: 1 / 2 / 3; content: '›'; color: var(--data); font-size: 20px; }
-.story-view .rd-next a:hover { color: var(--data); }
-.story-view .rd-next .rd-match { font-size: 12px; font-weight: 450; }
 @media (max-width: 640px) {
   #storyReader .rd-head-actions .btn, #storyReader [data-rd-back] { min-width: 40px; min-height: 40px; }
   #storyReader .rd-head-row { gap: 6px; }
@@ -69,3 +54,19 @@ html.term #storyReader .rd-head h2 {
   overflow:hidden;
   text-overflow:ellipsis;
 }
+
+/* The method is for the careful reader: folded, last, and quiet. */
+.story-view details.rd-evidence > summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:7px; color:var(--mute); font:500 var(--fs-sm)/1.4 var(--font-reading); list-style:none; }
+.story-view details.rd-evidence > summary::-webkit-details-marker { display:none; }
+.story-view details.rd-evidence > summary::before { content:"\25B8"; font-size:.8em; }
+.story-view details.rd-evidence[open] > summary::before { content:"\25BE"; }
+#storyReader .rd-actions .event-more > summary { white-space:nowrap; }
+@media (max-width: 640px) {
+  /* The Reports tab already carries the count. */
+  #storyReader .rd-sc-jump, #storyReader .rd-scorecard:has(> .rd-sc-jump:only-child) { display:none; }
+  /* Five actions share one row on a phone, so More is the dots alone; its accessible name stays "More actions". */
+  #storyReader .rd-actions .event-more { flex:0 0 44px; }
+  #storyReader .rd-actions .event-more > summary { font-size:0; padding-inline:0; }
+  #storyReader .rd-actions .event-more > summary::after { content:"\22EF"; margin:0; font-size:20px; }
+}
+.story-view .rd-why-callout strong { display:block; }

@@ -34,13 +34,25 @@ test("collector milestones (kind, delta) mark their reports and one report is fi
   const html = SR.timelineHtml(model, h);
   assert.match(html, /Figure changed/);
   assert.match(html, /casualties 2 to 4/);
-  assert.match(html, /All reports \(4\)/);
+  assert.doesNotMatch(html, /data-rd-tl=/, "a short list is shown whole");
   assert.ok(html.indexOf("Report 1") < html.indexOf("Report 3") && html.indexOf("Report 3") < html.indexOf("Report 4"));
 });
 
-test("a single report gets no toggle and says so", () => {
+test("a long list opens on its key reports and offers the rest", () => {
+  const sources = Array.from({length:8}, (_, i) => src(i + 1, `2026-12-16T${String(i + 8).padStart(2, "0")}:00:00Z`));
+  const html = SR.timelineHtml({ sources }, h);
+  assert.match(html, /data-mode="milestones"/);
+  assert.match(html, /Key reports \(2\)/);
+  assert.match(html, /All \(8\)/);
+  assert.match(html, /6 more reports follow/);
+  assert.match(html, /class="rd-activity"/);
+  for (const row of sources) assert.ok(html.includes(row.url), row.url);
+});
+
+test("a single report gets no toggle or milestone label", () => {
   const html = SR.timelineHtml({ sources: [src(1, "2026-12-16T08:00:00Z")] }, h);
-  assert.match(html, /Only one report so far/);
+  assert.match(html, />Report<\/h3>/);
+  assert.doesNotMatch(html, /First report/);
   assert.doesNotMatch(html, /data-rd-tl/);
 });
 
@@ -53,7 +65,7 @@ test("hostile text is escaped in every section and unsafe links are not written"
     event: { impact: { theatre: 'a"b', markets: [{ id: evil, why: evil }], countries: ["IQ"] }, timeline: [{ url: "https://e.test/2", kind: "official", delta: evil }] },
   };
   const names = { theatre: evil, market: id => id, set: id => id, country: id => id };
-  const out = [SR.timelineHtml(model, h), SR.impactHtml(model, h, names), SR.evidenceHtml(model, h), SR.coverageHtml(model, h)].join("\n");
+  const out = [SR.timelineHtml(model, h), SR.impactHtml(model, h, names), SR.evidenceHtml(model, h)].join("\n");
   assert.doesNotMatch(out, /<img/);
   assert.doesNotMatch(out, /href="javascript/);
   assert.match(out, /&lt;img src=x onerror=alert\(1\)&gt;/);
@@ -73,13 +85,13 @@ test("activity uses dated reporting only and preserves quiet intervals", () => {
   assert.equal(a.minutes, 1);
   assert.deepEqual(a.bins, [1, 0, 2]);
   assert.equal(a.start, Date.parse("2026-12-16T09:00:00Z"));
-  assert.match(SR.activityHtml({sources},h), /data-rd-jump="rdTlH"/);
+  assert.match(SR.activityHtml({sources},h), /role="img" aria-label="Reports per 1 min/);
   assert.equal(SR.activityHtml({sources:sources.slice(1)},h), "");
   assert.equal(SR.activity([sources[0],sources[0],sources[0]]), null);
 });
 
 test("milestones retain date when an intermediate report starts the day", () => {
-  const sources = [src(1,"2026-12-15T20:00:00Z"), src(2,"2026-12-16T08:00:00Z"), src(3,"2026-12-16T12:00:00Z")];
+  const sources = [src(1,"2026-12-15T20:00:00Z"), ...[8,9,10,11].map((n,i)=>src(i+2,`2026-12-16T${String(n).padStart(2,"0")}:00:00Z`)), src(6,"2026-12-16T12:00:00Z")];
   assert.match(SR.timelineHtml({sources},h).split('data-kind="latest"')[1], /class="rd-d">12-16/);
 });
 
@@ -137,7 +149,7 @@ test("incident comparisons stay separate from related topics and never traverse 
   assert.deepEqual(SR.incidentStories(feed,[items[0],items[1],items[3],items[5]],h.safeUrl),[]);
 });
 
-test("3-slot scorecard renders Impact, Verification and Velocity and escapes hostile input", () => {
+test("the status line gives severity, reach, evidence and report count once each", () => {
   const model = {
     scope: "Hormuz",
     event: { severity: 4, exposure: "gulf-direct", phase: "developing" },
@@ -149,11 +161,11 @@ test("3-slot scorecard renders Impact, Verification and Velocity and escapes hos
   };
   const html = SR.scorecardHtml(model, h);
   assert.match(html, /class="rd-scorecard"/);
-  assert.match(html, /Sev 4 · Serious/);
-  assert.match(html, /Gulf Direct/);
-  assert.match(html, /2 independent \/ 2 outlets/);
-  assert.match(html, /Developing/);
-  assert.match(html, /2h span/);
+  assert.match(html, />Serious</);
+  assert.match(html, /Gulf direct/);
+  assert.equal(html.match(/2 newsrooms/g).length, 1);
+  assert.match(html, /2 reports in 2h/);
+  assert.match(SR.scorecardHtml({...model, evidence:{status:"claimed",label:"<b>x"}}, h), /Serious if confirmed.*&lt;b&gt;x/s);
   assert.match(html, /data-rd-jump="rdTlH"/);
 });
 
@@ -170,12 +182,3 @@ test("regionalHtml renders separate original-language links and drops unsafe URL
   assert.doesNotMatch(html, /javascript:/);
 });
 
-test("coverageHtml orders authoritative source types ahead of aggregators", () => {
-  const html = SR.coverageHtml({
-    sources: [
-      src(1, "2026-12-16T08:00:00Z", { publisher: "Agg", label: "aggregator" }),
-      src(2, "2026-12-16T09:00:00Z", { publisher: "Reuters", label: "wire" }),
-    ],
-  }, h);
-  assert.ok(html.indexOf("Reuters") < html.indexOf("Agg"));
-});

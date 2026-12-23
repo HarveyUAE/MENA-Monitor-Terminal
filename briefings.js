@@ -140,23 +140,6 @@
       return items.filter(row => leads.some(lead => row.eventKey===lead.eventKey &&
         !window.MenaWireClusters?.locationConflict(lead.title,row.title))).flatMap(retainNews);
     }
-    window.MenaBriefings.comparisonPanel=comparisonPanel;
-    function comparisonPanel(event,items){
-      const refs=event?.publisherCoverage?.comparison;
-      if(!Array.isArray(refs)||refs.length!==2||!refs.every(ref=>ref?.family&&ref.sourceId&&ref.version)||refs[0].family===refs[1].family)return "";
-      const sources=refs.map(ref=>items.find(row=>row.sourceId===ref.sourceId&&row.sourceVersion===ref.version&&
-        row.eventId===event.eventId&&row.evidenceRevision===event.evidenceRevision&&safeUrl(row.url)));
-      if(sources.some(row=>!row)||sources[0].url===sources[1].url)return "";
-      return `<section class="comparison-panel"><div class="rd-compare-head"><h3>Compare reporting</h3><button type="button" data-rd-jump="rdCovH">All sources →</button></div><div class="report-pair">${sources.map((row,i)=>{
-        const report=wireSource(row),claim=window.MenaNewsEvidence.update(row);
-        const excerpt=claim?.kind==="publisher-excerpt"?`<details><summary>Publisher excerpt</summary><p>${esc(claim.text)}</p></details>`:"";
-        const publisher=shownPublisher(report.publisher);
-        const c=clock(report.publishedAt);
-        return `<article><strong>${esc(publisher)}</strong>${c?`<time datetime="${esc(report.publishedAt)}" title="${esc(c.title)}">${esc(c.date+" · "+c.hm)} Dubai</time>`:""}
-          ${link(report,articleTitle(report))}${excerpt}
-          ${refs[i].family!==publisher?`<small>Reporting family · ${esc(refs[i].family)}</small>`:""}</article>`;
-      }).join("")}</div></section>`;
-    }
     function wireModel(group, archive, requestedUrl, events, feed) {
       const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
       const sources = group.items.map(wireSource);
@@ -198,11 +181,9 @@
         history: archive ? "" : coverageHistory(feed,event),
         event, updates, ...connections(archive ? null : feed,sources),
         regionalLinks,
-        comparison: archive ? "" : comparisonPanel(event,group.items),
         background: archive ? "" : storyBackground(lead,feed),
         sourceDetail: archive ? "" : sourceDetail(lead,feed),
         coverageChanges: !archive && event?.eventId ? (feed?.publisherCoverage?.changes || []).filter(row=>row.eventId===event.eventId) : [],
-        scores: archive ? {} : new Map(group.items.map(row=>[row.url,feed?.sourceScores?.[row.sourceId]?.score])),
         title:lead.title, language:/[\u0600-\u06ff]/.test(lead.title)?"ar":"en",
         scope:theatreName(event?.theatre||lead.theatre) || lead.tag || "Regional news", publishedAt:lead.t,
         archived:archive, sources, official, topic:event?.theatre||lead.theatre, leadUrl:lead.url,
@@ -259,8 +240,7 @@
     }
     function coverageCounts(model) {
       const reporting=model.sources.filter(row=>row.kind!=="official");
-      const outlets=new Set(reporting.map(row=>shownPublisher(row.publisher)).filter(Boolean)).size;
-      return {reporting, count:reporting.length, outlets};
+      return {reporting, count:reporting.length};
     }
     // How the coverage was assessed: the one folded part of the reader. The label, outlets, source types and primary
     // records are visible in the Evidence section; this holds what only a careful reader wants.
@@ -312,22 +292,12 @@
           </li>`;
         }).join("")}</ul></details>`;
     }
-    function nextStories(model) {
-      if (!model.neighbours?.length) return "";
-      return `<section class="rd-next" aria-label="Related developments">
-        <button type="button" data-rd-jump="rdRelH">Related developments (${model.neighbours.length}) →</button>
-        ${model.neighbours.slice(0,2).map(({lead,shared})=>`<a href="${esc(wireHref(lead.url))}">
-          <span class="rd-match">${esc(shownPublisher(lead.source))} · ${shared.length?esc(shared.slice(0,2).join(" · ")):"Shared topic"}</span>
-          <span dir="auto">${esc(lead.title)}</span></a>`).join("")}
-      </section>`;
-    }
     function renderRelated(model) {
       const related = findReports(model);
-      const adjacent=model.neighbours?.length?`<section class="event-related"><h3>Related developments</h3><p class="event-meta">Each story has its own evidence. A shared tag or topic does not establish a causal link.</p><ul class="rel event-list">
+      const adjacent=model.neighbours?.length?`<section class="event-related"><h3>Related developments</h3><ul class="rel event-list">
         ${model.neighbours.map(({lead:row,shared})=>`<li>
-          <span class="rd-match">${shared.length?esc("Shared tags · "+shared.slice(0,3).join(" · ")):"Topic match"}</span>
           <a href="${esc(wireHref(row.url))}">${esc(row.title)}</a>
-          <div class="event-meta">${esc(theatreName(row.theatre)||"Regional")} · ${esc(shownPublisher(row.source))} · ${timeTag(wireSource(row))}</div></li>`).join("")}</ul></section>`:"";
+          <div class="event-meta">${esc(shownPublisher(row.source))} · ${timeTag(wireSource(row))}${shared.length?" · "+esc(shared.slice(0,2).join(", ")):""}</div></li>`).join("")}</ul></section>`:"";
       return adjacent+(related.length?`<section class="event-related"><h3>Related deep dives</h3><ul class="rel event-list">
         ${related.map(row=>`<li><a href="#reports/${encodeURIComponent(row.id)}">${esc(row.title)}</a></li>`).join("")}</ul></section>`:"");
     }
@@ -389,7 +359,8 @@
         const box = document.createElement("div");
         box.innerHTML = marketHtml;
         if (slot?.querySelector('[data-impl="markets"]')) box.querySelectorAll(".price-context-list").forEach(el => el.remove());
-        market.innerHTML = `<h3>Market context</h3>`;
+        if (box.querySelector("table,p")) market.innerHTML = `<h3>Market context</h3>`;
+        else market.replaceChildren();
         market.append(...box.childNodes);
         market.classList.add("event-market-ready");
       }
@@ -477,7 +448,7 @@
       const changes=changeSinceRead(model);
       const corrections=model.updates?.filter(row=>row.correction?.at)||[];
       const guide = window.MenaTheatreGuides?.guideHref(model.topic,"origins");
-      const {count,outlets}=coverageCounts(model);
+      const {count}=coverageCounts(model);
       const publisher=shownPublisher(lead?.publisher || model.sourceName);
       const storyLinks=model.linkStory && window.MenaStoryLinks?.for ? window.MenaStoryLinks.for(model.linkStory) : null;
       const mapHref=storyLinks?.map && /^#[\w\-./?=&%:,~]*$/.test(storyLinks.map) ? storyLinks.map : "";
@@ -498,17 +469,19 @@
       const evShort=model.evidence&&window.MenaStoryCard?window.MenaStoryCard.evidenceShort(model.evidence,count):null;
       // Show how far the reporting is confirmed only when it has been assessed, plus a caution on high-impact
       // stories. A placeholder ("not assessed") told readers nothing, and the correction link lives in More.
-      const evidenceLine=[model.evidence?.label||evShort?.text||"",sev>=4?"High impact, verify the source before acting.":""].filter(Boolean).join(" · ");
+      // A confirmed story needs no second line: the status row above the summary already says so.
+      const evidenceLine=!model.evidence || model.evidence.status==="confirmed" ? "" :
+        [model.evidence.label||evShort?.text||"",sev>=4?"Check the source before acting.":""].filter(Boolean).join(" · ");
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
       const saveRow=lead&&liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url));
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
       if (saveRow) markRead(saveRow);
       const draft=model.note?.kind==="ai" && model.note.refs?.length ? model.note : null;
-      const inputs=draft?`<details class="rd-inputs"><summary>AI-drafted · Grounded in ${draft.refs.length} ${draft.refs.length===1?"report":"reports"}</summary>
+      const inputs=draft?`<details class="rd-inputs"><summary>AI-drafted from ${draft.refs.length} ${draft.refs.length===1?"report":"reports"}</summary>
         <p class="rd-note">Generated ${timeTag({publishedAt:draft.at})} from these headlines and available excerpts. Check the original reporting.</p>
         <ul class="rd-records">${draft.refs.map(ref=>`<li>${link(ref,esc(ref.title))}<div class="event-meta">${esc(shownPublisher(ref.source))} · ${timeTag({publishedAt:ref.t})}</div></li>`).join("")}</ul></details>`:"";
-      const significance=model.significance?`<div class="rd-why-callout"><strong>Why it matters</strong> — ${esc(model.significance)}${model.note?' <span class="rd-sub">AI-drafted</span>':""}</div>`:"";
+      const significance=model.significance?`<div class="rd-why-callout"><strong>Why it matters</strong> ${esc(model.significance)}${model.note&&!inputs?' <span class="rd-sub">AI-drafted</span>':""}</div>`:"";
       const relative=value=>{const t=Date.parse(value);if(!Number.isFinite(t))return "";const m=(Date.now()-t)/6e4;
         return m>=0&&m<60?Math.max(1,Math.floor(m))+"m ago":m>=0&&m<1440?Math.round(m/60)+"h ago":DAY.format(t)};
       // Date the article alongside its publisher. The most recent report can be many hours newer.
@@ -516,11 +489,10 @@
       const latest=last && Date.parse(last)>Date.parse(stamped) && lead?.precision!=="day";
       const meta=[publisher?`<span class="rd-src">${esc(publisher)}</span>`:"",
         stamped?`<time datetime="${esc(stamped)}" title="${esc(time(stamped,lead?.precision))}">${esc(lead?.precision==="day"?time(stamped,"day"):relative(stamped))}</time>`:(model.clocks||""),
-        latest?`<span>Latest report <time datetime="${esc(last)}" title="${esc(time(last,"minute"))}">${esc(relative(last))}</time></span>`:"",
-        count>1?`<span>${count} reports${outlets>1?` from ${outlets} outlets`:""}</span>`:"",
+        latest?`<span>Updated <time datetime="${esc(last)}" title="${esc(time(last,"minute"))}">${esc(relative(last))}</time></span>`:"",
         openUrl?"":'<span class="event-nolink">No source link</span>',model.archived?"<span>Archived</span>":""].filter(Boolean).join("");
-      const sections=[["rdBrief","Brief"],["rdWhyH","Impact"],["rdEvH","Evidence"],
-        ...(model.sources.length?[["rdTlH","Timeline"],["rdCovH","Sources"]]:[]),["rdRelH","Related"]];
+      const sections=[["rdBrief","Brief"],...(model.sources.length?[["rdTlH",model.sources.length>1?`Reports (${model.sources.length})`:"Report"]]:[]),
+        ["rdWhyH","Impact"],["rdRelH","Related"]];
       const jumps=sections.map(([id,text])=>`<button type="button" data-rd-jump="${id}"${panel&&id==="rdBrief"?' aria-current="location"':""}>${text}</button>`).join("");
       host.body.innerHTML=`<article class="rd story-view${panel?"":" card event-paper"}" data-reader="${panel?"panel":"page"}">
         <nav class="rd-jumps" aria-label="Story sections">${jumps}</nav>
@@ -537,27 +509,22 @@
         </section>
         ${significance}
         ${inputs}
+        ${window.MenaStoryReader.timelineHtml(model,h)}
         ${renderIncidents(model.incidents)}
-        ${nextStories(model)}
-        ${SR.activityHtml(model,h)}
-        ${model.comparison||""}
         ${SR.regionalHtml ? SR.regionalHtml(model,h) : ""}
-        ${!model.comparison&&model.neighbours?.length?`<div class="rd-next"><button type="button" data-rd-jump="rdRelH">Related developments (${model.neighbours.length}) →</button><a href="${esc(wireHref(model.neighbours[0].lead.url))}">${esc(model.neighbours[0].lead.title)}</a></div>`:""}
         <section class="rd-sec rd-why" aria-labelledby="rdWhyH"><div class="rd-sec-head"><${hl} id="rdWhyH">Impact</${hl}></div>
           ${window.MenaStoryReader.impactHtml(model,h,names)}
           ${consequences}
           <div id="eventImplications" data-mount="implications"></div>
           <div id="eventScenarioFallback" class="event-scn" hidden>${model.context || ""}</div>
-          ${model.market?'<div id="eventMarket" class="event-market"><span class="mute">Loading benchmark data…</span></div>':'<div id="eventMarket" class="event-market"></div>'}
+          <div id="eventMarket" class="event-market"></div>
         </section>
-        ${window.MenaStoryReader.evidenceHtml({...model,methodHtml:renderMethod(model)},h)}
-        ${window.MenaStoryReader.timelineHtml(model,h)}
-        ${window.MenaStoryReader.coverageHtml(model,h)}
-        <section class="rd-sec rd-related" aria-labelledby="rdRelH"><div class="rd-sec-head"><${hl} id="rdRelH">Background and related</${hl}></div>
+        <section class="rd-sec rd-related" aria-labelledby="rdRelH"><div class="rd-sec-head"><${hl} id="rdRelH">Related</${hl}></div>
           ${model.background||""}
           <div id="eventRelated">${renderRelated(model)}</div>
           <p class="rd-links">${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>
         </section>
+        ${window.MenaStoryReader.evidenceHtml({...model,methodHtml:renderMethod(model)},h)}
         <div class="rd-actions" role="group" aria-label="Story actions">
           ${openUrl?`<a class="btn pri" href="${esc(openUrl)}" target="_blank" rel="noopener">Read full article${publisher?`<small class="rd-publisher">${esc(publisher)}</small>`:""}</a>`:""}
           ${saveButton||'<span id="eventSaveMount" class="event-save-mount"></span>'}
@@ -889,7 +856,15 @@
     document.addEventListener("mena:implications-filled",event=>{
       if (event.detail?.el?.id==="eventImplications") applyContext();
     });
-    document.addEventListener("mena:view",()=>enter());
+    // The page announces its view once more when it finishes starting up. A story already opened over Today, at an
+    // address that has not changed, stays open.
+    let viewHash=location.hash;
+    document.addEventListener("mena:view",()=>{
+      const same=viewHash===location.hash;
+      viewHash=location.hash;
+      if (same && inlinePanelMode && SR.panel.isOpen()) return;
+      enter();
+    });
     document.addEventListener("mena:feed-updated",event=>{
       const next = event.detail?.items;
       if (next && feedIdentity!==next) {

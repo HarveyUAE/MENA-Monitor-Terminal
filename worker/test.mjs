@@ -683,6 +683,21 @@ test("Atom uses the article link and issue date ahead of the edit clock",()=>{
   assert.equal(entry.date,"2026-12-10");
 });
 
+test("every data centre reports the same last refresh from the shared object", async () => {
+  store.clear();
+  const disk = new Map();
+  const obj = new mod.NewsWire({waitUntil:ctx.waitUntil, storage:{get:async key=>disk.get(key), put:async (k,v)=>{disk.set(k,v)}}});
+  const shared = {...env, GITHUB_TOKEN:"secret-token", NEWS_WIRE:{idFromName:()=>1, get:()=>({fetch:(url,init)=>obj.fetch(new Request(url,init))})}};
+  upstreamReply = () => new Response(null, {status:204});
+  await dispatchRefresh(shared, new Date("2026-12-23T06:15:00Z"));
+  store.clear(); // another data centre has an empty edge cache
+  const health = await (await get("/health", shared)).json();
+  assert.equal(health.lastDispatch.ok, true);
+  assert.equal(health.news.status, "warming");
+  assert.equal("dispatch" in health.news, false);
+  assert.doesNotMatch(JSON.stringify(health), /secret-token/);
+});
+
 test("shared collector coordinates cold reads, persists across restarts and expires failed editions", async t => {
   await settle();
   store.clear(); calls.length = 0;

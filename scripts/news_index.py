@@ -23,6 +23,7 @@ VERSION = 1
 GN = " (via Google News)"
 MAX_TIMELINE = 8
 INDEX_BUDGET = 360_000
+LEAD_NOTES = 60
 MAX_MARKETS = 4
 ARABIC = re.compile(r"[؀-ۿݐ-ݿ]")
 CORRECTION = re.compile(r"\b(?:correction|corrects?|corrected|retracts?|retracted|clarif(?:ies|ied|ication)|"
@@ -360,6 +361,23 @@ def compact_index(doc):
         for row in rows:
             row.pop(field, None)
     used = size(slim)
+
+    def fit_notes(pairs):
+        """Ship grounded AI notes (the card's "Why it matters") in rank order while the budget lasts."""
+        nonlocal used
+        for row, event in pairs:
+            note = event.get("note")
+            if row.get("note") or not isinstance(note, dict) or not (note.get("why") or note.get("summary")):
+                continue
+            cost = size({"note": note}) - 1
+            if used + cost < INDEX_BUDGET:
+                row["note"] = note
+                used += cost
+
+    # The leading stories get their note before any timeline: a reader sees the note on the card, while the full
+    # timeline also arrives with feed.json. Timelines alone once filled the whole budget and no note was shipped.
+    ranked = list(zip(rows, doc["events"]))
+    fit_notes(ranked[:LEAD_NOTES])
     positions = {}
     for row, event in zip(rows, doc["events"]):
         if not event.get("timeline"):
@@ -380,15 +398,7 @@ def compact_index(doc):
             slim["items"].extend(extra)
             row["timeline"] = timeline
             used += cost
-    # Fit grounded AI notes (needed for card "Why it matters" and instant Reader) in priority order while budget remains.
-    for row, event in zip(rows, doc["events"]):
-        note = event.get("note")
-        if not isinstance(note, dict) or not (note.get("why") or note.get("summary")):
-            continue
-        cost = size({"note": note}) - 1
-        if used + cost < INDEX_BUDGET:
-            row["note"] = note
-            used += cost
+    fit_notes(ranked)
     return slim
 
 

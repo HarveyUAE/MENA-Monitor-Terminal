@@ -89,7 +89,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     const headline = page.locator('#todayLead h3 a').first();
     await headline.click();
     await page.locator('.rd-scorecard').first().waitFor();
-    await page.getByRole('heading',{name:'How it developed'}).waitFor();
+    await page.locator("#rdTlH").waitFor();
     await page.locator('#storyReaderClose').click();
     check(await headline.evaluate(el => document.activeElement === el), `${name}: Back to Today restores headline focus`);
     await page.locator('[data-watch-scope="hormuz"]').click();

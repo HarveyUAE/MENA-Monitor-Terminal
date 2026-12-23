@@ -43,6 +43,9 @@ FEEDS = [
     ("Egypt Independent", "https://www.egyptindependent.com/feed/", "regional", "C3"),
     ("Egypt Independent", "https://www.egyptindependent.com/category/business/feed/", "business", "C3"),
     ("Jordan News", "https://www.jordannews.jo/rss", "regional", "C3"),
+    ("Shafaq News", "https://www.shafaq.com/rss/en", "regional", "C3"),
+    ("Mada Masr", "https://www.madamasr.com/en/feed/", "regional", "B3", 96),
+    ("Libya Review", "https://libyareview.com/feed/", "regional", "C3"),
     ("Syria Direct", "https://syriadirect.org/feed/", "regional", "C3"),
     ("The Syrian Observer", "https://syrianobserver.com/feed", "regional", "C3"),
     ("Palestine News Network", "https://english.pnn.ps/feed", "regional", "C3"),
@@ -114,6 +117,9 @@ FEEDS = [
     ("Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"),
     ("gCaptain", "https://gcaptain.com/feed/", "business", "B3"),
     ("Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"),
+    ("Seatrade Maritime News", "https://www.seatrade-maritime.com/rss.xml", "business", "B3"),
+    ("LNG Prime", "https://lngprime.com/feed/", "business", "C3"),
+    ("Breaking Defense", "https://breakingdefense.com/feed/", "business", "B3", 72),
     ("Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"),
     ("Iran International", "https://www.iranintl.com/en/feed", "partisan", "C3"),
     ("The Spectator Index", "https://bsky.app/profile/spectatorindexen.bsky.social/rss", "aggregator", "C3"),
@@ -130,6 +136,8 @@ FEEDS = [
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"),
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/africa/feed/rss.xml", "official", "A2"),
     ("UN Press", "https://press.un.org/en/rss.xml", "official", "A2"),
+    # Near East bureau releases: sanctions actions, joint statements and calls, straight from the department.
+    ("U.S. Department of State", "https://www.state.gov/rss-feed/near-east/feed/", "official", "A2", 168),
     ("OFSI", "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation.atom", "official", "A1"),
     ("Arab News", "https://www.arabnews.com/rss.xml", "regional", "B3"),
     ("Gulf Times", "https://www.gulf-times.com/rssFeed/2", "regional", "C3"),
@@ -163,7 +171,12 @@ FEEDS = [
     # is fetched). Zawya has no feed, so it gets its own query and the strictest relevance threshold.
     ("GN", G + "site:english.alarabiya.net+when:1d", "aggregator", None),
     ("GN", G + "site:zawya.com+(sukuk+OR+%22central+bank%22+OR+IPO+OR+Tadawul+OR+ADX+OR+DFM+OR+sanctions+OR+oil)+when:1d", "aggregator", None),
-    ("GN", G + "(site:thepeninsulaqatar.com+OR+site:timesofoman.com+OR+site:gdnonline.com+OR+site:kuwaittimes.com+OR+site:dohanews.co)+when:2d", "aggregator", None),
+    # One search per Gulf state. A search returns 100 results at most, so a shared query let Qatar and Kuwait crowd
+    # out Oman and Bahrain, whose papers publish no working feed of their own. Doha News is read directly.
+    ("GN", G + "site:thepeninsulaqatar.com+when:2d", "aggregator", None),
+    ("GN", G + "site:kuwaittimes.com+when:2d", "aggregator", None),
+    ("GN", G + "site:timesofoman.com+when:2d", "aggregator", None),
+    ("GN", G + "site:gdnonline.com+when:2d", "aggregator", None),
     ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
     # --- Defence and analysis (slower, deeper) ---
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
@@ -214,7 +227,7 @@ TRUSTED_OUTLETS |= {
     "Middle East Economic Digest", "MEED", "Fitch Ratings", "Moody's", "S&P Global Ratings", "DW", "DW.com",
     "Oman Observer", "Naharnet", "Global Trade Review", "Upstream Online",
     "Gulf Times", "Arab News", "Al Bawaba", "Iraqi News Agency", "Kurdistan24", "Shafaq News", "Egypt Today",
-    "Hellenic Shipping News", "Maritime Executive",
+    "Hellenic Shipping News", "Maritime Executive", "Libya Review", "LNG Prime",
 }
 OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI",
             "U.S. Department of State", "U.S. Central Command", "UKMTO", "EIA"}
@@ -324,7 +337,8 @@ def editorial_keep(title, source=""):
         return False
     # Local crime roundups often contain "arrest" or "seizure". Do not
     # mistake them for strategic security developments.
-    if re.search(r"\b(?:reckless driving|stolen vehicles?|drug cases?|bank card fraud|security campaign targeting .{0,20}farms)\b",
+    if re.search(r"\b(?:reckless driving|stolen vehicles?|drug cases?|bank card fraud|security campaign targeting .{0,20}farms|"
+                 r"wanted (?:suspects?|persons?|individuals)|(?:visa|residency|residence|labou?r law) violators?)\b",
                  title, re.I) and not (PUBLIC_DANGER.search(title) or ECONOMIC_STATECRAFT.search(title)):
         return False
     if ECONOMIC_STATECRAFT.search(title):
@@ -496,6 +510,10 @@ def report_tag(title, desc):
     tag = classify_scored(title, desc, TAGS, "Other")
     if tag == "Shipping" and re.search(r"\bgas transit\b", title, re.I):
         return "Energy"
+    # "Port blast" in Lebanese headlines is the 2020 Beirut explosion and its trial, not a maritime incident.
+    if tag == "Shipping" and re.search(r"\bport (?:blast|explosion)\b", title, re.I) and re.search(
+            r"\b(?:Beirut|Leban\w*|Aoun|Diab|2020)\b", title, re.I):
+        return "Politics"
     if tag in {"Energy", "Shipping", "Other"} and re.search(
             r"\b(?:olive|palm|sunflower|cooking|vegetable) oil\b|\bair freight\b", title, re.I):
         return "Markets"
@@ -1630,6 +1648,44 @@ def direct_countries(row):
     return WIRE_COUNTRIES.intersection(tag_geo(row["title"])[0])
 
 
+def gulf_floor(selected, capped_out, keep=lambda row: False):
+    """Give Gulf-state reports up to a tenth of the wire when the size limit pushed them out.
+
+    The wire is filled newest first, so on a heavy war-news day a day-old report about Kuwait, Oman or Bahrain loses
+    its place to the hundredth headline of the hour. The space comes from the outlets with the most reports, oldest
+    first, and only from rows that name no Gulf state. Age, relevance and per-outlet limits have already been applied."""
+    names_gulf = lambda row: bool(GCC_STATES.intersection(tag_geo(row["title"])[0]))
+    outlet = lambda row: row["source"].removesuffix(" (via Google News)")
+    queue = defaultdict(list)
+    # War reports already fill the wire, so markets, energy and politics go first.
+    for row in sorted(capped_out, key=lambda row: row.get("tag") == "Conflict"):
+        for country in sorted(GCC_STATES.intersection(tag_geo(row["title"])[0])):
+            queue[country].append(row)
+    # Round-robin by state, least-covered first, so the UAE and Saudi Arabia do not take every place.
+    held = {c: sum(c in tag_geo(row["title"])[0] for row in selected) for c in GCC_STATES}
+    limit, chosen = max(1, MAX_ITEMS // 10), []
+    while len(chosen) < limit and any(queue.values()):
+        country = min((c for c in queue if queue[c]), key=lambda c: (held[c], c))
+        row = queue[country].pop(0)
+        if any(row["url"] == x["url"] for x in chosen):
+            continue
+        chosen.append(row)
+        held[country] += 1
+    if not chosen:
+        return selected
+    counts = defaultdict(int)
+    for row in selected:
+        counts[outlet(row)] += 1
+    out = list(selected)
+    for i in reversed(range(len(out))):
+        if not chosen:
+            break
+        if counts[outlet(out[i])] > 5 and not names_gulf(out[i]) and not keep(out[i]):
+            counts[outlet(out[i])] -= 1
+            out[i] = chosen.pop(0)
+    return out
+
+
 def merge(new, old, now, reviews=None, blocked=()):
     byurl = {}
     seen_urls = {canonical_url(row.get("url")): row for row in old}
@@ -1730,6 +1786,7 @@ def merge(new, old, now, reviews=None, blocked=()):
     # order, up to five reports per outlet. Keep current review anchors and
     # the same age limits. Never displace a publisher's sole direct report.
     if len(capped) > MAX_ITEMS:
+        ranked = capped
         selected = capped[:MAX_ITEMS]
         def local(row):
             return row.get("label") == "regional" and not row["source"].endswith(" (via Google News)")
@@ -1770,7 +1827,10 @@ def merge(new, old, now, reviews=None, blocked=()):
             if replacement is None:
                 break
             selected[i] = replacement
-        capped = selected
+        held_urls = {row["url"] for row in selected}
+        sole = {selected[i]["url"] for i in protected}
+        capped = gulf_floor(selected, [row for row in ranked if row["url"] not in held_urls],
+                            keep=lambda row: row["url"] in sole or bool(reviews and reviewed(row)))
     return sorted(capped[:MAX_ITEMS] + slow, key=lambda x: x["t"], reverse=True)
 
 
@@ -2134,6 +2194,7 @@ CORPORATE = re.compile(r"\b(?:sells?|sold|buys?|acquires?|acquisition|stake in|m
 OPINION = re.compile(r"\b(?:must|should|needs? to) be\b.{0,80}\bsays\b|\bsays\b.{0,80}\b(?:must|should) be\b", re.I)
 # Smuggling of goods is law enforcement; smuggling of weapons is a security story.
 GOODS_SMUGGLING = re.compile(r"\bsmuggl\w*", re.I)
+ARMS_SALE = re.compile(r"\b(?:approves?|approved|clears?|cleared|signs?|signed)\b.{0,60}\b(?:sales?|package|deal|contract)\b", re.I)
 ARMS = re.compile(r"\b(?:weapons?|arms|missiles?|drones?|rockets?|explosives?|ammunition)\b", re.I)
 # An attack on Gulf territory, waters or energy assets is the core risk for this site's readers.
 GULF_TARGET = re.compile(
@@ -2206,6 +2267,8 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     if road_incident(full) or civil_disaster(full):
         level = min(level, 2)
     elif DISASTER.search(text) and not kinetic:
+        level = min(level, 3)
+    if ARMS_SALE.search(text) and not casualty_count(text):
         level = min(level, 3)
     if GOODS_SMUGGLING.search(text) and not ARMS.search(text):
         level = min(level, 2)
@@ -2595,6 +2658,33 @@ def select_events(ranked, limit):
     return [e for e in ranked if e["key"] in selected]
 
 
+LIVE_PAGE_TITLE = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:", re.I)
+FRESH_LEAD_SIZE, FRESH_LEAD_HOURS = 6, 8
+
+
+def lead_report(members):
+    """The report whose headline stands for the story: the event before reactions, round-ups and live pages, then the best
+    grade, then one that comes with its own text (so the headline and its summary match), then the earliest.
+    A long-running story is led from its latest hours, by the headline most of that reporting agrees with."""
+    title = lambda m: m.get("title", "")
+    # 2: a round-up or live page. 1: a reaction ("Arab Parliament condemns..."). 0: the event itself.
+    plain = lambda m: 2 if ROUNDUP_TITLE.search(title(m)) or LIVE_PAGE_TITLE.search(title(m)) else int(bool(STATEMENT_ONLY.search(title(m))))
+    text = lambda m: not str(m.get("summary") or m.get("snippet") or "").strip()
+    first = min(members, key=lambda m: (plain(m), grade_rank(m), text(m), m["_ts"]))
+    newest = max(m["_ts"] for m in members)
+    if len(members) < FRESH_LEAD_SIZE or newest - first["_ts"] <= timedelta(hours=FRESH_LEAD_HOURS):
+        return first
+    grade = grade_rank(first)[0]
+    recent = [m for m in members if newest - m["_ts"] <= timedelta(hours=FRESH_LEAD_HOURS)]
+    pool = [m for m in recent if not plain(m) and grade_rank(m)[0] == grade]
+    if len(recent) < 3 or not pool:
+        return first
+    words = {id(m): event_tokens(title(m)) for m in recent}
+    shared = lambda m: sum(len(words[id(m)] & words[id(o)]) / max(1, len(words[id(m)] | words[id(o)]))
+                           for o in recent if o is not m)
+    return min(pool, key=lambda m: (-round(shared(m), 3), grade_rank(m), text(m), m["_ts"]))
+
+
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     """Top clusters by rank = severity x source diversity x recency x best grade."""
     gn = " (via Google News)"
@@ -2603,7 +2693,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
         eligible_leads = [m for m in members if digest_eligible(m)]
-        lead = min(eligible_leads or members, key=lambda m: (bool(ROUNDUP_TITLE.search(m.get("title", ""))), grade_rank(m), m["_ts"]))
+        lead = lead_report(eligible_leads or members)
         profile = None
         if c["identity"]:
             # A weakly sourced claim cannot replace credible live coverage on Today.

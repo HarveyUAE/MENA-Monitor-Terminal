@@ -110,3 +110,10 @@ test("sameHeadline compares an exact report, not just its location or topic", ()
   const rows = [base,...copies].map((item,i)=>({...item, eventKey:"k"+i}));
   assert.equal(make(rows).api.wireEvents().length, 5, "presentation copies never pool evidence across published keys");
 });
+
+test("a statement headline never carries another speaker's summary", () => {
+  const head = "GCC Secretary-General Condemns Repeated Iranian Attacks on Kuwait";
+  assert.equal(WC.summaryMatches(head, "The UAE on Tuesday condemned an attack on Kuwait.", "UAE condemns attack"), false);
+  assert.equal(WC.summaryMatches(head, "The GCC chief condemned the attack.", "Gulf bloc condemns attack"), true);
+  assert.equal(WC.summaryMatches(head, "Text from the same report.", head), true);
+});

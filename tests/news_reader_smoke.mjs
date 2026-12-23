@@ -90,16 +90,16 @@ try {
     assert.equal(issue.origin,"https://github.com");
     assert.ok(issue.searchParams.get("body").includes("https://example.test/"));
     await reader.locator("details.event-more > summary").click();
-    // Open-by-default Intelligence Scorecard: Impact, Evidence, Timeline and Sources are immediately visible.
+    // The status line and the report list are visible without opening anything.
     assert.equal(await reader.locator("details.rd-more-detail").count(),0);
-    await reader.locator(".rd-scorecard").waitFor();
-    await reader.getByRole("heading",{name:"How it developed"}).waitFor();
+    await reader.locator(".rd-scorecard").waitFor({state:"attached"});
+    await reader.locator("#rdTlH").waitFor();
     assert.equal(await reader.locator(".rd-tl-item").count(),2);
     assert.equal(await reader.locator(".rd-tl-item").first().getAttribute("data-kind"),"first");
     assert.equal(await page.locator("#feed").count(),1, "the list stays behind the reader");
     // Jump straight to a section without changing history or placing the heading beneath a sticky bar.
     const storyAddress=page.url();
-    for(const id of ["rdTlH","rdEvH","rdWhyH","rdCovH","rdRelH","rdBrief"]){
+    for(const id of ["rdTlH","rdWhyH","rdRelH","rdBrief"]){
       await reader.locator(`.rd-jumps [data-rd-jump="${id}"]`).click();
       const head=await reader.locator("#"+id).boundingBox();
       const nav=await reader.locator(".rd-jumps").boundingBox();
@@ -112,9 +112,14 @@ try {
     await page.keyboard.press("Escape");
     assert.equal(await reader.locator("details.event-more").evaluate(el=>el.open),false);
     assert(await reader.isVisible());
-    // Reading order, headline down: what happened, why it matters, evidence, how it developed, who is reporting.
+    // Reading order, headline down: what happened, who reported it, what it affects, related stories; the method is folded last.
     const order = await reader.locator(".rd-sec-head > :is(h2, h3)").allTextContents();
-    assert.deepEqual(order.slice(0,4),["Impact","Evidence","How it developed","Who is reporting"]);
+    assert.deepEqual(order,["Reports","Impact","Related"]);
+    assert.equal(await reader.locator("details.rd-evidence").evaluate(el=>el.open),false);
+    // The summary is on the first screen, on a phone too.
+    await reader.locator('.rd-jumps [data-rd-jump="rdBrief"]').click();
+    const first=await reader.locator(".rd-what .story-summary").boundingBox();
+    assert(first.y+first.height<850*.75,`summary ends at ${first.y+first.height} of 850`);
     await reader.locator(".rd-what .story-summary").filter({hasText:summaryText}).waitFor();
     assert.match(await reader.locator(".rd-what .story-attribution").textContent(),/Summary by BBC News/);
     assert.equal(await reader.getByText("Headline only",{exact:true}).count(),0);
@@ -157,16 +162,16 @@ try {
     await page.reload();
     await page.locator("#storyReader .rd").waitFor();
     assert.equal(page.url(), storyUrl);
-    // Open-by-default Intelligence Scorecard remains immediately visible after deep-link reload.
-    await reader.locator(".rd-scorecard").waitFor();
-    await reader.getByRole("heading",{name:"How it developed"}).waitFor();
+    // The status line remains immediately visible after deep-link reload.
+    await reader.locator(".rd-scorecard").waitFor({state:"attached"});
+    await reader.locator("#rdTlH").waitFor();
     await page.keyboard.press("Escape");
     await reader.waitFor({state:"hidden"});
     assert.match(page.url(), /#wires(\/wire)?(\?|$)/, "closing a deep link lands on the list");
     // The old event route still works and renders the same reader as a page.
     await page.goto(new URL("#event/wire/"+encodeURIComponent("https://example.test/report-0"),base).href);
     await page.locator("#eventBriefBody .rd-scorecard").waitFor();
-    await page.getByRole("heading",{name:"How it developed"}).waitFor();
+    await page.locator("#rdTlH").waitFor();
     assert.equal(await page.locator(".rd-tl-item").count(),2);
     await page.getByRole("link",{name:"Back to News"}).waitFor();
     await page.goto(new URL("#wires",base).href);
@@ -194,8 +199,7 @@ try {
       const row = page.locator("#feed .sc").filter({hasText:title});
       await row.locator("a.sc-title").click();
       const reader2 = page.locator("#storyReader");
-      await reader2.locator(".rd-scorecard").waitFor();
-      await reader2.getByRole("heading",{name:"How it developed"}).waitFor();
+      await reader2.locator("#rdTlH").waitFor();
       assert.match(await reader2.locator(".rd-coverage").textContent(),/BBC News/);
       assert.equal(/distinct reporting origin/.test(await reader2.locator(".rd-evidence").textContent()),credit,url);
       await page.keyboard.press("Escape");
@@ -205,7 +209,7 @@ try {
     await page.route("**/data/feed.json", route => route.abort("failed"));
     const resilientRow = page.locator("#feed .sc").filter({hasText:"Oman announces ceasefire talks"});
     await resilientRow.locator("a.sc-title").click();
-    await page.locator("#storyReader .rd-scorecard").waitFor();
+    await page.locator("#storyReader .rd-coverage").waitFor();
     assert.equal(await page.locator("#storyReader").getByText("Story not found").count(), 0);
     await page.keyboard.press("Escape");
     await page.locator("#storyReader").waitFor({state:"hidden"});

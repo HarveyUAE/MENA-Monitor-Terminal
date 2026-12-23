@@ -106,7 +106,7 @@ for (const scheme of ["dark", "light"]) {
     // The section menu sticks to the top in the same way: skip the rows that are scrolled underneath it.
     await page.evaluate(() => {
       const edge = document.querySelector("#storyReader .rd-jumps")?.getBoundingClientRect().bottom || 0;
-      for (const row of document.querySelectorAll("#storyReader .rd-out-reports li"))
+      for (const row of document.querySelectorAll("#storyReader .rd-tl-item"))
         if (row.getBoundingClientRect().top < edge) row.setAttribute("data-under-nav", "");
     });
     await axe(page, L("reader"), "#storyReader");

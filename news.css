@@ -589,3 +589,8 @@ html.term #feed .sc-incident > div { border:0; padding-inline:0 }
 @media (max-width: 760px) { .news-bar .news-lenses { grid-column: 1 / -1; } }
 /* One row at this width: the lenses take the space left over and scroll inside it, so late-arriving text never wraps the bar. */
 @media (min-width: 1200px) { .news-bar { flex-wrap: nowrap; } .news-bar .news-lenses { flex: 1 1 0; } .news-bar #newsCount { flex: none; } }
+/* On a phone the status shares the tab row. One line, clipped, so "checking" never pushes the list down. */
+@media (max-width: 640px) {
+  html.term [data-view="wires"] .news-head .wire-status { flex: 1 1 0; min-inline-size: 0; justify-content: flex-end; }
+  html.term .view[data-view="wires"] .news-head .wire-status [data-wire-state] { min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+}

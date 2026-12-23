@@ -282,7 +282,8 @@
     if (m.set) touches.push(`<span class="impl-src"><a href="${esc(scnHref(m.scn))}">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
     else if (th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
     const touchRow = row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
-    rows.push(touchRow);
+    // In the story reader an event that touches nothing says so by leaving the row out.
+    if (!fold || m.indicators?.length && m.indicatorsSpecific !== false || m.signposts?.length || m.set) rows.push(touchRow);
 
     const exp = [];
     for (const g of m.exposure) {
@@ -314,14 +315,16 @@
       const one = t => `<span class="impl-date">${esc(shortDay(t.date))}</span> ${esc(t.label)} <span class="mute">(${when(t.date)})</span> `
         + (t.source === "calendar" ? `<span class="impl-src">${link(t.publisher || "calendar", t.url)}${t.status ? " · " + esc(t.status) : ""}</span>`
           : `<span class="impl-src">Scenario key date · <a href="#scenarios">${esc(voice(t.scenario || "scenario"))}</a></span>`);
-      rows.push(row("Next trigger", `<div>${one(first)}</div>${compact ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
-    } else rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
+      rows.push(row("Next trigger", `<div>${one(first)}</div>${compact || fold ? "" : rest.map(t => `<div class="mute">${t.source === "calendar" ? "Also dated" : "Then"}: ${one(t)}</div>`).join("")}`, "next"));
+    } else if (!fold) rows.push(row("Next trigger", '<span class="mute">No dated trigger on file for this theatre.</span>', "next"));
 
-    const table = compact ? "" : consequenceTable(m, th, fold);
+    const touched = m.indicatorsSpecific !== false && m.indicators?.length || m.signposts?.length;
+    const table = compact || fold && !touched && !m.triggers.length ? "" : consequenceTable(m, th, fold);
     const note = m.model?.note;
     const reports = m.input?.reports || {};
     const noteHtml = note ? `<p class="impl-note">${esc(stripIds(note.text))} ${note.refs.map(id => reports[id] ? link(reports[id].publisher || "source", reports[id].url) : "").filter(Boolean).join(" · ")}</p>` : "";
     const foldHtml = foldRows.length ? `<details class="impl-more impl-fold"><summary>Exposed countries and markets (${foldRows.length})</summary><dl class="impl-rows">${foldRows.join("")}</dl></details>` : "";
+    if (fold && !table && !rows.length && !noteHtml && !foldHtml) return "";
     return `<section class="impl" data-implications="ready" data-prov="automated">${heading}${table}<dl class="impl-rows">${rows.join("")}</dl>${noteHtml}${foldHtml}</section>`;
   }
 
@@ -350,8 +353,8 @@
       : `<p class="impl-verdict" data-change="none"><strong>Assessment:</strong> no change. This event does not meet any scenario indicator or signpost on its own.</p>`;
     const body = `<div class="impl-table-wrap"><table class="impl-table"><thead><tr><th scope="col">Affected issue</th><th scope="col">What you need to know</th><th scope="col">What would justify an update</th></tr></thead><tbody>${
       rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    // In the story reader the verdict stays in view and the issue-by-issue table folds: it is the audit trail, not the headline.
-    return fold ? `${verdict}<details class="impl-more impl-issues"><summary>Issue by issue: what would change the assessment (${rows.length})</summary>${body}</details>` : verdict + body;
+    // In the story reader the indicators and next date stay in view; the issue-by-issue audit trail folds.
+    return fold ? `<details class="impl-more impl-issues"><summary>What would change the assessment (${rows.length})</summary>${verdict}${body}</details>` : verdict + body;
   }
 
   async function fill(el, input, opts) {
