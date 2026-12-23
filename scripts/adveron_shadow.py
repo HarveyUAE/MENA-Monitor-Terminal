@@ -14,6 +14,8 @@ from urllib.parse import urlencode
 PILOT = "mena-trends-v1"
 LIFETIME = 20
 DAILY = 2
+APPROVAL_SECONDS = 5400
+REQUEST_SECONDS = 20
 MAX_BYTES = 1_000_000
 BALANCE = "https://api.adveron.com/v1/balance"
 INTEREST = "https://api.adveron.com/v1/discover/trends/interest"
@@ -77,13 +79,28 @@ def connect(path):
     return sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=2)
 
 
+def approved_at(approval, now):
+    return (now.utcoffset() == timedelta(0) and type(approval.checked_at) is int
+            and 0 <= now.timestamp() - approval.checked_at < APPROVAL_SECONDS)
+
+
 def check_window(db, now, key_expires):
     [(pilot, start, end)] = db.execute("SELECT id, starts, expires FROM pilot")
-    if (pilot != PILOT or type(start) is not int or type(end) is not int
+    if (now.utcoffset() != timedelta(0) or pilot != PILOT or type(start) is not int or type(end) is not int
             or type(key_expires) is not int or not 0 < end - start <= 30 * 86400
-            or not start <= now.timestamp() < min(end, key_expires) - 60
-            or (now + timedelta(seconds=60)).date() != now.date()):
+            or now.timestamp() < start):
         raise ValueError("outside safe window")
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+    cutoff = min(end, key_expires, midnight.timestamp()) - 60
+    if now.timestamp() >= cutoff:
+        raise ValueError("outside safe window")
+    return cutoff
+
+
+def check_dispatch(now, approval, reserved_day, start, deadline):
+    if (not approved_at(approval, now) or now.date().isoformat() != reserved_day
+            or not start <= now.timestamp() < deadline):
+        raise ValueError("dispatch outside reservation")
 
 
 def reserve(path, clock, country, key_expires):
@@ -94,8 +111,6 @@ def reserve(path, clock, country, key_expires):
             raise ValueError("unsupported journal")
         db.execute("BEGIN IMMEDIATE")
         now = clock()
-        if now.utcoffset() != timedelta(0):
-            raise ValueError("UTC required")
         check_window(db, now, key_expires)
         day = now.date().isoformat()
         token = token_for(country, day)
@@ -124,12 +139,25 @@ def finish(path, token, state):
             raise ValueError("lost reservation")
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON field")
+        obj[key] = value
+    return obj
+
+
+def reject_constant(_):
+    raise ValueError("invalid JSON constant")
+
+
 def decode(response, expected_charge):
     # Private transport contract: status, all charge header values, capped bytes.
     status, charges, body = response
     if status != 200 or charges != [str(expected_charge)] or len(body) > MAX_BYTES:
         raise ValueError("unconfirmed response")
-    return json.loads(body)["data"]
+    return json.loads(body, object_pairs_hook=unique_object, parse_constant=reject_constant)["data"]
 
 
 def validate_balance(response):
@@ -174,16 +202,38 @@ def evaluate(*, live=False, approval=Approval(), verified_store=None, credential
         return dict(out, status="private_runner_required")
     token = None
     try:
-        if type(approval.checked_at) is not int or not 0 <= clock().timestamp() - approval.checked_at <= 5400:
+        if not approved_at(approval, clock()):
             return dict(out, status="ineligible")
         path = verified_store()  # trusted adapter only, never a dispatch input
         if not path or send is None or credential is None:
             return dict(out, status="unconfigured")
         with closing(connect(path)) as db:
             check_window(db, clock(), approval.key_expires)
+        if not approved_at(approval, clock()):
+            return dict(out, status="ineligible")
         key = credential()
         if not isinstance(key, str) or not key or not key.isascii() or not key.isprintable() or " " in key:
             return dict(out, status="credential_unavailable")
+        if not approved_at(approval, clock()):
+            return dict(out, status="ineligible")
+
+        def dispatch(url, request_headers, reserved_day, counter):
+            with closing(connect(path)) as db:
+                start = clock()
+                cutoff = check_window(db, start, approval.key_expires)
+            if start.date().isoformat() != reserved_day or not approved_at(approval, start):
+                raise ValueError("expired reservation")
+            # A pause must never restart the timeout. The sender must enforce
+            # this same exclusive UTC deadline at the wire and during reads.
+            deadline = min(start.timestamp() + REQUEST_SECONDS, cutoff,
+                           approval.checked_at + APPROVAL_SECONDS)
+            check_dispatch(clock(), approval, reserved_day, start.timestamp(), deadline)
+            out[counter] += 1
+            response = send(url, request_headers, deadline=deadline)
+            # Even a valid response is ambiguous after the deadline.
+            check_dispatch(clock(), approval, reserved_day, start.timestamp(), deadline)
+            return response
+
         headers = {"Authorization": "Bearer " + key, "Accept": "application/json"}
         for country in COUNTRIES[:DAILY]:
             day, token = reserve(path, clock, country, approval.key_expires)
@@ -192,17 +242,10 @@ def evaluate(*, live=False, approval=Approval(), verified_store=None, credential
             out["creditsReserved"] += 1
             out["mode"] = "shadow"
             if not out["balanceAttempts"]:
-                out["balanceAttempts"] += 1
-                validate_balance(send(BALANCE, headers))
-            # A balance lookup or a stalled process can cross the slot boundary.
-            with closing(connect(path)) as db:
-                now = clock()
-                check_window(db, now, approval.key_expires)
-                if now.date().isoformat() != day or not 0 <= now.timestamp() - approval.checked_at <= 5400:
-                    raise ValueError("slot expired")
+                validate_balance(dispatch(BALANCE, headers, day, "balanceAttempts"))
             url = INTEREST + "?" + urlencode(query(country))
-            out["searchAttempts"] += 1
-            valid, partial = metrics(send(url, {**headers, "Idempotency-Key": token}), country)
+            response = dispatch(url, {**headers, "Idempotency-Key": token}, day, "searchAttempts")
+            valid, partial = metrics(response, country)
             out["creditsConfirmed"] += 1
             out["validBuckets"] += valid
             out["partialBuckets"] += partial

@@ -26,7 +26,7 @@ def response(data, charge="1"):
     return 200, [charge], json.dumps({"data": data, "meta": {"request_id": "private-id"}}).encode()
 
 
-def fixture(url, headers):
+def fixture(url, headers, *, deadline=None):
     if url == a.BALANCE:
         return response({"total_spendable": 100, "overage_debt": 0}, "0")
     country = parse_qs(urlsplit(url).query)["country"][0]
@@ -117,6 +117,7 @@ class AdveronTest(unittest.TestCase):
             "unverified", "corroboration", "productionReady", "productionWrites",
         })
         self.assertEqual(self.send.call_count, 3)
+        self.assertEqual([c.kwargs["deadline"] for c in self.send.call_args_list], [START + 20] * 3)
         self.assertEqual(self.send.call_args_list[0].args[0], "https://api.adveron.com/v1/balance")
         for country, call in zip(("AE", "SA"), self.send.call_args_list[1:]):
             url, headers = call.args
@@ -171,8 +172,135 @@ class AdveronTest(unittest.TestCase):
         self.assertEqual(self.run_shadow()["status"], "circuit_open")
         self.assertEqual(self.send.call_count, 2)
 
+    def test_sender_refuses_paused_search_at_wire(self):
+        self.now = NOW.replace(hour=23, minute=58, second=55)
+        expected = self.now.timestamp() + 5  # UTC midnight less the safety margin
+        dispatched = []
+
+        def guarded(url, headers, *, deadline):
+            if url != a.BALANCE:
+                self.now += timedelta(seconds=65)
+            if self.now.timestamp() >= deadline:
+                raise TimeoutError
+            dispatched.append(url)
+            return fixture(url, headers)
+
+        self.send.side_effect = guarded
+        out = self.run_shadow()
+        self.assertEqual([c.kwargs["deadline"] for c in self.send.call_args_list], [expected] * 2)
+        self.assertEqual(dispatched, [a.BALANCE])
+        self.assertEqual(out["status"], "circuit_open")
+        self.assertEqual(self.run_shadow()["status"], "circuit_open")
+        self.assertEqual(self.send.call_count, 2)
+
+    def test_reservation_day_changes_before_preflight(self):
+        self.now = NOW.replace(hour=23, minute=58)
+        self.check_paused_reservation(120, int(self.now.timestamp()))
+
+    def test_approval_expires_after_reservation_before_preflight(self):
+        self.check_paused_reservation(1, START - 5399)
+
+    def check_paused_reservation(self, seconds, checked_at):
+        reserve = a.reserve
+
+        def delayed(*args):
+            result = reserve(*args)
+            self.now += timedelta(seconds=seconds)
+            return result
+
+        with patch.object(a, "reserve", side_effect=delayed):
+            out = self.run_shadow(checked_at=checked_at)
+        self.assertEqual(out["status"], "circuit_open")
+        self.assertEqual(out["creditsReserved"], 1)
+        self.assertEqual(out["balanceAttempts"], 0)
+        self.assertEqual(self.run_shadow()["status"], "circuit_open")
+        self.send.assert_not_called()
+
+    def test_approval_deadline_bounds_preflight_and_search(self):
+        def delayed(url, headers, *, deadline):
+            self.now += timedelta(seconds=1)
+            return fixture(url, headers)
+
+        self.send.side_effect = delayed
+        out = self.run_shadow(checked_at=START - 5398)
+        self.assertEqual([c.kwargs["deadline"] for c in self.send.call_args_list], [START + 2] * 2)
+        self.assertEqual(out["status"], "circuit_open")
+        self.assertEqual(out["creditsConfirmed"], 0)
+        self.assertEqual(self.run_shadow()["status"], "circuit_open")
+
+    def test_key_margin_bounds_dispatch(self):
+        self.assertEqual(self.run_shadow(key_expires=START + 65)["status"], "completed")
+        self.assertEqual([c.kwargs["deadline"] for c in self.send.call_args_list], [START + 5] * 3)
+
+    def test_midnight_pause_inside_sender_blocks_restart(self):
+        self.now = NOW.replace(hour=23, minute=58)
+        dates = []
+
+        def delayed(url, headers, **kwargs):
+            if url != a.BALANCE:
+                if len(dates) == 1:
+                    self.now += timedelta(minutes=2)
+                # Simulate a noncompliant sender returning success after midnight.
+                dates.append(self.now.date())
+            return fixture(url, headers)
+
+        self.send.side_effect = delayed
+        first = self.run_shadow()
+        restart = self.run_shadow()
+        self.assertLessEqual(dates.count(self.now.date()), 2, dates)
+        self.assertEqual(first["status"], "circuit_open")
+        self.assertEqual(first["creditsConfirmed"], 1)
+        self.assertEqual(restart["status"], "circuit_open")
+        self.assertEqual(len(dates), 2)
+
+    def slow_setup(self, adapter, result):
+        def delayed():
+            self.now += timedelta(seconds=2)
+            return result
+
+        adapter.side_effect = delayed
+        out = self.run_shadow(checked_at=START - 5399)
+        self.assertEqual(out["balanceAttempts"], 0)
+        self.send.assert_not_called()
+
+    def test_approval_expires_during_store_check(self):
+        self.slow_setup(self.store, self.path)
+        self.loader.assert_not_called()
+
+    def test_approval_expires_during_credential_load(self):
+        self.slow_setup(self.loader, FAKE)
+
+    def test_duplicate_balance_blocks_search_and_restart(self):
+        body = br'{"data":{"overage_debt":1,"overage_\u0064ebt":0,"total_spendable":100}}'
+        self.send.return_value = (200, ["0"], body)
+        self.send.side_effect = None
+        self.assertEqual(self.run_shadow()["status"], "circuit_open")
+        self.assertEqual(self.run_shadow()["status"], "circuit_open")
+        self.send.assert_called_once()
+
+    def test_conflicting_fields_and_nonstandard_constants(self):
+        balance = fixture(a.BALANCE, {})[2]
+        search = fixture(a.INTEREST + "?country=AE", {})[2]
+        for field, conflict in ((b'total_spendable', b'0'), (b'overage_debt', b'1'),
+                                (b'q', b'"wrong"'), (b'country', b'"XX"'), (b'since', b'"1d"'),
+                                (b'value', b'101'), (b'is_partial', b'null'), (b'start', b'false'),
+                                (b'data', b'null'), (b'request_id', b'null')):
+            free = field in (b'total_spendable', b'overage_debt')
+            original = balance if free else search
+            key = b'"' + field + b'":'
+            body = original.replace(key, key + conflict + b',' + key, 1)
+            self.assertNotEqual(original, body)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                if free:
+                    a.validate_balance((200, ["0"], body))
+                else:
+                    a.metrics((200, ["1"], body), "AE")
+        for constant in (b'NaN', b'Infinity', b'-Infinity'):
+            with self.subTest(constant=constant), self.assertRaises(ValueError):
+                a.decode((200, ["1"], search.replace(b'"private-id"', constant)), 1)
+
     def test_expiry_during_preflight(self):
-        def stall(url, headers):
+        def stall(url, headers, *, deadline):
             self.now += timedelta(minutes=3)
             return fixture(url, headers)
 
