@@ -1,6 +1,96 @@
 {
- "generated": "2026-12-23T20:45:47Z",
+ "generated": "2026-12-23T21:01:04Z",
  "alerts": [
+  {
+   "key": "871e9abedb",
+   "eventId": "871e9abedb",
+   "title": "LNG Glut Pushed Back as Qatar’s Export Disruptions Drag Into 2027",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T21:00:00Z",
+   "updated": "2026-12-23T21:00:00Z",
+   "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html"
+  },
+  {
+   "key": "12ece5cf14",
+   "eventId": "12ece5cf14",
+   "title": "Three more violating tankers catch fire east of Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T12:48:25Z",
+   "updated": "2026-12-23T20:59:38Z",
+   "url": "https://en.irna.ir/news/86357526/Three-more-violating-tankers-catch-fire-east-of-Strait-of-Hormuz"
+  },
+  {
+   "key": "444d1468d7",
+   "eventId": "4a15354001",
+   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T13:57:56Z",
+   "updated": "2026-12-23T20:47:12Z",
+   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
+  },
   {
    "key": "775cfe68f9",
    "eventId": "775cfe68f9",
@@ -156,38 +246,6 @@
    "first": "2026-12-23T13:34:00Z",
    "updated": "2026-12-23T19:56:04Z",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOakhqS29GM2kydk1sLW1ySnZTalUxRGpMRFBkVDhOV2ZsdllrTU9XM1ZpSDB2SFhvMHlWRXM4RV9XZmhNWDNzTk1zcW1CM3p2bkZvN3VhWDRuZ2dDbFNJaG9NOXNMTVFRekcxRDlKMlQyekh2dS1vMUN2eFd1ZDZQcHVWRzVpVTR1QU1wUkZjRFFvMU5lcGlNMlFwcEtsUnU1VXpFV3RpY9IBrAFBVV95cUxPTGo5Z1YweHdnaG82eDhIYVhfVmNEcDVQMnd0dVFHb1pXckVwYURrbUg4djU4UnUwMDV0eGxOcU1iTktZMF8zV0txalNGdkxuM2pXREVmakQteHlUUmRDcjJBOFVfRXpsVGZTUW0wWDh0aXRtaVE1YzYtTmY4bHNlXzdjSzVRajUwQ0IwXzhyb29yYW9BMVBreGFiN29CS0t3OHBzbW5fR3kzTUNq?oc=5"
-  },
-  {
-   "key": "e8e61c6f81",
-   "eventId": "e8e61c6f81",
-   "title": "US judge temporarily blocks Trump effort to deport Somali refugees",
-   "theatre": "nile",
-   "tag": "Humanitarian",
-   "countries": [
-    "SO",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 2,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T18:59:55Z",
-   "updated": "2026-12-23T19:56:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS0t1S3dFQm4xQ01WMkhqRWhrbTdqY3JxMHViN3R6Mk1sUkdsbFpOV0lQdDlDSlF4UjNTdGdwSW1odDBPcnRiT2dOTFF5bW50UlVjZktVYmZYYkxTdm1wSmJOV0dweWk0ZWFVWjhHMkRBSUZ5RmtTRVBOSzhxb3R5MlpBa092aXdKaTNRSkRXcFFHLUdLc0xxSHpZR3ZLVjlDVXFCU2h6eGM?oc=5"
   },
   {
    "key": "25aa874803",
@@ -405,67 +463,6 @@
    "url": "https://shafaq.com/en/Iraq/Sources-Iran-sets-conditions-to-halt-attacks-on-Iraqi-oil-tankers"
   },
   {
-   "key": "444d1468d7",
-   "eventId": "4a15354001",
-   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T13:57:56Z",
-   "updated": "2026-12-23T19:07:51Z",
-   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
-  },
-  {
-   "key": "efa0b52bb3",
-   "eventId": "efa0b52bb3",
-   "title": "Iraq successfully tests anti-drone system",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T18:55:22Z",
-   "updated": "2026-12-23T18:55:22Z",
-   "url": "https://www.iraqinews.com/iraq-war/iraq-successfully-tests-anti-drone-system/"
-  },
-  {
    "key": "5298cf639b",
    "eventId": "b458280f0b",
    "title": "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf",
@@ -496,96 +493,6 @@
    "first": "2026-12-22T19:37:33Z",
    "updated": "2026-12-23T18:50:32Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5"
-  },
-  {
-   "key": "7ec25af430",
-   "eventId": "7ec25af430",
-   "title": "Libya Seeks to Lift EU Ban on Its Airlines",
-   "theatre": "libya",
-   "tag": "Politics",
-   "countries": [
-    "LY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T18:50:20Z",
-   "updated": "2026-12-23T18:50:20Z",
-   "url": "https://english.aawsat.com/node/5356151"
-  },
-  {
-   "key": "be98b7a684",
-   "eventId": "be98b7a684",
-   "title": "A Brotherhood Beyond Borders: HRH Crown Prince meets UAE FM",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "AE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T18:48:31Z",
-   "updated": "2026-12-23T18:48:31Z",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ndGxqbUcxOUFuUFA1UGl1QVZMVWJvWE15Rk5ZYm9GaklsOElneGw1ekowdnFBX253aThmdjk0LXpRZXBUVXpwbUU0c1RId3lZWkg4NkthUkxiSU1McUNJOGtnQTNqSURBaE9GZTgwVnpETXVmS2lBMw?oc=5"
-  },
-  {
-   "key": "42c267482b",
-   "eventId": "42c267482b",
-   "title": "HRH holds talks with UAE Deputy PM on strengthening bilateral ties",
-   "theatre": "gulf",
-   "tag": "Negotiations",
-   "countries": [
-    "AE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T18:47:54Z",
-   "updated": "2026-12-23T18:47:54Z",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQem5ia1hYMW1HOUgtendXUV9uTE8xc0FIWjc0U3lHYUxKa0FGdHJ0OTkzTm5fWXJKRndFN1NSXy1DazZOWUZVM0lMd2NrV1lCSXZNeW1GZ1VCNHdzb1RXb0VZdFlEVnBzVVpuM0xkWW5JenRPajd1aUxEWmpHZ3BHVkloSmoyMjVVNzNPclRGMTNCTlVwazR4Rw?oc=5"
   },
   {
    "key": "60a1f18fa9",
@@ -930,6 +837,99 @@
    "first": "2026-12-22T06:03:33Z",
    "updated": "2026-12-23T16:25:14Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=61747889-5225-4b26-b896-167fb8bea568"
+  },
+  {
+   "key": "5517081847",
+   "eventId": "5517081847",
+   "title": "Shipowners refuse Fujairah orders as Iranian attacks trigger charter disputes",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Lloyd's List"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T15:37:56Z",
+   "updated": "2026-12-23T15:37:56Z",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVBQYmVWVU5ONGZHQ0M3akh2dUFqM2pXSTdLeXZ2ekNhdG1mWVhuT2F4N21kYlNQUUNpakdUandkVmM4UlEwaHJQVk1lY3BBeGNtNFB1UVdodk1Gd2JXdE8tMDNOWkhHNTFVVFdMT1hfZV9ZV3pTalR3WEhINnJ1UzF2TV9hTkhPZjU2RkVVbFphUkM0NVBBc1Y3dFhtWTVMeUlFYmtDQnQ1YzFyWWhLV05SLTk?oc=5"
+  },
+  {
+   "key": "e248373b78",
+   "eventId": "e248373b78",
+   "title": "Two vessels in Iraqi waters targeted amid growing maritime attacks",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T15:05:18Z",
+   "updated": "2026-12-23T15:05:18Z",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZDZ4LTF1WGFVYnlYcUpHLTJVY0VuU1ZiSDZ3REluVnJkcjByY0lnYmVSNnJCaGtzZ2RRZEV3TENaS0pOVjJBU3BLSk1Mak1ZbTNSWWlfamszZnFVeHh4NVBxeld5dUh2REpTRDVtZVZzc1JWQ05SZWozY0k2S1RDSFBPOHY0RjNJVU04WnFNOE1DN2QxbXpQMzJtaHh4WUlKV1BfOEk1OWYzQTVGM0JuclR3WHgxOUdjeHJTbw?oc=5"
+  },
+  {
+   "key": "fff11df363",
+   "eventId": "fff11df363",
+   "title": "Türkiye, Saudi Arabia seek closer defense ties through joint production",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "TR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News",
+     "The New Arab"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T06:36:00Z",
+   "updated": "2026-12-23T13:39:05Z",
+   "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
   }
  ]
 }
