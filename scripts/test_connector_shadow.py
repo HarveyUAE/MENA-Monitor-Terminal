@@ -10,11 +10,12 @@ import connector_shadow as c
 NOW = datetime(2026, 12, 23, 18, tzinfo=timezone.utc)
 URL = "https://www.spa.gov.sa/en/N2763298"
 QATAR = "https://www.qatarenergy.qa/en/MediaCenter/Pages/newsdetails.aspx?ItemId=3933"
+TITLE = "Kuwait Strongly Condemns Houthi Drone Attack on Jazan Port Pier"
 ENV = {"MENA_CONNECTOR_SHADOW_ENABLED": "true", "EXA_API_KEY": "test-exa"}
 
 
 def event(i, theatre="gulf", **extra):
-    return {"eventId": f"event_{i:03}", "evidenceRevision": f"revision_{i:03}", "title": f"Official announcement number {i}",
+    return {"eventId": f"event_{i:03}", "evidenceRevision": f"revision_{i:03}", "title": TITLE,
             "theatre": theatre, "last": c.iso(NOW), "digestEligible": True, "primaryRecords": [], **extra}
 
 
@@ -26,12 +27,18 @@ def feed(events=None, **extra):
 def mocked(url, headers, body=None):
     if url == c.EXA:
         return {"results": [{"url": URL, "publishedDate": "2026-12-23",
-                             "title": "private title", "text": "article body", "highlights": ["excerpt"]}, {"url": "https://evil.example/secret"},
+                             "title": TITLE + " private", "text": "article body", "highlights": ["excerpt"]}, {"url": "https://evil.example/secret"},
                             {"url": URL}, {"url": QATAR, "publishedDate": "2026-06-01"}], "highlights": ["never export"]}
     raise AssertionError("unexpected request")
 
 
 class ConnectorTest(unittest.TestCase):
+    def setUp(self):
+        # The free official feeds are read over the network; every test here starts with them empty.
+        patcher = patch.object(c.official, "collect", return_value=([], []))
+        self.collect = patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_disabled_never_calls(self):
         for env, live in ((ENV, False), ({"EXA_API_KEY": "test-exa"}, True)):
             out = c.evaluate(feed(), NOW, env, live, lambda *args: self.fail("network call"))
@@ -77,10 +84,14 @@ class ConnectorTest(unittest.TestCase):
                                ("0001-01-01T00:00:00+01:00", "unknown"), ("2026-12-23", "day"),
                                ("2026-12-23T10:30:00Z", "provider_reported")):
             with self.subTest(raw=raw):
-                send = Mock(return_value={"results": [{"url": URL, "publishedDate": raw}]})
-                candidate = c.evaluate(feed(), NOW, ENV, True, send)["events"][0]["candidates"][0]
+                send = Mock(return_value={"results": [{"url": URL, "publishedDate": raw, "title": TITLE}]})
+                row = c.evaluate(feed(), NOW, ENV, True, send)["events"][0]
+                if precision == "unknown":  # without a date the page cannot be tied to the event
+                    self.assertEqual(row["candidates"], [])
+                    self.assertEqual(row["rejected"]["differentStory"], 1)
+                    continue
+                candidate = row["candidates"][0]
                 self.assertEqual(candidate["datePrecision"], precision)
-                self.assertEqual(candidate["publishedDate"] is None, precision == "unknown")
                 self.assertEqual(candidate["status"], "unverified_discovery")
 
     def test_hold_malformed_or_active(self):
@@ -124,9 +135,10 @@ class ConnectorTest(unittest.TestCase):
                 "eventId": "event_001", "evidenceRevision": "revision_001", "theatre": "gulf",
                 "status": "unverified_discovery",
                 "candidates": [{"url": URL, "publishedDate": "2026-12-23T00:00:00Z", "datePrecision": "day",
-                                "status": "unverified_discovery", "corroboration": False, "productionReady": False}],
+                                "status": "unverified_discovery", "corroboration": False, "productionReady": False, "share": 0.9}],
+                "rejected": {"unusable": 2, "language": 0, "duplicate": 1, "differentStory": 0},
             }])
-            for value in ("obsolete-secret", "test-exa", "private title", "article body", "excerpt", "never export"):
+            for value in ("obsolete-secret", "test-exa", "Condemns", "article body", "excerpt", "never export"):
                 self.assertNotIn(value, json.dumps(out))
             self.assertFalse(out["productionWrites"])
 
@@ -142,7 +154,7 @@ class ConnectorTest(unittest.TestCase):
 
     def test_empty_and_bounded_results(self):
         for count in (0, 8):
-            results = [{"url": URL + str(i)} for i in range(count)]
+            results = [{"url": URL + str(i), "publishedDate": "2026-12-23", "title": TITLE} for i in range(count)]
             out = c.evaluate(feed(), NOW, ENV, True, lambda *args: {"results": results})
             row = out["events"][0]
             self.assertEqual(len(row["candidates"]), min(count, 5))
@@ -156,6 +168,7 @@ class ConnectorTest(unittest.TestCase):
         self.assertNotIn("sensitive error", json.dumps(out))
         send = Mock(side_effect=mocked)
         out = c.evaluate(feed([event(i) for i in range(30)]), NOW, ENV, True, send)
+        self.assertEqual(out["eligible"], 30)
         self.assertEqual(out["requests"], {"exa": 10})
         self.assertEqual(send.call_count, 10)
 
@@ -182,6 +195,50 @@ class ConnectorTest(unittest.TestCase):
             self.assertEqual(out["events"], [])
             self.assertEqual(out["fmp"]["requests"], 0)
             self.assertFalse(out["productionWrites"])
+
+    def test_unrelated_translated_and_repeated_results_are_counted_not_listed(self):
+        day = {"publishedDate": "2026-12-23"}
+        results = [{"url": URL, "title": TITLE, **day},
+                   {"url": URL.replace("www.", ""), "title": TITLE, **day},
+                   {"url": URL + "1", "title": "الكويت تدين الهجوم على ميناء جازان", **day},
+                   {"url": URL + "2", "title": "Al-Baha University Ranks First in Arab World in Three Indicators", **day},
+                   {"url": URL + "3", **day}]
+        out = c.evaluate(feed(), NOW, ENV, True, lambda *args: {"results": results})
+        row = out["events"][0]
+        self.assertEqual([x["url"] for x in row["candidates"]], [URL])
+        self.assertEqual(row["rejected"], {"unusable": 0, "language": 1, "duplicate": 1, "differentStory": 2})
+
+    def test_free_match_is_reported_and_not_searched_again(self):
+        self.collect.return_value = ([{"host": "spa.gov.sa", "kind": "state", "title": TITLE, "published": NOW,
+                                       "url": "https://news.google.com/a"}], [])
+        other = event(2, title="Lebanon cabinet approves new banking reform law after long debate")
+        send = Mock(return_value={"results": []})
+        out = c.evaluate(feed([event(1), other]), NOW, ENV, True, send)
+        self.assertEqual([e["eventId"] for e in out["officialFeeds"]["events"]], ["event_001"])
+        self.assertEqual([e["eventId"] for e in out["events"]], ["event_002"])
+        send.assert_called_once()
+
+    def test_unreadable_free_source_stops_paid_searches(self):
+        self.collect.return_value = ([], ["wam.ae"])
+        out = c.evaluate(feed(), NOW, ENV, True, lambda *args: self.fail("paid call without a baseline"))
+        self.assertEqual(out["status"], "baseline_incomplete")
+        self.assertEqual(out["requests"], {"exa": 0})
+
+    def test_free_sources_run_without_an_exa_key_but_never_in_plan_mode(self):
+        env = {"MENA_CONNECTOR_SHADOW_ENABLED": "true"}
+        c.evaluate(feed(), NOW, env, False)
+        self.collect.assert_not_called()
+        out = c.evaluate(feed(), NOW, env, True, lambda *args: self.fail("network call"))
+        self.collect.assert_called_once()
+        self.assertEqual(out["officialFeeds"]["status"], "complete")
+
+    def test_scorecard_keeps_counts_but_no_paid_provider_urls(self):
+        out = c.evaluate(feed(), NOW, ENV, True, Mock(side_effect=mocked))
+        card = c.scorecard(out)
+        self.assertEqual(card["exa"], {"searches": 1, "eventsAdded": ["event_001"],
+                                       "rejected": {"unusable": 2, "language": 0, "duplicate": 1, "differentStory": 0}})
+        self.assertNotIn(URL, json.dumps(card))
+        self.assertIn("| Added by Exa (1 searches) | 1 |", c.markdown(card))
 
     def test_fmp_no_quote_redistribution(self):
         data = [{"symbol": "BZUSD", "price": 88.67, "timestamp": NOW.timestamp()}]

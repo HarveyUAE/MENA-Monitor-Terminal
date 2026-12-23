@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+import official_matches as official
 import safe_http
 
 EXA = "https://api.exa.ai/search"
@@ -100,8 +101,14 @@ def candidate_url(value):
     return urlunsplit(("https", p.hostname, p.path, query, ""))
 
 
-def plan_events(feed, now, held_raw="", limit=MAX_EVENTS):
-    """Fail closed on hold, stale snapshot, bad schema, or model-only inputs."""
+def record_key(url):
+    """One key per record: SPA and the ministries serve the same page with and without www."""
+    p = urlsplit(url)
+    return (p.hostname.removeprefix("www."), p.path.rstrip("/"), p.query)
+
+
+def eligible_events(feed, now, held_raw=""):
+    """Every recent event without a primary record. Fail closed on hold, stale snapshot or bad schema."""
     if held_raw.strip():
         try:
             holds = json.loads(held_raw)
@@ -122,8 +129,11 @@ def plan_events(feed, now, held_raw="", limit=MAX_EVENTS):
         return [], "snapshot_unavailable_or_stale"
     if not isinstance(feed.get("events"), list):
         return [], "invalid_events"
-    groups = defaultdict(deque)
-    seen = set()
+    headlines = defaultdict(list)
+    for item in feed.get("items") or []:
+        if isinstance(item, dict) and isinstance(item.get("title"), str):
+            headlines[item.get("eventId")].append(item["title"])
+    rows, seen = [], set()
     for event in feed["events"]:
         if not isinstance(event, dict) or not event.get("digestEligible") or event.get("primaryRecords") != []:
             continue
@@ -137,8 +147,17 @@ def plan_events(feed, now, held_raw="", limit=MAX_EVENTS):
                 or eid in seen):
             continue
         seen.add(eid)
-        groups[theatre].append({"eventId": eid, "evidenceRevision": rev, "title": title,
-                                "theatre": theatre, "last": iso(last)})
+        first = parse_time(event.get("first"))
+        rows.append({"eventId": eid, "evidenceRevision": rev, "title": title, "theatre": theatre,
+                     "first": min(first, last) if first else last, "last": last,
+                     "headlines": [title, *headlines[eid]]})
+    return rows, "ready"
+
+
+def select_events(rows, limit=MAX_EVENTS):
+    groups = defaultdict(deque)
+    for row in rows:
+        groups[row["theatre"]].append(row)
     # Preserve feed ordering inside each theatre; round-robin gives quieter theatres a slot.
     result = []
     limit = max(0, min(MAX_EVENTS, limit))
@@ -149,11 +168,16 @@ def plan_events(feed, now, held_raw="", limit=MAX_EVENTS):
                 del groups[theatre]
             if len(result) >= limit:
                 break
-    return result, "ready"
+    return result
+
+
+def plan_events(feed, now, held_raw="", limit=MAX_EVENTS):
+    rows, state = eligible_events(feed, now, held_raw)
+    return select_events(rows, limit), state
 
 
 def exa_search(event, api_key, send=request_json):
-    last = parse_time(event["last"])
+    last = event["last"]
     query = f'Find the original official announcement or filing for this reported event: {event["title"]}.'
     body = {"query": query, "type": "auto", "numResults": MAX_RESULTS,
             "includeDomains": sorted(PRIMARY_HOSTS),
@@ -162,23 +186,37 @@ def exa_search(event, api_key, send=request_json):
     result = send(EXA, {"x-api-key": api_key, "Content-Type": "application/json"}, body)
     if not isinstance(result, dict) or not isinstance(result.get("results"), list):
         raise ValueError("malformed search response")
-    rows, seen = [], set()
+    rows, seen, rejected = [], set(), {"unusable": 0, "language": 0, "duplicate": 0, "differentStory": 0}
     for row in result["results"][:MAX_RESULTS]:
         if not isinstance(row, dict):
+            rejected["unusable"] += 1
             continue
         url = candidate_url(row.get("url"))
         raw_date = row.get("publishedDate")
         date = parse_time(raw_date)
-        if (not url or url in seen or (date and not last - timedelta(days=3) <= date <= last + timedelta(days=1))):
+        if not url or (date and not last - timedelta(days=3) <= date <= last + timedelta(days=1)):
+            rejected["unusable"] += 1
             continue
-        seen.add(url)
+        if record_key(url) in seen:
+            rejected["duplicate"] += 1
+            continue
+        seen.add(record_key(url))
+        # The provider always returns its nearest pages, related or not. The title is read here and never stored.
+        title = row.get("title")
+        if isinstance(title, str) and title.strip() and not official.english(title):
+            rejected["language"] += 1
+            continue
+        share = official.match(event, title, date)
+        if share is None:
+            rejected["differentStory"] += 1
+            continue
         precision = "unknown"
         if date:
             precision = "day" if raw_date == date.date().isoformat() else "provider_reported"
         rows.append({"status": "unverified_discovery", "corroboration": False, "productionReady": False,
                      "url": url, "publishedDate": iso(date) if date else None,
-                     "datePrecision": precision})
-    return rows
+                     "datePrecision": precision, "share": share})
+    return rows, rejected
 
 
 def fmp_probe(api_key, now, send=request_json):
@@ -202,13 +240,15 @@ def fmp_probe(api_key, now, send=request_json):
         return {"status": "provider_error", "requests": 1}
 
 
-def evaluate(feed, now, env, live=False, send=request_json):
+def evaluate(feed, now, env, live=False, send=request_json, collect=None):
     live = live and env.get("MENA_CONNECTOR_SHADOW_ENABLED") == "true"
-    events, state = plan_events(feed, now, env.get("MENA_HELD_NEWS_URLS", ""))
+    eligible, state = eligible_events(feed, now, env.get("MENA_HELD_NEWS_URLS", ""))
+    events = select_events(eligible)
     # Only source metadata go into the public repository's short-lived Actions artifact.
-    out = {"schemaVersion": 2, "mode": "shadow_live" if live else "plan", "status": state,
+    out = {"schemaVersion": 3, "mode": "shadow_live" if live else "plan", "status": state,
            "checkedAt": feed.get("checkedAt") if isinstance(feed, dict) else None,
-           "generatedAt": iso(now), "eligibleSelected": len(events),
+           "generatedAt": iso(now), "eligible": len(eligible), "eligibleSelected": len(events),
+           "officialFeeds": {"status": "not_run", "records": 0, "failed": [], "events": []},
            "requests": {"exa": 0}, "events": [],
            "fmp": {"status": "not_run", "requests": 0},
            "waldo": {"status": "deferred_standalone_api_access"},
@@ -218,6 +258,19 @@ def evaluate(feed, now, env, live=False, send=request_json):
     if not live:
         out["status"] = "plan_only"
         out["events"] = [{k: e[k] for k in ("eventId", "evidenceRevision", "theatre")} for e in events]
+        return out
+    # The free sources run first over every eligible event. Exa is asked only about events they did not match, so
+    # whatever it returns is what it adds.
+    records, failed = (collect or official.collect)()
+    matched = official.attach(eligible, records)
+    out["officialFeeds"] = {
+        "status": "incomplete" if failed else "complete", "records": len(records), "failed": failed,
+        "events": [{**{k: e[k] for k in ("eventId", "evidenceRevision", "theatre")}, "matches": matched[e["eventId"]]}
+                   for e in eligible if e["eventId"] in matched]}
+    events = select_events([e for e in eligible if e["eventId"] not in matched])
+    out["eligibleSelected"] = len(events)
+    if failed:
+        out["status"] = "baseline_incomplete"  # do not pay for a comparison that has nothing to compare with
         return out
     exa = (env.get("EXA_API_KEY") or "").strip()
     if not exa:
@@ -229,7 +282,7 @@ def evaluate(feed, now, env, live=False, send=request_json):
         out["events"].append(row)
         try:
             out["requests"]["exa"] += 1
-            row["candidates"] = exa_search(event, exa, send)
+            row["candidates"], row["rejected"] = exa_search(event, exa, send)
             row["status"] = "unverified_discovery" if row["candidates"] else "no_candidate"
         except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError):
             row["status"] = "provider_error"
@@ -242,16 +295,52 @@ def evaluate(feed, now, env, live=False, send=request_json):
     return out
 
 
+def scorecard(out):
+    """The part kept for review: free matches in full, and counts only for the paid provider's results."""
+    rejected = defaultdict(int)
+    for row in out["events"]:
+        for reason, count in row.get("rejected", {}).items():
+            rejected[reason] += count
+    return {**{k: out[k] for k in ("schemaVersion", "mode", "status", "checkedAt", "generatedAt", "eligible",
+                                   "officialFeeds", "productionWrites")},
+            "exa": {"searches": out["requests"]["exa"],
+                    "eventsAdded": [row["eventId"] for row in out["events"] if row.get("candidates")],
+                    "rejected": dict(rejected)}}
+
+
+def markdown(card):
+    feeds, exa = card["officialFeeds"], card["exa"]
+    cell = lambda text: re.sub(r"[|\[\]<>`\\\r\n]", " ", text)
+    lines = ["### Official statement shadow", "",
+             f"Status `{card['status']}`. Unverified matches for review. Nothing was published.", "",
+             "| | Events |", "|---|---:|",
+             f"| Eligible, no primary record | {card['eligible']} |",
+             f"| Matched by free official feeds | {len(feeds['events'])} |",
+             f"| Added by Exa ({exa['searches']} searches) | {len(exa['eventsAdded'])} |", ""]
+    if feeds["events"]:
+        lines += ["| Event | Source | Kind | Share | Statement |", "|---|---|---|---:|---|"]
+        lines += [f"| {row['eventId']} | {m['host']} | {m['kind']} | {m['share']} | {cell(m['title'])} |"
+                  for row in feeds["events"] for m in row["matches"]]
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--feed", type=Path, default=Path("data/feed.json"))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--scorecard", type=Path, help="also write the summary kept for the 30-event review")
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     feed = json.loads(args.feed.read_text(encoding="utf-8"))
     out = evaluate(feed, datetime.now(timezone.utc), os.environ, args.live)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    card = scorecard(out)
+    if args.scorecard:
+        args.scorecard.write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write(markdown(card))
     print(json.dumps({k: out[k] for k in ("status", "eligibleSelected", "requests", "productionWrites")}))
 
 
