@@ -19,7 +19,8 @@ try {
     await page.waitForSelector("#tsLights button");
     assert.equal(await page.locator(".intel-card:visible").count(),2);
     for(const [key,label] of [["hormuz","Iran & Strait of Hormuz"],["redsea","Red Sea & Yemen"]]){
-      await page.click(`[data-corridor="${key}"] header > a`);
+      assert.equal(await page.getAttribute(`[data-corridor="${key}"] header > a`,"href"),"#theatres/"+key+"/news/region");
+      await page.goto(base.href+"#theatres/"+key+"/news/region"); // Opening it from Today: theatre_panel_smoke.mjs
       await page.waitForSelector('#profileNews details');
       assert.equal(await page.textContent("#drTitle"),label);
       assert.equal(await page.getAttribute("#profileCopy","data-copylink"),"theatres/"+key+"/news/region");
@@ -35,8 +36,8 @@ try {
       assert(await page.locator(panel).first().evaluate(el=>!el.closest("[hidden]")),panel);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const compact=await page.evaluate(()=>document.body.scrollHeight);
-    await page.locator('#todayFirst a[aria-label="Strait of Hormuz context"]:visible').first().click();
-    await page.waitForURL("**/#theatres/hormuz");
+    await page.locator('#todayFirst a[aria-label="Strait of Hormuz context"]:visible').first().waitFor();
+    await page.goto(base.href+"#theatres/hormuz");
     await page.click("#profileLead");
     await page.waitForSelector("#profileNews details");
     const dates=await page.locator("#profileNews time").evaluateAll(nodes=>nodes.map(n=>Date.parse(n.dateTime)));
