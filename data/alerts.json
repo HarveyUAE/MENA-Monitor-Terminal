@@ -1,10 +1,71 @@
 {
- "generated": "2026-12-23T09:30:48Z",
+ "generated": "2026-12-23T09:44:21Z",
  "alerts": [
+  {
+   "key": "40225b4278",
+   "eventId": "40225b4278",
+   "title": "Israeli strike reported in Lebanon’s Beqaa Valley",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israeli strike",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T09:40:27Z",
+   "updated": "2026-12-23T09:40:27Z",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNQXpYT1BjUnhORHFyMWhLZmFnZzBpeVUzOUdXTUh2RXVDV0Q1QXdsc1V6TElkT1ptTzNVS0hMdHFCSUNNUVlKbHVERFZ6aDdvWXRUWGJNbDYzVlJNZ3ByN1BEdHpmc1R2WTQyUmZQd1E1dUM4cXhFTU1vZWc1YndiX2prSjREX2JjaEd6MzQ3c2x5TkE0V2JVZU4xMjc?oc=5"
+  },
+  {
+   "key": "056696c928",
+   "eventId": "056696c928",
+   "title": "Most Gulf bourses ease as shipping risks, regional tensions weigh",
+   "theatre": "gulf",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Zawya"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T08:53:43Z",
+   "updated": "2026-12-23T09:33:00Z",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdjh3cGhkd3IxaTB0Xzh6UXJaVGdJMDdLenRMY1cxUGxvc2QycTFNRFVkTGNiUm5FTlBNM2FqWVkyWUJPYXVPS2lmNy10dHJZWTkwaWhJS3M2SmJ5czVPY2hrMUdoc19URm5ydTQzLW9iVkd6bzh1eDczTjQxdVF0MU5TaWdOVUJYeHQwNXdSSFBKeEpEUFphbEplWkF4SEFIWXVLRWR5RWZKRG1oRXk2RDZ1M2pwZw?oc=5"
+  },
   {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
-   "title": "Houthis launch drone towards Riyadh, Saudi-led coalition says",
+   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -13,26 +74,56 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
+    "status": "confirmed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
+     "The National",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 5,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-22T06:55:54Z",
    "updated": "2026-12-23T09:29:34Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-23-2026"
+   "url": "https://english.aawsat.com/node/5355874"
+  },
+  {
+   "key": "e428d8d69c",
+   "eventId": "e428d8d69c",
+   "title": "Iraq tests anti-drone system as it races to rebuild defences after US withdrawal",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T09:27:37Z",
+   "updated": "2026-12-23T09:27:37Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/23/iraq-tests-anti-drone-system-as-it-races-to-rebuild-defences-after-us-withdrawal/"
   },
   {
    "key": "1983873f1b",
@@ -71,7 +162,7 @@
    "eventId": "9dc343a5c4",
    "title": "3-month-old baby in Gaza awaiting evacuation abroad for treatment of fluid buildup in brain",
    "theatre": "levant",
-   "tag": "Humanitarian",
+   "tag": "Other",
    "countries": [
     "PS"
    ],
@@ -156,39 +247,6 @@
    "first": "2026-12-23T00:00:00Z",
    "updated": "2026-12-23T09:07:31Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-oil-tankers-exploded-after-hitting-sea-mines-in-strait-of-hormuz/4168193"
-  },
-  {
-   "key": "693938f566",
-   "eventId": "693938f566",
-   "title": "Nepal receives bodies of four peacekeepers killed in Israeli strike",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 2,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T07:32:54Z",
-   "updated": "2026-12-23T08:57:19Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/nepal-receives-bodies-four-peacekeepers-killed-israeli-strike"
   },
   {
    "key": "030aebf810",
@@ -375,7 +433,7 @@
   {
    "key": "b458280f0b",
    "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
    "theatre": "gulf",
    "tag": "Energy",
    "countries": [
@@ -384,24 +442,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
-     "Doha News"
+     "The National"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 6,
-    "label": "Confirmed by 6 newsrooms"
+    "independentCount": 7,
+    "label": "Confirmed by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-22T19:02:42Z",
    "updated": "2026-12-23T08:28:22Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
+   "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
   },
   {
    "key": "536eea0c59",
@@ -677,36 +735,6 @@
    "url": "https://en.irna.ir/news/86357217/Third-violating-tanker-catches-fire-in-Strait-of-Hormuz-Iranian"
   },
   {
-   "key": "46c3447619",
-   "eventId": "46c3447619",
-   "title": "Iran attacks threaten Gulf oil exports as shipping strikes escalate",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Lloyd's List"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T07:33:20Z",
-   "updated": "2026-12-23T07:33:20Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUnpvSDJ1UTNGVDBidDZUWGhXQXYzVEhkX2R4NkFNdWJTcGxrNk9pLTM2WE9VOWowLU1xUm1vb3Q2OVhJakhBdW1SaTVCcGdka2tuaHQwR19fOXRFQW84emFUV2dNNWVaeXNvX2lkbHN4T01idmhRVVZxTl8xYm13bTF6S21nUmtHWWFPNmJJWk1ubm1nOGFxQ1BrTU1xOU1lNHJoQW9ERQ?oc=5"
-  },
-  {
    "key": "801c5c716e",
    "eventId": "801c5c716e",
    "title": "US disables ship accused of trying to breach Iran ports blockade",
@@ -898,37 +926,6 @@
    "first": "2026-12-21T11:43:03Z",
    "updated": "2026-12-22T21:22:05Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=91df3430-d43c-478d-a47f-0b96bfdca531"
-  },
-  {
-   "key": "70751af5e9",
-   "eventId": "70751af5e9",
-   "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Maritime Executive"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T20:50:00Z",
-   "updated": "2026-12-22T20:50:00Z",
-   "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests"
   }
  ]
 }
