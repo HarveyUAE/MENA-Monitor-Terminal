@@ -255,7 +255,7 @@
   let currentDiveId = "gulf", diveToken = 0, secOpen = false;
   const guideCache = new Map();
 
-  const SECONDARY_THEATRES = ["lebanon", "sudan", "syria", "opec", "horn", "turkey", "libya", "eastmed", "nile", "maghreb"];
+  const SECONDARY_THEATRES = ["lebanon", "sudan", "syria", "opec", "turkey", "libya", "nile", "maghreb"];
   const PRIORITY_THEATRES = ["gulf", "hormuz", "iran", "redsea", "iraq", "levant"];
 
   const safeAgo = iso => {
@@ -444,7 +444,7 @@
     if (btn) {
       btn.setAttribute("aria-expanded", String(expanded));
       const activeName = SECONDARY_THEATRES.includes(currentDiveId) && cfg ? ` · ${cfg.shortName(currentDiveId)}` : "";
-      btn.innerHTML = `${expanded ? "Hide other 10 theatres" : `Other 10 theatres${esc(activeName)}`} <span aria-hidden="true">${expanded ? "▴" : "▾"}</span>`;
+      btn.innerHTML = `${expanded ? `Hide other ${SECONDARY_THEATRES.length} theatres` : `Other ${SECONDARY_THEATRES.length} theatres${esc(activeName)}`} <span aria-hidden="true">${expanded ? "▴" : "▾"}</span>`;
     }
   }
 

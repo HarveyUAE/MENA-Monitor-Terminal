@@ -27,7 +27,7 @@ html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="s
   background: var(--analysis-inset);
   color: var(--analysis-muted);
   border-block-end: 1px solid var(--analysis-rule);
-  font-size: .72rem;
+  font-size: 12px;
   letter-spacing: .055em;
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
@@ -70,7 +70,7 @@ html.term [data-view="scenarios"] #scBarCard {
   border-radius: 10px;
 }
 html.term [data-view="scenarios"] #scBarCard #scMethod {
-  font-size: .8125rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 html.term [data-view="scenarios"] #scBarCard #scMethod:not(.stale-flag) { color: var(--analysis-muted); }
@@ -110,7 +110,7 @@ html.term [data-view="scenarios"] #ranges .row { grid-template-columns: minmax(9
 html.term [data-view="scorecards"] .heatwrap { min-width: 0; overflow-x: auto; }
 html.term [data-view="scorecards"] #heat { border-spacing: 3px; }
 html.term [data-view="scorecards"] #heat :is(td, th) { border-radius: 4px; }
-html.term [data-view="scorecards"] #heat tbody td:not(:first-child) { font-size: .9rem; font-weight: 600; }
+html.term [data-view="scorecards"] #heat tbody td:not(:first-child) { font-size: 14px; font-weight: 600; }
 html.term [data-view="scorecards"] #heat :is(thead, tbody) :is(th, td):first-child {
   position: sticky;
   inset-inline-start: 0;
@@ -145,7 +145,7 @@ html.term [data-view="exposure"] #exposureMount :is(.ex-filters, .ex-sec) {
   padding: 8px 10px;
 }
 html.term [data-view="exposure"] #exposureMount .ex-filters { background: var(--analysis-inset); }
-html.term [data-view="exposure"] .ex-sec h3 { color: var(--analysis-text); font: 600 1.35rem/1.2 var(--analysis-serif); }
+html.term [data-view="exposure"] .ex-sec h3 { color: var(--analysis-text); font: 600 20px/1.2 var(--analysis-serif); }
 html.term [data-view="exposure"] .ex-head { gap: 4px 8px; margin-block-end: 4px; }
 html.term [data-view="exposure"] #exposureMount .ex-pick { gap: 2px 4px; }
 html.term [data-view="exposure"] .ex-pick .ex-lab { color: var(--analysis-muted); }
@@ -153,7 +153,7 @@ html.term [data-view="exposure"] #exposureMount .ex-chip:focus-visible {
   outline: 2px solid var(--analysis-teal);
   outline-offset: 1px;
 }
-html.term [data-view="exposure"] .ex-table td.n { font-size: 1.04rem; font-weight: 600; }
+html.term [data-view="exposure"] .ex-table td.n { font-size: 16px; font-weight: 600; }
 html.term [data-view="exposure"] .ex-case .n { color: var(--analysis-gold); }
 html.term [data-view="exposure"] .ex-scroll { overflow-x: auto; }
 
@@ -176,7 +176,7 @@ html.term [data-view="theatres"] .thtab th[scope="row"] {
 html.term [data-view="theatres"] .thtab .theatre-name {
   color: var(--analysis-text);
   text-align: start;
-  font: 600 1.07rem/1.2 var(--analysis-serif);
+  font: 600 20px/1.2 var(--analysis-serif);
 }
 html.term [data-view="theatres"] .thtab .th-now { line-height: 1.55; }
 html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); }
@@ -215,9 +215,29 @@ html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); 
   #marketStudyResults tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
   html.term #marketStudyResults tbody :is(th,td) {white-space:normal;text-align:left;overflow-wrap:anywhere;padding:6px 8px;width:auto}
   #marketStudyResults th[scope="row"] {grid-column:1/-1;font-weight:600}
-  #marketStudyResults td::before {display:block;color:var(--mute);font:500 12px/1.5 var(--font-reading)}
-  #marketStudyResults td:nth-child(2)::before {content:"Before"}
-  #marketStudyResults td:nth-child(3)::before {content:"Event day"}
-  #marketStudyResults td:nth-child(4)::before {content:"Day +1"}
-  #marketStudyResults td:nth-child(5)::before {content:"Day +7"}
+  #marketStudyResults td::before {content:attr(data-label);display:block;color:var(--mute);font:500 12px/1.5 var(--font-reading)}
 }
+
+/* Links that sit inside a sentence need more than colour to be found (WCAG 1.4.1). */
+html.term .view :is(.cite-list, .desk-caption, small, p, .note, .note li, .ex-list li) > a:not(.btn, .more, .sc-chip, .market-expand):not([role="button"]):not([hidden]) {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
+}
+/* Standalone text controls: a 24px target without moving their neighbours (WCAG 2.5.8). */
+html.term .view :is(.ch, .tools, .watch-panel-head, .today-editorial-head) > a.more,
+html.term .view a:is(.timeline-link, .th-dive, .t-meta),
+html.term .view .os-source > a,
+html.term .view :is(th, td, li) > button.fn,
+html.term .view details > summary { min-height: 24px; }
+html.term .view :is(.ch, .tools, .watch-panel-head, .today-editorial-head) > a.more,
+html.term .view a:is(.timeline-link, .th-dive, .t-meta),
+html.term .view .os-source > a,
+html.term .view :is(th, td, li) > button.fn { display: inline-flex; align-items: center; }
+/* On a phone the exposure table reads one exposure at a time instead of scrolling sideways. */
+@media (max-width: 640px) {
+  html.term #impact, html.term #impact tbody { display: block; min-width: 0; width: 100%; }
+  html.term #impact thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  html.term #impact tbody tr { display: block; padding: 8px 0; border-top: 1px solid var(--line); }
+  html.term #impact tbody td { display: block; width: auto; border: 0; padding: 4px 12px; }
+  html.term #impact tbody td[data-label]::before { content: attr(data-label); display: block; color: var(--mute); font: 500 12px/1.5 var(--font-reading); }
+}
+html.term .view[data-market] #mkIdx tbody th small a { display: inline-flex; align-items: center; min-height: 24px; }

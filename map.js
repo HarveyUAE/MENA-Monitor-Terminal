@@ -35,8 +35,8 @@
   const REGIONS = [
     ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
     ["redsea", "Red Sea and Bab el-Mandeb", [[32, 11], [45, 30.5]]], ["levant", "Levant", [[33, 29.3], [42, 37.5]]],
-    ["iran", "Iran", [[43, 24], [64, 40]]], ["iraq", "Iraq", [[38, 28], [50, 38]]], ["nile", "Nile and Sudan", [[22, 8], [38.5, 32]]],
-    ["maghreb", "Maghreb", [[-14, 26], [15, 38]]], ["horn", "Horn of Africa", [[34, -1], [53, 18]]],
+    ["iran", "Iran", [[43, 24], [64, 40]]], ["iraq", "Iraq", [[38, 28], [50, 38]]], ["nile", "Egypt, Sudan and the Horn", [[22, -1], [53, 32]]],
+    ["maghreb", "Maghreb", [[-14, 26], [15, 38]]],
   ];
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
   // Topic colours follow the site palette (reading.css: petrol, brick, ochre, sage, brass) at mid tones that read on

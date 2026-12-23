@@ -87,12 +87,13 @@ html.term[data-density="compact"] { --gap: 6px; }
   --lv4: light-dark(#8b3122, #e3967a); --lv4-ink: light-dark(#ffffff, #16120f);
   --lv5: light-dark(#5a1717, #f3c2b2); --lv5-ink: light-dark(#ffffff, #16120f);
 
-  /* Scenario cases: neutral greys ordered by how bad the case is. Direction is shown by arrows, not colour. */
-  --sc1: light-dark(#e3dfd8, #3b3f41); --sc1-ink: light-dark(#1c1b19, #ffffff);
-  --sc2: light-dark(#c9c3b9, #50565a); --sc2-ink: light-dark(#1c1b19, #ffffff);
-  --sc3: light-dark(#a39c91, #6c7276); --sc3-ink: light-dark(#1c1b19, #ffffff);
-  --sc4: light-dark(#6f695f, #9aa0a3); --sc4-ink: light-dark(#ffffff, #16120f);
-  --sc5: light-dark(#3d3933, #cfd3d4); --sc5-ink: light-dark(#ffffff, #16120f);
+  /* Scenario cases: neutral greys ordered by how bad the case is. Direction is shown by arrows, not colour.
+     Every step keeps 3:1 against its panel so the mildest case still reads as a line or bar. */
+  --sc1: light-dark(#938c81, #6b7479); --sc1-ink: light-dark(#1c1b19, #ffffff);
+  --sc2: light-dark(#8b847a, #838c90); --sc2-ink: light-dark(#1c1b19, #16120f);
+  --sc3: light-dark(#6b655c, #9ca5a8); --sc3-ink: light-dark(#ffffff, #16120f);
+  --sc4: light-dark(#524d46, #bcc3c5); --sc4-ink: light-dark(#ffffff, #16120f);
+  --sc5: light-dark(#2f2c27, #e2e6e7); --sc5-ink: light-dark(#ffffff, #16120f);
 }
 /* Headlines: the serif carries the page title and story headlines; panel labels stay in the sans. */
 html.term :is(.today-head h1, .workspace-head h1, .today-story h3, #g60Title, .rbody h2.ttl, .drawer h2.rt) {

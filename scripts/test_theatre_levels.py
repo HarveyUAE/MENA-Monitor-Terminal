@@ -130,7 +130,7 @@ class RunTests(unittest.TestCase):
         self.write("desk.json", {"cols": {"snapshot": [["latest", snapshot]]}})
         self.write("feed.json", {"items": [item("https://example.com/a", "Iraq clashes", theatre="iraq")]})
         evidence = tl.gather_evidence(json.loads((self.dir / "feed.json").read_text()), {}, {}, set(), NOW)
-        self.reply = json.dumps({"theatres": {"iraq": claim(4, (evidence["iraq"][0]["id"],)), "libya": {"level": None}}})
+        self.reply = json.dumps({"theatres": {"iraq": claim(4, (evidence["iraq"][0]["id"],)), "sudan": {"level": None}}})
 
     def write(self, name, data):
         (self.dir / name).write_text(json.dumps(data), encoding="utf-8")
@@ -145,7 +145,7 @@ class RunTests(unittest.TestCase):
         out = json.loads((self.dir / "theatre-levels.json").read_text())
         self.assertEqual(set(out["theatres"]), set(tl.THEATRE_IDS))
         self.assertEqual(out["theatres"]["iraq"]["level"], 4)
-        self.assertEqual(out["summary"], {"agree": 0, "higher": 2, "lower": 0, "unassessed": 14})  # iraq claim, hormuz floor
+        self.assertEqual(out["summary"], {"agree": 0, "higher": 2, "lower": 0, "unassessed": 12})  # iraq claim, hormuz floor
         self.assertEqual(out["history"], [])  # a first rating is not a change
         self.assertEqual((self.dir / "desk.json").read_bytes(), desk)
 

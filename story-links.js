@@ -37,7 +37,7 @@
   const TAG_LAYER = { Shipping: "shipping", Conflict: "conflict", Energy: "energy", Markets: "energy", Sanctions: "conflict", Military: "military" };
   const WINDOWS = [["6h", 6], ["24h", 24], ["48h", 48], ["72h", 72], ["7d", 168]];
   /* The Situation timeline exists for three topics only. */
-  const SITUATION = { hormuz: "hormuz", gulf: "hormuz", redsea: "redsea", horn: "redsea" };
+  const SITUATION = { hormuz: "hormuz", gulf: "hormuz", redsea: "redsea" };
 
   const feedHref = (f = {}) => {
     const parts = [];

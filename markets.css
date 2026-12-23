@@ -63,7 +63,7 @@ html.term .view[data-market] .market-rows tbody small a:hover {color:var(--data)
 html.term .view[data-market] .market-rows tbody .age-badge {color:var(--amber);margin-inline-start:4px}
 html.term .view[data-market] :is(.futures-board,.market-panel,#marketNews,#marketInsights) .ch h2 {font:600 14px/1.3 var(--font-reading)}
 html.term .view[data-market] :is(#marketNews,#marketInsights) .ch { min-height:30px;background:var(--panel2) }
-html.term .view[data-market=overview] .market-panel .market-expand {padding:5px 9px;font-size:13px}
+html.term .view[data-market=overview] .market-panel .market-expand {padding:5px 9px;font-size:14px}
 html.term .view[data-market=overview]:has(#commodityRows > tr:nth-child(5):last-child) .market-panel:not([hidden]) {align-self:stretch;display:flex;flex-direction:column}
 html.term .view[data-market=overview] .market-panel .market-basis {margin-top:auto;padding-top:5px}
 html.term .view[data-market=overview] :is(#marketNews,#marketInsights) { grid-column:1/-1 }

@@ -13,13 +13,14 @@ TARGET = ROOT / "taxonomy.js"
 
 TEMPLATE = """/* Generated from data/taxonomy.json by scripts/sync_taxonomy.py. Do not edit by hand: change the JSON and re-run it.
  * One name per theatre for every surface: News card, rail, drawer, map, TV, storyline header, Situation and Following.
- * Outputs: window.MenaTaxonomy = {data, theatre, name, short, storyline, storylineName, scopeLabel, areaOf, mapHref}. Also exported for Node tests. */
+ * Outputs: window.MenaTaxonomy = {data, theatre, name, short, storyline, storylineName, scopeLabel, areaOf, mapHref, canon}. Also exported for Node tests. */
 (function (root) {
   "use strict";
   const data = __DATA__;
   const byId = new Map(data.theatres.map((t) => [t.id, t]));
   const lines = new Map(data.storylines.map((s) => [s.id, s]));
   const theatre = (id) => byId.get(id) || null;
+  const canon = (id) => (Object.hasOwn(data.merged || {}, id) ? data.merged[id] : id);
   const name = (id, fallback) => (byId.get(id) ? byId.get(id).name : fallback === undefined ? id : fallback);
   const short = (id, fallback) => (byId.get(id) ? byId.get(id).short : fallback === undefined ? id : fallback);
   const storyline = (id) => lines.get(id) || null;
@@ -34,7 +35,7 @@ TEMPLATE = """/* Generated from data/taxonomy.json by scripts/sync_taxonomy.py. 
     const t = byId.get(id);
     return t ? `#map/24h/${t.map.layer}/${t.map.lat},${t.map.lon},${t.map.zoom}` : "#map";
   };
-  const api = { data, theatre, name, short, storyline, storylineName, scopeLabel, areaOf, mapHref, ids: [...byId.keys()] };
+  const api = { data, theatre, name, short, storyline, storylineName, scopeLabel, areaOf, mapHref, canon, ids: [...byId.keys()] };
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.MenaTaxonomy = api;
 })(typeof window !== "undefined" ? window : null);
