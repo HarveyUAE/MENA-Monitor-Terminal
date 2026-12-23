@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 NOTES_PATH = DATA / "story-notes.json"
+CHECKS_PATH = DATA / "note-checks.json"  # written by note_checks.py
 VERSION = 2
 BATCH = 8               # stories per model call
 MAX_CALLS = 2           # model calls per run (each run is about 15 minutes apart)
@@ -326,12 +327,25 @@ def fill_classification(row, note, *, event=False):
             row[key], row[key + "By"] = note[key], "ai"
 
 
-def attach(feed, store):
-    """Reconcile even in attach-only mode and withdraw stale output before publishing."""
+def rejected(path):
+    """(event key, summary) pairs whose latest check says the reports do not support the summary."""
+    doc = load_json(path, None)
+    checks = doc.get("checks") if isinstance(doc, dict) else None
+    latest = {}
+    for check in sorted((c for c in (checks or {}).values() if isinstance(c, dict)), key=lambda c: str(c.get("at"))):
+        latest[(check.get("eventKey"), check.get("summary"))] = check.get("verdict")
+    return {pair for pair, verdict in latest.items() if verdict == "unsupported"}
+
+
+def attach(feed, store, hidden=frozenset()):
+    """Reconcile even in attach-only mode and withdraw stale output before publishing.
+
+    A note in `hidden` failed its check. It stays in the store, so it is not redrafted from the same reports, but
+    neither its summary nor its "why it matters" reaches the page."""
     attached = 0
     for event, _, members in prepare(feed, store):
         note = store["notes"].get(event["key"])
-        if not note:
+        if not note or (event["key"], note["summary"]) in hidden:
             continue
         event["note"] = {key: note[key] for key in ("summary", "why", "model", "at", "inputRevision", "refs")}
         event["note"]["kind"] = "ai"
@@ -348,6 +362,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--feed", default=str(DATA / "feed.json"))
     parser.add_argument("--notes", default=str(NOTES_PATH))
+    parser.add_argument("--checks", default=str(CHECKS_PATH))
     parser.add_argument("--attach-only", action="store_true", help="re-attach cached notes without calling a model")
     args = parser.parse_args(argv)
     feed = load_json(args.feed, None)
@@ -362,7 +377,7 @@ def main(argv=None):
     if not args.attach_only:
         from ai_drafts import Models
         written, attempted = write_notes(feed, store, Models(), now)
-    attached = attach(feed, store)
+    attached = attach(feed, store, rejected(args.checks))
     store["updated"] = iso(now)
     write_json(args.notes, store, separators=(",", ":"), newline=False)
     write_json(args.feed, feed, separators=(",", ":"), newline=False)

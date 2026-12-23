@@ -71,9 +71,9 @@ jobs:
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/story_notes.py
-      - name: Check the top stories' notes against their reports (measurement only)
+      - name: Check the top stories' notes against their reports and hide any that fail
         # A second prompt compares each summary with its sources. At most one call a run, only for new wording.
-        # Writes data/note-checks.json. It never changes the feed or a note.
+        # Writes data/note-checks.json and withdraws unsupported notes from the feed. It never rewrites a note.
         continue-on-error: true
         timeout-minutes: 4
         env:

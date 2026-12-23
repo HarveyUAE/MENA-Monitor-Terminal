@@ -91,7 +91,7 @@ def test_changed_evidence_needs_a_new_check_and_holds_stop_everything(monkeypatc
     assert len(models.prompts) == 1
 
 
-def test_command_writes_only_its_own_file(tmp_path, monkeypatch):
+def test_command_leaves_feed_and_notes_alone_when_nothing_failed(tmp_path, monkeypatch):
     for name in ("GEMINI_API_KEY", "OPENROUTER_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     f, n, out = (tmp_path / x for x in ("feed.json", "story-notes.json", "note-checks.json"))
@@ -101,3 +101,31 @@ def test_command_writes_only_its_own_file(tmp_path, monkeypatch):
     assert nc.main(["--feed", str(f), "--notes", str(n), "--output", str(out)]) == 0
     assert (f.read_bytes(), n.read_bytes()) == before
     assert day(json.loads(out.read_text()))["readings"]
+
+
+def test_failed_note_is_hidden_and_stays_hidden(tmp_path, monkeypatch):
+    f, n, out = (tmp_path / x for x in ("feed.json", "story-notes.json", "note-checks.json"))
+    note_store, live = written(), feed()
+    assert sn.attach(live, note_store) == 2
+    f.write_text(json.dumps(live))
+    n.write_text(json.dumps(note_store))
+    monkeypatch.setattr("ai_drafts.Models", lambda: Checker())
+    monkeypatch.setattr(sn, "now_utc", lambda: NOW)
+    args = ["--feed", str(f), "--notes", str(n)]
+    nc.main([*args, "--output", str(out)])
+    for _ in range(2):  # the second pass is the next headline run, which starts with story_notes.py
+        shown = json.loads(f.read_text())
+        assert ["note" in e for e in shown["events"]] == [True, False]
+        assert "why" in shown["items"][0] and "why" not in shown["items"][2]
+        assert len(json.loads(n.read_text())["notes"]) == 2
+        sn.main([*args, "--checks", str(out), "--attach-only"])
+
+
+def test_only_the_latest_unsupported_verdict_hides(tmp_path):
+    path = tmp_path / "c.json"
+    row = lambda verdict, at, key="k": {"eventKey": key, "summary": "S", "verdict": verdict, "at": at}
+    path.write_text(json.dumps({"checks": {"a": row("unsupported", "2026-12-21"), "b": row("supported", "2026-12-22"),
+                                           "c": row("unsupported", "2026-12-21", "bad"), "d": row("uncertain", "2026-12-21", "thin")}}))
+    assert sn.rejected(path) == {("bad", "S")}
+    path.write_text("broken")
+    assert sn.rejected(path) == set() == sn.rejected(tmp_path / "missing.json")

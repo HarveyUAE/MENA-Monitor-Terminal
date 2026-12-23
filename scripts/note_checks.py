@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Second automatic check of the AI story notes on the ten highest-ranked stories. Measurement only.
+"""Second automatic check of the AI story notes on the ten highest-ranked stories. Hides the ones that fail.
 
 A separate prompt compares each summary with the same report text the summary was written from. The verdict counts
 only if the checker quotes that text word for word, which is verified here. Every batch also carries a control: a real
-summary with one country swapped, which the checker should reject. Results go to data/note-checks.json. This never
-edits the feed, a note or a label, and an automatic check is never counted as a human review.
+summary with one country swapped, which the checker should reject. Results go to data/note-checks.json. A note found
+"unsupported" is withdrawn from the feed. One found "uncertain" stays. An automatic check is never counted as a human
+review.
 
 It cannot show that a report is true, only whether the summary says what the reports say. It may run on the same model
 that wrote the note, so the two can share a blind spot. The control rate is the evidence for how far to trust it.
@@ -177,6 +178,9 @@ def main(argv=None):
     reading = run(feed, notes.load_store(args.notes), store, Models(), notes.now_utc())
     write_json(args.output, store, separators=(",", ":"), newline=False)
     print("note checks:", json.dumps(reading))
+    # Withdraw anything that just failed, before this run publishes. Later runs read the same file.
+    if notes.rejected(args.output):
+        notes.main(["--feed", args.feed, "--notes", args.notes, "--checks", args.output, "--attach-only"])
     return 0
 
 
