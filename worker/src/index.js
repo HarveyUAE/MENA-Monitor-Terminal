@@ -91,7 +91,7 @@ export default {
         const ttl = !available || env.MENA_HELD_NEWS_URLS || data.collection?.stale ? 0 : env.NEWS_WIRE ? 30 : 60;
         return json(data, cors, ttl, available ? 200 : 503);
       }
-      if (path.startsWith("/adsb/") && request.method === "GET") return await adsb(path, cors, ctx);
+      if (path.startsWith("/adsb/") && request.method === "GET") return await adsb(path, cors, ctx, env);
       if (path === "/firms" && request.method === "GET") return await firms(env, cors, ctx);
       if (path === "/outages" && request.method === "GET") return await outages(env, cors, ctx);
       if (path === "/ask" && request.method === "POST") return await ask(request, env, cors, origin);
@@ -105,7 +105,11 @@ export default {
   async scheduled(event, env, ctx) {
     const at = new Date(event.scheduledTime);
     if (at.getUTCMinutes() % 15 === 0) ctx.waitUntil(dispatchRefresh(env, at));
-    if (env.NEWS_WIRE) ctx.waitUntil(sharedWire(env, true));
+    if (env.NEWS_WIRE) {
+      ctx.waitUntil(sharedWire(env, true));
+      // 120 requests a day keep the shared aircraft copy current without nearing adsb.lol's 500.
+      if (at.getUTCMinutes() % 12 === 0) ctx.waitUntil(adsb("/adsb/mil", {}, ctx, env).catch(() => {}));
+    }
   },
 };
 
@@ -134,7 +138,8 @@ async function upstream(url, init = {}) {
 }
 
 // ---------- aircraft ----------
-async function adsb(path, cors, ctx) {
+const adsbObject = env => env?.NEWS_WIRE?.get(env.NEWS_WIRE.idFromName("mena-en-v1"));
+async function adsb(path, cors, ctx, env) {
   let target, ttl = ADSB_TTL.point;
   let m;
   if (path === "/adsb/mil") { target = "mil"; ttl = ADSB_TTL.mil; }
@@ -147,7 +152,15 @@ async function adsb(path, cors, ctx) {
   } else return json({error: "not found"}, cors, 0, 404);
   const fresh = await cacheGet("adsb/" + target);
   if (fresh) return json(fresh, cors, ttl);
-  const good = await cacheGet("adsbgood/" + target);
+  let good = await cacheGet("adsbgood/" + target);
+  // adsb.lol limits requests by address, and data centres share addresses. When this one holds no copy, use the
+  // military picture another data centre fetched, as long as it is still inside the same two-hour limit.
+  if (!good && target === "mil" && adsbObject(env)) {
+    try {
+      const held = await (await adsbObject(env).fetch("https://wire.internal/aircraft")).json();
+      if (held?.data?.ac && Date.now() - Date.parse(held.fetchedAt) < ADSB_GOOD_TTL * 1000) good = held;
+    } catch { /* the direct request below still runs */ }
+  }
   const stale = () => json({...good.data, stale: true, fetchedAt: good.fetchedAt}, cors, 0);
   if ((adsbRest.get(target) || 0) > Date.now()) {
     if (good) return stale();
@@ -160,7 +173,10 @@ async function adsb(path, cors, ctx) {
   try {
     const data = target === "emg" ? await adsbEmergencies() : await (await upstream("https://api.adsb.lol/v2/" + target)).json();
     ctx.waitUntil(cachePut("adsb/" + target, data, ttl));
-    ctx.waitUntil(cachePut("adsbgood/" + target, {fetchedAt: new Date().toISOString(), data}, ADSB_GOOD_TTL));
+    const copy = {fetchedAt: new Date().toISOString(), data};
+    ctx.waitUntil(cachePut("adsbgood/" + target, copy, ADSB_GOOD_TTL));
+    if (target === "mil" && adsbObject(env)) ctx.waitUntil(adsbObject(env).fetch("https://wire.internal/aircraft",
+      {method: "POST", body: JSON.stringify(copy)}).catch(() => {}));
     return json(data, cors, ttl);
   } catch (error) {
     if (error?.status === 429) adsbRest.set(target, Date.now() + ADSB_REST_MS);
@@ -1126,6 +1142,12 @@ export class NewsWire {
     const url = new URL(request.url);
     if (url.pathname === "/dispatch" && request.method === "POST") {
       await this.state.storage.put("dispatch", await request.json());
+      return Response.json({ok:true});
+    }
+    if (url.pathname === "/aircraft") {
+      if (request.method !== "POST") return Response.json(await this.state.storage.get("aircraft") || null);
+      const body = await request.text();
+      if (body.length < 120000) await this.state.storage.put("aircraft", JSON.parse(body));
       return Response.json({ok:true});
     }
     if (url.pathname === "/health") {

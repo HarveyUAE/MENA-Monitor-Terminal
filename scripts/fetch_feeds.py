@@ -177,6 +177,9 @@ FEEDS = [
     ("GN", G + "site:kuwaittimes.com+when:2d", "aggregator", None),
     ("GN", G + "site:timesofoman.com+when:2d", "aggregator", None),
     ("GN", G + "site:gdnonline.com+when:2d", "aggregator", None),
+    # Bahrain has no usable direct feed: its state agency, and business and security reports from trusted outlets.
+    ("GN", G + "site:bna.bh/en+when:2d", "aggregator", None),
+    ("GN", G + "Bahrain+(tax+OR+budget+OR+debt+OR+bonds+OR+%22central+bank%22+OR+bourse+OR+Alba+OR+Bapco+OR+parliament+OR+Iran+OR+attack)+when:2d", "aggregator", None),
     ("GN", G + "(site:today.lorientlejour.com+OR+site:jordantimes.com+OR+site:rudaw.net+OR+site:english.ahram.org.eg)+when:1d", "aggregator", None),
     # --- Defence and analysis (slower, deeper) ---
     ("GN", G + "(site:breakingdefense.com+OR+site:thedefensepost.com+OR+site:defensenews.com)+(Iran+OR+Israel+OR+Gulf+OR+Saudi+OR+UAE+OR+Houthi+OR+Yemen+OR+Iraq+OR+Syria+OR+Qatar+OR+Turkey)+when:3d", "aggregator", None),
@@ -227,7 +230,7 @@ TRUSTED_OUTLETS |= {
     "Middle East Economic Digest", "MEED", "Fitch Ratings", "Moody's", "S&P Global Ratings", "DW", "DW.com",
     "Oman Observer", "Naharnet", "Global Trade Review", "Upstream Online",
     "Gulf Times", "Arab News", "Al Bawaba", "Iraqi News Agency", "Kurdistan24", "Shafaq News", "Egypt Today",
-    "Hellenic Shipping News", "Maritime Executive", "Libya Review", "LNG Prime",
+    "Hellenic Shipping News", "Maritime Executive", "Libya Review", "LNG Prime", "Bahrain News Agency", "TradeArabia",
 }
 OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI",
             "U.S. Department of State", "U.S. Central Command", "UKMTO", "EIA"}
@@ -282,19 +285,20 @@ SRC_ALIAS = {
     "Office of Foreign Assets Control": "OFAC", "Office of Financial Sanctions Implementation": "OFSI",
     "International Monetary Fund": "IMF", "Welcome to the United Nations": "UN News",
     "Qatar news agency": "QNA", "Qatar News Agency": "QNA", "Global Trade Review (GTR)": "Global Trade Review",
+    "وكالة أنباء البحرين": "Bahrain News Agency", "bna.bh": "Bahrain News Agency", "Trade Arabia": "TradeArabia",
     "The Legal 500": "Legal 500", "www.wam.ae": "WAM", "Emirates News Agency - WAM": "WAM", "AFP.com": "AFP", "DW.com": "DW", "MEED": "Middle East Economic Digest",
     "The Banker": "TheBanker.com", "Gulf Business Magazine": "Gulf Business", "Forbes Middle East English": "Forbes Middle East",
 }
 STATE = {
     "WAM", "Emirates News Agency", "QNA", "Sharjah24", "Tehran Times", "Press TV", "PressTV", "IRNA", "Mehr News", "Tasnim News Agency",
-    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency",
+    "Fars News Agency", "وكالة الأنباء السعودية", "Saudi Press Agency", "Anadolu Agency", "Bahrain News Agency",
 }
 PARTISAN = {"Middle East Eye", "Iran International", "IranWire", "thecradle.co"}
 # Outlets whose headlines are mostly press releases, protocol and trade-press filler. They must clear a higher
 # relevance score (4 instead of 3). Gulf News and Khaleej Times are trusted and keep the default: their
 # noise is removed by section feeds and URL-path rules instead.
 STRICTEST = {"Gulf Times", "The Peninsula", "Daily News Egypt", "Hellenic Shipping News", "Splash247",
-             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya",
+             "Maritime Executive", "WAM", "Sharjah24", "Gulf Today", "Forbes Middle East", "Zawya", "Bahrain News Agency",
              "The Spectator Index"}
 SECONDARY_AGGREGATORS = {"The Spectator Index"}
 

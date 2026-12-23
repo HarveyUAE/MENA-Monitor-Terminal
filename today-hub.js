@@ -399,6 +399,41 @@
       }).join("")}</div>`;
   }
 
+  /* ---- Phone: panels below the brief start as one-line headings and open on tap. Wider screens show them in full. ---- */
+  const FOLDS = ["#todayInsightsPulse", "#todayImpl", "#todayChokeFreight", "#todayBreakevens", ".pulse-impact", "#todayRisk", ".today-briefing"];
+  const FOLD_KEY = "menaTodayOpen.v1";
+  const openPanels = () => { try { const v = JSON.parse(localStorage.getItem(FOLD_KEY) || "[]"); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); } };
+  function applyFolds() {
+    const open = openPanels();
+    for (const sel of FOLDS) {
+      const card = document.querySelector(`.view[data-view="overview"] ${sel}`);
+      const head = card?.querySelector(".today-section-head, .hub-pulse-head");
+      if (!head) continue;
+      let btn = head.querySelector(".fold-btn");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fold-btn";
+        btn.dataset.fold = sel;
+        btn.setAttribute("aria-label", (head.querySelector("h2, .hub-pulse-title")?.firstChild?.textContent || "Panel").trim());
+        head.append(btn);
+      }
+      btn.setAttribute("aria-expanded", String(open.has(sel)));
+      card.dataset.fold = open.has(sel) ? "open" : "closed";
+    }
+  }
+  function toggleFold(sel) {
+    const open = openPanels();
+    if (!open.delete(sel)) open.add(sel);
+    try { localStorage.setItem(FOLD_KEY, JSON.stringify([...open])); } catch { /* the panel still opens for this visit */
+      const card = document.querySelector(`.view[data-view="overview"] ${sel}`);
+      card.dataset.fold = card.dataset.fold === "open" ? "closed" : "open";
+      card.querySelector(".fold-btn").setAttribute("aria-expanded", String(card.dataset.fold === "open"));
+      return;
+    }
+    applyFolds();
+  }
+
   /* ---- Band 3: Crown-Jewel Deep Dives & Theatre Intelligence Hub ---- */
   function syncSecondaryVisibility() {
     const host = document.getElementById("tsSecondary");
@@ -774,6 +809,7 @@
     renderExtraQuotes();
     if (railTab === "osint") renderOsintRail();
     renderInsightsPulse();
+    applyFolds();
     renderSecondaryLights();
     enhancePriorityLights();
     if (currentDiveId && document.getElementById("diveDetail")) {
@@ -788,6 +824,11 @@
 
   function bindEvents() {
     document.addEventListener("click", e => {
+      const head = e.target.closest('.view[data-view="overview"] [data-fold] :is(.today-section-head, .hub-pulse-head)');
+      if (head && !e.target.closest("a, select, input, button:not(.fold-btn)") && matchMedia("(max-width: 760px)").matches) {
+        toggleFold(head.querySelector(".fold-btn").dataset.fold);
+        return;
+      }
       const rt = e.target.closest("[data-rail-tab]");
       if (rt) { setRailTab(rt.dataset.railTab); return; }
 
@@ -856,6 +897,7 @@
 
   function start(options) {
     cfg = options;
+    applyFolds();
     bindEvents();
     fetchAux();
     setTimeout(renderAll, 250);

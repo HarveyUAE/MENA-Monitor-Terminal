@@ -527,3 +527,16 @@ html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr) minmax
   html.term #mainc #todaySanctionsWarning::before { content: "\25B3"; font-size: 20px; }
 }
 #todayStrip { scroll-margin-block-start: 97px; }
+
+/* Phone: folded panels (today-hub.js, FOLDS) */
+.fold-btn { display: none; }
+@media (max-width: 760px) {
+  .view[data-view="overview"] [data-fold="closed"] > :not(.today-section-head, .hub-pulse-head) { display: none !important; }
+  .view[data-view="overview"] [data-fold="closed"] :is(.today-section-head, .hub-pulse-head) > :not(h2, .hub-pulse-title, .fold-btn) { display: none; }
+  .view[data-view="overview"] [data-fold] :is(.today-section-head, .hub-pulse-head) { cursor: pointer; min-block-size: 48px; margin-block-end: 0; }
+  .view[data-view="overview"] [data-fold="closed"] { min-block-size: 0; }
+  .fold-btn { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin-inline-start: auto; order: 9; background: none; border: 0; color: var(--data); cursor: pointer; }
+  .fold-btn::after { content: "\25BE"; font-size: 18px; }
+  .fold-btn[aria-expanded="true"]::after { content: "\25B4"; }
+  .view[data-view="overview"] > :is(.hub-exec-row, .hub-geo-grid, .today-split:not(.pulse-grid), .today-pair, .today-utility, .regional-roundup) { contain-intrinsic-block-size: auto 180px; }
+}
