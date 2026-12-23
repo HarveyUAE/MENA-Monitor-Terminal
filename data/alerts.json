@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-23T20:30:49Z",
+ "generated": "2026-12-23T20:45:47Z",
  "alerts": [
+  {
+   "key": "775cfe68f9",
+   "eventId": "775cfe68f9",
+   "title": "Hegseth denies pushing for new Iran strikes to pay mortgage on Tennessee home",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Hegseth",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T20:41:19Z",
+   "updated": "2026-12-23T20:41:19Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/hegseth-denies-pushing-new-iran-strikes-pay-mortgage-tennessee-home"
+  },
+  {
+   "key": "d6e44dcb34",
+   "eventId": "8f4881db3f",
+   "title": "Coalition: Air defences intercept and destroy UAV launched by terrorist Houthi militia toward Riyadh Region",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "News of Bahrain",
+     "Saudi Gazette"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Reported by 5 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T06:55:54Z",
+   "updated": "2026-12-23T20:39:35Z",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQYVZEVHhCbDZlMjRpWkg5NzZGZVNXR0swUjhIOUVQWW40UG9lOEVkZ0ItSXJsZUxxRU5hWi1fRWVTVTlXT3BqM3pxNUxFUkc4YkFPelQwWG1Qa3QtNjNPRDlDWks5RFRSU0p1T0RzUEhKYlZ3QW5td1p6UnlkbXd0aDVaakZrbHBvd0NsQzg3NjQ4cXVNWlBmajhfd1ZrMHZYR3hvbXF3RjBkaW1nTmVvRUNtVTgwNmlrZVVZZlJSZVU3eVlodVBvR25nT0lyWnhuSzhKNGZNQUpSQnlyV2M4NWpB?oc=5"
+  },
   {
    "key": "1de1ff4140",
    "eventId": "1de1ff4140",
@@ -31,70 +94,6 @@
    "first": "2026-12-23T20:19:02Z",
    "updated": "2026-12-23T20:19:02Z",
    "url": "https://shafaq.com/en/Security/Egyptian-sailors-appeal-for-evacuation-after-drone-attack-on-oil-tanker-off-Iraq"
-  },
-  {
-   "key": "757003323f",
-   "eventId": "757003323f",
-   "title": "Hegseth denies pushing for new Iran strikes to pay mortgage on Tennessee home",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "KR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Hegseth",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T20:18:19Z",
-   "updated": "2026-12-23T20:18:19Z",
-   "url": "https://www.middleeasteye.net/news/hegseth-denies-he-lobbying-resumption-iran-war-pay-tennessee-compound"
-  },
-  {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Coalition: Air defences intercept and destroy UAV launched by terrorist Houthi militia toward Riyadh Region",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain",
-     "Saudi Gazette"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Reported by 5 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-23T20:17:19Z",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQYVZEVHhCbDZlMjRpWkg5NzZGZVNXR0swUjhIOUVQWW40UG9lOEVkZ0ItSXJsZUxxRU5hWi1fRWVTVTlXT3BqM3pxNUxFUkc4YkFPelQwWG1Qa3QtNjNPRDlDWks5RFRSU0p1T0RzUEhKYlZ3QW5td1p6UnlkbXd0aDVaakZrbHBvd0NsQzg3NjQ4cXVNWlBmajhfd1ZrMHZYR3hvbXF3RjBkaW1nTmVvRUNtVTgwNmlrZVVZZlJSZVU3eVlodVBvR25nT0lyWnhuSzhKNGZNQUpSQnlyV2M4NWpB?oc=5"
   },
   {
    "key": "6264a6b5b3",
@@ -222,41 +221,6 @@
    "first": "2026-12-23T16:13:15Z",
    "updated": "2026-12-23T19:50:40Z",
    "url": "https://www.jpost.com/middle-east/article-919169"
-  },
-  {
-   "key": "9012841791",
-   "eventId": "9012841791",
-   "title": "Iraq and Russia Urge Diplomacy to Prevent Renewed Regional War",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "RU",
-    "IR",
-    "LB",
-    "OM",
-    "SO"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T18:43:40Z",
-   "updated": "2026-12-23T19:46:53Z",
-   "url": "https://www.kurdistan24.net/en/story/962354/iraq-and-russia-urge-diplomacy-to-prevent-renewed-regional-war"
   },
   {
    "key": "ef7ea6b0ee",
@@ -624,37 +588,6 @@
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQem5ia1hYMW1HOUgtendXUV9uTE8xc0FIWjc0U3lHYUxKa0FGdHJ0OTkzTm5fWXJKRndFN1NSXy1DazZOWUZVM0lMd2NrV1lCSXZNeW1GZ1VCNHdzb1RXb0VZdFlEVnBzVVpuM0xkWW5JenRPajd1aUxEWmpHZ3BHVkloSmoyMjVVNzNPclRGMTNCTlVwazR4Rw?oc=5"
   },
   {
-   "key": "55ad43f13d",
-   "eventId": "55ad43f13d",
-   "title": "UK Lifts Sanctions on Syrian Telecom Operator Syriatel",
-   "theatre": "lebanon",
-   "tag": "Sanctions",
-   "countries": [
-    "GB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Enab Baladi"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T18:38:01Z",
-   "updated": "2026-12-23T18:38:01Z",
-   "url": "https://english.enabbaladi.net/archives/2026/12/uk-lifts-sanctions-on-syrian-telecom-operator-syriatel/"
-  },
-  {
    "key": "60a1f18fa9",
    "eventId": "60a1f18fa9",
    "title": "US strike in Dhi Qar likely killed IRGC operators enabling Basra tanker attacks: Analyst",
@@ -935,6 +868,68 @@
    "first": "2026-12-23T16:56:03Z",
    "updated": "2026-12-23T16:56:03Z",
    "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
+  },
+  {
+   "key": "f2a2541752",
+   "eventId": "83101f2d49",
+   "title": "Iran Reports Another Oil Tanker Ablaze Near the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T10:00:00Z",
+   "updated": "2026-12-23T16:30:09Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Reports-Another-Oil-Tanker-Ablaze-Near-the-Strait-of-Hormuz.html"
+  },
+  {
+   "key": "ef3ef66d00",
+   "eventId": "ef3ef66d00",
+   "title": "UKMTO #259 · Attack · Northern Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IQ",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T06:03:33Z",
+   "updated": "2026-12-23T16:25:14Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=61747889-5225-4b26-b896-167fb8bea568"
   }
  ]
 }
