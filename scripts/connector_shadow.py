@@ -1,5 +1,6 @@
 """Native, bounded, non-publishing provider benchmark. No ChatGPT dependency."""
 import argparse
+import http.client
 import json
 import math
 import os
@@ -68,7 +69,7 @@ def parse_time(value):
                 return None
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.astimezone(timezone.utc)
-    except ValueError:
+    except (ValueError, OverflowError):
         return None
 
 
@@ -166,14 +167,17 @@ def exa_search(event, api_key, send=request_json):
         if not isinstance(row, dict):
             continue
         url = candidate_url(row.get("url"))
-        date = parse_time(row.get("publishedDate"))
+        raw_date = row.get("publishedDate")
+        date = parse_time(raw_date)
         if (not url or url in seen or (date and not last - timedelta(days=3) <= date <= last + timedelta(days=1))):
             continue
         seen.add(url)
+        precision = "unknown"
+        if date:
+            precision = "day" if raw_date == date.date().isoformat() else "provider_reported"
         rows.append({"status": "unverified_discovery", "corroboration": False, "productionReady": False,
                      "url": url, "publishedDate": iso(date) if date else None,
-                     "datePrecision": "day" if isinstance(row.get("publishedDate"), str)
-                     and len(row["publishedDate"]) == 10 else "provider_reported" if date else "unknown"})
+                     "datePrecision": precision})
     return rows
 
 
@@ -194,11 +198,12 @@ def fmp_probe(api_key, now, send=request_json):
         # Do not redistribute the licensed quote; probe only metadata, nothing published into the market panel.
         return {"status": "quote_retrieved_review_required", "requests": 1, "symbol": "BZUSD",
                 "observedAt": iso(observed), "instrument": "Brent futures; contract month not verified"}
-    except (OSError, ValueError, TypeError, OverflowError):
+    except (OSError, http.client.HTTPException, ValueError, TypeError, OverflowError):
         return {"status": "provider_error", "requests": 1}
 
 
 def evaluate(feed, now, env, live=False, send=request_json):
+    live = live and env.get("MENA_CONNECTOR_SHADOW_ENABLED") == "true"
     events, state = plan_events(feed, now, env.get("MENA_HELD_NEWS_URLS", ""))
     # Only source metadata go into the public repository's short-lived Actions artifact.
     out = {"schemaVersion": 2, "mode": "shadow_live" if live else "plan", "status": state,
@@ -210,7 +215,6 @@ def evaluate(feed, now, env, live=False, send=request_json):
            "productionWrites": False}
     if state != "ready":
         return out
-    live = live and env.get("MENA_CONNECTOR_SHADOW_ENABLED") == "true"
     if not live:
         out["status"] = "plan_only"
         out["events"] = [{k: e[k] for k in ("eventId", "evidenceRevision", "theatre")} for e in events]
@@ -227,12 +231,14 @@ def evaluate(feed, now, env, live=False, send=request_json):
             out["requests"]["exa"] += 1
             row["candidates"] = exa_search(event, exa, send)
             row["status"] = "unverified_discovery" if row["candidates"] else "no_candidate"
-        except (OSError, ValueError, TypeError, KeyError):
+        except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError):
             row["status"] = "provider_error"
             out["status"] = "circuit_open"
             return out
     if env.get("MENA_FMP_SHADOW_ENABLED") == "true":
         out["fmp"] = fmp_probe(env.get("FMP_API_KEY"), now, send)
+        if out["fmp"]["status"] == "provider_error":
+            out["status"] = "circuit_open"
     return out
 
 

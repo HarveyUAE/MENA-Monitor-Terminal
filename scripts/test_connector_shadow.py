@@ -1,3 +1,4 @@
+import http.client
 import json
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -36,6 +37,51 @@ class ConnectorTest(unittest.TestCase):
             out = c.evaluate(feed(), NOW, env, live, lambda *args: self.fail("network call"))
             self.assertEqual(out["status"], "plan_only")
             self.assertFalse(out["productionWrites"])
+
+    def test_disabled_live_request_reports_plan(self):
+        env = {**ENV, "MENA_CONNECTOR_SHADOW_ENABLED": "false"}
+        for snapshot in (feed(), feed(curatedOnly=True)):
+            out = c.evaluate(snapshot, NOW, env, True, lambda *args: self.fail("network call"))
+            self.assertEqual(out["mode"], "plan")
+            self.assertEqual(out["requests"], {"exa": 0})
+
+    def test_protocol_errors_stop_discovery_and_skip_quote(self):
+        env = {**ENV, "MENA_FMP_SHADOW_ENABLED": "true", "FMP_API_KEY": "test-fmp"}
+        for error in (http.client.IncompleteRead(b"private body"), http.client.BadStatusLine("private status")):
+            with self.subTest(error=type(error).__name__):
+                send = Mock(side_effect=error)
+                out = c.evaluate(feed([event(1), event(2)]), NOW, env, True, send)
+                send.assert_called_once()
+                self.assertEqual(send.call_args.args[0], c.EXA)
+                self.assertEqual(out["mode"], "shadow_live")
+                self.assertEqual(out["status"], "circuit_open")
+                self.assertEqual(out["requests"], {"exa": 1})
+                self.assertEqual(out["fmp"]["requests"], 0)
+                self.assertEqual(len(out["events"]), 1)
+                self.assertEqual(out["events"][0]["status"], "provider_error")
+                self.assertEqual(out["events"][0]["candidates"], [])
+                self.assertFalse(out["productionWrites"])
+                self.assertNotIn("private", json.dumps(out))
+
+    def test_quote_protocol_error_preserves_report(self):
+        env = {**ENV, "MENA_FMP_SHADOW_ENABLED": "true", "FMP_API_KEY": "test-fmp"}
+        send = Mock(side_effect=[{"results": []}, http.client.IncompleteRead(b"private quote")])
+        out = c.evaluate(feed(), NOW, env, True, send)
+        self.assertEqual(send.call_count, 2)
+        self.assertEqual(out["status"], "circuit_open")
+        self.assertEqual(out["fmp"], {"status": "provider_error", "requests": 1})
+        self.assertNotIn("private", json.dumps(out))
+
+    def test_candidate_date_precision(self):
+        for raw, precision in (("2026-02-30", "unknown"), ("not-a-date", "unknown"), (None, "unknown"),
+                               ("0001-01-01T00:00:00+01:00", "unknown"), ("2026-12-23", "day"),
+                               ("2026-12-23T10:30:00Z", "provider_reported")):
+            with self.subTest(raw=raw):
+                send = Mock(return_value={"results": [{"url": URL, "publishedDate": raw}]})
+                candidate = c.evaluate(feed(), NOW, ENV, True, send)["events"][0]["candidates"][0]
+                self.assertEqual(candidate["datePrecision"], precision)
+                self.assertEqual(candidate["publishedDate"] is None, precision == "unknown")
+                self.assertEqual(candidate["status"], "unverified_discovery")
 
     def test_hold_malformed_or_active(self):
         for held in ('["https://example.com"]', 'broken', '{}'):
