@@ -159,7 +159,7 @@
   const presetIds = k => PRESETS[k].filter(available);
   state.layers = new Set(presetIds("default"));
   const pruneLayers = () => { for (const id of [...state.layers]) if (!available(id)) state.layers.delete(id); };
-  let map, mapReady = false, loadingLib, initializingMap, refreshing, checked = false, refreshTimer, popup, saveTimer, styleDark;
+  let map, mapReady = false, loadingLib, initializingMap, refreshing, checked = false, refreshTimer, popup, saveTimer, knownHash, styleDark;
   let popupOpener = null, popupSuppressReturn = false, resizeObs, moveTimer;
   let mapUnavailable = false, returnToItem = null;
   let shownHighlights = new Map();
@@ -184,6 +184,7 @@
     const [path, query = ""] = location.hash.slice(1).split("?");
     const parts = path.split("/");
     if (parts[0] !== "map") return false;
+    knownHash = location.hash;
     state.focusEvent = new URLSearchParams(query).get("event") || null;
     state.window = Object.hasOwn(WINDOWS, parts[1]) ? parts[1] : "24h";
     state.view = null;
@@ -209,7 +210,10 @@
   }
   function writeHash() {
     clearTimeout(saveTimer);
-    if (fullMapActive()) window.MenaTerminalFlow.replaceCurrent(mapHash());
+    // A link the map has not read yet (its hashchange is still queued) must not lose its ?event= to a late save.
+    if (!fullMapActive() || location.hash !== knownHash) return;
+    window.MenaTerminalFlow.replaceCurrent(mapHash());
+    knownHash = location.hash;
   }
   function saveHash() {
     clearTimeout(saveTimer);

@@ -519,7 +519,7 @@ html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr) minmax
 
 /* The phone header and quote strip keep one height while their data arrives, so the headlines never jump. */
 @media (max-width: 760px) {
-  html.term #mainc [data-view="overview"] .quote-row { min-block-size: 111px; }
+  html.term #mainc [data-view="overview"] .quote-row { min-block-size: 117px; } /* 117: the price line at touch size */
 }
 #todayStrip { scroll-margin-block-start: 97px; }
 
