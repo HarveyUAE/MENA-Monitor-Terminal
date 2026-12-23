@@ -343,3 +343,9 @@ html.term[data-density="compact"] #feed .sl-head { padding:5px 12px; }
   html.term[data-density="compact"] #feed.front-page .sc-lead { padding:8px 12px; gap:4px; }
   html.term[data-density="compact"] #feed.front-page .sc-row { padding-block:4px; }
 }
+
+/* Deep brief: reported fact first, then the desk's reading of it in a quieter voice. */
+[data-view="brief"] #bBody .b-why { margin: 4px 0 0; color: var(--en-muted); font: 400 14px/1.5 var(--font-reading); }
+[data-view="brief"] #bBody :is(.b-why, .b-change) > b { color: var(--data); font-weight: 600; margin-inline-end: 4px; }
+[data-view="brief"] #bBody .b-change { margin: 0 0 12px; max-width: 72ch; font: 400 14px/1.55 var(--font-reading); }
+[data-view="brief"] #bBody .bsec li:has(> .b-why) { margin-block-end: 14px; }

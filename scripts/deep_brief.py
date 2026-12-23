@@ -22,7 +22,7 @@ from pathlib import Path
 
 import ai_drafts as drafts
 from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
-                       drop_implication_repeats, drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
+                       drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
                        mixes_scenario_sets, now_utc, parse_time, same_fact, sentences, tidy, unique_sentences,
                        unknown_percentages, wire_note, write_json)
 from digest_quality import digest_eligible, family
@@ -54,7 +54,15 @@ WORLD = frozenset("""Washington Tehran Riyadh Abu Dhabi Dubai Doha Kuwait Oman B
 Baghdad Beirut Damascus Ankara Europe European Asia Asian China Chinese Beijing India Indian Japan Russia Russian Moscow
 Ukraine London Brussels America American Africa African Mediterranean Israel Israeli Iran Iranian Iraq Iraqi Turkey
 Turkish Egypt Egyptian Sudan Libya Yemen Syria Lebanon Jordan Houthi Houthis Hormuz Mandeb Bab Suez Red Sea Strait OPEC
-Brent LNG US UN EU GCC IMF Fed Treasury Congress Security Council Western Global Hezbollah IRGC NATO""".split())
+Brent LNG US UN EU GCC IMF Fed Treasury Congress Security Council Western Global Hezbollah IRGC NATO Sahel Levant Horn Eastern Northern Southern
+Atlantic Cape Hope Basra Yanbu Fujairah Jazan Gaza West Bank Palestinian Palestinians Kurdish Syrian Lebanese Yemeni Omani
+Kuwaiti Qatari Emirati Bahraini Jordanian Libyan Tunisian Algerian Moroccan Ethiopian Somali High Direct Foreign Cooperation""".split())
+# Full forms of names the reports shorten, titles and dates. They identify nothing new, so a line may use them.
+TITLES = frozenset("""United States Nations Emirates Kingdom Arab Islamic Revolutionary Guard Guards Corps Navy Strait Gulf
+Arabian Persian Prime Minister President Foreign Defence Defense Interior Finance Ministry Department Homeland Security
+Council International Organization Organisation Migration Monetary Fund Forces Force Armed Central Command Bank State
+Secretary General King Crown Prince Terminal Port National Company January February March April May June July August
+September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday""".split())
 MODAL = re.compile(r"\b(?:could|may|might|would|likely|unlikely|risks?|if|suggests?|points? to|depends?|chance)\b", re.I)
 FILLER = re.compile(r"\b(?:meanwhile|concurrently|this comes as|this occurs as|it is worth noting|underscor\w+|highlight\w*|"
                     r"heighten\w* tensions?|remains? to be seen|amid (?:ongoing|escalating) tensions?)\b", re.I)
@@ -199,7 +207,7 @@ def evidence_text(refs, sources):
 
 def known_name(name, vocab, allowed):
     parts = [p for p in re.split(r"[-']", name) if p and p != "s"]
-    return all(p in allowed or p.lower() in vocab
+    return all(p in allowed or p in TITLES or p.lower() in vocab
                or len(p) >= 4 and any(w.startswith(p.lower()[:max(4, len(p) - 3)]) for w in vocab) for p in parts)
 
 
@@ -222,9 +230,9 @@ def problems(text, refs, sources, allowed=frozenset(), numbers=""):
     vocab = set(re.findall(r"[a-z]+", evidence.casefold()))
     starts = {m.group(1) for m in re.finditer(r"(?:^|[.!?;:]\s+)([A-Z][a-z]+)\b", text)}
     strange = [n for n in dict.fromkeys(re.findall(r"\b[A-Z][a-zA-Z]+(?:-[A-Z][a-zA-Z]+)?\b", text))
-               if n not in REGION_WORDS and n not in starts and not known_name(n, vocab, allowed)]
+               if n not in REGION_WORDS and n not in TITLES and n not in starts and not known_name(n, vocab, allowed)]
     # A sentence's first word is capitalised by grammar; check it only when it is not an ordinary word.
-    strange += [n for n in starts if n not in STARTERS and n not in REGION_WORDS and n not in OPENERS
+    strange += [n for n in starts if n not in STARTERS and n not in TITLES and n not in REGION_WORDS and n not in OPENERS
                 and not re.search(r"(?:ed|ing|ly|s)$", n) and not known_name(n, vocab, allowed)]
     if strange:
         out.append(f"names not in the cited reports: {', '.join(strange[:4])}")
@@ -264,7 +272,7 @@ STYLE = (
 )
 
 
-def section_prompt(name, about, reports, state):
+def section_prompt(name, about, reports, state, covered=()):
     lines = "\n".join(f"[{i}] {r['publisher']}{' (state or partisan)' if r['state'] else ''} | {r['time'][:16]} | {r['title']}"
                       + (f" | {r['note']}" if r["note"] else "") for i, r in enumerate(reports, 1))
     return (
@@ -277,7 +285,9 @@ def section_prompt(name, about, reports, state):
         "risk, prices, trade, finance or bargaining power for the Gulf, and the wider global event it connects to where there is one. "
         "Write it conditionally (could, may, likely, if). Use no number that is not in the cited reports.\n"
         "- s: the numbers of the reports it rests on, two or more where several outlets report it.\n"
-        "Do not repeat a development in two points. Leave out anything minor.\n"
+        "Do not repeat a development in two points. Leave out anything minor, and any story with no bearing on the region's security, "
+        "politics or economy. Do not overstate: 'no immediate plans' is not 'ruled out', and a claim is not a fact.\n"
+        + (f"Other sections already cover these, so leave them out: {json.dumps(list(covered), ensure_ascii=False)}\n" if covered else "") +
         'Reply as {"points":[{"t":"...","why":"...","s":[1,2]}]}'
     )
 
@@ -297,7 +307,8 @@ def synthesis_prompt(points, context):
     return (
         f"You are the editor of a daily brief on the Middle East and North Africa. {STYLE}\n\nToday's checked points:\n{lines}\n\n"
         f"Desk context (JSON): {json.dumps(context, ensure_ascii=False)}\n\n"
-        "Pull the day together. Do not restate points; connect them. Every item lists in s the point numbers it rests on, and may use only "
+        "Pull the day together. Do not restate points or their analysis; connect them. Do not overstate: 'no immediate plans' is not a pause "
+        "or a decision. Judgments, Gulf points and the lines for investors and policy must each say something no other line says. Every item lists in s the point numbers it rests on, and may use only "
         "numbers and names that appear in those points or, for odds, in the desk scenarios.\n"
         "- title: the day's main development and its direction, sentence case, under 95 characters, with a verb.\n"
         "- bottomLine: three sentences, 60 to 95 words: the most important development, what connects it to the others, and what it could "
@@ -307,7 +318,7 @@ def synthesis_prompt(points, context):
         "- keyJudgments: 4 to 6. Each has t (one sentence using ICD 203 words: almost certainly, very likely, likely, roughly even chance, "
         "unlikely, very unlikely), conf (low, moderate or high), why (one or two sentences: the evidence and the main assumption) and flip "
         "(one short sentence: what would change this judgment). Quote a scenario percentage only with its own case, and never from two "
-        "scenario sets in one judgment.\n"
+        "scenario sets in one judgment. Rest judgments on the larger pattern, not on one incident.\n"
         "- gulf: 3 to 5 points on what this means for Gulf states, each with channel (energy, shipping, capital or security), t (two "
         "sentences, conditional, naming the mechanism) and s.\n"
         "- investors and policy: 3 lines each, conditional, specific to a sector, country or decision, each {t, s}.\n"
@@ -342,11 +353,11 @@ def check_points(raw, reports):
     return good, bad
 
 
-def draft_section(models, name, about, events, extra, state):
+def draft_section(models, name, about, events, extra, state, covered=()):
     reports = [r for e in events for r in e["reports"]][:PER_SECTION] + extra
     if len(reports) < 2:
         return [], "no reports"
-    text, model = models.complete(section_prompt(name, about, reports, state), max_tokens=16000)
+    text, model = models.complete(section_prompt(name, about, reports, state, covered), max_tokens=16000)
     good, bad = check_points(extract_json(text).get("points"), reports)
     if bad:
         try:
@@ -398,20 +409,23 @@ def synthesise(models, points, context, numbers):
     rows = [{"title": p["t"], "note": f"{p.get('why') or ''} " + evidence_text(range(len(p["sources"])), p["sources"]),
              "publisher": "", "state": False} for p in points]
     odds = " ".join(f"{p}%" for p in probs)
+    earlier = json.dumps(context["previousBrief"], ensure_ascii=False)
+    earlier_names = frozenset(re.findall(r"[A-Z][a-zA-Z]+", earlier))
     prompt, best = synthesis_prompt(points, context), None
     for attempt in range(2):
         text, model = models.complete(prompt, max_tokens=24000)
         raw = extract_json(text)
         faults = {}
 
-        def held(key, value, refs, limit, analysis=False, judged=False):
+        def held(key, value, refs, limit, analysis=False, judged=False, before=False):
             clean, refs = tidy(drafts.split_refs(value, [0])[0], limit), [r - 1 for r in int_refs(refs, len(points))]
-            found = problems(clean, refs, rows, WORLD, odds if judged else "")
+            found = problems(clean, refs, rows, WORLD | earlier_names if before else WORLD, odds if judged else earlier if before else "")
             found = [f for f in found if not f.startswith("the reports are claims")]
             if analysis and clean and not MODAL.search(clean):
                 found.append("must be conditional")
             if clean and unknown_percentages(clean, probs + [float(n.rstrip("%").replace(",", "")) for r in refs
-                                                             for n in NUMBERS.findall(rows[r]["title"] + rows[r]["note"])]):
+                                                             for n in NUMBERS.findall(rows[r]["title"] + rows[r]["note"])]
+                                             + ([float(n.rstrip("%").replace(",", "")) for n in NUMBERS.findall(earlier)] if before else [])):
                 found.append("a percentage that is not in the points or scenarios")
             if found:
                 faults[key] = found
@@ -427,9 +441,9 @@ def synthesise(models, points, context, numbers):
                         out.append((item, text_, refs))
             return out[:limit]
 
-        result = {"title": held("title", raw.get("title"), raw.get("titleS"), 120),
+        result = {"title": held("title", str(raw.get("title") or "").rstrip(". "), raw.get("titleS"), 120),
                   "bottomLine": held("bottomLine", raw.get("bottomLine"), raw.get("bottomS"), 900),
-                  "change": held("change", raw.get("change"), raw.get("changeS") or raw.get("bottomS"), 600),
+                  "change": held("change", raw.get("change"), raw.get("changeS") or raw.get("bottomS"), 600, before=True),
                   "onePara": held("onePara", raw.get("onePara"), raw.get("oneS"), 1600)}
         judgments = []
         for i, item in enumerate(raw.get("keyJudgments") if isinstance(raw.get("keyJudgments"), list) else []):
@@ -498,19 +512,20 @@ def assemble(points, overview, numbers, day):
         if rows:
             sections.append({"h": name, "points": rows})
     sections = drop_repeats(sections)
+    said = [j["t"] for j in overview["keyJudgments"]] + [g["t"] for g in overview["gulf"]]
+    fresh = lambda rows: [t for i, t in enumerate(rows) if not any(same_fact(t, old) for old in said + rows[:i])]
     title = overview["title"][0] or next((s["title"] for p in points for s in p["sources"] if not s["title"].startswith("UKMTO #")), "")
     bottom = overview["bottomLine"][0] or " ".join(sentences(points[0]["t"])[:2] + sentences(points[1]["t"])[:1])
     risks = lambda rows: [{"risk": r["risk"], "why": r["why"], "url": points[r["refs"][0]]["sources"][0]["url"]} for r in rows]
-    brief = drop_implication_repeats({
+    return {
         "date": day, "depth": "deep", "title": tidy(title, 140) or "Daily brief", "bottomLine": bottom, "leadRefs": lead,
         "change": overview["change"][0], "keyNumbers": numbers[:6], "onePara": unique_sentences(overview["onePara"][0]),
         "keyJudgments": [{k: j[k] for k in ("t", "conf", "why", "flip") if j[k]} | {"s": pooled(j["refs"], 3)} for j in overview["keyJudgments"]],
         "sections": sections,
         "gulf": [{"channel": g["channel"], "t": g["t"], "s": pooled(g["refs"], 3)} for g in overview["gulf"]],
-        "implications": {"investors": overview["investors"], "policy": overview["policy"]},
+        "implications": {"investors": fresh(overview["investors"]), "policy": fresh(overview["policy"])},
         "redHerrings": risks(overview["overrated"]), "underRadar": risks(overview["underrated"]),
-        "watch": overview["watch"], "questions": overview["questions"], "sources": sources})
-    return brief
+        "watch": overview["watch"], "questions": overview["questions"], "sources": sources}
 
 
 def due(current, now, force):
@@ -544,7 +559,8 @@ def write_brief(data_dir, models, now, holds, force=False):
         if not chosen[name]:
             continue
         try:
-            rows, model = draft_section(models, name, about, chosen[name], extra, state)
+            rows, model = draft_section(models, name, about, chosen[name], extra, state,
+                                        [sentences(p["t"])[0] for p in points])
             points += rows
             used.append(model)
         except (DraftError, ValueError, KeyError, TypeError) as error:

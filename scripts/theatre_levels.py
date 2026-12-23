@@ -33,7 +33,7 @@ CRITERIA = (
     "No material incidents. Shocks are absorbed without policy change.",
     "Rising tension, hostile rhetoric or isolated incidents. Trade, energy and markets are not affected.",
     "Repeated incidents or a live political, security or economic crisis inside the theatre. Policy is reacting, but trade, energy and capital flows still work.",
-    "Sustained armed violence inside the theatre, or state action such as strikes, a blockade or sanctions that is disrupting its own trade, energy flows or payments now.",
+    "Sustained armed violence or repeated strikes inside the theatre, or a blockade, closure or sanctions still in force that are disrupting its own trade, energy flows or payments.",
     "War on the theatre's own territory or waters: fighting or strikes on most days of the past week that kill people or stop trade on a large scale. One strike, a price rise or a war next door does not count.",
 )
 # What counts as inside each theatre. An event elsewhere, however serious, is not evidence for it.
@@ -55,7 +55,7 @@ CHOKE = {"hormuz": ("hormuz",), "redsea": ("babelmandeb", "suez")}
 LADDER_FLOOR = {"Open": 0, "Conditional": 3, "Restricted": 4, "Closed": 5}
 HOLD = timedelta(days=5)
 EVIDENCE_WINDOW = timedelta(days=7)
-PER_THEATRE = 18
+PER_THEATRE = 24
 MIN_INTERVAL = timedelta(hours=5, minutes=30)
 HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
@@ -109,7 +109,7 @@ def gather_evidence(feed, archive, situation, holds, now):
             "title": row.get("title"), "url": row.get("url"), "publisher": row.get("source"),
             "publishedAt": row.get("publishedAt") or row.get("t"), "origin": row.get("reportingOrigin"),
             "grade": row.get("grade"), "label": row.get("label"), "story": row.get("story"),
-            "note": row.get("summary"), "theatre": row.get("theatre"),
+            "note": row.get("summary"), "theatre": row.get("theatre"), "severity": row.get("severity"),
         })
     for event in situation.get("events", []):
         reports = event.get("reports", [])
@@ -140,7 +140,8 @@ def gather_evidence(feed, archive, situation, holds, now):
         note = re.sub(r"\s+", " ", str(row["note"] or "")).strip()[:200]
         clean = {"title": title, "url": link, "publisher": publisher, "publishedAt": iso(published),
                  "origin": row["origin"] or publisher.split(" (via ", 1)[0], "grade": row["grade"] or "",
-                 "label": row["label"] or "", "story": row["story"], "note": note}
+                 "label": row["label"] or "", "story": row["story"], "note": note,
+                 "severity": row.get("severity") if isinstance(row.get("severity"), (int, float)) else 0}
         matched = {key for key, rx in THEATRES if re.search(rx, f"{title} {note}", re.I)}
         # The collector files unmatched items under "gulf", so trust that tag only when nothing else matches.
         tag = canon(row["theatre"])
@@ -152,7 +153,8 @@ def gather_evidence(feed, archive, situation, holds, now):
     number = 0
     for key in THEATRE_IDS:
         ranked = sorted(buckets[key], key=lambda r: r["publishedAt"], reverse=True)
-        ranked.sort(key=lambda r: (not strong(r), GRADE_RANK.get(r["grade"][:1], 3)))
+        # The criteria turn on the gravest events, so those reach the model before routine business news.
+        ranked.sort(key=lambda r: (not strong(r), -min(r["severity"], 4), GRADE_RANK.get(r["grade"][:1], 3)))
         picked, stories = [], {}
         for row in ranked:
             story = row["story"]
@@ -256,8 +258,9 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         f"{table}\n"
         "Rules: rate only what is happening inside the area the theatre covers. Ignore spillover, price effects, "
         "statements, anniversaries and wars in other theatres, even when a report mentions them. Take the highest "
-        "level whose criterion is fully met by the reports you cite, and when you are between two levels take the "
-        "lower one. Level 5 needs reports of fighting or strikes from at least three different days, level 4 from "
+        "level whose criterion is met by the reports you cite. Drones or missiles intercepted over a state's territory "
+        "count as strikes on it. A blockade, siege or occupation counts every day the reports show it still in force, "
+        "even with no new incident. Level 5 needs reports of fighting or strikes from at least three different days, level 4 from "
         "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "
         "better, or two independent sources; partisan or state media alone cannot raise a level.\n"
         "For each theatre give: level; criterion (one sentence on how the cited reports meet it); refs "
