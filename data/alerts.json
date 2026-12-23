@@ -1,6 +1,96 @@
 {
- "generated": "2026-12-23T15:00:50Z",
+ "generated": "2026-12-23T15:15:48Z",
  "alerts": [
+  {
+   "key": "a5c379f2de",
+   "eventId": "a5c379f2de",
+   "title": "Yemen: Houthi-Run Media Report Fresh Airstrikes on Capital Sanaa",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T15:12:51Z",
+   "updated": "2026-12-23T15:12:51Z",
+   "url": "https://yemenonline.info/special-reports/14955"
+  },
+  {
+   "key": "7dec2040e8",
+   "eventId": "7dec2040e8",
+   "title": "Egypt refuses entry to hundreds approved for urgent medical evacuation from Gaza",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T15:09:19Z",
+   "updated": "2026-12-23T15:09:19Z",
+   "url": "https://www.middleeasteye.net/news/egypt-refuses-entry-hundreds-approved-urgent-medical-evacuation-gaza"
+  },
+  {
+   "key": "e2beba1466",
+   "eventId": "e2beba1466",
+   "title": "Syria Sentences Ex-officer to Death for Prison Atrocities",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "SY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T13:55:27Z",
+   "updated": "2026-12-23T15:09:17Z",
+   "url": "https://english.aawsat.com/node/5356062"
+  },
   {
    "key": "90223c213c",
    "eventId": "90223c213c",
@@ -13,23 +103,23 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Kurdistan24",
      "Shafaq News"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
    },
    "phase": "developing",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-23T13:34:00Z",
-   "updated": "2026-12-23T14:53:50Z",
+   "updated": "2026-12-23T15:07:08Z",
    "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
   },
   {
@@ -80,17 +170,17 @@
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 23,
+    "newsrooms": 22,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "France 24"
     ],
-    "outlets": 23,
+    "outlets": 22,
     "origins": 2,
-    "independentCount": 22,
-    "label": "Confirmed by 22 newsrooms"
+    "independentCount": 21,
+    "label": "Confirmed by 21 newsrooms"
    },
    "phase": "sustained",
    "reason": "material",
@@ -128,40 +218,6 @@
    "first": "2026-12-23T14:35:13Z",
    "updated": "2026-12-23T14:35:13Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-natural-gas-carrier-catches-fire-after-hitting-sea-mine-in-hormuz/4168863"
-  },
-  {
-   "key": "b91cc1d583",
-   "eventId": "b91cc1d583",
-   "title": "Kuwait arrests suspect over ISIS-linked plot targeting religious gatherings",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "SY",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "The National"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T13:08:00Z",
-   "updated": "2026-12-23T14:30:19Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/23/kuwait-thwarts-isis-linked-plot-targeting-religious-gatherings-and-arrests-suspect/"
   },
   {
    "key": "05264c33b3",
@@ -880,73 +936,6 @@
    "first": "2026-12-23T10:41:46Z",
    "updated": "2026-12-23T10:41:46Z",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
-  },
-  {
-   "key": "4a15354001",
-   "eventId": "4a15354001",
-   "title": "Iraq to send delegation to Iran over oil tanker attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "GB",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "IraqiNews"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T21:53:49Z",
-   "updated": "2026-12-23T10:32:50Z",
-   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks"
-  },
-  {
-   "key": "0242f6268c",
-   "eventId": "0242f6268c",
-   "title": "US Forces Disable Panama-Flagged Vessel in Gulf of Oman Over Iran Blockade Violations",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times",
-     "The Defense Post"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T03:07:00Z",
-   "updated": "2026-12-23T10:15:13Z",
-   "url": "https://www.arabtimesonline.com/news/us-forces-disable-panama-flagged-vessel-in-gulf-of-oman-over-iran-blockade-violations/"
   }
  ]
 }
