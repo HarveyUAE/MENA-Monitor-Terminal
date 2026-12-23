@@ -124,7 +124,7 @@ for (const scheme of ["dark", "light"]) {
 
     // ---- Today ----
     await page.goto(new URL("#overview", base).href);
-    await page.waitForSelector("#todayLead h3 a, #topNews .sc");
+    await page.waitForSelector("#todayLead h3 a, #topNews .sc", {state: 'attached'});
     await page.waitForTimeout(400);
     await axe(page, L("Today"));
 
