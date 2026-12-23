@@ -1,6 +1,98 @@
 {
- "generated": "2026-12-23T18:45:48Z",
+ "generated": "2026-12-23T19:01:08Z",
  "alerts": [
+  {
+   "key": "efa0b52bb3",
+   "eventId": "efa0b52bb3",
+   "title": "Iraq successfully tests anti-drone system",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T18:55:22Z",
+   "updated": "2026-12-23T18:55:22Z",
+   "url": "https://www.iraqinews.com/iraq-war/iraq-successfully-tests-anti-drone-system/"
+  },
+  {
+   "key": "5298cf639b",
+   "eventId": "b458280f0b",
+   "title": "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Doha News"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 9,
+    "label": "Confirmed by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:37:33Z",
+   "updated": "2026-12-23T18:50:32Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5"
+  },
+  {
+   "key": "7ec25af430",
+   "eventId": "7ec25af430",
+   "title": "Libya Seeks to Lift EU Ban on Its Airlines",
+   "theatre": "libya",
+   "tag": "Politics",
+   "countries": [
+    "LY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T18:50:20Z",
+   "updated": "2026-12-23T18:50:20Z",
+   "url": "https://english.aawsat.com/node/5356151"
+  },
   {
    "key": "55ad43f13d",
    "eventId": "55ad43f13d",
@@ -372,6 +464,39 @@
    "url": "https://press.un.org/en/2026/sc16556.doc.htm"
   },
   {
+   "key": "25aa874803",
+   "eventId": "25aa874803",
+   "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Arab News"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T16:13:15Z",
+   "updated": "2026-12-23T17:49:03Z",
+   "url": "https://www.jpost.com/middle-east/article-919169"
+  },
+  {
    "key": "23b5116ac2",
    "eventId": "23b5116ac2",
    "title": "Yemeni Armed Forces Strike Houthi Positions, Reinforcements in Marib , Al-Jawf, Inflicting Casualties",
@@ -463,70 +588,36 @@
    "url": "https://www.aa.com.tr/en/world/un-reports-record-high-israeli-occupier-attacks-in-west-bank-in-2026/4169028"
   },
   {
-   "key": "4321b27d0f",
+   "key": "e26a28becd",
    "eventId": "4a15354001",
-   "title": "Iraq to send delegation to Iran over oil tanker attacks",
+   "title": "Iraq sends delegation to Iran over oil tanker attacks near Basra",
    "theatre": "iraq",
-   "tag": "Conflict",
+   "tag": "Politics",
    "countries": [
     "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "IraqiNews"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Reported by 5 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T09:49:19Z",
-   "updated": "2026-12-23T17:19:47Z",
-   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks"
-  },
-  {
-   "key": "25aa874803",
-   "eventId": "25aa874803",
-   "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "AE",
     "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Arab News"
+     "IraqiNews",
+     "Kurdistan24"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T16:13:15Z",
-   "updated": "2026-12-23T17:17:26Z",
-   "url": "https://www.jpost.com/middle-east/article-919169"
+   "label": "",
+   "first": "2026-12-23T10:31:00Z",
+   "updated": "2026-12-23T17:19:47Z",
+   "url": "https://www.iraqinews.com/iraq/iraq-sends-delegation-to-iran-over-oil-tanker-attacks-near-basra/"
   },
   {
    "key": "f5bee54c4c",
@@ -646,73 +737,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-23T16:56:03Z",
    "updated": "2026-12-23T16:56:03Z",
    "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
-  },
-  {
-   "key": "5f9501c208",
-   "eventId": "5f9501c208",
-   "title": "US crude stocks, gasoline and distillate inventories rise, the EIA says",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "the EIA",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T16:54:07Z",
-   "updated": "2026-12-23T16:54:07Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORlhaWFRrZGczcXFYY1F2T0JOaWt4OUhUZHcxNzlYREg4QmJ0MHZXZzN4MncyazJKcmhpRkxIWGVvREx5b3RxQmFhb0xlSVlnbXM1dEtKLTY0YWV0YlkzTmNaMnNGZFhyWkVHa0pNdnpkNk1TOHJjMEZULUNEclI4aHBlQU0tWHo1N0FVSVVhb1BmcFZ2cThYa2lMNGNUS3RUSnI0LWZ4MVFhTEdSVjNBNGZXaw?oc=5"
-  },
-  {
-   "key": "fd46ce9828",
-   "eventId": "fd46ce9828",
-   "title": "Tanker Attacks Mount Off Iraq as Gulf Shipping Faces Sustained Onslaught",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T16:45:43Z",
-   "updated": "2026-12-23T16:45:43Z",
-   "url": "https://gcaptain.com/tanker-attacks-mount-off-iraq-as-gulf-shipping-faces-sustained-onslaught/"
   },
   {
    "key": "c0888e9e29",
@@ -811,7 +841,7 @@
   {
    "key": "90223c213c",
    "eventId": "90223c213c",
-   "title": "Two oil tankers attacked off Iraq's Basra port",
+   "title": "Two oil tankers attacked off Iraq’s Basra port",
    "theatre": "iraq",
    "tag": "Shipping",
    "countries": [
@@ -824,11 +854,11 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
+     "Arab News",
      "Shafaq News"
     ],
-    "outlets": 6,
-    "origins": 1,
+    "outlets": 5,
+    "origins": 0,
     "independentCount": 3,
     "label": "Confirmed by 3 newsrooms"
    },
@@ -837,7 +867,7 @@
    "label": "Shipping and energy",
    "first": "2026-12-23T13:34:00Z",
    "updated": "2026-12-23T16:13:15Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-oil-tankers-attacked-iraqs-basra-port"
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOakhqS29GM2kydk1sLW1ySnZTalUxRGpMRFBkVDhOV2ZsdllrTU9XM1ZpSDB2SFhvMHlWRXM4RV9XZmhNWDNzTk1zcW1CM3p2bkZvN3VhWDRuZ2dDbFNJaG9NOXNMTVFRekcxRDlKMlQyekh2dS1vMUN2eFd1ZDZQcHVWRzVpVTR1QU1wUkZjRFFvMU5lcGlNMlFwcEtsUnU1VXpFV3RpY9IBrAFBVV95cUxPTGo5Z1YweHdnaG82eDhIYVhfVmNEcDVQMnd0dVFHb1pXckVwYURrbUg4djU4UnUwMDV0eGxOcU1iTktZMF8zV0txalNGdkxuM2pXREVmakQteHlUUmRDcjJBOFVfRXpsVGZTUW0wWDh0aXRtaVE1YzYtTmY4bHNlXzdjSzVRajUwQ0IwXzhyb29yYW9BMVBreGFiN29CS0t3OHBzbW5fR3kzTUNq?oc=5"
   },
   {
    "key": "5517081847",
@@ -899,38 +929,6 @@
    "first": "2026-12-23T15:05:18Z",
    "updated": "2026-12-23T15:05:18Z",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZDZ4LTF1WGFVYnlYcUpHLTJVY0VuU1ZiSDZ3REluVnJkcjByY0lnYmVSNnJCaGtzZ2RRZEV3TENaS0pOVjJBU3BLSk1Mak1ZbTNSWWlfamszZnFVeHh4NVBxeld5dUh2REpTRDVtZVZzc1JWQ05SZWozY0k2S1RDSFBPOHY0RjNJVU04WnFNOE1DN2QxbXpQMzJtaHh4WUlKV1BfOEk1OWYzQTVGM0JuclR3WHgxOUdjeHJTbw?oc=5"
-  },
-  {
-   "key": "fff11df363",
-   "eventId": "fff11df363",
-   "title": "Türkiye, Saudi Arabia seek closer defense ties through joint production",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T06:36:00Z",
-   "updated": "2026-12-23T13:39:05Z",
-   "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
   }
  ]
 }
