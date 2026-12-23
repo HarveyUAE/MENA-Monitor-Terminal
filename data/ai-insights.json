@@ -1,98 +1,44 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T17:30:42Z",
- "expiresAt": "2026-12-23T20:30:42Z",
+ "generatedAt": "2026-12-23T18:30:43Z",
+ "expiresAt": "2026-12-23T21:30:43Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Lebanon Faces Anti-Disarmament Protests and Air Strikes",
+   "headline": "Gulf Shipping Tensions Rise Following Tanker Incidents",
    "what": {
-    "text": "BBC News reports Hezbollah supporters disrupted Beirut airport access as anti-disarmament protests intensified, while Yemen Online reports Israeli airstrikes targeted Hezbollah sites.",
+    "text": "The National reported that Qatar condemned an Iranian attack on a liquefied natural gas tanker named Al Shamal.",
     "refs": [
-     4,
      1
     ]
    },
    "why": {
-    "text": "Continued civil disruption over disarmament alongside external airstrikes could strain internal Lebanese security and complicate central government authority.",
+    "text": "Regional diplomatic relations could worsen if repeated maritime strikes and mine incidents lead to broader disruption of Gulf energy transport routes.",
     "refs": [
-     4,
-     1
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "Diplomatic progress regarding Italy's readiness to support post-UNIFIL security arrangements, reported by Anadolu Agency, will test Lebanese stabilization efforts.",
+    "text": "Official statements or security advisories from Iranian authorities and regional governments concerning vessel navigation in the Strait of Hormuz.",
     "refs": [
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Tanker Attacks Near Basra and Hormuz Heighten Shipping Risk",
-   "what": {
-    "text": "The Jerusalem Post reports three oil tankers were attacked near Basra, while Middle East Eye notes an Iranian navy report of a vessel striking a mine near Hormuz.",
-    "refs": [
-     0,
-     6
-    ]
-   },
-   "why": {
-    "text": "Persistent attacks across Gulf maritime corridors could disrupt crude transit operations and prompt shipping operators or insurers to alter transit risk assessments.",
-    "refs": [
-     0,
-     5
-    ]
-   },
-   "watch": {
-    "text": "Subsequent vessel incident notifications from UKMTO regarding maritime movements near Basra, cited by Middle East Eye, will test whether export corridor disruption grows.",
-    "refs": [
-     2
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.jpost.com/middle-east/article-919169",
-   "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-23T17:15:14Z"
-  },
-  {
-   "url": "https://yemenonline.info/middle-east/14959",
-   "title": "Israeli Airstrikes Hit the Bekaa , Southern Lebanon, Targeting Hezbollah Sites",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-23T17:13:39Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-another-vessel-hit-near-iraqs-basra",
-   "title": "UKMTO says another vessel hit near Iraq’s Basra",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-23T17:12:22Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/lebanon-welcomes-italy-s-readiness-to-support-post-unifil-security-arrangements/4169016",
-   "title": "Lebanon welcomes Italy’s readiness to support post-UNIFIL security arrangements",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-more-oil-tankers-hit-mines-in-strait-of-hormuz/4169071",
+   "title": "Iran says 2 more oil tankers hit mines in Strait of Hormuz",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T17:06:04Z"
+   "publishedAt": "2026-12-23T18:06:35Z"
   },
   {
-   "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero",
-   "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
-   "publisher": "BBC News",
-   "publishedAt": "2026-12-23T16:56:28Z"
-  },
-  {
-   "url": "https://gcaptain.com/tanker-attacks-mount-off-iraq-as-gulf-shipping-faces-sustained-onslaught/",
-   "title": "Tanker Attacks Mount Off Iraq as Gulf Shipping Faces Sustained Onslaught",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-23T16:45:43Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irans-navy-says-another-vessel-hits-mine-catches-fire-near-hormuz",
-   "title": "Iran’s navy says another vessel hits mine, catches fire near Hormuz",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-23T16:30:09Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/23/live-qatar-lng-vessel-gulf/",
+   "title": "Middle East latest: Qatar condemns Iranian attack on LNG tanker Al Shamal",
+   "publisher": "The National",
+   "publishedAt": "2026-12-23T17:38:15Z"
   }
  ]
 }
