@@ -114,6 +114,9 @@
       // An empty model identifies the source-only fallback in ai-brief.json.
       const model=String(ai.model??b.aiModel??"").trim();
       if(!model&&(D.cols.briefs||[]).some(([id,x])=>id===b.date&&!x?.wire&&x?.bottomLine&&E.arr(x.sections).length))return D;
+      // The desk's edition of this same draft is the published copy: brief_odds.py keeps its scenario odds in step
+      // with the scenario sets, so it wins over the raw draft it was made from.
+      if((D.cols.briefs||[]).some(([id,x])=>id===b.date&&!x?.wire&&x?.generatedAt===ai.generatedAt&&x?.bottomLine))return D;
       const rows=(D.cols.briefs||[]).filter(([id])=>id!==b.date);
       const sources=E.arr(b.sources).map(row=>window.MenaEnglish.text(row.t)?row:
         {...row,t:window.MenaEnglish.text(String(row.t).split(":")[0])?String(row.t).split(":")[0]:"Source"});
