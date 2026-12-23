@@ -1,3 +1,4 @@
+import {openMenu} from './lib/today_panels.mjs';
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -55,6 +56,7 @@ try {
     assert.equal(await page.evaluate(()=>MenaProv.stale("scores","14 Dec 2026")),"aging");
     assert.equal(await page.evaluate(()=>MenaEnglish.sportsFeature("Iran girl hailed over Tehran pitch invasion to hug player")),true);
     if(!bad){
+      await openMenu(page,"mapMenu");
       await page.locator("#columnMode").press("Space");
       assert.equal(await page.locator("#columnMode").getAttribute("aria-pressed"),"true");
       await page.locator("#columnMode").press("Enter");

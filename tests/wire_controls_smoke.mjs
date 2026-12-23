@@ -14,7 +14,7 @@ try{
     await throttle(page);
     await routeNewsFixtures(page,base); // committed fixtures and a pinned clock, so facets and counts do not move with the day's data
     await page.goto(new URL('#overview',base).href);
-    await page.locator('#gulf60').getByRole('link',{name:/All news/}).click();
+    await page.locator('#gulf60').getByRole('link',{name:/View all/}).click();
     await page.waitForSelector('#feed .sc');
     assert.equal(await page.getAttribute('[data-triage=all]','aria-pressed'),'true');
     const allMena=page.locator('#wireRegions [data-region=all]');

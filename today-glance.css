@@ -1,0 +1,228 @@
+/* Today as a glance: headlines, map and changes; markets and scenarios; the 60-second line; then one panel at a time by
+   tab. Loaded last. Follows the approved picture of 23 Dec 2026. */
+html.term .view[data-view="overview"] { --gl-line: color-mix(in srgb, var(--data) 26%, var(--line)); }
+html.term #mainc [data-view="overview"] > * { margin-block: 0 12px; }
+html.term .view[data-view="overview"] [data-panel-group][hidden] { display: none !important; }
+html.term #mainc [data-view="overview"] .card { border: 1px solid var(--gl-line); border-radius: 5px; background: var(--panel); }
+html.term #mainc [data-view="overview"] .today-section-head { background: none; border-bottom: 1px solid var(--line); min-block-size: 40px; }
+html.term #mainc [data-view="overview"] .today-section-head h2 { font: 650 16px/1.3 var(--font-reading); color: var(--ink); letter-spacing: 0; text-transform: none; }
+html.term #mainc [data-view="overview"] .today-section-head .panel-symbol { display: none; }
+html.term #mainc [data-view="overview"] .today-section-head .more { margin-inline-start: auto; color: var(--data); font-size: 13px; text-decoration: none; }
+
+/* Header line */
+html.term .today-head h1 { font: 650 14px/1.4 var(--font-reading) !important; }
+html.term .today-head > div > * + * { border-inline-start: 1px solid var(--line); padding-inline-start: 12px; }
+html.term .today-head > div { gap: 12px; }
+.gulf-hours { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.gulf-hours::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--mute); }
+.gulf-hours[data-open="true"]::before { background: var(--data); }
+.search-hint { display: none; }
+
+/* A menu that holds a panel's tools */
+.glance-menu > summary { cursor: pointer; list-style: none; min-block-size: 28px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); }
+.glance-menu > summary::-webkit-details-marker { display: none; }
+.glance-menu > summary::after { content: ""; inline-size: 6px; block-size: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.glance-menu > summary:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
+#changesMenu { position: relative; margin-inline-start: auto; }
+.glance-pop, html.term #mainc #mapMenu > .today-map-filter {
+  position: absolute; inset: 100% 0 auto auto; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; inline-size: max-content; max-inline-size: 270px;
+  padding: 10px; border: 1px solid var(--gl-line); border-radius: 5px; background: var(--panel2); box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+}
+
+/* Gulf headlines and What changed: a mark, the headline, its age. The story card holds the rest. */
+html.term #mainc #gulf60 :is(.desk-caption, .g60-asof), html.term #mainc #g60List .g60-dev > :not(.g60-head, .g60-age, .g60-ev) { display: none; }
+html.term #mainc #todayFirst #g60List { padding: 0 12px; }
+html.term #mainc #todayFirst #g60List .g60-dev, html.term #mainc #todayFirst #g60List .g60-dev.is-compact {
+  display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 9px 0; margin: 0; border: 0; background: none;
+}
+html.term #mainc #todayFirst #g60List .g60-dev + .g60-dev { border-top: 1px solid var(--line); }
+#g60List .g60-dev::before { content: ""; inline-size: 7px; block-size: 7px; margin-block-start: 6px; background: var(--data); }
+html.term #mainc #todayFirst #g60List .g60-head { margin: 0; }
+html.term #mainc #todayFirst #g60List .g60-dev .g60-head a.g60-t { font: 500 14px/1.35 var(--font-reading); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+html.term #mainc #todayFirst #g60List a.g60-t::after { display: none; }
+.g60-age { color: var(--mute); font: 12px/1.6 var(--font-data); }
+html.term #mainc #todayChanges .chg-row {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 9px 0; border: 0; min-block-size: 0;
+}
+html.term #mainc #todayChanges .chg-row + .chg-row { border-top: 1px solid var(--line); }
+html.term #mainc #todayChanges .chg-row > :not(.chg-sev, .chg-title) { display: none; }
+html.term #mainc #todayChanges .chg-row > .chg-sev { grid-area: 1 / 1; justify-self: center; }
+html.term #mainc #todayChanges .chg-row > .chg-title { grid-area: 1 / 2; font: 500 14px/1.35 var(--font-reading); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+html.term #mainc #todayFirst .today-changes-lead .today-mount { padding: 0 12px; min-block-size: 0 !important; }
+html.term #mainc .today-changes-lead .today-section-head { flex-wrap: nowrap; }
+
+/* Map: its own heading; the tools sit in the Theatres menu */
+html.term #mainc .today-map { position: relative; }
+#mapMenu { position: absolute; inset: 6px 12px auto auto; z-index: 21; }
+.glance-map-head { flex: none; }
+html.term #mainc #mapMenu:not([open]) > .today-map-filter { display: none; }
+
+/* Scenario table */
+html.term #mainc #scMini.today-scen-body { display: block; padding: 0 12px 8px; }
+.sc-sets { display: flex; gap: 4px; padding-block: 6px 2px; }
+.sc-sets button { min-block-size: 24px; padding: 1px 10px; border: 1px solid transparent; border-radius: 99px; background: none; color: var(--mute); font: 500 12.5px/1.4 var(--font-reading); cursor: pointer; }
+.sc-sets button[aria-pressed="true"] { border-color: var(--gl-line); color: var(--data); }
+.sc-table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; }
+html.term #mainc .sc-table :is(th, td) { padding: 7px 8px 7px 0; border: 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: middle; font: 400 13px/1.35 var(--font-reading); color: var(--ink); text-transform: none; letter-spacing: 0; background: none; }
+html.term #mainc .sc-table thead th { padding-block: 4px; font-size: 13px; }
+.sc-table th:nth-child(1) { inline-size: 36%; } .sc-table th:nth-child(2) { inline-size: 88px; }
+html.term #mainc .sc-table tbody th { font-weight: 600; }
+.sc-table tbody th svg { margin-inline-end: 8px; vertical-align: -1px; }
+.sc-table p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.sc-prob { display: inline-block; min-inline-size: 42px; padding: 3px 8px; border-radius: 4px; text-align: center; font-weight: 650; color: var(--ink); background: color-mix(in srgb, var(--c) 34%, transparent); }
+html.term #scMini .assessment-date { margin: 6px 0 0; font-size: 12px; color: var(--mute); }
+html.term #mainc .pulse-analysis { display: none; }
+
+/* 60-second line */
+html.term #mainc #todayEditorial { display: block; padding: 0; gap: 0; background: var(--panel); color: var(--ink); min-block-size: 46px; }
+#todayEditorial::before { display: none; }
+#todayEditorial summary { display: flex; align-items: center; gap: 12px; min-block-size: 46px; padding: 6px 12px 6px 16px; cursor: pointer; list-style: none; }
+#todayEditorial summary::-webkit-details-marker { display: none; }
+#todayEditorial summary:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
+#todayEditorial summary > svg { flex: none; color: var(--amber, #f5b21a); }
+html.term #mainc #todayEditorial summary h2 { flex: none; margin: 0; padding-inline-end: 14px; border-inline-end: 1px solid var(--line); font: 650 15px/1.3 var(--font-reading); color: var(--ink); letter-spacing: 0; text-transform: none; }
+.minute-line { flex: 1; min-inline-size: 0; font-size: 14px; }
+.minute-read { flex: none; padding: 3px 12px; border: 1px solid var(--data); border-radius: 5px; color: var(--data); font-size: 13px; }
+.minute-read::before { content: "Open 0:60"; } details[open] > summary > .minute-read::before { content: "Close"; }
+#todayEditorial details[open] > :not(summary) { margin: 0 16px 12px; }
+html.term #todayEditorial :is(a, h3, small, .today-editorial-head a) { color: var(--ink); } html.term #todayEditorial :is(h3, small) { color: var(--mute); }
+
+/* Tabs */
+.glance-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--gl-line); overflow-x: auto; }
+.glance-tabs button { flex: none; min-block-size: 40px; padding: 6px 26px 8px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font: 500 14.5px/1.4 var(--font-reading); cursor: pointer; }
+.glance-tabs button[aria-pressed="true"] { border-color: var(--data); color: var(--data); font-weight: 650; }
+.glance-tabs button:hover { color: var(--data); }
+.glance-tabs button:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
+.glance-panel { display: grid; gap: 12px; }
+.today-outlook:not(:has(> :not([hidden]))) { display: none; }
+html.term .today-outlook { grid-template-columns: minmax(0, 1fr); }
+
+/* Theatre card: picture, name and position, figures, latest updates */
+html.term .intel-board { display: block; }
+html.term .intel-board .intel-card { display: grid; grid-template-columns: 136px minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1.6fr); gap: 0 16px; align-items: stretch; padding: 14px 12px; border: 0; border-radius: 0; background: none; overflow: visible; }
+.intel-card + .intel-card { border-top: 1px solid var(--line) !important; }
+html.term .intel-card .sea-photo { grid-area: auto; inline-size: 136px; block-size: 104px; margin: 0; border-radius: 6px; background-size: auto 142px; background-position: 0 70%; }
+html.term [data-corridor="redsea"] .sea-photo { background-position: 100% 60%; }
+html.term #mainc #intelBoard h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; } html.term #mainc #intelBoard h3 a { font: 650 16px/1.3 var(--font-reading); color: var(--ink); }
+#intelBoard h3 .badge { font-size: 12.5px; }
+.intel-card .intel-line { margin: 6px 0 0; min-block-size: 0; color: var(--ink); font: 400 13.5px/1.45 var(--font-reading); -webkit-line-clamp: 3; }
+.intel-facts, .intel-news ul { list-style: none; margin: 0; padding: 0; }
+.intel-facts, .intel-news { padding-inline-start: 16px !important; border-inline-start: 1px solid var(--line); }
+.intel-facts { display: flex; flex-direction: column; }
+.intel-facts li { margin: 0; padding: 0; } .intel-facts li + li { border-top: 1px solid var(--line); }
+html.term #mainc #intelBoard .intel-facts a { display: flex; align-items: center; gap: 12px; min-block-size: 35px; color: var(--ink); font-size: 13px; text-decoration: none; }
+.intel-facts a > span { flex: 1; } .intel-facts svg { flex: none; }
+html.term #mainc #intelBoard .intel-news h4 { margin: 0 0 2px; font: 600 13px/1.4 var(--font-reading); color: var(--ink); text-transform: none; letter-spacing: 0; }
+.intel-news li { margin: 0; padding: 0; }
+html.term #mainc #intelBoard .intel-news a { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 4px 0; min-block-size: 26px; color: var(--ink); font-size: 13px; line-height: 1.35; text-decoration: none; }
+.intel-news a::before { content: ""; inline-size: 6px; block-size: 6px; background: var(--data); translate: 0 -1px; }
+.intel-news time { color: var(--mute); font-size: 12px; white-space: nowrap; }
+html.term #mainc #intelBoard a:hover :is(span, b), html.term #mainc #intelBoard h3 a:hover { color: var(--data); }
+
+@media (min-width: 1024px) {
+  /* Three short cards, equal height; longer lists scroll inside. */
+  html.term[data-density]:not([data-focus]) #mainc #todayFirst.today-first { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1.44fr) minmax(0, 1fr); gap: 12px; block-size: 214px; min-height: 0; }
+  html.term[data-density]:not([data-focus]) #mainc #todayFirst.today-first > .card { display: flex; flex-direction: column; block-size: 214px; min-block-size: 0; max-block-size: none; margin: 0; overflow: hidden; grid-area: auto; }
+  html.term[data-density]:not([data-focus]) #mainc #todayFirst > .today-changes-lead:has(#changesMenu[open]), html.term[data-density]:not([data-focus]) #mainc #todayFirst > .today-map:has(#mapMenu[open]) { overflow: visible; }
+  html.term #mainc #todayFirst :is(#g60List, .today-changes-lead .today-mount) { flex: 1; min-block-size: 0; block-size: auto; max-block-size: none; overflow-y: auto; }
+  html.term #mainc #todayFirst .watch-map { flex: 1; min-block-size: 0; block-size: auto; }
+  html.term #mainc .pulse-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.21fr); gap: 14px; }
+}
+@media (min-width: 1280px) {
+  html.term .terminal-nav a { position: relative; font-size: 16px; background: none !important; border: 0 !important; box-shadow: none !important; }
+  html.term .terminal-nav a .ed-icon { display: none; }
+  html.term .terminal-nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -6px; block-size: 3px; background: var(--data); }
+  /* The panel is a card beside the page. */
+  html.theatre-open { --tp-width: clamp(420px, 36.5vw, 620px); }
+  html.term .theatre-panel:not([hidden]) { inset: calc(var(--tp-top, 53px) + 10px) 8px 10px auto; inline-size: calc(var(--tp-width) - 14px); border: 1px solid var(--gl-line, var(--line)); border-radius: 6px; overflow: hidden; }
+  html.term.theatre-open[data-density]:not([data-focus]) #mainc #todayFirst.today-first:not(.tv-top) { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1.44fr) minmax(0, 1fr); }
+  html.term.theatre-open[data-density]:not([data-focus]) #mainc #todayFirst:not(.tv-top) .today-changes-lead { grid-area: auto; }
+}
+@media (min-width: 1500px) {
+  html.term #openCmd { inline-size: 340px; justify-content: flex-start; }
+  .search-hint { display: inline; color: var(--mute); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #openCmd kbd { margin-inline-start: auto; }
+  html.term:not(.theatre-open) #intelBoard { display: grid; grid-template-columns: 1fr 1fr; }
+  html.term:not(.theatre-open) #intelBoard > .today-section-head { grid-column: 1 / -1; }
+  html.term:not(.theatre-open) #intelBoard .intel-card { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.05fr); gap: 10px 14px; }
+  html.term:not(.theatre-open) #intelBoard .sea-photo { inline-size: 110px; }
+  html.term:not(.theatre-open) #intelBoard .intel-news { grid-column: 1 / -1; padding: 8px 0 0 !important; border: 0; border-top: 1px solid var(--line); }
+  html.term:not(.theatre-open) .intel-card + .intel-card { border-top: 0 !important; border-inline-start: 1px solid var(--line) !important; }
+}
+.tp-title h2 svg { vertical-align: -5px; margin-inline-end: 10px; }
+html.term .theatre-panel .tp-facts > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: center; }
+.tp-facts svg { grid-row: 1 / 3; } .tp-facts :is(dt, dd) { grid-column: 2; }
+.tp-list-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-block-end: 8px; }
+html.term .tp-body .tp-list-title h3 { margin: 0; font-size: 15px; } .tp-list-title a { color: var(--data); font-size: 13px; text-decoration: none; }
+
+@media (max-width: 760px) {
+  html.term #mainc #todayFirst #g60List > li:nth-child(n+4), html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+4) { display: none !important; }
+  html.term #mainc #todayFirst #g60List a.g60-t, html.term #mainc #todayChanges .chg-title { min-block-size: 38px; }
+  html.term .intel-board .intel-card { grid-template-columns: 96px minmax(0, 1fr); gap: 10px 12px; }
+  html.term .intel-card .sea-photo { inline-size: 96px; }
+  .intel-facts, .intel-news { grid-column: 1 / -1; padding: 0 !important; border: 0; }
+  .glance-tabs button { padding-inline: 12px; min-block-size: 44px; } .glance-tabs { gap: 0; }
+  .sc-table th:nth-child(1) { inline-size: 34%; } .sc-table th:nth-child(2) { inline-size: 74px; }
+  html.term #mainc #todayEditorial summary { flex-wrap: wrap; } .minute-line { order: 3; flex-basis: 100%; } .minute-read { margin-inline-start: auto; }
+}
+
+/* Specific settings the older sheets would otherwise win */
+html.term #mainc #todayFirst #g60List .g60-dev > .g60-head { grid-area: 1 / 2; }
+html.term #mainc #todayFirst #g60List .g60-dev > .g60-age { grid-area: 1 / 3; }
+html.term #mainc [data-view="overview"] #todayEditorial#todayEditorial { display: block; padding: 0; margin: 0 0 12px; min-block-size: 0; }
+html.term #mainc [data-view="overview"] .pulse-grid.pulse-grid { margin: 0 0 12px; }
+html.term #mainc [data-view="overview"] > .today-head { margin-block-end: 6px; }
+html.term #mainc [data-view="overview"] > .today-first { margin-block: 0 12px; }
+#overviewMapMount .map-bar :is(#mapStatus, #mapLayerToggle, #watchOpenMap, .panel-symbol) { display: none !important; }
+#overviewMapMount .map-shell :is(#mapHome, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-right) { display: none; }
+html.term #mainc #todayMkt .today-section-head { flex-wrap: nowrap; }
+html.term #mainc #todayMkt #todayAsset { inline-size: auto; max-inline-size: 130px; margin-inline-start: 4px; border-color: transparent; background: none; color: var(--mute); }
+html.term #mainc #todayMkt #todayMktNote { display: none; }
+html.term #mainc #todayIdx :is(th, td) { height: 25px; font-size: 13px; }
+html.term #mainc #todayIdx .market-name { color: var(--ink); font-weight: 500; }
+html.term #mainc .sc-table :is(th, td) { padding-block: 6px; }
+html.term #mainc #scMini.today-scen-body { padding-block-end: 4px; }
+html.term .tp-title { justify-content: flex-start; align-items: center; }
+.tp-title .tp-actions { margin-inline-start: auto; }
+.glance-tabs button { white-space: nowrap; }
+@media (max-width: 760px) {
+  html.term .today-head > div > * + * { border: 0; padding-inline-start: 0; }
+  .glance-tabs button { padding-inline: 10px; font-size: 13.5px; }
+  .gulf-hours { display: none; }
+}
+@media (min-width: 1024px) { html.term.theatre-open #mainc .today-cta a[href="#brief"] { display: none; } }
+@media (min-width: 1024px) {
+  html.term #mainc [data-view="overview"] > :is(.today-first, .pulse-grid, .glance-tabs)#todayFirst,
+  html.term #mainc [data-view="overview"] > .pulse-grid.pulse-grid,
+  html.term #mainc [data-view="overview"] > #deskPanels { margin-block: 0 10px; }
+  html.term #mainc [data-view="overview"] #todayEditorial#todayEditorial { margin-block-end: 4px; }
+  html.term[data-density] #mainc [data-view="overview"] > .today-head { margin-block-end: 0; min-block-size: 0; }
+  html.term #mainc #todayIdx :is(th, td) { height: 24px; padding-block: 0; line-height: 1.2; }
+  #todayScen { position: relative; }
+  .sc-sets { position: absolute; inset: 6px 130px auto auto; padding: 0; }
+  html.term #mainc #todayIdx .market-name { min-block-size: 24px; }
+}
+@media (min-width: 1280px) {
+  html.term.theatre-open .intel-board .intel-card { grid-template-columns: 136px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.55fr); gap: 0 12px; padding-block: 10px; }
+  html.term.theatre-open #mainc #intelBoard h3 a { font-size: 15px; }
+  html.term.theatre-open .intel-card :is(.intel-facts, .intel-news) { padding-inline-start: 12px !important; }
+}
+
+/* Brent in the header line; a quiet mark on headlines nobody has confirmed */
+html.term .today-head .glance-brent { min-block-size: 24px; border-block: 0; border-inline-end: 0; background: none; color: var(--ink); font: 400 13px/1.4 var(--font-reading); white-space: nowrap; cursor: pointer; }
+#deskPanels { scroll-margin-block-start: 64px; }
+html.term .today-head .glance-brent[hidden] { display: none; }
+.glance-brent:is(:hover, :focus-visible) { text-decoration: underline; }
+.glance-brent :is([data-move="1"], [data-move="up"]) { color: var(--good); }
+.glance-brent :is([data-move="-1"], [data-move="down"]) { color: var(--bad); }
+.glance-brent small { color: var(--mute); }
+html.term #mainc #todayFirst #g60List .g60-dev > .g60-ev { grid-area: 1 / 3; margin-block-start: 19px; justify-self: end; color: var(--amber); font-size: 11px; line-height: 1.4; }
+html.term #mainc #todayFirst #g60List .g60-dev > .g60-age { justify-self: end; align-self: start; }
+.sc-table .band-move { display: block; margin-inline-start: 22px; font-size: 11.5px; font-weight: 400; }
+/* The map fills its card and no more, so its pop-ups open in view and it stays put when the menu leaves the card. */
+@media (min-width: 1024px) {
+  html.term #mainc #todayFirst #overviewMapMount .map-shell { flex: 1 1 0; min-block-size: 0; block-size: auto; overflow: hidden; }
+  html.term #mainc #todayFirst #overviewMapMount #mapCanvas { block-size: 100%; min-block-size: 0; }
+}
+/* Room for three headlines while they load, so a phone's page does not jump when they arrive. */
+@media (max-width: 760px) { html.term #mainc #todayFirst #g60List[aria-busy] { min-block-size: 174px; } }

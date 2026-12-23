@@ -72,7 +72,7 @@ try {
     await page.waitForSelector("#chokepointDetails .portwatch tbody tr");
     await fits();
     await page.goto(new URL('#overview',base).href);
-    await page.waitForSelector('.briefing-link a');
+    await page.waitForSelector('#g60List h3 a');
     await fits();
     await page.click('#g60List h3 a');
     await page.waitForSelector('.rd-scorecard');

@@ -2,6 +2,7 @@
 // Usage: node tests/today_smoke.mjs [baseUrl] [outDir]
 // Set SERVE_ROOT=<repo> to serve the files from disk through page routes at http://localhost:8765/ (no http server needed).
 // Exit code = number of failed checks.
+import {openPanel, openMenu} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -47,14 +48,16 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.clock.setFixedTime(new Date(+now + 15 * 60000));
     }
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor();
-    await page.locator('#watchOpenMap').waitFor();
+    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
+    await page.locator('#watchOpenMap').waitFor({ state: 'attached' });
     await page.waitForFunction(() =>
       [...document.querySelectorAll('[data-desk][data-prov]')].every(el => /[0-9]/.test(el.dataset.asof || ''))
     );
     if (process.env.SERVE_ROOT) await page.locator('#mapFallback svg').waitFor();
     await page.screenshot({ path: OUT + `today-${name}.png` });
     // Mount points and fold
+    await openPanel(page, 'regional');
+    await page.evaluate(() => scrollTo(0, 0));
     const T = await page.evaluate(() => {
       const top = selector => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
       const links = [...document.querySelectorAll('#todayLead h3 a')];
@@ -77,27 +80,30 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       };
     });
     check(!T.mounts.length, `${name}: mount points present (${T.mounts.join(',') || 'all'})`);
-    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.nextTop && T.nextTop < T.leadTop, `${name}: the Gulf in 60 seconds opens the page above the fold, then upcoming decisions before more reporting`);
+    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.leadTop, `${name}: the Gulf headlines open the page above the fold, before more reporting`);
     check(await page.locator(".g60-dev").evaluateAll(rows => rows.every(row => !row.querySelector(".g60-pin") || row.querySelector(".g60-pin").getBoundingClientRect().bottom <= row.querySelector("h3").getBoundingClientRect().top)), name + " map actions clear of headlines");
     check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
     check(Number.isFinite(T.mapTop) && T.mapTop < T.leadTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
-    check(T.stripTop > T.mapBottom, `${name}: lead and map precede the theatre summary`);
+    await openPanel(page, 'theatres');
+    check(await page.evaluate(() => document.querySelector('#todayStrip').getBoundingClientRect().top > document.querySelector('.today-map').getBoundingClientRect().bottom), `${name}: lead and map precede the theatre summary`);
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
     check(T.tabs === 'overview,wires,scenarios,markets', `${name}: direct primary routes (${T.tabs})`);
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
+    await openPanel(page, 'regional');
     const headline = page.locator('#todayLead h3 a').first();
     await headline.click();
     await page.locator('.rd-scorecard').first().waitFor();
     await page.locator("#rdTlH").waitFor();
     await page.locator('#storyReaderClose').click();
     check(await headline.evaluate(el => document.activeElement === el), `${name}: Back to Today restores headline focus`);
+    await openMenu(page, 'mapMenu');
     await page.locator('[data-watch-scope="hormuz"]').click();
-    check((await page.locator('#watchOpenMap').getAttribute('href')).startsWith('#map/'), `${name}: map preview has a shareable focused view`);
+    check((await page.locator('#glanceMap').getAttribute('href')).startsWith('#map/'), `${name}: map preview has a shareable focused view`);
     await page.locator('[data-watch-scope="all"]').click();
-    await page.locator('#watchOpenMap').click();
+    await page.locator('#glanceMap').click();
     await page.locator('#mapPresetSel').waitFor();
     if (process.env.SERVE_ROOT) {
       const fallback = page.locator('#mapFallback svg');
@@ -202,6 +208,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       const events = items.map(report => ({key:report.eventKey, title:report.title, theatre:report.theatre, last:t, items:[report.url]}));
       document.dispatchEvent(new CustomEvent('mena:feed-updated', {detail:{events, items}}));
     });
+    await openPanel(page, 'regional');
     await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor();
     check(await page.locator('#todayLead li:first-child .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
     check(await page.locator('#todayLead li:not(:first-child) .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);

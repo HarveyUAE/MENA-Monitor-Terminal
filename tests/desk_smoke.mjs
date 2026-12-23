@@ -1,8 +1,9 @@
+import {openPanel} from './lib/today_panels.mjs';
 import {withIndexCloses} from './equity_fixture.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
-// Today's former "More panels": scenarios with their book impact, Live TV, the Gulf market monitor, what to act on,
+// Every panel is one tab away. Today's former "More panels": scenarios with their book impact, Live TV, the Gulf market monitor, what to act on,
 // and chokepoint and country risk sit on the page; the drawer and the panels that repeated the rest of Today are gone.
 const base=new URL(process.argv[2]||'http://localhost:4173/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
@@ -19,12 +20,13 @@ try{
     await page.waitForSelector('#g60List h3 a');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     assert.ok(await page.locator('#todayDesk').isHidden(),'no More panels drawer');
-    for(const id of ['todayScen','watchBroadcastCard','todayMkt','todayImpl','todayRisk']){
+    for(const [tab,id] of [['','todayScen'],['','todayMkt'],['brief','todayImpl'],['indicators','watchBroadcastCard'],['indicators','todayRisk']]){
+      if(tab)await openPanel(page,tab);
       await page.locator('#'+id).scrollIntoViewIfNeeded();
       assert.ok(await page.locator('#'+id).isVisible(),id+' visible');
     }
-    await page.locator('#scMini .scm').first().waitFor();
-    assert.ok(await page.locator('#scMini .scm').count()>=1);
+    await page.locator('#scMini tbody tr').first().waitFor();
+    assert.ok(await page.locator('#scMini tbody tr').count()>=3);
     await page.locator('#todayLadder li').first().waitFor();
     assert.ok(await page.locator('#rankMini .rrow:visible').count()<=8,'country risk keeps to the top eight');
     // Gulf markets: one row per index with its close and its move on the previous close.
@@ -43,6 +45,7 @@ try{
     await chip.click();
     assert.equal(await page.evaluate(()=>window.MenaTV.state().channel),pick,'a channel chip switches the player');
     assert.equal(await page.locator('#watchBroadcastCard :is(iframe,video)').count(),1,'one active player');
+    await openPanel(page,'brief');
     const item=page.locator('#soWhat li').first();
     if(await item.locator('summary').count()){
       assert.ok(await item.locator('details p').isHidden(),'automated wording stays collapsed');
