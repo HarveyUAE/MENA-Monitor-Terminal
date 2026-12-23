@@ -1,6 +1,130 @@
 {
- "generated": "2026-12-23T09:15:51Z",
+ "generated": "2026-12-23T09:30:48Z",
  "alerts": [
+  {
+   "key": "d6e44dcb34",
+   "eventId": "8f4881db3f",
+   "title": "Houthis launch drone towards Riyadh, Saudi-led coalition says",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Khaleej Times"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 5,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T06:55:54Z",
+   "updated": "2026-12-23T09:29:34Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-23-2026"
+  },
+  {
+   "key": "1983873f1b",
+   "eventId": "1983873f1b",
+   "title": "Iraq to send Hadi Amiri to Iran over surge in tanker attacks off Basra",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw",
+     "The Defense Post"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T04:40:32Z",
+   "updated": "2026-12-23T09:22:46Z",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZ0NhWV9ZbEd2SHI0bVNLMVVKLWZ2N2xFaWhnSlhxOU5CSjlFbTRoVDY4S2N1X1ltV0t6TWNRNFo2WEE0aFdPck9rRk11bjlQcG9XMUZCSUVfTm9Ea1h3MU00QnRzUVA3c1FZSEtuN2ExMlVtUXI0dnQzN2FwNmRSMFlBVUZwVE1iNlRqSkMyWnA1UXRua3E3SV9wcEt0QzdDcmtrZ3ExbWZzRVlKeXVKRDNFVUtwSTBzV2FBdW10SC1VZw?oc=5"
+  },
+  {
+   "key": "9dc343a5c4",
+   "eventId": "9dc343a5c4",
+   "title": "3-month-old baby in Gaza awaiting evacuation abroad for treatment of fluid buildup in brain",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T09:19:59Z",
+   "updated": "2026-12-23T09:19:59Z",
+   "url": "https://www.aa.com.tr/en/middle-east/3-month-old-baby-in-gaza-awaiting-evacuation-abroad-for-treatment-of-fluid-buildup-in-brain/4168246"
+  },
+  {
+   "key": "29ad617349",
+   "eventId": "29ad617349",
+   "title": "Israeli army arrests 42 Palestinians in fresh West Bank raids",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T09:15:54Z",
+   "updated": "2026-12-23T09:15:54Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-arrests-42-palestinians-in-fresh-west-bank-raids/4168236"
+  },
   {
    "key": "0a0abff074",
    "eventId": "0a0abff074",
@@ -342,36 +466,35 @@
    "url": "https://www.thenationalnews.com/news/uae/2026/12/23/sheikh-abdullah-bin-zayed-meets-king-hamad-on-bahrain-visit/"
   },
   {
-   "key": "09ffed5ed9",
-   "eventId": "09ffed5ed9",
-   "title": "Girl, woman among 11 Palestinians killed in Israeli attacks across Gaza",
+   "key": "0f03426aa4",
+   "eventId": "0f03426aa4",
+   "title": "Three Palestinians Martyred in Israeli Strikes in Central Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
     "IL",
     "PS"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Palestine News Network",
      "Jordan News"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-22T07:43:00Z",
+   "first": "2026-12-23T08:21:06Z",
    "updated": "2026-12-23T08:21:06Z",
-   "url": "https://english.pnn.ps/news/48427"
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Three-Palestinians-Martyred-in-Israeli-Strikes-in-Central-Gaza-60414"
   },
   {
    "key": "e8a6868277",
@@ -465,54 +588,22 @@
    "url": "https://gulfnews.com/world/mena/father-mother-and-son-killed-in-gas-leak-tragedy-in-egypt-1.500793666"
   },
   {
-   "key": "3ad1da5d24",
-   "eventId": "3ad1da5d24",
-   "title": "Israeli army kills 3 Gazans in new violation of ceasefire",
-   "theatre": "levant",
+   "key": "748ab653ed",
+   "eventId": "748ab653ed",
+   "title": "‘Iraqi livelihoods a red line’: Al Zaidi orders probe into drone attacks on tankers",
+   "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "PS"
+    "IQ"
    ],
    "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T08:07:45Z",
-   "updated": "2026-12-23T08:07:45Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-kills-3-gazans-in-new-violation-of-ceasefire/4168128"
-  },
-  {
-   "key": "25ffc99f4d",
-   "eventId": "25ffc99f4d",
-   "title": "Trump-Eisenkot meeting sets new tone in relations, paves way for Israel-Syria talks",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "SY",
-    "US"
-   ],
-   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Arab Weekly"
+     "The National"
     ],
     "outlets": 1,
     "origins": 0,
@@ -522,9 +613,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-23T08:06:50Z",
-   "updated": "2026-12-23T08:06:50Z",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRDJXMWlQS2U5SzhqWFhjb1lGMEFZUW0yeVB1LWFnMzh0Wkt1M1lVWkVDakNFaUFEZXFxYVRqR0tka1NFRVI2N04yM283dDNtZlNocUgyZ1hqUThFN0Rua2otTWhoNloxWEhFUk1DdWVyamFmVDk0Vm1kbms5UVppaVBGYWFudmxydGpHeEdYM2tybl9PQXhFZUUxQTRVbWZGY2R3?oc=5"
+   "first": "2026-12-23T07:58:52Z",
+   "updated": "2026-12-23T07:58:52Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/23/iraq-forms-two-committees-over-tanker-attacks-and-warns-armed-groups-to-obey-state/"
   },
   {
    "key": "c818471541",
@@ -557,7 +648,7 @@
    "url": "https://www.hurriyetdailynews.com/turkiyes-crude-steel-output-rises-4-8-percent-to-36-3-million-tons-in-11-months-230909"
   },
   {
-   "key": "06acce059d",
+   "key": "6106d6a217",
    "eventId": "83101f2d49",
    "title": "Third violating tanker catches fire in Strait of Hormuz: Iranian Navy",
    "theatre": "hormuz",
@@ -568,11 +659,11 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 0,
     "sourceScope": "State media only",
@@ -581,7 +672,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-23T03:42:22Z",
+   "first": "2026-12-23T06:17:36Z",
    "updated": "2026-12-23T07:41:02Z",
    "url": "https://en.irna.ir/news/86357217/Third-violating-tanker-catches-fire-in-Strait-of-Hormuz-Iranian"
   },
@@ -616,35 +707,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUnpvSDJ1UTNGVDBidDZUWGhXQXYzVEhkX2R4NkFNdWJTcGxrNk9pLTM2WE9VOWowLU1xUm1vb3Q2OVhJakhBdW1SaTVCcGdka2tuaHQwR19fOXRFQW84emFUV2dNNWVaeXNvX2lkbHN4T01idmhRVVZxTl8xYm13bTF6S21nUmtHWWFPNmJJWk1ubm1nOGFxQ1BrTU1xOU1lNHJoQW9ERQ?oc=5"
   },
   {
-   "key": "1873dad2af",
-   "eventId": "1873dad2af",
-   "title": "‘Mom, I’m hungry’: War displaces families in Yemen’s Taiz as blockade worsens suffering",
-   "theatre": "redsea",
-   "tag": "Humanitarian",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T07:08:35Z",
-   "updated": "2026-12-23T07:08:35Z",
-   "url": "https://www.aa.com.tr/en/middle-east/-mom-i-m-hungry-war-displaces-families-in-yemen-s-taiz-as-blockade-worsens-suffering-/4168031"
-  },
-  {
    "key": "801c5c716e",
    "eventId": "801c5c716e",
    "title": "US disables ship accused of trying to breach Iran ports blockade",
@@ -677,38 +739,6 @@
    "first": "2026-12-22T22:28:57Z",
    "updated": "2026-12-23T06:25:25Z",
    "url": "https://gulfnews.com/world/mena/us-disables-ship-accused-of-trying-to-breach-iran-ports-blockade-1.500793226"
-  },
-  {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Confirmed by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-23T06:03:08Z",
-   "url": "https://english.aawsat.com/node/5355874"
   },
   {
    "key": "2b496c853a",
@@ -899,37 +929,6 @@
    "first": "2026-12-22T20:50:00Z",
    "updated": "2026-12-22T20:50:00Z",
    "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests"
-  },
-  {
-   "key": "fd84319af0",
-   "eventId": "fd84319af0",
-   "title": "Iran Reports US Attacks on Vessels to IMO as It Seeks to Pressure Blockade",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Maritime Executive"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:43:44Z",
-   "updated": "2026-12-22T19:43:44Z",
-   "url": "https://maritime-executive.com/article/iran-reports-us-attacks-on-vessels-to-imo-as-it-seeks-to-pressure-blockade"
   }
  ]
 }
