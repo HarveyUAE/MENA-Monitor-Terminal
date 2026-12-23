@@ -620,7 +620,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
-<link rel="stylesheet" href="today-layout.css?v=c9a913a7">
+<link rel="stylesheet" href="today-layout.css?v=ef65d40a">
 </head>
 <body>
 
@@ -1960,9 +1960,11 @@ const basisPill=id=>lvl(id).basis==="structural"?`<span class="pill struct" titl
 /* ---------- overview ---------- */
 function renderSignals(){const el=$("signals");if(!el)return;const s=arr(snap?.signals).slice(0,4);el.innerHTML=s.length?s.map((x,i)=>{const n=Math.max(1,Math.min(5,Number(x.level)||3));return `<li><button class="sig" data-url="${esc(safeUrl(x.url)||"")}" data-title="${esc(x.text)}"><span class="lv" style="background:${RC[n]};color:${RI[n]}" aria-label="Level ${n}">${n}</span><span>${esc(x.text)}</span></button></li>`}).join(""):`<li class="empty">No signals yet.</li>`}
 function sparkSvg(pts,tone,kid){const P=arr(pts).map(p=>Array.isArray(p)?[p[0],Number(p[1])]:[null,Number(p?.v)]).filter(p=>isFinite(p[1]));if(P.length<2)return `<div class="spark"></div>`;const ts=P.map((p,i)=>{const d=new Date(String(p[0]).length===7?p[0]+"-15":p[0]).getTime();return isFinite(d)?d:i});const t0=Math.min(...ts),t1=Math.max(...ts)||1;const v=P.map(p=>p[1]);const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const xy=P.map((p,i)=>[t1>t0?((ts[i]-t0)/(t1-t0))*100:(i/(P.length-1))*100,26-((p[1]-mn)/r)*22]);const d=xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");const c=tone==="bad"?"var(--bad)":tone==="good"?"var(--good)":"var(--data)";const ann=arr(snap?.annotations).filter(a=>!a.for||a.for.includes(kid)).map(a=>new Date(a.d).getTime()).filter(t=>t>=t0&&t<=t1&&t1>t0).slice(0,3).map(t=>`<line x1="${((t-t0)/(t1-t0)*100).toFixed(1)}" x2="${((t-t0)/(t1-t0)*100).toFixed(1)}" y1="0" y2="30" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join("");return `<svg class="spark" viewBox="0 -2 100 32" preserveAspectRatio="none" aria-hidden="true">${ann}<path d="${d} L100 30 L0 30Z" fill="${c}" opacity=".12"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-const KSHORT={brent:"Brent futures",hormuz:"Hormuz tanker transits",strikes:"Ships struck",warrisk:"War-risk premium",jkm:"Asian LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
+const KSHORT={brent:"Brent futures",hormuz:"Hormuz transits",strikes:"Ships struck",warrisk:"War-risk premium",jkm:"Asian LNG (JKM)",egp:"EGP per USD",irr:"Iran rial (open)",gccgdp:"GCC GDP 2026"};
 function marketLabel(x,labels=MK_LAB){
-  return x.id==="hormuz"&&x.label?x.label:labels[x.id]||x.label;
+  // The Hormuz tile follows its source: IMF PortWatch counts every ship, older desk figures counted tankers only.
+  if(x.id==="hormuz")return /portwatch/i.test(x.source||"")?"Hormuz transits, all ships":x.label||labels.hormuz;
+  return labels[x.id]||x.label;
 }
 function marketTiming(x){
   const observed=x.observedAt||x.quoteDate||x.asOf||x.date;
@@ -2080,7 +2082,7 @@ function renderTape(){
   renderWatchMarkets(rows);renderRiskNotes();
   $("tape").innerHTML=rows.length?rows.slice(0,8).map(x=>{
     const f=mkFacts(x),chart=quoteSeries(x),url=safeUrl(x.url);
-    const content=`<span class="lab" title="${esc(x.label)}">${esc(KSHORT[x.id]||x.label)}</span>
+    const content=`<span class="lab" title="${esc(x.label)}">${esc(marketLabel(x,KSHORT))}</span>
       <span class="num">${esc(x.value)}<small>${esc(x.unit)}</small></span>
       <small class="kpi-obs">${esc([f.obsText||"Date unavailable",f.source,x.retained?"Retained":""].filter(Boolean).join(" · "))}${f.behind?`<span class="kpi-lag" title="${esc(f.lag)}"> · latest available</span>`:""}</small>`;
     const attrs=`class="kpi${/stale/i.test(x.note||"")?" stalek":""}" title="${esc([x.label,marketTiming(x),x.source].filter(Boolean).join(" · "))}"`;

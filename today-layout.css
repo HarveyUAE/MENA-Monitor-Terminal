@@ -21,7 +21,7 @@ html.term #regionalTape .ts-spot { all: unset; cursor: pointer; color: var(--mut
 html.term #regionalTape .ts-spot:hover { color: var(--data); text-decoration: underline; }
 html.term #regionalTape .ts-spot:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
 html.term #regionalTape .hub-tape-link { padding: 6px 12px; }
-html.term #regionalTape .hub-tape-link > b { font: 600 16px/1.2 var(--font-data); color: var(--ink); }
+html.term #regionalTape .hub-tape-link > b { margin: 0; font: 600 16px/1.2 var(--font-data); color: var(--ink); }
 html.term #regionalTape .ts-move[data-move="up"] { color: light-dark(#00694d, var(--good)); }
 html.term #regionalTape .ts-move:is([data-move="dn"], [data-move="down"]) { color: light-dark(#a4332b, var(--bad)); }
 

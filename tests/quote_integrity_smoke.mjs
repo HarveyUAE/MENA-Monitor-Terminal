@@ -17,6 +17,8 @@ for(const [id,value,spark] of cases)Object.assign(kpis.find(x=>x.id===id),{value
 Object.assign(kpis.find(x=>x.id==="strikes"),{label:"Ships struck in Hormuz (1–14 Dec)",value:"15",spark:[["2026-11-14",10],["2026-12-14",15]]});
 Object.assign(kpis.find(x=>x.id==="gccgdp"),{spark:[]});
 Object.assign(kpis.find(x=>x.id==="hormuz"),{delta:"Crude, fuels and LNG, 7-day avg (Vortexa)"});
+// Pin the Hormuz tile to the older tanker figure so the check does not move when PortWatch refreshes desk.json.
+{const hz=kpis.find(x=>x.id==="hormuz");for(const k of ["asOf","observedAt","date","note"])delete hz[k];Object.assign(hz,{label:"Hormuz tanker transits",unit:"/day",source:"Vortexa via Bloomberg"});}
 try {
   for(const futures of [false,true]){
     const page=await browser.newPage({viewport:{width:futures?1440:390,height:900}});
@@ -49,6 +51,7 @@ try {
     await page.locator("#regionalTape [data-kpi=jkm]").filter({hasText:"Asian LNG (JKM)"}).waitFor();
     assert.match(await page.locator("#regionalTape [data-kpi=hormuz]").textContent(),/Nov 2026 · 7-day avg/);
     assert.doesNotMatch(await page.locator("#regionalTape [data-kpi=egp]").textContent(),/monthly/i);
+    assert.equal(await page.evaluate(()=>marketLabel({id:"hormuz",label:"Hormuz transits",source:"IMF PortWatch"})),"Hormuz transits, all ships");
     await page.goto(new URL("#markets",base).href);
     await page.locator(".market-snapshots-summary").click();
     assert.match(await page.locator("#tape [data-kpi=strikes]").textContent(),/Ships struck[\s\S]*1–14 Dec/);

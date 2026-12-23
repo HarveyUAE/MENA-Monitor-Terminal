@@ -65,6 +65,9 @@ try {
     assert.ok(mapStops <= 3, name + ": preview map adds " + mapStops + " tab stops");
 
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name + ": no sideways scroll");
+    // Panels below the fold use content-visibility:auto, which a full-page capture leaves blank. Draw them all for the picture.
+    await page.addStyleTag({content: ".view[data-view=overview] > * { content-visibility: visible !important; }"});
+    await page.waitForTimeout(300);
     await page.screenshot({path: OUT + "today-layout-" + name + ".png", fullPage: true});
     await page.screenshot({path: OUT + "today-layout-" + name + "-first-screen.png"});
     assert.deepEqual(errors, []);
