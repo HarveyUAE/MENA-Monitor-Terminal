@@ -50,7 +50,7 @@ html.term [data-view=wires] #feed .sl-head {
   gap: 9px;
 }
 html.term [data-view=wires] #feed .sl-head h3 {
-  font: 600 15px/1.25 var(--font-reading);
+  font: 600 16px/1.25 var(--font-reading);
   color: var(--en-gold);
 }
 html.term #feed .sc .sc-act { opacity: 1 }
@@ -101,10 +101,10 @@ html.term #feed .related-reports > div a:hover { color: var(--data) }
     width: auto;
     background: none;
     color: var(--en-gold);
-    font: 500 15px/1.3 var(--font-data);
+    font: 500 16px/1.3 var(--font-data);
   }
   html.term [data-view=wires] #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
-    font: 600 21px/1.14 var(--en-serif);
+    font: 600 20px/1.14 var(--en-serif);
     letter-spacing: -.015em;
   }
   html.term [data-view=wires] #feed .sc .sc-chips {
@@ -113,7 +113,7 @@ html.term #feed .related-reports > div a:hover { color: var(--data) }
     flex: 1 1 8rem;
   }
   html.term #feed .sc .sc-act-btn { padding-inline: 5px }
-  html.term #feed .sc .sc-save { font-size: 18px }
+  html.term #feed .sc .sc-save { font-size: 20px }
   html.term #feed .sc .sc-sum { -webkit-line-clamp: 1 }
   html.term #feed .sc:is(:hover,:focus-within,[aria-current=true]) {
     background: color-mix(in srgb, var(--data) 8%, var(--panel));
@@ -144,7 +144,7 @@ html.term #feed .related-reports > div a:hover { color: var(--data) }
   html.term #newsPulse .pulse-title { font-size: 0 }
   html.term #newsPulse .pulse-title::before { content: "Coverage"; font-size: 14px }
   html.term [data-view=wires] #feed .sc { padding: 6px 10px 5px 12px; row-gap: 2px }
-  html.term [data-view=wires] #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font-size: 18px }
+  html.term [data-view=wires] #feed .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font-size: 20px }
   html.term [data-view=wires] #feed .sc .related-reports { order: 7 }
 }
 @media(max-width:360px) {

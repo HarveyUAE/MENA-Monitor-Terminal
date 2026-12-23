@@ -51,7 +51,7 @@ html.term #deskMenu #nav a {
   display: flex;
   align-items: center;
   min-block-size: 36px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.2;
 }
 #deskMenu #nav svg { display: none; }
@@ -74,7 +74,7 @@ html.term .nav-utilities .dispBox > summary {
   border-radius: 5px;
   background: transparent;
   color: var(--mute);
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
 }
 html.term .nav-utilities > .btn:hover,

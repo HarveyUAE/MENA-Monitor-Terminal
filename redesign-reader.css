@@ -25,7 +25,7 @@ html.term #storyReader .rd-head h2 {
 #storyReader [data-rd-back] { flex: none; color: var(--data); }
 #storyReader .rd-head-actions { gap: 4px; }
 #storyReader .rd-head-actions .btn, #storyReader [data-rd-back] { border-radius: 5px; }
-#storyReader .rd-head-actions [data-rd-step] { font-size: 21px; line-height: 1; }
+#storyReader .rd-head-actions [data-rd-step] { font-size: 20px; line-height: 1; }
 #storyReader .rd-jumps { z-index: 3; }
 #storyReader .rd-byline { padding-top: 10px; }
 #storyReader .rd-what { padding-top: 8px; }

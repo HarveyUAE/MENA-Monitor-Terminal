@@ -150,7 +150,8 @@
         const last=row.points.at(-1);
         // Rates move in basis points; a percent change of a rate would mislead.
         const age=ageLabel(row,last,now);
-        const result=age?null:comparison({...row,prewar:baseline(row)},selectedPeriod);
+        // A rolling change from an old reading misleads; a change from the fixed pre-war date stays true when dated.
+        const result=row.status==="retained"||age&&selectedPeriod!=="war"?null:comparison({...row,prewar:baseline(row)},selectedPeriod);
         const change=result?(row.rate?Math.round(result.change):result.change):null;
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
@@ -168,17 +169,23 @@
         const src=row.sources?.[point[0]];
         return src?link(src.url,shortDate(point[0])):esc(shortDate(point[0]));
       };
-      const body=series.map(row=>{
-        const result=eventStudy(row,day);
-        if(!result)return "";
+      // Only instruments with a reading after the event earn a row, and only horizons that anyone reached earn a column.
+      const studied=series.map(row=>({row,result:eventStudy(row,day)})).filter(entry=>entry.result);
+      const moved=studied.filter(({result})=>result.results.some(Boolean));
+      const quiet=studied.filter(({result})=>!result.results.some(Boolean));
+      const horizonsShown=["Event day","Day +1","Day +7"].map((label,index)=>({label,index})).filter(({index})=>moved.some(({result})=>result.results[index]));
+      const body=moved.map(({row,result})=>{
         const asset=back?`<a href="${esc(routeFor(row.id,day,back))}">${esc(row.name)}</a>`:esc(row.name);
-        const observed=result.base?`${format.format(result.base[1])} ${esc(row.unit||"pts")}<small>${dated(row,result.base)}</small>`:"—";
-        return `<tr><th scope="row">${asset}<small>${link(row.url,row.sourceLabel||row.source||"Source unavailable")}${row.status==="retained"?" · retained":""}</small></th><td>${observed}</td>${result.results.map(reading=>
-          reading?`<td>${reading.change>0?"+":""}${reading.change.toFixed(2)}${row.rate?" bp":"%"}<small>${format.format(reading.point[1])} ${esc(row.unit||"pts")} · ${dated(row,reading.point)}</small></td>`:"<td>—</td>").join("")}</tr>`;
+        const observed=`${format.format(result.base[1])} ${esc(row.unit||"pts")}<small>${dated(row,result.base)}</small>`;
+        return `<tr><th scope="row">${asset}<small>${link(row.url,row.sourceLabel||row.source||"Source unavailable")}${row.status==="retained"?" · retained":""}</small></th><td data-label="Before">${observed}</td>${horizonsShown.map(({label,index})=>{
+          const reading=result.results[index];
+          return reading?`<td data-label="${label}">${reading.change>0?"+":""}${reading.change.toFixed(2)}${row.rate?" bp":"%"}<small>${format.format(reading.point[1])} ${esc(row.unit||"pts")} · ${dated(row,reading.point)}</small></td>`:`<td data-label="${label}">No reading</td>`;
+        }).join("")}</tr>`;
       }).join("");
-      return body?`<div class="scroll market-study" tabindex="0" role="region" aria-label="Market observations around selected date"><table class="t">
-        <thead><tr><th scope="col">Instrument</th><th scope="col">Pre-event reference</th><th scope="col">Event day</th><th scope="col">Day +1</th><th scope="col">Day +7</th></tr></thead>
-        <tbody>${body}</tbody></table></div>`:"<p class=\"mute\">No daily observations available.</p>";
+      const missing=quiet.length?`<p class="note" data-study-missing>No reading in the week after this date: ${quiet.map(({row})=>esc(row.name)).join(", ")}.</p>`:"";
+      return (body?`<div class="scroll market-study" tabindex="0" role="region" aria-label="Market observations around selected date"><table class="t">
+        <thead><tr><th scope="col">Instrument</th><th scope="col">Before the event</th>${horizonsShown.map(({label})=>`<th scope="col">${label}</th>`).join("")}</tr></thead>
+        <tbody>${body}</tbody></table></div>`:"")+missing||'<p class="mute">No daily observations available.</p>';
     }
     function renderStudy(){
       const day=studyDate.value;
@@ -188,7 +195,7 @@
       }
       const equities=window.menaVerifiedEquitySeries?.()||[];
       study.innerHTML=studyTable(day,[...oilSeries(),...equities])+
-        '<p class="note">Daily spot oil and verified index closes only. A dash indicates missing data. Intraday prices, monthly benchmarks and unverified closes are excluded.</p>';
+        '<p class="note">Daily spot oil and verified index closes only. Intraday prices, monthly benchmarks and unverified closes are excluded.</p>';
     }
     function show(id,day,back,mark) {
       const keys=Object.hasOwn(comparisons,id)?comparisons[id]:[id];
@@ -261,7 +268,7 @@
         }
         // Prices for a story's own day arrive later. Until one exists, offer the charts instead of a table of dashes.
         const series=oilSeries();
-        const priced=series.some(row=>{const r=eventStudy(row,day);return r&&(r.base||r.results.some(Boolean))});
+        const priced=series.some(row=>{const r=eventStudy(row,day);return r?.results.some(Boolean)});
         return `${priced?`<p class="note">Moves are measured from the last reading in the four days before the coverage date (UTC).</p>
           ${studyTable(day,series,back)}`:""}
           <a class="btn sm" href="${esc(routeFor("compare",day,back))}">Compare oil</a>
