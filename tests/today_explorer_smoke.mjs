@@ -73,7 +73,6 @@ try {
    await p.keyboard.press('Escape');await p.locator('.mp-popup').waitFor({state:'detached'});
   }
   assert.equal(await p.locator('#mtabs a').count(),4);
-  await p.click('[data-panel="all"]');
   await p.locator('#watchBroadcastCard a[href="#tv"]').waitFor();
   assert(await p.locator('#tvCardMeta select').count());
   // The player fills its Today column (one of three at 1440px since 22 Dec), so it stays watchable without a fixed width.
@@ -101,8 +100,8 @@ try {
     }finally{MenaEvents.latest=original;renderTodayLead()}
   });
   assert.equal(freight,'Container freight costs rise on Asia routes');
-  await p.click('#openDives');
-  assert.equal(await p.evaluate(()=>document.activeElement.id),'divePick');
+  // The deep dive sits under the theatre risk levels; its picker is reached directly (no jump button).
+  await p.locator('#dossierFold > summary').click();
   assert.equal(await p.locator('#divePick option').count(),11);
   await p.locator('[data-dive=hormuz]').press('Enter');
   assert.equal(await p.inputValue('#divePick'),'hormuz');

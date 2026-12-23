@@ -29,15 +29,12 @@ try {
       await page.click("#drX");
       await page.goto(base.href+"#overview");
     }
+    // Every Today panel is open on the page: no panel switch, no hidden group.
+    assert.equal(await page.locator("#deskPanels, [data-panel], [data-panel-group]").count(),0);
+    for(const panel of ["#intelBoard","#todayStrip","#todayImpl","#todayChokeFreight","#todayBreakevens","#watchBroadcastCard","#todayRisk","#todayNext","#todayWatchlist",".pulse-impact",".today-briefing"])
+      assert(await page.locator(panel).first().evaluate(el=>!el.closest("[hidden]")),panel);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const compact=await page.evaluate(()=>document.body.scrollHeight);
-    for(const key of ["brief","indicators","regional","all","theatres"]){
-      await page.click('[data-panel="'+key+'"]');
-      for(const panel of ["#intelBoard","#todayRisk","#todayNext","#todayWatchlist"])assert(await page.isVisible(panel),panel);
-      const groups=await page.locator("[data-panel-group]:visible").evaluateAll(nodes=>[...new Set(nodes.map(n=>n.dataset.panelGroup))]);
-      assert.deepEqual(groups,key==="all"?["theatres","brief","indicators","regional"]:[key]);
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      if(key==="all")assert(await page.evaluate(()=>document.body.scrollHeight)>compact);
-    }
     await page.locator('#todayFirst a[aria-label="Strait of Hormuz context"]:visible').first().click();
     await page.waitForURL("**/#theatres/hormuz");
     await page.click("#profileLead");

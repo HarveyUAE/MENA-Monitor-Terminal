@@ -62,12 +62,13 @@ try {
     await page.goBack();
     await page.getByRole("heading",{name:"Libya and the Maghreb",exact:true}).waitFor();
     await page.goto(new URL("#theatres",base).href);
-    const links=page.locator("#thGrid tr[data-th] .th-dive");
+    // Each row also links its news timeline; the deep-dive link is the one into the reports.
+    const links=page.locator('#thGrid tr[data-th] .th-dive[href^="#reports/"]');
     await links.first().waitFor();
     const targets=await links.evaluateAll(els=>els.map(a=>[a.closest("tr").dataset.th,a.hash]));
     assert.equal(targets.length,11);
     for(const [id,hash] of targets)assert.equal(hash,"#reports/theatre/"+id);
-    await page.locator('#thGrid [data-th="iran"] .th-dive').click();
+    await page.locator('#thGrid [data-th="iran"] .th-dive[href^="#reports/"]').click();
     await page.waitForURL("**/#reports/theatre/iran");
     assert.equal(await page.locator("dialog[open]").count(),0);
     await page.locator('.guide-header a[href$="/research"]').click();

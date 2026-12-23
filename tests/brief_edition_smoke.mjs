@@ -22,7 +22,6 @@ try {
   await page.route("**/data/ai-brief.json",r=>r.fulfill({json:{version:2,model:"",generatedAt,brief:wire}}));
   await page.goto(base.href);
   for(const link of ["#todayBriefLink","#todayBrief .tab-title"]){
-    await page.click('[data-panel="brief"]');
     await page.locator("#todayBrief").waitFor();
     assert.equal(await page.textContent("#todayBriefKind"),"Wire brief");
     assert.equal(await page.getAttribute("#todayBriefDate","datetime"),day);
@@ -55,7 +54,6 @@ try {
   desk.cols.briefs.unshift([day,full]);
   await page.goto(new URL("#overview",base).href);
   await page.reload();
-  await page.click('[data-panel="brief"]');
   await page.locator("#todayBrief").waitFor();
   assert.equal(await page.textContent("#todayBrief .tab-title"),full.title);
   assert.equal(await page.textContent("#todayBriefKind"),"AI daily brief");

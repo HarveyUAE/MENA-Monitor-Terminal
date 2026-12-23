@@ -79,3 +79,13 @@ jobs:
           SMOKE_SHARD: ${{ matrix.shard }}
           SMOKE_SHARDS: ${{ strategy.job-total }}
         run: bash tests/run_smokes.sh "$RUNNER_TEMP/smoke-out"
+      # TEMPORARY (PR #230 review only, removed before merge): print the Today layout screenshots into the log.
+      # Screenshots let a reviewer see the pages a pull request changes before it merges.
+      - name: Keep the smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoke-screenshots-${{ matrix.shard }}
+          path: ${{ runner.temp }}/smoke-out/**/*.png
+          retention-days: 7
+          if-no-files-found: ignore

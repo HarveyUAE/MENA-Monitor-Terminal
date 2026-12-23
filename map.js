@@ -1117,13 +1117,16 @@
     }
     const {width, height, project, inside} = fallbackViewport();
     const points = (ring) => ring.map(pt=>project(pt).map(n=>n.toFixed(1)).join(",")).join("L");
+    // On Today the preview map is for the eye: its pins stay out of the tab order (Expand opens the full map and its
+    // list of mapped reports), and countries outside the region are not read out.
+    const skip = compact() ? ' tabindex="-1"' : "";
     const countries = data.geo.map(country=>{
       const score = data.scores?.[country.n];
       const risk = score && state.layers.has("risk") ? score.band-1 : -1;
       const path = country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join("");
       const watched = score && watch.countries.has(score.id);
       const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score.toFixed(1)+"/10 · "+MenaCountryRisk.label(score.score) : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
-      return score ? `<a href="#country/${esc(score.id)}" aria-label="${esc(country.n)} risk profile">${shape}</a>` : shape;
+      return score ? `<a href="#country/${esc(score.id)}"${skip} aria-label="${esc(country.n)} risk profile">${shape}</a>` : `<g aria-hidden="true">${shape}</g>`;
     }).join("");
     const grid = [];
     for (let lon=-20;lon<=70;lon+=10) {
@@ -1186,7 +1189,7 @@
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
       const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
-      return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
+      return url ? `<a href="${esc(url)}"${skip}${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
     fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
     $("mapHome").hidden = false;

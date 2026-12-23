@@ -1,0 +1,63 @@
+/* Today as one page (23 Dec 2026): every panel open, compact rows, one tile style in the market strip.
+   Loaded last so it settles the Today rules spread across the older stylesheets. */
+
+/* Market strip: Brent, the indicator tiles and the futures tiles read as one row of equal tiles. */
+html.term #regionalTape :is(#tsBrent, .hub-tape-link) { scroll-snap-align: start; }
+html.term #regionalTape { overflow-anchor: none; }
+#mainc [data-view="overview"] #regionalTape :is(.ts-k, .hub-tape-link > span) {
+  color: var(--mute); font: 500 12px/1.3 var(--font-reading); letter-spacing: 0; text-transform: none;
+}
+html.term #mainc #regionalTape #tsBrent { display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 6px 12px; border-right: 1px solid var(--line); }
+html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline: 12px; }
+html.term #regionalTape .ts-future {
+  display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 1px 8px;
+  color: var(--ink); text-decoration: none;
+}
+html.term #regionalTape .ts-future:hover b { text-decoration: underline; }
+html.term #regionalTape .ts-future .ts-k { grid-column: 1 / -1; }
+html.term #regionalTape .ts-future b { margin: 0; font: 600 16px/1.2 var(--font-data); color: var(--ink); }
+html.term #regionalTape .ts-future small { grid-column: 1 / -1; color: var(--mute); }
+html.term #regionalTape .ts-spot { all: unset; cursor: pointer; color: var(--mute); font: 400 11px/1.3 var(--font-reading); }
+html.term #regionalTape .ts-spot:hover { color: var(--data); text-decoration: underline; }
+html.term #regionalTape .ts-spot:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
+html.term #regionalTape .hub-tape-link { padding: 6px 12px; }
+html.term #regionalTape .hub-tape-link > b { margin: 0; font: 600 16px/1.2 var(--font-data); color: var(--ink); }
+html.term #regionalTape .ts-move[data-move="up"] { color: light-dark(#00694d, var(--good)); }
+html.term #regionalTape .ts-move:is([data-move="dn"], [data-move="down"]) { color: light-dark(#a4332b, var(--bad)); }
+
+/* Gulf headlines: the lead story keeps its summary; the rows after it are compact so about eight fit beside the map. */
+html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t { font: 650 clamp(16px, 1.15vw, 19px)/1.25 var(--ed-serif); }
+html.term #mainc #todayFirst #g60List .g60-dev.is-compact { padding-block: 6px; gap: 2px; }
+html.term #mainc #todayFirst .g60-dev.is-compact .g60-k { min-height: 20px; font-size: 11px; }
+html.term #mainc #todayFirst .g60-dev.is-compact .g60-head a.g60-t { font: 600 14px/1.3 var(--font-reading); }
+html.term #mainc #todayFirst .g60-dev.is-compact :is(.g60-m, .g60-risk) { font-size: 11.5px; }
+html.term #mainc #todayFirst .g60-dev.is-compact .g60-pin { top: 3px; min-block-size: 22px; padding-block: 0; }
+
+/* Corridor cards: text only; levels sit in the theatre risk row directly above. */
+.intel-card header { gap: 12px; }
+.intel-card .intel-links { display: flex; gap: 12px; margin-inline-start: auto; }
+.intel-card .intel-body { padding: 4px 10px 6px; }
+html.term #mainc #intelBoard .intel-headlines { border-left: 0; padding-left: 0; }
+.intel-board h2 { font-size: 12px; }
+
+/* Scenario outlook: the band-change chip wraps under its label instead of running out of the column. */
+#scMini .plegend b .band-move { white-space: normal; text-align: start; max-inline-size: 100%; }
+
+/* Every panel is on the page, so rows stay tight. */
+html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-utility, .pulse-grid, .regional-roundup, #todayStrip, #intelBoard) { margin-block: 0; }
+
+@media (max-width: 760px) {
+  /* Phone: one scroll for the page. Panels grow to their content instead of scrolling inside it. */
+  html.term #mainc #todayFirst #g60List,
+  html.term #mainc #todayFirst .today-changes-lead .today-mount { max-block-size: none !important; overflow: visible !important; }
+  html.term #mainc #todayFirst #gulf60 { overflow: visible; }
+  /* Keep the footer links above the bottom bar. */
+  html.term:has(#mobileNav) .terminal-foot { padding-block-end: calc(var(--mobile-nav-height, 52px) + env(safe-area-inset-bottom, 0px) + 12px); }
+  .intel-card header { flex-wrap: wrap; }
+  /* Thumb-sized Map buttons on compact rows, clear of the headline below them. */
+  html.term #mainc #todayFirst .g60-dev.is-compact .g60-k { min-height: 34px; }
+  html.term #mainc #todayFirst .g60-dev.is-compact .g60-pin { min-block-size: 32px; }
+}
+
+/* Country risk rows are buttons: give each a 24px target (WCAG 2.5.8). */
+html.term #mainc .today-utility #rankMini .rrow { min-block-size: 24px; min-height: 24px; }

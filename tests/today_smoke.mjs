@@ -47,7 +47,6 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.clock.setFixedTime(new Date(+now + 15 * 60000));
     }
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.click('[data-panel="all"]');
     await page.locator('#todayLead h3 a').first().waitFor();
     await page.locator('#watchOpenMap').waitFor();
     await page.waitForFunction(() =>
