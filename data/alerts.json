@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T02:30:49Z",
+ "generated": "2026-12-23T02:45:47Z",
  "alerts": [
   {
    "key": "bc1a8e3b75",
@@ -311,45 +311,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-23T00:40:36Z",
    "updated": "2026-12-23T00:40:36Z",
    "url": "https://www.newarab.com/news/south-sudan-clashes-kill-least-20-warrap-state"
-  },
-  {
-   "key": "ed71d6d861",
-   "eventId": "ed71d6d861",
-   "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
-   "theatre": "levant",
-   "tag": "Diplomacy",
-   "countries": [
-    "IL",
-    "SY",
-    "US",
-    "PS"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T00:32:04Z",
-   "updated": "2026-12-23T00:37:39Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN2dqRmlUbzh4NGtxTjllM1ZWSV9xc2ZTN0FBVEJCb21BWWo5OGhsNFlRY1BYUjRnb0I4WlQtTEhSQ0hiNkUtZUc3S3hsaE0wbnNoTnRncXQySkt5alcwYzFwaFJpV2FWcEZ2NXBtcGtZMlRrNFdHT0FPcEhVQjZybUU5RGx2YnI0NHFNak8zNnYwVkxqUm1BSVNOeG9aTlB0aXNLdmFfZ1c2STZZVVQ0NkdpT3Q?oc=5"
   },
   {
    "key": "850d4024cc",
@@ -414,35 +381,34 @@
    "url": "https://english.aawsat.com/node/5355756"
   },
   {
-   "key": "8cd7ebc630",
-   "eventId": "d77bfa572e",
+   "key": "4a15354001",
+   "eventId": "4a15354001",
    "title": "Tanker hit near Iraq’s Basrah Oil Terminal, UKMTO says",
-   "theatre": "iraq",
+   "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IQ",
-    "GB"
+    "GB",
+    "IQ"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
+    "status": "reported",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News",
-     "Yemen Online"
+     "Arab News"
     ],
-    "outlets": 4,
+    "outlets": 2,
     "origins": 0,
     "speaker": "UKMTO",
-    "independentCount": 2,
-    "label": "Attributed to UKMTO, not independently confirmed"
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-22T16:01:23Z",
+   "first": "2026-12-22T21:53:49Z",
    "updated": "2026-12-22T22:12:09Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5"
   },
@@ -918,6 +884,39 @@
    "first": "2026-12-22T16:23:29Z",
    "updated": "2026-12-22T16:23:29Z",
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
+  },
+  {
+   "key": "b9fd5d7970",
+   "eventId": "b9fd5d7970",
+   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "AE",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:02:24Z",
+   "updated": "2026-12-22T16:01:23Z",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
   },
   {
    "key": "83101f2d49",
