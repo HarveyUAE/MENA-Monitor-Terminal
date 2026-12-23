@@ -1,88 +1,79 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T15:30:39Z",
- "expiresAt": "2026-12-23T18:30:39Z",
+ "generatedAt": "2026-12-23T16:30:40Z",
+ "expiresAt": "2026-12-23T19:30:40Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Beirut Unrest and Israeli Warnings Heighten Conflict Risk",
+   "headline": "Syria: Israeli dialogue proposal and Russian base negotiations",
    "what": {
-    "text": "Asharq Al-Awsat reported that Hezbollah riots paralyzed Beirut, while The Times of Israel reported that Israel warned of renewed fighting if Hezbollah moves to seize state institutions.",
+    "text": "Reuters reported that Israel has agreed to dialogue with Syria, according to statements by Eisenkot following a meeting with Trump.",
     "refs": [
-     1,
-     2
-    ]
-   },
-   "why": {
-    "text": "If street unrest leads to attempted takeovers of state institutions, it could trigger renewed Israeli military strikes and further destabilize Lebanese political stability.",
-    "refs": [
-     1,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Diplomatic and security monitors will watch for official Lebanese government statements and any operational military announcements from Israel.",
-    "refs": [
-     1,
-     2
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Maritime Attacks in Basra and Hormuz Threaten Gulf Energy Transit",
-   "what": {
-    "text": "The Arab Weekly reported two oil tankers were attacked off Basra port, while Anadolu Agency reported Iran said a natural gas carrier caught fire after striking a sea mine in Hormuz.",
-    "refs": [
-     0,
      3
     ]
    },
    "why": {
-    "text": "If maritime attacks continue across Gulf chokepoints, shipping insurance costs could rise and disrupt regional tanker traffic, even as Middle East oil exports have reportedly held up.",
+    "text": "If bilateral talks materialize while Moscow seeks to formalize the status of its military bases in Syria, overlapping diplomatic initiatives could alter regional security alignments.",
     "refs": [
-     0,
-     4
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Traders will watch for maritime transit advisories and updated tanker tracking data on Middle East export volumes through the Strait of Hormuz.",
+    "text": "Official government announcements from Israel or Syria on establishing bilateral contacts will show whether formal discussions commence.",
     "refs": [
-     3,
-     4
+     3
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Gulf shipping risks and bourses after Basra tanker attacks",
+   "what": {
+    "text": "Arab News reported that two oil tankers were attacked off Iraq’s Basra port.",
+    "refs": [
+     0
+    ]
+   },
+   "why": {
+    "text": "If maritime attacks off key Iraqi export hubs persist, elevated shipping risks could further weigh on sentiment across Gulf bourses.",
+    "refs": [
+     0,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Official maritime security advisories from Basra port and subsequent Gulf bourse trading sessions will indicate the extent of market disruption.",
+    "refs": [
+     0,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRHJpWm8yNmU5aldxa1RiTUJFSWpJSDdsWEh1ci1VWmVVdGFWeWZyd2N6Qml0NmM3YjVHbUo2cG5iNEQ3blVoNUo2MXdDVmFyMERKN2lBeVFUREFOMWZDVGNvT3ZlUzl5LXl3bnh2OWkxVHBXVzJIOEh0c2tSRC14eTV1ZWhrMlE?oc=5",
-   "title": "Two oil tankers attacked off Basra port amid Iraq tensions",
-   "publisher": "The Arab Weekly (via Google News)",
-   "publishedAt": "2026-12-23T15:07:08Z"
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQkszaGdCeXNORzktc2VoR0hYWG1WY2xGcWYtRV94Z2hYRWE5YmJVY3AzdEtkVVQ0dnc4d19EVjRsNDhwcTdnMVQxbEdJUDBqaEg3a251VG1RcmlmN2R3QXVBSmVsbGh6VFZnblBxZzRlaUpmYlM5WEphbEkyR2Vqbm5mTWtVMzY0N2pFWXZUY0tOaHlt?oc=5",
+   "title": "Two oil tankers attacked off Iraq’s Basra port",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-23T16:13:15Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5356054",
-   "title": "Hezbollah Riots Paralyze Beirut as Trees Are Set Ablaze",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-23T14:47:37Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVTJ4X0F5SXdwSnhaU1J5c3FiclBWaHg0OVgyTEU4V0tTd3dtLXVmcFdWYzR4TkotdWxVNU5kSmpJRll3Y3VtbjlFMDZLMmZIMG41UV9yeVg5ckQtYU5SWlZtMFRQeGZBTTliT1ZMUjV6TEVsZ3FrLVhFemVsSXhJQmNuWWQ5R3RfcTdwTm9QNzJQMFd2WGNtb0NadHJZNWhScGkxdzRKWTVrQXNIV2E4T0lsYlUwcnhS0gG-AUFVX3lxTE9YSGZyNTBNT3NueHRuRk9DX2JNMWxpTkpqQ1pCNnZaVUdKeW9YdWZFdFhtSDIzWG40ZXhNMUdDNXk2SXhteGpBRFpxTHA1bW1zX1VMMUVXQ2pXTHU4QllMWDMwMzZMdmJQV3hIblVyMTRYUGd5dXkxVmQtZWV0YnlZVnhWY0dmSWRfaGpLaWRaVW9RUzVadVZSeXFCMUNMcG5PenhiYk9IUENiRkVMVWlXQWtsT2dkcWVKUUNlQXc?oc=5",
-   "title": "Israel warns of renewed fighting if Hezbollah moves to seize state institutions — report",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-23T14:40:36Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-natural-gas-carrier-catches-fire-after-hitting-sea-mine-in-hormuz/4168863",
-   "title": "Iran says natural gas carrier catches fire after hitting sea mine in Hormuz",
+   "url": "https://www.aa.com.tr/en/middle-east/russia-hopes-to-sign-deal-on-status-of-military-bases-in-syria-soon-official/4168962",
+   "title": "Russia hopes to sign deal on status of military bases in Syria soon: Official",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T14:35:13Z"
+   "publishedAt": "2026-12-23T16:03:24Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Middle-East-Oil-Exports-Hold-Up-Despite-Hormuz-Slowdown.html",
-   "title": "Goldman: Middle East Oil Exports Hold Up Despite Hormuz Slowdown",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-23T13:00:00Z"
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTnFqX2V3Z0FxeDJZeHRUN1RraHVEMDl2aVpjTHRMbG5teG9RQnZWQ1JUNmJ1WDMyTlhiWmtUem9ieTlndjU1UElYSnJEdndGVUgyZnJ3YzVHaUx0U0pmMExxVmgweHB6cnFiZ1RzMkotS0VkMFFfQ2l0dENpZTMwZFhMSGk2R3kteGJNMVBWcXkwWDZockdPempLNXptWXlDeHlEUzVsMnFRRm9IeUdCbG1zNWI5b2hyYnZ3V19qRVg3aG5WaWhV?oc=5",
+   "title": "Mideast Stocks: Gulf bourses end mixed as shipping risks, regional tensions weigh",
+   "publisher": "Zawya (via Google News)",
+   "publishedAt": "2026-12-23T15:36:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORGZoQmR6cWJmVlZPaFZzaWFOa1VRREZYU2NVOGVSWHJpbGdLSFpzallGWmFpR2NkSWtoWUl0c20tckdOcEJIMC1KM0MzOXY5aEpHd0NUWXduQUI3cjdHdk5haXp1SXFBQ1hPWlEyU0JtbDhST25fM0N6NHVZNHIyZDM3RV83ZG5IWFBFelBNQ0FVVWdXYW4tWDRLbHVabGlmSEZId1J1NUpvMFplRUFubVBlVzhrQkk?oc=5",
+   "title": "Israel agrees to Syria dialogue, Eisenkot says after meeting Trump",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-23T15:26:02Z"
   }
  ]
 }
