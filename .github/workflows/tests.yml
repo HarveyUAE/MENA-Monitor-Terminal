@@ -45,7 +45,7 @@ jobs:
       - name: Syntax check inline scripts in index.html
         run: python3 scripts/check_inline_scripts.py index.html
 
-  # Blocking, unlike the other browser checks: it needs no CDN, and a failure means publisher text can run as script.
+  # A failure means publisher text can run as script. It needs no CDN.
   injection:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -64,8 +64,8 @@ jobs:
           for i in $(seq 1 20); do curl -fsS -o /dev/null http://localhost:8765/ && break; sleep 0.5; done
           node tests/injection_smoke.mjs http://localhost:8765/
 
-  # Non-blocking at first (continue-on-error): browser smokes are slower and depend on a CDN and Chromium.
-  # Once they have run green for a while, drop continue-on-error to make them a required check.
+  # Slower, and dependent on a CDN and Chromium. A failure fails the run: four pull requests merged with failing
+  # smokes while this job still reported success.
   browser-smokes:
     runs-on: ubuntu-latest
     strategy:
@@ -73,7 +73,6 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     timeout-minutes: 15
-    continue-on-error: true
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -98,7 +97,6 @@ jobs:
           SMOKE_SHARD: ${{ matrix.shard }}
           SMOKE_SHARDS: ${{ strategy.job-total }}
         run: bash tests/run_smokes.sh "$RUNNER_TEMP/smoke-out"
-      # TEMPORARY (PR #230 review only, removed before merge): print the Today layout screenshots into the log.
       # Screenshots let a reviewer see the pages a pull request changes before it merges.
       - name: Keep the smoke screenshots
         if: always()

@@ -1,6 +1,6 @@
 # Browser smoke test
 
-`map_smoke.mjs` drives the site with Playwright (chromium) at 1440x900 and 390x844 and checks the map and landing acceptance items: default view fit, wheel zoom, layer focus, popups and Escape, search, deep links, attribution and wire header layout. The exit code is the number of failed checks. It is not part of the blocking CI job because Playwright is not a project dependency and needs network access; the `browser-smokes` job in `.github/workflows/tests.yml` runs it with the other smokes (see below).
+`map_smoke.mjs` drives the site with Playwright (chromium) at 1440x900 and 390x844 and checks the map and landing acceptance items: default view fit, wheel zoom, layer focus, popups and Escape, search, deep links, attribution and wire header layout. The exit code is the number of failed checks. The `browser-smokes` job in `.github/workflows/tests.yml` runs it with the other smokes (see below).
 
 ```
 npm i --no-save playwright && npx playwright install chromium
@@ -61,7 +61,7 @@ After editing any script or stylesheet, run `python3 scripts/bump_asset_versions
 
 `bash tests/run_smokes.sh [outDir]` starts a static server on port 8765, runs every `tests/*smoke*.mjs` headless with `ROOT` and `SERVE_ROOT` set, and lists the failures at the end. Playwright must be installed (`npm i --no-save playwright && npx playwright install chromium`).
 
-The `browser-smokes` job in `.github/workflows/tests.yml` runs this script. It is non-blocking at first (`continue-on-error: true`), so a failure shows as a warning and does not fail the workflow; remove that line once the job has been green for a while. `type_audit.mjs` is not part of it: its desktop Today view fails at baseline (13 type combos against a maximum of 12) and it only reports INFO unless `AUDIT_STRICT=1`.
+The `browser-smokes` job in `.github/workflows/tests.yml` runs this script. A failure fails the run. The injection check has its own job. `type_audit.mjs` is not part of it: its desktop Today view fails at baseline (13 type combos against a maximum of 12) and it only reports INFO unless `AUDIT_STRICT=1`.
 
 ## Type audit and `AUDIT_STRICT`
 

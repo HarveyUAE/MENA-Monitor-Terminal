@@ -13,6 +13,10 @@ python3 -m http.server "$PORT" --bind 127.0.0.1 >"$OUT/http.log" 2>&1 &
 SERVER=$!
 trap 'kill "$SERVER" 2>/dev/null' EXIT
 sleep 1
+if ! kill -0 "$SERVER" 2>/dev/null; then
+  echo "Port $PORT is in use, so the smokes would test another server's files. Free it and run again." >&2
+  exit 1
+fi
 export ROOT="$PWD" SERVE_ROOT="$PWD"
 failed=()
 # Each CI runner gets a disjoint subset. A local run still executes every file.
