@@ -1,4 +1,5 @@
 import copy
+import re
 from datetime import datetime, timezone
 
 import brief_odds as B
@@ -38,7 +39,7 @@ def test_likelihood_word_moves_with_the_band():
     assert brief["keyJudgments"][0]["t"] == "An armed stalemate is likely at 58 per cent."
     brief = edition()
     B.sync_odds(brief, scenarios(esc=47))
-    assert brief["keyJudgments"][1]["t"] == "Renewed full-scale war is a roughly even chance at 47% while Brent fell 3%."
+    assert brief["keyJudgments"][1]["t"] == "Renewed full-scale war has a roughly even chance at 47% while Brent fell 3%."
 
 
 def test_hormuz_tile_reads_portwatch():
@@ -70,3 +71,54 @@ def test_main_keeps_the_ai_brief_panel_in_step(tmp_path, monkeypatch, capsys):
     assert "AI daily brief panel: Armed stalemate: brief says 46%, scenarios say 51%" in out
     assert "still disagree" not in out
     assert B.main() == 0 and "already match" in capsys.readouterr().out
+
+
+def test_word_follows_the_band_even_when_the_figure_did_not_move():
+    # 51 per cent sits in the same band as 46, so no figure moved, but the brief had called it "likely".
+    brief = {"keyJudgments": [
+        {"t": "An armed stalemate between the US and Iran is likely to persist at a 51 per cent probability."},
+        {"t": "Under the contained attrition scenario at a 41 per cent probability, Houthi forces will very likely "
+              "continue targeting Saudi energy infrastructure."}]}
+    rows = [["iran", {"cases": [{"id": "base", "name": "Armed stalemate", "prob": 51}]}],
+            ["redsea", {"cases": [{"id": "att", "name": "Contained attrition", "prob": 41}]}]]
+    assert B.mismatches(brief, rows) == ['Armed stalemate: brief says "likely", scenarios say "roughly even chance"']
+    assert B.sync_odds(brief, rows) == 1
+    texts = [k["t"] for k in brief["keyJudgments"]]
+    assert texts[0] == ("An armed stalemate between the US and Iran has a roughly even chance to persist "
+                        "at a 51 per cent probability.")
+    # "very likely" after the figure is about the Houthis' targeting, not the scenario, so it stays.
+    assert "Houthi forces will very likely continue" in texts[1]
+    assert B.mismatches(brief, rows) == [] and B.sync_odds(brief, rows) == 0
+
+
+def test_reword_keeps_the_grammar():
+    rows = lambda p: [["iran", {"cases": [{"id": "base", "name": "Armed stalemate", "prob": p}]}]]
+    cases = [("Armed stalemate remains at a roughly even chance (46%).", 60, "Armed stalemate remains likely (60%)."),
+             ("Armed stalemate is very likely at 85%.", 85, "Armed stalemate is very likely at 85%."),
+             ("Armed stalemate is unlikely at 30%.", 60, "Armed stalemate is likely at 60%."),
+             ("Armed stalemate is a roughly even odds bet at 48%.", 48, "Armed stalemate is a roughly even odds bet at 48%.")]
+    for text, prob, want in cases:
+        brief = {"t": text}
+        hist = rows(prob)
+        hist[0][1]["history"] = [{"p": {"base": float(re.search(r"(\d+)%", text).group(1))}}]
+        B.sync_odds(brief, hist)
+        assert brief["t"] == want
+
+
+def test_a_word_that_cannot_be_reworded_is_reported():
+    # "makes X likely" has no plain noun form, so the word stays and the hourly check reports it.
+    brief = {"t": "Strikes make an armed stalemate likely at 51 per cent."}
+    rows = [["iran", {"cases": [{"id": "base", "name": "Armed stalemate", "prob": 51}]}]]
+    B.sync_odds(brief, rows)
+    assert brief["t"] == "Strikes make an armed stalemate likely at 51 per cent."
+    assert B.mismatches(brief, rows) == ['Armed stalemate: brief says "likely", scenarios say "roughly even chance"']
+
+
+def test_one_band_table_for_brief_and_site():
+    # The brief's words and Scenario outlook's labels must come from the same scale.
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    for name in ("index.html", "changes.js"):
+        table = re.search(r"const WEP\s*=\s*(\[\[.*?\]\]);", (root / name).read_text()).group(1)
+        site = [(int(lo), word.lower()) for lo, word in re.findall(r"\[(\d+),\s*\"([^\"]+)\"\]", table)]
+        assert site == B.BANDS, name

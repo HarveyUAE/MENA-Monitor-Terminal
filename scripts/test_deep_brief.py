@@ -110,6 +110,18 @@ def test_due_times():
     assert deep.scenario_bands({"cols": {"scenarios": [["iran", {"cases": [{"id": "base", "prob": 58}]}]]}}) == {"iran:base": "likely"}
 
 
+def test_a_wrong_likelihood_word_redoes_the_brief():
+    deep_doc = lambda made, day: {"generatedAt": iso(made), "brief": {"depth": "deep", "date": day}}
+    morning = datetime(2026, 12, 23, 1, 5, tzinfo=timezone.utc)
+    rows = [["iran", {"cases": [{"id": "base", "name": "Armed stalemate", "prob": 51}]}]]
+    written = dict(deep_doc(morning, "2026-12-23"), scenarioBands={"iran:base": "roughly even chance"})
+    written["brief"]["keyJudgments"] = [{"t": "Strikes make an armed stalemate likely at 51 per cent."}]
+    later = morning + timedelta(hours=2)
+    assert deep.due(written, later, False, {"iran:base": "roughly even chance"}, rows)
+    written["brief"]["keyJudgments"] = [{"t": "An armed stalemate has a roughly even chance at 51 per cent."}]
+    assert not deep.due(written, later, False, {"iran:base": "roughly even chance"}, rows)
+
+
 def test_suspected_attackers_are_not_stated_as_settled():
     rows = [{"title": "Tanker struck by unknown projectile off Basra", "note": "Experts say Iran is likely behind it.", "publisher": "Reuters", "state": False}]
     stated = deep.problems("Iranian forces are attacking tankers off Basra.", [0], rows)

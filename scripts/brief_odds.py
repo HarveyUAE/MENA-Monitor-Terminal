@@ -4,7 +4,8 @@
 The brief is written once a day; the scenario odds are reviewed every few hours by a separate job, so a brief
 that quoted "armed stalemate at 46 per cent" goes on saying so after the odds move to 51. The desk scenarios are
 the only source of those odds: this step rewrites any percentage in today's edition that the brief tied to a
-scenario case, and the likelihood word beside it, to the case's current figure.
+scenario case to the case's current figure, and the likelihood word that describes the case to its current band on
+the scale Scenario outlook uses (BANDS, the same table as WEP in index.html).
 
 The Hormuz tile on the Today ticker was a hand-entered figure; it now reads IMF PortWatch, the same weekly count
 the brief's key numbers use.
@@ -63,28 +64,90 @@ def _tied(sentence, known):
     return pairs
 
 
+# A likelihood word as the brief may write it, with the band it stands for. Longer phrases come first so "very
+# unlikely" is never read as "unlikely", and the noun phrases keep their article.
+WORD = re.compile(r"\b(?:(a)\s+)?(almost certainly|almost certain|very unlikely|very likely|unlikely|likely|"
+                  r"roughly even (?:chance|odds)|almost no chance)\b", re.I)
+NOUNS = {"roughly even chance", "almost no chance"}
+LINKS = {"is": "has", "remains": "has", "stays": "has", "are": "have", "remain": "have", "stay": "have",
+         "was": "had", "were": "had"}
+LINK = re.compile(r"\b(" + "|".join(LINKS) + r")\s+$", re.I)
+
+
+def canonical(word):
+    word = re.sub(r"\s+", " ", word.lower())
+    return {"almost certainly": "almost certain", "roughly even odds": "roughly even chance"}.get(word, word)
+
+
+def _bound_words(sentence, case, m, known):
+    """The likelihood words that describe this case: those between its name and its percentage, with no other
+    case named in between. A word after the figure ("at 41 per cent, strikes will very likely go on") is about
+    something else and is left alone."""
+    names = [n for n in case["pattern"].finditer(sentence)]
+    if not names:
+        return []
+    name = min(names, key=lambda n: abs(n.start() - m.start()))
+    lo, hi = min(name.end(), m.start()), max(name.start(), m.start())
+    span = sentence[lo:hi]
+    if any(c is not case and c["pattern"].search(span) for c in known):
+        return []
+    return [(lo + w.start(), lo + w.end(), w) for w in WORD.finditer(span)]
+
+
+def _reword(sentence, start, end, found, target):
+    """The sentence with one likelihood word replaced by the band's word, or None when no plain rewrite keeps the
+    grammar (the hourly check then reports it and the brief is written again)."""
+    old = canonical(found.group(2))
+    before, word = sentence[:start], None
+    if old in NOUNS and target in NOUNS:
+        word = ("a " if target == "roughly even chance" else "") + target
+    elif old not in NOUNS and target not in NOUNS:
+        if found.group(2).lower() == "almost certainly":          # used as an adverb: "will almost certainly go on"
+            word = {"almost certain": "almost certainly", "very likely": "very likely", "likely": "likely"}.get(target)
+        else:
+            word = target
+    elif old in NOUNS:                                              # "is a roughly even chance" -> "is likely"
+        at = re.search(r"\bat\s+$", before, re.I)
+        if at:
+            before = before[:at.start()]
+            word = target
+        elif LINK.search(before):
+            word = target
+    else:                                                           # "is likely to persist" -> "has a roughly even chance to persist"
+        link = LINK.search(before)
+        if link:
+            verb = LINKS[link.group(1).lower()]
+            before = before[:link.start()] + _same_case(link.group(1), verb) + " "
+            word = ("a " if target == "roughly even chance" else "") + target
+    if word is None:
+        return None
+    return before + _same_case(found.group(0), word) + sentence[end:]
+
+
+def _word_faults(sentence, known):
+    """(case, start, end, match) for each likelihood word that names another band than the case's current one."""
+    out = []
+    for case, m in _tied(sentence, known):
+        for start, end, w in _bound_words(sentence, case, m, known):
+            if canonical(w.group(2)) != band(case["prob"]):
+                out.append((case, start, end, w))
+    return out
+
+
 def _sync_text(text, known):
     changed, out = 0, []
     for sentence in SENTENCE.findall(text):
-        pairs = _tied(sentence, known)
-        stale = [(c, m) for c, m in pairs if float(m.group(1)) != c["prob"]]
-        if stale:
-            for case, m in sorted(stale, key=lambda p: p[1].start(), reverse=True):
-                sentence = sentence[:m.start()] + f"{case['prob']:g}{m.group(2)}" + sentence[m.end():]
+        stale = [(c, m) for c, m in _tied(sentence, known) if float(m.group(1)) != c["prob"]]
+        for case, m in sorted(stale, key=lambda p: p[1].start(), reverse=True):
+            sentence = sentence[:m.start()] + f"{case['prob']:g}{m.group(2)}" + sentence[m.end():]
+            changed += 1
+        # The likelihood word follows the case's current band, the same scale Scenario outlook shows, whether the
+        # brief chose it wrongly when written or the odds have since moved.
+        for case, start, end, w in sorted(_word_faults(sentence, known), key=lambda f: f[1], reverse=True):
+            fixed = _reword(sentence, start, end, w, band(case["prob"]))
+            if fixed is not None:
+                sentence = fixed
                 changed += 1
-            # The likelihood word follows the figure when the sentence names one case only.
-            named = {c["name"] for c in known if c["pattern"].search(sentence)}
-            if len(named) == 1:
-                case = stale[0][0]
-                old = band(float(stale[0][1].group(1)))
-                new = band(case["prob"])
-                if old != new:
-                    guard = r"(?<!very )" if old in ("likely", "unlikely") else ""
-                    # "a roughly even chance" is the one band read as a noun, so its article goes with it.
-                    find = (r"\ba roughly even chance\b" if old == "roughly even chance"
-                            else guard + r"\b" + re.escape(old) + r"\b")
-                    put = "a roughly even chance" if new == "roughly even chance" else new
-                    sentence = re.sub(find, lambda w: _same_case(w.group(0), put), sentence, count=1, flags=re.I)
         out.append(sentence)
     return "".join(out), changed
 
@@ -139,6 +202,8 @@ def mismatches(edition, scenario_rows):
                 for case, m in _tied(sentence, known):
                     if float(m.group(1)) != case["prob"]:
                         found.append(f"{case['name']}: brief says {m.group(1)}%, scenarios say {case['prob']:g}%")
+                for case, _, _, w in _word_faults(sentence, known):
+                    found.append(f"{case['name']}: brief says \"{w.group(2)}\", scenarios say \"{band(case['prob'])}\"")
 
     if known and isinstance(edition, dict):
         walk(edition)

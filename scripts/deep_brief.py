@@ -26,6 +26,7 @@ from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, NUMBERS, REGION_WORDS, 
                        mixes_scenario_sets, now_utc, parse_time, same_fact, sentences, tidy, unique_sentences,
                        unknown_percentages, wire_note, write_json)
 from digest_quality import digest_eligible, family
+from brief_odds import band, mismatches, sync_odds
 from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
 from theatre_merge import canon
 
@@ -341,7 +342,8 @@ def synthesis_prompt(points, context):
         "- keyJudgments: 4 to 6. Each has t (one sentence using ICD 203 words: almost certainly, very likely, likely, roughly even chance, "
         "unlikely, very unlikely), conf (low, moderate or high), why (one or two sentences: the evidence and the main assumption) and flip "
         "(one short sentence: what would change this judgment). Quote a scenario percentage only with its own case, and never from two "
-        "scenario sets in one judgment. Rest judgments on the larger pattern, not on one incident.\n"
+        "scenario sets in one judgment. When a judgment gives a scenario case's likelihood, use that case's band word from the desk "
+        "scenarios exactly (51 per cent is a roughly even chance, not likely). Rest judgments on the larger pattern, not on one incident.\n"
         "- gulf: 3 to 5 points on what this means for Gulf states, each with channel (energy, shipping, capital or security), t (two "
         "sentences, conditional, naming the mechanism) and s.\n"
         "- investors and policy: 3 lines each, conditional, specific to a sector, country or decision, each {t, s}.\n"
@@ -404,7 +406,9 @@ def desk_state(desk, now):
     cols = desk.get("cols") or {}
     snapshot = dict(cols.get("snapshot") or []).get("latest") or {}
     scenarios = [{"set": key, "state": tidy(body.get("currentState"), 500),
-                  "cases": [{k: c.get(k) for k in ("name", "prob", "threshold")} for c in body.get("cases") or []]}
+                  "cases": [dict({k: c.get(k) for k in ("name", "prob", "threshold")}, band=band(c["prob"]))
+                            if isinstance(c.get("prob"), (int, float)) else {k: c.get(k) for k in ("name", "prob", "threshold")}
+                            for c in body.get("cases") or [] if isinstance(c, dict)]}
                  for key, body in cols.get("scenarios") or [] if isinstance(body, dict)]
     today = now.astimezone(DUBAI).date().isoformat()
     previous = next((b for day, b in sorted(cols.get("briefs") or [], key=lambda r: r[0], reverse=True) if day < today), {})
@@ -555,7 +559,6 @@ def assemble(points, overview, numbers, day):
 
 def scenario_bands(desk):
     """Each scenario case's likelihood band on the desk now, e.g. {"iran:base": "roughly even chance"}."""
-    from brief_odds import band
     out = {}
     for row in ((desk.get("cols") or {}).get("scenarios") or []) if isinstance(desk, dict) else []:
         if isinstance(row, list) and len(row) > 1 and isinstance(row[1], dict):
@@ -565,7 +568,7 @@ def scenario_bands(desk):
     return out
 
 
-def due(current, now, force, bands=None):
+def due(current, now, force, bands=None, scenario_rows=None):
     if force:
         return True
     made, local = parse_time(current.get("generatedAt")), now.astimezone(DUBAI)
@@ -581,13 +584,16 @@ def due(current, now, force, bands=None):
     written = current.get("scenarioBands")
     if bands and isinstance(written, dict) and any(written.get(k) not in (None, v) for k, v in bands.items()):
         return True
+    # A likelihood word that brief_odds.py could not reword without breaking the sentence is written again too.
+    if scenario_rows and mismatches(brief, scenario_rows):
+        return True
     return now - made >= REFRESH
 
 
 def write_brief(data_dir, models, now, holds, force=False):
     path = data_dir / "ai-brief.json"
     desk = load_json(data_dir / "desk.json", {})
-    if not due(load_json(path, {}), now, force, scenario_bands(desk)):
+    if not due(load_json(path, {}), now, force, scenario_bands(desk), (desk.get("cols") or {}).get("scenarios")):
         return "fresh"
     feed = load_json(data_dir / "feed.json", {})
     numbers, market_reports = figures(data_dir, now)
@@ -616,6 +622,8 @@ def write_brief(data_dir, models, now, holds, force=False):
     if len(overview["keyJudgments"]) < 2:
         raise DraftError("The overview failed its checks")
     brief = assemble(points, overview, numbers, now.astimezone(DUBAI).date().isoformat())
+    # The scenario odds and their likelihood words come from the desk, the same scale Scenario outlook shows.
+    sync_odds(brief, (desk.get("cols") or {}).get("scenarios"))
     model = ", ".join(m for m in dict.fromkeys(used) if m != "no reports")
     write_json(path, {"version": 2, "groundingVersion": 1, "generatedAt": iso(now), "model": model, "window": "24h",
                       "sourceCount": len(brief["sources"]), "brief": brief, "scenarioBands": scenario_bands(desk),
