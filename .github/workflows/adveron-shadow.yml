@@ -1,0 +1,30 @@
+name: Adveron aggregate Trends offline plan
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Run synthetic tests with sockets blocked
+        run: python -m unittest discover -s scripts -p test_adveron_shadow.py
+      - name: Plan without a credential or network access
+        run: python scripts/adveron_shadow.py > "$RUNNER_TEMP/adveron-plan.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adveron-plan
+          path: ${{ runner.temp }}/adveron-plan.json
+          retention-days: 1
+          if-no-files-found: error
