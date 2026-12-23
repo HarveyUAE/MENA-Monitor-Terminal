@@ -21,13 +21,14 @@ try {
     for(const [key,label] of [["hormuz","Iran & Strait of Hormuz"],["redsea","Red Sea & Yemen"]]){
       assert.equal(await page.getAttribute(`[data-corridor="${key}"] header > a`,"href"),"#theatres/"+key+"/news/region");
       await page.goto(base.href+"#theatres/"+key+"/news/region"); // Opening it from Today: theatre_panel_smoke.mjs
-      await page.waitForSelector('#profileNews details');
-      assert.equal(await page.textContent("#drTitle"),label);
-      assert.equal(await page.getAttribute("#profileCopy","data-copylink"),"theatres/"+key+"/news/region");
-      assert.equal(await page.locator("#groupStatus .badge").count(),key==="hormuz"?2:1);
-      await page.click("#analysisSwitch");
-      assert.equal(await page.isVisible("#profileAnalysis"),true);
-      await page.click("#drX");
+      await page.waitForSelector("#theatrePanel .tp-story");
+      assert.equal(await page.textContent("#tpTitle"),label);
+      assert.equal(await page.getAttribute("#tpCopy","data-copylink"),"theatres/"+key+"/news/region");
+      assert.equal(await page.locator(".tp-levels .badge").count(),key==="hormuz"?2:1);
+      if(key==="redsea")assert.equal(await page.locator('.tp-more a[href="#wires?country=YE"]').count(),1);
+      await page.click('.tp-tabs a:has-text("Analysis")');
+      assert.equal(await page.isVisible(".tp-analysis"),true);
+      await page.click("#tpClose");
       await page.goto(base.href+"#overview");
     }
     // Every Today panel is open on the page: no panel switch, no hidden group.
@@ -38,33 +39,47 @@ try {
     const compact=await page.evaluate(()=>document.body.scrollHeight);
     await page.locator('#todayFirst a[aria-label="Strait of Hormuz context"]:visible').first().waitFor();
     await page.goto(base.href+"#theatres/hormuz");
-    await page.click("#profileLead");
-    await page.waitForSelector("#profileNews details");
-    const dates=await page.locator("#profileNews time").evaluateAll(nodes=>nodes.map(n=>Date.parse(n.dateTime)));
+    await page.waitForSelector(".tp-analysis");
+    await page.click('.tp-tabs a:has-text("News timeline")');
+    await page.click('.tp-scope a:has-text("Hormuz")');
+    assert.equal(new URL(page.url()).hash,"#theatres/hormuz/news");
+    const dates=await page.locator("#theatrePanel ol time").evaluateAll(nodes=>nodes.map(n=>Date.parse(n.dateTime)));
+    assert(dates.length);
     assert.deepEqual(dates,[...dates].sort((a,b)=>b-a));
-    await page.locator("#profileNews summary").first().click();
     await page.evaluate(()=>document.dispatchEvent(new Event("mena:feed-updated")));
-    await page.click("#profileNews details[open] a[href^='#event/']");
+    await page.click("#theatrePanel .tp-story[href^='#event/']");
     await page.waitForSelector(".rd-links a[href='#theatres/hormuz/news']");
     await page.goBack();
-    await page.waitForSelector("#profileNews:visible");
-    await page.click(".profile-tools a");
+    await page.waitForSelector("#theatrePanel .tp-story");
+    await page.click(".tp-foot a");
     await page.click("#newsActive a[href='#theatres/hormuz/news']");
-    await page.click('[data-profile="analysis"]');
-    await page.waitForSelector("#profileLead");
-    await page.click("#drX");
+    await page.click('.tp-tabs a:has-text("Analysis")');
+    await page.waitForSelector(".tp-analysis");
+    assert.equal(new URL(page.url()).hash,"#theatres/hormuz");
+    await page.click("#tpClose");
     assert.equal(new URL(page.url()).hash,"#theatres");
+    // From the table: a link, then a row; focus returns to what opened it.
     await page.click('#thGrid [data-th="hormuz"] a[href="#theatres/hormuz/news"]');
-    await page.waitForSelector('#profileNews:visible');
-    await page.click("#drX");
+    await page.waitForSelector("#theatrePanel .tp-story");
+    await page.click("#tpClose");
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/hormuz/news");
+    await page.locator('#thGrid [data-th="iran"] .theatre-name').click();
+    await page.waitForSelector(".tp-analysis");
+    assert.equal(new URL(page.url()).hash,"#theatres/iran");
+    assert.equal(await page.locator("#theatrePanel [data-full]").count(),0);
+    await page.goBack();
+    await page.waitForSelector("#theatrePanel",{state:"hidden"});
+    assert.equal(new URL(page.url()).hash,"#theatres");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const ids=await page.locator("#divePick option").evaluateAll(options=>options.map(o=>o.value));
     assert.equal(ids.length,11);
     for(const id of ids){
       await page.goto(base.href+"#theatres/"+id+"/news");
-      await page.waitForSelector('#profileNews[data-theatre="'+id+'"] .profile-tools');
-      assert.equal(await page.getAttribute(".profile-tools a","href"),"#wires?theatre="+id);
-      assert(await page.locator("#profileAssessment").textContent());
-      await page.click("#drX");
+      await page.waitForSelector("#theatrePanel .tp-list-head");
+      assert.equal(await page.getAttribute(".tp-foot a","href"),"#wires?theatre="+id);
+      await page.click('.tp-tabs a:has-text("Analysis")');
+      assert(await page.locator(".tp-analysis").textContent());
+      await page.click("#tpClose");
     }
     for(const [route,target] of [["live-tv","#watchBroadcastCard"],["next","#todayNext"]]){
       await page.goto(base.href+"#overview/"+route);

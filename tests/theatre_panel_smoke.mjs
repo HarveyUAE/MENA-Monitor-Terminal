@@ -78,7 +78,8 @@ try{
     // The full page link still goes to Theatres.
     await page.click("#theatrePanel [data-full]");
     await page.waitForFunction(()=>location.hash==="#theatres/hormuz/news/region");
-    await page.locator("#profileNews details").first().waitFor();
+    await page.locator('[data-view="theatres"]').waitFor(); // The view changes just after the address does.
+    await page.locator("#theatrePanel .tp-story").first().waitFor();
     assert.deepEqual(errors,[]);
     await page.close();
   }

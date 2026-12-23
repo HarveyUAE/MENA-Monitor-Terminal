@@ -58,7 +58,7 @@ try {
     await page.getByRole("link",{name:/Libya and the Maghreb/}).click();
     await page.getByRole("heading",{name:"Libya and the Maghreb",exact:true}).waitFor();
     await page.getByRole("link",{name:"Theatre profile",exact:true}).click();
-    await page.getByRole("dialog").getByText(/Maghreb/).first().waitFor();
+    await page.locator("#theatrePanel").getByText(/Maghreb/).first().waitFor();
     await page.goBack();
     await page.getByRole("heading",{name:"Libya and the Maghreb",exact:true}).waitFor();
     await page.goto(new URL("#theatres",base).href);
@@ -81,7 +81,7 @@ try {
     await page.goto(new URL("#theatres",base).href);
     await page.locator('#thGrid [data-th="hormuz"] .theatre-name').click();
     const drawer=page.getByRole("dialog");
-    await drawer.getByRole("link",{name:"Related research"}).click();
+    await page.locator("#theatrePanel").getByRole("link",{name:"Related research"}).click();
     await page.waitForURL("**/#reports/theatre/hormuz/research");
     await page.locator('#guide-research a[href="#reports/hormuz"]').waitFor();
     const publication=page.locator('#guide-research button[data-wire-url="https://example.org/trade"]');

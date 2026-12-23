@@ -604,23 +604,23 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=19de07db">
 <link rel="stylesheet" href="changes.css?v=e2a29844" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=3995cbc4" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=91f926cf">
+<link rel="stylesheet" href="compact.css?v=8dbcf65c">
 <link rel="stylesheet" href="news-nav.css?v=a7b2c77a">
 <link rel="stylesheet" href="story.css?v=636ac688">
 <link rel="stylesheet" href="markets.css?v=69ac2db1">
 <link rel="stylesheet" href="workspace.css?v=7525fb97">
 <link rel="stylesheet" href="news.css?v=4a3d07ec">
-<link rel="stylesheet" href="today-dense.css?v=799b2abc">
+<link rel="stylesheet" href="today-dense.css?v=0669065d">
 <link rel="stylesheet" href="today-hub.css?v=0c411d21">
 <link rel="stylesheet" href="edition.css?v=fcd40006">
-<link rel="stylesheet" href="edition-today.css?v=4411610a">
+<link rel="stylesheet" href="edition-today.css?v=da9c007b">
 <link rel="stylesheet" href="edition-news.css?v=df40d81e">
 <link rel="stylesheet" href="edition-analysis.css?v=d3f604ab">
 <link rel="stylesheet" href="navigation-refine.css?v=972880b0">
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
-<link rel="stylesheet" href="today-layout.css?v=0deff1a8">
+<link rel="stylesheet" href="today-layout.css?v=2351da61">
 </head>
 <body>
 
@@ -1876,7 +1876,6 @@ function route(){
   if(v==="wires")NV.enter({position,staying:routedView==="wires"});
   if(v==="scenarios"){const q=window.MenaStoryLinks.parseQuery(location.hash);window.__scenarioRoute=q.set?{set:q.set,indicator:q.indicator||""}:null;applyScenarioRoute()}
   if(v==="brief"){selDate=parts[1]||null;loadBriefArchive();renderBrief()}if(v==="reports"){selRep=parts[1]||null;renderReports()}
-  if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1],parts[2]==="news",parts[3]==="region"),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(v==="method"){
     const labels={sources:"Source directory",freshness:"Data freshness",about:"About MENA Monitor"};
@@ -1896,7 +1895,7 @@ function route(){
   }
   if(v==="overview"&&parts[1]==="live-tv")$("watchBroadcastCard").hidden=false;
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
-  if(!restored && location.hash&&!(v==="overview"&&routedView===v&&parts[1]==="theatre")&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
+  if(!restored && location.hash&&!(routedView===v&&panelRoute())&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
     const detail=v==="overview"&&parts[1]==="map"?$("overviewMapMount").closest("section"):v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
@@ -3669,10 +3668,8 @@ function openDrawer(kind,html,wide){
   }else{
     frame.scroll=oldScroll;
   }
-  const action=oldFocus?.closest("[data-watch]");
   setDrawerFrame(frame);
-  const replacement=action?.id?$(action.id):action?.dataset.watch?body.querySelector(`[data-watch="${CSS.escape(action.dataset.watch)}"]`):null;
-  focusVisible(next?null:replacement,$("drTitle"));
+  focusVisible(null,$("drTitle"));
 }
 function closeDrawer({navigating=false}={}){
   const dialog=$("drawer");
@@ -3681,7 +3678,7 @@ function closeDrawer({navigating=false}={}){
   const returnToEvent=!navigating && terminalFlow.isChartReturn(chartBack);
   hideDeskDialog(dialog,{restore:!navigating && !returnToEvent});
   /* A route-backed drawer must not leave its hash behind: replaceState restores the parent view without a hashchange. */
-  if(!navigating&&!returnToEvent){const m=location.hash.match(/^#(country|scorecards|theatres)\/[^/]+(?:\/news(?:\/region)?)?$/);if(m)terminalFlow.replaceCurrent("#"+(m[1]==="theatres"?"theatres":"scorecards"))}
+  if(!navigating&&!returnToEvent){if(/^#(country|scorecards)\/[^/]+$/.test(location.hash))terminalFlow.replaceCurrent("#scorecards")}
   drawerHistory.length=0;
   $("drB").replaceChildren();
   if(!navigating&&!returnToEvent&&panelRoute())syncTheatrePanel();
@@ -3691,8 +3688,6 @@ $("drBack").addEventListener("click",()=>{
   const frame=drawerHistory.pop();
   if(!frame)return;
   setDrawerFrame(frame);
-  refreshTheatreAnalysis();
-  refreshTheatreNews();
   focusVisible(frame.focus,$("drTitle"));
 });
 bindDeskDialog($("drawer"),closeDrawer);
@@ -3814,136 +3809,39 @@ function renderIntelBoard(){
 document.addEventListener("mena:feed-updated",renderIntelBoard);
 {let intelFrame=0;const again=()=>{if(!intelFrame)intelFrame=requestAnimationFrame(()=>{intelFrame=0;renderIntelBoard()})};
  for(const id of ["g60List","todayChanges"]){const el=$(id);if(el)new MutationObserver(again).observe(el,{childList:true})}}
-function refreshTheatreNews(){
-  const panel=$("profileNews");
-  if(!panel)return;
-  const id=panel.dataset.theatre;
-  const group=coverageGroups.find(g=>g.theatres.includes(id));
-  const combined=group&&panel.dataset.combined==="true";
-  const rows=MenaTodayHub.pure.theatreStories(news,combined?group:{theatres:[id]});
-  const viewingGroup=combined&&!panel.hidden;
-  $("drTitle").textContent=viewingGroup?group.name:TM[id][1];
-  $("profileKind").hidden=viewingGroup;
-  $("profileStatus").hidden=viewingGroup;
-  $("groupStatus").hidden=!viewingGroup;
-  if(viewingGroup)$("groupStatus").innerHTML=group.theatres.map(key=>
-    `<a href="#theatres/${key}">${esc(MenaTaxonomy.short(key))} ${lvBadge(key)}</a>`).join("");
-  $("analysisSwitch").textContent=viewingGroup?MenaTaxonomy.short(id)+" analysis":"Analysis";
-  $("profileCount").textContent=rows.length||"";
-  const lead=$("profileLead");
-  lead.hidden=!rows.length;
-  if(rows.length){
-    const {row,stamp}=rows[0];
-    lead.innerHTML=`<strong>${combined?esc(group.name):"Latest news"} · ${esc(gulfTime(stamp))} →</strong>${esc(row.title)}`;
-  }
-  const expanded=new Set([...panel.querySelectorAll("details[open]")].map(d=>d.dataset.report));
-  const focused=document.activeElement.closest("[data-report]")?.dataset.report;
-  const focusTag=document.activeElement.tagName;
-  let day="";
-  const list=rows.map(({row,stamp})=>{
-    const date=profileDay.format(stamp);
-    const heading=day===date?"":`<h3>${date}</h3>`;
-    day=date;
-    const href=MenaBriefings.wireHref(row.url);
-    const source=String(row.source||hostOf(row.url)).replace(/\s*\(via Google News\)\s*$/i,"");
-    return `${heading}<details data-report="${esc(row.url)}" ${expanded.has(row.url)?"open":""}>
-      <summary><time datetime="${new Date(stamp).toISOString()}">${profileTime.format(stamp)}</time>
-      <span><b dir="auto">${esc(row.title)}</b><small>${combined?esc(MenaTaxonomy.short(row.theatre,"Yemen"))+" · ":""}${esc(source)}</small></span></summary>
-      <div>${newsUpdate(row,true,"")||publisherPreview(row)}
-      ${href?`<a href="${esc(href)}">Read story →</a>`:""}
-      <a href="${esc(row.url)}" target="_blank" rel="noopener">Original ↗</a></div></details>`;
-  }).join("");
-  const links=group ? group.theatres.map(key=>`<a href="#theatres/${key}/news">${esc(MenaTaxonomy.short(key))}</a>`).join("")+
-    group.countries.map(code=>`<a href="#wires?country=${code}">${esc(CNAME[code]||code)}</a>`).join("") : "";
-  panel.innerHTML=(group?`<nav class="coverage-switch" aria-label="Timeline coverage">
-    <a href="#theatres/${id}/news/region" ${combined?'aria-current="page"':""}>${combined?"Combined":esc(group.name)}</a>${links}</nav>`:"")+
-    `<div class="profile-tools">Dubai time · Latest per story ${combined?"":`<a href="#wires?theatre=${esc(id)}">All theatre news →</a>`}</div>`+
-    (list||'<p class="note">No dated stories for this theatre in the current feed.</p>');
-  if(group&&!combined)panel.querySelector(`a[href="#theatres/${id}/news"]`)?.setAttribute("aria-current","page");
-  if(focused)panel.querySelector(`[data-report="${CSS.escape(focused)}"] ${focusTag}`)?.focus({preventScroll:true});
-}
-document.addEventListener("mena:feed-updated",refreshTheatreNews);
-$("drB").addEventListener("click",event=>{
-  const button=event.target.closest("[data-profile]");
-  if(!button)return;
-  const timeline=button.dataset.profile==="news";
-  $("profileNews").hidden=!timeline;
-  $("profileAnalysis").hidden=timeline;
-  const route="theatres/"+$("profileNews").dataset.theatre;
-  const link=route+(timeline?"/news"+($("profileNews").dataset.combined==="true"?"/region":""):"");
-  $("profileCopy").dataset.copylink=link;
-  if(location.hash==="#theatres"||location.hash==="#"+route||location.hash==="#"+route+"/news"||location.hash==="#"+route+"/news/region")terminalFlow.replaceCurrent("#"+link);
-  for(const tab of $("drB").querySelectorAll(".desk-switch button")){
-    const selected=tab.dataset.profile===button.dataset.profile;
-    tab.setAttribute("aria-pressed",String(selected));
-    if(selected)tab.focus({preventScroll:true});
-  }
-  refreshTheatreNews();
-  $("drB").scrollTop=0;
-});
 function theatreAnalysis(id){
   const t=TM[id];
   const s=lvl(id);
   const context=ctx?.theatres?.[id]||{};
   const c=freshContext(context)?context:{};
   const rr=research.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,4);
-  const status=`<p style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(id)} ${flagPill(id)} ${convPill(id)} ${basisPill(id)} ${chnChips(id)} ${s.basis==="structural"?"":arrowT(s.trend)+` <span class="mute t-body">${cwWord(s.trend)}</span>`}</p>`;
-  const analysis=`${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review · ${esc(snap.levelsModel)}<br>${esc(arr(s.reasons).join(" · "))}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
+  const tags=[flagPill(id),convPill(id),basisPill(id),chnChips(id)].filter(Boolean).join(" ");
+  return `${tags.trim()?`<p class="tp-tags">${tags}</p>`:""}${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review · ${esc(snap.levelsModel)}<br>${esc(arr(s.reasons).join(" · "))}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
   ${c.asOf?`<p class="note">Context · ${esc(c.asOf)}${c.assessedAt?" · Automated, no human review":""}</p>`:""}
   ${arr(c.actors).length?`<h3 class="sub">Actors: aims, red lines, leverage</h3>${c.actors.map(a=>`<div class="actor"><b>${esc(a.name)}</b><dl><dt>Aims</dt><dd>${esc(a.aims)}</dd><dt>Red lines</dt><dd>${esc(a.redlines)}</dd><dt>Leverage</dt><dd>${esc(a.leverage)}</dd></dl></div>`).join("")}`:""}
   ${arr(c.disagree).length?`<h3 class="sub">Where views differ</h3>${autoNote("context")}${localAssessment(c)}${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv">${esc(c.deskView)}</div>`:""}`:""}
   ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:18px">${esc(x)}</li>`).join("")}</ul>
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
   ${reviewNoteHtml(c)}`;
-  return {status,analysis};
 }
-function refreshTheatreAnalysis(){
-  renderTheatrePanel();
-  const panel=$("profileNews");
-  if(!panel)return;
-  const {status,analysis}=theatreAnalysis(panel.dataset.theatre);
-  for(const [mount,html] of [[$("profileStatus"),status],[$("profileAssessment"),analysis]]){
-    if(mount._rendered===html)continue;
-    mount.innerHTML=html;
-    mount._rendered=html;
-  }
-}
-function openTheatre(id,showNews=false,combined=false){
-  const t=TM[id];
-  if(!t)return;
-  const s=lvl(id);
-  const group=coverageGroups.find(g=>g.theatres.includes(id));
-  combined=Boolean(combined&&group&&showNews);
-  openDrawer("Theatre profile",`<p id="profileKind" class="eyebrow">${esc(t[2])}</p><h2 class="rt" id="drT">${esc(t[1])}</h2>
-  <div id="profileStatus"></div>
-  <div id="groupStatus" hidden></div>
-  <div class="desk-switch" role="group" aria-label="Theatre sections">
-    <button id="analysisSwitch" data-profile="analysis" aria-controls="profileAnalysis" aria-pressed="${!showNews}">Analysis</button>
-    <button data-profile="news" aria-controls="profileNews" aria-pressed="${showNews}">News timeline <span id="profileCount"></span></button>
-  </div>
-  <section id="profileNews" data-combined="${combined}" data-theatre="${esc(id)}" ${showNews?"":"hidden"}></section>
-  <section id="profileAnalysis" ${showNews?"hidden":""}>
-  <button class="profile-lead" data-profile="news" id="profileLead" hidden></button>
-  <nav class="guide-breadcrumb" aria-label="Deep dives"><a href="${theatreGuideHref(id)}">Deep dive · ${esc(MenaTaxonomy.short(id))}</a><a href="${theatreGuideHref(id,"research")}">Related research</a></nav>
-  <div id="profileAssessment"></div>
-  </section><div class="acts2"><button class="btn" id="profileCopy" data-copylink="theatres/${id}${showNews?combined?"/news/region":"/news":""}">Copy link</button><button class="btn" data-askabout="${esc(t[1])}" data-asksum="${esc(s.line||t[4])}">Ask AI about ${esc(MenaTaxonomy.short(id))}</button><button class="btn" data-watch="${id}">${watch.includes(id)?"Unwatch":"Watch"} ${esc(MenaTaxonomy.short(id))}</button></div>`);
-  refreshTheatreAnalysis();
-  refreshTheatreNews();
-}
-/* Theatre panel: on Today a theatre opens beside the page (wide screens) or in a sheet over it (narrower ones; full screen on phones).
-   Its address is #overview/theatre/<id>/<news|region|analysis>, so Back closes it and the link can be shared. */
+/* Theatre panel: a theatre opens beside the page (wide screens) or in a sheet over it (narrower ones; full screen on phones).
+   Addresses: #overview/theatre/<id>/<news|region|analysis> on Today, #theatres/<id>[/news[/region]] on Theatres.
+   Back closes it and either link can be shared. Theatre links on other pages lead to Theatres. */
 const panelWide=matchMedia("(min-width:1280px)");
 const theatreFromLink=href=>{
   const m=/^#theatres\/([a-z]+)(\/news(\/region)?)?$/.exec(href||"");
   return m&&TM[m[1]]?{id:m[1],mode:m[3]?"region":m[2]?"news":"analysis"}:null;
 };
+const THEATRE_SUFFIX={analysis:"",news:"/news",region:"/news/region"};
+const theatreHash=({id,mode})=>"#theatres/"+id+THEATRE_SUFFIX[mode];
 function panelRoute(){
-  const m=/^#overview\/theatre\/([a-z]+)(?:\/(news|region|analysis))?$/.exec(location.hash);
-  if(!m||!TM[m[1]])return null;
-  const group=coverageGroups.find(g=>g.theatres.includes(m[1]));
-  return {id:m[1],group,mode:m[2]==="region"&&!group?"news":m[2]||"news"};
+  const today=/^#overview\/theatre\/([a-z]+)(?:\/(news|region|analysis))?$/.exec(location.hash);
+  const target=today?{id:today[1],mode:today[2]||"news"}:theatreFromLink(location.hash);
+  if(!target||!TM[target.id])return null;
+  const group=coverageGroups.find(g=>g.theatres.includes(target.id));
+  return {id:target.id,group,mode:target.mode==="region"&&!group?"news":target.mode};
 }
-const panelHash=({id,mode})=>`#overview/theatre/${id}/${mode}`;
+const panelHash=target=>curView()==="overview"?`#overview/theatre/${target.id}/${target.mode}`:theatreHash(target);
 let panelOrigin=null;
 function syncTheatrePanel(){
   const open=!!panelRoute(),docked=open&&panelWide.matches,panel=$("theatrePanel"),sheet=$("theatreSheet"),root=document.documentElement;
@@ -3964,15 +3862,22 @@ function syncTheatrePanel(){
   }
   if(wasDocked!==docked)dispatchEvent(new Event("resize"));
 }
+function openTheatre(id,origin){
+  if(!TM[id])return;
+  closeDrawer({navigating:true});
+  showTheatre({id,mode:"analysis"},origin);
+}
 function showTheatre(target,origin){
   if(panelRoute()){terminalFlow.replaceCurrent(panelHash(target));syncTheatrePanel()}
-  else{panelOrigin=origin?.getAttribute("href")||null;location.hash=panelHash(target)}
+  else{const href=origin?.getAttribute("href"),row=origin?.closest("[data-th]")?.dataset.th;
+    panelOrigin=href?`a[href="${CSS.escape(href)}"]`:row?`[data-th="${row}"] .theatre-name`:null;location.hash=panelHash(target)}
 }
 function closeTheatrePanel(){
   if($("theatrePanel").hidden)return;
-  terminalFlow.replaceCurrent("#overview");
+  const view=curView();
+  terminalFlow.replaceCurrent("#"+view);
   syncTheatrePanel();
-  const origin=panelOrigin&&document.querySelector(`[data-view="overview"] a[href="${CSS.escape(panelOrigin)}"]`);
+  const origin=panelOrigin&&document.querySelector(`[data-view="${view}"] ${panelOrigin}`);
   focusVisible(origin,activeTitle());
 }
 function theatrePanelHtml({id,group,mode}){
@@ -4001,21 +3906,23 @@ function theatrePanelHtml({id,group,mode}){
       <small>${esc(source)}</small><a class="tp-out" href="${esc(row.url)}" target="_blank" rel="noopener" aria-label="${esc("Original at "+source+": "+row.title)}">↗</a></li>`;
   }).join("")+(open?"</ol>":"");
   const scope=group?`<nav class="tp-scope" aria-label="Timeline coverage">${[[{id:group.theatres[0],mode:"region"},"Combined"],...group.theatres.map(key=>[{id:key,mode:"news"},MenaTaxonomy.short(key)])]
-    .map(([t,label])=>`<a href="${panelHash(t)}" data-panel-to ${t.mode===mode&&(region||t.id===id)?'aria-current="true"':""}>${esc(label)}</a>`).join("")}</nav>`:"";
-  const tab=(to,label)=>`<a href="${panelHash({id,mode:to})}" data-panel-to ${(to==="analysis")===(mode==="analysis")?'aria-current="page"':""}>${label}</a>`;
-  const full="#theatres/"+id+(mode==="analysis"?"":region?"/news/region":"/news");
+    .map(([t,label])=>`<a href="${panelHash(t)}" data-panel-to="${t.id}" data-panel-mode="${t.mode}" ${t.mode===mode&&(region||t.id===id)?'aria-current="true"':""}>${esc(label)}</a>`).join("")}</nav>`:"";
+  const tab=(to,label)=>`<a href="${panelHash({id,mode:to})}" data-panel-to="${id}" data-panel-mode="${to}" ${(to==="analysis")===(mode==="analysis")?'aria-current="page"':""}>${label}</a>`;
   const watching=watch.includes(id);
-  const body=mode==="analysis"?`<div class="tp-analysis">${theatreAnalysis(id).analysis}<p><a href="${theatreGuideHref(id)}">Full deep dive on ${esc(MenaTaxonomy.short(id))} →</a></p></div>`:
+  const body=mode==="analysis"?`<div class="tp-analysis">${theatreAnalysis(id)}<p class="tp-more"><a href="${theatreGuideHref(id)}">Deep dive on ${esc(MenaTaxonomy.short(id))} →</a><a href="${theatreGuideHref(id,"research")}">Related research →</a></p></div>`:
     `${scope}<div class="tp-list-head"><span>Dubai time · latest per story</span>${rows.length>40?`<span>Newest 40 of ${rows.length}</span>`:`<span>${rows.length} ${rows.length===1?"story":"stories"}</span>`}</div>
-    ${list||'<p class="note">No dated stories for this theatre in the current feed.</p>'}`;
+    ${list||'<p class="note">No dated stories for this theatre in the current feed.</p>'}
+    ${group?.countries.length?`<p class="tp-more"><span>News by country</span>${group.countries.map(code=>`<a href="#wires?country=${code}">${esc(CNAME[code]||code)} →</a>`).join("")}</p>`:""}`;
   return `<header class="tp-head"><div class="tp-title"><h2 id="tpTitle" tabindex="-1">${esc(name)}</h2>
       <div class="tp-actions"><button type="button" id="tpWatch" aria-pressed="${watching}" aria-label="${watching?"Unwatch":"Watch"} ${esc(MenaTaxonomy.short(id))}" title="${watching?"Unwatch":"Watch"} ${esc(MenaTaxonomy.short(id))}">${watching?"★":"☆"}</button>
-      <a href="${full}" data-full aria-label="Open the full theatre page" title="Open the full theatre page">⤢</a>
+      ${curView()==="theatres"?"":`<a href="${theatreHash({id,mode})}" data-full aria-label="Open on the Theatres page" title="Open on the Theatres page">⤢</a>`}
       <button type="button" id="tpClose" aria-label="Close theatre panel" title="Close">✕</button></div></div>
     <div class="tp-levels">${badges}</div><p class="tp-line">${esc(line)}</p><dl class="tp-facts">${facts}</dl>
     <nav class="tp-tabs" aria-label="Theatre sections">${tab("analysis","Analysis")}${tab(group&&(region||mode==="analysis")?"region":"news","News timeline")}</nav></header>
     <div class="tp-body" id="tpBody" tabindex="0" role="region" aria-label="${esc(mode==="analysis"?"Analysis":"News timeline")}">${body}</div>
-    <footer class="tp-foot">${ids.map(key=>`<a href="#wires?theatre=${key}">All ${esc(MenaTaxonomy.short(key))} news →</a>`).join("")}</footer>`;
+    <footer class="tp-foot">${ids.map(key=>`<a href="#wires?theatre=${key}">All ${esc(MenaTaxonomy.short(key))} news →</a>`).join("")}
+      <span class="tp-tools"><button type="button" id="tpCopy" data-copylink="${esc(location.hash.slice(1))}">Copy link</button>
+      <button type="button" id="tpAsk" data-askabout="${esc(TM[id][1])}" data-asksum="${esc(lvl(id).line||TM[id][4])}">Ask AI</button></span></footer>`;
 }
 function renderTheatrePanel(){
   const panel=$("theatrePanel"),target=panelRoute();
@@ -4035,11 +3942,10 @@ panelWide.addEventListener("change",()=>{
   if(panelWide.matches||!activeModal())syncTheatrePanel();
 });
 document.addEventListener("click",event=>{
-  if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||curView()!=="overview")return;
+  if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!["overview","theatres"].includes(curView()))return;
   const link=event.target.closest?.("a[href]");
   if(!link||link.hasAttribute("data-full"))return;
-  const target=link.hasAttribute("data-panel-to")?/theatre\/([a-z]+)\/([a-z]+)$/.exec(link.getAttribute("href")):null;
-  const to=target?{id:target[1],mode:target[2]}:theatreFromLink(link.getAttribute("href"));
+  const to=link.dataset.panelTo?{id:link.dataset.panelTo,mode:link.dataset.panelMode}:theatreFromLink(link.getAttribute("href"));
   if(!to)return;
   event.preventDefault();
   showTheatre(to,link);
@@ -4068,12 +3974,12 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-url]");if(f&&!f.closest(".kpi")){e.preventDefault();openUrl(f.dataset.url,f.dataset.title);return}
   const fn=e.target.closest("[data-src]");if(fn){const b=allBriefs().find(x=>x.date===selDate)||briefs[0];const s=arr(b?.sources)[+fn.dataset.src];if(s){const primary=PRIMARY_RECORDS[s.url];openUrl(primary?.[1]||s.url,primary?.[0]||s.t)}return}
   const tm=e.target.closest(".th-more");if(tm){e.stopPropagation();const c=tm.closest(".th-now"),o=c.classList.toggle("open");tm.textContent=o?"Less":"More";tm.setAttribute("aria-expanded",o);return}
-  const th=e.target.closest("[data-th]");if(th&&!th.closest("#map")&&!e.target.closest("a")){openTheatre(th.dataset.th);return}
+  const th=e.target.closest("[data-th]");if(th&&!th.closest("#map")&&!e.target.closest("a")){openTheatre(th.dataset.th,th.querySelector(".theatre-name"));return}
   const ch=e.target.closest("[data-chal]");if(ch){openChallenge(ch.dataset.chal,ch.dataset.chlabel);return}
   const g=e.target.closest("[data-go]");if(g){if(location.hash.slice(1)===g.dataset.go)closeDrawer();else location.hash=g.dataset.go;return}
   const cu=e.target.closest("[data-copyurl]");if(cu){copyText(`${cu.dataset.copyt}. ${cu.dataset.copyurl} (accessed ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}). Via MENA Monitor.`);return}
   const ak=e.target.closest("[data-askabout]");if(ak){$("aq").value=`Analyse this development: "${ak.dataset.askabout}". Context: ${ak.dataset.asksum} What does it change for the scenarios, the country scores and investors?`;closeDrawer({navigating:true});location.hash="ask";setTimeout(()=>$("aq").focus(),50);return}
-  const cl2=e.target.closest("[data-copylink]");if(cl2){copyText(location.href.split("#")[0]+"#"+cl2.dataset.copylink);return}const w=e.target.closest("[data-watch]");if(w){const id=w.dataset.watch;const adding=!watch.includes(id);watch=adding?[...watch,id]:watch.filter(x=>x!==id);store.set("menaWatch",watch);syncWatchlistV1("theatres",id,adding);renderTheatres();openTheatre(id);return}});
+  const cl2=e.target.closest("[data-copylink]");if(cl2){copyText(location.href.split("#")[0]+"#"+cl2.dataset.copylink);return}});
 $("drX").addEventListener("click",()=>closeDrawer());
 
 /* ---------- command bar & keyboard shortcuts ---------- */
@@ -4527,7 +4433,7 @@ function renderTheatres(){
     const data=lvl(id);
     const trend=data.basis==="structural"?"Structural":data.trend?arrowT(data.trend)+" "+cwWord(data.trend):"—";
     return `<tr data-th="${esc(id)}">
-      <th scope="row"><button class="theatre-name" type="button" aria-haspopup="dialog">${esc(name)}</button>
+      <th scope="row"><button class="theatre-name" type="button">${esc(name)}</button>
       <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""}</div><div class="theatre-paths"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News timeline</a><a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Deep dive into ${esc(name)}">Deep dive</a></div></th>
       <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
       <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td>
@@ -5398,7 +5304,7 @@ use("db").then(async db=>{
   dbRef=snapMode?null:db;
   if(!db){renderFresh("nodb");["tape","topNews","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
-  db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap();refreshTheatreAnalysis()},()=>{clearTimeout(timer);renderFresh("slow")});
+  db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap();renderTheatrePanel()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
     news=q.docs.flatMap(d=>retainNews(d.data()));
@@ -5412,11 +5318,11 @@ use("db").then(async db=>{
     }else{notify();renderNews()}
   },()=>{});
   db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{stampSoon();reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title&&freshWithin(x.date,30));renderReports();document.dispatchEvent(new Event("mena:reports"))},()=>{});
-  db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();refreshTheatreAnalysis();renderSince();renderFreshBar()},()=>{});
+  db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();renderTheatrePanel();renderSince();renderFreshBar()},()=>{});
   db.collection("scenarios").onSnapshot(q=>{stampSoon();scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";reconcileRanges();renderScenarios();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
   db.collection("profiles").onSnapshot(q=>{stampSoon();profiles={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)profiles[x.id]=x});renderBreakevens();renderC()},()=>{});
   db.doc("scorecards/latest").onSnapshot(s=>{stampSoon();score=s.exists?s.data():null;renderScore();renderAlerts();renderBreakevens();if(pendingCountry&&score){const pc=pendingCountry;pendingCountry=null;selC=pc;renderScore();setTimeout(()=>openCountry(pc),0)}},()=>{});
-  db.doc("context/theatres").onSnapshot(s=>{stampSoon();ctx=s.exists?s.data():null;renderOvExtras();refreshTheatreAnalysis()},()=>{});
+  db.doc("context/theatres").onSnapshot(s=>{stampSoon();ctx=s.exists?s.data():null;renderOvExtras();renderTheatrePanel()},()=>{});
   if(!SITE)db.doc("events/upcoming").onSnapshot(s=>{events=s.exists?s.data():null;renderEvents()},()=>{});
   db.doc("attention/log").onSnapshot(s=>{att=s.exists?s.data():null;renderTheatres()},()=>{});
   db.doc("sources/registry").onSnapshot(s=>{reg=s.exists?s.data():null;renderFeeds()},()=>{});

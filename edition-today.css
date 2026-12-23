@@ -271,9 +271,6 @@ html.term .intel-card {padding:0;margin:0;min-width:0}
 .intel-headlines time {white-space:nowrap;font:12px var(--font-data);color:var(--mute)}
 #dossierFold > summary {padding:8px 12px;cursor:pointer;color:var(--data);font-size:14px}
 #dossierFold[open] > summary {border-bottom:1px solid var(--line)}
-.coverage-switch {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.coverage-switch a {padding:6px 10px;color:var(--mute);font-size:14px;border:1px solid var(--line);border-radius:4px;text-decoration:none}
-.coverage-switch a:is(:hover,[aria-current]) {color:var(--data);border-color:currentColor}
 html.term #mainc .view[data-view=overview] > :is(.today-pair,.today-utility) {content-visibility:visible;margin:0}
 @media(max-width:1080px){
   .intel-board {grid-template-columns:1fr}
@@ -291,8 +288,6 @@ html.term #mainc #intelBoard .intel-headlines a {color:var(--ink);font-size:14px
 html.term #mainc #intelBoard .intel-levels a:has(.badge) {color:var(--mute);white-space:nowrap}
 html.term #mainc #intelBoard a:hover {color:var(--data)}
 .intel-levels {flex-basis:155px}
-#groupStatus:not([hidden]) {display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-#groupStatus a {display:inline-flex;align-items:center;gap:6px;font-size:14px}
 html.term #mainc #todayStrip {min-height:0}
 html.term #mainc .view[data-view=overview] > .today-utility {grid-template-columns:minmax(0,1fr)}
 @media(min-width:1080px){

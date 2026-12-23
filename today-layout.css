@@ -175,8 +175,8 @@ html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
 /* Stacked layout: five headlines, then All news. */
 @media (max-width: 900px) { html.term #mainc #todayFirst #g60List > li:nth-child(n+6) { display: none; } }
 
-/* Theatre panel: docked beside Today on wide screens, where the page narrows to make room and stays usable.
-   Below 1280px the same panel fills a sheet over Today: right-hand on tablets, full screen on phones. */
+/* Theatre panel: docked beside Today or Theatres on wide screens, where the page narrows to make room and stays usable.
+   Below 1280px the same panel fills a sheet over the page: right-hand on tablets, full screen on phones. */
 .theatre-panel { display: none; }
 @media (max-width: 1279.98px) {
   .desk-dialog.theatre-sheet[open] {
@@ -193,6 +193,7 @@ html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
   .theatre-sheet .tp-actions { margin-inline-end: -10px; }
   .theatre-sheet .tp-tabs a { min-block-size: 44px; align-content: center; }
   .theatre-sheet .tp-scope a { min-block-size: 36px; padding-inline: 14px; align-content: center; }
+  .theatre-sheet .tp-tools button { min-block-size: 36px; }
   .theatre-sheet .tp-foot a { min-block-size: 36px; align-content: center; }
   .desk-dialog.theatre-sheet::backdrop { background: rgb(0 0 0 / .5); }
 }
@@ -239,6 +240,13 @@ html.term .tp-head .tp-line { max-inline-size: none; margin: 6px 0 8px; font-siz
 .tp-facts > div:first-child { padding-inline-start: 0; border: 0; }
 .tp-facts dt { color: var(--mute); font-size: 11.5px; line-height: 1.3; }
 .tp-facts dd { margin: 0; font-weight: 650; font-size: 14px; }
+@media (max-width: 760px), (min-width: 1280px) and (max-width: 1599px) {
+  /* Four or five figures take two rows, so no word is broken. */
+  .tp-facts:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tp-facts:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tp-facts:has(> :nth-child(4)) > div { padding-block: 5px; }
+  .tp-facts:has(> :nth-child(4)):not(:has(> :nth-child(5))) > div:nth-child(odd), .tp-facts:has(> :nth-child(5)) > div:nth-child(3n + 1) { padding-inline-start: 0; border: 0; }
+}
 .tp-tabs { display: flex; border-top: 1px solid var(--line); }
 .tp-tabs a { flex: 1; padding: 9px 6px 7px; border-bottom: 3px solid transparent; color: var(--mute); font-weight: 600; text-align: center; text-decoration: none; }
 .tp-tabs a[aria-current] { color: var(--ink); border-color: var(--data); }
@@ -258,11 +266,6 @@ html.term .tp-body h3 { margin: 10px 0 0; font: 600 14px/1.4 var(--font-reading)
 .tp-body > ol small { padding-top: 7px; color: var(--mute); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .tp-out { display: grid; place-items: center; block-size: 24px; margin-top: 4px; color: var(--data); text-decoration: none; }
 @media (max-width: 760px) {
-  /* Four or five figures take two rows, so no word is broken. */
-  .tp-facts:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tp-facts:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tp-facts:has(> :nth-child(4)) > div { padding-block: 5px; }
-  .tp-facts:has(> :nth-child(4)):not(:has(> :nth-child(5))) > div:nth-child(odd), .tp-facts:has(> :nth-child(5)) > div:nth-child(3n + 1) { padding-inline-start: 0; border: 0; }
   /* The source goes under the headline, so headlines get the width. */
   .tp-body > ol > li { grid-template-columns: 44px minmax(0, 1fr) 44px; }
   .tp-story { grid-area: 1 / 2; padding-block: 8px 2px; }
@@ -272,7 +275,22 @@ html.term .tp-body h3 { margin: 10px 0 0; font: 600 14px/1.4 var(--font-reading)
   .tp-out { grid-area: 1 / 3 / span 2; block-size: 44px; margin: 0; }
 }
 .tp-foot { flex: none; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 14px; border-top: 1px solid var(--line); }
-.tp-foot a, .tp-analysis a { color: var(--data); }
+.tp-foot a, .tp-analysis a, .tp-more a { color: var(--data); }
+.tp-more { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; }
+.tp-more span { color: var(--mute); }
+.tp-more a { min-block-size: 24px; }
+.tp-analysis .why { margin: 8px 0; padding: 8px 10px; border-inline-start: 2px solid var(--data); background: var(--panel2); }
+.tp-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
+.tp-tools { display: flex; gap: 6px; margin-inline-start: auto; }
+.tp-tools button { min-block-size: 28px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--ink); font: 500 13px/1.4 var(--font-reading); cursor: pointer; }
+.tp-tools button:hover { border-color: var(--data); color: var(--data); }
 .tp-foot a { min-block-size: 24px; font-weight: 600; text-decoration: none; }
 .theatre-panel :is(a, button, h2, .tp-body):focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
 .tp-title h2:focus { outline: none; }
+/* The Theatres table beside an open panel. */
+@media (min-width: 1280px) {
+  html.theatre-open #thGrid .thtab .badge { white-space: nowrap; }
+  html.theatre-open #thGrid .thtab th:nth-child(1) { width: 19%; }
+  html.theatre-open #thGrid .thtab th:nth-child(2) { width: 17%; }
+  html.theatre-open #thGrid .thtab th:nth-child(3) { width: 15%; }
+}
