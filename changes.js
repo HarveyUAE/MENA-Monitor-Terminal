@@ -34,9 +34,8 @@
   const WEP = [[95, "Almost certain"], [80, "Very likely"], [55, "Likely"], [45, "Roughly even chance"], [20, "Unlikely"], [5, "Very unlikely"], [1, "Almost no chance"]];
   const bandIdx = p => { const n = Math.max(1, Math.min(99, Number(p) || 0)); const i = WEP.findIndex(w => n >= w[0]); return i < 0 ? WEP.length - 1 : i; };
   const GRADE_R = { A: "completely reliable", B: "usually reliable", C: "fairly reliable", D: "not usually reliable", E: "unreliable", F: "reliability cannot be judged" };
-  const GRADE_C = { 1: "confirmed", 2: "probably true", 3: "possibly true", 4: "doubtful", 5: "improbable", 6: "cannot be judged" };
   const gradeOf = v => (/^[A-F][1-6]$/.test(String(v || "").trim().toUpperCase()) ? String(v).trim().toUpperCase() : "");
-  const gradeTitle = g => `Evidence grade ${g}: source ${GRADE_R[g[0]]}, information ${GRADE_C[g[1]]}`;
+  const gradeTitle = g => `Publisher grade ${g}: ${GRADE_R[g[0]]}. This report was not assessed separately.`;
   const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dubai" });
   const isoFmt = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Dubai" });
   const clockFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });

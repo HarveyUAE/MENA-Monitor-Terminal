@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from http.client import HTTPException
 from pathlib import Path
 
-from event_monitor import OFAC, ofac_rows, ukmto_rows
+from event_monitor import OFAC_LIST, ofac_rows, ukmto_rows
 from fetch_feeds import fetch, to_utc
 
 PAGES = "https://harveyuae.github.io/MENA-Monitor-Terminal/data/situation.json"
@@ -63,7 +63,7 @@ def observe_endpoint(reader):
 def observe(journal, every):
     readers = {
         "ukmto": ukmto_records,
-        "ofac": lambda: {"records": official_records(ofac_rows(fetch(OFAC, timeout=12).decode("utf-8")))},
+        "ofac": lambda: {"records": official_records(ofac_rows(fetch(OFAC_LIST, timeout=25).decode("utf-8")))},
         "pages": pages_records,
     }
     with journal.open("a", encoding="utf-8") as output, ThreadPoolExecutor(max_workers=3) as executor:

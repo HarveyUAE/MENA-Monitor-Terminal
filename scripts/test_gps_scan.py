@@ -14,6 +14,14 @@ def scan_at(moment, cells):
     return {"at": gps_scan.iso(moment), "aircraft": 0, "cells": cells}
 
 
+class CurrentAircraft(unittest.TestCase):
+    def test_old_positions_and_parked_aircraft_are_not_counted(self):
+        self.assertTrue(gps_scan.current({"alt_baro": 30000, "seen_pos": 60}))
+        self.assertFalse(gps_scan.current({"alt_baro": 30000, "seen_pos": 61}))
+        self.assertFalse(gps_scan.current({"alt_baro": 30000, "seen": 300}))
+        self.assertFalse(gps_scan.current({"alt_baro": "ground", "seen_pos": 1}))
+
+
 class FeatureThresholds(unittest.TestCase):
     def flagged(self, total, bad):
         return gps_scan.features([scan_at(NOW, {"10,20": [total, bad]})])
@@ -144,7 +152,7 @@ class MainRun(unittest.TestCase):
 
     def test_zero_areas_reached_leaves_file_untouched(self):
         before = self.write_previous([scan_at(NOW - timedelta(hours=1), {"2,2": [9, 9]})])
-        self.assertEqual(self.run_main((0, 0, {})), 0)
+        self.assertEqual(self.run_main((0, 0, {})), 1)
         self.assertEqual(self.out.read_text(encoding="utf-8"), before)
 
     def test_zero_areas_and_no_file_writes_nothing(self):

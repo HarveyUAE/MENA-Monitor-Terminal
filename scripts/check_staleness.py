@@ -13,6 +13,9 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -96,6 +99,32 @@ def scenario_checks(path, limit, now):
     return problems
 
 
+# A file stays fresh while any one of its sources answers, so each source is also held to its own limit.
+SOURCES = (
+    ("situation.json", lambda d: {k: s.get("lastSuccessAt") for k, s in (d.get("sources") or {}).items()}, 24),
+    ("signals.json", lambda d: {f"{s.get('name')} {s.get('kind') or ''}".strip(): s.get("checked") for s in d.get("sources") or []}, 48),
+    # A calendar source keeps the time of its last good read while it is failing.
+    ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items()}, 72),
+    ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),
+    ("commodities.json", lambda d: {s.get("id"): s.get("lastSuccessAt") for s in d.get("series") or []}, 72),
+)
+
+
+def source_checks(data, now):
+    problems = []
+    for file, stamps, limit in SOURCES:
+        try:
+            found = stamps(json.loads((data / file).read_text(encoding="utf8")))
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue  # an unreadable file is already reported by its own check
+        for name, value in found.items():
+            stamp = parse_time(value, now)
+            if stamp and now - stamp > timedelta(hours=limit):
+                problems.append(f"source {name} (data/{file}): last updated {stamp.isoformat()} "
+                                f"({int((now - stamp).total_seconds() // 60)} minutes ago, limit {limit * 60})")
+    return problems
+
+
 def consistency_checks(data, now):
     """Figures that two parts of the page quote from one source must agree: the brief's scenario odds with the
     scenario sets, and the Hormuz tile on the Today ticker with IMF PortWatch (brief_odds.py keeps them in step)."""
@@ -120,6 +149,44 @@ def consistency_checks(data, now):
         found += [f"AI daily brief panel: {line}"
                   for line in brief_odds.mismatches(ai_brief, (desk.get("cols") or {}).get("scenarios"))]
     return [f"figures disagree: {line}" for line in found]
+
+
+def worker_answer(url):
+    """(status, parsed body) from the Worker, or (0, None) when it does not answer in three tries."""
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": "mena-risk-terminal/1.0"})
+            with urllib.request.urlopen(request, timeout=15) as response:
+                return response.status, json.loads(response.read(2_000_000))
+        except urllib.error.HTTPError as error:
+            status = error.code
+        except (OSError, ValueError):
+            status = 0
+        if attempt < 2:
+            time.sleep(3)
+    return status, None
+
+
+def worker_checks(base, now):
+    """(problems, notices) for the live Worker. It starts this check as well as the refreshes, so a run that GitHub's own
+    schedule starts is the one that finds the Worker stopped or its GitHub token expired."""
+    status, health = worker_answer(base + "/health")
+    if not isinstance(health, dict):
+        return [f"Worker /health does not answer (status {status}): live headlines and the refresh schedule may be down"], []
+    problems, notices = [], []
+    last = health.get("lastDispatch") or {}
+    started = parse_time(last.get("at"), now)
+    if not health.get("refresh"):
+        problems.append("Worker has no GitHub token, so it cannot start the refresh jobs")
+    elif not started or now - started > timedelta(minutes=50):
+        problems.append(f"Worker last started the refresh jobs at {last.get('at') or 'an unknown time'} (limit 50 minutes)")
+    elif last.get("failed") and last.get("failed") == last.get("total"):
+        problems.append("Worker could not start any refresh job on its last run: its GitHub token may have expired")
+    # The map loses two layers, but nothing published is wrong, so this is a notice and not an incident.
+    status, aircraft = worker_answer(base + "/adsb/mil")
+    if not isinstance(aircraft, dict) or not isinstance(aircraft.get("ac"), list):
+        notices.append(f"Aircraft layers on the map have no data: the Worker's /adsb/mil answers {status}")
+    return problems, notices
 
 
 def hours(name, default):
@@ -156,7 +223,7 @@ def main(now=None):
         check("data/desk.json snapshot", data / "desk.json", (snapshot,), hours("SNAPSHOT_MAX_HOURS", "8"), now),
         check("data/desk.json scorecards.latest", data / "desk.json", (scores,), hours("SCORES_MAX_HOURS", "168"), now),
         # Collectors, with room for a few missed runs: situation every 15 minutes, research every 2 hours,
-        # TV every 3 hours, calendar every 6 hours, commodities twice a day, theatre levels and AI brief every 6 hours.
+        # TV every 3 hours, calendar every 6 hours, commodities four times a day, theatre levels and AI brief every 6 hours.
         check("data/situation.json", data / "situation.json", ("checkedAt",), timedelta(hours=3), now),
         check("data/research.json", data / "research.json", ("checkedAt", "updated"), timedelta(hours=12), now),
         check("data/tv.json", data / "tv.json", ("updated",), timedelta(hours=12), now),
@@ -170,12 +237,27 @@ def main(now=None):
     if (data / "news.json").exists():
         problem = check("data/news.json", data / "news.json", ("lastSuccessfulCheck",), feed_limit, now)
         problems += [problem] if problem else []
+    # Files added after the others: a missing one is not stale.
+    quotes = lambda d: [q.get("checkedAt") for q in d.values() if isinstance(q, dict)]
+    rates = lambda d: [r.get("asOf") for r in d.get("rates") or [] if isinstance(r, dict)]
+    for file, keys, limit in (("market-quotes.json", (quotes,), timedelta(hours=3)),
+                              ("shipping.json", (rates,), timedelta(days=21)),
+                              ("layers/gps.json", ("generatedAt",), timedelta(hours=12))):
+        if (data / file).exists():
+            problem = check(f"data/{file}", data / file, keys, limit, now)
+            problems += [problem] if problem else []
+    problems += source_checks(data, now)
     problems += scenario_checks(data / "desk.json", hours("SCENARIO_MAX_HOURS", "48"), now)
     # The daily brief is dated by its Gulf day, so 36 hours after the end of that day means a morning was missed.
     briefs = lambda d: [body.get("date") for _, body in desk_rows(d, "briefs")]
     problem = check("data/desk.json briefs (daily brief)", data / "desk.json", (briefs,), hours("BRIEF_MAX_HOURS", "36"), now)
     problems += [problem] if problem else []
     problems += consistency_checks(data, now)
+    if os.environ.get("CHECK_WORKER"):
+        found, notices = worker_checks(os.environ["CHECK_WORKER"].rstrip("/"), now)
+        problems += found
+        for notice in notices:
+            print(f"::warning::{notice}")
     # Story notes: the headline job rewrites the file every run, and new stories arrive every hour, so a newest note
     # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
     if (data / "story-notes.json").exists():
@@ -185,7 +267,7 @@ def main(now=None):
                               hours("NOTES_MAX_HOURS", "12"), now)):
             problems += [problem] if problem else []
     for problem in problems:
-        print(f"::error::{'' if problem.startswith('figures disagree') else 'Stale data: '}{problem}")
+        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ')) else 'Stale data: '}{problem}")
     if not problems:
         print("All published data files are within their freshness limits.")
     report = os.environ.get("STALENESS_REPORT")
@@ -197,9 +279,9 @@ def main(now=None):
 
 
 def repeat_review(report, previous):
-    """Only identical overdue scenario assessments may share an existing incident."""
+    """Only identical overdue scenario assessments and single failed sources may share an existing incident."""
     pattern = re.compile(
-        r"- data/desk\.json scenarios\.([\w-]+): last updated ([\dT:+.-]+) "
+        r"- (data/desk\.json scenarios\.[\w-]+|source .+? \(data/[\w-]+\.json\)): last updated ([\dT:+.-]+) "
         r"\(\d+ minutes ago, limit (\d+)\)"
     )
 

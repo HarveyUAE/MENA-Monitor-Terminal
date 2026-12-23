@@ -4,7 +4,8 @@ name: Data staleness check
 # Limits live in scripts/check_staleness.py: feed.json 90 minutes, desk.json 72 hours, scenario sets 48 hours,
 # snapshot 8 hours, daily brief 36 hours after its day, newest Gemini story note 12 hours, country scores 7 days,
 # and the collectors a few missed runs.
-# Fail on new incidents. Only repeated overdue editorial assessments already in the open
+# Each collected source is also held to its own limit, so one failing source is reported while others still answer.
+# Fail on new incidents. Only repeated overdue editorial assessments and single failed sources already in the open
 # bot issue become warnings. Keep updating that issue until every check passes.
 on:
   schedule:
@@ -35,6 +36,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           STALENESS_REPORT: ${{ runner.temp }}/staleness.md
+          # The live Worker: its last start of the refresh jobs, and the aircraft route.
+          CHECK_WORKER: https://mena-desk.mena-terminal.workers.dev
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           status=0
@@ -52,7 +55,7 @@ jobs:
             if [ -n "$open" ]; then
               jq -r '.body' "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/previous.md"
               if env -u GH_TOKEN python3 scripts/check_staleness.py --repeat-review "$REPORT" "$RUNNER_TEMP/previous.md"; then
-                echo "::warning::Editorial review still overdue. See issue #$open."
+                echo "::warning::The same reviews or sources are still overdue. See issue #$open."
                 status=0
               fi
             fi

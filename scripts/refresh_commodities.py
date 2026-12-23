@@ -49,7 +49,7 @@ DAILY = {
 }
 HISTORY_DAYS = 550   # covers the one-year comparison and the pre-war baseline
 # Exchange suffixes for the named contract behind a live quote, used where Yahoo's continuous history is short or stale.
-SUFFIX = {"BZ": "NYM", "NG": "NYM", "ALI": "CMX", "CC": "NYB"}
+SUFFIX = {"BZ": "NYM", "NG": "NYM", "ALI": "CMX", "CC": "NYB", "HG": "CMX", "SI": "CMX", "KC": "NYB"}
 # Read monthly: no free daily price exists for these.
 MONTHLY = {key: row for key, row in PINK.items() if key not in DAILY}
 RATE_SOURCES = {

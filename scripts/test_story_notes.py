@@ -237,3 +237,12 @@ def test_numbers_must_come_from_actual_publisher_text():
     for count in (24, 21):  # publisher and publication day
         reply = dict(GOOD["s1"], summary=GOOD["s1"]["summary"].replace("2 projectiles", f"{count} projectiles"))
         assert sn.valid_note(reply, f["events"][0], f["items"][:2]) is None
+
+
+def test_a_note_may_not_state_a_mine_strike_as_fact():
+    event = {"key": "k", "title": "Two tankers hit by naval mines in Hormuz"}
+    note = lambda summary: sn.valid_note({"summary": summary, "why": "It could raise insurance costs for Gulf shippers."}, event, [])
+    assert note("Two tankers caught fire in the Strait of Hormuz after hitting naval mines overnight.") is None
+    assert note("Iran says two tankers caught fire in the Strait of Hormuz after hitting naval mines overnight.")
+    assert "one side's claim" in sn.story_block("s1", event, [])
+    assert "one side's claim" not in sn.story_block("s1", {"key": "k", "title": "Kuwait signs a power deal"}, [])

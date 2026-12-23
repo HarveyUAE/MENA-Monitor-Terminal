@@ -59,3 +59,24 @@ def test_expired_month_is_replaced_in_recent_history():
     old = [(f"2026-01-{d:02d}", 100.0) for d in range(1, 32)] * 7
     assert splice(old + [("2026-12-22", 2852.75)], [("2026-12-21", 2777.75), ("2026-12-22", 2737.75)])[-1][1] == 2737.75
     assert splice(old + [("2026-12-22", 93.9)], [("2026-12-22", 93.9)])[-1][1] == 93.9
+
+
+def test_the_month_is_the_contract_trading_at_the_quoted_price(monkeypatch):
+    now = 1_798_029_464   # 23 Dec 2026
+    prices = {"CC=F": 5743, "CCH27.NYB": 5743, "CCK27.NYB": 5812, "CCN27.NYB": 5850}
+
+    def served(symbol, span):
+        return chart(symbol, regularMarketPrice=prices[symbol], regularMarketTime=now - 60, shortName="Cocoa May 27") if symbol in prices else None
+    monkeypatch.setattr(market_quotes.time, "time", lambda: now)
+    monkeypatch.setattr(market_quotes, "fetch_chart", served)
+    assert market_quotes.collect("CC")["contract"] == "Mar 2027"      # Yahoo's own label says May
+    prices["CC=F"] = 5600
+    assert "contract" not in market_quotes.collect("CC")              # no month is better than a wrong one
+
+
+def test_currency_bars_keep_their_own_day_in_summer(monkeypatch):
+    # Yahoo's bar for Wednesday 1 July 2026 starts at 23:00 UTC on 30 June.
+    data = {"meta": {"symbol": "EGP=X", "currency": "EGP", "exchangeTimezoneName": "Europe/London"}, "timestamp": [1_782_860_400],
+            "indicators": {"quote": [{"close": [50.1]}]}}
+    monkeypatch.setattr(market_quotes, "fetch_chart", lambda *_: {"chart": {"result": [data]}})
+    assert market_quotes.daily_history("EGP=X", "EGP", 1, date(2026, 7, 8)) == [("2026-07-01", 50.1)]

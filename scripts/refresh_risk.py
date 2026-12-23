@@ -11,7 +11,7 @@ from pathlib import Path
 import theatre_levels as levels
 from ai_drafts import DraftError, Models, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
-from fetch_feeds import held_news_urls, news_url_allowed, sports_feature, tag_geo
+from fetch_feeds import mentions_held, held_news_urls, news_url_allowed, sports_feature, tag_geo
 from scenario_shadow import evidence_for
 from theatre_merge import retire
 from sync_desk import _parse_ts, record_level_history, stamp_level_changes
@@ -244,7 +244,7 @@ def update_profile(prof, opinion, rows, now, model):
     """Apply one country's reply to its profile in place. Returns True when the profile was reviewed.
 
     A field changes only when it is well formed and every number in it appears in the cited reports; any other
-    field keeps its prior text. The profile counts as reviewed only when its summary was rewritten from cited reports.
+    field is cleared, so older analysis never stands beside a new date. The profile counts as reviewed only when its summary was rewritten from cited reports.
     """
     if not isinstance(opinion, dict):
         return False
@@ -606,7 +606,7 @@ def update_scenario_text(scen, reply, rows, now, model):
         if current and levels.grounded(current, [row]) and new.get("status") in INDICATOR_STATUS:
             ind.update(current=current, status=INDICATOR_STATUS[new["status"]], source=row["url"])
         else:
-            ind.update(current="No new report this week.", status="amber")
+            ind.update(current="Not updated in this review.", status="amber")
             ind.pop("source", None)
     decisions = reply.get("decisions") if isinstance(reply.get("decisions"), dict) else {}
     scen["decisions"] = {k: [t for t in (tidy(x, 240) for x in decisions.get(k) or [] if isinstance(x, str))
@@ -779,6 +779,8 @@ def refresh(data, models, now, holds):
     # A set still showing the pre-Gemini "where we are now" line is refreshed as soon as a review supplies one.
     shadow_path = data / "scenario-shadow.json"
     shadow = json.loads(shadow_path.read_text()) if shadow_path.exists() else {}
+    if mentions_held(shadow, holds):   # held since the review was written
+        shadow = {}
     # Due when any set's analysis is a week old, except a set that failed within the last six hours.
     text_due = [b for _, b in scen_rows if isinstance(b, dict)
                 and not (_parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)

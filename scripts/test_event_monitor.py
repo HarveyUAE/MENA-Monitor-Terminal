@@ -168,10 +168,16 @@ class EventMonitorTests(unittest.TestCase):
         self.assertEqual(after["reports"][0]["publishedAt"], live["publishedAt"])
 
     def test_gulf_ofac_records_have_date_precision(self):
-        [row] = ofac_rows('<a href="/recent-actions/20261123">Iran-related Designations</a>')
+        [row] = ofac_rows('[{"url":"/recent-actions/20261123/","title":"Iran-related Designations"}]')
         self.assertEqual(row["publishedAt"],"2026-11-23")
         self.assertEqual(row["precision"],"day")
         self.assertEqual(row["kind"],"official")
+        self.assertEqual(row["url"],"https://ofac.treasury.gov/recent-actions/20261123")
+
+    def test_an_ofac_reply_without_actions_is_a_failure_not_a_quiet_week(self):
+        for body in ("[]", "{}", '[{"title":"Iran-related Designations"}]', "<html>Loading actions...</html>"):
+            with self.assertRaises(ValueError):
+                ofac_rows(body)
 
     def test_non_english_titles_are_not_ingested_without_a_verified_translation(self):
         title = "ماذا يحدث لسفن الشحن في مضيق هرمز؟"
@@ -184,7 +190,7 @@ class EventMonitorTests(unittest.TestCase):
                 rss_rows("bbc", b"feed")
 
     def test_failed_check_retains_source_records(self):
-        ofac = ofac_rows('<a href="/recent-actions/20261126">Iran-related Designations</a>')
+        ofac = ofac_rows('[{"url":"/recent-actions/20261126/","title":"Iran-related Designations"}]')
         def initial(key, _):
             return {"lastSuccessAt":"2026-11-28T10:00:00Z","status":"ok",
                     "rows":ofac if key == "ofac" else []}

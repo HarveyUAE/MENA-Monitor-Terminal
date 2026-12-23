@@ -394,7 +394,7 @@ def test_scenario_text_rewrite():
     base = scen["cases"][0]
     assert base["narrative"].startswith("Two tankers") and len(base["signposts"]) == 2 and base["impact"]["Banks"] == "Liquidity holds."
     assert scen["keyAssumptions"][0]["status"] == "strained" and "note" not in scen["keyAssumptions"][1]
-    assert scen["indicators"][0]["current"] == "Two tankers hit." and scen["indicators"][1]["current"].startswith("No new report")
+    assert scen["indicators"][0]["current"] == "Two tankers hit." and scen["indicators"][1]["current"].startswith("Not updated")
     assert scen["indicators"][0]["status"] == "red" and scen["indicators"][1]["status"] == "amber"
     assert [d["label"] for d in scen["keyDates"]] == ["Baghdad talks"] and "Old" not in scen["confidenceWhy"]
     assert "Desk" not in scen["ranges"]["note"] and scen["textModel"] == "gemini"
@@ -444,3 +444,18 @@ def test_levels_ask_the_strongest_model_and_retry_a_light_one_sooner():
     assert (models.gemini_models, models.timeout) == before
     assert risk.level_interval({"levelsModel": "google/gemini-3.5-flash-lite"}) == timedelta(hours=1)
     assert risk.level_interval({"levelsModel": "google/gemini-pro-latest"}) == timedelta(hours=4)
+
+
+def test_a_held_report_withdraws_the_scenario_review_before_it_is_published(tmp_path, monkeypatch):
+    from fetch_feeds import Holds, moderation_url
+    reply = fixture(tmp_path, monkeypatch)
+    doc = json.loads((tmp_path / 'desk.json').read_text())
+    doc["cols"]["scenarios"] = [["iran", scenario_set()]]
+    (tmp_path / 'desk.json').write_text(json.dumps(doc))
+    review = scenario_review() | dict(evidence=[dict(url="https://example.org/held")])
+    (tmp_path / 'scenario-shadow.json').write_text(json.dumps(review))
+    model = Mock()
+    model.complete.return_value = json.dumps(reply), "test"
+    before = scenario_set()["cases"][0]["prob"]
+    risk.refresh(tmp_path, model, NOW, Holds({moderation_url("https://example.org/held")}))
+    assert json.loads((tmp_path / 'desk.json').read_text())['cols']['scenarios'][0][1]["cases"][0]["prob"] == before
