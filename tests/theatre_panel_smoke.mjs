@@ -72,7 +72,7 @@ try{
     await page.click(timeline);
     await page.locator('#theatrePanel .tp-story[href^="#"]').first().click();
     await page.waitForFunction(()=>!location.hash.startsWith("#overview"));
-    assert.ok(await page.locator("#theatrePanel").isHidden());
+    await page.locator("#theatrePanel").waitFor({state:"hidden"}); // The view changes just after the address does.
     await page.goBack();
     await page.locator("#theatrePanel .tp-story").first().waitFor();
     // The full page link still goes to Theatres.
