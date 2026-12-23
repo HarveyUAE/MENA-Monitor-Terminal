@@ -5,7 +5,7 @@ import {takeQuestion,questionsToday,takeSearch,addSearchRows} from "./quota.js";
 // Routes (all GET unless noted; every response carries CORS for ALLOWED_ORIGIN):
 //   /health                       status, which optional features are configured, and the last cron dispatch result
 //   /adsb/mil                     military aircraft (adsb.lol), cached 3 min
-//   /adsb/sqk/7500|7600|7700      emergency squawks, cached 3 min
+//   /adsb/sqk/7500|7600|7700      emergency squawks, cached 10 min
 //   /adsb/point/:lat/:lon/:nm     aircraft in a circle; lat/lon rounded to 0.1 degree, nm to 50 (50..250), cached 5 min
 //   /firms                        NASA FIRMS VIIRS fire detections over MENA, last 24 h, GeoJSON, cached 30 min
 //   /outages                      Cloudflare Radar internet outages in MENA, last 7 days, cached 15 min
