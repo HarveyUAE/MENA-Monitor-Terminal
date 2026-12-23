@@ -348,18 +348,6 @@ for (const [name, vp, mobile, limit, delay] of [['desktop', { width: 1440, heigh
   check(cls < limit, `layout shift: ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})${cls >= 0.02 ? ' worst: ' + worst : ''}`);
   await page.close(); await ctx.close();
 }
-// TEMPORARY diagnosis: phone cold loads at several data delays, every shift named.
-for (const delay of [0, 0, 0, 100, 250, 500, 800, 1200, 2000, 3000]) {
-  const ctx = await makeContext({ vp: { width: 390, height: 844 }, mobile: true, delay });
-  const page = await ctx.newPage();
-  await page.addInitScript(CLS_PROBE);
-  await page.goto(BASE, { waitUntil: 'load' });
-  await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 }).catch(() => {});
-  await page.waitForTimeout(3000);
-  const { cls, shifts } = await page.evaluate(() => ({ cls: window.__cls, shifts: window.__shifts }));
-  console.log(`DIAG delay ${delay}: CLS ${cls.toFixed(3)} :: ` + shifts.sort((a, b) => b[1] - a[1]).slice(0, 5).map(s => `${s[1].toFixed(3)}@${s[0]}ms ${s[2]}`).join(' | '));
-  await page.close(); await ctx.close();
-}
 // News and Markets open steady too: their lists and tables draw into space that is already held for them.
 for (const [view, ready] of [['wires', '#feed .sc'], ['markets', '#markets table, [data-view="markets"] table']]) {
   for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 }, false, 0.1], ['mobile', { width: 390, height: 844 }, true, 0.1]]) {
