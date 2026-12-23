@@ -1,6 +1,162 @@
 {
- "generated": "2026-12-23T10:15:44Z",
+ "generated": "2026-12-23T10:30:47Z",
  "alerts": [
+  {
+   "key": "1e2c3bbde8",
+   "eventId": "1e2c3bbde8",
+   "title": "Israeli bus drivers threaten strike after Arab colleague attacked",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T10:30:24Z",
+   "updated": "2026-12-23T10:30:24Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/israeli-bus-drivers-threaten-strike-after-arab-colleague-attacked"
+  },
+  {
+   "key": "88c5c314f6",
+   "eventId": "88c5c314f6",
+   "title": "Gaza fears return to full-scale war after Trump-Eisenkot talks",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T10:21:44Z",
+   "updated": "2026-12-23T10:21:44Z",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX0NlMXlxMjZkaHVyR0dYdXdTNTYzcGQ2X3hmMUxBdDhRa0owSFF5RmRpZ0ZVYmtNN2lWQkVyMEd2WjNwNnpRaEhSX08tOEU3QkcyNUloSkFheEllV0tqSVZYaDZWWWVrenZ4Z0ZKRDhDaENfdW9YOXFfbWp6Q1p5STFSWGhJbEJBYVk0ZmYwWFg1Z9IBlwFBVV95cUxOZE5HaFdsb1FFSXlWWFV5RUtPRWpNTmxjTmp2d0k5M3NKSFlsWUlWZkFRN1F1b1BTbFhadlZkMkRsWmF0YzRBbXJ6Q2R4cFNzUUVvbnBzeVM4TzJrTE1mTllNeE5JSjAyNnBySy1iby1KQlAxMEtMZS1jWFVnMnNLaThFS3NLeXpZanJGeWhDR21fcVRnZnZZ?oc=5"
+  },
+  {
+   "key": "bfa23adcba",
+   "eventId": "bfa23adcba",
+   "title": "IRGC downs 13th US MQM-170 drone near Qeshm",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T08:41:20Z",
+   "updated": "2026-12-23T10:21:41Z",
+   "url": "https://en.mehrnews.com/news/250308/IRGC-downs-13th-U-S-MQM-170-drone-near-Qeshm"
+  },
+  {
+   "key": "06383cfa30",
+   "eventId": "06383cfa30",
+   "title": "Israeli warplanes carry out 2 airstrikes in eastern Lebanon despite ceasefire",
+   "theatre": "levant",
+   "tag": "Negotiations",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T10:21:00Z",
+   "updated": "2026-12-23T10:21:00Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-warplanes-carry-out-2-airstrikes-in-eastern-lebanon-despite-ceasefire/4168422"
+  },
+  {
+   "key": "801c5c716e",
+   "eventId": "801c5c716e",
+   "title": "US disables ship accused of trying to breach Iran ports blockade",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Shafaq News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "US disables ship",
+    "independentCount": 5,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T22:28:57Z",
+   "updated": "2026-12-23T10:15:13Z",
+   "url": "https://gulfnews.com/world/mena/us-disables-ship-accused-of-trying-to-breach-iran-ports-blockade-1.500793226"
+  },
   {
    "key": "d38065261c",
    "eventId": "d38065261c",
@@ -61,6 +217,39 @@
    "first": "2026-12-23T10:10:18Z",
    "updated": "2026-12-23T10:10:18Z",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTzhvblZkTHlSLUtHUFpibGVRSGlhUzFXNTNaZmlRdTZLQ1k1WmxNNGpYRXh5S0lBOXZKLUZWZS1KbTE3Q05fQXZkbXllNHVWSTgwbUJTU0kwNENRb2tyQ1RXSUJ0bC01UWVyN25wU0k5R3QwUG1rcTh4YTNhNTA1bDdLQXJ5T1VTeVBaTXBCZG5DY3FSTkowQlR2dVVfRHRCb19TenlnRFdHOEhUbG5PYw?oc=5"
+  },
+  {
+   "key": "d6e44dcb34",
+   "eventId": "8f4881db3f",
+   "title": "Houthis launch drone towards Riyadh, Saudi-led coalition says",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Khaleej Times"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 6,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T06:55:54Z",
+   "updated": "2026-12-23T10:05:00Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-23-2026"
   },
   {
    "key": "1473b8f1b4",
@@ -149,7 +338,7 @@
     "independentCount": 1,
     "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-23T08:25:00Z",
@@ -279,39 +468,6 @@
    "first": "2026-12-23T09:22:40Z",
    "updated": "2026-12-23T09:33:00Z",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdjh3cGhkd3IxaTB0Xzh6UXJaVGdJMDdLenRMY1cxUGxvc2QycTFNRFVkTGNiUm5FTlBNM2FqWVkyWUJPYXVPS2lmNy10dHJZWTkwaWhJS3M2SmJ5czVPY2hrMUdoc19URm5ydTQzLW9iVkd6bzh1eDczTjQxdVF0MU5TaWdOVUJYeHQwNXdSSFBKeEpEUFphbEplWkF4SEFIWXVLRWR5RWZKRG1oRXk2RDZ1M2pwZw?oc=5"
-  },
-  {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Houthis launch drone towards Riyadh, Saudi-led coalition says",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 5,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-23T09:29:34Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-23-2026"
   },
   {
    "key": "e428d8d69c",
@@ -496,35 +652,6 @@
    "url": "https://yemenonline.info/middle-east/14949"
   },
   {
-   "key": "9bdacd32b6",
-   "eventId": "9bdacd32b6",
-   "title": "Army commander, 6 soldiers killed in clashes with Houthis in Yemen’s Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T08:42:50Z",
-   "updated": "2026-12-23T08:42:50Z",
-   "url": "https://www.aa.com.tr/en/middle-east/army-commander-6-soldiers-killed-in-clashes-with-houthis-in-yemen-s-taiz/4168195"
-  },
-  {
    "key": "2652eedff3",
    "eventId": "2652eedff3",
    "title": "‘Outrageous’: Florida blacklists EU nations over Israeli settlement curbs",
@@ -553,36 +680,6 @@
    "first": "2026-12-23T08:42:43Z",
    "updated": "2026-12-23T08:42:43Z",
    "url": "https://www.aljazeera.com/news/2026/12/23/outrageous-florida-blacklists-eu-nations-over-israeli-settlement-curbs?traffic_source=rss"
-  },
-  {
-   "key": "bfa23adcba",
-   "eventId": "bfa23adcba",
-   "title": "IRGC downs 13th US MQM-170 drone near Qeshm",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T08:41:20Z",
-   "updated": "2026-12-23T08:41:20Z",
-   "url": "https://en.mehrnews.com/news/250308/IRGC-downs-13th-U-S-MQM-170-drone-near-Qeshm"
   },
   {
    "key": "0f11d1febf",
@@ -678,196 +775,6 @@
    "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
   },
   {
-   "key": "f58095fc15",
-   "eventId": "f58095fc15",
-   "title": "Sheikh Abdullah bin Zayed meets King Hamad on Bahrain visit",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "AE",
-    "BH"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T08:23:21Z",
-   "updated": "2026-12-23T08:23:21Z",
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/23/sheikh-abdullah-bin-zayed-meets-king-hamad-on-bahrain-visit/"
-  },
-  {
-   "key": "0f03426aa4",
-   "eventId": "0f03426aa4",
-   "title": "Three Palestinians Martyred in Israeli Strikes in Central Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T08:21:06Z",
-   "updated": "2026-12-23T08:21:06Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Three-Palestinians-Martyred-in-Israeli-Strikes-in-Central-Gaza-60414"
-  },
-  {
-   "key": "e8a6868277",
-   "eventId": "e8a6868277",
-   "title": "Iran hails free trade agreement with Eurasia as major achievement",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR",
-    "RU"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T08:21:00Z",
-   "updated": "2026-12-23T08:21:00Z",
-   "url": "https://en.irna.ir/news/86357277/Iran-hails-free-trade-agreement-with-Eurasia-as-major-achievement"
-  },
-  {
-   "key": "f8c274d8db",
-   "eventId": "f8c274d8db",
-   "title": "Iraq forms two committees after tanker attacks and warns armed groups to obey state",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T08:18:57Z",
-   "updated": "2026-12-23T08:18:57Z",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUnV1dDlXNFpFd05VSGV1MFB3ODBycFZGZzdyY01KNjJWdUlEbHRtTERjUnprZVNXbDZZdmxpUGVzVU5HSUtURTdrVGExdWJuelZ2NTNIbFk2TkhaenZYRzh0Q1NMSEUwbGg3Q0JZT29VUlZ0NlFLRnBEazZDSzNXR3VmMUxXUkw5TGp0eHZTYjZYbjlSdFhlenBNc1JCN2RXZGc4NzFTU3JMRjRWUnJiSm80MmFFU29ZWUJ6WlVRSkRsUmdnZ2lNUXdiUDVTNjR4dmc?oc=5"
-  },
-  {
-   "key": "801c5c716e",
-   "eventId": "801c5c716e",
-   "title": "US disables ship accused of trying to breach Iran ports blockade",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Shafaq News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "speaker": "US disables ship",
-    "independentCount": 4,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T22:28:57Z",
-   "updated": "2026-12-23T06:25:25Z",
-   "url": "https://gulfnews.com/world/mena/us-disables-ship-accused-of-trying-to-breach-iran-ports-blockade-1.500793226"
-  },
-  {
-   "key": "2b496c853a",
-   "eventId": "2b496c853a",
-   "title": "Bulk carrier involved in maritime security incident off Oman, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Energy",
-   "countries": [
-    "GB",
-    "AE",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "LNG Prime"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 2,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T10:07:26Z",
-   "updated": "2026-12-23T02:46:39Z",
-   "url": "https://gulfnews.com/world/mena/bulk-carrier-involved-in-maritime-security-incident-off-oman-ukmto-says-1.500793312"
-  },
-  {
    "key": "0e09cd75f0",
    "eventId": "0e09cd75f0",
    "title": "US Strike Disables Ship That \"Attempted to Violate Blockade of Iran\"",
@@ -927,6 +834,101 @@
    "first": "2026-12-23T00:40:36Z",
    "updated": "2026-12-23T00:40:36Z",
    "url": "https://www.newarab.com/news/south-sudan-clashes-kill-least-20-warrap-state"
+  },
+  {
+   "key": "4a15354001",
+   "eventId": "4a15354001",
+   "title": "Tanker hit near Iraq’s Basrah Oil Terminal, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T21:53:49Z",
+   "updated": "2026-12-22T22:12:09Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0ZEem5jYWpZVlA1N3FyY0o0bmhPckxrZFF4NWhZLTN0OWNzdHdWNHFRVk5Kd0t4X3p3RG1Oejl6dXBCNzFPVFJpTDVweDI0d3JCMVkxeHBwdjlEUGtpRU1Na21FVDBnZ05WQW9OaWM5VGdQUllKVzFrZWIyS2s3S1JnN2YxN2xBMXI3S183OXBlRTBxdy1vOHQ2VFV5dw?oc=5"
+  },
+  {
+   "key": "c4c4f67d74",
+   "eventId": "c4c4f67d74",
+   "title": "UKMTO #258 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "AE",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-21T11:43:03Z",
+   "updated": "2026-12-22T21:22:05Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=91df3430-d43c-478d-a47f-0b96bfdca531"
+  },
+  {
+   "key": "70751af5e9",
+   "eventId": "70751af5e9",
+   "title": "Wave of Attacks on Gulf Shipping as Iran Strikes Back at U.S. Interests",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Maritime Executive"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T20:50:00Z",
+   "updated": "2026-12-22T20:50:00Z",
+   "url": "https://maritime-executive.com/article/wave-of-attacks-on-gulf-shipping-as-iran-strikes-back-on-u-s-interests"
   }
  ]
 }
