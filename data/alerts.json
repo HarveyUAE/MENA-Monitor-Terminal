@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-23T03:45:44Z",
+ "generated": "2026-12-23T04:00:47Z",
  "alerts": [
+  {
+   "key": "b9fd5d7970",
+   "eventId": "b9fd5d7970",
+   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "AE",
+    "GB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Maritime Executive"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T14:02:24Z",
+   "updated": "2026-12-23T03:48:47Z",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
+  },
   {
    "key": "04874692b3",
    "eventId": "04874692b3",
@@ -94,36 +129,6 @@
    "first": "2026-12-23T02:59:18Z",
    "updated": "2026-12-23T02:59:18Z",
    "url": "https://www.aa.com.tr/en/middle-east/netanyahu-supporters-protest-outside-israeli-national-security-minister-s-home/4167959"
-  },
-  {
-   "key": "bc1a8e3b75",
-   "eventId": "bc1a8e3b75",
-   "title": "Anti-Eisenkot government protests in Israel",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T01:48:47Z",
-   "updated": "2026-12-23T01:48:47Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/23-12-msv-eisenkot-protests-ashdod?traffic_source=rss"
   },
   {
    "key": "2b3205db04",
@@ -787,39 +792,6 @@
    "url": "https://iranwire.com/en/news/161939-three-more-ships-targeted-near-ports-in-iraq-uae-and-saudi-arabia/"
   },
   {
-   "key": "b9fd5d7970",
-   "eventId": "b9fd5d7970",
-   "title": "Brent tops $93 as tanker attacks spread to Iraq's Basra",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "AE",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Confirmed by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T14:02:24Z",
-   "updated": "2026-12-22T16:01:23Z",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/"
-  },
-  {
    "key": "83101f2d49",
    "eventId": "83101f2d49",
    "title": "Four oil violating tankers explode in Strait of Hormuz",
@@ -940,6 +912,37 @@
    "first": "2026-12-22T14:38:04Z",
    "updated": "2026-12-22T14:57:48Z",
    "url": "https://www.jpost.com/middle-east/article-919027"
+  },
+  {
+   "key": "6c1076b57e",
+   "eventId": "6c1076b57e",
+   "title": "Four Ships Attacked off UAE and Iraq as Maritime Confrontation Grows",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T14:43:03Z",
+   "updated": "2026-12-22T14:43:03Z",
+   "url": "https://www.kurdistan24.net/en/story/962053/four-ships-attacked-off-uae-and-iraq-as-maritime-confrontation-grows"
   }
  ]
 }
