@@ -620,7 +620,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
 <link rel="stylesheet" href="redesign-reader.css?v=d355c898">
-<link rel="stylesheet" href="today-layout.css?v=40f2cfcf">
+<link rel="stylesheet" href="today-layout.css?v=9493caef">
 </head>
 <body>
 
@@ -1454,6 +1454,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </footer>
 </div></main>
 </div>
+<aside class="theatre-panel" id="theatrePanel" aria-labelledby="tpTitle" hidden></aside>
 <dialog class="desk-dialog drawer" id="drawer" hidden aria-labelledby="drTitle">
   <header class="overlay-head">
     <div class="overlay-title"><p class="overlay-kind" id="drKind">Reader</p><h2 id="drTitle" tabindex="-1">Reader</h2></div>
@@ -1894,7 +1895,7 @@ function route(){
   }
   if(v==="overview"&&parts[1]==="live-tv")$("watchBroadcastCard").hidden=false;
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
-  if(!restored && location.hash&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
+  if(!restored && location.hash&&!(v==="overview"&&routedView===v&&parts[1]==="theatre")&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
     const detail=v==="overview"&&parts[1]==="map"?$("overviewMapMount").closest("section"):v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
@@ -1902,6 +1903,7 @@ function route(){
     if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
   }
   routedView=v;
+  syncTheatrePanel();
   updateTabTitle();
 }
 addEventListener("hashchange",route);
@@ -3677,6 +3679,7 @@ function closeDrawer({navigating=false}={}){
   const returnToEvent=!navigating && terminalFlow.isChartReturn(chartBack);
   hideDeskDialog(dialog,{restore:!navigating && !returnToEvent});
   /* A route-backed drawer must not leave its hash behind: replaceState restores the parent view without a hashchange. */
+  if(!navigating&&panelRoute())terminalFlow.replaceCurrent("#overview");
   if(!navigating&&!returnToEvent){const m=location.hash.match(/^#(country|scorecards|theatres)\/[^/]+(?:\/news(?:\/region)?)?$/);if(m)terminalFlow.replaceCurrent("#"+(m[1]==="theatres"?"theatres":"scorecards"))}
   drawerHistory.length=0;
   $("drB").replaceChildren();
@@ -3769,7 +3772,7 @@ function shownAbove(){
 /* Status and weekly ship counts for the straits on each corridor: [chokepoint id, label, PortWatch row name]. */
 const CORRIDOR_STRAITS={hormuz:[["hormuz","Strait","Strait of Hormuz"]],redsea:[["babelmandeb","Bab el-Mandeb","Bab el-Mandeb Strait"],["suez","Suez","Suez Canal"]]};
 let corridorTransits=null;
-window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard()}}).catch(()=>{});
+window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard();renderTheatrePanel()}}).catch(()=>{});
 function corridorFacts(id){
   const straits=CORRIDOR_STRAITS[id]||[];
   const count=name=>corridorTransits?.rows.find(r=>r.name===name)?.current;
@@ -3876,10 +3879,7 @@ $("drB").addEventListener("click",event=>{
   refreshTheatreNews();
   $("drB").scrollTop=0;
 });
-function refreshTheatreAnalysis(){
-  const panel=$("profileNews");
-  if(!panel)return;
-  const id=panel.dataset.theatre;
+function theatreAnalysis(id){
   const t=TM[id];
   const s=lvl(id);
   const context=ctx?.theatres?.[id]||{};
@@ -3893,6 +3893,13 @@ function refreshTheatreAnalysis(){
   ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:18px">${esc(x)}</li>`).join("")}</ul>
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
   ${reviewNoteHtml(c)}`;
+  return {status,analysis};
+}
+function refreshTheatreAnalysis(){
+  renderTheatrePanel();
+  const panel=$("profileNews");
+  if(!panel)return;
+  const {status,analysis}=theatreAnalysis(panel.dataset.theatre);
   for(const [mount,html] of [[$("profileStatus"),status],[$("profileAssessment"),analysis]]){
     if(mount._rendered===html)continue;
     mount.innerHTML=html;
@@ -3921,6 +3928,125 @@ function openTheatre(id,showNews=false,combined=false){
   refreshTheatreAnalysis();
   refreshTheatreNews();
 }
+/* Theatre panel: on Today a theatre opens beside the page (wide screens) or in the drawer over it (narrower ones).
+   Its address is #overview/theatre/<id>/<news|region|analysis>, so Back closes it and the link can be shared. */
+const panelWide=matchMedia("(min-width:1280px)");
+const theatreFromLink=href=>{
+  const m=/^#theatres\/([a-z]+)(\/news(\/region)?)?$/.exec(href||"");
+  return m&&TM[m[1]]?{id:m[1],mode:m[3]?"region":m[2]?"news":"analysis"}:null;
+};
+function panelRoute(){
+  const m=/^#overview\/theatre\/([a-z]+)(?:\/(news|region|analysis))?$/.exec(location.hash);
+  if(!m||!TM[m[1]])return null;
+  const group=coverageGroups.find(g=>g.theatres.includes(m[1]));
+  return {id:m[1],group,mode:m[2]==="region"&&!group?"news":m[2]||"news"};
+}
+const panelHash=({id,mode})=>`#overview/theatre/${id}/${mode}`;
+let panelOrigin=null;
+function syncTheatrePanel(){
+  const target=panelRoute(),docked=!!target&&panelWide.matches,panel=$("theatrePanel"),wasOpen=!panel.hidden;
+  panel.hidden=!docked;
+  document.documentElement.classList.toggle("theatre-open",docked);
+  if(docked){
+    panel.style.setProperty("--tp-top",(document.querySelector(".terminal-bar")?.offsetHeight||53)+"px");
+    if($("drawer").open&&$("profileNews"))hideDeskDialog($("drawer"),{restore:false});
+    renderTheatrePanel();
+    if(!wasOpen)$("tpTitle")?.focus({preventScroll:true});
+  }else{
+    panel.replaceChildren();panel._rendered="";
+    if(target)openTheatre(target.id,target.mode!=="analysis",target.mode==="region");
+  }
+  if(wasOpen!==docked)dispatchEvent(new Event("resize"));
+}
+function showTheatre(target,origin){
+  if(panelRoute()){terminalFlow.replaceCurrent(panelHash(target));syncTheatrePanel()}
+  else{panelOrigin=origin?.getAttribute("href")||null;location.hash=panelHash(target)}
+}
+function closeTheatrePanel(){
+  if($("theatrePanel").hidden)return;
+  terminalFlow.replaceCurrent("#overview");
+  syncTheatrePanel();
+  const origin=panelOrigin&&document.querySelector(`[data-view="overview"] a[href="${CSS.escape(panelOrigin)}"]`);
+  focusVisible(origin,activeTitle());
+}
+function theatrePanelHtml({id,group,mode}){
+  const region=mode==="region",ids=region?group.theatres:[id];
+  const name=region?group.name:TM[id][1];
+  const rows=MenaTodayHub.pure.theatreStories(news,region?group:{theatres:[id]});
+  const line=ids.map(key=>lvl(key).line).find(Boolean)||TM[id][4];
+  const badges=ids.map(key=>`<span class="tp-level">${region?esc(MenaTaxonomy.short(key))+" ":""}${lvBadge(key)}</span>`).join("");
+  const recent=rows.filter(({stamp})=>Date.now()-stamp<864e5).length;
+  const straits=(CORRIDOR_STRAITS[group?.id]||[]).filter(()=>id!=="iran"||region);
+  const fact=(label,value,title="")=>`<div${title?` title="${esc(title)}"`:""}><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+  const facts=straits.map(([cp,label])=>fact(label==="Strait"?"Strait status":label,cpSt(cp)?.[0]||"–")).join("")+
+    straits.map(([cp,label,row])=>{const n=corridorTransits?.rows.find(x=>x.name===row)?.current;
+      return fact(straits.length>1?`${label==="Suez"?label:"Bab"} ships/wk`:"Ships a week",Number.isFinite(n)?n.toLocaleString("en-GB"):"–",corridorTransits?.through?`IMF PortWatch, all ships, 7 days to ${corridorTransits.through}`:"")}).join("")+
+    fact("Stories, 24h",recent)+(region||!lvl(id).trend?"":fact("Trend",cwWord(lvl(id).trend)));
+  let day="",open=false;
+  const today=profileDay.format(Date.now());
+  const list=rows.slice(0,40).map(({row,stamp})=>{
+    const date=profileDay.format(stamp);
+    const head=day===date?"":`${open?"</ol>":""}<h3>${date}${date===today?" (Today)":""}</h3><ol>`;
+    day=date;open=true;
+    const href=MenaBriefings.wireHref(row.url)||row.url;
+    const source=String(row.source||hostOf(row.url)).replace(/\s*\(via Google News\)\s*$/i,"");
+    return `${head}<li><time datetime="${new Date(stamp).toISOString()}">${profileTime.format(stamp)}</time>
+      <a class="tp-story" href="${esc(href)}"><span dir="auto">${esc(row.title)}</span></a>
+      <small>${esc(source)}</small><a class="tp-out" href="${esc(row.url)}" target="_blank" rel="noopener" aria-label="${esc("Original at "+source+": "+row.title)}">↗</a></li>`;
+  }).join("")+(open?"</ol>":"");
+  const scope=group?`<nav class="tp-scope" aria-label="Timeline coverage">${[[{id:group.theatres[0],mode:"region"},"Combined"],...group.theatres.map(key=>[{id:key,mode:"news"},MenaTaxonomy.short(key)])]
+    .map(([t,label])=>`<a href="${panelHash(t)}" data-panel-to ${t.mode===mode&&(region||t.id===id)?'aria-current="true"':""}>${esc(label)}</a>`).join("")}</nav>`:"";
+  const tab=(to,label)=>`<a href="${panelHash({id,mode:to})}" data-panel-to ${(to==="analysis")===(mode==="analysis")?'aria-current="page"':""}>${label}</a>`;
+  const full="#theatres/"+id+(mode==="analysis"?"":region?"/news/region":"/news");
+  const watching=watch.includes(id);
+  const body=mode==="analysis"?`<div class="tp-analysis">${theatreAnalysis(id).analysis}<p><a href="${theatreGuideHref(id)}">Full deep dive on ${esc(MenaTaxonomy.short(id))} →</a></p></div>`:
+    `${scope}<div class="tp-list-head"><span>Dubai time · latest per story</span>${rows.length>40?`<span>Newest 40 of ${rows.length}</span>`:`<span>${rows.length} ${rows.length===1?"story":"stories"}</span>`}</div>
+    ${list||'<p class="note">No dated stories for this theatre in the current feed.</p>'}`;
+  return `<header class="tp-head"><div class="tp-title"><h2 id="tpTitle" tabindex="-1">${esc(name)}</h2>
+      <div class="tp-actions"><button type="button" id="tpWatch" aria-pressed="${watching}" aria-label="${watching?"Unwatch":"Watch"} ${esc(MenaTaxonomy.short(id))}" title="${watching?"Unwatch":"Watch"} ${esc(MenaTaxonomy.short(id))}">${watching?"★":"☆"}</button>
+      <a href="${full}" data-full aria-label="Open the full theatre page" title="Open the full theatre page">⤢</a>
+      <button type="button" id="tpClose" aria-label="Close theatre panel" title="Close">✕</button></div></div>
+    <div class="tp-levels">${badges}</div><p class="tp-line">${esc(line)}</p><dl class="tp-facts">${facts}</dl>
+    <nav class="tp-tabs" aria-label="Theatre sections">${tab("analysis","Analysis")}${tab(group&&(region||mode==="analysis")?"region":"news","News timeline")}</nav></header>
+    <div class="tp-body" id="tpBody" tabindex="0" role="region" aria-label="${esc(mode==="analysis"?"Analysis":"News timeline")}">${body}</div>
+    <footer class="tp-foot">${ids.map(key=>`<a href="#wires?theatre=${key}">All ${esc(MenaTaxonomy.short(key))} news →</a>`).join("")}</footer>`;
+}
+function renderTheatrePanel(){
+  const panel=$("theatrePanel"),target=panelRoute();
+  if(panel.hidden||!target||!window.MenaTodayHub)return;
+  const html=theatrePanelHtml(target);
+  if(panel._rendered===html)return;
+  const key=panelHash(target),same=panel.dataset.key===key,top=same?$("tpBody")?.scrollTop||0:0;
+  const active=panel.contains(document.activeElement)?document.activeElement:null;
+  const href=active?.getAttribute("href"),focusId=active?.id;
+  panel.innerHTML=html;panel._rendered=html;panel.dataset.key=key;
+  $("tpBody").scrollTop=top;
+  if(active)((focusId&&$(focusId))||(href&&panel.querySelector(`a[href="${CSS.escape(href)}"]`))||$("tpTitle")).focus({preventScroll:true});
+}
+document.addEventListener("mena:feed-updated",renderTheatrePanel);
+panelWide.addEventListener("change",()=>{
+  if(!panelRoute())return;
+  if(panelWide.matches||!activeModal())syncTheatrePanel();
+});
+document.addEventListener("click",event=>{
+  if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||curView()!=="overview")return;
+  const link=event.target.closest?.("a[href]");
+  if(!link||link.hasAttribute("data-full"))return;
+  const target=link.hasAttribute("data-panel-to")?/theatre\/([a-z]+)\/([a-z]+)$/.exec(link.getAttribute("href")):null;
+  const to=target?{id:target[1],mode:target[2]}:theatreFromLink(link.getAttribute("href"));
+  if(!to)return;
+  event.preventDefault();
+  showTheatre(to,link);
+});
+$("theatrePanel").addEventListener("click",event=>{
+  if(event.target.closest("#tpClose")){closeTheatrePanel();return}
+  if(!event.target.closest("#tpWatch"))return;
+  const id=panelRoute()?.id;if(!id)return;
+  const adding=!watch.includes(id);
+  watch=adding?[...watch,id]:watch.filter(x=>x!==id);
+  store.set("menaWatch",watch);syncWatchlistV1("theatres",id,adding);renderTheatres();renderTheatrePanel();
+});
+$("theatrePanel").addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();event.stopPropagation();closeTheatrePanel()}});
 function openChallenge(target,label){const mine=challenges.filter(c=>c.target===target);const canRemote=!!(dbRef&&myId);
   openDrawer("Assessment feedback",`<h2 class="rt" id="drT">Challenge: ${esc(label)}</h2><p>State what you think is wrong and why, ideally with a source.${canRemote?" This sends your feedback to the project. Use public sources and omit personal details.":" Save a note in this browser or continue to GitHub to file a public report. Omit personal or confidential details."}</p><form id="chForm"><label for="chText" class="mute t-body">Your challenge</label><textarea id="chText" required maxlength="1500" placeholder="e.g. Escalation is under-weighted: the WSJ reports plans to resume strikes after the midterms…"></textarea><label for="chUrl" class="mute t-body" style="display:block;margin-top:8px">Supporting link (optional, https)</label><input id="chUrl" type="text" style="width:100%" placeholder="https://"><div class="acts2"><button class="btn pri" type="submit">${canRemote?"Submit challenge":"Save note locally"}</button><button class="btn" type="button" id="chGh">Open as GitHub Issue ↗</button></div></form>${mine.length?`<h3 class="sub">Existing challenges on this item</h3><ul class="rel">${mine.map(c=>`<li>${esc(c.text)}<div class="mute">${esc(fmtD(c.ts))} · ${c.status==="answered"?"Answered":"Open"}</div>${c.response?`<div class="why" style="margin:6px 0 0"><b>Response:</b> ${esc(c.response)}</div>`:""}</li>`).join("")}</ul>`:""}`);
   $("chGh").addEventListener("click",()=>{const text=$("chText").value.trim();const u=safeUrl($("chUrl").value.trim())||"";const title=`Challenge: ${label}`;const body=`**Target:** \`${target}\` (${label})\n\n${text||"(Enter your challenge rationale)"}${u?"\n\n**Source:** "+u:""}`;window.open(`https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,"_blank","noopener")});
@@ -4644,7 +4770,7 @@ function renderOverviewChanges({notify=true}={}){
 }
 
 function renderFresh(state){const f=$("fresh"),bar=$("freshBar");const put=h=>{f.innerHTML=h;if(bar)bar.hidden=!h};if(state==="nodb"){put(`<span class="dot"></span>Analysis is unavailable in this view`);return}if(state==="slow"&&!snap){put(`<span class="dot stale"></span>Analysis is temporarily unavailable`);return}put("");if(!snap){renderOverviewChanges();return}renderOverviewChanges()}
-function renderSnap(){if(snap)snap={...snap,kpis:arr(snap.kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k).unit}:k)};renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderIntelBoard();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
+function renderSnap(){if(snap)snap={...snap,kpis:arr(snap.kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k).unit}:k)};renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderIntelBoard();renderTheatrePanel();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
 /* ---------- provenance, Today, command line (package A) ---------- */
 const PIPE_DESK="automated analysis";
 function provInfo(section){
@@ -4900,6 +5026,8 @@ function selectDive(id){
   if(detail.dataset.html!==html){detail.innerHTML=html;detail.dataset.html=html}
 }
 $("tsLights").addEventListener("click",event=>{
+  const dive=event.target.closest("[data-dive]");
+  if(dive&&!$("theatrePanel").hidden)showTheatre({id:dive.dataset.dive,mode:panelRoute().mode==="analysis"?"analysis":"news"});
   const button=event.target.closest("[data-dive]");
   if(button){$("dossierFold").open=true;selectDive(button.dataset.dive)}
 });
