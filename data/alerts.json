@@ -1,6 +1,134 @@
 {
- "generated": "2026-12-23T17:45:51Z",
+ "generated": "2026-12-23T18:00:49Z",
  "alerts": [
+  {
+   "key": "32f7d889ce",
+   "eventId": "32f7d889ce",
+   "title": "S.Sudan cattle-raid clashes kill 115, say officials",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD",
+    "SS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News",
+     "Ahram Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Unnamed officials",
+    "independentCount": 2,
+    "label": "Attributed to Unnamed officials, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T10:10:19Z",
+   "updated": "2026-12-23T17:57:43Z",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNOGxHYUpVYUpWS1ZFb2Jlb1JMUEY4TEpBQzRpdHJIRDhaT0hrQ1l4ejIzTHdxTTctWndGV3R1TXczOXJTeFZjUkhkZDdZNXNiN3Q4X1ZnRHFjWkhIcXNJaWJaUG41dUlUMXlIWmJuNVZsb0xHOXBnem1HSXFlVXljV0k5R05qV3I5dTNyT1laZGJtZw?oc=5"
+  },
+  {
+   "key": "8063f6c120",
+   "eventId": "8063f6c120",
+   "title": "Israeli attacks kill at least five people in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Confirmed by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T10:39:05Z",
+   "updated": "2026-12-23T17:56:28Z",
+   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss"
+  },
+  {
+   "key": "8d48bf4e30",
+   "eventId": "8d48bf4e30",
+   "title": "Iraq: All options open in response to tanker attacks",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T17:53:23Z",
+   "updated": "2026-12-23T17:53:23Z",
+   "url": "https://shafaq.com/en/Security/Iraq-All-options-open-in-response-to-tanker-attacks"
+  },
+  {
+   "key": "a1d534099e",
+   "eventId": "4a15354001",
+   "title": "Iraq sends delegation to Iran over oil tanker attacks near Basra",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "IraqiNews"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Reported by 6 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T09:22:46Z",
+   "updated": "2026-12-23T17:50:00Z",
+   "url": "https://www.iraqinews.com/iraq/iraq-sends-delegation-to-iran-over-oil-tanker-attacks-near-basra/"
+  },
   {
    "key": "23b5116ac2",
    "eventId": "23b5116ac2",
@@ -91,39 +219,6 @@
    "first": "2026-12-23T17:26:04Z",
    "updated": "2026-12-23T17:26:04Z",
    "url": "https://www.aa.com.tr/en/world/un-reports-record-high-israeli-occupier-attacks-in-west-bank-in-2026/4169028"
-  },
-  {
-   "key": "a1d534099e",
-   "eventId": "4a15354001",
-   "title": "Iraq to send delegation to Iran over oil tanker attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "IraqiNews"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Reported by 6 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T09:22:46Z",
-   "updated": "2026-12-23T17:19:47Z",
-   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks"
   },
   {
    "key": "25aa874803",
@@ -561,36 +656,6 @@
    "url": "https://amwaj.media/en/media-monitor/us-oil-majors-eye-return-to-iraq-reshaped-by-chinese-investment"
   },
   {
-   "key": "1ef6eaa7c4",
-   "eventId": "1ef6eaa7c4",
-   "title": "Saudi Crown Prince Congratulates Prime Minister of Commonwealth of Dominica on Re-election",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T15:47:55Z",
-   "updated": "2026-12-23T15:47:55Z",
-   "url": "https://english.aawsat.com/node/5356079"
-  },
-  {
    "key": "5517081847",
    "eventId": "5517081847",
    "title": "Shipowners refuse Fujairah orders as Iranian attacks trigger charter disputes",
@@ -745,37 +810,6 @@
    "url": "https://iranwire.com/en/features/161973-iranian-un-recognized-refugee-in-turkey-faces-deportation-and-possible-execution-in-iran/"
   },
   {
-   "key": "a9db8b23e1",
-   "eventId": "a9db8b23e1",
-   "title": "Iraq Forms Two Committees to Investigate Attacks on Oil Tankers and Security Targets",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T12:16:26Z",
-   "updated": "2026-12-23T12:16:26Z",
-   "url": "https://www.kurdistan24.net/en/story/962272/iraq-forms-two-committees-to-investigate-attacks-on-oil-tankers-and-security-targets"
-  },
-  {
    "key": "99a0ee1e52",
    "eventId": "68963275d5",
    "title": "Two LNG Tanker Attacks Near Hormuz Jolt European Gas Market",
@@ -899,37 +933,6 @@
    "first": "2026-12-23T10:41:46Z",
    "updated": "2026-12-23T10:41:46Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919118"
-  },
-  {
-   "key": "70da5a79d4",
-   "eventId": "70da5a79d4",
-   "title": "Iran is attacking ships off the coast of Iraq, Baghdad wants it to stop",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T10:41:46Z",
-   "updated": "2026-12-23T10:41:46Z",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
   }
  ]
 }
