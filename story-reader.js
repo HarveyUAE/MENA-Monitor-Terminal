@@ -318,6 +318,78 @@
     return `<section class="rd-sec rd-evidence" aria-labelledby="rdEvH"><div class="rd-sec-head"><h3 id="rdEvH">Evidence</h3></div>${parts.join("")}${model.methodHtml || ""}</section>`;
   }
 
+  const SEV_WORD = ["", "Routine", "Notable", "Significant", "Serious", "Critical"];
+  const EXPOSURE_WORD = { "gulf-direct": "Gulf Direct", transmission: "Transmission", regional: "Regional" };
+  const PHASE_WORD = { breaking: "Breaking", developing: "Developing", sustained: "Sustained", fading: "Fading" };
+  const GROUP_ORDER = { official: 0, wire: 1, global: 2, regional: 3, business: 4, analysis: 5, state: 6, partisan: 7, aggregator: 8 };
+
+  /* 3-slot intelligence scorecard header: Impact (severity + exposure), Verification (evidence pill + source mix), Velocity (phase + span). */
+  function scorecardHtml(model, h) {
+    const { esc } = h;
+    const ev = model.event || {};
+    const rows = Array.isArray(model.sources) ? model.sources : [];
+    if (!ev.severity && !model.evidence && !rows.length) return "";
+    const sev = Math.max(0, Math.min(5, Number(ev.severity) || 0));
+    const evObj = model.evidence || ev.evidence || null;
+    const unconfirmed = sev >= 3 && evObj && evObj.status !== "confirmed";
+    const sevLabel = sev ? `Sev ${sev} \u00b7 ${SEV_WORD[sev]}${unconfirmed ? " if confirmed" : ""}` : "Unrated";
+    const exp = EXPOSURE_WORD[ev.exposure] || model.scope || "";
+    const impactSlot = `<div class="rd-sc-cell"><span class="rd-sc-k">Impact</span>`
+      + `<strong class="rd-sc-v rd-sev${sev ? " sev" + sev : ""}">${esc(sevLabel)}</strong>`
+      + `${exp ? `<span class="rd-sc-sub${ev.exposure === "gulf-direct" ? " rd-sc-gulf" : ""}">${esc(exp)}</span>` : ""}</div>`;
+
+    const reporting = rows.filter((r) => r.kind !== "official");
+    const outlets = new Set(reporting.map((r) => h.shownPublisher(r.publisher)).filter(Boolean)).size || (rows.length ? 1 : 0);
+    const labelStatus = t => /^confirmed/i.test(t) ? "confirmed" : /account|attributed/i.test(t) ? "attributed" : /unverified|claim|state|partisan/i.test(t) ? "claimed" : "reported";
+    const shortEv = evObj?.status && root?.MenaStoryCard?.evidenceShort ? root.MenaStoryCard.evidenceShort(evObj, reporting.length || rows.length)
+      : (evObj?.label ? { text: evObj.label, status: evObj.status || labelStatus(evObj.label) }
+        : (evObj?.status ? { text: evObj.status, status: evObj.status } : { text: rows.length + (rows.length === 1 ? " report" : " reports"), status: "" }));
+    const ind = Number(evObj?.independentCount ?? evObj?.newsrooms) || 0;
+    const mix = typeMix(rows);
+    const miniBar = mix.length
+      ? `<span class="rd-mix rd-mix-sm" aria-hidden="true">${mix.map((m) => `<span class="rd-seg rd-t-${esc(m.type)}" style="flex:${m.count}"></span>`).join("")}</span>`
+      : "";
+    const verifySub = outlets
+      ? `${ind > 0 && !evObj?.partisanOnly ? `${ind} independent / ` : ""}${outlets} ${outlets === 1 ? "outlet" : "outlets"}`
+      : "No outlets listed";
+    const verifySlot = `<div class="rd-sc-cell"><span class="rd-sc-k">Verification</span>`
+      + `<span class="ev-chip${shortEv.status ? " ev-" + esc(shortEv.status) : ""}">${esc(shortEv.text)}</span>`
+      + `${miniBar}<span class="rd-sc-sub">${esc(verifySub)}</span></div>`;
+
+    const times = rows.map((r) => stamp(r.publishedAt)).filter(Number.isFinite);
+    const firstMs = times.length ? Math.min(...times) : stamp(ev.first || model.publishedAt);
+    const lastMs = times.length ? Math.max(...times) : stamp(ev.last || model.publishedAt);
+    const phase = PHASE_WORD[String(ev.phase || "").toLowerCase()] || (rows.length > 1 ? "Developing" : "Single report");
+    let spanText = "";
+    if (Number.isFinite(firstMs) && Number.isFinite(lastMs) && lastMs - firstMs >= 60000) {
+      const mins = Math.round((lastMs - firstMs) / 60000);
+      spanText = mins < 60 ? `${mins}m span` : mins < 1440 ? `${Math.round(mins / 60)}h span` : `${Math.round(mins / 1440)}d span`;
+    } else if (Number.isFinite(firstMs) && h.clock) {
+      const c = h.clock(new Date(firstMs).toISOString());
+      if (c) spanText = `${c.date}${c.hm ? " " + c.hm : ""} Dubai`;
+    }
+    const velocitySlot = `<div class="rd-sc-cell"><span class="rd-sc-k">Velocity</span>`
+      + `<strong class="rd-sc-v">${esc(phase)}</strong>`
+      + `<span class="rd-sc-sub">${esc(spanText || (rows.length + " reports"))}${rows.length ? ` · <button type="button" class="rd-sc-jump" data-rd-jump="rdTlH">Timeline</button>` : ""}</span></div>`;
+
+    return `<section class="rd-scorecard" aria-label="Story intelligence scorecard">${impactSlot}${verifySlot}${velocitySlot}</section>`;
+  }
+
+  /* Original-language reporting in the same theatre, kept strictly separate from English corroboration. */
+  const REG_LANG = { ar: "AR", fa: "FA", fr: "FR", tr: "TR" };
+  function regionalHtml(model, h) {
+    const { esc } = h;
+    const rows = (model.regionalLinks || []).filter((r) => r && r.title && h.safeUrl(r.url) && REG_LANG[r.lang]);
+    if (!rows.length) return "";
+    const langs = [...new Set(rows.map((r) => REG_LANG[r.lang]))].join(" / ");
+    const list = rows.slice(0, 4).map((r) => `<li><span class="rd-reg-lang">${esc(REG_LANG[r.lang])}</span>`
+      + `<div>${h.link({ url: r.url }, `<span lang="${esc(r.lang)}" dir="auto">${esc(r.title)}</span>`)}`
+      + `<span class="rd-sub">${esc(r.source || "")}${r.place ? " \u00b7 " + esc(r.place) : ""}${r.t ? " \u00b7 " + h.timeTag({ publishedAt: r.t }) : ""}</span></div></li>`).join("");
+    return `<details class="rd-regional"><summary>Original reporting in this theatre (${esc(langs)} \u00b7 ${rows.length})</summary>`
+      + `<p class="rd-note">Separate from English corroboration and story counts. Links open the original publisher.</p>`
+      + `<ul class="rd-reg-list">${list}</ul></details>`;
+  }
+
   function coverageHtml(model, h) {
     const { esc } = h;
     const reporting = (model.sources || []).filter((r) => r.kind !== "official");
@@ -331,8 +403,10 @@
     }
     const groups = [...by].map(([name, list]) => {
       list.sort((a, b) => stamp(a.publishedAt) - stamp(b.publishedAt));
-      return { name, list, first: stamp(list[0].publishedAt) };
-    }).sort((a, b) => (Number.isNaN(a.first) - Number.isNaN(b.first)) || a.first - b.first);
+      const label = (list.find((r) => r.label && TYPE_LABEL[r.label]) || {}).label || "";
+      const rank = Object.hasOwn(GROUP_ORDER, label) ? GROUP_ORDER[label] : 9;
+      return { name, list, label, rank, first: stamp(list[0].publishedAt) };
+    }).sort((a, b) => (a.rank - b.rank) || (Number.isNaN(a.first) - Number.isNaN(b.first)) || a.first - b.first);
     const one = (g) => {
       const type = g.list.find((r) => r.label && TYPE_LABEL[r.label]);
       const score = g.list.map((r) => model.scores && model.scores.get && model.scores.get(r.url)).find(Number.isInteger);
@@ -341,7 +415,7 @@
         + `<span class="rd-sub">${g.list.length} ${g.list.length === 1 ? "report" : "reports"}${Number.isInteger(score) ? ` \u00b7 source score ${score}/100` : ""}</span></div><ul class="rd-out-reports">${reports}</ul></li>`;
     };
     const shown = groups.slice(0, 6), rest = groups.slice(6);
-    return `<section class="rd-sec rd-coverage" aria-labelledby="rdCovH"><div class="rd-sec-head"><h3 id="rdCovH">Who is reporting</h3><span class="rd-sub">${groups.length} ${groups.length === 1 ? "outlet" : "outlets"}, earliest first</span></div>`
+    return `<section class="rd-sec rd-coverage" aria-labelledby="rdCovH"><div class="rd-sec-head"><h3 id="rdCovH">Who is reporting</h3><span class="rd-sub">${groups.length} ${groups.length === 1 ? "outlet" : "outlets"}, grouped by source type</span></div>`
       + `<ul class="rd-outs">${shown.map(one).join("")}</ul>`
       + (rest.length ? `<details class="rd-more-outlets"><summary>${rest.length} more ${rest.length === 1 ? "outlet" : "outlets"}</summary><ul class="rd-outs">${rest.map(one).join("")}</ul></details>` : "") + "</section>";
   }
@@ -387,7 +461,7 @@
           const section = d.getElementById(button.dataset.rdJump);
           if (section?.getClientRects().length && section.getBoundingClientRect().top < top) current = button;
         }
-        if (bodyEl.querySelector(".rd-more-detail[open]") && bodyEl.scrollHeight - bodyEl.clientHeight - bodyEl.scrollTop < 2)
+        if (bodyEl.scrollHeight - bodyEl.clientHeight - bodyEl.scrollTop < 2)
           current = sections[sections.length - 1];
         for (const button of sections) {
           if (button === current) button.setAttribute("aria-current", "location");
@@ -490,5 +564,5 @@
     });
   }
 
-  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, coverageHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });

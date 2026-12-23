@@ -64,14 +64,11 @@ FEEDS = [
     ("Doha News", "https://dohanews.co/feed/", "regional", "B3"),
     ("Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"),
     ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
-    ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsheadlines.aspx", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3"),
     ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"),
     ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"),
-    ("Bloomberg", "https://feeds.bloomberg.com/economics/news.rss", "global", "B2"),
     ("Bloomberg", "https://feeds.bloomberg.com/business/news.rss", "global", "B2"),
     ("BBC News", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml", "global", "B2"),
-    ("BBC News", "https://feeds.bbci.co.uk/news/business/rss.xml", "global", "B2"),
     ("Financial Times", "https://www.ft.com/middle-east-north-africa?format=rss", "global", "B2"),
     ("Financial Times", "https://www.ft.com/world/mideast?format=rss", "global", "B2"),
     ("France 24", "https://www.france24.com/en/middle-east/rss", "global", "B2"),
@@ -91,8 +88,6 @@ FEEDS = [
     ("Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=economy", "state", "C3"),
     ("The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"),
     ("The Africa Report", "https://www.theafricareport.com/feed/", "regional", "B3"),
-    ("MEED", "https://www.meed.com/countries/algeria/rss/feed", "business", "B3", 168),
-    ("MEED", "https://www.meed.com/countries/north-africa/morocco/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/gcc/saudi-arabia/rss/feed", "business", "B3", 168),
     ("MEED", "https://www.meed.com/countries/gcc/uae/rss/feed", "business", "B3", 168),
     # Gulf News stays a trusted B3 source. Its section feeds drop lifestyle, sport and technology at source;
@@ -100,6 +95,7 @@ FEEDS = [
     ("Gulf News", "https://gulfnews.com/stories.rss?section=world", "regional", "B3"),
     ("Gulf News", "https://gulfnews.com/stories.rss?section=uae", "regional", "B3"),
     ("Gulf News", "https://gulfnews.com/stories.rss?section=business", "business", "B3"),
+    ("Gulf Business", "https://gulfbusiness.com/feed/", "business", "B3"),
     ("Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=business", "business", "B3"),
     ("Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=world", "regional", "B3"),
     ("Khaleej Times", "https://www.khaleejtimes.com/stories.rss?section=uae", "regional", "B3"),
@@ -108,7 +104,6 @@ FEEDS = [
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/mena/?outputType=xml", "regional", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/economy/?outputType=xml", "business", "B3"),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/energy/?outputType=xml", "business", "B3"),
-    ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/markets/?outputType=xml", "business", "B3"),
     ("Daily News Egypt", "https://www.dailynewsegypt.com/feed/", "regional", "C3"),
     ("EnterpriseAM Egypt", "https://enterpriseam.com/egypt/feed/", "business", "B3"),
     ("EnterpriseAM UAE", "https://enterpriseam.com/uae/feed/", "business", "B3"),
@@ -117,7 +112,6 @@ FEEDS = [
     ("Offshore Energy", "https://www.offshore-energy.biz/feed", "business", "C3"),
     ("OilPrice", "https://oilprice.com/rss/main", "business", "C3"),
     ("Splash247", "https://splash247.com/category/region/middle-east/feed/", "business", "B3"),
-    ("Hellenic Shipping News", "https://www.hellenicshippingnews.com/category/shipping-news/oil-energy/feed/", "business", "C3"),
     ("gCaptain", "https://gcaptain.com/feed/", "business", "B3"),
     ("Maritime Executive", "https://maritime-executive.com/articles.rss", "business", "B3"),
     ("Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"),
@@ -131,6 +125,8 @@ FEEDS = [
     ("GN", G + "(Lebanon+OR+Syria+OR+Hezbollah+OR+Gaza)+when:1d", "aggregator", None),
     ("GN", G + "(Sudan+OR+Libya+OR+Iraq+oil)+when:1d", "aggregator", None),
     # --- Official and international bodies (primary sources) ---
+    ("UKMTO", "https://sccd.royalnavy.mod.uk/api/ukmto/all", "official", "A1", 168),
+    ("EIA", "https://www.eia.gov/rss/todayinenergy.xml", "official", "A2", 168),
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml", "official", "A2"),
     ("UN News", "https://news.un.org/feed/subscribe/en/news/region/africa/feed/rss.xml", "official", "A2"),
     ("UN Press", "https://press.un.org/en/rss.xml", "official", "A2"),
@@ -155,7 +151,7 @@ FEEDS = [
     ("GN", G + "site:imf.org+(Middle+East+OR+UAE+OR+Saudi+OR+Egypt+OR+Gulf+OR+Lebanon+OR+Iraq)+when:14d", "aggregator", None, 336),
     # --- Economic statecraft, trade and cross-border capital ---
     ("GN", G + "(sanctions+OR+sanctioned+OR+designated+OR+OFAC+OR+OFSI+OR+%22asset+freeze%22)+(Iran+OR+Houthi+OR+Hezbollah+OR+IRGC+OR+Hamas+OR+Syria+OR+Iraq+OR+Sudan+OR+UAE+OR+Dubai)+when:1d", "aggregator", None),
-    ("GN", G + "(%22trade+agreement%22+OR+tariffs+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:2d", "aggregator", None),
+    ("GN", G + "(%22trade+agreement%22+OR+%22CEPA%22+OR+%22foreign+direct+investment%22+OR+%22capital+controls%22+OR+%22foreign+ownership%22)+(GCC+OR+UAE+OR+Saudi+OR+Qatar+OR+Egypt+OR+Turkey+OR+Morocco+OR+Algeria+OR+Iraq+OR+Jordan)+when:1d", "aggregator", None),
     # --- Shipping, energy, Gulf money ---
     ("GN", G + "(UKMTO+OR+%22Red+Sea%22+OR+Hormuz+OR+%22Bab+el-Mandeb%22+OR+Suez)+(vessel+OR+tanker+OR+ship+OR+shipping+OR+seized+OR+attack)+when:1d", "aggregator", None),
     ("GN", G + "(OPEC%2B+OR+%22OPEC+Plus%22+OR+Aramco+OR+ADNOC+OR+QatarEnergy+OR+%22Gulf+LNG%22)+when:1d", "aggregator", None),
@@ -207,7 +203,7 @@ TRUSTED_OUTLETS = {
     "The Washington Institute", "Atlantic Council", "Carnegie Endowment", "ECFR", "Chatham House", "AGSIW",
     "Stimson Center", "World Politics Review", "Geopolitical Monitor", "Responsible Statecraft", "War on the Rocks", "The Diplomat",
     "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI", "IMF", "UN News", "OCCRP", "ICIJ",
-    "U.S. Department of State", "U.S. Central Command",
+    "U.S. Department of State", "U.S. Central Command", "UKMTO", "EIA",
 }
 # Relevant official outlets and specialist trade press for open searches.
 TRUSTED_OUTLETS |= {
@@ -221,7 +217,7 @@ TRUSTED_OUTLETS |= {
     "Hellenic Shipping News", "Maritime Executive",
 }
 OFFICIAL = {"U.S. Department of the Treasury", "Treasury", "IMF", "UN News", "OFAC", "OFSI",
-            "U.S. Department of State", "U.S. Central Command"}
+            "U.S. Department of State", "U.S. Central Command", "UKMTO", "EIA"}
 # Headline-only Google News index links to Tier-1 outlets inherit B reliability but are credibility-capped at 3 (B3).
 RELIABLE = {
     "Reuters": "B3", "AP News": "B3", "Associated Press": "B3",
@@ -237,7 +233,7 @@ RELIABLE = {
     "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
     "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
     "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1", "IMF": "A2", "UN News": "A2",
-    "U.S. Department of State": "A2", "U.S. Central Command": "A2",
+    "U.S. Department of State": "A2", "U.S. Central Command": "A2", "UKMTO": "A1", "EIA": "A2",
 }
 SRC_ALIAS = {
     "Arab Times Kuwait": "Arab Times", "Iraqi News": "IraqiNews",
@@ -353,13 +349,15 @@ SPONSORED = re.compile(
 # from the wire (think-tank and analysis items keep their own question headlines; see wire_noise).
 WIRE_NOISE = re.compile(
     r"^(?:what (?:is|are|was|we know)|who (?:is|are|was)|explainer|explained|profile|obituary|in (?:pictures|photos)|"
-    r"watch|video|listen|podcast|quiz|timeline)\b[:\s]"
+    r"watch|video|listen|podcast|quiz|timeline|today on\b|trending middle east\b|in the news today\b|"
+    r"(?:morning|evening|daily) wrap\b)\b[:\s]?"
     r"|\b(?:what to know|all you need to know|everything (?:you need to|we) know|what we know(?: so far)?|explained)\s*[:?.]?\s*$"
     r"|^FirstFT\b|\bnewsletter\b|^(?:world )?news in brief\b|^(?:morning|evening|weekend|daily) (?:brief|briefing|edition)\b"
     r"|\b(?:unearthed|archaeolog\w*|excavat\w*|medieval|ancient (?:city|tomb|temple|church|site)|fossils?)\b"
     r"|\b(?:hanukkah|christmas (?:tree|market|lights?|eve)|diwali|candle[- ]lightings?)\b"
     r"|\b(?:flying taxis?|air taxis?)\b|\bmilitary spectacle\b",
     re.I)
+PODCAST_SUMMARY = re.compile(r"^\s*(?:Today on Trending Middle East\b|Welcome to .{0,50}\bpodcast\b)", re.I)
 OBITUARY = re.compile(r"\b(?:dies|died|passes away|passed away|laid to rest)\b", re.I)
 
 
@@ -466,16 +464,30 @@ def judicial_followup(title):
     return bool(prior or re.search(r"\barrest warrants?\b", title, re.I))
 
 
-ROAD_INCIDENT = re.compile(r"\b(?:(?:bus|truck|lorry|vehicle|road|traffic|highway) (?:collision|crash|accident)|(?:lorry|bus|truck) (?:hits|collides with) (?:a )?(?:bus|truck|lorry))\b", re.I)
-ATTACK_CONTEXT = re.compile(r"\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush)\w*\b", re.I)
+ROAD_INCIDENT = re.compile(
+    r"\b(?:(?:bus|truck|lorry|vehicle|car|van|road|traffic|highway|motorway)(?:[- ](?:bus|truck|lorry|car|van))?\s+"
+    r"(?:collision|crash(?:es)?|accident|pile-?up)|(?:road|highway|street)\s+accident|"
+    r"(?:lorry|bus|truck)\s+(?:hits|collides with|crashes into)\s+(?:a\s+)?(?:bus|truck|lorry|car|van))\b",
+    re.I,
+)
+CIVIL_DISASTER = re.compile(
+    r"\b(?:(?:building|storey|story|roof|bridge|wall|mine|shaft|tunnel|crane)\s+(?:partially\s+)?collaps\w*|"
+    r"miners?\s+(?:killed|trapped|dead|die)\b.{0,35}\b(?:collapse|shaft|mine)|industrial\s+accident)\b",
+    re.I,
+)
+ATTACK_CONTEXT = re.compile(r"\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush|shelling|strike[sd]?)\w*\b", re.I)
 
 
 def road_incident(title):
-    return ROAD_INCIDENT.search(title) and not ATTACK_CONTEXT.search(title)
+    return bool(ROAD_INCIDENT.search(title or "") and not ATTACK_CONTEXT.search(title or ""))
+
+
+def civil_disaster(title):
+    return bool(CIVIL_DISASTER.search(title or "") and not ATTACK_CONTEXT.search(title or ""))
 
 
 def report_tag(title, desc):
-    if road_incident(title):
+    if road_incident(title) or civil_disaster(title):
         return "Humanitarian"
     if judicial_followup(title):
         return "Politics"
@@ -943,9 +955,39 @@ def note_health(f, health, now, ok, error=""):
         h.update({"fails": 0, "lastOk": iso(now), "next": None, "error": ""})
     else:
         fails = int(h.get("fails") or 0) + 1
-        rest = 0 if fails < 2 else min(15 * 2 ** (fails - 2), 360)
+        cap = 720 if (fails >= 5 and f[0] in FALLBACK_HOSTS) else 360
+        rest = 0 if fails < 2 else min(15 * 2 ** (fails - 2), cap)
         h.update({"fails": fails, "error": error[:120], "next": iso(now + timedelta(minutes=rest)) if rest else None})
     health[k] = h
+
+
+UKMTO_FEED = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
+UKMTO_URL = "https://www.ukmto.org/recent-incidents"
+
+
+def _parse_ukmto(body):
+    """Parse UKMTO JSON incident notices into standard feed entry dicts."""
+    documents = json.loads(body)
+    if not isinstance(documents, list):
+        raise ValueError("Not a UKMTO incident list")
+    out = []
+    for record in documents:
+        if not isinstance(record, dict) or record.get("incidentIssuer") != "UKMTO":
+            continue
+        number = record.get("incidentNumber")
+        key = str(record.get("sitecoreId") or "").strip()
+        created = str(record.get("utcDateCreated") or "").strip()
+        place = clean(record.get("place"), 85)
+        kind = clean(record.get("incidentTypeName"), 55)
+        if not (number and key and created and place and kind):
+            continue
+        details = clean(record.get("otherDetails"), 300)
+        warning = re.search(r"UKMTO WARNING (\d{1,3}-\d{2})", details, re.I)
+        shown = f" #{number}" if isinstance(number, int) and 0 < number < 1000 else (f" {warning[1]}" if warning else "")
+        title = f"UKMTO{shown} · {kind} · {place}"
+        link = f"{UKMTO_URL}?incident={key}"
+        out.append({"title": title, "link": link, "date": created, "desc": details, "snippet": details})
+    return out
 
 
 # The English Asharq feed sometimes ends with this empty analytics tag
@@ -979,11 +1021,14 @@ def get(f, cache=None, *, retry_truncated=True):
         with response:
             body = bounded_decompress(read_capped(response, MAX_BODY_BYTES),
                                       response.headers.get("Content-Encoding", "").lower())
-            if f[:2] == ("Asharq Al-Awsat", "https://english.aawsat.com/feed") and response.geturl() == f[1]:
-                end = body.rfind(b"</rss>", -512)
-                if end >= 0 and ASHARQ_BEACON.fullmatch(body, end + 6):
-                    body = body[:end + 6]
-            entries = parse(body)
+            if f[1] == UKMTO_FEED:
+                entries = _parse_ukmto(body)
+            else:
+                if f[:2] == ("Asharq Al-Awsat", "https://english.aawsat.com/feed") and response.geturl() == f[1]:
+                    end = body.rfind(b"</rss>", -512)
+                    if end >= 0 and ASHARQ_BEACON.fullmatch(body, end + 6):
+                        body = body[:end + 6]
+                entries = parse(body)
             cache.clear()
             if entries and f[0] != "GN" and response.geturl() == f[1]:
                 for header in ("ETag", "Last-Modified"):
@@ -1058,6 +1103,9 @@ def collapse_report_sections(items):
 
 
 def publisher_entry(source, entry):
+    # Jordan News stamps Amman local time (UTC+3) with "GMT"; correct offset so fresh posts are not rejected as future.
+    if source == "Jordan News" and isinstance(entry.get("date"), str) and entry["date"].endswith(" GMT"):
+        return dict(entry, date=entry["date"][:-4] + " +0300")
     # This publisher emits legacy links even in its HTTPS feed.
     if source == "Yemen Online" and re.fullmatch(
             r"http://yemenonline\.info/[A-Za-z0-9%-]+/[0-9]+", entry.get("link") or ""):
@@ -1233,7 +1281,7 @@ def collect(now, health, background=None):
                 if not reader_safe_title(title) or not editorial_keep(title, src):
                     excluded["editorial"] += 1
                     continue
-                if wire_noise(title, lab):
+                if wire_noise(title, lab) or (desc and PODCAST_SUMMARY.search(desc)):
                     excluded["features"] += 1
                     if background is not None and wire_background(title, lab) and relevance_keep(title, src, it.get("link", ""), desc, lab):
                         background.append(background_row({"title": title, "source": src, "url": it.get("link", ""),
@@ -1288,7 +1336,7 @@ than also not no up out off how why what who when where which while report repor
 
 @lru_cache(maxsize=4096)
 def title_tokens(title):
-    words = re.findall(r"[a-z0-9]+", title.lower().replace("'s ", " "))
+    words = re.findall(r"[a-z0-9]+", re.sub(r"['’]s\b", "", (title or "").lower()))
     return frozenset(w[:-1] if len(w) > 4 and w.endswith("s") else w for w in words if len(w) > 2 and w not in STOP)
 
 
@@ -1983,6 +2031,20 @@ def load_gazetteer(path=None):
     return g
 
 
+def _strip_dateline(text):
+    """Remove leading wire datelines ('KUWAIT CITY, Dec 22:', 'DUBAI, Dec 22 (Reuters) -') before geo tagging."""
+    if not text:
+        return ""
+    # Only strip when the prefix looks like an uppercase city or explicitly includes a month+day / agency.
+    m = re.match(
+        r"^\s*(?:[A-Z][A-Z\s.'-]{2,28}(?:,\s*[A-Z][a-z]{2,9}\s+\d{1,2})?(?:\s*\([^)]{2,25}\))?\s*[:–—-]+\s*|"
+        r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2},\s*[A-Z][a-z]{2,9}\s+\d{1,2}(?:\s*\([^)]{2,25}\))?\s*[:–—-]+\s*|"
+        r"\((?:Reuters|AP|AFP|WAM|KUNA|SPA|QNA|BNA|ONA)\)\s*[:–—-]*\s*)+",
+        text,
+    )
+    return text[m.end():] if m else text
+
+
 def tag_geo(title, summary="", gaz=None):
     """Countries (ISO2) and entities named in a headline and summary. Title mentions rank first."""
     gaz = gaz or load_gazetteer()
@@ -1990,7 +2052,8 @@ def tag_geo(title, summary="", gaz=None):
         return [], []
     score, order = {}, 0
     ents = {}
-    for text, w in ((title or "", 0), (summary or "", 1)):
+    clean_sum = _strip_dateline(summary or "")
+    for text, w in ((title or "", 0), (clean_sum, 1)):
         for pos, kind, key in gaz.scan(text):
             order += 1
             if kind == "c":
@@ -2056,8 +2119,8 @@ SUBORDINATE = re.compile(r"\s*,?\s+(?:despite|amid|amidst|in the wake of|even as
 # A denial, warning, vow or appeal is a reaction to an event, not the event. It is capped at 2 when the reaction verb
 # comes before any act, unless the headline also reports a completed act ("... day after hitting a tower").
 REACTION = re.compile(
-    r"\b(?:den(?:y|ies|ied)|rejects?|dismiss(?:es|ed)?|refutes?|vows?|vowed|pledges?|warns?|warned|threatens?|threatened|"
-    r"urges?|calls? (?:for|on)|demands?)\b", re.I)
+    r"\b(?:den(?:y|ies|ied)|rejects?|dismiss(?:es|ed)?|refutes?|vows?|vowed|pledges?|promises?|promised|swears?|swore|"
+    r"warns?|warned|threatens?|threatened|urges?|calls? (?:for|on)|demands?)\b", re.I)
 COMPLETED_ACT = re.compile(
     r"\b(?:after|following)\s+(?:\w+\s+){0,3}(?:hitting|striking|attacking|attacks?|strikes?|bombing|shelling|downing|killing)\b", re.I)
 CLAIM = re.compile(r"\b(?:claims?|claimed|alleges?|alleged|purportedly|accus(?:es|ed|ing|e)|accusations?)\b", re.I)
@@ -2140,7 +2203,9 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         level = min(level, 3)
     if (CORPORATE.search(text) or OPINION.search(text)) and not casualty_count(text):
         level = min(level, 2)
-    if road_incident(full) or (DISASTER.search(text) and not kinetic):
+    if road_incident(full) or civil_disaster(full):
+        level = min(level, 2)
+    elif DISASTER.search(text) and not kinetic:
         level = min(level, 3)
     if GOODS_SMUGGLING.search(text) and not ARMS.search(text):
         level = min(level, 2)
@@ -2213,9 +2278,17 @@ def _idf_table(items):
     return {tkn: math.log(1 + n / c) for tkn, c in df.items()}
 
 
+EVENT_SYNONYMS = {
+    "vows": "vow", "vowed": "vow",
+    "promise": "vow", "promises": "vow", "promised": "vow",
+    "pledge": "vow", "pledges": "vow", "pledged": "vow",
+    "revenge": "retaliate", "retaliation": "retaliate", "retaliatory": "retaliate",
+}
+
+
 def event_tokens(title):
     # Normalize only for event comparison. Preserve titles and story IDs.
-    tokens = title_tokens(title)
+    tokens = frozenset(EVENT_SYNONYMS.get(t, t) for t in title_tokens(title))
     if "detention" in tokens and tokens & {"centre", "center", "facility", "camp"}:
         tokens = tokens | {"prison"}
     if tokens & {"tanker", "ship", "vessel"} and tokens & {"crew", "sailor", "seafarer"}:
@@ -2491,8 +2564,12 @@ def grade_mix(members):
 
 # A headline that bundles several stories ("Middle East conflict: Eisenkot replaces Netanyahu as Israel PM;
 # Saudi Arabia-Houthi strikes escalate") can be filed with either story but should not be the one it leads.
-ROUNDUP_TITLE = re.compile(r";\s|\band other (?:middle east|mideast|regional|world|gulf) news\b|"
-                           r"\bnews (?:roundup|round-up|wrap)\b|,\s*(?:and\s+)?more\s*$", re.I)
+ROUNDUP_TITLE = re.compile(
+    r";\s|\band other (?:middle east|mideast|regional|world|gulf) news\b|"
+    r"\bnews (?:roundup|round-up|wrap)\b|,\s*(?:and\s+)?more\s*$|"
+    r",\s+(?:UN|US|U\.S\.|UK|EU|China|Russia|Iran|Israel|Lebanon|Syria|Iraq|Saudi|Egypt)\s+(?:picks?|passes?|approves?|arrests?|hits?|strikes?|kills?|says?)\b",
+    re.I,
+)
 
 
 def select_events(ranked, limit):
@@ -2549,6 +2626,17 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         # Severity comes from credible reporting: a partisan, state, commentary or secondary aggregator headline cannot set it alone.
         credible = [m for m in members if m.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(m)] or members
         sev = max(int(m.get("severity") or 1) for m in credible)
+        non_attack_accident = (
+            not any(ATTACK_CONTEXT.search(m.get("title", "")) for m in members)
+            and (
+                road_incident(lead.get("title", "")) or civil_disaster(lead.get("title", ""))
+                or sum(1 for m in members if road_incident(m.get("title", "")) or civil_disaster(m.get("title", ""))) * 2 >= len(members)
+            )
+        )
+        if non_attack_accident:
+            sev = min(sev, 2)
+        elif ROUNDUP_TITLE.search(lead.get("title", "")) and len(members) == 1:
+            sev = min(sev, 2)
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in members)
@@ -2573,7 +2661,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         countries = tally("countries")[:MAX_COUNTRIES]
         entities = tally("entities")[:MAX_ENTITIES]
         theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
-        tag_ = (tally("tag") or [lead.get("tag") or ""])[0]
+        tag_ = "Humanitarian" if non_attack_accident else (tally("tag") or [lead.get("tag") or ""])[0]
         material = material_kind(members, countries, theatre, tag_, sev, profile, lead=lead)
         assigned = any(m.get("theatreAssigned", True) for m in members)
         exposure = exposure_of(countries, theatre, tag_, assigned, lead.get("title", ""))
@@ -2972,6 +3060,7 @@ def refresh_headlines():
         try:
             import regional_news
             feed["regional"] = regional_news.collect(now, get, to_utc, canonical_url, blocked=blocked)
+            regional_news.attach_to_events(feed["events"], feed["regional"])
         except Exception as error:
             print(f"Regional headlines unavailable: {type(error).__name__}", file=sys.stderr)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)

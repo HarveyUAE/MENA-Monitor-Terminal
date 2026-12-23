@@ -170,7 +170,17 @@ def _lead(row, now):
             names = [name.lower() for name in re.findall(
                 r"\b(?:[Tt]anker|[Vv]essel|[Ss]hip) ([A-Z][\w-]*(?: [A-Z][\w-]*){0,2}) "
                 r"(?:was |is )?(?:seized|struck|attacked|detained|hijacked)\b", title)]
-        if not (ships or names or imos or notices) or max(map(len, (ships, names, imos))) > 1:
+        if not (ships or names or imos or notices):
+            # Named strategic facility strike in the same explicit location within 12h.
+            fac = re.findall(r"\b(air\s?base|airbase|refinery|oil terminal|power plant|pipeline|embassy|patriot|radar)\b", t)
+            atk = re.findall(r"\b(?:" + ACTIONS["attack"] + r")\b", t)
+            multi_clause = bool(re.search(r"\b(?:and|while|also)\b.{0,25}\b(?:" + ACTIONS["attack"] + r")\b", t))
+            if len(set(fac)) == 1 and atk and not multi_clause and not re.search(r"\b(?:trade|prices?|rates?|shares?|traffic)\b", t):
+                facts["action"] = "facility-strike"
+                facts["facility"] = re.sub(r"\s+", " ", fac[0]).replace("air base", "airbase")
+                return Lead(row["eventKey"], title, stamp.timestamp(), facts, set(countries), set(actors))
+            return None
+        if max(map(len, (ships, names, imos))) > 1:
             return None
         if re.search(r"\b(?:refinery|terminal|base|hospital|airport|warehouse|power plant|pipeline|"
                      r"trade|prices?|rates?|shares?|traffic|crew change|attackers?)\b", t):
@@ -243,6 +253,10 @@ def _pair(a, b, edges):
     place = left["place"].title().replace(" Of ", " of ")
     action = left["action"]
     ai = frozenset((title_hash(a.title), title_hash(b.title))) in edges
+    if action == "facility-strike":
+        if "facility" not in common:
+            return None
+        return "possible", f"{place} {left['facility']} strike reported in separate headlines", ai
     if action == "talks" and ai and elapsed <= 6 * 3600:
         return "possible", f"{' and '.join(left['people'])} in talks on {place}", True
     if action == "assassination" and ai and elapsed <= 3600:

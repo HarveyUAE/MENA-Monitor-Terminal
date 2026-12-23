@@ -100,6 +100,9 @@
     const FACETS = [
       ["hours", s => s.hours, s => s.start ? window.MenaNewsCoverage.range(s.start, s.hours) :
         s.hours === 1 ? "Last hour" : "Last " + s.hours + " hours", { hours: 0, start: 0 }],
+      ["exp", s => s.exp === "gulf", () => "Gulf Direct", { exp: "all" }],
+      ["lens", s => s.lens === "energy", () => "Energy & Shipping", { lens: "" }],
+      ["confirmedOnly", s => s.confirmedOnly, () => "Confirmed only", { confirmedOnly: false }],
       ["tag", s => s.tag !== "All", s => topicLabel(s.tag), { tag: "All" }],
       ["country", s => s.country !== "all", s => env.countryName(s.country), { country: "all" }],
       ["label", s => s.label !== "all", s => s.label + " sources", { label: "all" }],
@@ -117,6 +120,11 @@
         b.setAttribute("aria-pressed", String(b.dataset.triage === shown));
         if (b.dataset.triage === "signal") { b.disabled = headline; b.title = headline ? "Signal applies to Stories. The Wire lists every story." : "Severity 3 and up includes unverified claims. Severity 2 requires two independent reporting origins."; }
       });
+      const lensBox = $("newsLenses");
+      if (lensBox) {
+        const lensOn = { gulf: state.exp === "gulf", energy: state.lens === "energy", confirmed: state.confirmedOnly, "6h": state.hours === 6 && !state.start, primary: state.primaryOnly };
+        lensBox.querySelectorAll("[data-lens]").forEach(b => b.setAttribute("aria-pressed", String(!!lensOn[b.dataset.lens])));
+      }
       if ($("nctry").value !== state.country) $("nctry").value = state.country;
       const hours = $("nHours");
       hours.querySelector('[value="fixed"]')?.remove();
@@ -124,7 +132,7 @@
       hours.value = state.start ? "fixed" : String(state.hours);
       $("ntag").value = state.tag;
       $("nlab").value = state.label;
-      $("nevid").value = state.multi ? "multi" : state.primaryOnly ? "primary" : "any";
+      $("nevid").value = state.confirmedOnly ? "confirmed" : state.multi ? "multi" : state.primaryOnly ? "primary" : "any";
       $("nHideAgg").checked = state.hideAgg;
       const query = state.q.trim();
       $("newsArchive").hidden = query.length < 3 || query.length > 100 || query.split(/\s+/).length > 8 ||
@@ -340,7 +348,7 @@
         cap = pageSize();
       }
       syncFilters();
-      coverage.refresh();
+      coverage.refresh(state.tag);
       const live = headline, news = env.getNews();
       const saved = state.triage === "saved";
       $("newsBriefingMode").setAttribute("aria-pressed", String(!live && !saved));
@@ -566,6 +574,23 @@
       const tr = e.target.closest("[data-triage]");
       if (tr) apply({ triage: tr.dataset.triage });
     });
+    $("newsLenses")?.addEventListener("click", e => {
+      const b = e.target.closest("[data-lens]");
+      if (!b) return;
+      const k = b.dataset.lens;
+      if (k === "gulf") apply({ exp: state.exp === "gulf" ? "all" : "gulf" });
+      else if (k === "energy") apply({ lens: state.lens === "energy" ? "" : "energy" });
+      else if (k === "confirmed") apply({ confirmedOnly: !state.confirmedOnly });
+      else if (k === "6h") apply({ hours: state.hours === 6 && !state.start ? 0 : 6, start: 0 });
+      else if (k === "primary") apply({ primaryOnly: !state.primaryOnly });
+    });
+    $("newsMix")?.addEventListener("click", e => {
+      const b = e.target.closest("[data-rail-topic]");
+      if (!b) return;
+      const next = b.dataset.railTopic;
+      apply({ tag: state.tag === next ? "All" : next });
+      if (feed.getBoundingClientRect().top < 50) feed.scrollIntoView({ block: "start" });
+    });
     $("newsActive").addEventListener("click", e => {
       const b = e.target.closest("[data-clear]");
       if (!b) return;
@@ -580,7 +605,7 @@
       else if (id === "ntag") apply({ tag: e.target.value });
       else if (id === "nlab") apply({ label: e.target.value });
       else if (id === "nctry") apply({ country: e.target.value });
-      else if (id === "nevid") apply({ multi: e.target.value === "multi", primaryOnly: e.target.value === "primary" });
+      else if (id === "nevid") apply({ confirmedOnly: e.target.value === "confirmed", multi: e.target.value === "multi", primaryOnly: e.target.value === "primary" });
       else if (id === "nHideAgg") apply({ hideAgg: e.target.checked });
     });
     $("nfilToggle").addEventListener("click", e => {

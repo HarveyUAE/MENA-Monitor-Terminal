@@ -22,7 +22,7 @@ DATA = ROOT / "data"
 VERSION = 1
 GN = " (via Google News)"
 MAX_TIMELINE = 8
-INDEX_BUDGET = 200_000
+INDEX_BUDGET = 360_000
 MAX_MARKETS = 4
 ARABIC = re.compile(r"[؀-ۿݐ-ݿ]")
 CORRECTION = re.compile(r"\b(?:correction|corrects?|corrected|retracts?|retracted|clarif(?:ies|ied|ication)|"
@@ -318,7 +318,7 @@ def annotate_feed(feed):
 
 EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
                 "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
-                "primaryRecords", "arabicCount", "material", "digestEligible", "note")
+                "primaryRecords", "arabicCount", "regionalLinks", "material", "digestEligible", "note")
 # The reader resolves milestones from these reports. Keep theatre for brief_fallback
 # and attribution for reviewed updates. Per-report filter tags, country lists and
 # severity already travel in feed.json, which is what the filters use.
@@ -332,11 +332,10 @@ def slim_development(event):
 
 
 def compact_index(doc):
-    """Keep every event and attributed summary in the first download.
+    """Keep every event, attributed summary, core risk metadata, and priority notes/timelines in the first download.
 
-    The full feed already supplies the complete timelines, reports, notes and
-    ranking inputs. On a large edition duplicate only the fields used by
-    news-index.js, then fit complete timelines in priority order.
+    The full feed still supplies the full report body and archive inputs. On a large edition keep the fields used by
+    news-index.js and Story Cards/Reader, then fit complete timelines and grounded notes in priority order.
     """
     def size(value):
         return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode())
@@ -345,8 +344,9 @@ def compact_index(doc):
         return doc
     rows = []
     for event in doc["events"]:
-        row = {k: event[k] for k in ("key", "eventId", "title", "last", "summary", "impact",
-                                    "primaryRecords", "arabicCount") if event.get(k)}
+        row = {k: event[k] for k in ("key", "eventId", "title", "theatre", "tag", "severity", "phase",
+                                     "exposure", "score", "last", "summary", "impact",
+                                     "primaryRecords", "arabicCount", "regionalLinks") if event.get(k) not in (None, "", [])}
         label = (event.get("evidence") or {}).get("label")
         if label:
             row["evidence"] = {"label": label}
@@ -354,7 +354,7 @@ def compact_index(doc):
     slim = {**doc, "events": rows, "items": [], "details": "feed.json"}
     # Unusually large source records can exhaust the budget before timelines.
     # Drop redundant fields first. Never truncate a citation or detach its URL.
-    for field in ("impact", "primaryRecords", "evidence"):
+    for field in ("regionalLinks", "impact", "primaryRecords", "evidence"):
         if size(slim) < INDEX_BUDGET:
             break
         for row in rows:
@@ -379,6 +379,15 @@ def compact_index(doc):
             positions.update(pending)
             slim["items"].extend(extra)
             row["timeline"] = timeline
+            used += cost
+    # Fit grounded AI notes (needed for card "Why it matters" and instant Reader) in priority order while budget remains.
+    for row, event in zip(rows, doc["events"]):
+        note = event.get("note")
+        if not isinstance(note, dict) or not (note.get("why") or note.get("summary")):
+            continue
+        cost = size({"note": note}) - 1
+        if used + cost < INDEX_BUDGET:
+            row["note"] = note
             used += cost
     return slim
 

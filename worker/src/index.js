@@ -474,7 +474,7 @@ export const WIRE_FEEDS = [
   ["Anadolu Agency", "https://www.aa.com.tr/en/rss/default?cat=middle-east", "state", "C3"],
   ["The Jerusalem Post", "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx", "regional", "B3"],
   ["Doha News", "https://dohanews.co/feed/", "regional", "B3"],
-  ["The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3", "The National — all sections"],
+  ["Gulf Business", "https://gulfbusiness.com/feed/", "business", "B3"],
   ["Amwaj.media", "https://amwaj.media/rss", "regional", "B3"],
   ["The New Arab", "https://www.newarab.com/rss", "regional", "C3"],
   ["Middle East Eye", "https://www.middleeasteye.net/rss", "partisan", "C3"],
@@ -503,21 +503,21 @@ export const WIRE_FEEDS = [
 ];
 const TRUSTED = new Set(["Reuters", "AP News", "Associated Press", "AFP", "Bloomberg", "Financial Times", "The Wall Street Journal",
   "The New York Times", "The Washington Post", "The Guardian", "BBC", "BBC News", "CNN", "Politico", "Axios", "Al Jazeera English",
-  "Al-Monitor", "Asharq Al-Awsat", "ASHARQ AL-AWSAT English", "Arab News", "The National", "Gulf News", "Khaleej Times", "Zawya",
+  "Al-Monitor", "Asharq Al-Awsat", "ASHARQ AL-AWSAT English", "Arab News", "The National", "Gulf News", "Gulf Business", "Khaleej Times", "Zawya",
   "Al Arabiya English", "Saudi Gazette", "The Peninsula", "Kuwait Times", "Jordan Times", "L'Orient Today", "Rudaw", "The New Arab",
   "Middle East Eye", "Iran International", "IranWire", "Ahram Online", "Hurriyet Daily News", "Daily Sabah", "Anadolu Agency",
   "Libya Herald", "Sudan Tribune", "Radio Dabanga", "Enab Baladi", "Kurdistan24", "Hellenic Shipping News", "Maritime Executive", "The Arab Weekly", "The Times of Israel", "Times of Israel",
   "Haaretz", "Ynetnews", "The Jerusalem Post", "The Defense Post", "Breaking Defense", "Lloyd's List", "TradeWinds", "Splash247",
   "gCaptain", "S&P Global", "Argus Media", "MEES", "AGBI", "Arabian Business", "Semafor", "UN News",
   "ECFR", "Stimson Center", "World Politics Review", "Geopolitical Monitor", "Responsible Statecraft", "War on the Rocks", "The Diplomat",
-  "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI"]);
-const OFFICIAL_WIRE = new Set(["UN News", "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI"]);
+  "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI", "UKMTO", "EIA"]);
+const OFFICIAL_WIRE = new Set(["UN News", "U.S. Department of the Treasury", "Treasury", "OFAC", "OFSI", "UKMTO", "EIA"]);
 const RELIABLE = {"Reuters": "B3", "AP News": "B3", "Associated Press": "B3", "Bloomberg": "B3", "Financial Times": "B3",
   "Asharq Al-Awsat": "B3", "ASHARQ AL-AWSAT English": "B3", "Arab News": "B3", "The National": "B3", "Al-Monitor": "B3",
   "Khaleej Times": "B3", "Zawya": "B3", "The Times of Israel": "B3", "The Jerusalem Post": "B3", "The Guardian": "B3", "The Washington Post": "B3",
   "ECFR": "B3", "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
   "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
-  "UN News": "A2", "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1"};
+  "UN News": "A2", "U.S. Department of the Treasury": "A1", "Treasury": "A1", "OFAC": "A1", "OFSI": "A1", "UKMTO": "A1", "EIA": "A2"};
 const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq Al-Awsat", "Asharq Al-Awsat English": "Asharq Al-Awsat",
   "Asharq Al-Awsat - English": "Asharq Al-Awsat", "Anadolu Ajansı": "Anadolu Agency", "Hürriyet Daily News": "Hurriyet Daily News",
   "Jerusalem Post": "The Jerusalem Post", "JPost": "The Jerusalem Post", "Times of Israel": "The Times of Israel",
@@ -585,12 +585,13 @@ const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone (?:strike|at
   ["Politics", /\b(minister\w*|diplomat\w*|embassy|ambassador|UN\b|United Nations|coalition|election\w*|parliament|Knesset|court|ruling|cabinet|government|president|prime minister|crown prince|emir|king|protest\w*|confidence vote|legal status|deport\w*|visa\w*|PM\b|premier|leader\w*|presidents?|presidential|foreign minister|FM\b|handover|takes power|in office|appointment|mayors?|congratulat\w*|Security Council|state (?:probe|inquiry)|ouster|ousts?|unseat\w*|topples?|regime|transition|Hezbollah|lawmakers|Congress|midterms?|delegation|reinstat\w*|administrative detention|rights\b|annex\w*|sovereignty|White House)\b/gi]];
 // Same as SPONSORED, WIRE_NOISE and wire_noise() in scripts/fetch_feeds.py: features, explainers and paid posts are not events.
 const SPONSORED = /\b(?:sponsored content|sponsored|advertorial|partner content|paid (?:post|content))\s*$|\s[-|–—:]\s*(?:sponsored|advertising|advertorial|partner content|paid (?:post|content))\b/i;
-const WIRE_NOISE = new RegExp(String.raw`^(?:what (?:is|are|was|we know)|who (?:is|are|was)|explainer|explained|profile|obituary|in (?:pictures|photos)|watch|video|listen|podcast|quiz|timeline)\b[:\s]` +
+const WIRE_NOISE = new RegExp(String.raw`^(?:what (?:is|are|was|we know)|who (?:is|are|was)|explainer|explained|profile|obituary|in (?:pictures|photos)|watch|video|listen|podcast|quiz|timeline|today on\b|trending middle east\b|in the news today\b|(?:morning|evening|daily) wrap\b)\b[:\s]?` +
   String.raw`|\b(?:what to know|all you need to know|everything (?:you need to|we) know|what we know(?: so far)?|explained)\s*[:?.]?\s*$` +
   String.raw`|^FirstFT\b|\bnewsletter\b|^(?:world )?news in brief\b|^(?:morning|evening|weekend|daily) (?:brief|briefing|edition)\b` +
   String.raw`|\b(?:unearthed|archaeolog\w*|excavat\w*|medieval|ancient (?:city|tomb|temple|church|site)|fossils?)\b` +
   String.raw`|\b(?:hanukkah|christmas (?:tree|market|lights?|eve)|diwali|candle[- ]lightings?)\b` +
   String.raw`|\b(?:flying taxis?|air taxis?)\b|\bmilitary spectacle\b`, "i");
+const PODCAST_SUMMARY = /^\s*(?:Today on Trending Middle East\b|Welcome to .{0,50}\bpodcast\b)/i;
 const OBITUARY = /\b(?:dies|died|passes away|passed away|laid to rest)\b/i;
 function sportsFeature(title) {
   return /\b(?:pitch[- ]inva(?:sions?|ders?)|invad(?:e[sd]?|ing) (?:the |a )?(?:football |soccer |cricket )?pitch)\b/i.test(title) &&
@@ -734,14 +735,15 @@ export function wireItems(feed, entries, now = Date.now()) {
     }
     const summary = name === "GN" ? "" : wireSummary(e);
     const snippet = name === "GN" || !e.snippet ? "" : wireSummary({...e,desc:e.snippet},400);
-    if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || wireNoise(title, lab) || !relevanceKeep(title, source, e.link, summary)) continue;
+    if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || wireNoise(title, lab) || (summary && PODCAST_SUMMARY.test(summary)) || !relevanceKeep(title, source, e.link, summary)) continue;
     const proceedings = judicialFollowup(title);
-    const collision = /\b(?:(?:bus|truck|lorry|vehicle|road|traffic|highway) (?:collision|crash|accident)|(?:lorry|bus|truck) (?:hits|collides with) (?:a )?(?:bus|truck|lorry))\b/i.test(title) &&
-      !/\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush)\w*\b/i.test(title);
-    const tag = proceedings ? "Politics" : collision ? "Humanitarian" : infrastructureDecision(title) ? "Markets" : classify(title, TAGS, "Other");
+    const attackCtx = /\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush|shelling|strike[sd]?)\w*\b/i.test(title);
+    const collision = !attackCtx && /\b(?:(?:bus|truck|lorry|vehicle|car|van|road|traffic|highway|motorway)(?:[- ](?:bus|truck|lorry|car|van))?\s+(?:collision|crash(?:es)?|accident|pile-?up)|(?:road|highway|street)\s+accident|(?:lorry|bus|truck)\s+(?:hits|collides with|crashes into)\s+(?:a\s+)?(?:bus|truck|lorry|car|van))\b/i.test(title);
+    const collapse = !attackCtx && /\b(?:(?:building|storey|story|roof|bridge|wall|mine|shaft|tunnel|crane)\s+(?:partially\s+)?collaps\w*|miners?\s+(?:killed|trapped|dead|die)\b.{0,35}\b(?:collapse|shaft|mine)|industrial\s+accident)\b/i.test(title);
+    const tag = proceedings ? "Politics" : (collision || collapse) ? "Humanitarian" : infrastructureDecision(title) ? "Markets" : classify(title, TAGS, "Other");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",
       url: e.link, theatre: classifyTheatre(title, summary), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
-      summary, ...(proceedings && {severity:2}), ...(snippet ? {snippet} : {}), alsoReportedBy: [], auto: true, edge: true});
+      summary, ...((proceedings || collision || collapse) && {severity:2}), ...(snippet ? {snippet} : {}), alsoReportedBy: [], auto: true, edge: true});
   }
   return rows;
 }

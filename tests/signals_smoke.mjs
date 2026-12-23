@@ -75,8 +75,7 @@ try {
     await page.waitForSelector('.briefing-link a');
     await fits();
     await page.click('#g60List h3 a');
-    await page.waitForSelector('.rd-more-detail > summary');
-    await page.click('.rd-more-detail > summary');
+    await page.waitForSelector('.rd-scorecard');
     await page.waitForSelector('.rd-links a[href^="#signals"]');
     const today = page.url();
     assert.equal(new URL(today).hash, "#overview");

@@ -28,7 +28,7 @@ test("the default state serialises to the bare route and parses back", () => {
 });
 
 test("every filter survives a serialise and parse round trip", () => {
-  const state = { hours: 6, start: now, tag: "Energy", theatre: "hormuz", label: "wire", country: "IR", triage: "unread", q: "tanker & crew / 100%", hideAgg: true, primaryOnly: true, multi: true };
+  const state = { hours: 6, start: now, tag: "Energy", theatre: "hormuz", label: "wire", country: "IR", triage: "unread", q: "tanker & crew / 100%", hideAgg: true, primaryOnly: true, multi: true, exp: "gulf", lens: "energy", confirmedOnly: true };
   for (const mode of [null, "stories", "wire"]) {
     const hash = NS.serialiseNewsRoute(state, { mode });
     assert.match(hash, /^#wires/);
@@ -149,6 +149,22 @@ test("filters: topic, theatre, country, source type, aggregators, search and rea
   d.saved.add(news[1].url);
   assert.equal(count({ triage: "saved" }), 1);
   assert.equal(count({ triage: "tier1" }), 3);
+});
+
+test("Smart Lenses filter Gulf Direct, Energy & Shipping, and Confirmed stories cleanly", () => {
+  const mk = (title, extra, ranked) => ({ lead: rep(title, extra), items: [rep(title, extra)], ranked });
+  const clusters = [
+    mk("Tanker struck in Hormuz", { theatre: "hormuz", tag: "Shipping" }, { theatre: "hormuz", exposure: "gulf-direct", evidence: { status: "confirmed", independentCount: 2 } }),
+    mk("Beirut border clashes", { theatre: "lebanon", tag: "Conflict" }, { theatre: "lebanon", exposure: "regional", evidence: { status: "claimed", partisanOnly: true, independentCount: 0 } }),
+    mk("OPEC+ holds crude quota", { theatre: "opec", tag: "Energy" }, { theatre: "opec", exposure: "transmission", evidence: { status: "confirmed", official: true } }),
+  ];
+  const news = clusters.map(c => c.lead);
+  const events = pool => clusters.filter(c => pool.some(x => x.url === c.lead.url));
+  const run = state => NS.buildStories({ news, state: { ...NS.defaultState(), triage: "all", ...state }, live: true, deps: deps({ events }) }).cl.length;
+  assert.equal(run({ exp: "gulf" }), 1);
+  assert.equal(run({ lens: "energy" }), 2);
+  assert.equal(run({ confirmedOnly: true }), 2);
+  assert.equal(NS.parseNewsRoute("#wires?exp=gulf&ev=confirmed&lens=energy").state.confirmedOnly, true);
 });
 
 test("the rail counts reports per theatre and keeps the selected theatre at zero", () => {

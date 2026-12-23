@@ -250,3 +250,15 @@ def test_listed_story_gets_priority_and_earlier_retry_within_budget():
     calls.clear()
     s.build(feed, fetch=lambda url: calls.append(url) or "", now=NOW, limit=1)
     assert calls == ["https://example.com/old"]
+
+
+def test_clean_lede_strips_bracketed_live_blog_rejects_promos_and_trims_dangling_words():
+    body = "Oil tankers rerouted around the Gulf of Oman after warnings from maritime authorities on Tuesday."
+    assert s.clean_lede("[Follow Khaleej Times live blog for the latest updates as conflict escalates since February 28]. " + body) == body
+    assert s.clean_lede("Today on Trending Middle East: our correspondents break down oil prices and Gulf diplomacy.") == ""
+    assert s.clean_lede("As tensions rise across the region, here are six key issues to watch in Gulf energy markets this week.") == ""
+    clipped = ("Commercial shippers operating across the southern Red Sea reported higher war-risk premiums "
+               "on Tuesday after maritime advisories warned of renewed attacks targeting tankers raising fears of ...")
+    cleaned = s.clean_lede(clipped)
+    assert cleaned.endswith("…")
+    assert not cleaned.endswith((" of…", " to…", " in…", " the…", " a…"))

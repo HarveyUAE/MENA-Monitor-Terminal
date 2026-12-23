@@ -82,6 +82,43 @@ def pick_place(title, lang):
     return next((name for name, pattern in LOCATION if pattern.search(text)), None)
 
 
+PLACE_THEATRE = {
+    "Hormuz": "hormuz", "Red Sea": "redsea", "Suez": "redsea", "Gaza": "gaza",
+    "Lebanon": "lebanon", "Syria": "syria", "Iraq": "iraq", "Iran": "iran",
+    "Israel": "israel", "Palestine": "gaza", "Yemen": "redsea", "Sudan": "sudan",
+    "Turkey": "turkey", "Jordan": "jordan", "Saudi Arabia": "gulf", "UAE": "gulf",
+    "Qatar": "gulf", "Kuwait": "gulf", "Bahrain": "gulf", "Oman": "gulf",
+    "Egypt": "egypt", "Libya": "libya", "Tunisia": "maghreb", "Algeria": "maghreb",
+    "Morocco": "maghreb",
+}
+
+
+def theatre_for_place(place):
+    return PLACE_THEATRE.get(place or "", "")
+
+
+def attach_to_events(events, regional_doc, limit=3):
+    """Attach up to `limit` matching-theatre original-language links to each event for reading only.
+    Never modifies evidence counts or corroboration."""
+    items = (regional_doc or {}).get("items") or []
+    by_theatre = {}
+    for row in items:
+        th = row.get("theatre") or theatre_for_place(row.get("place"))
+        if th:
+            by_theatre.setdefault(th, []).append(row)
+    for event in events or ():
+        th = event.get("theatre") or ""
+        matches = by_theatre.get(th) or []
+        if not matches:
+            event.pop("regionalLinks", None)
+            continue
+        event["regionalLinks"] = [
+            {k: r[k] for k in ("title", "url", "source", "lang", "t", "place") if r.get(k)}
+            for r in matches[:limit]
+        ]
+    return events
+
+
 def collect(now, get, to_utc, canonical_url, blocked=()):
     now = now.astimezone(timezone.utc)
     excluded = {canonical_url(url) for url in blocked}
@@ -118,7 +155,7 @@ def collect(now, get, to_utc, canonical_url, blocked=()):
                 if not published or not now - timedelta(hours=24) <= published <= now:
                     continue
                 row = dict(title=title, url=url, t=published.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                           source=source, lang=lang, place=place)
+                           source=source, lang=lang, place=place, theatre=theatre_for_place(place))
                 candidates.append((row, check))
 
     urls, titles, items = set(), set(), []

@@ -103,7 +103,14 @@ for (const scheme of ["dark", "light"]) {
       for (let el = bar.parentElement; el; el = el.parentElement)
         if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) { el.scrollTop = el.scrollHeight; break; }
     });
+    // The section menu sticks to the top in the same way: skip the rows that are scrolled underneath it.
+    await page.evaluate(() => {
+      const edge = document.querySelector("#storyReader .rd-jumps")?.getBoundingClientRect().bottom || 0;
+      for (const row of document.querySelectorAll("#storyReader .rd-out-reports li"))
+        if (row.getBoundingClientRect().top < edge) row.setAttribute("data-under-nav", "");
+    });
     await axe(page, L("reader"), "#storyReader");
+    await page.evaluate(() => document.querySelectorAll("#storyReader [data-under-nav]").forEach(el => el.removeAttribute("data-under-nav")));
     await page.keyboard.press("Escape");
     // No wait: the opener holds focus the moment Esc is handled.
     assert.ok(await title.evaluate(el => document.activeElement === el), "focus is back on the card immediately");

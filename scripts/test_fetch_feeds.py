@@ -1482,3 +1482,84 @@ def test_reprint_does_not_supply_second_origin_for_assessment_or_timeline():
     assert not evidence_ok(rows[:2])
     assert evidence_ok(rows)
     assert [mark[0] for mark in milestones(rows).values()] == ["first", "update", "confirmation"]
+
+
+def test_road_crashes_and_civil_disasters_stay_humanitarian_and_capped():
+    cases = [
+        "Sharjah truck-bus crash kills 12, injures 31: Latest updates on Emirates Road accident",
+        "12 killed, 31 injured as truck crashes into bus on Sharjah’s Emirates Road",
+        "UAE's Sharjah road accident kills 12: police",
+        "Three-storey building collapses in Turkey's Gaziantep killing 5",
+        "Gold mine shaft collapse kills 14 miners in Sudan's Kassala",
+    ]
+    for title in cases:
+        assert F.report_tag(title, "") == "Humanitarian", title
+        assert F.severity_of(title, "") <= 2, title
+    # Cluster guard: a vaguer collision headline must not lift a road crash cluster to Conflict / Sev 4.
+    rows = [
+        item("Sharjah truck-bus crash kills 12, injures 31", "Gulf News", "https://example.org/a", _ts=NOW, eventKey="crash"),
+        item("12 dead in Sharjah collision", "Khaleej Times", "https://example.org/b", _ts=NOW, eventKey="crash"),
+    ]
+    for r in rows:
+        r["tag"] = F.report_tag(r["title"], "")
+    event, = F.build_events([{"identity": None, "members": rows}], NOW)
+    assert event["tag"] == "Humanitarian" and event["severity"] <= 2
+
+
+def test_podcast_roundups_dropped_by_wire_noise_or_summary():
+    assert F.WIRE_NOISE.search("Today on Trending Middle East: Hormuz shipping & Gulf markets")
+    assert F.PODCAST_SUMMARY.search("Today on Trending Middle East, our panel discusses oil prices.")
+    feed = ("Arab News", "https://example.org/feed", "regional", "B3")
+    rows = [dict(
+        title="Iran talks and Gulf shipping update",
+        link="https://example.org/podcast-1",
+        desc="Today on Trending Middle East: our correspondents discuss regional diplomacy and markets.",
+        date=F.iso(NOW),
+    )]
+    with patch.object(F, "FEEDS", [feed]), patch.object(F, "get", return_value=(feed, rows, "")):
+        kept, _, _ = F.collect(NOW, {})
+        assert kept == []
+
+
+def test_reaction_rhetoric_severity_and_synonym_clustering():
+    a = "Iran's security chief promises revenge for 'hasty assassinations'"
+    b = "Iran vows 'painful revenge' after deadly explosion, accuses enemies of 'hasty assassinations'"
+    assert F.severity_of(a, "") <= 2
+    rows = [
+        item(a, "Reuters", "https://example.org/a", _ts=NOW, theatre="iran", countries=["IR"]),
+        item(b, "AP News", "https://example.org/b", _ts=NOW, theatre="iran", countries=["IR"]),
+    ]
+    events = F.enrich(rows, NOW)
+    assert len(events) == 1
+    assert len(events[0]["items"]) == 2
+
+
+def test_dateline_strip_prevents_country_bleed():
+    title = "Tanker Hit by Unidentified Projectile at Saudi Arabia’s Jazan Oil Terminal"
+    summary = "KUWAIT CITY, Dec 22: A commercial tanker was hit near Jazan on Tuesday, maritime sources said."
+    countries, _ = F.tag_geo(title, summary)
+    assert "SA" in countries
+    assert "KW" not in countries
+
+
+def test_jordan_news_utc3_offset_ukmto_json_and_adaptive_backoff():
+    # Jordan News stamps Amman local time (UTC+3) with "GMT".
+    fixed = F.publisher_entry("Jordan News", {"title": "Jordan energy talks", "date": "Tue, 22 Dec 2026 12:27:00 GMT", "link": "https://www.jordannews.jo/x"})
+    assert F.to_utc(fixed["date"]) == datetime(2026, 12, 22, 9, 27, tzinfo=timezone.utc)
+    # UKMTO JSON incident list converts into valid unique-URL entries.
+    payload = json.dumps([{
+        "incidentIssuer": "UKMTO", "incidentNumber": 258, "sitecoreId": "abc-123",
+        "utcDateCreated": "2026-12-22T08:00:00Z", "place": "45nm SE of Al Faw, Iraq",
+        "incidentTypeName": "Attack", "otherDetails": "UKMTO WARNING 258-26 vessel struck by projectile",
+    }]).encode()
+    [entry] = F._parse_ukmto(payload)
+    assert entry["title"] == "UKMTO #258 · Attack · 45nm SE of Al Faw, Iraq"
+    assert entry["link"] == "https://www.ukmto.org/recent-incidents?incident=abc-123"
+    assert F.canonical_url(entry["link"]) == entry["link"]
+    # Persistent failure on a fallback-covered direct feed backs off to 12 hours.
+    feed = next(f for f in F.FEEDS if f[0] == "Arab News")
+    health = {F.feed_key(feed): {"fails": 8}}
+    F.note_health(feed, health, NOW, False, "HTTPError 403")
+    assert F.to_utc(health[F.feed_key(feed)]["next"]) == NOW + timedelta(minutes=720)
+
+

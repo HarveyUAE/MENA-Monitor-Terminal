@@ -54,7 +54,8 @@
     if (!news || (news.title && news.title !== feedEvent.title) ||
         (news.last && news.last !== feedEvent.last) || (news.eventId && news.eventId !== feedEvent.eventId)) return feedEvent;
     const out = { ...feedEvent };
-    for (const key of ["impact", "summary", "primaryRecords", "arabicCount"]) if (out[key] == null && news[key] != null) out[key] = news[key];
+    for (const key of ["impact", "summary", "primaryRecords", "arabicCount", "regionalLinks",
+      "severity", "theatre", "tag", "phase", "exposure", "score"]) if (out[key] == null && news[key] != null) out[key] = news[key];
     if (news.evidence && news.evidence.label && !(feedEvent.evidence && feedEvent.evidence.label)) out.evidence = { ...feedEvent.evidence, label: news.evidence.label };
     if (!(feedEvent.timeline || []).some((entry) => entry.kind) && news.timeline && news.timeline.length) out.timeline = resolveTimeline(news, doc);
     decorated.set(feedEvent, out);
