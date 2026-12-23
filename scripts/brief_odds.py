@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Keep the figures that the daily brief and the Today ticker quote in step with their one source.
+
+The brief is written once a day; the scenario odds are reviewed every few hours by a separate job, so a brief
+that quoted "armed stalemate at 46 per cent" goes on saying so after the odds move to 51. The desk scenarios are
+the only source of those odds: this step rewrites any percentage in today's edition that the brief tied to a
+scenario case, and the likelihood word beside it, to the case's current figure.
+
+The Hormuz tile on the Today ticker was a hand-entered figure; it now reads IMF PortWatch, the same weekly count
+the brief's key numbers use.
+
+check_staleness.py calls mismatches() and kpi_mismatches() so a divergence fails the hourly check.
+"""
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+DUBAI = timezone(timedelta(hours=4))
+PERCENT = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d+)?)(\s?(?:%|per\s?cent\b|percent\b))", re.I)
+SENTENCE = re.compile(r"[^.!?]*(?:[.!?]+|$)")
+# The site's scale (index.html WEP): the first band whose floor the probability reaches.
+BANDS = [(95, "almost certain"), (80, "very likely"), (55, "likely"), (45, "roughly even chance"),
+         (20, "unlikely"), (5, "very unlikely"), (1, "almost no chance")]
+SKIP_KEYS = {"sources", "url", "urls", "src", "refs", "s", "leadRefs", "aiModel", "generatedAt", "date", "automatedNote"}
+PORTWATCH_AGE = timedelta(days=21)
+
+
+def band(prob):
+    n = max(1, min(99, prob))
+    return next(word for floor, word in BANDS if n >= floor)
+
+
+def cases(scenario_rows):
+    """Every case on the desk: its name, current probability and the probabilities it has held before."""
+    out = []
+    for row in scenario_rows or []:
+        if not (isinstance(row, list) and len(row) > 1 and isinstance(row[1], dict)):
+            continue
+        body = row[1]
+        history = [h.get("p") or {} for h in body.get("history") or [] if isinstance(h, dict)]
+        for case in body.get("cases") or []:
+            if isinstance(case, dict) and case.get("name") and isinstance(case.get("prob"), (int, float)):
+                past = {p.get(case.get("id")) for p in history} - {None}
+                out.append({"name": case["name"], "prob": case["prob"], "past": past | {case["prob"]},
+                            "pattern": re.compile(r"\b" + re.escape(case["name"]).replace(r"\ ", r"[\s-]+")
+                                                  .replace(r"\-", r"[\s-]") + r"\b", re.I)})
+    return out
+
+
+def _tied(sentence, known):
+    """(case, percentage match) pairs: each percentage goes to the nearest case named in the same sentence."""
+    named = [(m.start(), c) for c in known for m in c["pattern"].finditer(sentence)]
+    if not named:
+        return []
+    pairs = []
+    for m in PERCENT.finditer(sentence):
+        _, case = min(named, key=lambda n: abs(n[0] - m.start()))
+        if float(m.group(1)) in case["past"]:
+            pairs.append((case, m))
+    return pairs
+
+
+def _sync_text(text, known):
+    changed, out = 0, []
+    for sentence in SENTENCE.findall(text):
+        pairs = _tied(sentence, known)
+        stale = [(c, m) for c, m in pairs if float(m.group(1)) != c["prob"]]
+        if stale:
+            for case, m in sorted(stale, key=lambda p: p[1].start(), reverse=True):
+                sentence = sentence[:m.start()] + f"{case['prob']:g}{m.group(2)}" + sentence[m.end():]
+                changed += 1
+            # The likelihood word follows the figure when the sentence names one case only.
+            named = {c["name"] for c in known if c["pattern"].search(sentence)}
+            if len(named) == 1:
+                case = stale[0][0]
+                old = band(float(stale[0][1].group(1)))
+                new = band(case["prob"])
+                if old != new:
+                    guard = r"(?<!very )" if old in ("likely", "unlikely") else ""
+                    # "a roughly even chance" is the one band read as a noun, so its article goes with it.
+                    find = (r"\ba roughly even chance\b" if old == "roughly even chance"
+                            else guard + r"\b" + re.escape(old) + r"\b")
+                    put = "a roughly even chance" if new == "roughly even chance" else new
+                    sentence = re.sub(find, lambda w: _same_case(w.group(0), put), sentence, count=1, flags=re.I)
+        out.append(sentence)
+    return "".join(out), changed
+
+
+def _same_case(original, word):
+    return word[:1].upper() + word[1:] if original[:1].isupper() else word
+
+
+def sync_odds(edition, scenario_rows):
+    """Rewrite scenario percentages in one brief edition to the desk's current odds. Returns the count changed."""
+    known = cases(scenario_rows)
+    total = 0
+
+    def walk(value, key=None):
+        nonlocal total
+        if key in SKIP_KEYS:
+            return value
+        if isinstance(value, dict):
+            return {k: walk(v, k) for k, v in value.items()}
+        if isinstance(value, list):
+            return [walk(v, key) for v in value]
+        if isinstance(value, str) and PERCENT.search(value):
+            text, n = _sync_text(value, known)
+            total += n
+            return text
+        return value
+
+    if not known or not isinstance(edition, dict):
+        return 0
+    synced = walk(edition)
+    if total:
+        edition.clear()
+        edition.update(synced)
+    return total
+
+
+def mismatches(edition, scenario_rows):
+    """Sentences in the edition whose scenario percentage differs from the desk's current figure."""
+    known, found = cases(scenario_rows), []
+
+    def walk(value, key=None):
+        if key in SKIP_KEYS:
+            return
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(v, k)
+        elif isinstance(value, list):
+            for v in value:
+                walk(v, key)
+        elif isinstance(value, str):
+            for sentence in SENTENCE.findall(value):
+                for case, m in _tied(sentence, known):
+                    if float(m.group(1)) != case["prob"]:
+                        found.append(f"{case['name']}: brief says {m.group(1)}%, scenarios say {case['prob']:g}%")
+
+    if known and isinstance(edition, dict):
+        walk(edition)
+    return found
+
+
+def latest_edition(desk):
+    briefs = ((desk.get("cols") or {}).get("briefs") or []) if isinstance(desk, dict) else []
+    rows = sorted((r for r in briefs if isinstance(r, list) and len(r) > 1 and isinstance(r[1], dict)),
+                  key=lambda r: r[0], reverse=True)
+    return rows[0][1] if rows else None
+
+
+def parse_day(value):
+    try:
+        return datetime.fromisoformat(str(value)).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def hormuz_kpi(portwatch, now):
+    """The Today ticker's Hormuz tile from IMF PortWatch, or None when PortWatch has no recent week."""
+    if not isinstance(portwatch, dict):
+        return None
+    through = parse_day(portwatch.get("through"))
+    if not (portwatch.get("ok") and through and timedelta(0) <= now - through <= PORTWATCH_AGE):
+        return None
+    row = next((r for r in portwatch.get("rows") or [] if "Hormuz" in str(r.get("name"))), None)
+    if not row or not isinstance(row.get("current"), int) or not isinstance(row.get("prior"), int):
+        return None
+    when = f"{through.day} {through:%b}"
+    return {"value": str(row["current"]), "unit": " vessels/week", "label": "Hormuz transits",
+            "source": "IMF PortWatch", "url": "https://portwatch.imf.org/", "asOf": through.date().isoformat(),
+            "delta": f"All vessel types, week to {when}, against {row['prior']} the week before. PortWatch counts "
+                     "ships broadcasting their position, so it can miss transits made with transponders off.",
+            "note": f"week to {when}"}
+
+
+def sync_kpis(desk, portwatch, now):
+    """Point the Today ticker's Hormuz tile at PortWatch. Returns True when it changed."""
+    fresh = hormuz_kpi(portwatch, now)
+    snapshot = dict((desk.get("cols") or {}).get("snapshot") or []).get("latest") if isinstance(desk, dict) else None
+    if not fresh or not isinstance(snapshot, dict):
+        return False
+    for item in snapshot.get("kpis") or []:
+        if isinstance(item, dict) and item.get("id") == "hormuz":
+            before = dict(item)
+            for key in ("spark", "tone"):
+                item.pop(key, None)
+            item.update(fresh)
+            return item != before
+    return False
+
+
+def kpi_mismatches(desk, portwatch, now):
+    fresh = hormuz_kpi(portwatch, now)
+    snapshot = dict((desk.get("cols") or {}).get("snapshot") or []).get("latest") or {}
+    item = next((k for k in snapshot.get("kpis") or [] if isinstance(k, dict) and k.get("id") == "hormuz"), None)
+    if not fresh or not item:
+        return []
+    if item.get("value") != fresh["value"] or item.get("unit") != fresh["unit"]:
+        return [f"Hormuz tile shows {item.get('value')}{item.get('unit', '')}, PortWatch has {fresh['value']}{fresh['unit']}"]
+    return []
+
+
+def main():
+    from atomic_io import write_json
+    try:
+        desk = json.loads((DATA / "desk.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"Figure sync skipped: {type(error).__name__}")
+        return 0
+    try:
+        portwatch = json.loads((DATA / "portwatch.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        portwatch = {}
+    now = datetime.now(timezone.utc)
+    edition = latest_edition(desk)
+    moved = sync_odds(edition, (desk.get("cols") or {}).get("scenarios")) if edition else 0
+    tile = sync_kpis(desk, portwatch, now)
+    if moved or tile:
+        write_json(DATA / "desk.json", desk, separators=(",", ":"), newline=False)
+    print(f"Brief odds updated: {moved}. Hormuz tile updated: {'yes' if tile else 'no'}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    sys.exit(main())

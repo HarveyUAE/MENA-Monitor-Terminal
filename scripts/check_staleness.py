@@ -96,6 +96,25 @@ def scenario_checks(path, limit, now):
     return problems
 
 
+def consistency_checks(data, now):
+    """Figures that two parts of the page quote from one source must agree: the brief's scenario odds with the
+    scenario sets, and the Hormuz tile on the Today ticker with IMF PortWatch (brief_odds.py keeps them in step)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import brief_odds
+    try:
+        desk = json.loads((data / "desk.json").read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        return []
+    try:
+        portwatch = json.loads((data / "portwatch.json").read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        portwatch = {}
+    edition = brief_odds.latest_edition(desk)
+    found = brief_odds.mismatches(edition, (desk.get("cols") or {}).get("scenarios")) if edition else []
+    found += brief_odds.kpi_mismatches(desk, portwatch, now)
+    return [f"figures disagree: {line}" for line in found]
+
+
 def hours(name, default):
     return timedelta(hours=float(os.environ.get(name, default)))
 
@@ -149,6 +168,7 @@ def main(now=None):
     briefs = lambda d: [body.get("date") for _, body in desk_rows(d, "briefs")]
     problem = check("data/desk.json briefs (daily brief)", data / "desk.json", (briefs,), hours("BRIEF_MAX_HOURS", "36"), now)
     problems += [problem] if problem else []
+    problems += consistency_checks(data, now)
     # Story notes: the headline job rewrites the file every run, and new stories arrive every hour, so a newest note
     # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
     if (data / "story-notes.json").exists():
