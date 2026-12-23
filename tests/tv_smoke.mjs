@@ -85,6 +85,11 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   if (!await page.evaluate(() => !!window.MenaTV)) { await page.addScriptTag({ url: 'tv.js' }); await page.waitForTimeout(1500); }
   check(await page.evaluate(() => !!window.MenaTV), `${name}: window.MenaTV present`);
 
+  // Far below the screen, the card must not stream.
+  const far = await page.evaluate(() => { const box = document.getElementById('tvCardStage');
+    return { below: !box?.getClientRects().length || box.getBoundingClientRect().top > innerHeight + 200, players: document.querySelectorAll('#watchBroadcastCard :is(video, iframe)').length }; });
+  check(far.below && far.players === 0, `${name}: no stream while the TV card is off screen (${JSON.stringify(far)})`);
+
   // Use the public deep link to reveal the optional player.
   await page.evaluate(() => { location.hash='overview/live-tv'; });
   await page.waitForSelector('#watchBroadcastCard video');
@@ -114,6 +119,9 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await page.waitForTimeout(600);
   const red = await page.evaluate(() => window.MenaTV.state());
   check(before === 'Al Jazeera English' && red.channel === 'Al Hadath', `${name}: scope Red Sea selects Al Hadath (${before} -> ${red.channel})`);
+  // Opening the menu can scroll the card away; the new channel starts when it is back on screen.
+  await page.evaluate(() => document.getElementById('watchBroadcastCard').scrollIntoView());
+  await page.waitForSelector('#watchBroadcastCard iframe', { timeout: 5000 }).catch(() => {});
   check(await page.evaluate(() => document.querySelector('#watchBroadcastCard iframe')?.dataset.tvFrame === 'Al Hadath'), `${name}: scope change replaces the previous player`);
   await page.click('[data-watch-scope="sanctions"]');
   await page.waitForTimeout(400);
