@@ -590,7 +590,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 #regionalTape #tsBrent .ts-future b{font:600 14px/1.2 var(--font-data);color:var(--signal)}
 #regionalTape #tsBrent .ts-future small{font:400 11px/1.2 var(--font-reading);color:var(--mute)}
 #regionalTape #tsBrent .ts-future .ts-k{flex-basis:100%;font:500 11px/1.2 var(--font-reading);color:var(--mute);text-transform:none;letter-spacing:0}
-#regionalTape #tsBrent .ts-spot{display:block;flex:none;min-height:18px;border:0;padding:0;background:transparent;text-align:left;font:400 11px/1.25 var(--font-reading);text-decoration:none;color:var(--mute);white-space:nowrap}
+#regionalTape #tsBrent .ts-spot{display:block;flex:none;min-height:24px;border:0;padding:0;background:transparent;text-align:left;font:400 11px/1.25 var(--font-reading);text-decoration:none;color:var(--mute);white-space:nowrap}
 #regionalTape #tsBrent .ts-spot:hover{color:var(--data);text-decoration:underline}
 #regionalTape #tsBrent .ts-future:focus-visible{outline-offset:-2px}
 #regionalTape #tsBrent .ts-future:hover{text-decoration:underline}
@@ -2012,7 +2012,7 @@ const withBrent=kpis=>arr(kpis).map(x=>x?.id==="brent"?brentKpi(x):x?liveKpi(x):
 /* Brent rows inside scenario ranges carry the desk's own "now"; show the same figure as everywhere else once it has loaded. */
 function reconcileRanges(){
   const r=brentRef();if(!r)return;
-  for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(/^brent/i.test(row.asset)){row.now=r.value;row.nowNote=r.note}
+  for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(/^brent/i.test(row.asset)){row.now=r.value.toFixed(2);row.nowNote=r.note}
 }
 function applyBrent(){
   if(snap)snap={...snap,kpis:withBrent(snap.kpis)};
