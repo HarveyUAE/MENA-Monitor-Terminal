@@ -49,7 +49,24 @@ def test_hormuz_tile_reads_portwatch():
     assert B.sync_kpis(desk, pw, NOW) and not B.sync_kpis(desk, pw, NOW)
     tile = desk["cols"]["snapshot"][0][1]["kpis"][0]
     assert tile["value"] == "26" and tile["unit"] == " vessels/week" and tile["source"] == "IMF PortWatch"
-    assert tile["asOf"] == "2026-12-20" and "spark" not in tile and "against 24" in tile["delta"]
+    assert tile["asOf"] == "2026-12-20" and "against 24" in tile["delta"]
+    assert tile["spark"] == [["2026-12-13", 24], ["2026-12-20", 26]]
     assert B.kpi_mismatches(desk, pw, NOW) == []
     old = dict(pw, through="2026-11-20")
     assert B.hormuz_kpi(old, NOW) is None and B.kpi_mismatches(desk, old, NOW) == []
+
+
+def test_main_keeps_the_ai_brief_panel_in_step(tmp_path, monkeypatch, capsys):
+    import json
+    desk = {"cols": {"scenarios": scenarios(), "briefs": [["2026-12-23", edition()]]}}
+    (tmp_path / "desk.json").write_text(json.dumps(desk))
+    (tmp_path / "ai-brief.json").write_text(json.dumps({"version": 2, "brief": edition()}, indent=1))
+    monkeypatch.setattr(B, "DATA", tmp_path)
+    assert B.main() == 0
+    ai = json.loads((tmp_path / "ai-brief.json").read_text())
+    assert ai["version"] == 2
+    assert ai["brief"]["keyJudgments"][0]["t"] == "An armed stalemate is a roughly even chance at 51 per cent."
+    out = capsys.readouterr().out
+    assert "AI daily brief panel: Armed stalemate: brief says 46%, scenarios say 51%" in out
+    assert "still disagree" not in out
+    assert B.main() == 0 and "already match" in capsys.readouterr().out

@@ -112,6 +112,13 @@ def consistency_checks(data, now):
     edition = brief_odds.latest_edition(desk)
     found = brief_odds.mismatches(edition, (desk.get("cols") or {}).get("scenarios")) if edition else []
     found += brief_odds.kpi_mismatches(desk, portwatch, now)
+    try:
+        ai_brief = json.loads((data / "ai-brief.json").read_text(encoding="utf8")).get("brief")
+    except (OSError, ValueError, AttributeError):
+        ai_brief = None
+    if isinstance(ai_brief, dict):
+        found += [f"AI daily brief panel: {line}"
+                  for line in brief_odds.mismatches(ai_brief, (desk.get("cols") or {}).get("scenarios"))]
     return [f"figures disagree: {line}" for line in found]
 
 

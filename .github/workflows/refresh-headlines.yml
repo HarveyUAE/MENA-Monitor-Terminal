@@ -113,6 +113,7 @@ jobs:
           if [ -f data/evidence-quality.json ]; then git add data/evidence-quality.json; fi
           if [ -f data/level-history.json ]; then git add data/level-history.json; fi
           if [ -f data/briefs-archive.json ]; then git add data/briefs-archive.json; fi
+          if [ -f data/ai-brief.json ]; then git add data/ai-brief.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh headlines and desk data"
           bash scripts/publish_snapshot.sh
