@@ -1,12 +1,75 @@
 {
- "generated": "2026-12-23T13:15:54Z",
+ "generated": "2026-12-23T13:28:06Z",
  "alerts": [
+  {
+   "key": "89abed6027",
+   "eventId": "89abed6027",
+   "title": "Saudi Crown Prince Holds Talks with Head of Uzbekistan President's Administration",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Al Arabiya English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T12:49:00Z",
+   "updated": "2026-12-23T13:21:19Z",
+   "url": "https://english.aawsat.com/node/5356013"
+  },
+  {
+   "key": "a9a8923c2e",
+   "eventId": "a9a8923c2e",
+   "title": "Dhi Qar strike: Analysts see US warning to Iran over influence in Iraq",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T13:15:43Z",
+   "updated": "2026-12-23T13:15:43Z",
+   "url": "https://shafaq.com/en/Iraq/Dhi-Qar-strike-Analysts-see-US-warning-to-Iran-over-influence-in-Iraq"
+  },
   {
    "key": "b91cc1d583",
    "eventId": "b91cc1d583",
    "title": "Kuwait Foils ISIS Plot Targeting Religious Gatherings, Kuwaiti Suspect Arrested",
    "theatre": "gulf",
-   "tag": "Conflict",
+   "tag": "Politics",
    "countries": [
     "IQ",
     "KW",
@@ -32,6 +95,38 @@
    "first": "2026-12-23T13:08:00Z",
    "updated": "2026-12-23T13:08:00Z",
    "url": "https://www.arabtimesonline.com/news/kuwait-foils-isis-plot-targeting-religious-gatherings-kuwaiti-suspect-arrested/"
+  },
+  {
+   "key": "498e3bd34d",
+   "eventId": "53b06de7e4",
+   "title": "Israeli forces intensify occupied West Bank raids, arrest dozens",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-23T12:42:18Z",
+   "updated": "2026-12-23T13:01:51Z",
+   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss"
   },
   {
    "key": "7d8e384ad7",
@@ -187,13 +282,14 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOd2hPVXpVV2Y3c2thYVBkelNHSU9KNFNWTWVKcGJ6bmJxSEFCbGVBRVdhU3RfdlE4RG5CTnlCZVV0eFBNSDN4b3p1c1ZmdXVMWW1lSWJCZ2M1YlpGaGI4UmltaEZnZF9PZmRpeG1odE5feXR0VzZIN3REYmdjSXVUSGhXUVJYTTVHdW9ySmZXeE9xcVRHSk15RzlvaEtUUGZQMjN3akJZVkZ3X1RUSGYzM1hLaGZfZVdm?oc=5"
   },
   {
-   "key": "89abed6027",
-   "eventId": "89abed6027",
-   "title": "Saudi Crown Prince meets Uzbekistan’s presidential administration chief in Riyadh",
+   "key": "01ff447729",
+   "eventId": "01ff447729",
+   "title": "Kuwait: Former defence minister sentenced to seven years in corruption case",
    "theatre": "gulf",
    "tag": "Politics",
    "countries": [
-    "SA"
+    "AE",
+    "KW"
    ],
    "severity": 2,
    "evidence": {
@@ -202,7 +298,7 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Arabiya English"
+     "Gulf News"
     ],
     "outlets": 1,
     "origins": 0,
@@ -212,9 +308,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-23T12:49:00Z",
-   "updated": "2026-12-23T12:49:00Z",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPS2c2YnU1bWYzZzk4eXpLcE5Lb012RjNKcXN1NTdfSUl2VGE0OWZWdXVEWDlSdWw3QjYteUd3dFhxNXJVankxSmwtZVdzN1lmVWVtOXFUQlpTTTI2T043UlI4QVhZYTdBZGxsT3d2X01ZNHQ3Z19BdndyTFptR2Y2NjJ4c2ZGalI4cnVWZXplcjZ1Z0ZQRzVNbzV4bEpIaVBsUzdBNWFBSE51MmJBRDZPcDA1TDl1cV8yQXJOZktlbFVXRnJJcjRMMUVrYXBLek1sUnNkQmc3a9IB3AFBVV95cUxQQmRWYkRPUFdRR0cxR2ZvTXY0M2dKaF9ndjdkcG1YZDNjS3E1MEkwMlpoU1BYMDdmUmhzYTFHbGxlak5rV0FqVkZlSTJ3OVhPd20yXzZFVWR4bXI1T2VnUC15V2xkY1RGTVNiV2RaOThQU2JOeldMd2RKUzJ5TnloWW5yRXhYOU9FdmhRa3F1MTducUtENzg3aU9XckdfMlBXbkQtMVJKVlVHQmxwaDR6U21IelM3RndTSlV5c1VKdFZUbW1YazVSN016Vm1sTDdrZXlpS3ZiQlFtTzNJ?oc=5"
+   "first": "2026-12-23T12:51:03Z",
+   "updated": "2026-12-23T12:51:03Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-former-defence-minister-sentenced-to-seven-years-in-corruption-case-1.500793990"
   },
   {
    "key": "6106d6a217",
@@ -620,40 +716,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVDZTQ2NWbXhKakJSSHZRN1g0WGNpU2hfby1WdlFMMFRKNFJiSzgtblJlSFFMZ2N6cDNYdEhmMlpseTdNWWhIdjFvaVFVSFRlRElvQWYwZWlIVjRQOFJpcnBHVWgwQ1BhV19icXF5OE1VQ2E5V0dGbXA5am1zV1pNLUNjaWNBQzRuTXFXLVRkYVVZUENOOE5jd3B2eG01OVkwcUtvT1RXdGRNQng2ZkRicXNzTEo?oc=5"
   },
   {
-   "key": "995ecc17e8",
-   "eventId": "995ecc17e8",
-   "title": "Israel Says it Hit Hezbollah Arms Storage Site in Bekaa",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "LB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Naharnet"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Israel",
-    "independentCount": 2,
-    "label": "Attributed to Israel, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-23T11:18:12Z",
-   "updated": "2026-12-23T11:55:32Z",
-   "url": "https://english.aawsat.com/node/5355986"
-  },
-  {
    "key": "98a82d9b50",
    "eventId": "98a82d9b50",
    "title": "Eisenkot meeting shows Trump ready to move on from Netanyahu",
@@ -770,41 +832,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-23T11:24:08Z",
    "updated": "2026-12-23T11:24:08Z",
    "url": "https://www.newarab.com/news/turkey-saudi-seek-joint-production-fighter-jets-and-drones"
-  },
-  {
-   "key": "99612c989a",
-   "eventId": "99612c989a",
-   "title": "“I Could Be One of the Murdered Protesters”: Iranian Artist Continues Hunger Strike",
-   "theatre": "iran",
-   "tag": "Humanitarian",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T11:21:45Z",
-   "updated": "2026-12-23T11:21:45Z",
-   "url": "https://iranwire.com/en/news/161968-i-could-be-one-of-the-murdered-protesters-iranian-artist-continues-hunger-strike/"
   },
   {
    "key": "c95ac62806",
@@ -899,37 +932,6 @@
    "first": "2026-12-23T10:41:46Z",
    "updated": "2026-12-23T10:41:46Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919118"
-  },
-  {
-   "key": "70da5a79d4",
-   "eventId": "70da5a79d4",
-   "title": "Iran is attacking ships off the coast of Iraq, Baghdad wants it to stop",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T10:41:46Z",
-   "updated": "2026-12-23T10:41:46Z",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
   }
  ]
 }
