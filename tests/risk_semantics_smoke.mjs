@@ -60,6 +60,7 @@ try{
     const row=page.locator("#thGrid [data-th=gulf]");
     assert.match(await row.innerText(),/Since /);
     assert.match(await row.innerText(),/Unchanging/);
+    assert.match(await row.innerText(),/Up from 4 in the last 24h/);
     await page.goto(new URL("#exposure",base).href);
     const sa=page.locator('.ex-table tr:has(a[href="#scorecards/SA"])');
     assert.equal(await sa.locator(".n").innerText(),"4.4");

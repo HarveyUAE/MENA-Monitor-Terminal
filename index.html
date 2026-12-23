@@ -1978,8 +1978,8 @@ const lvBadge=id=>{const n=lv(id);return `<span class="badge" style="background:
 const flagPill=id=>{const f=lvl(id).flag;return f==="alert"?'<span class="flag alert" title="CrisisWatch-style conflict risk alert">Risk alert</span>':f==="opp"?'<span class="flag opp" title="Resolution opportunity">Resolution opportunity</span>':""};
 const convPill=id=>{const c=lvl(id).converge;return c?`<span class="convb" title="${esc(c.why||"")}">◎ Convergence · ${arr(c.types).length} event types</span>`:""};
 const cwWord=t=>t==="up"?"Worsening":t==="down"?"Improving":"Unchanging";
-/* A level that moved in the last 24 hours, the window Today and the level log use. A later run that keeps the new level reports "flat". */
-const movedToday=id=>{const t=lvl(id),was=Number(t.prev);return t.prev!=null&&was!==lv(id)&&Date.now()-Date.parse(t.changedAt)<864e5?(lv(id)>was?"up":"down"):""};
+/* The trend word covers the latest review only, so a level that moved earlier the same day needs its own line. */
+const movedToday=id=>{const t=lvl(id),was=Number(t.prev);return t.prev!=null&&was!==lv(id)&&Date.now()-Date.parse(t.changedAt)<864e5?`${lv(id)>was?"Up":"Down"} from ${was} in the last 24h`:""};
 const CHN={gulf:["Oil","Sovereign credit","Equities"],hormuz:["Oil","LNG","Shipping"],iran:["Oil","Sovereign credit","FX"],redsea:["Shipping","Oil"],levant:["Sovereign credit","FX"],lebanon:["Sovereign credit","Reconstruction"],sudan:["Commodities"],iraq:["Oil","Sovereign credit"],turkey:["FX","Sovereign credit"],libya:["Oil","Gas"],nile:["FX","Food","Gas"]};
 const chnChips=id=>CHN[id]?`<span class="chn" title="Market channel">${CHN[id].map(x=>`<span>${x}</span>`).join("")}</span>`:"";
 const basisPill=id=>lvl(id).basis==="structural"?`<span class="pill struct" title="Structural assessment: no fresh reporting this cycle">Structural</span>`:"";
@@ -4454,7 +4454,7 @@ function nowCell(text){
 function renderTheatres(){
   const matches={
     all:()=>true,watch:id=>watch.includes(id),high:id=>lv(id)>=4,
-    up:id=>lvl(id).basis!=="structural"&&(movedToday(id)||lvl(id).trend)==="up"
+    up:id=>lvl(id).basis!=="structural"&&lvl(id).trend==="up"
   };
   assessmentDate($("theatreDate"),"snapshot",regionalStamp());
   for(const button of $("theatreFilters").children){
@@ -4467,11 +4467,11 @@ function renderTheatres(){
     (watch.includes(b)-watch.includes(a))||(lv(b)-lv(a)));
   const body=rows.map(([id,name,type,,summary])=>{
     const data=lvl(id);
-    const trend=data.basis==="structural"?"Structural":movedToday(id)?`${arrowT(movedToday(id))} ${cwWord(movedToday(id))}<div class="mute">Moved in the last 24h</div>`:data.trend?arrowT(data.trend)+" "+cwWord(data.trend):"—";
+    const trend=data.basis==="structural"?"Structural":data.trend?arrowT(data.trend)+" "+cwWord(data.trend):"—";
     return `<tr data-th="${esc(id)}">
       <th scope="row"><button class="theatre-name" type="button">${esc(name)}</button>
       <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""}</div><div class="theatre-paths"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News timeline</a><a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Deep dive into ${esc(name)}">Deep dive</a></div></th>
-      <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
+      <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}${movedToday(id)?`<div class="theatre-moved">${movedToday(id)}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
       <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td>
     </tr>`;
   }).join("");
