@@ -640,13 +640,13 @@ function editorialKeep(title, source) {
   if (STRATEGIC_ECONOMICS.test(title)) return true;
   return !(supervisorySource || (supervisoryTitle && SUPERVISORY_ACTION.test(title)));
 }
-const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["redsea", /\b(Houthi\w*|Red Sea|Bab el-Mandeb|Yemen\w*|Sanaa|Aden|Suez)\b/gi],
+const THEATRES = [["hormuz", /\b(Hormuz|UKMTO|Fujairah|Ras Laffan)\b/gi], ["redsea", /\b(Houthi\w*|Red Sea|Bab el-Mandeb|Yemen\w*|Sanaa|Aden|Suez|Djibouti|Eritrea\w*)\b/gi],
   ["opec", /\b(OPEC\+?|Brent|oil price|crude price)\b/gi], ["iran", /\b(Iran\w*|Tehran|IRGC|Khamenei|nuclear)\b/gi],
   ["levant", /\b(Israel\w*|Gaza|West Bank|Netanyahu|IDF|Jordan\w*|Hamas|Palestin\w*)\b/gi], ["lebanon", /\b(Leban\w*|Hezbollah|Beirut|UNIFIL)\b/gi],
   ["syria", /\b(Syria\w*|Damascus|Aleppo|Idlib)\b/gi], ["iraq", /\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra)\b/gi],
   ["sudan", /\b(Sudan\w*|Khartoum|RSF|Darfur|El Fasher)\b/gi], ["turkey", /\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Ankara)\b/gi],
-  ["horn", /\b(Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti)\b/gi], ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar)\b/gi],
-  ["nile", /\b(Egypt\w*|Cairo|Nile|GERD)\b/gi], ["maghreb", /\b(Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
+  ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar)\b/gi],
+  ["nile", /\b(Egypt\w*|Cairo|Nile|GERD|Somali\w*|Ethiopia\w*)\b/gi], ["maghreb", /\b(Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
   // A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
   ["gulf", /\b(Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses)|DFSA|DIFC|ADGM)\b/gi]];
 // Same topics and order as TAGS in scripts/fetch_feeds.py. The front end shows Conflict as Security, Shipping as

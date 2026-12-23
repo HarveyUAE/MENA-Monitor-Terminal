@@ -21,7 +21,7 @@ html.term .terminal-bar {
   box-shadow:0 3px 14px #020a1414;
 }
 html.term .terminal-bar .terminal-brand {
-  font:600 19px/1 var(--font-reading);
+  font:600 20px/1 var(--font-reading);
   gap:9px;letter-spacing:-.035em;
 }
 .edition-logo,.terminal-brand strong {color:var(--data)}
@@ -29,7 +29,7 @@ html.term .terminal-bar .terminal-brand {
 html.term #mtabs {align-items:center;gap:4px}
 html.term #mtabs a {
   gap:7px; border:0; border-radius:7px;
-  font:500 15px/1.2 var(--font-reading);color:var(--mute);
+  font:500 16px/1.2 var(--font-reading);color:var(--mute);
 }
 html.term #mtabs a:is([aria-current="page"],[aria-current="location"],:hover) {
   background:color-mix(in srgb,var(--data) 13%,transparent);color:var(--data);
@@ -66,9 +66,9 @@ html.term #mainc .btn.pri {background:var(--data);color:var(--bg);font-weight:60
 html.term #mainc :is(input[type="search"],textarea,select){border-color:var(--line);border-radius:7px}
 html.term #mainc .item:hover {background:color-mix(in srgb,var(--data) 5%,var(--panel))}
 html.term #mainc :is(.map-feed,.map-layers,.map-shell) {border-radius:10px}
-html.term #mainc .map-feed h2 {font:600 19px/1.3 var(--ed-serif)}
+html.term #mainc .map-feed h2 {font:600 20px/1.3 var(--ed-serif)}
 html.term #mainc .map-feed li {padding-block:4px}
-html.term #mainc #aq {background:var(--bg);font:400 17px/1.6 var(--font-reading);padding:16px;min-height:145px}
+html.term #mainc #aq {background:var(--bg);font:400 16px/1.6 var(--font-reading);padding:16px;min-height:145px}
 html.term #mainc .ask {background:linear-gradient(145deg,var(--panel2),var(--panel) 60%);padding:clamp(14px,2vw,28px)}
 html.term #mainc :is([data-view="method"],[data-view="following"],[data-view="alerts"],[data-view="situation"],[data-view="review"],[data-view="countries"]) .item {
   padding:12px 16px;line-height:1.5;
@@ -87,10 +87,10 @@ html.term #mainc .today-head #todayDate {font-size:14px;color:var(--ed-gold);fon
   html.term .terminal-bar .terminal-brand {font-size:16px;gap:6px}
   .edition-logo {width:25px;height:25px}
   html.term #mainc .workspace-head {gap:6px;padding-block:6px;margin-bottom:9px}
-  html.term #mainc .workspace-title p {font-size:13px}
+  html.term #mainc .workspace-title p {font-size:14px}
   html.term #mainc :is(.workspace-subnav,.section-nav) a {padding:8px 10px}
   html.term #mainc .card>.ch {padding:9px 10px}
-  html.term #mainc .today-head h1 {font-size:22px}
+  html.term #mainc .today-head h1 {font-size:20px}
   html.term #mainc .today-head {flex-wrap:wrap}
 }
 html.term #countryMatrix table.t th {background:var(--panel2);color:var(--mute);padding-block:12px}
@@ -101,6 +101,6 @@ html.term #mainc #sitInsight {padding:clamp(15px,2vw,30px);font-size:16px;line-h
 html.term #sitInsight .sit-label {color:var(--ed-gold);letter-spacing:.06em}
 html.term #mainc .sit-toolbar {padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
 html.term #tvWallGrid .tv-cover {background:radial-gradient(ellipse at 50% 120%,#174454,#091522 75%);color:#f5f4ee}
-html.term #tvWallGrid .tv-cover>b {font:600 19px/1.2 var(--ed-serif)}
+html.term #tvWallGrid .tv-cover>b {font:600 20px/1.2 var(--ed-serif)}
 html.term #tvWallGrid .tv-stage {border-radius:8px;overflow:hidden}
 html.term #mainc #followingContent .card>.ch h2 {font:600 20px/1.25 var(--ed-serif)}

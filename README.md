@@ -2,7 +2,7 @@
 
 **Live site:** [harveyuae.github.io/MENA-Monitor-Terminal](https://harveyuae.github.io/MENA-Monitor-Terminal/)
 
-Geopolitical and market risk across 20 MENA economies and 16 active theatres — live headlines, maritime chokepoints, ICD-203 probabilistic scenarios, 20-country risk scorecards, where published views differ, Gulf markets, regulatory wires, and a 4-screen live TV watch wall in one zero-build web application.
+Geopolitical and market risk across 20 MENA economies and 14 active theatres — live headlines, maritime chokepoints, ICD-203 probabilistic scenarios, 20-country risk scorecards, where published views differ, Gulf markets, regulatory wires, and a 4-screen live TV watch wall in one zero-build web application.
 
 ## Reading the region
 
@@ -96,7 +96,7 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 
 - **Command centre**: Market tape with interactive chart cards (rebase, CSV/PNG export), interactive MENA risk map, live alert rules (with local rules + browser notifications), 7-day risk calendar (`.ics` export), chokepoint status ladder, 60-second BLUF morning read, and customizable grid layout.
 - **20-country risk scorecards & deep links**: All 20 MENA economies scored across 6 weighted dimensions (political, security, macro, FX, energy, credit) with radar charts, country comparisons, PDF one-pagers, and shareable `#country/<ISO2>` URLs.
-- **16-theatre context**: Actors, redlines, leverage, dated differences between published views, and desk views across Hormuz, Iran, Red Sea, Levant, Gulf markets, Iraq, Lebanon, Sudan, Syria, OPEC+, Turkey, Horn of Africa, Libya, Eastern Med gas, Nile/GERD, and Maghreb.
+- **14-theatre context**: Actors, redlines, leverage, dated differences between published views, and desk views across Hormuz, Iran, Red Sea, Levant, Gulf markets, Iraq, Lebanon, Sudan, Syria, OPEC+, Turkey, Libya, Egypt with the Nile and the Horn, and Maghreb. Retired theatre ids are mapped to the theatre that now covers them in `data/taxonomy.json` (`merged`).
 - **Live TV wall**: official YouTube embeds (youtube-nocookie, muted by default) with funding labels, scope-aware channel choice, and opt-in direct streams for three channels.
 
 ## Files

@@ -34,8 +34,8 @@ KEEP_DAYS = 4           # notes older than this are dropped (stories leave the w
 RETRY_AFTER = timedelta(hours=6)
 MAX_ATTEMPTS = 2
 REPORTS_PER_STORY = 4
-THEATRES = ("hormuz", "iran", "redsea", "levant", "lebanon", "sudan", "syria", "opec", "iraq", "turkey", "horn",
-            "gulf", "libya", "eastmed", "nile", "maghreb")
+THEATRES = ("hormuz", "iran", "redsea", "levant", "lebanon", "sudan", "syria", "opec", "iraq", "turkey",
+            "gulf", "libya", "nile", "maghreb")
 TAGS = ("Conflict", "Politics", "Diplomacy", "Negotiations", "Energy", "Shipping", "Sanctions", "Markets",
         "Humanitarian")
 SUMMARY_CHARS = (60, 420)

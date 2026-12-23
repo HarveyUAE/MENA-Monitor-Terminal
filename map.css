@@ -93,7 +93,7 @@
 #mapFallback circle{stroke:light-dark(#233e4c,#def0ee);stroke-width:.6}
 #mapFallback a:hover circle,#mapFallback a:focus circle{stroke-width:2;r:6}
 #mapFallback .fallback-choke{fill:light-dark(#805013,#f7c65f);stroke:light-dark(#fff,#08141d);stroke-width:.8}
-#mapFallback text{fill:currentColor;paint-order:stroke;stroke:light-dark(#eaf2f5,#12242e);stroke-width:2.3px;font:650 .8125rem var(--font-reading, system-ui)}
+#mapFallback text{fill:currentColor;paint-order:stroke;stroke:light-dark(#eaf2f5,#12242e);stroke-width:2.3px;font:650 14px var(--font-reading, system-ui)}
 @media (max-width:760px){#mapFallback text{font-size:1.25rem;stroke-width:3px}}
 #mapFallback .fallback-map-note{position:absolute;bottom:5px;left:6px;padding:2px 5px;background:var(--panel);color:var(--mute);border:1px solid var(--line);font-size:var(--desk-meta, .8125rem);pointer-events:none}
 #mapFallback .fallback-pipelines,#mapFallback .fallback-cables{fill:none;stroke-width:1.2;opacity:.64}
@@ -310,7 +310,7 @@
 .mp-possible {border-inline-start-style:dashed}
 .mp-wording {grid-column:1/-1;font:13px/1.4 var(--font-reading);color:var(--ink);overflow-wrap:anywhere}
 #mapList .mp-link {margin:4px 12px 9px}
-.map-replay { padding: .55rem .8rem; font-size: .85rem; line-height: 1.5; }
+.map-replay { padding: .55rem .8rem; font-size: 14px; line-height: 1.5; }
 .map-replay summary { cursor: pointer; }
 .map-replay input { width: 100%; }
 .map-feed .map-replay button { display:inline-flex; width:auto; padding:5px 10px; border:1px solid var(--line); }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Single source for theatre and storyline names. Edit here, then run python3 scripts/sync_taxonomy.py to regenerate taxonomy.js.",
+ "note": "Single source for theatre and storyline names. Edit here, then run python3 scripts/sync_taxonomy.py to regenerate taxonomy.js. \"merged\" sends a retired theatre id (old links, watchlists and stored data) to the theatre that now covers it.",
  "theatres": [
   {
    "id": "hormuz",
@@ -163,22 +163,6 @@
    "scenario": null
   },
   {
-   "id": "horn",
-   "name": "Horn of Africa",
-   "short": "Horn of Africa",
-   "kind": "Rivalry",
-   "map": {
-    "lon": 44.5,
-    "lat": 9.5,
-    "zoom": 5.5,
-    "layer": "default"
-   },
-   "storyline": "red-sea",
-   "area": "Horn of Africa",
-   "tvScope": "redsea",
-   "scenario": null
-  },
-  {
    "id": "gulf",
    "name": "Gulf states and markets",
    "short": "Gulf states",
@@ -211,29 +195,13 @@
    "scenario": null
   },
   {
-   "id": "eastmed",
-   "name": "Eastern Mediterranean gas",
-   "short": "East Med gas",
-   "kind": "Energy",
-   "map": {
-    "lon": 33.2,
-    "lat": 33.0,
-    "zoom": 5.5,
-    "layer": "default"
-   },
-   "storyline": "oil-policy",
-   "area": "Israel & Palestine",
-   "tvScope": "levant",
-   "scenario": null
-  },
-  {
    "id": "nile",
-   "name": "Nile and GERD",
-   "short": "Nile and GERD",
+   "name": "Egypt, the Nile and the Horn",
+   "short": "Egypt and Horn",
    "kind": "Water",
    "map": {
     "lon": 35.1,
-    "lat": 11.2,
+    "lat": 17.0,
     "zoom": 5.5,
     "layer": "default"
    },
@@ -286,8 +254,7 @@
    "id": "red-sea",
    "name": "Red Sea and the Houthis",
    "theatres": [
-    "redsea",
-    "horn"
+    "redsea"
    ],
    "primary": "redsea"
   },
@@ -311,8 +278,7 @@
    "id": "oil-policy",
    "name": "Oil, OPEC+ and markets",
    "theatres": [
-    "opec",
-    "eastmed"
+    "opec"
    ],
    "thematic": true
   },
@@ -385,5 +351,9 @@
   "Türkiye",
   "Horn of Africa",
   "Regional"
- ]
+ ],
+ "merged": {
+  "eastmed": "levant",
+  "horn": "nile"
+ }
 }

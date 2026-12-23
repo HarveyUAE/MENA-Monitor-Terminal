@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
 from fetch_feeds import held_news_urls, mentions_held, news_url_allowed  # noqa: E402
+from theatre_merge import retire  # noqa: E402
 
 MAIN_PATH = "data/desk.json"
 HISTORY_PATH = "data/level-history.json"
@@ -417,7 +418,7 @@ def main():
         enforce_holds_on_main(holds)
         return 0
     if not os.path.exists(MAIN_PATH):
-        apply_holds(cand, holds)
+        apply_holds(retire(cand), holds)
         archive_old_briefs(cand, holds)
         write_json(MAIN_PATH, cand, separators=(",", ":"), newline=False)
         print("Initialized data/desk.json from candidate.")
@@ -428,7 +429,7 @@ def main():
         cur = json.load(source)
     if not isinstance(cur, dict):
         cur = {}
-    merged = merge_desk(cur, cand)
+    merged = retire(merge_desk(deepcopy(cur), cand))
     apply_holds(merged, holds)
     moved_briefs = archive_old_briefs(merged, holds)
     moved = stamp_level_changes(cur, merged)

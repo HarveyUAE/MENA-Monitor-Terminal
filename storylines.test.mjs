@@ -69,7 +69,7 @@ test("Gulf geography alone does not assign attacks", () => {
   assert.notEqual(S.assign(ev("Dubai airport reports record passenger traffic", "gulf", 3)).id, "gulf-security");
   assert.equal(S.assign(ev("Doha hosts talks on Gaza ceasefire", "levant", 3)).id, "israel-gaza");
   assert.notEqual(S.assign(ev("Gulf sovereign funds increase investment", "gulf", 3)).id, "gulf-security");
-  assert.notEqual(S.assign(ev("Somali military helicopter crash kills 13", "horn", 3)).id, "gulf-security");
+  assert.notEqual(S.assign(ev("Somali military helicopter crash kills 13", "nile", 3)).id, "gulf-security");
 });
 
 test("Signal honours backend independence and excludes rolling teasers",()=>{

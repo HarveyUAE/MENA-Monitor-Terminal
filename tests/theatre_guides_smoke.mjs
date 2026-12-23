@@ -31,7 +31,7 @@ try {
     });
     await page.goto(new URL("#reports",base).href);
     await page.getByRole("heading",{name:"Theatre guides",exact:true}).waitFor();
-    assert.equal(await page.locator("#guideLibrary a[href^='#reports/theatre/']").count(),16);
+    assert.equal(await page.locator("#guideLibrary a[href^='#reports/theatre/']").count(),14);
     assert(loaded.every(path=>path.endsWith("/index.json")),"the guide library should not load all dossiers");
     const first=page.getByRole("link",{name:/The US–Iran war and Israel's role/});
     await first.focus();
@@ -65,7 +65,7 @@ try {
     const links=page.locator("#thGrid tr[data-th] .th-dive");
     await links.first().waitFor();
     const targets=await links.evaluateAll(els=>els.map(a=>[a.closest("tr").dataset.th,a.hash]));
-    assert.equal(targets.length,16);
+    assert.equal(targets.length,14);
     for(const [id,hash] of targets)assert.equal(hash,"#reports/theatre/"+id);
     await page.locator('#thGrid [data-th="iran"] .th-dive').click();
     await page.waitForURL("**/#reports/theatre/iran");

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "id": "nile",
-  "title": "Nile Basin and the GERD",
-  "question": "What do Ethiopia, Egypt and Sudan need from operating rules?",
+  "title": "The Nile, Egypt and the Horn",
+  "question": "What do Ethiopia, Egypt, Sudan and Somalia need on water and sea access?",
   "reviewed": "2026-12-12",
   "sources": {
     "un": {
@@ -27,6 +27,22 @@
       "date": "2026",
       "kind": "Dataset",
       "url": "https://www.iea.org/files/f3f69cfa-c695-48db-b4c4-e32746add950/Ethiopia2026.pdf",
+      "language": "en"
+    },
+    "ankara": {
+      "title": "Ankara Declaration",
+      "publisher": "Türkiye Foreign Ministry",
+      "date": "2024-12-11",
+      "kind": "Document",
+      "url": "https://www.mfa.gov.tr/etiyopya-federal-demokratik-cumhuriyeti-ve-somali-federal-cumhuriyeti-nin-ankara-bildirisi.en.mfa",
+      "language": "en"
+    },
+    "somalia": {
+      "title": "Communique on the Ankara Declaration",
+      "publisher": "Somalia Ministry of Foreign Affairs",
+      "date": "2024-12-11",
+      "kind": "Document",
+      "url": "https://web.mfa.gov.so/?p=3879",
       "language": "en"
     }
   },
@@ -91,6 +107,47 @@
       ]
     },
     {
+      "id": "horn",
+      "title": "Ports and sovereignty in the Horn",
+      "reviewed": "2026-12-12",
+      "entries": [
+        {
+          "text": "The Ankara Declaration links Ethiopia's interest in predictable access to the sea with Somalia's insistence on sovereignty. Its language leaves room for commercial terms negotiated by the states. A proposed port or transit arrangement needs a final text and implementation evidence.",
+          "sources": [
+            "ankara",
+            "somalia"
+          ]
+        },
+        {
+          "text": "Ethiopia and Somalia used Türkiye's mediation to restate respect for sovereignty, unity and territorial integrity, and to explore reliable access for landlocked Ethiopia. Their negotiating framework envisaged arrangements such as contracts, leases or comparable modalities under Somalia's sovereign authority.",
+          "sources": [
+            "ankara",
+            "somalia"
+          ]
+        },
+        {
+          "text": "Ethiopia seeks a practical route for trade. Somalia's published account stresses territorial integrity and mutual benefit. Türkiye facilitated the political declaration. Port authorities and operators would need to carry out whatever commercial terms the governments ultimately agree.",
+          "sources": [
+            "ankara",
+            "somalia"
+          ]
+        },
+        {
+          "text": "Commercial access can include use or management rights without a transfer of territory. Identify the contracting party, applicable jurisdiction and any security provisions before interpreting a port announcement as a change in recognition or control.",
+          "sources": [
+            "ankara"
+          ]
+        },
+        {
+          "text": "Look for signed terms spelling out the location, customs and authority, followed by evidence of actual cargo movements. Technical talks are progress on process. A sustained flow is the stronger test of commercial access.",
+          "sources": [
+            "ankara",
+            "somalia"
+          ]
+        }
+      ]
+    },
+    {
       "id": "outlook",
       "title": "What could change next",
       "reviewed": "2026-12-12",
@@ -134,6 +191,16 @@
       ]
     },
     {
+      "id": "nile-horn-2024-12-11-1",
+      "date": "2024-12-11",
+      "title": "Ankara Declaration",
+      "text": "The two governments set out common sovereignty principles and the objective of commercial access.",
+      "sources": [
+        "ankara",
+        "somalia"
+      ]
+    },
+    {
       "id": "nile-2025-09-09-4",
       "date": "2025-09-09",
       "title": "GERD inaugurated",
@@ -144,8 +211,6 @@
     }
   ],
   "related": [
-    "horn",
-    "sudan",
-    "eastmed"
+    "sudan"
   ]
 }
