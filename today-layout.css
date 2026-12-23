@@ -33,12 +33,38 @@ html.term #mainc #todayFirst .g60-dev.is-compact .g60-head a.g60-t { font: 600 1
 html.term #mainc #todayFirst .g60-dev.is-compact :is(.g60-m, .g60-risk) { font-size: 11.5px; }
 html.term #mainc #todayFirst .g60-dev.is-compact .g60-pin { top: 3px; min-block-size: 22px; padding-block: 0; }
 
-/* Corridor cards: text only; levels sit in the theatre risk row directly above. */
-.intel-card header { gap: 12px; }
+/* Theatre intelligence: picture, one-line position, levels and strait status, then the latest reports.
+   Both cards use the same rows, so they stay the same height. */
+.intel-board h2 { font-size: 13px; }
+html.term .intel-board .intel-card { overflow: hidden; }
 .intel-card .intel-links { display: flex; gap: 12px; margin-inline-start: auto; }
-.intel-card .intel-body { padding: 4px 10px 6px; }
-html.term #mainc #intelBoard .intel-headlines { border-left: 0; padding-left: 0; }
-.intel-board h2 { font-size: 12px; }
+.intel-card header a { display: inline-flex; align-items: center; min-block-size: 24px; }
+html.term .intel-card header { padding-block: 5px; }
+html.term .intel-card .intel-body {
+  display: grid; grid-template: "photo line line" auto "photo facts news" 1fr / 144px 176px minmax(0, 1fr);
+  gap: 6px 12px; align-items: stretch; padding: 0 10px 8px 0;
+}
+html.term .intel-card .sea-photo {
+  grid-area: photo; inline-size: auto; aspect-ratio: auto; border-radius: 0; margin-block-end: -8px;
+  background-size: auto 100%; background-position: 4% center;
+}
+html.term [data-corridor="redsea"] .sea-photo { background-position: 90% center; }
+.intel-card .intel-line {
+  grid-area: line; margin: 8px 0 0; color: var(--mute); font: 400 13px/1.4 var(--font-reading); min-block-size: 2.8em;
+  max-inline-size: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+html.term .intel-card .intel-levels { grid-area: facts; list-style: none; margin: 0; padding: 0; gap: 0; justify-content: start; }
+html.term .intel-card .intel-levels li { padding: 0; margin: 0; border: 0; min-block-size: 0; }
+html.term .intel-card .intel-levels li + li { border-top: 1px solid var(--line); }
+html.term #mainc #intelBoard .intel-levels a { min-block-size: 25px; font-size: 13px; color: var(--mute); white-space: nowrap; }
+html.term #mainc #intelBoard .intel-levels a b { color: var(--ink); font: 600 13px/1.3 var(--font-reading); }
+html.term #mainc #intelBoard .intel-levels a b.num { font-family: var(--font-data); }
+.intel-levels .badge { white-space: nowrap; }
+html.term .intel-card .intel-headlines { grid-area: news; gap: 0; padding-left: 12px; }
+html.term #mainc #intelBoard .intel-headlines a { flex: 1 1 0; min-block-size: 37px; padding: 0; }
+html.term #mainc #intelBoard .intel-headlines a { font-size: 13px; line-height: 1.3; }
+.intel-headlines a span { flex: 1 1 0; min-inline-size: 0; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.intel-headlines time { flex: none; min-inline-size: 3ch; text-align: end; }
 
 /* Scenario outlook: the band-change chip wraps under its label instead of running out of the column. */
 #scMini .plegend b .band-move { white-space: normal; text-align: start; max-inline-size: 100%; }
@@ -53,7 +79,6 @@ html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-u
   html.term #mainc #todayFirst #gulf60 { overflow: visible; }
   /* Keep the footer links above the bottom bar. */
   html.term:has(#mobileNav) .terminal-foot { padding-block-end: calc(var(--mobile-nav-height, 52px) + env(safe-area-inset-bottom, 0px) + 12px); }
-  .intel-card header { flex-wrap: wrap; }
   /* Thumb-sized Map buttons on compact rows, clear of the headline below them. */
   html.term #mainc #todayFirst .g60-dev.is-compact .g60-k { min-height: 34px; }
   html.term #mainc #todayFirst .g60-dev.is-compact .g60-pin { min-block-size: 32px; }
@@ -61,3 +86,91 @@ html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-u
 
 /* Country risk rows are buttons: give each a 24px target (WCAG 2.5.8). */
 html.term #mainc .today-utility #rankMini .rrow { min-block-size: 24px; min-height: 24px; }
+
+/* Theatre risk levels: one row of tiles; the other theatres and the deep dive share the line under it. */
+html.term #todayStrip.hub-dive-studio { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+html.term #todayStrip > * { grid-column: 1 / -1; min-inline-size: 0; }
+html.term #todayStrip #tsLights { padding-block: 6px; border-bottom: 1px solid var(--line); }
+html.term #todayStrip #tsLights [data-dive] { min-height: 58px; padding: 5px 9px; align-content: start; }
+html.term #todayStrip > .hub-sec-bar { grid-column: 1; border-bottom: 0; padding-block: 2px; }
+html.term #todayStrip > #dossierFold { grid-column: 2; }
+html.term #todayStrip > .hub-sec-bar:has(#tsSecondary:not([hidden])),
+html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
+#dossierFold > summary { padding-block: 6px; }
+
+/* The brief's opening runs to four lines here; Read the brief has the rest. */
+.today-aibrief .tab-bl-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; padding-block: 0; margin-block: 6px; }
+/* The key already gives each theatre's level and count. */
+.today-aibrief .tab-side .bt-h .mute { display: none; }
+
+@media (min-width: 1024px) {
+  /* The three-column first row sets its own height; the older reserve left a gap under it. */
+  html.term:not([data-focus]) #todayFirst.three-columns { min-height: 0; }
+  html.term #todayStrip #tsLights [data-dive] { grid-template: "name spark level" auto "steps steps steps" auto "move move move" 14px / minmax(0, 1fr) 62px auto; }
+  html.term #todayStrip #tsLights [data-dive] .th-att-spark { grid-area: spark; margin: 0; align-self: center; }
+  html.term #todayStrip #tsLights [data-dive] .risk-steps { grid-area: steps; }
+  html.term #todayStrip #tsLights [data-dive] small { grid-area: move; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.term #todayStrip #tsLights [data-dive] > b { grid-area: level; }
+  /* Brief and risk notes side by side at one height; the desk pulse is a strip under both. */
+  .hub-exec-row > .hub-brief-col { display: contents; }
+  .hub-exec-row:has(#todayBrief[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .hub-exec-row > #todayImpl { order: 1; }
+  .hub-exec-row #todayInsightsPulse { order: 2; grid-column: 1 / -1; }
+  .hub-pulse { padding-block: 6px; }
+  .hub-pulse-grid { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .hub-pulse-card { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
+  .hub-pulse-card .hub-pulse-h { grid-column: 2 / -1; margin: 0; }
+  .hub-pulse-card .hub-pulse-b { grid-column: 2; }
+  .hub-pulse-card .hub-pulse-w { grid-column: 3; }
+  .today-aibrief .tab-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px 20px; padding-block: 8px; }
+  .today-aibrief .tab-lead .kj { gap: 5px; }
+  .today-aibrief .tab-lead .kj li { display: block; }
+  .today-aibrief .tab-lead .kj .conf { display: inline-flex; margin-inline-end: 8px; }
+  .today-aibrief .bt-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .today-aibrief .bt-key a { white-space: nowrap; }
+  html.term #mainc .today-aibrief :is(.kj li, .tab-watch li), html.term #mainc .hub-exec-row .op-note-body { font-size: 13px; line-height: 1.42; }
+  html.term .today-impl > .assessment-date { padding-block: 3px; }
+  html.term #mainc .hub-pulse-card p { font-size: 13px; line-height: 1.4; }
+  .today-aibrief .tab-side .bt { margin: 0 0 8px; }
+  html.term .hub-exec-row #soWhat { padding-block: 0 6px; }
+  html.term .hub-exec-row #soWhat li { padding-block: 6px; }
+
+  /* Chokepoints: status sits above each strait's weekly count, one column per strait. */
+  .hub-geo-grid .ladder-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px 10px; }
+  .hub-geo-grid .ladder-mini a { grid-template-columns: minmax(0, 1fr); gap: 3px; min-block-size: 0; padding: 2px 8px; align-content: start; }
+  .hub-geo-grid .hub-pw { padding-block: 6px; }
+  .hub-geo-grid .hub-pw-cell { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 8px; padding-block: 4px; }
+  .hub-geo-grid .hub-pw-name { grid-column: 1 / -1; }
+  #freightRates tbody :is(th, td) { padding-block: 3px; font-size: 13px; }
+  .hub-geo-grid .hub-be-wrap { padding-block: 4px 8px; gap: 2px; }
+  .hub-geo-grid .hub-be-wrap { flex: 1; grid-template-rows: auto 1fr; }
+  .hub-geo-grid .hub-be-bars { gap: 1px; align-content: space-between; }
+
+  /* Scenario impacts beside the roundup. */
+  .today-outlook { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 6px; align-items: stretch; }
+  .today-outlook:has(#todayImpact[open]) { grid-template-columns: minmax(0, 1fr); }
+  html.term .today-outlook > .regional-roundup { margin: 0; }
+  .today-outlook .today-briefing { block-size: 100%; }
+  /* Show whole rows, not a clipped third entry. */
+  html.term #mainc .today-utility :is(#todayNext, #todayWatchlist) { max-height: 250px; }
+}
+
+/* Theatre intelligence holds its space while the feed loads. */
+#intelBoard:empty { min-block-size: 196px; }
+@media (max-width: 1080px) { #intelBoard:empty { min-block-size: 380px; } }
+@media (max-width: 580px) {
+  html.term .intel-card .intel-body { grid-template: "photo facts" auto "line line" auto "news news" auto / minmax(0, 1fr) minmax(0, 1.35fr); padding: 0 0 6px; gap: 0; }
+  html.term .intel-card .sea-photo { margin: 0; background-size: cover; background-position: 0 center; background-size: 200% auto; }
+  html.term [data-corridor="redsea"] .sea-photo { background-position: 100% center; }
+  html.term .intel-card .intel-levels { padding: 2px 10px; }
+  html.term #mainc #intelBoard .intel-levels a { min-block-size: 30px; }
+  .intel-card .intel-line { margin: 6px 10px; }
+  html.term .intel-card .intel-headlines { padding: 0 10px; border-top: 1px solid var(--line); }
+  html.term #mainc #intelBoard .intel-headlines a { flex: none; min-block-size: 36px; padding-block: 4px; }
+  .intel-card header { gap: 8px; }
+  html.term #mainc #intelBoard h3 a { font-size: 15px; }
+  .intel-card :is(h3, header a) { white-space: nowrap; }
+  #intelBoard:empty { min-block-size: 620px; }
+}
+/* Stacked layout: five headlines, then All news. */
+@media (max-width: 900px) { html.term #mainc #todayFirst #g60List > li:nth-child(n+6) { display: none; } }
