@@ -1,81 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T10:30:41Z",
- "expiresAt": "2026-12-23T13:30:41Z",
+ "generatedAt": "2026-12-23T11:30:40Z",
+ "expiresAt": "2026-12-23T14:30:40Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Iraq forms committees over strikes as US weighs Iran posture",
+   "headline": "Israeli Strikes Hit Lebanon Amid Hezbollah Protests",
    "what": {
-    "text": "The New Arab reports Iraq formed two committees after a US drone strike to send an envoy to Iran, while the Financial Times notes Donald Trump said there is no immediate plan for military action in Iran.",
+    "text": "Middle East Eye reported Israeli strikes on Lebanon amid Hezbollah protests, while Ynetnews stated the IDF struck deep inside the country targeting Hezbollah rebuilding efforts.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "Baghdad's diplomatic engagement could determine whether cross-border drone strikes and maritime escalations subside or provoke wider regional friction.",
+    "text": "If military strikes intensify alongside internal unrest, hostilities could escalate, potentially destabilising Lebanese state institutions and triggering wider border conflict.",
     "refs": [
-     0,
-     1
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Outcomes from the Iraqi delegation's planned visit to Tehran may clarify whether bilateral coordination can mitigate security incidents.",
+    "text": "Official announcements from Beirut or further Israeli military notifications regarding cross-border operations.",
     "refs": [
-     0
+     0,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Strait of Hormuz tanker incidents pressure Gulf bourses and gas",
+   "headline": "Gulf Tanker Hit and Blockade Incident Elevate Shipping Risks",
    "what": {
-    "text": "gCaptain reports attacks on two LNG tankers near Hormuz jolted European gas markets, while Zawya reports most Gulf bourses eased as shipping risks and tensions weighed.",
+    "text": "The New Arab reported Qatar's Nakilat is assessing damage after an LNG tanker was hit in the Gulf, and The Defense Post reported the US disabled a merchant vessel in the Gulf of Oman.",
     "refs": [
      2,
-     3
+     4
     ]
    },
    "why": {
-    "text": "Prolonged maritime insecurity along key transit passages could increase shipping insurance costs and prolong volatility across regional equities and energy supply lines.",
+    "text": "If maritime security incidents multiply across regional waterways, commercial shipping routes could face increased transit disruption and higher insurance premiums for energy flows.",
     "refs": [
      2,
-     3
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent notices from maritime monitors and regional bourse reports will indicate whether commercial shipping routes and investor sentiment face persistent disruption.",
+    "text": "Damage findings reported by Nakilat or upcoming navigational warnings issued for vessels transiting the Gulf.",
     "refs": [
      2,
-     3
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.newarab.com/news/iraq-send-delegation-iran-over-oil-tanker-attacks",
-   "title": "Iraq to send delegation to Iran over oil tanker attacks",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-launches-strikes-lebanon-amid-hezbollah-protests",
+   "title": "Israel launches strikes on Lebanon amid Hezbollah protests",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-23T11:09:05Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5xMXpiVkp0RE1rOC1fbTVqa0h0MkJsNUVqaHFnWVY5Z3doOTV3dDBuV0xtS1daY2NSc1FnbkdXRm4xVkRCZ0kxRzZSelZ5VVA3MWFjOHBn?oc=5",
+   "title": "IDF strikes deep inside Lebanon as Hezbollah seeks to rebuild its military capabilities",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-23T11:02:59Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/qatars-nakilat-assesses-damage-after-lng-tanker-hit-gulf",
+   "title": "Qatar's Nakilat assesses damage after an LNG tanker hit in Gulf",
    "publisher": "The New Arab",
-   "publishedAt": "2026-12-23T09:49:19Z"
+   "publishedAt": "2026-12-23T11:00:36Z"
   },
   {
-   "url": "https://www.ft.com/content/2d65f671-24d0-4da1-8c87-6622fef0db52?syn-25a6b1a6=1",
-   "title": "Trump says ‘no immediate plan’ to take new military action in Iran with Israel",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-23T09:39:52Z"
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNVUNrQ3BWSFljdXZ1X0xZTmg0SkFjTlhyeHBfZVhJdXE0V3o4SDRvSjhCdHpCd29Ka0E2QS1yS0NaVEJINWc3N0RYWmJDTmhGbjJMWUJndHBtc191OTZYSlBkNXlqOU5iMzg2Zi1ZTFRXUVpQbmtxYUF0Z2tvaVNuYXFBbGUyVVJiczlpNlZRMmhqaE5IOUh3Rnk5bFpkZ1c5bVI3Q2QzUWRWREZoQi1oY1RPZjlnUi1CSHh0b0hTbDNjYXpLdU5CbXA5MVBpandrX1lFcXJ1QmViQQ?oc=5",
+   "title": "Report: Israel warned Beirut it could resume war if Hezbollah protests threaten to overrun regime",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-23T10:46:48Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQbmxRaFpRMEd4UTBuQi1vcjhYVVRJaTdiSlI0a0tIWW5xYksxRnBuUERnU3RFRUtTWTFEZFBPSWtPZDFsZEg3c0ZULWZDX2V3VHl6NEM5dlpONlpUQi0xV0dWRFh3bWV4ckVJM21aYm9OWVVCcUw1VlVtZVNsdnhsSGhZMU5YdTZfd3RJaWloOVhVLWhTdHliZzRndy1qQjNraWZMQzBYS3RRcS1NdzJka3cxSC1kTkdEX28zT01rZWc5bENvWmtJ?oc=5",
-   "title": "Mideast Stocks: Most Gulf bourses ease as shipping risks, regional tensions weigh",
-   "publisher": "Zawya (via Google News)",
-   "publishedAt": "2026-12-23T09:33:00Z"
-  },
-  {
-   "url": "https://gcaptain.com/two-lng-tanker-attacks-near-hormuz-jolt-european-gas-market/",
-   "title": "Two LNG Tanker Attacks Near Hormuz Jolt European Gas Market",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-23T08:55:01Z"
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBqMmVlY0hPUW5jZEM3NzVkY0RDSDY2UFJKRkFXNk1sS1pQemxVVkZyQkhRaVpPdTlIeFlLaXRYR1NQdkQ2aHVBb2JZTWNlN3ZXb0czak1vaUVRalR4WFRyVVQ3NDBsYy1KYzJjLQ?oc=5",
+   "title": "US Disables Merchant Ship Trying to Run Iran Blockade in Gulf of Oman",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-23T10:15:13Z"
   }
  ]
 }
