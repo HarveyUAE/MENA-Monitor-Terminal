@@ -22,6 +22,8 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
   });
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, ignoreHTTPSErrors: true });
+  // Lower panels start folded on a phone. These checks read their contents, so open them as a returning reader would.
+  await ctx.addInitScript(() => { try { localStorage.setItem('menaTodayOpen.v1', JSON.stringify(["#todayInsightsPulse","#todayImpl","#todayChokeFreight","#todayBreakevens",".pulse-impact","#todayRisk",".today-briefing"])); } catch { /* blank frame */ } });
     if (process.env.SERVE_ROOT) await ctx.route(url => url.origin !== new URL(BASE).origin, route => route.abort());
     else await ctx.route(/workers\.dev/, async r => {
       try {

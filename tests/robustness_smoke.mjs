@@ -67,7 +67,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
     for (const [k, v] of Object.entries(bad)) localStorage.setItem(k, v);
   });
   const { page, errors } = await open(ctx);
-  await page.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 }).catch(() => {});
+  await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 }).catch(() => {});
   const r = await page.evaluate(() => ({ nav: document.querySelectorAll('#mtabs a').length, lead: !!document.querySelector('#todayLead h3 a'), view: [...document.querySelectorAll('.view')].filter(v => !v.hidden && getComputedStyle(v).display !== 'none').map(v => v.dataset.view) }));
   check(!errors.length, `wrong-typed storage: no page errors (${errors.join(' | ').slice(0, 160)})`);
   check(r.nav >= 4 && r.lead && r.view.join() === 'overview', `wrong-typed storage: app renders Today (nav ${r.nav}, lead ${r.lead}, view ${r.view})`);
@@ -83,7 +83,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const page2 = await ctx.newPage();
   await page2.clock.install({ time: FIXED });
   await page2.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page2.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 });
+  await page2.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 });
   await page2.waitForTimeout(2500);
   const base = { ...counts };
   for (let i = 0; i < 30; i++) { await page2.clock.runFor(60000); await page2.waitForTimeout(120); }
@@ -333,7 +333,7 @@ for (const [name, vp, mobile, limit] of [['desktop', { width: 1440, height: 900 
   const page = await ctx.newPage();
   await page.addInitScript(CLS_PROBE);
   await page.goto(BASE, { waitUntil: 'load' });
-  await page.locator('#todayLead h3 a').first().waitFor({ timeout: 20000 });
+  await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 });
   await page.waitForTimeout(3000);
   const { cls } = await page.evaluate(() => ({ cls: window.__cls }));
   check(cls < limit, `layout shift: ${name} cold-load CLS ${cls.toFixed(3)} (limit ${limit})`);

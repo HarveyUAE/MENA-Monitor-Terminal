@@ -683,6 +683,25 @@ test("Atom uses the article link and issue date ahead of the edit clock",()=>{
   assert.equal(entry.date,"2026-12-10");
 });
 
+test("a rate-limited data centre serves the aircraft copy another one fetched", async () => {
+  store.clear(); adsbRestReset();
+  const disk = new Map();
+  const obj = new mod.NewsWire({waitUntil:ctx.waitUntil, storage:{get:async key=>disk.get(key), put:async (k,v)=>{disk.set(k,v)}}});
+  const shared = {...env, NEWS_WIRE:{idFromName:()=>1, get:()=>({fetch:(url,init)=>obj.fetch(new Request(url,init))})}};
+  upstreamReply = () => new Response(JSON.stringify({ac:[{hex:"abc"}]}));
+  assert.equal((await get("/adsb/mil", shared)).status, 200);
+  await settle();
+  store.clear(); adsbRestReset();
+  upstreamReply = () => new Response(null, {status:429});
+  const r = await get("/adsb/mil", shared), body = await r.json();
+  assert.equal(r.status, 200);
+  assert.equal(body.stale, true);
+  assert.equal(body.ac[0].hex, "abc");
+  disk.get("aircraft").fetchedAt = new Date(Date.now() - 3 * 3600e3).toISOString();
+  store.clear(); adsbRestReset();
+  assert.equal((await get("/adsb/mil", shared)).status, 502, "a copy past two hours is not shown");
+});
+
 test("every data centre reports the same last refresh from the shared object", async () => {
   store.clear();
   const disk = new Map();

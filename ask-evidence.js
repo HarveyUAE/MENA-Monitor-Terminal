@@ -46,15 +46,18 @@
   function validate(text,records){
     const refs=references(records),byId=new Map(refs.map(r=>[r.n,r]));
     let section="",warnings=0;
-    const warn=reason=>{warnings++;return "Evidence gap — "+reason;};
-    const checked=text.split(/\r?\n/).map(line=>{
+    // A withheld claim leaves the answer. Its reason is counted and stated once at the end.
+    const gaps=new Map();
+    const warn=reason=>{warnings++;gaps.set(reason,(gaps.get(reason)||0)+1);return null;};
+    const isHeading=line=>/^(terminal forecasts?|forecasts?|market observations?|observations?|facts?|reported claims?|ai judg(?:e)?ments?|uncertainties|indicators|assumptions|analysis)\s*:?$/i.test(line.replace(/[*#]/g,"").trim());
+    const lines=text.split(/\r?\n/).map(line=>{
       if(!line.trim())return line;
       const claim=line.replace(/^\s*(?:[-*•]|\d+[.)])\s+/,"").replace(/\*\*/g,"");
       const heading=claim.match(/^(terminal forecasts?|forecasts?|market observations?|observations?|facts?|reported claims?|ai judg(?:e)?ments?|uncertainties|indicators|bottom line|assumptions|analysis)(?:\s*[:—-]|\s*$)/i);
       if(heading)section=heading[1].toLowerCase();
       const ids=[...new Set([...claim.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1])))];
       const body=claim.replace(/\[\d+\]/g,"");
-      if(ids.some(id=>!byId.has(id))||/\[[^\]]*\d/.test(body))return warn("Invalid reference. Claim withheld.");
+      if(ids.some(id=>!byId.has(id))||/\[[^\]]*\d/.test(body))return warn("The reference is not in the source list.");
       const cited=ids.map(n=>byId.get(n));
       const numbers=amounts(body);
       const forecast=/forecast/.test(section);
@@ -64,8 +67,8 @@
       const markets=recordsOfType("Market observation");
       if(heading&&!claim.slice(heading[0].length).trim())return line;
       if(!cited.length&&(numbers.length||fact||forecast||section.startsWith("reported")))
-        return warn("No citation for this claim. Check the source before relying on it.");
-      if(scenarios.length&&fact)return warn("A scenario estimate was presented as an observation. Claim withheld.");
+        return warn("No source was cited.");
+      if(scenarios.length&&fact)return warn("A scenario estimate was presented as an observation.");
       if(!numbers.length)return line;
       const percentages=numbers.filter(n=>n.endsWith("%"));
       if(scenarios.length||forecast||(/\b(probability|chance|likelihood|scenario|odds)\b/i.test(body)&&percentages.length)){
@@ -76,7 +79,7 @@
            percentages.length!==1||percentages[0]!==r.probability+"%")
           return warn("The probability or its assessment details do not match the cited forecast.");
         // Render the terminal's term and dates, never a generated probability band.
-        return "Terminal forecast — "+r.t+" · "+r.detail+" · assessed "+r.at+" ["+r.n+"]";
+        return "Terminal forecast · "+r.t+" · "+r.detail+" · assessed "+r.at+" ["+r.n+"]";
       }
       if(markets.length){
         if(cited.length!==1)return warn("Separate the market readings and cite each instrument.");
@@ -93,14 +96,22 @@
         const old=r.status!=="Latest observation";
         if(old&&/\b(now|current(?:ly)?|today|live)\b/i.test(body))
           return warn("The cited reading cannot establish a current value.");
-        return (old?"Historical observation — ":"Market observation — ")+r.t+" · "+r.s+" · "+r.at+" · "+r.status+" ["+r.n+"]";
+        return (old?"Historical observation · ":"Market observation · ")+r.t+" · "+r.s+" · "+r.at+" · "+r.status+" ["+r.n+"]";
       }
       if(/\bbrent\b/i.test(body)&&/\b(now|today|current(?:ly)?|live)\b/i.test(body))
         return warn("A current Brent price requires a dated market observation.");
       const supported=new Set(cited.flatMap(r=>amounts(r.t)));
-      if(numbers.some(n=>!supported.has(n)))return warn("The cited records do not establish all figures in this claim.");
+      if(numbers.some(n=>!supported.has(n)))return warn("The figures are not in the cited records.");
       return line;
-    }).join("\n");
+    }).filter(line=>line!==null);
+    // Drop a section heading left with nothing under it.
+    const kept=lines.filter((line,i)=>{
+      if(!isHeading(line))return true;
+      const next=lines.slice(i+1).find(row=>row.trim());
+      return next!==undefined&&!isHeading(next);
+    });
+    const notes=[...gaps].map(([reason,n])=>"Evidence gap: "+(n>1?n+" statements left out. ":"1 statement left out. ")+reason);
+    const checked=[kept.join("\n").replace(/\n{3,}/g,"\n\n").trim(),...notes].filter(Boolean).join("\n\n");
     return {a:checked,warnings,refs:cited(checked,refs)};
   }
   root.MenaEvidence={validate,pack,references,metadata,copy,cited};

@@ -18,6 +18,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
+  // Lower panels start folded on a phone. These checks read their contents, so open them as a returning reader would.
+  await ctx.addInitScript(() => { try { localStorage.setItem('menaTodayOpen.v1', JSON.stringify(["#todayInsightsPulse","#todayImpl","#todayChokeFreight","#todayBreakevens","#todayRisk",".today-briefing"])); } catch { /* blank frame */ } });
     await ctx.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
     await ctx.route(new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), r => {
       let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
@@ -88,6 +90,12 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
     // Impact by scenario sits inside Band 5 Quadrant 4 and stays folded until asked for.
     check(await page.locator('#todayImpact').evaluate(d => d.open) === false, `${name}: impact by scenario starts folded on Today`);
+    if (mobile) {
+      const card = page.locator('.pulse-impact');
+      check(await card.locator('#todayImpact').isHidden(), `${name}: lower panels start as headings`);
+      await card.locator('.fold-btn').click();
+      check(await card.locator('.fold-btn').getAttribute('aria-expanded') === 'true', `${name}: a folded panel opens on tap`);
+    }
     await page.locator('#todayImpact > summary').click();
     check(await page.locator('#ovImpact tr').count() >= 3 && await page.locator('#ovImpact').isVisible(), `${name}: impact by scenario opens on Today`);
     await page.screenshot({ path: OUT + `landing-${name}.png` });

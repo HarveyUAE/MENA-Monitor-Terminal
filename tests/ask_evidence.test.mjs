@@ -58,3 +58,12 @@ test("different instruments remain dated, historical and separate",()=>{
   assert.equal(result.refs.length,2);
   assert.equal(validate("Brent spot $83.33 [2]",[{...spot,at:null}]).warnings,1);
 });
+
+test("repeated gaps are stated once and an emptied section loses its heading",()=>{
+  const result=validate("Reported claims\n99 ships hit [4]\n98 ships hit [4]\nShips were hit [4]\nMarket observations\nBrent futures $11 [3]\nAI judgments\nRisk is rising",all);
+  assert.equal(result.warnings,3);
+  assert.equal(result.a.match(/Evidence gap/g).length,2);
+  assert.match(result.a,/2 statements left out\. The figures are not in the cited records\./);
+  assert.match(result.a,/Reported claims\nShips were hit \[4\]/);
+  assert.doesNotMatch(result.a,/Market observations|99|98 ships|\$11|\u2014/);
+});
