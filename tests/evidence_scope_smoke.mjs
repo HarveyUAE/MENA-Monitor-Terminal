@@ -67,6 +67,7 @@ try {
   assert.equal(await page.textContent("#bTag"),"Wire brief");
   assert.doesNotMatch(await page.textContent("#bReview"),/\bAI\b/);
   await page.goto(new URL("#overview",base).href);
+  await page.click('[data-panel="brief"]');
   await page.locator("#todayBrief").waitFor();
   assert.equal(await page.textContent("#todayBriefKind"),"Wire brief");
   assert.equal(await page.getAttribute("#todayBriefLink","href"),"#brief/"+stamp.slice(0,10));

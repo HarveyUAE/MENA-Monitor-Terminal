@@ -56,6 +56,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
     await page.clock.setFixedTime(clock);
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await page.click('[data-panel="all"]');
     const panel = page.locator('#todayBrief');
     await panel.waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
     check(await panel.isVisible(), `${name}: Today shows the AI daily brief panel`);
@@ -99,6 +100,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const page = await ctx.newPage();
     await page.clock.setFixedTime(clock);
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await page.click('[data-panel="all"]');
     await page.locator('#todayLead h3 a').first().waitFor().catch(() => {});
     check(await page.locator('#todayBrief').isHidden(), 'an old brief is not offered on Today');
     await ctx.close();

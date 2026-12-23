@@ -314,3 +314,18 @@
 .map-replay summary { cursor: pointer; }
 .map-replay input { width: 100%; }
 .map-feed .map-replay button { display:inline-flex; width:auto; padding:5px 10px; border:1px solid var(--line); }
+
+/* One geographic label on both the interactive and offline maps. */
+.map-crossing, #mapFallback .crossing-tag {color:#ffce76}
+.map-crossing {
+  display:block; padding:3px 7px; background:#102030; border:1px solid currentColor;
+  border-radius:4px; font:600 12px/1.3 var(--font-reading); white-space:nowrap;
+  text-decoration:none; pointer-events:auto;
+}
+.map-crossing::before {content:""; position:absolute; bottom:100%; left:calc(50% + var(--pin)); height:6px; border-left:1px solid currentColor}
+#mapFallback .crossing-tag :is(rect,path) {fill:#102030;stroke:currentColor;stroke-width:1.5}
+#mapFallback .crossing-tag text {stroke:none;fill:currentColor}
+#mapFallback .crossing-tag circle {fill:currentColor;stroke:#102030}
+.map-crossing:is(:focus,:hover), #mapFallback .crossing-tag:is(:focus,:hover) {color:white}
+
+.map-crossing.above::before {bottom:auto;top:100%}

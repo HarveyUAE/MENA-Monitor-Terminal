@@ -88,7 +88,7 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 })();
 </script>
 <link rel="stylesheet" href="situation.css?v=c1f2c577">
-<link rel="stylesheet" href="map.css?v=ffbc6fce">
+<link rel="stylesheet" href="map.css?v=419e55af">
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <style>
@@ -610,12 +610,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="markets.css?v=69ac2db1">
 <link rel="stylesheet" href="workspace.css?v=7525fb97">
 <link rel="stylesheet" href="news.css?v=4a3d07ec">
-<link rel="stylesheet" href="today-dense.css?v=60def13d">
-<link rel="stylesheet" href="today-hub.css?v=9fa9ca67">
+<link rel="stylesheet" href="today-dense.css?v=799b2abc">
+<link rel="stylesheet" href="today-hub.css?v=80daf496">
 <link rel="stylesheet" href="edition.css?v=fcd40006">
-<link rel="stylesheet" href="edition-today.css?v=66e108dc">
+<link rel="stylesheet" href="edition-today.css?v=4411610a">
 <link rel="stylesheet" href="edition-news.css?v=df40d81e">
-<link rel="stylesheet" href="edition-analysis.css?v=e45ba570">
+<link rel="stylesheet" href="edition-analysis.css?v=d3f604ab">
 <link rel="stylesheet" href="navigation-refine.css?v=972880b0">
 <link rel="stylesheet" href="pulse.css?v=0247238d">
 <link rel="stylesheet" href="redesign-news.css?v=09c81d46">
@@ -675,7 +675,6 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <span class="desk-clocks">Dubai <b id="dubaiTime"></b> UTC <b id="utcTime"></b></span>
       <a id="jumpChanges" href="#overview/changes">Changes <b></b> ↓</a>
       <a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></div>
-    <a href="#method/freshness" id="todaySanctionsWarning" hidden>Sanctions feed delayed</a>
     <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><button class="btn sm" id="jumpBrief" type="button" aria-controls="todayEditorial">60-sec brief ↓</button><button class="btn sm" type="button" id="openDives" aria-controls="todayStrip">Deep dives ↓</button><a class="public-sources-link" href="#situation">Timeline</a><a class="btn sm pri" href="#brief">Daily brief</a></span></p>
   </header>
   <div class="quote-row">
@@ -727,6 +726,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </section>
   </div>
 
+  <section class="intel-board" aria-label="Theatre intelligence" id="intelBoard"></section>
+
   <div class="today-split pulse-grid">
     <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
       <div class="today-section-head"><h2 id="todayMktTitle" class="watch-sr">Markets</h2>
@@ -750,10 +751,32 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
   <section class="card today-editorial" id="todayEditorial" tabindex="-1" aria-label="60-second briefing"></section>
 
+  <div class="today-utility">
+    <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
+      <div class="today-section-head"><h2 id="todayRiskTitle">Country risk</h2><div class="hub-risk-controls" id="todayRiskControls"></div><a class="more" href="#scorecards">Full table →</a></div>
+      <div class="pad today-rank desk-panel" data-desk="scores"><p class="assessment-date"></p><p class="today-rank-note" id="todayRankNote"></p><div id="rankMini"></div></div>
+    </section>
+    <section class="card" aria-labelledby="todayNextTitle">
+      <div class="today-section-head"><h2 id="todayNextTitle">Upcoming decisions</h2><a class="more" href="#markets/calendar">Full calendar</a></div>
+      <div class="today-mount" id="todayNext" data-mount="next"><p class="empty">Loading the calendar…</p></div>
+    </section>
+    <section class="card" aria-labelledby="todayWatchTitle">
+      <div class="today-section-head"><h2 id="todayWatchTitle">Situations you follow</h2><a class="more" href="#following">Manage</a></div>
+      <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
+    </section>
+  </div>
+
+  <nav id="deskPanels" class="desk-switch" aria-label="Today panels">
+    <button data-panel="theatres" aria-pressed="true">Theatre risk</button>
+    <button data-panel="brief">Brief &amp; risk notes</button>
+    <button data-panel="indicators">Indicators &amp; TV</button>
+    <button data-panel="regional">More developments</button>
+    <button data-panel="all">Show all</button>
+  </nav>
   <!-- Band 3: Crown-Jewel Deep Dives & Theatre Intelligence Studio -->
-  <section class="card today-strip hub-dive-studio" id="todayStrip" aria-label="Deep dives and theatre intelligence">
+  <section data-panel-group="theatres" class="card today-strip hub-dive-studio" id="todayStrip" aria-label="Deep dives and theatre intelligence">
     <div class="hub-studio-head">
-      <h2>Deep dives &amp; theatre intelligence</h2>
+      <h2>Theatre risk levels</h2>
       <a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a>
       <a class="risk-clock" id="riskClock" href="#method/freshness"></a>
       <div class="hub-studio-actions">
@@ -768,12 +791,15 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <button type="button" class="hub-sec-toggle" id="tsSecToggle" aria-expanded="false" aria-controls="tsSecondary">Other 5 theatres <span aria-hidden="true">▾</span></button>
       <div class="hub-sec-lights" id="tsSecondary" role="group" aria-label="Secondary theatres" hidden></div>
     </div>
+    <details id="dossierFold">
+    <summary>Deep dive · <span id="dossierName">Gulf states</span></summary>
     <div id="diveDetail" aria-live="polite" aria-atomic="true"></div>
     <div class="hub-reports-shelf" id="todayReportsShelf"></div>
+    </details>
   </section>
 
   <!-- Band 4: Executive Synthesis Row (AI Daily Brief · Desk Pulse · Operator Notes) -->
-  <div class="hub-exec-row">
+  <div data-panel-group="brief" class="hub-exec-row">
     <div class="hub-brief-col">
       <section class="card today-aibrief" id="todayBrief" aria-labelledby="todayBriefTitle" hidden>
         <div class="today-section-head"><h2 id="todayBriefTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7M9 16h5"/></svg><span id="todayBriefKind">Daily brief</span></h2><span class="hub-cadence is-live" id="todayBriefCadence">Live · 15m</span><time id="todayBriefDate"></time><a id="todayBriefLink" class="more" href="#brief">Read the brief →</a></div>
@@ -790,7 +816,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 
   <!-- Band 5: Geoeconomic & Risk Cockpit (2x2 balanced grid: Chokepoints · Breakevens · Markets · Scenarios) -->
-  <div class="hub-geo-grid">
+  <div data-panel-group="indicators" class="hub-geo-grid">
     <section class="card freight" id="todayChokeFreight" aria-labelledby="freightHeading">
       <div class="today-section-head"><h2 id="freightHeading">Chokepoints &amp; global freight</h2><a class="more" href="#markets/chokepoints">Transit evidence →</a></div>
       <ul class="ladder-mini" id="todayLadder" aria-label="Chokepoint status"></ul>
@@ -821,7 +847,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 
   <!-- Band 6: Forward Outlook, 20-Country Risk Scorecard, Calendar & Roundup -->
-  <div class="today-split">
+  <div data-panel-group="indicators" class="today-split">
     <section class="card pulse-impact" aria-labelledby="impactTitle">
       <div class="today-section-head"><h2 id="impactTitle">Scenario impacts</h2><a class="more" href="#scenarios">Full analysis →</a></div>
       <div class="hub-scen-controls" id="todayScenControls"></div>
@@ -831,25 +857,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
   </div>
 
   <!-- Band 6: 20-Country Risk Scorecard, Upcoming Decisions, Watchlist & Roundup -->
-  <div class="today-pair">
-    <section class="card today-risk" id="todayRisk" aria-labelledby="todayRiskTitle">
-      <div class="today-section-head"><h2 id="todayRiskTitle">Country risk scorecard</h2><div class="hub-risk-controls" id="todayRiskControls"></div><a class="more" href="#scorecards">All 20 countries</a></div>
-      <div class="pad today-rank desk-panel" data-desk="scores"><p class="assessment-date"></p><p class="today-rank-note" id="todayRankNote"></p><div id="rankMini"></div></div>
-    </section>
-  </div>
-
-  <div class="today-utility">
-    <section class="card" aria-labelledby="todayNextTitle">
-      <div class="today-section-head"><h2 id="todayNextTitle">Upcoming decisions</h2><a class="more" href="#markets/calendar">Full calendar</a></div>
-      <div class="today-mount" id="todayNext" data-mount="next"><p class="empty">Loading the calendar…</p></div>
-    </section>
-    <section class="card" aria-labelledby="todayWatchTitle">
-      <div class="today-section-head"><h2 id="todayWatchTitle">Situations you follow</h2><a class="more" href="#following">Manage</a></div>
-      <div class="today-mount" id="todayWatchlist" data-mount="watchlist"><p class="empty" data-a-fallback>Loading your watchlist…</p></div>
-    </section>
-  </div>
-
-  <div class="today-hero regional-roundup">
+  <div data-panel-group="regional" class="today-hero regional-roundup">
     <section class="card today-briefing" aria-labelledby="todayLeadTitle">
       <div class="today-section-head"><h2 id="todayLeadTitle">More developments</h2><a class="more" href="#wires/wire">Full wire →</a></div>
       <p class="desk-caption" id="roundupScope"></p>
@@ -905,6 +913,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view situation" data-view="situation" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1">Situation timeline</h1></div>
+    <nav class="news-modes" aria-label="News view">
+      <a class="btn sm" href="#wires/stories">Stories</a>
+      <a class="btn sm" href="#wires/wire">Wire</a>
+      <a class="btn sm" href="#situation" aria-current="page">Timeline</a>
+      <a class="btn sm" href="#wires/saved">Saved</a>
+      <a class="btn sm" href="#signals">Sources</a>
+    </nav>
     <a class="timeline-link" id="timelineMap" href="#map">Regional map →</a>
     <a class="timeline-link" id="timelineNews" href="#wires">News stories →</a>
     <div class="sit-toolbar workspace-controls">
@@ -1076,7 +1091,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="workspace-title"><h1 tabindex="-1">News</h1></div>
     <div class="news-modes" role="group" aria-label="News view">
       <a class="btn sm" href="#wires" data-news-return="stories">Stories</a>
-      <a class="btn sm" href="#wires" data-news-return="live">Wire</a>
+      <a class="btn sm" href="#wires/wire" data-news-return="live">Wire</a>
       <a class="btn sm" href="#situation">Timeline</a>
       <a class="btn sm" href="#wires/saved">Saved</a>
       <a class="btn sm" href="#signals" aria-current="page">Sources</a>
@@ -1132,6 +1147,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="news-modes" role="group" aria-label="News view">
       <button type="button" class="btn sm" id="newsBriefingMode" aria-describedby="newsModeNote" aria-pressed="true">Stories</button>
       <button type="button" class="btn sm" id="newsHeadlineMode" aria-describedby="newsModeNote" aria-pressed="false" title="Every story, newest update first, with its outlets">Wire</button>
+      <a class="btn sm" href="#situation">Timeline</a>
       <a class="btn sm" id="newsSaved" href="#wires/saved">Saved</a>
       <a class="btn sm" href="#signals">Sources</a>
     </div>
@@ -1523,7 +1539,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </dialog>
 
 <script src="country-risk.js?v=64790337"></script>
-<script src="taxonomy.js?v=eb48f127"></script>
+<script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=ae8ccf30"></script>
 <script src="english-coverage.js?v=01cead8b"></script>
 <script src="changes.js?v=d5cfcbbc" defer onerror="this.remove()"></script>
@@ -1546,9 +1562,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-triage.js?v=1d34723f"></script>
 <script src="news-state.js?v=201204e4"></script>
 <script src="news-coverage.js?v=e93eb6de"></script>
-<script src="news-view.js?v=cbc50129"></script>
+<script src="news-view.js?v=cc0538d6"></script>
 <script src="story-reader.js?v=0efb4117"></script>
-<script src="briefings.js?v=17d4b74c"></script>
+<script src="briefings.js?v=cee5f5be"></script>
 <script src="theatre-guides.js?v=fb9b63d7"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1559,10 +1575,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="market-observations.js?v=4ba7ed87"></script>
 <script src="commodities.js?v=7a1119f1"></script>
 <script src="data-health.js?v=e4bb84f9"></script>
-<script src="situation.js?v=474751cc"></script>
+<script src="situation.js?v=73d1a317"></script>
 <script src="map-data.js?v=ae71548e"></script>
-<script src="map.js?v=eca38f0a"></script>
-<script src="today-hub.js?v=e7a39a2f"></script>
+<script src="map.js?v=afb49dd5"></script>
+<script src="today-hub.js?v=dbcad434"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0afc9c2c" defer></script>
 <script src="mobile-nav.js?v=4ccab931" defer onerror="this.remove()"></script>
@@ -1866,7 +1882,7 @@ function route(){
   if(v==="wires")NV.enter({position,staying:routedView==="wires"});
   if(v==="scenarios"){const q=window.MenaStoryLinks.parseQuery(location.hash);window.__scenarioRoute=q.set?{set:q.set,indicator:q.indicator||""}:null;applyScenarioRoute()}
   if(v==="brief"){selDate=parts[1]||null;loadBriefArchive();renderBrief()}if(v==="reports"){selRep=parts[1]||null;renderReports()}
-  if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1]),0);
+  if(v==="theatres"&&parts[1]&&TM[parts[1]])setTimeout(()=>openTheatre(parts[1],parts[2]==="news",parts[3]==="region"),0);
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(score){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(v==="method"){
     const labels={sources:"Source directory",freshness:"Data freshness",about:"About MENA Monitor"};
@@ -1885,6 +1901,11 @@ function route(){
     });
   }
   if(v==="overview"&&parts[1]==="live-tv")$("watchBroadcastCard").hidden=false;
+  if(v==="overview"){
+    const target=({"live-tv":"watchBroadcastCard",changes:"todayChanges",next:"todayNext"})[parts[1]];
+    const group=target&&$(target)?.closest("[data-panel-group]");
+    if(group?.hidden)selectDeskPanel(group.dataset.panelGroup);
+  }
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
   if(!restored && location.hash&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
     const detail=v==="overview"&&parts[1]==="map"?$("overviewMapMount").closest("section"):v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
@@ -2788,7 +2809,7 @@ function renderBeChart(brent,vintage){const box=$("mkBeChart");if(!box)return;
   const rows=EXPORTERS_LIST.map(([id,name])=>({id,name,be:citedBreakeven(id)})).filter(r=>r.be).sort((a,b)=>b.be.val-a.be.val);
   if(!rows.length||!Number.isFinite(brent)){box.innerHTML="";return}
   const mx=Math.max(brent,...rows.map(r=>r.be.val))*1.08,pos=v=>(v/mx*100).toFixed(1)+"%",over=rows.filter(r=>r.be.val>brent);
-  box.innerHTML=`<p class="be-key">Line: Brent futures $${brent.toFixed(2)}/bbl, ${esc(fmtD(fiscalBrent.point[0]))}. Hatched bars: breakeven above Brent.</p><div role="img" aria-label="${esc(`Fiscal breakeven oil price by exporter, IMF ${vintage} vintage, against Brent futures $${brent.toFixed(2)}. Above Brent: ${over.map(r=>r.name).join(", ")||"none"}.`)}">${rows.map(r=>`<div class="be-row"><span>${esc(r.name)}</span><div class="be-track"><i class="be-bar${r.be.val>brent?" over":""}" style="inline-size:${pos(r.be.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div><b class="num">$${r.be.val.toFixed(0)}${r.be.val>brent?" · above Brent":""}</b></div>`).join("")}</div>`}
+  box.innerHTML=`<p class="be-key">Line: Brent futures $${brent.toFixed(2)}/bbl, ${esc(fmtD(fiscalBrent.point[0]))}. Hatched bars: breakeven above Brent.</p><div role="img" aria-label="${esc(`Fiscal breakeven oil price by exporter, IMF ${vintage} vintage, against Brent futures $${brent.toFixed(2)}. Above Brent: ${over.map(r=>r.name).join(", ")||"none"}.`)}">${rows.map(r=>`<div class="be-row"><span>${esc(r.name)}</span><div class="be-track"><i class="be-bar${r.be.val>brent?" over":""}" style="inline-size:${pos(r.be.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div><b class="num">$${r.be.val.toFixed(0)}${r.be.val>brent?'<span class="be-above"> · above Brent</span>':""}</b></div>`).join("")}</div>`}
 let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span class="t-data ${Number(v)<0?"pct-neg":"pct-pos"}">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;
 const num=v=>v==null?'<span class="mute">—</span>':`<span class="t-data">${Number(v).toLocaleString("en-GB",{maximumFractionDigits:2})}</span>`;
 // Session status, previous close and the pre-war anchor come from the collector.
@@ -3661,7 +3682,7 @@ function closeDrawer({navigating=false}={}){
   const returnToEvent=!navigating && terminalFlow.isChartReturn(chartBack);
   hideDeskDialog(dialog,{restore:!navigating && !returnToEvent});
   /* A route-backed drawer must not leave its hash behind: replaceState restores the parent view without a hashchange. */
-  if(!navigating&&!returnToEvent){const m=location.hash.match(/^#(country|scorecards|theatres)\/[^/]+$/);if(m)terminalFlow.replaceCurrent("#"+(m[1]==="theatres"?"theatres":"scorecards"))}
+  if(!navigating&&!returnToEvent){const m=location.hash.match(/^#(country|scorecards|theatres)\/[^/]+(?:\/news(?:\/region)?)?$/);if(m)terminalFlow.replaceCurrent("#"+(m[1]==="theatres"?"theatres":"scorecards"))}
   drawerHistory.length=0;
   $("drB").replaceChildren();
   if(returnToEvent)history.back();
@@ -3670,6 +3691,8 @@ $("drBack").addEventListener("click",()=>{
   const frame=drawerHistory.pop();
   if(!frame)return;
   setDrawerFrame(frame);
+  refreshTheatreAnalysis();
+  refreshTheatreNews();
   focusVisible(frame.focus,$("drTitle"));
 });
 bindDeskDialog($("drawer"),closeDrawer);
@@ -3735,17 +3758,146 @@ window.menaSiteJson("data/primary-records.json",{maxAgeMs:36e5}).then(doc=>{
   for(const row of arr(doc.records))if(safeUrl(row?.report)&&safeUrl(row?.url)&&row.label)PRIMARY_RECORDS[recordKey(row.report)]=[String(row.label),row.url];
   if(typeof NV!=="undefined")NV.render();
 }).catch(()=>{});
-function openTheatre(id){const t=TM[id];if(!t)return;const s=lvl(id);const c0=ctx?.theatres?.[id]||{};const c=freshContext(c0)?c0:{};const rel=news.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,6);const rr=research.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,4);
-  openDrawer("Theatre profile",`<p class="eyebrow">${esc(t[2])}</p><h2 class="rt" id="drT">${esc(t[1])}</h2>
-  <nav class="guide-breadcrumb" aria-label="Deep dives"><a href="${theatreGuideHref(id)}">Deep dive · ${esc(MenaTaxonomy.short(id))}</a><a href="${theatreGuideHref(id,"research")}">Related research</a></nav>
-  <p style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(id)} ${flagPill(id)} ${convPill(id)} ${basisPill(id)} ${chnChips(id)} ${s.basis==="structural"?"":arrowT(s.trend)+` <span class="mute t-body">${cwWord(s.trend)}</span>`}</p>${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review · ${esc(snap.levelsModel)}<br>${esc(arr(s.reasons).join(" · "))}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
+const profileDay=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Dubai"});
+const profileTime=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
+const coverageGroups=MenaTaxonomy.data.coverageGroups;
+function renderIntelBoard(){
+  const board=$("intelBoard");
+  const cards=coverageGroups.map(group=>{
+    const stories=MenaTodayHub.pure.theatreStories(news,group);
+    const route="#theatres/"+group.id+"/news/region";
+    const levels=group.theatres.map(key=>`<a href="#theatres/${key}">${esc(MenaTaxonomy.short(key))} ${lvBadge(key)}</a>`).join("");
+    const leads=MenaTodayHub.pure.theatreLeads(stories,group).map(({row,stamp})=>{
+      const link=MenaBriefings.wireHref(row.url);
+      return `<a href="${esc(link||row.url)}" title="${esc(row.title)}"><span dir="auto">${esc(row.title)}</span><time datetime="${new Date(stamp).toISOString()}" title="${esc(gulfTime(stamp))}">${esc(fmtT(stamp))}</time></a>`;
+    }).join("");
+    return `<article class="card intel-card" data-corridor="${group.id}">
+      <header><h3><a href="${route}">${esc(group.name)}</a></h3><a href="${route}">Timeline →</a></header>
+      <div class="intel-body"><a class="sea-photo" href="${route}" aria-label="Open ${esc(group.name)} timeline" title="Illustrative image"></a>
+      <div class="intel-levels">${levels}<a href="${esc(MenaTaxonomy.mapHref(group.id))}">Shipping map →</a></div>
+      <div class="intel-headlines">${leads||'<span class="mute">No dated stories available.</span>'}</div></div>
+    </article>`;
+  }).join("");
+  const html=`<h2>Theatre intelligence</h2>`+cards;
+  if(board.dataset.content===html)return;
+  const focused=board.contains(document.activeElement)?document.activeElement.getAttribute("href"):null;
+  board.innerHTML=html;
+  board.dataset.content=html;
+  if(focused)board.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
+}
+document.addEventListener("mena:feed-updated",renderIntelBoard);
+function refreshTheatreNews(){
+  const panel=$("profileNews");
+  if(!panel)return;
+  const id=panel.dataset.theatre;
+  const group=coverageGroups.find(g=>g.theatres.includes(id));
+  const combined=group&&panel.dataset.combined==="true";
+  const rows=MenaTodayHub.pure.theatreStories(news,combined?group:{theatres:[id]});
+  const viewingGroup=combined&&!panel.hidden;
+  $("drTitle").textContent=viewingGroup?group.name:TM[id][1];
+  $("profileKind").hidden=viewingGroup;
+  $("profileStatus").hidden=viewingGroup;
+  $("groupStatus").hidden=!viewingGroup;
+  if(viewingGroup)$("groupStatus").innerHTML=group.theatres.map(key=>
+    `<a href="#theatres/${key}">${esc(MenaTaxonomy.short(key))} ${lvBadge(key)}</a>`).join("");
+  $("analysisSwitch").textContent=viewingGroup?MenaTaxonomy.short(id)+" analysis":"Analysis";
+  $("profileCount").textContent=rows.length||"";
+  const lead=$("profileLead");
+  lead.hidden=!rows.length;
+  if(rows.length){
+    const {row,stamp}=rows[0];
+    lead.innerHTML=`<strong>${combined?esc(group.name):"Latest news"} · ${esc(gulfTime(stamp))} →</strong>${esc(row.title)}`;
+  }
+  const expanded=new Set([...panel.querySelectorAll("details[open]")].map(d=>d.dataset.report));
+  const focused=document.activeElement.closest("[data-report]")?.dataset.report;
+  const focusTag=document.activeElement.tagName;
+  let day="";
+  const list=rows.map(({row,stamp})=>{
+    const date=profileDay.format(stamp);
+    const heading=day===date?"":`<h3>${date}</h3>`;
+    day=date;
+    const href=MenaBriefings.wireHref(row.url);
+    const source=String(row.source||hostOf(row.url)).replace(/\s*\(via Google News\)\s*$/i,"");
+    return `${heading}<details data-report="${esc(row.url)}" ${expanded.has(row.url)?"open":""}>
+      <summary><time datetime="${new Date(stamp).toISOString()}">${profileTime.format(stamp)}</time>
+      <span><b dir="auto">${esc(row.title)}</b><small>${combined?esc(MenaTaxonomy.short(row.theatre,"Yemen"))+" · ":""}${esc(source)}</small></span></summary>
+      <div>${newsUpdate(row,true,"")||publisherPreview(row)}
+      ${href?`<a href="${esc(href)}">Read story →</a>`:""}
+      <a href="${esc(row.url)}" target="_blank" rel="noopener">Original ↗</a></div></details>`;
+  }).join("");
+  const links=group ? group.theatres.map(key=>`<a href="#theatres/${key}/news">${esc(MenaTaxonomy.short(key))}</a>`).join("")+
+    group.countries.map(code=>`<a href="#wires?country=${code}">${esc(CNAME[code]||code)}</a>`).join("") : "";
+  panel.innerHTML=(group?`<nav class="coverage-switch" aria-label="Timeline coverage">
+    <a href="#theatres/${id}/news/region" ${combined?'aria-current="page"':""}>${combined?"Combined":esc(group.name)}</a>${links}</nav>`:"")+
+    `<div class="profile-tools">Dubai time · Latest per story ${combined?"":`<a href="#wires?theatre=${esc(id)}">All theatre news →</a>`}</div>`+
+    (list||'<p class="note">No dated stories for this theatre in the current feed.</p>');
+  if(group&&!combined)panel.querySelector(`a[href="#theatres/${id}/news"]`)?.setAttribute("aria-current","page");
+  if(focused)panel.querySelector(`[data-report="${CSS.escape(focused)}"] ${focusTag}`)?.focus({preventScroll:true});
+}
+document.addEventListener("mena:feed-updated",refreshTheatreNews);
+$("drB").addEventListener("click",event=>{
+  const button=event.target.closest("[data-profile]");
+  if(!button)return;
+  const timeline=button.dataset.profile==="news";
+  $("profileNews").hidden=!timeline;
+  $("profileAnalysis").hidden=timeline;
+  const route="theatres/"+$("profileNews").dataset.theatre;
+  const link=route+(timeline?"/news"+($("profileNews").dataset.combined==="true"?"/region":""):"");
+  $("profileCopy").dataset.copylink=link;
+  if(location.hash==="#theatres"||location.hash==="#"+route||location.hash==="#"+route+"/news"||location.hash==="#"+route+"/news/region")terminalFlow.replaceCurrent("#"+link);
+  for(const tab of $("drB").querySelectorAll(".desk-switch button")){
+    const selected=tab.dataset.profile===button.dataset.profile;
+    tab.setAttribute("aria-pressed",String(selected));
+    if(selected)tab.focus({preventScroll:true});
+  }
+  refreshTheatreNews();
+  $("drB").scrollTop=0;
+});
+function refreshTheatreAnalysis(){
+  const panel=$("profileNews");
+  if(!panel)return;
+  const id=panel.dataset.theatre;
+  const t=TM[id];
+  const s=lvl(id);
+  const context=ctx?.theatres?.[id]||{};
+  const c=freshContext(context)?context:{};
+  const rr=research.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,4);
+  const status=`<p style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${lvBadge(id)} ${flagPill(id)} ${convPill(id)} ${basisPill(id)} ${chnChips(id)} ${s.basis==="structural"?"":arrowT(s.trend)+` <span class="mute t-body">${cwWord(s.trend)}</span>`}</p>`;
+  const analysis=`${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review · ${esc(snap.levelsModel)}<br>${esc(arr(s.reasons).join(" · "))}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
   ${c.asOf?`<p class="note">Context · ${esc(c.asOf)}${c.assessedAt?" · Automated, no human review":""}</p>`:""}
   ${arr(c.actors).length?`<h3 class="sub">Actors: aims, red lines, leverage</h3>${c.actors.map(a=>`<div class="actor"><b>${esc(a.name)}</b><dl><dt>Aims</dt><dd>${esc(a.aims)}</dd><dt>Red lines</dt><dd>${esc(a.redlines)}</dd><dt>Leverage</dt><dd>${esc(a.leverage)}</dd></dl></div>`).join("")}`:""}
   ${arr(c.disagree).length?`<h3 class="sub">Where views differ</h3>${autoNote("context")}${localAssessment(c)}${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv">${esc(c.deskView)}</div>`:""}`:""}
   ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:18px">${esc(x)}</li>`).join("")}</ul>
-  ${rel.length?`<h3 class="sub">Latest reporting</h3><ul class="rel">${rel.map(([y,j])=>`<li><button data-rd="n:${j}" data-wire-url="${esc(y.url||"")}">${esc(y.title)}</button><div class="mute">${esc(String(y.source||"").replace(/\s*\(via Google News\)\s*$/i,""))} · ${esc(fmtT(y.t))}</div></li>`).join("")}</ul>`:""}
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
-  ${reviewNoteHtml(c)}<div class="acts2"><button class="btn" data-copylink="theatres/${id}">Copy link</button><button class="btn" data-askabout="${esc(t[1])}" data-asksum="${esc(s.line||t[4])}">Ask AI about this theatre</button><button class="btn" data-watch="${id}">${watch.includes(id)?"Remove from my watch":"Add to my watch"}</button></div>`)}
+  ${reviewNoteHtml(c)}`;
+  for(const [mount,html] of [[$("profileStatus"),status],[$("profileAssessment"),analysis]]){
+    if(mount._rendered===html)continue;
+    mount.innerHTML=html;
+    mount._rendered=html;
+  }
+}
+function openTheatre(id,showNews=false,combined=false){
+  const t=TM[id];
+  if(!t)return;
+  const s=lvl(id);
+  const group=coverageGroups.find(g=>g.theatres.includes(id));
+  combined=Boolean(combined&&group&&showNews);
+  openDrawer("Theatre profile",`<p id="profileKind" class="eyebrow">${esc(t[2])}</p><h2 class="rt" id="drT">${esc(t[1])}</h2>
+  <div id="profileStatus"></div>
+  <div id="groupStatus" hidden></div>
+  <div class="desk-switch" role="group" aria-label="Theatre sections">
+    <button id="analysisSwitch" data-profile="analysis" aria-controls="profileAnalysis" aria-pressed="${!showNews}">Analysis</button>
+    <button data-profile="news" aria-controls="profileNews" aria-pressed="${showNews}">News timeline <span id="profileCount"></span></button>
+  </div>
+  <section id="profileNews" data-combined="${combined}" data-theatre="${esc(id)}" ${showNews?"":"hidden"}></section>
+  <section id="profileAnalysis" ${showNews?"hidden":""}>
+  <button class="profile-lead" data-profile="news" id="profileLead" hidden></button>
+  <nav class="guide-breadcrumb" aria-label="Deep dives"><a href="${theatreGuideHref(id)}">Deep dive · ${esc(MenaTaxonomy.short(id))}</a><a href="${theatreGuideHref(id,"research")}">Related research</a></nav>
+  <div id="profileAssessment"></div>
+  </section><div class="acts2"><button class="btn" id="profileCopy" data-copylink="theatres/${id}${showNews?combined?"/news/region":"/news":""}">Copy link</button><button class="btn" data-askabout="${esc(t[1])}" data-asksum="${esc(s.line||t[4])}">Ask AI about ${esc(MenaTaxonomy.short(id))}</button><button class="btn" data-watch="${id}">${watch.includes(id)?"Unwatch":"Watch"} ${esc(MenaTaxonomy.short(id))}</button></div>`);
+  refreshTheatreAnalysis();
+  refreshTheatreNews();
+}
 function openChallenge(target,label){const mine=challenges.filter(c=>c.target===target);const canRemote=!!(dbRef&&myId);
   openDrawer("Assessment feedback",`<h2 class="rt" id="drT">Challenge: ${esc(label)}</h2><p>State what you think is wrong and why, ideally with a source.${canRemote?" This sends your feedback to the project. Use public sources and omit personal details.":" Save a note in this browser or continue to GitHub to file a public report. Omit personal or confidential details."}</p><form id="chForm"><label for="chText" class="mute t-body">Your challenge</label><textarea id="chText" required maxlength="1500" placeholder="e.g. Escalation is under-weighted: the WSJ reports plans to resume strikes after the midterms…"></textarea><label for="chUrl" class="mute t-body" style="display:block;margin-top:8px">Supporting link (optional, https)</label><input id="chUrl" type="text" style="width:100%" placeholder="https://"><div class="acts2"><button class="btn pri" type="submit">${canRemote?"Submit challenge":"Save note locally"}</button><button class="btn" type="button" id="chGh">Open as GitHub Issue ↗</button></div></form>${mine.length?`<h3 class="sub">Existing challenges on this item</h3><ul class="rel">${mine.map(c=>`<li>${esc(c.text)}<div class="mute">${esc(fmtD(c.ts))} · ${c.status==="answered"?"Answered":"Open"}</div>${c.response?`<div class="why" style="margin:6px 0 0"><b>Response:</b> ${esc(c.response)}</div>`:""}</li>`).join("")}</ul>`:""}`);
   $("chGh").addEventListener("click",()=>{const text=$("chText").value.trim();const u=safeUrl($("chUrl").value.trim())||"";const title=`Challenge: ${label}`;const body=`**Target:** \`${target}\` (${label})\n\n${text||"(Enter your challenge rationale)"}${u?"\n\n**Source:** "+u:""}`;window.open(`https://github.com/HarveyUAE/MENA-Monitor-Terminal/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,"_blank","noopener")});
@@ -4220,7 +4372,7 @@ function renderTheatres(){
     const trend=data.basis==="structural"?"Structural":data.trend?arrowT(data.trend)+" "+cwWord(data.trend):"—";
     return `<tr data-th="${esc(id)}">
       <th scope="row"><button class="theatre-name" type="button" aria-haspopup="dialog">${esc(name)}</button>
-      <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""} · <a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Deep dive into ${esc(name)}">Deep dive</a></div></th>
+      <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""}</div><div class="theatre-paths"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News timeline</a><a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Deep dive into ${esc(name)}">Deep dive</a></div></th>
       <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
       <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td>
     </tr>`;
@@ -4544,6 +4696,7 @@ function setColumnMode(on){
   first.classList.toggle("tv-top",on);
   first.classList.toggle("three-columns",!on);
   btn.setAttribute("aria-pressed",String(on));
+  $("deskPanels").querySelector('[data-panel="indicators"]').textContent=on?"Indicators & changes":"Indicators & TV";
   btn.setAttribute("aria-label",on?"Dock What changed beside map":"Dock Live TV beside map");
   const svg=btn.querySelector("svg")?.outerHTML||"";
   btn.innerHTML=`${svg} ${on?"Changes":"TV"}`;
@@ -4701,6 +4854,7 @@ divePick.value="gulf";
 function selectDive(id){
   if(!TM[id])return;
   divePick.value=id;
+  $("dossierName").textContent=TM[id][1];
   for(const button of $("tsLights").querySelectorAll("[data-dive]")){
     button.setAttribute("aria-pressed",String(button.dataset.dive===id));
   }
@@ -4724,9 +4878,25 @@ function selectDive(id){
 }
 $("tsLights").addEventListener("click",event=>{
   const button=event.target.closest("[data-dive]");
-  if(button)selectDive(button.dataset.dive);
+  if(button){$("dossierFold").open=true;selectDive(button.dataset.dive)}
 });
-divePick.addEventListener("change",()=>selectDive(divePick.value));
+divePick.addEventListener("change",()=>{$("dossierFold").open=true;selectDive(divePick.value)});
+$("tsSecondary").addEventListener("click",event=>{
+  const button=event.target.closest("[data-dive]");
+  if(button){$("dossierFold").open=true;$("dossierName").textContent=TM[button.dataset.dive][1]}
+});
+function selectDeskPanel(key){
+  for(const button of $("deskPanels").children)
+    button.setAttribute("aria-pressed",String(button.dataset.panel===key));
+  if(key==="all")$("dossierFold").open=true;
+  for(const group of document.querySelectorAll("[data-panel-group]"))
+    group.hidden=key!=="all" && group.dataset.panelGroup!==key;
+}
+$("deskPanels").addEventListener("click",event=>{
+  const button=event.target.closest("[data-panel]");
+  if(button)selectDeskPanel(button.dataset.panel);
+});
+selectDeskPanel("theatres");
 $("jumpBrief").addEventListener("click",()=>{
   const brief=$("todayEditorial");
   brief.scrollIntoView({block:"start"});
@@ -4737,10 +4907,13 @@ $("openDives").addEventListener("click",()=>{
     delete document.documentElement.dataset.focus;
     const tf=$("toggleFocus");if(tf)tf.setAttribute("aria-pressed","false");
   }
-  $("todayStrip").scrollIntoView({block:"start"});
+  if($("todayStrip").hidden)selectDeskPanel("theatres");
+  $("dossierFold").open=true;
+  $("deskPanels").scrollIntoView({block:"start"});
   divePick.focus({preventScroll:true});
 });
 function renderTodayStrip(){
+  renderIntelBoard();
   const at=regionalStamp();
   const clock=$("riskClock");
   clock.dataset.state=MenaProv.stale("snapshot",at);
@@ -5092,7 +5265,7 @@ use("db").then(async db=>{
   dbRef=snapMode?null:db;
   if(!db){renderFresh("nodb");["tape","topNews","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
-  db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap()},()=>{clearTimeout(timer);renderFresh("slow")});
+  db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap();refreshTheatreAnalysis()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
     news=q.docs.flatMap(d=>retainNews(d.data()));
@@ -5106,11 +5279,11 @@ use("db").then(async db=>{
     }else{notify();renderNews()}
   },()=>{});
   db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{stampSoon();reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title&&freshWithin(x.date,30));renderReports();document.dispatchEvent(new Event("mena:reports"))},()=>{});
-  db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();renderSince();renderFreshBar()},()=>{});
+  db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();refreshTheatreAnalysis();renderSince();renderFreshBar()},()=>{});
   db.collection("scenarios").onSnapshot(q=>{stampSoon();scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";reconcileRanges();renderScenarios();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
   db.collection("profiles").onSnapshot(q=>{stampSoon();profiles={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)profiles[x.id]=x});renderBreakevens();renderC()},()=>{});
   db.doc("scorecards/latest").onSnapshot(s=>{stampSoon();score=s.exists?s.data():null;renderScore();renderAlerts();renderBreakevens();if(pendingCountry&&score){const pc=pendingCountry;pendingCountry=null;selC=pc;renderScore();setTimeout(()=>openCountry(pc),0)}},()=>{});
-  db.doc("context/theatres").onSnapshot(s=>{stampSoon();ctx=s.exists?s.data():null;renderOvExtras()},()=>{});
+  db.doc("context/theatres").onSnapshot(s=>{stampSoon();ctx=s.exists?s.data():null;renderOvExtras();refreshTheatreAnalysis()},()=>{});
   if(!SITE)db.doc("events/upcoming").onSnapshot(s=>{events=s.exists?s.data():null;renderEvents()},()=>{});
   db.doc("attention/log").onSnapshot(s=>{att=s.exists?s.data():null;renderTheatres()},()=>{});
   db.doc("sources/registry").onSnapshot(s=>{reg=s.exists?s.data():null;renderFeeds()},()=>{});

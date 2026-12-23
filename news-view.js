@@ -157,6 +157,7 @@
       const guide = th ? env.theatreGuideHref(th) : "";
       const topic = th === "redsea" || th === "hormuz" ? th : state.tag === "Sanctions" ? "sanctions" : "";
       const links = (topic ? `<a class="news-link" href="#situation/${topic}/7d">${esc(({ redsea: "Red Sea", hormuz: "Hormuz", sanctions: "Sanctions" })[topic])} timeline</a>` : "")
+        + (th && TM[th] ? `<a class="news-link" href="#theatres/${esc(th)}/news">News timeline</a>` : "")
         + (guide ? `<a class="news-link" href="${esc(guide)}">Theatre guide</a>` : "")
         + (state.triage === "saved" ? `<a class="news-link" id="nSavedBriefings" href="#following/saved">Saved briefings</a>` : "");
       box.hidden = !chips.length;

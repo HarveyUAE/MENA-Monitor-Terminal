@@ -1032,6 +1032,73 @@
     if (e.key === "Escape" && popup && !e.defaultPrevented) { e.preventDefault(); popup.remove(); }
   });
 
+  // Label only visible crossings. Reserve space around other crossing points and labels.
+  function crossingLabels(project,width,height,size,clusters=[]){
+    const points=D.chokepoints.map(([name,lon,lat,,theatre])=>{
+      const [x,y]=project([lon,lat]);
+      return {name,lon,lat,theatre,x,y};
+    }).filter(p=>p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height);
+    const placed=[];
+    for(const point of points){
+      const {name,x,y}=point;
+      const w=size*(name.length*.54+1.3),h=size*1.8;
+      const options=[];
+      for(const top of [y+size,y-size-h]){
+        if(top<3||top+h>height-3)continue;
+        for(const anchor of [.5,.12,.88]){
+          const left=Math.max(4,Math.min(width-w-4,x-w*anchor));
+          if(placed.some(r=>left<r.left+r.w+4&&left+w+4>r.left&&top<r.top+r.h+4&&top+h+4>r.top))continue;
+          if(points.some(p=>p.x>left-6&&p.x<left+w+6&&p.y>top-6&&p.y<top+h+6))continue;
+          const hits=clusters.filter(c=>c.x>left-c.radius&&c.x<left+w+c.radius&&c.y>top-c.radius&&c.y<top+h+c.radius).length;
+          options.push({...point,left,top,w,h,hits});
+        }
+      }
+      const best=options.sort((a,b)=>a.hits-b.hits)[0];
+      if(best)placed.push(best);
+    }
+    return placed;
+  }
+  const crossingMarkers=new Map();
+  function syncCrossings(){
+    const canvas=$("mapCanvas");
+    const active=mapReady&&state.layers.has("chokepoints");
+    const clusters=active&&map.getLayer("wire-clusters") ?
+      map.queryRenderedFeatures({layers:["wire-clusters"]}).map(f=>{
+        const {x,y}=map.project(f.geometry.coordinates);
+        const n=f.properties.point_count;
+        return {x,y,radius:n>=80?28:n>=30?22:n>=10?17:13};
+      }):[];
+    const labels=active ?
+      crossingLabels(pt=>{const {x,y}=map.project(pt);return [x,y]},canvas.clientWidth,canvas.clientHeight,12,clusters):[];
+    for(const [name,marker] of crossingMarkers){
+      if(!labels.some(item=>item.name===name)){
+        marker.remove();
+        crossingMarkers.delete(name);
+      }
+    }
+    for(const {name,lon,lat,theatre,x,y,left,top,w,h} of labels){
+      let marker=crossingMarkers.get(name);
+      if(!marker){
+        const tag=document.createElement("a");
+        tag.className="map-crossing";
+        tag.textContent=name;
+        tag.href="#theatres/"+theatre;
+        tag.setAttribute("aria-label",name+" context");
+        tag.addEventListener("click",event=>event.stopPropagation());
+        marker=new maplibregl.Marker({element:tag}).setLngLat([lon,lat]).addTo(map);
+        crossingMarkers.set(name,marker);
+      }
+      const tag=marker.getElement();
+      tag.classList.toggle("above",top<y);
+      tag.style.setProperty("--pin",x-left-w/2+"px");
+      const offset=[left+w/2-x,top+h/2-y];
+      if(tag.dataset.offset!==offset.join()){
+        tag.dataset.offset=offset.join();
+        marker.setOffset(offset);
+      }
+    }
+  }
+
   function fallbackViewport() {
     const width = 760, height = 410;
     const focus = state.view || (compact() ? compactView() : HOME);
@@ -1071,23 +1138,25 @@
     // label points and reserve room for the live markers and coastal labels.
     const recent = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time).slice(0,45);
     const markers = recent.map(item=>project(item.pt));
+    const size=compact()||fallback.clientWidth<600 ? 21 : 15;
+    const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size):[];
     const names = [["Egypt",28,26],["Saudi Arabia",44,23],["Iran",54,32],["Iraq",43,33],
       ["Türkiye",35,39],["Oman",56,20],["Yemen",47,15],["Sudan",29,16],["Libya",17,27]];
     const labels = compact() ? names.map(([name,lon,lat])=>{
       const [x,y]=project([lon,lat]);
       const margin=name.length*5;
       const yLabel=[y,y+18,y-18].find(baseline=>baseline>14 && baseline<height-14 &&
+        !crossings.some(r=>x+margin>r.left&&x-margin<r.left+r.w&&baseline>r.top&&baseline-18<r.top+r.h)&&
         !markers.some(([mx,my])=>Math.abs(mx-x)<margin+5 && Math.abs(my-baseline+6)<13));
       return x>margin && x<width-margin && yLabel
         ? `<text x="${x}" y="${yLabel}" text-anchor="middle">${name}</text>` : "";
     }).join("") : "";
-    const corridors = state.layers.has("chokepoints") ? D.chokepoints.map(([name,lon,lat,,theatre])=>{
-      const loc = project([lon,lat]);
-      if (!inside(loc)) return "";
-      const [x,y] = loc;
-      const label = name.replace(/^Strait of /,"");
-      return `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context"><path class="fallback-choke" d="M${x} ${y-5}l5 5-5 5-5-5z"/><text x="${x+7}" y="${y-6}">${esc(label)}</text></a>`;
-    }).join("") : "";
+    const corridors=crossings.map(({name,theatre,x,y,left,top,w,h})=>
+      `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context" class="crossing-tag">
+        <path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/>
+        <rect x="${left}" y="${top}" width="${w}" height="${h}" rx="4"/>
+        <text x="${left+w/2}" y="${top+h/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text></a>`
+    ).join("");
     const lineRows = [
       ["pipelines",D.pipelines.map(([name,,coords])=>({name,lines:[coords]}))],
       ["cables",(data.cables?.features || []).map(feature=>({
@@ -1162,6 +1231,7 @@
     renderControls();
     if (!compact()) renderList();
     if (!mapReady) fallbackMap();
+    syncCrossings();
     if (!map || !map.getSource("wire")) { if (mapUnavailable) focusStory(); return; }
     const s = sources();
     for (const [id, fc] of Object.entries(s)) map.getSource(id)?.setData(fc);
@@ -1702,6 +1772,9 @@
     addLayers();
     bindEvents();
     mapReady = true;
+    map.on("moveend",syncCrossings);
+    map.on("resize",syncCrossings);
+    map.on("idle",syncCrossings);
     mapUnavailable = false;
     $("mapFallback").hidden = true;
     $("mapCanvas").classList.add("map-ready");

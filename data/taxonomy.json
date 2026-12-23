@@ -1,6 +1,10 @@
 {
  "version": 1,
  "note": "Single source for theatre and storyline names. Edit here, then run python3 scripts/sync_taxonomy.py to regenerate taxonomy.js. \"merged\" sends a retired theatre id (old links, watchlists and stored data) to the theatre that now covers it.",
+ "coverageGroups": [
+  {"id":"hormuz","name":"Iran & Strait of Hormuz","theatres":["hormuz","iran"],"countries":[]},
+  {"id":"redsea","name":"Red Sea & Yemen","theatres":["redsea"],"countries":["YE"]}
+ ],
  "theatres": [
   {
    "id": "hormuz",

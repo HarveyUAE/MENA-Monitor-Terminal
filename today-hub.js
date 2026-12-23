@@ -223,7 +223,32 @@
     }).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3);
     return moves.length ? {from:previous.d,to:current.d,moves} : null;
   }
+  // Coverage groups combine reporting only. Published ratings stay attached to their theatre.
+  function theatreStories(items,group) {
+    const stories=new Map();
+    for(const row of arr(items)){
+      if(!row?.title || !safeUrl(row.url))continue;
+      if(!group.theatres.includes(row.theatre) &&
+          !arr(row.countries).some(code=>arr(group.countries).includes(code)))continue;
+      const stamp=Date.parse(row.publishedAt||row.t);
+      if(!Number.isFinite(stamp))continue;
+      const key=row.eventKey||row.story||row.url;
+      if(!stories.has(key)||stamp>stories.get(key).stamp)stories.set(key,{row,stamp});
+    }
+    return [...stories.values()].sort((a,b)=>b.stamp-a.stamp);
+  }
+  // Reserve a lead for each desk before filling the remaining space by recency.
+  function theatreLeads(stories,group){
+    const leads=new Set(group.theatres.map(key=>stories.find(s=>s.row.theatre===key)).filter(Boolean));
+    for(const item of stories){
+      if(leads.size>=3)break;
+      leads.add(item);
+    }
+    return [...leads].sort((a,b)=>b.stamp-a.stamp);
+  }
   const pure = {
+    theatreLeads,
+    theatreStories,
     riskMoves,
     editorialBrief,
     attentionSeries,
@@ -593,6 +618,7 @@
           <a href="${guideBase}/summary">Overview</a>
           <a href="${guideBase}/origins">How it started</a>
           <a href="${guideBase}/actors">Who’s involved</a>
+          <a href="#theatres/${esc(d.id)}/news">News timeline</a>
           <a href="#wires?theatre=${esc(d.id)}">News →</a>
         </nav>
       </div>

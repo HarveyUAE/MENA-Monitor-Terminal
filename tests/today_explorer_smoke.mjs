@@ -73,6 +73,7 @@ try {
    await p.keyboard.press('Escape');await p.locator('.mp-popup').waitFor({state:'detached'});
   }
   assert.equal(await p.locator('#mtabs a').count(),4);
+  await p.click('[data-panel="all"]');
   await p.locator('#watchBroadcastCard a[href="#tv"]').waitFor();
   assert(await p.locator('#tvCardMeta select').count());
   // The player fills its Today column (one of three at 1440px since 22 Dec), so it stays watchable without a fixed width.

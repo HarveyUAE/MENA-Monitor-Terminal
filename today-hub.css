@@ -521,11 +521,6 @@ html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr) minmax
 @media (max-width: 760px) {
   html.term #mainc [data-view="overview"] .quote-row { min-block-size: 111px; }
 }
-@media (min-width: 361px) and (max-width: 760px) {
-  html.term .today-head { position: relative; }
-  html.term #mainc #todaySanctionsWarning:not([hidden]) { position: absolute; inset: auto 0 2px auto; inline-size: 44px; block-size: 44px; margin: 0; padding: 0; display: grid; place-items: center; font-size: 0; }
-  html.term #mainc #todaySanctionsWarning::before { content: "\25B3"; font-size: 20px; }
-}
 #todayStrip { scroll-margin-block-start: 97px; }
 
 /* Phone: folded panels (today-hub.js, FOLDS) */

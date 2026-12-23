@@ -522,7 +522,7 @@
         <section class="rd-sec rd-related" aria-labelledby="rdRelH"><div class="rd-sec-head"><${hl} id="rdRelH">Related</${hl}></div>
           ${model.background||""}
           <div id="eventRelated">${renderRelated(model)}</div>
-          <p class="rd-links">${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>
+          <p class="rd-links">${theatreName(model.topic)?`<a href="#theatres/${esc(model.topic)}/news">${esc(model.scope)} news timeline</a>`:""}${guide?`<a href="${esc(guide)}">Theatre guide</a>`:""}<a href="${contextLink}">Open sources${area?" · "+esc(area):""}</a></p>
         </section>
         ${window.MenaStoryReader.evidenceHtml({...model,methodHtml:renderMethod(model)},h)}
         <div class="rd-actions" role="group" aria-label="Story actions">

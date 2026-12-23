@@ -28,11 +28,14 @@ try{
       assert.equal(await page.locator(gone).count(),0,gone+' was removed');
     assert.equal(await page.locator('[data-view=wires] .section-nav').count(),0);
     // The controls on screen outside the story rows stay within budget (it was about 50 before the revamp).
-    // 21 since the storyline jump menu joined the view; 32 with the five quick lenses and rail topics.
+    // The shared News navigation now includes Timeline. Keep the previous budget for everything else.
+    const timeline=page.locator('[data-view=wires] .news-modes a[href="#situation"]');
+    assert.equal(await timeline.count(),1);
+    assert.ok(await timeline.isVisible());
     const controls=await page.evaluate(sel=>[...document.querySelectorAll(sel)].filter(el=>!el.closest('#feed')&&!el.closest('[hidden]')
       &&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'
       &&el.getBoundingClientRect().left<innerWidth).length,CONTROLS); // phone chip rows scroll sideways; count what is on screen
-    assert.ok(controls<=32,`${width}px shows ${controls} controls`);
+    assert.ok(controls-1<=32,`${width}px shows ${controls} controls`);
     const theatre=async key=>{ // less busy theatres sit behind the rail's "more" toggle on wide screens
       if(!await page.isVisible(`[data-region=${key}]`))await page.click('.rail-more');
       await page.click(`[data-region=${key}]`);

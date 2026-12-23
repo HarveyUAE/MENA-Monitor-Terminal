@@ -51,6 +51,12 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     await page.waitForFunction(() => document.getElementById('mapCanvas')?.classList.contains('map-ready'), null, {timeout:30000}).catch(()=>{});
     await page.waitForTimeout(4000);
     await page.screenshot({path:OUT+`fullmap-${name}.png`});
+    const tags = await page.locator('#mapCanvas .map-crossing').evaluateAll(links => links.map(a => ({
+      name:a.textContent, href:a.getAttribute('href'), rect:a.getBoundingClientRect().toJSON()
+    })));
+    check(tags.some(t=>t.name==='Strait of Hormuz'&&t.href==='#theatres/hormuz'),name+' map links Hormuz to its profile');
+    if(!mobile)check(tags.length===5,'all five maritime crossings have labels on the expanded map');
+    check(tags.every(({rect:a},i)=>tags.slice(i+1).every(({rect:b})=>a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom)),name+' crossing labels do not overlap');
     const fitFull = await page.evaluate(() => window.menaMapDebug?.inView?.([[-7,32],[60,31],[57,21],[44,15]]));
     check(fitFull === true, `${name} full map: default view fits the region (${fitFull})`);
     if (!mobile) {

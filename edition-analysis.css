@@ -241,3 +241,37 @@ html.term .view :is(th, td, li) > button.fn { display: inline-flex; align-items:
   html.term #impact tbody td[data-label]::before { content: attr(data-label); display: block; color: var(--mute); font: 500 12px/1.5 var(--font-reading); }
 }
 html.term .view[data-market] #mkIdx tbody th small a { display: inline-flex; align-items: center; min-height: 24px; }
+
+/* Match the active section treatment across Analysis, News and Markets. */
+html.term #mainc :is(.analysis-tabs,#marketNav) {gap:2px}
+html.term #mainc :is(.analysis-tabs,#marketNav) a {
+  display:inline-flex;align-items:center;min-height:35px;padding:5px 10px;
+  font:500 14px/1.35 var(--font-reading);color:var(--mute);background:none;
+  border:0;border-bottom:2px solid transparent;border-radius:0;text-decoration:none
+}
+html.term #mainc :is(.analysis-tabs,#marketNav) a:is(:hover,[aria-current]) {
+  color:var(--data);border-bottom-color:currentColor;background:color-mix(in srgb,var(--data) 6%,transparent)
+}
+#thGrid .theatre-paths {display:flex;gap:3px 13px;flex-wrap:wrap;margin-top:3px}
+#thGrid .theatre-paths a {font:500 13px/1.5 var(--font-reading)}
+html.term [data-market=calendar] #eventCalendar {order:-1}
+@media(max-width:760px){
+  html.term #mainc :is(.analysis-nav select,#marketPicker) {min-height:42px;min-width:145px;font-size:15px}
+  html.term #mainc .workspace-head .news-modes {flex:1 0 100%;justify-content:space-between;order:2}
+  html.term #mainc .workspace-head .news-modes .btn {font-size:14px;padding-inline:4px;min-height:40px;flex:auto}
+  #thGrid .theatre-paths a {padding-block:5px}
+  #mkBeChart .be-row {grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin-block:10px}
+  #mkBeChart .be-track {grid-column:1/-1;grid-row:2;height:10px}
+  #mkBeChart .be-row .num {grid-column:2;grid-row:1;font-size:14px}
+  #mkBeChart .be-above {font:500 12px var(--font-reading);color:var(--mute)}
+}
+@media(min-width:761px){
+  #mkBeChart .be-row {grid-template-columns:7.5rem minmax(0,1fr) 10rem;min-height:28px}
+  html.term #mkBeChart .be-row .num {font-size:15px}
+  #mkBeChart .be-above {font:500 13px var(--font-reading);color:var(--mute)}
+  html.term #mainc .situation .workspace-title {flex:0 0 auto}
+  html.term #mainc .situation #timelineMap {margin-inline-start:auto}
+}
+@media(max-width:760px){
+  html.term #mainc .situation .sit-toolbar {order:3}
+}

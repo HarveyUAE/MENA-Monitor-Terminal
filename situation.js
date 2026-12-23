@@ -236,13 +236,6 @@
       if (!homeActive()) return;
       const riskEventsEl = byId("riskEvents");
       const health = coverage(watchScope);
-      const warning=byId("todaySanctionsWarning");
-      const gap=window.MenaDataHealth.sanctions(snapshot,loadFailed);
-      warning.title=gap || "";
-      // The accessible name starts with the visible words so voice control can find the link.
-      warning.setAttribute("aria-label","Sanctions coverage limited"+(gap?". "+gap:"")+" · Open data health");
-      warning.textContent="Sanctions coverage limited";
-      warning.hidden=!gap;
       if (!riskEventsEl) return;
       if (byId("riskCoverage")) showCoverage(byId("riskCoverage"), health);
       if ($riskCheck) {

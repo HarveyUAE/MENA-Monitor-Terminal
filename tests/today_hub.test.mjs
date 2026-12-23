@@ -166,3 +166,22 @@ test('formatOperatorNote splits multi-sentence notes into bold lead and collapsi
   assert.equal(single.rest, '');
 });
 
+
+test("coverage groups retain each assessment and select distinct reports by publication date",()=>{
+  const {coverageGroups, theatres}=require("../data/taxonomy.json");
+  const [gulf,south]=coverageGroups;
+  assert.deepEqual(gulf.theatres,["hormuz","iran"]);
+  assert.deepEqual(south.theatres,["redsea"]);
+  for(const g of coverageGroups)for(const id of g.theatres)assert.ok(theatres.some(t=>t.id===id));
+  const report=(theatre,eventKey,d,countries=[])=>({theatre,eventKey,countries,title:eventKey,
+    url:"https://example.com/"+eventKey,t:"2026-01-0"+d+"T10:00:00Z"});
+  const items=[report("iran","same",1),report("iran","same",6),report("iran","other",5),
+    report("iran","third",4),report("hormuz","ship",2),report("gulf","Yemen",3,["YE"]),
+    report("redsea","port",1),report("levant","unrelated",9),
+    {...report("iran","unsafe",8),url:"javascript:void(0)"},report("iran","invalid","x")];
+  const rows=pure.theatreStories(items,gulf);
+  assert.deepEqual(rows.map(s=>s.row.title),["same","other","third","ship"]);
+  assert.deepEqual(pure.theatreLeads(rows,gulf).map(s=>s.row.title),["same","other","ship"]);
+  assert.deepEqual(pure.theatreStories(items,south).map(s=>s.row.title),["Yemen","port"]);
+  assert.equal(pure.theatreStories(items,{theatres:["hormuz"]}).length,1);
+});

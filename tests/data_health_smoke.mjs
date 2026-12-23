@@ -20,10 +20,9 @@ try {
   await page.goto(new URL("#situation/sanctions/7d",base).href);
   await page.locator("#sitSanctionsWarning").filter({hasText:"OFAC"}).waitFor();
   await page.goto(new URL("#overview",base).href);
-  const warning = page.locator("#todaySanctionsWarning");
-  await warning.waitFor();
-  assert.match(await warning.getAttribute("title"), /OFAC/);
-  await warning.click();
+  await page.locator("#todayFirst").waitFor();
+  assert.equal(await page.locator(".today-head").getByText(/Sanctions coverage|Sanctions feed/).count(),0);
+  await page.goto(new URL("#method/freshness",base).href);
   const center = page.locator("#dataHealthCenter");
   const news = center.locator("summary").filter({hasText:"configured feeds usable"});
   await news.waitFor();
