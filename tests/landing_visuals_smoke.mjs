@@ -18,6 +18,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
+  // Lower panels start folded on a phone. These checks read their contents, so open them as a returning reader would.
+  await ctx.addInitScript(() => localStorage.setItem('menaTodayOpen.v1', JSON.stringify(["#todayInsightsPulse","#todayImpl","#todayChokeFreight","#todayBreakevens","#todayRisk",".today-briefing"])));
     await ctx.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
     await ctx.route(new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), r => {
       let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
