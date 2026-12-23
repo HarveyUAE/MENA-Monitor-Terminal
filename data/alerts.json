@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-23T03:15:47Z",
+ "generated": "2026-12-23T03:30:44Z",
  "alerts": [
+  {
+   "key": "04874692b3",
+   "eventId": "04874692b3",
+   "title": "Nvidia chips found in Iranian drones: report",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T03:10:10Z",
+   "updated": "2026-12-23T03:10:10Z",
+   "url": "https://gulfnews.com/world/americas/nvidia-chips-found-in-iranian-drones-report-1.500793281"
+  },
   {
    "key": "9252d23d27",
    "eventId": "9252d23d27",
@@ -94,39 +124,6 @@
    "first": "2026-12-23T01:48:47Z",
    "updated": "2026-12-23T01:48:47Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/23-12-msv-eisenkot-protests-ashdod?traffic_source=rss"
-  },
-  {
-   "key": "6102edaa14",
-   "eventId": "6102edaa14",
-   "title": "Trump answers questions on Iran, Syria, US aid, and Netanyahu-led protests; Eisenkot silent after brief statement",
-   "theatre": "iran",
-   "tag": "Humanitarian",
-   "countries": [
-    "IL",
-    "IR",
-    "SY",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T01:18:45Z",
-   "updated": "2026-12-23T01:18:45Z",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPb0NVQ3JQYzlDNk9yQkhsdGZmZEVvWG56TFVIYTJVSHloU01BSVNOY3dPME1FOFJPazdvaWhuVmVGYmlobExYXzhXeTNJanNUNmhMaUtFMkFlX2toQ05GRmxJMmJLUnZxQ1l1NWg4QzNuNFpGTTRPX2FyODNlSjhaT1pGWWMxbUY4NEdEWm5QTTdNZE5RS2J2eUFhbzlBV2JiclUtZTkwcjRKMFF2TVBxaFlMbUpOeng1RTlqYmJ1VWptSTctOVl1TjFRZGMyXzZialVLckctSDk3XzZf0gHiAUFVX3lxTE1tTlNSdnh2c1dFelgyQzE5RF9XYlhlNGw0c3gwZVBTb2dqQlBjYmJoTnJjZUxndTdzMWJKT2d3cGxBSXRTLTJQQXdKNXVETGtpSlU0T1NnNU1wM2lnVXlUUG1BeTBMQXZTLU5saUhQUWo5MzVQOHM3bE9QT1N3YmJLVnZhTWkyLW00UUtDREtaUE13SXEwSnFxb2RfQmtBS0tkb2N5a2ZiRk43ckdkREtteF9Ubm1yaUNfQktNWUUyajNBVHNaZWNxMWpzbzZ0MTZyTVVKNDlPTXBscmM2N00tSUE?oc=5"
   },
   {
    "key": "d1e2f95d76",
@@ -677,17 +674,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Palestine News Network"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
+    "independentCount": 2,
+    "label": "Confirmed by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
