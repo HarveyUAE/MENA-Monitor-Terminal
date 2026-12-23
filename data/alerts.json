@@ -1,6 +1,68 @@
 {
- "generated": "2026-12-23T05:16:03Z",
+ "generated": "2026-12-23T05:30:44Z",
  "alerts": [
+  {
+   "key": "34c6b0b899",
+   "eventId": "34c6b0b899",
+   "title": "Jordan's exports to Palestinian market rise 25.4% in first nine months of 2026 - ACI",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "JO",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Zawya"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T05:26:00Z",
+   "updated": "2026-12-23T05:26:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZENzQTNRTXo4Y3M4NFd2cFozb1ozZTh1c0ZtQUk1SEtpV29rOGNiVm9oNzhfSjdUMEhUWmN4cy1TTEdZQlhmRTVENGhLU1J0MXJ2VlBKVlFydjVwWTFPcks4WkFrNWRRRGQ1U2VhakxvMVEwLTdZeTFkUTdOZEhWNUZuNkRJcDJlUzlDRzgydFpLMlVhVGFYa0NZeVUtUEdhZDU1WGhJRVlpMEpGZFdWSFBQNkotbnlyVmww?oc=5"
+  },
+  {
+   "key": "c7786a94ab",
+   "eventId": "c7786a94ab",
+   "title": "Tasnim: Iraq's Radars Were Down During Dhi Qar Strike",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T05:09:59Z",
+   "updated": "2026-12-23T05:09:59Z",
+   "url": "https://www.kurdistan24.net/en/story/962140/tasnim-iraqs-radars-were-down-during-dhi-qar-strike"
+  },
   {
    "key": "b9fd5d7970",
    "eventId": "b9fd5d7970",
@@ -410,35 +472,36 @@
    "url": "https://maritime-executive.com/article/iran-reports-us-attacks-on-vessels-to-imo-as-it-seeks-to-pressure-blockade"
   },
   {
-   "key": "c29cbbf5e8",
-   "eventId": "c29cbbf5e8",
-   "title": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
+   "key": "881be1d6b3",
+   "eventId": "881be1d6b3",
+   "title": "Houthis and Yemen government trade blame after strike kills 17",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "YE"
+    "YE",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press"
+     "BBC News",
+     "Reuters"
     ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Houthi health official",
-    "independentCount": 1,
-    "label": "Single source"
+    "outlets": 6,
+    "origins": 2,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:05:00Z",
+   "label": "GCC security",
+   "first": "2026-12-22T11:48:58Z",
    "updated": "2026-12-22T19:05:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnowSkNEcWY0N1BUTjZ0TFR2T0ZHWW1pdWJPaE03SG5uLTNSaW15ZDFhT0FBem5aal9wNVUwZndlMFJfVWlpOGZxcXd0cnhlY0ZmZGJwZ2M5aWx0UGZJVkpVM2N5aFdocnVueE5BcmJRODJyb3ZUV2Z2RVQ1TjNFeTF0TmlYLXZWd0lYMHFLNFNiYl9QcE8wcUluTFlBLWtZNXFWRmhjUEtqY09rVXJmN2d0SEZhWHUzM3hURUJmSVpMRUxzRGpESWJ3?oc=5"
+   "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "54c77b24e2",
@@ -598,38 +661,6 @@
    "first": "2026-12-22T07:43:00Z",
    "updated": "2026-12-22T17:15:14Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss"
-  },
-  {
-   "key": "881be1d6b3",
-   "eventId": "881be1d6b3",
-   "title": "Houthis and Yemen government trade blame after strike kills 17",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 3,
-    "label": "Confirmed by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T11:48:58Z",
-   "updated": "2026-12-22T17:11:51Z",
-   "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "43e32bc472",
@@ -908,37 +939,6 @@
    "first": "2026-12-22T14:35:58Z",
    "updated": "2026-12-22T14:35:58Z",
    "url": "https://iranwire.com/en/news/161925-no-to-execution-tuesdays-campaign-enters-152nd-week-with-hunger-strikes-in-67-iranian-prisons/"
-  },
-  {
-   "key": "ee8310581a",
-   "eventId": "00ddd1b012",
-   "title": "Axios: Iranian Scientist Behind Chemical Weapons Program Assassinated Near Tehran",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online",
-     "Jordan News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-22T11:25:25Z",
-   "updated": "2026-12-22T13:48:33Z",
-   "url": "https://yemenonline.info/middle-east/14936"
   }
  ]
 }
