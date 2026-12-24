@@ -67,7 +67,8 @@ FEEDS = [
     ("Morocco World News", "https://www.moroccoworldnews.com/feed/", "regional", "C3"),
     ("Doha News", "https://dohanews.co/feed/", "regional", "B3"),
     ("Oman Observer", "https://www.omanobserver.om/rssFeed/1", "regional", "C3"),
-    ("Ynetnews", "https://www.ynetnews.com/Integration/StoryRss3089.xml", "regional", "C3"),
+    # Ynetnews: its own feeds stop for days or months at a time, so it is read through Google News.
+    ("GN", G + "site:ynetnews.com+(Iran+OR+Gaza+OR+Lebanon+OR+Hezbollah+OR+Hormuz+OR+Houthi+OR+Syria+OR+Saudi)+when:1d", "aggregator", None),
     ("The National", "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml", "regional", "B3"),
     ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "global", "B2"),
     ("Bloomberg", "https://feeds.bloomberg.com/politics/news.rss", "global", "B2"),
@@ -145,7 +146,8 @@ FEEDS = [
     ("Enab Baladi", "https://english.enabbaladi.net/feed/", "regional", "C3"),
     ("Atlantic Council", "https://www.atlanticcouncil.org/category/blogs/menasource/feed/", "analysis", "B3"),
     ("Crisis Group", "https://www.crisisgroup.org/rss.xml", "analysis", "B2"),
-    ("CSIS", "https://www.csis.org/rss.xml", "analysis", "B3"),
+    # CSIS's own feed still answers, with items from 2016, so it is read through Google News as analysis.
+    ("GN", G + "site:csis.org+(%22Middle+East%22+OR+Iran+OR+Gulf+OR+Hormuz+OR+Israel+OR+Syria)+when:7d", "analysis", None),
     ("The Cairo Review", "https://www.thecairoreview.com/feed/", "analysis", "B3"),
     # Verified, publisher-operated English RSS feeds for policy, political economy
     # and geopolitical analysis. They are labelled analysis rather than reporting.
@@ -245,7 +247,7 @@ RELIABLE = {
     "Financial Times": "B3", "The Wall Street Journal": "B3", "The New York Times": "B3", "The Guardian": "B3",
     "The Washington Post": "B3", "AFP": "B3", "Khaleej Times": "B3", "Zawya": "B3", "L'Orient Today": "B3",
     "Argus Media": "B3", "Lloyd's List": "B3", "Crisis Group": "B3", "Middle East Institute": "B3",
-    "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3",
+    "The Washington Institute": "B3", "Carnegie Endowment": "B3", "Chatham House": "B3", "ECFR": "B3", "CSIS": "B3",
     "Atlantic Council": "B3", "AGSIW": "B3", "Breaking Defense": "B3", "Defense News": "B3",
     "Stimson Center": "B3", "World Politics Review": "B3", "Geopolitical Monitor": "C3",
     "Responsible Statecraft": "C3", "War on the Rocks": "C3", "The Diplomat": "C3",
@@ -269,6 +271,7 @@ SRC_ALIAS = {
     "The Peninsula Qatar": "The Peninsula", "Gulf Daily News Online": "Gulf Daily News", "GDN Online": "Gulf Daily News",
     "L'Orient Today": "L'Orient Today", "L’Orient Today": "L'Orient Today", "Ahram Online - Ahram Online": "Ahram Online",
     "Hürriyet Daily News": "Hurriyet Daily News", "Enab Baladi English": "Enab Baladi",
+    "CSIS | Center for Strategic and International Studies": "CSIS", "Center for Strategic and International Studies": "CSIS",
     "International Crisis Group": "Crisis Group", "Crisis Group | International Crisis Group": "Crisis Group",
     "The Washington Institute for Near East Policy": "The Washington Institute", "Middle East Institute (MEI)": "Middle East Institute",
     "Carnegie Endowment for International Peace": "Carnegie Endowment", "European Council on Foreign Relations": "ECFR",

@@ -2,7 +2,8 @@ from datetime import datetime, timedelta, timezone
 import json
 import unittest
 
-from refresh_portwatch import ROUTES, USUAL_URL, refresh, share_of_usual, usual, weekly
+from refresh_portwatch import (CROSSINGS_DAY_URL, CROSSINGS_URL, ROUTES, USUAL_URL, crossings, crossings_note, refresh,
+                               share_of_usual, usual, weekly)
 
 NOW = datetime(2026, 12, 16, tzinfo=timezone.utc)
 
@@ -15,6 +16,39 @@ def sample():
 
 
 class PortWatch(unittest.TestCase):
+    @staticmethod
+    def tracker(skip=None, **day):
+        daily = [{"day": (NOW.date()-timedelta(days=i)).isoformat(), "direction": way, "count": n}
+                 for i in range(0, 17) if i != skip for way, n in (("inbound", 10), ("outbound", 5), ("in_strait", 90))]
+        return daily, {"period_hours": 24, "last_poll": (NOW-timedelta(minutes=20)).isoformat(), "inbound": 13,
+                       "outbound": 17, "total_crossings": 30, **day}
+
+    def test_wider_count_uses_full_days_and_only_crossings(self):
+        result = crossings(*self.tracker(), NOW)
+        self.assertEqual((result["through"], result["current"], result["prior"]), ("2026-12-15", 105, 105))
+        self.assertEqual(result["day"]["total"], 30)
+        self.assertNotIn("day", crossings(*self.tracker(last_poll=(NOW-timedelta(hours=9)).isoformat()), NOW))
+        self.assertNotIn("day", crossings(*self.tracker(total_crossings=300), NOW))   # does not add up
+        with self.assertRaises(ValueError):
+            crossings(*self.tracker(skip=4), NOW)
+
+    def test_the_two_counts_fail_separately(self):
+        daily, summary = self.tracker()
+        wide = {CROSSINGS_URL: json.dumps(daily), CROSSINGS_DAY_URL: json.dumps(summary)}
+        good = refresh({}, NOW, lambda url: wide.get(url) or json.dumps(sample()))
+        self.assertEqual((good["ok"], good["crossings"]["current"]), (True, 105))
+        only_portwatch = refresh(good, NOW + timedelta(hours=1), lambda url: "<html>" if url in wide else json.dumps(sample()))
+        self.assertTrue(only_portwatch["ok"])
+        self.assertEqual(only_portwatch["crossings"], good["crossings"])
+        only_tracker = refresh({}, NOW, lambda url: wide.get(url, "{}"))
+        self.assertEqual((only_tracker["ok"], only_tracker["crossings"]["current"]), (False, 105))
+
+    def test_an_old_wider_count_is_not_quoted(self):
+        data = {"crossings": crossings(*self.tracker(), NOW)}
+        self.assertIn("found 105 crossings in the week to 15 Dec", crossings_note(data, NOW))
+        self.assertEqual(crossings_note(data, NOW + timedelta(days=6)), "")
+        self.assertEqual(crossings_note({}, NOW), "")
+
     def test_same_window(self):
         payload = sample()
         payload["features"][0]["attributes"]["n_total"] = None

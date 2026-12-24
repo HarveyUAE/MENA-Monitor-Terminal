@@ -204,3 +204,30 @@ def test_a_point_links_all_five_of_its_sources():
     empty = {k: ("", []) for k in ("title", "bottomLine", "change", "onePara")} | {
         k: [] for k in ("keyJudgments", "gulf", "investors", "policy", "overrated", "underrated", "watch", "questions")}
     assert len(deep.assemble(points, empty, [], "2026-12-23")["sections"][0]["points"][0]["s"]) == 5
+
+
+def test_the_wider_hormuz_count_stands_alone(tmp_path):
+    ports = {"ok": True, "through": "2026-12-20", "rows": [{"name": "Strait of Hormuz", "current": 26, "prior": 27, "usual": 599, "usualYear": 2025}],
+             "crossings": {"source": "hormuz.data-tracking.net", "url": "https://hormuz.data-tracking.net/", "through": "2026-12-22",
+                           "current": 162, "prior": 208}}
+    (tmp_path / "portwatch.json").write_text(json.dumps(ports), encoding="utf8")
+    portwatch, wider = deep.figures(tmp_path, NOW)[1]
+    assert (portwatch["publisher"], wider["publisher"]) == ("IMF PortWatch", "hormuz.data-tracking.net")
+    assert "162" not in portwatch["title"] and "small vessels" in wider["title"]
+    both = [portwatch, wider]
+    fault = lambda text, refs: deep.problems(text, refs, both, deep.WORLD)
+    # Alone, each count can be reported, and the wider one with its date.
+    assert not fault("PortWatch recorded 26 transits of Hormuz in the week to 20 December, against 27 the week before.", [0])
+    assert not fault("An independent tracker found 162 crossings of Hormuz in the week to 22 December, small vessels included.", [1])
+    # Set against PortWatch, a share or an average, the wider one is refused whichever reports are cited.
+    for text in ("Traffic through Hormuz rose from 26 to 162 ships.", "IMF PortWatch counted 162 crossings of Hormuz.",
+                 "Hormuz carried 162 ships against 599 a week in 2025.", "Hormuz saw 162 crossings, 4% of the 2025 average."):
+        assert fault(text, [0, 1]) and fault(text, [0]) and fault(text, [1]), text
+    for text in ("A tracker that sees more ships puts Hormuz traffic at 4% of the 2025 average.", "Hormuz saw 162 crossings, far below last year's level.",
+                 "Hormuz saw 162 crossings, so most ships cross with transponders off."):
+        assert deep.mixes_hormuz_counts(text, both), text
+    # Other news in the same line keeps its own percentages.
+    assert not deep.mixes_hormuz_counts("Brent rose 3% to $92. Separately, a tracker found 162 crossings of Hormuz, small vessels included.", both)
+    assert not deep.mixes_hormuz_counts("The IMF cut its forecast. A tracker found 162 crossings of Hormuz.", both)
+    # The overview rests on points, not reports, and the mark goes with them.
+    assert deep.wider_count([{"title": "x"}, wider]) == {"wider": wider["wider"]} and deep.wider_count([portwatch]) == {}

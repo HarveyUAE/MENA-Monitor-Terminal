@@ -106,6 +106,9 @@ SOURCES = (
     # A calendar source keeps the time of its last good read while it is failing.
     ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items()}, 72),
     ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),
+    # Each government's newest check: the file's own time moves while only one of the two answers.
+    ("travel-advice.json", lambda d: {f"{who.upper()} travel advice": max((c[who].get("checkedAt") or "" for c in d["countries"].values()
+                                                                          if c.get(who)), default="") for who in ("us", "uk")}, 48),
     ("commodities.json", lambda d: {s.get("id"): s.get("lastSuccessAt") for s in d.get("series") or []}, 72),
 )
 
@@ -123,6 +126,27 @@ def source_checks(data, now):
                 problems.append(f"source {name} (data/{file}): last updated {stamp.isoformat()} "
                                 f"({int((now - stamp).total_seconds() // 60)} minutes ago, limit {limit * 60})")
     return problems
+
+
+def silent_feeds(data, now):
+    """Notices for news feeds that look healthy and are not: one that answers but has published nothing for a month (a feed
+    the publisher has abandoned), and one refused for a week that has no working backup. The wire carries on without them,
+    so these are notices for the run log and never an incident."""
+    try:
+        health = json.loads((data / "feed.json").read_text(encoding="utf8")).get("health") or {}
+    except (OSError, ValueError, AttributeError):
+        return []
+    found = []
+    for row in health.values():
+        if not isinstance(row, dict) or row.get("standby"):
+            continue
+        read, latest = parse_time(row.get("lastOk"), now), parse_time(row.get("latestPublishedAt"), now)
+        if row.get("fails"):
+            if (row.get("fallback") or {}).get("status") != "ok" and read and now - read > timedelta(days=7):
+                found.append(f"{row.get('name')}: not read since {read.date()}, and it has no working backup")
+        elif latest and now - latest > timedelta(days=30):
+            found.append(f"{row.get('name')}: answers, but its newest item is from {latest.date()}")
+    return sorted(set(found))
 
 
 def consistency_checks(data, now):
@@ -245,6 +269,7 @@ def main(now=None):
     rates = lambda d: [r.get("asOf") for r in d.get("rates") or [] if isinstance(r, dict)]
     for file, keys, limit in (("market-quotes.json", (quotes,), timedelta(hours=3)),
                               ("shipping.json", (rates,), timedelta(days=21)),
+                              ("travel-advice.json", ("checkedAt",), timedelta(hours=24)),
                               ("layers/gps.json", ("generatedAt",), timedelta(hours=12))):
         if (data / file).exists():
             problem = check(f"data/{file}", data / file, keys, limit, now)
@@ -261,6 +286,8 @@ def main(now=None):
         problems += found
         for notice in notices:
             print(f"::warning::{notice}")
+    for notice in silent_feeds(data, now):
+        print(f"::warning title=Silent news feed::{notice}")
     # Story notes: the headline job rewrites the file every run, and new stories arrive every hour, so a newest note
     # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
     if (data / "story-notes.json").exists():
