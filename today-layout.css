@@ -178,7 +178,7 @@ html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
   #intelBoard:empty { min-block-size: 620px; }
 }
 /* Stacked layout: five headlines, then All news. */
-@media (max-width: 839px) { html.term #mainc #todayFirst #g60List > li:nth-child(n+6) { display: none; } }
+@media (max-width: 839px) { html.term #mainc #todayFirst #g60List > li:nth-child(n+6):not(.g60-note) { display: none; } }
 
 /* Theatre panel: docked beside Today or Theatres on wide screens, where the page narrows to make room and stays usable.
    Below 1200px the same panel fills a sheet over the page: right-hand on tablets, full screen on phones. */

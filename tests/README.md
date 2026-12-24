@@ -103,4 +103,5 @@ SERVE_ROOT=$PWD node tests/status_smoke.mjs http://localhost:8765/
 - `first_headlines_smoke.mjs`: the first headlines come from `data/top.json` (written by `scripts/top_stories.mjs`) while the full wire downloads, and the wire replaces them with the same stories.
 - `travel_advice_smoke.mjs`: US and UK travel advice on the country card and in the full profile.
 - `opening_budget_smoke.mjs`: limits on what a phone downloads and builds to open Today.
+- `failed_data_smoke.mjs`: a file that fails to load is not reported as "nothing".
 - `lazy_views_smoke.mjs`: a page is drawn when it opens, not when Today loads.

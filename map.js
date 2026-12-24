@@ -138,10 +138,14 @@
     const latin = [name, ...aliases].filter(a => !/[؀-ۿ]/.test(a)).map(a => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
     const arabic = [name, ...aliases].filter(a => /[؀-ۿ]/.test(a));
     const re = latin.length ? new RegExp(`(?:^|[^\\p{L}])(?:${latin.join("|")})(?![\\p{L}])`, "iu") : null;
-    return {name, pt:[lon, lat], country:index >= firstCountry, test: text => (re && re.test(text)) || arabic.some(a => text.includes(a))};
+    // A plain search first: the pattern is about ten times slower, and most places are not in most headlines.
+    const plain = [name, ...aliases].map(a => a.toLowerCase());
+    return {name, pt:[lon, lat], country:index >= firstCountry,
+      test: (text, low) => plain.some(a => low.includes(a)) && ((re && re.test(text)) || arabic.some(a => text.includes(a)))};
   });
   const locate = (text, theatre) => {
-    const hit = matchers.find(m => m.test(text));
+    const low = String(text).toLowerCase();
+    const hit = matchers.find(m => m.test(text, low));
     if (hit) return {pt:hit.pt, where:hit.name, approx:hit.country};
     const t = D.theatres[theatre];
     return t ? {pt:t, where:"Theatre: " + theatre, approx:true} : null;
@@ -320,12 +324,20 @@
     }
     return {matches, peers};
   }
-  function groupWire(feed) {
+  // Placing two thousand reports takes half a second on a slow phone, so the work stops for taps and scrolling as it goes.
+  let workSince = 0;
+  const breathe = () => {
+    if (document.hidden || performance.now() - workSince < 40) return null;
+    return new Promise(done => setTimeout(() => { workSince = performance.now(); done(); }));
+  };
+  async function groupWire(feed) {
+    workSince = performance.now();
     const {items:reports, events} = feed;
     const {headlineKey, sameHeadline} = window.MenaWireClusters;
     const ranked = new Map((Array.isArray(events) ? events : []).map(e => [e.key, e]));
     const groups = new Map();
     for (let report of reports) {
+      const pause = breathe(); if (pause) await pause;
       if (report.tag === "Diplomacy" || !report.tag) report = {...report, tag: report.tag ? "Politics" : "Other"};
       if (window.MenaEnglish.sportsFeature?.(report.title) || !window.MenaEnglish.text(report.title) || !TAG_COLORS[report.tag] || !safeUrl(report.url)) continue;
       const time = Date.parse(report.publishedAt || report.t);
@@ -343,6 +355,7 @@
     const {matches, peers} = incidentGroups(feed, groups, ranked);
     const mapped = [];
     for (const [key, group] of groups) {
+      const pause = breathe(); if (pause) await pause;
       for (const row of group.sort(order)) {
         const {report} = row;
         const loc = locate(report.title, "") || locate(report.summary || "", report.theatre);
@@ -355,6 +368,7 @@
     // Start with the newest lead so even three staggered copies cannot
     // bridge a gap of more than 24 hours between the first and last.
     for (const {key, group, lead, loc} of mapped.sort((a,b) => b.lead.time - a.lead.time)) {
+      const pause = breathe(); if (pause) await pause;
       const title = headlineKey(lead.report);
       const candidates = byHeadline.get(title) || [];
       const match = matches.get(key);
@@ -383,7 +397,13 @@
         pin.rows.push(row);
       }
     }
-    return pins.map(({key, rows, ids, loc, lead, match}) => {
+    const placed = [];
+    for (const {key, rows, ids, loc, lead, match} of pins) {
+      const pause = breathe(); if (pause) await pause;
+      placed.push(finish({key, rows, ids, loc, lead, match}));
+    }
+    return placed;
+    function finish({key, rows, ids, loc, lead, match}) {
       const possible = new Map();
       for (const {report} of rows) {
         for (const peer of peers.get(report.eventKey) || []) {
@@ -413,7 +433,7 @@
         firstMaterialAt:Math.min(...materialTimes),
         countries:[...new Set(group.flatMap(({report:row}) => countries(row)))],
       };
-    });
+    }
   }
   async function loadCore() {
     const [feed, situation, desk, geo, cables] = await Promise.allSettled([
@@ -422,7 +442,7 @@
     ]);
     if (feed.status === "fulfilled" && Array.isArray(feed.value?.items)) {
       const previous = new Set(data.wire.map(i => i.id));
-      data.wire = groupWire(feed.value);
+      data.wire = await groupWire(feed.value);
       const now = Date.now();
       // Allow for publication delay between collection and the next snapshot.
       const since = Math.max(now - 30 * 60e3, Date.parse(data.loaded.wire) || now - 5 * 60e3);
@@ -1113,6 +1133,7 @@
     const inside = ([x,y]) => x >= 0 && y >= 0 && x <= width && y <= height;
     return {width, height, project, inside};
   }
+  let outlines = {frame:"", geo:null, paths:new Map()};
   function fallbackMap() {
     const fallback = $("mapFallback");
     if (mapReady) { fallback.hidden = true; return; }
@@ -1123,13 +1144,17 @@
     }
     const {width, height, project, inside} = fallbackViewport();
     const points = (ring) => ring.map(pt=>project(pt).map(n=>n.toFixed(1)).join(",")).join("L");
+    // The outlines are the slow part and change only with the frame, while the map redraws whenever news or scores arrive.
+    const frame = [width, height, ...project([0, 0]), ...project([1, 1])].join();
+    if (outlines.frame !== frame || outlines.geo !== data.geo) outlines = {frame, geo:data.geo, paths:new Map()};
     // On Today the preview map is for the eye: its pins stay out of the tab order (Expand opens the full map and its
     // list of mapped reports), and countries outside the region are not read out.
     const skip = compact() ? ' tabindex="-1"' : "";
     const countries = data.geo.map(country=>{
       const score = data.scores?.[country.n];
       const risk = score && state.layers.has("risk") ? score.band-1 : -1;
-      const path = country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join("");
+      if (!outlines.paths.has(country)) outlines.paths.set(country, country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join(""));
+      const path = outlines.paths.get(country);
       const watched = score && watch.countries.has(score.id);
       const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score.toFixed(1)+"/10 · "+MenaCountryRisk.label(score.score) : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
       return score ? `<a href="#country/${esc(score.id)}"${skip} aria-label="${esc(country.n)} risk profile">${shape}</a>` : `<g aria-hidden="true">${shape}</g>`;

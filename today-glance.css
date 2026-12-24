@@ -31,6 +31,10 @@ html.term .today-head > div { gap: 12px; }
 
 /* Gulf headlines and What changed: a mark, the headline, its age. The story card holds the rest. */
 html.term #mainc #gulf60 :is(.desk-caption, .g60-asof), html.term #mainc #g60List .g60-dev > :not(.g60-head, .g60-age, .g60-ev) { display: none; }
+/* The list scrolls on a wide screen: the note that the full wire is missing stays in sight. */
+html.term #mainc #g60List .g60-note { position: sticky; bottom: 0; padding: 6px 0; background: var(--ed-today-panel, var(--panel)); font-size: 12px; }
+/* A headline reached with the keyboard stops above that note. */
+html.term #mainc #g60List:has(.g60-note) { scroll-padding-block: 4px 56px; }
 html.term #mainc #todayFirst #g60List { padding: 0 12px; }
 html.term #mainc #todayFirst #g60List .g60-dev, html.term #mainc #todayFirst #g60List .g60-dev.is-compact {
   display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 8px 0; margin: 0; border: 0; background: none;
@@ -156,7 +160,7 @@ html.term .theatre-panel .tp-facts > div { display: grid; grid-template-columns:
 html.term .tp-body .tp-list-title h3 { margin: 0; font-size: 16px; } .tp-list-title a { color: var(--data); font-size: 14px; text-decoration: none; }
 
 @media (max-width: 839px) {
-  html.term #mainc #todayFirst #g60List > li:nth-child(n+4), html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+4) { display: none !important; }
+  html.term #mainc #todayFirst #g60List > li:nth-child(n+4):not(.g60-note), html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+4) { display: none !important; }
   html.term #mainc #todayFirst #g60List a.g60-t, html.term #mainc #todayChanges .chg-title { min-block-size: 40px; }
   html.term .intel-board .intel-card { grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; }
   html.term .intel-card .sea-photo { inline-size: 96px; }

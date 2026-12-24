@@ -212,7 +212,7 @@ html.term #heat tr:hover td {box-shadow:inset 0 -1px var(--mute)}
 .sc-wire-pulse a {color:var(--data);font-weight:600;text-decoration:none;white-space:nowrap}
 .sc-wire-pulse a:hover {text-decoration:underline}
 .travel-advice {list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:var(--text-body,14px)}
-html.term .travel-advice a {color:var(--ink);text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:2px}
+html.term .travel-advice a, html.term .view .travel-advice a:not(.btn):not(.more):not([role="button"]) {color:var(--ink);text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:2px}
 .travel-advice + .note {margin-block:4px 12px}
 .sc-basis-stale {display:inline-block;margin-inline-start:6px;padding:0 4px;border-radius:4px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 12%,var(--panel));color:var(--amber);font:600 11px/1.35 var(--font-data)}
 html.term .card:has(>.heatwrap)>.ch {flex-wrap:wrap;gap:4px}
@@ -365,3 +365,4 @@ html.term[data-density="reading"] table.t :is(th,td) { padding-block:8px; }
 html.term :is(.kpi,table.t,.clock,.case) { font-variant-numeric:tabular-nums; }
 html.term :is(a,button,summary,input,select):focus-visible { outline:2px solid var(--data); outline-offset:2px; }
 html.term :is([dir="rtl"],:lang(ar)) { line-height:1.55; letter-spacing:normal; }
+html.term #heat caption.empty { text-align: start; padding-inline: 12px; }
