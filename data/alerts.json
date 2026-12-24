@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T23:31:12Z",
+ "generated": "2026-12-24T23:46:07Z",
  "alerts": [
   {
    "key": "e339964f96",
@@ -43,24 +43,22 @@
     "OM",
     "IN",
     "AE",
-    "IQ",
-    "IR",
-    "KW"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 12,
+    "outlets": 11,
     "origins": 0,
-    "independentCount": 10,
-    "label": "Corroborated by 10 newsrooms"
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -183,7 +181,7 @@
     "sourceScope": "Partisan media only",
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-24T21:41:01Z",
@@ -191,37 +189,34 @@
    "url": "https://www.iranintl.com/en/202612244290"
   },
   {
-   "key": "21b481798f",
-   "eventId": "21b481798f",
-   "title": "Hezbollah announces Christmas pause on protests",
-   "theatre": "lebanon",
-   "tag": "Politics",
+   "key": "c904328fd1",
+   "eventId": "c904328fd1",
+   "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
+   "theatre": "gulf",
+   "tag": "Conflict",
    "countries": [
-    "LB",
-    "KW",
-    "IR"
+    "KW"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Reuters"
+     "Yemen Online"
     ],
-    "outlets": 9,
-    "origins": 1,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-24T03:25:51Z",
+   "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
-   "url": "https://gulfnews.com/world/mena/hezbollah-announces-christmas-pause-on-protests-1.500794936"
+   "url": "https://yemenonline.info/gulf-news/14987"
   },
   {
    "key": "ceda602fd5",
@@ -283,6 +278,38 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-24T20:40:16Z",
    "url": "https://www.jpost.com/middle-east/article-919326"
+  },
+  {
+   "key": "b9c2612659",
+   "eventId": "b9c2612659",
+   "title": "Five killed in Iraq attack, drones target Kuwait, tankers struck off Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "KW",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-24T20:40:16Z",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qY0h6ZUp0UWRJSGE2VW1nU1FmVy1HRXFvNzNIYmpWd3FKTDNrbWZMbXBhaHFpZFdOQ1IwdUpObjVtcGtDaWhwLU9Yc0RlS0tzXzVLWlJ5eS0tbTlW?oc=5"
   },
   {
    "key": "5298cf639b",
@@ -908,37 +935,6 @@
    "first": "2026-12-24T11:34:43Z",
    "updated": "2026-12-24T11:34:43Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919248"
-  },
-  {
-   "key": "036a21af90",
-   "eventId": "036a21af90",
-   "title": "Egypt Issues Statement on 3 Sailors Aboard Tanker Attacked Near Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T11:24:21Z",
-   "updated": "2026-12-24T11:24:21Z",
-   "url": "https://yemenonline.info/middle-east/14974"
   }
  ]
 }
