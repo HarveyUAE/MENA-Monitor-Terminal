@@ -229,7 +229,7 @@ def main(now=None):
         check("data/tv.json", data / "tv.json", ("updated",), timedelta(hours=12), now),
         check("data/calendar.json", data / "calendar.json", ("checkedAt",), timedelta(hours=24), now),
         check("data/commodities.json", data / "commodities.json", (series,), timedelta(hours=36), now),
-        check("data/theatre-levels.json", data / "theatre-levels.json", ("generatedAt",), timedelta(hours=24), now),
+        check("data/theatre-levels.json", data / "theatre-levels.json", ("generatedAt",), timedelta(hours=36), now),
         check("data/ai-brief.json", data / "ai-brief.json", ("generatedAt",), timedelta(hours=24), now),
     ) if p]
     # The story index is written with feed.json by the headline job. Until the first run publishes it the page reads

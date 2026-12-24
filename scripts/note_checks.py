@@ -25,6 +25,7 @@ VERSION = 1
 TOP = 10
 KEEP_DAYS = 14
 MAX_ATTEMPTS = 3
+EVERY = timedelta(hours=6)  # a sample is enough to measure, and nothing on the site waits for it
 PAUSE = timedelta(hours=1)  # after a refusal, leave the shared quota to the notes themselves
 VERDICTS = ("supported", "unsupported", "uncertain")
 PROBLEMS = ("actor", "number", "place", "time", "status", "cause", "attribution", "not-in-reports", "mixed-events")
@@ -134,7 +135,7 @@ def run(feed, note_store, store, models, now):
             results, model = None, ""
             store["pausedUntil"] = notes.iso(now + PAUSE)
         if results is not None:
-            store.pop("pausedUntil", None)
+            store["pausedUntil"] = notes.iso(now + EVERY)
             for (cid, *_), key in zip(batch, todo):
                 found = results.get(cid)
                 tries = store["attempts"].get(ids[key], 0) + 1

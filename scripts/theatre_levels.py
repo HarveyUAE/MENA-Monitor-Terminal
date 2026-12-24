@@ -62,7 +62,7 @@ PER_THEATRE = 24
 GRAVEST = 16
 GRAVEST_PER_DAY = 3
 PER_STORY = 2
-MIN_INTERVAL = timedelta(hours=5, minutes=30)
+MIN_INTERVAL = timedelta(hours=17)   # once a day; the later scheduled runs are second chances
 HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
 MODEL_TIMEOUT = 200

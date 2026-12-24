@@ -18,7 +18,7 @@ from pathlib import Path
 
 import story_notes as notes
 from evidence_quality import DUBAI, ranked
-from note_checks import KEEP_DAYS, PAUSE, TOP, flat
+from note_checks import EVERY, KEEP_DAYS, PAUSE, TOP, flat
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 VERSION = 1
@@ -126,7 +126,7 @@ def run(feed, store, models, now):
             print(f"::warning::Note conflict check unavailable this run: {type(error).__name__}")
             store["pausedUntil"] = notes.iso(now + PAUSE)
         else:
-            store.pop("pausedUntil", None)
+            store["pausedUntil"] = notes.iso(now + EVERY)
             day["unverified"] += refused
             if extra:
                 n = len(rows)

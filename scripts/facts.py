@@ -31,7 +31,7 @@ import theatre_levels as levels
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "facts.json"
 VERSION = 1
-MIN_INTERVAL = timedelta(minutes=45)
+MIN_INTERVAL = timedelta(hours=1, minutes=45)   # every second hourly run
 FRESH = timedelta(hours=5)       # an older list is not given to the writers
 PER_THEATRE = 14                 # reports shown for each theatre
 MAX_FACTS = 24

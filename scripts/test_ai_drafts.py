@@ -144,7 +144,7 @@ def test_gemini_is_tried_first_then_openrouter(monkeypatch):
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     monkeypatch.setattr(ai_drafts.time, "sleep", lambda s: None)
-    models = ai_drafts.Models({"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"})
+    models = ai_drafts.Models({"AI_FLEX": "off", "GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"})
     assert models.complete("hi", 100, "summary") == ("{}", "deepseek/deepseek-v4.1-flash")
     assert [u.split("/")[2] for u, _ in seen] == ["generativelanguage.googleapis.com"] * 3 + ["openrouter.ai"]
     assert [m for _, m in seen[:3]] == ["gemini-helium", "gemini-flash-latest", "gemini-3.5-flash-lite"]
@@ -196,7 +196,7 @@ def test_a_fallback_without_the_deepest_level_is_asked_for_high(monkeypatch):
         return {"choices": [{"message": {"content": "ok"}}]}
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
-    ai_drafts.Models({"GEMINI_API_KEY": "g"}).complete("a", 10, "judgment")
+    ai_drafts.Models({"AI_FLEX": "off", "GEMINI_API_KEY": "g"}).complete("a", 10, "judgment")
     assert sent == [("gemini-helium", "xhigh"), ("gemini-flash-latest", "high")]
 
 
@@ -213,7 +213,7 @@ def test_one_dropped_reply_does_not_move_the_run_to_a_weaker_model(monkeypatch):
         return {"choices": [{"message": {"content": "ok"}}]}
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
-    models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
+    models = ai_drafts.Models({"AI_FLEX": "off", "GEMINI_API_KEY": "g"})
     answered = [models.complete("a", 10, "analysis")[1] for _ in range(5)]
     helium, flash = "google/gemini-helium", "google/gemini-flash-latest"
     assert answered == [flash, helium, flash, flash, flash]   # last in line only after two failures in a row
@@ -250,12 +250,12 @@ def test_a_model_that_uses_up_a_whole_call_is_asked_last(monkeypatch):
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     monkeypatch.setattr(ai_drafts.time, "monotonic", lambda: clock[0])
-    models = ai_drafts.Models({"GEMINI_API_KEY": "g", "AI_BUDGET_SECONDS": "640"})
+    models = ai_drafts.Models({"AI_FLEX": "off", "GEMINI_API_KEY": "g", "AI_BUDGET_SECONDS": "640"})
     for _ in range(4):   # the four batches of a country review fit in one run
         models.complete("a", 10, "analysis")
     assert asked == ["gemini-helium", *["gemini-flash-latest"] * 4]
     # A call cut short by the run's own limit says nothing about the model.
-    models = ai_drafts.Models({"GEMINI_API_KEY": "g", "AI_BUDGET_SECONDS": "130"})
+    models = ai_drafts.Models({"AI_FLEX": "off", "GEMINI_API_KEY": "g", "AI_BUDGET_SECONDS": "130"})
     with pytest.raises(ai_drafts.NoReply, match="no time left"):
         models.complete("a", 10, "analysis")
     assert not models.demoted
@@ -686,3 +686,47 @@ def test_a_date_the_reports_support_is_not_an_invented_number():
         assert gone(text) == text
     assert gone("Strikes killed 12, 24 December reports say.") == "Strikes killed 12, reports say."
     assert gone("In May 24 ships left.") == "In May 24 ships left." and gone("It may 24 times.") == "It may 24 times."
+
+
+def flex_run(monkeypatch, env, act):
+    """A run whose clock moves by what `act(payload)` returns; an error string is raised after that."""
+    clock, asked = [1000.0], []
+
+    def fake_post(url, payload, headers, timeout=90):
+        asked.append((payload["model"], payload.get("service_tier", "standard")))
+        seconds, error = act(payload)
+        clock[0] += seconds
+        if error:
+            raise DraftError(error)
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setattr(ai_drafts.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(ai_drafts.time, "sleep", lambda s: None)
+    return ai_drafts.Models({"GEMINI_API_KEY": "g", **env}), asked
+
+
+def test_the_half_price_tier_is_asked_first(monkeypatch):
+    models, asked = flex_run(monkeypatch, {}, lambda p: (20, None))
+    for _ in range(3):
+        models.complete("a", 10, "analysis")
+    assert asked == [("gemini-helium", "flex")] * 3
+
+
+def test_a_busy_half_price_tier_gives_way_to_the_same_model_at_the_standard_rate(monkeypatch):
+    for error in ("HTTP 503: at capacity", "HTTP 429: quota", "TimeoutError: slow"):
+        models, asked = flex_run(monkeypatch, {}, lambda p: (5, error if "service_tier" in p else None))
+        assert models.complete("a", 10, "judgment")[1] == "google/gemini-helium" and models.complete("a", 10, "judgment")
+        assert asked == [("gemini-helium", "flex"), ("gemini-helium", "standard"), ("gemini-helium", "standard")]
+        assert not models.demoted and not models.failures
+
+
+def test_a_slow_half_price_tier_does_not_use_up_the_run(monkeypatch):
+    models, asked = flex_run(monkeypatch, {}, lambda p: (170 if "service_tier" in p else 40, None))
+    models.complete("a", 10, "analysis")
+    models.complete("a", 10, "analysis")
+    assert [tier for _, tier in asked] == ["flex", "standard"]
+    # Not asked at all when a refusal would leave no time for the standard rate.
+    models, asked = flex_run(monkeypatch, {"AI_BUDGET_SECONDS": "390"}, lambda p: (40, None))
+    models.complete("a", 10, "analysis")
+    assert asked == [("gemini-helium", "standard")]

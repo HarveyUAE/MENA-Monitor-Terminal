@@ -178,14 +178,14 @@ def test_a_run_lists_facts_and_compares_every_published_text(tmp_path, monkeypat
     key = facts.load(tmp_path)["facts"][0]["id"]
     second = Model({"facts": [fact()]}, {"conflicts": [{"line": n, "fact": key, "kind": "reversed", "quote": "struck by a missile"}]},
                    {"answers": [{"n": 1, "answer": "reversed"}]})
-    assert facts.run(second, NOW + timedelta(minutes=30), tmp_path) == "fresh"
-    assert facts.run(second, NOW + timedelta(hours=1), tmp_path) == "written"
+    assert facts.run(second, NOW + timedelta(hours=1), tmp_path) == "fresh"
+    assert facts.run(second, NOW + timedelta(hours=2), tmp_path) == "written"
     assert len(facts.load(tmp_path)["conflicts"]) == 1
     # When the comparison gets no reply, earlier findings on texts still up are kept.
-    facts.run(Model({"facts": [fact()]}, NoReply("slow")), NOW + timedelta(hours=2), tmp_path)
+    facts.run(Model({"facts": [fact()]}, NoReply("slow")), NOW + timedelta(hours=4), tmp_path)
     assert len(facts.load(tmp_path)["conflicts"]) == 1
     with pytest.raises(DraftError, match="usable facts"):
-        facts.run(Model({"facts": []}), NOW + timedelta(hours=3), tmp_path)
+        facts.run(Model({"facts": []}), NOW + timedelta(hours=6), tmp_path)
     assert facts.withdraw_held(tmp_path, {"https://example.com/1"}) and not facts.load(tmp_path)["conflicts"]
 
 
