@@ -1,38 +1,97 @@
 {
- "generated": "2026-12-24T11:00:47Z",
+ "generated": "2026-12-24T11:15:47Z",
  "alerts": [
   {
-   "key": "588d3250d4",
-   "eventId": "25aa874803",
-   "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
-   "theatre": "iraq",
+   "key": "aab8fa67ad",
+   "eventId": "aab8fa67ad",
+   "title": "UK agency reports deaths, injuries after tanker attacked off Oman",
+   "theatre": "gulf",
    "tag": "Shipping",
    "countries": [
-    "IQ",
-    "AE",
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T11:09:46Z",
+   "updated": "2026-12-24T11:09:46Z",
+   "url": "https://www.aa.com.tr/en/middle-east/uk-agency-reports-deaths-injuries-after-tanker-attacked-off-oman/4169875"
+  },
+  {
+   "key": "582181ee46",
+   "eventId": "6264a6b5b3",
+   "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
     "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
+    "status": "reported",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
+     "The Times of Israel"
     ],
-    "outlets": 7,
-    "origins": 1,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "state media",
+    "independentCount": 1,
+    "label": "Reported by 3 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-23T17:15:14Z",
-   "updated": "2026-12-24T10:58:40Z",
-   "url": "https://www.jpost.com/middle-east/article-919169"
+   "first": "2026-12-23T17:36:48Z",
+   "updated": "2026-12-24T11:04:49Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
+  },
+  {
+   "key": "30c4a4f081",
+   "eventId": "25aa874803",
+   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Reuters"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T17:17:26Z",
+   "updated": "2026-12-24T11:01:48Z",
+   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss"
   },
   {
    "key": "a41d3b363a",
@@ -97,9 +156,9 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
   },
   {
-   "key": "e145003822",
-   "eventId": "e145003822",
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "key": "adaf666f41",
+   "eventId": "8f4881db3f",
+   "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -108,57 +167,92 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
+    "status": "confirmed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
+     "Asharq Al-Awsat",
      "Reuters"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 4,
-    "label": "Claim, not confirmed"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-23T22:49:54Z",
+   "first": "2026-12-23T15:04:37Z",
    "updated": "2026-12-24T10:53:02Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
+   "url": "https://english.aawsat.com/node/5356305"
   },
   {
-   "key": "1205571b74",
-   "eventId": "1205571b74",
-   "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
+   "key": "52460e584a",
+   "eventId": "52460e584a",
+   "title": "A Christmas of grief for Gaza's Christians",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T10:21:30Z",
+   "updated": "2026-12-24T10:52:55Z",
+   "url": "https://www.middleeasteye.net/news/gaza-christmas-grief-christians"
+  },
+  {
+   "key": "dbcd88b7e7",
+   "eventId": "dbcd88b7e7",
+   "title": "Middle East conflict update for UAE residents: Trump, Iran, tanker attacks and Israel strikes",
    "theatre": "gulf",
-   "tag": "Shipping",
+   "tag": "Conflict",
    "countries": [
     "OM",
-    "GB"
+    "AE",
+    "GB",
+    "IR",
+    "IL",
+    "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Arab Times"
+     "Gulf News",
+     "The National"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T03:42:22Z",
+   "label": "GCC security",
+   "first": "2026-12-23T16:56:03Z",
    "updated": "2026-12-24T10:47:40Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
+   "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
   },
   {
    "key": "cfa6f37808",
@@ -839,96 +933,6 @@
    "first": "2026-12-24T09:40:21Z",
    "updated": "2026-12-24T09:40:21Z",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9xLUFsLURYZ2hEYmo4enkxS3BkYVJ2ZmRSZFhGWG5QWDV4RW0wTGpCUFduT2MwYXk4WmNpOUdYd2hOSFlQRUZhR3BhX1lLbTFSbXBETXhPWFM1VGpZSlR5YmJGR2wzLThYVkpPLVY5ZDZSUmNnVlNDYUp3aw?oc=5"
-  },
-  {
-   "key": "3293b68c7e",
-   "eventId": "3293b68c7e",
-   "title": "Projectile hits tanker off Oman, causing several casualties",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "OM"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:38:38Z",
-   "updated": "2026-12-24T09:38:38Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/projectile-hits-tanker-oman-causing-several-casualties"
-  },
-  {
-   "key": "0209b578fc",
-   "eventId": "0209b578fc",
-   "title": "Yemen's Presidential Leadership Council Chief Welcomes New Saudi Budget Support",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:28:44Z",
-   "updated": "2026-12-24T09:28:44Z",
-   "url": "https://english.aawsat.com/node/5356385"
-  },
-  {
-   "key": "6fe4f954e4",
-   "eventId": "4a15354001",
-   "title": "Third oil tanker targeted by drone off Iraq's Basra coast",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T17:19:47Z",
-   "updated": "2026-12-24T09:10:09Z",
-   "url": "https://shafaq.com/en/Security/Third-oil-tanker-targeted-by-drone-off-Iraq-s-Basra-coast"
   }
  ]
 }
