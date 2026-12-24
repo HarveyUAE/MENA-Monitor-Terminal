@@ -1,6 +1,130 @@
 {
- "generated": "2026-12-24T20:18:13Z",
+ "generated": "2026-12-24T20:30:52Z",
  "alerts": [
+  {
+   "key": "0c1c9b423c",
+   "eventId": "0c1c9b423c",
+   "title": "Strike reported on vehicles belonging to pro-Iranian militia in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Strike",
+    "independentCount": 0,
+    "sourceScope": "No independent reporting",
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T20:30:00Z",
+   "updated": "2026-12-24T20:30:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5gwefm3oh2e"
+  },
+  {
+   "key": "c82d3ac763",
+   "eventId": "c82d3ac763",
+   "title": "Airstrike reportedly targets vehicles linked to Iran-backed Kataib Hezbollah in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T20:18:13Z",
+   "updated": "2026-12-24T20:25:32Z",
+   "url": "https://www.aa.com.tr/en/middle-east/airstrike-reportedly-targets-vehicles-linked-to-iran-backed-kataib-hezbollah-in-iraq/4170437"
+  },
+  {
+   "key": "c28bce2970",
+   "eventId": "c28bce2970",
+   "title": "Bahrain condemns explosion in Damascus’s Mezzeh District",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "BH",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T20:20:01Z",
+   "updated": "2026-12-24T20:20:01Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQMXRvaWx0TDlsME84NE11LWlDLW4xVUNINmk5NXNubG1ENVVTeWxyMXJid3VBdy1wYWNzUDlpZ0luRVhRdUR3LVk1ZUloZk9qcFhvcDliRFQ1bkJBaUIxQXVoYlpXRXh6WGJkVE5uQmZiWWVab3ZBZ3RET2RQTkJKTWZfYy16Zkg1NG5sb1o1MTg2dHQteWlaVWV0dzUzbGFpdm41UHF3eUhUeENtRG93cktZWXdrUHVJUVVXUHpzeDhfeXRZeWhoMg?oc=5"
+  },
+  {
+   "key": "4ee60b7a17",
+   "eventId": "4ee60b7a17",
+   "title": "Death toll rises to three in airstrike on Iraq’s Jurf Al-Sakhr",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "IraqiNews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T18:58:05Z",
+   "updated": "2026-12-24T20:18:55Z",
+   "url": "https://shafaq.com/en/Security/Source-Air-strike-kills-two-PMF-members-in-Jurf-Al-Sakhr"
+  },
   {
    "key": "91a7268446",
    "eventId": "91a7268446",
@@ -68,6 +192,35 @@
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
+   "key": "8b9bfddda3",
+   "eventId": "8b9bfddda3",
+   "title": "Al Ain beats Sharjah in ADNOC Pro clash",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T20:13:27Z",
+   "updated": "2026-12-24T20:13:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DMHYzTlVpeXUxRlFLdmFxal9XeGZiNHJLMHlaU3RMSWwwQjNMcnpnUkpsMGlCOVJlTmtHSWNpNm5tUjZ0dElyV2pKeFQtQWRKQThrbVhNR1g5eWc?oc=5"
+  },
+  {
    "key": "ef29dddbdb",
    "eventId": "ef29dddbdb",
    "title": "Eisenkot, Jeffries discuss dismantling Hamas, ending settler violence in first talks",
@@ -95,39 +248,39 @@
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-24T19:46:59Z",
+   "first": "2026-12-24T19:55:38Z",
    "updated": "2026-12-24T20:13:00Z",
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBfdzZzVUV2Q202dldEUWlCT0h3LWkzanJPOGZGQ193eXRGenFacXdMMTlhVWRkc2stYkdMSnRLeTNMX1hwNVFYcEJNMmx0ajVNek5DZUdqZHQwb09pNWlvbEY0blVLRXNWMDEwRnpUSnY1SFdBQXM4V3lNUQ?oc=5"
   },
   {
-   "key": "4ee60b7a17",
-   "eventId": "4ee60b7a17",
-   "title": "Death toll rises to five in airstrike on Iraq’s Jurf Al-Sakhr",
-   "theatre": "iraq",
+   "key": "514ea40344",
+   "eventId": "514ea40344",
+   "title": "Iran says it has equipped army’s combat units with FPV drones",
+   "theatre": "iran",
    "tag": "Conflict",
    "countries": [
-    "IQ"
+    "IR"
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
+    "status": "claimed",
     "newsrooms": 1,
-    "partisanOnly": false,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
+    "confirmers": [],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "speaker": "Iran",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-24T18:58:05Z",
-   "updated": "2026-12-24T19:56:49Z",
-   "url": "https://shafaq.com/en/Security/Source-Air-strike-kills-two-PMF-members-in-Jurf-Al-Sakhr"
+   "first": "2026-12-24T20:00:00Z",
+   "updated": "2026-12-24T20:00:00Z",
+   "url": "https://www.iranintl.com/en/202612247007"
   },
   {
    "key": "875d6adf7e",
@@ -192,37 +345,6 @@
    "first": "2026-12-24T19:36:19Z",
    "updated": "2026-12-24T19:51:46Z",
    "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss"
-  },
-  {
-   "key": "7171f416aa",
-   "eventId": "7171f416aa",
-   "title": "Libya reopens Tripoli airport after 12-year closure",
-   "theatre": "libya",
-   "tag": "Markets",
-   "countries": [
-    "LY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T18:24:09Z",
-   "updated": "2026-12-24T19:46:32Z",
-   "url": "https://gulfnews.com/world/mena/libya-reopens-tripoli-airport-after-12-year-closure-1.500795576"
   },
   {
    "key": "0c5d323891",
@@ -384,7 +506,7 @@
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pNnBZLUZWYjZOZ0EwWDh2eV82UnI3Y21nbDZLZjBfZXVlNS1MUFVMNlJ4alVBb3pVRXBOOXFrVW9QcWdPSmNrajBaY2xUWXQ5dFEwSnRWYlFEOEgyYkxqd0c4RlVENWc?oc=5"
   },
   {
-   "key": "c64763b3aa",
+   "key": "edb8727c1d",
    "eventId": "c64763b3aa",
    "title": "Kuwait army says intercepting hostile drones",
    "theatre": "gulf",
@@ -395,14 +517,14 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "Arab News"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "speaker": "Kuwait army",
     "independentCount": 5,
@@ -411,7 +533,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T17:16:09Z",
+   "first": "2026-12-24T17:17:00Z",
    "updated": "2026-12-24T19:13:32Z",
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5"
   },
@@ -590,71 +712,12 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-24T18:27:10Z",
    "updated": "2026-12-24T18:27:10Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-tanker-catches-fire-after-striking-mine-in-strait-of-hormuz/4170361"
-  },
-  {
-   "key": "10c65224d7",
-   "eventId": "10c65224d7",
-   "title": "Israeli air strikes injure six Palestinians across Gaza Strip",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T18:27:02Z",
-   "updated": "2026-12-24T18:27:02Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-air-strikes-injure-six-palestinians-across-gaza-strip"
-  },
-  {
-   "key": "8b9bfddda3",
-   "eventId": "8b9bfddda3",
-   "title": "Al Ain beats Sharjah in ADNOC Pro clash",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T18:19:30Z",
-   "updated": "2026-12-24T18:19:30Z",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DMHYzTlVpeXUxRlFLdmFxal9XeGZiNHJLMHlaU3RMSWwwQjNMcnpnUkpsMGlCOVJlTmtHSWNpNm5tUjZ0dElyV2pKeFQtQWRKQThrbVhNR1g5eWc?oc=5"
   },
   {
    "key": "4268e1fd50",
@@ -872,74 +935,6 @@
    "first": "2026-12-24T12:39:54Z",
    "updated": "2026-12-24T16:04:11Z",
    "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
-  },
-  {
-   "key": "1f6fe9efe7",
-   "eventId": "1f6fe9efe7",
-   "title": "Cairo confirms safety of 3 Egyptian sailors following attack on oil tanker near Iraq - Foreign Affairs - Egypt",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Cairo",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T15:56:15Z",
-   "updated": "2026-12-24T15:56:15Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcndVUEEyNjdQM3VGYVVSX2RhSkUtYngtYjRlcFotZzF1bERvWkRsMW9nTEtYX0VKem9Ha0g1R0dSeXVrQXpYeGRtRkU2RmFEenUtWFZQb2dwWkdMUUNVaXp2blJNdU5oWldKaUdfYlFxSXdtUFJaN3dzZkljOGpMREdMTFJlc3dWVjUzcTI0MFp2aVpLX0ZJcDE5LXRncEtHZ0FWQ1FDVFA5TS1ZemhLRXFaZVR4dWh3UlVTdUFhTDMtMlRhanE4R2gzTVU?oc=5"
-  },
-  {
-   "key": "bc8bf07a59",
-   "eventId": "dbcd88b7e7",
-   "title": "UAE residents' update: Middle East tensions, Oman tanker strikes and latest Saudi travel updates",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "OM",
-    "AE",
-    "GB",
-    "IR",
-    "QA",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T00:58:06Z",
-   "updated": "2026-12-24T15:33:01Z",
-   "url": "https://gulfnews.com/world/mena/uae-residents-update-middle-east-tensions-oman-tanker-strikes-and-latest-saudi-travel-updates-1.500795435"
   }
  ]
 }
