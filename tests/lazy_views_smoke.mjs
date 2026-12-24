@@ -99,6 +99,17 @@ await broken.waitForTimeout(300);
 await broken.evaluate(() => { location.hash = '#scorecards'; });
 check(await broken.waitForSelector('#countryNews .sc', {timeout: 5000}).then(() => true, () => false), 'and it is drawn on the next visit');
 await broken.close();
+// With no database the message stays where the data would be, and pages that need no database still fill.
+const bare = await open(p => p.addInitScript(() => { window.claude = {use: async () => null}; }));
+await bare.waitForFunction(() => /temporarily unavailable/.test(document.querySelector('#countryNews').textContent), null, {timeout: 15000});
+for (const [hash, sel] of [['#theatres', '#thGrid tbody tr'], ['#tv', '#tvTable tbody tr'], ['#sources', '#srcs .card']]) {
+  await bare.evaluate(h => { location.hash = h; }, hash);
+  check(await bare.waitForSelector(sel, {state: 'attached', timeout: 5000}).then(() => true, () => false), `${hash} fills without a database`);
+}
+await bare.evaluate(() => { location.hash = '#scorecards'; });
+await bare.waitForTimeout(300);
+check(/temporarily unavailable/.test(await bare.locator('#countryNews').textContent()), 'and the unavailable message is kept');
+await bare.close();
 check(!errors.length, 'no script errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 await browser.close();
 process.exit(failed ? 1 : 0);
