@@ -407,7 +407,7 @@ html.dialog-open {
   font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-reading);
 }
 html.term .view :is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip) p { font-size: var(--fs-sm); line-height: var(--lh-snug); }
-.toast { font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--font-reading); }
+.toast { inline-size: max-content; font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--font-reading); }
 
 .mp-popup .maplibregl-popup-close-button {
   min-inline-size: var(--target-size);
