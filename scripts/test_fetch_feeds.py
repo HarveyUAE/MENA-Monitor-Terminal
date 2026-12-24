@@ -140,6 +140,9 @@ class Relevance(unittest.TestCase):
         self.assertFalse(F.relevance_keep("Sharjah crowd swells for weekend market", "Gulf News",
                                           "https://gulfnews.com/uae/x", "Dubai: Interest rates and investors drive crowds."))
 
+    def test_a_city_named_in_an_energy_story_does_not_count_against_it(self):
+        self.assertTrue(F.relevance_keep("Basrah crudes climb despite global oil decline", "Shafaq News", "https://shafaq.com/x"))
+
     def test_summary_dateline_does_not_rescue_a_title_without_an_anchor(self):
         self.assertFalse(F.relevance_keep("Residents queue for new bakery opening", "Gulf News", "https://gulfnews.com/uae/x",
                                           "Dubai: The UAE central bank and investors were not mentioned."))

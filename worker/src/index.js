@@ -828,7 +828,7 @@ export function relevanceDecision(title, source = "", url = "", summary = "") {
   if (summary && (STRONG.test(summary) || MEDIUM.test(summary))) score += 1;
   if (SOFT_FILLER.test(t) && !STRONG.test(t)) score -= 3;
   if (glob && !state) score += 1;
-  if (city && !state) score += ARMED.test(t) ? 1 : -2;
+  if (city && !state && !glob) score += ARMED.test(t) ? 1 : -2;
   if (LOCAL_MARKET.test(t) && (state || city)) score += 2;
   const threshold = STRICTEST.has(base) ? 4 : 3;
   if (score >= threshold) return [true, `score=${score}/thr=${threshold}`];

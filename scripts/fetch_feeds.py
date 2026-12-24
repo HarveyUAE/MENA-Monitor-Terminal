@@ -793,7 +793,7 @@ def relevance_decision(title, source="", url="", summary="", label=""):
     sc = _title_score(t, summary)
     if glob and not state:
         sc += 1
-    if city and not state:
+    if city and not state and not glob:
         sc += 1 if ARMED.search(t) else -2  # a city name alone is not relevance, but an armed event there is
     if LOCAL_MARKET.search(t) and (state or city):
         sc += 2
