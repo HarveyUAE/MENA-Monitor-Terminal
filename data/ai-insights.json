@@ -1,59 +1,95 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T18:35:27Z",
- "expiresAt": "2026-12-24T21:35:27Z",
+ "generatedAt": "2026-12-24T20:21:58Z",
+ "expiresAt": "2026-12-24T23:21:58Z",
  "model": "google/gemini-helium",
  "cards": {
   "watch": {
-   "headline": "Gaza strikes continue amid reported drawdown plan and evacuation call",
+   "headline": "S-400 move, Tripoli airport reopening and transport pacts test regional ties",
    "what": {
-    "text": "On 24 Dec, Israeli air strikes injured six Palestinians in Gaza (Middle East Eye), while Anadolu Agency cited a report that Israel's army plans to reduce its troop presence there.",
+    "text": "Enab Baladi reported Turkey began giving up its Russian S-400 system to lift US sanctions, while Reuters (via Al-Monitor) reported Libyan authorities reopened Tripoli International Airport after 12 years.",
     "refs": [
-     1,
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If reported drawdown plans proceed, Israel could rely on a smaller Gaza footprint as Haaretz reported Democratic senators urged Eisenkot to evacuate 20,000 ill Gazans to the West Bank.",
+    "text": "Along with a Turkey-Iraq transport pact reported by Arab News and IraqiNews reporting Syrian Airlines plans Baghdad and Erbil flights, these steps could widen trade and travel links if sustained.",
     "refs": [
-     2,
-     4
+     1,
+     7
     ]
    },
    "watch": {
-    "text": "Watch for official Israeli military confirmation or force-level announcements in Gaza, and any response from Eisenkot on the senators' medical evacuation request.",
+    "text": "Watch for any US decision on lifting sanctions linked to Turkey giving up its S-400 system, and whether Libyan authorities sustain reopened operations at Tripoli International Airport.",
     "refs": [
      2,
-     4
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker reports contrast with slip in oil prices",
+   "headline": "Gulf tanker attacks and Qatar condemnation spotlight oil and LNG transit risks",
    "what": {
-    "text": "On 24 Dec, UKMTO #269 reported a tanker incident 19NM northeast of Khasab, Oman; separately, Anadolu Agency reported Iran said a tanker caught fire after striking a mine in the Strait of Hormuz.",
+    "text": "UKMTO #269 logged a tanker incident 19NM northeast of Khasab, Oman; separately, Gulf Daily News (Bahrain) reported Qatar condemned what it called Iran's targeting of LNG carrier Al Shamal.",
     "refs": [
-     3,
-     0
+     0,
+     8
     ]
    },
    "why": {
-    "text": "If Strait of Hormuz maritime risks escalate, shipping disruption or higher risk premiums could counter the oil price slip Khaleej Times tied to Trump easing Iran fears.",
+    "text": "If threats persist, after IraqiNews reported a fourth oil tanker attacked off Basra and Shafaq News cited Iran claiming 12 vessels hit mines near Hormuz in 2 days, shippers could curb Gulf oil and LNG transit.",
     "refs": [
-     3,
+     4,
      5
     ]
    },
    "watch": {
-    "text": "Watch for follow-up UKMTO notices on #269 or new Strait of Hormuz advisories, and whether oil prices reverse the slip reported by Khaleej Times if Iran tensions intensify.",
+    "text": "Watch for follow-up UKMTO notices on incident #269 off Oman and independent verification of Iranian claims, reported by Anadolu Agency, that a tanker caught fire after striking a mine in the Strait of Hormuz.",
     "refs": [
-     3,
-     5
+     6,
+     8
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAyN3YyR0VOMGNEZVNwdVlxR2ZvcEhZYkdDSXhHRmtXcnQ0QzliM1RhWm5wVUQ4ckI2a3RCNVRmWVp2UTZEZ3pwWXZEbjZWbDBYVEd3?oc=5",
+   "title": "Qatar strongly condemns Iran's targeting of Qatari LNG carrier Al Shamal",
+   "publisher": "Gulf Daily News (Bahrain) (via Google News)",
+   "publishedAt": "2026-12-24T20:14:08Z"
+  },
+  {
+   "url": "https://www.iraqinews.com/iraq/syrian-airlines-to-launch-baghdad-and-erbil-flights/",
+   "title": "Syrian Airlines to launch Baghdad and Erbil flights",
+   "publisher": "IraqiNews",
+   "publishedAt": "2026-12-24T20:06:08Z"
+  },
+  {
+   "url": "https://www.al-monitor.com/originals/2026/12/libyan-authorities-reopen-tripoli-international-airport-after-12-years-closure",
+   "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-24T19:46:32Z"
+  },
+  {
+   "url": "https://english.enabbaladi.net/archives/2026/12/turkey-begins-giving-up-russian-s-400-system-to-lift-us-sanctions/",
+   "title": "Turkey Begins Giving Up Russian S-400 System to Lift US Sanctions",
+   "publisher": "Enab Baladi",
+   "publishedAt": "2026-12-24T19:32:08Z"
+  },
+  {
+   "url": "https://shafaq.com/en/World/Iran-12-vessels-hit-mines-near-Hormuz-in-2-days",
+   "title": "Iran: 12 vessels hit mines near Hormuz in 2 days",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-24T19:05:12Z"
+  },
+  {
+   "url": "https://www.iraqinews.com/iraq/fourth-oil-tanker-attacked-off-iraqs-basra-coast/",
+   "title": "Fourth oil tanker attacked off Iraq’s Basra coast",
+   "publisher": "IraqiNews",
+   "publishedAt": "2026-12-24T18:48:46Z"
+  },
   {
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-tanker-catches-fire-after-striking-mine-in-strait-of-hormuz/4170361",
    "title": "Iran says tanker catches fire after striking mine in Strait of Hormuz",
@@ -61,34 +97,16 @@
    "publishedAt": "2026-12-24T18:27:10Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-air-strikes-injure-six-palestinians-across-gaza-strip",
-   "title": "Israeli air strikes injure six Palestinians across Gaza Strip",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-24T18:27:02Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-plans-to-reduce-troop-presence-in-gaza-report/4170346",
-   "title": "Israeli army plans to reduce troop presence in Gaza: Report",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-24T18:07:33Z"
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZGVoWnFieV9aT0taMU9PRHdnUl96TkZpcEFCaUNCTDlObHJ2TFpva3dIeVBXdFZJYWZCV2NWMWVWcS0zWWdWWG5qYl9Vc3RvNWhOMnpvNFBXUGItbU1tbjM5cEVVZXU0SVl2Qnl3RW9iOFFBR2pUaWhld0VucEt5WUx6cW9aQURmZGxfS2JDNW5LSWZQRC1YS2hmOHFIN2NrZFN0T0xlZk5KNG5rYzZITA?oc=5",
+   "title": "Turkiye and Iraq sign agreement on transport project, ministry says",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-24T17:38:09Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents#196978a0-18e1-4505-b734-d237d7ac3cb2",
    "title": "UKMTO #269 · Attack · Strait of Hormuz",
    "publisher": "UKMTO",
    "publishedAt": "2026-12-24T17:37:29Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQcXZXaEtuZ1lhYkV6a1kxMUFaUzVtdVJvQ1BSUUFrNmVvekp5Q0pDajJxaXd5eERqT2kwRnhPaEw3eTlLZnF4QzlSYkhySHVHaWd1MTRlcnhYYi1yanVRM3hha1g3OVEtUlBMTkE4OUxCeUVrSHlGV2lIelRzQ25ZZ3pCUTNRZFFsZFNSeVdLc0k4cG1MeTNnNXUwT3ZIUTlPQlRzQXhwQm90Znh5WERkTXREUWtBS3FZaEJ3T2FWVkxLX2hHeTNTZzk3eHl0M2tLMUZLVXl5MnlGMHFpN0lTQV9fOUwtM1FOcHlSV3RxNXM0OC1qSDlza2NwWmJ5bDlUdEVqV29KMi02cE8t?oc=5",
-   "title": "Democratic Senators Urge Eisenkot to Evacuate 20,000 Ill Gazans to West Bank",
-   "publisher": "Haaretz (via Google News)",
-   "publishedAt": "2026-12-24T17:09:00Z"
-  },
-  {
-   "url": "https://www.khaleejtimes.com/business/oil-slips-as-trump-eases-iran-fears-but-set-for-big-annual-gain",
-   "title": "Oil slips as Trump eases Iran fears, but set for big annual gain",
-   "publisher": "Khaleej Times",
-   "publishedAt": "2026-12-24T16:40:24Z"
   }
  ]
 }
