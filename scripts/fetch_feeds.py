@@ -3304,6 +3304,9 @@ def refresh_headlines():
         except Exception as error:
             print(f"Regional headlines unavailable: {type(error).__name__}", file=sys.stderr)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
+    # The page compares these two dates with its own copy before it downloads the whole wire a second time.
+    write_json(Path(FEED_OUT).with_name("feed-stamp.json"),
+               {key: feed[key] for key in ("checkedAt", "lastSuccessfulCheck")}, separators=(",", ":"))
     try:
         # The slim story index the News tab reads first (data/news.json); feed.json stays for Status and fallback.
         news_index.refresh(feed, Path(FEED_OUT).with_name("news.json"))

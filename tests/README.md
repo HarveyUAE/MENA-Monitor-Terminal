@@ -98,3 +98,5 @@ SERVE_ROOT=$PWD node tests/landing_visuals_smoke.mjs http://localhost:8765/ /tmp
 ```
 SERVE_ROOT=$PWD node tests/status_smoke.mjs http://localhost:8765/
 ```
+
+`single_download_smoke.mjs` opens the site at its public address with every file served from the repository. It fails if opening the page sends a data file twice, or if an out-of-date published wire is not replaced by the newer one on `main`.

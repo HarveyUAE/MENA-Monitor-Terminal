@@ -159,6 +159,7 @@ jobs:
           python scripts/build_atom.py
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
+          if [ -f data/feed-stamp.json ]; then git add data/feed-stamp.json; fi
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
           if [ -f data/hormuz-memory.json ]; then git add data/hormuz-memory.json; fi
           if [ -f data/ai-modes.json ]; then git add data/ai-modes.json; fi

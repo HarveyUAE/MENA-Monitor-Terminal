@@ -1155,6 +1155,8 @@ def test_refresh_publishes_wire_with_and_without_evidence(tmp_path, monkeypatch)
     assert doc["guideWithdrawals"] == {}
     assert doc["regional"] == regional
     assert doc["count"] == 1 and len(doc["items"]) == 1
+    stamp = json.loads((tmp_path / "feed-stamp.json").read_text())
+    assert stamp == {key: doc[key] for key in ("checkedAt", "lastSuccessfulCheck")}
     assert "example.org/ar" not in (tmp_path / "news.json").read_text()
     assert doc["items"][0]["approvedUpdate"]["claimId"] in doc["briefClaimIds"]
 

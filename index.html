@@ -5576,7 +5576,8 @@ $("scMini").addEventListener("click",event=>{
   scMiniSet=button.dataset.scMini;$("scMini").innerHTML=scMiniAll();
   $("scMini").querySelector('[data-sc-mini][aria-pressed="true"]').focus({preventScroll:true});
 });
-const GITHUB_FEED="https://raw.githubusercontent.com/HarveyUAE/MENA-Monitor-Terminal/main/data/feed.json";
+const GITHUB_DATA="https://raw.githubusercontent.com/HarveyUAE/MENA-Monitor-Terminal/main/data/";
+const readMainData=name=>location.hostname==="harveyuae.github.io"?getSiteJson(GITHUB_DATA+name,true):null;
 // Apply the collector's editorial policy to retained snapshots and browser fallback rows.
 const FINANCIAL_SUPERVISOR = /\b(?:DFSA|FSRA|QFCRA|CBUAE|SAMA|Dubai Financial Services Authority|Financial Services Regulatory Authority|Qatar Financial Centre Regulatory Authority|Capital Markets? Authority|Securities and Commodities Authority|Central Bank of (?:the UAE|Bahrain|Qatar)|Saudi Central Bank|Qatar Central Bank|UAE Central Bank)\b/i;
 const SUPERVISORY_ACTION = /\b(?:fin(?:e|es|ed)|penalt(?:y|ies)|censur\w*|enforcement|licen[cs]\w*|authori[sz]\w*|consult\w*|rulebook|guidance|sandbox|supervis\w*|prudential|compliance|warning|audit\w*|sanction\w*|revok\w*|suspend\w*)\b/i;
@@ -5625,10 +5626,15 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
     context("data/desk.json"),readPublishedWire(),optional("data/tv.json"),optional("data/ai-brief.json"),
     optional("data/research.json"),optional("data/ai-insights.json")
   ]);
-  // GitHub Pages can lag behind main. Consult the dated raw artifact when the published wire is aging.
-  const raw=checkRaw&&location.hostname==="harveyuae.github.io"&&
-    (Date.now()-wireChecked(feed)>=10*60e3||Date.parse(feed?.checkedAt)>wireChecked(feed))
-    ?await getSiteJson(GITHUB_FEED,true):null;
+  // GitHub Pages can lag behind main. When the published wire is aging, read the small dated stamp on main and
+  // download the whole wire from there only when main really holds a newer one.
+  const stamp=checkRaw&&(!feed||Date.now()-wireChecked(feed)>=10*60e3||Date.parse(feed.checkedAt)>wireChecked(feed))
+    ?await readMainData("feed-stamp.json"):null;
+  // Without a readable stamp, an overdue wire is still worth the full download.
+  const held=wireChecked(siteFeed)>wireChecked(feed)?siteFeed:feed;
+  const newer=stamp?wireChecked(stamp)>wireChecked(held)||wireChecked(stamp)===wireChecked(held)&&Date.parse(stamp.checkedAt)>Date.parse(held?.checkedAt)
+    :checkRaw&&Date.now()-wireChecked(held)>WIRE_DELAY;
+  const raw=newer?await readMainData("feed.json"):null;
   const previousDeskTime=Date.parse(siteDeskSource?.asOf);
   if(desk?.cols&&(!Number.isFinite(previousDeskTime)||Date.parse(desk.asOf)>=previousDeskTime))siteDeskSource=desk;
   const made=Date.parse(aiBrief?.generatedAt);

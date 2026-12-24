@@ -2,7 +2,7 @@ import json
 import unittest
 from datetime import datetime, timezone
 
-from refresh_signals import ACCOUNTS, collect, regions, snapshot
+from refresh_signals import ACCOUNTS, USER_AGENT, collect, regions, snapshot
 
 NOW = datetime(2026, 12, 15, tzinfo=timezone.utc)
 KEY = "unocha.org"
@@ -26,6 +26,10 @@ class Signals(unittest.TestCase):
         with self.assertRaises(ValueError):
             collect(KEY, feed(author={"did": "other", "handle": KEY}), NOW)
         self.assertFalse(collect(KEY, feed(uri="at://other/app.bsky.feed.post/abc"), NOW))
+
+    def test_requests_name_a_contact_address(self):
+        # EIA answers 403 without one.
+        self.assertIn("(+https://", USER_AGENT)
 
     def test_relevance(self):
         self.assertFalse(regions("South Sudan and Gulf of Mexico"))
