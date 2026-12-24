@@ -569,7 +569,8 @@ def without_dates(text, reports):
 COUNT_WORDS = {word: n for n, word in enumerate(
     "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen "
     "nineteen twenty".split(), 1)} | {"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
-_COUNT = rf"({'|'.join(COUNT_WORDS)})(?:[- ]({'|'.join(list(COUNT_WORDS)[:9])}))?"
+# Only twenty to ninety take a second word: "two three-man crews" is not five.
+_COUNT = rf"({'|'.join(COUNT_WORDS)})(?:(?<=ty)[- ]({'|'.join(list(COUNT_WORDS)[:9])}))?"
 COUNT_WORD = re.compile(rf"\b{_COUNT}\b", re.I)
 SHARE_WORD = re.compile(rf"\b(?:{_COUNT}|(?:(?:a|one)\s+)?hundred)[\s-]+(?:per\s?cent|percent|pct)\b", re.I)
 PAIR_WORD = re.compile(r"\b(?:pair|twin|twins|couple)\b", re.I)
@@ -620,13 +621,22 @@ def _date_parts(match):
     return beside, month, [int(n) for n in re.findall(r"\d+", listed)]
 
 
+def _without_publishers(text, reports):
+    """The line without its cited publishers' names, so "France 24 reported" states no figure. The names are never evidence."""
+    for row in reports:
+        name = str(row.get("publisher") or row.get("source") or "").split(" (")[0].strip()
+        if re.search(r"[^\W\d_].*\d|\d.*[^\W\d_]", name) and not DATES.search(name):
+            text = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", " ", text, flags=re.I)
+    return text
+
+
 def loose_figures(text, evidence, reports=()):
     """The figures in a line that its evidence does not state, as written. Empty when every one is supported.
 
     A date is matched as a date and then set aside on both sides. Left in, "on 23 December" would support "23 killed".
     Digits and words are equal ("3" and "three"). A worded number of ships or weapons may also be a tally of the cited reports, so it
     passes when it is no larger than their number."""
-    evidence, text = _spelled(evidence), _spelled(text)
+    evidence, text = _spelled(evidence), _spelled(_without_publishers(str(text or ""), reports))
     days, years = report_days(reports)
     days, dated, wrong = set(days), set(years), []
     years = years | set(re.findall(r"\b(?:19|20)\d\d\b", evidence))

@@ -81,6 +81,18 @@ def test_a_year_mentioned_elsewhere_does_not_date_an_event():
     assert not loose_figures("The strike came on 23 December 2026.", "Tanker hit", [REPORT])
 
 
+def test_a_publisher_name_is_not_a_figure():
+    report = {**REPORT, "publisher": "France 24"}
+    assert not loose_figures("France 24 reported that troops were sent.", "Pakistan sends troops", [report])
+    assert not loose_figures("Kurdistan24 reported a strike.", "Strike in Erbil", [{**REPORT, "source": "Kurdistan24 (via Google News)"}])
+    assert loose_figures("France 24 reported 24 killed.", "Pakistan sends troops", [report]) == ["24"]
+    assert loose_figures("The blast killed 24.", "Blast in Erbil", [report]) == ["24"]
+
+
+def test_two_number_words_side_by_side_are_two_figures():
+    assert not loose_figures("Two three-man crews died.", "Two crews of three died in the crash")
+
+
 def test_weapons_may_be_a_tally():
     assert not loose_figures("It shot down two US drones.", "It shot down an MQ-1 drone. It shot down an MQM-170 drone", [REPORT] * 2)
 
