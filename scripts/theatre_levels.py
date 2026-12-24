@@ -24,7 +24,8 @@ from ai_drafts import (NUMBERS, DraftError, Models, extract_json, iso, load_json
                        tidy, write_json)
 from digest_quality import independent_sources
 from theatre_merge import canon
-from fetch_feeds import THEATRES, held_news_urls, mentions_held, moderation_url, news_url_allowed
+from fetch_feeds import (SHIP_HIT_AT_SEA, THEATRES, UKMTO_NOTICE, classify_theatre, event_tokens, held_news_urls, mentions_held, moderation_url,
+                         news_url_allowed, off_theatre, severity_of, sports_feature, theatre_matched)
 
 ROOT = Path(__file__).resolve().parents[1]
 THEATRE_IDS = tuple(sorted(key for key, _ in THEATRES))
@@ -56,6 +57,14 @@ LADDER_FLOOR = {"Open": 0, "Conditional": 3, "Restricted": 4, "Closed": 5}
 HOLD = timedelta(days=5)
 EVIDENCE_WINDOW = timedelta(days=7)
 PER_THEATRE = 24
+# The gravest reports fill this many places and the newest take the rest. A level read only from the worst of the week
+# misses the truce or the halt that followed it, and then contradicts the brief, which reads the latest first.
+GRAVEST = 16
+GRAVEST_PER_DAY = 3
+PER_STORY = 2
+# Routine news (severity 1) only tops a quiet theatre up to this many reports, so its level can still be read from
+# something. It never pads out a theatre that has real events to weigh.
+QUIET_FILL = 12
 MIN_INTERVAL = timedelta(hours=5, minutes=30)
 HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
@@ -101,6 +110,71 @@ def supported(claim, rows):
     return min(claim, 3)
 
 
+def severity(row, theatre):
+    """The collector's severity, or the same rule applied now: archived rows do not carry one."""
+    if isinstance(row.get("severity"), (int, float)):
+        return row["severity"]
+    return severity_of(row["title"], row["note"], theatre, row["label"], row["grade"])
+
+
+def theatres_of(row):
+    """The theatres a report is evidence for: the one it is filed under and any other its headline names.
+
+    A country mentioned only in the summary does not count, or a story on Lebanon becomes evidence on Yemen. A ship
+    attacked at sea is not evidence on the Gulf state it was near (see SCOPE), but the waters off Basra belong to Iraq,
+    which an official notice says only in its text.
+    """
+    title, note = row["title"], row["note"]
+    if off_theatre(title, note) or sports_feature(title):
+        return "", set()
+    home = classify_theatre(title, note) if theatre_matched(title, note) else canon(row["theatre"])
+    notice = bool(UKMTO_NOTICE.match(title))
+    if notice:
+        named = {"iraq"} if re.search(dict(THEATRES)["iraq"], note, re.I) else set()
+    else:
+        named = {key for key, rx in THEATRES if re.search(rx, title, re.I)}
+        if SHIP_HIT_AT_SEA.search(title):
+            named.discard("gulf")
+    # The collector files unmatched items under "gulf", so trust that tag only when nothing else matches.
+    if home in THEATRE_IDS and (home != "gulf" or not named):
+        named.add(home)
+    return home, named
+
+
+def pick(rows, theatre):
+    """Up to PER_THEATRE rows: the gravest first, spread over the week, then the newest. At most PER_STORY per story,
+    and per incident that several outlets report on one day in much the same words."""
+    newest = sorted(rows, key=lambda r: r["publishedAt"], reverse=True)
+    # The criteria turn on the gravest events, so those reach the model before routine business news. Between equals, a
+    # story filed under this theatre comes before one that only names it.
+    gravest = sorted(newest, key=lambda r: (not strong(r), -min(r["severity"], 4), r["home"] != theatre,
+                                            GRADE_RANK.get(r["grade"][:1], 3)))
+    picked, stories, titles, days = [], {}, [], {}
+
+    def take(ranked, limit, per_day=PER_THEATRE):
+        for row in ranked:
+            if len(picked) >= limit:
+                return
+            if row in picked or row["severity"] < 2 and len(picked) >= QUIET_FILL:
+                continue
+            story, day, words = row["story"], row["publishedAt"][:10], event_tokens(row["title"])
+            alike = sum(1 for seen, other in titles
+                        if seen == day and len(words & other) >= max(2, 0.5 * min(len(words), len(other))))
+            if story and stories.get(story, 0) >= PER_STORY or alike >= PER_STORY or days.get(day, 0) >= per_day:
+                continue
+            stories[story] = stories.get(story, 0) + 1
+            days[day] = days.get(day, 0) + 1
+            titles.append((day, words))
+            picked.append(row)
+
+    # The highest levels ask what happened on most days of the week, so one busy day must not fill the list.
+    take([r for r in gravest if strong(r) and r["severity"] >= 2], GRAVEST, per_day=GRAVEST_PER_DAY)
+    take([r for r in newest if strong(r) and r["severity"] >= 2], PER_THEATRE)
+    take([r for r in newest if r["severity"] >= 2], PER_THEATRE)
+    take(gravest, PER_THEATRE)
+    return picked
+
+
 def gather_evidence(feed, archive, situation, holds, now):
     """Return {theatre: [rows]} with ids unique across theatres."""
     candidates = []
@@ -126,7 +200,7 @@ def gather_evidence(feed, archive, situation, holds, now):
                 "theatre": scope if scope in ("hormuz", "redsea") else None,
             })
 
-    buckets, seen = {key: [] for key in THEATRE_IDS}, set()
+    buckets, seen, notices = {key: [] for key in THEATRE_IDS}, set(), set()
     for row in candidates:
         link = moderation_url(row["url"])
         published = parse_time(row["publishedAt"])
@@ -137,36 +211,28 @@ def gather_evidence(feed, archive, situation, holds, now):
         if not news_url_allowed(row, holds) or not now - EVIDENCE_WINDOW <= published <= now + timedelta(minutes=5):
             continue
         seen.add(link)
+        # One shipping notice reaches the desk by several routes; it is one report.
+        if notice := UKMTO_NOTICE.match(title):
+            if notice.group(1) in notices:
+                continue
+            notices.add(notice.group(1))
         note = re.sub(r"\s+", " ", str(row["note"] or "")).strip()[:200]
         clean = {"title": title, "url": link, "publisher": publisher, "publishedAt": iso(published),
                  "origin": row["origin"] or publisher.split(" (via ", 1)[0], "grade": row["grade"] or "",
-                 "label": row["label"] or "", "story": row["story"], "note": note,
-                 "severity": row.get("severity") if isinstance(row.get("severity"), (int, float)) else 0}
-        matched = {key for key, rx in THEATRES if re.search(rx, f"{title} {note}", re.I)}
-        # The collector files unmatched items under "gulf", so trust that tag only when nothing else matches.
-        tag = canon(row["theatre"])
-        if tag in buckets and (tag != "gulf" or not matched):
-            matched.add(tag)
+                 "label": row["label"] or "", "story": row["story"], "note": note}
+        home, matched = theatres_of({**clean, "theatre": row["theatre"]})
+        clean["severity"] = severity({**clean, "severity": row.get("severity")}, home)
+        clean["home"] = home
         for key in matched:
-            buckets[key].append(clean)
+            # A story filed elsewhere is evidence here only if it reports an event, not a passing mention.
+            if key == home or clean["severity"] >= 2:
+                buckets[key].append(clean)
 
     number = 0
     for key in THEATRE_IDS:
-        ranked = sorted(buckets[key], key=lambda r: r["publishedAt"], reverse=True)
-        # The criteria turn on the gravest events, so those reach the model before routine business news.
-        ranked.sort(key=lambda r: (not strong(r), -min(r["severity"], 4), GRADE_RANK.get(r["grade"][:1], 3)))
-        picked, stories = [], {}
-        for row in ranked:
-            story = row["story"]
-            if story and stories.get(story, 0) >= 2:
-                continue
-            if story:
-                stories[story] = stories.get(story, 0) + 1
-            number += 1
-            picked.append({**row, "id": number})
-            if len(picked) == PER_THEATRE:
-                break
-        buckets[key] = picked
+        rows = pick(buckets[key], key)
+        buckets[key] = [{**row, "id": number + n} for n, row in enumerate(rows, 1)]
+        number += len(buckets[key])
     return buckets
 
 

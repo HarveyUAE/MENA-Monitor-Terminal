@@ -107,6 +107,61 @@ def item(url, title, hours=2, theatre="gulf", story=None, grade="B2"):
 
 
 class EvidenceTests(unittest.TestCase):
+    @staticmethod
+    def titles(rows, theatre, situation=None):
+        return [r["title"] for r in tl.gather_evidence({"items": rows}, {}, situation or {}, set(), NOW)[theatre]]
+
+    def test_archived_rows_are_ranked_by_severity(self):
+        # Archived rows carry no severity. Scored 0, they ranked a massacre below a conference notice.
+        routine = [item(f"https://example.com/r{n}", f"Sudan minister opens trade office number {n} in Port Sudan", hours=n) for n in range(1, 30)]
+        grave = item("https://example.com/g", "Drone strike on Darfur market kills 60 civilians", hours=120, theatre="sudan")
+        self.assertEqual(self.titles([*routine, grave], "sudan")[0], grave["title"])
+
+    def test_a_summary_mention_does_not_make_evidence(self):
+        row = {**item("https://example.com/l", "Hezbollah supporters block Beirut roads", theatre="lebanon"),
+               "summary": "The protests follow Houthi attacks in Yemen and talks in Cairo."}
+        self.assertEqual(self.titles([row], "lebanon"), [row["title"]])
+        for other in ("redsea", "nile", "gulf"):
+            self.assertEqual(self.titles([row], other), [])
+
+    def test_off_topic_rows_are_not_evidence(self):
+        rows = [item("https://example.com/1", "Over 3,000 killed in road accidents in Algeria", theatre="libya"),
+                item("https://example.com/2", "US judge pauses Trump bid to deport Somali refugees", theatre="nile"),
+                item("https://example.com/3", "Wall Street gains, oil dips after US inflation report")]
+        evidence = tl.gather_evidence({"items": rows}, {}, {}, set(), NOW)
+        self.assertEqual([k for k, v in evidence.items() if v], [])
+
+    def test_a_stale_archive_tag_does_not_override_the_headline(self):
+        row = item("https://example.com/k", "Kataib Hezbollah fighters leave base", theatre="lebanon")
+        self.assertEqual((self.titles([row], "iraq"), self.titles([row], "lebanon")), ([row["title"]], []))
+
+    def test_one_shipping_notice_counts_once_and_not_against_the_gulf_states(self):
+        notice = {**item("https://example.com/n", "UKMTO #267 · Attack · Gulf of Oman", theatre="hormuz", grade="A1"),
+                  "label": "official", "summary": "A tanker reported being hit 20nm north of Sohar, Oman."}
+        off_basra = {**notice, "url": "https://example.com/b", "title": "UKMTO #266 · Attack · Northern Arabian Gulf",
+                     "summary": "A tanker was struck 12nm south of Al Faw, Iraq."}
+        copy = {"events": [{"id": "e", "scope": "hormuz", "reports": [
+            {"title": notice["title"], "url": "https://example.com/copy", "publisher": "UKMTO", "kind": "official",
+             "publishedAt": notice["publishedAt"], "excerpt": notice["summary"]}]}]}
+        rows = [notice, off_basra, item("https://example.com/t", "Tanker struck off Oman, crew safe")]
+        self.assertEqual(self.titles(rows, "hormuz", copy).count(notice["title"]), 1)
+        self.assertEqual(self.titles(rows, "gulf", copy), [])
+        self.assertEqual(self.titles(rows, "iraq", copy), [off_basra["title"]])
+
+    def test_the_week_and_the_latest_news_are_both_represented(self):
+        busy = [item(f"https://example.com/b{n}", f"Iran strike kills {n + 10} at alpha{n} beta{n} gamma{n} delta{n}", hours=n / 4, theatre="iran") for n in range(1, 41)]
+        week = [item(f"https://example.com/w{n}", f"Isfahan strike kills {n + 10} at alpha{n} beta{n} gamma{n} delta{n}", hours=24 * n, theatre="iran") for n in range(2, 6)]
+        calm = item("https://example.com/c", "Iran and US agree to halt strikes, Oman foreign minister says", hours=0.1, theatre="iran")
+        rows = tl.gather_evidence({"items": [*busy, *week, calm]}, {}, {}, set(), NOW)["iran"]
+        self.assertEqual(len(rows), tl.PER_THEATRE)
+        self.assertGreaterEqual(len({r["publishedAt"][:10] for r in rows}), 5)
+        self.assertIn(calm["title"], [r["title"] for r in rows])
+
+    def test_routine_news_only_tops_up_a_quiet_theatre(self):
+        rows = [item(f"https://example.com/q{n}", f"Libya bakery{n} reopens street{n} shop{n}", hours=n, theatre="libya") for n in range(1, 30)]
+        self.assertTrue(all(tl.severity_of(r["title"]) < 2 for r in rows))
+        self.assertEqual(len(self.titles(rows, "libya")), tl.QUIET_FILL)
+
     def test_multi_label_holds_cutoff_story_cap_and_ids(self):
         feed = {"items": [
             item("https://example.com/a", "Houthi missile aimed at Saudi city"),

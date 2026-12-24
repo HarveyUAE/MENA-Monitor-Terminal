@@ -537,7 +537,9 @@ def report_tag(title, desc):
 # an aggregator or a changed publisher feed.
 NON_ENGLISH_SCRIPT = re.compile(r"[\u0400-\u052f\u0590-\u05ff\u0600-\u06ff\u0700-\u074f\u0780-\u07bf\u3040-\u30ff\u3400-\u9fff\ua000-\ua4cf\uac00-\ud7af]")
 GENERIC_HEADLINE = re.compile(
-    r"(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?",
+    r"(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?"
+    # A topic page or a file name rather than a story: "Iraq", "Benjamin Netanyahu", "sna-iran-16112019".
+    r"|\S+(?: \S+)?|[\w-]+-\d{8}\b.*|\w+ \d\d?-\d\d?-20\d\d",
     re.I,
 )
 # Cheap title-only pre-filter. The real gate is relevance_keep(); this list is used by off_topic() for the
@@ -548,19 +550,34 @@ NOISE = re.compile(
     re.I,
 )
 
+# Every person, place or body that lets a headline through STATE_ANCHOR must also be filed here, or its story lands in
+# the Gulf fallback (a test checks this). Update both when an office changes hands.
+# When two theatres are named equally often the first in this list wins, so it runs from the place where things happen
+# to the capital that acts or comments: a strike by Israel in Lebanon is filed under Lebanon, an Iranian one in Iraq
+# under Iraq.
 THEATRES = [
-    ("hormuz", r"\b(Hormuz|Khasab|Fujairah|Ras Laffan|Strait of Hormuz)\b"),
-    ("redsea", r"\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Jazan|Yanbu|Aden|Suez|Djibouti|Eritrea\w*)\b"),
-    ("iran", r"\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Pezeshkian|Isfahan|Natanz|Fordow|nuclear)\b"),
-    ("levant", r"\b(Israel\w*|Gaza|West Bank|Netanyahu|Jerusalem|IDF|Knesset|Jordan\w*|Amman|Hamas|Palestin\w*|Cyprus|Eastern Mediterranean|Leviathan|Karish|EastMed)\b"),
-    ("lebanon", r"\b(Lebanon|Lebanese|Hezbollah|Beirut|UNIFIL|Litani|Syria\w*|Damascus|Aleppo|Idlib|Latakia|Golan)\b"),
-    ("iraq", r"\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra|Kirkuk)\b"),
-    ("sudan", r"\b(Sudan\w*|Khartoum|RSF|SAF|Darfur|El Fasher|Port Sudan)\b"),
-    ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Ankara|PKK|lira)\b"),
-    ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC|Morocco|Moroccan|Algeria\w*|Tunisia\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
-    ("nile", r"\b(Egypt\w*|Cairo|Nile|GERD|Aswan|Egyptian pound|Somali\w*|Ethiopia\w*|Addis Ababa|Mogadishu)\b"),
+    ("hormuz", r"\b(Hormuz|Khasab|Musandam|Fujairah|Khor Fakkan|Ras Laffan|Gulf of Oman)\b"),
+    ("redsea", r"\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Taiz|Marib|Hod[ei]+dah?|Jazan|Yanbu|Aden|Suez|Djibouti|Eritrea\w*)\b"),
+    ("iraq", r"\b(Iraq\w*|Baghdad|Kurdistan Region|KRG|KRI|KDP|PUK|Peshmerga|Erbil|Basrah?|Kirkuk|Mosul|Najaf|Kata['’]?ib|Hezbollah Brigades|Jurf al-\w+|PMF)\b"),
+    ("iran", r"\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Baghaei|[GQ]halibaf|Pezeshkian|Isfahan|Natanz|Fordow|Bandar Abbas|Kharg)\b"),
+    ("lebanon", r"\b(Leban\w*|(?<!Kataib )(?<!Kata['’]ib )Hezbollah(?! Brigades)|Beirut|UNIFIL|Litani|Aoun|Berri|Bekaa|Syria\w*|Damascus|Aleppo|Idlib|Latakia|Daraa|Quneitra|Sharaa|Rojava|Western Kurdistan|Golan Heights|(?:the|occupied) Golan)\b"),
+    ("levant", r"\b(Israel\w*|Gaza|West Bank|Netanyahu|Eisenkot|Ben[- ]Gvir|Smotrich|Jerusalem|Tel Aviv|Haifa|Khan Younis|Rafah|IDF|Knesset|UNRWA|Jordan\w*|Amman|Hamas|Palestin\w*|Cyprus|Eastern Mediterranean|Leviathan|Karish|EastMed)\b"),
+    # RSF is also an IMF facility and Reporters Without Borders.
+    ("sudan", r"\b(Sudan\w*|Khartoum|RSF(?!.*\b(?:IMF|Economy|journalis\w*|press freedom)\b)|SAF|Darfur|Kordofan|El Fasher|Port Sudan)\b"),
+    ("turkey", r"\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Fidan|Ankara|Istanbul|Diyarbakir|DEM Party|PKK|lira)\b"),
+    ("libya", r"\b(Libya\w*|Tripoli|Benghazi|Haftar|NOC|Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b"),
+    ("nile", r"\b(Egypt\w*|Cairo|Sisi|Abdelatty|Nile|GERD|Aswan|Somali\w*|Ethiopia\w*|Addis Ababa|Mogadishu)\b"),
     # A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
-    ("gulf", r"\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Saudi|Riyadh|Aramco|PIF|Tadawul|UAE|Emirat\w*|ADNOC|ADX|DFM|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses))\b"),
+    ("gulf", r"\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Saudi\w*|Riyadh|Aramco|PIF|Tadawul|SAMA|UAE|Emirat\w*|ADNOC|ADX|DFM|CBUAE|DIFC|DFSA|ADGM|FSRA|Jebel Ali|Mubadala|ADIA|ADQ|Qatar\w*|Doha|QIA|Kuwait\w*|Oman\w*|Muscat|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|countries|Arab|Cooperation|economies|markets|stocks|bourses|banks|allies|airlines|oil|exports))\b"),
+]
+# Read only when a headline names none of the theatres above. A Moroccan nuclear expert is not an Iran story, Kurds live
+# in four countries, and a tanker hit "in the Middle East" is about the Gulf approaches.
+THEATRE_FALLBACK = [
+    ("iran", r"\bnuclear\b"),
+    ("iraq", r"\bKurd\w*"),
+    ("hormuz", r"\b(?:Arabian|Persian) Gulf\b|\bGulf shipping\b"
+               r"|^(?=.*\b(?:Middle East|Mideast|Gulf)\b)(?=.*\b(?:tankers?|ships?|shipping|vessels?|carriers?)\b)"
+               r"(?=.*\b(?:attack\w*|struck|hit|ablaze|damaged)\b)"),
 ]
 # Topic tags. Internal keys stay stable for stored data; the front end shows Conflict as Security, Shipping as
 # Maritime and Markets as Macro and markets. There is no catch-all: an item that fits no topic is "Other" and the
@@ -623,9 +640,15 @@ HARD_EXCLUDE = _rx(
     r"kills (?:his|her) (?:wife|husband|daughter|son)", r"wife kills", r"mother kills", r"father for refusing",
 )
 # Accidents and human-interest crime are dropped even though they contain "killed". No exception applies.
-ACCIDENT = re.compile(
-    r"road crash|car plunges|bus overturns|traffic accident|mauled|trampoline|mispronounced|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|girl killed by father",
-    re.I)
+ACCIDENT = _rx(
+    r"road crash|car crash|car plunges|bus overturns|traffic accident|mauled|trampoline|mispronounced|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|girl killed by father",
+    r"\b(?:killed|dies?|died|injured|hurt) in (?:an? )?(?!(?:\w+ ){0,2}(?:plane|jet|air|aircraft|helicopter|drone|military|army|train)\b)(?:\w+ ){1,2}crash\b",
+    r"^(?:Dubai|Abu Dhabi|Sharjah|Ajman|Fujairah|Ras Al Khaimah) crash:",
+    r"\b(?:attacked|bitten|killed|trampled|stung) by (?:an? |the )?(?:(?:runaway|stray|wild|pet|loose|rabid|escaped) )*(?:horse|camel|bull|dog|shark|bear|lion|tiger|leopard|hyena|snake|crocodile|wol(?:f|ve)|bee)s?\b",
+    r"\brunaway (?:horse|camel|bull)\b",
+    r"\b(?:father|mother|couple|family|siblings|children)\b.{0,60}\bgas leak\b",
+    r"\bwho (?:killed|murdered|stabbed|strangled) (?:his |her |their )?(?:own )?(?:father|mother|wife|husband|son|daughter|brother|sister|parents)\b",
+)
 # Protocol and PR filler. It costs points unless the title also has a strong security term.
 SOFT_FILLER = re.compile(
     r"\b(partners? (?:to|with)|island expansion|arrives? in|departs?|receives? (?:credentials|delegation)|meets? (?:with )?(?:counterpart|delegation|ambassador|former)|participates? in|partnership|MoU|memorandum|forum|business council|chamber|roundtable|conference|summit opens|exhibition|pavilion|launch(?:es|ed)? (?:a |its |new )?(?:platform|app|programme|initiative|service)|appoints?|signs? (?:agreement|deal) to (?:boost|enhance|explore)|explores? (?:ties|cooperation|opportunities))\b",
@@ -642,6 +665,36 @@ STATE_ANCHOR = re.compile(
 CITY_ANCHOR = re.compile(
     r"\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Erbil|Basra)\b",
     re.I)
+# A story on the oil or shipping market that names the Middle East belongs with the Gulf's energy news.
+MIDEAST_ENERGY = re.compile(r"^(?=.*\b(?:Middle East|Mideast|Gulf)\b)(?=.*\b(?:oil|crude|LNG|shipping|freight|econom\w*)\b)", re.I)
+GULF_CITY = re.compile(r"\b(?:Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Jeddah)\b", re.I)
+# "pro-Israel lawmaker" and "anti-Israel protest" describe a side, often in another country's politics. They do not
+# place a story in the region, so they are taken out before the region anchors are read.
+SIDE_WORD = re.compile(r"\b(?:pro|anti)-(?:Israel\w*|Palestin\w*)", re.I)
+# Another country's case about people from the region, such as a US court on Somali refugees. It stays on the wire but
+# says nothing about risk in the theatre.
+DIASPORA = re.compile(
+    r"\b(?:Somali|Syrian|Iranian|Yemeni|Sudanese|Iraqi|Lebanese|Palestinian|Libyan|Egyptian|Turkish|Ethiopian|Eritrean)s? "
+    r"(?:refugees?|immigrants?|migrants?|asylum[- ]seekers?|nationals?|students?|deportation)\b"
+    r"|\b(?:Somalis|Syrians|Iranians|Yemenis|Iraqis|Palestinians|Libyans|Egyptians|Sudanese|Lebanese)\b", re.I)
+HOST_COUNTRY = re.compile(
+    r"\b(?:US|U\.S\.|Trump\w*|Rubio|ICE|federal judges?|Minnesota|UK|Britain|British|Home Office|German\w*|Swed\w*|Danish|Denmark|"
+    r"Austria\w*|Dutch|Netherlands|France|French|Canad\w*|Australia\w*)\b")
+EXPULSION = re.compile(r"\b(?:deport\w*|leave (?:the )?US|protected status|residency|expel\w*|expulsions?|resettl\w*|remov(?:e|es|al)|green cards?|lawsuits?|judges?|courts?)\b", re.I)
+# On the wire but no measure of risk: awards and rankings, culture, sport, conference billing, hotel openings, ordinary
+# crime. An attack, protest or sanction in the same headline overrides it.
+OFF_TOPIC = _rx(
+    r"\bWorld Cup (?:berth|qualif\w*|place|spot|squad|draw)\b", r"\b(?:FA|football) chief\b",
+    r"\b(?:30 under 30|40 under 40)\b", r"\bbest cit(?:y|ies)\b", r"\b(?:maturity|open data|happiness|quality of life) index\b",
+    r"\branks? (?:first|second|third|\w+th) (?:globally|worldwide|in the world)\b", r"\brise in (?:the )?global rankings\b",
+    r"\bin just \w+ minutes\b", r"\bpurple gold\b", r"\bcommemorative\b", r"\bresidency through investment\b",
+    r"\bas speaker at\b", r"\bto take cent(?:er|re) stage at\b", r"\byears (?:of broadcasting|on air)\b",
+    r"\bRadio Dabanga(?:['’]s role| brings| marks)\b", r"^Dabanga \d+:", r"\bbrings? \w+['’]s legacy to\b",
+    r"\bopera\b", r"\bkeffiyeh\b", r"\bTV (?:series|producer|drama)\b", r"\bcrafts?\b", r"\bAramaic\b", r"\bYalda\b", r"\bfeast of\b",
+    r"\bUNESCO (?:World )?Heritage\b", r"\bnature reserves?\b", r"\bluxury\b",
+    r"\bwanted (?:by Interpol|suspects and violators|for sexual)\b", r"\bsexual assaults? on minors\b", r"\bholiday destination\b", r"\bDestination Red Sea\b")
+# A toll of road deaths, however high, is not a security event.
+ROAD_TOLL = re.compile(r"\broad (?:accidents?|deaths?|crashes)\b", re.I)
 GLOBAL_ENERGY = re.compile(
     r"\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b",
     re.I)
@@ -707,6 +760,7 @@ def relevance_decision(title, source="", url="", summary="", label=""):
         return False, "generic"
     if ACCIDENT.search(t):
         return False, "accident"
+    t = SIDE_WORD.sub("", t)
     exc = bool(EXCEPTION.search(t))
     if HARD_EXCLUDE.search(t) and not exc:
         return False, "hard_exclude"
@@ -740,17 +794,24 @@ def relevance_keep(title, source="", url="", summary="", label=""):
 
 UKMTO_NOTICE = re.compile(r"UKMTO #?([\d-]+) · ")
 MARITIME_OFFICE = re.compile(r"\b(?:UKMTO|JMIC)\b", re.I)
+# A ship attacked off a Gulf state is in the shipping lanes, not on that state's territory.
+SHIP_HIT_AT_SEA = re.compile(
+    r"^(?=.*\b(?:tankers?|ships?|vessels?|carriers?)\b)(?=.*\b(?:hits?|struck|attack\w*|projectiles?|ablaze|incident)\b)"
+    r"(?=.*\b(?:off(?: the coast of)?|north of|south of|east of|west of) (?!the hook\b|guard\b|limits\b|to\b|after\b|on\b)[a-z])", re.I)
 
 
 def classify_theatre(title, desc):
     """Theatre from the headline first. The summary is consulted only when the headline names no theatre but
     does carry a region anchor or a market-transmission term, so a passing mention in a summary cannot move an
     unrelated story. With no match the fallback is the Gulf theatre (the front end has no generic theatre)."""
-    best = classify_scored(title, "", THEATRES, "")
+    title = SIDE_WORD.sub("", title)
+    best = classify_scored(title, "", THEATRES, "") or classify_scored(title, "", THEATRE_FALLBACK, "")
     if not best and (STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title)):
         best = classify_scored("", desc, THEATRES, "")
     if UKMTO_NOTICE.match(title):   # filed by its place alone; the Gulf and the Gulf of Oman belong to the Hormuz file
         return best if best in ("redsea", "nile") else "hormuz"
+    if best == "gulf" and (SHIP_HIT_AT_SEA.search(title) or MARITIME_OFFICE.search(title)):
+        return "hormuz"
     if best:
         return best
     # A shipping notice that names no other area is about the approaches these offices watch.
@@ -760,10 +821,29 @@ def classify_theatre(title, desc):
 def theatre_matched(title, desc=""):
     """True when a theatre rule matched the headline (or, as classify_theatre allows, the summary). False means the
     theatre is the Gulf fallback and must not count as Gulf exposure."""
-    if classify_scored(title, "", THEATRES, "") or MARITIME_OFFICE.search(title):
+    title = SIDE_WORD.sub("", title)
+    if any(re.search(rx, title, re.I) for _, rx in [*THEATRES, *THEATRE_FALLBACK]) or MARITIME_OFFICE.search(title):
         return True
     return bool(classify_scored("", desc, THEATRES, "")) and bool(
         STATE_ANCHOR.search(title) or CITY_ANCHOR.search(title) or TRANSMISSION.search(title))
+
+
+def foreign_case(title):
+    """Another country's court or immigration case about people from the region, with no place in the region named."""
+    if not (DIASPORA.search(title) and HOST_COUNTRY.search(title) and EXPULSION.search(title)):
+        return False
+    rest = DIASPORA.sub("", title)
+    return not (STATE_ANCHOR.search(rest) or CITY_ANCHOR.search(rest))
+
+
+def off_theatre(title, desc=""):
+    """True when a story says nothing about risk in the theatre it is filed under: no theatre rule matched and no Gulf
+    city is named (the Gulf fallback), an accident or ordinary crime, or another country's case about people from the
+    region, or a subject in OFF_TOPIC. It stays on the wire, but Theatre intelligence does not list it and no level is rated on it."""
+    if not (theatre_matched(title, desc) or GULF_CITY.search(title) or MIDEAST_ENERGY.search(title)):
+        return True
+    return (bool(ACCIDENT.search(title) or ROAD_TOLL.search(title)) or road_incident(title) or civil_disaster(title) or foreign_case(title)
+            or bool(OFF_TOPIC.search(title)) and not EXCEPTION.search(title))
 
 
 def fetch(url, timeout=25):
@@ -1917,6 +1997,7 @@ def touches_gulf(kind, countries, theatre, profile=None):
     return bool(GCC_STATES.intersection(countries)) or theatre in GULF_THEATRES
 
 
+OFF_THEATRE_RANK_FACTOR = 0.5   # see off_theatre()
 EXPOSURE_FACTOR = {"gulf-direct": 1.35, "gulf-transmission": 1.15, "regional": 1.0}
 
 
@@ -2206,6 +2287,8 @@ COMPLETED_ACT = re.compile(
 CLAIM = re.compile(r"\b(?:claims?|claimed|alleges?|alleged|purportedly|accus(?:es|ed|ing|e)|accusations?)\b", re.I)
 # Deaths from an accident, a disaster or a disease are a humanitarian story, not a security event, and stay at 3 or below.
 DISASTER = re.compile(r"\b(?:crash(?:es|ed)?|poisoning|floods?|flooding|earthquake|quake|landslide|storm|fire breaks out|blaze|collapse[sd]?|drown\w*|stampede|road accident|traffic accident|outbreak|cholera|epidemic|heatwave)\b", re.I)
+# "Exports hit eight-month high" is a statistic, not a strike.
+RECORD_HIT = re.compile(r"\b(?:hits?|hitting) (?:an? |its |their |the )?(?:(?:[\w-]+ ){0,2}(?:highs?|lows?|peak|record|milestone)\b|[$€£]?\d)", re.I)
 RETROSPECTIVE = re.compile(r"\b(?:grill\w*|hearing|inquiry|probe into|review into|anniversary|lawsuit|sues|sued|trial|sentenced|jailed|years? (?:in prison|for))\b", re.I)
 # Investigations of past events, revenue and cost tallies, corporate deals and opinion quotes are context, not events.
 INVESTIGATION = re.compile(r"\b(?:finds traces|investigation (?:finds|reveals)|traces of|evidence of)\b", re.I)
@@ -2246,6 +2329,7 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
         return 2
     # A pitch invasion is not a military invasion. Keep other harm in the same headline.
     full = PITCH_INCIDENT.sub("sports incident", full)
+    full = RECORD_HIT.sub("reach a record", full)
     text = SUBORDINATE.sub("", full) or full
     # "Stocks decline as lower oil prices hit energy shares": an "as" clause is background when the main clause is an
     # event of its own. A main clause that matches no rule ("Eisenkot replaces Netanyahu as Israel PM") keeps it all.
@@ -2781,6 +2865,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         if material:
             score *= MATERIAL_RANK_FACTOR
         score *= EXPOSURE_FACTOR[exposure]
+        off = sum(bool(m.get("offTheatre")) for m in members) * 2 > len(members)
+        if off:
+            score *= OFF_THEATRE_RANK_FACTOR
         mix = grade_mix(members)
         timeline = sorted({m["url"]: m for m in [lead, *members[-5:]]}.values(), key=lambda m: m["_ts"]) if profile or len(members) > 6 else members[:6]
         event = {
@@ -2811,6 +2898,8 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "exposure": exposure,
             "evidence": evidence_of(members, lead, diversity),
         }
+        if off:
+            event["offTheatre"] = True
         independent = independent_sources([m for m in sorted(members, key=grade_rank)
                                            if m.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(m)])
         evidence = event["evidence"]
@@ -2863,6 +2952,9 @@ def enrich(items, now, gaz=None):
         x["severity"] = severity_of(title, summary, x.get("theatre", ""), x.get("label", ""), x.get("grade", ""))
         x["theatreAssigned"] = theatre_matched(title, summary)
         x["exposure"] = exposure_of(countries, x.get("theatre", ""), x.get("tag", ""), x["theatreAssigned"], title)
+        x.pop("offTheatre", None)
+        if off_theatre(title, summary):
+            x["offTheatre"] = True
         title_countries, _ = tag_geo(title, "", gaz)
         if profile := recognise(title, title_countries, x.get("label")):
             x["development"] = profile

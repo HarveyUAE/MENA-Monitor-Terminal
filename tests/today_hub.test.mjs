@@ -193,4 +193,11 @@ test("coverage groups retain each assessment and select distinct reports by publ
   assert.deepEqual(pure.theatreLeads(rows,gulf).map(s=>s.row.title),["same","other","ship"]);
   assert.deepEqual(pure.theatreStories(items,south).map(s=>s.row.title),["Yemen","port"]);
   assert.equal(pure.theatreStories(items,{theatres:["hormuz"]}).length,1);
+  // An accident or a story no theatre rule matched is news, not theatre intelligence.
+  assert.deepEqual(pure.theatreStories([{...report("iran","crash",9),offTheatre:true},report("iran","talks",2)],gulf).map(s=>s.row.title),["talks"]);
+  // A routine item leads only when nothing weightier is left.
+  const ranked=pure.theatreStories([{...report("iran","warehouse",9),severity:1},{...report("iran","raid",3),severity:4}],gulf);
+  assert.deepEqual(ranked.map(s=>s.row.title),["warehouse","raid"]);
+  assert.deepEqual(pure.theatreLeads([...ranked,...pure.theatreStories([{...report("hormuz","mine",1),severity:4},
+    {...report("hormuz","convoy",2),severity:3}],gulf)],gulf).map(s=>s.row.title),["raid","convoy","mine"]);
 });

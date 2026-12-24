@@ -19,7 +19,7 @@ const worker = mod.default;
 // Aircraft copies are also held in memory, so an emptied cache has to empty both.
 store.clear = () => { Map.prototype.clear.call(store); mod.clearMemory(); };
 const {ASK_SYSTEM, askInput} = mod;
-const {wireNoise, firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
+const {wireNoise, firmsGeoJson, dispatchRefresh, pointTarget, applyHolds, canonicalUrl, parseFeed, wireItems, buildWire, WIRE_FEEDS, relevanceDecision, classifyTheatre, resetAdsbBreaker: adsbRestReset} = await import("./src/index.js");
 // One Google News query for the fallback tests. The shipped WIRE_FEEDS no longer contain any.
 const GOOGLE_FEED = ["GN", "https://news.google.com/rss/search?q=(Saudi+OR+Iran)", "aggregator", null, "Reuters via Google News"];
 const ORIGIN = "https://harveyuae.github.io";
@@ -524,11 +524,17 @@ const fixtureEntry = r => {
 };
 
 test("relevance fixtures: the worker keeps and drops exactly what the collector does", () => {
-  assert.equal(FIXTURES.length, 61);
+  assert.equal(FIXTURES.length, 73);
   for (const r of FIXTURES) {
     const kept = wireItems(fixtureFeed(r), [fixtureEntry(r)]).length === 1;
     assert.equal(kept, r.expect === "keep", `${r.expect}: ${r.title} (${relevanceDecision(r.title, r.source, r.url, r.summary)[1]})`);
   }
+});
+
+test("theatre fixtures: the worker files a story where the collector does", () => {
+  const rows = JSON.parse(readFileSync(new URL("../tests/fixtures/story-theatre.json", import.meta.url), "utf8"));
+  assert.ok(rows.length >= 40);
+  for (const r of rows) assert.equal(classifyTheatre(r.title, r.summary), r.theatre, r.title);
 });
 
 test("relevance: a Gulf city or a summary dateline is not relevance, exceptions beat hard exclusions", () => {

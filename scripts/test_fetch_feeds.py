@@ -100,7 +100,7 @@ class GroupStories(unittest.TestCase):
 
 
 class Relevance(unittest.TestCase):
-    """The relevance gate against 61 labelled real headlines (31 drop, 30 keep). worker/test.mjs runs the same file."""
+    """The relevance gate against 73 labelled headlines (37 drop, 36 keep). worker/test.mjs runs the same file."""
 
     @classmethod
     def setUpClass(cls):
@@ -108,9 +108,9 @@ class Relevance(unittest.TestCase):
             cls.records = json.load(f)
 
     def test_fixture_file_is_the_expected_set(self):
-        self.assertEqual(len(self.records), 61)
-        self.assertEqual(sum(r["expect"] == "keep" for r in self.records), 30)
-        self.assertEqual(sum(r["expect"] == "drop" for r in self.records), 31)
+        self.assertEqual(len(self.records), 73)
+        self.assertEqual(sum(r["expect"] == "keep" for r in self.records), 36)
+        self.assertEqual(sum(r["expect"] == "drop" for r in self.records), 37)
 
     def test_every_fixture_is_kept_or_dropped_as_labelled(self):
         for r in self.records:
@@ -193,6 +193,57 @@ class Relevance(unittest.TestCase):
         gulf = dict(F.THEATRES)["gulf"]
         self.assertIsNone(F.re.search(gulf, "Dubai property launch Abu Dhabi Gulf", F.re.I))
         self.assertIsNotNone(F.re.search(gulf, "Saudi Arabia and the UAE", F.re.I))
+
+    def test_theatre_fixture(self):
+        """Real headlines with the theatre they belong to and whether they say anything about its risk."""
+        with open(os.path.join(os.path.dirname(FIXTURES), "story-theatre.json"), encoding="utf8") as f:
+            rows = json.load(f)
+        self.assertGreaterEqual(len(rows), 40)
+        for r in rows:
+            with self.subTest(title=r["title"]):
+                self.assertEqual(F.classify_theatre(r["title"], r["summary"]), r["theatre"])
+                self.assertEqual(F.off_theatre(r["title"], r["summary"]), r["offTheatre"])
+
+    def test_every_name_that_admits_a_story_also_files_it(self):
+        # Eisenkot was added to the gate but not to THEATRES, so stories on Israel's prime minister were filed under Gulf.
+        generic = {"Middle East", "Mideast", "MENA", "Arab League", "CENTCOM", "UKMTO", "Gulf shipping"}
+        body = F.STATE_ANCHOR.pattern.removeprefix(r"\b(").removesuffix(r")\b")
+        body = F.re.sub(r"Gulf \(\?:([^)]*)\)", lambda m: "|".join("Gulf " + x for x in m[1].split("|")), body)
+        names = [F.re.sub(r"\\w\*|\[([^\]])[^\]]*\]", r"\1", n) for n in body.split("|")]
+        self.assertGreater(len(names), 80)
+        for name in names:
+            with self.subTest(name=name):
+                self.assertTrue(name in generic or F.theatre_matched(name), "admitted by STATE_ANCHOR but in no theatre")
+
+    def test_worker_carries_the_same_rules(self):
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "worker", "src", "index.js")
+        with open(path, encoding="utf8") as f:
+            source = f.read()
+        patterns = dict(F.re.findall(r"const ([A-Z_]+) = new RegExp\(String\.raw`([^`]*)`(?:, \"\w*\")?\)", source))
+        for name in ("HARD_EXCLUDE", "ACCIDENT", "SIDE_WORD", "SOFT_FILLER", "EXCEPTION", "STATE_ANCHOR", "CITY_ANCHOR", "GLOBAL_ENERGY",
+                     "STRONG", "MEDIUM", "CONFLICT_ACTOR", "LOCAL_MARKET", "TRANSMISSION", "PATH_DENY", "SHIP_HIT_AT_SEA"):
+            with self.subTest(rule=name):
+                self.assertEqual(patterns[name], getattr(F, name).pattern)
+        self.assertEqual(patterns["GENERIC_HEADLINE"], f"^(?:{F.GENERIC_HEADLINE.pattern})$")
+        for name in ("THEATRES", "THEATRE_FALLBACK"):
+            block = source.split(f"const {name} = [", 1)[1].split("];", 1)[0]
+            self.assertEqual(F.re.findall(r'\["(\w+)", new RegExp\(String\.raw`([^`]*)`, "gi"\)\]', block),
+                             [tuple(rule) for rule in getattr(F, name)])
+
+    def test_event_is_off_theatre_only_when_most_of_its_reports_are(self):
+        rows = [item("Three killed as bus overturns on highway near Muscat, Oman police say", "Arab News", "https://a.example/1"),
+                item("Drone strike hits Saudi refinery at Ras Tanura", "Reuters", "https://a.example/2")]
+        for r in rows:
+            r["theatre"] = F.classify_theatre(r["title"], "")
+        events = F.enrich(rows, NOW)
+        flags = {e["title"]: e.get("offTheatre", False) for e in events}
+        self.assertFalse(flags[rows[1]["title"]])
+        self.assertEqual([bool(r.get("offTheatre")) for r in rows], [True, False])
+
+    def test_a_record_high_is_not_a_strike(self):
+        self.assertLessEqual(F.severity_of("Saudi crude oil exports hit eight-month high in October, data shows"), 2)
+        self.assertGreaterEqual(F.severity_of("Drone hits Saudi oil terminal"), 4)
+        self.assertGreaterEqual(F.severity_of("Missile hits high-rise in Dubai"), 4)
 
     def test_drone_shows_are_not_conflict_but_drone_strikes_are(self):
         self.assertNotEqual(F.report_tag("Hatta Winter: light and drone shows", ""), "Conflict")

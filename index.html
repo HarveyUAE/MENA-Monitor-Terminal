@@ -1583,7 +1583,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="tv.js?v=8eec490c" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
-<script src="wire-context.js?v=f32cf3fd"></script>
+<script src="wire-context.js?v=91b1bc15"></script>
 <script src="news-evidence.js?v=3f7cac02"></script>
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=1465d902"></script>
@@ -1611,9 +1611,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="commodities.js?v=d7a3f856"></script>
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=c916f28b"></script>
-<script src="map-data.js?v=ae71548e"></script>
+<script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=26ce828d"></script>
-<script src="today-hub.js?v=ba447e6a"></script>
+<script src="today-hub.js?v=00557b11"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0cc7dd22" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
@@ -6320,7 +6320,7 @@ window.MenaTodayHub?.start({
   viewsTitle,viewsNote,cleanPublisher,
   supportedCase:(id,view)=>supportedCase(id,view)?.name||"",
   guideHref:(id,chapter)=>theatreGuideHref(id,chapter),
-  storiesForTheatre:id=>(window.MenaEvents?.latest?.()||[]).filter(r=>(r.origin||r.theatre)===id||r.theatre===id).slice(0,3),
+  storiesForTheatre:id=>(window.MenaEvents?.latest?.()||[]).filter(r=>!r.offTheatre&&((r.origin||r.theatre)===id||r.theatre===id)).slice(0,3),
   researchForTheatre:id=>research.map((item,idx)=>({item,idx})).filter(({item})=>researchForTheatre(item,id)),
   reportsForTheatre:id=>reports.filter(r=>researchForTheatre(r,id)),
   reports:()=>reports,

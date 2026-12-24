@@ -230,7 +230,8 @@
   function theatreStories(items,group) {
     const stories=new Map();
     for(const row of arr(items)){
-      if(!row?.title || !safeUrl(row.url))continue;
+      // Set by scripts/fetch_feeds.py: an accident, a culture piece or a story no theatre rule matched.
+      if(!row?.title || !safeUrl(row.url) || row.offTheatre)continue;
       if(!group.theatres.includes(row.theatre) &&
           !arr(row.countries).some(code=>arr(group.countries).includes(code)))continue;
       const stamp=Date.parse(row.publishedAt||row.t);
@@ -240,8 +241,11 @@
     }
     return [...stories.values()].sort((a,b)=>b.stamp-a.stamp);
   }
-  // Reserve a lead for each desk before filling the remaining space by recency.
-  function theatreLeads(stories,group){
+  // Reserve a lead for each desk before filling the remaining space by recency. Routine items (severity 1) lead only
+  // when there is nothing else.
+  function theatreLeads(all,group){
+    const routine=({row})=>Number(row.severity)<2;
+    const stories=[...all.filter(s=>!routine(s)),...all.filter(routine)];
     const leads=new Set(group.theatres.map(key=>stories.find(s=>s.row.theatre===key)).filter(Boolean));
     for(const item of stories){
       if(leads.size>=3)break;
