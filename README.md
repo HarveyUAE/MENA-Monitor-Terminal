@@ -222,7 +222,7 @@ What happens with them:
 |---|---|
 | Every writer | Is given the list, and told not to contradict it |
 | New theatre lines and brief points | Are read a second time against their reports and the list before they go up |
-| Theatre lines, scenario summaries, story notes | Within 15 minutes show "Updated" or "Correction" with the current fact in place of the overtaken sentence. The original is kept in `asWritten` and comes back if the finding is withdrawn |
+| Theatre lines, scenario summaries, story notes | Within 15 minutes show "Updated" or "Correction" with the current fact first, in place of the overtaken sentence, or "Sources differ" when the point is not settled. The original is kept in `asWritten` and comes back if the finding is withdrawn |
 | The daily brief | Keeps its words. A box lists what changed since it was written, and the statement itself is marked. Exports carry the same list |
 | A reversed lead, judgment or theatre line | Is also written again on the next run, up to three times a day for the brief, until 23:00 Dubai |
 

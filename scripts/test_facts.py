@@ -112,7 +112,7 @@ def test_a_label_does_not_outlive_the_text_it_was_put_on():
 
 def test_a_correction_older_than_the_text_and_a_dispute_are_worded_as_such():
     assert facts.relabelled(TANKER, conflict(changedAt=iso(NOW - timedelta(hours=9)))).startswith("Correction: The tanker")
-    assert facts.relabelled("It sank.", conflict(kind="disputed", now="Iran denies it.")) == "It sank. This is disputed: Iran denies it."
+    assert facts.relabelled("It sank.", conflict(kind="disputed", now="Iran denies it.")) == "It sank. Sources differ on this: Iran denies it."
 
 
 def test_a_held_report_takes_its_label_with_it():
@@ -223,3 +223,16 @@ def test_a_profile_names_who_holds_the_office_now():
                               "2": {"name": "Governor Amir Yaron", "role": "Central bank"}}, refs)
     assert [a["name"] for a in prof["keyActors"]] == ["Prime Minister Gadi Eisenkot", "Bank of Israel"]
     assert risk.profile_due({"assessedAt": iso(NOW)}, NOW) and not risk.profile_due({"assessedAt": iso(NOW), "method": risk.PROFILE_METHOD}, NOW)
+
+
+def test_a_one_sentence_text_keeps_the_part_that_may_still_hold():
+    text = "Protests block roads in Beirut, while the UN winds down its force."
+    assert facts.relabelled(text, conflict(quote="Protests block roads", now="Protests are paused.")).endswith("Protests are paused. Earlier assessment: " + text)
+
+
+def test_an_older_report_does_not_overturn_a_newer_text_and_a_quote_has_no_prompt_words():
+    old = {"id": "f1", "status": "confirmed", "now": "Paused.", "changedAt": iso(NOW - timedelta(hours=9)), "refs": [ROWS[0]]}
+    lines = [{"where": "brief", "key": "watch.0", "t": f"{facts.WATCH} new strikes on Iran soon", "at": WRITTEN}]
+    raw = [{"line": "L1", "fact": "f1", "kind": "reversed", "quote": lines[0]["t"]}]
+    assert [(c["kind"], c["quote"]) for c in facts.read_conflicts(raw, lines, [old], NOW)] == [("disputed", "new strikes on Iran soon")]
+    assert facts.read_conflicts(raw, lines, [{**old, "status": "corrected"}], NOW)[0]["kind"] == "reversed"

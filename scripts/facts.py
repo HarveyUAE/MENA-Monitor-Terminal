@@ -38,6 +38,7 @@ MAX_FACTS = 24
 MIN_FACTS = 3
 STATUSES = ("confirmed", "claimed", "disputed", "corrected")
 LEAD = ("title", "bottomLine", "onePara", "keyJudgments.", "redHerrings.")   # what a reader takes from a brief first
+WATCH, HERRING = "Listed as still to come:", "Listed as a risk that gets too much attention:"
 LABEL_AGE = timedelta(hours=12)  # findings older than this no longer label a page
 STORIES = 15                     # lead stories whose notes are compared
 NOTE_CHARS = 420                 # the longest note story-reader.js shows
@@ -110,7 +111,8 @@ def facts_prompt(rows, previous, now):
         "conflict or one weak source says so), disputed (reports disagree), or corrected (an earlier report was wrong). It is about the "
         "event. If the event is certain but who did it is not, say in now who suspects whom;\n"
         "- now: one or two sentences, at most 260 characters, on what is known now, with place and date. For a disputed fact, give both "
-        "accounts and who holds each;\n"
+        "accounts and who holds each, including an official denial. Readers see this text on its own, so do not write 'the reports' or "
+        "'no report here';\n"
         "- before: at most 160 characters on what an earlier report said that no longer holds, otherwise empty;\n"
         "- refs: the numbers of the reports it rests on, the newest first, at most four. Every number and name in now and before must "
         "appear in them.\n"
@@ -167,9 +169,9 @@ def brief_lines(brief):
     lines += [(f"sections.{i}.{n}", p.get("t")) for i, s in enumerate(brief.get("sections") or []) for n, p in enumerate(s.get("points") or [])]
     lines += [(f"gulf.{i}", g.get("t")) for i, g in enumerate(brief.get("gulf") or [])]
     lines += [(f"implications.{side}.{i}", t) for side, rows in (brief.get("implications") or {}).items() for i, t in enumerate(rows or [])]
-    lines += [(f"redHerrings.{i}", f"Listed as a risk that gets too much attention: {r.get('risk')} {r.get('why')}")
+    lines += [(f"redHerrings.{i}", f"{HERRING} {r.get('risk')} {r.get('why')}")
               for i, r in enumerate(brief.get("redHerrings") or [])]
-    lines += [(f"watch.{i}", f"Listed as still to come: {w}") for i, w in enumerate(brief.get("watch") or [])]
+    lines += [(f"watch.{i}", f"{WATCH} {w}") for i, w in enumerate(brief.get("watch") or [])]
     return [(k, t) for k, t in lines if isinstance(t, str) and t.strip()]
 
 
@@ -211,9 +213,10 @@ def conflicts_prompt(lines, facts):
     return (
         "These lines are on a news-risk site now. Compare each with the list of current facts. Report a line only when a reader who "
         "believes it would be wrong about something on the list. Kinds:\n"
-        "- reversed: the main thing the line says has ended, been undone, been corrected or is now the opposite;\n"
+        "- reversed: the main thing the line says has ended, been paused, been undone, been corrected or is now the opposite;\n"
         "- detail: a number, place, date, ship or name in the line is now different, but its main point stands;\n"
         "- disputed: the line states as settled something the list marks claimed or disputed, without saying who says so.\n"
+        "Give one conflict per line, the gravest. A general credit such as 'according to regional media' does not say who says so. "
         "Do not report a line that is only less detailed, that gives the date it refers to, that attributes the claim, that is about a "
         "different event, or that would merely read better.\n\n"
         f"Current facts:\n{listed}\n\nLines:\n{texts}\n\n"
@@ -228,8 +231,9 @@ def flat(text):
 
 def read_conflicts(raw, lines, facts, now):
     by_id, out = {f["id"]: f for f in facts}, []
-    for item in raw if isinstance(raw, list) else []:
-        if not isinstance(item, dict) or not re.fullmatch(r"L\d+", str(item.get("line"))):
+    rank = {"reversed": 0, "detail": 1}   # a text carries one label, the gravest
+    for item in sorted((x for x in raw if isinstance(x, dict)), key=lambda x: rank.get(str(x.get("kind")), 2)) if isinstance(raw, list) else []:
+        if not re.fullmatch(r"L\d+", str(item.get("line"))):
             continue
         n, fact, kind, quote = int(item["line"][1:]), by_id.get(item.get("fact")), item.get("kind"), tidy(item.get("quote"), 400)
         if not 1 <= n <= len(lines) or not fact or kind not in ("reversed", "detail", "disputed"):
@@ -237,11 +241,15 @@ def read_conflicts(raw, lines, facts, now):
         line = lines[n - 1]
         if len(flat(quote).split()) < 3 or flat(quote) not in flat(line["t"]):
             continue
+        quote = quote.removeprefix(WATCH).removeprefix(HERRING).strip()
         if any((c["where"], c["key"]) == (line["where"], line["key"]) for c in out):
             continue
         # Only a well-sourced fact may overturn a text; otherwise the two accounts simply differ.
         if kind != "disputed" and not (fact["status"] in ("confirmed", "corrected") and levels.evidence_ok(
                 [{**r, "origin": r["publisher"], "label": "", "note": ""} for r in fact["refs"]])):
+            kind = "disputed"
+        # The writer of a newer text may have seen newer reports. Only a correction reaches forward in time.
+        if kind == "reversed" and fact["status"] != "corrected" and fact["changedAt"] < str(line["at"]):
             kind = "disputed"
         out.append({"where": line["where"], "key": line["key"], "textAt": line["at"], "quote": quote, "kind": kind,
                     "fact": fact["id"], "now": fact["now"], "changedAt": fact["changedAt"],
@@ -267,7 +275,7 @@ def relabelled(text, conflict, limit=None):
     """The text with its overtaken sentence taken out and the current fact put first. A disputed one keeps its words.
     Over `limit` characters, the text loses sentences from its end."""
     if conflict["kind"] == "disputed":
-        kept, note = sentences(text), f"This is disputed: {conflict['now']}"
+        kept, note = sentences(text), f"Sources differ on this: {conflict['now']}"
         while limit and kept and len(" ".join([*kept, note])) > limit:
             kept.pop()
         return " ".join([*kept, note])
@@ -275,6 +283,8 @@ def relabelled(text, conflict, limit=None):
     kept = [s for s in sentences(text) if quote not in flat(s) and flat(s) not in quote]
     later = conflict["changedAt"] > str(conflict["textAt"])
     label = f"Updated {when.day} {when:%b, %H:%M} Dubai" if later else "Correction"
+    if not kept:   # the whole text was one sentence, and part of it may still hold
+        kept = [f"Earlier assessment: {text}"]
     while limit and kept and len(" ".join([f"{label}: {conflict['now']}", *kept])) > limit:
         kept.pop()
     return " ".join([f"{label}: {conflict['now']}", *kept])
