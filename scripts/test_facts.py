@@ -312,3 +312,9 @@ def test_a_second_reader_can_drop_or_soften_a_finding_but_not_sharpen_it():
     assert facts.confirmed(found, None) == []
     prompt = facts.confirm_prompt(found[:1], {("theatre:hormuz", "line"): TANKER}, [fact(id="f1")])
     assert TANKER in prompt and found[0]["now"] in prompt and "Claimed: reversed" in prompt
+
+
+def test_the_second_reading_also_sets_the_lines_against_each_other():
+    items = [("P1", "Two tankers were hit off Basra on 23 December.", [1]), ("P2", "Three tankers were hit off Basra on 23 December.", [2])]
+    prompt = facts.verify_prompt(items, [row(1, "Two tankers hit"), row(2, "Three tankers hit")], {}, None)
+    assert items[0][1] in prompt and items[1][1] in prompt and "than a different line here for the same event" in prompt
