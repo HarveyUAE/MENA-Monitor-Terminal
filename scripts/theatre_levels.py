@@ -292,10 +292,19 @@ def decide(prior, proposal, rows_by_id, floor, now):
             "refs": rows if claim else []}
 
 
+SPELLED = {word: str(n) for n, word in enumerate("two three four five six seven eight nine ten eleven twelve".split(), 2)}
+
+
+def unsupported(text, rows):
+    """The numbers in the text that no cited report gives. A headline's "kill three" supports "killed 3"."""
+    words = " ".join(f"{row['title']} {row['note']}" for row in rows)
+    known = {n.replace(",", "") for n in NUMBERS.findall(words)} | {SPELLED[w] for w in re.findall(r"[a-z]+", words.lower()) if w in SPELLED}
+    return [n for n in NUMBERS.findall(without_dates(text, rows)) if n.replace(",", "") not in known]
+
+
 def grounded(text, rows):
     """Every number in the text must appear in the cited reports."""
-    known = {n.replace(",", "") for row in rows for n in NUMBERS.findall(row["title"] + " " + row["note"])}
-    return all(n.replace(",", "") in known for n in NUMBERS.findall(without_dates(text, rows)))
+    return not unsupported(text, rows)
 
 
 def optional_fields(proposal, rows_by_id):

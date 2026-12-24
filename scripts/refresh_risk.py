@@ -243,11 +243,15 @@ def rewrite_headlines(result, cited_rows, models, store):
             first = len(reports) + 1
             reports += rows
             items.append((key, line, list(range(first, first + len(rows)))))
+        else:
+            print(f"::notice::{key} headline kept: " + (f"no report gives {', '.join(levels.unsupported(line, rows))}" if line else "no line came back"))
     faults = facts.verify(models, items, reports, store)
     for key, line, _ in items:
         if key not in faults:
             result[key]["line"] = line
             print(f"::notice::{key} line rewritten in place of a headline")
+        else:
+            print(f"::notice::{key} headline kept: {faults[key][0]}")
 
 
 def regional(snapshot, evidence, models, now, store=None):
