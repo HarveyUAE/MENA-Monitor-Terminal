@@ -164,6 +164,14 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 
 [`worker/`](worker/) is a free Cloudflare Worker that dispatches News and Situation every 15 minutes and dispatches Open sources and PortWatch at 45 minutes past each hour and schedules research, calendar and commodities on their respective cadences alongside the GitHub schedules, answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
 
+### What counts as theatre news
+
+`THEATRES` in `scripts/fetch_feeds.py` files each story by its headline. When two theatres are named equally often, the place where the event happened wins over the capital that commented on it. When an office changes hands, add the new name to `STATE_ANCHOR`, `THEATRES` and `scripts/gazetteer.json`; tests fail if a name that admits a story does not file it, or if `worker/src/index.js` carries different rules.
+
+`off_theatre()` marks stories that say nothing about risk in a theatre: accidents, culture, sport, awards, another country's immigration cases, and stories that name nowhere in the region. A headline in `SECURITY` (an armed event, a commander, a military aircraft) is never marked. Marked stories stay on the wire but are not listed under a theatre and are not evidence for a level. The rule reads headlines only and misses about two in three off-topic stories, so the model that writes a story's note also answers `bearing`, and its answer replaces the rule unless the event is severity 3 or higher.
+
+Each level is read from up to 24 reports: the 16 gravest, at most three a day so that the week is covered, then the newest. `tests/fixtures/story-theatre.json` holds labelled examples and runs against both the collector and the Worker.
+
 ## News evidence and theatre guides
 
 Signal shows short attributed updates when a direct feed supplies usable evidence. Everything is the timestamped wire. Excerpts appear only when their source and evidence versions match the wire snapshot. The same approved excerpts supply the event page, Quick read, Today, the market panel, the wire brief and its Atom entry. “Headline only” means the wire has a title but lacks an approved excerpt. The separate Situation and scenario assessments keep their existing evidence rules.

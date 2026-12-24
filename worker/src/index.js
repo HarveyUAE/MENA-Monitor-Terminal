@@ -657,11 +657,15 @@ const ALIAS = {"Associated Press": "AP News", "ASHARQ AL-AWSAT English": "Asharq
 // ---- Relevance gate: generated from scripts/fetch_feeds.py (HARD_EXCLUDE ... PATH_DENY). Keep the two in step; the shared
 // fixture tests/fixtures/news-relevance.json is run against both. ----
 const HARD_EXCLUDE = new RegExp(String.raw`firework|\bnew year\b|\bhatta winter\b|\bfestivals?\b|\bconcerts?\b|\bbrunch|\blifestyle\b|weekend guide|things to do|where to (?:watch|eat|shop|go)|drone shows?|light shows?|\bparade\b|march of the union|national day celebrat|property (?:hotspots?|launch\w*|prices?|market|investment)|rental (?:market|court|index)|most popular areas|holiday homes|\bvillas?\b|penthouse|\bapartments?\b|off-plan|\bhomebuyers?\b|tenancy|corporate housing|real estate (?:fund|investment fund|launch|project|market|transactions|recovery)|waterfront|mixed-use|megaproject|\d[\d,]* (?:homes|units)\b|\bdevelopments? (?:launch|signs)|\bstadium|football|soccer|cricket|tennis|\bgolf\b(?! (?:of|coast))|basketball|\bFIFA\b|(?<!Arab )\bleague\b|Manchester (?:United|City)|Man United|Formula 1|\bF1\b|Grand Prix|\bGP\b|McLaren|\bmarathon\b(?! (?:talks|negotiations|session|meeting))|olympic|\bANOC\b|athlet|tournament|championship|regatta|horse rac|celebrity|(?<!state )\bactors?\b|actress|singer|\bfilm\b|movie|cinema|Bollywood|\balbum|book fair|art (?:week|fair)|museum|Guggenheim|culture summit|\b(?:art|charity|jewel\w*|cars?|vintage|plate)\s+auctions?\b|auction house|Sotheby|Christie's|weather|rain(?:fall)? alert|\bfog\b|cloud-seeding|hottest year|horoscope|recipes?|restaurant|dining|\bchef\b|perfume|fashion|luxury|jewel|gold (?:prices?|rate)|shopping|smart buys|amazon deals|\bsale\b(?! of)|\bdiscount(?:s|ed)?\b(?! rate)|black friday|\bmalls?\b|retail (?:market|demand)|premium economy|travel alert|passengers? expected|flying (?:from|this)|AirTag|Apple Pay|WhatsApp|\bschool\b|students?\b|university|teachers?\b|\bexams?\b|diploma programmes|jobs of the future|cancer|patients|hospital beds|wellness|longevity|clinic\b|robotic surgery|trachoma|tourism (?:campaign|revenue|promotion)|tourists?\b|\bhotels?\b|\bresorts?\b(?! to)|staycation|days off|public holidays? (?:for|announced)|Isra Wal Miraj|lottery|raffle|jackpot|Big Ticket|award ceremony|\bawards? (?:night|gala|winners?)\b|\b20\d\d awards\b|\bwins? .{0,25}(?:prize|award|title)|named .{0,30}of the Year|influencer|wedding|crowned|traffic (?:law|violation|fines)|black points|speed limit|road closures? for|parking|driving licen[cs]|autonomous vehicles?|seaglider|\bGTA\b|Grand Theft Auto|video game|esports|\bGitex\b|showcases?|unveils .{0,30}(?:platform|assistant|initiatives?)|official partner|halal certif|lab-grown|robots across|road crash|car plunges|bus overturns|mauled|trampoline|stranded hiker|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|father for refusing`, "i");
-const ACCIDENT = new RegExp(String.raw`road crash|car plunges|bus overturns|traffic accident|mauled|trampoline|mispronounced|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|girl killed by father`, "i");
+const ARMED = new RegExp(String.raw`\b(?:air ?strikes?|missiles?|rocket (?:attack|fire|strike)s?|rockets? (?:hit|struck|fired|land\w*|rain\w*|kill\w*)|(?:hit|struck|downed|targeted|attacked|set ablaze) by (?:an? )?(?:\w+ )?(?:drones?|missiles?|rockets?|projectiles?|shells?)|drones? (?:hits?|struck|strikes?|attack\w*|target\w*|kill\w*)|car bomb\w*|bombings?|bombed|bombers?|bombs|bomb (?:blast|attack|kills)|shelling|shells (?:hit|kill\w*|struck)|gunm[ae]n|gunfire|shot (?:dead|down)|ambush\w*|land ?mines?|assassinat\w*|coup (?:attempt|plot)|deposed|seized by|stormed|overruns?|militias? clash|clashes (?:kill|erupt|leave)\w*|armed (?:group|men|clashes)|(?:raid|attack|strike)s? (?:kills?|leaves?|injures?|wounds?))\b`, "i");
+const SECURITY = new RegExp(String.raw`\b(?:air ?strikes?|(?:strikes?|struck)(?! (?:gold|a deal|deal))|missiles?|rockets?|drones?(?! shows?)|bomb\w*|shell(?:ing|ed)|gunm[ae]n|gunfire|gunship|shoot\w*|shot dead|clash\w*|fighting|land ?mines?|ambush\w*|storm(?:s|ed)|militants?|militias?|fighters?|jihadis?|ISIS|ISIL|Islamic State|soldiers?|troops|army|military|navy|naval|warships?|destroyers?|warplanes?|commanders?|assassinat\w*|sabotag\w*|Black Hawk|Apache|helicopters?|chopper|(?:fighter|military) jets?|aircraft|F-\d\d|peacekeepers?|convoy|envoys?|negotiators?|scientists?|(?:prime )?ministers?|president|emir|IRGC|Hezbollah|Hamas|Houthis?|Mossad|IDF|CENTCOM|naval mines?|sea mines?)\b`, "i");
+const ACCIDENT = new RegExp(String.raw`road crash|car crash|car plunges|bus overturns|traffic accident|mauled|trampoline|mispronounced|kills (?:his|her) (?:wife|husband|daughter|son)|wife kills|mother kills|girl killed by father|\b(?:killed|dies?|died|injured|hurt) in (?:an? )?(?!(?:\w+ ){0,2}(?:plane|jet|air|aircraft|helicopter|drone|military|army|train)\b)(?:\w+ ){1,2}crash\b|^(?:Dubai|Abu Dhabi|Sharjah|Ajman|Fujairah|Ras Al Khaimah) crash:|\b(?:attacked|bitten|killed|trampled|stung) by (?:an? |the )?(?:(?:runaway|stray|wild|pet|loose|rabid|escaped) )*(?:horse|camel|bull|dog|shark|bear|lion|tiger|leopard|hyena|snake|crocodile|wol(?:f|ve)|bee)s?\b|\brunaway (?:horse|camel|bull)\b|\b(?:father|mother|couple|family|siblings|children)\b.{0,60}\bgas leak\b|\bwho (?:killed|murdered|stabbed|strangled) (?:his |her |their )?(?:own )?(?:father|mother|wife|husband|son|daughter|brother|sister|parents)\b`, "i");
+// A side in someone else's politics ("pro-Israel lawmaker") does not place a story in the region.
+const SIDE_WORD = new RegExp(String.raw`\b(?:pro|anti)-(?:Israel\w*|Palestin\w*)(?= (?:\w+ )?(?:law ?makers?|politicians?|senators?|congress\w*|candidates?|lobby\w*|donors?|PACs?|Democrats?|Republicans?|MPs?|mayors?|students?|campus\w*|activists?|influencers?|rall(?:y|ies)|march(?:es)?|demonstrat\w+|protests?|chants?|slogans?|posts?|posters?|content|stances?|views?|bias|part(?:y|ies)|vot\w+|billionaires?|editors?|ads?)\b)`, "gi");
 const SOFT_FILLER = new RegExp(String.raw`\b(partners? (?:to|with)|island expansion|arrives? in|departs?|receives? (?:credentials|delegation)|meets? (?:with )?(?:counterpart|delegation|ambassador|former)|participates? in|partnership|MoU|memorandum|forum|business council|chamber|roundtable|conference|summit opens|exhibition|pavilion|launch(?:es|ed)? (?:a |its |new )?(?:platform|app|programme|initiative|service)|appoints?|signs? (?:agreement|deal) to (?:boost|enhance|explore)|explores? (?:ties|cooperation|opportunities))\b`, "i");
 const EXCEPTION = new RegExp(String.raw`\b(new (?:federal )?law|federal law|decree|regulation|illicit|scandal|probe|fraud|corruption|laundering|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit)|intercept\w*|killed|explosion\w*|blast|projectile|Houthi\w*|Hezbollah|Hamas|IRGC|protest\w*|riot\w*|security forces|army|troops|militia\w*|blockade|sanction\w*|OFAC|OFSI|designat\w*|seiz\w*|airspace|GPS jamming|evacuat\w*|curfew|war|ceasefire|central bank|rate (?:hike|cut)s?|OPEC\+?|Brent|oil prices?|capital controls|default|downgrad\w*|sovereign|boycott\w*|geopolit\w*|diplomat\w*)\b`, "i");
 const STATE_ANCHOR = new RegExp(String.raw`\b(UNRWA|UNIFIL|Iran\w*|Tehran|Hormuz|Houthi\w*|Yemen\w*|Red Sea|Bab el-Mandeb|Bab al-Mandab|Saudi\w*|UAE|Emirat\w*|Qatar\w*|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|countries|markets|stocks|bourses|banks|economies|Arab|allies|airlines|shipping|oil|exports|of Oman|of Aden)|Arabian Gulf|Persian Gulf|Egypt\w*|Suez|Israel\w*|Gaza|West Bank|Palestin\w*|Leban\w*|Hezbollah|Syria\w*|Iraq\w*|Kurd\w*|Turkey|Turkish|T[uü]rkiye|Libya\w*|Sudan\w*|Jordan\w*|Morocc\w*|Algeri\w*|Tunisi\w*|Somali\w*|Ethiopia\w*|Eritrea\w*|Djibouti|Middle East|Mideast|MENA|Arab League|OPEC|Aramco|ADNOC|QatarEnergy|PIF|Mubadala|ADIA|ADQ|QIA|ADGM|DIFC|DFSA|FSRA|CBUAE|SAMA|Hamas|IRGC|CENTCOM|UKMTO|Netanyahu|Eisenkot|Erdo[gğ]an|Araghchi|Khamenei|Pezeshkian|Sharaa|Aoun|Sisi|Haftar|Fujairah|Ras Laffan|Musandam|Jebel Ali)\b`, "i");
-const CITY_ANCHOR = new RegExp(String.raw`\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Erbil|Basra)\b`, "i");
+const CITY_ANCHOR = new RegExp(String.raw`\b(Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Doha|Riyadh|Jeddah|Muscat|Manama|Cairo|Beirut|Baghdad|Damascus|Amman|Ankara|Istanbul|Tripoli|Khartoum|Sanaa|Aden|Taiz|Marib|Hod[ei]+dah?|Ja?izan|Jazan|Mukalla|Socotra|Hadh?ramaw?t|Erbil|Basrah?|Mosul|Kirkuk|Sulaymaniyah?|Halabja|Khor Mor|Isfahan|Natanz|Fordow|Bushehr|Kharg|Zahedan|Tabriz|Bandar Abbas|Aleppo|Homs|Tartus|Latakia|Idlib|Daraa|Suwa[iy]da|Sweida|Deir ez-Zor|SDF|Jerusalem|Tel Aviv|Haifa|Eilat|Dimona|Jenin|Nablus|Hebron|Ramallah|Rafah|Khan Younis|IDF|King Abdullah|RSF|Darfur|Kordofan|El[- ]Fasher|El[- ]Obeid|Omdurman|Fidan|Benghazi|Misrata|Tobruk|Sirte|Derna|Sinai|Tigray|Al[- ]Shabaab|Mogadishu|Ras Tanura|Abqaiq|Dhahran|NEOM|Yanbu|Al[- ]Udeid|Mina Al[- ]Ahmadi|Mohammed bin Salman|MBS|Sultan Haitham)\b`, "i");
 const GLOBAL_ENERGY = new RegExp(String.raw`\b(oil (?:prices?|market|demand|supply|rises|falls|climbs|slips|dips|fluctuates|trades|little changed)|crude (?:prices?|oil|imports|buying|stocks|forecast)|Brent|OPEC\+?|global oil|oil surplus|tanker (?:rates|attacks|market)|shadow fleet|LNG (?:supply|market|prices?)|freedom of navigation)\b`, "i");
 const STRONG = new RegExp(String.raw`\b(war\b|wars\b|fighting|bomb\w*|ships? catch\w* fire|strikes?|struck|attack\w*|missile\w*|drones? (?:strike|attack|hit|struck)|intercept\w*|killed|kills|dead|casualt\w*|explosion\w*|blast|projectile|mine[sd]?\b|raid\w*|clash\w*|troops|military|navy|naval|airstrike\w*|shelling|ceasefire|truce|hostage\w*|nuclear|enrichment|IRGC|Hezbollah|Hamas|Houthi\w*|RSF|IDF|militia\w*|insurg\w*|coup|protest\w*|unrest|riot\w*|arrest\w*|detain\w*|kidnap\w*|spy\w*|espionage|cyber\w*|terror\w*|smuggl\w*|famine|starvation|displace\w*|humanitarian|aid (?:to|access|convoy)|blockade|sanction\w*|OFAC|OFSI|designat\w*|embargo|export controls?|asset freez\w*|sanctions?-bust\w*|evasion|seiz\w*|Hormuz|Red Sea|Bab el-Mandeb|Suez|UKMTO|tanker\w*|shipping|vessel\w*|maritime|freight|airspace|GPS jamming|evacuat\w*)\b`, "i");
 const MEDIUM = new RegExp(String.raw`\b(stocks?|shares|trading|price hike|LNG|production|T-bills?|treasury bills?|(?:debt|bond|sukuk|bill) auctions?|bond sale|sukuk|air defen[cs]es?|S-400|F-35|weapons|arms|aid\b|water security|bankruptcy|restructuring|oil|crude|Brent|OPEC\+?|natural gas|gas (?:fields?|output|exports?|imports?|shortage|supply|transit|flows?)|refiner\w*|fuel (?:prices?|shortage|subsid\w*)|pipeline|barrels?|bpd|petrochem\w*|central bank|interest rates?|rate (?:hike|cut)s?|base rate|basis points|bps\b|inflation|GDP|budget|fiscal|deficit|debt|Eurobond|IMF|World Bank|credit rating|downgrad\w*|upgrad\w*|Moody|Fitch|currency|devaluat\w*|reserves|sovereign|wealth fund|PIF|Mubadala|ADIA|ADQ|QIA|stock market|bourse|Tadawul|EGX|IPO|index|capital (?:flows?|controls?|markets?)|foreign (?:direct )?investment|FDI|foreign ownership|trade (?:deal|agreement|war|routes?|exchanges?)|tariff\w*|export\w*|subsid\w*|economy|economic|recession|federal law|new law|decree|regulat\w*|rules? for|licen[cs]\w* regime|free zones?|short selling|ETFs?|crypto|Bitcoin|digital assets?|DFSA|FSRA|SCA\b|CBUAE|SAMA|minister\w*|foreign minister|prime minister|president|crown prince|emir|king|cabinet|parliament|Knesset|election\w*|coalition|government|talks|negotiat\w*|envoy|mediat\w*|diplomat\w*|summit|Security Council|UN\b|United Nations|Arab League|condemn\w*|accord|treaty|pact|defen[cs]e|security|airline\w*|aviation|flights?)\b`, "i");
@@ -672,7 +676,7 @@ const PATH_DENY = new RegExp(String.raw`/(?:sport|sports|entertainment|celebrity
 const INFRASTRUCTURE_ASSET = new RegExp(String.raw`\b(?:airport|railway|rail link|desalination|wastewater|power grid|solar plant)\b`, "i");
 const INFRASTRUCTURE_DECISION = new RegExp(String.raw`\b(?:tender\w*|bids?|contracts?|project financ\w*|prequalif\w*|awards?)\b`, "i");
 const AHRAM_SUFFIX = new RegExp(String.raw`\s+-\s+[^-]{2,40}\s+-\s+(?:Egypt|World|Business|Region|Foreign Affairs|Al-Ahram Weekly)\s*$`);
-const GENERIC_HEADLINE = new RegExp(String.raw`^(?:(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?)$`, "i");
+const GENERIC_HEADLINE = new RegExp(String.raw`^(?:(?:(?:morning|evening|afternoon|daily|midday|news) (?:briefing|recap|roundup)|welcome|good morning|good evening|closing summary|latest updates|War on Gaza - War on Gaza|.* - Presidential Elections \d{4})[.!]?|(?!\S+ (?:\w{2,}(?:ed|ing)|dead|dies|shut|hit|struck|burns|falls|collapses|resigns|reopens?|strikes?|attacks?)\b)\S+(?: \S+)?|[\w-]+-\d{8}\b|\w+ \d\d?-\d\d?-20\d\d)$`, "i");
 const STRICTEST = new Set(["Daily News Egypt", "Forbes Middle East", "Gulf Times", "Gulf Today", "Hellenic Shipping News", "Maritime Executive", "Sharjah24", "Splash247", "The Peninsula", "The Spectator Index", "WAM", "Zawya"]);
 const TIER1_GLOBAL = new Set(["AP News", "BBC News", "Bloomberg", "Financial Times", "Reuters", "The Wall Street Journal"]);
 // No generated translations: the terminal only presents English-source headlines.
@@ -694,15 +698,26 @@ function editorialKeep(title, source) {
   if (STRATEGIC_ECONOMICS.test(title)) return true;
   return !(supervisorySource || (supervisoryTitle && SUPERVISORY_ACTION.test(title)));
 }
-const THEATRES = [["hormuz", /\b(Hormuz|Fujairah|Ras Laffan)\b/gi], ["redsea", /\b(Houthi\w*|Red Sea|Bab el-Mandeb|Yemen\w*|Sanaa|Aden|Suez|Djibouti|Eritrea\w*)\b/gi],
-  ["iran", /\b(Iran\w*|Tehran|IRGC|Khamenei|nuclear)\b/gi],
-  ["levant", /\b(Israel\w*|Gaza|West Bank|Netanyahu|IDF|Jordan\w*|Hamas|Palestin\w*)\b/gi], ["lebanon", /\b(Leban\w*|Hezbollah|Beirut|UNIFIL|Syria\w*|Damascus|Aleppo|Idlib)\b/gi],
-  ["iraq", /\b(Iraq\w*|Baghdad|Kurd\w*|Erbil|Basra)\b/gi],
-  ["sudan", /\b(Sudan\w*|Khartoum|RSF|Darfur|El Fasher)\b/gi], ["turkey", /\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Ankara)\b/gi],
-  ["libya", /\b(Libya\w*|Tripoli|Benghazi|Haftar|Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara)\b/gi],
-  ["nile", /\b(Egypt\w*|Cairo|Nile|GERD|Somali\w*|Ethiopia\w*)\b/gi],
-  // A Gulf state, institution or capital qualifies. The bare words Dubai, Abu Dhabi and Gulf do not on their own.
-  ["gulf", /\b(OPEC\+?|Brent|oil price|crude price|Saudi\w*|Riyadh|Aramco|PIF|UAE|Emirat\w*|ADNOC|Qatar\w*|Doha|Kuwait\w*|Oman\w*|Bahrain\w*|GCC|Gulf (?:states|Arab|Cooperation|economies|markets|stocks|bourses)|DFSA|DIFC|ADGM)\b/gi]];
+// THEATRES and THEATRE_FALLBACK are copied from scripts/fetch_feeds.py (scripts/test_fetch_feeds.py compares them).
+const THEATRES = [
+  ["hormuz", new RegExp(String.raw`\b(Hormuz|Khasab|Musandam|Fujairah|Khor Fakkan|Ras Laffan|Gulf of Oman)\b`, "gi")],
+  ["redsea", new RegExp(String.raw`\b(Houthi\w*|Ansar Allah|Red Sea|Bab el-Mandeb|Bab al-Mandab|Yemen\w*|Sanaa|Taiz|Marib|Hod[ei]+dah?|Hajjah|Saada|Mukalla|Socotra|Shabwa|Hadh?ramaw?t|Ja?izan|Jazan|Yanbu|Aden|Suez|Djibouti|Eritrea\w*)\b`, "gi")],
+  ["iraq", new RegExp(String.raw`\b(Iraq\w*|Baghdad|Kurdistan Region|KRG|KRI|KDP|PUK|Peshmerga|Erbil|Sulaymaniyah?|Halabja|Khor Mor|Basrah?|Kirkuk|Mosul|Najaf|Karbala|Anbar|Kata['’]?ib|Hezbollah Brigades|Jurf al-\w+|PMF)\b`, "gi")],
+  ["iran", new RegExp(String.raw`\b(Iran\w*|Tehran|IRGC|Khamenei|Araghchi|Baghaei|[GQ]halibaf|Pezeshkian|Isfahan|Natanz|Fordow|Arak|Bushehr|Zahedan|Tabriz|Mashhad|Bandar Abbas|Kharg)\b`, "gi")],
+  ["lebanon", new RegExp(String.raw`\b(Leban\w*|(?<!Kataib )(?<!Kata['’]ib )Hezbollah(?! Brigades)|Beirut|UNIFIL|Litani|Aoun|Berri|Bekaa|Syria\w*|Damascus|Aleppo|Homs|Hama|Tartus|Suwa[iy]da|Sweida|Deir ez-Zor|Raqqa|SDF|Idlib|Latakia|Daraa|Quneitra|Sharaa|Rojava|Western Kurdistan|Golan Heights|(?:the|occupied) Golan)\b`, "gi")],
+  ["levant", new RegExp(String.raw`\b(Israel\w*|Gaza|West Bank|Netanyahu|Eisenkot|Ben[- ]Gvir|Smotrich|Jerusalem|Tel Aviv|Haifa|Eilat|Dimona|Ben Gurion|Jenin|Nablus|Hebron|Ramallah|Tulkarm|Khan Younis|Rafah|King Abdullah|IDF|Knesset|UNRWA|Jordan\w*|Amman|Hamas|Palestin\w*|Cyprus|Eastern Mediterranean|Leviathan|Karish|EastMed)\b`, "gi")],
+  ["sudan", new RegExp(String.raw`\b(Sudan\w*|Khartoum|(?<!IMF )RSF(?!.*- Economy\b)(?! (?:loans?|arrangement|facility|funding|programme|program|review|index|report)\b)|SAF|Darfur|Kordofan|El[- ]Fasher|El[- ]Obeid|Omdurman|Port Sudan)\b`, "gi")],
+  ["turkey", new RegExp(String.raw`\b(Turkey|Turkish|T[uü]rkiye|Erdo[gğ]an|Fidan|Ankara|Istanbul|Diyarbakir|DEM Party|PKK|lira)\b`, "gi")],
+  ["libya", new RegExp(String.raw`\b(Libya\w*|Tripoli|Benghazi|Misrata|Tobruk|Sirte|Derna|Sabha|Haftar|NOC|Morocc\w*|Algeri\w*|Tunisi\w*|Western Sahara|Rabat|Algiers|Tunis|Sonatrach|Polisario)\b`, "gi")],
+  ["nile", new RegExp(String.raw`\b(Egypt\w*|Cairo|Sisi|Abdelatty|Nile|GERD|Aswan|Sinai|Somali\w*|Ethiopia\w*|Tigray|Al[- ]Shabaab|Addis Ababa|Mogadishu)\b`, "gi")],
+  ["gulf", new RegExp(String.raw`\b(OPEC\+?|Brent|oil quota|production ceiling|output cut|crude price|oil price|Saudi\w*|Riyadh|Jeddah|Mohammed bin Salman|MBS|NEOM|Ras Tanura|Abqaiq|Dhahran|Aramco|PIF|Tadawul|SAMA|UAE|Emirat\w*|ADNOC|ADX|DFM|CBUAE|DIFC|DFSA|ADGM|FSRA|Jebel Ali|Mubadala|ADIA|ADQ|Qatar\w*|Doha|Al[- ]Udeid|QIA|Kuwait\w*|Mina Al[- ]Ahmadi|Oman\w*|Muscat|Sultan Haitham|Duqm|Bahrain\w*|Manama|GCC|sukuk|Gulf (?:states|countries|Arab|Cooperation|economies|markets|stocks|bourses|banks|allies|airlines|oil|exports))\b`, "gi")],
+];
+const THEATRE_FALLBACK = [
+  ["iran", new RegExp(String.raw`\bnuclear\b`, "gi")],
+  ["iraq", new RegExp(String.raw`\bKurd\w*`, "gi")],
+  ["hormuz", new RegExp(String.raw`\b(?:Arabian|Persian) Gulf\b|\bGulf shipping\b|^(?=.*\b(?:Middle East|Mideast|Gulf)\b)(?=.*\b(?:tankers?|ships?|shipping|vessels?|carriers?)\b)(?=.*\b(?:attack\w*|struck|hit|ablaze|damaged)\b)`, "gi")]];
+// A ship attacked off a Gulf state is in the shipping lanes, not on that state's territory.
+const SHIP_HIT_AT_SEA = new RegExp(String.raw`^(?!.*\b(?:terminal|refinery|port|depot|airport|base|facility|plant)s? (?:(?:was|is|were) )?(?:hit|struck|attacked|targeted|bombed)\b)(?=.*\b(?:tankers?|ships?|vessels?|carriers?)\b)(?=.*\b(?:hits?|struck|attack\w*|projectiles?|ablaze|incident)\b)(?=.*\b(?:off(?: the coast of)?|north of|south of|east of|west of) (?!the hook\b|guard\b|limits\b|to\b|after\b|on\b)[a-z])`, "i");
 // Same topics and order as TAGS in scripts/fetch_feeds.py. The front end shows Conflict as Security, Shipping as
 // Maritime and Markets as Macro and markets. A headline that matches none is "Other", not Diplomacy.
 const TAGS = [["Conflict", /\b(strike\w*|attack\w*|missile\w*|drone (?:strike|attack)s?|drones? (?:hit|struck|intercepted)|kill\w*|war\b|military|clash\w*|troops|bomb\w*|raid\w*|IDF|IRGC|UNIFIL|peacekeeper\w*|disarm\w*|casualt\w*|hostage\w*|intercept\w*|shelling|airspace|spy|espionage|navy|armed|fighter\w*|insurgent\w*|air defen[cs]e\w*|offensive\w*|heavy losses|mercenar\w*|militia\w*|settlers?|settler violence|smuggl\w*|security forces|Gaza force|stabili[sz]ation force|ISF|scorched earth|insurgency|ambush\w*)\b/gi],
@@ -791,11 +806,12 @@ const infrastructureDecision = title => INFRASTRUCTURE_ASSET.test(title) && INFR
 export function relevanceDecision(title, source = "", url = "", summary = "") {
   const name = String(source).replace(" (via Google News)", "");
   const base = ALIAS[name] || name;
-  const t = String(title).replace(AHRAM_SUFFIX, "").trim();
+  let t = String(title).replace(AHRAM_SUFFIX, "").trim();
   if (sportsFeature(t)) return [false, "sports"];
   if (GENERIC_HEADLINE.test(t)) return [false, "generic"];
-  if (ACCIDENT.test(t)) return [false, "accident"];
-  const exc = EXCEPTION.test(t);
+  if (ACCIDENT.test(t) && !SECURITY.test(t)) return [false, "accident"];
+  t = t.replace(SIDE_WORD, "");
+  const exc = EXCEPTION.test(t) || ARMED.test(t);
   if (HARD_EXCLUDE.test(t) && !exc) return [false, "hard_exclude"];
   let path = "";
   try { path = new URL(url).pathname; } catch { /* no usable URL */ }
@@ -806,13 +822,13 @@ export function relevanceDecision(title, source = "", url = "", summary = "") {
     return [false, "no_title_anchor"];
   }
   let score = 0;
-  if (STRONG.test(t)) score += 3;
+  if (STRONG.test(t) || ARMED.test(t)) score += 3;
   if (MEDIUM.test(t)) score += 2;
   if (CONFLICT_ACTOR.test(t)) score += 3; else if (state) score += 1;
   if (summary && (STRONG.test(summary) || MEDIUM.test(summary))) score += 1;
   if (SOFT_FILLER.test(t) && !STRONG.test(t)) score -= 3;
   if (glob && !state) score += 1;
-  if (city && !state) score -= 2;
+  if (city && !state && !glob) score += ARMED.test(t) ? 1 : -2;
   if (LOCAL_MARKET.test(t) && (state || city)) score += 2;
   const threshold = STRICTEST.has(base) ? 4 : 3;
   if (score >= threshold) return [true, `score=${score}/thr=${threshold}`];
@@ -823,11 +839,48 @@ export const relevanceKeep = (title, source, url, summary) => relevanceDecision(
 
 // Theatre from the headline first. The summary is used only when the headline names no theatre but carries a
 // region anchor or a market-transmission term. No match falls back to the Gulf theatre.
-export function classifyTheatre(title, desc) {
-  let best = classify(title, THEATRES, "");
+export function classifyTheatre(headline, desc) {
+  const title = String(headline).replace(SIDE_WORD, "");
+  let best = classify(title, THEATRES, "") || classify(title, THEATRE_FALLBACK, "");
   if (!best && (STATE_ANCHOR.test(title) || CITY_ANCHOR.test(title) || TRANSMISSION.test(title))) best = classify(desc, THEATRES, "");
   if (/^UKMTO #?[\d-]+ · /.test(title)) return best === "redsea" || best === "nile" ? best : "hormuz";   // filed by its place
-  return best || (/\b(?:UKMTO|JMIC)\b/i.test(title) ? "hormuz" : "gulf");
+  if (best === "gulf" && (SHIP_HIT_AT_SEA.test(title) || MARITIME_OFFICE.test(title))) return "hormuz";
+  return best || (MARITIME_OFFICE.test(title) ? "hormuz" : "gulf");
+}
+
+// True when a story says nothing about risk in the theatre it is filed under. off_theatre() in scripts/fetch_feeds.py
+// explains the rule; tests/fixtures/story-theatre.json is run against both.
+const MARITIME_OFFICE = new RegExp(String.raw`\b(?:UKMTO|JMIC)\b`, "i");
+const ATTACK_CONTEXT = new RegExp(String.raw`\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush|shelling|strike[sd]?)\w*\b`, "i");
+const ROAD_INCIDENT = new RegExp(String.raw`\b(?:(?:bus|truck|lorry|vehicle|car|van|road|traffic|highway|motorway)(?:[- ](?:bus|truck|lorry|car|van))?\s+(?:collision|crash(?:es)?|accident|pile-?up)|(?:road|highway|street)\s+accident|(?:lorry|bus|truck)\s+(?:hits|collides with|crashes into)\s+(?:a\s+)?(?:bus|truck|lorry|car|van))\b`, "i");
+const CIVIL_DISASTER = new RegExp(String.raw`\b(?:(?:building|storey|story|roof|bridge|wall|mine|shaft|tunnel|crane)\s+(?:partially\s+)?collaps\w*|miners?\s+(?:killed|trapped|dead|die)\b.{0,35}\b(?:collapse|shaft|mine)|industrial\s+accident)\b`, "i");
+const GULF_CITY = new RegExp(String.raw`\b(?:Dubai|Abu Dhabi|Sharjah|Ajman|Ras Al Khaimah|Jeddah)\b`, "i");
+const MIDEAST_ENERGY = new RegExp(String.raw`^(?=.*\b(?:Middle East|Mideast|Gulf)\b)(?=.*\b(?:oil|crude|LNG|shipping|freight|econom\w*)\b)`, "i");
+const DIASPORA = new RegExp(String.raw`\b(?:Somali|Syrian|Iranian|Yemeni|Sudanese|Iraqi|Lebanese|Palestinian|Libyan|Egyptian|Turkish|Ethiopian|Eritrean)s? (?:refugees?|immigrants?|migrants?|asylum[- ]seekers?|nationals?|students?|deportation)\b|\b(?:Somalis|Syrians|Iranians|Yemenis|Iraqis|Palestinians|Libyans|Egyptians|Sudanese|Lebanese)\b`, "gi");
+const HOST_COUNTRY = new RegExp(String.raw`\b(?:US|U\.S\.|Washington|Trump\w*|Rubio|ICE|federal judges?|Minnesota|UK|Britain|British|Home Office|German\w*|Swed\w*|Danish|Denmark|Austria\w*|Dutch|Netherlands|France|French|Canad\w*|Australia\w*)\b`);
+const PROTECTED_STATUS = new RegExp(String.raw`\btemporary protected status\b`, "i");
+const EXPULSION = new RegExp(String.raw`\b(?:deport\w*|leave (?:the )?US|protected status|residency|expel\w*|expulsions?|resettl\w*|remov(?:e|es|al)|green cards?|lawsuits?|judges?|courts?)\b`, "i");
+const ROAD_TOLL = new RegExp(String.raw`\broad (?:accidents?|deaths?|crashes)\b`, "i");
+const GRAVE = new RegExp(String.raw`\b(?:kill\w*|massacre\w*|war|coup|famine|explosions?|blasts?|attack\w*|struck|strikes?)\b`, "i");
+const OFF_TOPIC = new RegExp(String.raw`\bWorld Cup (?:berth|qualif\w*|place|spot|squad|draw)\b|\b(?:FA|football) chief\b|\b(?:30 under 30|40 under 40)\b|\bbest cit(?:y|ies)\b|\b(?:maturity|open data|happiness|quality of life) index\b|\branks? (?:first|second|third|\w+th) (?:globally|worldwide|in the world)\b|\brise in (?:the )?global rankings\b|\bin just \w+ minutes\b|\bpurple gold\b|\bcommemorative\b|\bresidency through investment\b|\bas speaker at\b|\bto take cent(?:er|re) stage at\b|\byears (?:of broadcasting|on air)\b|\bRadio Dabanga(?:['’]s role| brings| marks)\b|^Dabanga \d+:|\bbrings? \w+['’]s legacy to\b|\bopera\b|\bkeffiyeh\b|\bTV (?:series|producer|drama)\b|\bhandi?crafts?\b|\bAramaic\b|\bYalda\b|\bfeast of\b|\bUNESCO (?:World )?Heritage\b|\bnature reserves?\b|\bluxury\b|\bwanted (?:by Interpol|suspects and violators|for sexual)\b|\bsexual assaults? on minors\b|\bholiday destination\b|\bDestination Red Sea\b`, "i");
+function theatreMatched(title, desc) {
+  if (classify(title, THEATRES, "") || classify(title, THEATRE_FALLBACK, "") || MARITIME_OFFICE.test(title)) return true;
+  return Boolean(classify(desc || "", THEATRES, "")) && (STATE_ANCHOR.test(title) || CITY_ANCHOR.test(title) || TRANSMISSION.test(title));
+}
+function foreignCase(title) {
+  if (HOST_COUNTRY.test(title) && PROTECTED_STATUS.test(title)) return true;
+  const rest = title.replace(DIASPORA, "");
+  if (rest === title || !HOST_COUNTRY.test(title) || !EXPULSION.test(title) || EXCEPTION.test(title)) return false;
+  return !(STATE_ANCHOR.test(rest) || CITY_ANCHOR.test(rest));
+}
+export function offTheatre(headline, desc = "") {
+  const title = String(headline || "").slice(0, 300), plain = title.replace(SIDE_WORD, "");
+  if (!(theatreMatched(plain, desc) || STATE_ANCHOR.test(plain) || GULF_CITY.test(title) || MIDEAST_ENERGY.test(title))) return true;
+  if (foreignCase(title) && !ARMED.test(title)) return true;
+  if (SECURITY.test(title) || ATTACK_CONTEXT.test(title.replace(new RegExp(ACCIDENT, "gi"), ""))) return false;
+  if (ACCIDENT.test(title) || ROAD_TOLL.test(title)) return true;
+  if (!ATTACK_CONTEXT.test(title) && (ROAD_INCIDENT.test(title) || CIVIL_DISASTER.test(title))) return true;
+  return OFF_TOPIC.test(title) && !(EXCEPTION.test(title) || GRAVE.test(title));
 }
 
 const LIVE_COVERAGE_PATH = /\/live(?:\/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)/i;
@@ -870,13 +923,12 @@ export function wireItems(feed, entries, now = Date.now()) {
     const snippet = name === "GN" || !e.snippet ? "" : wireSummary({...e,desc:e.snippet},400);
     if (!title || NON_ENGLISH_SCRIPT.test(title) || !editorialKeep(title, source) || wireNoise(title, lab) || (summary && PODCAST_SUMMARY.test(summary)) || !relevanceKeep(title, source, e.link, summary)) continue;
     const proceedings = judicialFollowup(title);
-    const attackCtx = /\b(?:airstrike|drone|attack|missile|bomb|ramming|gunfire|ambush|shelling|strike[sd]?)\w*\b/i.test(title);
-    const collision = !attackCtx && /\b(?:(?:bus|truck|lorry|vehicle|car|van|road|traffic|highway|motorway)(?:[- ](?:bus|truck|lorry|car|van))?\s+(?:collision|crash(?:es)?|accident|pile-?up)|(?:road|highway|street)\s+accident|(?:lorry|bus|truck)\s+(?:hits|collides with|crashes into)\s+(?:a\s+)?(?:bus|truck|lorry|car|van))\b/i.test(title);
-    const collapse = !attackCtx && /\b(?:(?:building|storey|story|roof|bridge|wall|mine|shaft|tunnel|crane)\s+(?:partially\s+)?collaps\w*|miners?\s+(?:killed|trapped|dead|die)\b.{0,35}\b(?:collapse|shaft|mine)|industrial\s+accident)\b/i.test(title);
+    const attackCtx = ATTACK_CONTEXT.test(title);
+    const collision = !attackCtx && ROAD_INCIDENT.test(title), collapse = !attackCtx && CIVIL_DISASTER.test(title);
     const tag = proceedings ? "Politics" : (collision || collapse) ? "Humanitarian" : infrastructureDecision(title) ? "Markets" : classify(title, TAGS, "Other");
     rows.push({t: new Date(t).toISOString(), publishedAt: new Date(t).toISOString(), title, source, label: lab, grade: gr || "C3",
       url: e.link, theatre: classifyTheatre(title, summary), tag, weight: tag === "Conflict" && /^[AB]/.test(gr || "") ? 2 : 1,
-      summary, ...((proceedings || collision || collapse) && {severity:2}), ...(snippet ? {snippet} : {}), alsoReportedBy: [], auto: true, edge: true});
+      summary, ...((proceedings || collision || collapse) && {severity:2}), ...(offTheatre(title, summary) && {offTheatre:true}), ...(snippet ? {snippet} : {}), alsoReportedBy: [], auto: true, edge: true});
   }
   return rows;
 }

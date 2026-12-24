@@ -106,7 +106,7 @@ window.MENA_MAP_DATA = (() => {
     ["Yemen", 47.50, 15.60, "Yemeni", "Houthi", "Houthis", "اليمن", "الحوثي"],
     ["Syria", 38.99, 34.80, "Syrian", "سوريا"],
     ["Lebanon", 35.86, 33.85, "Lebanese", "UNIFIL", "لبنان"],
-    ["Israel", 34.85, 31.40, "Israeli", "IDF", "Netanyahu", "إسرائيل"],
+    ["Israel", 34.85, 31.40, "Israeli", "IDF", "Eisenkot", "Netanyahu", "إسرائيل"],
     ["Palestine", 35.20, 31.90, "Palestinian", "Hamas", "فلسطين"],
     ["Jordan", 36.24, 30.59, "Jordanian", "الأردن"],
     ["Egypt", 30.80, 26.80, "Egyptian", "مصر"],

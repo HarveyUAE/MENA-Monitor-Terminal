@@ -547,5 +547,266 @@
   "expect": "keep",
   "editorLabel": "relevant",
   "prototypeReason": "score=6/thr=3"
+ },
+ {
+  "title": "Jordan: Woman dies after being attacked by runaway horse, owner jailed",
+  "source": "Gulf News",
+  "url": "https://gulfnews.com/world/mena/jordan-woman-dies-after-being-attacked-by-runaway-horse-owner-jailed-1.500794897",
+  "summary": "",
+  "expect": "drop",
+  "editorLabel": "animal attack",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Father, mother and son killed in gas leak tragedy in Egypt",
+  "source": "Gulf News",
+  "url": "https://gulfnews.com/world/mena/father-mother-and-son-killed-in-gas-leak-tragedy-in-egypt-1.500793666",
+  "summary": "",
+  "expect": "drop",
+  "editorLabel": "domestic accident",
+  "prototypeReason": ""
+ },
+ {
+  "title": "US DOJ closes probe into small coffee shop chain that barred pro-Israel lawmaker",
+  "source": "Reuters (via Google News)",
+  "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQc0xpZHd4OEVkQWJMSlJZalhDejR1VmdORjhxcU1XNWlLbWhsQm0teDhZMHlEQU92UmYzLXdieDF0M1ZVYlBiWkJxTWhoUEdEY1NQMXNmNkFzd3d6cjdNVVlESHRJT2d5anlkcGRDcjgxNmhabXkxclBLLXVKSGE0RmFuNENsS084eXZmX2h5M1Q3OV85bFlnY2lmR3RxWVdHdkFXclBkY21Qd25YNU1oYjU3N1RTOC15T0MxdkxNNUlPeFhEcVNQc0hRdVV1dw?oc=5",
+  "summary": "",
+  "expect": "drop",
+  "editorLabel": "US domestic story; \"pro-Israel\" names a side, not a place",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Outgoing US lawmaker accuses pro-Israel lobby of spending $30 million to defeat him",
+  "source": "Anadolu Agency",
+  "url": "https://www.aa.com.tr/en/americas/outgoing-us-lawmaker-accuses-pro-israel-lobby-of-spending-30-million-to-defeat-him/4164666",
+  "summary": "",
+  "expect": "drop",
+  "editorLabel": "US domestic story",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Kuwait Court upholds death sentence for Pakistani who killed father after smoking reprimand",
+  "source": "Arab Times",
+  "url": "https://www.arabtimesonline.com/news/kuwait-court-upholds-death-sentence-for-pakistani-who-killed-father-after-smoking-reprimand/",
+  "summary": "",
+  "expect": "drop",
+  "editorLabel": "family crime",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Omani university female student killed in car crash on way to exam",
+  "source": "Gulf News",
+  "url": "https://gulfnews.com/world/gulf/oman/omani-university-female-student-killed-in-car-crash-on-way-to-exam-1.500793963",
+  "summary": "",
+  "expect": "drop",
+  "editorLabel": "road accident",
+  "prototypeReason": ""
+ },
+ {
+  "title": "IRGC downs 60th US MQ-9 drone near Jask",
+  "source": "IRNA",
+  "url": "https://en.irna.ir/news/86357968/IRGC-downs-60th-US-MQ-9-drone-near-Jask",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "military incident",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Hezbollah Suspends Lebanon Protests for Christmas Holiday",
+  "source": "Asharq Al-Awsat",
+  "url": "https://english.aawsat.com/node/5356368",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "political unrest",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Jordan executes nine convicted of terrorism offences",
+  "source": "France 24",
+  "url": "https://www.france24.com/en/middle-east/20261221-jordan-executes-nine-convicted-of-terrorism-offences",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "security",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Israeli drone strikes kill three in Gaza: civil defense, hospital",
+  "source": "Arab News (via Google News)",
+  "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeW9fYjlIaVl3SGhBMEQtbnpTNUw2dnVJbWxaM3h2Tk5iM1Q5dVNmdmp3bHg5cUlsVXl4ZXAwRkM3dGdlN29ibW13MVhwOXZmdnhXR3pyZXNzQk9iNWZLN1FFcXFFd0twclpYVklscEVGMGtIUkVqUmJ6enVJVjVIbC1pT0o1MkduUm9WQUVQNEl1RGJSUTl1UmFFemlLb0Y5MkEyck43cG8wQmRk?oc=5",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "strike with casualties",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Iran: Family of four killed in air crash near Mashhad",
+  "source": "Reuters",
+  "url": "https://example.com/iran-family-of-four-killed-in-air-crash-near-mashhad",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "a plane crash is not a road accident",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Anti-Israel protest turns violent in Tehran as police open fire",
+  "source": "Reuters",
+  "url": "https://example.com/anti-israel-protest-turns-violent-in-tehran-as-police-open-fire",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "the place is named besides the side",
+  "prototypeReason": ""
+ },
+ {
+  "title": "Five US soldiers killed in Black Hawk crash in Iraq",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-0/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Hezbollah commander killed in car crash after Israeli drone strike in Lebanon",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-1/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Family of seven killed as Israeli strike causes gas leak in Khan Younis",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-2/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Iranian minister killed in chopper crash near Azerbaijan border",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-3/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Iranian fast craft swarm US destroyer near Hormuz",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-4/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Shelling kills 12 at feast of Nativity service in Syria",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-5/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Car bomb kills 20 near UNESCO heritage site in Damascus",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-6/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "CENTCOM says three US soldiers killed in drone attack on base",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-7/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Saudi oil terminal hit by missiles as tankers wait off the coast",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-8/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "UK has no plans to sanction pro-Israel settler group Shivat Zion",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-9/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Anti-Israel protesters storm embassy in Amman",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-10/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Hormuz closed",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-11/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Khamenei dead",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-12/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Bushehr struck by missiles overnight",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-13/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "Homs mosque bombing kills 30",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-14/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "French court jails Syrians for plotting attack on embassy",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-15/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
+ },
+ {
+  "title": "F-16 crashed in the Middle East, US military says",
+  "source": "Reuters",
+  "url": "https://www.reuters.com/world/armed-event-16/",
+  "summary": "",
+  "expect": "keep",
+  "editorLabel": "relevant",
+  "prototypeReason": "score"
  }
 ]
