@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-24T08:15:50Z",
+ "generated": "2026-12-24T08:30:47Z",
  "alerts": [
+  {
+   "key": "877c4c4c22",
+   "eventId": "877c4c4c22",
+   "title": "Iran greenlit Hezbollah protests in Lebanon, pledged support against Israeli intervention - report",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR",
+    "LB",
+    "SA",
+    "US",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T08:16:44Z",
+   "updated": "2026-12-24T08:16:44Z",
+   "url": "https://www.jpost.com/middle-east/article-919214"
+  },
+  {
+   "key": "c76c148842",
+   "eventId": "c76c148842",
+   "title": "Qatar's State Minister Arrives in Erbil to Mediate Between Kurdistan Region and Baghdad",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T08:14:45Z",
+   "updated": "2026-12-24T08:14:45Z",
+   "url": "https://www.kurdistan24.net/en/story/962443/qatars-state-minister-arrives-in-erbil-to-mediate-between-kurdistan-region-and-baghdad"
+  },
   {
    "key": "25aa874803",
    "eventId": "25aa874803",
@@ -621,6 +687,37 @@
    "url": "https://www.newsofbahrain.com/en/article/turkey-and-saudi-arabia-explore-joint-fighter-jet-production"
   },
   {
+   "key": "36aa14fb68",
+   "eventId": "36aa14fb68",
+   "title": "Two Seafarers Injured in Houthi Strike on Jizan",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Maritime Executive"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T04:09:12Z",
+   "updated": "2026-12-24T04:09:12Z",
+   "url": "https://maritime-executive.com/article/two-seafarers-injured-in-houthi-strike-on-jizan"
+  },
+  {
    "key": "32faacbbf0",
    "eventId": "4a15354001",
    "title": "Iraq's southern oil exports continue despite attacks, sources say",
@@ -836,99 +933,6 @@
    "first": "2026-12-23T20:19:02Z",
    "updated": "2026-12-23T20:19:02Z",
    "url": "https://shafaq.com/en/Security/Egyptian-sailors-appeal-for-evacuation-after-drone-attack-on-oil-tanker-off-Iraq"
-  },
-  {
-   "key": "6d4a4d7403",
-   "eventId": "6d4a4d7403",
-   "title": "IRGC: Four tankers hit mines in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T19:56:42Z",
-   "updated": "2026-12-23T19:56:42Z",
-   "url": "https://shafaq.com/en/Middle-East/IRGC-Four-tankers-hit-mines-in-Hormuz"
-  },
-  {
-   "key": "8da97ff76c",
-   "eventId": "90223c213c",
-   "title": "Two oil tankers attacked off Iraq’s Basra port",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Shafaq News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T14:53:50Z",
-   "updated": "2026-12-23T19:56:04Z",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQkszaGdCeXNORzktc2VoR0hYWG1WY2xGcWYtRV94Z2hYRWE5YmJVY3AzdEtkVVQ0dnc4d19EVjRsNDhwcTdnMVQxbEdJUDBqaEg3a251VG1RcmlmN2R3QXVBSmVsbGh6VFZnblBxZzRlaUpmYlM5WEphbEkyR2Vqbm5mTWtVMzY0N2pFWXZUY0tOaHlt?oc=5"
-  },
-  {
-   "key": "60a1f18fa9",
-   "eventId": "60a1f18fa9",
-   "title": "US strike in Dhi Qar likely killed IRGC operators enabling Basra tanker attacks: Analyst",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T18:25:40Z",
-   "updated": "2026-12-23T18:25:40Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9KRUY3NTM1MDFnbmZsVGpRUWxBS09rTnlaM0lkbVA4ZDhOcF95UG9TUDJLWHNFYm02Wkp3Q0hCTnlRdHZhcGgteDhzaFg5REFYcnpFM1VGRTFUZWlHWU9HYWY5Yw?oc=5"
   }
  ]
 }
