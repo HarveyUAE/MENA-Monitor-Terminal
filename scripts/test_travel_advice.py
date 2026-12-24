@@ -80,8 +80,9 @@ class TravelAdvice(unittest.TestCase):
         self.assertEqual(status("algeria", [every + parts], "FCDO advises against: all travel to within 30km of Mali; all but essential travel to within 30km of Tunisia"), set(both))
         self.assertEqual(status("lebanon", [every + parts], "FCDO advises against all travel to Lebanon border areas"), {every + parts})
         # A warning that is only in the words is an unread answer, so the last one stays.
-        behind = {"alert_status": [], "parts": [{"slug": "warnings-and-insurance", "body": "FCDO advises against all but essential travel to Qatar."}]}
-        self.assertIsNone(advice.uk_status({**page("qatar", []), "details": behind}, "qatar"))
+        for words in ("FCDO advises against all but essential travel to Qatar.", "FCDO advises against: all travel to within 5km of the border"):
+            behind = {"alert_status": [], "parts": [{"slug": "warnings-and-insurance", "body": words}]}
+            self.assertIsNone(advice.uk_status({**page("qatar", []), "details": behind}, "qatar"), words)
 
     def test_a_slip_in_the_feed_is_not_a_change_of_advice(self):
         first = advice.refresh(None, fetcher(), NOW)

@@ -114,7 +114,7 @@ def uk_status(page, slug):
     if page.get("base_path") != "/foreign-travel-advice/" + slug or not isinstance(status, list) or not date:
         return None
     text = warning_text(details)
-    if set(status) - UK_STATUS or not status and re.search(rf"\badvises? against all (?:but essential )?travel (?:to|in):? .{{0,60}}?(?:{uk_name(slug)})\b", text, re.I):
+    if set(status) - UK_STATUS or not status and re.search(rf"\badvises? against:? all (?:but essential )?travel (?:to|in):? (?:within \d|.{{0,60}}?(?:{uk_name(slug)})\b)", text, re.I):
         return None   # an unknown warning, or one only in the words, must not read as "no warning"
     if "avoid_all_travel_to_whole_country" not in status:   # that one already covers everything
         status = full_status(status, text, uk_name(slug))
