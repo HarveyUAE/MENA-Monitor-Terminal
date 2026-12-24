@@ -16,7 +16,7 @@
   const COLLAPSED_ROWS = 6;
   const MAX_WIRE_CHANGES = 5;
   const GCC = new Set(["AE", "SA", "QA", "KW", "OM", "BH"]);
-  const collapsedRows = () => (window.matchMedia?.("(max-width: 760px)").matches ? 4 : COLLAPSED_ROWS);
+  const collapsedRows = () => (window.matchMedia?.("(max-width: 839px)").matches ? 4 : COLLAPSED_ROWS);
 
   const arr = v => (Array.isArray(v) ? v : []);
   const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -34,9 +34,8 @@
   const WEP = [[95, "Almost certain"], [80, "Very likely"], [55, "Likely"], [45, "Roughly even chance"], [20, "Unlikely"], [5, "Very unlikely"], [1, "Almost no chance"]];
   const bandIdx = p => { const n = Math.max(1, Math.min(99, Number(p) || 0)); const i = WEP.findIndex(w => n >= w[0]); return i < 0 ? WEP.length - 1 : i; };
   const GRADE_R = { A: "completely reliable", B: "usually reliable", C: "fairly reliable", D: "not usually reliable", E: "unreliable", F: "reliability cannot be judged" };
-  const GRADE_C = { 1: "confirmed", 2: "probably true", 3: "possibly true", 4: "doubtful", 5: "improbable", 6: "cannot be judged" };
   const gradeOf = v => (/^[A-F][1-6]$/.test(String(v || "").trim().toUpperCase()) ? String(v).trim().toUpperCase() : "");
-  const gradeTitle = g => `Evidence grade ${g}: source ${GRADE_R[g[0]]}, information ${GRADE_C[g[1]]}`;
+  const gradeTitle = g => `Publisher grade ${g}: ${GRADE_R[g[0]]}. This report was not assessed separately.`;
   const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Dubai" });
   const isoFmt = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Dubai" });
   const clockFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
@@ -789,7 +788,7 @@
     const m = digestModel();
     const sec = (head, rows, empty) => `<h2>${esc(head)}</h2>${rows.length ? `<ul>${rows.map(r => `<li>${esc(r.text)}${r.url ? `<br><a href="${esc(r.url)}">${esc(r.url)}</a>` : ""}</li>`).join("")}</ul>` : `<p>${esc(empty)}</p>`}`;
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MENA Monitor digest</title>
-      <style>body{font:13px/1.45 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:18px}h2{font-size:13px;letter-spacing:.06em;margin:18px 0 6px;border-bottom:1px solid #999}ul{padding-left:18px}li{margin:4px 0}a{color:#111;word-break:break-all;font-size:11px}p{margin:4px 0}</style></head>
+      <style>body{font:14px/1.35 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:20px}h2{font-size:14px;letter-spacing:.06em;margin:16px 0 6px;border-bottom:1px solid #999}ul{padding-left:16px}li{margin:4px 0}a{color:#111;word-break:break-all;font-size:11px}p{margin:4px 0}</style></head>
       <body><h1>${esc(m.title)}</h1><p>Generated ${esc(m.generated)}. Desk-derived lines are marked Automated with the date of the underlying run.</p>
       ${sec("Changes", m.lines.changes, "No material change.")}${sec("Top 5 events", m.lines.events, "No events in the period.")}${sec("Next 7 days", m.lines.next, "No dated items in the next 7 days.")}${sec("My watchlist", m.lines.watch, "No hits or watchlist is empty.")}</body></html>`;
   }

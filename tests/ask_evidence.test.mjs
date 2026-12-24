@@ -74,3 +74,23 @@ test("a date that matches the cited record does not count as an unsupported figu
   for(const ok of ["2 tankers hit mines on 22 Dec 2026 [1].","Tankers hit mines on 23 December [1].","Tankers hit mines on December 22, 2026 [1].","Tankers hit mines, 2026-12-22T21:51:00Z [1]."])assert.equal(warnings(ok),0,ok);
   for(const bad of ["Tankers hit mines on 21 Dec 2026 [1].","Tankers hit mines on 22 Dec 2025 [1].","3 tankers hit mines on 22 Dec 2026 [1]."])assert.equal(warnings(bad),1,bad);
 });
+
+test("the desk's facts and the exposure table reach an answer with their sources",()=>{
+  const {deskRecords,pack,validate:check}=globalThis.MenaEvidence;
+  const now=Date.parse("2026-12-24T14:00:00Z");
+  const row=(topic,status,text)=>({topic,theatre:"hormuz",status,now:text,before:"",changedAt:"2026-12-24T12:00:00Z",
+    refs:[{url:"https://example.com/"+topic,publisher:"Reuters"}]});
+  const facts={version:1,generatedAt:"2026-12-24T13:00:00Z",facts:[row("a","confirmed","A tanker was hit."),row("b","disputed","Iraq gave 2 accounts.")]};
+  const exposure={version:1,year:2025,unit:"mb/d",asOf:"2026-02",source:{publisher:"IEA",url:"https://www.iea.org/x"},
+    countries:[{name:"Kuwait",crude:1.4,products:.97,total:2.37,bypass:"No bypass."}]};
+  const records=deskRecords(facts,exposure,"Who is exposed to Hormuz?",now);
+  assert.deepEqual(records.map(r=>r.k),["Desk fact","Desk fact","Structural exposure"]);
+  assert.equal(records[1].t,"Disputed: Iraq gave 2 accounts.");
+  assert.match(records[0].s,/MENA Monitor, from Reuters/);
+  const {refs}=pack(records);
+  assert.equal(check("Kuwait sent 2.37 mb/d through the strait in 2025 [3].",refs).warnings,0);
+  assert.equal(check("Kuwait sent 9.99 mb/d through the strait [3].",refs).warnings,1);
+  assert.equal(deskRecords(facts,exposure,"Egypt inflation?",now).length,2);
+  assert.deepEqual(deskRecords(facts,null,"Hormuz",now+6*3600e3),[]);
+  assert.deepEqual(deskRecords(null,null,"Hormuz",now),[]);
+});

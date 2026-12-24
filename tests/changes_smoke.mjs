@@ -1,6 +1,7 @@
 // Package B smoke: change log (menaSeen.v1 diff, mark reviewed, digest) and watchlist (menaWatchlist.v1).
 // Usage: node tests/changes_smoke.mjs [baseUrl] [outDir]   (serve the repo at baseUrl first)
 // Exit code = number of failed checks. Screenshots: changes-{desktop,mobile}.png, following-{desktop,mobile}.png
+import {openPanel, openMenu} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -21,7 +22,10 @@ const band = p => BAND_EDGES.filter(edge => p >= edge).length;
 const nudge = p => band(p + 1) === band(p) ? p + 1 : p - 1;
 const SEEN_ESC = Math.max(0, CUR_ESC - 8);
 const REDSEA = CUR_SCEN.redsea || { base: 49, esc: 37, settle: 14 };
-const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: SEEN_ESC, settle: 22 }, redsea: Object.fromEntries(Object.entries(REDSEA).map(([id, p]) => [id, nudge(p)])) }, scores: { KW: { o: 5.0, security: 5 } },
+// Kuwait's security score, two points from the published one, which a review can change on any day.
+const CUR_KW = (() => { try { return Number(JSON.parse(fs.readFileSync(ROOT_DIR + '/data/desk.json', 'utf8')).cols.scorecards.find(r => r[0] === 'latest')[1].countries.find(c => c.id === 'KW').security); } catch { return 7; } })();
+const SEEN_KW = CUR_KW > 2 ? CUR_KW - 2 : CUR_KW + 2;
+const SEEN = { at: Date.now() - 6 * 3600e3, scen: { iran: { base: 48, esc: SEEN_ESC, settle: 22 }, redsea: Object.fromEntries(Object.entries(REDSEA).map(([id, p]) => [id, nudge(p)])) }, scores: { KW: { o: 5.0, security: SEEN_KW } },
   theatres: {}, choke: {}, regwire: [], records: [], alerts: [], cal: [] };
 const LAST_DAY_RECORDS = [
   { id: '11111111111111111111', title: 'Recent UKMTO advisory', hours: 2 },
@@ -31,6 +35,7 @@ async function openDesk(page) {
   const desk = page.locator('#todayDesk');
   // The old "More panels" drawer is hidden now; its useful panels sit on Today itself.
   if (await desk.count() && await desk.isVisible() && !await desk.evaluate(el => el.open)) await desk.locator(':scope > summary').click();
+  await openMenu(page, 'changesMenu'); // The log's tools sit in its 24h menu.
 }
 
 (async () => {
@@ -100,6 +105,7 @@ async function openDesk(page) {
       check(!/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
         firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
       'desktop: first visit uses a 24-hour window independent of wire catch-up time');
+      await openPanel(page, 'indicators');
       await page.locator('#todayWatchlist').getByRole('button', { name: 'Follow Strait of Hormuz', exact: true }).click();
       check(await page.evaluate(() => window.MenaFollowing.selectedTopics().includes('hormuz') &&
         document.activeElement.dataset.followTopic === 'hormuz' && document.activeElement.getAttribute('aria-pressed') === 'true'),
@@ -133,7 +139,7 @@ async function openDesk(page) {
     if (await more.count()) await more.click();
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
     check(rows.some(r => /Escalation/.test(r.t) && new RegExp(SEEN_ESC + '.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc ${SEEN_ESC} -> current % listed`);
-    check(rows.some(r => /Kuwait security/.test(r.t) && /5.*7/.test(r.t)), `${name}: seeded Kuwait security 5 -> 7 listed`);
+    check(rows.some(r => /Kuwait security/.test(r.t) && new RegExp(`${SEEN_KW}.*${CUR_KW}`).test(r.t)), `${name}: seeded Kuwait security ${SEEN_KW} -> ${CUR_KW} listed`);
     check(!rows.some(r => r.type === 'scen' && /Red Sea/.test(r.t)), `${name}: a 1 point move inside the same ICD 203 band is not a change`);
     const graded = await page.$$eval('#todayChanges .chg-row[data-type="scen"]', els => els.map(e => e.querySelector('.chg-grade')?.textContent || ''));
     check(graded.length > 0 && graded.every(g => /^[A-F][1-6]$/.test(g)), `${name}: scenario rows carry their evidence grade (${graded.join(',')})`);
@@ -167,6 +173,7 @@ async function openDesk(page) {
     await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ n: document.querySelectorAll('#todayChanges .chg-row').length, count: window.MenaChanges.count(), ev: window.__chg, empty: document.querySelector('#todayChanges .chg-empty')?.textContent || '', seen: JSON.parse(localStorage.getItem('menaSeen.v1')) }));
     check(after.n === 0 && after.count === 0 && /No material change/.test(after.empty), `${name}: after Mark all reviewed the log is empty`);
+    await openPanel(page, 'indicators');
     check(await page.locator("#todayWatchlist").isVisible(), name + " cleared log brings followed topics into view");
     check(await page.locator("#jumpChanges b").textContent() === "0", name + " reviewed count updates in the mobile shortcut");
     check(after.ev.includes(0) && after.seen?.scen?.iran?.esc != null, `${name}: mena:changes fired with 0 and baseline written`);

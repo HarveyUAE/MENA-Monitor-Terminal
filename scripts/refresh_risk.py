@@ -8,10 +8,11 @@ from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
 
+import facts
 import theatre_levels as levels
-from ai_drafts import DraftError, Models, extract_json, iso, now_utc, parse_time, tidy
+from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
-from fetch_feeds import held_news_urls, news_url_allowed, sports_feature, tag_geo
+from fetch_feeds import mentions_held, held_news_urls, news_url_allowed, sports_feature, tag_geo
 from scenario_shadow import evidence_for
 from theatre_merge import retire
 from sync_desk import _parse_ts, record_level_history, stamp_level_changes
@@ -20,10 +21,18 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".split())
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
 PROFILE_INTERVAL = timedelta(days=7)
+PROFILE_RETRY = timedelta(hours=6)
+ANALYSIS_METHOD = 2  # the same for every other review: raise it and each is done again once, whatever its age
+PROFILE_METHOD = 2   # raise it when the rules change enough that every profile should be reviewed again
 PROFILE_BATCH = 4
+# A review that failed waits this long, so an outage at the provider does not hold up every headline run and a reply that
+# keeps failing its checks does not keep the other reviews from their turn.
+FAILED_RETRY = timedelta(hours=1)
+MODEL_REVIEWS = ("regional", "countries", "profiles", "context", "chokepoints", "scenario_text")
 EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
                   "oilPrice": ("benefits", "mixed", "hurt")}
 CONTEXT_INTERVAL = timedelta(days=7)
+CONTEXT_RETRY = timedelta(days=1)
 CONTEXT_BATCH = 4
 STANCES = ("hawkish", "dovish", "neutral", "market")
 SUPPORTS = ("base", "esc", "settle", "none")
@@ -145,23 +154,36 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
     return bool(refs)
 
 
-def countries(old, reports, models, now):
+def countries(old, reports, models, now, kept=None):
+    """Review all 20 countries, five to a call. They are published together, so when the model stops answering, the
+    batches already reviewed go into ``NoReply.kept`` and come back as ``kept`` on the next run."""
     out = deepcopy(old)
+    kept = deepcopy(kept) if (kept or {}).get("asOf") == old["asOf"] else {"asOf": old["asOf"], "cards": {}, "used": []}
     cards = out["countries"]
     if len(cards) != 20 or {c["id"] for c in cards} != COUNTRIES:
         raise DraftError("Incomplete scorecard baseline")
-    used, supported, totals = [], 0, {}
+    done, used = kept["cards"], kept["used"]
     for start in range(0, len(cards), 5):
         batch = cards[start:start+5]
-        text, model = models.complete(country_prompt(batch, reports, out["anchors"]), max_tokens=12000)
+        if all(c["id"] in done for c in batch):
+            continue
+        try:
+            text, model = models.complete(country_prompt(batch, reports, out["anchors"]), max_tokens=12000, task="analysis")
+        except NoReply as error:
+            error.kept = kept if done else None
+            raise
         opinions = extract_json(text)["countries"]
-        used.append(model)
+        reviewed = {}
         for c in batch:
             before = sum(c[d]*out["weights"][d] for d in DIMS)
-            supported += update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
+            cited = update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
             after = sum(c[d]*out["weights"][d] for d in DIMS)
             c["trend"] = "up" if after > before else "down" if after < before else "flat"
-            totals[c["id"]] = round(after, 2)
+            reviewed[c["id"]] = {"card": deepcopy(c), "cited": cited, "total": round(after, 2)}
+        done.update(reviewed)
+        used.append(model)
+    cards[:] = [done[c["id"]]["card"] for c in cards]
+    supported, totals = sum(row["cited"] for row in done.values()), {key: row["total"] for key, row in done.items()}
     if supported < 15:
         raise DraftError("Insufficient country evidence")
     day = iso(now)[:10]
@@ -175,17 +197,70 @@ def countries(old, reports, models, now):
     return out
 
 
-def regional(snapshot, evidence, models, now):
+def newest(rows):
+    """The latest report that can stand alone, as a line that names its publisher."""
+    row = max(rows, key=lambda r: (levels.strong(r), r["publishedAt"]))
+    return f"{row['publisher']}: {row['title']}"
+
+
+def check_lines(result, cited_rows, models, store):
+    """Second reading of the new theatre lines against the reports they cite. A faulty line is corrected, or gives way to
+    the newest cited headline."""
+    reports, items = [], []
+    for key, rows in cited_rows.items():
+        first = len(reports) + 1
+        reports += rows
+        items.append((key, result[key]["line"], list(range(first, first + len(rows)))))
+    for key, (problem, fix) in facts.verify(models, items, reports, store).items():
+        good = fix and len(fix) <= 300 and levels.grounded(fix, cited_rows[key])
+        print(f"::notice::{key} line {'corrected' if good else 'replaced'}: {problem}")
+        result[key]["line"] = fix if good else newest(cited_rows[key])
+    rewrite_headlines(result, cited_rows, models, store)
+
+
+def rewrite_headlines(result, cited_rows, models, store):
+    """A theatre whose line failed the checks shows a bare headline, which says nothing of where things stand. Ask once more
+    for a line on those theatres only, and read it twice like the others. The headline stays if that fails too."""
+    bare = {key: rows for key, rows in cited_rows.items() if result[key]["line"] == newest(rows)}
+    if not bare:
+        return
+    data = {key: [{k: r[k] for k in ("publisher", "publishedAt", "title", "note")} for r in rows]
+            for key, rows in bare.items()}
+    try:
+        text, _ = models.complete(
+            "For each theatre write one line on where things stand now, for a news-risk site: what has happened over the days these reports "
+            "cover and what holds today, at most 280 characters. Do not repeat one headline. Use only these reports, and only numbers that "
+            "appear in them. Name the publisher of anything only one side claims.\n"
+            'Reply as {"lines":{"levant":"..."}}\nTheatres: ' + json.dumps(data, ensure_ascii=False), max_tokens=4000, task="summary")
+        replies = extract_json(text).get("lines")
+    except DraftError as error:
+        print(f"::notice::Headlines kept as theatre lines: {str(error)[:160]}")
+        return
+    reports, items = [], []
+    for key, rows in bare.items():
+        line = tidy(replies.get(key), 300) if isinstance(replies, dict) else ""
+        if line and levels.grounded(line, rows):
+            first = len(reports) + 1
+            reports += rows
+            items.append((key, line, list(range(first, first + len(rows)))))
+    faults = facts.verify(models, items, reports, store)
+    for key, line, _ in items:
+        if key not in faults:
+            result[key]["line"] = line
+            print(f"::notice::{key} line rewritten in place of a headline")
+
+
+def regional(snapshot, evidence, models, now, store=None):
     """Run the published criteria against the live baseline. Never copy shadow levels."""
     old = snapshot["theatres"]
     # Levels set under an earlier scale are not held or compared: the first review on a new scale starts clean.
     rescaled = snapshot.get("levelsMethod") != levels.METHOD
     if set(old) != set(levels.THEATRE_IDS):
         raise DraftError("Incomplete theatre baseline")
-    result, used = {}, []
+    result, used, cited_rows = {}, [], {}
     for start in range(0, len(old), levels.BATCH):
         keys = levels.THEATRE_IDS[start:start+levels.BATCH]
-        text, model = models.complete(levels.build_prompt(evidence, keys), max_tokens=24000)
+        text, model = models.complete(levels.build_prompt(evidence, keys), max_tokens=24000, task="analysis")
         proposals = levels.read_reply(text, keys)
         used.append(model)
         for key in keys:
@@ -202,18 +277,25 @@ def regional(snapshot, evidence, models, now):
                 result[key] = dict(prior, basis="structural", assessedAt=prior.get("assessedAt", snapshot["updated"]))
                 continue
             new = assessed["level"]
-            line = levels.optional_fields(proposal, lookup)["line"] or refs[0]["title"]
+            line = levels.optional_fields(proposal, lookup)["line"] or newest(refs)
+            cited_rows[key] = refs
             result[key] = dict(level=new, lastMet=assessed["lastMet"], assessedAt=iso(now),
                                line=line, reasons=assessed["reasons"], refs=[source(r) for r in refs],
                                trend="flat" if rescaled else "up" if new > prior["level"] else "down" if new < prior["level"] else "flat")
     if sum(v.get("assessedAt") == iso(now) for v in result.values()) < len(result) * 3 // 4:
         raise DraftError("Insufficient regional evidence")
+    check_lines(result, cited_rows, models, store or {})
     if rescaled:
         for row in result.values():
             row.pop("prev", None)
             row.pop("changedAt", None)
         snapshot = dict(snapshot, levelsMethod=levels.METHOD, levelsMethodAt=iso(now))
     return dict(snapshot, theatres=result, levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
+
+
+LASTING = """This text stays on the site for a week, so describe the situation, not the day: no daily price, no count that
+changes from day to day, and no "today" or "this week". Give the date of an event you mention.
+"""
 
 
 def profile_prompt(profiles, reports):
@@ -232,19 +314,51 @@ Every number you write must appear in the reports you cite. For each country ret
   or hurt; then a colon and a short reason, at most 160 characters each;
 - watch: three or four short items, at most 110 characters each, to watch in the coming weeks;
 - actors: the stance of every prior key actor by its position in the prior list (0 first), at most 150 characters;
+- offices: only for a prior key actor whose office has changed hands or whose role has changed, by the same position, the
+  person or body now in that place: name (with the title) and role, both as the reports have them. Otherwise empty;
 - moves: a why for every prior "what moves it" row by its position, at most 200 characters;
 - economyNote: at most 240 characters on the economy, or empty if the reports say nothing new;
 - refs: the report ids you relied on.
 Return exactly {"profiles":{"AE":{"summary":"...","politics":"...","exposure":{"hormuz":"...","redsea":"...",
-"oilPrice":"..."},"watch":["..."],"actors":{"0":"..."},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
-Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
+"oilPrice":"..."},"watch":["..."],"actors":{"0":"..."},"offices":{"1":{"name":"Prime Minister ...","role":"..."}},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
+""" + LASTING + """Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+OFFICE = re.compile(r"\b(?:King|Emir|Sultan|President|PM|Prime Minister|Crown Prince|FM|Minister|Supreme Leader|Gen)\b")
+NOT_NAMES = frozenset("""king emir sultan president pm prime minister crown prince fm foreign defence defense finance interior supreme leader
+gen general caretaker acting interim deputy sheikh sheikha dr mr mrs governor speaker chief of the and al el bin bint ben ibn""".split())
+
+
+def name_words(name):
+    """The words that identify a person: no title, no particle and nothing in brackets."""
+    words = re.sub(r"\b(?:al|el)-", "", re.sub(r"\([^)]*\)", " ", str(name)).casefold())
+    return [w for w in re.findall(r"[^\W\d_][\w'’-]*", words) if w not in NOT_NAMES]
+
+
+def rename_actors(prof, offices, refs):
+    """Put the person now in office in place of a key actor who left it. The name must be in the cited reports. Only an entry
+    that names an office holder can change, and the newcomer's own entry, if there is one, goes."""
+    actors = prof.get("keyActors") or []
+    text = set(re.findall(r"\w+", " ".join(f"{r['title']} {r.get('note') or ''}" for r in refs).casefold()))
+    moved = []
+    for index, new in offices.items() if isinstance(offices, dict) else ():
+        if not (str(index).isdigit() and int(index) < len(actors) and isinstance(new, dict)):
+            continue
+        name, role, row = tidy(new.get("name"), 80), tidy(new.get("role"), 90), actors[int(index)]
+        words = name_words(name)
+        if role and len(words) >= 2 and set(re.findall(r"\w+", words[-1])) <= text and OFFICE.search(str(row.get("name"))):
+            moved.append((row, words, name, role))
+    changing = [row for row, *_ in moved]   # in a reshuffle the newcomer's old entry gets its own successor
+    for row, words, name, role in moved:
+        actors[:] = [a for a in actors if any(a is c for c in changing) or not set(words) <= set(name_words(a.get("name")))]
+        row.update(name=name, role=role)
 
 
 def update_profile(prof, opinion, rows, now, model):
     """Apply one country's reply to its profile in place. Returns True when the profile was reviewed.
 
     A field changes only when it is well formed and every number in it appears in the cited reports; any other
-    field keeps its prior text. The profile counts as reviewed only when its summary was rewritten from cited reports.
+    field is cleared, so older analysis never stands beside a new date. The profile counts as reviewed only when its summary was rewritten from cited reports.
     """
     if not isinstance(opinion, dict):
         return False
@@ -283,31 +397,60 @@ def update_profile(prof, opinion, rows, now, model):
             text = tidy(text, limit)
             if str(index).isdigit() and int(index) < len(rows_out) and isinstance(rows_out[int(index)], dict) and ok(text):
                 rows_out[int(index)][field] = text
+    rename_actors(prof, opinion.get("offices"), refs)
     note = tidy(opinion.get("economyNote"), 260)
     if ok(note):
         prof.setdefault("economy", {})["notes"] = note
     prof["sources"] = [{"t": f"{r['publisher']}: {r['title']}", "url": r["url"]} for r in refs[:6]]
-    prof.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now),
+    prof.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now), method=PROFILE_METHOD,
                 review={"by": model, "date": iso(now)[:10], "status": "Automated, no human review"})
     return True
 
 
+def profile_due(prof, now):
+    """A week after its last review, or at once when that review followed older rules, but not within a few hours of a try
+    that produced nothing usable."""
+    done, tried = _parse_ts(prof.get("assessedAt")), _parse_ts(prof.get("triedAt"))
+    current = done and now - done < PROFILE_INTERVAL and prof.get("method") == PROFILE_METHOD
+    return not current and not (tried and now - tried < PROFILE_RETRY)
+
+
 def profiles(rows, reports, models, now):
-    """Review every country profile with Gemini, in batches. Returns new rows; unreviewed profiles keep their text."""
+    """Review the country profiles that are due, in batches, oldest first. Returns new rows; unreviewed profiles keep
+    their text. When a later batch fails or time runs out, the batches already reviewed are kept."""
     out = deepcopy(rows)
     by_id = {key: prof for key, prof in out if isinstance(prof, dict)}
     if not by_id:
         raise DraftError("No country profiles")
-    keys = [k for k in by_id if reports.get(k)]
+    keys = sorted((k for k, prof in by_id.items() if profile_due(prof, now)), key=lambda k: by_id[k].get("assessedAt") or "")
+    for key in keys:
+        if not reports.get(key):
+            by_id[key]["triedAt"] = iso(now)
+    keys = [k for k in keys if reports.get(k)]
     reviewed = 0
     for start in range(0, len(keys), PROFILE_BATCH):
         batch = {k: by_id[k] for k in keys[start:start+PROFILE_BATCH]}
-        text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000)
-        replies = extract_json(text).get("profiles") or {}
+        try:
+            text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000, task="analysis")
+        except NoReply as error:
+            if not start:   # these wait like any other failed try, so the next run starts with the rest
+                for prof in batch.values():
+                    prof["triedAt"] = iso(now)
+                error.kept = out
+                raise
+            print(f"::notice::Profile review stopped after {start} of {len(keys)}: {str(error)[:160]}")
+            break
+        for prof in batch.values():
+            prof["triedAt"] = iso(now)
+        try:
+            replies = extract_json(text).get("profiles")
+        except DraftError as error:
+            print(f"::warning::Profiles {', '.join(batch)} kept: {str(error)[:160]}")
+            continue
         for key, prof in batch.items():
-            reviewed += update_profile(prof, replies.get(key), reports[key], now, model)
-    if reviewed < len(by_id) // 2:
-        raise DraftError(f"Only {reviewed} of {len(by_id)} profiles had cited reports")
+            reviewed += update_profile(prof, (replies if isinstance(replies, dict) else {}).get(key), reports[key], now, model)
+    if len(keys) > reviewed:
+        print(f"::warning::{len(keys) - reviewed} of {len(keys)} country profiles due were not updated")
     return out
 
 
@@ -321,12 +464,15 @@ change. Every number you write must appear in the reports you cite. For each the
 - view: two plain sentences, at most 420 characters: the overall judgment now and why, with a confidence word;
 - actors: every prior actor by position in the prior list (0 first), rewritten in your own words, each with aims,
   redlines and leverage of at most 150 characters; leave out an actor that no longer matters;
-- views: two or three differing readings from different reports: ref (one report id), view (at most 200
-  characters, what that report argues), stance (hawkish, dovish, neutral or market), supports (base, esc, settle or
-  none), confidence (low, moderate or high);
+- question: one question that every item in views answers differently, at most 140 characters and ending in a question
+  mark. Prefer reports that answer the same question. When they cover different events, return an empty string;
+- views: two or three readings from different reports: ref (one report id), view (at most 200 characters, the claim
+  that report makes), stance (hawkish when the report points to more force, dovish when it points to restraint or
+  talks, market when it is about prices or trade, otherwise neutral; judge the report, never the outlet), supports
+  (base, esc, settle or none), confidence (low, moderate or high);
 - refs: the report ids you relied on.
-Return exactly {"theatres":{"gulf":{"view":"...","actors":{"0":{"aims":"...","redlines":"...","leverage":"..."}},
-"views":[{"ref":1,"view":"...","stance":"market","supports":"base","confidence":"moderate"}],"refs":[1]}}}
+""" + LASTING + """Return exactly {"theatres":{"gulf":{"view":"...","actors":{"0":{"aims":"...","redlines":"...","leverage":"..."}},
+"question":"","views":[{"ref":1,"view":"...","stance":"market","supports":"base","confidence":"moderate"}],"refs":[1]}}}
 Theatres and evidence: """ + json.dumps(data, ensure_ascii=False)
 
 
@@ -364,25 +510,62 @@ def update_context(th, opinion, rows, now):
                       "evidence": tidy(row["title"], 200)})
     if len(views) >= 2:
         th["disagree"] = views[:3]
+        # Views are set against one another only when the reply names the question they share.
+        question = tidy(opinion.get("question"), 160)
+        if question.endswith("?") and levels.grounded(question, refs):
+            th["question"] = question
+        else:
+            th.pop("question", None)
     th.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now))
     return True
 
 
-def context(doc_ctx, evidence, models, now):
-    """Review every theatre's context with Gemini. Returns a new context document."""
+def context_due(theatres, now):
+    """The theatres whose context is a week old, or that the last round left out. One left out is tried once a day."""
+    stamps = {k: _parse_ts(t.get("assessedAt")) for k, t in theatres.items() if isinstance(t, dict)}
+    newest_round = max((s for s in stamps.values() if s), default=None)
+    out = []
+    for key, stamp in stamps.items():
+        tried = _parse_ts(theatres[key].get("triedAt"))
+        if (not stamp or now - stamp >= CONTEXT_INTERVAL or newest_round - stamp > CONTEXT_RETRY) \
+                and not (tried and now - tried < CONTEXT_RETRY):
+            out.append(key)
+    return out
+
+
+def context(doc_ctx, evidence, models, now, kept=None, due=None):
+    """Review the context of the theatres in ``due``, or of all. Returns a new context document. ``kept`` works as in countries()."""
     out = deepcopy(doc_ctx)
+    kept = deepcopy(kept) if (kept or {}).get("asOf") == doc_ctx.get("asOf") else {"asOf": doc_ctx.get("asOf"), "theatres": {}, "used": []}
     theatres = out.get("theatres") if isinstance(out.get("theatres"), dict) else {}
-    keys = [k for k, th in theatres.items() if isinstance(th, dict) and evidence.get(k)]
-    reviewed, used = 0, []
+    wanted = [k for k, th in theatres.items() if isinstance(th, dict) and (due is None or k in due)]
+    keys = [k for k in wanted if evidence.get(k)]
+    done, used = kept["theatres"], kept["used"]
     for start in range(0, len(keys), CONTEXT_BATCH):
-        batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH]}
-        text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000)
+        batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH] if k not in done}
+        if not batch:
+            continue
+        try:
+            text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000, task="analysis")
+        except NoReply as error:
+            error.kept = kept if done else None
+            raise
         used.append(model)
         replies = extract_json(text).get("theatres") or {}
         for key, th in batch.items():
-            reviewed += update_context(th, replies.get(key), evidence[key], now)
-    if reviewed < max(1, len(theatres) // 2):
+            cited = update_context(th, replies.get(key), evidence[key], now)
+            done[key] = {"theatre": deepcopy(th), "cited": cited}
+    theatres.update({key: row["theatre"] for key, row in done.items() if key in theatres})
+    reviewed = sum(row["cited"] for row in done.values())
+    if len(wanted) > len(theatres) // 2 and reviewed < max(1, len(theatres) // 2):
         raise DraftError(f"Only {reviewed} of {len(theatres)} theatres had cited reports")
+    for key in wanted:
+        if (done.get(key) or {}).get("cited"):
+            theatres[key].pop("triedAt", None)
+        else:
+            theatres[key]["triedAt"] = iso(now)
+    if not reviewed:
+        return out
     out.update(asOf=iso(now)[:10], review={"by": ", ".join(dict.fromkeys(used)), "date": iso(now)[:10],
                                           "status": "Automated, no human review"})
     return out
@@ -471,7 +654,7 @@ def chokepoints(snapshot, buckets, models, now):
     points = {k: v for k, v in points.items() if evidence[k]}
     if not points:
         raise DraftError("No chokepoint evidence")
-    text, model = models.complete(choke_prompt(points, evidence), max_tokens=10000)
+    text, model = models.complete(choke_prompt(points, evidence), max_tokens=10000, task="analysis")
     replies = extract_json(text).get("chokepoints") or {}
     done = sum(update_choke(point, replies.get(key), evidence[key], now) for key, point in points.items())
     if not done:
@@ -507,7 +690,8 @@ Return one JSON object with exactly these keys, shaped like {"cases":{"<case id>
 "impact":{"<key>":"..."},"signposts":[{"text":"...","status":"watch","ref":1}]}},"assumptions":{"<assumption id>":
 {"status":"holding","note":"...","ref":1}},"indicators":{"0":{"current":"...","status":"seen","ref":1}},
 "decisions":{"investors":["..."],"policy":["..."]},"keyDates":[{"date":"2027-01-15","label":"...","ref":1}],
-"confidence":"...","refs":[1]}. Scenario set: """ + json.dumps(frame, ensure_ascii=False)
+"confidence":"...","refs":[1]}.
+""" + LASTING + """Scenario set: """ + json.dumps(frame, ensure_ascii=False)
 
 
 def keyed(value, names=None):
@@ -606,7 +790,7 @@ def update_scenario_text(scen, reply, rows, now, model):
         if current and levels.grounded(current, [row]) and new.get("status") in INDICATOR_STATUS:
             ind.update(current=current, status=INDICATOR_STATUS[new["status"]], source=row["url"])
         else:
-            ind.update(current="No new report this week.", status="amber")
+            ind.update(current="Not updated in this review.", status="amber")
             ind.pop("source", None)
     decisions = reply.get("decisions") if isinstance(reply.get("decisions"), dict) else {}
     scen["decisions"] = {k: [t for t in (tidy(x, 240) for x in decisions.get(k) or [] if isinstance(x, str))
@@ -624,7 +808,7 @@ def update_scenario_text(scen, reply, rows, now, model):
         "Automated review of the past week's reports; see the cited sources."
     if isinstance(scen.get("ranges"), dict):
         scen["ranges"]["note"] = "Ranges for the end of the horizon under each case, fixed with the scenario framework."
-    scen.update(textAssessedAt=iso(now), textModel=model)
+    scen.update(textAssessedAt=iso(now), textModel=model, textMethod=ANALYSIS_METHOD)
     return True
 
 
@@ -637,12 +821,12 @@ def scenario_text(rows, buckets, models, now):
             continue
         fresh = _parse_ts(scen.get("textAssessedAt"))
         tried = _parse_ts(scen.get("textTriedAt"))
-        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL) or (tried and now - tried < SCENARIO_TEXT_RETRY):
+        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL and scen.get("textMethod") == ANALYSIS_METHOD) or (tried and now - tried < SCENARIO_TEXT_RETRY):
             continue
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
             continue
-        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000)
+        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000, task="analysis")
         try:
             passed = update_scenario_text(scen, extract_json(text), evidence, now, model)
         except DraftError as error:
@@ -730,8 +914,7 @@ def scenarios(rows, review, now):
 
 
 # The levels are the site's headline judgment, so they ask the strongest model first and fall back in order.
-LEVEL_MODELS = ("gemini-pro-latest", "gemini-flash-latest", "gemini-3.5-flash-lite")
-LEVEL_TIMEOUT = 150
+LEVEL_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest", "gemini-3.5-flash-lite")
 
 
 class strongest:
@@ -740,17 +923,21 @@ class strongest:
         self.models = models
 
     def __enter__(self):
-        self.held = getattr(self.models, "gemini_models", None), getattr(self.models, "timeout", None)
-        self.models.gemini_models, self.models.timeout = list(LEVEL_MODELS), LEVEL_TIMEOUT
+        self.held = getattr(self.models, "gemini_models", None)
+        self.models.gemini_models = list(LEVEL_MODELS)
         return self.models
 
     def __exit__(self, *_):
-        self.models.gemini_models, self.models.timeout = self.held
+        self.models.gemini_models = self.held
 
 
-def level_interval(snap):
-    """Four hours, or one when only a light model was free last time."""
-    return timedelta(hours=1 if "lite" in str(snap.get("levelsModel")) else 4)
+def level_interval(snap, store=None):
+    """Four hours, or one when only a light model was free last time or the news has reversed a published line."""
+    # A line the last review could not renew, for want of reports, would not be renewed by another one either.
+    overtaken = any(facts.reversed_since(store or {}, f"theatre:{key}", row["assessedAt"])
+                    for key, row in (snap.get("theatres") or {}).items()
+                    if isinstance(row, dict) and row.get("assessedAt") and row["assessedAt"] == snap.get("levelsAssessedAt"))
+    return timedelta(hours=1 if overtaken or "lite" in str(snap.get("levelsModel")) else 4)
 
 
 def refresh(data, models, now, holds):
@@ -763,34 +950,61 @@ def refresh(data, models, now, holds):
         raise DraftError("Held or stale evidence. Keeping prior release.")
     archive = read("wire-archive")
     snap = levels.snapshot_of(doc)
+    store = facts.load(data, now)
+    models.background = facts.block(store)
     score = dict(doc["cols"]["scorecards"])["latest"]
     scen_rows = doc["cols"].get("scenarios") or []
     prof_rows = doc["cols"].get("profiles") or []
     ctx_rows = doc["cols"].get("context") or []
     ctx_doc = dict(ctx_rows).get("theatres") if all(isinstance(r, list) and len(r) == 2 for r in ctx_rows) else None
-    # Only a Gemini review's own stamp counts, so text written before the switch is reviewed straight away.
-    ctx_stamps = [_parse_ts(t.get("assessedAt")) for t in ((ctx_doc or {}).get("theatres") or {}).values()
-                  if isinstance(t, dict) and t.get("assessedAt")]
-    ctx_stamp = iso(max(ctx_stamps)) if ctx_stamps else None
-    prof_stamps = [_parse_ts(p.get("assessedAt")) for _, p in prof_rows if isinstance(p, dict) and p.get("assessedAt")]
-    prof_stamp = iso(max(prof_stamps)) if prof_stamps else None
+    # Each theatre has its own clock. A Gemini review's own stamp counts, so text without one is reviewed straight away.
+    ctx_due = context_due((ctx_doc or {}).get("theatres") or {}, now)
+    ctx_stamp = None if ctx_due else iso(now)
+    prof_stamp = None if any(isinstance(p, dict) and profile_due(p, now) for _, p in prof_rows) else iso(now)
     scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
     scen_stamp = iso(min(scen_stamps)) if scen_stamps and None not in scen_stamps else None
     # A set still showing the pre-Gemini "where we are now" line is refreshed as soon as a review supplies one.
     shadow_path = data / "scenario-shadow.json"
     shadow = json.loads(shadow_path.read_text()) if shadow_path.exists() else {}
+    if mentions_held(shadow, holds):   # held since the review was written
+        shadow = {}
     # Due when any set's analysis is a week old, except a set that failed within the last six hours.
     text_due = [b for _, b in scen_rows if isinstance(b, dict)
-                and not (_parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
+                and not (b.get("textMethod") == ANALYSIS_METHOD and _parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
                 and not (_parse_ts(b.get("textTriedAt")) and now - _parse_ts(b["textTriedAt"]) < SCENARIO_TEXT_RETRY)]
     text_stamp = None if text_due else iso(now)
     if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
            for key, body in scen_rows):
         scen_stamp = None
+    # Each review is done again once when ANALYSIS_METHOD goes up. The scenario odds come from another job, so they wait for a
+    # review made after the odds now shown.
+    methods = doc.get("reviewMethods") if isinstance(doc.get("reviewMethods"), dict) else {}
+    made = _parse_ts(shadow.get("generatedAt"))
+    if methods.get("scenarios") != ANALYSIS_METHOD and made and scen_stamp and made > max(scen_stamps):
+        scen_stamp = None
     failed, model_runs = [], 0
+    waiting = {kind: at for kind, at in (doc.get("failedReviews") if isinstance(doc.get("failedReviews"), dict) else {}).items()
+               if _parse_ts(at) and now - FAILED_RETRY < _parse_ts(at) <= now}
+    # Finished parts of a review that ran out of time. A report withheld since then may be in them, so they are dropped.
+    drafts = doc.get("reviewDrafts") if isinstance(doc.get("reviewDrafts"), dict) else {}
+    if mentions_held(drafts, holds):
+        drafts = {}
+
+    def set_aside(kind, kept=None):
+        """Let the other reviews run for the next hour, and save what this one finished."""
+        failed.append(kind)
+        waiting[kind] = iso(now)
+        doc["failedReviews"] = waiting
+        if kept and kind == "profiles":
+            doc["cols"]["profiles"] = kept
+        elif kept:
+            drafts[kind] = kept
+            doc["reviewDrafts"] = drafts
+        write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
+
     for kind, baseline, stamp, interval in (
         ("regional", snap, (snap.get("levelsAssessedAt") or snap.get("updated"))
-         if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap)),
+         if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap, store)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
         ("profiles", None, prof_stamp, PROFILE_INTERVAL),
@@ -799,12 +1013,17 @@ def refresh(data, models, now, holds):
         ("scenario_text", None, text_stamp, SCENARIO_TEXT_INTERVAL),
     ):
         previous = _parse_ts(stamp)
+        if kind in ("regional", "countries", "context", "chokepoints") and methods.get(kind) != ANALYSIS_METHOD:
+            previous = None
         if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
                 or (kind == "profiles" and (not prof_rows or model_runs)) \
                 or (kind == "context" and (not ctx_doc or model_runs)) \
                 or (kind == "chokepoints" and (not snap.get("chokepoints") or model_runs)) \
                 or (kind == "scenario_text" and (not scen_rows or model_runs)):
             # Profiles wait for a run with no other model review, so one step stays inside its time limit.
+            continue
+        if kind in waiting:
+            print(f"{kind} review waits: the last try, at {waiting[kind]}, failed")
             continue
         try:
             model_runs += kind in ("regional", "countries", "profiles", "context", "chokepoints")
@@ -813,9 +1032,9 @@ def refresh(data, models, now, holds):
                 for key, rows in evidence.items():
                     evidence[key] = [r for r in rows if not sports_feature(r["title"])]
                 with strongest(models):
-                    new = regional(snap, evidence, models, now)
+                    new = regional(snap, evidence, models, now, store)
             elif kind == "countries":
-                new = countries(score, country_reports(feed, archive, now, holds), models, now)
+                new = countries(score, country_reports(feed, archive, now, holds), models, now, drafts.get(kind))
             elif kind == "profiles":
                 new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
             elif kind == "scenario_text":
@@ -829,7 +1048,8 @@ def refresh(data, models, now, holds):
             elif kind == "context":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 new = context(ctx_doc, {k: [r for r in rows if not sports_feature(r["title"])]
-                                        for k, rows in evidence.items()}, models, now)
+                                        for k, rows in evidence.items()}, models, now, drafts.get(kind),
+                              ctx_due if methods.get(kind) == ANALYSIS_METHOD else None)
             else:
                 new = scenarios(doc["cols"].get("scenarios") or [], shadow, now)
         except DraftError as error:
@@ -837,14 +1057,24 @@ def refresh(data, models, now, holds):
                 # The review runs every six hours; until a usable one exists the prior odds stand.
                 print(f"::notice::Scenario odds kept: {error}.")
                 continue
-            failed.append(kind)
+            set_aside(kind, getattr(error, "kept", None))
+            if isinstance(error, NoReply) and not getattr(models, "answered", 1):
+                print("::warning::No model answered in this run. Every review waits an hour.")
+                waiting.update(dict.fromkeys(MODEL_REVIEWS, iso(now)))
+                write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
             print(f"::warning::{kind} review rejected ({type(error).__name__}: {str(error)[:160]}). Keeping prior release.")
             continue
         except (KeyError, TypeError, ValueError, AttributeError) as error:
-            failed.append(kind)
+            set_aside(kind)
             print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
             continue
         prior = deepcopy(doc)
+        if drafts.pop(kind, None):
+            doc["reviewDrafts"] = drafts
+        if not doc.get("reviewDrafts"):
+            doc.pop("reviewDrafts", None)
+        methods[kind] = ANALYSIS_METHOD
+        doc["reviewMethods"] = methods
         if kind in ("scenarios", "profiles", "context", "scenario_text"):
             doc["cols"]["scenarios" if kind == "scenario_text" else kind] = [["theatres", new]] if kind == "context" else new
             write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)

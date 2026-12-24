@@ -14,7 +14,8 @@ def test_conditional_request_reuses_snapshot_then_forces_full_parse(monkeypatch)
     response.__enter__.return_value = response
     response.geturl.return_value = FEED[1]
     response.headers = {"ETag": '"123"'}
-    response.read.return_value = b"<rss><channel><item><title>Qatar</title><pubDate>2026-12-12T11:00:00Z</pubDate></item></channel></rss>"
+    page = b"<rss><channel><item><title>Qatar</title><pubDate>2026-12-12T11:00:00Z</pubDate></item></channel></rss>"
+    response.read1.side_effect = [page, b"", page, b""]
     requests = []
 
     def serve(request, timeout):
@@ -29,7 +30,7 @@ def test_conditional_request_reuses_snapshot_then_forces_full_parse(monkeypatch)
     for minutes in (0, 15, 60):
         assert f.collect(NOW + timedelta(minutes=minutes), health)[1:] == (1, 1)
         assert health[f.feed_key(FEED)]["unchanged"] == (minutes == 15)
-    assert response.read.call_count == 2
+    assert response.read1.call_count == 4
     assert requests[1].get_header("If-none-match") == '"123"'
 
 
@@ -324,3 +325,30 @@ def test_preview_separate_from_updates_and_withdrawals():
                     dict(snippet=row["snippet"] * 3 + " but this was denied.")):
         assert not publisher_previews([dict(row, **changes)], set())
     assert not publisher_previews([row, dict(row, title="Another story")], set())
+
+
+def test_a_republished_headline_is_not_a_second_newsroom():
+    from digest_quality import independent_sources
+    count = lambda *titles: len(independent_sources([{"source": f"Outlet {i}", "title": t} for i, t in enumerate(titles)]))
+    assert count("Gulf bourses end mixed as shipping risks weigh", "Mideast Stocks: Gulf bourses end mixed as shipping risks weigh") == 1
+    assert count("Qatar's Nakilat assesses damage after an LNG tanker hit in Gulf",
+                 "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf") == 1
+    assert count("Israeli strikes kill 5 people in southern Gaza overnight, medics say",
+                 "Israeli strikes kill 9 people in southern Gaza overnight, medics say") == 2
+    assert count("Two oil tankers attacked off Basra port amid Iraq tensions", "Two oil tankers attacked off Iraq's Basra port") == 2
+
+
+def test_ukmto_notices_are_filed_by_place_and_kept_apart():
+    place = lambda where: f.classify_theatre(f"UKMTO #260 · Attack · {where}", "")
+    assert [place(w) for w in ("Southern Red Sea", "Gulf of Aden", "Gulf of Oman", "Northern Arabian Gulf")] == ["redsea", "redsea", "hormuz", "hormuz"]
+    assert f.classify_theatre("Ship attacked, UKMTO says", "") == "hormuz"
+    assert f.conflict("UKMTO #259 · Attack · Northern Arabian Gulf", "UKMTO #264 · Attack · Northern Arabian Gulf")
+    assert not f.conflict("UKMTO #259 · Attack · Northern Arabian Gulf", "UKMTO #259 · Attack · Northern Arabian Gulf")
+
+
+def test_match_reports_are_not_strikes():
+    assert f.sports_feature("Football: Ronaldo strikes as Al Nassr win Saudi Super Cup")
+    assert f.sports_feature("Al-Hilal thrashes Al-Riyadh to seize outright Saudi Pro League lead")
+    for title in ("Football: 12 killed in stampede outside Baghdad stadium", "MSF condemns deadly drone attack on Sudan market, football pitch",
+                  "Arab League condemns strikes on Kuwait"):
+        assert not f.sports_feature(title)

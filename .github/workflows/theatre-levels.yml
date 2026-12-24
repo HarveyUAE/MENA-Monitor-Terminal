@@ -6,7 +6,7 @@ name: Shadow theatre levels and scenario review
 # rule-passing scenario review onto the scenario sets once a day.
 on:
   schedule:
-    - cron: "29 */6 * * *"
+    - cron: "29 0,3,6 * * *"  # once a day, before the morning brief; the later two only make up for a missed run
   workflow_dispatch:
     inputs:
       force:
@@ -21,10 +21,13 @@ concurrency:
   group: theatre-levels
   cancel-in-progress: false
 
+env:
+  AI_USAGE_DIR: data/ai-usage
+
 jobs:
   levels:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -34,6 +37,7 @@ jobs:
           python-version: "3.12"
       - name: Check theatre levels
         env:
+          AI_BUDGET_SECONDS: "800"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -45,6 +49,7 @@ jobs:
       - name: Review scenarios
         # Writes data/scenario-shadow.json; refresh_risk.py publishes it onto the scenarios once a day.
         env:
+          AI_BUDGET_SECONDS: "1200"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -57,6 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           for file in data/theatre-levels.json data/scenario-shadow.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done

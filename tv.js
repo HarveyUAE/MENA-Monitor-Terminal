@@ -299,11 +299,25 @@
     return card;
   }
   function stopCard() { try { st.cardStop?.(); } catch (e) { /* ignore */ } st.cardStop = null; st.cardPlaying = false; }
+  /* The card sits far down Today, and a stream uses about 36 MB a minute, so it starts by itself only once it is close
+     to the visible screen. Play starts it at once. */
+  let cardNear = typeof IntersectionObserver !== "function", cardWatched = null;
+  const cardWatcher = cardNear ? null : new IntersectionObserver((entries) => {
+    cardNear = entries.at(-1).isIntersecting;
+    if (cardNear) sync();
+  }, { rootMargin: "200px" });
+  function watchCard(box) {
+    if (!cardWatcher || cardWatched === box) return;
+    cardWatcher.disconnect();
+    cardNear = false;
+    cardWatcher.observe(cardWatched = box);
+  }
   function renderCardStage() {
     const box = $("tvCardStage");
     if (!box) return;
+    watchCard(box);
     stopCard();
-    if (shown(box) && canWatch(st.cardName)) return playCard();
+    if (cardNear && shown(box) && canWatch(st.cardName)) return playCard();
     stageCover(box, st.cardName, "", "data-tv-cardplay");
   }
   function playCard() {
@@ -427,7 +441,8 @@
     if (manual) { st.auto = false; savePrefs(); }
     const changed = name !== st.cardName;
     st.cardName = name;
-    if (changed || (manual && !st.cardPlaying)) renderCardStage();
+    if (manual && canWatch(name)) { if (changed || !st.cardPlaying) playCard(); }   // a reader's choice starts at once
+    else if (changed) renderCardStage();
     renderCardMeta(); renderCardLead(); renderCardHeads();
   }
   function applyScope(scope, { force = false } = {}) {
@@ -578,7 +593,7 @@
     const card = $("watchBroadcastCard");
     if (card?.dataset.tvReady) {
       if (!shown(card) && st.cardStop) renderCardStage();
-      else if (shown(card) && !st.cardStop && canWatch(st.cardName)) playCard();
+      else if (cardNear && shown(card) && !st.cardStop && canWatch(st.cardName)) playCard();
     }
     const wall = $("tvWallMount");
     if (wall?.dataset.tvReady && !shown(wall) && st.wallPlaying.some(Boolean)) { st.slots.forEach((_, i) => { if (st.wallPlaying[i]) renderSlotStage(i); }); }

@@ -37,10 +37,13 @@ concurrency:
   group: refresh-headlines
   cancel-in-progress: false
 
+env:
+  AI_USAGE_DIR: data/ai-usage
+
 jobs:
   headlines:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -64,6 +67,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         env:
+          AI_BUDGET_SECONDS: "190"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -77,6 +81,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         env:
+          AI_BUDGET_SECONDS: "120"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -90,6 +95,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         env:
+          AI_BUDGET_SECONDS: "120"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -114,9 +120,10 @@ jobs:
         run: python scripts/brief_fallback.py
       - name: Review regional levels, country scores and scenarios when due
         id: risk
-        timeout-minutes: 9
+        timeout-minutes: 12
         continue-on-error: true
         env:
+          AI_BUDGET_SECONDS: "640"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -126,6 +133,25 @@ jobs:
         run: python scripts/refresh_risk.py
       - name: Keep the brief's scenario odds and the Hormuz tile in step with their sources
         run: python scripts/brief_odds.py
+      - name: Label published texts that the news has overtaken
+        continue-on-error: true
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/facts.py --apply
+      - name: Record what changed around Hormuz (shadow, no model)
+        # Writes only data/hormuz-memory.json, which no page or prompt reads yet.
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/hormuz_memory.py
+      - name: Record which theatres had news worth a review (silent, no model)
+        # Writes only data/ai-modes.json. It steers no review yet.
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/ai_modes.py
       - name: Publish headlines and desk data
         run: |
           git config user.name "github-actions[bot]"
@@ -134,6 +160,9 @@ jobs:
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
+          if [ -f data/hormuz-memory.json ]; then git add data/hormuz-memory.json; fi
+          if [ -f data/ai-modes.json ]; then git add data/ai-modes.json; fi
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/summaries.json ]; then git add data/summaries.json; fi
           if [ -f data/story-notes.json ]; then git add data/story-notes.json; fi
@@ -145,7 +174,7 @@ jobs:
           if [ -f data/ai-brief.json ]; then git add data/ai-brief.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh headlines and desk data"
-          bash scripts/publish_snapshot.sh
+          AI_BRIEF_CONFLICT=main bash scripts/publish_snapshot.sh
       - name: Report missed assessment after publishing the wire
         if: steps.risk.outcome == 'failure'
         run: |

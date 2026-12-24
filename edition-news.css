@@ -10,7 +10,7 @@
   --en-serif: var(--ed-serif, "Source Serif 4", Georgia, serif);
 }
 
-:root:is([data-theme="light"], :has(> head > meta[name="color-scheme"][content="light"]))
+:root[data-theme="light"]
   :where([data-view="wires"], [data-view="signals"], [data-view="reports"], [data-view="brief"], .story-view, .story-panel) {
   --en-ground: #f6f4ee;
   --en-panel: #fffdf8;
@@ -26,7 +26,7 @@ html.term [data-view="wires"] #feed {
 }
 
 html.term [data-view="wires"] #feed .sl-head {
-  padding: 10px 16px;
+  padding: 8px 16px;
   background: var(--en-panel);
   border-block: 1px solid var(--en-rule);
 }
@@ -44,7 +44,7 @@ html.term:not([data-density="compact"]) [data-view="wires"] #feed :is(.sc-row, .
 html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc .sc-title:not(.btn):not(.more) {
   color: var(--en-ink);
   font-size: 16px;
-  line-height: 1.36;
+  line-height: 1.35;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
@@ -61,18 +61,17 @@ html.term [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) {
 }
 
 html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-title:not(.btn):not(.more) {
-  font: 600 clamp(21px, 2vw, 29px)/1.14 var(--en-serif);
-  letter-spacing: -.025em;
+  font: 600 16px/1.35 var(--font-reading);
+  letter-spacing: 0;
 }
 
 html.term:not([data-density="compact"]) [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
-  font-size: clamp(25px, 3vw, 43px);
-  line-height: 1.08;
+  font: 600 20px/1.2 var(--en-serif);
 }
 
 html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc .sc-sum {
   color: var(--en-muted);
-  line-height: 1.52;
+  line-height: 1.55;
 }
 
 html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-sum {
@@ -85,7 +84,7 @@ html.term:not([data-density="compact"]) [data-view="wires"] #feed .sc-lead .sc-s
 
 [data-view="wires"] #feed .sc-by {
   color: var(--en-gold);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 html.term [data-view="wires"] #feed .sc :is(.sc-title, .sc-act-btn):hover,
@@ -103,12 +102,12 @@ html.term [data-view="wires"] #feed .sc:focus-within {
 
 html.term [data-view="wires"] #newsModeNote { display: block; }
 html.term [data-view="wires"] .news-bar #nq { margin-inline-end: 0; }
-html.term [data-view="wires"] #newsPulse { gap: 5px 8px; padding-block: 9px; }
+html.term [data-view="wires"] #newsPulse { gap: 4px 8px; padding-block: 8px; }
 [data-view="wires"] #newsPulse .pulse-chart { block-size: 38px; }
 
 html.term [data-view="signals"] .os-tools {
   gap: 6px;
-  padding: 6px 10px;
+  padding: 6px 8px;
   background: var(--en-panel);
 }
 
@@ -147,7 +146,7 @@ html.term [data-view="signals"] #osRows li { padding-block: 8px; }
 
 [data-view="reports"] #guideLibrary .guide-grid a strong {
   color: var(--en-ink);
-  font: 600 16px/1.32 var(--en-serif);
+  font: 600 16px/1.35 var(--en-serif);
   overflow-wrap: anywhere;
 }
 
@@ -159,7 +158,7 @@ html.term [data-view="signals"] #osRows li { padding-block: 8px; }
 }
 
 [data-view="reports"] :is(#rfeed, #dossierEvidence) .item {
-  padding-block: 11px;
+  padding-block: 12px;
   border-color: var(--en-rule);
 }
 
@@ -180,14 +179,14 @@ html.term [data-view="signals"] #osRows li { padding-block: 8px; }
 [data-view="reports"] #issueDossiers > summary {
   color: var(--en-gold);
   cursor: pointer;
-  font: 600 16px/1.25 var(--en-serif);
+  font: 600 16px/1.2 var(--en-serif);
 }
 
 [data-view="reports"] #dossierForm label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   color: var(--en-muted);
 }
 
@@ -198,7 +197,7 @@ html.term [data-view="signals"] #osRows li { padding-block: 8px; }
 #dossierEvidence .dossier-group-head p {
   margin: 0;
   color: var(--en-muted);
-  font: 400 14px/1.45 var(--font-reading);
+  font: 400 14px/1.35 var(--font-reading);
 }
 
 #dossierEvidence .dossier-basis { padding: 0 12px 8px; }
@@ -216,8 +215,8 @@ html.term [data-view="signals"] #osRows li { padding-block: 8px; }
 }
 
 #dossierEvidence .dossier-group-head h3 {
-  margin: 0 0 3px;
-  font: 600 16px/1.25 var(--en-serif);
+  margin: 0 0 4px;
+  font: 600 16px/1.2 var(--en-serif);
 }
 
 [data-view="reports"] #dossierEvidence .item {
@@ -227,7 +226,7 @@ html.term [data-view="signals"] #osRows li { padding-block: 8px; }
 #dossierEvidence .meta time { white-space: nowrap; }
 
 html.term [data-view="brief"] #bBody {
-  padding-inline: clamp(12px, 2vw, 28px);
+  padding-inline: clamp(12px, 2vw, 24px);
   border-block-start: 2px solid var(--en-gold);
 }
 
@@ -237,33 +236,33 @@ html.term [data-view="brief"] #bBody .bl {
   border: 0;
   border-inline-start: 2px solid var(--en-gold);
   color: var(--en-ink);
-  font: 500 clamp(17px, 1.6vw, 22px)/1.4 var(--en-serif);
+  font: 500 clamp(16px, 1.6vw, 20px)/1.35 var(--en-serif);
   text-wrap: pretty;
 }
 
 [data-view="brief"] #bBody .bsec { border-color: var(--en-rule); }
 [data-view="brief"] #bBody .bsec h3 { font-size: 20px; }
-[data-view="brief"] #bBody .bsec li { line-height: 1.58; }
+[data-view="brief"] #bBody .bsec li { line-height: 1.55; }
 [data-view="brief"] :is(#bBody, #bSrcCard) :is(.fn, .srclink) { color: var(--en-teal); }
 [data-view="brief"] #bSrc li::marker { color: var(--en-gold); }
 
 html.term .story-panel .rd-head {
   background: var(--en-panel);
   border-block-end-color: var(--en-rule);
-  padding-block: 6px 10px;
+  padding-block: 6px 8px;
 }
 
 html.term .story-panel .rd-head h2 {
   color: var(--en-ink);
-  font: 650 clamp(23px, 2.25vw, 34px)/1.16 var(--font-reading);
-  letter-spacing: -.025em;
+  font: 600 20px/1.2 var(--font-reading);
+  letter-spacing: -.01em;
   overflow-wrap: anywhere;
 }
 
 .story-view.event-paper {
   background: var(--en-panel);
   border-color: var(--en-rule);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 html.term :is(.story-view, .story-panel) .story-summary-block {
@@ -305,7 +304,7 @@ html.term .story-panel .story-summary {
   outline-offset: 3px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 839px) {
   html.term [data-view="wires"] .news-bar {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
@@ -323,12 +322,11 @@ html.term .story-panel .story-summary {
   }
 
   html.term:not([data-density="compact"]) [data-view="wires"] #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) {
-    font-size: clamp(24px, 6.5vw, 32px);
+    font-size: 20px;
   }
 
   [data-view="reports"] #dossierForm label > :is(select, input) { max-inline-size: 100%; }
   [data-view="brief"] #bBody .bsec h3 { font-size: 20px; }
-  html.term .story-panel .rd-head h2 { font-size: clamp(22px, 5.7vw, 28px); }
 }
 
 @media (pointer: coarse) {
@@ -338,14 +336,14 @@ html.term .story-panel .story-summary {
   }
 }
 html.term[data-density="compact"] #mainc .news-head { padding-block:4px; margin-bottom:6px; }
-html.term[data-density="compact"] #feed .sl-head { padding:5px 12px; }
-@media(min-width:1101px){
+html.term[data-density="compact"] #feed .sl-head { padding:4px 12px; }
+@media(min-width:1200px){
   html.term[data-density="compact"] #feed.front-page .sc-lead { padding:8px 12px; gap:4px; }
   html.term[data-density="compact"] #feed.front-page .sc-row { padding-block:4px; }
 }
 
 /* Deep brief: reported fact first, then the desk's reading of it in a quieter voice. */
-[data-view="brief"] #bBody .b-why { margin: 4px 0 0; color: var(--en-muted); font: 400 14px/1.5 var(--font-reading); }
+[data-view="brief"] #bBody .b-why { margin: 4px 0 0; color: var(--en-muted); font: 400 14px/1.55 var(--font-reading); }
 [data-view="brief"] #bBody :is(.b-why, .b-change) > b { color: var(--data); font-weight: 600; margin-inline-end: 4px; }
 [data-view="brief"] #bBody .b-change { margin: 0 0 12px; max-width: 72ch; font: 400 14px/1.55 var(--font-reading); }
-[data-view="brief"] #bBody .bsec li:has(> .b-why) { margin-block-end: 14px; }
+[data-view="brief"] #bBody .bsec li:has(> .b-why) { margin-block-end: 12px; }

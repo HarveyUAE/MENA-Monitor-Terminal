@@ -31,6 +31,7 @@
     nav.append(el);
   }
   header.after(nav);
+  document.documentElement.classList.add("has-mnav");
   const links=nav.querySelectorAll("a");
   const sync=()=>{
     const current=primary.querySelector("[aria-current]");

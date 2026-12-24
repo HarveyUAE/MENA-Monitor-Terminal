@@ -23,7 +23,9 @@
   // Older published feeds may still carry a misclassified group until the next refresh.
   function sportsFeature(title) {
     return /\b(?:pitch[- ]inva(?:sions?|ders?)|invad(?:e[sd]?|ing) (?:the |a )?(?:football |soccer |cricket )?pitch)\b/i.test(title) &&
-      !/\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massacre|strike[s]?|missiles?|shoot\w*|gunfire|troops|airstrikes?|stampede|blast\w*|explosion\w*)\b/i.test(title);
+      !/\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massacre|strike[s]?|missiles?|shoot\w*|gunfire|troops|airstrikes?|stampede|blast\w*|explosion\w*)\b/i.test(title)
+    || /^(?:football|soccer|cricket|tennis)\s*:|\b(?:Pro League|Super Cup|Champions League)\b/i.test(title) &&
+    !/\b(?:kill\w*|injur\w*|dead|deaths?|dies|died|bomb\w*|massacre|missiles?|drones?|gunfire|gunm[ae]n|troops|airstrikes?|air strikes?|stampede|blast\w*|explosion\w*)\b/i.test(title);
   }
   window.MenaEnglish={text,event,sportsFeature};
 })();

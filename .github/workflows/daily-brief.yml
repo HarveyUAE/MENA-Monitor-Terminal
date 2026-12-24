@@ -5,7 +5,7 @@ name: Deep daily brief
 # If this fails for 14 hours, ai-drafts.yml writes the short brief instead. No Claude task feeds the site.
 on:
   schedule:
-    - cron: "9 1-13 * * *"
+    - cron: "9 1-19 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -20,10 +20,13 @@ concurrency:
   group: daily-brief
   cancel-in-progress: false
 
+env:
+  AI_USAGE_DIR: data/ai-usage
+
 jobs:
   brief:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -32,8 +35,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Write the brief
-        timeout-minutes: 24
+        timeout-minutes: 35
         env:
+          AI_BUDGET_SECONDS: "1980"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -45,6 +49,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ai-brief.json
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh the deep daily brief"
-          bash scripts/publish_snapshot.sh
+          AI_BRIEF_CONFLICT=mine bash scripts/publish_snapshot.sh

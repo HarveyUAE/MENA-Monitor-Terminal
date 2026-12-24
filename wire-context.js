@@ -21,7 +21,7 @@
     IR: ["Iran", "Tehran", "IRGC", "Khamenei", "Araghchi", "Isfahan", "Iranian"],
     IQ: ["Iraq", "Baghdad", "Basra", "Kurdistan", "Erbil", "Iraqi"],
     EG: ["Egypt", "Egyptian", "Cairo", "Suez"],
-    IL: ["Israel", "Netanyahu", "IDF", "Gaza"],
+    IL: ["Israel", "Eisenkot", "Netanyahu", "IDF", "Gaza"],
     JO: ["Jordan", "Amman", "Jordanian"],
     LB: ["Lebanon", "Lebanese", "Hezbollah", "Beirut"],
     TR: ["Turkey", "Turkiye", "Türkiye", "Turkish", "Erdogan", "Ankara"],

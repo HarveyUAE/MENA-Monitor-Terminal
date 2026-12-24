@@ -12,7 +12,7 @@ the Progress log after every phase.
 
 ## 0. How to resume (for a later session or an automated resume job)
 
-1. `git checkout claude/nice-dijkstra-kvlbkt && git pull`.
+1. Start from the latest `main` on a new branch. The original branch, `claude/nice-dijkstra-kvlbkt`, is out of date.
 2. Open the **Checklist** at the bottom. The first unchecked phase is the next piece of work. Do not skip ahead: phases are
    ordered by structural risk.
 3. Read that phase in section 5. Each phase is independently shippable: after it, `bash tests/run_smokes.sh`, the node

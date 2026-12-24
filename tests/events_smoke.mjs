@@ -60,12 +60,17 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   const lead = page.locator('#g60List a[href^="#event/"], #todayLead h3 a').first();
   await lead.waitFor();
   check((await lead.getAttribute('href')).startsWith('#event/'), `${name}: Today lead opens internal coverage in one click`);
+  const leadHref = await lead.getAttribute('href');
   await lead.click();
   await page.locator('.rd-scorecard').first().waitFor();
   await page.locator("#rdTlH").waitFor();
   await page.locator('#storyReaderClose').click();
   await lead.waitFor();
-  check(await lead.evaluate(link => document.activeElement === link), `${name}: Today lead keeps its focus on return`);
+  // A data refresh can repaint the list at any moment and replace the link, so ask which story holds focus, not which node.
+  const leadFocused = () => page.evaluate(href => document.activeElement.matches('#g60List a, #todayLead h3 a') && document.activeElement.getAttribute('href') === href, leadHref);
+  check(await leadFocused(), `${name}: Today lead keeps its focus on return`);
+  const repainted = await page.evaluate(() => { const before = document.activeElement; delete document.getElementById('g60List').dataset.h; renderGulf60(); return !before.isConnected; });
+  check(repainted && await leadFocused(), `${name}: Today lead keeps its focus when the list repaints`);
   // The ranked event list no longer shows on Today (it repeated the Gulf briefing and change log, which use the
   // same ranking). Lift its mount out of the hidden drawer so the ranking, timelines and links stay covered.
   await page.evaluate(() => { const m = document.getElementById('todayEvents'); if (m) { document.querySelector('main, body').prepend(m); window.MenaEvents?.render?.(); m.scrollIntoView({ block: 'start' }); } });

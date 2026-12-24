@@ -205,6 +205,8 @@
     if (signalOn) cl = SL.signal(cl);
     const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
     if (live) cl = cl.slice().sort((a, b) => updated(b) - updated(a));
+    // Copies of saved stories the wire has dropped follow the ones it still carries.
+    if (state.triage === "saved") cl = cl.slice().sort((a, b) => Number(!!a.kept) - Number(!!b.kept));
     let groups = signalOn ? SL.group(cl) : null;
     if (groups) cl = groups.flatMap(g => g.events);
     // Group only after applying filters and ranking. Each linked story keeps
@@ -243,7 +245,7 @@
     const nFilters = activeCount({ ...state, triage: "signal" });
     let empty, emptyAction = null;
     if (!news.length) empty = "The wire fills at the next refresh. Stories appear here as soon as outlets publish.";
-    else if (state.triage === "saved") empty = "No saved stories match these filters. Save a story with its star or the s key.";
+    else if (state.triage === "saved") { empty = "No saved stories match these filters."; emptyAction = nFilters || q ? { key: "saved", label: "Show all saved" } : null; }
     else if (signalOn && hiddenBySignal > 0) {
       empty = `Signal hides ${stories(hiddenBySignal)} of lower severity that match these filters.`;
       emptyAction = { key: "triage-all", label: "Show them" };

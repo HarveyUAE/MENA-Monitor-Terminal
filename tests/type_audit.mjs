@@ -252,7 +252,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       ['shortcuts', 'dialog#kbdDlg[open]', async () => { await page.evaluate(() => openKbd()); }],
       ['export dialog', 'dialog#exportDialog[open]', async () => { await go('brief'); await page.locator('.view[data-view="brief"] .exp').click(); }],
       ['country drawer', 'dialog#drawer[open]', async () => { await page.evaluate(() => openCountry('AE')); }],
-      ['theatre drawer', 'dialog#drawer[open]', async () => { await go('theatres'); await page.locator('.view[data-view="theatres"] tr[data-th] td').first().click(); }],
+      ['theatre panel', '#theatrePanel:not([hidden])', async () => { await go('theatres'); await page.locator('.view[data-view="theatres"] tr[data-th] td').first().click(); }],
       ['chart drawer', 'dialog#drawer[open]', async () => { await go('markets'); await page.locator('.view[data-view="markets"] [data-equity-chart]').first().click(); }],
       ['what is new drawer', 'dialog#drawer[open]', async () => { await go('overview'); await page.evaluate(() => openNewList('news')); }],
       ['toast', '.toast', async () => { await go('brief'); await page.locator('#bEmail').click(); }],
@@ -395,7 +395,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
       check(isMono(term.b) && term.b === term.t, `${name} terminal: #bDate uses the data face like #todayDate (${(term.b || '').split(',')[0]})`);
       check(!!term.small && !isMono(term.small), `${name} terminal: .knum labels stay sans (${(term.small || 'missing').split(',')[0]})`);
       check(isMono(term.big), `${name} terminal: .knum values use the data face (${(term.big || 'missing').split(',')[0]})`);
-      await page.evaluate(() => { delete document.documentElement.dataset.skin; document.querySelector('meta[name="color-scheme"]').content = 'light'; });
+      await page.evaluate(() => { delete document.documentElement.dataset.skin; document.querySelector('meta[name="color-scheme"]').content = document.documentElement.dataset.theme = 'light'; });
     }
 
     // Touch targets on the main views (mobile only)
@@ -413,7 +413,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
 
     // Rendered text contrast per view, event page and drawer: Light, Dark, Terminal on desktop; Light on mobile.
     const setScheme = scheme => page.evaluate(scheme => {
-      document.querySelector('meta[name="color-scheme"]').content = scheme === 'terminal' ? 'dark' : scheme;
+      document.querySelector('meta[name="color-scheme"]').content = document.documentElement.dataset.theme = scheme === 'terminal' ? 'dark' : scheme;
       if (scheme === 'terminal') document.documentElement.dataset.skin = 'terminal'; else delete document.documentElement.dataset.skin;
     }, scheme);
     for (const scheme of mobile ? ['light'] : ['light', 'dark', 'terminal']) {
@@ -456,7 +456,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     for (const scheme of ['light', 'dark', 'terminal']) {
       const res = await page.evaluate(scheme => {
         const root = document.documentElement;
-        document.querySelector('meta[name="color-scheme"]').content = scheme === 'terminal' ? 'dark' : scheme;
+        document.querySelector('meta[name="color-scheme"]').content = document.documentElement.dataset.theme = scheme === 'terminal' ? 'dark' : scheme;
         if (scheme === 'terminal') root.dataset.skin = 'terminal'; else delete root.dataset.skin;
         const probe = document.createElement('i'); document.body.appendChild(probe);
         const get = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };

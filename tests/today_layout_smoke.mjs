@@ -1,7 +1,8 @@
-// Today layout smoke: one page with every panel open (no panel switch, no "More" section, no 60-second briefing that
-// repeats the brief), panels in reading order, Brent at the start of the market strip, corridor lists that do not
-// repeat the headlines above them, and the preview map kept out of the tab order. Writes full-page screenshots.
+// Today layout smoke: short headline, map and change cards, then markets beside scenarios, a one-line 60-second briefing
+// and four tabs, one open at a time. Theatre headlines do not repeat the ones above them, and the preview map stays out
+// of the tab order. Writes full-page screenshots.
 // Usage: node tests/today_layout_smoke.mjs [baseUrl] [outDir]
+import {openPanel, openMenu} from './lib/today_panels.mjs';
 import assert from "node:assert/strict";
 import {mkdirSync, readFileSync} from "node:fs";
 import {chromium} from "playwright";
@@ -13,7 +14,8 @@ const fixture = name => JSON.parse(readFileSync(new URL("../data/" + name + ".js
 const feed = fixture("feed");
 const now = new Date(Date.parse(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
-const ORDER = ["#todayFirst", "#todayStrip", "#intelBoard", ".pulse-grid", ".hub-exec-row", ".hub-geo-grid", ".today-utility", ".pulse-impact", ".today-briefing"];
+const ORDER = ["#todayFirst", ".pulse-grid", "#todayEditorial", "#deskPanels", "#intelBoard", "#todayStrip"];
+const TABS = {brief: ["#todayBrief", "#todayImpl"], indicators: ["#regionalTape", "#watchBroadcastCard", "#todayChokeFreight", "#todayBreakevens", "#todayNext", "#todayRisk"], regional: [".today-briefing"], theatres: ["#intelBoard", "#todayStrip"]};
 try {
   for (const [name, viewport, mobile] of [["desktop", {width: 1440, height: 900}, false], ["phone", {width: 390, height: 844}, true]]) {
     const ctx = await browser.newContext({viewport, isMobile: mobile, hasTouch: mobile});
@@ -28,35 +30,69 @@ try {
     await page.waitForFunction(() => /\d/.test(document.getElementById("tsBrent")?.textContent || ""));
     await page.waitForTimeout(1500);
 
-    // One page: nothing behind a panel switch, no repeated briefing, no "More" section.
-    assert.equal(await page.locator("#deskPanels, [data-panel], [data-panel-group], #todayEditorial, #jumpBrief, #openDives").count(), 0, name + ": no panel switch or 60-second briefing");
-    const heads = await page.locator('[data-view="overview"] h2').evaluateAll(hs => hs.filter(h => !h.closest("[hidden]")).map(h => h.textContent.trim()));
-    assert.ok(!heads.some(h => /^More /.test(h) || /60-second/i.test(h)), name + ": headings " + heads.join(" | "));
     assert.equal(await page.locator("#todayLeadTitle").textContent(), "Regional roundup");
+    // Row one: three stories, the map, three changes, each with its tools in a closed menu.
+    const whole = await page.locator("#g60List .g60-dev").evaluateAll(rows => { const end = document.querySelector("#gulf60").getBoundingClientRect().bottom; return rows.filter(r => r.offsetHeight && r.getBoundingClientRect().bottom <= end + 1).length; });
+    assert.equal(whole, 3, name + ": three whole headlines show, " + whole);
+    const changes = await page.locator("#todayChanges").evaluate(el => ({all: el.querySelectorAll(".chg-row").length, scrolls: getComputedStyle(el).overflowY === "auto" || el.scrollHeight <= el.clientHeight + 1}));
+    assert.ok(changes.scrolls, name + ": every change can be reached " + JSON.stringify(changes));
+    // A headline without confirmation says so, and a confirmed one does not.
+    const marks = await page.locator("#g60List .g60-dev").evaluateAll(rows => rows.slice(0, 3).map(r => !!r.querySelector(".g60-ev") === !/^(Result c|C)(onfirmed|orroborated)/.test(r.querySelector(".g60-m").textContent.trim())));
+    assert.ok(marks.every(Boolean), name + ": unconfirmed headlines are marked " + marks);
+    assert.match(await page.locator("#glanceBrent").innerText(), /Brent \$\d/);
+    await page.locator("#glanceBrent").click();
+    assert.ok(await page.locator("#regionalTape").isVisible(), name + ": Brent opens the indicators");
+    await openPanel(page, "theatres");
+    // The briefing is one line and opens in place.
+    const minute = page.locator("#todayEditorial details");
+    assert.ok(!await minute.evaluate(el => el.open));
+    await minute.locator("summary").click();
+    assert.ok(await minute.evaluate(el => el.open && el.offsetHeight > 100), name + ": the briefing opens");
+    await minute.locator("summary").click();
 
-    // Reading order: first screen, then theatre risk, corridor news, markets and scenarios, brief, indicators and TV, utilities, roundup.
+    // Reading order: first row, markets and scenarios, briefing line, tabs, then the open tab.
     const tops = await page.evaluate(sels => sels.map(sel => document.querySelector(sel)?.getBoundingClientRect().top ?? NaN), ORDER);
     assert.ok(tops.every(Number.isFinite), name + ": every panel present " + tops);
     assert.deepEqual([...tops].sort((a, b) => a - b), tops, name + ": panels in reading order " + tops.map(Math.round));
-    for (const sel of ["#watchBroadcastCard", "#todayChokeFreight", "#todayBreakevens", "#todayImpl", "#todayNext", "#todayRisk"])
-      assert.ok(await page.locator(sel).evaluate(el => !el.closest("[hidden]")), name + ": " + sel + " is on the page");
+    for (const [tab, sels] of Object.entries(TABS)) {
+      await openPanel(page, tab);
+      for (const sel of sels) assert.ok(await page.locator(sel).first().isVisible(), name + ": " + tab + " shows " + sel);
+      assert.equal(await page.locator('[data-panel-group]:not([data-panel-group="' + tab + '"]):visible').count(), 0, name + ": one tab at a time");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name + ": " + tab + " has no sideways scroll");
+    }
+    // The menus open on screen and close with Escape.
+    for (const id of ["mapMenu", "changesMenu"]) {
+      await openMenu(page, id);
+      const box = await page.locator("#" + id + " > :not(summary)").boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= viewport.width, name + ": " + id + " fits " + JSON.stringify(box));
+      await page.keyboard.press("Escape");
+      assert.ok(!await page.locator("#" + id).evaluate(el => el.open), name + ": Escape closes " + id);
+    }
 
-    // Brent leads the strip and is in view at load.
-    const tape = await page.evaluate(() => {
-      const t = document.getElementById("regionalTape"), b = document.getElementById("tsBrent");
-      const tr = t.getBoundingClientRect(), br = b.getBoundingClientRect();
-      return {scroll: t.scrollLeft, visible: br.left >= tr.left - 1 && br.left < tr.right};
-    });
-    assert.ok(tape.scroll === 0 && tape.visible, name + ": Brent is in view at the start of the strip " + JSON.stringify(tape));
-
-    // Headlines: more than one row, one name for the event scale, no photos in the corridor cards.
-    if (await page.locator(".event-severity").count())
-      assert.match(await page.locator(".event-severity").first().innerText(), /^Severity \d · /i);
-    assert.equal(await page.locator("#intelBoard .sea-photo, #intelBoard .badge").count(), 0, name + ": corridor cards carry no photos or repeated level badges");
+    // Theatre intelligence: each card has its picture, level, three figures and latest updates.
+    assert.equal(await page.locator("#intelBoard h2").textContent(), "Featured theatres");
+    assert.match(await page.locator("#intelBoard .intel-scope").textContent(), /^2 corridors, covering \d+ of 11 theatres$/);
+    assert.equal(await page.locator("#intelBoard .today-section-head a").textContent(), "All 11 theatres →");
+    assert.equal(await page.locator("#intelBoard .sea-photo:visible").count(), 2, name + ": both theatre cards show their picture");
+    assert.ok((await page.locator("#intelBoard .sea-photo").first().evaluate(el => getComputedStyle(el).backgroundImage)).includes("sea-lanes.webp"));
+    assert.equal(await page.locator("#intelBoard h3 .badge").count(), 2, name + ": a level on each card");
+    assert.equal(await page.locator("#intelBoard .intel-facts li").count(), 6, name + ": three figures on each card");
+    assert.ok(await page.locator("#intelBoard .intel-news li").count() >= 2, name + ": latest updates");
+    if (!mobile) {
+      // Panels that share a row share a height, and the page stays short.
+      const heights = await page.evaluate(() => [["#todayMkt", "#todayScen"], ["#gulf60", ".today-map", ".today-changes-lead"]]
+        .map(row => row.map(sel => document.querySelector(sel)).filter(el => el?.offsetHeight).map(el => el.offsetHeight)));
+      for (const row of heights) assert.ok(Math.max(...row) - Math.min(...row) <= 2, "even rows " + JSON.stringify(heights));
+    }
+    if (!mobile) {
+      const card = await page.locator("#intelBoard").evaluate(el => el.getBoundingClientRect().top + scrollY);
+      assert.ok(card < viewport.height - 80, "the theatre card starts on a laptop's first screen, at " + card);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 1700, "the page stays short");
+    }
     const repeats = await page.evaluate(() => {
       const norm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const above = new Set([...document.querySelectorAll("#g60List a.g60-t, #todayChanges a.chg-title")].map(a => norm(a.textContent)));
-      return [...document.querySelectorAll("#intelBoard .intel-headlines a span")].map(s => s.textContent).filter(t => above.has(norm(t)));
+      return [...document.querySelectorAll("#intelBoard .intel-news a span")].map(s => s.textContent).filter(t => above.has(norm(t)));
     });
     assert.deepEqual(repeats, [], name + ": corridor lists do not repeat headlines above");
 

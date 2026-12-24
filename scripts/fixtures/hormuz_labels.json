@@ -1,0 +1,222 @@
+{
+ "note": "Material Hormuz developments, 18 to 24 December 2026, picked by hand from the wire before the detector was written. 'tune' rows may be used to adjust it; 'held-out' rows only to score it. at: first report on the wire (UTC).",
+ "labels": [
+  {
+   "id": "ukmto-255",
+   "at": "2026-12-20T13:39:46Z",
+   "set": "tune",
+   "what": "UKMTO notice #255",
+   "match": "UKMTO #255\\b"
+  },
+  {
+   "id": "ukmto-256",
+   "at": "2026-12-20T23:20:46Z",
+   "set": "tune",
+   "what": "UKMTO notice #256",
+   "match": "UKMTO #256\\b"
+  },
+  {
+   "id": "ukmto-257",
+   "at": "2026-12-21T00:38:53Z",
+   "set": "tune",
+   "what": "UKMTO notice #257",
+   "match": "UKMTO #257\\b"
+  },
+  {
+   "id": "ukmto-258",
+   "at": "2026-12-21T11:43:03Z",
+   "set": "tune",
+   "what": "UKMTO notice #258",
+   "match": "UKMTO #258\\b"
+  },
+  {
+   "id": "ukmto-259",
+   "at": "2026-12-22T06:03:33Z",
+   "set": "tune",
+   "what": "UKMTO notice #259",
+   "match": "UKMTO #259\\b"
+  },
+  {
+   "id": "ukmto-261",
+   "at": "2026-12-22T08:58:00Z",
+   "set": "tune",
+   "what": "UKMTO notice #261",
+   "match": "UKMTO #261\\b"
+  },
+  {
+   "id": "ukmto-262",
+   "at": "2026-12-22T11:16:11Z",
+   "set": "tune",
+   "what": "UKMTO notice #262",
+   "match": "UKMTO #262\\b"
+  },
+  {
+   "id": "ukmto-263",
+   "at": "2026-12-22T21:22:05Z",
+   "set": "tune",
+   "what": "UKMTO notice #263",
+   "match": "UKMTO #263\\b"
+  },
+  {
+   "id": "ukmto-264",
+   "at": "2026-12-22T21:44:45Z",
+   "set": "tune",
+   "what": "UKMTO notice #264",
+   "match": "UKMTO #264\\b"
+  },
+  {
+   "id": "afp-not-mines",
+   "at": "2026-12-19T05:34:00Z",
+   "set": "tune",
+   "what": "AFP analysis: ships were hit by strikes, not mines",
+   "match": "not mines|lack evidence"
+  },
+  {
+   "id": "us-lifts-tanker-sanctions",
+   "at": "2026-12-19T09:39:00Z",
+   "set": "tune",
+   "what": "US lifts Iran-related sanctions on nine tankers",
+   "match": "lifts.*sanctions.*tankers"
+  },
+  {
+   "id": "canada-sanctions",
+   "at": "2026-12-19T15:53:00Z",
+   "set": "tune",
+   "what": "Canada sanctions the IRGC over Hormuz",
+   "match": "Canada.*sanctions"
+  },
+  {
+   "id": "flows-80",
+   "at": "2026-12-20T00:00:00Z",
+   "set": "tune",
+   "what": "Rubio says Hormuz flows are back to 80%",
+   "match": "80"
+  },
+  {
+   "id": "basra-drones-20",
+   "at": "2026-12-20T13:14:00Z",
+   "set": "tune",
+   "what": "Two tankers hit by drones at Basra",
+   "match": "(?=.*tanker)(?=.*(basra|iraq))(?=.*(drone|target|struck))"
+  },
+  {
+   "id": "record-week",
+   "at": "2026-12-21T14:02:00Z",
+   "set": "tune",
+   "what": "Ship attacks reach a weekly record",
+   "match": "weekly record"
+  },
+  {
+   "id": "drone-downed",
+   "at": "2026-12-21T14:25:00Z",
+   "set": "tune",
+   "what": "Iran says it shot down a US drone over Hormuz",
+   "match": "(shot|shoots|shooting|downed).*drone"
+  },
+  {
+   "id": "un-mechanism",
+   "at": "2026-12-22T18:35:00Z",
+   "set": "tune",
+   "what": "UN reports progress on a Hormuz mechanism",
+   "match": "mechanism"
+  },
+  {
+   "id": "al-shamal",
+   "at": "2026-12-22T19:02:00Z",
+   "set": "tune",
+   "what": "Qatari LNG carrier Al Shamal hit",
+   "match": "Al Shamal|Nakilat|LNG (carrier|tanker).*(hit|struck)"
+  },
+  {
+   "id": "us-disables-ship",
+   "at": "2026-12-22T21:24:00Z",
+   "set": "tune",
+   "what": "US disables a ship breaching the blockade",
+   "match": "disable"
+  },
+  {
+   "id": "ukmto-265",
+   "at": "2026-12-23T12:09:58Z",
+   "set": "held-out",
+   "what": "UKMTO notice #265",
+   "match": "UKMTO #265\\b"
+  },
+  {
+   "id": "ukmto-266",
+   "at": "2026-12-23T16:25:14Z",
+   "set": "held-out",
+   "what": "UKMTO notice #266",
+   "match": "UKMTO #266\\b"
+  },
+  {
+   "id": "ukmto-267",
+   "at": "2026-12-24T08:02:00Z",
+   "set": "held-out",
+   "what": "UKMTO notice #267",
+   "match": "UKMTO #267\\b"
+  },
+  {
+   "id": "ukmto-268",
+   "at": "2026-12-24T08:57:20Z",
+   "set": "held-out",
+   "what": "UKMTO notice #268",
+   "match": "UKMTO #268\\b"
+  },
+  {
+   "id": "ukmto-267-correction",
+   "at": "2026-12-24T09:56:38Z",
+   "set": "held-out",
+   "what": "UKMTO notice #267 corrected: the tanker was not struck",
+   "match": "corrected.*#267|#267.*not struck"
+  },
+  {
+   "id": "fujairah-refusals",
+   "at": "2026-12-23T15:37:00Z",
+   "set": "held-out",
+   "what": "Shipowners refuse Fujairah orders",
+   "match": "refus.*Fujairah|Fujairah.*refus"
+  },
+  {
+   "id": "iraq-halt",
+   "at": "2026-12-23T17:17:00Z",
+   "set": "held-out",
+   "what": "Iraq halts oil exports after tanker attacks",
+   "match": "(?=.*iraq)(?=.*(halt|suspend|stop))"
+  },
+  {
+   "id": "iraq-continues",
+   "at": "2026-12-23T19:07:00Z",
+   "set": "held-out",
+   "what": "Iraq's oil ministry says exports continue",
+   "match": "exports continue"
+  },
+  {
+   "id": "qatar-accuses",
+   "at": "2026-12-23T17:38:00Z",
+   "set": "held-out",
+   "what": "Qatar blames Iran for the Al Shamal attack",
+   "match": "Qatar.*(accuse|condemn)"
+  },
+  {
+   "id": "oman-casualties",
+   "at": "2026-12-24T03:05:00Z",
+   "set": "held-out",
+   "what": "Casualties in a tanker attack off Oman",
+   "match": "casualt|missing|injured"
+  },
+  {
+   "id": "usv-destroyed",
+   "at": "2026-12-24T06:49:00Z",
+   "set": "held-out",
+   "what": "Iran says it destroyed a US drone boat",
+   "match": "drone boat|unmanned vessel|USV"
+  },
+  {
+   "id": "basra-24",
+   "at": "2026-12-24T09:10:00Z",
+   "set": "held-out",
+   "what": "New tanker attack at Basra on 24 December",
+   "match": "(?=.*tanker)(?=.*basra)"
+  }
+ ]
+}

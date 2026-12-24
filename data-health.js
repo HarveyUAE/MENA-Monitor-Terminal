@@ -64,7 +64,7 @@
       const meter = validRatio(value, total) && total > 0
         ? `<meter aria-hidden="true" min="0" max="${total}" value="${value}" style="inline-size:5rem;block-size:.65rem"></meter>` : "";
       return `<summary style="padding-block:.25rem;cursor:pointer">${title}
-        <span class="note" style="display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .5rem;margin:0;padding-inline-start:1rem">
+        <span class="note" style="display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;margin:0;padding-inline-start:1rem">
           ${meter}<span>${ratio(value, total, label)}</span>
         </span>
       </summary>`;

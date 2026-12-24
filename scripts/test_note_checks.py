@@ -28,7 +28,7 @@ class Checker:
     def __init__(self, reply=None, error=None):
         self.prompts, self.reply, self.error = [], reply, error
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.prompts.append(prompt)
         if self.error:
             raise RuntimeError(self.error)
@@ -76,7 +76,9 @@ def test_failure_pauses_and_unreadable_replies_stop_retrying():
     assert len(broken.prompts) == 1
     empty = Checker([])
     for step in range(5):
-        reading = nc.run(feed(), note_store, store, empty, NOW + timedelta(hours=2, minutes=15 * step))
+        at = NOW + timedelta(hours=2) + step * nc.EVERY
+        reading = nc.run(feed(), note_store, store, empty, at)
+        nc.run(feed(), note_store, store, empty, at + timedelta(minutes=15))   # measured four times a day, not every run
     assert len(empty.prompts) == nc.MAX_ATTEMPTS and reading["uncertain"] == 2
 
 

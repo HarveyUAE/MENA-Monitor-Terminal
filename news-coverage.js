@@ -77,7 +77,7 @@
     }
     function reports() {
       const hours = Number(period.value);
-      const { total, outlets, rows, topics, bins, start, step } = measure(getClusters(), Object.keys(TM), hours, asOf, eventTheatre, topicOf, window.innerWidth < 760);
+      const { total, outlets, rows, topics, bins, start, step } = measure(getClusters(), Object.keys(TM), hours, asOf, eventTheatre, topicOf, window.innerWidth < 840);
       const peak = Math.max(1, ...bins.map(b => b.n));
       const tags = topics.filter(([tag]) => window.MenaNewsState.TAGS.includes(tag));
       const max = Math.max(1, ...rows.flatMap(r => [...r.tags.values()]));

@@ -28,6 +28,15 @@ test('attentionSparkSvg supports both {v} objects and [x, v] tuples, and skips e
   assert.match(fromTuple, /latest 72, peak 75/);
 });
 
+test('a price line uses its own range, so a 4% fall is not drawn flat', () => {
+  const heights = svg => [...svg.match(/ d="(M[^"]*)" fill="none"/)[1].matchAll(/[ML][\d.]+ ([\d.]+)/g)].map(m => Number(m[1]));
+  const drop = svg => { const y = heights(svg); return y.at(-1) - y[0]; };
+  const prices = [[0, 75], [1, 74], [2, 72]];
+  assert.ok(drop(pure.attentionSparkSvg(prices, 'var(--data)', true)) > 12);
+  assert.ok(drop(pure.attentionSparkSvg(prices)) < 1);
+  assert.match(pure.attentionSparkSvg(prices, 'var(--data)', true), /Price \(3d\): latest 72, high 75/);
+});
+
 test('formatPortwatchDelta computes signed percentages and handles missing baselines', () => {
   assert.deepEqual(pure.formatPortwatchDelta({ name: 'Hormuz', current: 26, prior: 19 }), {
     name: 'Hormuz',
@@ -184,4 +193,11 @@ test("coverage groups retain each assessment and select distinct reports by publ
   assert.deepEqual(pure.theatreLeads(rows,gulf).map(s=>s.row.title),["same","other","ship"]);
   assert.deepEqual(pure.theatreStories(items,south).map(s=>s.row.title),["Yemen","port"]);
   assert.equal(pure.theatreStories(items,{theatres:["hormuz"]}).length,1);
+  // An accident or a story no theatre rule matched is news, not theatre intelligence.
+  assert.deepEqual(pure.theatreStories([{...report("iran","crash",9),offTheatre:true},report("iran","talks",2)],gulf).map(s=>s.row.title),["talks"]);
+  // A routine item leads only when nothing weightier is left.
+  const ranked=pure.theatreStories([{...report("iran","warehouse",9),severity:1},{...report("iran","raid",3),severity:4}],gulf);
+  assert.deepEqual(ranked.map(s=>s.row.title),["warehouse","raid"]);
+  assert.deepEqual(pure.theatreLeads([...ranked,...pure.theatreStories([{...report("hormuz","mine",1),severity:4},
+    {...report("hormuz","convoy",2),severity:3}],gulf)],gulf).map(s=>s.row.title),["raid","convoy","mine"]);
 });

@@ -26,25 +26,26 @@ Open **News → Coverage** to inspect the past 6, 24 or 72 hours. Pick a time ba
 
 **News** opens a ranked list. Use Storylines to jump within the filtered results. **Stories** (the default) groups reports about the same event into one row with its lead headline, a one-line summary, an evidence label, the publishers involved and a small activity spark. **Wire** sorts events by latest update and bypasses Signal. Both views cluster reports and link to the underlying sources. Related conversations can appear under one headline, with separate evidence labels and reader links. Headlines open the reader, a side panel on desktop and a bottom sheet on phones (swipe down on its header to close), with the story's timeline, the reporting origins, primary records and the originals. Open sources brings original public reports and social posts into the same workspace; these leads do not count toward corroboration or change risk scores.
 
-- **Evidence labels** replace letter grades. A card says "Official record", "Confirmed by 3 newsrooms", "Attributed, not independently confirmed", "Claim, not confirmed", "Partisan or state media only", "Reported by 2 independent newsrooms" or "Single source". The wording comes from the collector's own counts of independent reporting families, never from a publisher score. See [trust](trust/index.html).
+- **Evidence labels** replace letter grades. A card says "Official record", "Corroborated by 3 newsrooms", "Attributed, not independently confirmed", "Claim, not confirmed", "Partisan or state media only", "Reported by 2 independent newsrooms" or "Single source". The wording comes from the collector's own counts of independent reporting families, never from a publisher score. See [trust](trust/index.html). In the reader, **How counted** separates reports, outlets, reporting families and newsrooms, says what each leaves out and links to the reports behind it.
 - **Milestones** mark the steps in a story's timeline: first report, official record, correction, number change, confirmation and update.
 - **Cross-tab links.** Cards link to the theatre, scenario, market and country they touch; Today, Markets and Scenarios show the stories that bear on them and open the same reader. Opening a story from another tab and pressing Back returns you where you were.
 - **Keyboard.** `j`/`k` move between stories, `Enter` opens the reader, `Esc` closes it, `s` saves, `m` marks the story read and moves on (on News only; everywhere else `m` opens the Map, and `Shift+M` opens the selected story's map), `/` searches, `?` lists every shortcut.
 - **Saved searches and alerts.** Save the current filters under a name from the overflow menu ("⋯", beside the story count). A saved search can raise an unread count on the News tab badge (capped at "99+") when new matching stories arrive. Saved searches, read state and saved stories stay in this browser.
+- **Saved stories** outlast the wire. Saving keeps a copy of the headlines, publishers, links, times and the publisher's own summary, and refreshes it while the story is on the wire. Afterwards it appears under "No longer on the wire" and still opens in the reader. Assessments are not copied, because they can be corrected later. Up to 500 stories are kept. Clearing the browser's site data removes them, and Safari can do so after seven days of use without a visit to the site.
 - **Empty states give a reason.** For example "Signal hides 31 stories of lower severity that match these filters", with a button to show them.
 
 ## How it stays fresh
 
 | Layer | What | How often | How |
 |---|---|---|---|
-| [Open sources](https://harveyuae.github.io/MENA-Monitor-Terminal/#signals) | Original Bluesky posts from seven institutional accounts and four public web feeds. Separate from wire ranking, corroboration and scoring. | Hourly target | [Collector](scripts/refresh_signals.py) matches the account domain and stable ID, excludes replies and reposts, and keeps up to 15 regional items per source for 14 days. Source checks show failed attempts and the last successful check. |
+| [Open sources](https://harveyuae.github.io/MENA-Monitor-Terminal/#signals) | Original Bluesky posts from eight accounts and four public web feeds. Separate from wire ranking, corroboration and scoring. | Hourly target | [Collector](scripts/refresh_signals.py) matches the account domain and stable ID, excludes replies and reposts, and keeps up to 15 regional items per source for 14 days. Source checks show failed attempts and the last successful check. |
 | Shipping activity | IMF PortWatch weekly transit estimates at Hormuz, Bab el-Mandeb and Suez | Checked hourly | [Collector](scripts/refresh_portwatch.py) compares the last two complete seven-day periods available across all three routes. It excludes today and labels retained observations. AIS tracking can undercount traffic. The separate Vortexa series measures tankers per day. |
 | Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes | The Cloudflare Worker cron dispatches the workflow every 15 minutes; GitHub's own schedule is an hourly fallback (`:07`). The workflow runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
 | Regional and scenario assessments | Regional levels, scenario probabilities and the AI daily brief | Regional levels every four hours; scenario odds daily; deep brief from 05:00 Dubai, refreshed after nine hours | All written by Gemini, with an open-model fallback and no Claude input. [`scripts/refresh_risk.py`](scripts/refresh_risk.py) reviews levels and publishes the daily scenario review from [`scripts/scenario_shadow.py`](scripts/scenario_shadow.py); [`scripts/brief_fallback.py`](scripts/brief_fallback.py) makes the newest Gemini brief the day's edition. Rules are applied in code before anything is published. |
-| Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Every six hours | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
-| Country risk | 20-country, six-dimension scorecards and country profiles | Scores every five days; profiles weekly | Gemini reviews each dimension against the past week's reports in [`scripts/refresh_risk.py`](scripts/refresh_risk.py); each move needs a dated source and is limited to one point. Profiles are rewritten from cited reports only, and any field whose numbers are not in those reports keeps its prior text. A partial candidate leaves the prior scorecard and its date in place. |
-| Markets and research | Commodities, calendar and research publications | Twice daily, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
-| Live TV | 12 regional and business broadcasters with live YouTube embeds, plus 3 link-out only (15 in the directory) | Live | Today starts muted on an approved broadcaster stream or a privacy-enhanced YouTube embed. The TV wall is click-to-play with optional direct streams and ownership labels. |
+| Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Once a day | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
+| Country risk | 20-country, six-dimension scorecards and country profiles | Scores every five days; profiles weekly | Gemini reviews each dimension against the past week's reports in [`scripts/refresh_risk.py`](scripts/refresh_risk.py); each move needs a dated source and is limited to one point. Profiles are rewritten from cited reports only, and any field whose numbers are not in those reports is cleared. A new scorecard is published when at least 15 of the 20 countries have supported reviews; the others keep their scores. |
+| Markets and research | Commodities, calendar and research publications | Four times a day, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
+| Live TV | 12 regional and business broadcasters with live YouTube embeds, plus 3 link-out only (15 in the directory) | Live | On Today, once the card is near the screen, it starts muted on an approved broadcaster stream or a privacy-enhanced YouTube embed. The TV wall is click-to-play with optional direct streams and ownership labels. |
 
 **Methodology → Data freshness** shows the last published dates and expected cadence. Country risk and scenarios show their assessment dates on their own views, and the status strip, scenario card and "Where views differ" flag themselves when their data passes its expected cadence. Scenarios are shown by ICD 203 likelihood word, with the percentage secondary and a marker when a scenario moves into a different band. A recent feed check shows when collection ran, and dated observations show when the underlying data was recorded.
 
@@ -82,9 +83,9 @@ Open **Full coverage** from a News card or reader, or open a development from Wa
 
 The scheduled collectors retain seven days of published wire metadata and 30 days of Situation events for shared links. These rolling archives honor the same source holds as the active feeds. A hold (`MENA_HELD_NEWS_URLS`) is also applied to what is already published: the desk sync, the AI insights, brief and event assessments, the automated level check, research rows and the situation shadow record drop or withdraw anything that cites a held URL. Existing Situation deep links redirect to the new briefing pages.
 
-**Analysis** groups scenarios, regional risks and exposure under Outlook. Countries groups risk assessments and country data. Research contains daily briefs and deep dives. Scenario ranges are conditional estimates. Expand the indicators to check the evidence used at assessment time.
+**Analysis** groups scenarios, regional risks and exposure under Outlook. Countries groups risk assessments and country data. Daily brief and Research hold the publications: Research lists our deep dives, the theatre guides and work from other publishers in separate groups. Country risk shows its scale above the scores, and **Chart** plots each country's overall score against its lowest and highest dimension. Country data compares growth, inflation, public debt and the current account from one IMF World Economic Outlook, with the year and vintage in each heading. "Not applicable" and "No IMF figure" replace blank cells. Scenario ranges are conditional estimates. Expand the indicators to check the evidence used at assessment time.
 
-**How to read risk and scenarios.** A briefing event has a severity from 1 to 5. The theatre level assesses the wider conflict on its own five-point scale. Country scores use weighted dimensions out of 10 and round to the nearest tenth, with ties rounded up. A one-decimal historical assessment cannot establish a small change on its own when the review confirms no inputs changed. “Where views differ” dates each theatre separately and names a scenario only when both the theatre and the case are explicitly mapped. Red Sea estimates carry their stated Iran assumption.
+**How to read risk and scenarios.** A briefing event has a severity from 1 to 5. The theatre level assesses the wider conflict on its own five-point scale. Direction is separate: it is what the latest review found, so a level that rose yesterday can read "Unchanging" today. Country scores use weighted dimensions out of 10 and round to the nearest tenth, with ties rounded up. A one-decimal historical assessment cannot establish a small change on its own when the review confirms no inputs changed. “Where views differ” dates each theatre separately and names a scenario only when both the theatre and the case are explicitly mapped. Red Sea estimates carry their stated Iran assumption.
 
 **Markets** opens with futures, market news and five rows from each performance table. Choose a section for the full indices or commodities table, calendar, fiscal and credit data, or shipping evidence. Commodity groups cover energy, food, metals and fertiliser. Select an equity, commodity or indicator to open its chart and customize the period, scale or display. CSV and PNG downloads use the selected observations. Older commodity and calendar links resolve within Markets.
 
@@ -92,7 +93,7 @@ An index daily return requires a dated preceding session. A gap in a sparse char
 
 The Brent futures link opens the delayed contract quote. The separate EIA spot link opens dated history. Indicator charts preserve quoted estimates, lower bounds and ranges and disable calculated returns when those quotes are inexact. Month-only points retain their month in the table and CSV.
 
-Brent and WTI are daily EIA spot series via FRED. Scenario ranges and fiscal comparisons use dated Brent spot prices. Today and Markets also show separately labelled futures quotes when available. The [World Bank Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) supplies monthly Dubai crude, gas, coal, grains, oilseeds, soft commodities, metals and fertiliser. Daily pre-war returns use the last observed value by 27 February 2026 within a 14-day lookback. Monthly returns use January 2026, the last full pre-war month. Each row displays its observation dates. Missing baselines are shown as gaps. Japan LNG measures landed imports, including estimates for the latest two months.
+Each commodity row names the kind of price it holds. **Futures, delayed** can still change today. **Futures settlement** is the day's official close. **Spot** is the price for delivery now (EIA series via FRED). **Monthly average** comes from the [World Bank Pink Sheet](https://www.worldbank.org/en/research/commodity-markets) and lags the market. Quote times are in Dubai. Daily pre-war returns use the last observed value by 27 February 2026 within a 14-day lookback. Monthly returns use January 2026, the last full pre-war month. Each row displays its observation dates. Missing baselines are shown as gaps. Japan LNG measures landed imports, including estimates for the latest two months.
 
 In **Markets → Fiscal breakeven oil prices**, the annual figures come from Table 6 of the IMF Regional Economic Outlook and display their projection year and publication vintage. The table uses EIA Brent spot as a dated reference. Replace `data/fiscal-breakevens.json` when a newer comparable source can be verified. Keep the fiscal and external breakeven tables distinct when updating the file.
 
@@ -105,7 +106,8 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 
 ## Files
 
-- `index.html` — single-file zero-build dashboard
+- `index.html` — the page and much of its code; feature scripts and styles sit beside it, with no build step
+- `data/country-indicators.json` — IMF growth, inflation, debt and current account projections, refreshed by `scripts/refresh_country_indicators.py`
 - `data/feed.json` — automated headlines (rolling 72-hour window)
 - `data/desk.json` — structured desk assessment, scorecards, scenarios, theatre contexts, profiles, and markets
 - `data/tv.json` — YouTube live IDs, embeddability, funding labels and opt-in direct streams (written by `scripts/refresh_tv.py`)
@@ -119,11 +121,11 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 
 ## Standards & disclaimer
 
-Analysis draws exclusively on cited public sources and uses ICD 203 words of estimative probability and NATO Admiralty-style source reliability / information credibility grades. Automated feeds aggregated via Google News are capped at `C3` unless from a recognised wire. Nothing in this terminal constitutes credit ratings or investment advice.
+Analysis draws exclusively on cited public sources and uses ICD 203 words of estimative probability and Admiralty-style grades. Each grade is set per publisher: it describes the source, and the credibility of each separate report is not assessed. Automated feeds aggregated via Google News are capped at `C3` unless from a recognised wire. Nothing in this terminal constitutes credit ratings or investment advice.
 
 ## Automated theatre levels (shadow)
 
-`python scripts/theatre_levels.py` asks the model for a level per theatre, then code applies the published rules: the evidence and breadth rules, the chokepoint floor and the 5-day hold. The result is compared with the published level under **Methodology → Theatre levels**. It does not change any published level. Use `--dry-run` to print without writing and `--force` to ignore the five-and-a-half-hour interval. The **Shadow theatre levels** workflow runs it with the `GEMINI_API_KEY` secret. Published level moves are logged in `data/level-history.json` and listed on the Theatres view.
+`python scripts/theatre_levels.py` asks the model for a level per theatre, then code applies the published rules: the evidence and breadth rules, the chokepoint floor and the 5-day hold. The result is compared with the published level under **Methodology → Theatre levels**. It does not change any published level. Use `--dry-run` to print without writing and `--force` to ignore the 17-hour interval. The **Shadow theatre levels** workflow runs it with the `GEMINI_API_KEY` secret. Published level moves are logged in `data/level-history.json` and listed on the Theatres view.
 
 ## Situation monitor pilot
 
@@ -146,7 +148,7 @@ Open **Live map** (`#map`, or press **M**). Open it for a full interactive map o
 | Country risk score | Desk scorecards, weighted 0–10 | With the desk data |
 | Maritime incidents | Situation timeline (UKMTO notices and reports) | With the situation snapshot |
 | Live wire by tag (Conflict, Shipping, Energy, Sanctions, Diplomacy, Markets) | The MENA wire, located by place names in each headline; theatre-only stories are placed approximately | Every 5 minutes while open |
-| Military aircraft | adsb.lol ADS-B (via the public relay, since adsb.lol sends no CORS headers); many military aircraft do not broadcast | Every 5 minutes while open |
+| Military aircraft | adsb.lol ADS-B (through the Cloudflare Worker, since adsb.lol sends no CORS headers); many military aircraft do not broadcast | Every 5 minutes while open |
 | Emergency squawks (7500 hijack, 7600 radio failure, 7700 emergency) | adsb.lol | Every 5 minutes while open |
 | GPS interference | `scripts/gps_scan.py` samples adsb.lol in 13 circles across the region and flags 1° squares where at least 5 aircraft were seen and over 2% (yellow) or 10% (red) reported degraded accuracy (NIC below 7 or lost GPS), over a rolling 6 hours. Hidden when older than 12 hours | With the situation refresh |
 | Earthquakes M4.5+ | USGS | Live |
@@ -161,6 +163,14 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 ## Edge worker (optional)
 
 [`worker/`](worker/) is a free Cloudflare Worker that dispatches News and Situation every 15 minutes and dispatches Open sources and PortWatch at 45 minutes past each hour and schedules research, calendar and commodities on their respective cadences alongside the GitHub schedules, answers **Ask AI** on the public site with Gemini, serves flight data without the public relay, and adds two map layers: NASA FIRMS satellite fire detections and Cloudflare Radar internet outages. Keys stay in the Worker's secrets. Set the Worker's address in the `mena-worker` meta tag in `index.html`; until then the site works as before. Setup steps are in [`worker/README.md`](worker/README.md).
+
+### What counts as theatre news
+
+`THEATRES` in `scripts/fetch_feeds.py` files each story by its headline. When two theatres are named equally often, the place where the event happened wins over the capital that commented on it. When an office changes hands, add the new name to `STATE_ANCHOR`, `THEATRES` and `scripts/gazetteer.json`; tests fail if a name that admits a story does not file it, or if `worker/src/index.js` carries different rules.
+
+`off_theatre()` marks stories that say nothing about risk in a theatre: accidents, culture, sport, awards, another country's immigration cases, and stories that name nowhere in the region. A headline in `SECURITY` (an armed event, a commander, a military aircraft) is never marked. Marked stories stay on the wire but are not listed under a theatre and are not evidence for a level. The rule reads headlines only and misses about two in three off-topic stories, so the model that writes a story's note also answers `bearing`, and its answer replaces the rule unless the event is severity 3 or higher.
+
+Each level is read from up to 24 reports: the 16 gravest, at most three a day so that the week is covered, then the newest. `tests/fixtures/story-theatre.json` holds labelled examples and runs against both the collector and the Worker.
 
 ## News evidence and theatre guides
 
@@ -178,18 +188,63 @@ To review an updated chapter, check each linked document directly, including per
 
 [`scripts/deep_brief.py`](scripts/deep_brief.py) writes the **deep daily brief** with Gemini (`daily-brief.yml`). It drafts one section per call from that region's reports and their text, returns a line that fails a check to the model once, then makes one call for the bottom line, judgments and implications. Reported fact and analysis stay in separate fields, and key numbers come from the desk's market and shipping data. Set `DEEP_GEMINI_MODELS` to change the model order. If it fails for 14 hours, the short brief below replaces it.
 
-[`scripts/ai_drafts.py`](scripts/ai_drafts.py) drafts the **daily brief** and the Situation assessments ("What changed / Why it matters / What to watch"). The old headline-only workflow remains available during transition for independent Situation assessments and older snapshots. On evidence-versioned snapshots, the public wire brief and market updates consume only approved source excerpts. Earlier briefs stay in the archive. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs after each data refresh and hourly, and writes a new brief every 6 hours. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
+[`scripts/ai_drafts.py`](scripts/ai_drafts.py) drafts the **daily brief** and the Situation assessments ("What changed / Why it matters / What to watch"). The old headline-only workflow remains available during transition for independent Situation assessments and older snapshots. On evidence-versioned snapshots, the public wire brief and market updates consume only approved source excerpts. Earlier briefs stay in the archive. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs hourly, and writes a new brief every 6 hours. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
+
+**Cost.** Every Gemini call asks first for the [Flex tier](https://ai.google.dev/gemini-api/docs/flex-inference): the same model and reasoning effort at half the price. If that is busy after three tries, or slow, the same model is asked at the standard rate. Each call logs its tier and tokens. Set `AI_FLEX=off` to turn Flex off. The fact list and dashboard insights run every two hours, the scenario odds and level check once a day, and the two measurement checks on story notes four times a day.
 
 | Setting | Where | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Repository secret | Main provider (Google AI Studio key) |
-| `GEMINI_MODELS` | Repository variable, optional | `gemini-flash-latest,gemini-3.5-flash-lite`, tried in order |
+| `GEMINI_MODELS` | Repository variable, optional | `gemini-helium,gemini-flash-latest,gemini-3.5-flash-lite`, tried in order |
 | `OPENROUTER_API_KEY` | Repository secret, optional | Fallback provider |
 | `AI_MODELS` | Repository variable, optional | `deepseek/deepseek-v4.1-flash,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free` |
 | `AI_PROVIDERS` | Repository variable, optional | `gemini,openrouter` (order tried) |
 | `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
 
-Every draft is checked before it is written. Each brief point and assessment line must cite a real source, or it is dropped. A percentage is allowed only if it matches a desk scenario probability, so the model cannot invent one. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
+Gemini Helium is asked first everywhere. How hard it thinks depends on the work, set in one table, `TASKS` in `scripts/ai_drafts.py`:
+
+| Kind of work | Reasoning effort |
+|---|---|
+| Story notes, Situation assessments, checks of notes | `medium` |
+| Brief sections, theatre levels, country scores and profiles, theatre context, chokepoints, scenario text, dashboard insights | `high` |
+| The brief's overview and judgments, scenario odds | `xhigh` (`high` on a fallback model that has no `xhigh`) |
+
+Each job's log has one line per Gemini call with the model, effort, time and tokens.
+
+**Token log.** `data/ai-usage/<script>.json` adds up calls and tokens by day, kind of work, model and tier for 35 days. `python scripts/ai_usage.py` prints the last week. Embedding calls, calls that got no reply, and jobs that fail before they publish are not in it.
+
+### Theatre reviews by news, not by the clock (silent)
+
+[`scripts/ai_modes.py`](scripts/ai_modes.py) works out, without a model, which theatres have new evidence, and logs to `data/ai-modes.json` the reviews that rule would have run: five slots a day with a night gap, only the theatres with news, and an urgent review for a reversal or a burst of grave events. It steers nothing. `python scripts/ai_modes.py report` compares it with the reviews that ran. Over 18 to 24 December, a war week, it would have made 38 calls in place of 46 and missed one level move, so it is not worth switching to on that evidence alone.
+
+### What changed around Hormuz (shadow)
+
+[`scripts/hormuz_memory.py`](scripts/hormuz_memory.py) keeps `data/hormuz-memory.json`, a sourced history of real changes, without a model. It runs with the headlines. Repeats and rewordings are counted and not listed, a correction keeps what was said before, and opposite reports on the same exports point at each other. **Nothing on the site and no prompt reads it yet.** Holds withdraw entries that cite the held report.
+
+`python scripts/hormuz_replay.py --since ... --until ...` runs it over past snapshots and scores it against [`hormuz_labels.json`](scripts/fixtures/hormuz_labels.json). To go live it should run for two weeks with no missed material development. Then a trial can use it to decide which reviews need to run again, measured against the token log.
+
+`data/hormuz-exposure.json` holds what each Gulf exporter sends through the strait and its bypass, from the IEA. It is edited by hand and must not follow the news. Ask the Desk reads it and the list of facts when a question is asked.
+
+### One list of facts for every text
+
+Each text on the site is written on its own, from its own reports and at its own time, so two of them can disagree about the same event. [`scripts/facts.py`](scripts/facts.py) keeps them in step. Every hour, before the other drafts, it writes `data/facts.json`:
+
+- **facts**: up to 24 things that ended, were reversed, corrected or are disputed. Each cites its reports, and a fact with a number or name its reports lack is refused. One weak source can only make a claim, never a confirmed fact.
+- **conflicts**: statements in the latest brief, the theatre lines, the scenario summaries and the lead stories' notes that no longer fit, with the exact words quoted.
+
+What happens with them:
+
+| Where | What |
+|---|---|
+| Every writer | Is given the list, and told not to contradict it |
+| New theatre lines and brief points | Are read a second time against their reports and the list before they go up |
+| Theatre lines, scenario summaries, story notes | Within 15 minutes show "Updated" or "Correction" with the current fact first, in place of the overtaken sentence, or "Sources differ" when the point is not settled. The original is kept in `asWritten` and comes back if the finding is withdrawn |
+| The daily brief | Keeps its words. A box lists what changed since it was written, and the statement itself is marked. Exports carry the same list |
+| A reversed lead, judgment or theatre line | Is also written again on the next run, up to three times a day for the brief, until 23:00 Dubai |
+
+A list older than five hours is not given to the writers, and one older than twelve hours labels nothing. The list is only as good as the reports collected: a change no source on the wire has reported is not found.
+
+Every draft is checked before it is written. Each brief point and the "what" line of an assessment must cite a real source, or it is dropped; its "why" and "watch" lines may stand without one. A percentage is allowed only if it matches a desk scenario probability or appears in a cited report. A line that gives a mine as the cause of a ship attack must name who says so, because that cause is disputed. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
 
 
 ### Editorial evidence review

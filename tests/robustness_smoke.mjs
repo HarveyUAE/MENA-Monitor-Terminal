@@ -65,7 +65,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const ctx = await makeContext();
   await ctx.addInitScript(() => {
     if (window !== window.top) return;
-    const bad = { menaRead: '{"a":1}', menaSaved: '7', menaKw: '"x"', menaCmp: '5', menaUserAlerts: '{"a":1}', menaAlerted: '"s"', menaNotes: '3', menaLayers: '[1]', menaSort: '5', menaTvSel: '{"a":1}', menaLocalChallenges: '9' };
+    const bad = { menaRead: '{"a":1}', menaSaved: '7', menaSavedCopies: '{"x":{"items":[null,{"title":5}]}}', menaKw: '"x"', menaCmp: '5', menaUserAlerts: '{"a":1}', menaAlerted: '"s"', menaNotes: '3', menaLayers: '[1]', menaSort: '5', menaTvSel: '{"a":1}', menaLocalChallenges: '9' };
     for (const [k, v] of Object.entries(bad)) localStorage.setItem(k, v);
   });
   const { page, errors } = await open(ctx);
@@ -288,17 +288,17 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
 /* ---- 9. closing a route-backed drawer clears its hash ---- */
 {
   const ctx = await makeContext();
-  for (const [hash, parent] of [['#country/QA', '#scorecards'], ['#theatres/hormuz', '#theatres']]) {
+  for (const [hash, parent, panel] of [['#country/QA', '#scorecards', 'dialog#drawer[open]'], ['#theatres/hormuz', '#theatres', '#theatrePanel:not([hidden])']]) {
     const { page, errors } = await open(ctx, hash, { wait: null });
-    await page.locator('dialog#drawer[open]').waitFor({ timeout: 20000 });
+    await page.locator(panel).waitFor({ timeout: 20000 });
     await page.keyboard.press('Escape');
-    await page.locator('dialog#drawer[open]').waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
-    const open1 = await page.locator('dialog[open]').count();
+    await page.locator(panel).waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+    const open1 = await page.locator(`dialog[open], ${panel}`).count();
     const h = await page.evaluate(() => location.hash);
     check(open1 === 0 && h === parent, `drawer: Escape on ${hash} closes it and leaves ${h}`);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1500);
-    check((await page.locator('dialog[open]').count()) === 0, `drawer: reload after closing ${hash} does not reopen it`);
+    check((await page.locator(`dialog[open], ${panel}`).count()) === 0, `drawer: reload after closing ${hash} does not reopen it`);
     check(!errors.length, `drawer: no page errors for ${hash}`);
     await page.close();
   }

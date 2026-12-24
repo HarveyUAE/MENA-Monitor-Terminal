@@ -48,6 +48,20 @@ export async function takeQuestion(sql, ip, limits, now = Date.now()) {
   return null;
 }
 
+// Headline searches use the same tables, in the news object. Every search reads the whole seven-day table, so the rows read
+// are counted for the day too. Both are stored: an idle object is removed from memory within seconds.
+export async function takeSearch(sql, ip, limits, now = Date.now()) {
+  tables(sql);
+  const spent = sql.exec("SELECT n FROM ask_count WHERE key = ? AND expires > ?", "rows", now).toArray()[0]?.n || 0;
+  if (spent >= limits.rowsPerDay) return "site";
+  return takeQuestion(sql, ip, {perMinute: limits.perMinute, perDay: limits.perDay, site: Infinity}, now);
+}
+
+export function addSearchRows(sql, rows, now = Date.now()) {
+  sql.exec("INSERT INTO ask_count(key,n,expires) VALUES ('rows',?,?) ON CONFLICT(key) DO UPDATE SET n = n + excluded.n",
+    rows, (Math.floor(now / DAY) + 1) * DAY);
+}
+
 export function questionsToday(sql, now = Date.now()) {
   tables(sql);
   return sql.exec("SELECT n FROM ask_count WHERE key = ?", "all/" + Math.floor(now / DAY)).toArray()[0]?.n || 0;

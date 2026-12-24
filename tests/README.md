@@ -1,6 +1,6 @@
 # Browser smoke test
 
-`map_smoke.mjs` drives the site with Playwright (chromium) at 1440x900 and 390x844 and checks the map and landing acceptance items: default view fit, wheel zoom, layer focus, popups and Escape, search, deep links, attribution and wire header layout. The exit code is the number of failed checks. It is not part of the blocking CI job because Playwright is not a project dependency and needs network access; the `browser-smokes` job in `.github/workflows/tests.yml` runs it with the other smokes (see below).
+`map_smoke.mjs` drives the site with Playwright (chromium) at 1440x900 and 390x844 and checks the map and landing acceptance items: default view fit, wheel zoom, layer focus, popups and Escape, search, deep links, attribution and wire header layout. The exit code is the number of failed checks. The `browser-smokes` job in `.github/workflows/tests.yml` runs it with the other smokes (see below).
 
 ```
 npm i --no-save playwright && npx playwright install chromium
@@ -51,15 +51,21 @@ The News smokes never read the day's data. `tests/lib/news_fixtures.mjs` (`route
 - `news_a11y_smoke.mjs`: axe-core (vendored under `vendor/axe-core/`, MPL-2.0, test use only) with 0 serious or critical issues on Stories, the overflow menu, the reader, Wire and Today, dark and light, at 1440, 390 and 320, plus keyboard and ARIA assertions.
 - `wire_clusters.test.mjs`: unit tests for `wire-clusters.js`.
 
+`explanations_smoke.mjs` checks at 1022 and 390 px that the section tabs line up, the risk scale sits above scores with 4.5:1 contrast, and each page explains its own numbers: probability and confidence, level and direction, exposure scope, price basis, comparison period and shipping evidence.
+
+`saved_stories_smoke.mjs` saves a story, takes it off the fixture wire and checks the list, the reader, Undo, removal, an old entry with no copy, and a second tab.
+
 Set `SMOKE_CPU_THROTTLE=4` to run any of these with the CPU throttled four times (`Emulation.setCPUThrottlingRate`), which exposes timing races. `robustness_smoke.mjs` also asserts the performance budget: repaint median under 35 ms for 20 or more cards, first story card within 4.5 s at 390 px with 4x throttle, and layout shift under 0.1 on Markets.
 
 After editing any script or stylesheet, run `python3 scripts/bump_asset_versions.py` to refresh the `?v=` tags in `index.html` (`--check` lists stale ones; a pytest guards it).
+
+`injection_smoke.mjs` puts markup and script links into every string of every data file, opens each view and fails if any of it becomes an element. Add new views to its `VIEWS` list.
 
 ## All smokes in one go (also run in CI)
 
 `bash tests/run_smokes.sh [outDir]` starts a static server on port 8765, runs every `tests/*smoke*.mjs` headless with `ROOT` and `SERVE_ROOT` set, and lists the failures at the end. Playwright must be installed (`npm i --no-save playwright && npx playwright install chromium`).
 
-The `browser-smokes` job in `.github/workflows/tests.yml` runs this script. It is non-blocking at first (`continue-on-error: true`), so a failure shows as a warning and does not fail the workflow; remove that line once the job has been green for a while. `type_audit.mjs` is not part of it: its desktop Today view fails at baseline (13 type combos against a maximum of 12) and it only reports INFO unless `AUDIT_STRICT=1`.
+The `browser-smokes` job in `.github/workflows/tests.yml` runs this script. A failure fails the run. The injection check has its own job. `type_audit.mjs` is not part of it: its desktop Today view fails at baseline (13 type combos against a maximum of 12) and it only reports INFO unless `AUDIT_STRICT=1`.
 
 ## Type audit and `AUDIT_STRICT`
 

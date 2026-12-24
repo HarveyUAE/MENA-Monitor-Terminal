@@ -97,6 +97,12 @@
   const mid = range => Array.isArray(range) && range.length === 2 && range.every(Number.isFinite) ? (range[0] + range[1]) / 2 : null;
   const num = n => !Number.isFinite(n) ? "n/a" : Number.isInteger(n) ? String(n) : Math.abs(n) >= 100 ? String(Math.round(n)) : Math.abs(n) >= 10 ? n.toFixed(1).replace(/\.0$/, "") : n.toFixed(1);
 
+  /* Prices keep two decimals, so a figure here reads the same as it does in Markets. */
+  const price = v => {
+    const n = window.MenaObservations?.price ? window.MenaObservations.price(v) : typeof v === "string" && v.trim() ? Number(v) : v;
+    return Number.isFinite(n) ? (Number.isInteger(n) ? String(n) : n.toFixed(2)) : "";
+  };
+
   function theatreOf(input) {
     const scope = input.scope && SCOPE_THEATRE[input.scope] || input.theatre || "";
     return scope;
@@ -224,6 +230,8 @@
   }
 
   async function compute(input = {}) {
+    /* Wait briefly for the daily price feeds, so a story does not print the desk's older mark first. */
+    if (window.MenaPricesReady) await Promise.race([Promise.resolve(window.MenaPricesReady).catch(() => {}), new Promise(done => setTimeout(done, 1500))]);
     const ctx = await loadContext();
     const theatre = theatreOf(input);
     const text = [input.title, input.text].filter(Boolean).join(" ");
@@ -302,7 +310,7 @@
     if (m.markets) {
       const body = m.markets.rows.map(r => {
         const range = Array.isArray(r.esc) ? `escalation ${num(r.esc[0])}–${num(r.esc[1])}${Number.isFinite(r.escProb) ? ` (${esc(r.escProb)}%)` : ""}` : "";
-        return `<div class="impl-mkt"><strong>${esc(r.asset)}</strong> <span class="mute">${esc(r.unit || "")}</span> now ${num(r.now)}${r.nowNote ? ` <span class="mute">(${esc(r.nowNote)})</span>` : ""}`
+        return `<div class="impl-mkt"><strong>${esc(r.asset)}</strong> <span class="mute">${esc(r.unit || "")}</span> ${price(r.now) ? "now " + price(r.now) : "latest reading unavailable"}${r.nowNote ? ` <span class="mute">(${esc(r.nowNote)})</span>` : ""}`
           + `${range ? " · " + range : ""}${r.weighted != null ? ` · case-weighted midpoint ${num(r.weighted)}` : ""}</div>`;
       }).join("");
       const impact = m.markets.impact ? `<details class="impl-more"><summary>If ${esc(m.markets.escName || "escalation")}${Number.isFinite(m.markets.escProb) ? ` (${esc(m.markets.escProb)}%)` : ""}: sector impacts</summary><ul>${

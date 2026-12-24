@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-23T18:45:40+00:00",
+  "asOf": "2026-12-24T18:54:58+00:00",
   "sources": [
     {
       "id": "unocha.org",
@@ -7,7 +7,7 @@
       "home": "https://bsky.app/profile/unocha.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "unhcr.org",
@@ -15,7 +15,7 @@
       "home": "https://bsky.app/profile/unhcr.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "wfp.org",
@@ -23,7 +23,7 @@
       "home": "https://bsky.app/profile/wfp.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "netblocks.org",
@@ -31,7 +31,7 @@
       "home": "https://bsky.app/profile/netblocks.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "crisisgroup.org",
@@ -39,7 +39,7 @@
       "home": "https://bsky.app/profile/crisisgroup.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "iea.org",
@@ -47,7 +47,7 @@
       "home": "https://bsky.app/profile/iea.org",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "bellingcat.com",
@@ -55,7 +55,7 @@
       "home": "https://bsky.app/profile/bellingcat.com",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "spectatorindexen.bsky.social",
@@ -63,15 +63,15 @@
       "home": "https://bsky.app/profile/spectatorindexen.bsky.social",
       "kind": "social",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "un",
       "name": "UN News",
       "home": "https://news.un.org/en/news/region/middle-east",
       "kind": "web",
-      "ok": false,
-      "checked": "2026-12-23T10:45:41+00:00"
+      "ok": true,
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "investigations",
@@ -79,7 +79,7 @@
       "home": "https://www.bellingcat.com/",
       "kind": "web",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     },
     {
       "id": "energy",
@@ -95,10 +95,19 @@
       "home": "https://www.gdacs.org/",
       "kind": "web",
       "ok": true,
-      "checked": "2026-12-23T18:45:40+00:00"
+      "checked": "2026-12-24T18:54:58+00:00"
     }
   ],
   "items": [
+    {
+      "source": "un",
+      "title": "Iran: Repression intensifies a year after protest crackdown",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169062",
+      "areas": [
+        "Iran"
+      ],
+      "at": "2026-12-23T12:00:00+00:00"
+    },
     {
       "source": "spectatorindexen.bsky.social",
       "title": "Turkey raises its net minimum wage by 30% to $710 a month from January, with annual inflation also at 30%.",
@@ -236,24 +245,6 @@
         "Türkiye"
       ],
       "at": "2026-12-21T06:07:02+00:00"
-    },
-    {
-      "source": "spectatorindexen.bsky.social",
-      "title": "Iran set to close government offices nationwide on the 22nd of December due to worsening natural gas shortage",
-      "url": "https://bsky.app/profile/did:plc:3gini2lzflxyj7zh4uo3hxgb/post/3n55cyl3kw32r",
-      "areas": [
-        "Iran"
-      ],
-      "at": "2026-12-21T00:50:04+00:00"
-    },
-    {
-      "source": "hazards",
-      "title": "Orange earthquake (Magnitude 5.8M, Depth:10km) in Turkey 19/12/2026 21:36 UTC, 50 thousand (in MMI>=VII).",
-      "url": "https://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1583419",
-      "areas": [
-        "Türkiye"
-      ],
-      "at": "2026-12-19T21:57:25+00:00"
     },
     {
       "source": "un",
@@ -466,24 +457,6 @@
         "Regional"
       ],
       "at": "2026-12-11T09:37:31+00:00"
-    },
-    {
-      "source": "iea.org",
-      "title": "The energy crisis stemming from Middle East conflict – the 2nd major energy shock in 5 years – is putting renewed pressure on oil & gas import bills Higher prices are hitting consumers hard – pushing affordability even…",
-      "url": "https://bsky.app/profile/did:plc:ppavi77mhpt7smqco4zeswop/post/3n4deshfbhp2r",
-      "areas": [
-        "Regional"
-      ],
-      "at": "2026-12-10T17:13:14+00:00"
-    },
-    {
-      "source": "unocha.org",
-      "title": "A mother died of hunger. A grandmother walked for a month with her six grandchildren, hoping to find help. When they reached Kismayo, Somalia, the assistance they had hoped for was not there. This is the human cost of…",
-      "url": "https://bsky.app/profile/did:plc:vo3sufoyxt7t4lrif7gdwy53/post/3n4b7bymbkm2g",
-      "areas": [
-        "Horn of Africa"
-      ],
-      "at": "2026-12-09T20:29:13+00:00"
     }
   ]
 }

@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T18:15:57Z",
+  "checkedAt": "2026-12-24T18:15:39Z",
   "sources": {
     "fed": {
       "status": "ok",
-      "checkedAt": "2026-12-23T18:15:57Z",
+      "checkedAt": "2026-12-24T18:15:39Z",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     },
     "tcmb": {
       "status": "ok",
-      "checkedAt": "2026-12-23T18:15:57Z",
+      "checkedAt": "2026-12-24T18:15:39Z",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb%2Ben/main%2Bmenu/announcements/calendar"
     },
     "eia": {
       "status": "ok",
-      "checkedAt": "2026-12-23T18:15:57Z",
+      "checkedAt": "2026-12-24T18:15:39Z",
       "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
     },
     "opec": {
@@ -24,17 +24,6 @@
     }
   },
   "items": [
-    {
-      "id": "eia-2026-12-23",
-      "date": "2026-12-23",
-      "title": "U.S. weekly petroleum inventories",
-      "source": "U.S. Energy Information Administration",
-      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
-      "theatre": "gulf",
-      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
-      "status": "scheduled",
-      "relevance": "medium"
-    },
     {
       "id": "eia-2026-12-30",
       "date": "2026-12-30",
@@ -310,6 +299,17 @@
       "source": "Breaking Defense",
       "url": "https://breakingdefense.com/2026/12/house-passes-funding-stopgap-while-senate-defers-vote-on-its-cr-version/",
       "context": "The House passed a stopgap to 19 March on 9 December; it needs the Senate. Funding for US forces in the Gulf and any Iran-related conditions would be argued again before this date."
+    },
+    {
+      "id": "eia-2027-03-24",
+      "date": "2027-03-24",
+      "title": "U.S. weekly petroleum inventories",
+      "source": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "theatre": "gulf",
+      "context": "Commercial crude and product stock changes provide context for oil-price reactions to Gulf supply news.",
+      "status": "scheduled",
+      "relevance": "medium"
     },
     {
       "id": "tcmb-rates-2027-04",

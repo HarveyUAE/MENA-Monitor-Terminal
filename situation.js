@@ -452,7 +452,7 @@
       selected=link.dataset.sitEvent;
       render();
       const panel=byId("sitInsight");
-      if (panel && innerWidth <= 900) panel.scrollIntoView({block:"start", behavior:"smooth"});
+      if (panel && innerWidth < 840) panel.scrollIntoView({block:"start", behavior:"smooth"});
     });
     addEventListener("hashchange",enter);
     document.addEventListener("visibilitychange",()=>{

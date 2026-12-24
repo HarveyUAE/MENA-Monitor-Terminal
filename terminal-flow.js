@@ -2,7 +2,7 @@
   "use strict";
 
   const routeLabels = {overview:"Today",wires:"News",situation:"Situation",following:"Watchlist",
-    map:"Map",theatres:"Theatres",scorecards:"Country risk",countries:"Country data",brief:"Daily brief",reports:"Deep dives"};
+    map:"Map",theatres:"Theatres",scorecards:"Country risk",countries:"Country data",brief:"Daily brief",reports:"Research"};
   const rowSelector="[data-news-key]";
   const focusTargets=["[data-save]","[data-rd]","[data-follow-topic]","a[href]","button"];
   const listIds=["feed","rfeed","topNews","sitList","todayLead","todayLeadMore","todayEvents"];
@@ -183,8 +183,8 @@
       try {
         const initial=window.menaBootRequests?.get(url);
         if(initial)window.menaBootRequests.delete(url);
-        const warm=initial&&Date.now()-initial.at<15000 ? await initial.response : null;
-        const response=warm?.ok?warm:await fetch(url,{cache:revalidate?"no-cache":"default",signal:AbortSignal.timeout(8000)});
+        const warm=initial&&Date.now()-initial.at<60000 ? await initial.response : null;
+        const response=warm?.ok?warm:await fetch(url,{cache:revalidate?"no-cache":"default",signal:AbortSignal.timeout(45000)});
         if(!response.ok)return null;
         const raw=await response.text();
         const cached=jsonBodies.get(url);

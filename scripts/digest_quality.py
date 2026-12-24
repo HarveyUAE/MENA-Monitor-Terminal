@@ -123,11 +123,16 @@ def copy_signature(row):
     return _copy_signature(row["title"], row.get("summary") or "")
 
 
+# What a republisher adds around someone else's headline: a column name before it or a publisher credit after it.
+HEADLINE_FRAME = re.compile(r"^(?:mideast stocks|markets|exclusive|breaking|update \d|analysis|factbox)\s*[:|-]+\s*"
+                            r"|\s+[-|–—]\s+[^-|–—]{2,40}$", re.I)
+
+
 @lru_cache(maxsize=1024)
 def _copy_signature(title, summary):
     if not summary:
         # With headline-only feeds an identical headline supplies no new evidence.
-        return frozenset({tuple(words(title))}) if title.strip() else frozenset()
+        return frozenset(words(HEADLINE_FRAME.sub("", title)))
     head, lead = words(title), words(summary)[:60]
     existing = set(head)
     if sum(w not in existing for w in lead) < 12:
@@ -147,6 +152,15 @@ def family(row):
     return FAMILIES.get(name, name)
 
 
+def copied(a, b):
+    """Whether two signatures show one text. Two headlines must nearly match as a whole and give the same figures."""
+    if not a or not b:
+        return False
+    if all(isinstance(x, str) for x in a | b):
+        return len(a & b) >= .85 * len(a | b) and not any(x.isdigit() for x in a ^ b)
+    return len(a & b) >= .85 * min(len(a), len(b))
+
+
 def independent_sources(rows):
     """A publisher carrying two separate stories must not join their original sources."""
     groups = defaultdict(list)
@@ -159,12 +173,28 @@ def independent_sources(rows):
     for name, reports in groups.items():
         sigs = [copy_signature(r) for r in reports]
         # Require a single earlier origin to explain every item from this publisher.
-        if all(sigs) and any(all(any(len(a & b) >= .85 * min(len(a), len(b))
-                                    for b in source if b) for a in sigs) for source in prior):
+        if all(sigs) and any(all(any(copied(a, b) for b in source) for a in sigs) for source in prior):
             continue
         retained.append(name)
         prior.append(sigs)
     return retained
+
+
+# What hit a ship is often known only from one side. Iran calls most Hormuz strikes mine strikes; shipping bodies and
+# AFP's count of attack reports dispute it. So a mine as the cause always needs its claimant in the same sentence.
+MINES = re.compile(r"\b(?:mine[- ](?:strikes?|blasts?|hits?|attacks?|incidents?|detonations?)"
+                   r"|(?:hit|hits|hitting|struck|strik\w+)\s(?:\w+\s){0,3}mines?|mines?\s(?:\w+\s){0,2}(?:hit|struck|damaged|sank))\b", re.I)
+AT_SEA = re.compile(r"\b(?:tankers?|ships?|shipping|vessels?|carriers?|maritime|naval|sea|strait|hormuz|gulf)\b", re.I)
+PARTY = r"(?:Iran\w*|Tehran|IRGC|Revolutionary Guard\w*(?: Corps)?|Houthis?|Israel\w*|IDF|Hezbollah|Hamas|army|military|navy|forces|officials?|ministry)"
+SAYS = r"(?:says?|said|claim\w*|report(?:s|ed)|alleg\w*|announc\w*|insist\w*|accus\w*|stat(?:es|ed) that)"
+ATTRIBUTED = re.compile(rf"\b{PARTY}\b[^.;]{{0,60}}\b{SAYS}\b|\b{SAYS} (?:by|to)\b|\baccording to\b"
+                        r"|\b(?:claim(?:s|ed)?|alleged\w*|reportedly|unverified|unconfirmed|disputed|den(?:y|ies|ied))\b"
+                        rf"|\breported (?:\w+ )?mine|:\s*(?:the )?{PARTY}\b[^:]*$|^(?:the )?{PARTY}:", re.I)
+
+
+def unattributed_mine(sentence):
+    """True when a sentence gives a mine as what hit a ship without naming who says so."""
+    return bool(MINES.search(sentence) and AT_SEA.search(sentence) and not ATTRIBUTED.search(sentence))
 
 
 LIVE = re.compile(r"\blive (?:updates?|blog|briefing|coverage)\b|\blive\s*[:|]|^watch live\b|^opinion\b|\bnews roundup\b", re.I)

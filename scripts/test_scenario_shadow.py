@@ -86,7 +86,7 @@ class FakeModels:
     def __init__(self, reply):
         self.reply, self.prompts = reply, []
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.prompts.append(prompt)
         return json.dumps(self.reply), "google/test"
 
@@ -107,6 +107,30 @@ class RunTests(unittest.TestCase):
             self.assertEqual(out["sets"]["iran"]["published"]["esc"], 36)
             self.assertEqual(json.loads((data / "desk.json").read_text()), desk)
             self.assertEqual(ss.run(models, NOW + timedelta(hours=1), data), "fresh")
+
+    def test_a_set_without_a_reply_does_not_lose_the_others(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            (data / "desk.json").write_text(json.dumps({"cols": {"scenarios": [["iran", SCENARIO], ["redsea", SCENARIO]]}}))
+            items = [{"title": title, "url": f"https://example.com/{key}", "source": "Reuters", "theatre": key,
+                      "publishedAt": iso(NOW - timedelta(hours=2)), "grade": "B2"}
+                     for key, title in (("iran", "US strikes Iranian port"), ("redsea", "Houthi strike on Saudi port"))]
+            (data / "feed.json").write_text(json.dumps({"items": items}))
+            models = FakeModels(proposal(40, 44, 16))
+            answer, calls = models.complete, []
+
+            def complete(*args, **kwargs):
+                calls.append(1)
+                if len(calls) != 1:
+                    raise ss.NoReply("slow")
+                return answer(*args, **kwargs)
+
+            models.complete = complete
+            self.assertEqual(ss.run(models, NOW, data, force=True), "written")
+            sets = json.loads((data / "scenario-shadow.json").read_text())["sets"]
+            self.assertEqual([bool(s["proposed"]) for s in sets.values()], [True, False])
+            with self.assertRaises(ss.DraftError):   # nobody answered: the previous review stays
+                ss.run(models, NOW, data, force=True)
 
 
 if __name__ == "__main__":

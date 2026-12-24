@@ -156,6 +156,20 @@ def _same_case(original, word):
     return word[:1].upper() + word[1:] if original[:1].isupper() else word
 
 
+MOVED = 5   # percentage points: the size of move the scenario log calls a change
+UNCHANGED = re.compile(r"\bscenarios?\b.*\b(?:unchanged|no change|not changed|steady|the same)\b|\bunchanged\b.*\bscenarios?\b", re.I | re.S)
+
+
+def _texts(value, key=None):
+    if key in SKIP_KEYS:
+        return
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for k, v in value.items() if isinstance(value, dict) else ((key, v) for v in value):
+            yield from _texts(v, k)
+
+
 def sync_odds(edition, scenario_rows):
     """Rewrite scenario percentages in one brief edition to the desk's current odds. Returns the count changed."""
     known = cases(scenario_rows)
@@ -177,7 +191,12 @@ def sync_odds(edition, scenario_rows):
 
     if not known or not isinstance(edition, dict):
         return 0
+    moved = any(abs(float(m.group(1)) - case["prob"]) >= MOVED for text in _texts(edition) for sentence in SENTENCE.findall(text)
+                for case, m in _tied(sentence, known))
     synced = walk(edition)
+    if moved and isinstance(synced.get("change"), str):
+        # "The baseline scenario remains unchanged" was true of the odds the brief was drafted with, not of these.
+        synced["change"] = "".join(s for s in SENTENCE.findall(synced["change"]) if not UNCHANGED.search(s)).strip()
     if total:
         edition.clear()
         edition.update(synced)

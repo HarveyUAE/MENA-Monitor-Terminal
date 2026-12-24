@@ -1,3 +1,4 @@
+import {openPanel} from './lib/today_panels.mjs';
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 
@@ -67,6 +68,7 @@ try {
   assert.equal(await page.textContent("#bTag"),"Wire brief");
   assert.doesNotMatch(await page.textContent("#bReview"),/\bAI\b/);
   await page.goto(new URL("#overview",base).href);
+  await openPanel(page,"brief");
   await page.locator("#todayBrief").waitFor();
   assert.equal(await page.textContent("#todayBriefKind"),"Wire brief");
   assert.equal(await page.getAttribute("#todayBriefLink","href"),"#brief/"+stamp.slice(0,10));

@@ -34,6 +34,7 @@
     const period=document.getElementById("commodityPeriod");
     const study=document.getElementById("marketStudyResults");
     const studyDate=document.getElementById("marketStudyDate");
+    const basisNote=document.getElementById("commodityBasis");
     const {horizons,comparison,dateStamp,eventStudy}=MenaObservations;
     for(const [id,label] of horizons)period.add(new Option(label,id));
     period.value="war";
@@ -76,7 +77,6 @@
       // Dutch gas trades thinly on this exchange, so a gap of a few hours between prices is normal.
       const thin=symbol==="TTF"&&!q.retained&&Date.now()-stamp<6*3600e3;
       const delayed=thin?"":MenaObservations.freshness({value:q.price,observedAt:stamp.toISOString(),retained:q.retained,frequency:"Delayed futures"});
-      const time=stamp.toISOString().slice(11,16)+" UTC";
       const trend=Array.isArray(q.trend)?q.trend.filter(Number.isFinite):[];
       const low=Math.min(...trend),span=Math.max(...trend)-low;
       const points=trend.map((value,i)=>[100*i/Math.max(1,trend.length-1),span?29-26*(value-low)/span:16].join(",")).join(" ");
@@ -86,7 +86,7 @@
         <b>${name} <small>${contractUnit[symbol]}</small></b>
         <span class="num">${q.price.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})} <strong>${move}</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true">${delayed?"":`<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/>`}</svg>
-        <small>${delayed?`<span class="age-badge">${delayed}</span> · `:""}${q.contract?esc(q.contract)+" · ":""}${esc(shortDate(stamp.toISOString().slice(0,10)))} · ${time}</small></a>`;
+        <small>${delayed?`<span class="age-badge">${delayed}</span> · `:""}${q.contract?esc(q.contract)+" · ":""}${esc(dubai(q.at))}</small></a>`;
     }
     async function refreshBoard() {
       if(document.hidden||!["#markets","#markets/"].includes(location.hash))return;
@@ -95,6 +95,7 @@
         for(const symbol of Object.keys(contracts)){
           quotes[symbol]=MenaObservations.quote(quotes[symbol],data?.[symbol]);
         }
+        applyQuotes(data);
       } catch { for(const key of Object.keys(quotes))quotes[key]={...quotes[key],retained:true}; }
       drawBoard();
     }
@@ -108,6 +109,21 @@
       const usable=MenaObservations.quote(null,q),day=usable&&new Date(usable.at*1000).toISOString().slice(0,10);
       if(!usable||settled.length&&day<settled.at(-1)[0])return {points:settled,settled};
       return {points:[...settled.filter(([d])=>d<day),[day,usable.price]],settled,live:usable};
+    }
+    /* The futures quotes refresh more often than the price history. Putting each newer quote into its row keeps the
+       ticker, the fiscal cards and the table on one reading. Returns true when a row changed. */
+    function applyQuotes(live) {
+      let changed=false;
+      rows=rows.map(row=>{
+        const q=row.quote&&live?.[row.quote];
+        if(!q||row.live&&(q.at<row.live.at||q.at===row.live.at&&q.price===row.live.price))return row;
+        const {live:_,...rest}=row,next={...rest,...withLive(row.settled,q)};
+        if(!next.live)return row;
+        changed=true;
+        return next;
+      });
+      if(changed)render();
+      return changed;
     }
     function load() {
       if (loading) return loading;
@@ -131,7 +147,8 @@
       return loading;
     }
     const date=(day,row)=>shortDate(day,row.monthly);
-    const dubai=at=>new Date(at*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai";
+    // The day and the time of a quote must be in one time zone: at 21:00 UTC it is already tomorrow in Dubai.
+    const dubai=at=>new Date(at*1000).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"}).replace(","," ·")+" Dubai";
     // Monthly observations are dated on the first of the period they cover.
     function ageLabel(row,last,now) {
       const asOf=new Date(last[0]);
@@ -140,6 +157,9 @@
       const age=row.monthly ? (months>1 ? months+" months old" : "") : (days>3 ? days+" days old" : "");
       return [row.status==="retained"?"Retained":"",age].filter(Boolean).join(" · ");
     }
+    /* What kind of price a row holds. A quote, a settlement, a spot price and a monthly mean are not interchangeable. */
+    const basisOf=row=>row.live?"Futures, delayed":row.type==="Futures"?"Futures settlement":row.type||(row.monthly?"Monthly average":"Daily reading");
+    const liveBasis=row=>row.live&&row.type!=="Futures"?row.type+", delayed":basisOf(row);
     function render() {
       const overview=panel.closest("[data-market]")?.dataset.market==="overview";
       if(filter.options.length)filter.options[0].textContent=overview?"Highlights":"All";
@@ -150,6 +170,9 @@
         control.disabled=!pair?.every(id=>rows.some(row=>row.id===id&&row.points.length));
       }
       const selected=horizons.find(([id])=>id===period.value)?.[1];
+      basisNote.textContent=MenaObservations.periodNote(period.value,"reading")+
+        (period.value==="war"?" Monthly averages compare with January 2026.":["1","7"].includes(period.value)?" Monthly averages have no change this short.":"")+
+        " Interest rates move in basis points (bp).";
       tbody.closest("table").tHead.rows[0].cells[2].textContent=period.value==="war"?"vs pre-war":selected+" change";
       renderRows(tbody,keys,period.value);
       if(todayAsset.value)renderRows(todayPrices,groups[todayAsset.value]);
@@ -169,11 +192,11 @@
         const change=session??(result?(row.rate?Math.round(result.change):result.change):null);
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
-          <small>${esc(row.unit)} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
+          <small>${esc(row.unit)}${row.live?.contract?", "+esc(row.live.contract):""} · ${link(row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
           <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])}
-          <small>${row.monthly?"Monthly avg · ":""}${esc(date(last[0],row))}${row.live?" · "+dubai(row.live.at):row.type==="Futures"?" settlement":""}${row.live?.contract?" · "+esc(row.live.contract):""}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
+          <small><span class="basis">${esc(liveBasis(row))}<span class="sep"> · </span></span>${row.live?dubai(row.live.at):esc(date(last[0],row))}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
           <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
-          ${session!==null?"<small>on the session</small>":result?`<small>vs ${esc(date(result.base[0],row))}</small>`:""}</td></tr>`;
+          ${session!==null?"<small>on the session</small>":result?`<small>vs ${esc(date(result.base[0],row))}</small>`:`<small>${row.labels?.[last[0]]?"Latest is an estimate":age?"Latest is old":row.monthly&&["1","7"].includes(selectedPeriod)?"Monthly data":"No earlier reading"}</small>`}</td></tr>`;
       }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(target.innerHTML!==html)target.innerHTML=html;
     }
@@ -263,6 +286,7 @@
     document.addEventListener("mena:view",enter);
     enter();
     return {
+      applyQuotes,
       async open(id,opts) {await load();show(id,undefined,undefined,opts?.mark);},
       async latest(id) {
         await load();

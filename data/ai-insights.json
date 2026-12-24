@@ -1,44 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T19:30:41Z",
- "expiresAt": "2026-12-23T22:30:41Z",
- "model": "google/gemini-flash-latest",
+ "generatedAt": "2026-12-24T18:35:27Z",
+ "expiresAt": "2026-12-24T21:35:27Z",
+ "model": "google/gemini-helium",
  "cards": {
   "watch": {
-   "headline": "Gulf Tanker Attacks and Energy Transport Risks",
+   "headline": "Gaza strikes continue amid reported drawdown plan and evacuation call",
    "what": {
-    "text": "Middle East Eye reported that Qatar condemned an Iranian attack on a tanker, while Shafaq News reported that Iraqi oil exports continue despite tanker attacks near Basra.",
+    "text": "On 24 Dec, Israeli air strikes injured six Palestinians in Gaza (Middle East Eye), while Anadolu Agency cited a report that Israel's army plans to reduce its troop presence there.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "why": {
-    "text": "Further maritime incidents could heighten diplomatic tensions among Gulf states and disrupt commercial navigation near export terminals.",
+    "text": "If reported drawdown plans proceed, Israel could rely on a smaller Gaza footprint as Haaretz reported Democratic senators urged Eisenkot to evacuate 20,000 ill Gazans to the West Bank.",
     "refs": [
-     0
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent official statements on navigation security and updates regarding crude loading operations will show the extent of regional disruption.",
+    "text": "Watch for official Israeli military confirmation or force-level announcements in Gaza, and any response from Eisenkot on the senators' medical evacuation request.",
     "refs": [
-     1
+     2,
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz tanker reports contrast with slip in oil prices",
+   "what": {
+    "text": "On 24 Dec, UKMTO #269 reported a tanker incident 19NM northeast of Khasab, Oman; separately, Anadolu Agency reported Iran said a tanker caught fire after striking a mine in the Strait of Hormuz.",
+    "refs": [
+     3,
+     0
+    ]
+   },
+   "why": {
+    "text": "If Strait of Hormuz maritime risks escalate, shipping disruption or higher risk premiums could counter the oil price slip Khaleej Times tied to Trump easing Iran fears.",
+    "refs": [
+     3,
+     5
+    ]
+   },
+   "watch": {
+    "text": "Watch for follow-up UKMTO notices on #269 or new Strait of Hormuz advisories, and whether oil prices reverse the slip reported by Khaleej Times if Iran tensions intensify.",
+    "refs": [
+     3,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/qatar-condemns-iranian-attack-tanker",
-   "title": "Qatar condemns Iranian attack on tanker",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-23T19:11:38Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-tanker-catches-fire-after-striking-mine-in-strait-of-hormuz/4170361",
+   "title": "Iran says tanker catches fire after striking mine in Strait of Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-24T18:27:10Z"
   },
   {
-   "url": "https://shafaq.com/en/Economy/Iraqi-oil-exports-continue-despite-Basra-tanker-attacks-5",
-   "title": "Iraqi oil exports continue despite Basra tanker attacks",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-23T19:07:51Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-air-strikes-injure-six-palestinians-across-gaza-strip",
+   "title": "Israeli air strikes injure six Palestinians across Gaza Strip",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-24T18:27:02Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-plans-to-reduce-troop-presence-in-gaza-report/4170346",
+   "title": "Israeli army plans to reduce troop presence in Gaza: Report",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-24T18:07:33Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents#196978a0-18e1-4505-b734-d237d7ac3cb2",
+   "title": "UKMTO #269 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-24T17:37:29Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQcXZXaEtuZ1lhYkV6a1kxMUFaUzVtdVJvQ1BSUUFrNmVvekp5Q0pDajJxaXd5eERqT2kwRnhPaEw3eTlLZnF4QzlSYkhySHVHaWd1MTRlcnhYYi1yanVRM3hha1g3OVEtUlBMTkE4OUxCeUVrSHlGV2lIelRzQ25ZZ3pCUTNRZFFsZFNSeVdLc0k4cG1MeTNnNXUwT3ZIUTlPQlRzQXhwQm90Znh5WERkTXREUWtBS3FZaEJ3T2FWVkxLX2hHeTNTZzk3eHl0M2tLMUZLVXl5MnlGMHFpN0lTQV9fOUwtM1FOcHlSV3RxNXM0OC1qSDlza2NwWmJ5bDlUdEVqV29KMi02cE8t?oc=5",
+   "title": "Democratic Senators Urge Eisenkot to Evacuate 20,000 Ill Gazans to West Bank",
+   "publisher": "Haaretz (via Google News)",
+   "publishedAt": "2026-12-24T17:09:00Z"
+  },
+  {
+   "url": "https://www.khaleejtimes.com/business/oil-slips-as-trump-eases-iran-fears-but-set-for-big-annual-gain",
+   "title": "Oil slips as Trump eases Iran fears, but set for big annual gain",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-24T16:40:24Z"
   }
  ]
 }

@@ -1,0 +1,75 @@
+/* Compact density (the default) on desktop, for every tab after Today and for the windows. Loaded last.
+   Short lines share a row, long lists run in two columns, and nothing is removed. Standard and Reading density,
+   tablets, phones and print keep the roomier layout. See "Density" in docs/DESIGN-SPEC.md. */
+@media screen and (min-width: 1200px) {
+  /* Two-column lists. A last odd row takes the full width. The docked theatre panel leaves no room for them. */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc :is(#scNewsList, #marketNewsList, #rfeed, #osRows, #evAll) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start;
+  }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc :is(#scNewsList, #marketNewsList, #rfeed, #osRows, #evAll) > li { min-inline-size: 0; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc :is(#scNewsList, #marketNewsList, #rfeed, #osRows, #evAll) > li:nth-child(odd):not(:last-child) { border-inline-end: 1px solid var(--line); }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc :is(#scNewsList, #marketNewsList, #rfeed, #osRows, #evAll) > :is(.more-row, .empty, li:last-child:nth-child(odd)) { grid-column: 1 / -1; border-inline-end: 0; }
+  html.term[data-density="compact"] #mainc#mainc #rfeed > .item { padding-block: 4px; }
+
+  /* News: the action row is as tall as its text */
+  html.term[data-density="compact"] #mainc#mainc #feed .sc-foot :is(.sc-act, .sc-save, .sc-chips) { min-block-size: 24px; block-size: 24px; padding-block: 0; }
+  html.term[data-density="compact"] #mainc#mainc #feed .sc-foot { margin-block: 0; }
+
+  /* News sources: address and check time share a line */
+  html.term[data-density="compact"] #mainc#mainc .os-source { padding-block: 4px; }
+  html.term[data-density="compact"] #mainc#mainc .os-source small { display: inline-block; margin-inline-start: 8px; }
+
+  /* Scenarios: pair the coverage with the market ranges, and the history with the wildcards */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scenarios"] > .grid > #scHistCard { grid-column: span 8; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scenarios"] > .grid > .card:has(> #scWild) { grid-column: span 4; }
+
+  /* Country risk: headlines beside the assumptions */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #countryNews) { grid-column: span 7; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #scoreKac) { grid-column: span 5; }
+
+  /* Theatres: name, type and links on two lines; "More" sits at the end of the assessment */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab thead th:first-child { inline-size: 24%; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab thead th:nth-child(3) { inline-size: 11%; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody th { padding-block: 6px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody td { padding-block: 6px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .theatre-name { display: block; font-size: var(--fs-lg); min-block-size: 24px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody th > .mute { display: inline-block; margin-inline-end: 12px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .theatre-paths { display: inline-flex; margin: 0; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .th-now { position: relative; padding-inline-end: 64px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .th-more { position: absolute; inset: auto 8px 4px auto; }
+
+  /* Exposure: short filter rows share a line; the wire sits beside the dated triggers */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 40px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters > :nth-child(-n+2) { grid-column: 1 / -1; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex > :not(:has(> .ex-list)) { grid-column: 1 / -1; }
+
+  /* Markets, Indices and Commodities tabs: one line per instrument, dates in their own column */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows th small { display: inline; margin-inline-start: 8px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows td small { display: inline-block; inline-size: 120px; margin: 0; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="commodities"] .market-rows td:nth-child(2) small { inline-size: 256px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows tbody :is(th, td) { padding-block: 2px; }
+
+  /* Daily brief: judgments and bullets in two columns, each a comfortable line length */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc #bBody .bsec > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-inline-size: none; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc #bBody .bsec > ul > li { max-inline-size: none; min-inline-size: 0; margin: 0; }
+
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc #bBody .kj > li { display: block; }
+
+  /* Markets overview: the source sits beside the index name, so each index takes two lines, not three */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="overview"] #marketIndices .market-rows th small { display: inline; margin-inline-start: 8px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="overview"] .market-rows tbody :is(th, td) { padding-block: 2px; }
+
+  /* Windows */
+  html.term[data-density="compact"] #cmdRes [role="option"] { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-block-size: 28px; padding-block: 2px; }
+  html.term[data-density="compact"] #cmdRes small { flex: none; margin: 0; }
+  html.term[data-density="compact"] .desk-dialog.kbd { inline-size: min(960px, calc(100% - 2 * var(--overlay-inset))); max-inline-size: none; }
+  html.term[data-density="compact"] .desk-dialog.kbd .kd-b { gap: 8px 24px; }
+  html.term[data-density="compact"] .desk-dialog.kbd .kd-r { padding-block: 2px; }
+  html.term[data-density="compact"] .sv-dialog { max-inline-size: 640px; padding: 16px; }
+  html.term[data-density="compact"] .sv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Today with the theatre panel docked: the set buttons no longer cover the panel title */
+  html.term.theatre-open #mainc#mainc #todayScen .today-section-head .more { display: none; }
+  html.term.theatre-open #mainc#mainc #todayScen .sc-sets { inset-inline-end: 8px; }
+}

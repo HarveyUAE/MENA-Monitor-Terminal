@@ -2,7 +2,8 @@ name = "mena-desk"
 main = "src/entry.js"
 compatibility_date = "2026-10-01"
 
-# Runs the repository's refresh workflows every 15 minutes (GitHub's own scheduler skips many runs).
+# Collects headlines every three minutes, and starts the repository's refresh workflows on the quarter hour
+# (GitHub's own scheduler skips many runs).
 [triggers]
 crons = ["*/3 * * * *"]
 

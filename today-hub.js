@@ -75,16 +75,17 @@
     return days.map(d => ({ d: d?.d || "", v: Number(d?.counts?.[theatreId]) || 0 }));
   }
 
-  function attentionSparkSvg(series, colorVar = "var(--data)") {
+  /* Report counts start at zero. Prices use their own range, or every move would look flat. */
+  function attentionSparkSvg(series, colorVar = "var(--data)", price = false) {
     const pts = arr(series).map(p => Number(Array.isArray(p) ? p[1] : p?.v) || 0);
     if (pts.length < 2 || pts.every(v => v === 0)) return "";
-    const mx = Math.max(...pts, 1), w = 64, h = 16, pad = 1.5;
+    const lo = price ? Math.min(...pts) : 0, mx = price ? Math.max(...pts) : Math.max(...pts, 1), w = 64, h = 16, pad = 1.5;
     const step = (w - pad * 2) / (pts.length - 1);
-    const coords = pts.map((v, i) => [pad + i * step, h - pad - (v / mx) * (h - pad * 2)]);
+    const coords = pts.map((v, i) => [pad + i * step, h - pad - ((v - lo) / (mx - lo || 1)) * (h - pad * 2)]);
     const line = coords.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
     const area = line + ` L${coords.at(-1)[0].toFixed(1)} ${h} L${coords[0][0].toFixed(1)} ${h}Z`;
     const peak = Math.max(...pts), latest = pts.at(-1);
-    return `<svg class="th-att-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><title>Reporting attention (${pts.length}d): latest ${latest}, peak ${peak}</title><path d="${area}" fill="${colorVar}" fill-opacity="0.14"/><path d="${line}" fill="none" stroke="${colorVar}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    return `<svg class="th-att-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><title>${price ? "Price" : "Reports per day"} (${pts.length}d): latest ${latest}, ${price ? "high" : "peak"} ${peak}</title><path d="${area}" fill="${colorVar}" fill-opacity="0.14"/><path d="${line}" fill="none" stroke="${colorVar}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   }
 
   function formatPortwatchDelta(row) {
@@ -163,6 +164,7 @@
       deskView: String(context?.deskView || "").trim(),
       actors: arr(context?.actors),
       disagree: arr(context?.disagree),
+      viewQuestion: String(context?.question || "").trim(),
       chapters,
       milestones: arr(guide?.milestones),
       sources: guide?.sources || {},
@@ -196,9 +198,13 @@
     })) : arr(section?.points).filter(point => point.t).map(point => ({
       text:point.t, href:briefHref,
     }))).slice(0,2);
-    const assessmentText = row => Object.values(row?.implications || {}).flatMap(arr)
+    // A statement that later reports have overtaken does not lead (scripts/facts.py).
+    const stands = (row, key) => !arr(row?.updates).some(update => update?.key === key && update.kind === "reversed");
+    const assessmentText = row => Object.entries(row?.implications || {})
+      .flatMap(([side, texts]) => arr(texts).filter((text, i) => stands(row, `implications.${side}.${i}`)))
       .find(text => typeof text === "string" && text.trim()) ||
-      arr(row?.keyJudgments).find(judgment => judgment.t)?.t || row?.bottomLine;
+      arr(row?.keyJudgments).find((judgment, i) => judgment.t && stands(row, `keyJudgments.${i}`))?.t ||
+      (stands(row, "bottomLine") ? row?.bottomLine : arr(row?.updates).find(update => update.key === "bottomLine")?.now);
     const assessment = [brief,...arr(deskBriefs)].filter(row =>
       row && !row.wire && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.date <= today && assessmentText(row))
       .sort((a,b) => b.date.localeCompare(a.date))[0];
@@ -207,7 +213,8 @@
       updates, briefHref, edition,
       implication:assessment && {text:assessmentText(assessment), date:assessment.date, href:"#brief/" + assessment.date},
       watch:next ? {text:next,href:briefHref} : calendar,
-      followed, sinceReview:Boolean(reviewed && material.length),
+      followed, sinceReview:Boolean(reviewed && material.length), reviewed:Number(reviewed) || 0,
+      fromChanges:material.length > 0,
     };
   }
 
@@ -227,7 +234,8 @@
   function theatreStories(items,group) {
     const stories=new Map();
     for(const row of arr(items)){
-      if(!row?.title || !safeUrl(row.url))continue;
+      // Set by scripts/fetch_feeds.py: an accident, a culture piece or a story no theatre rule matched.
+      if(!row?.title || !safeUrl(row.url) || row.offTheatre)continue;
       if(!group.theatres.includes(row.theatre) &&
           !arr(row.countries).some(code=>arr(group.countries).includes(code)))continue;
       const stamp=Date.parse(row.publishedAt||row.t);
@@ -237,8 +245,11 @@
     }
     return [...stories.values()].sort((a,b)=>b.stamp-a.stamp);
   }
-  // Reserve a lead for each desk before filling the remaining space by recency.
-  function theatreLeads(stories,group){
+  // Reserve a lead for each desk before filling the remaining space by recency. Routine items (severity 1) lead only
+  // when there is nothing else.
+  function theatreLeads(all,group){
+    const routine=({row})=>Number(row.severity)<2;
+    const stories=[...all.filter(s=>!routine(s)),...all.filter(routine)];
     const leads=new Set(group.theatres.map(key=>stories.find(s=>s.row.theatre===key)).filter(Boolean));
     for(const item of stories){
       if(leads.size>=3)break;
@@ -343,14 +354,14 @@
         const dir = ch > 0.05 ? "up" : ch < -0.05 ? "dn" : "flat";
         const move = hasMove ? `${ch > 0 ? "+" : ""}${ch.toFixed(2)}%` : "";
         const trend = late ? [] : arr(q.trend).slice(-24).map((v, i) => [i, v]).filter(p => Number.isFinite(p[1]));
-        const spark = trend.length >= 3 ? attentionSparkSvg(trend, dir === "dn" ? "var(--amber)" : "var(--data)") : "";
+        const spark = trend.length >= 3 ? attentionSparkSvg(trend, dir === "dn" ? "var(--amber)" : "var(--data)", true) : "";
         const url = typeof window.menaFuturesUrl === "function" ? window.menaFuturesUrl(sym) : "";
         const stamp = new Date(q.at*1000);
         if (!Number.isFinite(+stamp)) continue;
-        const date = stamp.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"});
+        const date = root.MenaObservations.quoteTime(+stamp);
         const state = q.retained ? "Retained" : Date.now()-stamp>3600e3 ? "Stale" : "Delayed";
-        const inner = `<span>${esc(label)}</span><b>${sym === "GC" ? "$" + Math.round(q.price).toLocaleString("en-GB") : "$" + q.price.toFixed(2)}<span class="tape-unit">${esc(unit)}</span></b><small>${move ? `<span class="ts-move" data-move="${dir}">${esc(move)}</span> · ` : ""}${state} · ${date} UTC</small>${spark}`;
-        items.push(safeUrl(url) ? `<a class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} UTC · ${state}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} UTC · ${state}">${inner}</span>`);
+        const inner = `<span>${esc(label)}</span><b>${sym === "GC" ? "$" + Math.round(q.price).toLocaleString("en-GB") : "$" + q.price.toFixed(2)}<span class="tape-unit">${esc(unit)}</span></b><small>${move ? `<span class="ts-move" data-move="${dir}">${esc(move)}</span> · ` : ""}${state} · ${date}</small>${spark}`;
+        items.push(safeUrl(url) ? `<a class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} · ${state}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} · ${state}">${inner}</span>`);
       }
       if (items.length) tapeRest.insertAdjacentHTML("beforeend", items.join(""));
     }
@@ -408,10 +419,11 @@
     const cards = insightsData?.cards || {};
     const textOf = v => typeof v === "string" ? v : (v && typeof v.text === "string" ? v.text : "");
     const list = [["Watch", cards.watch], ["Markets", cards.markets]].filter(([, c]) => c && (c.headline || textOf(c.what)));
-    host.hidden = !list.length;
-    if (!list.length) return;
+    const expired = Date.parse(insightsData?.expiresAt) < Date.now();   // written for a few hours only
+    host.hidden = !list.length || expired;
+    if (host.hidden) return;
     const age = safeAgo(insightsData?.generatedAt);
-    host.innerHTML = `<div class="hub-pulse-head"><span class="hub-pulse-title">Live desk pulse <span class="hub-cadence is-live">Live · 15m</span></span>${age ? `<small>Updated ${esc(age)}</small>` : ""}</div>
+    host.innerHTML = `<div class="hub-pulse-head"><span class="hub-pulse-title">Live desk pulse <span class="hub-cadence is-baseline">AI-drafted</span></span>${age ? `<small>Updated ${esc(age)}</small>` : ""}</div>
       <div class="hub-pulse-grid">${list.map(([k, c]) => {
         const why = textOf(c.why);
         const watch = textOf(c.watch);
@@ -498,10 +510,12 @@
       const existing = btn.querySelector(".th-att-spark");
       if (!existing && att.length >= 2) {
         const series = attentionSeries(att, id);
-        const svg = attentionSparkSvg(series, `var(--lv${cfg.levelOf(id) || 3})`);
+        const svg = attentionSparkSvg(series, "var(--mute)");
         if (svg) btn.insertAdjacentHTML("beforeend", svg);
       }
     }
+    if (ul.querySelector(".th-att-spark") && !ul.parentElement.querySelector(".th-att-note"))
+      ul.insertAdjacentHTML("afterend", '<p class="note th-att-note">Small line: reports per day, not risk.</p>');
   }
 
   function refsHtml(ids, sources) {
@@ -519,9 +533,9 @@
     const tabs = [
       ["overview", "Overview & Gulf Impact"],
       ["actors", "Actors & Redlines"],
-      ["disagree", `Where Views Differ${d.disagree.length ? ` (${d.disagree.length})` : ""}`],
+      ["disagree", `${d.viewQuestion ? "Where Views Differ" : "Views & Evidence"}${d.disagree.length ? ` (${d.disagree.length})` : ""}`],
       ["timeline", "Timeline & Outlook"],
-      ["research", "Research & Deep Dives"],
+      ["research", "Research"],
     ];
     const chSummary = d.chapters.summary;
     const chOrigins = d.chapters.origins;
@@ -555,18 +569,25 @@
     </article>`).join("")}</div>` : `<p class="mute">No actor matrix recorded for this theatre yet.</p>`}
     ${chActors ? arr(chActors.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("") : ""}`;
 
-    const disagreePanel = `${d.disagree.length ? `<div class="dd-disagree-grid">${d.disagree.map(item => {
-      const label = item.who || item.source || item.side || item.label || "Published view";
-      const stanceText = item.view || item.text || item.position || item.note || "";
+    /* Contested points come from the guide, where sources answer the same question. The reports below them are
+       separate events, so each keeps its own claim and basis and none is set against another. */
+    const viewContext = { question: d.viewQuestion };
+    const disagreePanel = `${chDisagree ? `<h4 class="dd-sub">${esc(chDisagree.title || "Where accounts diverge")}</h4>${arr(chDisagree.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("")}` : ""}
+    ${d.disagree.length ? `<h4 class="dd-sub">${esc(cfg.viewsTitle?.(viewContext) || "What recent reports point to")}</h4>
+    <p class="dd-views-note">${esc(cfg.viewsNote?.(viewContext) || "")}</p>
+    <div class="dd-disagree-grid">${d.disagree.map(item => {
+      const label = cfg.cleanPublisher?.(item.who || item.source) || item.side || item.label || "Published view";
+      const claim = item.view || item.text || item.position || item.note || "";
+      const reads = cfg.readsAs?.(item.stance) || "", near = cfg.supportedCase?.(d.id, item) || "";
+      const url = safeUrl(item.url), basis = item.evidence || (url ? "Source report" : "");
       return `<article class="dd-dis-card">
-        <div class="dd-dis-head"><strong>${esc(label)}</strong>${item.stance ? `<small class="dd-stance">${esc(item.stance)}</small>` : ""}</div>
-        <p>${esc(stanceText)}</p>
-        ${item.evidence ? `<p class="dd-dis-ev"><b>Evidence:</b> ${esc(item.evidence)}</p>` : ""}
-        ${safeUrl(item.url) ? `<a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener">Source ↗</a>` : ""}
+        <div class="dd-dis-head"><strong>${esc(label)}</strong>${reads ? `<small class="dd-stance" title="Automated reading of this report">${esc(reads)}</small>` : ""}</div>
+        <p>${esc(claim)}</p>
+        ${basis ? `<p class="dd-dis-ev"><b>Based on:</b> ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(basis)} ↗</a>` : esc(basis)}</p>` : ""}
+        ${near || item.confidence ? `<p class="dd-dis-ev">${[near ? `Closest scenario: ${esc(near)}` : "", item.confidence ? `${esc(item.confidence)} confidence in this reading` : ""].filter(Boolean).join(" · ")}</p>` : ""}
       </article>`;
-    }).join("")}</div>` : `<p class="mute">No competing published views recorded for this theatre.</p>`}
-    ${d.deskView ? `<p class="dd-prose"><b>Assessment:</b> ${esc(d.deskView)}</p>` : ""}
-    ${chDisagree ? arr(chDisagree.entries).map(e => `<p class="dd-prose">${esc(e.text)} ${refsHtml(e.sources, d.sources)}</p>`).join("") : ""}`;
+    }).join("")}</div>` : `<p class="mute">No reports with a clear reading are recorded for this theatre.</p>`}
+    ${d.deskView ? `<p class="dd-prose"><b>Assessment:</b> ${esc(d.deskView)}</p>` : ""}`;
 
     const timelinePanel = `<div class="dd-panel-grid">
       <div class="dd-col">
@@ -581,15 +602,21 @@
     </div>`;
 
     const srcEntries = Object.entries(d.sources);
-    const allFlagship = arr(cfg.reports?.());
-    const shownReports = d.reports.length ? d.reports : allFlagship.slice(0, 3);
+    /* This theatre's own work first. A flagship on another theatre is offered separately, with the reason it is here. */
+    const elsewhere = d.reports.length ? [] : arr(cfg.reports?.()).slice(0, 2);
+    const guideHref = cfg.guideHref?.(d.id, "summary") || "";
+    const reportItem = r => `<li><button type="button" class="dd-link-btn" data-open-report="${esc(r.id)}">${esc(r.title)}</button><small>MENA Monitor deep dive${r.date ? " · " + esc(r.date) : ""}${r.summary ? " · " + esc(clipSentence(r.summary, 130)) : ""}</small></li>`;
     const researchPanel = `<div class="dd-panel-grid">
       <div class="dd-col">
-        <h4 class="dd-sub">Related research &amp; flagship deep dives</h4>
-        ${shownReports.length || d.research.length ? `<ul class="dd-stories">
-          ${shownReports.map(r => `<li><button type="button" class="dd-link-btn" data-open-report="${esc(r.id)}">${esc(r.title)}</button><small>MENA Monitor Flagship${r.date ? " · " + esc(r.date) : ""}${r.summary ? " · " + esc(clipSentence(r.summary, 130)) : ""}</small></li>`).join("")}
+        <h4 class="dd-sub">Research on ${esc(d.name)}</h4>
+        ${d.reports.length || d.research.length || guideHref ? `<ul class="dd-stories">
+          ${d.reports.map(reportItem).join("")}
+          ${guideHref ? `<li><a class="dd-story-link" href="${esc(guideHref)}">${esc(d.name)}: background guide</a><small>MENA Monitor theatre guide${d.reviewed ? " · reviewed " + esc(d.reviewed) : ""}</small></li>` : ""}
           ${d.research.map(x => `<li><button type="button" class="dd-link-btn" data-rd="t:${x.idx}" data-wire-url="${esc(x.item.url || "")}">${esc(x.item.title)}</button><small>${esc(x.item.org || "")}${x.item.author ? " · " + esc(x.item.author) : ""}${x.item.date ? " · " + esc(x.item.date) : ""}</small></li>`).join("")}
         </ul>` : `<p class="mute">No matching publications indexed.</p>`}
+        ${elsewhere.length ? `<h4 class="dd-sub">Wider regional context</h4>
+        <p class="dd-views-note">No deep dive covers ${esc(d.name)} on its own. These cover the war and the oil shock that affect every theatre.</p>
+        <ul class="dd-stories">${elsewhere.map(reportItem).join("")}</ul>` : ""}
       </div>
       <div class="dd-col">
         <h4 class="dd-sub">Primary &amp; dossier sources</h4>
@@ -671,7 +698,7 @@
     const pills = reports.length
       ? reports.slice(0, 4).map(r => `<button type="button" class="hub-report-pill" data-open-report="${esc(r.id)}" title="${esc(clipSentence(r.summary || r.title, 220))}"><strong>${esc(r.title)}</strong>${r.date ? `<small>${esc(r.date)}</small>` : ""}</button>`).join("")
       : `<span class="mute">No flagship deep dives published yet.</span>`;
-    host.innerHTML = `<div class="hub-reports-bar"><span class="hub-reports-label">Flagship deep dives</span><div class="hub-reports-pills">${pills}</div><a class="more" href="#reports">Research archive →</a></div>`;
+    host.innerHTML = `<div class="hub-reports-bar"><span class="hub-reports-label">Flagship deep dives</span><div class="hub-reports-pills">${pills}</div><a class="more" href="#reports">All research →</a></div>`;
   }
 
   /* ---- Band 5: IMF PortWatch Transits + IMF Fiscal Breakevens on Today ---- */
@@ -704,8 +731,9 @@
     const mx = Math.max(brent, ...rows.map(r => r.val)) * 1.08;
     const pos = v => ((v / mx) * 100).toFixed(1) + "%";
     const overCount = rows.filter(r => r.over).length;
-    if (sub) sub.textContent = `${fiscal.year || 2026} IMF · Brent $${brent.toFixed(2)} · ${overCount} above breakeven`;
-    box.innerHTML = `<p class="be-key">Line: Brent $${brent.toFixed(2)}/bbl. Hatched bars need higher oil to balance the budget.</p>
+    const basis = brentObj?.note || "";
+    if (sub) sub.textContent = `${fiscal.year || 2026} IMF projections · ${overCount} of ${rows.length} need oil above Brent`;
+    box.innerHTML = `<p class="be-key">Line: Brent $${brent.toFixed(2)}${basis ? `, ${esc(basis)}` : ""}. Hatched: budget needs higher oil.</p>
       <div class="hub-be-bars">${rows.map(r => `<div class="be-row">
         <button type="button" class="hub-be-country" data-c="${esc(r.id)}">${esc(r.name)}</button>
         <div class="be-track"><i class="be-bar${r.over ? " over" : ""}" style="inline-size:${pos(r.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div>
@@ -789,14 +817,20 @@
       const label = esc(text);
       return url ? `<a dir="auto" href="${esc(url)}">${label}</a>` : `<span dir="auto">${label}</span>`;
     };
-    const {updates, briefHref, edition, implication, watch, followed, sinceReview} = model;
-    const html = `
-      <header class="today-editorial-head"><h2>60-second briefing</h2>
+    const {updates, briefHref, edition, implication, watch, followed, sinceReview, reviewed, fromChanges} = model;
+    const reviewDay = reviewed ? new Date(reviewed).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"}) : "";
+    const period = sinceReview ? `Since your last review${reviewDay ? ", " + reviewDay : ""}` : fromChanges ? "In the last 24 hours" : edition ? "In this brief" : "";
+    // One line on the page; the button opens the rest.
+    const line = (edition && !edition.wire && edition.title) || updates[0]?.text || "No briefing published yet.";
+    const open = mount.querySelector("details")?.open;
+    const html = `<details><summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 10-13h-7z" fill="currentColor"/></svg>
+      <h2>60-second briefing</h2><span class="minute-line" dir="auto">${esc(line)}</span><span class="minute-read" aria-hidden="true"></span></summary>
+      <header class="today-editorial-head">
         ${edition ? `<a href="${esc(briefHref)}">${edition.wire ? "Wire brief" : "Daily brief"} · <time datetime="${esc(edition.date)}">${esc(edition.date)}</time></a>` : ""}
       </header>
       <div class="today-editorial-grid">
         <section><h3>What changed</h3>
-          ${sinceReview ? '<small>Since your last review</small>' : ""}
+          ${period ? `<small class="brief-period">${esc(period)}</small>` : ""}
           ${updates.length ? `<ul>${updates.map(row => `<li>${link(row)}${row.context ? `<small class="brief-origin" dir="auto">${esc(row.context)}</small>` : ""}</li>`).join("")}</ul>` :
             '<p>No material developments available in this briefing.</p>'}
         </section>
@@ -811,13 +845,14 @@
       ${followed ? `<section class="today-editorial-follow" aria-label="Personalized briefing">
         <h3>My watchlist</h3><p>${link(followed)}</p><a href="#following">Open watchlist</a>
       </section>` : risk ? `<section class="risk-moves" aria-label="Largest country risk changes in points">
-        <h3>Risk changes</h3><small>${stamp(risk.from)} → ${stamp(risk.to)}</small>
+        <h3>Country risk, between assessments</h3><small>${stamp(risk.from)} → ${stamp(risk.to)}, not your review period</small>
         ${risk.moves.map(m=>`<a href="#scorecards/${encodeURIComponent(m.id)}">${esc(m.name)}
           <b class="${m.delta>0?"higher":"lower"}">${m.delta>0?"+":""}${m.delta.toFixed(2)}</b></a>`).join("")}
         <a href="#scorecards">All scores →</a>
-      </section>` : ""}`;
+      </section>` : ""}</details>`;
     if (mount.dataset.h !== html) {
       mount.innerHTML = html;
+      mount.querySelector("details").open = Boolean(open);
       mount.dataset.h = html;
     }
   }
@@ -851,7 +886,7 @@
   function bindEvents() {
     document.addEventListener("click", e => {
       const head = e.target.closest('.view[data-view="overview"] [data-fold] :is(.today-section-head, .hub-pulse-head)');
-      if (head && !e.target.closest("a, select, input, button:not(.fold-btn)") && matchMedia("(max-width: 760px)").matches) {
+      if (head && !e.target.closest("a, select, input, button:not(.fold-btn)") && matchMedia("(max-width: 839px)").matches) {
         toggleFold(head.querySelector(".fold-btn").dataset.fold);
         return;
       }
@@ -905,7 +940,7 @@
     // In-place Story Reader intercept on Today links (preserving href for middle-click/new tab/SEO).
     document.addEventListener("click", e => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      const a = e.target.closest('.view[data-view="overview"] a:is([href^="#event/"],[href^="#wires/story/"])');
+      const a = e.target.closest(':is(.view[data-view="overview"], html.theatre-open .theatre-panel) a:is([href^="#event/"],[href^="#wires/story/"])');
       if (!a) return;
       const href = a.getAttribute("href") || "";
       if (!/^#(?:event\/|wires\/story\/)/.test(href)) return;

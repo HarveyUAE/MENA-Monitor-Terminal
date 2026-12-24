@@ -10,9 +10,11 @@ import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
+from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import quote as escape
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from atomic_io import write_json
 
@@ -31,6 +33,9 @@ LIVE = {
 }
 # Contracts Yahoo rolls early: (exchange suffix, months from today to the contract that is still trading).
 NAMED = {"BZ": ("NYM", 2), "NG": ("NYM", 1)}
+# Contracts whose month Yahoo leaves out or gets wrong (it called March cocoa "May 27"): (exchange suffix, delivery months).
+# The month is the named contract that trades at the quoted price.
+MATCHED = {"HG": ("CMX", "HKNUZ"), "SI": ("CMX", "HKNUZ"), "KC": ("NYB", "HKNUZ"), "CC": ("NYB", "HKNUZ")}
 
 
 def positive(value):
@@ -57,6 +62,25 @@ def candidates(key, today):
     return out
 
 
+def traded_month(key, quote, today, now):
+    """The delivery month whose own last price is the quoted one, or "" when none is within 0.2%."""
+    suffix, letters = MATCHED[key]
+    rows = []
+    for index in range(today.year * 12 + today.month - 1, today.year * 12 + today.month + 8):
+        if MONTHS[index % 12] not in letters:
+            continue
+        try:
+            symbol = contract_symbol(key, suffix, index // 12, index % 12 + 1)
+            payload = fetch_chart(symbol, "range=5d&interval=15m")
+            row = parse(payload, key, now, symbol, "named") if payload else None
+        except (ValueError, KeyError, TypeError, IndexError):
+            continue
+        if row and abs(row["at"] - quote["at"]) <= 6 * 3600:
+            rows.append((abs(row["price"] / quote["price"] - 1), f"{NAMES[index % 12]} {index // 12}"))
+    gap, name = min(rows, default=(1, ""))
+    return name if gap <= 0.002 else ""
+
+
 def month_of(name):
     """'Aluminum Futures,Mar-2027' and 'Cocoa May 27' both name the delivery month."""
     match = re.search(r"\b(" + "|".join(NAMES) + r")[ -](?:20)?(\d\d)$", str(name or "").strip())
@@ -69,7 +93,7 @@ def fetch_chart(symbol, span):
         try:
             with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=8) as response:
                 return json.loads(response.read(1_500_000))
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, HTTPException) as error:
             print(symbol, host, type(error).__name__)
     return None
 
@@ -112,7 +136,13 @@ def collect(key):
         return None
     # An expired contract stops printing. Take the first that is as current as the others, give or take six hours.
     newest = max(row["at"] for row in found)
-    return next(row for row in found if row["at"] >= newest - 6 * 3600)
+    chosen = next(row for row in found if row["at"] >= newest - 6 * 3600)
+    if key in MATCHED:
+        chosen.pop("contract", None)
+        month = traded_month(key, chosen, today, now)
+        if month:
+            chosen["contract"] = month
+    return chosen
 
 
 def daily_history(symbol, currency, factor, today):
@@ -121,9 +151,11 @@ def daily_history(symbol, currency, factor, today):
     chart = payload["chart"]["result"][0]
     if chart["meta"]["symbol"] != symbol or chart["meta"].get("currency") not in (currency, None):
         raise ValueError("Unexpected instrument")
+    # A currency bar starts at midnight in London, which is the evening before in UTC during British Summer Time.
+    zone = ZoneInfo(chart["meta"].get("exchangeTimezoneName") or "UTC") if symbol.endswith("=X") else timezone.utc
     out = {}
     for stamp, close in zip(chart.get("timestamp") or [], chart["indicators"]["quote"][0].get("close") or []):
-        day = datetime.fromtimestamp(stamp, timezone.utc).date()
+        day = datetime.fromtimestamp(stamp, zone).date()
         if positive(close) and day < today:
             out[day.isoformat()] = tidy(close * factor)
     if not out:
@@ -132,14 +164,14 @@ def daily_history(symbol, currency, factor, today):
 
 
 def splice(continuous, current, days=10):
-    """Yahoo's continuous history can hold the expired month for its last bars. When the two disagree by more than 1% on
+    """Yahoo's continuous history can hold the expired month for its last bars. When the two disagree on
     the last shared day, the current contract supplies the recent bars."""
     if not current:
         return continuous
     if len(continuous) < 200:
         return current
     last = dict(current).get(continuous[-1][0])
-    if last is None or abs(continuous[-1][1] / last - 1) <= 0.01:
+    if last is None or abs(continuous[-1][1] / last - 1) <= 0.003:
         return continuous
     recent = current[-days:]
     return [row for row in continuous if row[0] < recent[0][0]] + recent

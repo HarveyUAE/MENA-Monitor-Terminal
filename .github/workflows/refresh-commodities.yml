@@ -8,6 +8,7 @@ on:
     paths:
       - scripts/refresh_commodities.py
       - scripts/refresh_shipping.py
+      - scripts/refresh_country_indicators.py
       - scripts/pink_sheet.py
       - scripts/market_quotes.py
       - .github/workflows/refresh-commodities.yml
@@ -34,11 +35,12 @@ jobs:
           python-version: "3.12"
       - run: python scripts/refresh_commodities.py
       - run: python scripts/refresh_shipping.py
+      - run: python scripts/refresh_country_indicators.py
       - name: Publish observations
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/commodities.json data/shipping.json
+          git add data/commodities.json data/shipping.json data/country-indicators.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh commodity observations"
           bash scripts/publish_snapshot.sh

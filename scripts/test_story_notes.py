@@ -1,6 +1,8 @@
 import json
 from datetime import datetime, timedelta, timezone
 
+import pytest
+
 import story_notes as sn
 
 NOW = datetime(2026, 12, 21, 6, 0, tzinfo=timezone.utc)
@@ -46,7 +48,7 @@ class FakeModels:
     def __init__(self, replies=None, error=None):
         self.prompts, self.replies, self.error = [], replies or GOOD, error
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.prompts.append(prompt)
         if self.error:
             raise RuntimeError(self.error)
@@ -98,6 +100,19 @@ def test_rejects_invented_numbers_and_links():
     assert sn.write_notes(feed(), store, FakeModels(bad), NOW + timedelta(hours=14)) == (0, 0)
 
 
+def test_an_outage_does_not_use_up_a_storys_tries():
+    class Silent(FakeModels):
+        def complete(self, *args, **kwargs):
+            from ai_drafts import NoReply
+            raise NoReply("TimeoutError: slow")
+
+    store = sn.empty_store()
+    for hours in (0, 1, 2, 3):   # asked again an hour later, however long it lasts
+        assert sn.write_notes(feed(), store, Silent(), NOW + timedelta(hours=hours)) == (0, 2)
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=3, minutes=30)) == (0, 0)
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=4)) == (2, 2)
+
+
 def test_model_failure_never_raises():
     store = sn.empty_store()
     assert sn.write_notes(feed(), store, FakeModels(error="HTTP 429: quota"), NOW) == (0, 2)
@@ -130,6 +145,27 @@ def test_cli_rebuilds_news_index(tmp_path, monkeypatch):
     assert sn.main(["--feed", str(path), "--notes", str(notes), "--attach-only"]) == 0
     news = json.loads((tmp_path / "news.json").read_text())
     assert any(event.get("note", {}).get("kind") == "ai" for event in news["events"])
+
+
+def test_known_notes_are_saved_before_any_model_is_asked(tmp_path, monkeypatch):
+    # A stopped step used to publish the feed without the notes it already had.
+    import ai_drafts
+    path, notes = tmp_path / "feed.json", tmp_path / "story-notes.json"
+    store = sn.empty_store()
+    sn.write_notes(feed(), store, FakeModels(), NOW)
+    store["notes"].popitem()   # one story still needs a note, so a model is asked
+    notes.write_text(json.dumps(store))
+    path.write_text(json.dumps(feed()))
+
+    class Stopped(FakeModels):
+        def complete(self, *args, **kwargs):
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(sn, "now_utc", lambda: NOW)
+    monkeypatch.setattr(ai_drafts, "Models", Stopped)
+    with pytest.raises(KeyboardInterrupt):
+        sn.main(["--feed", str(path), "--notes", str(notes)])
+    assert sum("note" in event for event in json.loads(path.read_text())["events"]) == 1
 
 
 def test_revision_tracks_report_versions_publisher_text_and_lead():
@@ -224,8 +260,10 @@ def test_drafting_budget_and_quota_stop():
         f["events"].append(dict(f["events"][0], key=key, items=[url]))
         f["items"].append(dict(f["items"][0], eventKey=key, url=url))
     models = FakeModels()
-    assert sn.write_notes(f, sn.empty_store(), models, NOW)[1] == 16
+    assert sn.write_notes(f, sn.empty_store(), models, NOW, max_calls=2)[1] == 16
     assert len(models.prompts) == 2
+    assert sn.write_notes(f, sn.empty_store(), FakeModels(), NOW, budget=0) == (0, 0)
+    assert sn.write_notes(f, sn.empty_store(), FakeModels(), NOW)[1] == 22      # a backlog is cleared in one run
     limited = FakeModels(error="HTTP 429")
     assert sn.write_notes(f, sn.empty_store(), limited, NOW)[1] == 8
     assert len(limited.prompts) == 1
@@ -237,3 +275,51 @@ def test_numbers_must_come_from_actual_publisher_text():
     for count in (24, 21):  # publisher and publication day
         reply = dict(GOOD["s1"], summary=GOOD["s1"]["summary"].replace("2 projectiles", f"{count} projectiles"))
         assert sn.valid_note(reply, f["events"][0], f["items"][:2]) is None
+
+
+def test_a_note_may_not_state_a_mine_strike_as_fact():
+    event = {"key": "k", "title": "Two tankers hit by naval mines in Hormuz"}
+    note = lambda summary: sn.valid_note({"summary": summary, "why": "It could raise insurance costs for Gulf shippers."}, event, [])
+    assert note("Two tankers caught fire in the Strait of Hormuz after hitting naval mines overnight.") is None
+    assert note("Iran says two tankers caught fire in the Strait of Hormuz after hitting naval mines overnight.")
+    assert "one side's claim" in sn.story_block("s1", event, [])
+    assert "one side's claim" not in sn.story_block("s1", {"key": "k", "title": "Kuwait signs a power deal"}, [])
+
+
+def test_the_model_overrides_the_headline_rule_on_whether_a_story_bears_on_risk():
+    note = {"bearing": "no"}
+    fair, strike, marked = {"severity": 1}, {"severity": 4}, {"severity": 1, "offTheatre": True}
+    for row in (fair, strike):
+        sn.fill_bearing(row, note)
+    assert fair["offTheatre"] is True and "offTheatre" not in strike
+    sn.fill_bearing(marked, {"bearing": "yes"})
+    assert "offTheatre" not in marked
+    # A note drafted before the question was asked changes nothing.
+    before = {"severity": 1, "offTheatre": True}
+    sn.fill_bearing(before, {})
+    assert before == {"severity": 1, "offTheatre": True}
+    # Withdrawing the note puts the rule's own answer back.
+    sn.clear_overlays({"items": [fair, marked]})
+    assert "offTheatre" not in fair and marked["offTheatre"] is True
+
+
+def test_new_instructions_do_not_take_down_the_notes_already_up(monkeypatch):
+    store = sn.empty_store()
+    sn.write_notes(feed(), store, FakeModels(), NOW)
+    before = json.loads(json.dumps(store["notes"]))
+    monkeypatch.setattr(sn, "METHOD", "changed")
+    assert sn.attach(feed(), store) == 2 and store["notes"] == before            # still up under the new instructions
+    assert sn.write_notes(feed(), store, FakeModels(error="HTTP 500"), NOW) == (0, 2) and store["notes"] == before
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=7)) == (2, 2)
+    assert {n["method"] for n in store["notes"].values()} == {"changed"}
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=8)) == (0, 0)
+
+
+def test_a_note_keyed_with_the_prompt_is_kept_and_rekeyed():
+    store, f = sn.empty_store(), feed()
+    sn.write_notes(f, store, FakeModels(), NOW)
+    for event, reports, _ in sn.prepare(f, store):
+        note = store["notes"][event["key"]]
+        note.pop("method")
+        note["inputRevision"] = sn.input_revision(event, reports, sn.PROMPT)
+    assert sn.attach(feed(), store) == 2 and sn.write_notes(feed(), store, FakeModels(), NOW) == (0, 0)

@@ -5,7 +5,7 @@
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/source-serif-4-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/source-serif-4-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* ---------- Design tokens (package A): the only place type, spacing and scheme values are defined ---------- */
 :root {
@@ -15,15 +15,16 @@
   --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
   --font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
 
-  /* six-step scale around a 14px body */
+  /* seven-step scale around a 14px body; nothing below 11px. See docs/DESIGN-SPEC.md */
   --fs-xs: 11px;   /* labels, chips, table headers */
   --fs-sm: 12px;   /* meta: source, time, notes */
   --fs-md: 14px;   /* body, cells, rows, buttons */
   --fs-lg: 16px;   /* panel titles, drawer title, lead summary */
   --fs-xl: 20px;   /* view titles, headline on mobile */
-  --fs-2xl: 26px;  /* one per page: lead headline, big numbers */
+  --fs-2xl: 24px;  /* lead headline, big numbers */
+  --fs-3xl: 32px;  /* page hero only */
 
-  --fw-regular: 400; --fw-medium: 500; --fw-bold: 650;
+  --fw-regular: 400; --fw-medium: 500; --fw-bold: 600;
   --lh-tight: 1.2; --lh-snug: 1.35; --lh-body: 1.55;
 
   --label-size: var(--fs-xs); --label-weight: 600; --label-tracking: .06em;
@@ -34,15 +35,15 @@
   --reading-leading: var(--lh-body);
   --desk-text: var(--fs-md); --desk-meta: var(--fs-sm); --desk-heading: var(--fs-lg);
 
-  /* spacing, 8px grid */
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  /* spacing: one scale, 8px base (docs/DESIGN-SPEC.md). No other spacing value is allowed. */
+  --sp-025: 2px; --sp-1: 4px; --sp-075: 6px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 40px; --sp-8: 48px; --sp-9: 64px; --sp-10: 80px;
   --panel-pad-x: var(--sp-3);
   --panel-pad-y: var(--sp-2);
   --panel-head-h: 36px;
   --row-h: 32px;
   --row-h-touch: 44px;
   --gap: var(--sp-2);
-  --radius: 2px;
+  --radius: 8px;
   --rule-strong: #1a1a1a;
 }
 @media (pointer: coarse) { :root { --row-h: var(--row-h-touch); } }
@@ -76,7 +77,7 @@ html.term[data-density="compact"] { --gap: 6px; }
   --sea: light-dark(#f7f4ee, #131719);
   --scrollbar-track: var(--bg);
   --scrollbar-thumb: light-dark(#8f877a, #59605f);
-  --radius: 2px;
+  --radius: 8px;
 
   /* Risk ramp, levels 0 to 5: neutral, then sand to oxblood. Lightness ordered; the number is always printed inside,
      so colour is never the only cue. Light text pairs reach 4.8:1 or better; dark flips so higher is brighter. */
@@ -99,7 +100,7 @@ html.term[data-density="compact"] { --gap: 6px; }
 html.term :is(.today-head h1, .workspace-head h1, .today-story h3, #g60Title, .rbody h2.ttl, .drawer h2.rt) {
   font-family: var(--font-head); font-weight: 600; letter-spacing: -.005em;
 }
-html.term .today-story-lead h3 { font-size: var(--fs-2xl); line-height: 1.18; }
+html.term .today-story-lead h3 { font-size: var(--fs-2xl); line-height: 1.2; }
 html.term[data-skin="terminal"] { --font-data: var(--font-mono); --radius: 0; --rule-strong: var(--amber); }
 
 html.term :is(.num, .clock b, .terminal-actions kbd, .meta time, .event-meta time, .price-meta time,
@@ -115,7 +116,7 @@ html.term .price-panel h2, html.term .price-card h2, html.term .event-block h2 {
 a.sit-row { text-decoration: none; }
 :where(a, button):focus-visible { outline-offset: 3px; }
 .event-brief .workspace-head, .event-paper { max-width: 880px; margin-inline: auto; }
-.event-brief .workspace-head { align-items: end; padding: 14px clamp(12px,3vw,26px); gap: 8px 16px; }
+.event-brief .workspace-head { align-items: end; padding: 12px clamp(12px,3vw,24px); gap: 8px 16px; }
 .event-brief .workspace-title { flex: 1 1 390px; }
 html.term .event-brief .workspace-title h1 {
   font-size: var(--fs-xl);
@@ -124,19 +125,19 @@ html.term .event-brief .workspace-title h1 {
   letter-spacing: -.018em;
   line-height: var(--lh-tight);
   text-align: start;
-  margin-top: 5px;
+  margin-top: 4px;
 }
-.event-return { display: inline-block; font-weight: 650; }
+.event-return { display: inline-block; font-weight: 600; }
 #eventBriefScope { margin-top: 8px; }
 #eventBriefScope:empty { display: none; }
-.event-paper { padding: clamp(12px,3vw,26px); }
+.event-paper { padding: clamp(12px,3vw,24px); }
 .event-meta { color: var(--mute); font-size: var(--fs-sm); line-height: var(--lh-snug); }
 .event-clocks { display: flex; gap: 4px 8px; flex-wrap: wrap; }
-.event-block { margin-block: 1.2rem 0; border-top: 1px solid var(--line); padding-top: 1rem; }
-.event-block p { margin-block: .45rem; max-width: 74ch; }
+.event-block { margin-block: 1.25rem 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+.event-block p { margin-block: .5rem; max-width: 74ch; }
 .event-block h3 { font-size: var(--fs-md); margin-top: var(--sp-4); }
 .event-block :is(ul, ol) { padding-inline-start: 1.25rem; }
-.event-list li { margin-block: .4rem; }
+.event-list li { margin-block: .375rem; }
 .event-list a { font-weight: 600; overflow-wrap: anywhere; }
 .event-paper [dir="rtl"] { unicode-bidi: isolate; }
 .event-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -152,49 +153,49 @@ html.term .event-brief .workspace-title h1 {
 .market-panel .scroll { max-block-size: none; }
 /* The index table fills after the page has drawn, so its box is held at about its usual size and the calendar below it stays put. */
 .market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 9 * 2.75rem); }
-@media (max-width: 1180px) {
+@media (max-width: 1199px) {
   .market-panel .scroll { max-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
   .market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
 }
 .market-rows { min-width: 0; }
-.market-rows :is(th, td) { padding: 5px 8px; }
+.market-rows :is(th, td) { padding: 4px 8px; }
 .market-rows thead th { position: sticky; top: 0; background: var(--panel2); z-index: 1; }
 .market-rows th[scope="row"] { text-align: start; }
 .market-rows tbody td { white-space: nowrap; }
 .market-rows small { display: block; color: var(--mute); font: var(--fs-sm) var(--font-reading); }
 .market-name {
   background: none; border: 0; color: var(--ink); padding: 0;
-  text-align: start; font-weight: 650; cursor: pointer;
+  text-align: start; font-weight: 600; cursor: pointer;
 }
 .market-name:hover, .market-name:focus-visible { color: var(--data); text-decoration: underline; }
 .market-rows [data-direction="up"] { color: var(--good); }
 .market-rows [data-direction="down"] { color: var(--bad); }
-.market-basis { padding-inline: 9px; margin-block: 5px; }
-.market-comparisons { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 9px 8px; }
-.market-detail > summary { cursor: pointer; font-weight: 650; padding: 9px; }
+.market-basis { padding-inline: 8px; margin-block: 4px; }
+.market-comparisons { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px 8px; }
+.market-detail > summary { cursor: pointer; font-weight: 600; padding: 8px; }
 .market-detail[open] > summary { border-bottom: 1px solid var(--line); }
 .market-detail > .grid, .market-detail > .desk-resources { margin: 6px; }
 #eventCalendar .evl { max-height: 20rem; overflow: auto; }
-#eventCalendar #evStatus { margin: 0; padding-block: 5px; }
+#eventCalendar #evStatus { margin: 0; padding-block: 4px; }
 .market-chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-bottom: 8px; }
 .market-chart-controls > div { display: grid; gap: 2px; }
 .market-chart-controls label { font-size: var(--fs-sm); color: var(--mute); }
 .market-chart-controls input { font-size: var(--fs-md); padding: 2px; }
-.market-chart-sources { padding-inline-start: 1.1rem; color: var(--mute); font-size: var(--fs-sm); }
+.market-chart-sources { padding-inline-start: 1rem; color: var(--mute); font-size: var(--fs-sm); }
 #marketChartBody svg { display: block; width: 100%; }
 #marketChartBody svg text { font-family: var(--font-data); }
 .market-chart-table { max-height: 19rem; }
 .price-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; color: var(--mute); }
-.price-legend i { display: inline-block; inline-size: .8rem; block-size: .23rem; margin-inline-end: .35rem; vertical-align: middle; background: var(--price-color); }
+.price-legend i { display: inline-block; inline-size: .8rem; block-size: .23rem; margin-inline-end: .375rem; vertical-align: middle; background: var(--price-color); }
 .price-context-list { list-style: none; padding: 0 !important; }
 .price-context-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.price-context-list a { font-weight: 650; }
+.price-context-list a { font-weight: 600; }
 
-@media (max-width: 520px) {
+@media (max-width: 599px) {
   .event-brief .workspace-controls { width: 100%; }
 }
 
-.fiscal-country { font-size: var(--fs-md); font-weight: 650; color: var(--ink); vertical-align: baseline; }
+.fiscal-country { font-size: var(--fs-md); font-weight: 600; color: var(--ink); vertical-align: baseline; }
 
 .following-announcement {
   position: absolute;
@@ -212,14 +213,14 @@ html.term .event-brief .workspace-title h1 {
 }
 .event-brief .workspace-controls { flex-wrap: wrap; }
 .event-follow-actions:empty { display: none; }
-.following-nav { margin-block: 10px 14px; }
+.following-nav { margin-block: 8px 12px; }
 .following-filter { margin-bottom: 12px; }
 .following-nav .btn[aria-current="page"], .following-filter .btn[aria-pressed="true"] {
   color: var(--onData);
   background: var(--data);
   border-color: var(--data);
 }
-.following-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr); gap: 14px; align-items: start; }
+.following-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr); gap: 12px; align-items: start; }
 .following-layout:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 .following-stream:has(> .empty:only-child) { order: 1; }
 .following-topic + .following-topic { margin-top: 12px; }
@@ -227,29 +228,29 @@ html.term .event-brief .workspace-title h1 {
   display: flex;
   align-items: start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
-.following-topic-head, .following-topic-actions { padding: 10px 14px; }
+.following-topic-head, .following-topic-actions { padding: 8px 12px; }
 .following-topic-head { border-bottom: 1px solid var(--line); }
 .following-topic-head h2, .following-saved h2, .following-discover h2 { font-size: var(--fs-lg); }
 .following-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 10px;
+  gap: 4px 8px;
   margin: 4px 0 0;
   color: var(--mute);
   font-size: var(--fs-sm);
   line-height: var(--lh-snug);
 }
 .following-meta[data-level="limited"] { color: var(--amber); }
-.following-review { margin: 8px 14px 0; color: var(--mute); font-size: var(--fs-sm); }
+.following-review { margin: 8px 12px 0; color: var(--mute); font-size: var(--fs-sm); }
 .following-events { list-style: none; padding: 0; margin: 8px 0; }
-.following-events li { padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.following-events li { padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .following-discover .following-events li, .following-saved .following-events li { padding-inline: 0; }
 .following-events a { color: var(--ink); font-size: var(--fs-md); font-weight: var(--fw-bold); text-underline-offset: .18em; }
 .following-events a:hover, .following-events a:focus-visible { color: var(--data); }
-.following-update { color: var(--data); font-weight: 650; }
-.following-count { margin-inline-start: .4rem; color: var(--data); font: 650 var(--fs-xs) var(--font-data); }
+.following-update { color: var(--data); font-weight: 600; }
+.following-count { margin-inline-start: .375rem; color: var(--data); font: 600 var(--fs-xs) var(--font-data); }
 .following-material { font-size: var(--fs-sm); color: var(--mute); margin: 6px 0 0; }
 .following-material span { display: block; color: var(--ink); }
 .follow-button[aria-pressed="true"], [data-follow-save][aria-pressed="true"] {
@@ -257,20 +258,20 @@ html.term .event-brief .workspace-title h1 {
   border-color: var(--data);
   color: var(--data);
 }
-@media (max-width: 760px) {
+@media (max-width: 839px) {
   .following-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Density: compact is the true default (package A) ---------- */
 html.term .card { border-radius: var(--radius); }
-html.term[data-density="compact"] .ch { min-block-size: 26px; padding: 3px 10px; }
-html.term[data-density="compact"] .watch-panel-head { min-height: 26px; padding: 3px 10px; }
-html.term[data-density="compact"] .pad { padding: 6px 10px; }
-html.term[data-density="compact"] .item { padding: 3px 10px; }
+html.term[data-density="compact"] .ch { min-block-size: 28px; padding: 4px 8px; }
+html.term[data-density="compact"] .watch-panel-head { min-height: 28px; padding: 4px 8px; }
+html.term[data-density="compact"] .pad { padding: 6px 8px; }
+html.term[data-density="compact"] .item { padding: 4px 8px; }
 html.term[data-density="compact"] .item p.s { display: none; }
 html.term[data-density="compact"] table.t th, html.term[data-density="compact"] table.t td { padding: 2px 8px; line-height: var(--lh-snug); }
 html.term[data-density="compact"] .workspace-head { padding-block: 6px; }
-html.term[data-density="compact"] .workspace-title p { margin-top: 1px; }
+html.term[data-density="compact"] .workspace-title p { margin-top: 2px; }
 html.term .watch-tape #watchMarket button[data-stale="dated"] { opacity: .72; }
 html.term .watch-tape #watchMarket button[data-stale="dated"] strong { color: var(--mute); }
 
@@ -288,22 +289,22 @@ html.term[data-skin="terminal"] .btn.pri, html.term[data-skin="terminal"] .btn[a
 
 /* Tape: one dense line of dated figures (package A). */
 html.term .watch-tape { grid-template-columns: 150px minmax(0, 1fr); }
-html.term .watch-tape .watch-panel-head { padding: 3px 8px; gap: 2px 6px; }
+html.term .watch-tape .watch-panel-head { padding: 4px 8px; gap: 2px 6px; }
 html.term .watch-tape .watch-panel-head h2 { font-size: var(--fs-xs); }
 html.term .watch-tape #watchMarket { grid-template-columns: repeat(6, minmax(120px, 1fr)); }
-html.term .watch-tape button { gap: 0; padding: 3px 8px; }
-html.term .watch-tape button > span:first-child { font: 600 var(--fs-xs)/1.3 var(--font-reading); color: var(--mute); text-transform: uppercase; letter-spacing: var(--label-tracking); }
-html.term .watch-tape button strong { font: 600 var(--fs-md)/1.25 var(--font-data); }
+html.term .watch-tape button { gap: 0; padding: 4px 8px; }
+html.term .watch-tape button > span:first-child { font: 600 var(--fs-xs)/1.35 var(--font-reading); color: var(--mute); text-transform: uppercase; letter-spacing: var(--label-tracking); }
+html.term .watch-tape button strong { font: 600 var(--fs-md)/1.2 var(--font-data); }
 html.term .watch-tape .watch-observed { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); }
 /* Two children, two tracks. */
 .today-grid .today-mount { max-height: 24rem; overflow: auto; overscroll-behavior: contain; }
-@media (max-width: 760px) {
+@media (max-width: 839px) {
   html.term .watch-tape { grid-template-columns: minmax(0, 1fr); }
   html.term .watch-tape #watchMarket { grid-template-columns: repeat(6, minmax(120px, 1fr)); }
 }
 
 /* Wire view header: more rows per screen on desktop. */
-@media (min-width: 761px) {
+@media (min-width: 840px) {
   html.term[data-density="compact"] [data-view="wires"] .workspace-title p { display: none; }
   html.term[data-density="compact"] [data-view="wires"] .workspace-head { padding-block: 4px; gap: 2px 12px; display: flex; align-items: center; flex-wrap: wrap; }
   html.term[data-density="compact"] [data-view="wires"] .since { margin: 0; padding: 2px 8px; }
@@ -323,16 +324,16 @@ html.term :is(.story-reader, .event-paper) :is(h2, h3, p, time, span, strong, a,
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 3px 10px;
+  gap: 4px 8px;
   color: var(--mute);
   font-size: var(--fs-sm);
   line-height: var(--lh-snug);
 }
-.story-meta strong { color: var(--ink); font-weight: 650; }
+.story-meta strong { color: var(--ink); font-weight: 600; }
 .story-meta time { font-variant-numeric: tabular-nums; }
 .story-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .story-actions .btn { min-height: var(--target-size); font-size: var(--fs-md); line-height: var(--lh-snug); }
-.event-paper > .story-actions { margin-top: 9px; }
+.event-paper > .story-actions { margin-top: 8px; }
 html.term .story-reader .story-summary,
 html.term .event-paper .story-summary {
   max-width: 72ch;
@@ -346,7 +347,7 @@ html.term .event-paper .story-summary {
 .story-section :is(p, .rel) { margin: 0; }
 .story-reports .story-meta { margin: 2px 0; }
 .story-reader .story-context { margin: 0; }
-.event-lead .story-summary { margin-top: .4rem; }
+.event-lead .story-summary { margin-top: .375rem; }
 
 /* ---------- Type layer (package A) ----------
    One role map for every view. Prefixed with html.term so it wins over index.html and terminal.css at equal specificity.
@@ -366,7 +367,7 @@ html.term :is(.today-stories .today-story.today-story-lead h3, .event-brief .wor
   letter-spacing: -.015em; max-width: min(36ch, 100%); text-transform: none;
 }
 html.term .event-brief .workspace-title h1 { max-width: 32ch; }
-@media (max-width: 760px) {
+@media (max-width: 839px) {
   html.term :is(.today-stories .today-story.today-story-lead h3, .event-brief .workspace-title h1) { font-size: var(--fs-xl); }
 }
 /* Panel title */
@@ -455,8 +456,8 @@ html.term :is(.view, .desk-dialog) dl:not(.impl-rows) > dt { font-weight: var(--
 /* The brief date is a <time> (data register, like the Today date): stays a single muted meta line under the title. */
 html.term .workspace-title time { display: block; margin-top: 2px; color: var(--mute); max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.term .workspace-title time:empty { display: none; }
-html.term[data-density="compact"] .workspace-title time { margin-top: 1px; }
-@media (max-width: 760px) { html.term .workspace-title time { white-space: normal; } }
+html.term[data-density="compact"] .workspace-title time { margin-top: 2px; }
+@media (max-width: 839px) { html.term .workspace-title time { white-space: normal; } }
 /* Citation marker: one 11px superscript everywhere. A button that reuses .fn as a source-title link carries .fn-link (or .srclink) and reads as a link. */
 html.term .fn { font: var(--fw-bold) var(--fs-xs)/1 var(--font-reading); vertical-align: super; }
 html.term :is(.fn.fn-link, button.fn.srclink) { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading); vertical-align: baseline; color: var(--ink); }
@@ -519,7 +520,7 @@ html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height:
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term .chg-prov { font-weight: var(--fw-regular); }
 html.term .chg-arrow { font-weight: inherit; }
-html.term :is(.view, .desk-dialog) :is(small.mute, .hstrip span) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term :is(.view, .desk-dialog) small.mute { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.view, .desk-dialog) :is(b, strong).num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 
 /* ---------- Pass 2 (package A): component contrast ----------

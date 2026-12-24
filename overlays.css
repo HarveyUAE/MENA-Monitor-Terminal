@@ -1,11 +1,11 @@
 :root {
   --overlay-inset: clamp(12px, 2.5vw, 20px);
-  --overlay-radius: var(--radius, 2px);
+  --overlay-radius: var(--radius, 8px);
   --overlay-shadow: 0 12px 32px #0004;
   --overlay-backdrop: rgb(11 16 13 / 52%);
 }
 
-html:has(.desk-dialog[open]) {
+html.dialog-open {
   overflow: hidden;
 }
 
@@ -86,7 +86,7 @@ html:has(.desk-dialog[open]) {
 
 .overlay-title #drKind {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   color: var(--mute);
   font: 600 var(--fs-xs)/1.35 var(--font-reading);
   letter-spacing: var(--label-tracking);
@@ -140,7 +140,7 @@ html:has(.desk-dialog[open]) {
 }
 
 .desk-dialog :is(.rt, .ttl) {
-  margin: 4px 0 10px;
+  margin: 4px 0 8px;
   font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
   overflow-wrap: anywhere;
 }
@@ -150,15 +150,15 @@ html:has(.desk-dialog[open]) {
 }
 
 .desk-dialog .why {
-  margin: 10px 0;
-  padding: 8px 10px;
+  margin: 8px 0;
+  padding: 8px 8px;
   border-inline-start: 2px solid var(--data);
   background: var(--panel2);
   font-size: var(--fs-md);
 }
 
 .desk-dialog :is(h3.sub, .bsec > h3) {
-  margin: 12px 0 5px;
+  margin: 12px 0 4px;
   color: var(--ink);
   font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-reading);
   letter-spacing: 0;
@@ -166,7 +166,7 @@ html:has(.desk-dialog[open]) {
 }
 
 .desk-dialog .meta, .desk-dialog .sit-meta {
-  row-gap: 3px;
+  row-gap: 4px;
 }
 
 .desk-dialog .rel {
@@ -176,7 +176,7 @@ html:has(.desk-dialog[open]) {
 }
 
 .desk-dialog .rel li {
-  padding: 7px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -220,7 +220,7 @@ html:has(.desk-dialog[open]) {
 .desk-dialog textarea {
   inline-size: 100%;
   min-block-size: 100px;
-  margin-top: 5px;
+  margin-top: 4px;
   resize: vertical;
 }
 
@@ -235,8 +235,8 @@ html:has(.desk-dialog[open]) {
 .desk-dialog.cmd #cmdIn {
   flex: 0 0 auto;
   inline-size: 100%;
-  min-block-size: max(38px, var(--target-size));
-  padding: 7px 9px;
+  min-block-size: max(40px, var(--target-size));
+  padding: 8px 8px;
   border: 1px solid var(--line);
   border-radius: var(--overlay-radius);
   background: var(--panel);
@@ -264,7 +264,7 @@ html:has(.desk-dialog[open]) {
 }
 
 #cmdRes .g {
-  padding: 7px 8px 3px;
+  padding: 8px 8px 4px;
   color: var(--mute);
   font: 600 var(--fs-xs)/1.35 var(--font-reading);
   letter-spacing: var(--label-tracking);
@@ -274,7 +274,7 @@ html:has(.desk-dialog[open]) {
 #cmdRes [role="option"] {
   display: block;
   inline-size: 100%;
-  min-block-size: max(34px, var(--target-size));
+  min-block-size: max(36px, var(--target-size));
   padding: 6px 8px;
   border: 1px solid transparent;
   border-radius: var(--overlay-radius);
@@ -312,7 +312,7 @@ html:has(.desk-dialog[open]) {
   align-items: center;
   justify-content: space-between;
   gap: 6px 8px;
-  padding: 5px 0;
+  padding: 4px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -322,7 +322,7 @@ html:has(.desk-dialog[open]) {
 
 .desk-dialog kbd {
   display: inline-block;
-  padding: 1px 5px;
+  padding: 2px 4px;
   border: 1px solid var(--line);
   border-radius: var(--overlay-radius);
   background: var(--panel2);
@@ -341,7 +341,7 @@ html:has(.desk-dialog[open]) {
 .export-options button {
   inline-size: 100%;
   min-block-size: max(40px, var(--target-size));
-  padding: 6px 9px;
+  padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: var(--overlay-radius);
   background: var(--panel);
@@ -383,8 +383,8 @@ html:has(.desk-dialog[open]) {
   color: inherit;
   background: transparent;
   border: 1px solid currentColor;
-  border-radius: 6px;
-  padding: 2px 10px;
+  border-radius: 8px;
+  padding: 2px 8px;
   margin-inline-start: 12px;
   min-block-size: var(--target-size);
   cursor: pointer;
@@ -395,6 +395,9 @@ html:has(.desk-dialog[open]) {
   bottom: max(10px, env(safe-area-inset-bottom, 0px));
 }
 
+/* The full-screen reader covers the page, so its messages sit inside it, above the action bar. */
+.story-panel > .toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
 /* Compact overlay register: anchored popups, tooltips and the toast share one set of roles.
    Meta 12/1.35/400; the first bold line is the 14/650 title; a prose paragraph inside stays on the compact size. */
 :is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip, .prov-pop) {
@@ -404,7 +407,7 @@ html:has(.desk-dialog[open]) {
   font: var(--fw-bold) var(--fs-md)/var(--lh-tight) var(--font-reading);
 }
 html.term .view :is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip) p { font-size: var(--fs-sm); line-height: var(--lh-snug); }
-.toast { font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--font-reading); }
+.toast { inline-size: max-content; font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--font-reading); }
 
 .mp-popup .maplibregl-popup-close-button {
   min-inline-size: var(--target-size);
@@ -412,7 +415,7 @@ html.term .view :is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip) p
   color: var(--ink);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 839px) {
   .desk-dialog.drawer, .desk-dialog.drawer.wide {
     inline-size: 100%;
     border: 0;
@@ -424,11 +427,11 @@ html.term .view :is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip) p
   }
 
   .overlay-head .btn {
-    min-block-size: max(34px, var(--target-size));
+    min-block-size: max(36px, var(--target-size));
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 599px) {
   .desk-dialog.drawer > .overlay-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -474,7 +477,7 @@ html.term .desk-dialog { font: var(--fw-regular) var(--fs-md)/var(--lh-body) var
 html.term .overlay-head .overlay-title #drTitle {
   font: var(--fw-bold) var(--fs-lg)/var(--lh-tight) var(--font-reading);
 }
-html.term .desk-dialog .overlay-body { padding-block-start: 9px; }
+html.term .desk-dialog .overlay-body { padding-block-start: 8px; }
 /* Table cells and headers wrap at word boundaries; only unbroken strings (URLs) may break. */
 .desk-dialog .overlay-body :is(th, td) { overflow-wrap: break-word; }
 html.term .desk-dialog .overlay-body :is(.meta, .note, .sit-meta, .prov-line, .review-note p, .rel .mute) {
@@ -485,20 +488,20 @@ html.term .desk-dialog .overlay-body .rel :is(button, a) {
 }
 html.term .desk-dialog .overlay-body h3 { font-size: var(--fs-md); }
 html.term .desk-dialog .overlay-body :is(.sub, .bsec > h3) { margin-block: 8px 4px; }
-html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
+html.term .desk-dialog .overlay-body .rel li { padding-block: 4px; }
 
 .story-context {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   margin-block: 8px;
-  padding: 7px 9px;
+  padding: 8px 8px;
   border: 1px solid var(--line);
   border-inline-start: 2px solid var(--data);
   background: var(--panel2);
 }
-.story-context header { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+.story-context header { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 .story-context header h3 { flex: 1; }
-.story-context header .btn { min-block-size: max(26px, var(--target-size)); }
+.story-context header .btn { min-block-size: max(28px, var(--target-size)); }
 .story-context p { margin: 0; }
 .story-context [role="status"]:empty { display: none; }
 .story-context-output { display: grid; gap: 4px; }
@@ -517,15 +520,15 @@ html.term .desk-dialog .overlay-body .rel li { padding-block: 5px; }
 .ch .prov-slot { margin-inline-end: auto; }
 .workspace-title .prov-slot { display: flex; margin: 4px 0 0; }
 .prov-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0; font-size: var(--fs-sm); color: var(--mute); }
-.prov-pop { position: fixed; z-index: 100; max-width: min(340px, calc(100vw - 16px)); padding: 8px 10px; background: var(--panel); color: var(--ink); border: 1px solid var(--data); border-radius: var(--radius); box-shadow: 0 8px 24px #0004; font: var(--fs-sm)/var(--lh-snug) var(--font-reading); }
+.prov-pop { position: fixed; z-index: 100; max-width: min(340px, calc(100vw - 16px)); padding: 8px 8px; background: var(--panel); color: var(--ink); border: 1px solid var(--data); border-radius: var(--radius); box-shadow: 0 8px 24px #0004; font: var(--fs-sm)/var(--lh-snug) var(--font-reading); }
 .prov-pop p { margin: 0 0 4px; }
 .prov-pop p:last-child { margin: 0; }
-.review-note { margin: 12px 0 4px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--panel2); }
-.review-note h4 { margin: 0 0 3px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--mute); }
+.review-note { margin: 12px 0 4px; padding: 8px 8px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--panel2); }
+.review-note h4 { margin: 0 0 4px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--mute); }
 .review-note p { margin: 0; font-size: var(--fs-sm); }
 .review-note.has-note { border-style: solid; border-color: var(--data); }
 .review-note small { color: var(--mute); }
-.kd-g { margin: 10px 0 2px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--amber); }
+.kd-g { margin: 8px 0 2px; font: 600 var(--fs-xs)/1.2 var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--amber); }
 html.term .desk-dialog h3.kd-g { font: 600 var(--fs-xs)/var(--lh-snug) var(--font-reading); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--amber); }
 /* Rows wrap before a command is clipped: the label grows, the commands keep their full text. */
 .desk-dialog.kbd .kd-r { flex-wrap: wrap; }
@@ -533,7 +536,7 @@ html.term .desk-dialog h3.kd-g { font: 600 var(--fs-xs)/var(--lh-snug) var(--fon
 .desk-dialog.kbd .kd-r > code { flex: none; }
 .desk-dialog .kd-r :is(code, kbd) { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; line-height: var(--lh-snug); }
 .kd-g:first-child { margin-top: 0; }
-.kd-r code { font: 600 var(--fs-sm) var(--font-data); padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel2); margin-inline-start: 3px; }
+.kd-r code { font: 600 var(--fs-sm) var(--font-data); padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel2); margin-inline-start: 4px; }
 
 /* Drawer disclosure rows are touch targets. */
 .desk-dialog .overlay-body summary { min-block-size: var(--target-size); align-content: center; cursor: pointer; }
@@ -545,26 +548,26 @@ html.term .desk-dialog h3.kd-g { font: 600 var(--fs-xs)/var(--lh-snug) var(--fon
 }
 
 /* Start-with-a-view chooser */
-.sv-dialog{max-width:520px;width:calc(100% - 32px);padding:20px;background:var(--panel,#0e1a2a);color:var(--ink,#e6edf3);border:1px solid var(--line,#24344a);border-radius:6px}
+.sv-dialog{max-width:520px;width:calc(100% - 32px);padding:20px;background:var(--panel,#0e1a2a);color:var(--ink,#e6edf3);border:1px solid var(--line,#24344a);border-radius:8px}
 .sv-dialog::backdrop{background:rgba(0,0,0,.6)}
-.sv-dialog h2{margin:4px 0 14px;font-size:1.25rem}
+.sv-dialog h2{margin:4px 0 12px;font-size:1.25rem}
 .sv-kicker{margin:0;font:600 11px/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--mute,#8aa0b5)}
 .sv-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
-.sv-list a{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line,#24344a);border-radius:4px;color:inherit;text-decoration:none;background:var(--panel2,transparent)}
+.sv-list a{display:grid;gap:4px;padding:8px 12px;border:1px solid var(--line,#24344a);border-radius:4px;color:inherit;text-decoration:none;background:var(--panel2,transparent)}
 .sv-list a:hover,.sv-list a:focus-visible{border-color:#19d3a2;outline:none}
 .sv-list b{font-size:16px}.sv-list span{font-size:14px;color:var(--mute,#8aa0b5)}
-.sv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
-.sv-chips a{padding:5px 11px;border:1px solid var(--line,#24344a);border-radius:999px;color:inherit;text-decoration:none;font-size:14px}
+.sv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.sv-chips a{padding:4px 12px;border:1px solid var(--line,#24344a);border-radius:999px;color:inherit;text-decoration:none;font-size:14px}
 .sv-chips a:hover{border-color:#19d3a2}
 .sv-foot{display:flex;justify-content:flex-end;gap:8px}
 .sv-saved{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
 .sv-saved li{display:flex;align-items:center;gap:6px}
-.sv-saved a{flex:1;padding:7px 10px;border:1px solid var(--line,#24344a);border-radius:4px;color:inherit;text-decoration:none;font-size:14px}
+.sv-saved a{flex:1;padding:8px 8px;border:1px solid var(--line,#24344a);border-radius:4px;color:inherit;text-decoration:none;font-size:14px}
 .sv-saved a:hover{border-color:#19d3a2}
 .sv-del{background:none;border:0;color:var(--mute,#8aa0b5);cursor:pointer;padding:6px}
 .sv-del:hover,.sv-del:focus-visible{color:#e5484d;outline:none}
 .sv-empty{margin:8px 0;font-size:14px;color:var(--mute,#8aa0b5)}
-.sv-save{display:flex;gap:6px;margin:8px 0 14px}
+.sv-save{display:flex;gap:6px;margin:8px 0 12px}
 .sv-save input{flex:1;min-width:0;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line,#24344a);border-radius:4px;font:inherit}
 
 /* Focus mode: Today reduced to the map and the Gulf in 60 seconds */
@@ -576,5 +579,5 @@ html[data-focus] [data-view="overview"] .today-first > .today-changes-lead { dis
 .cmd-tools{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #cmdCount{color:var(--mute);font-size:var(--fs-sm)}
 #cmdRes small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#cmdRes [role="option"]{padding:6px 9px}
+#cmdRes [role="option"]{padding:6px 8px}
 #archiveStatus:empty{display:none}
