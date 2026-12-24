@@ -1,6 +1,63 @@
 {
- "generated": "2026-12-24T10:00:58Z",
+ "generated": "2026-12-24T10:14:34Z",
  "alerts": [
+  {
+   "key": "f5ec12c38f",
+   "eventId": "f5ec12c38f",
+   "title": "Oil prices, corporate flows push rupee to sharpest weekly fall in sixteen",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:07:48Z",
+   "updated": "2026-12-24T10:07:48Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLWh6WUc0YzFZOERlTktPVXQwWTFwelJZdXcxTGwyLXgxRzBrNUxwanZuekZMazNoZ1JLZ09UQ3NnYTNnR1B3X1JUQkctMTVGMmpYMEV2by1OMnN0aHRYZkJqUHVNanRrOFJFcXB1NWhWbmFaVFRrVnk4SGpQRG1iS2ZmWmN0QU0xRkVKV3Uyby1xcnFibmtvUkRvWkZuSFI0dUN5VGFjZldLZEgzemc?oc=5"
+  },
+  {
+   "key": "7e211e93e1",
+   "eventId": "7e211e93e1",
+   "title": "Iran, Uzbekistan foreign ministers sign cooperation program",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T08:41:15Z",
+   "updated": "2026-12-24T09:59:34Z",
+   "url": "https://en.irna.ir/news/86358003/Iran-Uzbekistan-foreign-ministers-sign-cooperation-program"
+  },
   {
    "key": "d0ff18c8ab",
    "eventId": "d0ff18c8ab",
@@ -33,7 +90,7 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-it-has-shot-down-60-us-reaper-drones"
   },
   {
-   "key": "2f1be64f6a",
+   "key": "321986a330",
    "eventId": "2f1be64f6a",
    "title": "UKMTO #267 · Attack · Gulf of Oman",
    "theatre": "gulf",
@@ -45,21 +102,21 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": true,
     "confirmers": [
      "UKMTO"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
+    "independentCount": 2,
     "label": "Official record"
    },
-   "phase": "sustained",
+   "phase": "developing",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T03:42:22Z",
+   "first": "2026-12-24T09:44:06Z",
    "updated": "2026-12-24T09:56:38Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
   },
@@ -93,6 +150,40 @@
    "first": "2026-12-24T09:55:00Z",
    "updated": "2026-12-24T09:55:00Z",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUEJIalBXdkdSVjNiZXY5US1rUUpKSVVmdFl6RGZqTHN1QVFUZC1CV196UW5FX2dyOUJfYnBQaF9hYjhQVE9ZS1lxcjFGZGxrS3dpeWZoODRnSG9NNUxSSGxqY1hkdU9hM0pPTkVfVzJxNmxIT1BWVVJ0dFpwbHpyZFIxR2tmZ01raVJ6d1FuYTl4aHhrd2pCaVQ5SGpwUC1YQVVkakpJQnJwOUZCdDRzSWd3?oc=5"
+  },
+  {
+   "key": "5298cf639b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA",
+    "IR",
+    "AE",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Doha News"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:37:33Z",
+   "updated": "2026-12-24T09:54:10Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
    "key": "cf0b5af1aa",
@@ -188,38 +279,6 @@
    "first": "2026-12-24T00:00:00Z",
    "updated": "2026-12-24T09:49:23Z",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbFBVbFRBMXY4eVprTUhHaDBrRjAwOUVjaVZXLWFibFh0VXJFUTl6d3dadm05TncxSWRpdkVpdEZoMDVBQ0prckVtYV9QdmdOYVdzNEhJQXJMT2hma3NtRTNOUWc5a0dwUEFyY1hHUk81dDRCWEpIaXZQRFp4Z3RndTFoVTByMlZ6OGVQeklpZEdwMVNNVDZJ?oc=5"
-  },
-  {
-   "key": "5298cf639b",
-   "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Doha News"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:37:33Z",
-   "updated": "2026-12-24T09:43:05Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
    "key": "a87bf4ebf1",
@@ -343,6 +402,37 @@
    "first": "2026-12-24T09:28:44Z",
    "updated": "2026-12-24T09:28:44Z",
    "url": "https://english.aawsat.com/node/5356385"
+  },
+  {
+   "key": "ad84eb11f2",
+   "eventId": "ad84eb11f2",
+   "title": "Syrian man captured in Israeli raid in Syria, indicted for selling weapons to IDF soldier, who resold them",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "i24NEWS"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T09:24:00Z",
+   "updated": "2026-12-24T09:24:00Z",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQa1Npell6Qk1mLVUxc1JMN0dqeHA2YWZnR0RGTDZyaXVMZlk3cDNUVlhyUEJvRzYtMWZMYnlLay1qa0Uzc3RBS0RBekhkdDNDX1FKc25xOGtRLXYyVVg3NTNxYWg3QW50VnhOSnFPcC1QUjJieDRhbUtVWmJHLW9YME55NHFxMzRscmdqWlNtX3FHYmJkdExqdjF0TW96a0N1LU9vTG9tZDZkR3Uzb2gtMFB6TFdFVHRpNFhGQkt5OG13QzZxdGw4NzF5RWtGUUo3eWJHRmZwa0JyZzR3M0hzNzdmanlTc09OZEZF?oc=5"
   },
   {
    "key": "bc6924d05b",
@@ -624,35 +714,6 @@
    "url": "https://shafaq.com/en/Security/Egyptian-sailors-appeal-for-evacuation-after-drone-attack-on-oil-tanker-off-Iraq"
   },
   {
-   "key": "7e211e93e1",
-   "eventId": "7e211e93e1",
-   "title": "Iran, Uzbekistan foreign ministers sign cooperation program",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T08:41:15Z",
-   "updated": "2026-12-24T08:41:15Z",
-   "url": "https://en.irna.ir/news/86358003/Iran-Uzbekistan-foreign-ministers-sign-cooperation-program"
-  },
-  {
    "key": "8f3616822e",
    "eventId": "8f3616822e",
    "title": "Why go public now? DIP chief explains UAE's only 2026 IPO",
@@ -814,36 +875,6 @@
    "url": "https://www.jpost.com/middle-east/article-919169"
   },
   {
-   "key": "4e0cc98573",
-   "eventId": "4e0cc98573",
-   "title": "IRGC downs 60th US MQ-9 drone near Jask",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T08:09:58Z",
-   "updated": "2026-12-24T08:09:58Z",
-   "url": "https://en.irna.ir/news/86357968/IRGC-downs-60th-US-MQ-9-drone-near-Jask"
-  },
-  {
    "key": "adaf666f41",
    "eventId": "8f4881db3f",
    "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
@@ -854,7 +885,7 @@
     "YE",
     "IR",
     "US",
-    "GB",
+    "AE",
     "IL"
    ],
    "severity": 4,
@@ -907,36 +938,6 @@
    "first": "2026-12-24T06:47:32Z",
    "updated": "2026-12-24T06:47:32Z",
    "url": "https://en.mehrnews.com/news/250322/Four-more-violating-tankers-explode-in-Strait-of-Hormuz"
-  },
-  {
-   "key": "0760ac3d17",
-   "eventId": "0760ac3d17",
-   "title": "Rights group says Houthis killed 21 civilians in besieged Taiz province over last 5 days",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Rights group",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T06:35:56Z",
-   "updated": "2026-12-24T06:35:56Z",
-   "url": "https://www.aa.com.tr/en/middle-east/rights-group-says-houthis-killed-21-civilians-in-besieged-taiz-province-over-last-5-days/4169349"
   }
  ]
 }
