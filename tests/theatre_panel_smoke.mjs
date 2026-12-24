@@ -16,6 +16,16 @@ const open=async width=>{
   await page.clock.setFixedTime(new Date(Date.parse(feed.lastSuccessfulCheck||feed.checkedAt)+900000));
   await page.goto(new URL("#overview",base).href);
   await page.locator("[data-corridor=hormuz] .intel-news a").first().waitFor();
+  // The board is redrawn as each data file arrives; start once its links have stayed put for a second.
+  await page.evaluate(()=>new Promise((done,fail)=>{
+    const card=()=>document.querySelector("[data-corridor=hormuz] h3 a");
+    let seen=card(),still=0,left=100;
+    const timer=setInterval(()=>{
+      const now=card();
+      still=now&&now===seen?still+1:0;seen=now;
+      if(still>=10||!left--){clearInterval(timer);still>=10?done():fail(new Error("Theatre board never settled"))}
+    },100);
+  }));
   return {page,errors};
 };
 const hash=page=>new URL(page.url()).hash;
