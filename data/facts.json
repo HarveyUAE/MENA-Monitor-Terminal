@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T18:30:40Z",
+ "generatedAt": "2026-12-24T20:17:40Z",
  "model": "google/gemini-helium",
  "facts": [
   {
@@ -10,8 +10,8 @@
    "status": "corrected",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 24 December in the Gulf of Oman, UKMTO #267 UPDATE 001 confirmed with the tanker's CSO that the tanker was not struck; the impact was sustained by an attached tug.",
-   "before": "An earlier UKMTO #267 report indicated a strike on the tanker.",
+   "now": "On 24 December in the Gulf of Oman, UKMTO #267 UPDATE 001 confirmed with the tanker's CSO that the tanker was not struck; the impact hit an attached tug.",
+   "before": "Earlier UKMTO #267 report indicated the tanker was struck.",
    "changedAt": "2026-12-24T09:56:38Z",
    "refs": [
     {
@@ -51,13 +51,60 @@
    ]
   },
   {
+   "id": "b8999eaa",
+   "theatre": "libya",
+   "topic": "Tripoli airport reopens after closure",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-24T20:17:40Z",
+   "now": "On 24 December, Libya's Tripoli-based authorities reopened Tripoli International Airport to commercial flights after 12 years of closure, Reuters (via Al-Monitor) and Gulf News reported.",
+   "before": "Tripoli International Airport had been closed to commercial flights for 12 years due to conflict.",
+   "changedAt": "2026-12-24T19:46:32Z",
+   "refs": [
+    {
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://www.al-monitor.com/originals/2026/12/libyan-authorities-reopen-tripoli-international-airport-after-12-years-closure",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-24T19:46:32Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Libya reopens Tripoli airport after 12-year closure",
+     "url": "https://gulfnews.com/world/mena/libya-reopens-tripoli-airport-after-12-year-closure-1.500795576",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-24T18:24:09Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "f5f11592",
+   "theatre": "iraq",
+   "topic": "Jurf al-Sakhar strikes vs explosion",
+   "status": "disputed",
+   "firm": true,
+   "since": "2026-12-24T20:17:40Z",
+   "now": "On 24 December in Jurf al-Sakhar, Iraq, the Iraqi government reported an 'explosion,' while security sources told Al Jazeera drone strikes hit vehicles and killed Kataib Hezbollah members.",
+   "before": "",
+   "changedAt": "2026-12-24T19:36:19Z",
+   "refs": [
+    {
+     "title": "Drone strikes hit vehicles in former Kataib Hezbollah stronghold in Iraq",
+     "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-24T19:36:19Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "9c6a32e2",
    "theatre": "iraq",
    "topic": "Basra tanker attacks halt exports",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, drone attacks targeted three oil tankers near Iraq's Basra port and Iraq halted oil exports, Al Jazeera reported. Reuters reported three tankers attacked off Basra; The Jerusalem Post said three were struck and damaged.",
+   "now": "On 23 December, drone attacks targeted three oil tankers near Iraq's Basra port and Iraq halted oil exports, Al Jazeera reported. Reuters said three tankers were attacked off Basra; The Jerusalem Post said three were struck and damaged.",
    "before": "",
    "changedAt": "2026-12-23T19:50:40Z",
    "refs": [
@@ -85,48 +132,21 @@
    ]
   },
   {
-   "id": "8e1752a7",
-   "theatre": "gulf",
-   "topic": "Kuwait responds to drone attacks",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T18:30:40Z",
-   "now": "On 24 December, Kuwait's army said its air defences were responding to drone attacks, The National reported. Earlier that day, Khaleej Times reported Kuwaiti air defences dealing with hostile drone attacks.",
-   "before": "",
-   "changedAt": "2026-12-24T17:19:19Z",
-   "refs": [
-    {
-     "title": "Middle East latest: Kuwait's air defences responding to drone attacks, army says",
-     "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-iran-war-oman-tanker/",
-     "publisher": "The National",
-     "publishedAt": "2026-12-24T17:19:19Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Kuwaiti air defences deal with hostile drone attacks",
-     "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-24T03:25:51Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "e83f72bc",
    "theatre": "lebanon",
    "topic": "Hezbollah pauses protests for Christmas",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-24T18:30:40Z",
-   "now": "On 24 December, Hezbollah announced a Christmas pause on protests, Gulf News reported.",
-   "before": "Hezbollah supporters blocked Beirut roads on 23 December (Gulf News) after clashing with security forces on 22 December (AP News).",
-   "changedAt": "2026-12-24T17:32:11Z",
+   "since": "2026-12-24T20:17:40Z",
+   "now": "On 24 December, Hezbollah suspended protests for Christmas after weeks of demonstrations, Khaleej Times reported.",
+   "before": "On 22-23 December, Hezbollah supporters clashed with Lebanese security forces and blocked Beirut roads, AP News and Gulf News reported.",
+   "changedAt": "2026-12-24T19:16:46Z",
    "refs": [
     {
-     "title": "Hezbollah announces Christmas pause on protests",
-     "url": "https://gulfnews.com/world/mena/hezbollah-announces-christmas-pause-on-protests-1.500794936",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-24T17:32:11Z",
+     "title": "Hezbollah suspends protests for Christmas after weeks of demonstrations",
+     "url": "https://www.khaleejtimes.com/world/mena/hezbollah-suspends-protests-for-christmas",
+     "publisher": "Khaleej Times",
+     "publishedAt": "2026-12-24T19:16:46Z",
      "grade": "B3"
     },
     {
@@ -146,14 +166,41 @@
    ]
   },
   {
+   "id": "8e1752a7",
+   "theatre": "gulf",
+   "topic": "Kuwait responds to drone attacks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-24T20:17:40Z",
+   "now": "On 24 December, Kuwait's army said it was intercepting hostile drones and its air defences were responding to drone attacks, Arab News and The National reported.",
+   "before": "",
+   "changedAt": "2026-12-24T17:20:55Z",
+   "refs": [
+    {
+     "title": "Kuwait army says intercepting hostile drones",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2026-12-24T17:20:55Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Middle East latest: Kuwait's air defences responding to drone attacks, army says",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-iran-war-oman-tanker/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-24T17:19:19Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "9661247b",
    "theatre": "turkey",
    "topic": "Turkiye begins S-400 transfer",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 24 December, Turkiye began transferring its Russian S-400 missile systems, Al Jazeera reported. Ankara said lifting US sanctions can take place once the transfer is completed.",
-   "before": "On 18 December, Turkey's defence minister said it wanted to dispose of the S-400s, Reuters and Al-Monitor reported.",
+   "now": "On 24 December, Turkiye began transferring its Russian S-400 missile systems, Al Jazeera reported. Ankara said lifting US sanctions can proceed once the transfer is completed.",
+   "before": "On 18 December, Turkey's defence minister said it wanted to dispose of Russian S-400s, Reuters and Al-Monitor reported.",
    "changedAt": "2026-12-24T11:43:44Z",
    "refs": [
     {
@@ -186,7 +233,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 24 December, the Saudi-led coalition intercepted a Houthi ballistic missile targeting eastern Saudi Arabia, Reuters and Asharq Al-Awsat reported. Al Jazeera said Saudi forces downed a missile and drones as Houthis claimed hits on 3 energy sites.",
+   "now": "On 24 December, the Saudi-led coalition intercepted a Houthi ballistic missile targeting eastern Saudi Arabia, Reuters and Asharq Al-Awsat reported; Reuters noted the Houthis claimed attacks on the kingdom.",
    "before": "",
    "changedAt": "2026-12-24T07:14:38Z",
    "refs": [
@@ -203,13 +250,6 @@
      "publisher": "Asharq Al-Awsat",
      "publishedAt": "2026-12-24T05:18:02Z",
      "grade": "B3"
-    },
-    {
-     "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-     "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-24T04:36:40Z",
-     "grade": "B3"
     }
    ]
   },
@@ -220,7 +260,7 @@
    "status": "disputed",
    "firm": true,
    "since": "2026-12-24T18:30:40Z",
-   "now": "On 24 December, Al Jazeera reported the IRGC said 3 tankers were hit in Hormuz and 2 US drones destroyed, and officials said at least three hit mines. On 23 December, counts differed: 2 tankers (Al Jazeera) vs 4 on fire (The Times of Israel).",
+   "now": "On 24 December, Al Jazeera reported the IRGC said 3 tankers were hit in Hormuz and 2 US drones destroyed, and Iran's military said at least three hit mines. On 23 December, counts differed: 2 tankers (Al Jazeera) vs 4 on fire (The Times of Israel).",
    "before": "",
    "changedAt": "2026-12-24T16:04:11Z",
    "refs": [
@@ -260,11 +300,18 @@
    "topic": "Eisenkot is Israel's new PM",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-24T18:30:40Z",
-   "now": "Eisenkot is Israel's new prime minister and meets Trump, per The Jerusalem Post (23 December) and Haaretz (20 December). On 24 December, Haaretz reported right-wing anti-government protests and a Shin Bet probe into Iranian efforts via pro-Netanyahu protests.",
+   "since": "2026-12-24T20:17:40Z",
+   "now": "Eisenkot is Israel's new prime minister (Haaretz, 20 December) and held first talks with Jeffries on 24 December (The Jerusalem Post). On 24 December, Haaretz reported Shin Bet is probing Iranian efforts to fuel violence via pro-Netanyahu protests.",
    "before": "",
-   "changedAt": "2026-12-24T16:06:35Z",
+   "changedAt": "2026-12-24T19:46:59Z",
    "refs": [
+    {
+     "title": "Eisenkot, Jeffries discuss dismantling Hamas, ending settler violence in first talks",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBfdzZzVUV2Q202dldEUWlCT0h3LWkzanJPOGZGQ193eXRGenFacXdMMTlhVWRkc2stYkdMSnRLeTNMX1hwNVFYcEJNMmx0ajVNek5DZUdqZHQwb09pNWlvbEY0blVLRXNWMDEwRnpUSnY1SFdBQXM4V3lNUQ?oc=5",
+     "publisher": "The Jerusalem Post (via Google News)",
+     "publishedAt": "2026-12-24T19:46:59Z",
+     "grade": "B3"
+    },
     {
      "title": "Shin Bet probing Iranian efforts to fuel violence through pro-Netanyahu protests",
      "url": "https://www.haaretz.com/israel-news/2026-12-24/ty-article/.premium/shin-bet-probing-iranian-efforts-to-fuel-violence-through-pro-netanyahu-protests/000001a2-a8c6-da8c-a9e3-fafe668b0000",
@@ -273,24 +320,17 @@
      "grade": "B3"
     },
     {
-     "title": "Right-wing anti-government protests set to sweep Israel amid violence concerns",
-     "url": "https://www.haaretz.com/israel-news/2026-12-24/ty-article/.premium/right-wing-anti-government-protests-set-to-sweep-israel-amid-violence-concerns/000001a2-a82e-da97-a5a3-b9af86c20000",
-     "publisher": "Haaretz",
-     "publishedAt": "2026-12-24T14:44:23Z",
-     "grade": "B3"
-    },
-    {
-     "title": "What Saudi Arabia, Turkey, and Syria want from the Trump-Eisenkot meeting - analysis",
-     "url": "https://www.jpost.com/middle-east/article-919097",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-23T09:07:36Z",
-     "grade": "B3"
-    },
-    {
      "title": "'He's one of us': Moroccans embrace Israel's new prime minister on social media",
      "url": "https://www.haaretz.com/israel-news/2026-12-20/ty-article/.premium/hes-one-of-us-moroccans-embrace-israels-new-prime-minister-on-social-media/000001a2-9283-d344-afb3-96bb309d0000",
      "publisher": "Haaretz",
      "publishedAt": "2026-12-20T18:05:55Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Israeli forces kill 11 as Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
+     "url": "https://www.al-monitor.com/originals/2026/12/israeli-forces-kill-11-hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-19T13:30:25Z",
      "grade": "B3"
     }
    ]
@@ -325,26 +365,26 @@
   {
    "id": "69657409",
    "theatre": "lebanon",
-   "topic": "Damascus car bomb kills three",
+   "topic": "Damascus Mezzeh car bomb kills three",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-24T18:30:40Z",
-   "now": "On 24 December, a car bomb in Damascus killed three people, Asharq Al-Awsat reported. The Times of Israel also reported three dead, citing a Syria security source.",
+   "since": "2026-12-24T20:17:40Z",
+   "now": "On 24 December, a car bomb in the Mezzeh area of Damascus killed three people, Syrian authorities said via Khaleej Times. Syria's health ministry confirmed a deadly car bomb, Reuters reported.",
    "before": "",
-   "changedAt": "2026-12-24T16:49:42Z",
+   "changedAt": "2026-12-24T19:32:37Z",
    "refs": [
     {
-     "title": "Three Dead in Damascus Car Bomb",
-     "url": "https://english.aawsat.com/node/5356568",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-24T16:49:42Z",
+     "title": "Deadly car bomb explodes in Damascus, Syria's health ministry says",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pNnBZLUZWYjZOZ0EwWDh2eV82UnI3Y21nbDZLZjBfZXVlNS1MUFVMNlJ4alVBb3pVRXBOOXFrVW9QcWdPSmNrajBaY2xUWXQ5dFEwSnRWYlFEOEgyYkxqd0c4RlVENWc?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-24T19:32:37Z",
      "grade": "B3"
     },
     {
-     "title": "Three dead as Syria security source reports car bomb in Damascus",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaFZlYnlDQlFZXzJtaUFfRktNYnVEbFRndmFUY0htVlFnaFB3Mzg2S3JNTFd3X3Z4X2NDTDc4NVhFbHo2OWhFaW1IdE5iVEhKRkFCN2NJLXU3dzM1SldIQVFfbjVhN0J6U3cyNFQteW9MNUpwdGduLWRra3F4SEVQTE5yYTRHLWQ4MzR5ZGJZSEJtdXMzc3BNVEVWdUNsX215X0cwRmJsUUJ3RzZmN0ww?oc=5",
-     "publisher": "The Times of Israel (via Google News)",
-     "publishedAt": "2026-12-24T16:44:26Z",
+     "title": "UAE strongly condemns bombing in Syria that killed 3 people",
+     "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries",
+     "publisher": "Khaleej Times",
+     "publishedAt": "2026-12-24T19:24:33Z",
      "grade": "B3"
     }
    ]
@@ -385,12 +425,12 @@
   },
   {
    "id": "c7150f2e",
-   "theatre": "gulf",
+   "theatre": "iran",
    "topic": "Kuwait missile vs Patriot claim",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 21–22 December, Kuwait said its air defences intercepted hostile targets and a missile attack, AP News and Asharq Al-Awsat reported. Iran's Revolutionary Guards claimed they struck a US Patriot system at a Kuwait airbase, The Jerusalem Post reported.",
+   "now": "On 21-22 December, Kuwait said its air defences intercepted hostile targets and a missile attack, AP News and Asharq Al-Awsat reported. Iran's Revolutionary Guards claimed they struck a US Patriot system at a Kuwait airbase, The Jerusalem Post reported.",
    "before": "",
    "changedAt": "2026-12-22T17:37:30Z",
    "refs": [
@@ -399,6 +439,13 @@
      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTUsxUHRfMS1PV1lfTXhFNHpTMi1laUFFcUpma0FMeTNwenNiX3EtUFVGU29IWHA5UURUNnAxWjJ0T09LQWgxcUl4X3dhUEJUTVVmT0h4WlAxREl5ZkMxSkZMcXc3X0VWSS1WWGVZSnpOUnE4YnBnSFVlZ1gyZmlZYjRndVdIY2J3SF8xbDdTejRVcVA1V3ItdmhyLWRMcVBjRWczd0hob05nRUIzNHlieHctX3VkYk1YR3JVRzFPNA?oc=5",
      "publisher": "Asharq Al-Awsat (via Google News)",
      "publishedAt": "2026-12-22T17:37:30Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Middle East latest: Kuwait responding to hostile missile and drone threats",
+     "url": "https://www.thenationalnews.com/news/mena/2026/12/22/live-iran-kuwait-attack-patriot-missile/",
+     "publisher": "The National",
+     "publishedAt": "2026-12-22T03:30:27Z",
      "grade": "B3"
     },
     {
@@ -485,7 +532,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-24T14:30:56Z",
-   "now": "On 22 December, UKMTO reported a tanker hit near Iraq's Basrah Oil Terminal (Arab News). Reuters reported several tankers hit off Iraq and the UAE; The Jerusalem Post said at least four, including OPHELIA1 in Basra with shattered glass and no injuries.",
+   "now": "On 22 December, UKMTO said a tanker was hit near Iraq's Basrah Oil Terminal (Arab News). Reuters reported several tankers hit off Iraq and the UAE; The Jerusalem Post said at least four oil tankers were hit off Iraq and the UAE.",
    "before": "",
    "changedAt": "2026-12-22T22:12:09Z",
    "refs": [
@@ -508,47 +555,6 @@
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOXRLdG1vaUM0NEpjT29ZZ1dyV0RXZFJLdkdrU3h6ODNpTFJOZzVlc3d2cDd5c2NaLWY3Y05TOTNhWVJGT3Z5dHFGdlRyWlNhTUtsdmctYlhNcVNqMnJMLWFfaV93alp2VDFZdHJSVWF3YVREWjJwb3BZVkU1cHl4T0haZUJpQ0I0blAzU2dPdEFLcTloX2dlbmhwY2JDLXJIRWZDaW5aN3Yzc3pCaFRYVjg5TU5nSFBtV19CX2doc1VGTFhWaEJPVkVFZ2xmQQ?oc=5",
      "publisher": "Reuters (via Google News)",
      "publishedAt": "2026-12-22T14:38:04Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "172f65a7",
-   "theatre": "iraq",
-   "topic": "Basra drone strikes 20 December",
-   "status": "disputed",
-   "firm": true,
-   "since": "2026-12-24T14:30:56Z",
-   "now": "On 20 December, Bloomberg and gCaptain reported drones hit two oil tankers at Iraq's Basra ports. Asharq Al-Awsat reported on 21 December that a drone hit an oil tanker off Iraq.",
-   "before": "",
-   "changedAt": "2026-12-21T07:12:07Z",
-   "refs": [
-    {
-     "title": "Two Tankers Hit Off Iraq, Houthi Strikes Target Saudi Energy Sites",
-     "url": "https://www.bloomberg.com/news/videos/2026-12-21/horizons-middle-east-africa-12-21-2026-video",
-     "publisher": "Bloomberg",
-     "publishedAt": "2026-12-21T07:12:07Z",
-     "grade": "B2"
-    },
-    {
-     "title": "Drone Hits Oil Tanker off Iraq",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBXeHI3TklEbXE5MjFhdkJNY0w4UVBKYkdTWXVmSE5rbndEdjNfWkRrTEhOWTFtT3lVeV9XeENFRlRmZ09CWFlTT3hSX0dVZjlnRTc1a19uQXFuZmoya2NUN0xZV2Q5czFTdFh2SUNHb0Z6bng5Y2hFY3NFaFU?oc=5",
-     "publisher": "Asharq Al-Awsat (via Google News)",
-     "publishedAt": "2026-12-21T01:34:53Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Two Tankers Hit Off Iraq as Attacks on Mideast Ships Intensify",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-20/two-tankers-hit-off-iraq-as-attacks-on-mideast-ships-intensify",
-     "publisher": "Bloomberg",
-     "publishedAt": "2026-12-20T20:36:26Z",
-     "grade": "B2"
-    },
-    {
-     "title": "Two Oil Tankers Struck By Drone At Iraq’s Basra Ports",
-     "url": "https://gcaptain.com/two-oil-tankers-struck-by-drone-at-iraqs-basra-ports/",
-     "publisher": "gCaptain",
-     "publishedAt": "2026-12-20T15:13:55Z",
      "grade": "B3"
     }
    ]
@@ -613,6 +619,13 @@
      "grade": "B3"
     },
     {
+     "title": "Blast near Tehran tests Iran’s rival spy agencies, revives Israeli assassination fears",
+     "url": "https://www.al-monitor.com/originals/2026/12/blast-near-tehran-tests-irans-rival-spy-agencies-revives-israeli-assassination",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-21T18:43:40Z",
+     "grade": "B3"
+    },
+    {
      "title": "Israel suspected in Iranian scientist assassination",
      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/israel-suspected-in-iranian-scientist-assassination?traffic_source=rss",
      "publisher": "Al Jazeera English",
@@ -651,40 +664,6 @@
      "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/22/us-implicated-in-iraq-drone-strike-un-picks-interim-leader-and-lebanon-arrests-nine-over-port-explosion/",
      "publisher": "The National",
      "publishedAt": "2026-12-22T05:42:12Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "54564e1b",
-   "theatre": "redsea",
-   "topic": "Worker killed at Jazan port",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "A Houthi strike on a pier at Saudi Arabia's Jazan City industrial port killed one worker, Maritime Executive reported on 21 December, following the Saudi-led coalition's 20 December report cited by Reuters and Arab News.",
-   "before": "",
-   "changedAt": "2026-12-21T21:43:00Z",
-   "refs": [
-    {
-     "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
-     "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
-     "publisher": "Maritime Executive",
-     "publishedAt": "2026-12-21T21:43:00Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Pier at Jazan port attacked by Houthis: Coalition",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbC1JaW5HYm5yWWpkWXFYSG9vREFiZVo3R0dWQzFhVnh0Y3dPbU05YVNob2VzTWtfOFpVaXFobHphYlZOMFlOSk42SEpIZzQ0UTl0Y1dJZVBqUkF5N0g5emlTaTd0V0wwVUZUU0ZzS0ZIeXFVdlVqdG4xcnFLeUpaMDVMLXJQNm9jNDl3T2JXeE1qWGJTZUxrc1Rn?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-20T23:38:47Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Saudi-led coalition says Houthis attack pier at Jazan City industrial port",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPYUlnRTQ5YXRuazZYOXZZbTJTMVlSTjBDc3Z3X1RsdE1GUEpLaGJfNWY5NlhmUkZ2VG5mbDF0d1JsSkszaXpRLXlSRVQxQnlVR0xUNFZ0c3FkY2FXbTFrVzBIUHY0d2k2Zm1jLXBoRzJ5RGpHVTFnLXpnaUxnYWlvTkZPUEM2aHhjMlhqbVU0SXM2bi1PMjhPd1FaXzM4ZjRONTd3N0hMSmlfMUdIVTFIR25QRkF3b1hJWDBKaE4zRWtjLXM?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-20T23:01:14Z",
      "grade": "B3"
     }
    ]
@@ -783,10 +762,10 @@
    "where": "brief",
    "key": "sections.2.0",
    "textAt": "2026-12-24T12:24:05Z",
-   "quote": "two oil tankers were targeted in Iraqi waters south of Basra port",
+   "quote": "two oil tankers were targeted",
    "kind": "detail",
    "fact": "9c6a32e2",
-   "now": "On 23 December, drone attacks targeted three oil tankers near Iraq's Basra port and Iraq halted oil exports, Al Jazeera reported. Reuters reported three tankers attacked off Basra; The Jerusalem Post said three were struck and damaged.",
+   "now": "On 23 December, drone attacks targeted three oil tankers near Iraq's Basra port and Iraq halted oil exports, Al Jazeera reported. Reuters said three tankers were attacked off Basra; The Jerusalem Post said three were struck and damaged.",
    "since": "2026-12-24T12:20:51Z",
    "changedAt": "2026-12-23T19:50:40Z",
    "refs": [
@@ -801,7 +780,7 @@
      "publisher": "Reuters (via Google News)"
     }
    ],
-   "at": "2026-12-24T18:30:40Z"
+   "at": "2026-12-24T20:17:40Z"
   }
  ]
 }
