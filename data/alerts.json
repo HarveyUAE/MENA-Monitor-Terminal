@@ -1,6 +1,99 @@
 {
- "generated": "2026-12-24T11:50:30Z",
+ "generated": "2026-12-24T11:58:52Z",
  "alerts": [
+  {
+   "key": "e970f73067",
+   "eventId": "e970f73067",
+   "title": "War-torn Sudan launches polio vaccine drive in 12 states",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UN News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T12:00:00Z",
+   "updated": "2026-12-24T12:00:00Z",
+   "url": "https://news.un.org/feed/view/en/story/2026/12/1169070"
+  },
+  {
+   "key": "adaf666f41",
+   "eventId": "8f4881db3f",
+   "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Reuters"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T15:04:37Z",
+   "updated": "2026-12-24T11:58:18Z",
+   "url": "https://english.aawsat.com/node/5356305"
+  },
+  {
+   "key": "52329cf120",
+   "eventId": "52329cf120",
+   "title": "Spain Arrests Four NGO Staff Accused of Financing Hamas",
+   "theatre": "levant",
+   "tag": "Sanctions",
+   "countries": [
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Spain Arrests Four NGO Staff",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T11:57:20Z",
+   "updated": "2026-12-24T11:57:20Z",
+   "url": "https://english.aawsat.com/node/5356456"
+  },
   {
    "key": "bc38dcabf1",
    "eventId": "bc38dcabf1",
@@ -471,7 +564,7 @@
    "eventId": "a41d3b363a",
    "title": "Egypt refuses entry to hundreds approved for urgent medical evacuation from Gaza",
    "theatre": "levant",
-   "tag": "Other",
+   "tag": "Humanitarian",
    "countries": [
     "EG",
     "PS"
@@ -559,38 +652,6 @@
    "first": "2026-12-24T10:53:15Z",
    "updated": "2026-12-24T10:53:15Z",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
-  },
-  {
-   "key": "e145003822",
-   "eventId": "e145003822",
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T22:49:54Z",
-   "updated": "2026-12-24T10:53:02Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
   },
   {
    "key": "52460e584a",
@@ -781,7 +842,7 @@
    "eventId": "3c6efd1dc4",
    "title": "Gaza’s last specialist children’s hospital faces closure within 24 hours",
    "theatre": "levant",
-   "tag": "Other",
+   "tag": "Humanitarian",
    "countries": [
     "PS"
    ],
@@ -867,66 +928,6 @@
    "first": "2026-12-24T10:20:19Z",
    "updated": "2026-12-24T10:20:19Z",
    "url": "https://english.aawsat.com/node/5356418"
-  },
-  {
-   "key": "fcfb8fa1d5",
-   "eventId": "fcfb8fa1d5",
-   "title": "Spain’s Net Electricity Exports to Morocco Rise 35% in 2026",
-   "theatre": "libya",
-   "tag": "Energy",
-   "countries": [
-    "MA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Morocco World News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:19:27Z",
-   "updated": "2026-12-24T10:19:27Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcFdFNzVEeTBFMm5Odi1FTFotazg1MlR4Wmh6V050MUJnQU5RbENtNEpDUHVTLURocUE3bE9tNWloX3AtbUR5SHMtQzFLZzJmcnFMTWtVdzFGM2w2WUFqVnc0ZkxMNWZ4cTNCVlNQTzhKVi0zeGR4Ylh5cXpEenVmRE9HWHJpVUpCNWxXRnA1WjBReHZHV1ZSaEw3ZEk4dnhJQlhEUEpuWVFFdw?oc=5"
-  },
-  {
-   "key": "ee95a2dea9",
-   "eventId": "ee95a2dea9",
-   "title": "Iran steps up attacks on shipping in and around Gulf as year draws to close",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:18:49Z",
-   "updated": "2026-12-24T10:18:49Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/"
   }
  ]
 }
