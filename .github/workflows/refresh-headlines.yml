@@ -20,6 +20,8 @@ on:
       - english-coverage.js
       - story-card.js
       - briefings.js
+      - scripts/event_monitor.py
+      - scripts/gps_scan.py
       - events.js
       - wire-clusters.js
       - story-model.js
@@ -50,7 +52,7 @@ env:
 jobs:
   headlines:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -62,6 +64,30 @@ jobs:
       - name: Update delayed market quotes
         continue-on-error: true
         run: python scripts/market_quotes.py
+      - name: Update the maritime situation and GPS scan
+        # One commit with the headlines: on their own these were 100 commits and site builds a day. A failed part keeps its
+        # last copy and the headlines still publish. Readers get the situation from this file only.
+        id: situation
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: |
+          python scripts/event_monitor.py
+          python scripts/archive_briefings.py situation
+      - name: Scan GPS interference
+        id: gps
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/gps_scan.py
+      - name: Report a failed situation update or GPS scan
+        if: steps.situation.outcome == 'failure' || steps.gps.outcome == 'failure'
+        env:
+          SITUATION: ${{ steps.situation.outcome }}
+          GPS: ${{ steps.gps.outcome }}
+        run: |
+          echo "::warning title=Kept an earlier copy::situation ${SITUATION}, GPS scan ${GPS}"
+          echo "Kept the previous copy of what failed: situation ${SITUATION}, GPS scan ${GPS}." >> "$GITHUB_STEP_SUMMARY"
       - name: Collect headlines
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
@@ -169,6 +195,7 @@ jobs:
           git add -A -- data/top.json 2>/dev/null || true
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
+          git add data/situation.json data/situation-archive.json data/layers/gps.json
           if [ -f data/feed-stamp.json ]; then git add data/feed-stamp.json; fi
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
           if [ -f data/hormuz-memory.json ]; then git add data/hormuz-memory.json; fi

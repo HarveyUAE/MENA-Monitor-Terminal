@@ -190,7 +190,7 @@
       const healthy = relevant.filter(info=>info.status==="ok");
       const primaryFeeds = relevant.filter(info=>info.kind==="official");
       const age = Date.now()-Date.parse(snapshot?.checkedAt);
-      const delayed = age>20*6e4;
+      const delayed = age>30*6e4; // saved with the headlines every 15 minutes, plus the length of that job
       const missingPrimary = primaryFeeds.filter(info=>info.status!=="ok");
       const feedGap = healthy.length!==relevant.length;
       const limited = delayed || loadFailed || feedGap || !relevant.length;
