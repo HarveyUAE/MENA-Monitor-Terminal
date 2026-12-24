@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-24T01:00:56Z",
+ "generated": "2026-12-24T01:15:47Z",
  "alerts": [
+  {
+   "key": "fedaa42578",
+   "eventId": "fedaa42578",
+   "title": "Iran police chief threatens crackdown on protests ahead of January uprising anniversary",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T00:27:25Z",
+   "updated": "2026-12-24T00:27:25Z",
+   "url": "https://gulfnews.com/world/mena/iran-police-chief-threatens-crackdown-on-protests-ahead-of-january-uprising-anniversary-1.500794549"
+  },
   {
    "key": "fbbaf767d9",
    "eventId": "fbbaf767d9",
@@ -89,8 +119,8 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-23T23:53:14Z",
-   "updated": "2026-12-23T23:53:14Z",
+   "first": "2026-12-23T23:54:41Z",
+   "updated": "2026-12-23T23:54:41Z",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBpNWk1UmxNTzR2M2pDYjAtVldvTWdqZ1F4bzJzNFdOMXctSm5RemxLZ2R5Z2NGMGRwX1RlYUhwbTdNUkdzeTFiTnNDbUVCT01i?oc=5"
   },
   {
@@ -448,14 +478,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Al Jazeera English"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 4,
     "label": "Confirmed by 4 newsrooms"
@@ -905,36 +935,6 @@
    "first": "2026-12-23T06:36:00Z",
    "updated": "2026-12-23T13:28:59Z",
    "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
-  },
-  {
-   "key": "b56e7c02dd",
-   "eventId": "b56e7c02dd",
-   "title": "Iranian UN-Recognized Refugee in Turkey Faces Deportation and Possible Execution in Iran",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T12:31:59Z",
-   "updated": "2026-12-23T12:31:59Z",
-   "url": "https://iranwire.com/en/features/161973-iranian-un-recognized-refugee-in-turkey-faces-deportation-and-possible-execution-in-iran/"
   }
  ]
 }
