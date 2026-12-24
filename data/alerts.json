@@ -1,6 +1,96 @@
 {
- "generated": "2026-12-24T13:00:53Z",
+ "generated": "2026-12-24T13:09:14Z",
  "alerts": [
+  {
+   "key": "559d019145",
+   "eventId": "559d019145",
+   "title": "Arab Interior Ministers’ Secretariat condemns continued Iranian attacks on Bahrain and Saudi Arabia",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "BH",
+    "IR",
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T13:07:49Z",
+   "updated": "2026-12-24T13:07:49Z",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNM1lwTDZqSGxIRVk2ek9mOG96dERMZzVqZ1lZYVdhc0t4Q0VhWU9kSFdlQkVMd1dPUkY1SlRIb2lHbUludkJaWjcwWURucTN1QndqZFlrVGgtT3NIX1hObk9QY040X0hFV2JseV9keEMxS2V4R1NaUENoRnpyc3lBWmlyWXR3RXR5eWRZMW1SY1pVcDg1enZ4OWM3MVl2UFdqTzF5SmJzQ3QwazNOeHR6TWtmTmlIN3EyM3NmNVdVbThVREtrZXE4NXVZdVdPdkVPdjF3OW5pWVhaYTI4NWVILVNRdEN6MVhnclNrbmVzU0ZIcVBPcDlCNmNtU3ZoMTQ?oc=5"
+  },
+  {
+   "key": "19aea563ff",
+   "eventId": "19aea563ff",
+   "title": "Uzbek FM lauds Tashkent-Tehran ties following meeting with Iranian counterpart",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T13:05:10Z",
+   "updated": "2026-12-24T13:05:10Z",
+   "url": "https://en.irna.ir/news/86358183/Uzbek-FM-lauds-Tashkent-Tehran-ties-following-meeting-with-Iranian"
+  },
+  {
+   "key": "cdb34c9765",
+   "eventId": "cdb34c9765",
+   "title": "Armed Israeli occupiers attack Palestinian farmers, set vehicle, house roof ablaze in West Bank",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T13:00:57Z",
+   "updated": "2026-12-24T13:00:57Z",
+   "url": "https://www.aa.com.tr/en/middle-east/armed-israeli-occupiers-attack-palestinian-farmers-set-vehicle-house-roof-ablaze-in-west-bank/4170035"
+  },
   {
    "key": "e0d8fbebe6",
    "eventId": "e0d8fbebe6",
@@ -493,39 +583,6 @@
    "url": "https://www.middleeasteye.net/news/israeli-rabbi-proposes-horrific-massacre-french-people-drive-islam-out-france"
   },
   {
-   "key": "dc6a99afd2",
-   "eventId": "dc6a99afd2",
-   "title": "Turkiye begins transfer of Russian S-400 missile systems",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "RU",
-    "TR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T11:04:58Z",
-   "updated": "2026-12-24T11:43:44Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss"
-  },
-  {
    "key": "dcd9d85abf",
    "eventId": "dcd9d85abf",
    "title": "Iran warns US and Israel of ‘painful and regrettable’ response against further attacks",
@@ -826,8 +883,8 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "material",
    "label": "Sanctions",
    "first": "2026-12-24T11:09:00Z",
    "updated": "2026-12-24T11:09:00Z",
@@ -865,69 +922,6 @@
    "first": "2026-12-24T00:00:00Z",
    "updated": "2026-12-24T11:04:49Z",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbFBVbFRBMXY4eVprTUhHaDBrRjAwOUVjaVZXLWFibFh0VXJFUTl6d3dadm05TncxSWRpdkVpdEZoMDVBQ0prckVtYV9QdmdOYVdzNEhJQXJMT2hma3NtRTNOUWc5a0dwUEFyY1hHUk81dDRCWEpIaXZQRFp4Z3RndTFoVTByMlZ6OGVQeklpZEdwMVNNVDZJ?oc=5"
-  },
-  {
-   "key": "30c4a4f081",
-   "eventId": "25aa874803",
-   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
-   "theatre": "iraq",
-   "tag": "Energy",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T17:17:26Z",
-   "updated": "2026-12-24T11:01:48Z",
-   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss"
-  },
-  {
-   "key": "221f99d58e",
-   "eventId": "221f99d58e",
-   "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Arab Weekly"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T10:53:15Z",
-   "updated": "2026-12-24T10:53:15Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
   }
  ]
 }
