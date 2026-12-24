@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-24T03:30:54Z",
+ "generated": "2026-12-24T03:45:53Z",
  "alerts": [
+  {
+   "key": "6846a92948",
+   "eventId": "6846a92948",
+   "title": "Four drones intercepted and destroyed over Riyadh, Saudi-led coalition says",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T20:39:35Z",
+   "updated": "2026-12-24T03:42:22Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/four-drones-intercepted-and-destroyed-over-riyadh-saudi-led-coalition"
+  },
+  {
+   "key": "e9c22f97ea",
+   "eventId": "e9c22f97ea",
+   "title": "14 Netanyahu supporters arrested during riots in southern Israel",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T03:32:54Z",
+   "updated": "2026-12-24T03:32:54Z",
+   "url": "https://www.aa.com.tr/en/middle-east/14-netanyahu-supporters-arrested-during-riots-in-southern-israel/4169291"
+  },
   {
    "key": "a1a343161c",
    "eventId": "8f4881db3f",
@@ -229,17 +289,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 1,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -280,65 +340,36 @@
    "url": "https://shafaq.com/en/Iraq/Sources-Iran-sets-conditions-to-halt-attacks-on-Iraqi-oil-tankers"
   },
   {
-   "key": "12ece5cf14",
+   "key": "6264a6b5b3",
    "eventId": "6264a6b5b3",
    "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR"
+    "IR",
+    "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Times of Israel"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "state media",
     "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "label": "Reported by 3 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-23T12:48:25Z",
+   "first": "2026-12-23T11:59:56Z",
    "updated": "2026-12-23T20:59:38Z",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
-  },
-  {
-   "key": "6846a92948",
-   "eventId": "6846a92948",
-   "title": "Four drones intercepted and destroyed over Riyadh, Saudi-led coalition says",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T20:39:35Z",
-   "updated": "2026-12-23T20:39:35Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/four-drones-intercepted-and-destroyed-over-riyadh-saudi-led-coalition"
   },
   {
    "key": "1de1ff4140",
@@ -904,37 +935,6 @@
    "first": "2026-12-23T12:58:12Z",
    "updated": "2026-12-23T15:26:32Z",
    "url": "https://www.aljazeera.com/news/2026/12/23/nepal-receives-bodies-of-un-peacekeepers-killed-by-israel-in-syria?traffic_source=rss"
-  },
-  {
-   "key": "70da5a79d4",
-   "eventId": "70da5a79d4",
-   "title": "Iran is attacking ships off the coast of Iraq, Baghdad wants it to stop",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T14:33:15Z",
-   "updated": "2026-12-23T14:33:15Z",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
   }
  ]
 }
