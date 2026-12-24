@@ -526,6 +526,8 @@
       opener?.removeAttribute("data-reader-active");
       doc().documentElement.classList.remove("reader-open", "reader-sheet");
       setInert(false);
+      // A message shown in the sheet, such as Undo, outlasts it.
+      doc().body.append(...el.querySelectorAll(":scope > .toast"));
       bodyEl.replaceChildren();
       return true;
     }

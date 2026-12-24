@@ -395,6 +395,9 @@ html.dialog-open {
   bottom: max(10px, env(safe-area-inset-bottom, 0px));
 }
 
+/* The full-screen reader covers the page, so its messages sit inside it, above the action bar. */
+.story-panel > .toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
 /* Compact overlay register: anchored popups, tooltips and the toast share one set of roles.
    Meta 12/1.35/400; the first bold line is the 14/650 title; a prose paragraph inside stays on the compact size. */
 :is(.mp-popup .maplibregl-popup-content, .mapbox .info, .mtip, .prov-pop) {

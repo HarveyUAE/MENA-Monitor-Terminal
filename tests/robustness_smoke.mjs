@@ -65,7 +65,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const ctx = await makeContext();
   await ctx.addInitScript(() => {
     if (window !== window.top) return;
-    const bad = { menaRead: '{"a":1}', menaSaved: '7', menaKw: '"x"', menaCmp: '5', menaUserAlerts: '{"a":1}', menaAlerted: '"s"', menaNotes: '3', menaLayers: '[1]', menaSort: '5', menaTvSel: '{"a":1}', menaLocalChallenges: '9' };
+    const bad = { menaRead: '{"a":1}', menaSaved: '7', menaSavedCopies: '{"x":{"items":[null,{"title":5}]}}', menaKw: '"x"', menaCmp: '5', menaUserAlerts: '{"a":1}', menaAlerted: '"s"', menaNotes: '3', menaLayers: '[1]', menaSort: '5', menaTvSel: '{"a":1}', menaLocalChallenges: '9' };
     for (const [k, v] of Object.entries(bad)) localStorage.setItem(k, v);
   });
   const { page, errors } = await open(ctx);

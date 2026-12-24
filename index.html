@@ -601,7 +601,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=a4ba0848">
-<link rel="stylesheet" href="overlays.css?v=2b0714c2">
+<link rel="stylesheet" href="overlays.css?v=3f82d5ce">
 <link rel="stylesheet" href="reading.css?v=8bfdb235">
 <link rel="stylesheet" href="theatre-guides.css?v=9096516d">
 <link rel="stylesheet" href="changes.css?v=8d91859d" onerror="this.remove()">
@@ -624,7 +624,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="redesign-reader.css?v=0f19d35d">
 <link rel="stylesheet" href="today-layout.css?v=db3bd3db">
 <link rel="stylesheet" href="today-glance.css?v=5384157c">
-<link rel="stylesheet" href="design-system.css?v=5c32effa">
+<link rel="stylesheet" href="design-system.css?v=85891954">
 <link rel="stylesheet" href="compact-pages.css?v=f88063b0">
 </head>
 <body>
@@ -1588,18 +1588,18 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=1465d902"></script>
 <script src="wire-clusters.js?v=76e1e017"></script>
-<script src="story-model.js?v=accae4e3"></script>
+<script src="story-model.js?v=1b4f2198"></script>
 <script src="site-data.js?v=2f8cae20"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=d64a5180"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
-<script src="news-triage.js?v=1d34723f"></script>
-<script src="news-state.js?v=66ffa923"></script>
+<script src="news-triage.js?v=c36622bf"></script>
+<script src="news-state.js?v=decab5e1"></script>
 <script src="news-coverage.js?v=d2054310"></script>
-<script src="news-view.js?v=19c8b205"></script>
-<script src="story-reader.js?v=d1c74505"></script>
-<script src="briefings.js?v=f2705b9d"></script>
+<script src="news-view.js?v=4b1fa110"></script>
+<script src="story-reader.js?v=fc3fd8d4"></script>
+<script src="briefings.js?v=793689d0"></script>
 <script src="theatre-guides.js?v=81519aa6"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1692,8 +1692,9 @@ const fmtD=s=>{const str=String(s??"").trim();if(!str)return "";const m=str.matc
 const fmtP=s=>{s=String(s);if(/^\d{4}-\d{2}$/.test(s))return new Date(s+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"});return fmtD(s)};
 const fmtAgo=t=>{const s=fmtT(t);return /[a-z]{3}/i.test(s)?"on "+s:s+" ago"};
 const isoT=t=>{const d=new Date(t);return isFinite(d)?d.toISOString().replace("T"," ").slice(0,16)+" UTC":""};
-const toastUndo=(m,onUndo,ms=10000)=>{const t=document.createElement("div");t.className="toast toast-undo";t.setAttribute("role","status");const msg=document.createElement("span");msg.textContent=m;const b=document.createElement("button");b.type="button";b.className="toast-act";b.textContent="Undo";b.addEventListener("click",()=>{t.remove();onUndo()});t.append(msg,b);(document.querySelector(".desk-dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),ms);return t};
-const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;(document.querySelector(".desk-dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),4200)};
+const toastHost=()=>document.querySelector(".desk-dialog[open]")||document.querySelector(".reader-sheet #storyReader:not([hidden])")||document.body;
+const toastUndo=(m,onUndo,ms=10000)=>{const t=document.createElement("div");t.className="toast toast-undo";t.setAttribute("role","status");const msg=document.createElement("span");msg.textContent=m;const b=document.createElement("button");b.type="button";b.className="toast-act";b.textContent="Undo";b.addEventListener("click",()=>{t.remove();onUndo()});t.append(msg,b);toastHost().appendChild(t);setTimeout(()=>t.remove(),ms);return t};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;toastHost().appendChild(t);setTimeout(()=>t.remove(),4200)};
 const WEP=[[95,"Almost certain"],[80,"Very likely"],[55,"Likely"],[45,"Roughly even chance"],[20,"Unlikely"],[5,"Very unlikely"],[1,"Almost no chance"]];
 const wepIdx=p=>{const n=Math.max(1,Math.min(99,Number(p)||0));const i=WEP.findIndex(w=>n>=w[0]);return i<0?WEP.length-1:i};
 const wep=p=>WEP[wepIdx(p)][1];
@@ -1745,16 +1746,34 @@ let prevVisit=store.get("menaLastVisit",null);
 if(!prevVisit){prevVisit=Date.now()-12*3600e3;store.set("menaLastVisit",prevVisit)}
 const isNew=t=>prevVisit&&new Date(t).getTime()>prevVisit;
 const itemKey=x=>x?.url||((x?.t||"")+"|"+(x?.title||""));
-/* Read and saved stories (news-triage.js): read keeps up to 2000 hashed keys (eventId, else URL), saved keys by eventId with URL fallback. Older menaRead and menaSaved entries are migrated on load. */
+/* Read and saved stories (news-triage.js): read keeps up to 2000 hashed keys (eventId, else URL), saved keeps a copy of each story so it outlives the wire. Older menaRead and menaSaved entries are migrated on load. */
 const triageIo=key=>({load:()=>store.get(key,[]),save:v=>store.set(key,v)});
 const triageId=row=>row?cachedFeedEventId(row):"";
-const readStore=window.MenaNewsTriage.createRead({...triageIo("menaRead"),idOf:triageId}),savedStore=window.MenaNewsTriage.createSaved({...triageIo("menaSaved"),idOf:triageId});
+const readStore=window.MenaNewsTriage.createRead({...triageIo("menaRead"),idOf:triageId}),savedStore=window.MenaNewsTriage.createSaved({...triageIo("menaSaved"),idOf:triageId,
+  loadCopies:()=>store.get("menaSavedCopies",{}),saveCopies:v=>{try{localStorage.setItem("menaSavedCopies",JSON.stringify(v));return true}catch(e){return false}}});
 let readVersion=0;
 const isRead=x=>readStore.has(x),isSaved=x=>savedStore.has(x);
 const markRead=x=>{if(readStore.add(x))readVersion++};
 const markReadMany=rows=>{if(readStore.add(rows))readVersion++};
 const markUnread=rows=>{if(readStore.remove(rows))readVersion++};
-const toggleSaved=x=>savedStore.toggle(x);
+const withSummary=c=>({...c,summary:window.MenaStorySummary?.forRows(c.items,c.lead)||null});
+function toggleSaved(x){
+  if(isSaved(x)){const entry=savedStore.take(x);return {on:false,undo:()=>savedStore.putBack(entry)}}
+  const c=wireEvents().find(c=>c.items.includes(x));
+  return {on:savedStore.toggle(x,c&&withSummary(c)),stored:savedStore.stored()};
+}
+/* Refresh the copies of saved stories whenever the wire, the story index or the summaries change. */
+function syncSaved(write=true){
+  if(savedStore.size()&&news.length)savedStore.sync(wireEvents(),{write,resolve:key=>feedEvent(key)?.eventId||"",summaryOf:c=>withSummary(c).summary});
+}
+/* A stored copy as a story. The editorial rules still apply to it, as they do to the wire. */
+function savedStory({key,copy}){
+  const items=copy.items.flatMap(x=>safeUrl(x.url)?retainNews({...x,savedKey:key}):[]);
+  return items.length?[{items,lead:items[0],kept:{at:copy.at,summary:copy.summary,total:copy.total}}]:[];
+}
+const savedCopy=ref=>{const hit=!siteFeed?.curatedOnly&&savedStore.find(ref,url=>canonicalWireUrl(url)||url);return hit?savedStory(hit)[0]||null:null};
+const keptStories=()=>siteFeed?.curatedOnly?[]:savedStore.offWire().flatMap(savedStory).sort((a,b)=>Date.parse(b.lead.t)-Date.parse(a.lead.t));
+addEventListener("storage",e=>{if(e.key==="menaSaved"||e.key==="menaSavedCopies"){savedStore.reload();syncSaved(false);if(curView()==="wires")NV.render()}});
 
 /* ---------- navigation ---------- */
 const WORKSPACES=[
@@ -3548,7 +3567,7 @@ const NV=window.MenaNewsView.create({
   getClusters:wireEvents,getEdge:()=>({sources:edgeWireSources,checked:edgeWireChecked}),showDeskDialog,hideDeskDialog,bindDeskDialog,
   countryName:id=>CNAME[id]||id,theatreGuideHref:id=>theatreGuideHref(id),
   isNewStory:c=>!!isNew((c.matchItems || c.items).reduce((m,y)=>Date.parse(y.t)>Date.parse(m)?y.t:m,c.lead.t)),
-  isRead,isSaved,savedCount:()=>savedStore.size(),itemKey,toggleSaved,toast,toastUndo,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
+  isRead,isSaved,keptStories,savedCopy,lostSaved:()=>savedStore.lost().length,forgetLost:()=>savedStore.forget(savedStore.lost()),day:t=>fmtP(calendarDate(new Date(t))),itemKey,toggleSaved,toast,toastUndo,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
   markRead:markReadMany,markUnread,readVersion:()=>readVersion,feedVersion:()=>wireEvents(),singleKeys:()=>singleKeysOn(),
   modalOpen:()=>!!activeModal()||!$("drawer").hidden||!$("cmd").hidden,reviewUndoActive:()=>!!reviewUndo&&Date.now()<reviewUndo.until,
   setBadge:n=>{if(badges.news!==n){badges.news=n;renderNav()}},
@@ -3559,11 +3578,11 @@ const NV=window.MenaNewsView.create({
 /* A data change repaints News and the Today panels; a News interaction repaints News alone (NV.render). */
 function renderNews(opts){NV.render(opts);renderTopNews();renderMarketNews();renderScenarioNews();renderTodayLinks();if(score&&curView()==="scorecards")renderProfile()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
-document.addEventListener("mena:summaries",()=>renderNews());
+document.addEventListener("mena:summaries",()=>{syncSaved();renderNews()});
 /* A watchlist change decides which cards carry the Watchlist chip and which rule matched. */
 document.addEventListener("mena:watchlist",()=>renderNews());
 /* A new story index changes the ranked events the stories are built from: rebuild them, then repaint. */
-document.addEventListener("mena:news-index",()=>{invalidateWire();renderNews()});
+document.addEventListener("mena:news-index",()=>{invalidateWire();syncSaved();renderNews()});
 document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
 let mcp=null;
 let resCap=10;const RES_PAGE=10;
@@ -5480,6 +5499,7 @@ use("db").then(async db=>{
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
     news=q.docs.flatMap(d=>retainNews(d.data()));
+    syncSaved();
     const notify=()=>{
       document.dispatchEvent(new CustomEvent("mena:feed-updated",{detail:{items:news,events:siteFeed?.events||null,updated:siteFeed?.updated,latestPublishedAt:siteFeed?.latestPublishedAt}}));
       renderSince();renderKw();renderFreshBar();if(briefs.length)renderBrief();
@@ -6259,7 +6279,7 @@ window.MenaBriefings.start({
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],
-  countryName:id=>CNAME[id]||"",isSaved:row=>isSaved(row),markRead:row=>{markRead(row);NV.patchRow(row)},
+  countryName:id=>CNAME[id]||"",isSaved:row=>isSaved(row),savedCopy,markRead:row=>{markRead(row);NV.patchRow(row)},
   feedEvent,
   wireGroup:url=>wireEvents().find(group=>group.items.some(row=>canonicalWireUrl(row.url)===url)),
   findReports:model=>reports.filter(report=>model.sources.some(row=>arr(report.evidence).some(e=>

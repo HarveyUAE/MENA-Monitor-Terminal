@@ -158,6 +158,15 @@ test("an empty Saved list offers all saved stories only when a filter is on", ()
   assert.deepEqual(run({ theatre: "hormuz" }).emptyAction, { key: "saved", label: "Show all saved" });
 });
 
+test("copies of saved stories follow the stories still on the wire, whatever their dates", () => {
+  const kept = { ...rep("Kept", { t: iso(1) }), savedKey: "k" }, onWire = rep("On the wire", { t: iso(30) }), all = [kept, onWire];
+  const events = rows => all.filter(x => rows.includes(x)).map(x => ({ lead: x, items: [x], matchItems: [x], ...(x.savedKey ? { kept: {} } : {}) }));
+  for (const live of [true, false]) {
+    const m = NS.buildStories({ news: all, state: { ...NS.defaultState(), triage: "saved" }, live, deps: { ...deps({}), isSaved: () => true, events } });
+    assert.deepEqual(m.cl.map(c => c.lead.title), ["On the wire", "Kept"]);
+  }
+});
+
 test("Smart Lenses filter Gulf Direct, Energy & Shipping, and Confirmed stories cleanly", () => {
   const mk = (title, extra, ranked) => ({ lead: rep(title, extra), items: [rep(title, extra)], ranked });
   const clusters = [

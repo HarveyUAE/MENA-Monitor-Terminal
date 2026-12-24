@@ -31,6 +31,7 @@ Open **News → Coverage** to inspect the past 6, 24 or 72 hours. Pick a time ba
 - **Cross-tab links.** Cards link to the theatre, scenario, market and country they touch; Today, Markets and Scenarios show the stories that bear on them and open the same reader. Opening a story from another tab and pressing Back returns you where you were.
 - **Keyboard.** `j`/`k` move between stories, `Enter` opens the reader, `Esc` closes it, `s` saves, `m` marks the story read and moves on (on News only; everywhere else `m` opens the Map, and `Shift+M` opens the selected story's map), `/` searches, `?` lists every shortcut.
 - **Saved searches and alerts.** Save the current filters under a name from the overflow menu ("⋯", beside the story count). A saved search can raise an unread count on the News tab badge (capped at "99+") when new matching stories arrive. Saved searches, read state and saved stories stay in this browser.
+- **Saved stories** outlast the wire. Saving keeps a copy of the headlines, publishers, links, times and the publisher's own summary, and refreshes it while the story is on the wire. Afterwards it appears under "No longer on the wire" and still opens in the reader. Assessments are not copied, because they can be corrected later. Up to 500 stories are kept. Clearing the browser's site data removes them, and Safari can do so after seven days of use without a visit to the site.
 - **Empty states give a reason.** For example "Signal hides 31 stories of lower severity that match these filters", with a button to show them.
 
 ## How it stays fresh

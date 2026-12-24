@@ -205,6 +205,8 @@
     if (signalOn) cl = SL.signal(cl);
     const hiddenBySignal = signalOn ? beforeSignal - cl.length : 0;
     if (live) cl = cl.slice().sort((a, b) => updated(b) - updated(a));
+    // Copies of saved stories the wire has dropped follow the ones it still carries.
+    if (state.triage === "saved") cl = cl.slice().sort((a, b) => Number(!!a.kept) - Number(!!b.kept));
     let groups = signalOn ? SL.group(cl) : null;
     if (groups) cl = groups.flatMap(g => g.events);
     // Group only after applying filters and ranking. Each linked story keeps
