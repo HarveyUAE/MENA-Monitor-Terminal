@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-24T14:15:44Z",
+ "generated": "2026-12-24T14:30:57Z",
  "alerts": [
+  {
+   "key": "9c1890d488",
+   "eventId": "9c1890d488",
+   "title": "Netanyahu ordered IDF to prepare Iran strike before handover, Liberman told Zamir to ignore it",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T14:25:59Z",
+   "updated": "2026-12-24T14:25:59Z",
+   "url": "https://www.jpost.com/middle-east/article-919294"
+  },
   {
    "key": "1a2ce9bb03",
    "eventId": "1a2ce9bb03",
@@ -38,26 +70,26 @@
    "tag": "Conflict",
    "countries": [
     "OM",
-    "IN",
     "AE",
+    "IN",
     "IR",
     "IL",
-    "SA"
+    "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
-     "Khaleej Times"
+     "The National"
     ],
-    "outlets": 6,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -65,6 +97,39 @@
    "first": "2026-12-23T16:56:03Z",
    "updated": "2026-12-24T13:59:52Z",
    "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
+  },
+  {
+   "key": "b3a6895141",
+   "eventId": "b3a6895141",
+   "title": "Prime Minister Barzani Says Deploying Forces to Kurdistan Region’s Borders Is Unacceptable",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR",
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Prime Minister Barzani",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T12:51:34Z",
+   "updated": "2026-12-24T13:52:22Z",
+   "url": "https://www.kurdistan24.net/en/story/962521/prime-minister-barzani-says-deploying-forces-to-kurdistan-regions-borders-is-unacceptable"
   },
   {
    "key": "a629a33dcd",
@@ -157,6 +222,36 @@
    "first": "2026-12-24T13:09:03Z",
    "updated": "2026-12-24T13:40:20Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQUZheTlqaks5ZnhEdzJ1anNuLVZyeHpVS2Vmb0R5ZXhIZXFxMlBtbnlqeVpJNVdzUEpkTGFnWTZNOHpYMmpteTF6OWNma1E3QzRfczVOUnl1am03VFFWTGY5Z3JPazNZNWNqX2E5NWFyRmdVRU1pV09KUzVqbUlxVnVONktoVkh2dTl5bWJ1N1J0UXlBVlpPOXJ2YnF3Zw?oc=5"
+  },
+  {
+   "key": "cd33d397eb",
+   "eventId": "cd33d397eb",
+   "title": "One killed, four injured in Oman tanker incident amid continued maritime attacks",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "OM"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T13:35:42Z",
+   "updated": "2026-12-24T13:35:42Z",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOU2Exc2l4czUyRUlZTUJUTXg2YkdUUDQyVVNVQVBYb29LNVQ1dU90YUw3djlrYlhzMTF4clJRdUFEYW5lc1VnSG1qTXVKdHk2eXAzR2k0WkxRYk4zMUJzck9GVTBSVjRmRU0xNHpoRW5ObFd2S0hwcnVVcnR6U3psSXZ6MWpmQTdTbzktSzQxY2dhTk5PQ2ZYWUY3Q3p2b3JuVzJ6R180dkJBY19JLUlwV0hOZWRoT1F2Y2ZhM3pDczJpZW5uQUxNOUM3bnJybmUxckp4WGV3?oc=5"
   },
   {
    "key": "26ce67695f",
@@ -675,123 +770,34 @@
    "url": "https://www.aa.com.tr/en/middle-east/israeli-occupiers-return-to-or-rebuild-13-of-18-west-bank-outposts-evacuated-this-year/4169990"
   },
   {
-   "key": "31a6786ad0",
-   "eventId": "31a6786ad0",
-   "title": "Türkiye prepares to more than double Black Sea gas output",
-   "theatre": "turkey",
-   "tag": "Energy",
-   "countries": [
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T12:30:01Z",
-   "updated": "2026-12-24T12:30:01Z",
-   "url": "https://www.hurriyetdailynews.com/turkiye-prepares-to-more-than-double-black-sea-gas-output-230969"
-  },
-  {
-   "key": "ddb6964495",
-   "eventId": "ddb6964495",
-   "title": "Israel kills six more Palestinians in Gaza as death toll reaches 74,968",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T12:25:11Z",
-   "updated": "2026-12-24T12:25:11Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-six-more-palestinians-gaza-death-toll-reaches-74968"
-  },
-  {
-   "key": "dae8c2728d",
-   "eventId": "dae8c2728d",
-   "title": "BDF Chief of Staff meets Jordanian Armed Forces Joint Chiefs of Staff, visits Royal Bahrain Naval Force",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "BH",
-    "JO"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T12:22:25Z",
-   "updated": "2026-12-24T12:22:25Z",
-   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOeWYzdEduREtlcGk5dWdZa3NqTktub2dEenl1cWNMcGJLNjlZSjd0elVNMG9FT1FSdHZ6RURnbmx4bENZb01Yc0UzXzZnM1BVTGp5MzlJR1lNMXEwUUpobGlZQjlVdXRYMVVRcDVJb2FEMzN5S1ZPbXZ2RGlRU0VnbjBkcVBtdEZHUTM5YnJCanBmUW5GLXdVOTNIRi1NeGJ1QmIxQUwxd1BRc3hEYVFyMmRYanZGa1h6dWZhRnlVd2NLd3hiVmR5R09oSl9Ldk1vVjlpMXIyODNpYTVrNFluSVY4TEVaTE1QSmJSQzFDTlJRUzRYOFY0?oc=5"
-  },
-  {
-   "key": "ef2199bc33",
+   "key": "64f05745f1",
    "eventId": "ef2199bc33",
    "title": "Drone Attack Targets Oil Tanker in Iraqi Waters off Basra Port",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
-    "IQ"
+    "IQ",
+    "EG"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Kurdistan24",
      "Shafaq News"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-24T09:37:30Z",
+   "first": "2026-12-24T08:42:00Z",
    "updated": "2026-12-24T12:15:42Z",
    "url": "https://www.kurdistan24.net/en/story/962468/drone-attack-targets-oil-tanker-in-iraqi-waters-off-basra-port"
   },
