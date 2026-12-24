@@ -243,6 +243,12 @@
       a.href = "https://hormuz.data-tracking.net/"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "hormuz.data-tracking.net";
       p.append(a, " (CC BY 4.0).");
     }
+    // Numbers and fixed words only: trackerLines() checks each value before it writes the line.
+    for (const line of window.MenaTodayHub?.pure?.trackerLines?.(data) || []) {
+      const p = note("");
+      p.className = "pw-wide";
+      p.innerHTML = line;
+    }
     const checkedText=Number.isFinite(checked)?" Source checked "+date.format(checked)+".":"";
     note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed."+(normal?" Normal year: the weekly average of the last full year before each passage was disrupted.":"")+" The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
   }

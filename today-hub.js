@@ -119,6 +119,15 @@
     return `<p class="hub-pw-wide">Hormuz including ships whose signal disappeared on the way: <b>${row.current}</b> crossings in 7 days to ${wideDay.format(end)}. Tugs, yachts and other small vessels are included, so it is not comparable with the count above. <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0)</p>`;
   }
 
+  /* The same tracker's oil estimate for Hormuz and its count for Bab el-Mandeb: each with its own date, none when old. */
+  function trackerLines(data, nowMs = Date.now()) {
+    const recent = row => Number.isSafeInteger(row?.current) && nowMs - Date.parse(row.through || "") < 5 * 864e5;
+    const mb = n => (n / 1e6).toFixed(1), lines = [], {oilOut:oil, babCrossings:bab} = data || {};
+    if (recent(oil)) lines.push(`Oil out through Hormuz, estimated: <b>${mb(oil.current)} million barrels a day</b> in the 7 days to ${wideDay.format(Date.parse(oil.through))}${Number.isSafeInteger(oil.prior) ? `, ${mb(oil.prior)} million the week before` : ""}. It takes each of the ${Number(oil.tankers) || 0} tankers seen leaving as 95% full and misses those that stayed dark.`);
+    if (recent(bab)) lines.push(`Bab el-Mandeb: <b>${bab.current}</b> crossings in the 7 days to ${wideDay.format(Date.parse(bab.through))}, by the same tracker. Not comparable with the PortWatch count.`);
+    return lines;
+  }
+
   function buildHoldLabel(levelRow, nowMs = Date.now()) {
     const reasons = arr(levelRow?.reasons);
     const holdText = reasons.find(r => /hold until/i.test(String(r)));
@@ -279,6 +288,7 @@
     return [...leads].sort((a,b)=>b.stamp-a.stamp);
   }
   const pure = {
+    trackerLines,
     theatreLeads,
     theatreStories,
     riskMoves,
@@ -742,7 +752,7 @@
       <div class="hub-pw-grid">${rows.map(r => {
         const d = formatPortwatchDelta(r);
         return `<div class="hub-pw-cell"><span class="hub-pw-name">${esc(d.name.replace(/\s+Strait$/i, ""))}</span><b>${esc(d.current)}</b><small data-dir="${d.dir}">${esc(d.text)}</small></div>`;
-      }).join("")}</div>${wideCrossings(portwatchData?.crossings)}`;
+      }).join("")}</div>${wideCrossings(portwatchData?.crossings)}${trackerLines(portwatchData).map(line => `<p class="hub-pw-wide">${line}</p>`).join("")}`;
   }
 
   function renderTodayBreakevens() {

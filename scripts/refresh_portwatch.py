@@ -59,6 +59,10 @@ def share_of_usual(row):
 CROSSINGS_PAGE = "https://hormuz.data-tracking.net/"
 CROSSINGS_URL = CROSSINGS_PAGE + "api/crossings/daily?days=17"
 CROSSINGS_DAY_URL = CROSSINGS_PAGE + "api/summary?hours=24"
+# The same tracker's estimate of the oil that tankers carried out through Hormuz (each taken as 95% full), and its count
+# for Bab el-Mandeb, which began in December 2026 and so has no earlier year.
+OIL_URL = CROSSINGS_PAGE + "api/oil_export/daily?days=17"
+BAB_URL = CROSSINGS_PAGE + "api/bab/daily?days=17"
 
 
 def crossings(daily, summary, now):
@@ -84,6 +88,35 @@ def crossings(daily, summary, now):
             and all(type(n) is int and 0 <= n <= 500 for n in (total, *both)) and total == sum(both)):
         out["day"] = dict(total=total, inbound=both[0], outbound=both[1], to=polled.isoformat(timespec="seconds"))
     return out
+
+
+def oil_out(payload, now):
+    """Estimated barrels a day out through Hormuz in the last seven full UTC days and the seven before."""
+    end = now.date() - timedelta(days=1)
+    days = {}
+    for row in payload["days"]:
+        day, barrels = date.fromisoformat(row["day"]), row["total_barrels"]
+        ships = row["crude"]["ships"] + row["petrochem"]["ships"]
+        if day in days or type(barrels) is not int or not 0 <= barrels <= 60_000_000 or not 0 <= ships <= 200:
+            raise ValueError("invalid oil estimate")
+        days[day] = (barrels, ships)
+    # A day without an outbound tanker has no row, so the list must reach past the window on both sides to be complete.
+    if not days or min(days) > end - timedelta(days=13) or max(days) < end:
+        raise ValueError("incomplete oil days")
+    week = lambda back: [days.get(end - timedelta(days=back + i), (0, 0)) for i in range(7)]
+    current, prior = week(0), week(7)
+    return dict(through=end.isoformat(), current=round(sum(b for b, _ in current) / 7),
+                prior=round(sum(b for b, _ in prior) / 7), tankers=sum(n for _, n in current))
+
+
+def bab_crossings(payload, now):
+    """Bab el-Mandeb crossings, both directions, in the last seven full UTC days."""
+    end = now.date() - timedelta(days=1)
+    days = {date.fromisoformat(row["day"]): (row["northbound"], row["southbound"]) for row in payload["days"]}
+    counts = [days[end - timedelta(days=i)] for i in range(7)]   # a missing day is an error, never a quiet day
+    if any(type(n) is not int or not 0 <= n <= 500 for pair in counts for n in pair):
+        raise ValueError("invalid Bab el-Mandeb count")
+    return dict(through=end.isoformat(), current=sum(map(sum, counts)))
 
 
 def crossings_note(data, now):
@@ -139,6 +172,14 @@ def refresh(previous, now, fetch=read):
         wider = previous.get("crossings")
     if wider:
         result["crossings"] = wider
+    for key, url, build in (("oilOut", OIL_URL, oil_out), ("babCrossings", BAB_URL, bab_crossings)):
+        try:
+            part = build(json.loads(fetch(url)), now)
+        except Exception as error:  # Each stands alone; an old one keeps its own date, and the page drops it after five days.
+            print(key, "unavailable:", type(error).__name__)
+            part = previous.get(key)
+        if part:
+            result[key] = part
     try:
         data = weekly(json.loads(fetch(URL)), now.date())
         if data["through"] < previous.get("through", ""):
