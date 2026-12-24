@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-24T07:16:59Z",
+ "generated": "2026-12-24T07:30:49Z",
  "alerts": [
+  {
+   "key": "cc9f48d4a8",
+   "eventId": "cc9f48d4a8",
+   "title": "Iran’s Revolutionary Guards Say They Destroyed US Unmanned Vessel in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Iran’s Revolutionary Guards",
+    "independentCount": 2,
+    "label": "Attributed to Iran’s Revolutionary Guards, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T07:00:06Z",
+   "updated": "2026-12-24T07:25:33Z",
+   "url": "https://english.aawsat.com/node/5356343"
+  },
+  {
+   "key": "8432b03c81",
+   "eventId": "5d102dfe32",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Reuters"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 3,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T00:00:00Z",
+   "updated": "2026-12-24T07:14:38Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
+  },
   {
    "key": "57e7a7c1d7",
    "eventId": "57e7a7c1d7",
@@ -153,39 +219,6 @@
    "url": "https://en.irna.ir/news/86357887/Iranian-FM-Araghchi-meets-Uzbek-counterpart-in-Tashkent"
   },
   {
-   "key": "8432b03c81",
-   "eventId": "5d102dfe32",
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 3,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T00:00:00Z",
-   "updated": "2026-12-24T06:54:21Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
-  },
-  {
    "key": "adaf666f41",
    "eventId": "8f4881db3f",
    "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
@@ -195,21 +228,20 @@
     "SA",
     "YE",
     "BH",
-    "IQ",
     "IR",
     "US"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Khaleej Times"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "independentCount": 5,
     "label": "Corroborated by 5 newsrooms"
@@ -222,9 +254,9 @@
    "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
   },
   {
-   "key": "582181ee46",
-   "eventId": "6264a6b5b3",
-   "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
+   "key": "b83c20e082",
+   "eventId": "b83c20e082",
+   "title": "Four more violating tankers explode in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -232,25 +264,23 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 4,
+    "confirmers": [],
+    "outlets": 1,
     "origins": 0,
-    "speaker": "state media",
-    "independentCount": 1,
-    "label": "Reported by 4 outlets, one origin"
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
-   "phase": "sustained",
+   "phase": "breaking",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T17:36:48Z",
+   "label": "",
+   "first": "2026-12-24T06:47:32Z",
    "updated": "2026-12-24T06:47:32Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
+   "url": "https://en.mehrnews.com/news/250322/Four-more-violating-tankers-explode-in-Strait-of-Hormuz"
   },
   {
    "key": "c88435b102",
@@ -341,6 +371,37 @@
    "url": "https://www.aa.com.tr/en/middle-east/rights-group-says-houthis-killed-21-civilians-in-besieged-taiz-province-over-last-5-days/4169349"
   },
   {
+   "key": "582181ee46",
+   "eventId": "6264a6b5b3",
+   "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "state media",
+    "independentCount": 1,
+    "label": "Reported by 3 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T17:36:48Z",
+   "updated": "2026-12-24T06:15:57Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
+  },
+  {
    "key": "53278683d2",
    "eventId": "53278683d2",
    "title": "Arrest of Prominent Tribal Leader Sparks Tension in Eastern Sudan",
@@ -400,36 +461,6 @@
    "first": "2026-12-24T06:07:24Z",
    "updated": "2026-12-24T06:07:24Z",
    "url": "https://english.aawsat.com/node/5356313"
-  },
-  {
-   "key": "74577c02f7",
-   "eventId": "74577c02f7",
-   "title": "Turkish firm strikes deal to acquire Swiss luxury watch brand",
-   "theatre": "turkey",
-   "tag": "Markets",
-   "countries": [
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T06:05:45Z",
-   "updated": "2026-12-24T06:05:45Z",
-   "url": "https://www.hurriyetdailynews.com/turkish-firm-strikes-deal-to-acquire-swiss-luxury-watch-brand-230940"
   },
   {
    "key": "fdb8f9b5c0",
@@ -495,37 +526,6 @@
    "first": "2026-12-24T05:38:37Z",
    "updated": "2026-12-24T05:38:37Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/24/saudi-defence-minister-visits-china-as-houthi-attacks-intensify/"
-  },
-  {
-   "key": "8f0b87a1f7",
-   "eventId": "8f0b87a1f7",
-   "title": "Palestinians say one killed in Gaza strike",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Palestinians",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T05:24:56Z",
-   "updated": "2026-12-24T05:24:56Z",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVWZ4R3VDS1J5Y3VpR2docmdnak00RXN3ekxHanBZTTZhRkFFQkFqOWF2bE1QYTRleXdOUmFqODMyN1VVUktOekRCV2o0TGxITjVMd2NFLVpDYzY0QWNIdDQtbGFqMkJkS05hLVEzYWtSd254dGhyb25NNXB2UHNBNGVWVFFvNUtDdi0yXzVJWlhFUQ?oc=5"
   },
   {
    "key": "32faacbbf0",
