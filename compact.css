@@ -82,6 +82,8 @@ html.term .today-first .g60-head a{color:var(--ink)}
  html.term .today-map-filter #watchScopes button{min-height:34px}
  html.term .today-head h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  html.term .today-head .today-cta a{min-height:36px;display:inline-flex;align-items:center}
+ /* As tall as the Brent button, so the page does not move when the price arrives. */
+ html.term .today-head #jumpChanges{min-height:44px}
 }
 @media(max-width:520px){
  html.term .today-map-filter #watchScopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
