@@ -1,6 +1,220 @@
 {
- "generated": "2026-12-24T10:15:50Z",
+ "generated": "2026-12-24T10:30:46Z",
  "alerts": [
+  {
+   "key": "51c4716f3c",
+   "eventId": "51c4716f3c",
+   "title": "Beirut Port Blast: Lebanese Judiciary Takes on Powerful Figures",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:30:32Z",
+   "updated": "2026-12-24T10:30:32Z",
+   "url": "https://yemenonline.info/middle-east/14971"
+  },
+  {
+   "key": "3c6efd1dc4",
+   "eventId": "3c6efd1dc4",
+   "title": "Gaza’s last specialist children’s hospital faces closure within 24 hours",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:30:26Z",
+   "updated": "2026-12-24T10:30:26Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/gazas-last-specialist-childrens-hospital-faces-closure-within-24-hours"
+  },
+  {
+   "key": "377166b030",
+   "eventId": "377166b030",
+   "title": "Israeli military data shows it has held back vital aid to Gaza in breach of Trump plan",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "IL",
+    "PS",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:28:57Z",
+   "updated": "2026-12-24T10:28:57Z",
+   "url": "https://www.theguardian.com/world/ng-interactive/2026/dec/24/shelter-water-health-food-security-disaster-data-israel-aid-gaza"
+  },
+  {
+   "key": "6a47c23b05",
+   "eventId": "6a47c23b05",
+   "title": "Israeli Strike Kills 2 in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T17:56:28Z",
+   "updated": "2026-12-24T10:20:19Z",
+   "url": "https://english.aawsat.com/node/5356418"
+  },
+  {
+   "key": "fcfb8fa1d5",
+   "eventId": "fcfb8fa1d5",
+   "title": "Spain’s Net Electricity Exports to Morocco Rise 35% in 2026",
+   "theatre": "libya",
+   "tag": "Energy",
+   "countries": [
+    "MA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Morocco World News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:19:27Z",
+   "updated": "2026-12-24T10:19:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcFdFNzVEeTBFMm5Odi1FTFotazg1MlR4Wmh6V050MUJnQU5RbENtNEpDUHVTLURocUE3bE9tNWloX3AtbUR5SHMtQzFLZzJmcnFMTWtVdzFGM2w2WUFqVnc0ZkxMNWZ4cTNCVlNQTzhKVi0zeGR4Ylh5cXpEenVmRE9HWHJpVUpCNWxXRnA1WjBReHZHV1ZSaEw3ZEk4dnhJQlhEUEpuWVFFdw?oc=5"
+  },
+  {
+   "key": "ee95a2dea9",
+   "eventId": "ee95a2dea9",
+   "title": "Iran steps up attacks on shipping in and around Gulf as year draws to close",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:18:49Z",
+   "updated": "2026-12-24T10:18:49Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/"
+  },
+  {
+   "key": "bc6924d05b",
+   "eventId": "bc6924d05b",
+   "title": "Shares advance on US-China trade truce extension and oil prices fall",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "CN",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T09:22:00Z",
+   "updated": "2026-12-24T10:13:38Z",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFlxRDlZMjlOSjdmR05KaGtfVnFBdE50bFl3dWZmNlhsVlE3elhLOTBzRUhjazZkS3lNemREOWllTzhBeFdSWFU3d24xWUdsMHNqaWVhMkJqa3FEeGJaUGxyRVRLY3NVTml1Q0RYQjc1TUJMRHJkcWFsNW5hckdsbTRrNFh3bl9sRk1JbjY3ay1YOTMzU3FOMG03eTlEYmM?oc=5"
+  },
   {
    "key": "1c5f712347",
    "eventId": "1c5f712347",
@@ -435,69 +649,7 @@
    "url": "https://english.aawsat.com/node/5356385"
   },
   {
-   "key": "ad84eb11f2",
-   "eventId": "ad84eb11f2",
-   "title": "Syrian man captured in Israeli raid in Syria, indicted for selling weapons to IDF soldier, who resold them",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "i24NEWS"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:24:00Z",
-   "updated": "2026-12-24T09:24:00Z",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQa1Npell6Qk1mLVUxc1JMN0dqeHA2YWZnR0RGTDZyaXVMZlk3cDNUVlhyUEJvRzYtMWZMYnlLay1qa0Uzc3RBS0RBekhkdDNDX1FKc25xOGtRLXYyVVg3NTNxYWg3QW50VnhOSnFPcC1QUjJieDRhbUtVWmJHLW9YME55NHFxMzRscmdqWlNtX3FHYmJkdExqdjF0TW96a0N1LU9vTG9tZDZkR3Uzb2gtMFB6TFdFVHRpNFhGQkt5OG13QzZxdGw4NzF5RWtGUUo3eWJHRmZwa0JyZzR3M0hzNzdmanlTc09OZEZF?oc=5"
-  },
-  {
-   "key": "bc6924d05b",
-   "eventId": "bc6924d05b",
-   "title": "Shares advance on US-China trade truce extension and oil prices fall",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "CN",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:22:00Z",
-   "updated": "2026-12-24T09:22:00Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFlxRDlZMjlOSjdmR05KaGtfVnFBdE50bFl3dWZmNlhsVlE3elhLOTBzRUhjazZkS3lNemREOWllTzhBeFdSWFU3d24xWUdsMHNqaWVhMkJqa3FEeGJaUGxyRVRLY3NVTml1Q0RYQjc1TUJMRHJkcWFsNW5hckdsbTRrNFh3bl9sRk1JbjY3ay1YOTMzU3FOMG03eTlEYmM?oc=5"
-  },
-  {
-   "key": "32faacbbf0",
+   "key": "6200e14d52",
    "eventId": "4a15354001",
    "title": "Third Oil Tanker Targeted by Drone in Iraqi Territorial Waters",
    "theatre": "iraq",
@@ -508,14 +660,14 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Kurdistan24",
      "Shafaq News"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 2,
     "label": "Reported by 2 independent newsrooms"
@@ -523,7 +675,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-23T16:31:55Z",
+   "first": "2026-12-23T17:06:39Z",
    "updated": "2026-12-24T09:10:09Z",
    "url": "https://www.kurdistan24.net/en/story/962337/third-oil-tanker-targeted-by-drone-in-iraqi-territorial-waters"
   },
@@ -773,171 +925,6 @@
    "first": "2026-12-24T08:35:29Z",
    "updated": "2026-12-24T08:35:29Z",
    "url": "https://gulfnews.com/business/markets/why-go-public-now-dip-chief-explains-uaes-only-ipo-1.500794761"
-  },
-  {
-   "key": "1205571b74",
-   "eventId": "1205571b74",
-   "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "OM",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T03:42:22Z",
-   "updated": "2026-12-24T08:27:00Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
-  },
-  {
-   "key": "877c4c4c22",
-   "eventId": "877c4c4c22",
-   "title": "Iran greenlit Hezbollah protests in Lebanon, pledged support against Israeli intervention - report",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR",
-    "LB",
-    "SA",
-    "US",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T08:16:44Z",
-   "updated": "2026-12-24T08:16:44Z",
-   "url": "https://www.jpost.com/middle-east/article-919214"
-  },
-  {
-   "key": "588d3250d4",
-   "eventId": "25aa874803",
-   "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T17:15:14Z",
-   "updated": "2026-12-24T08:11:20Z",
-   "url": "https://www.jpost.com/middle-east/article-919169"
-  },
-  {
-   "key": "adaf666f41",
-   "eventId": "8f4881db3f",
-   "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR",
-    "US",
-    "AE",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T15:04:37Z",
-   "updated": "2026-12-24T07:48:16Z",
-   "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
-  },
-  {
-   "key": "b83c20e082",
-   "eventId": "b83c20e082",
-   "title": "Four more violating tankers explode in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T06:47:32Z",
-   "updated": "2026-12-24T06:47:32Z",
-   "url": "https://en.mehrnews.com/news/250322/Four-more-violating-tankers-explode-in-Strait-of-Hormuz"
   }
  ]
 }
