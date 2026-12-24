@@ -145,6 +145,13 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/hormuz_memory.py
+      - name: Record which theatres had news worth a review (silent, no model)
+        # Writes only data/ai-modes.json. It steers no review yet.
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/ai_modes.py
       - name: Publish headlines and desk data
         run: |
           git config user.name "github-actions[bot]"
@@ -154,6 +161,7 @@ jobs:
           git add data/market-quotes.json
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
           if [ -f data/hormuz-memory.json ]; then git add data/hormuz-memory.json; fi
+          if [ -f data/ai-modes.json ]; then git add data/ai-modes.json; fi
           if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/summaries.json ]; then git add data/summaries.json; fi

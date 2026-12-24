@@ -213,6 +213,10 @@ Each job's log has one line per Gemini call with the model, effort, time and tok
 
 **Token log.** `data/ai-usage/<script>.json` adds up calls and tokens by day, kind of work, model and tier for 35 days. `python scripts/ai_usage.py` prints the last week. Embedding calls, calls that got no reply, and jobs that fail before they publish are not in it.
 
+### Theatre reviews by news, not by the clock (silent)
+
+[`scripts/ai_modes.py`](scripts/ai_modes.py) works out, without a model, which theatres have new evidence, and logs to `data/ai-modes.json` the reviews that rule would have run: five slots a day with a night gap, only the theatres with news, and an urgent review for a reversal or a burst of grave events. It steers nothing. `python scripts/ai_modes.py report` compares it with the reviews that ran. Over 18 to 24 December, a war week, it would have made 38 calls in place of 46 and missed one level move, so it is not worth switching to on that evidence alone.
+
 ### What changed around Hormuz (shadow)
 
 [`scripts/hormuz_memory.py`](scripts/hormuz_memory.py) keeps `data/hormuz-memory.json`, a sourced history of real changes, without a model. It runs with the headlines. Repeats and rewordings are counted and not listed, a correction keeps what was said before, and opposite reports on the same exports point at each other. **Nothing on the site and no prompt reads it yet.** Holds withdraw entries that cite the held report.

@@ -338,7 +338,7 @@ def test_country_scores_go_on_from_the_batches_already_reviewed(tmp_path, monkey
             pass
         return json.loads((tmp_path / "desk.json").read_text())
 
-    doc = run(0, good, good, good, good, good, slow)           # two level calls and their second reading, two country batches
+    doc = run(0, good, good, good, good, good, good, slow)     # two level calls, their second reading and one for bare headlines, two country batches
     assert len(doc["reviewDrafts"]["countries"]["cards"]) == 10
     assert doc["cols"]["scorecards"][0][1]["asOf"] == OLD      # nothing is published until all 20 are reviewed
     assert "reviewDrafts" in merge_desk(doc, dict(cols={}))
@@ -395,6 +395,44 @@ def test_context_update_rules():
     made_up = theatre()
     assert not risk.update_context(made_up, ctx_reply(view="At least 5 tankers were hit."), CTX_ROWS, NOW)
     assert made_up["deskView"] == "Old view."
+
+
+def test_each_theatre_has_its_own_context_clock():
+    day = lambda n: risk.iso(NOW - timedelta(days=n))
+    fresh, stale = theatre(assessedAt=day(0)), theatre(assessedAt=day(2))
+    assert risk.context_due(dict(a=fresh, b=dict(fresh)), NOW) == []
+    assert risk.context_due(dict(a=fresh, b=stale), NOW) == ["b"]                       # the last round left it out
+    assert risk.context_due(dict(a=fresh, b=dict(stale, triedAt=risk.iso(NOW - timedelta(hours=2)))), NOW) == []
+    assert risk.context_due(dict(a=theatre(assessedAt=day(8)), b=theatre(assessedAt=day(8))), NOW) == ["a", "b"]
+    assert risk.context_due(dict(a=theatre()), NOW) == ["a"] and risk.context_due({}, NOW) == []
+
+
+def test_a_context_round_for_one_theatre_leaves_the_others_and_notes_a_failed_try():
+    doc = dict(asOf="2026-12-18", theatres=dict(iraq=theatre(triedAt="2026-12-01T00:00:00Z"), gulf=theatre(), libya=theatre(), nile=theatre()))
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(theatres=dict(iraq=ctx_reply()))), "gemini"
+    out = risk.context(doc, dict(iraq=CTX_ROWS, gulf=CTX_ROWS), model, NOW, due=["iraq", "nile"])
+    assert "gulf" not in model.complete.call_args.args[0].split("Theatres and evidence:")[1]
+    assert out["theatres"]["iraq"]["assessedAt"] == risk.iso(NOW) and "triedAt" not in out["theatres"]["iraq"]
+    assert out["theatres"]["nile"]["triedAt"] == risk.iso(NOW) and out["theatres"]["gulf"] == theatre()
+    model.complete.return_value = "{}", "gemini"
+    none = risk.context(doc, dict(iraq=CTX_ROWS), model, NOW, due=["iraq"])
+    assert none["asOf"] == "2026-12-18" and none["theatres"]["iraq"]["triedAt"] == risk.iso(NOW)
+
+
+def test_a_bare_headline_is_written_again_and_kept_only_if_that_fails():
+    rows = [dict(CTX_ROWS[0], origin="Reuters", grade="B2"), dict(CTX_ROWS[1], origin="Al-Monitor", grade="B2")]
+    def lines(*replies):
+        result, model = dict(iraq=dict(level=4, line=risk.newest(rows))), Mock()
+        model.complete.side_effect = [(r, "gemini") for r in replies]
+        risk.rewrite_headlines(result, dict(iraq=rows), model, {})
+        return result["iraq"]["line"], model.complete.call_count
+    good, ok = "Attacks on shipping off Basra go on while Baghdad looks for a way to stop them.", '{"faults":[]}'
+    assert lines(json.dumps(dict(lines=dict(iraq=good))), ok) == (good, 2)
+    assert lines(json.dumps(dict(lines=dict(iraq="At least 77 ships were hit.")))) == (risk.newest(rows), 1)
+    bad = json.dumps(dict(faults=[dict(key="iraq", problem="wrong", fix="")]))
+    assert lines(json.dumps(dict(lines=dict(iraq=good))), bad) == (risk.newest(rows), 2)
+    assert lines("no json") == (risk.newest(rows), 1)
 
 
 def test_refresh_reviews_context_after_other_reviews(tmp_path, monkeypatch):

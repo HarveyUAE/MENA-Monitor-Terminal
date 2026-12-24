@@ -32,6 +32,7 @@ MODEL_REVIEWS = ("regional", "countries", "profiles", "context", "chokepoints", 
 EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
                   "oilPrice": ("benefits", "mixed", "hurt")}
 CONTEXT_INTERVAL = timedelta(days=7)
+CONTEXT_RETRY = timedelta(days=1)
 CONTEXT_BATCH = 4
 STANCES = ("hawkish", "dovish", "neutral", "market")
 SUPPORTS = ("base", "esc", "settle", "none")
@@ -214,6 +215,39 @@ def check_lines(result, cited_rows, models, store):
         good = fix and len(fix) <= 300 and levels.grounded(fix, cited_rows[key])
         print(f"::notice::{key} line {'corrected' if good else 'replaced'}: {problem}")
         result[key]["line"] = fix if good else newest(cited_rows[key])
+    rewrite_headlines(result, cited_rows, models, store)
+
+
+def rewrite_headlines(result, cited_rows, models, store):
+    """A theatre whose line failed the checks shows a bare headline, which says nothing of where things stand. Ask once more
+    for a line on those theatres only, and read it twice like the others. The headline stays if that fails too."""
+    bare = {key: rows for key, rows in cited_rows.items() if result[key]["line"] == newest(rows)}
+    if not bare:
+        return
+    data = {key: [{k: r[k] for k in ("publisher", "publishedAt", "title", "note")} for r in rows]
+            for key, rows in bare.items()}
+    try:
+        text, _ = models.complete(
+            "For each theatre write one line on where things stand now, for a news-risk site: what has happened over the days these reports "
+            "cover and what holds today, at most 280 characters. Do not repeat one headline. Use only these reports, and only numbers that "
+            "appear in them. Name the publisher of anything only one side claims.\n"
+            'Reply as {"lines":{"levant":"..."}}\nTheatres: ' + json.dumps(data, ensure_ascii=False), max_tokens=4000, task="summary")
+        replies = extract_json(text).get("lines")
+    except DraftError as error:
+        print(f"::notice::Headlines kept as theatre lines: {str(error)[:160]}")
+        return
+    reports, items = [], []
+    for key, rows in bare.items():
+        line = tidy(replies.get(key), 300) if isinstance(replies, dict) else ""
+        if line and levels.grounded(line, rows):
+            first = len(reports) + 1
+            reports += rows
+            items.append((key, line, list(range(first, first + len(rows)))))
+    faults = facts.verify(models, items, reports, store)
+    for key, line, _ in items:
+        if key not in faults:
+            result[key]["line"] = line
+            print(f"::notice::{key} line rewritten in place of a headline")
 
 
 def regional(snapshot, evidence, models, now, store=None):
@@ -486,12 +520,26 @@ def update_context(th, opinion, rows, now):
     return True
 
 
-def context(doc_ctx, evidence, models, now, kept=None):
-    """Review every theatre's context with Gemini. Returns a new context document. ``kept`` works as in countries()."""
+def context_due(theatres, now):
+    """The theatres whose context is a week old, or that the last round left out. One left out is tried once a day."""
+    stamps = {k: _parse_ts(t.get("assessedAt")) for k, t in theatres.items() if isinstance(t, dict)}
+    newest_round = max((s for s in stamps.values() if s), default=None)
+    out = []
+    for key, stamp in stamps.items():
+        tried = _parse_ts(theatres[key].get("triedAt"))
+        if (not stamp or now - stamp >= CONTEXT_INTERVAL or newest_round - stamp > CONTEXT_RETRY) \
+                and not (tried and now - tried < CONTEXT_RETRY):
+            out.append(key)
+    return out
+
+
+def context(doc_ctx, evidence, models, now, kept=None, due=None):
+    """Review the context of the theatres in ``due``, or of all. Returns a new context document. ``kept`` works as in countries()."""
     out = deepcopy(doc_ctx)
     kept = deepcopy(kept) if (kept or {}).get("asOf") == doc_ctx.get("asOf") else {"asOf": doc_ctx.get("asOf"), "theatres": {}, "used": []}
     theatres = out.get("theatres") if isinstance(out.get("theatres"), dict) else {}
-    keys = [k for k, th in theatres.items() if isinstance(th, dict) and evidence.get(k)]
+    wanted = [k for k, th in theatres.items() if isinstance(th, dict) and (due is None or k in due)]
+    keys = [k for k in wanted if evidence.get(k)]
     done, used = kept["theatres"], kept["used"]
     for start in range(0, len(keys), CONTEXT_BATCH):
         batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH] if k not in done}
@@ -509,8 +557,15 @@ def context(doc_ctx, evidence, models, now, kept=None):
             done[key] = {"theatre": deepcopy(th), "cited": cited}
     theatres.update({key: row["theatre"] for key, row in done.items() if key in theatres})
     reviewed = sum(row["cited"] for row in done.values())
-    if reviewed < max(1, len(theatres) // 2):
+    if len(wanted) > len(theatres) // 2 and reviewed < max(1, len(theatres) // 2):
         raise DraftError(f"Only {reviewed} of {len(theatres)} theatres had cited reports")
+    for key in wanted:
+        if (done.get(key) or {}).get("cited"):
+            theatres[key].pop("triedAt", None)
+        else:
+            theatres[key]["triedAt"] = iso(now)
+    if not reviewed:
+        return out
     out.update(asOf=iso(now)[:10], review={"by": ", ".join(dict.fromkeys(used)), "date": iso(now)[:10],
                                           "status": "Automated, no human review"})
     return out
@@ -902,10 +957,9 @@ def refresh(data, models, now, holds):
     prof_rows = doc["cols"].get("profiles") or []
     ctx_rows = doc["cols"].get("context") or []
     ctx_doc = dict(ctx_rows).get("theatres") if all(isinstance(r, list) and len(r) == 2 for r in ctx_rows) else None
-    # Only a Gemini review's own stamp counts, so text written before the switch is reviewed straight away.
-    ctx_stamps = [_parse_ts(t.get("assessedAt")) for t in ((ctx_doc or {}).get("theatres") or {}).values()
-                  if isinstance(t, dict) and t.get("assessedAt")]
-    ctx_stamp = iso(max(ctx_stamps)) if ctx_stamps else None
+    # Each theatre has its own clock. A Gemini review's own stamp counts, so text without one is reviewed straight away.
+    ctx_due = context_due((ctx_doc or {}).get("theatres") or {}, now)
+    ctx_stamp = None if ctx_due else iso(now)
     prof_stamp = None if any(isinstance(p, dict) and profile_due(p, now) for _, p in prof_rows) else iso(now)
     scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
     scen_stamp = iso(min(scen_stamps)) if scen_stamps and None not in scen_stamps else None
@@ -994,7 +1048,8 @@ def refresh(data, models, now, holds):
             elif kind == "context":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 new = context(ctx_doc, {k: [r for r in rows if not sports_feature(r["title"])]
-                                        for k, rows in evidence.items()}, models, now, drafts.get(kind))
+                                        for k, rows in evidence.items()}, models, now, drafts.get(kind),
+                              ctx_due if methods.get(kind) == ANALYSIS_METHOD else None)
             else:
                 new = scenarios(doc["cols"].get("scenarios") or [], shadow, now)
         except DraftError as error:
