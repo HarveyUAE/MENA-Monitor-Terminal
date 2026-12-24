@@ -106,9 +106,11 @@ for (const [hash, sel] of [['#theatres', '#thGrid tbody tr'], ['#tv', '#tvTable 
   await bare.evaluate(h => { location.hash = h; }, hash);
   check(await bare.waitForSelector(sel, {state: 'attached', timeout: 5000}).then(() => true, () => false), `${hash} fills without a database`);
 }
-await bare.evaluate(() => { location.hash = '#scorecards'; });
-await bare.waitForTimeout(300);
-check(/temporarily unavailable/.test(await bare.locator('#countryNews').textContent()), 'and the unavailable message is kept');
+for (const [hash, sel] of [['#scorecards', '#countryNews'], ['#markets', '#tape'], ['#wires', '#feed']]) {
+  await bare.evaluate(h => { location.hash = h; }, hash);
+  await bare.waitForTimeout(300);
+  check(/temporarily unavailable/.test(await bare.locator(sel).textContent()), `${hash} keeps the unavailable message`);
+}
 await bare.close();
 check(!errors.length, 'no script errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 await browser.close();

@@ -2,7 +2,10 @@
 """Keep the ?v= cache busters on index.html's local scripts and stylesheets in step with the files.
 
 The version is the first 8 hex characters of the file's SHA-1, so it changes exactly when the file does and
-nobody has to remember to bump it by hand. Usage:
+nobody has to remember to bump it by hand.
+
+It also keeps the list of preload links in step with the script tags. Chrome does not look ahead for scripts on a page whose
+security policy is a meta tag, so without that list some 40 scripts are fetched one after another. Usage:
 
     python3 scripts/bump_asset_versions.py           rewrite index.html in place
     python3 scripts/bump_asset_versions.py --check   exit 1 and list the stale tags (CI, pre-commit)
@@ -14,6 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TAG = re.compile(r'(<(?:script|link)\b[^>]*?\b(?:src|href)=")([^"?#:]+\.(?:js|css))(?:\?v=[^"]*)?(")', re.I)
+
+SCRIPT = re.compile(r'<script\b[^>]*?\bsrc="([^"?#:]+\.js\?v=[^"]*)"', re.I)
+PRELOADS = re.compile(r'(<!-- preload: [^\n]*-->\n)(?:<link rel="preload"[^>\n]*>\n)*(<!-- /preload -->)')
 
 
 def digest(path):
@@ -34,7 +40,12 @@ def rewrite(html, root=ROOT):
             stale.append(name)
         return new
 
-    return TAG.sub(swap, html), stale
+    html = TAG.sub(swap, html)
+    links = "".join(f'<link rel="preload" href="{src}" as="script">\n' for src in SCRIPT.findall(html))
+    listed = PRELOADS.sub(lambda match: match.group(1) + links + match.group(2), html)
+    if listed != html and not stale:
+        stale.append("the preload list")
+    return listed, stale
 
 
 def main(argv):

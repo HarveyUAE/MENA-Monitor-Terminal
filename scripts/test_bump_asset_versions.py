@@ -24,6 +24,30 @@ class BumpTests(unittest.TestCase):
             (root / "a.js").write_text("two")
             self.assertEqual(bump.rewrite(new, root)[1], ["a.js"])
 
+    def test_the_preload_list_follows_the_script_tags(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("a.js", "b.js"):
+                (root / name).write_text(name)
+            tags = f'<script src="a.js?v={bump.digest(root / "a.js")}"></script>\n<script src="b.js?v={bump.digest(root / "b.js")}" defer></script>'
+            new, stale = bump.rewrite("<!-- preload: note -->\n<link rel=\"preload\" href=\"gone.js\" as=\"script\">\n<!-- /preload -->\n" + tags, root)
+            self.assertEqual(stale, ["the preload list"])
+            self.assertNotIn("gone.js", new)
+            self.assertEqual(new.count('rel="preload"'), 2)
+            self.assertLess(new.index('href="b.js'), new.index('src="a.js'))
+            self.assertEqual(bump.rewrite(new, root), (new, []))
+            # A comment that only looks like the start of the list does not take the page between them with it.
+            page = "<!-- preload: another note -->\n<p>Today</p>\n" + new
+            self.assertEqual(bump.rewrite(page, root), (page, []))
+
+    def test_every_script_on_the_page_is_preloaded(self):
+        html = (bump.ROOT / "index.html").read_text(encoding="utf-8")
+        scripts = bump.SCRIPT.findall(html)
+        self.assertGreater(len(scripts), 30)
+        self.assertEqual(html.count(' as="script">'), len(scripts))
+        for src in scripts:
+            self.assertIn(f'<link rel="preload" href="{src}" as="script">', html[:html.index(f'src="{src}"')])
+
     def test_index_html_versions_are_current(self):
         self.assertEqual(bump.rewrite((bump.ROOT / "index.html").read_text(encoding="utf-8"))[1], [], "run scripts/bump_asset_versions.py")
 

@@ -29,5 +29,12 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
   check(!errors.length, 'no script errors ' + errors.join(' | '));
   await page.close();
 }
+// Without the wire a country profile does not say that nothing severe happened there.
+const quiet = await browser.newPage({viewport: {width: 1280, height: 900}});
+await quiet.route(u => u.origin !== base.origin, r => r.abort());
+await quiet.route('**/data/feed.json*', r => r.fulfill({status: 503, body: ''}));
+await quiet.goto(base.href + '#scorecards');
+const pulse = await quiet.waitForFunction(() => { const text = document.querySelector('.sc-wire-pulse')?.textContent; return /could not|No high/i.test(text || '') && text; }, null, {timeout: 20000}).then(h => h.jsonValue(), () => 'no line');
+check(/Could not be loaded/.test(pulse), `feed.json has failed: the country profile says so (${pulse.trim()})`);
 await browser.close();
 process.exit(failed ? 1 : 0);

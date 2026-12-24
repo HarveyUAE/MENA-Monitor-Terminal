@@ -35,6 +35,28 @@ try{
     await page.selectOption('#profileJump',{label:'Economy'});
     await page.waitForSelector('#drB h3:focus:text("Economy")');
     await page.keyboard.press('Escape');
+    if(width===1440){
+      // The country with the most severe events is counted from the whole wire, not from the 30 events Today ranks.
+      await page.waitForFunction(()=>window.MenaEvents?.ready());
+      const [id,count]=await page.evaluate(async()=>{
+        const [feed,desk]=await Promise.all(['feed','desk'].map(name=>fetch(`data/${name}.json`).then(r=>r.json())));
+        const score=desk.cols.scorecards.find(([key])=>key==='latest')[1],n={},from=Date.parse(score.asOf);
+        for(const ev of feed.events)if(Number(ev.severity)>=3&&Date.parse(ev.last||ev.first)>from)
+          for(const c of ev.countries?.length?ev.countries:MenaWireContext.countries(ev))if(score.countries.some(x=>x.id===c))n[c]=(n[c]||0)+1;
+        return Object.entries(n).sort((x,y)=>y[1]-x[1])[0]||['IR',0];
+      });
+      const profile=await browser.newPage({viewport:{width,height:900}});
+      await profile.route(url=>url.origin!==base.origin,r=>r.abort());
+      await profile.goto(new URL('#country/'+id,base).href);
+      await profile.waitForFunction(()=>window.MenaEvents?.ready());
+      await profile.waitForSelector('#prof .sc-wire-pulse');
+      // Opened again, when Today's ranked list is certainly there.
+      for(const next of [id==='AE'?'KW':'AE',id]){await profile.evaluate(c=>{location.hash='#country/'+c},next);await profile.waitForTimeout(700)}
+      const pulse=(await profile.locator('#prof .sc-wire-pulse').textContent()).trim();
+      await profile.close();
+      assert.match(pulse,count?new RegExp(`Live wire · ${count} high-severity`):/No high-severity events/,`${id}: ${count} expected, "${pulse}"`);
+      console.log(`${id} counts ${count} severe events`);
+    }
     await page.click('#countryReset');
     assert.equal(await page.locator('#cty tr').count(),20);
     assert.deepEqual(errors,[]);

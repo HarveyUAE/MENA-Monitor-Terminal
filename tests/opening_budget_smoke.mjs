@@ -64,6 +64,16 @@ for (const [name, limit] of Object.entries(LIMITS)) {
   if (!ok) failed++;
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name}: ${Math.round(found[name] * 10) / 10} (limit ${limit})`);
 }
+// The scripts are asked for together. When each waits for the one before, a slow connection adds one trip for every script.
+const slow = await context.newPage();
+const asked = new Set(); let open; const gate = new Promise(done => { open = done; });
+await slow.route(u => u.origin === base.origin && u.pathname.endsWith('.js'), async r => { asked.add(r.request().url()); await gate; await r.continue().catch(() => {}); });
+await slow.goto(base.href, {waitUntil: 'commit'});
+await slow.waitForTimeout(3000);
+const together = asked.size, tags = readFileSync(new URL('../index.html', import.meta.url), 'utf8').match(/<script\b[^>]*\bsrc="[^":]+\.js/g).length;
+if (together < tags) failed++;
+console.log(`${together < tags ? 'FAIL' : 'PASS'} scripts asked for before the first has arrived: ${together} of ${tags}`);
+open();
 console.log('INFO largest: ' + [...files].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([p, kb]) => `${p} ${Math.round(kb)}`).join(', '));
 await browser.close();
 process.exit(failed ? 1 : 0);
