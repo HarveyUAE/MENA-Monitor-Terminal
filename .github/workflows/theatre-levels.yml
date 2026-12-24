@@ -21,6 +21,9 @@ concurrency:
   group: theatre-levels
   cancel-in-progress: false
 
+env:
+  AI_USAGE_DIR: data/ai-usage
+
 jobs:
   levels:
     runs-on: ubuntu-latest
@@ -59,6 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           for file in data/theatre-levels.json data/scenario-shadow.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done

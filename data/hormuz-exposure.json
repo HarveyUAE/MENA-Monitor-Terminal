@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "asOf": "2026-02",
+ "year": 2025,
+ "unit": "mb/d",
+ "source": {
+  "publisher": "IEA",
+  "title": "Strait of Hormuz factsheet, February 2026",
+  "url": "https://www.iea.org/about/oil-security-and-emergency-response/strait-of-hormuz"
+ },
+ "note": "Oil exports through the strait in 2025 and the pipelines that avoid it. A structural baseline, edited by hand when the source changes. It must not follow the news, and does not show war damage or current flows.",
+ "countries": [
+  {
+   "id": "SA",
+   "name": "Saudi Arabia",
+   "crude": 5.43,
+   "products": 0.8,
+   "total": 6.23,
+   "bypass": "The East-West pipeline to Yanbu is the bypass: 5 mb/d by design, 7 mb/d reported but untested for long, about 3 to 5 mb/d spare."
+  },
+  {
+   "id": "IQ",
+   "name": "Iraq",
+   "crude": 3.32,
+   "products": 0.31,
+   "total": 3.63,
+   "bypass": "It relies on the strait for the vast majority of its oil exports."
+  },
+  {
+   "id": "AE",
+   "name": "United Arab Emirates",
+   "crude": 2.02,
+   "products": 1.22,
+   "total": 3.24,
+   "bypass": "The pipeline to Fujairah is the bypass: about 1.8 mb/d, with up to 0.7 mb/d spare.",
+   "lng": "About 96% of its LNG exports cross the strait, with no other route."
+  },
+  {
+   "id": "IR",
+   "name": "Iran",
+   "crude": 1.69,
+   "products": 0.72,
+   "total": 2.41,
+   "bypass": "The Goreh-Jask pipeline is not considered a viable way around the strait."
+  },
+  {
+   "id": "KW",
+   "name": "Kuwait",
+   "crude": 1.4,
+   "products": 0.97,
+   "total": 2.37,
+   "bypass": "It relies on the strait for the vast majority of its oil exports."
+  },
+  {
+   "id": "QA",
+   "name": "Qatar",
+   "crude": 0.73,
+   "products": 0.69,
+   "total": 1.43,
+   "bypass": "It relies on the strait for the vast majority of its oil exports.",
+   "lng": "About 93% of its LNG exports cross the strait, with no other route."
+  },
+  {
+   "id": "BH",
+   "name": "Bahrain",
+   "crude": 0,
+   "products": 0.21,
+   "total": 0.21,
+   "bypass": "It relies on the strait for the vast majority of its oil exports."
+  }
+ ]
+}

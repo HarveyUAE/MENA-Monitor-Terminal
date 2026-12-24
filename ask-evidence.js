@@ -22,6 +22,25 @@
     }
     return {context,refs};
   }
+  // What the desk holds beyond the headlines: its current and disputed facts, and who depends on the Strait of Hormuz.
+  // The words are the desk's, so the desk is named as the source and the link goes to the report behind them.
+  const FACT_AGE=5*3600e3, FACTS=10;
+  const STATUS={disputed:"Disputed: ",claimed:"Claimed by one side: ",corrected:"Corrected: "};
+  function deskRecords(facts,exposure,question,now,relevance=()=>0){
+    const out=[],made=Date.parse(facts?.generatedAt);
+    if(facts?.version===1&&Array.isArray(facts.facts)&&now-made<=FACT_AGE&&made-now<=5*60e3)
+      out.push(...facts.facts.filter(f=>f?.now&&Array.isArray(f.refs)&&f.refs[0]?.url)
+        .map(f=>({f,score:relevance(f.topic+" "+f.theatre+" "+f.now)}))
+        .sort((a,b)=>b.score-a.score||Date.parse(b.f.changedAt)-Date.parse(a.f.changedAt)).slice(0,FACTS)
+        .map(({f})=>({k:"Desk fact",t:(STATUS[f.status]||"")+f.now,s:"MENA Monitor, from "+[...new Set(f.refs.map(r=>r.publisher))].join(", "),
+          u:f.refs[0].url,at:f.changedAt,contextOnly:f.before?{earlier:f.before}:undefined})));
+    if(exposure?.version===1&&/hormuz|strait|bypass|pipeline|chokepoint|exposed|exposure|\blng\b|oil exports?/i.test(question))
+      out.push(...exposure.countries.map(c=>({k:"Structural exposure",s:exposure.source.publisher,u:exposure.source.url,at:exposure.asOf,dateRole:"Edition",
+        t:c.name+": "+c.total.toFixed(2)+" "+exposure.unit+" of oil exports crossed the Strait of Hormuz in "+exposure.year+" ("+c.crude.toFixed(2)+
+          " crude, "+c.products.toFixed(2)+" products). "+c.bypass+(c.lng?" "+c.lng:""),
+        detail:exposure.year+" baseline, not current flows"})));
+    return out;
+  }
   function references(rows){
     return (Array.isArray(rows)?rows:[]).filter(r=>valid(r)&&Number.isSafeInteger(r.n)&&r.n>0);
   }
@@ -134,5 +153,5 @@
     const checked=[kept.join("\n").replace(/\n{3,}/g,"\n\n").trim(),...notes].filter(Boolean).join("\n\n");
     return {a:checked,warnings,refs:cited(checked,refs)};
   }
-  root.MenaEvidence={validate,pack,references,metadata,copy,cited};
+  root.MenaEvidence={deskRecords,validate,pack,references,metadata,copy,cited};
 })(globalThis);

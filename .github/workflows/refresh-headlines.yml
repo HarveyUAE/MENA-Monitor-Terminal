@@ -37,6 +37,9 @@ concurrency:
   group: refresh-headlines
   cancel-in-progress: false
 
+env:
+  AI_USAGE_DIR: data/ai-usage
+
 jobs:
   headlines:
     runs-on: ubuntu-latest
@@ -135,6 +138,13 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/facts.py --apply
+      - name: Record what changed around Hormuz (shadow, no model)
+        # Writes only data/hormuz-memory.json, which no page or prompt reads yet.
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/hormuz_memory.py
       - name: Publish headlines and desk data
         run: |
           git config user.name "github-actions[bot]"
@@ -143,6 +153,8 @@ jobs:
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
+          if [ -f data/hormuz-memory.json ]; then git add data/hormuz-memory.json; fi
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           if [ -f data/news.json ]; then git add data/news.json; fi
           if [ -f data/summaries.json ]; then git add data/summaries.json; fi
           if [ -f data/story-notes.json ]; then git add data/story-notes.json; fi

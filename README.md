@@ -211,6 +211,16 @@ Gemini Helium is asked first everywhere. How hard it thinks depends on the work,
 
 Each job's log has one line per Gemini call with the model, effort, time and tokens.
 
+**Token log.** `data/ai-usage/<script>.json` adds up calls and tokens by day, kind of work, model and tier for 35 days. `python scripts/ai_usage.py` prints the last week. Embedding calls, calls that got no reply, and jobs that fail before they publish are not in it.
+
+### What changed around Hormuz (shadow)
+
+[`scripts/hormuz_memory.py`](scripts/hormuz_memory.py) keeps `data/hormuz-memory.json`, a sourced history of real changes, without a model. It runs with the headlines. Repeats and rewordings are counted and not listed, a correction keeps what was said before, and opposite reports on the same exports point at each other. **Nothing on the site and no prompt reads it yet.** Holds withdraw entries that cite the held report.
+
+`python scripts/hormuz_replay.py --since ... --until ...` runs it over past snapshots and scores it against [`hormuz_labels.json`](scripts/fixtures/hormuz_labels.json). To go live it should run for two weeks with no missed material development. Then a trial can use it to decide which reviews need to run again, measured against the token log.
+
+`data/hormuz-exposure.json` holds what each Gulf exporter sends through the strait and its bypass, from the IEA. It is edited by hand and must not follow the news. Ask the Desk reads it and the list of facts when a question is asked.
+
 ### One list of facts for every text
 
 Each text on the site is written on its own, from its own reports and at its own time, so two of them can disagree about the same event. [`scripts/facts.py`](scripts/facts.py) keeps them in step. Every hour, before the other drafts, it writes `data/facts.json`:
