@@ -16,6 +16,13 @@ on:
       - scripts/gulf_indices.py
       - scripts/brief_fallback.py
       - scripts/news_index.py
+      - scripts/top_stories.mjs
+      - english-coverage.js
+      - story-card.js
+      - briefings.js
+      - events.js
+      - wire-clusters.js
+      - story-model.js
       - data/impact-rules.json
       - data/primary-records.json
       - data/taxonomy.json
@@ -157,6 +164,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/build_atom.py
+          # The first headlines on Today. Without a new file the old one goes: it could hold a story withdrawn since.
+          node scripts/top_stories.mjs || rm -f data/top.json
+          git add -A -- data/top.json 2>/dev/null || true
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
           if [ -f data/feed-stamp.json ]; then git add data/feed-stamp.json; fi

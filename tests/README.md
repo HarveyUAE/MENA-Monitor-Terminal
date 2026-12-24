@@ -100,3 +100,5 @@ SERVE_ROOT=$PWD node tests/status_smoke.mjs http://localhost:8765/
 ```
 
 `single_download_smoke.mjs` opens the site at its public address with every file served from the repository. It fails if opening the page sends a data file twice, or if an out-of-date published wire is not replaced by the newer one on `main`.
+- `first_headlines_smoke.mjs`: the first headlines come from `data/top.json` (written by `scripts/top_stories.mjs`) while the full wire downloads, and the wire replaces them with the same stories.
+- `lazy_views_smoke.mjs`: a page is drawn when it opens, not when Today loads.
