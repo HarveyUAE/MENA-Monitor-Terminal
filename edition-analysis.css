@@ -1,7 +1,7 @@
 /* Analysis workspaces. Shared chrome and theme switching live in the edition shell. */
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="countries"], [data-view="exposure"], [data-view="theatres"]) {
-  --analysis-panel: light-dark(#fffdf8, #101f30);
-  --analysis-inset: light-dark(#eeeee8, #0c1928);
+  --analysis-panel: var(--panel);
+  --analysis-inset: light-dark(#f4f7f8, #0c1928);
   --analysis-rule: light-dark(#d5dcd9, #2b4053);
   --analysis-text: light-dark(#182937, #f6f0e4);
   --analysis-muted: light-dark(#4b5f6d, #afbfcd);
@@ -176,7 +176,7 @@ html.term [data-view="theatres"] .thtab th[scope="row"] {
 html.term [data-view="theatres"] .thtab .theatre-name {
   color: var(--analysis-text);
   text-align: start;
-  font: 600 20px/1.2 var(--analysis-serif);
+  font: 600 16px/1.35 var(--font-reading);
 }
 html.term [data-view="theatres"] .thtab .th-now { line-height: 1.55; }
 html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); }
@@ -185,7 +185,7 @@ html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); 
   html.term [data-view="countries"] #countryMatrix :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: end; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 839px) {
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-change { grid-column: auto; }
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-trend { grid-column: 2; justify-self: end; }
   html.term [data-view="exposure"] #exposureMount .ex-table .dims { white-space: normal; }

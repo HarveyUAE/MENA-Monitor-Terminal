@@ -20,7 +20,7 @@ try {
     await page.locator('.futures-strip').getByText(/Retained/).first().waitFor();
     assert.match(await page.locator('.futures-strip .num').first().textContent(),/—/);
     assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
-    assert.match(await page.locator('.futures-board').innerText(),/Delayed futures[\s\S]*Yahoo Finance[\s\S]*UTC/);
+    assert.match(await page.locator('.futures-board').innerText(),/Delayed futures[\s\S]*Yahoo Finance[\s\S]*Dubai/);
     assert.equal(await page.locator('.futures-strip a').filter({hasText:"Unavailable"}).count(),3);
     assert.equal(await page.locator('.move-context a[href^="#wires?q="]').count(),2);
     await page.locator('#mkIdx tbody tr:first-child small a').first().waitFor();

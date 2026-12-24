@@ -2,8 +2,7 @@
    Read (menaRead): up to 2000 hashed keys. A key is the story's eventId when it has one, else the report URL, passed through a
    53-bit hash so the list stays small however long the URLs are. Entries written by older versions (plain URLs, up to 400)
    are hashed on load, so nothing already read is forgotten. A story is read if either its eventId or its report URL is known.
-   Saved (menaSaved): the story's eventId, else the report URL (up to 200). Old URL entries are rewritten to eventIds by
-   migrate() as soon as the wire shows which story they belong to; until then they still match by URL.
+   Saved (menaSaved): the story's eventId, else the report URL (up to 500), with a copy of each story in menaSavedCopies.
    Both stores take {load, save, idOf}: load() returns the stored array, save(array) writes it, idOf(report) the eventId. */
 (function (root, factory) {
   const api = factory();
@@ -13,7 +12,9 @@
   "use strict";
 
   const READ_CAP = 2000;
-  const SAVED_CAP = 200;
+  const SAVED_CAP = 500;
+  const COPY_REPORTS = 8; // reports kept per saved story: its lead, then the newest
+  const COPY_FIELDS = ["title", "source", "url", "t", "theatre", "tag", "label", "grade", "severity", "countries", "reportingOrigin"];
   const HASHED = "~";
 
   /* cyrb53: a small, fast, well-spread 53-bit string hash. Not for security; it only keeps stored keys short. */
@@ -74,42 +75,124 @@
     return { has, add, remove, size: () => (ensure(), order.length), keys: () => (ensure(), order.slice()) };
   }
 
-  function createSaved({ load, save, idOf = () => "", cap = SAVED_CAP } = {}) {
-    let order = null;
-    const ensure = () => { if (!order) order = [...new Set(strings(load()))].slice(-cap); };
-    const keysOf = x => [idOf(x), x && x.url].filter(Boolean);
+  /* Saved stories. keys (menaSaved): the story's eventId, else its report URL, oldest first.
+     copies (menaSavedCopies): {key: {at, items, total, summary}}, so a story outlives the wire. A copy holds each report's
+     headline, publisher, link, time and filter fields, and the publisher's own summary. Assessments, reviewed updates and
+     AI notes are left out: they can be corrected later, and a copy would not hear of it. */
+  function createSaved({ load, save, loadCopies = () => ({}), saveCopies = () => true, idOf = () => "", cap = SAVED_CAP } = {}) {
+    let order = null, copies = null, live = new Set(), stored = true;
+    const dropped = new Map(); // copies removed in this visit, so Undo and a second press of Save still have them
+    const ensure = () => {
+      if (order) return;
+      order = [...new Set(strings(load()))].slice(-cap);
+      copies = new Map(Object.entries(loadCopies() || {}).flatMap(([key, copy]) => {
+        const items = (Array.isArray(copy?.items) ? copy.items : []).filter(x => x && typeof x.title === "string" && typeof x.url === "string");
+        return order.includes(key) && items.length ? [[key, { ...copy, items }]] : [];
+      }));
+    };
+    const persist = () => {
+      for (const key of [...copies.keys()]) if (!order.includes(key)) copies.delete(key);
+      save(order);
+      stored = saveCopies(Object.fromEntries(copies)) !== false;
+    };
+    const keysOf = x => [x.savedKey, idOf(x), x.url].filter(Boolean);
     const has = x => { ensure(); return !!x && keysOf(x).some(k => order.includes(k)); };
-    function toggle(x) {
+
+    function copyOf(story, id, at, before) {
+      const rows = [story.lead, ...story.items.filter(x => x !== story.lead).sort((a, b) => Date.parse(b.t) - Date.parse(a.t))].filter(x => x && x.url);
+      if (!rows.length) return null;
+      const items = rows.slice(0, COPY_REPORTS).map(x => {
+        const row = Object.fromEntries(COPY_FIELDS.filter(k => x[k] != null && x[k] !== "").map(k => [k, x[k]]));
+        return id ? { ...row, eventId: id } : row;
+      });
+      const s = story.summary;
+      const summary = s ? { text: s.text, publisher: s.publisher, url: s.url, ...(s.t ? { t: s.t } : {}) }
+        : before?.items[0].url === items[0].url ? before.summary : null;
+      return { ...(at ? { at } : {}), total: rows.length, items, ...(summary ? { summary } : {}) };
+    }
+
+    /* story: {lead, items, summary}, the cluster x belongs to. Returns true when x is now saved. */
+    function toggle(x, story, now = Date.now()) {
       ensure();
       if (!x || !itemKey(x)) return false;
-      if (has(x)) {
-        const drop = new Set(keysOf(x));
-        order = order.filter(k => !drop.has(k));
-        save(order);
-        return false;
-      }
-      order.push(idOf(x) || itemKey(x));
+      if (has(x)) { take(x); return false; }
+      const again = keysOf(x).map(k => dropped.get(k)).find(Boolean);
+      if (again && !story) { putBack(again); return true; }
+      const id = idOf(x), key = id || itemKey(x), copy = story && copyOf(story, id, now);
+      order.push(key);
+      if (copy) copies.set(key, copy);
+      live.add(key);
       order = order.slice(-cap);
-      save(order);
+      persist();
       return true;
     }
-    /* Rewrite URL entries to eventIds where the wire now says which story they are. rows: reports. Returns true when changed. */
-    function migrate(rows) {
+    /* Remove x and return what putBack() needs to restore it, in place. */
+    function take(x) {
       ensure();
-      const byUrl = new Map();
-      for (const x of rows || []) { const id = idOf(x); if (id && x.url) byUrl.set(x.url, id); }
-      let changed = false;
-      const next = [];
-      for (const key of order) {
-        const id = byUrl.get(key);
-        const out = id || key;
-        if (id) changed = true;
-        if (!next.includes(out)) next.push(out);
-      }
-      if (changed) { order = next; save(order); }
-      return changed;
+      const gone = new Set(keysOf(x)), entry = order.flatMap((key, at) => gone.has(key) ? [{ key, at, copy: copies.get(key), live: live.has(key) }] : []);
+      for (const row of entry) dropped.set(row.key, entry);
+      order = order.filter(k => !gone.has(k));
+      persist();
+      return entry;
     }
-    return { has, toggle, migrate, size: () => (ensure(), order.length), keys: () => (ensure(), order.slice()) };
+    function putBack(entry) {
+      ensure();
+      for (const { key, at, copy, live: on } of entry) {
+        if (!order.includes(key)) order.splice(at, 0, key);
+        if (copy) copies.set(key, copy);
+        if (on) live.add(key);
+        dropped.delete(key);
+      }
+      persist();
+    }
+
+    /* Match saved stories to the wire: note which are on it, refresh their copies, and rewrite a key when the wire now
+       files the story under another eventId. stories: clusters {lead, items}. resolve(key): the eventId an alias points to.
+       write:false only matches, for a change another tab has already stored. */
+    function sync(stories, { resolve = () => "", summaryOf = () => null, write = true } = {}) {
+      ensure();
+      live = new Set();
+      if (!order.length) return false;
+      const byId = new Map(), byUrl = new Map();
+      for (const story of stories) {
+        const id = idOf(story.lead);
+        if (id && !byId.has(id)) byId.set(id, story);
+        for (const x of story.items) if (x.url && !byUrl.has(x.url)) byUrl.set(x.url, story);
+      }
+      const before = JSON.stringify([order, [...copies]]), next = [], kept = new Map();
+      for (const key of order) {
+        const copy = copies.get(key), leadUrl = copy?.items[0].url;
+        const sameLead = byUrl.get(leadUrl), alias = resolve(key);
+        // Two places can share one eventId; the copy's own lead says which of them was saved.
+        const story = (sameLead && idOf(sameLead.lead) === key && sameLead) || byId.get(key) || byUrl.get(key) || (alias && byId.get(alias)) || sameLead;
+        const id = story ? idOf(story.lead) : "";
+        // Without an eventId a story is matched by URL, so the key has to be one of its URLs.
+        const now = !story ? key : id || (story.items.some(x => x.url === key) ? key : story.lead.url || key);
+        if (story) live.add(now);
+        if (next.includes(now)) continue;
+        next.push(now);
+        const fresh = story && copyOf({ ...story, summary: summaryOf(story) }, id, copy?.at, copy);
+        if (fresh || copy) kept.set(now, fresh || copy);
+      }
+      if (!write) return false;
+      order = next; copies = kept;
+      if (JSON.stringify([order, [...copies]]) === before) return false;
+      persist();
+      return true;
+    }
+    /* Saved stories the wire no longer carries, and the keys of those saved before copies were kept. */
+    const offWire = () => { ensure(); return order.filter(k => !live.has(k) && copies.has(k)).map(key => ({ key, copy: copies.get(key) })); };
+    const lost = () => { ensure(); return order.filter(k => !live.has(k) && !copies.has(k)); };
+    function forget(keys) { ensure(); order = order.filter(k => !keys.includes(k)); persist(); }
+    /* A stored copy by key or by the URL of one of its reports, including one removed in this visit. */
+    function find(ref, norm = url => url) {
+      ensure();
+      const all = [...copies, ...[...dropped.values()].flat().map(row => [row.key, row.copy])];
+      const hit = all.find(([key, copy]) => copy && (key === ref || copy.items.some(x => norm(x.url) === norm(ref))));
+      return hit ? { key: hit[0], copy: hit[1] } : null;
+    }
+    return { has, toggle, take, putBack, sync, offWire, lost, forget, find, stored: () => stored,
+      reload: () => { order = null; }, size: () => (ensure(), order.length), keys: () => (ensure(), order.slice()) };
   }
 
   return { hash, itemKey, createRead, createSaved, READ_CAP, SAVED_CAP };

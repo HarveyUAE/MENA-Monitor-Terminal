@@ -185,7 +185,11 @@ try {
     await page.getByRole("link",{name:"Saved briefings",exact:true}).waitFor();
     assert.equal(await page.locator("#nSavedBriefings").getAttribute("href"),"#following/saved");
 
-    await page.locator('[data-clear="all"]').click();
+    // With nothing saved the page explains itself and leads back, without filters or coverage around it.
+    await page.getByRole("heading",{name:"No saved stories yet"}).waitFor();
+    assert.equal(await page.locator(".news-bar:visible, .news-rail:visible, .since:visible").count(),0);
+    await page.getByRole("link",{name:"Browse stories",exact:true}).click();
+    await page.locator("#nq").waitFor();
     await page.locator('[data-triage="all"]').first().evaluate(button => button.click()); // reset returns to Signal
     await page.locator("#newsHeadlineMode").click();
     await page.locator("#feed").getByText("Oman announces ceasefire talks",{exact:true}).waitFor();

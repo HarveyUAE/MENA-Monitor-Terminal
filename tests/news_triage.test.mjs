@@ -37,16 +37,76 @@ test("read keeps the newest 2000 keys", () => {
   assert.ok(!read.has(row("https://a.test/0")) && read.has(row("https://a.test/2099")));
 });
 
-test("saved migrates URL entries to eventIds and keeps unknown ones", () => {
-  const io = memory(["https://a.test/1", "https://a.test/unknown"]);
-  const saved = T.createSaved({ ...io, idOf });
-  assert.ok(saved.has(row("https://a.test/1", "evt1")), "matches by URL before migration");
-  assert.ok(saved.migrate([row("https://a.test/1", "evt1")]));
-  assert.deepEqual(io.get(), ["evt1", "https://a.test/unknown"]);
+const story = (rows, summary) => ({ lead: rows[0], items: rows, summary });
+const store = (keys = [], copies = {}) => {
+  const k = memory(keys), c = memory(copies);
+  return { k, c, make: () => T.createSaved({ load: k.load, save: k.save, loadCopies: c.load, saveCopies: c.save, idOf }) };
+};
+
+test("saved rewrites URL entries to eventIds and keeps unknown ones", () => {
+  const { k, make } = store(["https://a.test/1", "https://a.test/unknown"]), saved = make();
+  assert.ok(saved.has(row("https://a.test/1", "evt1")), "matches by URL before the wire is read");
+  assert.ok(saved.sync([story([row("https://a.test/1", "evt1")])]));
+  assert.deepEqual(k.get(), ["evt1", "https://a.test/unknown"]);
   assert.ok(saved.has(row("https://zzz.test/", "evt1")));
+  assert.deepEqual(saved.lost(), ["https://a.test/unknown"], "nothing was kept for it");
   assert.equal(saved.toggle(row("https://a.test/1", "evt1")), false);
-  assert.deepEqual(io.get(), ["https://a.test/unknown"]);
   assert.equal(saved.toggle(row("https://n.test/", "evt9")), true);
+  saved.forget(saved.lost());
+  assert.deepEqual(k.get(), ["evt9"]);
+});
+
+test("a saved story outlives the wire, in a new visit too", () => {
+  const { c, make } = store(), first = make(), x = { ...row("https://a.test/1", "evt1"), approvedUpdate: { text: "assessed" }, evidence: { status: "confirmed" } };
+  const summary = { text: "The publisher's words.", publisher: "A", url: x.url, kind: "publisher" };
+  first.toggle(x, story([x, row("https://b.test/2", "evt1")], summary), 5);
+  assert.deepEqual(first.offWire(), [], "still on the wire");
+  const later = make();
+  later.sync([story([row("https://c.test/3", "evt3")])]);
+  const [{ key, copy }] = later.offWire();
+  assert.equal(key, "evt1");
+  assert.deepEqual([copy.at, copy.total, copy.items.map(i => i.url), copy.summary.text], [5, 2, ["https://a.test/1", "https://b.test/2"], summary.text]);
+  assert.doesNotMatch(JSON.stringify(c.get()), /assessed|confirmed/, "assessments can be corrected later, so they are not copied");
+  assert.equal(later.find("https://b.test/2").key, "evt1");
+  assert.ok(later.has({ ...copy.items[1], eventId: "", savedKey: key }));
+});
+
+test("a copy follows the story while it is on the wire, and a later visit without a summary keeps the old one", () => {
+  const { c, make } = store(), saved = make(), x = row("https://a.test/1", "evt1");
+  saved.toggle(x, story([x], { text: "Words", publisher: "A", url: x.url }));
+  assert.equal(saved.sync([story([x])]), false, "nothing new, nothing written");
+  assert.ok(saved.sync([story([x, row("https://b.test/2", "evt1")])]));
+  assert.deepEqual([c.get().evt1.total, c.get().evt1.summary.text], [2, "Words"]);
+  assert.ok(saved.sync([story([row("https://a.test/1", "evt7")])], { resolve: k => k === "evt1" ? "evt7" : "" }), "merged into another event");
+  assert.deepEqual(saved.keys(), ["evt7"]);
+  assert.ok(saved.sync([story([row("https://a.test/1")])]), "filed without an eventId");
+  assert.deepEqual([saved.keys(), saved.has(row("https://a.test/1")), saved.offWire()], [["https://a.test/1"], true, []]);
+});
+
+test("removing a saved story can be undone, and saving it again needs no wire", () => {
+  const { k, c, make } = store(), saved = make(), [a, b] = [row("https://a.test/1", "evt1"), row("https://b.test/2", "evt2")];
+  saved.toggle(a, story([a])); saved.toggle(b, story([b]));
+  saved.sync([]);
+  const entry = saved.take({ ...a, savedKey: "evt1" });
+  assert.deepEqual([k.get(), Object.keys(c.get())], [["evt2"], ["evt2"]]);
+  saved.putBack(entry);
+  assert.deepEqual([k.get(), saved.offWire().map(s => s.key)], [["evt1", "evt2"], ["evt1", "evt2"]]);
+  saved.take(a);
+  assert.equal(saved.toggle(a), true);
+  assert.ok(c.get().evt1);
+});
+
+test("damaged copies are ignored, a full browser is reported, and another tab's change is read without writing", () => {
+  const { k, c, make } = store(["evt1", "evt2"], { evt1: { items: [null, { title: 5 }] }, evt2: 7, evt3: { items: [row("https://z.test/")] } });
+  assert.deepEqual(make().lost(), ["evt1", "evt2"]);
+  const full = T.createSaved({ ...memory([]), saveCopies: () => false, idOf }), x = row("https://a.test/1", "evt1");
+  full.toggle(x, story([x]));
+  assert.equal(full.stored(), false);
+  const saved = make();
+  saved.keys(); k.save(["evt9"]); c.save({ evt9: { items: [row("https://n.test/", "evt9")] } });
+  saved.reload();
+  saved.sync([story([{ ...row("https://n.test/", "evt9"), title: "New headline" }])], { write: false });
+  assert.deepEqual([saved.keys(), saved.offWire(), c.get().evt9.items[0].title], [["evt9"], [], "https://n.test/"]);
 });
 
 test("saved searches: clean, query round trip, suggested name", () => {

@@ -13,6 +13,7 @@ p,small,#result{color:var(--muted);margin:6px 0}small{display:block;font-size:12
 section{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
 article,details,input,select,button{background:var(--panel);border:1px solid var(--line);padding:8px 12px;color:inherit;border-radius:4px;font:inherit}
 strong{display:block;color:var(--accent);font:600 20px monospace}
+strong.term{display:inline;color:inherit;font:inherit;font-weight:600}
 details{margin:4px 0}summary,button{cursor:pointer;font-weight:600}
 summary:hover{color:var(--accent)}li{margin-bottom:8px}ol{padding-left:20px;max-height:45vh;overflow:auto}
 input{flex:1;min-width:0}#stamp,#result{font-size:14px}
@@ -27,14 +28,16 @@ input{flex:1;min-width:0}#stamp,#result{font-size:14px}
 <p id="rated"></p>
 <p>We use <a href="https://github.com/koala73/worldmonitor/blob/4c15ee7525ee5eb0e5f3fd49b4a1eee1f39cc4d1/docs/methodology/news-credibility.mdx">World Monitor’s published formula</a>. The publisher’s tier contributes up to 30 points, its propaganda risk rating up to 50, and coverage up to 20. Each counted reporting family adds four points, including the first. High-risk publishers are capped at 40.</p>
 <p>Tier and risk inputs come from a subset of World Monitor’s December 2026 public tables. We use MENA event families for coverage. A standalone report receives one family. We withhold scores if either publisher input is missing. Scores do not change editorial approval, ranking or alert severity.</p>
-<p>The News tab no longer shows a letter grade on each story. Each story card carries one evidence label instead, such as “Confirmed by 3 newsrooms”, “Attributed, unconfirmed” or “Single source”. It states what the reporting shows, from the number of independent reporting families and whether a primary record exists. It is not a score for the publisher.</p></details>
+<p>The News tab no longer shows a letter grade on each story. Each story card carries one evidence label instead, such as “Corroborated · 3 newsrooms”, “Attributed” or “Single source”. It states what the reporting shows, from the number of independent reporting families and whether a primary record exists. It is not a score for the publisher.</p></details>
 <details><summary>How evidence labels and milestones work</summary>
-<p>Every story in News carries one evidence label. The collector assigns the status; the page only words it. “Official record” means a primary record (a government, regulator or agency statement) is linked. “Confirmed by N newsrooms” needs two or more independent reporting families. “Attributed” means one named speaker said it and no one independent has confirmed it. “Claim, not confirmed” is a claim without confirmation, and “Partisan or state media only” is the same claim when only partisan or state outlets carry it. “Reported by N independent newsrooms” and “Single source” describe reporting that is not yet confirmed. Several outlets copying one origin count once.</p>
+<p>Every story in News carries one evidence label. The collector assigns the status; the page only words it. “Official record” means a primary record (a government, regulator or agency statement) is linked. “Corroborated · N newsrooms” needs two or more independent newsrooms. “Attributed” means one named speaker said it and no one independent has confirmed it. “Claim · unconfirmed” is a claim without confirmation, and “Unverified · State/partisan” is the same claim when only partisan or state outlets carry it. “N newsrooms · unconfirmed” and “Single source” describe reporting that is not yet confirmed. Several outlets copying one origin count once.</p>
 <p>The reader’s timeline marks milestones. <strong>First</strong> is the earliest report. <strong>Official</strong> is the first primary record. <strong>Correction</strong> is a report that says it corrects or retracts something. <strong>Number change</strong> appears only when a report states a casualty or missing figure above every earlier one; outlets quoting different tolls at the same time do not count as a change. <strong>Confirmation</strong> is the first later report from a different newsroom that is not partisan or state media. Every other report is an update. Milestone reports are always kept when a long timeline is shortened.</p>
 </details>
 <details><summary>Changes over seven days <span id="changeCount"></span></summary><ol id="changes"></ol></details>
 <h2>Current events</h2>
-<details><summary>How reporting families are counted</summary><p>Open an event to see the reporting families counted. Known publisher aliases, attributed wire copies and detected syndication count once. Google News is a distribution channel. Aggregator-only coverage requires multiple families all labelled as aggregators. Missing publisher identities count as insufficient evidence when no family can be identified.</p>
+<details><summary>How reporting families are counted</summary>
+<p><strong class="term">Reports</strong> are the articles grouped with an event. <strong class="term">Outlets</strong> are the publishers behind them. <strong class="term">Families</strong> count sister titles, wire copies and republished text once. <strong class="term">Newsrooms</strong>, the number on a News card, are the families left after state, partisan and analysis publishers are set aside, so it can be lower than the family count here.</p>
+<p>Open an event to see the reporting families counted. Known publisher aliases, attributed wire copies and detected syndication count once. Google News is a distribution channel. Aggregator-only coverage requires multiple families all labelled as aggregators. Missing publisher identities count as insufficient evidence when no family can be identified.</p>
 </details>
 <form role="search">
  <input id="query" type="search" placeholder="Event or publisher" aria-label="Event or publisher">
@@ -58,7 +61,14 @@ function add(parent,tag,text){
 }
 function showMethod(){if(location.hash==="#method"){byId("method").open=true;byId("method").scrollIntoView()}}
 showMethod();
-window.addEventListener("hashchange",showMethod);
+/* A story in News links to its own row. An event that has left the digest says so. */
+function showEvent(){
+ if(!location.hash.startsWith("#event-"))return;
+ const box=byId(decodeURIComponent(location.hash.slice(1)));
+ if(box){box.open=true;box.scrollIntoView({block:"center"});box.querySelector("summary").focus({preventScroll:true})}
+ else byId("result").textContent="That story is no longer in the current digest.";
+}
+window.addEventListener("hashchange",()=>{showMethod();showEvent()});
 async function load(){
  const response=await fetch("../data/feed.json",{cache:"no-store"});
  if(!response.ok)throw Error();
@@ -88,10 +98,13 @@ async function load(){
  for(const e of feed.events){
    const box=add(byId("events"),"details","");
    box.dataset.label=e.publisherCoverage.label;
+   if(e.eventId)box.id="event-"+e.eventId;
    const summary=add(box,"summary",e.title);
    add(summary,"small",e.publisherCoverage.label+" · "+e.publisherCoverage.families.length+(e.publisherCoverage.families.length===1?" family":" families"));
    coverageLink(box,e);
    add(box,"p",e.publisherCoverage.families.join(" · ")||"No identified family");
+   const rooms=e.evidence?.independentCount;
+   if(Number.isInteger(rooms))add(box,"small",e.size+(e.size===1?" report":" reports")+" · "+rooms+(rooms===1?" independent newsroom":" independent newsrooms"));
  }
 }
 const form=document.querySelector("form");
@@ -109,5 +122,5 @@ function filter(){
 form.addEventListener("input",filter);
 form.addEventListener("submit",event=>event.preventDefault());
 form.addEventListener("reset",()=>requestAnimationFrame(filter));
-load().then(filter).catch(()=>byId("stamp").textContent="Coverage report unavailable. Please check again after the next digest.");
+load().then(()=>{filter();showEvent()}).catch(()=>byId("stamp").textContent="Coverage report unavailable. Please check again after the next digest.");
 </script></html>

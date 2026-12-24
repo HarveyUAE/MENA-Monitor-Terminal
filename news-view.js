@@ -108,7 +108,7 @@
       ["label", s => s.label !== "all", s => s.label + " sources", { label: "all" }],
       ["multi", s => s.multi, () => "Several independent outlets", { multi: false }],
       ["primaryOnly", s => s.primaryOnly, () => "Has a primary record", { primaryOnly: false }],
-      ["hideAgg", s => s.hideAgg, () => "Aggregators hidden", { hideAgg: false }],
+      ["hideAgg", s => s.hideAgg, () => "Google News relays hidden", { hideAgg: false }],
     ];
     /* Facet filters only: triage and search are visible in the bar, theatre in the rail. */
     const facetCount = s => FACETS.filter(f => f[1](s)).length;
@@ -267,13 +267,21 @@
     }
 
     /* ---------- render ---------- */
-    function deps() {
+    /* offWire: copies of saved stories (Saved only), listed as stories of their own beside the wire's. */
+    function deps(offWire = []) {
       const feedData = env.getFeed();
+      const events = !offWire.length ? env.filteredEvents : rows => {
+        const included = new Set(rows);
+        return [...env.filteredEvents(rows), ...offWire.flatMap(story => {
+          const match = story.items.filter(x => included.has(x));
+          return match.length ? [{ ...story, matchCount: match.length, matchItems: match, lead: included.has(story.lead) ? story.lead : match[0] }] : [];
+        })];
+      };
       return {
         now: Date.now(), isRead: env.isRead, isSaved: env.isSaved, publisherPreview: env.publisherPreview, reportUpdate: env.reportUpdate,
         approvedNews: env.approvedNews, inCtry: env.inCtry, topicOf: env.topicOf, eventPrimaryRecords: env.eventPrimaryRecords,
         broadEvents: new Set((feedData?.events || []).filter(e => e.publisherCoverage?.label === "Multiple families").map(e => e.eventId).filter(Boolean)),
-        events: env.filteredEvents, storylines: window.MenaStorylines, visibleEventUpdate: env.visibleEventUpdate,
+        events, storylines: window.MenaStorylines, visibleEventUpdate: env.visibleEventUpdate,
         relatedGroups: window.MenaEvents?.relatedGroups, sameIncident: window.MenaEvents?.sameIncident, eventTheatre: env.eventTheatre,
       };
     }
@@ -350,12 +358,12 @@
       }
       syncFilters();
       coverage.refresh(state.tag);
-      const live = headline, news = env.getNews();
-      const saved = state.triage === "saved";
+      const live = headline, saved = state.triage === "saved";
+      const offWire = saved ? env.keptStories() : [], news = [...env.getNews(), ...offWire.flatMap(story => story.items)];
       $("newsBriefingMode").setAttribute("aria-pressed", String(!live && !saved));
       $("newsHeadlineMode").setAttribute("aria-pressed", String(live && !saved));
       feed.dataset.newsMode = live ? "live" : "briefings";
-      const model = NS.buildStories({ news, state, live, cap, narrow: true, deps: deps() });
+      const model = NS.buildStories({ news, state, live, cap, narrow: true, deps: deps(offWire) });
       lastModel = model;
       const note = saved ? "Saved stories · Your bookmarks in this browser" :
         live ? "Every story by latest update" :
@@ -363,7 +371,7 @@
         "All matching stories";
       if ($("newsModeNote").textContent !== note) $("newsModeNote").textContent = note;
       const incidents = incidentIndex();
-      const card = (c, variant) => env.card(c, variant, {detail: relatedLinks(c, incidents)});
+      const card = (c, variant) => env.card(c, variant, {detail: c.kept ? keptNote(c) : relatedLinks(c, incidents)});
       $("newsCount").textContent = model.count.text;
       $("newsCount").title = model.count.title;
       const { cl, shown, groups, leadRows } = model;
@@ -381,7 +389,10 @@
       const publicRow = model.withPublicRow ? '<li id="newsPublic" hidden></li>' : "";
       let body;
       if (groups) body = lead + groups.map(slBody).join("") + publicRow;
-      else if (live) {
+      else if (saved) {
+        const first = shown.findIndex(c => c.kept);
+        body = shown.map((c, i) => (i === first ? `<li class="sc-divider" role="separator"><span>No longer on the wire</span></li>` : "") + card(c, live ? "wire" : "row")).join("") + moreRow;
+      } else if (live) {
         // Wire: one row per story, newest update first. The divider marks what arrived since the last visit.
         let sawNew = false, divided = false;
         body = shown.map(c => {
@@ -399,7 +410,19 @@
       const hiddenNote = groups && model.hiddenBySignal > 0 && cl.length
         ? `<li class="sc-hidden-note"><span>Signal hides ${model.hiddenBySignal} lower-severity ${model.hiddenBySignal === 1 ? "story" : "stories"}.</span> <button type="button" class="btn sm" data-empty-act="triage-all">Show them</button></li>` : "";
       const emptyRow = `<li class="empty"><span>${esc(model.empty)}</span>${model.emptyAction ? ` <button type="button" class="btn sm" data-empty-act="${model.emptyAction.key}">${esc(model.emptyAction.label)}</button>` : ""}</li>`;
-      terminalFlow.updateList(feed, cl.length ? body + hiddenNote : emptyRow, { reset, scrollReset: reset });
+      /* Saved with nothing to show needs no filters or coverage around it: say what the page is for and lead back. */
+      const bareSaved = saved && !cl.length && news.length > 0 && !facetCount(state) && state.theatre === "all" && !state.q.trim();
+      feed.closest(".news-desk").toggleAttribute("data-saved-empty", bareSaved);
+      // Stories saved before the terminal kept copies left nothing behind but an ID.
+      const lost = saved && news.length ? env.lostSaved() : 0;
+      const lostNote = lost ? `${lost === 1 ? "One story" : lost + " stories"} you saved earlier left the wire before the terminal kept copies, so ${lost === 1 ? "it" : "they"} can't be shown.` : "";
+      const forgetBtn = lost ? `<button type="button" class="btn sm" data-empty-act="saved-forget">Remove ${lost === 1 ? "it" : "them"} from Saved</button>` : "";
+      const lostRow = lost ? `<li class="sc-hidden-note"><span>${lostNote}</span> ${forgetBtn}</li>` : "";
+      const savedRow = `<li class="empty saved-empty"><h2>No saved stories${lost ? " to show" : " yet"}</h2>
+        <p>Select the star on any story, or press <kbd>s</kbd>, to keep it here, even after it leaves the wire. Saved stories stay in this browser and are not sent anywhere.</p>
+        ${lost ? `<p>${lostNote} ${forgetBtn}</p>` : ""}
+        <p class="saved-actions"><a class="btn sm pri" href="#wires">Browse stories</a><a class="btn sm" href="#following/saved">Saved briefings</a></p></li>`;
+      terminalFlow.updateList(feed, cl.length ? body + hiddenNote + lostRow : bareSaved ? savedRow : emptyRow, { reset, scrollReset: reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(expansion(d));
       showSections();
@@ -418,6 +441,7 @@
         return html;
       }).join("");
     }
+    const keptNote = c => `<p class="sc-kept">Copy ${c.kept.at ? `saved ${esc(env.day(c.kept.at))}` : "kept in this browser"}. It no longer updates.</p>`;
     const DIVIDER = `<li class="sc-divider" role="separator"><span>Earlier than your last visit</span></li>`;
     const unreadNote = events => { const n = events.filter(c => !env.isRead(c.lead)).length; return n ? `${n} unread` : ""; };
 
@@ -569,6 +593,8 @@
       const act = e.target.closest("[data-empty-act]");
       if (!act) return;
       if (act.dataset.emptyAct === "triage-all") apply({ triage: "all" });
+      else if (act.dataset.emptyAct === "saved-forget") { env.forgetLost(); render(); }
+      else if (act.dataset.emptyAct === "saved") apply({ ...NS.defaultState(), triage: "saved" });
       else apply({ ...NS.defaultState(), triage: state.triage === "saved" ? "signal" : state.triage === "unread" ? "unread" : "signal" });
     });
     $("nTriage").addEventListener("click", e => {
@@ -623,18 +649,24 @@
       const sv = e.target.closest("[data-save]");
       if (!sv) return;
       e.stopPropagation();
-      const news = env.getNews();
-      const x = sv.dataset.wireUrl ? news.find(item => item.url === sv.dataset.wireUrl) : news[+sv.dataset.save];
+      const news = env.getNews(), url = sv.dataset.wireUrl;
+      const x = url ? news.find(item => item.url === url) || env.savedCopy(url)?.lead : news[+sv.dataset.save];
       if (!x) return;
-      const on = env.toggleSaved(x);
-      if (sv.closest(".story-reader")) { sv.textContent = on ? "Saved" : "Save"; sv.setAttribute("aria-pressed", String(on)); }
-      env.toast(on ? "Saved story" : "Removed from saved");
-      patchRow(x);
+      const show = () => {
+        const on = env.isSaved(x);
+        for (const b of document.querySelectorAll(".story-reader [data-save]")) if (b.dataset.wireUrl === url) { b.textContent = on ? "Saved" : "Save"; b.setAttribute("aria-pressed", String(on)); }
+        if (state.triage === "saved" && onNews()) render(); else patchRow(x);
+      };
+      const { on, undo, stored } = env.toggleSaved(x);
+      show();
+      if (on) env.toast(stored ? "Saved story" : "Saved, but this browser has no room for a copy. The story will go when it leaves the wire.");
+      // Off the wire, the copy is the only one there is.
+      else env.toastUndo("Removed from saved.", () => { undo(); show(); });
     });
 
     /* ---------- keyboard ---------- */
     const cardList = () => [...feed.querySelectorAll(":scope > .sc")];
-    const reportOf = card => { const key = card && card.dataset.newsKey; return key ? env.getNews().find(x => env.itemKey(x) === key) : null; };
+    const reportOf = card => { const key = card && card.dataset.newsKey; return key ? env.getNews().find(x => env.itemKey(x) === key) || env.savedCopy(key)?.lead : null; };
     const selected = () => cardList().find(c => c.dataset.newsKey === selKey) || null;
     function select(card, { focus = true } = {}) {
       for (const c of feed.querySelectorAll(":scope > .sc[aria-current]")) c.removeAttribute("aria-current");

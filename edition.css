@@ -43,7 +43,7 @@ html.term #mainc .workspace-head {
   border-bottom:1px solid var(--line);margin-bottom:12px;
 }
 html.term #mainc :is(.workspace-head,.today-head) h1 {
-  font:600 clamp(24px,2.25vw,32px)/1.2 var(--ed-serif);
+  font:600 24px/1.2 var(--ed-serif);
   letter-spacing:-.035em;color:var(--ink);
 }
 html.term #mainc .workspace-title p {font-size:14px;line-height:1.35;white-space:normal}

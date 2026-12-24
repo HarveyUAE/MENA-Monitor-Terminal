@@ -99,7 +99,7 @@
     const hash = id=>guideHref(guide.id,id);
     const scenarioSet = scenario(guide.id);
     sheet.innerHTML = `<header class="guide-header"><div class="guide-breadcrumb">
-      <a href="#reports">Deep dives</a>
+      <a href="#reports">Research</a>
       <a href="#theatres/${esc(guide.id)}">Theatre profile</a>
       ${guideReturn?.id===guide.id?`<a href="${esc(guideReturn.route)}">Return to ${esc(guideReturn.label)}</a>`:""}
       </div><h2 tabindex="-1" id="guideTitle">${esc(guide.title)}</h2>
@@ -168,10 +168,10 @@
     if (showLibrary) {
       const guides = index || await getIndex();
       if (request!==token) return;
-      library.innerHTML = `<section aria-labelledby="publishedResearch"><h2 id="publishedResearch">Published research</h2>
+      library.innerHTML = `<section aria-labelledby="publishedResearch"><h2 id="publishedResearch">Deep dives</h2><p class="note">Our own long-form analysis of one question, dated and sourced.</p>
         ${reports.length?`<ul class="guide-grid">${reports.map(r=>`<li><a href="#reports/${esc(r.id)}"><strong>${esc(r.title)}</strong><span>${esc(labelDate(r.date))}</span></a></li>`).join("")}</ul>`:
-        '<p class="mute">No published research available.</p>'}</section>
-        <section aria-labelledby="guideLibraryTitle"><h2 id="guideLibraryTitle">Theatre guides</h2>
+        '<p class="mute">No deep dives published in the last 30 days.</p>'}</section>
+        <section aria-labelledby="guideLibraryTitle"><h2 id="guideLibraryTitle">Theatre guides</h2><p class="note">Background on each theatre: actors, history and what to watch. Reviewed less often than the news.</p>
         ${guides ? `<ul class="guide-grid">${guides.map(g=>`<li><a href="${guideHref(g.id)}"><strong>${esc(g.title)}</strong><span>${esc(g.question)}</span></a></li>`).join("")}</ul>`
           : '<p role="status">Theatre guides are temporarily unavailable. <button class="btn sm" type="button" data-guide-retry>Retry</button></p>'}</section>`;
     }
@@ -184,7 +184,7 @@
       const data = await (doc || (idPattern.test(id || "") ? config.getJson(compiled+id+".json", {maxAgeMs:300000}).catch(()=>null) : null));
       if (request!==token || sheet.hidden || location.hash.slice(1)!==parts.join("/")) return;
       if (data?.version!==1 || data.id!==id || !data.sources || !Array.isArray(data.chapters)) {
-        sheet.innerHTML='<p role="status">Theatre guide unavailable. <button class="btn sm" type="button" data-guide-retry>Retry</button> <a href="#reports">Back to Deep dives</a></p>';
+        sheet.innerHTML='<p role="status">Theatre guide unavailable. <button class="btn sm" type="button" data-guide-retry>Retry</button> <a href="#reports">Back to Research</a></p>';
         return;
       }
       cached.set(id,data);

@@ -321,12 +321,15 @@ change. Every number you write must appear in the reports you cite. For each the
 - view: two plain sentences, at most 420 characters: the overall judgment now and why, with a confidence word;
 - actors: every prior actor by position in the prior list (0 first), rewritten in your own words, each with aims,
   redlines and leverage of at most 150 characters; leave out an actor that no longer matters;
-- views: two or three differing readings from different reports: ref (one report id), view (at most 200
-  characters, what that report argues), stance (hawkish, dovish, neutral or market), supports (base, esc, settle or
-  none), confidence (low, moderate or high);
+- question: one question that every item in views answers differently, at most 140 characters and ending in a question
+  mark. Prefer reports that answer the same question. When they cover different events, return an empty string;
+- views: two or three readings from different reports: ref (one report id), view (at most 200 characters, the claim
+  that report makes), stance (hawkish when the report points to more force, dovish when it points to restraint or
+  talks, market when it is about prices or trade, otherwise neutral; judge the report, never the outlet), supports
+  (base, esc, settle or none), confidence (low, moderate or high);
 - refs: the report ids you relied on.
 Return exactly {"theatres":{"gulf":{"view":"...","actors":{"0":{"aims":"...","redlines":"...","leverage":"..."}},
-"views":[{"ref":1,"view":"...","stance":"market","supports":"base","confidence":"moderate"}],"refs":[1]}}}
+"question":"","views":[{"ref":1,"view":"...","stance":"market","supports":"base","confidence":"moderate"}],"refs":[1]}}}
 Theatres and evidence: """ + json.dumps(data, ensure_ascii=False)
 
 
@@ -364,6 +367,12 @@ def update_context(th, opinion, rows, now):
                       "evidence": tidy(row["title"], 200)})
     if len(views) >= 2:
         th["disagree"] = views[:3]
+        # Views are set against one another only when the reply names the question they share.
+        question = tidy(opinion.get("question"), 160)
+        if question.endswith("?") and levels.grounded(question, refs):
+            th["question"] = question
+        else:
+            th.pop("question", None)
     th.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now))
     return True
 

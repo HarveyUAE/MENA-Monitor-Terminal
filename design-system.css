@@ -58,3 +58,175 @@ html.term #mainc#mainc #since { padding-block: 0; }
 @media (max-width: 839px) {
   html.term #mainc#mainc#mainc .card .thtab :is(th, td):is(:first-child, :last-child) { padding-inline: 0; }
 }
+
+
+/* Section header. One bar on every page: section name, then its tabs from the same x position, then status or actions.
+   News, Markets and Methodology use the section name as the title. Analysis pages add their own title under the bar. */
+html.term #mainc#mainc#mainc#mainc .workspace-head h1,
+html.term #mainc#mainc#mainc#mainc .section-label {
+  margin: 0;
+  color: var(--ink);
+  font: var(--fw-bold) var(--fs-2xl)/var(--lh-tight) var(--ed-serif);
+  letter-spacing: -.02em;
+}
+html.term #mainc#mainc#mainc#mainc .workspace-head:has(> .analysis-nav) h1:not(#bTitle) { font-size: var(--fs-xl); }
+html.term #mainc#mainc#mainc .workspace-head .workspace-title:has(> .section-label) h1 { position: absolute; }
+@media (min-width: 840px) {
+  html.term #mainc#mainc#mainc .workspace-head { gap: var(--sp-1) var(--sp-4); padding-block: 6px; justify-content: flex-start; }
+  html.term #mainc#mainc#mainc :is([data-view="wires"], [data-view="signals"], [data-view="situation"], [data-view="markets"], [data-view="method"], [data-view="review"], [data-view="following"], [data-view="alerts"]) .workspace-title {
+    flex: 0 0 auto;
+    min-inline-size: 96px;
+  }
+  html.term #mainc#mainc#mainc .analysis-nav { gap: var(--sp-1) var(--sp-4); padding: 0; flex: 1 0 100%; }
+  html.term #mainc#mainc#mainc .analysis-nav .section-label { flex: 0 0 auto; min-inline-size: 96px; }
+  html.term #mainc#mainc#mainc .workspace-head :is(.analysis-tabs, .news-modes, .workspace-subnav) {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    order: 0;
+  }
+  html.term #mainc#mainc#mainc#mainc .workspace-head :is(.analysis-tabs, .news-modes, .workspace-subnav) > :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    padding: var(--sp-1) var(--sp-2);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--mute);
+    font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading);
+    text-decoration: none;
+  }
+  html.term #mainc#mainc#mainc#mainc .workspace-head :is(.analysis-tabs, .news-modes, .workspace-subnav) > :is(a, button):is(:hover, [aria-current], [aria-pressed="true"]) {
+    color: var(--data);
+    border-block-end-color: currentColor;
+  }
+  /* The gap marks where one group of analysis pages ends: outlook, countries, publications */
+  html.term #mainc#mainc#mainc .analysis-tabs a[data-group-start] { margin-inline-start: var(--sp-3); }
+  html.term #mainc#mainc#mainc .workspace-head > :is(.workspace-actions, .timeline-link, .wire-status, #osBack, #followingRefresh):first-of-type { margin-inline-start: auto; }
+}
+@media (max-width: 839px) {
+  html.term #mainc#mainc#mainc#mainc .workspace-head :is(h1:not(#bTitle), .section-label) { font-size: var(--fs-xl); }
+}
+
+/* A choice between data sets is a labelled control, never another row of tabs */
+.scen-set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); flex: 1 1 auto; }
+.scen-set[hidden] { display: none; }
+.scen-set > span { color: var(--mute); font: 500 var(--fs-sm)/var(--lh-snug) var(--font-reading); }
+html.term #mainc#mainc#mainc .segmented { display: inline-flex; gap: 0; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel2); }
+html.term #mainc#mainc#mainc .segmented[hidden] { display: none; }
+html.term #mainc#mainc#mainc#mainc .segmented > button {
+  min-block-size: 28px;
+  padding: 2px var(--sp-2);
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--mute);
+  font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading);
+}
+html.term #mainc#mainc#mainc#mainc .segmented > button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--data); }
+html.term #mainc#mainc#mainc#mainc .segmented > button:hover { color: var(--ink); }
+@media (pointer: coarse) { html.term #mainc#mainc#mainc#mainc .segmented > button { min-block-size: 44px; } }
+html.term #mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-title { flex: 1 0 100%; order: 2; }
+
+/* Score bands: the key sits above the scores and uses the same colour and ink as the cells */
+.risk-key { padding: var(--sp-2) var(--sp-3) 0; }
+.risk-scale { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.risk-scale li { flex: 1 1 0; min-inline-size: 0; padding: 2px var(--sp-1); border-radius: 2px; font: 400 var(--fs-xs)/var(--lh-snug) var(--font-reading); text-align: center; }
+.risk-scale b { display: block; font-weight: var(--fw-bold); }
+.risk-key .note { margin: 6px 0 0; }
+.risk-plot { padding: var(--sp-2) var(--sp-3) var(--sp-3); }
+.risk-plot[hidden] { display: none; }
+.risk-plot > .note { margin: 0 0 var(--sp-1); }
+.risk-plot ol { margin: 0; padding: 0; list-style: none; }
+.rp-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 84px; align-items: center; gap: 0 var(--sp-3); min-block-size: 32px; border-block-start: 1px solid var(--line); }
+.rp-row:has([aria-pressed="true"]) { background: var(--panel2); box-shadow: inset 4px 0 var(--data); }
+.rp-row button { min-block-size: 32px; padding: 0 var(--sp-2); border: 0; background: none; color: var(--ink); font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading); text-align: start; cursor: pointer; }
+.rp-row button:hover { color: var(--data); text-decoration: underline; }
+.rp-axis { min-block-size: 20px; border: 0; }
+.rp-ticks, .rp-track { position: relative; block-size: 20px; }
+.rp-ticks i { position: absolute; transform: translateX(-50%); color: var(--mute); font: 400 var(--fs-xs)/20px var(--font-data); font-style: normal; }
+.rp-track s { position: absolute; inset-block: -6px; inline-size: 1px; background: var(--line); }
+.rp-range { position: absolute; inset-block-start: 9px; block-size: 2px; background: var(--mute); }
+.rp-dot { position: absolute; inset-block-start: 4px; inline-size: 12px; block-size: 12px; margin-inline-start: -6px; border-radius: 50%; background: var(--data); box-shadow: 0 0 0 2px var(--panel); }
+.rp-value { display: flex; align-items: baseline; gap: var(--sp-1); font: 400 var(--fs-sm)/var(--lh-snug) var(--font-data); font-variant-numeric: tabular-nums; }
+.rp-value b { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--font-data); }
+.rk-d { font-style: normal; }
+#heat .chg .rk-d { font: 500 var(--fs-sm)/var(--lh-snug) var(--font-data); }
+@media (pointer: coarse) { .rp-row, .rp-row button { min-block-size: 44px; } }
+
+/* Seven score columns and the change fit without scrolling, so their labels use the compact size */
+@media (min-width: 840px) {
+  html.term #mainc#mainc#mainc#mainc #heat:not(.single) { table-layout: fixed; }
+  html.term #mainc#mainc#mainc#mainc #heat:not(.single) :is(thead th, thead th button) { padding-inline: 0; font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; text-align: center; }
+  html.term #mainc#mainc#mainc#mainc #heat:not(.single) thead th.cn { inline-size: 22%; }
+  html.term #mainc#mainc#mainc#mainc #heat:not(.single) thead th.cn button { text-align: start; }
+  html.term #mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:first-child { grid-column: 1 / span 7; }
+  html.term #mainc#mainc#mainc [data-view="scorecards"] > .grid > #profCard { grid-column: 8 / span 5; }
+}
+/* The scenario header: the set comes first because it decides the title below it */
+@media (min-width: 840px) { html.term #mainc#mainc#mainc [data-view="scenarios"] .workspace-head > .scen-set { order: 0; } html.term #mainc#mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-actions { order: 1; margin-inline-start: auto; } }
+
+/* Explanations: one line in place, the longer method behind a disclosure */
+.how-to > summary { padding: var(--sp-2) var(--sp-3); color: var(--data); font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading); cursor: pointer; }
+.how-to > :is(dl, .note) { margin: 0; padding: 0 var(--sp-3) var(--sp-2); }
+.how-to dd { max-inline-size: 80ch; }
+html.term #scCases .pp-k { color: var(--mute); font: 400 var(--fs-sm)/var(--lh-snug) var(--font-reading); }
+html.term #mainc#mainc .th-how { max-inline-size: 110ch; margin: 0 0 var(--sp-2); font-size: var(--fs-sm); }
+.source-notes { display: grid; gap: var(--sp-1); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+.source-notes b { color: var(--ink); }
+#countryHead th small { display: block; margin-block-start: 2px; color: var(--mute); font: 400 var(--fs-xs)/var(--lh-snug) var(--font-reading); letter-spacing: 0; text-transform: none; white-space: normal; }
+#cty td small { display: block; }
+@media (min-width: 840px) { html.term #mainc#mainc#mainc#mainc #heat { min-inline-size: 0; } }
+html.term #mainc#mainc .risk-key .note { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+html.term #mainc#mainc .risk-scale li { padding: 2px 0; font-size: var(--fs-xs); overflow-wrap: normal; }
+
+/* Saved, when it is empty: the explanation stands alone */
+.news-desk[data-saved-empty] :is(.news-bar, .nfil-body, .news-active, .since, .news-rail) { display: none; }
+.news-desk[data-saved-empty] .wire-layout { display: block; }
+html.term #mainc#mainc #feed > .saved-empty { display: grid; justify-items: start; gap: var(--sp-2); max-inline-size: 64ch; padding: var(--sp-6) var(--sp-4); color: var(--mute); }
+.saved-empty h2 { margin: 0; color: var(--ink); font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); }
+.saved-empty p { margin: 0; }
+.saved-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block-start: var(--sp-1); }
+
+/* Markets: the period control belongs to the change column, so it sits in the table header */
+.market-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
+.market-tools label { color: var(--mute); font: 400 var(--fs-sm)/var(--lh-snug) var(--font-reading); }
+.market-rows .basis { color: var(--ink); }
+html.term .view[data-market=overview] :is(.basis-key, .idx-day) { display: none; }
+@media (max-width: 599px) { html.term .view[data-market] .idx-day { display: none; } }
+
+/* Shipping: the status reads first, its evidence opens on request */
+.cp-files { display: grid; align-content: start; gap: var(--sp-1); }
+.cp-evidence > summary { min-block-size: 24px; padding: 2px 0; color: var(--data); font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading); cursor: pointer; }
+.cp-evidence ul { margin-block: var(--sp-1) var(--sp-2); }
+.cp-dot { display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-end: var(--sp-1); border-radius: 2px; }
+
+/* Country data: figures line up by column and stay the size of a table */
+#cty .cd-num { font: 600 var(--fs-md)/var(--lh-snug) var(--font-data); font-variant-numeric: tabular-nums; }
+@media (min-width: 840px) { html.term #countryMatrix#countryMatrix .cd-col { text-align: end; } }
+html.term #mainc#mainc [data-view="reports"] .desk-caption { padding-inline: 0; }
+html.term #mainc#mainc [data-view="reports"] .guide-library section > h2 { font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); margin-block-end: var(--sp-1); }
+html.term #mainc#mainc [data-view="reports"] .guide-library section > .note { margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
+html.term #thGrid .thtab .badge { white-space: nowrap; }
+html.term #mainc#mainc .risk-plot .note, html.term #mainc#mainc #riskPlot .note { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+html.term #mainc#mainc .news-desk[data-saved-empty] :is(.wire-layout, .wire-stream, #feed) { min-block-size: 0; background: none; }
+html.term #mainc#mainc .news-desk[data-saved-empty] { min-block-size: 0; }
+html.term #mainc#mainc #issueDossiers > summary { color: var(--ink); font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); }
+html.term #mainc#mainc .portwatch tbody th { text-transform: none; letter-spacing: 0; font: 400 var(--fs-md)/var(--lh-snug) var(--font-reading); }
+@media (max-width: 599px) {
+  .market-rows .basis { display: block; }
+  .market-rows .basis .sep { display: none; }
+  .market-tools { flex: 1 0 100%; }
+  html.term .view[data-market] .market-panel .market-tools select { flex: 1 1 0; inline-size: auto; }
+  html.term #mainc#mainc#mainc .workspace-head > .scen-set { order: -1; flex-basis: 100%; }
+}
+html.term .view[data-market=overview] .market-rows .basis { display: block; }
+html.term .view[data-market=overview] .market-rows .basis .sep { display: none; }
+.sc-kept { margin: var(--sp-1) 0 0; color: var(--mute); font-size: var(--fs-sm); }

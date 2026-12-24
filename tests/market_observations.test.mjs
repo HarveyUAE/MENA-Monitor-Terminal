@@ -2,10 +2,27 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import "../market-observations.js";
-const {quote,futures,evaluate,hormuzTransit,comparison,eventStudy}=globalThis.MenaObservations;
+const {quote,futures,evaluate,hormuzTransit,comparison,eventStudy,quoteTime,price,periodNote,horizons}=globalThis.MenaObservations;
 const now=Date.parse("2026-12-21T20:45:00Z");
 const spot={value:83.33,observedAt:"2026-12-15",checkedAt:new Date(now).toISOString()};
 const q={at:now/1000-600,price:88.70};
+test("a quote is timed in Dubai and names its day once that day has passed",()=>{
+  assert.equal(quoteTime(now-600000,now),"00:35 Dubai");
+  // 20:45 UTC is already the next morning in Dubai, so an afternoon quote belongs to the day before.
+  assert.equal(quoteTime(Date.parse("2026-12-21T12:00:00Z"),now),"21 Dec, 16:00 Dubai");
+  assert.equal(quoteTime(NaN,now),"");
+});
+test("a price stored as text is still a price, and nothing else is",()=>{
+  assert.equal(price("20.93"),20.93);
+  assert.equal(price(20.93),20.93);
+  for(const value of ["","  ","~21","n/a",null,undefined])assert.equal(price(value),null);
+});
+test("every comparison period has a sentence of its own",()=>{
+  const notes=horizons.map(([id])=>periodNote(id,"close"));
+  assert.ok(notes.every(note=>/latest close/.test(note)));
+  assert.equal(new Set(notes).size,horizons.length);
+  assert.match(periodNote("war","reading"),/latest reading.*27 Feb 2026/);
+});
 test("new fetch and rule check do not refresh the observation",()=>{
   const old=evaluate(spot,now);
   assert.equal(old.status,"Stale");

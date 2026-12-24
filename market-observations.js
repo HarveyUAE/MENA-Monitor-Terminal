@@ -30,6 +30,18 @@
       value:q?.price,observedAt:q?.at?new Date(q.at*1000).toISOString():"",
       frequency:"Delayed futures",retained:!!q?.retained,checkedAt:q?.checkedAt};
   }
+  /* Quotes, charts and price tables all give the time in Dubai, so one reading never shows two clock times. */
+  const dubaiParts=(ms,options)=>new Date(ms).toLocaleString("en-GB",{...options,timeZone:"Asia/Dubai"});
+  function quoteTime(ms,now=Date.now()){
+    if(!Number.isFinite(ms)||ms<=0)return "";
+    const day=dubaiParts(ms,{day:"numeric",month:"short"}),clock=dubaiParts(ms,{hour:"2-digit",minute:"2-digit"});
+    return (day===dubaiParts(now,{day:"numeric",month:"short"})?"":day+", ")+clock+" Dubai";
+  }
+  /* A figure stored as text ("20.93") is still a figure. Anything else is not a price. */
+  function price(value){
+    const number=typeof value==="string"&&value.trim()?Number(value):value;
+    return Number.isFinite(number)?number:null;
+  }
   function evaluate(observation,now=Date.now()){
     const status=freshness(observation,now);
     return {...observation,status,checkedByRuleAt:now,usable:!status};
@@ -54,6 +66,15 @@
   }
   const move=(from,to,rate=false)=>rate?(to[1]-from[1])*100:(to[1]/from[1]-1)*100;
   const horizons=[["1","1D"],["7","1W"],["30","1M"],["ytd","YTD"],["365","1Y"],["war","Pre-war"]];
+  /* What a change column measures, in one sentence. word: "close" or "reading". */
+  const periodNote=(period,word)=>({
+    "1":`1D compares the latest ${word} with the one before it.`,
+    "7":`1W compares the latest ${word} with the last one at least 7 days earlier.`,
+    "30":`1M compares the latest ${word} with the last one at least 30 days earlier.`,
+    ytd:`YTD compares the latest ${word} with the last one of the previous year.`,
+    "365":`1Y compares the latest ${word} with the last one at least 365 days earlier.`,
+    war:`Pre-war compares the latest ${word} with the last one on or before 27 Feb 2026.`,
+  })[period]||"";
   function comparison(row,period){
     const latest=row.points.at(-1);
     const latestDate=dateStamp(latest?.[0]);
@@ -101,5 +122,5 @@
     });
     return {base,results};
   }
-  root.MenaObservations={freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,comparison,eventStudy};
+  root.MenaObservations={freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
 })(globalThis);

@@ -451,7 +451,6 @@ mark{background:color-mix(in srgb,#e0a21b 35%,transparent);color:inherit;border-
 .ladder span.on{color:var(--ci,#fff);background:var(--c)}
 .cprow{display:grid;grid-template-columns:150px minmax(240px,300px) minmax(0,1fr);gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}
 .cprow:last-child{border-bottom:0}.cprow ul{margin:0;padding-left:16px;font-size:var(--fs-md,14px)}.cprow li{margin:2px 0}
-.hstrip{display:flex;gap:4px;margin-top:6px;align-items:center;font-size:var(--fs-xs,11px);color:var(--mute)}.hstrip i{width:14px;height:8px;border-radius:2px;display:inline-block}
 .evl{list-style:none;margin:0;padding:0}.evl li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:var(--fs-md,14px);align-items:start}.evl li:last-child{border-bottom:0}
 .evd{font:var(--fw-bold,600) var(--fs-md,14px) var(--font-reading);text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px 0;line-height:1.2}.evd small{display:block;font-weight:600;color:var(--mute);font-size:var(--fs-xs,11px)}
 .lane{position:relative;height:80px;margin:6px 16px 4px;border-bottom:2px solid var(--line)}
@@ -602,30 +601,30 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="terminal.css?v=a4ba0848">
-<link rel="stylesheet" href="overlays.css?v=2b0714c2">
-<link rel="stylesheet" href="reading.css?v=d1a0fd63">
+<link rel="stylesheet" href="overlays.css?v=f8d41596">
+<link rel="stylesheet" href="reading.css?v=8bfdb235">
 <link rel="stylesheet" href="theatre-guides.css?v=9096516d">
 <link rel="stylesheet" href="changes.css?v=8d91859d" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=7ce93265" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=f889bfff">
+<link rel="stylesheet" href="compact.css?v=53cb71bc">
 <link rel="stylesheet" href="news-nav.css?v=daaa9275">
-<link rel="stylesheet" href="story.css?v=3ebfbaaf">
+<link rel="stylesheet" href="story.css?v=87043b7c">
 <link rel="stylesheet" href="markets.css?v=564fe3fd">
-<link rel="stylesheet" href="workspace.css?v=85463063">
-<link rel="stylesheet" href="news.css?v=628ad4be">
+<link rel="stylesheet" href="workspace.css?v=2b2ea9a5">
+<link rel="stylesheet" href="news.css?v=d6034760">
 <link rel="stylesheet" href="today-dense.css?v=c0d165f1">
-<link rel="stylesheet" href="today-hub.css?v=b619764a">
-<link rel="stylesheet" href="edition.css?v=0ea4dd14">
-<link rel="stylesheet" href="edition-today.css?v=053508c3">
-<link rel="stylesheet" href="edition-news.css?v=00050df8">
-<link rel="stylesheet" href="edition-analysis.css?v=32e32206">
+<link rel="stylesheet" href="today-hub.css?v=4be80e61">
+<link rel="stylesheet" href="edition.css?v=0de62aaf">
+<link rel="stylesheet" href="edition-today.css?v=6b9506db">
+<link rel="stylesheet" href="edition-news.css?v=6e8a1736">
+<link rel="stylesheet" href="edition-analysis.css?v=8de4dfb7">
 <link rel="stylesheet" href="navigation-refine.css?v=38d2cebd">
 <link rel="stylesheet" href="pulse.css?v=0640ac7c">
 <link rel="stylesheet" href="redesign-news.css?v=f3605a0c">
 <link rel="stylesheet" href="redesign-reader.css?v=0f19d35d">
 <link rel="stylesheet" href="today-layout.css?v=db3bd3db">
 <link rel="stylesheet" href="today-glance.css?v=5384157c">
-<link rel="stylesheet" href="design-system.css?v=0550a3ed">
+<link rel="stylesheet" href="design-system.css?v=85891954">
 <link rel="stylesheet" href="compact-pages.css?v=f88063b0">
 </head>
 <body>
@@ -720,7 +719,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
       <div class="today-section-head">
         <h2 id="todayChangesTitle"><svg class="panel-symbol" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M1 13h5l4-10 4 18 4-10 2 2h3"/></svg><span class="rail-title-text">What changed</span></h2>
-        <details class="glance-menu" id="changesMenu"><summary>24h</summary><div class="glance-pop">
+        <details class="glance-menu" id="changesMenu"><summary id="changesPeriod">Last 24h</summary><div class="glance-pop">
         <div class="hub-rail-tabs" role="group" aria-label="Right rail feed">
           <button type="button" class="hub-pill sm" data-rail-tab="changes" aria-pressed="true">Changes</button>
           <button type="button" class="hub-pill sm" data-rail-tab="osint" aria-pressed="false">OSINT</button>
@@ -754,7 +753,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <nav class="pulse-analysis" aria-label="Related analysis">
         <a href="#scorecards">Country risk</a>
         <a href="#exposure">Sector exposure</a>
-        <a href="#reports">Research archive</a>
+        <a href="#reports">Research</a>
       </nav>
     </section>
   </div>
@@ -765,7 +764,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
   <!-- Panels under the first screen: one group at a time, chosen by tab. -->
   <nav id="deskPanels" class="glance-tabs" aria-label="Today panels">
-    <button type="button" data-panel="theatres" aria-pressed="true">Theatre intelligence</button>
+    <button type="button" data-panel="theatres" aria-pressed="true">Theatres</button>
     <button type="button" data-panel="brief" aria-pressed="false">Daily brief</button>
     <button type="button" data-panel="indicators" aria-pressed="false">Indicators</button>
     <button type="button" data-panel="regional" aria-pressed="false">Regional</button>
@@ -914,7 +913,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </section>
 <section class="view" data-view="following" id="followingView" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Watchlist</h1></div>
+    <div class="workspace-title"><p class="section-label">My monitor</p><h1 class="sr-only" tabindex="-1">Watchlist</h1></div>
     <button class="btn sm" id="followingRefresh" type="button">Refresh</button>
   </header>
   <nav class="following-nav" aria-label="Watchlist sections">
@@ -927,7 +926,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view situation" data-view="situation" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Situation timeline</h1></div>
+    <div class="workspace-title"><h1 tabindex="-1">News<span class="sr-only">: situation timeline</span></h1></div>
     <nav class="news-modes" aria-label="News view">
       <a class="btn sm" href="#wires/stories">Stories</a>
       <a class="btn sm" href="#wires/wire">Wire</a>
@@ -966,7 +965,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="alerts" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Alerts</h1></div><div class="acts workspace-actions"><button class="btn" id="alDigest">Copy digest</button><span id="notifyBox"></span></div>
+    <div class="workspace-title"><p class="section-label">My monitor</p><h1 class="sr-only" tabindex="-1">Alerts</h1></div><div class="acts workspace-actions"><button class="btn" id="alDigest">Copy digest</button><span id="notifyBox"></span></div>
   </header>
   <div class="grid">
     <div class="card c7" data-desk="alerts"><div class="ch"><h2>Rules</h2><p id="alertCount" role="status"></p><select class="btn sm" id="alertFilter" aria-label="Filter rules"><option value="all">All rules</option><option value="on">Breached</option><option value="local">My rules</option><option value="missing">Paused / no data</option></select></div><ul class="list" id="alertList"></ul></div>
@@ -978,10 +977,16 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <section class="view" data-view="scenarios" data-desk="scenarios" hidden>
   <header class="workspace-head">
     <div class="workspace-title"><h1 tabindex="-1" id="scTitle">Scenarios</h1> <p id="scQ"></p></div><div class="acts workspace-actions"><a class="btn sm" href="#reports" id="scGuide" hidden>Theatre guide</a><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
-    <nav class="workspace-subnav" aria-label="Scenario sets" id="scPick" hidden></nav>
+    <div class="scen-set"><span id="scPickLabel">Scenario set</span><div class="segmented" role="group" aria-labelledby="scPickLabel" id="scPick" hidden></div></div>
   </header>
   <div class="grid">
-    <div class="card c12" id="scBarCard"><div class="pad"><strong id="scDate"></strong><nav id="scJump" aria-label="Compare scenarios"></nav><p class="note" id="scChange"></p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div></div>
+    <div class="card c12" id="scBarCard"><div class="pad"><strong id="scDate"></strong><nav id="scJump" aria-label="Compare scenarios"></nav><p class="note" id="scChange"></p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div>
+      <details class="how-to" id="scHow"><summary>How to read probability, confidence and dates</summary><dl class="kv">
+        <dt>Probability</dt><dd>Our estimate that a case is the one that holds over the period in the question above. The words follow fixed bands: <span id="scBands"></span></dd>
+        <dt>Confidence</dt><dd>How good the evidence behind the estimate is. It does not make a case more or less likely: a 50% case can carry high confidence.</dd>
+        <dt>Change</dt><dd>Percentage points (pp) since the previous forecast. A case is reported as moved only when it crosses into another band.</dd>
+        <dt>Dates</dt><dd>The assessment date is when the probabilities were set. Coverage and prices on this page can be newer than that.</dd>
+      </dl><p class="note"><a href="#method">Full method and probability table →</a></p></details></div>
     <details id="scBasis" class="card c12 dcard"><summary class="ch"><h2>Assumptions and confidence behind these estimates</h2></summary><div class="grid">
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scKac"></ul></div>
     <div class="card c5"><div class="ch"><h2>Confidence</h2><div class="tools" id="scChal"></div></div><div class="pad" id="scConf"></div></div>
@@ -1004,12 +1009,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="scorecards" data-desk="scores" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Country risk</h1><span class="assessment-date" id="scoreDate"></span><nav class="hub-country-toggle" aria-label="Country views"><a href="#scorecards" aria-current="page">Risk scores</a><a href="#countries">Economic data</a></nav></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1">Country risk</h1><span class="assessment-date" id="scoreDate"></span></div><div class="acts workspace-actions"><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
   <div class="grid">
-    <div class="card c7"><div class="ch"><h2>Risk scores</h2><span class="mute" id="compareHint">Select up to 4</span>
+    <div class="card c7"><div class="ch"><h2>Risk scores</h2>
+      <div class="segmented" id="riskView" role="group" aria-label="Show scores as"><button type="button" data-risk-view="table" aria-pressed="true">Table</button><button type="button" data-risk-view="chart" aria-pressed="false">Chart</button></div>
       <select class="btn sm" id="heatDimension" aria-label="Risk dimension"><option value="all">All dimensions</option></select>
-      <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"></table><div class="scale"><span>1 · Minimal</span><i style="background:color-mix(in srgb,var(--lv1) 30%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--lv2) 32%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--lv3) 34%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--lv4) 34%,var(--panel))"></i><i style="background:var(--lv5)"></i><span>10 · Critical</span></div></div></div>
+      <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><p class="note" id="riskHow"></p></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"></table></div></div>
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
     <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><a class="btn sm" id="cmpEconomy" href="#countries">Compare economies →</a><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
@@ -1032,9 +1038,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card c12 market-tape" data-desk="snapshot"><div class="tape" id="tape"><p class="empty">Loading indicators…</p></div></div>
     <div class="c6 market-stack">
     <section id="marketIndices" class="card market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
-      <div class="ch"><h2 id="marketEquitiesTitle">Regional index closes</h2><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Default order</option><option value="gain">Gainers since pre-war</option><option value="loss">Losers since pre-war</option><option value="recent">Latest close</option></select></div>
+      <div class="ch"><h2 id="marketEquitiesTitle">Regional index closes</h2><div class="tools market-tools"><label for="indexPeriod">Change</label><select class="btn sm" id="indexPeriod"></select><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Default order</option><option value="gain">Gainers since pre-war</option><option value="loss">Losers since pre-war</option><option value="recent">Latest close</option></select></div></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"><thead><tr><th scope="col">Index</th><th scope="col">Close · pts</th><th scope="col">vs pre-war</th></tr></thead><tbody><tr><td class="empty" colspan="3">Loading index closes…</td></tr></tbody></table></div>
-      <p class="note market-basis"><label for="indexPeriod">Compare closes</label> <select class="btn sm" id="indexPeriod"></select><br>Returns use verified closes. Pre-war uses the dated close on or before 27 Feb 2026.</p>
+      <p class="note market-basis" id="indexBasis"></p>
       <a class="market-expand" href="#markets/indices">All indices →</a>
     </section>
     <section class="card" id="marketInsights" data-desk="insight" aria-labelledby="marketInsightsTitle" hidden>
@@ -1055,12 +1061,13 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     </div>
     </div>
     <section class="card c6 market-panel" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
-      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities and dollar rates</h2><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
+      <div class="ch"><h2 id="marketCommoditiesTitle">Commodities and dollar rates</h2><div class="tools market-tools"><label for="commodityPeriod">Change</label><select class="btn sm" id="commodityPeriod"></select><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Commodity performance">
         <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
         <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
       </div>
-      <p class="note market-basis"><label for="commodityPeriod">Compare benchmarks</label> <select class="btn sm" id="commodityPeriod"></select><br>Pre-war uses the late-February daily reading or January monthly average.</p>
+      <p class="note market-basis" id="commodityBasis"></p>
+      <p class="note market-basis basis-key"><b>Futures, delayed</b> can still change today. <b>Futures settlement</b> is the day's official close. <b>Spot</b> is the price for delivery now. <b>Monthly average</b> is a whole month's mean, so it lags the market.</p>
       <a class="market-expand" href="#markets/commodities">All commodities and rates →</a>
       <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
     </section>
@@ -1076,7 +1083,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card c7" data-desk="markets"><div class="ch"><h2>Sovereign credit</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Sovereign credit markers"><table class="t" id="mkCredit"></table></div></div>
     <div class="card c5" data-desk="markets"><div class="ch"><h2>Aggregates and context</h2></div><ul class="list" id="mkAgg"></ul></div>
     </div></details>
-    <details class="card c12 market-detail" id="marketChokepoints"><summary>Chokepoint evidence</summary><div class="desk-resources"><div class="card" id="chokepointDetails" data-desk="snapshot"><div class="ch"><h2>Port and route status</h2></div><div class="portwatch" data-portwatch></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
+    <details class="card c12 market-detail" id="marketChokepoints"><summary>Shipping</summary><div class="desk-resources"><div class="card" id="chokepointDetails" data-desk="snapshot"><div class="ch"><h2>Port and route status</h2><p id="cpAssessed"></p></div><div class="portwatch" data-portwatch></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
 <section class="card risk-hormuz" aria-labelledby="riskHormuzTitle">
       <div class="watch-panel-head"><h2 id="riskHormuzTitle">Hormuz</h2><a class="more" href="#map/24h/shipping/26.3,56.3,5.5">Shipping map</a></div>
       <div class="pad" id="riskHormuz"><p class="mute">Loading corridor assessment…</p></div>
@@ -1223,7 +1230,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         <label>Country <select class="btn sm" id="nctry"></select></label>
         <label>Source type <select class="btn sm" id="nlab"></select></label>
         <label>Evidence <select class="btn sm" id="nevid"><option value="any">Any</option><option value="confirmed">Corroborated (2+ newsrooms)</option><option value="multi">Several independent outlets</option><option value="primary">Has a primary record</option></select></label>
-        <label class="news-check"><input type="checkbox" id="nHideAgg"> Hide aggregator relays</label>
+        <label class="news-check"><input type="checkbox" id="nHideAgg"> Hide reports that arrive only through Google News</label>
       </div>
       <div class="news-active" id="newsActive" aria-label="Active filters" hidden></div>
       <div class="since" id="since" hidden></div>
@@ -1265,11 +1272,11 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="reports" data-desk="reports" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Research archive</h1><p class="desk-caption">Interactive theatre dossiers and flagship deep dives live on <a href="#overview">Today</a>; use this archive to search all guides, reports and think-tank publications.</p></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
+    <div class="workspace-title"><h1 tabindex="-1">Research</h1><p class="desk-caption">Our deep dives and theatre guides, then research from other publishers.</p></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
   </header>
   <div class="reading-tools" id="libraryTools">
-    <input id="librarySearch" type="search" placeholder="Search titles, topics and publishers" aria-label="Search deep dives">
-    <select class="btn sm" id="libraryType" aria-label="Content type"><option value="all">All content</option><option value="reports">Published research</option><option value="guides">Theatre guides</option><option value="external">Other publications</option></select>
+    <input id="librarySearch" type="search" placeholder="Search titles, topics and publishers" aria-label="Search research">
+    <select class="btn sm" id="libraryType" aria-label="Content type"><option value="all">All content</option><option value="reports">Deep dives</option><option value="guides">Theatre guides</option><option value="external">Other publishers</option></select>
     <button class="btn sm" id="resetLibrary" type="button" hidden>Reset</button>
     <span id="libraryCount" role="status"></span>
   </div>
@@ -1283,9 +1290,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <p id="dossierStatus" class="note pad" role="status">Choose a theatre, enter a topic, or combine both.</p>
     <div id="dossierEvidence"></div>
   </details>
-  <div class="card guide-library" id="guideLibrary" hidden><p role="status">Loading Deep dives…</p></div>
+  <div class="card guide-library" id="guideLibrary" hidden><p role="status">Loading research…</p></div>
     <section class="card research-library" id="researchLibrary" hidden aria-labelledby="researchTitle">
-      <div class="ch"><h2 id="researchTitle">Research from other publications</h2><p id="researchCount"></p></div>
+      <div class="ch"><h2 id="researchTitle">Research from other publishers</h2><p id="researchCount"></p></div>
       <div class="filters">
         <select class="btn sm" id="researchPublisher" aria-label="Filter research by publication"><option value="">All publications</option></select>
         <span class="note" id="researchChecked"></span>
@@ -1317,8 +1324,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="review" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Feedback notes</h1><p>Questions about working assumptions, risk scores and forecasts.</p></div>
-    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method">Methodology</a><a class="btn sm" href="#review" aria-current="page">Feedback notes</a></nav>
+    <div class="workspace-title"><p class="section-label">Methodology</p><h1 class="sr-only" tabindex="-1">Feedback notes: questions about working assumptions, risk scores and forecasts</h1></div>
+    <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method">Standards</a><a class="btn sm" href="#review" aria-current="page">Feedback notes</a></nav>
   </header>
   <div class="card"><ul class="list" id="revList"><li class="empty">Loading…</li></ul></div>
 </section>
@@ -1330,27 +1337,29 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <button class="btn sm" data-scope="all" aria-pressed="true">All</button>
       <button class="btn sm" data-scope="watch" aria-pressed="false">Watching</button>
       <button class="btn sm" data-scope="high" aria-pressed="false">Level 4–5</button>
-      <button class="btn sm" data-scope="up" aria-pressed="false">Worsening</button>
+      <button class="btn sm" data-scope="moved" aria-pressed="false" title="Theatres whose level changed in the last 24 hours">Level changed, 24h</button>
+      <button class="btn sm" data-scope="up" aria-pressed="false" title="Theatres where the latest review found conditions getting worse">Worsening</button>
     </div>
   </header>
+  <p class="note th-how"><b>Level</b> is how severe conditions are now, 1 to 5, and when that last changed. <b>Direction</b> is what the latest review found: worsening, improving or unchanging. The two can differ. A level that rose yesterday reads "Unchanging" if today's review found no further move.</p>
   <div class="ths" id="thGrid"></div>
   <div class="desk-resources">
     <div class="card pad">
-      <p class="note" style="margin:0">Interactive theatre dossiers and <strong>Where views differ</strong> live in <a href="#overview">Today → Deep dives</a>. For the live interactive map, open the <a href="#map">Regional map →</a>.</p>
+      <p class="note" style="margin:0">Select a theatre for its assessment, the reports behind it and where accounts diverge. See them all on the <a href="#map">regional map →</a></p>
     </div>
   </div>
 </section>
 
 <section class="view" data-view="exposure" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Exposure lens</h1></div>
+    <div class="workspace-title"><h1 tabindex="-1">Exposure</h1></div>
   </header>
   <div id="exposureMount" data-mount="exposure"><p class="empty" data-a-fallback>The exposure lens is not available in this build.</p></div>
 </section>
 
 <section class="view" data-view="countries" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1><nav class="hub-country-toggle" aria-label="Country views"><a href="#scorecards">Risk scores</a><a href="#countries" aria-current="page">Economic data</a></nav></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
   </header>
   <div class="country-controls">
     <input type="search" id="countryQuery" placeholder="Country, code or currency" aria-label="Find country, code or currency">
@@ -1361,12 +1370,12 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <button class="btn sm" id="countryReset" hidden>Reset</button>
   </div>
   <div class="card scroll" tabindex="0" id="countryMatrix" role="region" aria-label="Country comparison"><table class="t"><thead id="countryHead"></thead><tbody id="cty"></tbody></table></div>
-  <p class="note" id="countryDates"></p>
+  <ul class="note source-notes" id="countryDates" aria-label="Sources and dates"></ul>
 </section>
 
 <section class="view" data-view="method" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 id="methodHeading" tabindex="-1">Methodology</h1></div>
+    <div class="workspace-title"><p class="section-label">Methodology</p><h1 class="sr-only" id="methodHeading" tabindex="-1">Methodology</h1></div>
     <nav class="workspace-subnav" aria-label="Methodology views"><a class="btn sm" href="#method" aria-current="page">Standards</a><a class="btn sm" href="#method/freshness">Data freshness</a><a class="btn sm" href="#method/sources">Sources</a><a class="btn sm" href="#method/about">About</a><a class="btn sm" href="trust/">Publisher coverage ↗</a><a class="btn sm" href="#review" id="privateReviewLink" hidden>Feedback notes</a></nav>
   </header>
   <section class="card about-card" id="aboutCard" aria-labelledby="aboutTitle">
@@ -1442,7 +1451,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 
 <section class="view" data-view="ask" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Ask about the region</h1><p>AI answers from public sources. Do not enter confidential information.</p></div>
+    <div class="workspace-title"><h1 tabindex="-1">Ask AI about the region</h1><p>AI answers from public sources. Do not enter confidential information.</p></div>
   </header>
   <div class="grid">
     <div class="card ask c8">
@@ -1566,45 +1575,45 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </script>
 <script src="country-risk.js?v=64790337"></script>
 <script src="taxonomy.js?v=11ff3a3f"></script>
-<script src="terminal-flow.js?v=9e60a53c"></script>
+<script src="terminal-flow.js?v=43f0dfc9"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=c5fdb841" defer onerror="this.remove()"></script>
 <script src="events.js?v=32f4deb2" defer onerror="this.remove()"></script>
-<script src="implications.js?v=55c9cfc5" defer onerror="this.remove()"></script>
+<script src="implications.js?v=c1066048" defer onerror="this.remove()"></script>
 <script src="tv.js?v=8eec490c" defer onerror="this.remove()"></script>
-<script src="exposure.js?v=be46d33f" defer onerror="this.remove()"></script>
+<script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=f32cf3fd"></script>
 <script src="news-evidence.js?v=3f7cac02"></script>
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=1465d902"></script>
 <script src="wire-clusters.js?v=76e1e017"></script>
-<script src="story-model.js?v=accae4e3"></script>
+<script src="story-model.js?v=1b4f2198"></script>
 <script src="site-data.js?v=2f8cae20"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=d64a5180"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
-<script src="news-triage.js?v=1d34723f"></script>
-<script src="news-state.js?v=201204e4"></script>
+<script src="news-triage.js?v=c36622bf"></script>
+<script src="news-state.js?v=decab5e1"></script>
 <script src="news-coverage.js?v=d2054310"></script>
-<script src="news-view.js?v=d08466a4"></script>
-<script src="story-reader.js?v=0efb4117"></script>
-<script src="briefings.js?v=cee5f5be"></script>
-<script src="theatre-guides.js?v=fb9b63d7"></script>
+<script src="news-view.js?v=4b1fa110"></script>
+<script src="story-reader.js?v=fc3fd8d4"></script>
+<script src="briefings.js?v=793689d0"></script>
+<script src="theatre-guides.js?v=81519aa6"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
 <script src="forecast-audit.js?v=ec243ad7"></script>
 <script src="following.js?v=cd56db6d"></script>
 <script src="market-chart.js?v=efce7945"></script>
 <script src="ask-evidence.js?v=b5f142fc"></script>
-<script src="market-observations.js?v=4ba7ed87"></script>
-<script src="commodities.js?v=b846e9b0"></script>
+<script src="market-observations.js?v=3aed123e"></script>
+<script src="commodities.js?v=d7a3f856"></script>
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=c916f28b"></script>
 <script src="map-data.js?v=ae71548e"></script>
 <script src="map.js?v=26ce828d"></script>
-<script src="today-hub.js?v=5cdf8702"></script>
+<script src="today-hub.js?v=ba447e6a"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=0cc7dd22" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
@@ -1676,15 +1685,16 @@ const RN=["Not assessed","Calm","Watch","Elevated","High","Active conflict"];
 const COVERAGE_WORDS={"Multiple families":"several independent outlets","Single family":"one group of outlets","Aggregators only":"news aggregators only","Insufficient evidence":"too little reporting to judge"};
 window.menaCoverageWords=label=>COVERAGE_WORDS[label]||String(label||"");
 const sev=MenaCountryRisk.band;
-const heatBg=v=>sev(v)===5?RC[5]:`color-mix(in srgb,${RC[sev(v)]} ${[0,30,32,34,34,40][sev(v)]}%,var(--panel))`;
-const heatInk=v=>sev(v)===5?RI[5]:"var(--ink)";
+const heatBg=v=>RC[sev(v)];
+const heatInk=v=>RI[sev(v)];
 const fmtT=t=>{const d=new Date(t);if(!isFinite(d))return String(t||"");const m=(Date.now()-d)/6e4;if(m>=0&&m<60)return Math.max(1,Math.round(m))+"m";if(m>=0&&m<1440)return Math.round(m/60)+"h";return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
 const fmtD=s=>{const str=String(s??"").trim();if(!str)return "";const m=str.match(/^(\d{4}-\d{2}-\d{2})(.*)$/);if(m){const d=new Date(m[1]+"T12:00:00");const span=m[2].match(/^\/(\d{1,2})$/);if(isFinite(d)&&span&&+span[1]>d.getDate()&&+span[1]<=31)return `${d.getDate()}–${+span[1]} ${d.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}`;if(isFinite(d)){const base=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});return m[2]?base+m[2]:base}}const d=new Date(str);return isFinite(d)?d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):esc(str)};
 const fmtP=s=>{s=String(s);if(/^\d{4}-\d{2}$/.test(s))return new Date(s+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"});return fmtD(s)};
 const fmtAgo=t=>{const s=fmtT(t);return /[a-z]{3}/i.test(s)?"on "+s:s+" ago"};
 const isoT=t=>{const d=new Date(t);return isFinite(d)?d.toISOString().replace("T"," ").slice(0,16)+" UTC":""};
-const toastUndo=(m,onUndo,ms=10000)=>{const t=document.createElement("div");t.className="toast toast-undo";t.setAttribute("role","status");const msg=document.createElement("span");msg.textContent=m;const b=document.createElement("button");b.type="button";b.className="toast-act";b.textContent="Undo";b.addEventListener("click",()=>{t.remove();onUndo()});t.append(msg,b);(document.querySelector(".desk-dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),ms);return t};
-const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;(document.querySelector(".desk-dialog[open]")||document.body).appendChild(t);setTimeout(()=>t.remove(),4200)};
+const toastHost=()=>document.querySelector(".desk-dialog[open]")||document.querySelector(".reader-sheet #storyReader:not([hidden])")||document.body;
+const toastUndo=(m,onUndo,ms=10000)=>{const t=document.createElement("div");t.className="toast toast-undo";t.setAttribute("role","status");const msg=document.createElement("span");msg.textContent=m;const b=document.createElement("button");b.type="button";b.className="toast-act";b.textContent="Undo";b.addEventListener("click",()=>{t.remove();onUndo()});t.append(msg,b);toastHost().appendChild(t);setTimeout(()=>t.remove(),ms);return t};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;toastHost().appendChild(t);setTimeout(()=>t.remove(),4200)};
 const WEP=[[95,"Almost certain"],[80,"Very likely"],[55,"Likely"],[45,"Roughly even chance"],[20,"Unlikely"],[5,"Very unlikely"],[1,"Almost no chance"]];
 const wepIdx=p=>{const n=Math.max(1,Math.min(99,Number(p)||0));const i=WEP.findIndex(w=>n>=w[0]);return i<0?WEP.length-1:i};
 const wep=p=>WEP[wepIdx(p)][1];
@@ -1736,24 +1746,42 @@ let prevVisit=store.get("menaLastVisit",null);
 if(!prevVisit){prevVisit=Date.now()-12*3600e3;store.set("menaLastVisit",prevVisit)}
 const isNew=t=>prevVisit&&new Date(t).getTime()>prevVisit;
 const itemKey=x=>x?.url||((x?.t||"")+"|"+(x?.title||""));
-/* Read and saved stories (news-triage.js): read keeps up to 2000 hashed keys (eventId, else URL), saved keys by eventId with URL fallback. Older menaRead and menaSaved entries are migrated on load. */
+/* Read and saved stories (news-triage.js): read keeps up to 2000 hashed keys (eventId, else URL), saved keeps a copy of each story so it outlives the wire. Older menaRead and menaSaved entries are migrated on load. */
 const triageIo=key=>({load:()=>store.get(key,[]),save:v=>store.set(key,v)});
 const triageId=row=>row?cachedFeedEventId(row):"";
-const readStore=window.MenaNewsTriage.createRead({...triageIo("menaRead"),idOf:triageId}),savedStore=window.MenaNewsTriage.createSaved({...triageIo("menaSaved"),idOf:triageId});
+const readStore=window.MenaNewsTriage.createRead({...triageIo("menaRead"),idOf:triageId}),savedStore=window.MenaNewsTriage.createSaved({...triageIo("menaSaved"),idOf:triageId,
+  loadCopies:()=>store.get("menaSavedCopies",{}),saveCopies:v=>{try{localStorage.setItem("menaSavedCopies",JSON.stringify(v));return true}catch(e){return false}}});
 let readVersion=0;
 const isRead=x=>readStore.has(x),isSaved=x=>savedStore.has(x);
 const markRead=x=>{if(readStore.add(x))readVersion++};
 const markReadMany=rows=>{if(readStore.add(rows))readVersion++};
 const markUnread=rows=>{if(readStore.remove(rows))readVersion++};
-const toggleSaved=x=>savedStore.toggle(x);
+const withSummary=c=>({...c,summary:window.MenaStorySummary?.forRows(c.items,c.lead)||null});
+function toggleSaved(x){
+  if(isSaved(x)){const entry=savedStore.take(x);return {on:false,undo:()=>savedStore.putBack(entry)}}
+  const c=wireEvents().find(c=>c.items.includes(x));
+  return {on:savedStore.toggle(x,c&&withSummary(c)),stored:savedStore.stored()};
+}
+/* Refresh the copies of saved stories whenever the wire, the story index or the summaries change. */
+function syncSaved(write=true){
+  if(savedStore.size()&&news.length)savedStore.sync(wireEvents(),{write,resolve:key=>feedEvent(key)?.eventId||"",summaryOf:c=>withSummary(c).summary});
+}
+/* A stored copy as a story. The editorial rules still apply to it, as they do to the wire. */
+function savedStory({key,copy}){
+  const items=copy.items.flatMap(x=>safeUrl(x.url)?retainNews({...x,savedKey:key}):[]);
+  return items.length?[{items,lead:items[0],kept:{at:copy.at,summary:copy.summary,total:copy.total}}]:[];
+}
+const savedCopy=ref=>{const hit=!siteFeed?.curatedOnly&&savedStore.find(ref,url=>canonicalWireUrl(url)||url);return hit?savedStory(hit)[0]||null:null};
+const keptStories=()=>siteFeed?.curatedOnly?[]:savedStore.offWire().flatMap(savedStory).sort((a,b)=>Date.parse(b.lead.t)-Date.parse(a.lead.t));
+addEventListener("storage",e=>{if(e.key==="menaSaved"||e.key==="menaSavedCopies"){savedStore.reload();syncSaved(false);if(curView()==="wires")NV.render()}});
 
 /* ---------- navigation ---------- */
 const WORKSPACES=[
   {home:"overview",label:"Today"},
   {home:"wires",label:"News",sections:[["wires","News wire"],["situation","Situation timeline"],["signals","Open sources"]]},
   {home:"scenarios",label:"Analysis",sections:[
-    ["scenarios","Scenarios"],["scorecards","Country risk"],["theatres","Theatres"],["exposure","Exposure"],
-    ["brief","Daily brief"],["reports","Deep dives"],["countries","Country data"]
+    ["scenarios","Scenarios"],["theatres","Theatres"],["exposure","Exposure"],
+    ["scorecards","Country risk"],["countries","Country data"],["brief","Daily brief"],["reports","Research"]
   ]},
   {home:"markets",label:"Markets"},
   {home:"map",label:"Map",hidden:true},
@@ -1795,7 +1823,7 @@ function renderNav(){
           picker.className="btn sm";
           picker.setAttribute("aria-label","Analysis section");
           const labels=new Map(group.sections);
-          for(const [name,keys] of [["Outlook",["scenarios","theatres","exposure"]],["Countries",["scorecards","countries"]],["Research",["brief","reports"]]]){
+          for(const [name,keys] of [["Outlook",["scenarios","theatres","exposure"]],["Countries",["scorecards","countries"]],["Publications",["brief","reports"]]]){
             const options=document.createElement("optgroup");
             options.label=name;
             for(const key of keys)options.append(new Option(labels.get(key),key));
@@ -1806,9 +1834,12 @@ function renderNav(){
           const tabs=document.createElement("nav");
           tabs.className="analysis-tabs";
           tabs.setAttribute("aria-label","Analysis sections");
-          tabs.innerHTML=group.sections.map(([key,name])=>`<a href="#${key}"${key===id?' aria-current="page"':""}>${esc(name)}</a>`).join("");
-          row.append(tabs,picker);
-          if(id==="scenarios")row.append($("scPick"));
+          const starts=["scorecards","brief"];
+          tabs.innerHTML=group.sections.map(([key,name])=>`<a href="#${key}"${key===id?' aria-current="page"':""}${starts.includes(key)?" data-group-start":""}>${esc(name)}</a>`).join("");
+          const label=document.createElement("p");
+          label.className="section-label";
+          label.textContent=group.label;
+          row.append(label,tabs,picker);
           header.prepend(row);
           continue;
         }
@@ -1816,7 +1847,7 @@ function renderNav(){
         navRow.className="workspace-subnav section-nav";
         navRow.setAttribute("aria-label",group.label+" sections");
         navRow.innerHTML=group.sections.map(([key,name])=>navLink(key,name,{badge:key==="alerts"?"alerts":""})).join("");
-        header.insertBefore(navRow,header.querySelector(":scope > .workspace-controls, :scope > #scPick"));
+        header.insertBefore(navRow,header.querySelector(":scope > .workspace-title").nextSibling);
       }
     }
   }
@@ -1871,7 +1902,8 @@ const marketLinks=Array.from($("marketNav").children);
 for(const link of marketLinks)$("marketPicker").add(new Option(link.textContent,link.hash));
 $("marketPicker").onchange=e=>{location.hash=e.target.value};
 function showMarketSection(parts){
-  const requested=parts[0]==="commodities"||parts[1]==="chart"?"commodities":parts[1];
+  const aliases={shipping:"chokepoints",fiscal:"breakevens",credit:"breakevens",equities:"indices"};
+  const requested=parts[0]==="commodities"||parts[1]==="chart"?"commodities":aliases[parts[1]]||parts[1];
   const active=marketLinks.find(a=>a.hash==="#markets/"+requested)||marketLinks[0];
   const section=active.hash.split("/")[1]||"overview";
   $("marketNav").closest(".view").dataset.market=section;
@@ -2045,9 +2077,16 @@ let brentFailed=false;
 const brentRef=()=>{
   const o=fiscalBrent;if(!o?.point||!Number.isFinite(o.point[1]))return null;
   const [date,value]=o.point,label=o.sourceLabel||"Yahoo Finance";
-  return {date,value,label,retained:o.retained,checkedAt:o.checkedAt,text:"$"+value.toFixed(2),note:label+", "+fmtD(date)+(o.retained?" · Retained":""),url:o.url};
+  return {date,value,label,retained:o.retained,checkedAt:o.checkedAt,text:"$"+value.toFixed(2),note:brentBasis(o)+", "+label,url:o.url};
 };
-window.MenaBrentRef=()=>{const r=brentRef();return r?{value:r.value,note:r.note}:null};
+/* What the one Brent figure is: a delayed futures quote with its contract and time, or a settlement with its date. */
+function brentBasis(o=fiscalBrent){
+  if(!o?.point)return "";
+  const kept=o.retained||o.live?.retained?" · retained":"";
+  return o.live?`${o.live.contract||"front-month"} futures, delayed quote ${MenaObservations.quoteTime(o.live.at*1000)}${kept}`
+    :`futures, settled ${fmtD(o.point[0])}${kept}`;
+}
+window.MenaBrentRef=()=>{const r=brentRef();return r?{value:r.value,note:r.note,basis:brentBasis()}:null};
 function brentKpi(x){
   const r=brentRef(),base={...x,id:"brent",label:"Brent futures",unit:"$/bbl",source:"Yahoo Finance",url:r?.url,delta:"",note:"",tone:"neutral",observedAt:"",quoteDate:"",asOf:"",date:""};
   if(!r)return {...base,value:"–",spark:[]};
@@ -2650,6 +2689,7 @@ function renderDataUpdates() {
     ...Object.entries(scenSets).map(([id,set])=>["#scenarios?set="+encodeURIComponent(id),SCSHORT[id]||set.title,"Assessed",set.asOf,2*DAY,"Daily assessment target"]),
     ["#scorecards","Country risk scores","Assessed",score?.asOf,MenaProv.THRESHOLDS.scores,"Every five days"],
     ["#countries","Country profiles","Oldest profile",Object.values(profiles).map(row=>Date.parse(row.asOf)).filter(Number.isFinite).sort((a,b)=>a-b).map(t=>new Date(t).toISOString().slice(0,10))[0],Infinity,"As reviewed"],
+    ["#countries","Country economy figures","IMF outlook",imfData&&imfData.vintage+"-01",Infinity,"April and October"],
     ["#markets","Gulf equities","Latest close",latestEquityDate(),4*DAY,"As sourced"],
     ["#markets","Commodities","Source check",commodityCheckedAt,30*HOUR,"Twice daily; observation dates vary"],
     ["#markets","Geoeconomic calendar","Checked",events?.checkedAt,12*HOUR,"Every six hours"],
@@ -2657,7 +2697,7 @@ function renderDataUpdates() {
     ["#markets/chokepoints","IMF PortWatch","Week ending",portChecks?.through,10*DAY,
       !portChecks?"Hourly checks":!portChecks.ok||Date.now()-Date.parse(portChecks.checked)>3*HOUR?"Delayed · Last available":"Weekly totals · Checked hourly"],
     ["#wires","Research","Checked",siteResearch?.checkedAt,6*HOUR,"Every two hours"],
-    ["#reports","Deep dives","Published",reports[0]?.date,Infinity,"When published"],
+    ["#reports","Research: deep dives","Published",reports[0]?.date,Infinity,"When published"],
     ["#tv","TV metadata","Checked",siteTV?.updated,24*HOUR,"Streams live; metadata checked separately"],
   ];
   const html=items.map(([href,title,label,stamp,limit,cadence])=>{
@@ -2683,7 +2723,8 @@ function renderChoke(){/* Chokepoint notes stop showing once they are more than 
     return `<li><a href="${paths[id]}"><b>${name}</b><span class="corridor-status" data-status="${esc(status)}">${esc(status)}</span></a>
       ${c?.figure?`<p>${esc(c.figure)}</p>`:""}</li>`;
   }).join("");
-  $("cpLadder").innerHTML=Object.keys(names).filter(k=>C[k]).map(k=>{const c=C[k],cur=c.ladder||"";return `<div class="cprow"><div><b>${names[k]}</b><div class="mute">${c.since?"Since "+esc(fmtD(c.since)):""}</div><div class="hstrip">${arr(c.history).map(x=>`<i title="${esc(fmtD(x.d))}: ${esc(x.level)} — ${esc(x.why)}" style="background:${RC[LADN[x.level]||0]}"></i>`).join("")}<span>${arr(c.history).length} logged</span></div></div><div><div class="ladder" role="img" aria-label="Status ${esc(cur)}">${LAD.map(l=>`<span class="${l===cur?"on":""}" style="--c:${RC[LADN[l]]};--ci:${RI[LADN[l]]}">${l}</span>`).join("")}</div><p style="margin-top:6px">${esc(c.figure||"")}</p>${c.insurance?`<p class="t-meta" style="margin-top:6px"><b>Insurance:</b> ${esc(c.insurance.t)}${c.insurance.stale?' <span class="stale">STALE</span>':""} ${safeUrl(c.insurance.url)?`<button class="fn" data-url="${esc(c.insurance.url)}" data-title="Insurance">[src]</button>`:""}</p>`:""}${c.diversion?`<p class="t-meta" style="margin-top:4px"><b>Diversion:</b> ${esc(c.diversion.t)}</p>`:""}</div><div><ul>${arr(c.criteria).map(x=>`<li>${esc(x.t)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(names[k])}" aria-label="Source for ${esc(names[k])}">Source ↗</button>`:""}</li>`).join("")}</ul></div></div>`}).join("")||`<p class="empty">No chokepoint data yet.</p>`;
+  $("cpAssessed").textContent=snap?.chokepointsAssessedAt?"Route status reviewed "+fmtD(String(snap.chokepointsAssessedAt).slice(0,10)):"";
+  $("cpLadder").innerHTML=Object.keys(names).filter(k=>C[k]).map(k=>{const c=C[k],cur=c.ladder||"";return `<div class="cprow"><div><b>${names[k]}</b><div class="mute">${c.since?esc(cur)+" since "+esc(fmtD(c.since)):""}</div></div><div><div class="ladder" role="img" aria-label="Status ${esc(cur)}">${LAD.map(l=>`<span class="${l===cur?"on":""}" style="--c:${RC[LADN[l]]};--ci:${RI[LADN[l]]}">${l}</span>`).join("")}</div><p style="margin-top:6px">${esc(c.figure||"")}</p>${c.insurance?`<p class="t-meta" style="margin-top:6px"><b>Insurance:</b> ${esc(c.insurance.t)}${c.insurance.stale?' <span class="stale" title="No newer figure has been found">Older figure</span>':""} ${safeUrl(c.insurance.url)?`<button class="fn" data-url="${esc(c.insurance.url)}" data-title="Insurance" aria-label="Source for the insurance figure">Source ↗</button>`:""}</p>`:""}${c.diversion?`<p class="t-meta" style="margin-top:4px"><b>Diversion:</b> ${esc(c.diversion.t)}</p>`:""}</div><div class="cp-files">${arr(c.criteria).length?`<details class="cp-evidence"><summary>Evidence for this status <span class="mute">${arr(c.criteria).length} ${arr(c.criteria).length===1?"report":"reports"}</span></summary>`:""}<ul>${arr(c.criteria).map(x=>`<li>${esc(x.t)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(names[k])}" aria-label="Source for ${esc(names[k])}">Source ↗</button>`:""}</li>`).join("")}</ul>${arr(c.criteria).length?"</details>":""}${arr(c.history).length?`<details class="cp-evidence"><summary>Status history <span class="mute">${arr(c.history).length} dated ${arr(c.history).length===1?"entry":"entries"}</span></summary><ul>${arr(c.history).slice().reverse().map(x=>`<li><i class="cp-dot" style="background:${RC[LADN[x.level]||0]}" aria-hidden="true"></i><b>${esc(x.level)}</b> on ${esc(fmtD(x.d))}: ${esc(x.why)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(names[k])}" aria-label="Source for the ${esc(fmtD(x.d))} status">Source ↗</button>`:""}</li>`).join("")}</ul></details>`:""}</div></div>`}).join("")||`<p class="empty">No chokepoint data yet.</p>`;
   const tr=snap?.transits;$("trHolder").hidden=!(tr&&arr(tr.sources).length);if($("trSum"))$("trSum").textContent=`Transits by source (${arr(tr?.sources).length})`;$("trNote").textContent=tr?.note||"";$("trTable").innerHTML=tr?`<thead><tr><th>Source</th><th>Scope</th><th>Latest</th><th>vs own baseline</th></tr></thead><tbody>${arr(tr.sources).map(x=>`<tr><td>${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}${x.via?`<div class="mute">${esc(x.via)}</div>`:""}</td><td>${esc(x.scope)}</td><td><b>${esc(x.value)}</b> <span class="mute">${esc(x.unit)}</span></td><td>${x.pct!=null?`<div style="display:flex;gap:6px;align-items:center"><div style="width:80px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 18%,transparent)"><div style="width:${Math.min(100,x.pct)}%;height:8px;border-radius:4px;background:var(--bad)"></div></div><span>${esc(x.pct)}% of ${esc(x.baseline)}</span></div>`:'<span class="mute">no own baseline published</span>'}</td></tr>`).join("")}</tbody>`:""}
 let events=null,calendarPending=null,calendarFailed=false,calendarLastFetch=0;
 const DAY_MS=864e5;
@@ -2825,7 +2866,7 @@ function citedBreakeven(id){
 function renderBreakevens(){
   const table=$("mkBreakeven"),brent=fiscalBrent?.point?.[1];
   const vintage=fiscalData?fmtP(fiscalData.vintage):"";
-  const spot=Number.isFinite(brent)?`Brent futures $${brent.toFixed(2)}/bbl · ${fmtD(fiscalBrent.point[0])}${fiscalBrent.status==="Latest published observation"?"":" · "+fiscalBrent.status}`:"Brent price unavailable";
+  const spot=Number.isFinite(brent)?`Brent $${brent.toFixed(2)}/bbl · ${brentBasis()}${fiscalBrent.status==="Latest published observation"||fiscalBrent.retained?"":" · "+fiscalBrent.status}`:"Brent price unavailable";
   $("mkBeSub").textContent=(fiscalData?`${fiscalData.year} IMF projections · ${vintage} vintage · `:"")+spot;
   table.innerHTML=`<thead><tr><th scope="col">Exporter</th><th scope="col">Projected fiscal breakeven</th>
     <th scope="col">Brent vs. breakeven</th><th scope="col">Source</th></tr></thead><tbody>`+EXPORTERS_LIST.map(([id,name])=>{
@@ -2846,7 +2887,7 @@ function renderBeChart(brent,vintage){const box=$("mkBeChart");if(!box)return;
   const rows=EXPORTERS_LIST.map(([id,name])=>({id,name,be:citedBreakeven(id)})).filter(r=>r.be).sort((a,b)=>b.be.val-a.be.val);
   if(!rows.length||!Number.isFinite(brent)){box.innerHTML="";return}
   const mx=Math.max(brent,...rows.map(r=>r.be.val))*1.08,pos=v=>(v/mx*100).toFixed(1)+"%",over=rows.filter(r=>r.be.val>brent);
-  box.innerHTML=`<p class="be-key">Line: Brent futures $${brent.toFixed(2)}/bbl, ${esc(fmtD(fiscalBrent.point[0]))}. Hatched bars: breakeven above Brent.</p><div role="img" aria-label="${esc(`Fiscal breakeven oil price by exporter, IMF ${vintage} vintage, against Brent futures $${brent.toFixed(2)}. Above Brent: ${over.map(r=>r.name).join(", ")||"none"}.`)}">${rows.map(r=>`<div class="be-row"><span>${esc(r.name)}</span><div class="be-track"><i class="be-bar${r.be.val>brent?" over":""}" style="inline-size:${pos(r.be.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div><b class="num">$${r.be.val.toFixed(0)}${r.be.val>brent?'<span class="be-above"> · above Brent</span>':""}</b></div>`).join("")}</div>`}
+  box.innerHTML=`<p class="be-key">Line: Brent $${brent.toFixed(2)}/bbl, ${esc(brentBasis())}. Hatched bars: breakeven above Brent.</p><div role="img" aria-label="${esc(`Fiscal breakeven oil price by exporter, IMF ${vintage} vintage, against Brent futures $${brent.toFixed(2)}. Above Brent: ${over.map(r=>r.name).join(", ")||"none"}.`)}">${rows.map(r=>`<div class="be-row"><span>${esc(r.name)}</span><div class="be-track"><i class="be-bar${r.be.val>brent?" over":""}" style="inline-size:${pos(r.be.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div><b class="num">$${r.be.val.toFixed(0)}${r.be.val>brent?'<span class="be-above"> · above Brent</span>':""}</b></div>`).join("")}</div>`}
 let mk=null;const pct=v=>v==null||!isFinite(Number(v))?'<span class="mute">—</span>':`<span class="t-data ${Number(v)<0?"pct-neg":"pct-pos"}">${Number(v)>0?"+":""}${Number(v).toFixed(1)}%</span>`;
 const num=v=>v==null?'<span class="mute">—</span>':`<span class="t-data">${Number(v).toLocaleString("en-GB",{maximumFractionDigits:2})}</span>`;
 // Session status, previous close and the pre-war anchor come from the collector.
@@ -2916,8 +2957,11 @@ function renderIndices(){
     const comparison=quote.last&&MenaObservations.comparison(series,period);
     return {...quote,base:comparison?.base,move:comparison?.change,source:series.sources[comparison?.base?.[0]]};
   });
-  $("indexOrder").options[1].textContent="Gainers for selected period";
-  $("indexOrder").options[2].textContent="Losers for selected period";
+  $("indexOrder").options[1].textContent="Biggest gains first";
+  $("indexOrder").options[2].textContent="Biggest falls first";
+  $("indexBasis").textContent=MenaObservations.periodNote(period,"close")+" Verified closes only. A dash means one of the two is missing.";
+  /* The 1D move Today shows stays in view whichever longer period is chosen. */
+  const daily=period!=="1";
   const asOf=new Date().toISOString().slice(0,10);
   if(order==="recent")rows.sort((a,b)=>(b.last?.[0]||"").localeCompare(a.last?.[0]||""));
   if(order==="gain"||order==="loss")rows.sort((a,b)=>{
@@ -2926,15 +2970,16 @@ function renderIndices(){
   });
 
   const label=MenaObservations.horizons.find(([id])=>id===period)?.[1]||"Pre-war";
-  $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Close · pts</th><th scope="col">${label==="Pre-war"?"vs pre-war":label+" return"}</th></tr></thead><tbody>`+
-    (rows.length?rows.map(({row,last:latest,base,move,source})=>{
+  $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Close · pts</th>${daily?'<th scope="col" class="idx-day">1D</th>':""}<th scope="col">${label==="Pre-war"?"vs pre-war":label+" return"}</th></tr></thead><tbody>`+
+    (rows.length?rows.map(({row,last:latest,prev,daily:day,base,move,source})=>{
       const label=row.closeSource||"Source unavailable";
       const old=latest&&missedSessions(row.id,latest[0],asOf)>1;
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button>
           <small>${link(row.closeUrl,label)}</small></th>
         <td class="num">${num(row.value)}<small>${esc(fmtP(row.date))}${!latest?' <span class="age-badge">Unverified</span>':old?' <span class="age-badge">Older close</span>':""}</small></td>
+        ${daily?`<td class="num idx-day">${latest&&prev?equityChange(day)+`<small>vs ${esc(fmtD(prev[0]))}</small>`:"—"}</td>`:""}
         <td class="num">${pct(move)}${base&&latest?`<small>${link(source?.url,fmtD(base[0]))}</small>`:""}</td></tr>`;
-    }).join(""):'<tr><td class="empty" colspan="3">Equity data unavailable.</td></tr>')+"</tbody>";
+    }).join(""):`<tr><td class="empty" colspan="${daily?4:3}">Equity data unavailable.</td></tr>`)+"</tbody>";
 }
 /* Today's compact market monitor: each index's latest close and its move on the close before it.
    A close is stale once its exchange has missed more than one session up to the newest close on the board (UAE
@@ -3236,12 +3281,13 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("scDate").classList.toggle("stale-flag",["dated","unknown"].includes(MenaProv.stale("scenarios",s.asOf)));
   $("scJump").innerHTML=cs.map((c,i)=>`<button type="button" data-case-index="${i}">${esc(c.name)} <b>${esc(c.prob)}%</b></button>`).join("");
   $("scMethod").textContent=valid
-    ? "These are automated judgments based on the assumptions and signposts below, without human review. The weights total 100%. Confidence describes the evidence. Small percentage differences may not be meaningful."
+    ? "Automated judgments from the assumptions and signposts below, without human review. The cases total 100%. A difference of a few points may not be meaningful."
     : "Estimates unavailable. Each weight must be between 0% and 100% and the set must total 100%.";
   $("scJump").hidden=!valid;
+  $("scBands").textContent=probabilityBands.map(([word,range])=>word.toLowerCase()+" "+range).join(", ")+".";
   $("scMethod").classList.toggle("stale-flag",!valid);
   $("scState").innerHTML=s.currentState?stateHtml(s.currentState):"";$("scState").hidden=!s.currentState;
-  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Model estimate">${esc(c.prob)}%</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
+  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
   $("impact").innerHTML=imp.length?`<thead><tr><th>Exposure</th>${imp.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${imp.map(c=>`<td data-label="${esc(c.name)}">${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No impact notes yet.</td></tr></tbody>`;
@@ -3380,10 +3426,48 @@ function renderScore(){const s=score;if(!s){assessmentDate($("scoreDate"),"score
   const sorted=[...cs].sort((a,b)=>sortKey==="name"?String(a.name).localeCompare(b.name):(Number(b[sortKey])||0)-(Number(a[sortKey])||0));
   if(!cs.find(c=>c.id===selC))selC=rk[0]?.id;cmpSel=cmpSel.filter(id=>cs.find(c=>c.id===id));
   const th=(k,n)=>`<th ${k==="name"?'class="cn"':""} ${sortKey===k?`aria-sort="${k==="name"?"ascending":"descending"}"`:""}><button data-k="${k}">${n}</button></th>`;
-  $("heat").innerHTML=`<thead><tr>${th("name","Country")}${th("overall","Overall")}${columns.map(k=>th(k,DN[k]||k)).join("")}${scoreHist()?"<th>Trend</th>":""}</tr></thead><tbody>${sorted.map(c=>`<tr><td class="cn"><span style="display:flex;align-items:center;gap:6px;padding-left:4px"><input type="checkbox" data-cmp="${esc(c.id)}" ${cmpSel.includes(c.id)?"checked":""} aria-label="Compare ${esc(c.name)}"><button data-c="${esc(c.id)}" aria-pressed="${c.id===selC}" title="Open full profile">${esc(c.name)}</button></span></td><td class="ov" data-band="${MenaCountryRisk.band(c.overall)}" title="${MenaCountryRisk.label(c.overall)}" style="background:${heatBg(c.overall)};color:${heatInk(c.overall)}">${c.overall.toFixed(1)}</td>${columns.map(k=>`<td class="risk-cell" data-band="${MenaCountryRisk.band(c[k])}" title="${MenaCountryRisk.label(c[k])}" style="--risk-color:${RC[sev(c[k])]}">${esc(c[k]??"—")}</td>`).join("")}${scoreHist()?`<td style="background:none">${arrowT(c.trend)}</td>`:""}</tr>`).join("")}</tbody>`;
+  $("heat").innerHTML=`<thead><tr>${th("name","Country")}${th("overall","Overall")}${columns.map(k=>th(k,DN[k]||k)).join("")}${scoreHist()?'<th class="chg">Change</th>':""}</tr></thead><tbody>${sorted.map(c=>`<tr><td class="cn"><span style="display:flex;align-items:center;gap:6px;padding-left:4px"><input type="checkbox" data-cmp="${esc(c.id)}" ${cmpSel.includes(c.id)?"checked":""} aria-label="Compare ${esc(c.name)}"><button data-c="${esc(c.id)}" aria-pressed="${c.id===selC}" title="Open full profile">${esc(c.name)}</button></span></td><td class="ov" data-band="${MenaCountryRisk.band(c.overall)}" title="${MenaCountryRisk.label(c.overall)}" style="background:${heatBg(c.overall)};color:${heatInk(c.overall)}">${c.overall.toFixed(1)}</td>${columns.map(k=>`<td class="risk-cell" data-band="${MenaCountryRisk.band(c[k])}" title="${MenaCountryRisk.label(c[k])}" style="--risk-color:${RC[sev(c[k])]};--risk-ink:${RI[sev(c[k])]}">${esc(c[k]??"—")}</td>`).join("")}${scoreHist()?`<td class="chg">${moved(c)||'<span class="mute" title="No earlier assessment">n/a</span>'}</td>`:""}</tr>`).join("")}</tbody>`;
+  renderRiskKey(columns,dates);
+  renderRiskPlot(sorted,columns,moved);
   $("scoreKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("skac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
   $("scoreConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}</div><dl class="kv"><dt>Lowest confidence</dt><dd>${esc(cs.filter(c=>c.confidence==="low").map(c=>c.name).join(", ")||"None")}</dd><dt>Latest change</dt><dd>${esc(arr(s.changes).slice(-1)[0]?.text||"—")}</dd></dl>${reviewNoteHtml(s)}`;
   renderProfile();renderCompare();drawScoreHist();renderAnchors();renderC()}
+/* The key sits above the table so a first look already has the bands, what a change is measured from and what a click does. */
+function renderRiskKey(columns,dates){
+  const {ceilings,label}=MenaCountryRisk;
+  $("riskScale").innerHTML=ceilings.map((max,i)=>{
+    const from=i?(ceilings[i-1]+.1).toFixed(1):"1";
+    return `<li style="background:${RC[i+1]};color:${RI[i+1]}"><b>${esc(label(max))}</b> <span>${from}–${max}</span></li>`;
+  }).join("");
+  const single=columns.length===1&&dims().length>1;
+  const since=dates.size===1?" Change is the move in the overall score since "+fmtD([...dates][0])+".":scoreHist()?" Change is the move in the overall score since the previous assessment.":"";
+  $("riskHow").textContent=(single?DN[columns[0]]+" is one of six dimensions, each scored 1 to 10.":"Overall is the weighted average of six dimensions, each scored 1 to 10.")+since+" Select a name to open its profile, or tick up to four to compare.";
+}
+let riskView=store.get("menaRiskView","table")==="chart"?"chart":"table";
+/* The same scores as positions on one 1–10 axis. The line spans a country's lowest and highest dimension. */
+function renderRiskPlot(rows,columns,moved){
+  const chart=riskView==="chart",one=columns.length===1,key=one?columns[0]:"overall";
+  $("riskPlot").hidden=!chart;
+  $("heat").parentElement.hidden=chart;
+  for(const button of $("riskView").children)button.setAttribute("aria-pressed",String(button.dataset.riskView===riskView));
+  if(!chart)return;
+  const at=v=>(Math.min(10,Math.max(1,v))-1)/9*100;
+  const ordered=[...rows].sort((a,b)=>(Number(b[key])||0)-(Number(a[key])||0));
+  $("riskPlot").innerHTML=`<p class="note">${one?`Dot: ${esc(DN[key]||key)} score.`:"Dot: overall score. Line: the country's lowest to highest dimension."} Vertical lines mark the band limits.</p>
+    <div class="rp-row rp-axis" aria-hidden="true"><span></span><div class="rp-ticks">${[1,...MenaCountryRisk.ceilings].map(v=>`<i style="left:${at(v)}%">${v}</i>`).join("")}</div><span></span></div>
+    <ol>${ordered.map(c=>{
+      const value=Number(c[key]),scores=dims().map(k=>Number(c[k])).filter(Number.isFinite),low=Math.min(...scores),high=Math.max(...scores);
+      const extremes=v=>dims().filter(k=>Number(c[k])===v).map(k=>DN[k]||k).join(", ");
+      const tip=`${c.name}: ${value.toFixed(1)}, ${MenaCountryRisk.label(value)}`+(one?"":`. Lowest ${low} (${extremes(low)}), highest ${high} (${extremes(high)})`);
+      return `<li class="rp-row" title="${esc(tip)}"><button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id===selC}">${esc(c.name)}</button><div class="rp-track">${[...MenaCountryRisk.ceilings].slice(0,-1).map(v=>`<s style="left:${at(v)}%"></s>`).join("")}${one?"":`<i class="rp-range" style="left:${at(low)}%;width:${at(high)-at(low)}%"></i>`}<i class="rp-dot" style="left:${at(value)}%"></i></div><span class="rp-value"><b>${value.toFixed(1)}</b> ${one?"":moved(c)}</span><span class="sr-only">${esc(tip)}</span></li>`;
+    }).join("")}</ol>`;
+}
+$("riskView").addEventListener("click",e=>{
+  const button=e.target.closest("[data-risk-view]");
+  if(!button)return;
+  riskView=button.dataset.riskView;store.set("menaRiskView",riskView);renderScore();
+});
+$("riskPlot").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){selC=b.dataset.c;renderScore();openCountry(selC)}});
 /* The headlines card under a country profile follows that country; the menu can still widen it to All countries. */
 let ovCtryFor=null;
 function followProfileCountry(id){if(id===ovCtryFor)return;ovCtryFor=id;if(!CNAME[id])return;ovCtry=id;renderTopNews()}
@@ -3405,19 +3489,19 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
   $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div>${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?`<p class="note">${esc(score.method)} · ${esc(score.review?.by)}</p>${reviewLinks(c.reviewSources)}`:""}`;
   $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
   const why=c.why||{},src=c.src||{};$("dimt").innerHTML=`<thead><tr><th>Dimension</th><th class="sc">Score</th><th>Rationale</th></tr></thead><tbody>${D.map(k=>`<tr><td>${DN[k]||k}</td><td class="sc"><span style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k])}</span></td><td>${c.basisDates?.[k]?`<div class="mute">${arr(c.revisedDimensions).includes(k)?"Changed":arr(c.restatedDimensions).includes(k)?"Held":"Retained"} · Basis ${esc(c.basisDates[k])}</div>`:""}${esc(why[k]||"—")}${safeUrl(src[k])?` <button class="fn" data-url="${esc(src[k])}" data-title="${esc(c.name+": "+(DN[k]||k))}" aria-label="Source for ${esc(c.name)} · ${esc(DN[k]||k)}">Source ↗</button>`:' <span class="mute">(judgment)</span>'}</td></tr>`).join("")}</tbody>`;
-  $("detSide").innerHTML=`<h3 style="margin-bottom:6px">What would change the score</h3><h4 class="mute" style="margin:8px 0 4px">Would raise risk</h4><ul class="tl">${arr(c.up).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4 class="mute" style="margin:12px 0 4px">Would lower risk</h4><ul class="tl">${arr(c.down).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><p class="note">Confidence ${esc(c.confidence||"—")}${scoreHist()?" · trend vs previous review "+(c.trend||"flat"):""}</p>`;
+  $("detSide").innerHTML=`<h3 style="margin-bottom:6px">What would change the score</h3><h4 class="mute" style="margin:8px 0 4px">Would raise risk</h4><ul class="tl">${arr(c.up).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4 class="mute" style="margin:12px 0 4px">Would lower risk</h4><ul class="tl">${arr(c.down).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><p class="note">Confidence ${esc(c.confidence||"—")}${scoreHist()?" · "+({up:"Risk up",down:"Risk down"}[c.trend]||"No change")+" since the previous review":""}</p>`;
   drawRadar($("radar"),[{c,col:RC[sev(overall(c))],w:2.5,fill:true}],avg)}
 function drawRadar(el,series,avg){if(offscreen(el))return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const D=dims();const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-46;const ang=i=>-Math.PI/2+i*2*Math.PI/D.length;const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];let s="";[2,4,6,8,10].forEach(v=>{s+=`<polygon points="${D.map((_,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`});
   D.forEach((k,i)=>{const e=pt(i,10),l=pt(i,11.9);s+=`<line x1="${cx}" y1="${cy}" x2="${e[0]}" y2="${e[1]}" stroke="var(--line)"/><text x="${l[0]}" y="${l[1]+4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">${DN[k]||k}</text>`});
+  [2,4,6,8,10].forEach(v=>{s+=`<text x="${cx+4}" y="${pt(0,v)[1]+10}" font-size="11" fill="var(--mute)">${v}</text>`});
   if(avg)s+=`<polygon points="${D.map((k,i)=>pt(i,avg[k]).join(",")).join(" ")}" fill="none" stroke="color-mix(in srgb,var(--ink) 55%,var(--mute))" stroke-width="1.75" stroke-dasharray="5 3"/>`;
   series.forEach(o=>{s+=`<polygon points="${D.map((k,i)=>pt(i,Number(o.c[k])||0).join(",")).join(" ")}" fill="${o.col}" fill-opacity="${o.fill?.25:.08}" stroke="${o.col}" stroke-width="${o.w}"/>`});
-  const leg=series.map((o,i)=>`<text x="12" y="${16+i*16}" font-size="12" font-weight="600" fill="${o.col}">■ ${esc(o.c.name)}</text>`).join("")+(avg?`<text x="12" y="${H-10}" font-size="11.5" fill="color-mix(in srgb,var(--ink) 70%,var(--mute))">- - average of ${arr(score?.countries).length}</text>`:"");
+  const leg=series.map((o,i)=>`<text x="12" y="${16+i*16}" font-size="12" font-weight="600" fill="${o.col}">■ ${esc(o.c.name)}</text>`).join("")+(avg?`<text x="12" y="${H-10}" font-size="11.5" fill="color-mix(in srgb,var(--ink) 70%,var(--mute))">- - average of ${arr(score?.countries).length} countries</text>`:"");
   el.innerHTML=`<svg role="img" aria-label="Risk profile radar" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}${leg}</svg>`}
 const CMPC=["#0a6f7a","#c8312f","#7a4fd1","#e0a21b"];
 function renderCompare(){
   $("jumpCompare").disabled=cmpSel.length<2;
   $("jumpCompare").parentElement.hidden=!cmpSel.length;
-  $("compareHint").hidden=!!cmpSel.length;
   $("jumpCompare").textContent=cmpSel.length===1?"Select one more":"Compare "+cmpSel.length;
   $("toExposure").disabled=!cmpSel.length||!window.MenaExposure;
   const cs=arr(score?.countries);const sel=cmpSel.map(id=>cs.find(c=>c.id===id)).filter(Boolean);$("cmpCard").hidden=sel.length<2;if(sel.length<2)return;const D=dims();$("cmpT").textContent="Comparison: "+sel.map(c=>c.name).join(" vs ");
@@ -3429,7 +3513,10 @@ function drawScoreHist(){const box=$("scoreHistBox");if(!score)return;const h=ar
   box.innerHTML=`<div class="fig" id="scoreHist" style="height:240px"></div>`;const el=$("scoreHist"),W=el.clientWidth,H=el.clientHeight;const m={l:30,r:110,t:14,b:26};const iw=W-m.l-m.r,ih=H-m.t-m.b,n=h.length;const x=i=>m.l+i*iw/(n-1),y=v=>m.t+ih-((v-1)/9)*ih;let s="";[2,4,6,8,10].forEach(v=>s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`);
   cs.forEach(c=>{const pts=h.map((p,i)=>p.o?.[c.id]==null?null:[x(i),y(MenaCountryRisk.round(p.o[c.id]))]).filter(Boolean);const sel=c.id===selC||cmpSel.includes(c.id),col=sel?RC[sev(overall(c))]:"color-mix(in srgb,var(--mute) 45%,transparent)";if(pts.length>1)s+=`<path d="${pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("")}" fill="none" stroke="${col}" stroke-width="${sel?3:1.3}"/>`;const L=pts[pts.length-1];if(L&&sel)s+=`<text class="halo2" x="${L[0]+8}" y="${L[1]+4}" font-size="12" font-weight="700" fill="var(--ink)">${esc(c.name)}</text>`});
   el.innerHTML=`<svg role="img" aria-label="Overall risk over time" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`}
-$("heat").addEventListener("click",e=>{const cb=e.target.closest("input[data-cmp]");if(cb){e.stopPropagation();const id=cb.dataset.cmp;if(cb.checked){if(cmpSel.length>=4){cb.checked=false;toast("Compare up to four countries");return}cmpSel=[...cmpSel,id]}else cmpSel=cmpSel.filter(x=>x!==id);store.set("menaCmp",cmpSel);renderCompare();return}const th=e.target.closest("th button[data-k]");if(th){sortKey=th.dataset.k;store.set("menaSort",sortKey);renderScore();$("heat").querySelector("th[aria-sort] button")?.focus({preventScroll:true});return}const b=e.target.closest("td.cn button");if(b){selC=b.dataset.c;renderScore();openCountry(selC)}});
+$("heat").addEventListener("click",e=>{const cb=e.target.closest("input[data-cmp]");if(cb){e.stopPropagation();const id=cb.dataset.cmp;if(cb.checked){if(cmpSel.length>=4){cb.checked=false;toast("Compare up to four countries");return}cmpSel=[...cmpSel,id]}else cmpSel=cmpSel.filter(x=>x!==id);store.set("menaCmp",cmpSel);renderCompare();return}const th=e.target.closest("th button[data-k]");if(th){sortKey=th.dataset.k;store.set("menaSort",sortKey);renderScore();$("heat").querySelector("th[aria-sort] button")?.focus({preventScroll:true});return}const b=e.target.closest("td.cn button");if(b){selC=b.dataset.c;renderScore();openCountry(selC);return}
+  /* A score cell selects the row, so the profile beside the table follows without covering it. */
+  const row=e.target.closest("tbody tr")?.querySelector("button[data-c]");
+  if(row&&!e.target.closest("td.cn")&&row.dataset.c!==selC){selC=row.dataset.c;renderScore()}});
 $("cmpClear").addEventListener("click",()=>{cmpSel=[];store.set("menaCmp",cmpSel);renderScore()});
 $("rankMini").addEventListener("click",e=>{const r=e.target.closest("[data-c]");if(r){selC=r.dataset.c;renderScore();openCountry(selC)}});
 const ro3=new ResizeObserver(()=>{if(score){renderProfile();renderCompare();drawScoreHist()}});ro3.observe($("radar"));ro3.observe($("cmpRadar"));ro3.observe($("scoreHistBox"));
@@ -3480,7 +3567,7 @@ const NV=window.MenaNewsView.create({
   getClusters:wireEvents,getEdge:()=>({sources:edgeWireSources,checked:edgeWireChecked}),showDeskDialog,hideDeskDialog,bindDeskDialog,
   countryName:id=>CNAME[id]||id,theatreGuideHref:id=>theatreGuideHref(id),
   isNewStory:c=>!!isNew((c.matchItems || c.items).reduce((m,y)=>Date.parse(y.t)>Date.parse(m)?y.t:m,c.lead.t)),
-  isRead,isSaved,itemKey,toggleSaved,toast,toastUndo,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
+  isRead,isSaved,keptStories,savedCopy,lostSaved:()=>savedStore.lost().length,forgetLost:()=>savedStore.forget(savedStore.lost()),day:t=>fmtP(calendarDate(new Date(t))),itemKey,toggleSaved,toast,toastUndo,safeUrl,workerSample,askWorker:()=>ASK_WORKER,
   markRead:markReadMany,markUnread,readVersion:()=>readVersion,feedVersion:()=>wireEvents(),singleKeys:()=>singleKeysOn(),
   modalOpen:()=>!!activeModal()||!$("drawer").hidden||!$("cmd").hidden,reviewUndoActive:()=>!!reviewUndo&&Date.now()<reviewUndo.until,
   setBadge:n=>{if(badges.news!==n){badges.news=n;renderNav()}},
@@ -3491,11 +3578,11 @@ const NV=window.MenaNewsView.create({
 /* A data change repaints News and the Today panels; a News interaction repaints News alone (NV.render). */
 function renderNews(opts){NV.render(opts);renderTopNews();renderMarketNews();renderScenarioNews();renderTodayLinks();if(score&&curView()==="scorecards")renderProfile()}
 document.addEventListener("change",e=>{if(e.target.id==="ovCtry"){ovCtry=e.target.value;store.set("menaOvCtry",ovCtry);renderTopNews()}});
-document.addEventListener("mena:summaries",()=>renderNews());
+document.addEventListener("mena:summaries",()=>{syncSaved();renderNews()});
 /* A watchlist change decides which cards carry the Watchlist chip and which rule matched. */
 document.addEventListener("mena:watchlist",()=>renderNews());
 /* A new story index changes the ranked events the stories are built from: rebuild them, then repaint. */
-document.addEventListener("mena:news-index",()=>{invalidateWire();renderNews()});
+document.addEventListener("mena:news-index",()=>{invalidateWire();syncSaved();renderNews()});
 document.addEventListener("click",e=>{if(e.target.closest("#evShowAll")){evShowAll=true;renderEvents();return}if(e.target.closest("#resMore")){resCap+=RES_PAGE;renderResearch()}});
 let mcp=null;
 let resCap=10;const RES_PAGE=10;
@@ -3848,7 +3935,8 @@ function renderIntelBoard(){
       <div class="intel-news"><h4>Latest updates</h4>${leads?`<ul>${leads}</ul>`:'<p class="mute">No dated stories available.</p>'}</div>
     </article>`;
   }).join("");
-  const html=`<div class="today-section-head"><h2>Theatre intelligence</h2><a class="more" href="#theatres">Open theatres →</a></div>`+cards;
+  const covered=new Set(coverageGroups.flatMap(g=>g.theatres)).size;
+  const html=`<div class="today-section-head"><h2>Featured theatres</h2><span class="intel-scope">${coverageGroups.length} corridors, covering ${covered} of ${T.length} theatres</span><a class="more" href="#theatres">All ${T.length} theatres →</a></div>`+cards;
   if(board.dataset.content===html)return;
   const focused=board.contains(document.activeElement)?document.activeElement.getAttribute("href"):null;
   board.innerHTML=html;
@@ -3868,7 +3956,7 @@ function theatreAnalysis(id){
   return `${tags.trim()?`<p class="tp-tags">${tags}</p>`:""}${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review · ${esc(snap.levelsModel)}<br>${esc(arr(s.reasons).join(" · "))}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
   ${c.asOf?`<p class="note">Context · ${esc(c.asOf)}${c.assessedAt?" · Automated, no human review":""}</p>`:""}
   ${arr(c.actors).length?`<h3 class="sub">Actors: aims, red lines, leverage</h3>${c.actors.map(a=>`<div class="actor"><b>${esc(a.name)}</b><dl><dt>Aims</dt><dd>${esc(a.aims)}</dd><dt>Red lines</dt><dd>${esc(a.redlines)}</dd><dt>Leverage</dt><dd>${esc(a.leverage)}</dd></dl></div>`).join("")}`:""}
-  ${arr(c.disagree).length?`<h3 class="sub">Where views differ</h3>${autoNote("context")}${localAssessment(c)}${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv">${esc(c.deskView)}</div>`:""}`:""}
+  ${arr(c.disagree).length?`<h3 class="sub">${esc(viewsTitle(c))}</h3><p class="note">${esc(viewsNote(c))}</p>${autoNote("context")}${localAssessment(c)}${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv">${esc(c.deskView)}</div>`:""}`:""}
   ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:16px">${esc(x)}</li>`).join("")}</ul>
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
   ${reviewNoteHtml(c)}`;
@@ -3958,7 +4046,7 @@ function theatrePanelHtml({id,group,mode}){
     .map(([t,label])=>`<a href="${panelHash(t)}" data-panel-to="${t.id}" data-panel-mode="${t.mode}" ${t.mode===mode&&(region||t.id===id)?'aria-current="true"':""}>${esc(label)}</a>`).join("")}</nav>`:"";
   const tab=(to,label)=>`<a href="${panelHash({id,mode:to})}" data-panel-to="${id}" data-panel-mode="${to}" ${(to==="analysis")===(mode==="analysis")?'aria-current="page"':""}>${label}</a>`;
   const watching=watch.includes(id);
-  const body=mode==="analysis"?`<div class="tp-analysis">${theatreAnalysis(id)}<p class="tp-more"><a href="${theatreGuideHref(id)}">Deep dive on ${esc(MenaTaxonomy.short(id))} →</a><a href="${theatreGuideHref(id,"research")}">Related research →</a></p></div>`:
+  const body=mode==="analysis"?`<div class="tp-analysis">${theatreAnalysis(id)}<p class="tp-more"><a href="${theatreGuideHref(id)}">${esc(MenaTaxonomy.short(id))} guide →</a><a href="${theatreGuideHref(id,"research")}">Related research →</a></p></div>`:
     `<div class="tp-list-title"><h3>News timeline</h3>${ids.length===1?`<a href="#wires?theatre=${id}">View all ${esc(MenaTaxonomy.short(id))} news →</a>`:""}</div>${scope}<div class="tp-list-head"><span>Dubai time · latest per story</span>${rows.length>40?`<span>Newest 40 of ${rows.length}</span>`:`<span>${rows.length} ${rows.length===1?"story":"stories"}</span>`}</div>
     ${list||'<p class="note">No dated stories for this theatre in the current feed.</p>'}
     ${group?.countries.length?`<p class="tp-more"><span>News by country</span>${group.countries.map(code=>`<a href="#wires?country=${code}">${esc(CNAME[code]||code)} →</a>`).join("")}</p>`:""}`;
@@ -4384,7 +4472,7 @@ function renderReports(){
   if(!reports.length){$("rlist").innerHTML=`<p class="empty">No deep dives have been published.</p>`;return}const r=reports.find(x=>x.id===selRep);
   if(!r){
     $("rCite").hidden=true;
-    $("rbody").innerHTML='<p class="empty">Report unavailable. <a href="#reports">Return to Deep dives</a></p>';
+    $("rbody").innerHTML='<p class="empty">Report unavailable. <a href="#reports">Return to Research</a></p>';
     $("rlist").hidden=true;
     $("repsBox").classList.add("one");
     return;
@@ -4392,7 +4480,7 @@ function renderReports(){
   $("repsBox").classList.toggle("one",reports.length<2);$("rlist").hidden=reports.length<2;
   $("rlist").innerHTML=reports.map(x=>`<button class="rcard" data-rep="${esc(x.id)}" aria-pressed="${x.id===r.id}"><span class="mute">${esc(x.kind||"Deep dive")} · ${esc(fmtD(x.date))}</span><h3 style="margin:4px 0">${esc(x.title)}</h3><p class="mute t-body">${esc(String(x.summary||"").slice(0,130))}…</p></button>`).join("");
   const related=T.filter(([id])=>researchForTheatre(r,id));
-  $("rbody").innerHTML=`<nav class="guide-breadcrumb" aria-label="Deep dives"><a href="#reports">Deep dives library</a>${related.map(([id])=>theatreGuideLink(id,MenaTaxonomy.short(id)+" guide")).join("")}</nav><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><span class="mute">${esc(r.kind||"Deep dive")} · ${esc(fmtD(r.date))}</span>${confChip(r.confidence)}</div><h2 class="ttl">${esc(r.title)}</h2><p class="bl">${esc(r.summary)}</p>
+  $("rbody").innerHTML=`<nav class="guide-breadcrumb" aria-label="Research"><a href="#reports">Research</a>${related.map(([id])=>theatreGuideLink(id,MenaTaxonomy.short(id)+" guide")).join("")}</nav><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><span class="mute">${esc(r.kind||"Deep dive")} · ${esc(fmtD(r.date))}</span>${confChip(r.confidence)}</div><h2 class="ttl">${esc(r.title)}</h2><p class="bl">${esc(r.summary)}</p>
   <section class="bsec"><h3>Key findings</h3><ol class="kf">${arr(r.keyFindings).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol></section>
   ${arr(r.sections).map(s=>`<section class="bsec"><h3>${esc(s.h)}</h3><p>${esc(s.body)}</p></section>`).join("")}
   <section class="bsec"><h3>Evidence</h3><div class="scroll" tabindex="0" role="region" aria-label="Report evidence"><table class="t stack"><thead><tr><th>Claim</th><th>Source</th></tr></thead><tbody>${arr(r.evidence).map(x=>`<tr><td data-l="Claim">${esc(x.claim)}</td><td data-l="Source">${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}</td></tr>`).join("")}</tbody></table></div></section>
@@ -4466,7 +4554,7 @@ function nowCell(text){
 }
 function renderTheatres(){
   const matches={
-    all:()=>true,watch:id=>watch.includes(id),high:id=>lv(id)>=4,
+    all:()=>true,watch:id=>watch.includes(id),high:id=>lv(id)>=4,moved:id=>Boolean(movedToday(id)),
     up:id=>lvl(id).basis!=="structural"&&lvl(id).trend==="up"
   };
   assessmentDate($("theatreDate"),"snapshot",regionalStamp());
@@ -4480,16 +4568,18 @@ function renderTheatres(){
     (watch.includes(b)-watch.includes(a))||(lv(b)-lv(a)));
   const body=rows.map(([id,name,type,,summary])=>{
     const data=lvl(id);
-    const trend=data.basis==="structural"?"Structural":data.trend?arrowT(data.trend)+" "+cwWord(data.trend):"—";
+    const moved=movedToday(id);
+    const trend=data.basis==="structural"?'Structural<div class="mute">No fresh reporting this cycle</div>':
+      data.trend?arrowT(data.trend)+" "+cwWord(data.trend)+(moved&&!["up","down"].includes(data.trend)?`<div class="mute">since the move to ${lv(id)}</div>`:""):'<span class="mute">Not reviewed</span>';
     return `<tr data-th="${esc(id)}">
       <th scope="row"><button class="theatre-name" type="button">${esc(name)}</button>
-      <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""}</div><div class="theatre-paths"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News timeline</a><a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Deep dive into ${esc(name)}">Deep dive</a></div></th>
-      <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}${movedToday(id)?`<div class="theatre-moved">${movedToday(id)}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
+      <div class="mute">${esc(type)}${watch.includes(id)?" · Watching":""}</div><div class="theatre-paths"><a class="th-dive" href="#theatres/${esc(id)}/news" aria-label="News timeline for ${esc(name)}">News timeline</a><a class="th-dive" href="${theatreGuideHref(id)}" aria-label="Theatre guide: ${esc(name)}">Theatre guide</a></div></th>
+      <td>${lvBadge(id)}${data.changedAt?`<div class="mute">Since ${esc(fmtD(data.changedAt.slice(0,10)))}</div>`:""}${moved?`<div class="theatre-moved">${moved}</div>`:""}</td><td>${trend}<div class="theatre-flags">${flagPill(id)}${convPill(id)}</div></td>
       <td class="th-now">${data.assessedAt&&data.assessedAt!==regionalStamp()?`<strong>Retained · ${esc(MenaProv.assessment("snapshot",data.assessedAt))}</strong> `:""}${nowCell(data.line||summary)}</td><td>${chnChips(id)}</td>
     </tr>`;
   }).join("");
   $("thGrid").innerHTML=`<div class="card scroll noclip" tabindex="0" role="region" aria-label="Theatres risk table">
-    <table class="t thtab"><thead><tr><th scope="col">Theatre</th><th scope="col">Level</th><th scope="col">Latest review</th><th scope="col">Latest assessment</th><th scope="col">Channels</th></tr></thead>
+    <table class="t thtab"><thead><tr><th scope="col">Theatre</th><th scope="col">Level</th><th scope="col">Direction</th><th scope="col">Latest assessment</th><th scope="col">Channels</th></tr></thead>
     <tbody>${body||'<tr><td class="empty" colspan="5">No matching theatres. Select All to reset.</td></tr>'}</tbody></table></div>
     <div class="card" id="lvLog" hidden></div>`;
   renderLevelLog();
@@ -4498,13 +4588,24 @@ const C=[["UAE","GCC","Oil and gas exporter","AED pegged to USD (3.6725)",1,"ADI
 const CID={"UAE":"AE","Saudi Arabia":"SA","Qatar":"QA","Kuwait":"KW","Oman":"OM","Bahrain":"BH","Iran":"IR","Iraq":"IQ","Egypt":"EG","Israel":"IL","Jordan":"JO","Lebanon":"LB","Turkey":"TR","Syria":"SY","Yemen":"YE","Libya":"LY","Sudan":"SD","Algeria":"DZ","Morocco":"MA","Tunisia":"TN"};
 let bloc="All";const blocs=["All","GCC","Gulf","Levant","North Africa","Horn"];
 const countryIndicators=[["GDP growth 2026","gdp2026"],["Inflation","inflation"],["Reserves","reserves"],["Public debt","debt"]];
+/* Comparable columns: one IMF outlook and one year for every country. The profile's own figure is the fallback, with its source. */
+let imfData=null;
+const imfColumns=[["growth","GDP growth","gdp2026"],["inflation","Inflation","inflation"],["debt","Public debt","debt"],["currentAccount","Current account",""]];
+const signed=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1);
+function imfCell(id,key,profileKey){
+  const row=imfData?.indicators?.[key],value=row?.values?.[id];
+  if(Number.isFinite(value))return `<b class="cd-num">${key==="debt"?value.toFixed(1):signed(value)}%</b>`;
+  const noted=String(profileKey&&profiles[id]?.economy?.[profileKey]||"").trim();
+  if(noted&&!/^n\/?a\b/i.test(noted))return `<span>${esc(noted)}</span><small>From the country profile</small>`;
+  return `<span class="mute">${imfData?"No IMF figure":"Unavailable"}</span>`;
+}
 let countrySelection=[];
 function showCountrySection(parts){
   const previous=countrySelection.join(",");
   const ids=[...new Set((parts[2]||"").split(",").filter(id=>Object.values(CID).includes(id)))];
   countrySelection=parts[1]==="compare"&&ids.length>=2&&ids.length<=4?ids:[];
   const comparing=countrySelection.length>0;
-  $("countryHeading").textContent=comparing?countrySelection.map(id=>CNAME[id]||id).join(" · "):"Compare countries";
+  $("countryHeading").textContent=comparing?countrySelection.map(id=>CNAME[id]||id).join(" · "):"Country data";
   if(comparing&&previous!==countrySelection.join(","))$("countryMode").value="economy";
   if(!comparing&&previous){
     bloc="All";$("countryQuery").value="";
@@ -4529,16 +4630,28 @@ function renderC(){
   else if(sort==="fiscal")rows.sort((a,b)=>(b.be?.val??-1)-(a.be?.val??-1));
   $("countryCount").textContent=countrySelection.length?rows.length+" selected":rows.length+" of "+C.length;
   $("countryReset").hidden=countrySelection.length>0||!query&&bloc==="All"&&sort==="region"&&!economy;
-  const headers=["Country","Risk / 10","Fiscal breakeven",...(economy?[...countryIndicators.map(([label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
-  $("countryHead").innerHTML="<tr>"+headers.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr>";
+  const headers=["Country","Risk / 10","Fiscal breakeven",...(economy?[...imfColumns.map(([,label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
+  const month=v=>v?fmtP(v):"";
+  const basis=["","Assessed "+(score?.asOf?fmtD(String(score.asOf).slice(0,10)):"date unavailable"),fiscalData?fiscalData.year+" · IMF, "+month(fiscalData.vintage):"",
+    ...(economy?[...imfColumns.map(([key])=>imfData?`${imfData.year}, ${key==="growth"||key==="inflation"?"annual":"% of GDP"}\u00a0· IMF, ${month(imfData.vintage)}`:""),"Text review, not these figures"]:[])];
+  $("countryHead").innerHTML="<tr>"+headers.map((h,i)=>`<th scope="col"${economy&&i>2&&i<7?' class="cd-col"':""}>${h}${basis[i]?`<small>${esc(basis[i])}</small>`:""}</th>`).join("")+"</tr>";
   $("cty").innerHTML=rows.map(({c,id,risk,be,profile})=>{
-    const indicators=economy?[...countryIndicators.map(([,key])=>profile?.economy?.[key]),profile?.asOf]:[c[2],c[3],c[5],c[6]];
-    const cells=indicators.map((v,i)=>`<td data-l="${headers[i+3]}">${!v||/^n\/?a$/i.test(v)?'<span class="mute">—</span>':esc(v)}</td>`).join("");
+    const cells=economy
+      ?imfColumns.map(([key,label,own])=>`<td class="cd-col" data-l="${label}"><div>${imfCell(id,key,own)}</div></td>`).join("")+`<td data-l="Profile date">${profile?.asOf?esc(profile.asOf):'<span class="mute">No profile</span>'}</td>`
+      :[c[2],c[3],c[5],c[6]].map((v,i)=>`<td data-l="${headers[i+3]}">${v?esc(v):'<span class="mute">Not recorded</span>'}</td>`).join("");
+    /* A breakeven is the oil price that balances an exporter's budget, so an importer has none. */
+    const noBreakeven=/import/i.test(c[2])?"Not applicable":"No IMF estimate";
     return `<tr><th scope="row"><button class="fn fn-link" data-prof="${id}">${esc(c[0])}</button> <small>${id}</small><a href="${esc(c[7])}" target="_blank" rel="noopener" class="t-meta">Central bank ↗</a></th>
-      <td data-l="Risk / 10">${risk==null?"—":`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} risk ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
-      <td data-l="Fiscal breakeven">${be?link(be.sourceUrl,"$"+be.val.toFixed(1)+"/bbl"):"—"}</td>${cells}</tr>`;
+      <td data-l="Risk / 10">${risk==null?'<span class="mute">Not scored</span>':`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} risk ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
+      <td data-l="Fiscal breakeven">${be?link(be.sourceUrl,"$"+be.val.toFixed(1)+"/bbl"):`<span class="mute"${noBreakeven==="Not applicable"?' title="Not an oil exporter"':""}>${noBreakeven}</span>`}</td>${cells}</tr>`;
   }).join("")||`<tr><td colspan="${headers.length}" class="empty">No matching countries.</td></tr>`;
-  $("countryDates").textContent=["Risk scores · "+MenaProv.assessment("scores",score?.asOf),fiscalData&&"Fiscal breakevens · "+fiscalData.year+" estimates from IMF, "+fmtP(fiscalData.vintage),"— unavailable or not applicable"].filter(Boolean).join("   /   ");
+  $("countryDates").innerHTML=[
+    `<li><b>Risk</b> ${esc(MenaProv.assessment("scores",score?.asOf))}. <a href="#scorecards">Scores and rationale</a></li>`,
+    fiscalData&&`<li><b>Fiscal breakeven</b> Oil price that balances the ${fiscalData.year} budget. ${link(fiscalData.sourceUrl,"IMF Regional Economic Outlook, "+fmtP(fiscalData.vintage))}. "Not applicable" means the country is not an oil exporter.</li>`,
+    economy&&imfData&&`<li><b>Economy</b> ${imfData.year} projections from the IMF World Economic Outlook, ${esc(fmtP(imfData.vintage))}: ${imfColumns.map(([key,label])=>link(imfData.indicators[key].sourceUrl,label.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()))).join(", ")}. "No IMF figure" means the IMF publishes no projection.</li>`,
+    economy&&`<li><b>Profile date</b> When the country's written profile was last reviewed. It is not the date of the figures in this table.</li>`,
+    !economy&&`<li><b>Energy, currency, state capital and exposure</b> Reference descriptions without a reading date. Each country's central bank link has the current currency regime.</li>`,
+  ].filter(Boolean).join("");
 }
 function updateCountries(){renderC();$("countryMatrix").scrollTop=0}
 $("blocs").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){bloc=b.dataset.b;updateCountries()}});
@@ -4853,6 +4966,7 @@ function renderTodayStatus(){
   }
 }
 const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).trimEnd()+"…":t};
+const calendarShort=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
 const todayDateFormat=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Dubai"});
 function todayReportExcerpt(report,title){
   if(report?.title!==title || !safeUrl(report.url) || isLiveBlogReport(report.url))return "";
@@ -4866,6 +4980,8 @@ function renderTodayLead(){
   const shortDate=$("shortDate");
   shortDate.dateTime=date.dateTime;
   shortDate.textContent=now.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
+  $("changesPeriod").textContent=reviewedAt?"Since "+calendarShort(reviewedAt):"Last 24h";
+  $("changesPeriod").title=reviewedAt?"Changes since your last review, "+gulfTime(reviewedAt):"Changes in the last 24 hours";
   $("todayPeriod").textContent=reviewedAt?"Since your last review":"Last 24 hours";
   $("todayPeriod").title=reviewedAt?"Compared with "+gulfTime(reviewedAt):"First review covers 24 hours. Mark all reviewed to set a new baseline.";
   const source=window.MenaEvents;
@@ -5383,6 +5499,7 @@ use("db").then(async db=>{
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
     news=q.docs.flatMap(d=>retainNews(d.data()));
+    syncSaved();
     const notify=()=>{
       document.dispatchEvent(new CustomEvent("mena:feed-updated",{detail:{items:news,events:siteFeed?.events||null,updated:siteFeed?.updated,latestPublishedAt:siteFeed?.latestPublishedAt}}));
       renderSince();renderKw();renderFreshBar();if(briefs.length)renderBrief();
@@ -5704,18 +5821,25 @@ function supportedCase(theatre,view){
   const item=arr(scenSets[set]?.cases).find(c=>c.id===view.supports);
   return item?{...item,setName:SCSHORT[set]||scenSets[set].title||set}:null;
 }
+/* A stance label describes one report, never the outlet. Reports on different events are listed as readings; only
+   readings that answer one stored question are headed "Where views differ". */
+const READS_AS={hawkish:"Points to escalation",dovish:"Points to easing",neutral:"No clear direction",market:"Market effect"};
+const viewsTitle=c=>c?.question?"Where views differ":"What recent reports point to";
+const viewsNote=c=>c?.question?`Question: ${c.question}`:"These reports cover different events, so they do not answer one another. Each label is an automated reading of that report, not the outlet's position.";
 function disCard(d,th){
   const sc=STC[d.stance]||"#8a96a6",c=supportedCase(th,d);
-  const who=safeUrl(d.url)?`<button class="fn fn-link t-meta" data-url="${esc(d.url)}" data-title="${esc(d.who)}">${esc(d.who)}</button>`:esc(d.who||"");
-  return `<div class="dis2" style="--sc:${sc}"><div class="hd">${d.stance?`<span class="stance">${esc(d.stance)}</span>`:""}${c?`<span class="sup" style="--c:${caseC(c)}" title="Which case in the ${esc(c.setName)} scenario set this view supports"><i></i>Supports: ${esc(c.name)}</span>`:""}${d.confidence?confChip(d.confidence).replace("Analytic confidence","Confidence in the evidence behind this view"):""}</div><div class="t-body">${esc(d.view)}</div>${d.evidence?`<div class="mute" style="margin-top:4px"><b>Evidence:</b> ${esc(d.evidence)}</div>`:""}<div class="mute" style="margin-top:4px">— ${who}</div></div>`}
+  const who=cleanPublisher(d.who),basis=d.evidence||"";
+  const source=safeUrl(d.url)?`<button class="fn fn-link t-meta" data-url="${esc(d.url)}" data-title="${esc(basis||who)}">${esc(basis||who)}</button>`:esc(basis||who);
+  return `<div class="dis2" style="--sc:${sc}"><div class="hd"><b>${esc(who)}</b>${READS_AS[d.stance]?`<span class="stance" title="Automated reading of this report">${esc(READS_AS[d.stance])}</span>`:""}${c?`<span class="sup" style="--c:${caseC(c)}" title="Closest case in the ${esc(c.setName)} scenario set"><i></i>Closest scenario: ${esc(c.name)}</span>`:""}${d.confidence?confChip(d.confidence).replace("Analytic confidence","Confidence in this reading"):""}</div><div class="t-body">${esc(d.view)}</div><div class="mute dis-basis"><b>Based on:</b> ${source}</div></div>`}
+const cleanPublisher=v=>String(v||"").replace(/\s*\(via Google News\)\s*$/i,"");
 function disRow(v,id){
   const chips=arr(v.disagree).map(d=>{
     const c=supportedCase(id,d);
     const support=c?`<span class="to"><i></i>${esc(c.name)}</span>`:"";
-    return `<span class="dchip" style="--sc:${STC[d.stance]||"#8a96a6"};--c:${c?caseC(c):"var(--mute)"}" title="${esc(d.view)}"><span class="stance">${esc(d.stance||"view")}</span>${esc(String(d.who||"").split(/,|\(| via /)[0].trim().slice(0,34))}${support}</span>`;
+    return `<span class="dchip" style="--sc:${STC[d.stance]||"#8a96a6"};--c:${c?caseC(c):"var(--mute)"}" title="${esc(d.view)}"><span class="stance">${esc(READS_AS[d.stance]||"Reading")}</span>${esc(String(d.who||"").split(/,|\(| via /)[0].trim().slice(0,34))}${support}</span>`;
   }).join("");
   return `<div class="dchips">${chips}</div>${v.deskView?`<div class="deskv"><b>Assessment:</b> ${esc(v.deskView)}</div>`:""}<details class="dmore"><summary>Arguments and evidence (${arr(v.disagree).length})</summary><div class="grid" style="gap:8px;margin-top:8px">${arr(v.disagree).map(d=>`<div class="c6">${disCard(d,id)}</div>`).join("")}</div></details>`}
-function renderScPick(){const ids=Object.keys(scenSets);$("scPick").hidden=ids.length<2;$("scPick").innerHTML=ids.sort((a,b)=>a==="iran"?-1:b==="iran"?1:0).map(id=>`<button class="btn sm" data-scs="${esc(id)}" aria-pressed="${id===scenSel}">${esc(id==="redsea"?"Red Sea":SCSHORT[id]||scenSets[id].title||id)}</button>`).join("")}
+function renderScPick(){const ids=Object.keys(scenSets);$("scPick").hidden=$("scPickLabel").hidden=ids.length<2;$("scPick").innerHTML=ids.sort((a,b)=>a==="iran"?-1:b==="iran"?1:0).map(id=>`<button type="button" data-scs="${esc(id)}" aria-pressed="${id===scenSel}">${esc(id==="redsea"?"Red Sea":SCSHORT[id]||scenSets[id].title||id)}</button>`).join("")}
 document.addEventListener("click",e=>{
   const b=e.target.closest("#scPick [data-scs]");
   if(!b)return;
@@ -6087,6 +6211,11 @@ document.addEventListener("mena:situation-updated",()=>{
 });
 const marketChart=window.MenaMarketChart.start({esc,openDrawer,saveFile,chartPng,toast,formatDate:fmtP});
 const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,link,chart:marketChart});
+getSiteJson("data/country-indicators.json").then(data=>{
+  if(data?.version===1 && Number.isInteger(data.year) && /^\d{4}-\d{2}$/.test(data.vintage) &&
+    imfColumns.every(([key])=>data.indicators?.[key]?.values && safeUrl(data.indicators[key].sourceUrl))) imfData=data;
+  renderC();
+}).catch(()=>{});
 getSiteJson("data/fiscal-breakevens.json").then(data=>{
   if(data?.version===1 && data.unit==="USD/bbl" && Number.isInteger(data.year) &&
     /^\d{4}-\d{2}$/.test(data.vintage) && safeUrl(data.sourceUrl) && data.estimates) fiscalData=data;
@@ -6094,7 +6223,7 @@ getSiteJson("data/fiscal-breakevens.json").then(data=>{
   renderC();
 });
 let commodityCheckedAt;
-const refreshFiscalBrent=()=>Promise.all(["brent","jkm","egp"].map(id=>commodities.latest(id))).then(([observation,jkm,egp])=>{
+const refreshFiscalBrent=()=>window.MenaPricesReady=Promise.all(["brent","jkm","egp"].map(id=>commodities.latest(id))).then(([observation,jkm,egp])=>{
   Object.assign(liveKpis,{jkm,egp});
   commodityCheckedAt=observation?.checkedAt;
   fiscalBrent=observation;brentFailed=!observation;applyBrent();
@@ -6111,8 +6240,7 @@ function liveBrentNow(){
   const stamp=new Date(q.at),ch=q.retained||age>3600e3?null:q.change;
   const move=Number.isFinite(ch)?(ch>0?"+":ch<0?"\u2212":"")+Math.abs(ch).toFixed(2)+"%":"";
   return {value:q.price,move,dir:Number.isFinite(ch)?Math.sign(ch):0,moveWords:Number.isFinite(ch)?(ch>0?"up ":ch<0?"down ":"flat ")+Math.abs(ch).toFixed(2)+"%":"change unavailable",
-    stamp:fmtD(stamp.toISOString().slice(0,10))+" "+stamp.toISOString().slice(11,16)+" UTC",late:q.retained||age>3600e3,
-    clock:(age<864e5?"":ptDate(stamp.toISOString().slice(0,10))+" ")+stamp.toISOString().slice(11,16)+" UTC"};
+    stamp:gulfTime(+stamp),late:q.retained||age>3600e3,clock:MenaObservations.quoteTime(+stamp)};
 }
 async function refreshLiveBrent(){
   if(document.hidden)return;
@@ -6122,6 +6250,7 @@ async function refreshLiveBrent(){
   }
   const q=latestMarketQuotes.BZ;
   liveBrent=q?{...q,at:q.at*1000}:null;
+  if(commodities.applyQuotes(d))refreshFiscalBrent();
   renderTodayStrip();
   renderAlerts();
 }
@@ -6150,7 +6279,7 @@ window.MenaBriefings.start({
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],
-  countryName:id=>CNAME[id]||"",isSaved:row=>isSaved(row),markRead:row=>{markRead(row);NV.patchRow(row)},
+  countryName:id=>CNAME[id]||"",isSaved:row=>isSaved(row),savedCopy,markRead:row=>{markRead(row);NV.patchRow(row)},
   feedEvent,
   wireGroup:url=>wireEvents().find(group=>group.items.some(row=>canonicalWireUrl(row.url)===url)),
   findReports:model=>reports.filter(report=>model.sources.some(row=>arr(report.evidence).some(e=>
@@ -6187,6 +6316,10 @@ window.MenaTodayHub?.start({
   coverageHref:s=>s?.href||window.MenaEvents?.coverageHref?.(s)||(s?.url?window.MenaBriefings?.wireHref?.(s.url):""),
   theatreLevelObj:id=>lvl(id),
   theatreContext:id=>freshContext(ctx?.theatres?.[id])?ctx.theatres[id]:null,
+  readsAs:stance=>READS_AS[stance]||"",
+  viewsTitle,viewsNote,cleanPublisher,
+  supportedCase:(id,view)=>supportedCase(id,view)?.name||"",
+  guideHref:(id,chapter)=>theatreGuideHref(id,chapter),
   storiesForTheatre:id=>(window.MenaEvents?.latest?.()||[]).filter(r=>(r.origin||r.theatre)===id||r.theatre===id).slice(0,3),
   researchForTheatre:id=>research.map((item,idx)=>({item,idx})).filter(({item})=>researchForTheatre(item,id)),
   reportsForTheatre:id=>reports.filter(r=>researchForTheatre(r,id)),

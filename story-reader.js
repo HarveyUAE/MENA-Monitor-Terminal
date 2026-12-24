@@ -26,6 +26,13 @@
     wire: "Wire agency", global: "Global outlet", regional: "Regional outlet", business: "Business press",
     official: "Official", analysis: "Analysis", aggregator: "Aggregator", state: "State media", partisan: "Partisan",
   };
+  /* Google News carries a publisher's report; it did not write it. Name the publisher first and the relay second. */
+  const RELAY = /\(via Google News\)\s*$/i;
+  const relayed = (row) => RELAY.test(String((row && row.publisher) || ""));
+  const sourceKind = (row) => {
+    const type = row.label === "aggregator" ? (relayed(row) ? "" : "News aggregator") : TYPE_LABEL[row.label] || "";
+    return [type, relayed(row) ? "link via Google News" : ""].filter(Boolean).join(", ");
+  };
   const TYPE_ORDER = ["wire", "global", "regional", "business", "analysis", "official", "state", "partisan", "aggregator"];
   const stamp = (v) => { const n = Date.parse(v || ""); return Number.isFinite(n) ? n : NaN; };
   const canon = (u) => String(u || "").split("#", 1)[0];
@@ -70,12 +77,16 @@
 
   function typeMix(rows) {
     const counts = new Map();
+    let google = 0;
     for (const row of rows || []) {
       const label = row && row.label;
       if (!label || !TYPE_LABEL[label]) continue;
       counts.set(label, (counts.get(label) || 0) + 1);
+      if (label === "aggregator" && relayed(row)) google += 1;
     }
-    return TYPE_ORDER.filter((k) => counts.has(k)).map((k) => ({ type: k, name: TYPE_LABEL[k], count: counts.get(k) }));
+    // The feed does not rate an outlet it receives only through Google News, so the label describes the route.
+    const name = (k) => (k === "aggregator" && google === counts.get(k) ? "Via Google News, outlet not typed" : TYPE_LABEL[k]);
+    return TYPE_ORDER.filter((k) => counts.has(k)).map((k) => ({ type: k, name: name(k), count: counts.get(k) }));
   }
 
   // Compare separate event groups without changing the evidence set. Resolve only
@@ -214,7 +225,7 @@
       const lang = e.language === "ar" ? ' lang="ar" dir="rtl"' : "";
       const title = `<span${lang}>${esc(e.title)}</span>`;
       const kind = !single && e.kind !== "update" ? KIND_LABEL[e.kind] || "" : "";
-      const meta = [TYPE_LABEL[e.label] ? esc(TYPE_LABEL[e.label]) : "", kind ? `<span class="rd-tl-kind">${esc(kind)}</span>` : "",
+      const meta = [esc(sourceKind(e)), kind ? `<span class="rd-tl-kind">${esc(kind)}</span>` : "",
         e.delta ? `<span class="rd-delta">${esc(e.delta)}</span>` : ""].filter(Boolean).join(" \u00b7 ");
       const more = folded && e.milestone && e.after > 0 ? `<p class="rd-tl-more">${e.after} more ${e.after === 1 ? "report follows" : "reports follow"}</p>` : "";
       return `<li class="rd-tl-item" data-kind="${esc(e.kind)}" data-ms="${e.milestone ? 1 : 0}"><span class="rd-tl-dot" aria-hidden="true"></span>`
@@ -288,6 +299,39 @@
     return dl;
   }
 
+  /* The four counts a reader meets for one story, each with what it counts, what it leaves out and the way to the
+     reports behind it. The collector's rules: scripts/fetch_feeds.py (newsrooms) and scripts/digest_quality.py (families). */
+  const SET_ASIDE = new Set(["state", "partisan", "analysis", "social", "osint"]);
+  function countsHtml(model, h) {
+    const { esc } = h;
+    const ev = model.evidence || {};
+    const reports = (model.sources || []).filter((r) => r.kind !== "official");
+    if (!reports.length) return "";
+    const name = (r) => h.shownPublisher(r.publisher);
+    const outlets = [...new Set(reports.map(name).filter(Boolean))];
+    const families = ((model.event && model.event.publisherCoverage) || {}).families;
+    const known = Array.isArray(families) ? families.filter((f) => typeof f === "string" && f) : [];
+    const rooms = Number(ev.independentCount ?? ev.newsrooms);
+    const aside = [...new Set(reports.filter((r) => SET_ASIDE.has(r.label)).map(name).filter(Boolean))];
+    const times = reports.map((r) => r.publishedAt).filter((t) => Number.isFinite(stamp(t))).sort((a, b) => stamp(a) - stamp(b));
+    const at = (t) => { const c = h.clock ? h.clock(t) : null; return c ? [c.date, c.hm].filter(Boolean).join(", ") : ""; };
+    const span = times.length > 1 && at(times[0]) ? `, published ${at(times[0])} to ${at(times[times.length - 1])} Dubai` : "";
+    const old = reports.filter((r) => r.archived).length;
+    const one = (n, word) => `<b>${n}</b> ${word}${n === 1 ? "" : "s"}`;
+    const rows = [
+      [one(reports.length, "report"), `Every article grouped with this story${esc(span)}.${old ? ` ${old} came from the archive and ${old === 1 ? "is" : "are"} not in the counts below.` : ""} <button type="button" class="rd-link" data-rd-jump="rdTlH">See the reports</button>`],
+      [one(outlets.length, "outlet"), "The publishers behind those reports. One outlet can file several."],
+    ];
+    if (known.length) {
+      const id = model.event && model.event.eventId;
+      rows.push([`<b>${known.length}</b> reporting ${known.length === 1 ? "family" : "families"}`,
+        `Outlets after sister titles, wire copies and republished text are counted once: ${esc(known.join(", "))}. <a href="trust/${id ? "#event-" + encodeURIComponent(id) : ""}">Publisher coverage</a>`]);
+    }
+    if (Number.isInteger(rooms) && rooms >= 0) rows.push([one(rooms, "newsroom"),
+      `Independent newsrooms, the number on the evidence label. State, partisan and analysis publishers do not count${aside.length ? `; set aside here: ${esc(aside.join(", "))}` : ""}.${ev.status === "confirmed" && !ev.official ? " Two or more are needed for \u201cCorroborated\u201d." : ""}`]);
+    return `<section class="rd-counts" aria-labelledby="rdCountsH"><h4 id="rdCountsH">How the counts work</h4><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
+  }
+
   function evidenceHtml(model, h) {
     const { esc } = h;
     const ev = model.evidence;
@@ -297,12 +341,8 @@
       if (h.evidenceTip) parts.push(`<p class="rd-note">${esc(h.evidenceTip(ev))}</p>`);
     }
     const reporting = (model.sources || []).filter((r) => r.kind !== "official");
-    const outlets = new Set(reporting.map((r) => h.shownPublisher(r.publisher)).filter(Boolean));
+    parts.push(countsHtml(model, h));
     const facts = [];
-    if (outlets.size) {
-      const ind = ev && Number(ev.independentCount);
-      facts.push(["Outlets", `${outlets.size} ${outlets.size === 1 ? "outlet" : "outlets"}, ${reporting.length} ${reporting.length === 1 ? "report" : "reports"}${ind > 0 && ind < outlets.size ? `, ${ind} independent of each other` : ""}`]);
-    }
     const origins = new Set(reporting.map((r) => r.origin).filter(Boolean)).size;
     if (origins) facts.push(["Origins", `${origins} distinct reporting ${origins === 1 ? "origin" : "origins"} identified`]);
     const mix = typeMix(model.sources);
@@ -344,6 +384,7 @@
       : evObj?.label ? { text: evObj.label, status: evObj.status || labelStatus(evObj.label) }
         : evObj?.status ? { text: evObj.status, status: evObj.status } : null;
     if (short) cells.push(`<span class="ev-chip${short.status ? " ev-" + esc(short.status) : ""}">${esc(short.text)}</span>`);
+    if (short && reporting.length > 1) cells.push('<button type="button" class="rd-sc-how" data-rd-jump="rdEvH">How counted</button>');
     if (rows.length > 1) {
       const times = rows.map((r) => stamp(r.publishedAt)).filter(Number.isFinite);
       const mins = times.length > 1 ? Math.round((Math.max(...times) - Math.min(...times)) / 60000) : 0;
@@ -485,6 +526,8 @@
       opener?.removeAttribute("data-reader-active");
       doc().documentElement.classList.remove("reader-open", "reader-sheet");
       setInert(false);
+      // A message shown in the sheet, such as Undo, outlasts it.
+      doc().body.append(...el.querySelectorAll(":scope > .toast"));
       bodyEl.replaceChildren();
       return true;
     }
@@ -516,5 +559,5 @@
     });
   }
 
-  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });

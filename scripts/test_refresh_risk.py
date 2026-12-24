@@ -296,6 +296,11 @@ def test_context_update_rules():
     assert risk.update_context(th, ctx_reply(), CTX_ROWS, NOW)
     assert th["deskView"].startswith("Iraq's exports") and th["actors"][0]["aims"] == "Keep exports moving."
     assert [v["who"] for v in th["disagree"]] == ["Reuters", "Al-Monitor"] and th["asOf"] == "20 Dec 2026"
+    assert "question" not in th                                       # reports on different events share no question
+    asked = theatre(question="Old question?")
+    assert risk.update_context(asked, ctx_reply(question="Can Baghdad stop attacks on tankers?"), CTX_ROWS, NOW)
+    assert asked["question"] == "Can Baghdad stop attacks on tankers?"
+    assert risk.update_context(asked, ctx_reply(question="No shared question"), CTX_ROWS, NOW) and "question" not in asked
     one = theatre()
     assert risk.update_context(one, ctx_reply(views=[dict(ref=1, view="Attacks spread.", stance="hawkish", supports="esc",
                                                           confidence="moderate")]), CTX_ROWS, NOW)
