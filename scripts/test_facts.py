@@ -274,3 +274,30 @@ def test_relatives_and_institutions_are_not_mistaken_for_an_office_holder():
     israel = actors("PM Benjamin Netanyahu", "Yoav Gallant", "Defence Minister Israel Katz", "Bank of Israel")
     risk.rename_actors(israel, {"0": new("PM Yoav Gallant"), "2": new("Defence Minister Tamir Saud")}, refs)
     assert names(israel) == ["PM Yoav Gallant", "Defence Minister Tamir Saud", "Bank of Israel"]
+
+
+def test_a_matter_that_flips_under_the_same_id_is_new_again():
+    before = facts.read_facts([fact(status="confirmed", refs=[1])], ROWS, (), NOW - timedelta(hours=30))[0]
+    again = facts.read_facts([fact(id=before[0]["id"], status="confirmed", refs=[1])], ROWS, before, NOW)[0]
+    assert again[0]["since"] == before[0]["since"]
+    flipped = facts.read_facts([fact(id=before[0]["id"], status="confirmed", now="Tanker Shinas was struck by a missile off Fujairah.", refs=[2])], ROWS, [{**before[0], "changedAt": "2026-12-20T00:00:00Z"}], NOW)[0]
+    assert flipped[0]["id"] == before[0]["id"] and flipped[0]["since"] == iso(NOW)
+
+
+def test_a_correction_that_does_not_fit_leaves_the_note_alone():
+    text = "The tanker Shinas was struck by a missile off Fujairah. " + "Traffic went on. " * 3
+    assert facts.relabelled(text, conflict(kind="detail", now="x" * 300), 320) == text
+    kept = facts.relabelled(text, conflict(kind="detail", now="It was off Jask."), 130)
+    assert kept.startswith("The tanker Shinas was struck") and kept.endswith("It was off Jask.") and len(kept) <= 130
+
+
+def test_a_reshuffle_keeps_both_new_office_holders():
+    prof = {"keyActors": [{"name": n, "role": "r"} for n in ("PM Omar Alpha", "FM Sami Beta", "Army")]}
+    refs = [{"title": "Beta becomes prime minister, Gamma foreign minister", "note": ""}]
+    risk.rename_actors(prof, {"0": {"name": "PM Sami Beta", "role": "PM"}, "1": {"name": "FM Ali Gamma", "role": "FM"}}, refs)
+    assert [a["name"] for a in prof["keyActors"]] == ["PM Sami Beta", "FM Ali Gamma", "Army"]
+
+
+def test_an_older_report_against_a_newer_text_is_not_called_a_dispute():
+    text = "The port is closed."
+    assert facts.relabelled(text, conflict(kind="disputed", earlier=True, now="It reopened.")) == text + " Earlier reports say otherwise: It reopened."

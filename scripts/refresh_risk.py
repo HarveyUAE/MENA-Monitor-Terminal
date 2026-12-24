@@ -314,8 +314,9 @@ def rename_actors(prof, offices, refs):
         words = name_words(name)
         if role and len(words) >= 2 and set(re.findall(r"\w+", words[-1])) <= text and OFFICE.search(str(row.get("name"))):
             moved.append((row, words, name, role))
+    changing = [row for row, *_ in moved]   # in a reshuffle the newcomer's old entry gets its own successor
     for row, words, name, role in moved:
-        actors[:] = [a for a in actors if a is row or not set(words) <= set(name_words(a.get("name")))]
+        actors[:] = [a for a in actors if any(a is c for c in changing) or not set(words) <= set(name_words(a.get("name")))]
         row.update(name=name, role=role)
 
 

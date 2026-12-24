@@ -3262,9 +3262,11 @@ function syncScenPct(text,set){
     return hit&&Number(hit.prob)!==Number(num)?before+Math.round(Number(hit.prob))+"%":m;
   });
 }
+// Where a note from scripts/facts.py begins after the text it is about, or -1.
+const labelAt=t=>String(t).search(/\s(?:(?:Sources differ on this|Earlier reports say otherwise)[:.]|Correction:|Updated \d{1,2} \w{3}, \d\d:\d\d Dubai:)/);
 function stateHtml(t){t=syncScenPct(t);
   // What changed since the text was written stays in view, outside "More".
-  const at=String(t).search(/(?:^|\s)(?:Sources differ on this[:.]|Correction:|Updated \d{1,2} \w{3}, \d\d:\d\d Dubai:)/);
+  const at=labelAt(t);
   if(at>0)return stateHtml(String(t).slice(0,at))+`<p>${esc(String(t).slice(at).trim())}</p>`;
   const parts=String(t).trim().split(/(?<=[.!?])\s+(?=[A-Z0-9])/);const head=parts[0],rest=parts.slice(1).join(" ");return `<b>Where we are now:</b> ${esc(head)}${rest?`<details class="state-more"><summary>More</summary><p>${esc(rest)}</p></details>`:""}`}
 $("scJump").addEventListener("click",event=>{
@@ -4388,7 +4390,7 @@ function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(Strin
   return ""}
 /* Statements in a brief that later reports have overtaken or that are disputed (scripts/facts.py). The box says what is known
    now; the mark sits on the statement itself, which stays as it was written. */
-const BRIEF_UPD={reversed:"Overtaken",detail:"Corrected",disputed:"Disputed"};
+const BRIEF_UPD={reversed:"Overtaken",detail:"Corrected",disputed:"Disputed",earlier:"Earlier reports differ"};
 const briefUpdates=b=>arr(b?.updates).filter(u=>u&&u.now&&BRIEF_UPD[u.kind]);
 const updMark=(b,key)=>{const u=briefUpdates(b).find(x=>x.key===key);return u?` <span class="b-mark" title="${esc(u.now)}">${BRIEF_UPD[u.kind]}</span>`:""};
 const updWhen=u=>{const d=new Date(u.changedAt);return isFinite(d)?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})+" Dubai":""};
@@ -4563,6 +4565,7 @@ $("theatreFilters").addEventListener("click",event=>{
   renderTheatres();
 });
 function nowCell(text){
+  const at=labelAt(text);if(at>0)return `${nowCell(String(text).slice(0,at))}<p>${esc(String(text).slice(at).trim())}</p>`;
   const line=String(text||"");
   return line.length>100?`<div class="clamp4">${esc(line)}</div><button type="button" class="ib th-more" aria-expanded="false">More</button>`:esc(line);
 }

@@ -514,9 +514,10 @@ def without_dates(text, reports):
         listed = match["d1"] or match["d2"]
         if match["y"] and match["y"] not in years:
             return match[0]
-        if all((month, int(n)) in known for n in re.findall(r"\d+", listed)):
+        # "killed 23, 24 December": only the day next to the month belongs to it.
+        loose = match["d1"] and "," in listed and not re.search(r"[a-z]{2,}\s+\d+\S*$", listed)
+        if not loose and all((month, int(n)) in known for n in re.findall(r"\d+", listed)):
             return " "
-        # "killed 12, 23 December": only the day next to the month belongs to it.
         last = re.search(rf"{_DAY}$", listed) if match["d1"] else None
         if last and (month, int(re.match(r"\d+", last[0])[0])) in known:
             return listed[:last.start()] + " "

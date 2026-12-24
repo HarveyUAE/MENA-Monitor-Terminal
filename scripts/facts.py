@@ -160,9 +160,13 @@ def read_facts(raw, rows, previous=(), now=None):
         key = item.get("id") if item.get("id") in old else fact_id(theatre, topic)
         if any(f["id"] == key for f in out):
             continue
+        # `since` is when this state of the matter was first listed. The same id with a newer report and another status or
+        # wording is news: the port that was closed has reopened. A mere rewording from the same reports is not.
+        last, latest = old.get(key) or {}, max(r["publishedAt"] for r in refs)
+        same = last.get("since") and ((last["status"], last["now"]) == (status, text) or latest <= last["changedAt"])
         out.append({"id": key, "theatre": theatre, "topic": topic, "status": status, "firm": firm,
-                    "since": (old.get(key) or {}).get("since") or iso(now or now_utc()), "now": text, "before": before,
-                    "changedAt": max(r["publishedAt"] for r in refs),
+                    "since": last["since"] if same else iso(now or now_utc()), "now": text, "before": before,
+                    "changedAt": latest,
                     "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt", "grade")} for r in refs]})
     return out[:MAX_FACTS], refused
 
@@ -260,11 +264,12 @@ def read_conflicts(raw, lines, facts, now):
         if kind != "disputed" and not (fact["status"] in ("confirmed", "corrected") and fact["firm"]):
             kind = "disputed"
         # The writer of a newer text may have seen newer reports. Only a correction reaches forward in time.
-        if kind == "reversed" and fact["status"] != "corrected" and fact["changedAt"] < str(line["at"]):
+        earlier = kind == "reversed" and fact["status"] != "corrected" and fact["changedAt"] < str(line["at"])
+        if earlier:
             kind = "disputed"
         by = max(fact["refs"], key=lambda r: r["publishedAt"])["publisher"]
         said = fact["now"] if fact["firm"] or by.casefold() in fact["now"].casefold() else f"{by} reports: {fact['now']}"
-        out.append({"where": line["where"], "key": line["key"], "textAt": line["at"], "quote": quote, "kind": kind,
+        out.append({"where": line["where"], "key": line["key"], "textAt": line["at"], "quote": quote, "kind": kind, **({"earlier": True} if earlier else {}),
                     "fact": fact["id"], "now": said, "since": fact["since"], "changedAt": fact["changedAt"],
                     "refs": [{k: r[k] for k in ("title", "url", "publisher")} for r in fact["refs"][:2]], "at": iso(now)})
     return out
@@ -289,15 +294,19 @@ def relabelled(text, conflict, limit=None):
     now, parts, quote = conflict["now"], sentences(text), flat(conflict["quote"])
     fits = lambda words: not limit or len(words) <= limit
     if conflict["kind"] == "disputed":
-        note = f"Sources differ on this: {now}"
+        lead = "Earlier reports say otherwise" if conflict.get("earlier") else "Sources differ on this"
+        note = f"{lead}: {now}"
         while len(parts) > 1 and not fits(" ".join([*parts, note])) and quote in flat(" ".join(parts[:-1])):
             parts.pop()   # the statement itself is never cut
-        return next((x for x in (" ".join([*parts, note]), f"{text} Sources differ on this.") if fits(x)), text)
+        return next((x for x in (" ".join([*parts, note]), f"{text} {lead}.") if fits(x)), text)
     when = parse_time(conflict["changedAt"]).astimezone(DUBAI)
     later = conflict["changedAt"] > str(conflict["textAt"])
     note = (f"Updated {when.day} {when:%b, %H:%M} Dubai" if later else "Correction") + f": {now}"
-    if conflict["kind"] == "detail" and fits(f"{text} {note}"):
-        return f"{text} {note}"
+    if conflict["kind"] == "detail":   # the text still holds, so a correction that does not fit is left out
+        while len(parts) > 1 and not fits(" ".join([*parts, note])) and quote in flat(" ".join(parts[:-1])):
+            parts.pop()
+        whole = " ".join([*parts, note])
+        return whole if fits(whole) else text
     hit = [s for s in parts if quote in flat(s)]
     kept = [s for s in parts if s not in hit] if len(hit) == 1 and len(parts) > 1 else [f"Earlier assessment: {text}"]
     while kept and not fits(" ".join([note, *kept])):
@@ -326,7 +335,8 @@ def apply(desk, store, now, holds=frozenset()):
     brief = latest_brief(desk)
     updates = [c for key, text in (brief_lines(brief) if brief else []) if (c := find("brief", key, brief.get("generatedAt"), text))]
     if updates:
-        brief["updates"] = [{k: c[k] for k in ("key", "kind", "quote", "now", "changedAt", "refs")} for c in updates]
+        brief["updates"] = [{k: c[k] for k in ("key", "kind", "quote", "now", "changedAt", "refs")} | ({"kind": "earlier"} if c.get("earlier") else {})
+                            for c in updates]
 
 
 def mark_notes(feed, store, now, holds=frozenset()):
