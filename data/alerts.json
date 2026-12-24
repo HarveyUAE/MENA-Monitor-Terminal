@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:37:01Z",
+ "generated": "2026-12-24T15:46:09Z",
  "alerts": [
   {
    "key": "d43beda392",
@@ -69,34 +69,34 @@
    "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
   },
   {
-   "key": "1c7f71c079",
-   "eventId": "1c7f71c079",
-   "title": "Israeli attacks kill three Palestinians in Gaza, wound 11",
-   "theatre": "levant",
+   "key": "9325ad948c",
+   "eventId": "9325ad948c",
+   "title": "Explosion hits taxi in Syrian capital Damascus: State media",
+   "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "PS"
+    "SY"
    ],
    "severity": 3,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
-    "outlets": 1,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-24T13:41:32Z",
-   "updated": "2026-12-24T15:25:46Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-kill-three-palestinians-gaza-wound-11"
+   "first": "2026-12-24T14:31:36Z",
+   "updated": "2026-12-24T15:31:12Z",
+   "url": "https://www.aa.com.tr/en/middle-east/explosion-hits-taxi-in-syrian-capital-damascus-state-media/4170145"
   },
   {
    "key": "ac9768d64a",
@@ -128,6 +128,35 @@
    "first": "2026-12-24T15:00:34Z",
    "updated": "2026-12-24T15:24:01Z",
    "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss"
+  },
+  {
+   "key": "d3f45ee8e1",
+   "eventId": "d3f45ee8e1",
+   "title": "Iran army unveils FPV MAV production line (+VIDEO)",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T15:21:12Z",
+   "updated": "2026-12-24T15:21:12Z",
+   "url": "https://en.mehrnews.com/news/250332/Iran-army-unveils-FPV-MAV-production-line-VIDEO"
   },
   {
    "key": "94580c5afc",
@@ -350,35 +379,6 @@
    "url": "https://shafaq.com/en/World/Yemeni-army-claims-140-Houthis-killed-in-Taiz-battles"
   },
   {
-   "key": "cdfd922acb",
-   "eventId": "cdfd922acb",
-   "title": "Explosion hits taxi in Syrian capital Damascus: State media",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T14:31:36Z",
-   "updated": "2026-12-24T14:31:36Z",
-   "url": "https://www.aa.com.tr/en/middle-east/explosion-hits-taxi-in-syrian-capital-damascus-state-media/4170145"
-  },
-  {
    "key": "a629a33dcd",
    "eventId": "a629a33dcd",
    "title": "Inside Netanyahu's final hours in office - and the last-minute Iran strike that never was",
@@ -578,17 +578,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 1,
-    "independentCount": 10,
-    "label": "Corroborated by 10 newsrooms"
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -598,14 +598,14 @@
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
-   "key": "e145003822",
+   "key": "ec6d59859d",
    "eventId": "8f4881db3f",
    "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "YE",
-    "SA"
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
@@ -625,7 +625,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-23T22:49:54Z",
+   "first": "2026-12-24T02:02:13Z",
    "updated": "2026-12-24T11:58:18Z",
    "url": "https://english.aawsat.com/node/5356305"
   },
