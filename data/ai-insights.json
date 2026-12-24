@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T03:30:38Z",
- "expiresAt": "2026-12-24T06:30:38Z",
+ "generatedAt": "2026-12-24T04:30:42Z",
+ "expiresAt": "2026-12-24T07:30:42Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "US-Iran warnings and Houthi strikes raise regional conflict risks",
+   "headline": "Gulf air defenses intercept Houthi drones and missiles over Riyadh",
    "what": {
-    "text": "Gulf News reports Trump warned Iran of further strikes as Saudi Arabia intercepted a Houthi missile, while Anadolu Agency reports Yemen's Houthis shelled Taiz amid airstrikes.",
+    "text": "The Saudi-led coalition reported downing drones over Riyadh, per The National, while Khaleej Times reported further Houthi missile interceptions and a brief Bahrain alert.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If missile launches and retaliatory strikes expand, heightened American pressure could further destabilize security across Yemen, Saudi Arabia, and neighboring Iraq.",
+    "text": "If cross-border launches persist, regional security forces may intensify defensive alerts and retaliatory strikes, risking broader disruption to civil aviation and urban centers.",
     "refs": [
      0,
-     3
+     1
     ]
    },
    "watch": {
-    "text": "Watch for official statements from Washington or regional defense ministries regarding additional strike authorizations or defensive interceptions.",
+    "text": "Official Saudi-led coalition or Bahraini military bulletins reporting interception numbers, impact assessments, or retaliatory operations against launch installations.",
     "refs": [
      0,
      1
@@ -29,66 +29,54 @@
    }
   },
   "markets": {
-   "headline": "Hormuz tanker incidents test oil price drop after US pause",
+   "headline": "Crude markets ease as immediate Iran risk recedes and Libyan flows restart",
    "what": {
-    "text": "Reuters reports oil prices fell as supply fears eased after Trump ruled out immediate Iran action, while Al Jazeera reports Iran said four oil tankers hit mines in Hormuz.",
+    "text": "Reuters reports oil prices fell as immediate Iran supply fears abated, while Zawya reports Libya resumed operations and reopened the Al-Hamada–AZ Zawiyah oil pipeline.",
     "refs": [
      2,
-     5
+     3
     ]
    },
    "why": {
-    "text": "If attacks on tankers near the Strait of Hormuz escalate, renewed threats to regional energy lifelines could reverse recent crude price drops and increase shipping risks.",
+    "text": "If Libyan crude supplies flow consistently and Persian Gulf conflict fears stay subdued, downward pressure on crude benchmarks could persist absent new production disruptions.",
     "refs": [
      2,
-     4
+     3
     ]
    },
    "watch": {
-    "text": "Watch for official damage assessments regarding the Hormuz tankers and shipping advisory notices from regional maritime authorities.",
+    "text": "Statements from Libyan pipeline operators on throughput volumes and US or regional policy announcements regarding security postures around Iranian oil trade.",
     "refs": [
-     4,
-     5
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599",
-   "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-24T03:05:33Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-riyadh-drones-and-houthis-missile/",
+   "title": "Middle East latest: Saudi-led coalition reports interception of drones over Riyadh",
+   "publisher": "The National",
+   "publishedAt": "2026-12-24T03:42:22Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-shell-taiz-neighborhoods-as-airstrikes-target-their-positions/4169285",
-   "title": "Yemen’s Houthis shell Taiz neighborhoods as airstrikes target their positions",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-24T02:04:06Z"
+   "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
+   "title": "Saudi-led coalition intercepts more Houthi missiles; Bahrain issues brief alert",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-24T03:25:51Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTFNGQlVNSWlOMF9Bbzc5cERZMUM5dm9UUzFxTFl5RlVZSENnYmFISXp0SHVnS2NwS1Nia0VoSnNzX3hfYktMNnhqM2ZMZDZKUC1nazNqaFpST0RFeDF2TU5ZLUVkYk05WjBXV1VYVlNQdkVrU0lpN2JDZnQ3OGdyRldlcThyVm83dXVOZDU3R1lldDBqRnFNSzFuUG9DZENaemhRMllQV1IxVzg?oc=5",
+   "title": "Libya reopens Al-Hamada–AZ Zawiyah oil pipeline, resumes operations",
+   "publisher": "Zawya (via Google News)",
+   "publishedAt": "2026-12-24T03:17:00Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
    "title": "Oil prices drop as supply fears recede after Trump rules out immediate Iran action",
    "publisher": "Reuters (via Google News)",
    "publishedAt": "2026-12-24T01:52:47Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZERUYnBZb3M2aDBnN2JudUttcElZb2lqRVM1Q0d5dFQ3eGhJNWg3UUExajVwUTJYcWl0bGtybVNEaFRNdTZOdWxGS09XZDhiSUNvaDU0Q3J1MWtaVVpZWWl3RzQ4OVFkdk5UMDZqaXJJOUcwbVJXSTVDYXN5OW9lOE9qSUxVVTdPLVU4VjJMbXBCaHlSdWd6NzlVVEwzelN6LXd0dURiWlA?oc=5",
-   "title": "Iraq Feels the Squeeze as American Pressure on Iran Builds",
-   "publisher": "The Wall Street Journal (via Google News)",
-   "publishedAt": "2026-12-24T01:00:00Z"
-  },
-  {
-   "url": "https://www.iranintl.com/en/202612243856",
-   "title": "Iran’s tanker war threatens its neighbors’ energy lifelines",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-24T00:08:43Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz?traffic_source=rss",
-   "title": "Iran war live: Houthi drones target Riyadh; 4 tankers ablaze in Hormuz",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-24T00:00:00Z"
   }
  ]
 }
