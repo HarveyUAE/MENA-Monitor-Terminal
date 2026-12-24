@@ -67,6 +67,10 @@ Weights 400, 500, 600. Line heights 1.2 (headings), 1.35 (rows), 1.55 (reading).
 - **Corners:** 2, 4 or 8px, or fully round. 4px for chips, 8px for panels and controls.
 - **Controls:** 44px targets on touch, at least 24px with a mouse (Apple's Mac minimum is 20pt).
 
+## Density
+
+Compact is the default. On desktop it sets Today's theatres side by side, uses 24px market rows and drops a panel title that only repeats the selected tab. Standard and Reading keep the stacked, roomier layout. Compact removes space and repetition, never information: hidden headings stay available to screen readers.
+
 ## Accessibility
 
 - Text contrast 4.5:1, or 3:1 from 18px and for bold text.

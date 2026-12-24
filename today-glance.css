@@ -226,3 +226,39 @@ html.term #mainc #todayFirst #g60List .g60-dev > .g60-age { justify-self: end; a
 }
 /* Room for three headlines while they load, so a phone's page does not jump when they arrive. */
 @media (max-width: 839px) { html.term #mainc #todayFirst #g60List[aria-busy] { min-block-size: 174px; } }
+
+/* Compact density on desktop (the default): the two theatres sit side by side and every row earns its height.
+   Standard and Reading keep the stacked layout. */
+@media (min-width: 1200px) {
+  html.term[data-density="compact"] #mainc #todayIdx tbody :is(th, td) { padding-block: 0; }
+  html.term[data-density="compact"] #mainc #todayEditorial#todayEditorial#todayEditorial,
+  html.term[data-density="compact"] #mainc #todayEditorial summary { min-block-size: 40px; }
+  html.term[data-density="compact"] #mainc #todayEditorial summary { padding-block: 4px; }
+  html.term[data-density="compact"] #mainc #todayEditorial .minute-read { padding-block: 2px; }
+
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  /* The selected tab above already names this panel, and the risk panel below links to all theatres. */
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard > .today-section-head { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-card { grid-template-columns: 80px minmax(0, 1fr) minmax(max-content, 220px); grid-template-rows: auto 1fr; gap: 8px 12px; padding: 8px 12px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-card + .intel-card { border-top: 0 !important; border-inline-start: 1px solid var(--line) !important; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .sea-photo { inline-size: 80px; block-size: 80px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-about small { display: block; line-height: 1.35; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts svg { display: none; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts a > span { white-space: nowrap; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-line { margin-block-start: 4px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts { padding-inline-start: 12px !important; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts a { min-block-size: 32px; gap: 8px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news { grid-column: 1 / -1; padding: 4px 0 0 !important; border: 0; border-top: 1px solid var(--line); }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news h4 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news a { padding-block: 2px; min-block-size: 24px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news a > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Risk panel: note, other theatres and deep dive share one row */
+  html.term[data-density="compact"] #mainc #todayStrip { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; }
+  html.term[data-density="compact"] #mainc #todayStrip > * { grid-column: 1 / -1; }
+  html.term[data-density="compact"] #mainc #todayStrip > .hub-sec-bar { grid-column: 1; }
+  html.term[data-density="compact"] #mainc #todayStrip > .th-att-note { grid-column: 3; order: 1; margin: 0; padding-inline: 12px; text-align: end; }
+  html.term[data-density="compact"] #mainc #todayStrip > #dossierFold { grid-column: 2; }
+  html.term[data-density="compact"] #mainc #todayStrip > #dossierFold[open] { grid-column: 1 / -1; order: 2; }
+}
+html.term #mainc #todayStrip > .th-att-note { padding-inline: 12px; }
