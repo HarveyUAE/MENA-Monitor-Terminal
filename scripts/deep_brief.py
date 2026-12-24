@@ -23,7 +23,7 @@ from pathlib import Path
 
 import ai_drafts as drafts
 import facts
-from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
+from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, loose_figures, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
                        drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
                        mixes_scenario_sets, now_utc, parse_time, same_fact, sentences, tidy, unique_sentences,
                        unknown_percentages, wire_note, write_json)
@@ -257,9 +257,8 @@ def problems(text, refs, sources, allowed=frozenset(), numbers=""):
     if FILLER.search(text):
         out.append(f"filler wording: '{FILLER.search(text)[0]}'")
     evidence = evidence_text(refs, sources)
+    missing = loose_figures(text, evidence + " " + numbers, [sources[r] for r in refs])
     text = without_dates(text, [sources[r] for r in refs])
-    known = {n.replace(",", "").rstrip("%") for n in NUMBERS.findall(evidence + " " + numbers)}
-    missing = [n for n in NUMBERS.findall(text) if n.replace(",", "").rstrip("%") not in known]
     if missing:
         out.append(f"numbers not in the cited reports: {', '.join(missing[:4])}")
     vocab = set(re.findall(r"[a-z]+", evidence.casefold()))

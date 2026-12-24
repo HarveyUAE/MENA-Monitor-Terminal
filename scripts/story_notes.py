@@ -43,7 +43,6 @@ TAGS = ("Conflict", "Politics", "Diplomacy", "Negotiations", "Energy", "Shipping
         "Humanitarian")
 SUMMARY_CHARS = (60, 420)
 WHY_CHARS = (30, 300)
-NUMBER = re.compile(r"\d[\d,.]*\d|\d")
 
 PROMPT = """You write short notes for a MENA geopolitical risk monitor. Its readers are investors and deal teams,
 risk and geopolitical analysts, energy and shipping desks, and people who brief others.
@@ -253,13 +252,8 @@ def story_block(sid, event, reports):
     return "\n".join(lines)
 
 
-def numbers_grounded(text, source):
-    have = {n.replace(",", "") for n in NUMBER.findall(source)}
-    return all(n.replace(",", "").rstrip(".") in have for n in NUMBER.findall(text))
-
-
 def valid_note(raw, event, reports):
-    from ai_drafts import without_dates
+    from ai_drafts import loose_figures
     if not isinstance(raw, dict):
         return None
     summary = clean(raw.get("summary"), 1000)
@@ -273,7 +267,7 @@ def valid_note(raw, event, reports):
     # Publisher names (France 24) and the clock cannot substantiate a casualty count.
     source = " ".join([clean(event.get("title"), 300),
                        *(report_text(row, event.get("summary")) for row in reports)])
-    if not all(numbers_grounded(without_dates(text, reports), source) for text in (summary, why)):
+    if any(loose_figures(text, source, reports) for text in (summary, why)):
         return None
     theatre = raw.get("theatre") if raw.get("theatre") in THEATRES else None
     tag = raw.get("tag") if raw.get("tag") in TAGS else None
