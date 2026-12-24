@@ -6,7 +6,7 @@ let chromium; try { ({chromium} = require('playwright')); } catch { ({chromium} 
 const base = new URL(process.argv[2] || 'http://localhost:8765/');
 let failed = 0;
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) failed++; };
-const NONE = /No scenario set yet|No briefing published yet|No current assessment summary|No deep dives published|No scorecards yet|No alert rules configured|No matching rules|0 of 0 breached|(Level 4–5|Level changed, 24h|Worsening) \(0\)/;
+const NONE = /No scenario set yet|No briefing published yet|No current assessment summary|No deep dives published|No scorecards yet|No alert rules configured|No matching rules|No chokepoint data yet|0 of 0 breached|(Level 4–5|Level changed, 24h|Worsening) \(0\)/;
 const browser = await chromium.launch();
 for (const [state, words] of [['has failed', 'could not be loaded right now'], ['is still loading', 'Loading…']]) {
   const page = await browser.newPage({viewport: {width: 1280, height: 900}});
@@ -17,7 +17,7 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
   await page.route('**/data/desk.json*', r => state === 'has failed' ? r.fulfill({status: 503, body: ''}) : undefined);
   await page.goto(base.href);
   await page.waitForFunction(text => document.querySelector('#scMini')?.textContent.includes(text), words, {timeout: 20000});
-  for (const view of ['overview', 'theatres', 'scorecards', 'scenarios', 'reports', 'brief', 'alerts']) {
+  for (const view of ['overview', 'theatres', 'scorecards', 'scenarios', 'reports', 'brief', 'alerts', 'markets/chokepoints']) {
     await page.evaluate(v => { location.hash = v; }, view);
     await page.waitForTimeout(500);
     const text = await page.evaluate(() => document.body.innerText);
@@ -25,6 +25,7 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
     check(!line, `desk.json ${state}: ${view} does not claim there is nothing${line ? ': ' + line : ''}`);
     if (['scorecards', 'scenarios', 'alerts'].includes(view)) check(text.includes(words), `desk.json ${state}: ${view} says so`);
   }
+  check(await page.evaluate(() => metricVal('theatre:count5')) === null, `desk.json ${state}: an alert on theatres at level 5 is not judged against zero`);
   check(!errors.length, 'no script errors ' + errors.join(' | '));
   await page.close();
 }

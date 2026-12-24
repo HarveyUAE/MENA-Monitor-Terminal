@@ -83,6 +83,16 @@ for (const [body, name] of [[{...top, lastSuccessfulCheck: new Date().toISOStrin
       const note = document.querySelector('.g60-note').getBoundingClientRect();
       return document.elementFromPoint(note.left + 5, note.top + note.height / 2)?.closest('.g60-note') != null;
     }), 'and a note in plain sight says the full wire is unavailable');
+    await page.locator('#g60List .g60-t').first().focus();
+    let covered = 0;
+    for (let i = 0; i < 7; i++) {
+      await page.keyboard.press('Tab');
+      covered += await page.evaluate(() => {
+        const link = document.activeElement.closest('#g60List') && document.activeElement.getBoundingClientRect();
+        return link && link.bottom > document.querySelector('.g60-note').getBoundingClientRect().top + 1 ? 1 : 0;
+      });
+    }
+    check(!covered, 'and it does not cover a headline reached with the keyboard');
     const later = async hours => {
       await page.evaluate(ms => { window.__now = window.__now || Date.now; Date.now = () => window.__now() + ms; document.dispatchEvent(new Event('mena:events-updated')); }, hours * 36e5);
       await page.waitForTimeout(1200);
