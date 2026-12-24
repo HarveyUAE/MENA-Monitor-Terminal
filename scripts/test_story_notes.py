@@ -260,8 +260,10 @@ def test_drafting_budget_and_quota_stop():
         f["events"].append(dict(f["events"][0], key=key, items=[url]))
         f["items"].append(dict(f["items"][0], eventKey=key, url=url))
     models = FakeModels()
-    assert sn.write_notes(f, sn.empty_store(), models, NOW)[1] == 16
+    assert sn.write_notes(f, sn.empty_store(), models, NOW, max_calls=2)[1] == 16
     assert len(models.prompts) == 2
+    assert sn.write_notes(f, sn.empty_store(), FakeModels(), NOW, budget=0) == (0, 0)
+    assert sn.write_notes(f, sn.empty_store(), FakeModels(), NOW)[1] == 22      # a backlog is cleared in one run
     limited = FakeModels(error="HTTP 429")
     assert sn.write_notes(f, sn.empty_store(), limited, NOW)[1] == 8
     assert len(limited.prompts) == 1
@@ -299,3 +301,25 @@ def test_the_model_overrides_the_headline_rule_on_whether_a_story_bears_on_risk(
     # Withdrawing the note puts the rule's own answer back.
     sn.clear_overlays({"items": [fair, marked]})
     assert "offTheatre" not in fair and marked["offTheatre"] is True
+
+
+def test_new_instructions_do_not_take_down_the_notes_already_up(monkeypatch):
+    store = sn.empty_store()
+    sn.write_notes(feed(), store, FakeModels(), NOW)
+    before = json.loads(json.dumps(store["notes"]))
+    monkeypatch.setattr(sn, "METHOD", "changed")
+    assert sn.attach(feed(), store) == 2 and store["notes"] == before            # still up under the new instructions
+    assert sn.write_notes(feed(), store, FakeModels(error="HTTP 500"), NOW) == (0, 2) and store["notes"] == before
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=7)) == (2, 2)
+    assert {n["method"] for n in store["notes"].values()} == {"changed"}
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=8)) == (0, 0)
+
+
+def test_a_note_keyed_with_the_prompt_is_kept_and_rekeyed():
+    store, f = sn.empty_store(), feed()
+    sn.write_notes(f, store, FakeModels(), NOW)
+    for event, reports, _ in sn.prepare(f, store):
+        note = store["notes"][event["key"]]
+        note.pop("method")
+        note["inputRevision"] = sn.input_revision(event, reports, sn.PROMPT)
+    assert sn.attach(feed(), store) == 2 and sn.write_notes(feed(), store, FakeModels(), NOW) == (0, 0)
