@@ -144,7 +144,10 @@ try {
     await page.keyboard.press("Escape");
     await reader.waitFor({state:"hidden"});
     assert.equal(page.url(), listUrl);
-    assert(await headline.evaluate(link=>document.activeElement===link), "focus returns to the card");
+    // A rare failure here has not been reproduced: say what held focus instead.
+    const focused = await headline.evaluate(link=>document.activeElement===link ? "" :
+      `${document.activeElement.outerHTML.slice(0,200)} at ${location.hash}; headline ${link.outerHTML.slice(0,200)}`);
+    assert.equal(focused, "", `focus returns to the card at ${width}px`);
     // Close button, then browser Back after reopening: both leave the list as it was.
     await headline.click();
     await reader.locator(".rd").waitFor();
