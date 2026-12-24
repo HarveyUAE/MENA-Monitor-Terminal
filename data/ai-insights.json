@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T05:30:39Z",
- "expiresAt": "2026-12-24T08:30:39Z",
+ "generatedAt": "2026-12-24T06:30:44Z",
+ "expiresAt": "2026-12-24T09:30:44Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gulf Air Defenses Confront Inbound Houthi Strikes and Alerts",
+   "headline": "Saudi Defense Diplomacy Amid Regional Security Escalation",
    "what": {
-    "text": "Al Jazeera English reported Saudi forces downed a missile and drones amid Houthi claims of hits on energy sites, while Khaleej Times noted further missile interceptions and a brief alert in Bahrain.",
+    "text": "Asharq Al-Awsat reported Saudi Arabia warned Houthi escalation threatens regional security, while The National reported the kingdom's defence minister visited China as attacks intensified.",
     "refs": [
      0,
      3
     ]
    },
    "why": {
-    "text": "Continued cross-border projectile launches could test regional air defense stockpiles and prompt Gulf states to tighten security coordination if strikes continue to threaten energy infrastructure.",
+    "text": "If Gulf security risks deepen, Riyadh could seek closer alignment and accelerate co-production talks for fighter jets and drones being explored with Turkey.",
     "refs": [
-     0,
+     2,
      3
     ]
    },
    "watch": {
-    "text": "Official incident statements from the Saudi-led coalition regarding air defense interceptions and damage assessments across targeted sites.",
+    "text": "Further statements from Beijing on Gulf security or formal announcements regarding Saudi-Turkish defense co-production could clarify evolving regional alliances.",
     "refs": [
      2,
      3
@@ -29,23 +29,23 @@
    }
   },
   "markets": {
-   "headline": "Crude Pressured by US-Iran Stance and Libyan Pipeline Restart",
+   "headline": "Hormuz Tanker Incidents and Crude Market Responses",
    "what": {
-    "text": "Reuters reported oil fell as Trump ruled out immediate action on Iran, while Zawya reported Libya reopened the Al-Hamada–AZ Zawiyah pipeline and resumed operations.",
+    "text": "Anadolu Agency reported Iran said 4 more oil tankers caught fire from sea mines near the Strait of Hormuz, while Shafaq News reported oil fell after Trump ruled out Iran action.",
     "refs": [
      1,
      4
     ]
    },
    "why": {
-    "text": "Reduced immediate escalation risks combined with restored crude flows from Libyan fields could ease near-term supply tightness if export infrastructure remains operational without fresh halts.",
+    "text": "Repeated mine incidents near the Strait of Hormuz could raise shipping and insurance risks, even if the absence of direct US intervention keeps prompt crude futures under pressure.",
     "refs": [
      1,
      4
     ]
    },
    "watch": {
-    "text": "Further public statements from Washington regarding Iran policy alongside pipeline throughput updates from Libyan operational authorities.",
+    "text": "Further shipping notices on damage near the Strait of Hormuz or official US policy statements on Iran will indicate whether maritime security concerns overtake price weakness.",
     "refs": [
      1,
      4
@@ -55,34 +55,34 @@
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-24T04:36:40Z"
+   "url": "https://english.aawsat.com/node/5356313",
+   "title": "Saudi Arabia Warns Houthi Escalation Threatens Regional Security",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-24T06:07:24Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
-   "title": "Oil falls on Trump comments ruling out immediate Iran action",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-24T04:03:40Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-4-more-oil-tankers-caught-fire-after-striking-sea-mines-near-strait-of-hormuz/4169319",
+   "title": "Iran says 4 more oil tankers caught fire after striking sea mines near Strait of Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-24T06:02:01Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-riyadh-drones-and-houthis-missile/",
-   "title": "Middle East latest: Saudi-led coalition reports interception of drones over Riyadh",
+   "url": "https://www.kurdistan24.net/en/story/962406/turkey-saudi-arabia-explore-joint-production-of-fighter-jets-drones",
+   "title": "Turkey, Saudi Arabia Explore Joint Production of Fighter Jets, Drones",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-24T05:44:49Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/24/saudi-defence-minister-visits-china-as-houthi-attacks-intensify/",
+   "title": "Saudi Defence Minister visits China as Houthi attacks intensify",
    "publisher": "The National",
-   "publishedAt": "2026-12-24T03:42:22Z"
+   "publishedAt": "2026-12-24T05:38:37Z"
   },
   {
-   "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
-   "title": "Saudi-led coalition intercepts more Houthi missiles; Bahrain issues brief alert",
-   "publisher": "Khaleej Times",
-   "publishedAt": "2026-12-24T03:25:51Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTFNGQlVNSWlOMF9Bbzc5cERZMUM5dm9UUzFxTFl5RlVZSENnYmFISXp0SHVnS2NwS1Nia0VoSnNzX3hfYktMNnhqM2ZMZDZKUC1nazNqaFpST0RFeDF2TU5ZLUVkYk05WjBXV1VYVlNQdkVrU0lpN2JDZnQ3OGdyRldlcThyVm83dXVOZDU3R1lldDBqRnFNSzFuUG9DZENaemhRMllQV1IxVzg?oc=5",
-   "title": "Libya reopens Al-Hamada–AZ Zawiyah oil pipeline, resumes operations",
-   "publisher": "Zawya (via Google News)",
-   "publishedAt": "2026-12-24T03:17:00Z"
+   "url": "https://shafaq.com/en/Economy/Oil-slides-after-Trump-rules-out-Iran-action",
+   "title": "Oil slides after Trump rules out Iran action",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-24T05:18:32Z"
   }
  ]
 }
