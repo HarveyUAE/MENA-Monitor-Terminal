@@ -1,6 +1,65 @@
 {
- "generated": "2026-12-24T06:30:48Z",
+ "generated": "2026-12-24T06:46:01Z",
  "alerts": [
+  {
+   "key": "c88435b102",
+   "eventId": "c88435b102",
+   "title": "Araghchi arrives in Tashkent for talks",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T06:42:35Z",
+   "updated": "2026-12-24T06:42:35Z",
+   "url": "https://en.mehrnews.com/news/250321/Araghchi-arrives-in-Tashkent-for-talks"
+  },
+  {
+   "key": "0760ac3d17",
+   "eventId": "0760ac3d17",
+   "title": "Rights group says Houthis killed 21 civilians in besieged Taiz province over last 5 days",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Rights group",
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T06:35:56Z",
+   "updated": "2026-12-24T06:35:56Z",
+   "url": "https://www.aa.com.tr/en/middle-east/rights-group-says-houthis-killed-21-civilians-in-besieged-taiz-province-over-last-5-days/4169349"
+  },
   {
    "key": "582181ee46",
    "eventId": "6264a6b5b3",
@@ -872,70 +931,6 @@
    "first": "2026-12-23T17:15:14Z",
    "updated": "2026-12-23T17:15:14Z",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBJU1BybDdmb0U3cXU1Y0ljM3AwRWp5cjMxQlQyZHBUbDVpSy1RM2JhQURKZDczYVNEOEVrM1hGdWxkYlN1bEF5cDZMOVdyUm5NbW01YTFib2xuZHo1?oc=5"
-  },
-  {
-   "key": "45593258a1",
-   "eventId": "45593258a1",
-   "title": "UKMTO says another vessel hit near Iraq’s Basra",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T17:12:22Z",
-   "updated": "2026-12-23T17:12:22Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/ukmto-says-another-vessel-hit-near-iraqs-basra"
-  },
-  {
-   "key": "dbcd88b7e7",
-   "eventId": "dbcd88b7e7",
-   "title": "Middle East conflict update for UAE residents: Trump, Iran, tanker attacks and Israel strikes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T16:56:03Z",
-   "updated": "2026-12-23T16:56:03Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
   }
  ]
 }
