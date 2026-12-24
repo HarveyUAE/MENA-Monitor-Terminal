@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-24T19:16:00Z",
+ "generated": "2026-12-24T19:30:44Z",
  "alerts": [
+  {
+   "key": "0c5d323891",
+   "eventId": "0c5d323891",
+   "title": "UAE strongly condemns bombing in Syria that killed 3 people",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:24:33Z",
+   "updated": "2026-12-24T19:24:33Z",
+   "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
+  },
   {
    "key": "c64763b3aa",
    "eventId": "c64763b3aa",
@@ -26,7 +57,7 @@
     "independentCount": 5,
     "label": "Attributed to Kuwait army, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T17:16:09Z",
@@ -64,6 +95,36 @@
    "url": "https://yemenonline.info/special-reports/14984"
   },
   {
+   "key": "d3f6ee5644",
+   "eventId": "d3f6ee5644",
+   "title": "Iraq’s crackdown on Iran-backed militias tests ties with Tehran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T19:12:11Z",
+   "updated": "2026-12-24T19:12:11Z",
+   "url": "https://www.iranintl.com/en/202612241211"
+  },
+  {
    "key": "8fb34e9c3a",
    "eventId": "8fb34e9c3a",
    "title": "Iran: 12 vessels hit mines near Hormuz in 2 days",
@@ -92,6 +153,36 @@
    "first": "2026-12-24T19:05:12Z",
    "updated": "2026-12-24T19:05:12Z",
    "url": "https://shafaq.com/en/World/Iran-12-vessels-hit-mines-near-Hormuz-in-2-days"
+  },
+  {
+   "key": "4ee60b7a17",
+   "eventId": "4ee60b7a17",
+   "title": "Death toll rises to five in airstrike on Iraq’s Jurf Al-Sakhr",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T18:58:05Z",
+   "updated": "2026-12-24T18:58:05Z",
+   "url": "https://shafaq.com/en/Security/Source-Air-strike-kills-two-PMF-members-in-Jurf-Al-Sakhr"
   },
   {
    "key": "64f05745f1",
@@ -124,6 +215,36 @@
    "first": "2026-12-24T08:42:00Z",
    "updated": "2026-12-24T18:48:46Z",
    "url": "https://www.kurdistan24.net/en/story/962468/drone-attack-targets-oil-tanker-in-iraqi-waters-off-basra-port"
+  },
+  {
+   "key": "50a1d5cf28",
+   "eventId": "50a1d5cf28",
+   "title": "After Iran's weapons chief killed, Liberman demurs: 'We will do what needs to be done' - exclusive",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T18:31:45Z",
+   "updated": "2026-12-24T18:31:45Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5kb1lkUmpLaVplXzh2RDFjTzhhUFdVV2ZMcGJFcDlDbmhCSFFRdnN0ZE1iVXk1azQtVnQ5Nl91M3B5TXFQc21URnFFcTNreENZUDhyNTh1UUNaVzA0MG9wT2xqSk96YTZJUWU5SUVB?oc=5"
   },
   {
    "key": "1c6afff4af",
@@ -394,68 +515,6 @@
    "first": "2026-12-24T17:31:49Z",
    "updated": "2026-12-24T17:31:49Z",
    "url": "https://maritime-executive.com/article/seafarers-missing-and-injured-as-iranian-attacks-continue-unabated"
-  },
-  {
-   "key": "33260f1b27",
-   "eventId": "33260f1b27",
-   "title": "Nechirvan Barzani and Qatari envoy urge dialogue on Erbil-Baghdad disputes",
-   "theatre": "iraq",
-   "tag": "Negotiations",
-   "countries": [
-    "IQ",
-    "QA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T17:22:24Z",
-   "updated": "2026-12-24T17:22:24Z",
-   "url": "https://shafaq.com/en/Kurdistan/Nechirvan-Barzani-and-Qatari-envoy-urge-dialogue-on-Erbil-Baghdad-disputes"
-  },
-  {
-   "key": "815e7555de",
-   "eventId": "815e7555de",
-   "title": "Israeli military says 120 people arrested in the West Bank last week",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Israeli military",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T17:19:04Z",
-   "updated": "2026-12-24T17:19:04Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-announces-arresting-120-people-west-bank-last-week"
   },
   {
    "key": "f6a5fdd007",
@@ -870,67 +929,6 @@
    "first": "2026-12-24T11:24:21Z",
    "updated": "2026-12-24T11:24:21Z",
    "url": "https://yemenonline.info/middle-east/14974"
-  },
-  {
-   "key": "163fc5c553",
-   "eventId": "163fc5c553",
-   "title": "Gaza Death Toll Rises to 74,968 Martyrs, 176,750 Injured",
-   "theatre": "levant",
-   "tag": "Humanitarian",
-   "countries": [
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T11:21:43Z",
-   "updated": "2026-12-24T11:21:43Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-968-Martyrs-176-750-Injured-60451"
-  },
-  {
-   "key": "df19c140ac",
-   "eventId": "df19c140ac",
-   "title": "U.K. Branch of Iranian Bank Seeks Administration After Sanctions",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "GB",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Wall Street Journal"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "Sanctions",
-   "first": "2026-12-24T11:09:00Z",
-   "updated": "2026-12-24T11:09:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOc0lBZGUzX0kzNGFpWjJtYnFkZnNSbE5GNV81TTRuYWdlY1RfM3huNzFVX1ZpZlcySmZ2VmpacFNoUEJPWmJGU29LaDROZFlId2pIVjhvaDFoN3pWVHpzTGFTYXJ5MmN2ZVNLZENqMmRtSWxCS1NVRGZfaFduMFZaMmhzekNxS1k3VWp1VFdCalU0Q1czWlczbnpBUUtLSDJfN3c?oc=5"
   }
  ]
 }
