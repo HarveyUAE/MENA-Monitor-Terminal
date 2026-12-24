@@ -15,8 +15,10 @@ import argparse
 import http.client
 import json
 import os
+import queue
 import re
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -67,7 +69,10 @@ class DraftError(RuntimeError):
 
 
 class NoReply(DraftError):
-    """No model answered, or the run has no time left to ask. Says nothing about the material, so wait before retrying."""
+    """No model answered, or the run has no time left to ask. Says nothing about the material, so wait before retrying.
+
+    A review made of several calls sets ``kept`` to what the earlier calls produced, so the next run can go on from there."""
+    kept = None
 
 
 def now_utc():
@@ -103,18 +108,35 @@ def write_json(path, data):
 # ---------- model calls ----------
 
 def post_json(url, payload, headers, timeout=90):
+    """One request, finished within ``timeout`` seconds. A socket's own limit restarts for each address, for the headers
+    and for every read, so the request runs in a thread that is abandoned when the time is up."""
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
                                      headers={"Content-Type": "application/json", **headers})
-    started = time.monotonic()
+
+    def send():
+        try:
+            with open_url(request, timeout=timeout) as response:
+                return json.loads(read_capped(response, 8_000_000, seconds=timeout).decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            try:
+                detail = error.read(2000).decode("utf-8", "replace")[:300]
+            except (OSError, http.client.HTTPException):
+                detail = "no message"
+            return DraftError(f"HTTP {error.code}: {detail}")
+        except (OSError, ValueError, http.client.HTTPException) as error:
+            return DraftError(f"{type(error).__name__}: {error}")
+        except Exception as error:  # nothing may end the thread without an answer
+            return error
+
+    answers = queue.SimpleQueue()
+    threading.Thread(target=lambda: answers.put(send()), daemon=True).start()
     try:
-        with open_url(request, timeout=timeout) as response:
-            left = max(5, timeout - (time.monotonic() - started))   # one limit for the headers and the body together
-            return json.loads(read_capped(response, 8_000_000, seconds=left).decode("utf-8"))
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", "replace")[:300]
-        raise DraftError(f"HTTP {error.code}: {detail}") from None
-    except (urllib.error.URLError, TimeoutError, ValueError, OSError, http.client.HTTPException) as error:
-        raise DraftError(f"{type(error).__name__}: {error}") from None
+        answer = answers.get(timeout=timeout)
+    except queue.Empty:
+        raise DraftError(f"TimeoutError: no reply within {timeout:.0f} s") from None
+    if isinstance(answer, Exception):
+        raise answer
+    return answer
 
 
 CUT_OFF = "reply cut off at the token limit"
@@ -152,7 +174,7 @@ class Models:
         self.gemini_models = [m.strip() for m in gemini.split(",") if m.strip()] or list(DEFAULT_GEMINI_MODELS)
         order = [p.strip().lower() for p in env.get("AI_PROVIDERS", "").split(",") if p.strip()]
         self.order = [p for p in order if p in ("gemini", "openrouter")] or ["gemini", "openrouter"]
-        self.calls = 0
+        self.calls = self.answered = 0
         self.timeout = 90
         self.failures = {}
         self.demoted = set()
@@ -182,7 +204,8 @@ class Models:
             # No temperature: Gemini has ignored it since 3.6 Flash and says later models may refuse it.
             payload = {"model": model, "messages": messages, "reasoning_effort": level,
                        "max_tokens": min(max_tokens + thinking, limit)}
-            allowed = self._time_for(max(self.timeout, seconds))
+            full = max(self.timeout, seconds)
+            allowed = self._time_for(full)
             started = time.monotonic()
             try:
                 self.calls += 1
@@ -203,16 +226,18 @@ class Models:
             if error == CUT_OFF and level == "xhigh":   # it thought past the limit, so ask it once more to think less
                 queue.insert(0, (model, "high"))
                 continue
-            self._note_failure(model, error)
+            timed_out = time.monotonic() - started >= 0.9 * allowed
+            if not (timed_out and allowed < full):   # too little time was left to judge the model by
+                self._note_failure(model, error, timed_out)
             if "HTTP 429" in error:
                 time.sleep(8)
         return None
 
-    def _note_failure(self, model, error):
-        """Later calls in this run try the model last once it is refused (HTTP 4xx) or has failed twice in a row. One slow
-        or dropped reply does not move the rest of the run to a weaker model."""
+    def _note_failure(self, model, error, timed_out=False):
+        """Later calls in this run try the model last once it is refused (HTTP 4xx), used up a whole call's time or has
+        failed twice in a row. One dropped reply does not move the rest of the run to a weaker model."""
         self.failures[model] = self.failures.get(model, 0) + 1
-        if error.startswith("HTTP 4") or self.failures[model] >= 2:
+        if timed_out or error.startswith("HTTP 4") or self.failures[model] >= 2:
             self.demoted.add(model)
 
     def _openrouter(self, messages, max_tokens, errors):
@@ -246,6 +271,7 @@ class Models:
             else:
                 continue
             if result:
+                self.answered += 1
                 return result
         raise NoReply("; ".join(errors) or "No provider configured")
 

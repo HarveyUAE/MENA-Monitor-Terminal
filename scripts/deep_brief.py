@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+from contextlib import contextmanager
 from datetime import timedelta
 from pathlib import Path
 
@@ -604,6 +605,19 @@ def due(current, now, force, bands=None, scenario_rows=None):
     return now - made >= REFRESH
 
 
+@contextmanager
+def reserved(models, seconds):
+    """Bring the run's time limit forward for the calls made inside."""
+    held = getattr(models, "deadline", None)
+    if held is not None:
+        models.deadline = held - seconds
+    try:
+        yield
+    finally:
+        if held is not None:
+            models.deadline = held
+
+
 def write_brief(data_dir, models, now, holds, force=False):
     path = data_dir / "ai-brief.json"
     desk = load_json(data_dir / "desk.json", {})
@@ -621,13 +635,11 @@ def write_brief(data_dir, models, now, holds, force=False):
         extra = market_reports if name.startswith("Energy") else []
         if not chosen[name]:
             continue
-        if len(points) >= 8 and models.time_left() < OVERVIEW_SECONDS:   # a brief without an overview is not published
-            failures.append(name)
-            print(f"  {name}: skipped to leave time for the overview")
-            continue
+        # A brief without an overview is not published, so once there is enough for one its time is out of reach here.
         try:
-            rows, model = draft_section(models, name, about, chosen[name], extra, state,
-                                        [sentences(p["t"])[0] for p in points])
+            with reserved(models, OVERVIEW_SECONDS if len(points) >= 8 else 0):
+                rows, model = draft_section(models, name, about, chosen[name], extra, state,
+                                            [sentences(p["t"])[0] for p in points])
             points += rows
             used.append(model)
         except (DraftError, ValueError, KeyError, TypeError) as error:

@@ -1,6 +1,7 @@
 import json
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -234,6 +235,53 @@ def test_calls_stop_before_the_step_does(monkeypatch):
         models.complete("a", 10, "summary")
     assert allowed == [90, 90] and models.time_left() == 10
     assert ai_drafts.Models({"GEMINI_API_KEY": "g"}).time_left() == float("inf")
+
+
+def test_a_model_that_uses_up_a_whole_call_is_asked_last(monkeypatch):
+    clock, asked = [1000.0], []
+
+    def fake_post(url, payload, headers, timeout=90):
+        asked.append(payload["model"])
+        if payload["model"] == "gemini-helium":
+            clock[0] += timeout
+            raise DraftError("TimeoutError: slow")
+        clock[0] += 60
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setattr(ai_drafts.time, "monotonic", lambda: clock[0])
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g", "AI_BUDGET_SECONDS": "640"})
+    for _ in range(4):   # the four batches of a country review fit in one run
+        models.complete("a", 10, "analysis")
+    assert asked == ["gemini-helium", *["gemini-flash-latest"] * 4]
+    # A call cut short by the run's own limit says nothing about the model.
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g", "AI_BUDGET_SECONDS": "130"})
+    with pytest.raises(ai_drafts.NoReply, match="no time left"):
+        models.complete("a", 10, "analysis")
+    assert not models.demoted
+
+
+def test_a_request_ends_on_time_whatever_the_server_does(monkeypatch):
+    def stall(request, timeout):
+        time.sleep(3)
+        raise TimeoutError("late")
+
+    monkeypatch.setattr(ai_drafts, "open_url", stall)
+    started = time.monotonic()
+    with pytest.raises(DraftError, match="TimeoutError"):
+        ai_drafts.post_json("https://example.com", {}, {}, timeout=0.2)
+    assert time.monotonic() - started < 1
+
+    class Broken(ai_drafts.urllib.error.HTTPError):
+        def read(self, *_):
+            raise TimeoutError("stalled")
+
+    def refuse(request, timeout):
+        raise Broken("https://example.com", 503, "busy", {}, None)
+
+    monkeypatch.setattr(ai_drafts, "open_url", refuse)
+    with pytest.raises(DraftError, match="HTTP 503"):
+        ai_drafts.post_json("https://example.com", {}, {}, timeout=2)
 
 
 def test_every_model_step_has_a_budget_below_its_limit():

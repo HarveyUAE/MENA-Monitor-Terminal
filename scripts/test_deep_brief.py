@@ -74,6 +74,23 @@ def test_sections_are_checked_repaired_and_assembled(tmp_path):
     assert deep.write_brief(tmp_path, model, NOW + timedelta(hours=2), set()) == "fresh"
 
 
+def test_sections_cannot_use_the_time_kept_for_the_overview(tmp_path):
+    store(tmp_path)
+
+    class Timed(Model):
+        deadline, seen = 1980.0, []
+
+        def complete(self, prompt, max_tokens, task):
+            self.seen.append(("overview" if "You are the editor" in prompt else "section", self.deadline))
+            return super().complete(prompt, max_tokens, task)
+
+    model = Timed()
+    deep.write_brief(tmp_path, model, NOW, set())
+    held = 1980.0 - deep.OVERVIEW_SECONDS
+    assert model.seen[0] == ("section", 1980.0) and ("section", held) in model.seen
+    assert {limit for kind, limit in model.seen if kind == "overview"} == {1980.0}
+
+
 def test_a_weak_overview_keeps_the_previous_brief(tmp_path):
     store(tmp_path)
     (tmp_path / "feed.json").write_text(json.dumps({"items": [report(1, "iran", "Tehran"), report(2, "iran", "Tehran")]}))

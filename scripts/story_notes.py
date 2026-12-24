@@ -34,6 +34,7 @@ MAX_CALLS = 2           # model calls per run (each run is about 15 minutes apar
 BUDGET_SECONDS = 100    # stop starting new calls after this, so the last one has 90 of the step's 190 seconds
 KEEP_DAYS = 4           # notes older than this are dropped (stories leave the wire within about 3 days)
 RETRY_AFTER = timedelta(hours=6)
+NO_REPLY_RETRY = timedelta(hours=1)   # no model answered, which says nothing about the story
 MAX_ATTEMPTS = 2
 REPORTS_PER_STORY = 4
 THEATRES = ("hormuz", "iran", "redsea", "levant", "lebanon", "sudan", "iraq", "turkey",
@@ -213,8 +214,8 @@ def due(event, store, now):
     failed = store["failed"].get(event.get("key"))
     if not failed:
         return True
-    last = parse_time(failed.get("at")) or now
-    return failed.get("attempts", 0) < MAX_ATTEMPTS and now - last >= RETRY_AFTER
+    last, attempts = parse_time(failed.get("at")) or now, failed.get("attempts", 0)
+    return attempts < MAX_ATTEMPTS and now - last >= (RETRY_AFTER if attempts else NO_REPLY_RETRY)
 
 
 def report_text(row, summary):
@@ -295,19 +296,20 @@ def write_notes(feed, store, models, now, max_calls=MAX_CALLS, budget=BUDGET_SEC
             break
         batch = todo[start:start + BATCH]
         attempted += len(batch)
-        quota_exhausted = False
+        quota_exhausted, answered = False, 1
         try:
             results, model = draft(batch, models)
         except Exception as error:  # a model failure never stops the wire
             print(f"::warning::Story notes unavailable this run: {type(error).__name__}")
             results, model = {}, ""
             quota_exhausted = "429" in str(error)
+            answered = int(type(error).__name__ != "NoReply")   # an outage says nothing about these stories
         for event, reports in batch:
             note = results.get(event["key"])
             if not note:
                 prior = store["failed"].get(event["key"], {})
                 store["failed"][event["key"]] = {
-                    "at": iso(now), "attempts": prior.get("attempts", 0) + 1,
+                    "at": iso(now), "attempts": prior.get("attempts", 0) + answered,
                     "inputRevision": input_revision(event, reports)}
                 continue
             store["failed"].pop(event["key"], None)

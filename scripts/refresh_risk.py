@@ -22,8 +22,10 @@ DIMS = ("political", "security", "macro", "fx", "energy", "credit")
 PROFILE_INTERVAL = timedelta(days=7)
 PROFILE_RETRY = timedelta(hours=6)
 PROFILE_BATCH = 4
-# A review that got no reply waits this long, so an outage at the provider does not hold up every headline run.
+# A review that failed waits this long, so an outage at the provider does not hold up every headline run and a reply that
+# keeps failing its checks does not keep the other reviews from their turn.
 FAILED_RETRY = timedelta(hours=1)
+MODEL_REVIEWS = ("regional", "countries", "profiles", "context", "chokepoints", "scenario_text")
 EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
                   "oilPrice": ("benefits", "mixed", "hurt")}
 CONTEXT_INTERVAL = timedelta(days=7)
@@ -148,23 +150,36 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
     return bool(refs)
 
 
-def countries(old, reports, models, now):
+def countries(old, reports, models, now, kept=None):
+    """Review all 20 countries, five to a call. They are published together, so when the model stops answering, the
+    batches already reviewed go into ``NoReply.kept`` and come back as ``kept`` on the next run."""
     out = deepcopy(old)
+    kept = deepcopy(kept) if (kept or {}).get("asOf") == old["asOf"] else {"asOf": old["asOf"], "cards": {}, "used": []}
     cards = out["countries"]
     if len(cards) != 20 or {c["id"] for c in cards} != COUNTRIES:
         raise DraftError("Incomplete scorecard baseline")
-    used, supported, totals = [], 0, {}
+    done, used = kept["cards"], kept["used"]
     for start in range(0, len(cards), 5):
         batch = cards[start:start+5]
-        text, model = models.complete(country_prompt(batch, reports, out["anchors"]), max_tokens=12000, task="analysis")
+        if all(c["id"] in done for c in batch):
+            continue
+        try:
+            text, model = models.complete(country_prompt(batch, reports, out["anchors"]), max_tokens=12000, task="analysis")
+        except NoReply as error:
+            error.kept = kept if done else None
+            raise
         opinions = extract_json(text)["countries"]
-        used.append(model)
+        reviewed = {}
         for c in batch:
             before = sum(c[d]*out["weights"][d] for d in DIMS)
-            supported += update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
+            cited = update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
             after = sum(c[d]*out["weights"][d] for d in DIMS)
             c["trend"] = "up" if after > before else "down" if after < before else "flat"
-            totals[c["id"]] = round(after, 2)
+            reviewed[c["id"]] = {"card": deepcopy(c), "cited": cited, "total": round(after, 2)}
+        done.update(reviewed)
+        used.append(model)
+    cards[:] = [done[c["id"]]["card"] for c in cards]
+    supported, totals = sum(row["cited"] for row in done.values()), {key: row["total"] for key, row in done.items()}
     if supported < 15:
         raise DraftError("Insufficient country evidence")
     day = iso(now)[:10]
@@ -319,7 +334,10 @@ def profiles(rows, reports, models, now):
         try:
             text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000, task="analysis")
         except NoReply as error:
-            if not start:
+            if not start:   # these wait like any other failed try, so the next run starts with the rest
+                for prof in batch.values():
+                    prof["triedAt"] = iso(now)
+                error.kept = out
                 raise
             print(f"::notice::Profile review stopped after {start} of {len(keys)}: {str(error)[:160]}")
             break
@@ -403,19 +421,29 @@ def update_context(th, opinion, rows, now):
     return True
 
 
-def context(doc_ctx, evidence, models, now):
-    """Review every theatre's context with Gemini. Returns a new context document."""
+def context(doc_ctx, evidence, models, now, kept=None):
+    """Review every theatre's context with Gemini. Returns a new context document. ``kept`` works as in countries()."""
     out = deepcopy(doc_ctx)
+    kept = deepcopy(kept) if (kept or {}).get("asOf") == doc_ctx.get("asOf") else {"asOf": doc_ctx.get("asOf"), "theatres": {}, "used": []}
     theatres = out.get("theatres") if isinstance(out.get("theatres"), dict) else {}
     keys = [k for k, th in theatres.items() if isinstance(th, dict) and evidence.get(k)]
-    reviewed, used = 0, []
+    done, used = kept["theatres"], kept["used"]
     for start in range(0, len(keys), CONTEXT_BATCH):
-        batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH]}
-        text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000, task="analysis")
+        batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH] if k not in done}
+        if not batch:
+            continue
+        try:
+            text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000, task="analysis")
+        except NoReply as error:
+            error.kept = kept if done else None
+            raise
         used.append(model)
         replies = extract_json(text).get("theatres") or {}
         for key, th in batch.items():
-            reviewed += update_context(th, replies.get(key), evidence[key], now)
+            cited = update_context(th, replies.get(key), evidence[key], now)
+            done[key] = {"theatre": deepcopy(th), "cited": cited}
+    theatres.update({key: row["theatre"] for key, row in done.items() if key in theatres})
+    reviewed = sum(row["cited"] for row in done.values())
     if reviewed < max(1, len(theatres) // 2):
         raise DraftError(f"Only {reviewed} of {len(theatres)} theatres had cited reports")
     out.update(asOf=iso(now)[:10], review={"by": ", ".join(dict.fromkeys(used)), "date": iso(now)[:10],
@@ -822,7 +850,26 @@ def refresh(data, models, now, holds):
     if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
            for key, body in scen_rows):
         scen_stamp = None
-    failed, model_runs, waiting = [], 0, dict(doc.get("noReply") or {})
+    failed, model_runs = [], 0
+    waiting = {kind: at for kind, at in (doc.get("failedReviews") if isinstance(doc.get("failedReviews"), dict) else {}).items()
+               if _parse_ts(at) and now - FAILED_RETRY < _parse_ts(at) <= now}
+    # Finished parts of a review that ran out of time. A report withheld since then may be in them, so they are dropped.
+    drafts = doc.get("reviewDrafts") if isinstance(doc.get("reviewDrafts"), dict) else {}
+    if mentions_held(drafts, holds):
+        drafts = {}
+
+    def set_aside(kind, kept=None):
+        """Let the other reviews run for the next hour, and save what this one finished."""
+        failed.append(kind)
+        waiting[kind] = iso(now)
+        doc["failedReviews"] = waiting
+        if kept and kind == "profiles":
+            doc["cols"]["profiles"] = kept
+        elif kept:
+            drafts[kind] = kept
+            doc["reviewDrafts"] = drafts
+        write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
+
     for kind, baseline, stamp, interval in (
         ("regional", snap, (snap.get("levelsAssessedAt") or snap.get("updated"))
          if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap)),
@@ -841,8 +888,8 @@ def refresh(data, models, now, holds):
                 or (kind == "scenario_text" and (not scen_rows or model_runs)):
             # Profiles wait for a run with no other model review, so one step stays inside its time limit.
             continue
-        tried = _parse_ts(waiting.get(kind))
-        if tried and now - FAILED_RETRY < tried <= now:
+        if kind in waiting:
+            print(f"{kind} review waits: the last try, at {waiting[kind]}, failed")
             continue
         try:
             model_runs += kind in ("regional", "countries", "profiles", "context", "chokepoints")
@@ -853,7 +900,7 @@ def refresh(data, models, now, holds):
                 with strongest(models):
                     new = regional(snap, evidence, models, now)
             elif kind == "countries":
-                new = countries(score, country_reports(feed, archive, now, holds), models, now)
+                new = countries(score, country_reports(feed, archive, now, holds), models, now, drafts.get(kind))
             elif kind == "profiles":
                 new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
             elif kind == "scenario_text":
@@ -867,7 +914,7 @@ def refresh(data, models, now, holds):
             elif kind == "context":
                 evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 new = context(ctx_doc, {k: [r for r in rows if not sports_feature(r["title"])]
-                                        for k, rows in evidence.items()}, models, now)
+                                        for k, rows in evidence.items()}, models, now, drafts.get(kind))
             else:
                 new = scenarios(doc["cols"].get("scenarios") or [], shadow, now)
         except DraftError as error:
@@ -875,18 +922,22 @@ def refresh(data, models, now, holds):
                 # The review runs every six hours; until a usable one exists the prior odds stand.
                 print(f"::notice::Scenario odds kept: {error}.")
                 continue
-            failed.append(kind)
-            if isinstance(error, NoReply):
-                waiting[kind] = iso(now)
-                doc["noReply"] = {k: v for k, v in waiting.items() if now - FAILED_RETRY < _parse_ts(v) <= now}
+            set_aside(kind, getattr(error, "kept", None))
+            if isinstance(error, NoReply) and not getattr(models, "answered", 1):
+                print("::warning::No model answered in this run. Every review waits an hour.")
+                waiting.update(dict.fromkeys(MODEL_REVIEWS, iso(now)))
                 write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
             print(f"::warning::{kind} review rejected ({type(error).__name__}: {str(error)[:160]}). Keeping prior release.")
             continue
         except (KeyError, TypeError, ValueError, AttributeError) as error:
-            failed.append(kind)
+            set_aside(kind)
             print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
             continue
         prior = deepcopy(doc)
+        if drafts.pop(kind, None):
+            doc["reviewDrafts"] = drafts
+        if not doc.get("reviewDrafts"):
+            doc.pop("reviewDrafts", None)
         if kind in ("scenarios", "profiles", "context", "scenario_text"):
             doc["cols"]["scenarios" if kind == "scenario_text" else kind] = [["theatres", new]] if kind == "context" else new
             write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)

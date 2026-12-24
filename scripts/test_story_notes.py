@@ -100,6 +100,19 @@ def test_rejects_invented_numbers_and_links():
     assert sn.write_notes(feed(), store, FakeModels(bad), NOW + timedelta(hours=14)) == (0, 0)
 
 
+def test_an_outage_does_not_use_up_a_storys_tries():
+    class Silent(FakeModels):
+        def complete(self, *args, **kwargs):
+            from ai_drafts import NoReply
+            raise NoReply("TimeoutError: slow")
+
+    store = sn.empty_store()
+    for hours in (0, 1, 2, 3):   # asked again an hour later, however long it lasts
+        assert sn.write_notes(feed(), store, Silent(), NOW + timedelta(hours=hours)) == (0, 2)
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=3, minutes=30)) == (0, 0)
+    assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=4)) == (2, 2)
+
+
 def test_model_failure_never_raises():
     store = sn.empty_store()
     assert sn.write_notes(feed(), store, FakeModels(error="HTTP 429: quota"), NOW) == (0, 2)
