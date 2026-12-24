@@ -997,6 +997,7 @@
     start,
     selectTheatreDossier,
     renderAll,
+    renderSoon,
     renderEditorialBrief,
     renderExtraQuotes,
     renderTodayBreakevens,

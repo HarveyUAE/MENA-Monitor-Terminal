@@ -1592,7 +1592,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=c5fdb841" as="script">
-<link rel="preload" href="events.js?v=7f42d2eb" as="script">
+<link rel="preload" href="events.js?v=b2a7d66c" as="script">
 <link rel="preload" href="implications.js?v=c1066048" as="script">
 <link rel="preload" href="tv.js?v=8eec490c" as="script">
 <link rel="preload" href="exposure.js?v=a934385b" as="script">
@@ -1627,7 +1627,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="situation.js?v=f1dc2d34" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e2548541" as="script">
-<link rel="preload" href="today-hub.js?v=0903a748" as="script">
+<link rel="preload" href="today-hub.js?v=ed1e2e49" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
 <link rel="preload" href="signals.js?v=d11fd7b2" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
@@ -1647,7 +1647,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=c5fdb841" defer onerror="this.remove()"></script>
-<script src="events.js?v=7f42d2eb" defer onerror="this.remove()"></script>
+<script src="events.js?v=b2a7d66c" defer onerror="this.remove()"></script>
 <script src="implications.js?v=c1066048" defer onerror="this.remove()"></script>
 <script src="tv.js?v=8eec490c" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
@@ -1682,7 +1682,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=f1dc2d34"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e2548541"></script>
-<script src="today-hub.js?v=0903a748"></script>
+<script src="today-hub.js?v=ed1e2e49"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=d11fd7b2" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
@@ -3275,7 +3275,7 @@ $("alertFilter").addEventListener("change",renderAlerts);
 function renderAlerts(){const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a.since=since[a.id];a.standing=!!a.on&&!!a.since&&Date.now()-Date.parse(a.since)>=STANDING_MS});
   window.MenaChanges?.syncMarketAlerts?.(A);
   const paused=A.filter(a=>a.observation&&!a.observation.usable).length;
-  const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);latestBreachedAlerts=fresh;badges.alerts=fresh.length;renderNav();window.MenaTodayHub?.renderAll?.();
+  const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);latestBreachedAlerts=fresh;badges.alerts=fresh.length;renderNav();window.MenaTodayHub?.renderSoon?.();
   const expanded=new Set([...$("alertList").querySelectorAll("details[open]")].map(el=>el.dataset.rule));
   const row=(a,mgr)=>`<li data-alert-id="${esc(a.id)}" class="alrt ${a.on?"on":""}${a.standing?" standing":""}">
     <span class="pill ${a.v==null?(a.observation?.value!=null?"warn":""):a.on?(a.standing?"warn":"on"):"ok"}">${alertState(a)}</span>
@@ -4063,7 +4063,9 @@ function renderIntelBoard(){
   board.dataset.content=html;
   if(focused)board.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
 }
-{let intelFrame=0;const again=()=>{if(!intelFrame)intelFrame=requestAnimationFrame(()=>{intelFrame=0;renderIntelBoard()})};
+let intelFrame=0;
+function intelBoardSoon(){if(!intelFrame)intelFrame=requestAnimationFrame(()=>{intelFrame=0;renderIntelBoard()})}
+{const again=intelBoardSoon;
  document.addEventListener("mena:feed-updated",again);
  for(const id of ["g60List","todayChanges"]){const el=$(id);if(el)new MutationObserver(again).observe(el,{childList:true})}}
 function theatreAnalysis(id){
@@ -4532,7 +4534,7 @@ function renderTodayBrief(){renderRiskNotes();const card=$("todayBrief"),body=$(
   const kj=arr(b.keyJudgments).slice(0,3),watch=arr(b.watch).slice(0,2),src=arr(b.sources).length;
   const html=`<div class="tab-lead"><a class="tab-title" href="#brief/${esc(b.date)}">${esc(title)}${updMark(b,"title")}</a><p class="tab-bl-lead">${updMark(b,"bottomLine").replace(/^ (.+)$/,"$1 ")}${esc(b.bottomLine)}</p>${briefUpdHtml(b,2)}${kj.length?`<p class="bt-h">Key judgments</p><ul class="kj">${kj.map((k,i)=>`<li>${confChip(k.conf)}<span>${esc(k.t)}${updMark(b,"keyJudgments."+i)}</span></li>`).join("")}</ul>`:""}</div><div class="tab-side">${briefTheatreBar(b,5,true)}${watch.length?`<p class="bt-h">Watch in the next 72 hours</p><ul class="tab-watch">${watch.map((x,i)=>`<li>${esc(x)}${updMark(b,"watch."+i)}</li>`).join("")}</ul>`:""}</div><p class="tab-foot">${esc(note)} · no human review${src?` · ${src} source${src===1?"":"s"}`:""}</p>`;
   if(body.dataset.h!==html){body.innerHTML=html;body.dataset.h=html}
-  window.MenaTodayHub?.renderAll?.()}
+  window.MenaTodayHub?.renderSoon?.()}
 function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selDate)||list[0];if(!b){renderTodayBrief();$("bTitle").textContent="Daily brief";$("bDate").textContent=$("bReview").textContent="";$("bTag").hidden=true;$("bBody").innerHTML=`<p class="empty">No brief yet.</p>`;return}
   if(later("brief",renderBrief)){renderTodayBrief();return}
   $("briefNotice").textContent=selDate&&selDate!==b.date?(briefArchiveRequest&&!briefArchiveDone?"Loading this edition…":"Edition unavailable. Showing the latest brief."):"";
@@ -5279,7 +5281,7 @@ function renderGulfHours(){
 }
 renderGulfHours();setInterval(renderGulfHours,60e3);
 function renderTodayStrip(){
-  renderIntelBoard();
+  intelBoardSoon();
   const at=regionalStamp();
   const clock=$("riskClock");
   clock.dataset.state=MenaProv.stale("snapshot",at);
@@ -6494,7 +6496,7 @@ window.MenaTodayHub?.start({
   viewsTitle,viewsNote,cleanPublisher,
   supportedCase:(id,view)=>supportedCase(id,view)?.name||"",
   guideHref:(id,chapter)=>theatreGuideHref(id,chapter),
-  storiesForTheatre:id=>(window.MenaEvents?.inTheatre?.(id)||[]).slice(0,3),
+  storiesForTheatre:id=>window.MenaEvents?.inTheatre?.(id)||[],
   noStories:()=>!window.MenaEvents?.ready()?"Loading…":window.MenaEvents.failed()?"The wire could not be loaded right now.":"No recent ranked reports in this theatre.",
   researchForTheatre:id=>research.map((item,idx)=>({item,idx})).filter(({item})=>researchForTheatre(item,id)),
   reportsForTheatre:id=>reports.filter(r=>researchForTheatre(r,id)),

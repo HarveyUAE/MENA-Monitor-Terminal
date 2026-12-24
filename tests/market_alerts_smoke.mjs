@@ -45,6 +45,7 @@ try{
   const notes=()=>page.evaluate(()=>window.notes);
   assert.equal((await notes()).length,1);
   assert.match((await notes())[0],/Futures above 88.*Yahoo Finance/);
+  await page.waitForFunction(()=>MenaChanges.isReady()); // the digest's own buttons are off until then
   assert.doesNotMatch(await page.evaluate(()=>MenaChanges.digestText()),/Spot above 80/);
   const context=await page.evaluate(()=>JSON.stringify(marketRecords()));
   assert.match(context,/Brent futures.*83\.33.*Yahoo Finance.*2026-12-15.*Retained/);

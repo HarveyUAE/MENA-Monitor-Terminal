@@ -397,6 +397,7 @@
     document.dispatchEvent(new Event("mena:events-updated"));
   }
 
+  const THEATRE_ROWS = 3;
   /* The highest-ranked events of one theatre, from the whole wire. The list above keeps MAX_ROWS for all theatres
      together, so a quieter theatre can be missing from it while the wire does hold reports. */
   let wire = null;
@@ -407,7 +408,7 @@
     const of = list => (Array.isArray(list) ? list : []).filter(here);
     // Without events the rows are built from single reports, again from this theatre's own.
     const own = degraded ? { ...wire, items: of(wire?.items) } : { ...wire, events: of(wire?.events) };
-    const rows = degraded || own.events.length ? distinctRows(rowsFrom(own).rows, MAX_ROWS, { incidents: true }) : [];
+    const rows = degraded || own.events.length ? distinctRows(rowsFrom(own).rows, THEATRE_ROWS, { incidents: true }) : [];
     theatreRows.set(id, rows);
     return rows;
   }
