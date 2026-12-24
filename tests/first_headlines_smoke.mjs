@@ -69,7 +69,7 @@ for (const [name, body] of [['a copy more than two hours old', {...top, lastSucc
 // The wire cannot be read: the early headlines stay, and without them Today says so rather than "nothing happened".
 for (const [body, name] of [[{...top, lastSuccessfulCheck: new Date().toISOString(), rows: top.rows.map(row => ({...row, last: new Date(Date.now() - 36e5).toISOString()}))},
   'the early headlines stay when the full wire fails'], [null, 'a failed wire is not reported as a quiet day']]) {
-  page = await browser.newPage({viewport: {width: 390, height: 844}});
+  page = await browser.newPage({viewport: {width: 1280, height: 900}});
   await page.route(u => u.origin !== base.origin, r => r.abort());
   await page.route('**/data/top.json*', r => body ? r.fulfill({json: body}) : r.fulfill({status: 404, body: ''}));
   await page.route('**/data/feed.json*', r => r.fulfill({status: 503, body: ''}));
@@ -79,7 +79,10 @@ for (const [body, name] of [[{...top, lastSuccessfulCheck: new Date().toISOStrin
   const text = await page.locator('#g60List').innerText();
   check(body ? (await titles(page)).join('|') === expected.join('|') : /unavailable/.test(text) && !/No material/.test(text), name);
   if (body) {
-    check(/Full wire unavailable/.test(await page.locator('#gulfCount').innerText()), 'and a note says the full wire is unavailable');
+    check(await page.getByText(/^The full wire is unavailable right now\. These headlines were checked \d/).isVisible() && await page.evaluate(() => {
+      const note = document.querySelector('.g60-note').getBoundingClientRect();
+      return document.elementFromPoint(note.left + 5, note.top + note.height / 2)?.closest('.g60-note') != null;
+    }), 'and a note in plain sight says the full wire is unavailable');
     const later = async hours => {
       await page.evaluate(ms => { window.__now = window.__now || Date.now; Date.now = () => window.__now() + ms; document.dispatchEvent(new Event('mena:events-updated')); }, hours * 36e5);
       await page.waitForTimeout(1200);

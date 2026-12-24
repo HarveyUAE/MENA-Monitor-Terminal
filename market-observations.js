@@ -34,7 +34,7 @@
   const dubaiDay=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
   const dubaiClock=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
   function quoteTime(ms,now=Date.now()){
-    if(!Number.isFinite(+new Date(ms))||ms<=0)return "";
+    if(!Number.isFinite(ms)||!Number.isFinite(+new Date(ms))||ms<=0)return "";
     const day=dubaiDay.format(ms);
     return (day===dubaiDay.format(now)?"":day+", ")+dubaiClock.format(ms)+" Dubai";
   }

@@ -624,8 +624,8 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="pulse.css?v=0640ac7c">
 <link rel="stylesheet" href="redesign-news.css?v=f3605a0c">
 <link rel="stylesheet" href="redesign-reader.css?v=0f19d35d">
-<link rel="stylesheet" href="today-layout.css?v=db3bd3db">
-<link rel="stylesheet" href="today-glance.css?v=5384157c">
+<link rel="stylesheet" href="today-layout.css?v=40a6fc4b">
+<link rel="stylesheet" href="today-glance.css?v=f1de0688">
 <link rel="stylesheet" href="design-system.css?v=85891954">
 <link rel="stylesheet" href="compact-pages.css?v=f88063b0">
 </head>
@@ -1001,7 +1001,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="scen-set"><span id="scPickLabel">Scenario set</span><div class="segmented" role="group" aria-labelledby="scPickLabel" id="scPick" hidden></div></div>
   </header>
   <div class="grid">
-    <div class="card c12" id="scBarCard"><div class="pad"><strong id="scDate"></strong><nav id="scJump" aria-label="Compare scenarios"></nav><p class="note" id="scChange"></p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div>
+    <div class="card c12" id="scBarCard"><div class="pad"><strong id="scDate"></strong><nav id="scJump" aria-label="Compare scenarios"></nav><p class="note" id="scChange">Loading…</p><p class="note" id="scMethod"></p></div><div class="state" id="scState"></div>
       <details class="how-to" id="scHow"><summary>How to read probability, confidence and dates</summary><dl class="kv">
         <dt>Probability</dt><dd>Our estimate that a case is the one that holds over the period in the question above. The words follow fixed bands: <span id="scBands"></span></dd>
         <dt>Confidence</dt><dd>How good the evidence behind the estimate is. It does not make a case more or less likely: a 50% case can carry high confidence.</dd>
@@ -1036,7 +1036,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
     <div class="card c7"><div class="ch"><h2>Risk scores</h2>
       <div class="segmented" id="riskView" role="group" aria-label="Show scores as"><button type="button" data-risk-view="table" aria-pressed="true">Table</button><button type="button" data-risk-view="chart" aria-pressed="false">Chart</button></div>
       <select class="btn sm" id="heatDimension" aria-label="Risk dimension"><option value="all">All dimensions</option></select>
-      <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><p class="note" id="riskHow"></p></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"></table></div></div>
+      <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><p class="note" id="riskHow"></p></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"><caption class="empty">Loading…</caption></table></div></div>
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
     <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><a class="btn sm" id="cmpEconomy" href="#countries">Compare economies →</a><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
@@ -1628,7 +1628,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="following.js?v=cd56db6d"></script>
 <script src="market-chart.js?v=efce7945"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
-<script src="market-observations.js?v=adaa459d"></script>
+<script src="market-observations.js?v=068e8952"></script>
 <script src="commodities.js?v=d7a3f856"></script>
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=f1dc2d34"></script>
@@ -1750,9 +1750,10 @@ const ASK_WORKER=(()=>{try{const u=new URL(document.querySelector('meta[name="me
 if(!SITE)document.getElementById("privateReviewLink").hidden=false;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_STALE=60*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
 let siteResearch=null,siteInsights=null,lastSiteResearch=[];
-/* What an empty brief, scenario or assessment panel says. When desk.json could not be read, "none yet" would be untrue. */
-let deskUnread=false;
-window.menaDeskNone=text=>deskUnread?"This could not be loaded right now.":text;
+/* What an empty brief, scenario or assessment panel says. "None yet" is true only once desk.json has been read:
+   deskUnread is null while it loads and true when it could not be read. */
+let deskUnread=SITE?null:false;
+window.menaDeskNone=text=>deskUnread===null?"Loading…":deskUnread?"This could not be loaded right now.":text;
 let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let briefArchive=[],briefArchiveRequest=null,briefArchiveDone=false;
@@ -3232,14 +3233,14 @@ function renderAlerts(){const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a
     ${a.basis?`<small class="rule-basis">${esc(a.basis)}</small>`:""}
     ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · since ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
   </li>`;
-  if($("alertMini"))$("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?"No alert rules configured.":on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
+  if($("alertMini"))$("alertMini").innerHTML=fresh.length?fresh.slice(0,4).map(a=>row(a)).join(""):`<li class="empty">${!A.length?menaDeskNone("No alert rules configured."):on.length?`No new breaches. ${on.length} standing ${on.length===1?"alert":"alerts"} on the Alerts page.`:"No thresholds breached."}</li>`;
   const hasNotif=!!(desktop?.notification?.show||typeof Notification!=="undefined");const isNotifOn=notifyOk||webNotifyOk();
   if(!later("alerts",renderAlerts)){
   const filter=$("alertFilter").value;
   const priority=a=>a.on?(a.standing?1:0):a.v==null?2:3;
   const visible=A.filter(a=>filter==="all"||(filter==="missing"?a.v==null:a[filter])).sort((a,b)=>priority(a)-priority(b));
-  $("alertList").innerHTML=visible.length?visible.map(a=>row(a,true)).join(""):'<li class="empty">No matching rules.</li>';
-  $("alertCount").textContent=`${on.length} of ${A.length} breached${paused?` · ${paused} paused`:""}${on.length-fresh.length?` · ${on.length-fresh.length} standing`:""}`;
+  $("alertList").innerHTML=visible.length?visible.map(a=>row(a,true)).join(""):`<li class="empty">${menaDeskNone("No matching rules.")}</li>`;
+  $("alertCount").textContent=deskUnread!==false?"":`${on.length} of ${A.length} breached${paused?` · ${paused} paused`:""}${on.length-fresh.length?` · ${on.length-fresh.length} standing`:""}`;
   const curM=$("afMetric").value;const G={};METRICS().forEach(([v,n])=>{const g=n.split(" · ")[0];(G[g]=G[g]||[]).push([v,n.split(" · ").slice(1).join(" · ")||n])});$("afMetric").innerHTML=Object.entries(G).map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("")}</optgroup>`).join("");if(curM&&$("afMetric").querySelector(`option[value="${CSS.escape(curM)}"]`))$("afMetric").value=curM;syncAfCur();$("afNote").textContent=(dbRef&&canEdit)?"Rules are shared with all terminal users.":"Saved in this browser. Rules refresh every five minutes. Retained, overdue or insufficiently dated readings pause market alerts.";
   $("notifyBox").innerHTML=hasNotif?(isNotifOn?'<span class="pill ok">Desktop alerts on</span>':'<button class="btn sm pri" id="notifyOn">Enable desktop alerts</button>'):"";
   }
@@ -3303,7 +3304,7 @@ function scenarioCondition(set){
   return /conditional on the Iran set.s current base case/i.test(set?.method||"")
     ?"Assumes the Iran base case.":"";
 }
-function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="mute">${menaDeskNone("No scenario set yet.")}</p>`;return}
+function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="mute">${menaDeskNone("No scenario set yet.")}</p>`;$("scChange").textContent=menaDeskNone("No scenario set yet.");return}
   $("scMini").innerHTML=scMiniAll();
   if(later("scenarios",renderScenarios))return;
   withScen(()=>{const s=scen;const {cs,valid}=normCases();renderScPick();$("scTitle").textContent=s.title||"Scenarios";const guide=$("scGuide");if(guide){guide.hidden=!theatreGuideHref(scenSel,"outlook");guide.href=theatreGuideHref(scenSel,"outlook")||"#reports"}$("scQ").textContent=(s.question||"")+(s.horizon?" Horizon: "+s.horizon+".":"")+" "+scenarioCondition(s);$("scChange").textContent=scenarioChange(s);
@@ -3430,7 +3431,7 @@ $("toExposure").addEventListener("click",()=>{
   window.MenaExposure.select(cmpSel);
   location.hash="exposure";
 });
-function renderScore(){const s=score;if(!s){assessmentDate($("scoreDate"),"scores",null);$("rankMini").innerHTML=`<p class="mute">No scorecards yet.</p>`;return}const D=dims();
+function renderScore(){const s=score;if(!s){assessmentDate($("scoreDate"),"scores",null);const none=menaDeskNone("No scorecards yet.");$("rankMini").innerHTML=`<p class="mute">${none}</p>`;$("heat").innerHTML=`<caption class="empty">${none}</caption>`;return}const D=dims();
   assessmentDate($("scoreDate"),"scores",s.asOf);
   const picker=$("heatDimension");
   if(picker.dataset.dims!==D.join()){
@@ -4641,7 +4642,8 @@ function renderTheatres(){if(later("theatres",renderTheatres))return;
     const scope=button.dataset.scope;
     button.setAttribute("aria-pressed",String(theatreScope===scope));
     button.dataset.label ||= button.textContent;
-    button.textContent=button.dataset.label+" ("+T.filter(([id])=>matches[scope](id)).length+")";
+    // Without the assessments a zero would read as calm. The full list and the reader's own watchlist are always known.
+    button.textContent=button.dataset.label+(deskUnread===false||["all","watch"].includes(scope)?" ("+T.filter(([id])=>matches[scope](id)).length+")":"");
   }
   const rows=T.filter(([id])=>matches[theatreScope](id)).sort(([a],[b])=>
     (watch.includes(b)-watch.includes(a))||(lv(b)-lv(a)));
@@ -5333,7 +5335,8 @@ function renderGulf60(){
   // The early headlines stay until the full wire is ready, and for two hours after their own check if it cannot be read.
   if((!source?.ready()||source.failed?.())&&list.querySelector(".is-early")&&Date.now()-Date.parse(list.dataset.checked)<72e5){
     for(const age of list.querySelectorAll(".is-early time"))age.textContent=menaEarlyAge(age.dateTime);
-    $("gulfCount").textContent=source?.failed?.()?"Full wire unavailable · ":"";
+    list.querySelector(".g60-note")?.remove();
+    if(source?.failed?.())list.insertAdjacentHTML("beforeend",`<li class="empty g60-note">The full wire is unavailable right now. These headlines were checked ${esc(gulfTime(list.dataset.checked))}.</li>`);
     return;
   }
   const rows=g60Rows();
@@ -5553,7 +5556,7 @@ use("db").then(async db=>{
       lastAttempt=Date.now();
       siteChecking=manual;
       renderWireStatus();
-      const refreshContext=manual||lastAttempt-lastContextAttempt>=CONTEXT_POLL;
+      const refreshContext=manual||deskUnread||lastAttempt-lastContextAttempt>=CONTEXT_POLL;
       if(refreshContext)lastContextAttempt=lastAttempt;
       const broadCheck=loadSiteSnapshots(true,refreshContext).then(data=>{
         sdb._push(data);

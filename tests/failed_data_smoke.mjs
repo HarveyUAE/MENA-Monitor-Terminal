@@ -6,21 +6,27 @@ let chromium; try { ({chromium} = require('playwright')); } catch { ({chromium} 
 const base = new URL(process.argv[2] || 'http://localhost:8765/');
 let failed = 0;
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) failed++; };
-const NONE = /No scenario set yet|No briefing published yet|No current assessment summary|No deep dives published/;
+const NONE = /No scenario set yet|No briefing published yet|No current assessment summary|No deep dives published|No scorecards yet|No alert rules configured|No matching rules|0 of 0 breached|(Level 4–5|Level changed, 24h|Worsening) \(0\)/;
 const browser = await chromium.launch();
-const page = await browser.newPage({viewport: {width: 1280, height: 900}});
-const errors = [];
-page.on('pageerror', e => errors.push(e.message));
-await page.route(u => u.origin !== base.origin, r => r.abort());
-await page.route('**/data/desk.json*', r => r.fulfill({status: 503, body: ''}));
-await page.goto(base.href);
-await page.waitForFunction(() => /could not be loaded right now/.test(document.body.innerText), null, {timeout: 20000});
-for (const view of ['overview', 'theatres', 'scorecards', 'reports', 'brief']) {
-  await page.evaluate(v => { location.hash = v; }, view);
-  await page.waitForTimeout(500);
-  const line = (await page.evaluate(() => document.body.innerText)).split('\n').find(text => NONE.test(text));
-  check(!line, `${view} does not claim there is nothing${line ? ': ' + line : ''}`);
+for (const [state, words] of [['has failed', 'could not be loaded right now'], ['is still loading', 'Loading…']]) {
+  const page = await browser.newPage({viewport: {width: 1280, height: 900}});
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.route(u => u.origin !== base.origin, r => r.abort());
+  // A request that is never answered is a file that is still loading.
+  await page.route('**/data/desk.json*', r => state === 'has failed' ? r.fulfill({status: 503, body: ''}) : undefined);
+  await page.goto(base.href);
+  await page.waitForFunction(text => document.querySelector('#scMini')?.textContent.includes(text), words, {timeout: 20000});
+  for (const view of ['overview', 'theatres', 'scorecards', 'scenarios', 'reports', 'brief', 'alerts']) {
+    await page.evaluate(v => { location.hash = v; }, view);
+    await page.waitForTimeout(500);
+    const text = await page.evaluate(() => document.body.innerText);
+    const line = text.split('\n').find(part => NONE.test(part));
+    check(!line, `desk.json ${state}: ${view} does not claim there is nothing${line ? ': ' + line : ''}`);
+    if (['scorecards', 'scenarios', 'alerts'].includes(view)) check(text.includes(words), `desk.json ${state}: ${view} says so`);
+  }
+  check(!errors.length, 'no script errors ' + errors.join(' | '));
+  await page.close();
 }
-check(!errors.length, 'no script errors ' + errors.join(' | '));
 await browser.close();
 process.exit(failed ? 1 : 0);
