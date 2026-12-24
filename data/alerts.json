@@ -1,6 +1,35 @@
 {
- "generated": "2026-12-24T22:31:10Z",
+ "generated": "2026-12-24T22:46:11Z",
  "alerts": [
+  {
+   "key": "8410a28cba",
+   "eventId": "8410a28cba",
+   "title": "Right-wing Israeli protesters stage rallies against Eisenkot government",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T22:34:58Z",
+   "updated": "2026-12-24T22:34:58Z",
+   "url": "https://www.aa.com.tr/en/middle-east/right-wing-israeli-protesters-stage-rallies-against-eisenkot-government/4170514"
+  },
   {
    "key": "1507ae1212",
    "eventId": "1507ae1212",
@@ -338,7 +367,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T20:40:16Z",
@@ -370,74 +399,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-24T20:40:16Z",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qY0h6ZUp0UWRJSGE2VW1nU1FmVy1HRXFvNzNIYmpWd3FKTDNrbWZMbXBhaHFpZFdOQ1IwdUpObjVtcGtDaWhwLU9Yc0RlS0tzXzVLWlJ5eS0tbTlW?oc=5"
-  },
-  {
-   "key": "43b66fcada",
-   "eventId": "43b66fcada",
-   "title": "Ex-Mossad chief: Senior Iranian and Hezbollah officials didn’t know details of October 7 attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T20:39:56Z",
-   "updated": "2026-12-24T20:39:56Z",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVFpzbkRMWS1GV3QyeUNPay1Wb2d2UmJ1Y05iYk9GN3dWYm9DaXhGTnV6TDZLbE14NkV5clJWYzlDM1FkQXhlN3NOR2VNN25xNm1ZWGFrb3R3SE1WTjZQRUJINTE2ekF5X3VCYUdmdDd2bUlwVVFxSkZVX2lYbTdvN2RVQmZxTTQyUXYxSlNmYkNQTmIwQ2JReEtkbWtWSVhKcDN4dmlPQ2duaG1YUlFHamxGaUJmWFhiNFhHNF9Vb2d6ckYxeTJQLUJSdzYxUWJKd3FqbG5ydw?oc=5"
-  },
-  {
-   "key": "b91a94cc35",
-   "eventId": "b91a94cc35",
-   "title": "Sources close to pro-Iran armed group report drone strikes inside Iraqi stronghold",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T20:36:55Z",
-   "updated": "2026-12-24T20:36:55Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/sources-close-pro-iran-armed-group-report-drone-strikes-inside-iraqi"
   },
   {
    "key": "5298cf639b",
@@ -722,8 +689,8 @@
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jZG93bmtsUmYza0VQeGoxeEVrNjZmTFU2aDh0OWN0SmEweFVyb2xNVi1yQ21lTXVpTnQ3dldWVkw5dFRKSVNZeTY2ZHlkUko4RFJSRlV4b2pPZnFfR1VoTGZISnVadU0tMG5Kdi04OGFoeWJzd1hqWTctekFHUQ?oc=5"
   },
   {
-   "key": "6c95d3f8d3",
-   "eventId": "8f4881db3f",
+   "key": "5d102dfe32",
+   "eventId": "5d102dfe32",
    "title": "Children among 21 civilians killed in Houthi attacks on Yemen’s Taiz, rights group says",
    "theatre": "redsea",
    "tag": "Conflict",
@@ -734,23 +701,23 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
      "Arab News"
     ],
-    "outlets": 7,
+    "outlets": 5,
     "origins": 1,
     "speaker": "rights group",
-    "independentCount": 5,
+    "independentCount": 3,
     "label": "Attributed to rights group, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T06:54:21Z",
+   "first": "2026-12-24T07:14:38Z",
    "updated": "2026-12-24T16:16:50Z",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaXN1N25qOXZESlliTjVvdWlva0l1ZjhhLUhOWWFmZXFHU2xUb2tzblpRX29jV29WUVduVnE3dnFzU3J0TWM5N2pBalJFZ0NGZ2QzckhQZXVfWk9leGUtTklXLXNsM3hjVndjcHpqOFNiYXRnWG8zY3kzNWtIcmszVzFyWlBHVi15NVdIS2VHeHpjM1M1S3VUTnlKRFJON0FOVzlIM0xicUh3VENrR0JDQk9CU0swM21nLTkyYlJQR2NDNlVYTnN0eHd3?oc=5"
   },
@@ -941,6 +908,36 @@
    "first": "2026-12-24T13:32:00Z",
    "updated": "2026-12-24T13:32:00Z",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQXlNYjZQbVBJclRsMmp6RF9rNTdRdHBZM3Fab0ZXRFl3QkxIYkJSQXJ2UHhpc1czcm94V2EyRTNnTUlzbHQteVNZZ3lWa1M2VHBTUVVjbDNSREt2bUR4Qi1lQU96ZFBVVkFfYkJTam9tY3hvaTVkUFc5M2tYNGROWmJPRlhDa3BKTnBMcXY0N3BkYkFlbTJXNnBVdms4a01YOGZzWEJKNks3SWtyTVVJUXBhMl9rSmQ5ckg1SnNjd2NOdVBr0gHKAUFVX3lxTE1hQ2lKS3d5LXYwZi1fVjlmalhSd25nakc1WHlGVVpETHNocWdnakhaRUx6aGJ1VUpJanIzVzRMdVZTeVhLaTFCRUtfYlYxdGFjQlJhd3FnblRBSUVLdkQzZW9tN18xRUR6ZUJ6VXduNWxSbWMzdFMzTWxORExlbUx3eHBpdmxPQkV6YTRUNWR3UjJ2NEc1bWZMakFUN2tkRnVNOGtKVXpjWGVoRXk5RWRxZW5Jamc0akl0dlRWMHU5T1JwMFhOUWF3WUE?oc=5"
+  },
+  {
+   "key": "6bf08f103c",
+   "eventId": "6bf08f103c",
+   "title": "Israeli rabbi proposes ‘horrific massacre’ of French people to drive Islam out of France",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "FR",
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T13:26:48Z",
+   "updated": "2026-12-24T13:26:48Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-rabbi-proposes-horrific-massacre-french-people-drive-islam-out"
   }
  ]
 }
