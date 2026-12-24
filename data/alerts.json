@@ -1,6 +1,98 @@
 {
- "generated": "2026-12-24T11:15:47Z",
+ "generated": "2026-12-24T11:31:07Z",
  "alerts": [
+  {
+   "key": "036a21af90",
+   "eventId": "036a21af90",
+   "title": "Egypt Issues Statement on 3 Sailors Aboard Tanker Attacked Near Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T11:24:21Z",
+   "updated": "2026-12-24T11:24:21Z",
+   "url": "https://yemenonline.info/middle-east/14974"
+  },
+  {
+   "key": "163fc5c553",
+   "eventId": "163fc5c553",
+   "title": "Gaza Death Toll Rises to 74,968 Martyrs, 176,750 Injured",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T11:21:43Z",
+   "updated": "2026-12-24T11:21:43Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-968-Martyrs-176-750-Injured-60451"
+  },
+  {
+   "key": "63e43d12f3",
+   "eventId": "63e43d12f3",
+   "title": "Iran builds legal case against US and Israel over attacks on civilians",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T11:18:26Z",
+   "updated": "2026-12-24T11:18:26Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-builds-legal-case-against-us-and-israel-over-attacks-civilians"
+  },
   {
    "key": "aab8fa67ad",
    "eventId": "aab8fa67ad",
@@ -32,35 +124,37 @@
    "url": "https://www.aa.com.tr/en/middle-east/uk-agency-reports-deaths-injuries-after-tanker-attacked-off-oman/4169875"
   },
   {
-   "key": "582181ee46",
-   "eventId": "6264a6b5b3",
-   "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
+   "key": "8432b03c81",
+   "eventId": "8432b03c81",
+   "title": "Iran claims to destroy US drone boat in Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR"
+    "IR",
+    "US"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
+    "status": "claimed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "Al Jazeera English",
      "The Times of Israel"
     ],
-    "outlets": 3,
+    "outlets": 5,
     "origins": 0,
-    "speaker": "state media",
-    "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
+    "speaker": "Iran",
+    "independentCount": 2,
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-23T17:36:48Z",
+   "first": "2026-12-24T00:00:00Z",
    "updated": "2026-12-24T11:04:49Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbFBVbFRBMXY4eVprTUhHaDBrRjAwOUVjaVZXLWFibFh0VXJFUTl6d3dadm05TncxSWRpdkVpdEZoMDVBQ0prckVtYV9QdmdOYVdzNEhJQXJMT2hma3NtRTNOUWc5a0dwUEFyY1hHUk81dDRCWEpIaXZQRFp4Z3RndTFoVTByMlZ6OGVQeklpZEdwMVNNVDZJ?oc=5"
   },
   {
    "key": "30c4a4f081",
@@ -192,7 +286,7 @@
    "eventId": "52460e584a",
    "title": "A Christmas of grief for Gaza's Christians",
    "theatre": "levant",
-   "tag": "Conflict",
+   "tag": "Humanitarian",
    "countries": [
     "IL",
     "PS"
@@ -315,6 +409,37 @@
    "first": "2026-12-24T10:43:50Z",
    "updated": "2026-12-24T10:43:50Z",
    "url": "https://www.haaretz.com/west-bank/2026-12-24/ty-article/.premium/idf-west-bank-chief-ashamed-of-failure-to-curb-settler-attacks-on-palestinians/000001a2-a773-da91-afeb-efff32090000"
+  },
+  {
+   "key": "538541ac6d",
+   "eventId": "538541ac6d",
+   "title": "Russia expects to finalize military bases deal with Syria soon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:40:25Z",
+   "updated": "2026-12-24T10:40:25Z",
+   "url": "https://www.hurriyetdailynews.com/russia-expects-to-finalize-military-bases-deal-with-syria-soon-230958"
   },
   {
    "key": "5eed93f582",
@@ -592,68 +717,6 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/"
   },
   {
-   "key": "bc6924d05b",
-   "eventId": "bc6924d05b",
-   "title": "Shares advance on US-China trade truce extension and oil prices fall",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "CN",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T09:22:00Z",
-   "updated": "2026-12-24T10:13:38Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFlxRDlZMjlOSjdmR05KaGtfVnFBdE50bFl3dWZmNlhsVlE3elhLOTBzRUhjazZkS3lNemREOWllTzhBeFdSWFU3d24xWUdsMHNqaWVhMkJqa3FEeGJaUGxyRVRLY3NVTml1Q0RYQjc1TUJMRHJkcWFsNW5hckdsbTRrNFh3bl9sRk1JbjY3ay1YOTMzU3FOMG03eTlEYmM?oc=5"
-  },
-  {
-   "key": "1c5f712347",
-   "eventId": "1c5f712347",
-   "title": "KDP MP Says Baghdad Not Seeking Genuine Agreement With Kurdistan Region",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "KDP MP",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:12:23Z",
-   "updated": "2026-12-24T10:12:23Z",
-   "url": "https://www.kurdistan24.net/en/story/962480/kdp-mp-says-baghdad-not-seeking-genuine-agreement-with-kurdistan-region"
-  },
-  {
    "key": "f5ec12c38f",
    "eventId": "f5ec12c38f",
    "title": "Oil prices, corporate flows push rupee to sharpest weekly fall in sixteen",
@@ -869,70 +932,6 @@
    "first": "2026-12-24T09:37:30Z",
    "updated": "2026-12-24T09:50:12Z",
    "url": "https://www.kurdistan24.net/en/story/962468/drone-attack-targets-oil-tanker-in-iraqi-waters-off-basra-port"
-  },
-  {
-   "key": "8432b03c81",
-   "eventId": "8432b03c81",
-   "title": "Iran claims to destroy US drone boat in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The Times of Israel"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T00:00:00Z",
-   "updated": "2026-12-24T09:49:23Z",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbFBVbFRBMXY4eVprTUhHaDBrRjAwOUVjaVZXLWFibFh0VXJFUTl6d3dadm05TncxSWRpdkVpdEZoMDVBQ0prckVtYV9QdmdOYVdzNEhJQXJMT2hma3NtRTNOUWc5a0dwUEFyY1hHUk81dDRCWEpIaXZQRFp4Z3RndTFoVTByMlZ6OGVQeklpZEdwMVNNVDZJ?oc=5"
-  },
-  {
-   "key": "a87bf4ebf1",
-   "eventId": "a87bf4ebf1",
-   "title": "Iraq Says Counter-Drone System Passed Detection and Shoot-Down Trials",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iraq",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:40:21Z",
-   "updated": "2026-12-24T09:40:21Z",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9xLUFsLURYZ2hEYmo4enkxS3BkYVJ2ZmRSZFhGWG5QWDV4RW0wTGpCUFduT2MwYXk4WmNpOUdYd2hOSFlQRUZhR3BhX1lLbTFSbXBETXhPWFM1VGpZSlR5YmJGR2wzLThYVkpPLVY5ZDZSUmNnVlNDYUp3aw?oc=5"
   }
  ]
 }
