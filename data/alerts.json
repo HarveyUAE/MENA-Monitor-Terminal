@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-24T15:15:55Z",
+ "generated": "2026-12-24T15:23:46Z",
  "alerts": [
+  {
+   "key": "d3f45ee8e1",
+   "eventId": "d3f45ee8e1",
+   "title": "Iran army unveils FPV MAV production line (+VIDEO)",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T15:21:12Z",
+   "updated": "2026-12-24T15:21:12Z",
+   "url": "https://en.mehrnews.com/news/250332/Iran-army-unveils-FPV-MAV-production-line-VIDEO"
+  },
+  {
+   "key": "94580c5afc",
+   "eventId": "94580c5afc",
+   "title": "Hollywood’s Floodgates Open for 2 Bold Palestinian Brothers",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "PS",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arabian Business"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T13:50:29Z",
+   "updated": "2026-12-24T15:19:21Z",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNU03T0thZmZndDltQkljcHJ0QmlNcWpqdEpCWGo5V2kyS2V6SDZ2c2NKSk9fNldxaExmeVB5LVB6MThrQ3E2RWNwdVlEeDFmZUZtbzZHQUVSTnI2VThOYUJwZzNEblI1MExLbjlrZVNRclN1akcxX3hEdDc4b2dLVVNVSQ?oc=5"
+  },
   {
    "key": "059745d6d0",
    "eventId": "059745d6d0",
@@ -31,38 +91,6 @@
    "first": "2026-12-24T15:11:46Z",
    "updated": "2026-12-24T15:11:46Z",
    "url": "https://northafricapost.com/102512-morocco-hosts-u-s-military-counter-drone-technology-exercise-in-spring-2027.html"
-  },
-  {
-   "key": "3f372756ff",
-   "eventId": "3f372756ff",
-   "title": "Syria security source says Damascus car bombing wounds several",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Syria security source",
-    "independentCount": 2,
-    "label": "Attributed to Syria security source, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T15:03:57Z",
-   "updated": "2026-12-24T15:09:32Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSWNJTmoySlQ3VWx5ZndjVDJpcTN3STJxbFlYdVliUWRtbjRSeDJFZFRKS25jRHgzMWNVUEhlR251QnRBd3J0VDQxWnNidTdROVUwci1hQnE0c3FQQ2pmVnJESFpRd19WcDdFcUlDZDhIQkg4S0ZQUFpUNjVxeTNKNHRFUXc3VS1tT25OS0ZfaVpkUVpMdWFDakh6Z3Q3WkhHbDRCUUxSbEhlNm8?oc=5"
   },
   {
    "key": "28fa86dd65",
@@ -126,6 +154,37 @@
    "first": "2026-12-24T15:08:00Z",
    "updated": "2026-12-24T15:08:00Z",
    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html"
+  },
+  {
+   "key": "ac9768d64a",
+   "eventId": "ac9768d64a",
+   "title": "Two killed, several injured in car explosion in Syria’s Damascus",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T15:00:34Z",
+   "updated": "2026-12-24T15:03:57Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss"
   },
   {
    "key": "dfdecf274b",
@@ -352,8 +411,8 @@
     "OM",
     "IN",
     "AE",
-    "IR",
-    "SA"
+    "FR",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
@@ -440,6 +499,37 @@
    "first": "2026-12-24T13:35:33Z",
    "updated": "2026-12-24T13:35:33Z",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE93OGJHU3lKTF9rTVczb0Z0Xzh4VzhxdUw1ZkswTW5COGhXWjNac0JIQUNnUE1rSG15V19QZmwwR1RrSkYteVZ0M1pfLWlUOHdFTXF2LWFGSFhKNVBtR2VtR0hNdzdhbGZXUmM3ZFlZaUhSbFY3Umk0?oc=5"
+  },
+  {
+   "key": "1cf6d5d9c6",
+   "eventId": "1cf6d5d9c6",
+   "title": "EgyptAir resumes direct flights between Cairo and Damascus after years-long suspension",
+   "theatre": "nile",
+   "tag": "Diplomacy",
+   "countries": [
+    "EG",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T13:35:33Z",
+   "updated": "2026-12-24T13:35:33Z",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5UOTVlX1hKX3V6clROT1YtcTVSR1VhREtXODZYb0hNd3lqVk1vZFVST2k2dDd0M2dyZWc2M0M5MWRsTGloRi14Z3BnUmc4Tk5EUUphSlI2Z29Ld2d4MjdmRFF1NVBDYjkzd0JxYVhiODFxYmlnVWhZ?oc=5"
   },
   {
    "key": "26ce67695f",
@@ -591,129 +681,6 @@
    "first": "2026-12-24T13:24:25Z",
    "updated": "2026-12-24T13:24:25Z",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZWdxNVNleXZZRWpjMUE5MmF6T0dIZXphR3MtR1FaS294QWJEbVNOU0FLSXcxWkpWTTBSMmt3VVpNZWpZUzZ5R0U3VW5SMVlYYkJhODB5R1BBYnFDWlIxVnpKUnlwekRYa2ViQW43Wlo1MUhXcjdjNzdYOV9vUTVDQXNlU0VJZ3lxNnRlNENjTVFWU2pobUlVTWlsMWtWYUx6bUlWaGJFTW1KSHBlTWlZOGxFWmN0cXlraGlMUFNyaHNJZ2ZM?oc=5"
-  },
-  {
-   "key": "b6aac3dd73",
-   "eventId": "b6aac3dd73",
-   "title": "QatarEnergy Exits Egypt Refinery In $420mn Deal",
-   "theatre": "nile",
-   "tag": "Energy",
-   "countries": [
-    "EG",
-    "QA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "MEES"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T13:23:21Z",
-   "updated": "2026-12-24T13:23:21Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTnBxLUs4czl0bE9PTGtwOWJBY19GWE1oRUhsdHA2ZEw3Zk95MWZYQ0RSbHF6LWJ1SVhjOUNfcTFpV3pPMExrVDdBeWUxNl96U2poS3NaNnpyc0dqTG1ubFREOUxORjhBUGlraVpMQVQ3TTdjSEFTSUgwTkpLVGhxTENDVzI5aTFURUt1VEFoQ2FkdjlSaS05dEhmaC12c3V3NHNodU5yREcyT2FHc0t1OTFNTE91VU50Q0d1Z0hJeEowd1hLcUdsUw?oc=5"
-  },
-  {
-   "key": "7b5c584f90",
-   "eventId": "7b5c584f90",
-   "title": "Syria's Alawites still face persecution despite 1.8 million refugee returns, EU agency says",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "SY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "EU agency",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T13:21:26Z",
-   "updated": "2026-12-24T13:21:26Z",
-   "url": "https://www.jpost.com/middle-east/article-919280"
-  },
-  {
-   "key": "c95e2ca924",
-   "eventId": "c95e2ca924",
-   "title": "Israel: Energy Security Tops New Minister’s Agenda",
-   "theatre": "levant",
-   "tag": "Energy",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "MEES"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T13:20:22Z",
-   "updated": "2026-12-24T13:20:22Z",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOMzRaQ29pVTVkOGJfX2d6TVdMblhCSVl2eC1GN2JzUW9FLXprV0RQbjBRTEJFNjZPTjQxT0g4b01DSDAwcjQycGFWWlpVcjNnMVl4M1liby14YmczRE9qRjVQQVJ0NTdHcVRZaWJ5UEYwWlNBN2VhbDZweDdiVzdadEdMRndNc3N1QVJUQUlGc3BZdEIwQ1lBdmNESVI0R3QzYXJ0T2JoNkZpaXUtM0k5NUJ1V2d6b2lhV3JPWVJHZm5pd3F6Y0xmekphWnZmMjNk?oc=5"
-  },
-  {
-   "key": "87fab5b1c7",
-   "eventId": "87fab5b1c7",
-   "title": "Israeli PM Meets Trump Amid Protests At Home",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "MEES"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T13:20:22Z",
-   "updated": "2026-12-24T13:20:22Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOc2E0dHlYV0VPZmlkLVljMlN1a2VJNFc2VHJJR291eGZEc1BHRk9jLUxkR3dva1FzZVYtX3FfZWwtYjNnQTZyRTktYXBabEhpMnNhaU12clJVbEVqa1JLUU5pSm5fNDRjM0F2bG1ualpReFhoblJpUXExd21DRk9yRkRXX0RTN3hfS2Flb2pTVWdQR29tQ2lmUkx2STlkRWR0MFZHVTEtZUE3dUZaZWdyd0h6RXFjeWs0dVdpek9VQlpoUU1LR1NZZ19paw?oc=5"
   },
   {
    "key": "321986a330",
@@ -937,6 +904,36 @@
    "first": "2026-12-24T11:24:21Z",
    "updated": "2026-12-24T11:24:21Z",
    "url": "https://yemenonline.info/middle-east/14974"
+  },
+  {
+   "key": "163fc5c553",
+   "eventId": "163fc5c553",
+   "title": "Gaza Death Toll Rises to 74,968 Martyrs, 176,750 Injured",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T11:21:43Z",
+   "updated": "2026-12-24T11:21:43Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-968-Martyrs-176-750-Injured-60451"
   }
  ]
 }
