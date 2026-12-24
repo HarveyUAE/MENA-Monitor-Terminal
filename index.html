@@ -610,7 +610,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="news-nav.css?v=daaa9275">
 <link rel="stylesheet" href="story.css?v=87043b7c">
 <link rel="stylesheet" href="markets.css?v=564fe3fd">
-<link rel="stylesheet" href="workspace.css?v=2b2ea9a5">
+<link rel="stylesheet" href="workspace.css?v=435fe8f6">
 <link rel="stylesheet" href="news.css?v=d6034760">
 <link rel="stylesheet" href="today-dense.css?v=c0d165f1">
 <link rel="stylesheet" href="today-hub.css?v=4be80e61">
@@ -1612,9 +1612,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=c916f28b"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=26ce828d"></script>
-<script src="today-hub.js?v=47b1e7b9"></script>
+<script src="today-hub.js?v=46df23ae"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
-<script src="signals.js?v=0cc7dd22" defer></script>
+<script src="signals.js?v=9ad02476" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
 
 <script>
@@ -2230,7 +2230,7 @@ function renderTodayMarkets(){
     const f=mkFacts(x);
     const history=arr(x.spark).filter(p=>Number.isFinite(Array.isArray(p)?p[1]:p?.v));
     const chart=history.length>=3?sparkSvg(history,"neutral",x.id):"";
-    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(marketLabel(x))}</span><b>${esc(x.value)}${x.unit?`<span class="tape-unit">${esc(x.unit)}</span>`:""}</b><small>${esc([f.obsText||"Undated",x.id==="hormuz"?f.source:"",f.behind&&!f.monthly?(MK_CADENCE[x.id]||"latest published"):""].filter(Boolean).join(" · "))}</small>${chart}</button>`;
+    return `<button type="button" data-kpi="${esc(x.id)}" title="${esc([f.source,f.lag].filter(Boolean).join(" · "))}"><span>${esc(marketLabel(x))}</span><b>${esc(x.value)}${x.unit?`<span class="tape-unit">${esc(x.unit)}</span>`:""}</b><small>${esc([x.id==="hormuz"?x.share:"",f.obsText||"Undated",x.id==="hormuz"?f.source:"",f.behind&&!f.monthly?(MK_CADENCE[x.id]||"latest published"):""].filter(Boolean).join(" · "))}</small>${chart}</button>`;
   }).join("");
   terminalFlow.updateList($("tapeRest"),quotes);
   window.MenaTodayHub?.renderExtraQuotes?.();

@@ -85,7 +85,7 @@ html.term .portwatch table {width:100%;min-width:0;border-collapse:collapse;marg
 html.term .portwatch :is(td,th){padding:6px 2px;border-block-end:1px solid var(--line);text-align:right;font:500 12px/1.35 var(--font-reading);font-variant-numeric:tabular-nums;color:var(--ink);white-space:normal;text-transform:none;letter-spacing:0}
 html.term .portwatch th:first-child{text-align:left}
 html.term .portwatch thead th {color:var(--mute)}
-html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
+html.term .portwatch td:nth-last-child(2){color:var(--data);font-weight:600}
 @media(max-width:839px){
  .portwatch{padding:8px}
 }

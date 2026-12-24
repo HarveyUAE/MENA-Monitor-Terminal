@@ -30,6 +30,7 @@ from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, without_dates, NUMBERS,
 from digest_quality import digest_eligible, family, unattributed_mine
 from brief_odds import band, mismatches, sync_odds
 from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
+from refresh_portwatch import share_of_usual
 from theatre_merge import canon
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -181,10 +182,15 @@ def figures(data_dir, now):
             if not isinstance(row.get("current"), (int, float)) or not isinstance(row.get("prior"), (int, float)):
                 continue
             text = f"{row['name']}: {row['current']} vessel transits in the week to {through.day} {through:%b}, against {row['prior']} the week before"
+            share = share_of_usual(row)
+            if share:
+                text += (f" and an average of {row['usual']} a week in {row['usualYear']}. That is {share} for ships "
+                         "broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher")
             reports.append({"title": text, "url": url, "publisher": "IMF PortWatch", "time": iso(through), "note": "", "state": False})
             if "Hormuz" in row["name"]:
                 numbers.append({"label": "Hormuz transits, week", "value": str(row["current"]),
-                                "change": f"{row['prior']} the week before, to {through.day} {through:%b}", "url": url})
+                                "change": f"{row['prior']} the week before, to {through.day} {through:%b}" + (f". {share}, AIS signals only" if share else ""),
+                                "url": url})
     return numbers, reports
 
 

@@ -18,6 +18,41 @@ URL = LAYER + "/query?" + urlencode(dict(
     resultRecordCount=99, returnGeometry="false"))
 
 
+# Week on week, a strait that stays shut reads as "no change", so each count is also set against an ordinary year: the
+# last full year before that passage's own disruption. The years are fixed, because a moving average would absorb the
+# disruption. Red Sea traffic had already halved by 2024, so 2025 would make Suez look above normal.
+USUAL_YEARS = {"chokepoint1": 2023, "chokepoint4": 2023, "chokepoint6": 2025}
+USUAL_URL = LAYER + "/query?" + urlencode(dict(
+    f="json", where=" OR ".join(f"(portid='{port}' AND date >= DATE '{year}-01-01' AND date <= DATE '{year}-12-31')"
+                                for port, year in USUAL_YEARS.items()),
+    groupByFieldsForStatistics="portid", returnGeometry="false", outStatistics=json.dumps([
+        dict(statisticType="sum", onStatisticField="n_total", outStatisticFieldName="ships"),
+        dict(statisticType="count", onStatisticField="n_total", outStatisticFieldName="days")])))
+
+
+def usual(payload):
+    """{passage: (average ships a week, year)}. Every passage needs a nearly complete year."""
+    found = {}
+    for feature in payload["features"]:
+        row = feature["attributes"]
+        ships, days = row["ships"], row["days"]
+        if row["portid"] not in ROUTES or not 360 <= days <= 366 or not ships > 0:
+            raise ValueError("incomplete reference year")
+        found[ROUTES[row["portid"]]] = (round(ships / days * 7), USUAL_YEARS[row["portid"]])
+    if set(found) != set(ROUTES.values()):
+        raise ValueError("missing passage in reference year")
+    return found
+
+
+def share_of_usual(row):
+    """"4% of 2025 average", or "" for a row without a reference year."""
+    average, year, now = row.get("usual"), row.get("usualYear"), row.get("current")
+    if not (isinstance(average, int) and average > 0 and year and isinstance(now, int)):
+        return ""
+    share = round(100 * now / average)
+    return f"{'under 1' if now and not share else share}% of {year} average"
+
+
 def weekly(payload, today):
     series = {key: {} for key in ROUTES}
     for feature in payload["features"]:
@@ -54,10 +89,18 @@ def refresh(previous, now, fetch=read):
         data = weekly(json.loads(fetch(URL)), now.date())
         if data["through"] < previous.get("through", ""):
             raise ValueError("observation date regressed")
-        return dict(result, **data, ok=True)
     except Exception as error:
         print("PortWatch unavailable:", type(error).__name__)
         return {**previous, **result}
+    try:
+        averages = usual(json.loads(fetch(USUAL_URL)))
+    except Exception as error:  # The weekly counts stand without it, and the last averages still hold.
+        print("PortWatch reference year unavailable:", type(error).__name__)
+        averages = {row["name"]: (row["usual"], row["usualYear"]) for row in previous.get("rows", []) if row.get("usualYear")}
+    for row in data["rows"]:
+        if row["name"] in averages:
+            row["usual"], row["usualYear"] = averages[row["name"]]
+    return dict(result, **data, ok=True)
 
 
 if __name__ == "__main__":

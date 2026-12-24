@@ -216,9 +216,10 @@
     if (delayed) range.className = "os-warning";
     const table = document.createElement("table");
     table.setAttribute("aria-label","Estimated weekly ship transits");
-    table.innerHTML = "<thead><tr><th>Passage</th><th>Prior</th><th>Latest</th><th>Change</th></tr></thead>";
+    const normal = data.rows.some(row=>row.usual>0 && row.usualYear);
+    table.innerHTML = "<thead><tr><th>Passage</th>"+(normal?"<th>Normal year</th>":"")+"<th>Prior</th><th>Latest</th><th>Change</th></tr></thead>";
     const body = table.createTBody();
-    for (const {name,prior,current} of data.rows) {
+    for (const {name,prior,current,usual,usualYear} of data.rows) {
       if (![prior,current].every(v=>Number.isSafeInteger(v)&&v>=0)) continue;
       const tr = body.insertRow();
       const change = prior ? ((current-prior)*100/prior).toFixed(1) : null;
@@ -226,13 +227,14 @@
       label.scope = "row";
       label.textContent = name.replace(/^Strait of | Strait$| Canal$/g,"");
       tr.append(label);
+      if (normal) tr.insertCell().textContent = usual>0 && usualYear ? `${usual} (${Number(usualYear)})` : "—";
       tr.insertCell().textContent = prior;
       tr.insertCell().textContent = current;
       tr.insertCell().textContent = change===null ? "—" : (change>0?"+":"")+change+"%";
     }
     mount.append(table);
     const checkedText=Number.isFinite(checked)?" Source checked "+date.format(checked)+".":"";
-    note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed. The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
+    note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed."+(normal?" Normal year: the weekly average of the last full year before each passage was disrupted.":"")+" The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
   }
   async function refresh(){
     if(loading || document.hidden || Date.now()-last<300000 ||

@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import unittest
 
-from refresh_portwatch import ROUTES, weekly, refresh
+from refresh_portwatch import ROUTES, USUAL_URL, refresh, share_of_usual, usual, weekly
 
 NOW = datetime(2026, 12, 16, tzinfo=timezone.utc)
 
@@ -38,6 +38,30 @@ class PortWatch(unittest.TestCase):
         del payload["features"][6]
         with self.assertRaises(ValueError):
             weekly(payload, NOW.date())
+
+    def test_reference_year_keeps_a_disrupted_strait_from_reading_as_normal(self):
+        def year(days=365, keys=ROUTES):
+            return {"features": [{"attributes": {"portid": key, "ships": 36500, "days": days}} for key in keys]}
+
+        def fetch(payload):
+            return lambda url: json.dumps(payload if url == USUAL_URL else sample())
+
+        result = refresh({}, NOW, fetch(year()))
+        self.assertEqual(result["ok"], True)
+        self.assertEqual({row["name"]: (row["usual"], row["usualYear"]) for row in result["rows"]},
+                         {"Strait of Hormuz": (700, 2025), "Bab el-Mandeb Strait": (700, 2023), "Suez Canal": (700, 2023)})
+        for bad in (year(days=200), year(keys=["chokepoint6"]), {"error": {}}):
+            with self.assertRaises((ValueError, KeyError)):
+                usual(bad)
+            # The weekly counts still publish, with the averages already held or with none.
+            kept = refresh(result, NOW, fetch(bad))
+            self.assertEqual((kept["ok"], kept["rows"]), (True, result["rows"]))
+            bare = refresh({}, NOW, fetch(bad))
+            self.assertTrue(bare["ok"])
+            self.assertFalse(any("usual" in row for row in bare["rows"]))
+        self.assertEqual(share_of_usual({"current": 26, "usual": 599, "usualYear": 2025}), "4% of 2025 average")
+        self.assertEqual(share_of_usual({"current": 1, "usual": 599, "usualYear": 2025}), "under 1% of 2025 average")
+        self.assertEqual(share_of_usual({"current": 26}), "")
 
     def test_preserve_prior(self):
         previous = weekly(sample(), NOW.date())

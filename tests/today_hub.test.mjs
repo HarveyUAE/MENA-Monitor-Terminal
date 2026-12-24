@@ -49,6 +49,11 @@ test('formatPortwatchDelta computes signed percentages and handles missing basel
   const down = pure.formatPortwatchDelta({ name: 'Bab el-Mandeb', current: 184, prior: 210 });
   assert.equal(down.dir, 'dn');
   assert.equal(down.text, '-12% vs prior 7d');
+  // Hormuz at 26 ships in two running weeks is a disrupted strait, not a steady one.
+  const shut = pure.formatPortwatchDelta({ name: 'Strait of Hormuz', current: 26, prior: 26, usual: 601, usualYear: 2025 });
+  assert.equal(shut.text, '4% of 2025 average · 0% vs prior 7d');
+  assert.equal(shut.dir, 'dn');
+  assert.equal(pure.formatPortwatchDelta({ name: 'Suez', current: 301, prior: 270, usual: 516, usualYear: 2023 }).text, '58% of 2023 average · +11% vs prior 7d');
   assert.equal(pure.formatPortwatchDelta({ name: 'Suez', current: 100, prior: 0 }).text, '100 transits');
   assert.equal(pure.formatPortwatchDelta({ name: 'Suez' }).text, 'Unavailable');
 });

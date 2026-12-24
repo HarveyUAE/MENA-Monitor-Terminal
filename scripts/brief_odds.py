@@ -18,6 +18,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from refresh_portwatch import share_of_usual
+
 DATA = Path(__file__).resolve().parents[1] / "data"
 DUBAI = timezone(timedelta(hours=4))
 PERCENT = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d+)?)(\s?(?:%|per\s?cent\b|percent\b))", re.I)
@@ -254,11 +256,16 @@ def hormuz_kpi(portwatch, now):
     if not row or not isinstance(row.get("current"), int) or not isinstance(row.get("prior"), int):
         return None
     when = f"{through.day} {through:%b}"
+    share = share_of_usual(row)
+    normal = f" and an average of {row['usual']} a week in {row['usualYear']}" if share else ""
     return {"value": str(row["current"]), "unit": " vessels/week", "label": "Hormuz transits",
             "source": "IMF PortWatch", "url": "https://portwatch.imf.org/", "asOf": through.date().isoformat(),
-            "delta": f"All vessel types, week to {when}, against {row['prior']} the week before. PortWatch counts "
+            "delta": f"All vessel types, week to {when}, against {row['prior']} the week before{normal}. PortWatch counts "
                      "ships broadcasting their position, so it can miss transits made with transponders off.",
             "note": f"week to {when}",
+            # Shown on the tile: week on week alone, a disrupted strait reads as steady. Ships that have stopped
+            # broadcasting are missing from this week's count but not from the reference year, so the tile says so.
+            "share": f"{share}, AIS signals only" if share else "",
             # Two weekly PortWatch points: the Today strip and the chart need a series, and the old tanker-per-day
             # history must not be drawn on the same line as an all-vessel weekly count.
             "spark": [[(through - timedelta(days=7)).date().isoformat(), row["prior"]], [through.date().isoformat(), row["current"]]]}
