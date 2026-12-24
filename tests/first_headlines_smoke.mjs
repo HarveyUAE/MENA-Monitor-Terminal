@@ -66,6 +66,20 @@ for (const [name, body] of [['a copy more than two hours old', {...top, lastSucc
   check(await page.waitForSelector('#g60List .g60-dev', {timeout: 20000}).then(() => true, () => false), 'and the full wire still fills the list');
   await page.close();
 }
+// The wire cannot be read: the early headlines stay, and without them Today says so rather than "nothing happened".
+for (const [body, name] of [[{...top, lastSuccessfulCheck: new Date().toISOString(), rows: top.rows.map(row => ({...row, last: new Date(Date.now() - 36e5).toISOString()}))},
+  'the early headlines stay when the full wire fails'], [null, 'a failed wire is not reported as a quiet day']]) {
+  page = await browser.newPage({viewport: {width: 390, height: 844}});
+  await page.route(u => u.origin !== base.origin, r => r.abort());
+  await page.route('**/data/top.json*', r => body ? r.fulfill({json: body}) : r.fulfill({status: 404, body: ''}));
+  await page.route('**/data/feed.json*', r => r.fulfill({status: 503, body: ''}));
+  await page.goto(base.href, {waitUntil: 'commit'});
+  await page.waitForFunction(() => window.MenaEvents?.ready(), null, {timeout: 20000});
+  await page.waitForTimeout(2500);
+  const text = await page.locator('#g60List').innerText();
+  check(body ? (await titles(page)).join('|') === expected.join('|') : /unavailable/.test(text) && !/No material/.test(text), name);
+  await page.close();
+}
 ({page, seen} = await open(top, {hash: '#markets', hold: false}));
 await page.waitForFunction(() => window.MenaEvents && document.readyState === 'complete');
 check(!seen.asked, 'a direct visit to another page does not ask for it');
