@@ -412,7 +412,7 @@
       /* Signal's hidden stories are counted at the foot of the list, so the filter never hides material silently. */
       const hiddenNote = groups && model.hiddenBySignal > 0 && cl.length
         ? `<li class="sc-hidden-note"><span>Signal hides ${model.hiddenBySignal} lower-severity ${model.hiddenBySignal === 1 ? "story" : "stories"}.</span> <button type="button" class="btn sm" data-empty-act="triage-all">Show them</button></li>` : "";
-      const emptyRow = `<li class="empty"><span>${esc(model.empty)}</span>${model.emptyAction ? ` <button type="button" class="btn sm" data-empty-act="${model.emptyAction.key}">${esc(model.emptyAction.label)}</button>` : ""}</li>`;
+      const emptyRow = `<li class="empty"><span>${esc(window.menaNoDatabase && !model.count.text ? "Data is temporarily unavailable. Reload the page to try again." : model.empty)}</span>${model.emptyAction ? ` <button type="button" class="btn sm" data-empty-act="${model.emptyAction.key}">${esc(model.emptyAction.label)}</button>` : ""}</li>`;
       /* Saved with nothing to show needs no filters or coverage around it: say what the page is for and lead back. */
       const bareSaved = saved && !cl.length && news.length > 0 && !facetCount(state) && state.theatre === "all" && !state.q.trim();
       feed.closest(".news-desk").toggleAttribute("data-saved-empty", bareSaved);

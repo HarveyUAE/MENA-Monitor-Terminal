@@ -1610,7 +1610,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="news-triage.js?v=c36622bf" as="script">
 <link rel="preload" href="news-state.js?v=decab5e1" as="script">
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
-<link rel="preload" href="news-view.js?v=2449e3d6" as="script">
+<link rel="preload" href="news-view.js?v=69b62a1a" as="script">
 <link rel="preload" href="story-reader.js?v=fc3fd8d4" as="script">
 <link rel="preload" href="briefings.js?v=1f878b8c" as="script">
 <link rel="preload" href="theatre-guides.js?v=e951b8ee" as="script">
@@ -1665,7 +1665,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-triage.js?v=c36622bf"></script>
 <script src="news-state.js?v=decab5e1"></script>
 <script src="news-coverage.js?v=d2054310"></script>
-<script src="news-view.js?v=2449e3d6"></script>
+<script src="news-view.js?v=69b62a1a"></script>
 <script src="story-reader.js?v=fc3fd8d4"></script>
 <script src="briefings.js?v=1f878b8c"></script>
 <script src="theatre-guides.js?v=e951b8ee"></script>
@@ -1997,6 +1997,7 @@ function showMarketSection(parts){
   }
 }
 /* A page nobody is looking at is not drawn. Its drawing is noted here and runs once, from current data, when the page opens. */
+/* window.menaNoDatabase is set once: the panels that need the database then keep saying so, whatever draws later. */
 const undrawn=new Map();
 function later(view,draw){
   if(curView()===view){undrawn.get(view)?.delete(draw);return false}
@@ -2247,6 +2248,7 @@ function quoteSeries(x){
   return series;
 }
 function renderTape(){
+  if(window.menaNoDatabase)return;
   const rows=arr(snap?.kpis);
   renderWatchMarkets(rows);renderRiskNotes();
   $("tape").innerHTML=rows.length?rows.slice(0,8).map(x=>{
@@ -2423,6 +2425,7 @@ function diversePriority(groups,now,size=8){
 }
 window.MenaPriority={lane:priorityLane,pick:diversePriority};
 function renderTopNews(){
+  if(window.menaNoDatabase)return;
   if(!later("scorecards",renderTopNews)){
   const filter=$("ovCtry");
   if(filter.value!==ovCtry||!filter.options.length)filter.innerHTML=ctryOpts(ovCtry);
@@ -5637,7 +5640,7 @@ use("db").then(async db=>{
   }
   if(newsFirst)setTimeout(drawInitialPanels,0);
   dbRef=snapMode?null:db;
-  if(!db){renderFresh("nodb");["tape","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);undrawn.get("scorecards")?.delete(renderTopNews);return}
+  if(!db){window.menaNoDatabase=true;renderFresh("nodb");["tape","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap();renderTheatrePanel()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
