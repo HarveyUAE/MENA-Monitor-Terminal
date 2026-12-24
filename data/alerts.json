@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-24T15:30:59Z",
+ "generated": "2026-12-24T15:37:01Z",
  "alerts": [
+  {
+   "key": "d43beda392",
+   "eventId": "d43beda392",
+   "title": "Gaza faces aid crisis as Israel restricts truck deliveries to fewer than 400 daily",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T15:35:16Z",
+   "updated": "2026-12-24T15:35:16Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNR0tvZldlRlNIOFRQSUhWOEdrUGx6cUs3b0NFR0JYWGU1ZndGT2FmMm5ZQmhoY2EzVTJNVlB2OFZtLWlHM3gxdGFjTmhjeTVzRHAzMmhBejg3X2JPQ3dnS1RSUFdza1BzR1NEc19ERWE4ZzNtWHhMbC1tUVNfZW1xWUlFMnFYOEJnTHhQdGNiMUptdzh4MXAtZUt1d1haUW1zbktmR0wzV0pDaDVaeF9tUUx4ODY0d2VZUjlmNXF4WlIwTEI2TkE?oc=5"
+  },
+  {
+   "key": "54e8e5d0b0",
+   "eventId": "dbcd88b7e7",
+   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "OM",
+    "AE",
+    "IN",
+    "FR",
+    "IR",
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T03:05:33Z",
+   "updated": "2026-12-24T15:33:01Z",
+   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
+  },
   {
    "key": "1c7f71c079",
    "eventId": "1c7f71c079",
@@ -61,35 +128,6 @@
    "first": "2026-12-24T15:00:34Z",
    "updated": "2026-12-24T15:24:01Z",
    "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss"
-  },
-  {
-   "key": "d3f45ee8e1",
-   "eventId": "d3f45ee8e1",
-   "title": "Iran army unveils FPV MAV production line (+VIDEO)",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T15:21:12Z",
-   "updated": "2026-12-24T15:21:12Z",
-   "url": "https://en.mehrnews.com/news/250332/Iran-army-unveils-FPV-MAV-production-line-VIDEO"
   },
   {
    "key": "94580c5afc",
@@ -430,106 +468,6 @@
    "first": "2026-12-24T14:10:51Z",
    "updated": "2026-12-24T14:10:51Z",
    "url": "https://www.aa.com.tr/en/middle-east/winter-storms-cold-kill-22-palestinians-in-gaza-as-flooding-threatens-400-000-more/4170121"
-  },
-  {
-   "key": "54e8e5d0b0",
-   "eventId": "dbcd88b7e7",
-   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "OM",
-    "IN",
-    "AE",
-    "FR",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T03:05:33Z",
-   "updated": "2026-12-24T13:59:52Z",
-   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
-  },
-  {
-   "key": "8285155361",
-   "eventId": "8285155361",
-   "title": "Egypt FM discusses regional de-escalation, US-Iran talks with Iranian, Qatari, Pakistani counterparts",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "EG",
-    "IR",
-    "PK",
-    "QA",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T13:35:33Z",
-   "updated": "2026-12-24T13:35:33Z",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE93OGJHU3lKTF9rTVczb0Z0Xzh4VzhxdUw1ZkswTW5COGhXWjNac0JIQUNnUE1rSG15V19QZmwwR1RrSkYteVZ0M1pfLWlUOHdFTXF2LWFGSFhKNVBtR2VtR0hNdzdhbGZXUmM3ZFlZaUhSbFY3Umk0?oc=5"
-  },
-  {
-   "key": "1cf6d5d9c6",
-   "eventId": "1cf6d5d9c6",
-   "title": "EgyptAir resumes direct flights between Cairo and Damascus after years-long suspension",
-   "theatre": "nile",
-   "tag": "Diplomacy",
-   "countries": [
-    "EG",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T13:35:33Z",
-   "updated": "2026-12-24T13:35:33Z",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5UOTVlX1hKX3V6clROT1YtcTVSR1VhREtXODZYb0hNd3lqVk1vZFVST2k2dDd0M2dyZWc2M0M5MWRsTGloRi14Z3BnUmc4Tk5EUUphSlI2Z29Ld2d4MjdmRFF1NVBDYjkzd0JxYVhiODFxYmlnVWhZ?oc=5"
   },
   {
    "key": "6bf08f103c",
@@ -940,6 +878,68 @@
    "first": "2026-12-24T10:53:15Z",
    "updated": "2026-12-24T10:53:15Z",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
+  },
+  {
+   "key": "25128d90dc",
+   "eventId": "25128d90dc",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T04:36:40Z",
+   "updated": "2026-12-24T09:40:01Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
+  },
+  {
+   "key": "983eaf66eb",
+   "eventId": "983eaf66eb",
+   "title": "Oil tanker targeted at Basra anchorage",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T09:10:09Z",
+   "updated": "2026-12-24T09:10:09Z",
+   "url": "https://shafaq.com/en/Security/Oil-tanker-targeted-at-Basra-anchorage"
   }
  ]
 }
