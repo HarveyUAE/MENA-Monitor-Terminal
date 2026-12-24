@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-24T20:45:58Z",
+ "generated": "2026-12-24T20:51:10Z",
  "alerts": [
+  {
+   "key": "ceda602fd5",
+   "eventId": "ceda602fd5",
+   "title": "Israel attacks target industrial facility and residential building in Gaza City",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T20:47:44Z",
+   "updated": "2026-12-24T20:47:44Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-attacks-target-industrial-facility-and-residential-building-gaza"
+  },
   {
    "key": "1ea8afa027",
    "eventId": "1ea8afa027",
@@ -252,6 +282,35 @@
    "url": "https://shafaq.com/en/Security/Source-Air-strike-kills-two-PMF-members-in-Jurf-Al-Sakhr"
   },
   {
+   "key": "49e4be8b69",
+   "eventId": "49e4be8b69",
+   "title": "Iraq reports explosion involving 2 vehicles in Popular Mobilization Forces area",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T20:18:13Z",
+   "updated": "2026-12-24T20:18:13Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iraq-reports-explosion-involving-2-vehicles-in-popular-mobilization-forces-area/4170437"
+  },
+  {
    "key": "91a7268446",
    "eventId": "91a7268446",
    "title": "Oman Foreign Minister meets with Russian counterpart in Moscow",
@@ -442,8 +501,8 @@
    "url": "https://gulfnews.com/uae/government/uae-welcomes-announcement-of-temporary-ceasefire-between-russia-ukraine-commends-us-presidents-efforts-1.500795591"
   },
   {
-   "key": "edb8727c1d",
-   "eventId": "c64763b3aa",
+   "key": "21b481798f",
+   "eventId": "21b481798f",
    "title": "Kuwait army says intercepting hostile drones",
    "theatre": "gulf",
    "tag": "Conflict",
@@ -453,23 +512,23 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Arab News"
+     "Khaleej Times",
+     "The National"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
     "speaker": "Kuwait army",
-    "independentCount": 5,
+    "independentCount": 6,
     "label": "Attributed to Kuwait army, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T17:17:00Z",
+   "first": "2026-12-24T03:25:51Z",
    "updated": "2026-12-24T19:46:47Z",
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5"
   },
@@ -631,39 +690,6 @@
    "first": "2026-12-24T19:32:37Z",
    "updated": "2026-12-24T19:32:37Z",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pNnBZLUZWYjZOZ0EwWDh2eV82UnI3Y21nbDZLZjBfZXVlNS1MUFVMNlJ4alVBb3pVRXBOOXFrVW9QcWdPSmNrajBaY2xUWXQ5dFEwSnRWYlFEOEgyYkxqd0c4RlVENWc?oc=5"
-  },
-  {
-   "key": "21b481798f",
-   "eventId": "21b481798f",
-   "title": "Hezbollah announces Christmas pause on protests",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IR",
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Reuters"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 10,
-    "label": "Corroborated by 10 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T03:25:51Z",
-   "updated": "2026-12-24T19:16:46Z",
-   "url": "https://naharnet.com/stories/en/324656-hezbollah-announces-christmas-pause-on-protests"
   },
   {
    "key": "fca40925ac",
@@ -907,39 +933,6 @@
    "first": "2026-12-24T16:35:39Z",
    "updated": "2026-12-24T16:35:39Z",
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jZG93bmtsUmYza0VQeGoxeEVrNjZmTFU2aDh0OWN0SmEweFVyb2xNVi1yQ21lTXVpTnQ3dldWVkw5dFRKSVNZeTY2ZHlkUko4RFJSRlV4b2pPZnFfR1VoTGZISnVadU0tMG5Kdi04OGFoeWJzd1hqWTctekFHUQ?oc=5"
-  },
-  {
-   "key": "50b1d27da4",
-   "eventId": "8f4881db3f",
-   "title": "Children among 21 civilians killed in Houthi attacks on Yemen’s Taiz, rights group says",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Reuters"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "speaker": "rights group",
-    "independentCount": 5,
-    "label": "Attributed to rights group, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T05:18:02Z",
-   "updated": "2026-12-24T16:16:50Z",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaXN1N25qOXZESlliTjVvdWlva0l1ZjhhLUhOWWFmZXFHU2xUb2tzblpRX29jV29WUVduVnE3dnFzU3J0TWM5N2pBalJFZ0NGZ2QzckhQZXVfWk9leGUtTklXLXNsM3hjVndjcHpqOFNiYXRnWG8zY3kzNWtIcmszVzFyWlBHVi15NVdIS2VHeHpjM1M1S3VUTnlKRFJON0FOVzlIM0xicUh3VENrR0JDQk9CU0swM21nLTkyYlJQR2NDNlVYTnN0eHd3?oc=5"
   }
  ]
 }
