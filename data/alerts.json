@@ -1,6 +1,97 @@
 {
- "generated": "2026-12-24T17:30:47Z",
+ "generated": "2026-12-24T17:45:48Z",
  "alerts": [
+  {
+   "key": "659bb35a02",
+   "eventId": "659bb35a02",
+   "title": "Iran brings down US MQ-9 Drone onto Persian Gulf",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T17:40:40Z",
+   "updated": "2026-12-24T17:40:40Z",
+   "url": "https://en.mehrnews.com/news/250335/IRGC-brings-down-U-S-MQ-9-Drone-onto-Persian-Gulf"
+  },
+  {
+   "key": "6043fe2e60",
+   "eventId": "6043fe2e60",
+   "title": "UKMTO #269 · Attack · Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T17:37:29Z",
+   "updated": "2026-12-24T17:37:29Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=196978a0-18e1-4505-b734-d237d7ac3cb2"
+  },
+  {
+   "key": "e4c72fa02a",
+   "eventId": "e4c72fa02a",
+   "title": "Yemeni army says 546 Houthi fighters ‘neutralized’ across multiple fronts",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Yemeni army",
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T17:35:52Z",
+   "updated": "2026-12-24T17:35:52Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-546-houthi-fighters-neutralized-across-multiple-fronts/4170314"
+  },
   {
    "key": "33260f1b27",
    "eventId": "33260f1b27",
@@ -93,37 +184,6 @@
    "first": "2026-12-24T17:19:04Z",
    "updated": "2026-12-24T17:19:04Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-announces-arresting-120-people-west-bank-last-week"
-  },
-  {
-   "key": "c6464fe8c2",
-   "eventId": "c6464fe8c2",
-   "title": "Israeli couple convicted of spying for Iran, could have citizenship revoked",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T15:44:25Z",
-   "updated": "2026-12-24T17:18:57Z",
-   "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-24/ty-article/.premium/israeli-couple-convicted-of-spying-for-iran-could-have-citizenship-revoked/000001a2-a7ed-d9ce-a9fa-efef86eb0000"
   },
   {
    "key": "76f04da789",
@@ -620,43 +680,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-24T15:43:57Z",
    "updated": "2026-12-24T15:43:57Z",
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9JNWVjaXpuUmpNNmRUTjNSbXktUFo1d1VvVW15cjZ2YjZqclByYWo2NENQUzRNSG9PUXFROGJNOWE5d3BOLXU5SmJpemM2cXBaZEh5Vl8tZmg?oc=5"
-  },
-  {
-   "key": "d43beda392",
-   "eventId": "d43beda392",
-   "title": "Gaza faces aid crisis as Israel restricts truck deliveries to fewer than 400 daily",
-   "theatre": "levant",
-   "tag": "Humanitarian",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T15:35:16Z",
-   "updated": "2026-12-24T15:35:16Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNR0tvZldlRlNIOFRQSUhWOEdrUGx6cUs3b0NFR0JYWGU1ZndGT2FmMm5ZQmhoY2EzVTJNVlB2OFZtLWlHM3gxdGFjTmhjeTVzRHAzMmhBejg3X2JPQ3dnS1RSUFdza1BzR1NEc19ERWE4ZzNtWHhMbC1tUVNfZW1xWUlFMnFYOEJnTHhQdGNiMUptdzh4MXAtZUt1d1haUW1zbktmR0wzV0pDaDVaeF9tUUx4ODY0d2VZUjlmNXF4WlIwTEI2TkE?oc=5"
   },
   {
    "key": "54e8e5d0b0",
@@ -667,8 +696,8 @@
    "countries": [
     "OM",
     "AE",
+    "FR",
     "IR",
-    "KW",
     "QA",
     "SA"
    ],
@@ -911,36 +940,6 @@
    "first": "2026-12-24T11:24:21Z",
    "updated": "2026-12-24T11:24:21Z",
    "url": "https://yemenonline.info/middle-east/14974"
-  },
-  {
-   "key": "163fc5c553",
-   "eventId": "163fc5c553",
-   "title": "Gaza Death Toll Rises to 74,968 Martyrs, 176,750 Injured",
-   "theatre": "levant",
-   "tag": "Humanitarian",
-   "countries": [
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T11:21:43Z",
-   "updated": "2026-12-24T11:21:43Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-968-Martyrs-176-750-Injured-60451"
   }
  ]
 }
