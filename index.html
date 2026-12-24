@@ -608,7 +608,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=9096516d">
 <link rel="stylesheet" href="changes.css?v=8d91859d" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=7ce93265" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=e13d66d4">
+<link rel="stylesheet" href="compact.css?v=907154dc">
 <link rel="stylesheet" href="news-nav.css?v=daaa9275">
 <link rel="stylesheet" href="story.css?v=87043b7c">
 <link rel="stylesheet" href="markets.css?v=564fe3fd">
@@ -701,12 +701,14 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
         if(!list||(window.MenaEvents&&window.MenaEvents.ready())||!top||top.version!==1||!Array.isArray(top.rows)||!(now-Date.parse(top.lastSuccessfulCheck)<72e5))return;
         var add=function(tag,cls,text,to){var el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;to.appendChild(el);return el};
         var rows=document.createDocumentFragment();
+        var ago=window.menaEarlyAge=function(last){var min=(Date.now()-Date.parse(last))/6e4;return min<60?Math.max(1,Math.round(min))+"m":min<1440?Math.round(min/60)+"h":new Date(last).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
+        list.dataset.checked=top.lastSuccessfulCheck;
         top.rows.forEach(function(row,i){
           var min=(now-Date.parse(row.last))/6e4;
           if(!row.title||!/^#(event\/|wires)/.test(row.href||"")||!(min<2160))return;
           var li=add("li","g60-dev is-early"+(i?" is-compact":""),"",rows);li.dataset.eventId=row.id; // focus stays on the story when the full row replaces it
           var link=add("a","g60-t",row.title,add("h3","g60-head","",li));link.setAttribute("href",row.href);
-          var age=add("time","g60-age",min<60?Math.max(1,Math.round(min))+"m":min<1440?Math.round(min/60)+"h":new Date(row.last).toLocaleDateString("en-GB",{day:"numeric",month:"short"}),li);
+          var age=add("time","g60-age",ago(row.last),li);
           age.dateTime=row.last;age.setAttribute("aria-hidden","true");
           if(!row.confirmed)add("span","g60-ev","Unconfirmed",li).title="Details load with the full wire.";
         });
@@ -1626,7 +1628,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="following.js?v=cd56db6d"></script>
 <script src="market-chart.js?v=efce7945"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
-<script src="market-observations.js?v=bcf6204e"></script>
+<script src="market-observations.js?v=adaa459d"></script>
 <script src="commodities.js?v=d7a3f856"></script>
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=f1dc2d34"></script>
@@ -5328,8 +5330,12 @@ function nextCheck(row,shownLinks){
 function renderGulf60(){
   const list=$("g60List");if(!list)return;
   const source=window.MenaEvents;
-  // The early headlines stay until the full wire is ready, and if it cannot be read.
-  if((!source?.ready()||source.failed?.())&&list.querySelector(".is-early"))return;
+  // The early headlines stay until the full wire is ready, and for two hours after their own check if it cannot be read.
+  if((!source?.ready()||source.failed?.())&&list.querySelector(".is-early")&&Date.now()-Date.parse(list.dataset.checked)<72e5){
+    for(const age of list.querySelectorAll(".is-early time"))age.textContent=menaEarlyAge(age.dateTime);
+    $("gulfCount").textContent=source?.failed?.()?"Full wire unavailable · ":"";
+    return;
+  }
   const rows=g60Rows();
   $("gulfCount").textContent=rows.length?rows.length+(rows.length===1?" story":" stories")+" · ":"";
   // Keep alternate reporting accessible where the incident was first shown.
@@ -5403,7 +5409,7 @@ document.addEventListener("mena:changes",e=>{
   const jump=$("jumpChanges");
   jump.querySelector("b").textContent=todayChanges??"";
   jump.setAttribute("aria-label",("Changes "+(todayChanges??"")+" · "+(e.detail?.reviewedAt?"since last review":"last 24 hours")));
-  renderNav();stampSoon();
+  renderNav();stampSoon({type:"reviewed"});
   updateTabTitle();
 });
 for(const event of ["mena:desk-updated","mena:events-updated","mena:situation-updated","mena:following-changed"])document.addEventListener(event,stampSoon);

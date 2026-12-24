@@ -78,6 +78,18 @@ for (const [body, name] of [[{...top, lastSuccessfulCheck: new Date().toISOStrin
   await page.waitForTimeout(2500);
   const text = await page.locator('#g60List').innerText();
   check(body ? (await titles(page)).join('|') === expected.join('|') : /unavailable/.test(text) && !/No material/.test(text), name);
+  if (body) {
+    check(/Full wire unavailable/.test(await page.locator('#gulfCount').innerText()), 'and a note says the full wire is unavailable');
+    const later = async hours => {
+      await page.evaluate(ms => { window.__now = window.__now || Date.now; Date.now = () => window.__now() + ms; document.dispatchEvent(new Event('mena:events-updated')); }, hours * 36e5);
+      await page.waitForTimeout(1200);
+    };
+    await later(1);
+    check(await page.locator('#g60List time').first().innerText() === '2h', 'their ages keep counting');
+    await later(3);
+    const old = await page.locator('#g60List').innerText();
+    check(!await page.locator('#g60List .is-early').count() && /unavailable/.test(old) && !/No material/.test(old), 'and they go once their own check is over two hours old');
+  }
   await page.close();
 }
 ({page, seen} = await open(top, {hash: '#markets', hold: false}));
