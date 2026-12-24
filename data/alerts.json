@@ -1,37 +1,190 @@
 {
- "generated": "2026-12-24T08:45:55Z",
+ "generated": "2026-12-24T09:00:58Z",
  "alerts": [
   {
-   "key": "c91552d6e5",
-   "eventId": "c91552d6e5",
-   "title": "Hezbollah pauses protests for Christmas as Lebanon's top church leader backs disarming terror group",
-   "theatre": "lebanon",
-   "tag": "Politics",
+   "key": "be5f1f6861",
+   "eventId": "be5f1f6861",
+   "title": "UKMTO #268 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
    "countries": [
-    "LB",
-    "IR"
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T08:57:20Z",
+   "updated": "2026-12-24T08:57:20Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8"
+  },
+  {
+   "key": "ff1dff8fdc",
+   "eventId": "ff1dff8fdc",
+   "title": "Jordan: Woman dies after being attacked by runaway horse, owner jailed",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "JO"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Asharq Al-Awsat"
+     "Gulf News"
     ],
-    "outlets": 4,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "GCC security",
+   "first": "2026-12-24T08:46:51Z",
+   "updated": "2026-12-24T08:46:51Z",
+   "url": "https://gulfnews.com/world/mena/jordan-woman-dies-after-being-attacked-by-runaway-horse-owner-jailed-1.500794897"
+  },
+  {
+   "key": "1c1de7de57",
+   "eventId": "1c1de7de57",
+   "title": "Israeli strike kills Palestinian couple, wounds their 2 children in southern Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-24T08:05:22Z",
-   "updated": "2026-12-24T08:43:55Z",
-   "url": "https://www.jpost.com/middle-east/article-919220"
+   "first": "2026-12-24T08:46:05Z",
+   "updated": "2026-12-24T08:46:05Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-strike-kills-palestinian-couple-wounds-their-2-children-in-southern-gaza/4169597"
+  },
+  {
+   "key": "cc402f694e",
+   "eventId": "cc402f694e",
+   "title": "Syria, Russia hold fresh talks over future of Moscow’s military presence",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T08:45:56Z",
+   "updated": "2026-12-24T08:45:56Z",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdThqbjJEUTc1WG5GVWZiakQ0YjhvSXl3eWFUMndaemQ3RXUzZ3k2RDV1Zmg2VE14ajFUMTF4V3hrdnlBdHFyVWV3dnhoM0tyRlNPLWVmN0FoWER2bU5KR0pQT2d6eFdaM3lvM0JFMGhPaVYxejhOdmEyNXFMVEw0UlpWekJwbG9GdHBZb2U2MHRzbVZGZHJyT0llS0dPc1BRQ0JGaXJaNlNPdXdac0FYQzhkX0pvZw?oc=5"
+  },
+  {
+   "key": "36dace506e",
+   "eventId": "36dace506e",
+   "title": "Hezbollah announces Christmas pause on protests - Region - World",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T08:43:26Z",
+   "updated": "2026-12-24T08:43:26Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY1kwM0I4S0RkUE9TQzJ6Wlc5SGhhTkQyOHl1U2MxMVlwSlB3S3RMM1J4c2lYTkRSc0NqM01PMExTU3JIel9PSjNPLVk1ZjFzSHl6YkE2ZTNKekxLOFFGZ3pCRHhhT2d4emYtdTE3M2ZYbjFmTE1yRUxESFJDdXdSQWlTVTlydktxN2cwNFJBdjFuLXJpSDBMak00dV9ZcWwxZXVITUV0R2R4TjUtWGs3NmQwTVdtOE5O?oc=5"
+  },
+  {
+   "key": "1de1ff4140",
+   "eventId": "1de1ff4140",
+   "title": "Egyptian sailors appeal for evacuation after drone attack on oil tanker off Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Egypt Today"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T20:19:02Z",
+   "updated": "2026-12-24T08:42:00Z",
+   "url": "https://shafaq.com/en/Security/Egyptian-sailors-appeal-for-evacuation-after-drone-attack-on-oil-tanker-off-Iraq"
   },
   {
    "key": "7e211e93e1",
@@ -61,6 +214,36 @@
    "first": "2026-12-24T08:41:15Z",
    "updated": "2026-12-24T08:41:15Z",
    "url": "https://en.irna.ir/news/86358003/Iran-Uzbekistan-foreign-ministers-sign-cooperation-program"
+  },
+  {
+   "key": "8f3616822e",
+   "eventId": "8f3616822e",
+   "title": "Why go public now? DIP chief explains UAE's only 2026 IPO",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "AE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T08:35:29Z",
+   "updated": "2026-12-24T08:35:29Z",
+   "url": "https://gulfnews.com/business/markets/why-go-public-now-dip-chief-explains-uaes-only-ipo-1.500794761"
   },
   {
    "key": "20ba00d83b",
@@ -284,36 +467,40 @@
    "url": "https://english.aawsat.com/node/5356350"
   },
   {
-   "key": "6913a74062",
-   "eventId": "6913a74062",
-   "title": "'Signs that give hope': DM Liberman meets with his Italian counterpart in Tel Aviv, pledges Gaza aid",
-   "theatre": "levant",
-   "tag": "Humanitarian",
+   "key": "adaf666f41",
+   "eventId": "8f4881db3f",
+   "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
-    "IL",
-    "IT",
-    "PS"
+    "SA",
+    "YE",
+    "GB",
+    "IR",
+    "OM",
+    "US"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "i24NEWS"
+     "Gulf News",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 1,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T07:57:00Z",
-   "updated": "2026-12-24T07:57:00Z",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxON1FDVE4wQWx5UDlfc25sb2RDZ2lEWXB6ZXFzWVAzWVFFSlNNQVhCdjU0RHlodzQ5TmxBMDVYTmlXdzhsU1NQYkFHYnJtTDZOVmhtR1JhZXlLWVJ4S3d4Y0xscS1JTXJMbW1GVk4wX2owWklzZHFSVF9zLXRUdjU4TXBQRlZTUGd1b3ZFRDBXUGgtTVo3RFNjY1Fzd2RmbUhZcmNfTFk5LUpkWUYzcXdhNjNrWl9pWE9HcWd4eUxxSDAzQlI3SkNnOTZLbHdTRlpxckVWSGR4YTZDZWEtMVFpbQ?oc=5"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T15:04:37Z",
+   "updated": "2026-12-24T07:48:16Z",
+   "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
   },
   {
    "key": "7dc25f35a4",
@@ -407,37 +594,36 @@
    "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQX0liV1BzVmFMUk5rS3VWYkFNTVdDdjNyb0xnemJfYm8tc0dnVnFYSjl3NVgtT1htSUxUcnI0TDMyZzNPb2hnelhCakE3dXVoUGtiX2RudXptSWJQazBSc1VFMS1SN2QzTEJrdFRZLUl3SS1zZU1URkpzM1hQSXhzem1UTE41UUNrenpUdEY1c2JSNjUydnhJZVhGWHRxYW1LcGVQbkthazBLS2djUm52QkFZVjY5Z0J2ZjU2M3dtNkd2eU5PSUo1NXBOaXpFblc0eUI1V0dxN1ozdkVlcks0OHpKZ2pLTV92MnFXQU5TaDlyRkdTbTlJNUpHUGZuSzBSdVlJT29hSTZlanFRV0QxZUxpMF8yV3dQUTdvQUY3SXNHTEU1SGFkZE9iSVM?oc=5"
   },
   {
-   "key": "cc9f48d4a8",
-   "eventId": "cc9f48d4a8",
-   "title": "Iran’s Revolutionary Guards Say They Destroyed US Unmanned Vessel in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "5298cf639b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
    "countries": [
-    "IR",
-    "US"
+    "QA",
+    "IR"
    ],
-   "severity": 1,
+   "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
+    "status": "confirmed",
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Arab News"
+     "Gulf News",
+     "Doha News"
     ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iran’s Revolutionary Guards",
-    "independentCount": 2,
-    "label": "Attributed to Iran’s Revolutionary Guards, not independently confirmed"
+    "outlets": 9,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T07:00:06Z",
-   "updated": "2026-12-24T07:25:33Z",
-   "url": "https://english.aawsat.com/node/5356343"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:37:33Z",
+   "updated": "2026-12-24T07:16:00Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
    "key": "25128d90dc",
@@ -533,42 +719,6 @@
    "url": "https://gulfnews.com/business/energy/oil-prices-slide-despite-gulf-tensions-what-uae-residents-need-to-know-today-dec-24-2026-1.500794794"
   },
   {
-   "key": "adaf666f41",
-   "eventId": "8f4881db3f",
-   "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR",
-    "BH",
-    "IQ",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Gulf News"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T15:04:37Z",
-   "updated": "2026-12-24T06:49:00Z",
-   "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
-  },
-  {
    "key": "b83c20e082",
    "eventId": "b83c20e082",
    "title": "Four more violating tankers explode in Strait of Hormuz",
@@ -590,7 +740,7 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-24T06:47:32Z",
@@ -783,160 +933,6 @@
    "first": "2026-12-23T20:39:35Z",
    "updated": "2026-12-24T03:42:22Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/four-drones-intercepted-and-destroyed-over-riyadh-saudi-led-coalition"
-  },
-  {
-   "key": "8771c5ad63",
-   "eventId": "8771c5ad63",
-   "title": "Live - Multiple oil tankers attacked off Iraq as threats to shipping spread across the region",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T23:53:14Z",
-   "updated": "2026-12-23T23:53:14Z",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBQbkRZNmNpNGdaTUNid24yWFNUQWRZRlh5Zkk1YXRKaFNMM3VKczJaUGt6N3k0SkZHRkdhcmlKSEtVcEZISk1qQzBKbkNPM0x1bUZSNDViZ2pHNzlRSnc?oc=5"
-  },
-  {
-   "key": "82b2c0e7c0",
-   "eventId": "82b2c0e7c0",
-   "title": "Attacks on Iraqi Vessels: Delegation to Iran , Urgent Investigation",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T21:34:45Z",
-   "updated": "2026-12-23T21:34:45Z",
-   "url": "https://yemenonline.info/middle-east/14966"
-  },
-  {
-   "key": "5298cf639b",
-   "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Doha News"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:37:33Z",
-   "updated": "2026-12-23T21:29:09Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
-  },
-  {
-   "key": "fc9f5a99fb",
-   "eventId": "fc9f5a99fb",
-   "title": "Sources: Iran sets conditions to halt attacks on Iraqi oil tankers",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T19:16:35Z",
-   "updated": "2026-12-23T21:24:50Z",
-   "url": "https://shafaq.com/en/Iraq/Sources-Iran-sets-conditions-to-halt-attacks-on-Iraqi-oil-tankers"
-  },
-  {
-   "key": "1de1ff4140",
-   "eventId": "1de1ff4140",
-   "title": "Egyptian sailors appeal for evacuation after drone attack on oil tanker off Iraq",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "EG",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T20:19:02Z",
-   "updated": "2026-12-23T20:19:02Z",
-   "url": "https://shafaq.com/en/Security/Egyptian-sailors-appeal-for-evacuation-after-drone-attack-on-oil-tanker-off-Iraq"
   }
  ]
 }
