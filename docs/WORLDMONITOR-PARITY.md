@@ -21,7 +21,7 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | Rearrangeable panels | Arrange panels: reorder, resize, add, remove, drag; now reachable from **Views** | Already had, surfaced |
 | Shareable URL state | Map view, window and preset are in the URL hash | Already had |
 | AI world brief with citations | "The Gulf in 60 seconds" and the daily brief, with sources | Already had |
-| Country instability index (four component scores) | Six-dimension scorecards for 20 economies: heatmap, radar, comparison, rationale and source per score, history | Exceeds |
+| Country instability index, and a five-factor country scorecard | Six-dimension scorecards for 20 economies: heatmap, radar, comparison, rationale and source per score, history | Different: theirs covers far more countries |
 | Credibility chips on news items | Admiralty grading, publisher coverage and confirmation states on each item | Already had |
 
 ## Refresh cadence (checked 21 December 2026)
@@ -36,6 +36,47 @@ time to publication. The [News desk review](NEWS-DESK.md) separates feed reach, 
 | Full collection | Worker dispatches the scheduled job every 15 minutes, with an hourly GitHub fallback |
 | AI note per story | Two batches of up to eight per run, reused only for matching evidence and prompt inputs |
 
+## How the two are built (read from its public code, 24 December 2026)
+
+World Monitor's code is AGPL-3.0. Ideas and data sources are compared here; none of its program code is part of this site. The
+Trust page uses its published credibility formula and part of its public publisher tables, and says so. A separate comparison
+job runs its public code only to measure news coverage.
+
+| Part | worldmonitor.app | MENA Monitor | Verdict |
+|---|---|---|---|
+| Serving data | Vercel edge functions over Redis, about 280 collector scripts on Railway, cache tiers from 1 minute to 1 day | Static files on GitHub Pages, written by GitHub Actions (headlines every 15 minutes, other data less often); one Cloudflare Worker reads 39 news feeds every 3 minutes and rests those that fail | Theirs scales further. Ours has far fewer parts to run |
+| First screen | A shell that already contains the current World Brief, then two groups of cached data | The first headlines come from a file of about 1.5 KB compressed, before the full wire | Theirs shows text sooner |
+| Drawing | Panels load when needed | A page is drawn when it is opened; a phone gets a drawn map first and loads the interactive one on a tap | Theirs builds fewer elements |
+| Size and speed limits | Code size, startup requests and API response time are checked on code changes, and layout time twice a day on the live site | A check on every pull request: page code, map library, data and page elements. No limit on time | Theirs is broader |
+| A source that answers but has gone silent | A content-age limit for many sources, with a warning at 80% of it | A limit per source, and a note in the job log for a feed with nothing new for 30 days | Theirs is finer |
+| AI text | In its main and country briefs, a sentence is dropped if its figures or names are not in what it cites; its chat adds a warning to unsupported prices, scores and probabilities | Figures are checked against the reports behind the text, and a line that fails is not published, with some gaps for numbers written as words; the brief is also checked for names, blame and claims; Ask leaves out lines whose figures are not in the cited records | Level: the same kind of check, not a comparison of accuracy |
+| Ship traffic | PortWatch against a year earlier, its own ship tracking, and the same second Hormuz count as ours, every 30 minutes, with cargo, transfers and sanctions checks | PortWatch against a normal year for three straits; from the second source, a count for Hormuz that includes ships whose signal disappeared, a count for Bab el-Mandeb and a low estimate of the oil leaving through Hormuz | Theirs covers more: gas, loadings at Fujairah, dry cargo, transfers at sea and sanctions checks |
+| Travel advice | US, UK and Australian advice worldwide, US embassy alerts and health notices, hourly; in a panel, and it raises the country index | US and UK advice for 20 countries, every two hours, with date and link on each country, kept out of the score | Theirs is broader; ours keeps advice and score apart |
+| When data fails to load | We did not test theirs; it has browser tests for its country brief | Each main data file was failed once by hand on a computer-size screen, and the false "nothing happened" messages found were fixed; tests repeat this for the desk file and the wire | Not compared |
+| Accounts, alerts by email, an API and an MCP server | Yes, partly paid | No | Theirs. Left out by choice, see below |
+
+### Opening the page, measured the same way
+
+Chromium in one data centre, new visit each time, 24 December 2026, 22:55 to 22:58 UTC, the middle of three runs. The phone is
+Chromium with an iPhone 13 screen, not Safari, with the processor slowed four times. "Blocked" is the time the page could not react to a touch in the
+first 15 seconds, counted in stretches over 50 ms. World Monitor was measured at `/dashboard`.
+
+| | Computer: World Monitor | Computer: ours | Phone: World Monitor | Phone: ours |
+|---|---|---|---|---|
+| First thing drawn | **0.2 s** | 0.9 s | **0.2 s** | 0.9 s |
+| Largest item drawn | **0.2 s** | 1.9 s | **2.3 s** | 3.8 s (0.6 to 4.5 s) |
+| Blocked | **0.02 s** | 0.5 s | 1.9 s | 2.0 s |
+| Elements | **4,167** | 7,672 | **2,525** | 6,886 |
+| Downloaded | 3.1 MB | **2.4 MB** | 2.9 MB | **2.0 MB** |
+| Requests | 344 | **119** | 346 | **112** |
+
+Before this work, in a single run at 21:24 UTC the same day, ours took 5.2 s to draw the largest item on a computer, and a
+phone was blocked for 4.1 s. Not everything improved: in that run the phone drew its largest item in 0.8 s, and this figure
+varies a lot between runs. World Monitor still opens faster. Ours downloads less and asks for a third as many files. On a phone
+both are blocked for about the same time, but ours builds almost three times as many elements. The network was not slowed, and
+content inside embedded frames from other sites may not be counted. Three runs from one place show the size of a difference, not
+its exact value.
+
 ## Not adopted, by design
 
 - **Worldwide scope:** 63 layer types, about 1,000 feeds, 190-country deep dives. This site is regional; adding
@@ -48,4 +89,4 @@ time to publication. The [News desk review](NEWS-DESK.md) separates feed reach, 
 
 - Every score and level carries its rationale and source; scenarios use ICD 203 likelihood language.
 - Methodology, data-freshness and "where views differ" are first-class views.
-- No third-party CDN: the map library is vendored, and the site runs as static files.
+- The page's own code and the map library are served from the site itself, as static files. The map's background comes from CARTO.

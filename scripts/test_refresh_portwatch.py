@@ -2,8 +2,8 @@ from datetime import datetime, timedelta, timezone
 import json
 import unittest
 
-from refresh_portwatch import (CROSSINGS_DAY_URL, CROSSINGS_URL, ROUTES, USUAL_URL, crossings, crossings_note, refresh,
-                               share_of_usual, usual, weekly)
+from refresh_portwatch import (BAB_URL, CROSSINGS_DAY_URL, CROSSINGS_URL, OIL_URL, ROUTES, USUAL_URL, bab_crossings, crossings,
+                               crossings_note, oil_out, refresh, share_of_usual, usual, weekly)
 
 NOW = datetime(2026, 12, 16, tzinfo=timezone.utc)
 
@@ -42,6 +42,39 @@ class PortWatch(unittest.TestCase):
         self.assertEqual(only_portwatch["crossings"], good["crossings"])
         only_tracker = refresh({}, NOW, lambda url: wide.get(url, "{}"))
         self.assertEqual((only_tracker["ok"], only_tracker["crossings"]["current"]), (False, 105))
+
+    @staticmethod
+    def oil(skip=(), **change):
+        return {"days": [{"day": (NOW.date()-timedelta(days=i)).isoformat(), "total_barrels": 1_400_000, "crude": {"barrels": 0, "ships": 1},
+                          "petrochem": {"barrels": 0, "ships": 2}, **change} for i in range(0, 17) if i not in skip]}
+
+    @staticmethod
+    def bab(skip=None):
+        return {"days": [{"day": (NOW.date()-timedelta(days=i)).isoformat(), "northbound": 20, "southbound": 30}
+                         for i in range(0, 17) if i != skip]}
+
+    def test_oil_estimate_tells_a_day_without_a_tanker_from_an_outage(self):
+        watched = {NOW.date()-timedelta(days=i) for i in range(17)}
+        self.assertEqual(oil_out(self.oil(), NOW, watched), {"through": "2026-12-15", "current": 1_400_000, "tankers": 21})
+        quiet = oil_out(self.oil(skip=(1, 4)), NOW, watched)   # other ships were counted on those days
+        self.assertEqual((quiet["current"], quiet["tankers"]), (1_000_000, 15))
+        with self.assertRaises(ValueError):   # nothing at all was counted four days ago: the tracker was down
+            oil_out(self.oil(skip=(1, 4)), NOW, watched - {NOW.date()-timedelta(days=4)})
+        for bad in (self.oil(total_barrels=-1), self.oil(total_barrels=None), {"days": []}):
+            with self.assertRaises((ValueError, TypeError)):
+                oil_out(bad, NOW, watched)
+
+    def test_bab_count_needs_all_seven_days(self):
+        self.assertEqual(bab_crossings(self.bab(), NOW), {"through": "2026-12-15", "current": 350})
+        with self.assertRaises(KeyError):
+            bab_crossings(self.bab(skip=4), NOW)
+
+    def test_oil_and_bab_fail_alone_and_keep_their_own_date(self):
+        pages = {OIL_URL: json.dumps(self.oil()), BAB_URL: json.dumps(self.bab())}
+        good = refresh({}, NOW, lambda url: pages.get(url) or json.dumps(sample()))
+        self.assertEqual((good["ok"], good["oilOut"]["tankers"], good["babCrossings"]["current"]), (True, 21, 350))
+        later = refresh(good, NOW + timedelta(days=1), lambda url: "<html>" if url == OIL_URL else pages.get(url) or json.dumps(sample()))
+        self.assertEqual((later["ok"], later["oilOut"]), (True, good["oilOut"]))
 
     def test_an_old_wider_count_is_not_quoted(self):
         data = {"crossings": crossings(*self.tracker(), NOW)}

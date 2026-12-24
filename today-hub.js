@@ -119,6 +119,21 @@
     return `<p class="hub-pw-wide">Hormuz including ships whose signal disappeared on the way: <b>${row.current}</b> crossings in 7 days to ${wideDay.format(end)}. Tugs, yachts and other small vessels are included, so it is not comparable with the count above. <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0)</p>`;
   }
 
+  /* The same tracker's low estimate of the oil leaving through Hormuz and its count for Bab el-Mandeb. Each has its own
+     date and credit, because each can be there without the others; none is shown when old. */
+  function trackerLines(data, nowMs = Date.now()) {
+    const recent = row => {
+      const age = nowMs - Date.parse(row?.through || "");
+      return Number.isSafeInteger(row?.current) && row.current >= 0 && age >= 0 && age < 5 * 864e5;
+    };
+    const lines = [], {oilOut:oil, babCrossings:bab} = data || {}, ships = oil?.tankers;
+    const week = row => `in the 7 days to ${wideDay.format(Date.parse(row.through))}`;
+    const credit = ` Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.`;
+    if (recent(oil) && Number.isSafeInteger(ships) && ships > 0) lines.push(`Oil out through Hormuz, a low estimate: <b>${(oil.current / 1e6).toFixed(1)} million barrels a day</b> ${week(oil)}, taking ${ships === 1 ? "the 1 tanker" : `each of the ${ships} tankers`} found to have left as 95% full. Most large tankers now cross with their signal off, so the source calls this a small part of the oil that moves. Recent days can still rise.${credit}`);
+    if (recent(bab)) lines.push(`Bab el-Mandeb, by a second tracker: <b>${bab.current}</b> crossings ${week(bab)}. Not comparable with the PortWatch count.${credit}`);
+    return lines;
+  }
+
   function buildHoldLabel(levelRow, nowMs = Date.now()) {
     const reasons = arr(levelRow?.reasons);
     const holdText = reasons.find(r => /hold until/i.test(String(r)));
@@ -279,6 +294,7 @@
     return [...leads].sort((a,b)=>b.stamp-a.stamp);
   }
   const pure = {
+    trackerLines,
     theatreLeads,
     theatreStories,
     riskMoves,
@@ -742,7 +758,7 @@
       <div class="hub-pw-grid">${rows.map(r => {
         const d = formatPortwatchDelta(r);
         return `<div class="hub-pw-cell"><span class="hub-pw-name">${esc(d.name.replace(/\s+Strait$/i, ""))}</span><b>${esc(d.current)}</b><small data-dir="${d.dir}">${esc(d.text)}</small></div>`;
-      }).join("")}</div>${wideCrossings(portwatchData?.crossings)}`;
+      }).join("")}</div>${wideCrossings(portwatchData?.crossings)}${trackerLines(portwatchData).map(line => `<p class="hub-pw-wide">${line}</p>`).join("")}`;
   }
 
   function renderTodayBreakevens() {

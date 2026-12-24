@@ -59,6 +59,11 @@ def share_of_usual(row):
 CROSSINGS_PAGE = "https://hormuz.data-tracking.net/"
 CROSSINGS_URL = CROSSINGS_PAGE + "api/crossings/daily?days=17"
 CROSSINGS_DAY_URL = CROSSINGS_PAGE + "api/summary?hours=24"
+# The same tracker's estimate of the oil that tankers carried out through Hormuz (each taken as 95% full). It is a low one:
+# most large tankers cross with their signal off. A ship that reappears is dated back to its passage, so the latest week
+# still fills up and is not compared with the week before. Its Bab el-Mandeb count has daily crossings from 7 December 2026.
+OIL_URL = CROSSINGS_PAGE + "api/oil_export/daily?days=17"
+BAB_URL = CROSSINGS_PAGE + "api/bab/daily?days=17"
 
 
 def crossings(daily, summary, now):
@@ -84,6 +89,34 @@ def crossings(daily, summary, now):
             and all(type(n) is int and 0 <= n <= 500 for n in (total, *both)) and total == sum(both)):
         out["day"] = dict(total=total, inbound=both[0], outbound=both[1], to=polled.isoformat(timespec="seconds"))
     return out
+
+
+def oil_out(payload, now, watched):
+    """Estimated barrels a day out through Hormuz in the last seven full UTC days. `watched` holds the days on which the
+    tracker counted any ship there: it lists no oil row for a day without a tanker, nor for a day it was not running."""
+    end = now.date() - timedelta(days=1)
+    days = {}
+    for row in payload["days"]:
+        day, barrels = date.fromisoformat(row["day"]), row["total_barrels"]
+        ships = row["crude"]["ships"] + row["petrochem"]["ships"]
+        if day in days or type(barrels) is not int or not 0 <= barrels <= 60_000_000 or not 0 <= ships <= 200:
+            raise ValueError("invalid oil estimate")
+        days[day] = (barrels, ships)
+    week = [end - timedelta(days=i) for i in range(7)]
+    if not days or any(day not in days and day not in watched for day in week):
+        raise ValueError("incomplete oil days")
+    rows = [days.get(day, (0, 0)) for day in week]
+    return dict(through=end.isoformat(), current=round(sum(b for b, _ in rows) / 7), tankers=sum(n for _, n in rows))
+
+
+def bab_crossings(payload, now):
+    """Bab el-Mandeb crossings, both directions, in the last seven full UTC days."""
+    end = now.date() - timedelta(days=1)
+    days = {date.fromisoformat(row["day"]): (row["northbound"], row["southbound"]) for row in payload["days"]}
+    counts = [days[end - timedelta(days=i)] for i in range(7)]   # a missing day is an error, never a quiet day
+    if any(type(n) is not int or not 0 <= n <= 500 for pair in counts for n in pair):
+        raise ValueError("invalid Bab el-Mandeb count")
+    return dict(through=end.isoformat(), current=sum(map(sum, counts)))
 
 
 def crossings_note(data, now):
@@ -132,13 +165,24 @@ def weekly(payload, today):
 
 def refresh(previous, now, fetch=read):
     result = dict(checked=now.isoformat(), ok=False)
+    watched = set()
     try:
-        wider = crossings(json.loads(fetch(CROSSINGS_URL)), json.loads(fetch(CROSSINGS_DAY_URL)), now)
+        daily = json.loads(fetch(CROSSINGS_URL))
+        watched = {date.fromisoformat(row["day"]) for row in daily}
+        wider = crossings(daily, json.loads(fetch(CROSSINGS_DAY_URL)), now)
     except Exception as error:  # A separate source: the PortWatch week stands without it, and its own date shows its age.
         print("Hormuz crossings unavailable:", type(error).__name__)
         wider = previous.get("crossings")
     if wider:
         result["crossings"] = wider
+    for key, url, build in (("oilOut", OIL_URL, lambda payload, at: oil_out(payload, at, watched)), ("babCrossings", BAB_URL, bab_crossings)):
+        try:
+            part = build(json.loads(fetch(url)), now)
+        except Exception as error:  # Each stands alone; an old one keeps its own date, and the page drops it after five days.
+            print(key, "unavailable:", type(error).__name__)
+            part = previous.get(key)
+        if part:
+            result[key] = part
     try:
         data = weekly(json.loads(fetch(URL)), now.date())
         if data["through"] < previous.get("through", ""):
