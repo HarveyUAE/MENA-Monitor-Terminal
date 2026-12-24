@@ -292,3 +292,27 @@ def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
     assert problems == [] and "502" in notices[0]
     monkeypatch.setattr(cs, "worker_answer", lambda url: (0, None))
     assert "does not answer" in cs.worker_checks("https://w.example", NOW)[0][0]
+
+
+def test_feeds_that_answer_but_say_nothing_new(tmp_path):
+    day = lambda n: stamp(timedelta(days=n))
+    rows = {
+        "a": {"name": "Abandoned", "fails": 0, "lastOk": day(0), "latestPublishedAt": day(108)},
+        "b": {"name": "Weekly", "fails": 0, "lastOk": day(0), "latestPublishedAt": day(12)},
+        "c": {"name": "Refused", "fails": 40, "lastOk": day(11), "latestPublishedAt": None},
+        "d": {"name": "Refused, backup works", "fails": 40, "lastOk": day(11), "fallback": {"status": "ok"}},
+        "e": {"name": "One bad run", "fails": 1, "lastOk": day(0), "latestPublishedAt": day(108)},
+        "f": {"name": "Reserve", "standby": True, "latestPublishedAt": day(200)},
+        "g": "not a feed",
+    }
+    write(tmp_path / "feed.json", {"health": rows})
+    notices = cs.silent_feeds(tmp_path, NOW)
+    assert [n.split(":")[0] for n in notices] == ["Abandoned", "Refused"]
+    assert cs.silent_feeds(tmp_path / "missing", NOW) == []
+
+
+def test_one_silent_government_is_noticed_while_the_other_answers(tmp_path):
+    row = lambda us, uk: {"us": {"checkedAt": stamp(timedelta(hours=us))}, "uk": {"checkedAt": stamp(timedelta(hours=uk))}}
+    write(tmp_path / "travel-advice.json", {"checkedAt": stamp(timedelta(0)), "countries": {"AE": row(80, 1), "SA": row(90, 1), "QA": {}}})
+    found = cs.source_checks(tmp_path, NOW)
+    assert len(found) == 1 and "US travel advice" in found[0]

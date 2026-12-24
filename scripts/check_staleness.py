@@ -128,6 +128,27 @@ def source_checks(data, now):
     return problems
 
 
+def silent_feeds(data, now):
+    """Notices for news feeds that look healthy and are not: one that answers but has published nothing for a month (a feed
+    the publisher has abandoned), and one refused for a week that has no working backup. The wire carries on without them,
+    so these are notices for the run log and never an incident."""
+    try:
+        health = json.loads((data / "feed.json").read_text(encoding="utf8")).get("health") or {}
+    except (OSError, ValueError, AttributeError):
+        return []
+    found = []
+    for row in health.values():
+        if not isinstance(row, dict) or row.get("standby"):
+            continue
+        read, latest = parse_time(row.get("lastOk"), now), parse_time(row.get("latestPublishedAt"), now)
+        if row.get("fails"):
+            if (row.get("fallback") or {}).get("status") != "ok" and read and now - read > timedelta(days=7):
+                found.append(f"{row.get('name')}: not read since {read.date()}, and it has no working backup")
+        elif latest and now - latest > timedelta(days=30):
+            found.append(f"{row.get('name')}: answers, but its newest item is from {latest.date()}")
+    return sorted(set(found))
+
+
 def consistency_checks(data, now):
     """Figures that two parts of the page quote from one source must agree: the brief's scenario odds with the
     scenario sets, and the Hormuz tile on the Today ticker with IMF PortWatch (brief_odds.py keeps them in step)."""
@@ -265,6 +286,8 @@ def main(now=None):
         problems += found
         for notice in notices:
             print(f"::warning::{notice}")
+    for notice in silent_feeds(data, now):
+        print(f"::warning title=Silent news feed::{notice}")
     # Story notes: the headline job rewrites the file every run, and new stories arrive every hour, so a newest note
     # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
     if (data / "story-notes.json").exists():
