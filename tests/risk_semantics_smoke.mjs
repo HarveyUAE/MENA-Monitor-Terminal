@@ -38,8 +38,12 @@ try{
       assert.equal((await path.locator("title").textContent()).includes(value+"/10"),true,id);
       assert.match(await path.getAttribute("class"),new RegExp("risk-"+(band-1)));
       assert.equal(await page.locator(`#rankMini [data-c="${id}"] b`).textContent(),value);
-      assert.equal(await page.locator(`#heat tr:has([data-c="${id}"]) .ov`).textContent(),value);
     }
+    // The risk table is drawn when its page opens.
+    await page.evaluate(()=>{location.hash="#scorecards"});
+    for(const [id,[,value]] of Object.entries(fixtures))
+      assert.equal(await page.locator(`#heat tr:has([data-c="${id}"]) .ov`).textContent(),value);
+    await page.evaluate(()=>{location.hash="#overview"});
     assert.equal(await page.locator("#rankMini [data-c=SA] .rk-d").textContent(),"+0.2");
     await page.waitForFunction(()=>window.MenaEvents?.ready());
     await page.evaluate(()=>{

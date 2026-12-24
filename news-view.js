@@ -287,6 +287,9 @@
     }
     /* Repaints the News list and its controls. It never touches the Today panels: index.html does that when data changes. */
     function render({ reset = false } = {}) {
+      // Hidden, only the unread count on the News tab shows. enter() draws the list when the page opens.
+      if (!onNews()) { undrawn = true; updateBadge(); return; }
+      undrawn = false;
       const t0 = performance.now();
       try { paint({ reset }); } finally {
         /* One sample per repaint (kept to the last 40), read by tests/robustness_smoke.mjs: budget 16 ms for a 60-story page. */
@@ -489,6 +492,7 @@
     }
     /* Counts that follow read state: the rail, the storyline headings, the navigation badge, Mark visible read. */
     let badgeMemo = null;
+    let undrawn = false; // a repaint was asked for while the page was hidden
     function refreshUnread() {
       if (!lastModel) return;
       regionMenu(lastModel.theatreRows, lastModel.eventTheatre);
@@ -552,7 +556,7 @@
       routeMode = parsed.mode;
       if (sameList) return;
       if (parsed.mode) headline = parsed.mode === "wire";
-      if (env.getNews().length) render({ reset: !position }); else syncFilters();
+      if (env.getNews().length || undrawn) render({ reset: !position }); else syncFilters();
     }
     function selectMode(live) {
       const wasSaved = state.triage === "saved";
