@@ -1,6 +1,98 @@
 {
- "generated": "2026-12-24T08:30:47Z",
+ "generated": "2026-12-24T08:45:55Z",
  "alerts": [
+  {
+   "key": "c91552d6e5",
+   "eventId": "c91552d6e5",
+   "title": "Hezbollah pauses protests for Christmas as Lebanon's top church leader backs disarming terror group",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T08:05:22Z",
+   "updated": "2026-12-24T08:43:55Z",
+   "url": "https://www.jpost.com/middle-east/article-919220"
+  },
+  {
+   "key": "7e211e93e1",
+   "eventId": "7e211e93e1",
+   "title": "Iran, Uzbekistan foreign ministers sign cooperation program",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T08:41:15Z",
+   "updated": "2026-12-24T08:41:15Z",
+   "url": "https://en.irna.ir/news/86358003/Iran-Uzbekistan-foreign-ministers-sign-cooperation-program"
+  },
+  {
+   "key": "20ba00d83b",
+   "eventId": "20ba00d83b",
+   "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
+   "theatre": "gulf",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T08:27:00Z",
+   "updated": "2026-12-24T08:27:00Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
+  },
   {
    "key": "877c4c4c22",
    "eventId": "877c4c4c22",
@@ -256,36 +348,6 @@
    "url": "https://www.newarab.com/news/mellow-christmas-hormuz-tensions-strikes-yemen-and-gaza"
   },
   {
-   "key": "ff72501834",
-   "eventId": "ff72501834",
-   "title": "Iraq's foreign investment drive faces legal, banking and security hurdles",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T07:44:53Z",
-   "updated": "2026-12-24T07:44:53Z",
-   "url": "https://shafaq.com/en/Report/Iraq-s-foreign-investment-drive-faces-legal-banking-and-security-hurdles"
-  },
-  {
    "key": "da2a96e11a",
    "eventId": "da2a96e11a",
    "title": "Iranian FM Araghchi meets Uzbek counterpart in Tashkent",
@@ -536,64 +598,6 @@
    "url": "https://en.mehrnews.com/news/250322/Four-more-violating-tankers-explode-in-Strait-of-Hormuz"
   },
   {
-   "key": "c88435b102",
-   "eventId": "c88435b102",
-   "title": "Araghchi arrives in Tashkent for talks",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T06:42:35Z",
-   "updated": "2026-12-24T06:42:35Z",
-   "url": "https://en.mehrnews.com/news/250321/Araghchi-arrives-in-Tashkent-for-talks"
-  },
-  {
-   "key": "6202c40f49",
-   "eventId": "6202c40f49",
-   "title": "Iran’s crackdown on protesters extends to their lawyers, UN experts warn",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T06:39:14Z",
-   "updated": "2026-12-24T06:39:14Z",
-   "url": "https://www.iranintl.com/en/202612241562"
-  },
-  {
    "key": "0760ac3d17",
    "eventId": "0760ac3d17",
    "title": "Rights group says Houthis killed 21 civilians in besieged Taiz province over last 5 days",
@@ -616,7 +620,7 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-24T06:35:56Z",
