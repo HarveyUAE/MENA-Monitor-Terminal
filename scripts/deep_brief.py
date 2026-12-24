@@ -42,7 +42,7 @@ WIDE = timedelta(hours=48)   # a quiet region may look back two days
 PER_EVENT = 3
 PER_SECTION = 26
 TIMEOUT = 200
-CHECK_SECONDS = 180      # kept back for the second reading of the points
+CHECK_SECONDS = 180      # kept back for the second reading of the points, and again for the overview's
 OVERVIEW_SECONDS = 520   # kept back from the run's time budget: one full Helium call and one fallback
 DEFAULT_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest")
 SANCTIONS = "Sanctions and economic statecraft"
@@ -420,7 +420,7 @@ def desk_state(desk, now):
     """What the desk already holds: scenario odds, levels, chokepoints, the last brief and dated events ahead."""
     cols = desk.get("cols") or {}
     snapshot = dict(cols.get("snapshot") or []).get("latest") or {}
-    scenarios = [{"set": key, "state": tidy(body.get("currentState"), 500),
+    scenarios = [{"set": key, "state": tidy(facts.as_written(body, "currentState"), 500),
                   "cases": [dict({k: c.get(k) for k in ("name", "prob", "threshold")}, band=band(c["prob"]))
                             if isinstance(c.get("prob"), (int, float)) else {k: c.get(k) for k in ("name", "prob", "threshold")}
                             for c in body.get("cases") or [] if isinstance(c, dict)]}
@@ -559,7 +559,7 @@ def second_reading(models, points, store):
             print(f"  {point['section']}: point {'corrected' if good else 'dropped'}, {problem}")
             if not good:
                 continue
-            point = {**point, "t": fix}
+            point = {**point, "t": fix, "why": ""}   # the analysis was of the line as it stood
         out.append(point)
     return out
 
@@ -572,19 +572,24 @@ def check_overview(models, overview, points, context, store):
     earlier = json.dumps(context["previousBrief"], ensure_ascii=False)
     items = [(key, overview[key][0], [r + 1 for r in overview[key][1]]) for key in ("title", "bottomLine", "change", "onePara") if overview[key][0]]
     items += [(f"keyJudgments.{i}", j["t"], [r + 1 for r in j["refs"]]) for i, j in enumerate(overview["keyJudgments"])]
+    items += [(f"gulf.{i}", g["t"], [r + 1 for r in g["refs"]]) for i, g in enumerate(overview["gulf"])]
+    items += [(f"{name}.{i}", t, []) for name in ("investors", "policy", "questions") for i, t in enumerate(overview[name])]
+    sets = [{c["prob"] for c in s["cases"] if isinstance(c.get("prob"), (int, float))} for s in context["scenarios"]]
     items += [(f"{name}.{i}", f"A risk that gets too {'much' if name == 'overrated' else 'little'} attention: {r['risk']} {r['why']}", [r_ + 1 for r_ in r["refs"]])
               for name in ("overrated", "underrated") for i, r in enumerate(overview[name])]
     items += [(f"watch.{i}", f"Still to come: {w}", []) for i, w in enumerate(overview["watch"])]
     refs_of, gone = {key: refs for key, _, refs in items}, {}
     for key, (problem, fix) in facts.verify(models, items, reports, store).items():
         name, _, i = key.partition(".")
-        good = name not in ("overrated", "underrated", "watch") and fix and not [
-            p for p in problems(fix, [r - 1 for r in refs_of[key]], reports, WORLD, f"{odds} {earlier}") if not p.startswith("the reports are claims")]
+        known = earlier if name == "change" else odds
+        good = (name in ("title", "bottomLine", "change", "onePara", "keyJudgments", "gulf") and fix and not mixes_scenario_sets(fix, sets)
+                and not (name == "title" and len(fix) > 140)) and not [
+            p for p in problems(fix, [r - 1 for r in refs_of[key]], reports, WORLD, known) if not p.startswith("the reports are claims")]
         print(f"  Overview {key} {'corrected' if good else 'dropped'}: {problem}")
         if not i:
             overview[name] = (fix, overview[name][1]) if good else ("", [])
         elif good:
-            overview[name][int(i)]["t"] = fix
+            overview[name][int(i)].update(t=fix, **({"why": "", "flip": ""} if name == "keyJudgments" else {}))
         else:
             gone.setdefault(name, set()).add(int(i))
     for name, drop in gone.items():
@@ -702,7 +707,7 @@ def write_brief(data_dir, models, now, holds, force=False):
             continue
         # A brief without an overview is not published, so once there is enough for one its time is out of reach here.
         try:
-            with reserved(models, OVERVIEW_SECONDS + CHECK_SECONDS if len(points) >= 8 else 0):
+            with reserved(models, OVERVIEW_SECONDS + 2 * CHECK_SECONDS if len(points) >= 8 else 0):
                 rows, model = draft_section(models, name, about, chosen[name], extra, state,
                                             [sentences(p["t"])[0] for p in points])
             points += rows
@@ -712,14 +717,15 @@ def write_brief(data_dir, models, now, holds, force=False):
             print(f"  {name}: failed ({type(error).__name__}: {str(error)[:200]})")
     if len(points) < 8:
         raise DraftError(f"Only {len(points)} checked points; failed sections: {', '.join(failures) or 'none'}")
-    with reserved(models, OVERVIEW_SECONDS):
+    with reserved(models, OVERVIEW_SECONDS + CHECK_SECONDS):
         points = second_reading(models, points, store)
-    if len(points) < 8:
+    if len(points) < 6:
         raise DraftError(f"Only {len(points)} points passed the second reading")
-    overview, model = synthesise(models, points, {**context, "keyNumbers": numbers, "upcoming": upcoming(data_dir, now)}, numbers)
+    with reserved(models, CHECK_SECONDS):
+        overview, model = synthesise(models, points, {**context, "keyNumbers": numbers, "upcoming": upcoming(data_dir, now)}, numbers)
     used.append(model)
     check_overview(models, overview, points, context, store)
-    if len(overview["keyJudgments"]) < 2:
+    if not overview["keyJudgments"]:
         raise DraftError("The overview failed its checks")
     brief = assemble(points, overview, numbers, now.astimezone(DUBAI).date().isoformat())
     # The scenario odds and their likelihood words come from the desk, the same scale Scenario outlook shows.

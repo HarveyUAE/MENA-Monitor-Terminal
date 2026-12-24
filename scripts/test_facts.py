@@ -31,7 +31,7 @@ def fact(**extra):
 def conflict(**extra):
     return {"where": "theatre:hormuz", "key": "line", "textAt": WRITTEN, "kind": "reversed", "fact": "f1",
             "quote": "Shinas was struck by a missile", "now": "The tanker Shinas had an engine fire.", "changedAt": iso(NOW - timedelta(hours=2)),
-            "refs": [{"title": "t", "url": "https://example.com/1", "publisher": "UKMTO"}], "at": iso(NOW), **extra}
+            "refs": [{"title": "t", "url": "https://example.com/1", "publisher": "UKMTO"}], "at": iso(NOW), "since": iso(NOW), **extra}
 
 
 def store(*conflicts, hours=0, rows=()):
@@ -91,7 +91,7 @@ def test_labels_replace_the_overtaken_sentence_and_come_off_again():
     assert next(x["t"] for x in facts.published(doc) if x["where"] == "theatre:hormuz") == TANKER
     facts.apply(doc, store(conflict()), NOW)                             # running again does not label the label
     assert line_of(doc).count("Updated") == 1
-    facts.apply(doc, store(conflict(), hours=13), NOW)
+    facts.apply(doc, store(conflict(at=iso(NOW - timedelta(hours=13)))), NOW)
     assert doc == {**desk(), "cols": {**desk()["cols"], "briefs": [["2026-12-23", {"title": "Old"}], desk()["cols"]["briefs"][1]]}}
 
 
@@ -231,8 +231,46 @@ def test_a_one_sentence_text_keeps_the_part_that_may_still_hold():
 
 
 def test_an_older_report_does_not_overturn_a_newer_text_and_a_quote_has_no_prompt_words():
-    old = {"id": "f1", "status": "confirmed", "now": "Paused.", "changedAt": iso(NOW - timedelta(hours=9)), "refs": [ROWS[0]]}
+    old = {"id": "f1", "firm": True, "since": iso(NOW), "status": "confirmed", "now": "Paused.", "changedAt": iso(NOW - timedelta(hours=9)), "refs": [ROWS[0]]}
     lines = [{"where": "brief", "key": "watch.0", "t": f"{facts.WATCH} new strikes on Iran soon", "at": WRITTEN}]
     raw = [{"line": "L1", "fact": "f1", "kind": "reversed", "quote": lines[0]["t"]}]
     assert [(c["kind"], c["quote"]) for c in facts.read_conflicts(raw, lines, [old], NOW)] == [("disputed", "new strikes on Iran soon")]
     assert facts.read_conflicts(raw, lines, [{**old, "status": "corrected"}], NOW)[0]["kind"] == "reversed"
+
+
+def test_a_weak_report_cannot_borrow_the_strength_of_the_one_it_contradicts():
+    weak = row(4, "Channel says tanker Shinas was never struck off Fujairah", hours=1, publisher="Channel X", grade="D4", label="partisan")
+    kept, _ = facts.read_facts([fact(now="The tanker Shinas was never struck off Fujairah.", refs=[4, 2])], [*ROWS, weak])
+    assert kept[0]["status"] == "claimed"
+    lines = [x for x in facts.published(desk()) if x["where"] == "theatre:hormuz"]
+    found = facts.read_conflicts([{"line": "L1", "fact": kept[0]["id"], "kind": "reversed", "quote": "was struck by a missile"}], lines, kept, NOW)
+    assert found[0]["kind"] == "disputed" and found[0]["now"].startswith("Channel X reports:")
+
+
+def test_labels_do_not_leave_fragments_of_a_sentence():
+    text = "The U.S. Navy struck the port of Jask. Gen. Burhan left. Traffic resumed."
+    new = facts.relabelled(text, conflict(quote="Navy struck the port", now="It was not struck."))
+    assert new.endswith("It was not struck. Gen. Burhan left. Traffic resumed.")
+    assert facts.relabelled(text, conflict(kind="detail", now="It was Chabahar.")).startswith(text)
+
+
+def test_a_fact_the_writer_already_had_does_not_ask_for_another_rewrite():
+    assert not facts.reversed_since(store(conflict(since=iso(NOW - timedelta(hours=7)))), "theatre:hormuz", WRITTEN)
+
+
+def test_a_badly_typed_brief_does_not_stop_the_labels():
+    odd = {"title": 3, "keyJudgments": ["A plain judgment.", None], "sections": [{"points": [None, {"t": "Point."}]}, 4], "implications": ["x"], "watch": None}
+    assert facts.brief_lines(odd) == [("keyJudgments.0", "A plain judgment."), ("sections.0.1", "Point.")]
+
+
+def test_relatives_and_institutions_are_not_mistaken_for_an_office_holder():
+    refs = [{"title": "Al Thani, al-Sabah, Saud and Gallant named, IRGC says", "note": ""}]
+    actors = lambda *names: {"keyActors": [{"name": n, "role": "r"} for n in names]}
+    new = lambda name: {"name": name, "role": "Head of government"}
+    names = lambda prof: [a["name"] for a in prof["keyActors"]]
+    qatar = actors("Emir Tamim bin Hamad Al Thani", "PM Khalid bin Khalifa Al Thani", "QatarEnergy")
+    risk.rename_actors(qatar, {"1": new("PM Mohammed bin Abdulrahman Al Thani"), "2": new("PM Mohammed bin Abdulrahman Al Thani")}, refs)
+    assert names(qatar) == ["Emir Tamim bin Hamad Al Thani", "PM Mohammed bin Abdulrahman Al Thani", "QatarEnergy"]
+    israel = actors("PM Benjamin Netanyahu", "Yoav Gallant", "Defence Minister Israel Katz", "Bank of Israel")
+    risk.rename_actors(israel, {"0": new("PM Yoav Gallant"), "2": new("Defence Minister Tamir Saud")}, refs)
+    assert names(israel) == ["PM Yoav Gallant", "Defence Minister Tamir Saud", "Bank of Israel"]

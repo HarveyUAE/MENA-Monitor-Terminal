@@ -1019,8 +1019,17 @@ def drop_repeats(sections, against=()):
     return kept
 
 
+_ABBREVIATION = re.compile(r"(?:\b[A-Z]|\b(?:Gen|Dr|Mr|Mrs|Ms|Lt|Col|Maj|Sgt|St|No|vs))\.$")
+
+
 def sentences(text):
-    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", str(text or "").strip()) if s]
+    out = []
+    for part in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", str(text or "").strip()):
+        if out and _ABBREVIATION.search(out[-1]):   # "the U.S. Navy", "Gen. Burhan"
+            out[-1] += " " + part
+        elif part:
+            out.append(part)
+    return out
 
 
 def unique_sentences(text):

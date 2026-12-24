@@ -203,7 +203,8 @@
     const assessmentText = row => Object.entries(row?.implications || {})
       .flatMap(([side, texts]) => arr(texts).filter((text, i) => stands(row, `implications.${side}.${i}`)))
       .find(text => typeof text === "string" && text.trim()) ||
-      arr(row?.keyJudgments).find((judgment, i) => judgment.t && stands(row, `keyJudgments.${i}`))?.t || row?.bottomLine;
+      arr(row?.keyJudgments).find((judgment, i) => judgment.t && stands(row, `keyJudgments.${i}`))?.t ||
+      (stands(row, "bottomLine") ? row?.bottomLine : arr(row?.updates).find(update => update.key === "bottomLine")?.now);
     const assessment = [brief,...arr(deskBriefs)].filter(row =>
       row && !row.wire && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.date <= today && assessmentText(row))
       .sort((a,b) => b.date.localeCompare(a.date))[0];

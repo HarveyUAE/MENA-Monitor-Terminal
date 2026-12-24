@@ -290,20 +290,32 @@ Return exactly {"profiles":{"AE":{"summary":"...","politics":"...","exposure":{"
 """ + LASTING + """Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
 
 
+OFFICE = re.compile(r"\b(?:King|Emir|Sultan|President|PM|Prime Minister|Crown Prince|FM|Minister|Supreme Leader|Gen)\b")
+NOT_NAMES = frozenset("""king emir sultan president pm prime minister crown prince fm foreign defence defense finance interior supreme leader
+gen general caretaker acting interim deputy sheikh sheikha dr mr mrs governor speaker chief of the and al el bin bint ben ibn""".split())
+
+
+def name_words(name):
+    """The words that identify a person: no title, no particle and nothing in brackets."""
+    words = re.sub(r"\b(?:al|el)-", "", re.sub(r"\([^)]*\)", " ", str(name)).casefold())
+    return [w for w in re.findall(r"[^\W\d_][\w'’-]*", words) if w not in NOT_NAMES]
+
+
 def rename_actors(prof, offices, refs):
-    """Put the person now in office in place of a key actor who left it. Every name must be in the cited reports, and
-    someone who moves up from another entry is not listed twice."""
-    actors, text = prof.get("keyActors") or [], " ".join(f"{r['title']} {r.get('note') or ''}" for r in refs).casefold()
+    """Put the person now in office in place of a key actor who left it. The name must be in the cited reports. Only an entry
+    that names an office holder can change, and the newcomer's own entry, if there is one, goes."""
+    actors = prof.get("keyActors") or []
+    text = set(re.findall(r"\w+", " ".join(f"{r['title']} {r.get('note') or ''}" for r in refs).casefold()))
+    moved = []
     for index, new in offices.items() if isinstance(offices, dict) else ():
         if not (str(index).isdigit() and int(index) < len(actors) and isinstance(new, dict)):
             continue
-        name, role = tidy(new.get("name"), 80), tidy(new.get("role"), 90)
-        surname = re.findall(r"[^\W\d_][\w'’-]+", name)[-1:]
-        if not (role and surname and surname[0].casefold() in text):
-            continue
-        row = actors[int(index)]
-        if surname[0].casefold() not in str(row.get("name")).casefold():
-            actors[:] = [a for a in actors if a is row or surname[0].casefold() not in str(a.get("name")).casefold()]
+        name, role, row = tidy(new.get("name"), 80), tidy(new.get("role"), 90), actors[int(index)]
+        words = name_words(name)
+        if role and len(words) >= 2 and set(re.findall(r"\w+", words[-1])) <= text and OFFICE.search(str(row.get("name"))):
+            moved.append((row, words, name, role))
+    for row, words, name, role in moved:
+        actors[:] = [a for a in actors if a is row or not set(words) <= set(name_words(a.get("name")))]
         row.update(name=name, role=role)
 
 
