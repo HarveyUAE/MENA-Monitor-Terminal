@@ -1,6 +1,128 @@
 {
- "generated": "2026-12-24T12:30:54Z",
+ "generated": "2026-12-24T12:46:10Z",
  "alerts": [
+  {
+   "key": "cfa6f37808",
+   "eventId": "cfa6f37808",
+   "title": "Israeli strike kills two in Gaza as children’s hospital generator fails",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T10:46:42Z",
+   "updated": "2026-12-24T12:44:08Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss"
+  },
+  {
+   "key": "24687375f3",
+   "eventId": "24687375f3",
+   "title": "Iran's diplomacy not limited to US talks: Baghaei",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T12:33:57Z",
+   "updated": "2026-12-24T12:33:57Z",
+   "url": "https://en.mehrnews.com/news/250329/Iran-s-diplomacy-not-limited-to-US-talks-Baghaei"
+  },
+  {
+   "key": "34a3a61eb3",
+   "eventId": "34a3a61eb3",
+   "title": "Israeli occupiers return to or rebuild 13 of 18 West Bank outposts evacuated this year",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T12:30:48Z",
+   "updated": "2026-12-24T12:30:48Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-occupiers-return-to-or-rebuild-13-of-18-west-bank-outposts-evacuated-this-year/4169990"
+  },
+  {
+   "key": "31a6786ad0",
+   "eventId": "31a6786ad0",
+   "title": "Türkiye prepares to more than double Black Sea gas output",
+   "theatre": "turkey",
+   "tag": "Energy",
+   "countries": [
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T12:30:01Z",
+   "updated": "2026-12-24T12:30:01Z",
+   "url": "https://www.hurriyetdailynews.com/turkiye-prepares-to-more-than-double-black-sea-gas-output-230969"
+  },
   {
    "key": "ddb6964495",
    "eventId": "ddb6964495",
@@ -30,36 +152,6 @@
    "first": "2026-12-24T12:25:11Z",
    "updated": "2026-12-24T12:25:11Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-six-more-palestinians-gaza-death-toll-reaches-74968"
-  },
-  {
-   "key": "137a4e4deb",
-   "eventId": "137a4e4deb",
-   "title": "Spain Frustrated over Morocco’s Decision to Suspend Produce Exports",
-   "theatre": "libya",
-   "tag": "Markets",
-   "countries": [
-    "MA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Morocco World News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T12:23:20Z",
-   "updated": "2026-12-24T12:23:20Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeHRqSndJMHFUS09kNm1BUWFlX3I5WlgtWm5JZ2hPSWNZQnNwZ0VrZVk5UEp4eFVpYTl4MjNPZEFMRTVlaW1pYkFsMVVLXzZWdk9VdWs4Wm44TlhvNVZFcEFQTWtmWjdrV3UyQkgteUxFWXBaTXdfZ2ZjRERzaHNicFpzTHdoSF8xZDNHdWUxVm52WnJ2UFh1UXRLSi1ESjlxQnJqRWVteFNDY0ZUMUFYVUkzSUJTUQ?oc=5"
   },
   {
    "key": "dae8c2728d",
@@ -749,28 +841,28 @@
    "eventId": "25aa874803",
    "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
    "theatre": "iraq",
-   "tag": "Conflict",
+   "tag": "Energy",
    "countries": [
     "IQ"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Reuters"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 1,
     "independentCount": 5,
     "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
+   "label": "Shipping and energy",
    "first": "2026-12-23T17:17:26Z",
    "updated": "2026-12-24T11:01:48Z",
    "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss"
@@ -836,99 +928,6 @@
    "first": "2026-12-24T10:53:31Z",
    "updated": "2026-12-24T10:53:31Z",
    "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
-  },
-  {
-   "key": "221f99d58e",
-   "eventId": "221f99d58e",
-   "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Arab Weekly"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T10:53:15Z",
-   "updated": "2026-12-24T10:53:15Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
-  },
-  {
-   "key": "c8de60861e",
-   "eventId": "c8de60861e",
-   "title": "Qatar Stock Exchange index closes higher",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "QA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Zawya"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:47:00Z",
-   "updated": "2026-12-24T10:47:00Z",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObW1yV094NVl2WW9tMEJVaExPc25FblV5VDNHSW02SWlQRkxxeGtNeWx6MGdxakt4QkRUMjNqX2R3V1hLVy1QS3NpY1YxWHZ0Vi1IZHI4N3BtSGttNE11TUZOQ2J4WUtQNmRxbmZEXzN2ZVM3SGJyS1YyQUIta2JBTVhZeGNPcU5NT1gwTy1CRFN2Snc?oc=5"
-  },
-  {
-   "key": "cfa6f37808",
-   "eventId": "cfa6f37808",
-   "title": "Israeli strike kills two in Gaza as children’s hospital generator fails",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:46:42Z",
-   "updated": "2026-12-24T10:46:42Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss"
   }
  ]
 }
