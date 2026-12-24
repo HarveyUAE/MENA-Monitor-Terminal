@@ -26,6 +26,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import ai_usage
 from digest_quality import digest_eligible, family
 from safe_http import open_url, read_capped
 from fetch_feeds import held_news_urls, mentions_held, moderation_url, news_url_allowed
@@ -231,6 +232,7 @@ class Models:
                 self.calls += 1
                 data = post_json(GEMINI_URL, payload, {"Authorization": f"Bearer {self.gemini_key}"},
                                  timeout=allowed)
+                ai_usage.record(task, model, "flex" if flex else "standard", data.get("usage"))   # a cut-off reply is billed too
                 text, _ = reply_text(data)
                 if text.strip():
                     self.failures.pop(model, None)
@@ -272,7 +274,7 @@ class Models:
         if timed_out or error.startswith("HTTP 4") or self.failures[model] >= 2:
             self.demoted.add(model)
 
-    def _openrouter(self, messages, max_tokens, errors):
+    def _openrouter(self, messages, max_tokens, errors, task):
         # OpenRouter accepts up to three models and falls through them on errors and rate limits.
         payload = {"model": self.models[0], "models": self.models[:3], "messages": messages,
                    "max_tokens": max_tokens, "temperature": 0.2}
@@ -280,9 +282,11 @@ class Models:
             allowed = self._time_for(self.timeout)
             try:
                 self.calls += 1
-                text, model = reply_text(post_json(OPENROUTER_URL, payload, {
+                data = post_json(OPENROUTER_URL, payload, {
                     "Authorization": f"Bearer {self.openrouter_key}",
-                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=allowed))
+                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=allowed)
+                ai_usage.record(task, data.get("model") or self.models[0], "openrouter", data.get("usage"))
+                text, model = reply_text(data)
                 if text.strip():
                     return text, model or self.models[0]
                 errors.append("OpenRouter: empty reply")
@@ -300,7 +304,7 @@ class Models:
             if provider == "gemini" and self.gemini_key:
                 result = self._gemini(messages, max_tokens, errors, task)
             elif provider == "openrouter" and self.openrouter_key:
-                result = self._openrouter(messages, max_tokens, errors)
+                result = self._openrouter(messages, max_tokens, errors, task)
             else:
                 continue
             if result:

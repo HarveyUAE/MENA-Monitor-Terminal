@@ -34,6 +34,9 @@ concurrency:
   group: ai-drafts
   cancel-in-progress: false
 
+env:
+  AI_USAGE_DIR: data/ai-usage
+
 jobs:
   drafts:
     runs-on: ubuntu-latest
@@ -67,6 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ ! -f data/facts.json ]; then exit 0; fi
           git add data/facts.json
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh the list of facts"
           bash scripts/publish_snapshot.sh
@@ -89,6 +93,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d data/ai-usage ]; then git add data/ai-usage; fi
           for file in data/situation-assessments.json data/ai-brief.json data/ai-insights.json data/facts.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
