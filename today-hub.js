@@ -675,7 +675,14 @@
       </div>
       <div class="dd-tabpanel" role="tabpanel" id="ddPanel-${activeDiveTab}" aria-labelledby="ddTab-${activeDiveTab}">${panels[activeDiveTab] || overviewPanel}</div>
     </div>`;
-    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
+    if (box.dataset.h === html) return;
+    // A wire update redraws the box: a reader on one of its links or tabs stays there.
+    const at = box.contains(document.activeElement) ? document.activeElement : null;
+    const same = at && (at.id ? "#" + CSS.escape(at.id) : at.getAttribute("href") ? `a[href="${CSS.escape(at.getAttribute("href"))}"]` : "");
+    const nth = same ? [...box.querySelectorAll(same)].indexOf(at) : -1;
+    box.innerHTML = html;
+    box.dataset.h = html;
+    if (nth >= 0) (box.querySelectorAll(same)[nth] || box.querySelector(same))?.focus({ preventScroll: true });
   }
 
   async function selectTheatreDossier(id) {

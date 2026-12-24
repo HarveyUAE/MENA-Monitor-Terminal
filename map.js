@@ -1219,7 +1219,9 @@
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
-      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
+      // On Today the drawn map is what a phone reader taps: a finger needs more than a five-pixel dot.
+      const reach = compact() ? `<circle cx="${x}" cy="${y}" r="25" fill="transparent"/>` : "";
+      const marker = `${ring}${reach}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${skip}${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
     fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
@@ -1880,6 +1882,20 @@
     a.classList.remove("maplibregl-compact-show");
     a.removeAttribute("open");
   }
+  /* On a phone, Today starts with the drawn map: it shows the same countries, risk, straits and reports. The interactive
+     engine costs a phone about two seconds and 280 KB, so it starts when the reader taps the map or pinches it (scrolling
+     past it does neither), on the full map, and at once for a reader who chose the globe. */
+  let mapWanted = false;
+  const drawnMapServes = () => !mapWanted && compact() && !state.globe && matchMedia("(max-width: 839px) and (pointer: coarse)").matches;
+  function wantMap(e) {
+    if (mapWanted || !compact() || e.type === "touchstart" && e.touches.length < 2) return;
+    // A country, strait or story on the drawn map is a link of its own.
+    if (e.type === "click" && (e.defaultPrevented || e.target.closest("a, summary, select, [data-watch-scope]"))) return;
+    mapWanted = true;
+    if (!map && isActive()) enter();
+  }
+  view.addEventListener("click", wantMap);
+  view.addEventListener("touchstart", wantMap, {passive:true});
   function enter() {
     if (fullMapActive()) readHash();
     if (!refreshTimer) {
@@ -1891,7 +1907,7 @@
       if (state.view) { userMoved = true; map.jumpTo(state.view); }
       else if (!userMoved && mapReady) fitTo(fitTarget, {animate:false});
       render();
-    } else if (!initializingMap) {
+    } else if (!initializingMap && !drawnMapServes()) {
       initializingMap = initMap().catch(() => {
         map?.remove();
         map = null;

@@ -41,6 +41,11 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     check(L.sw <= L.iw, `${name} landing: no horizontal page scroll (${L.sw} <= ${L.iw})`);
     check(L.attrH < 30, `${name} landing: map attribution collapsed (height ${Math.round(L.attrH)}px)`);
     check(!/outages unavailable|satellite fires unavailable/.test(L.status), `${name} landing: no unconfigured-layer noise in status ("${L.status}")`);
+    if (mobile) {
+      // The interactive map loads on request on a phone; the same region must be in view once it has.
+      await page.evaluate(() => document.getElementById('mapCanvas').click());
+      await page.waitForFunction(() => document.getElementById('mapCanvas').classList.contains('map-ready'), null, {timeout:30000}).catch(()=>{});
+    }
     // The Today card opens Gulf-weighted: Cairo (31,30), Iran east (60,31), Oman (57,21) and Yemen (44,15) must be inside the canvas, including on mobile
     const fit = await page.evaluate(() => window.menaMapDebug?.inView?.([[31,30],[60,31],[57,21],[44,15]]));
     check(fit === true, `${name} landing: default view fits Cairo..Iran..Oman..Yemen (menaMapDebug.inView -> ${fit})`);

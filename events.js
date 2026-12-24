@@ -404,8 +404,10 @@
   function inTheatre(id) {
     if (theatreRows.has(id)) return theatreRows.get(id);
     const here = row => !row.offTheatre && (row.origin === id || row.theatre === id);
-    const own = Array.isArray(wire?.events) ? wire.events.filter(here) : [];
-    const rows = own.length ? rowsFrom({ ...wire, events: own }).rows : events.filter(here);
+    const of = list => (Array.isArray(list) ? list : []).filter(here);
+    // Without events the rows are built from single reports, again from this theatre's own.
+    const own = degraded ? { ...wire, items: of(wire?.items) } : { ...wire, events: of(wire?.events) };
+    const rows = degraded || own.events.length ? distinctRows(rowsFrom(own).rows, MAX_ROWS, { incidents: true }) : [];
     theatreRows.set(id, rows);
     return rows;
   }

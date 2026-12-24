@@ -104,4 +104,5 @@ SERVE_ROOT=$PWD node tests/status_smoke.mjs http://localhost:8765/
 - `travel_advice_smoke.mjs`: US and UK travel advice on the country card and in the full profile.
 - `opening_budget_smoke.mjs`: limits on what a phone downloads and builds to open Today.
 - `failed_data_smoke.mjs`: a file that fails to load is not reported as "nothing".
+- `phone_map_smoke.mjs`: a phone gets the drawn map first and the interactive one on request.
 - `lazy_views_smoke.mjs`: a page is drawn when it opens, not when Today loads.

@@ -8,7 +8,7 @@ let chromium, devices; try { ({chromium, devices} = require('playwright')); } ca
 const base = new URL(process.argv[2] || 'http://localhost:8765/');
 const LIMITS = {
   'page, styles and scripts (KB)': 660,
-  'map library (KB)': 290,
+  'map library (KB)': 0, // a phone draws a simple map first and loads the interactive one on request
   'data before the first headline (KB)': 25,
   'data in all (KB)': 1700, // grows with the news, so there is room for a busy day
   'elements on the page': 8000,
@@ -60,7 +60,7 @@ let failed = 0;
 for (const file of ['data/feed.json', 'data/desk.json', 'data/top.json']) if (!files.has(file)) { failed++; console.log(`FAIL ${file} was not downloaded, so the totals below are not the whole page`); }
 if (!early) { failed++; console.log('FAIL the first headline waited for the full wire'); }
 for (const [name, limit] of Object.entries(LIMITS)) {
-  const ok = found[name] > 0 && found[name] <= limit;
+  const ok = (limit === 0 || found[name] > 0) && found[name] <= limit; // nothing measured is a broken test, unless nothing is the rule
   if (!ok) failed++;
   console.log(`${ok ? 'PASS' : 'FAIL'} ${name}: ${Math.round(found[name] * 10) / 10} (limit ${limit})`);
 }
