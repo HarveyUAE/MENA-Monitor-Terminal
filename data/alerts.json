@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T21:16:07Z",
+ "generated": "2026-12-24T21:28:37Z",
  "alerts": [
   {
    "key": "21b481798f",
@@ -33,6 +33,40 @@
    "first": "2026-12-24T03:25:51Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://gulfnews.com/world/mena/hezbollah-announces-christmas-pause-on-protests-1.500794936"
+  },
+  {
+   "key": "1e949364b3",
+   "eventId": "1e949364b3",
+   "title": "2 Indian sailors missing after tanker struck off Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IN",
+    "OM",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T12:39:54Z",
+   "updated": "2026-12-24T21:10:52Z",
+   "url": "https://www.newarab.com/news/2-indian-sailors-missing-after-tanker-struck-oman"
   },
   {
    "key": "4e353310a1",
@@ -156,6 +190,38 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-24T20:40:16Z",
    "url": "https://www.jpost.com/middle-east/article-919326"
+  },
+  {
+   "key": "b9c2612659",
+   "eventId": "b9c2612659",
+   "title": "Five killed in Iraq attack, drones target Kuwait, tankers struck off Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "KW",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-24T20:40:16Z",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qY0h6ZUp0UWRJSGE2VW1nU1FmVy1HRXFvNzNIYmpWd3FKTDNrbWZMbXBhaHFpZFdOQ1IwdUpObjVtcGtDaWhwLU9Yc0RlS0tzXzVLWlJ5eS0tbTlW?oc=5"
   },
   {
    "key": "43b66fcada",
@@ -589,7 +655,7 @@
     "independentCount": 2,
     "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T19:24:33Z",
@@ -875,69 +941,6 @@
    "first": "2026-12-24T16:54:16Z",
    "updated": "2026-12-24T16:54:16Z",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Dd2xFcTVhejZSeUpoUjI2aGhYOFRuX01WRE1oNVFXN2ZwaEtXTkdNX0RHYm0wMkticEIzLVBqSVV1VVdFRW1pbDRjY3AxdXBTc1ZrWWhGLUptOVpBRUM0aUp6dGt6TzdlWWJSSzk4c1kyUQ?oc=5"
-  },
-  {
-   "key": "1b7006e62a",
-   "eventId": "1b7006e62a",
-   "title": "Attack on Iraqi oil tanker",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T16:35:39Z",
-   "updated": "2026-12-24T16:35:39Z",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jZG93bmtsUmYza0VQeGoxeEVrNjZmTFU2aDh0OWN0SmEweFVyb2xNVi1yQ21lTXVpTnQ3dldWVkw5dFRKSVNZeTY2ZHlkUko4RFJSRlV4b2pPZnFfR1VoTGZISnVadU0tMG5Kdi04OGFoeWJzd1hqWTctekFHUQ?oc=5"
-  },
-  {
-   "key": "8011139735",
-   "eventId": "8f4881db3f",
-   "title": "Children among 21 civilians killed in Houthi attacks on Yemen’s Taiz, rights group says",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab News"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "speaker": "rights group",
-    "independentCount": 6,
-    "label": "Attributed to rights group, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T06:49:00Z",
-   "updated": "2026-12-24T16:16:50Z",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaXN1N25qOXZESlliTjVvdWlva0l1ZjhhLUhOWWFmZXFHU2xUb2tzblpRX29jV29WUVduVnE3dnFzU3J0TWM5N2pBalJFZ0NGZ2QzckhQZXVfWk9leGUtTklXLXNsM3hjVndjcHpqOFNiYXRnWG8zY3kzNWtIcmszVzFyWlBHVi15NVdIS2VHeHpjM1M1S3VUTnlKRFJON0FOVzlIM0xicUh3VENrR0JDQk9CU0swM21nLTkyYlJQR2NDNlVYTnN0eHd3?oc=5"
   }
  ]
 }
