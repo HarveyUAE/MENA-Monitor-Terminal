@@ -1183,9 +1183,20 @@
     }
     const groups = spots.filter(spot=>spot.n>1);
     const recent = phone() ? spots.filter(spot=>spot.n===1).map(spot=>spot.item) : mapped.slice(0,45);
-    const markers = [...recent.map(item=>[...project(item.pt), 0]), ...groups.map(spot=>[...spot.at, 8*px])];
     const size=compact()||fallback.clientWidth<600 ? 21 : 15;
-    const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size):[];
+    const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size,groups.map(({at:[x,y]})=>({x,y,radius:12*px}))):[];
+    // A circle a strait label still covers moves just clear of it, when there is room.
+    for (const spot of groups) {
+      const r = 12*px, [x, y] = spot.at;
+      const under = ([a, b]) => crossings.some(c=>a>c.left-r && a<c.left+c.w+r && b>c.top-r && b<c.top+c.h+r);
+      if (!under(spot.at)) continue;
+      const free = crossings.flatMap(c=>[[x, c.top-r-2], [x, c.top+c.h+r+2], [c.left-r-2, y], [c.left+c.w+r+2, y]])
+        .filter(at=>at[0]>r && at[0]<width-r && at[1]>r && at[1]<height-r && !under(at) &&
+          spots.every(other=>other===spot || Math.hypot(other.at[0]-at[0], other.at[1]-at[1])>=2*r))
+        .sort((a,b)=>Math.hypot(a[0]-x, a[1]-y)-Math.hypot(b[0]-x, b[1]-y))[0];
+      if (free && Math.hypot(free[0]-x, free[1]-y) < 4*r) spot.at = free;
+    }
+    const markers = [...recent.map(item=>[...project(item.pt), 0]), ...groups.map(spot=>[...spot.at, 8*px])];
     const names = [["Egypt",28,26],["Saudi Arabia",44,23],["Iran",54,32],["Iraq",43,33],
       ["Türkiye",35,39],["Oman",56,20],["Yemen",47,15],["Sudan",29,16],["Libya",17,27]];
     const labels = compact() ? names.map(([name,lon,lat])=>{
@@ -1241,7 +1252,7 @@
       mapUnavailable ? "The map could not be loaded. Tap to try again." : groups.length ? "Tap a number to zoom in" : "Approximate locations";
     // A refresh redraws the map: a keyboard reader on one of its links stays there.
     const focused = fallback.contains(document.activeElement) && document.activeElement.getAttribute("href");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}<g${compact() ? ' aria-hidden="true"' : ""}>${counts}${marks}</g>${corridors}</svg><p class="fallback-map-note">${note}</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}<g${compact() ? ' aria-hidden="true"' : ""}>${counts}${marks}</g>${corridors}</svg><p class="fallback-map-note"${/^Tap a number/.test(note) ? ' aria-hidden="true"' : ""}>${note}</p>`;
     if (focused) fallback.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
     $("mapHome").hidden = false;
   }
@@ -1835,6 +1846,8 @@
     $("mapCanvas").classList.add("map-ready");
     collapseAttribution();
     if (!state.view) fitTo(fitTarget, {animate:false});
+    // The place the reader tapped was only for opening; from here the map keeps its own position.
+    if (phone()) state.view = null;
     render();
     // The compact attribution control opens by default on small screens and covers the map; keep only its (i) button.
     map.once("idle", collapseAttribution);
@@ -1916,6 +1929,18 @@
     if (group) state.view = {center:group.dataset.mapGroup.split(",").map(Number), zoom:5.5};
     enter();
   }
+  // Turning the phone changes the size of a finger on the drawn map. Its height alone changes with the address bar.
+  let drawnWidth = innerWidth, turnTimer;
+  addEventListener("resize", () => {
+    if (innerWidth === drawnWidth) return;
+    drawnWidth = innerWidth;
+    clearTimeout(turnTimer);
+    turnTimer = setTimeout(() => {
+      if (mapReady || !compact() || !isActive()) return;
+      if (!mapUnavailable) enter();
+      if (data.geo) fallbackMap();
+    }, 150);
+  });
   view.addEventListener("click", wantMap);
   view.addEventListener("touchstart", wantMap, {passive:true});
   function enter() {
@@ -1934,9 +1959,10 @@
         map?.remove();
         map = null;
         mapReady = false;
-        mapUnavailable = true;
+        // Leaving the page while it loads also ends here, and is no failure: it loads on return.
+        mapUnavailable = isActive();
         // A reader who asked for the map on a phone can ask again; until then the drawn map shows the whole region.
-        if (mapWanted && compact()) { mapWanted = false; state.view = null; }
+        if (mapUnavailable && mapWanted && compact()) { mapWanted = false; state.view = null; }
         $("mapCanvas").classList.remove("map-ready");
       }).finally(() => { initializingMap = null; if (isActive()) render(); });
       updateStatus();
