@@ -184,6 +184,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     if (brentGap !== null) check(brentGap >= 2, `${name}: Brent's quote time is spaced from the price move (${brentGap}px)`);
     check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
+    if (mobile) await page.locator('.card:has(> #ranges) .pf-btn').click();
     await page.locator('#ranges .row').first().waitFor();
     await page.waitForFunction(v => [...document.querySelectorAll('#ranges .row')].some(r => /Brent/.test(r.textContent) && r.textContent.includes(v)), obsValue.toFixed(2));
     check(true, `${name}: scenario ranges Brent "now" is the same figure`);

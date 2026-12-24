@@ -81,7 +81,7 @@
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > :not([data-pf-head], .pf-btn, .case-estimate) { display: none !important; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > .ch > :not(:has(h2), h2) { display: none; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] { min-block-size: 0; }
-  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf] > [data-pf-head] { min-block-size: 44px; margin: 0; padding-inline-end: 48px; display: flex; align-items: center; cursor: pointer; }
+  html.term[data-density="compact"] #mainc#mainc#mainc#mainc#mainc [data-pf] > [data-pf-head] { min-block-size: 44px; margin: 0; padding-inline-end: 48px; display: flex; align-items: center; cursor: pointer; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf] > [data-pf-head].ch { flex-wrap: wrap; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf].bsec { padding-block: 0; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="open"].bsec { padding-block-end: 12px; }
