@@ -1,44 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T11:30:39Z",
- "expiresAt": "2026-12-24T14:30:39Z",
- "model": "google/gemini-flash-latest",
+ "generatedAt": "2026-12-24T12:23:34Z",
+ "expiresAt": "2026-12-24T15:23:34Z",
+ "model": "google/gemini-helium",
  "cards": {
   "watch": {
-   "headline": "Gulf Maritime Tensions Rise Amid Reports of Tanker Attacks",
+   "headline": "Turkiye S-400 transfer, Saudi missile report and Iran chemist case",
    "what": {
-    "text": "The National reports that Iran has intensified attacks on shipping in and around the Gulf as the year draws to a close.",
+    "text": "Al Jazeera English reported Turkiye began transferring Russian S-400 missile systems. Yemen Online reported the Saudi-led coalition said it intercepted a Houthi ballistic missile aimed at eastern Saudi Arabia.",
     "refs": [
+     1,
      0
     ]
    },
    "why": {
-    "text": "If commercial vessels face continued disruption, regional states could expand diplomatic protests or adjust maritime security coordination.",
+    "text": "Alongside The Jerusalem Post citing documents linking an assassinated Iranian chemist to covert nuclear and missile programs, these shifts could reshape regional air-defence ties and security risks.",
     "refs": [
-     0,
-     1
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Further official statements or joint security decisions by Gulf governments following UAE condemnation will show whether diplomatic measures expand.",
+    "text": "Watch for official updates confirming Turkiye's S-400 transfer progress and any independent verification or further statements on the reported missile targeting eastern Saudi Arabia.",
     "refs": [
-     1
+     1,
+     0
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Oman tugboat strike and Iraq tanker-attack denial keep shipping risks in focus",
+   "what": {
+    "text": "Shafaq News reported UKMTO said a projectile struck a tugboat near Oman's Shinas coast, while Yemen Online reported Iraq ruled out its territory as the launch point for separate oil tanker attacks.",
+    "refs": [
+     3,
+     2
+    ]
+   },
+   "why": {
+    "text": "If vessel strikes persist near Oman's coast and along oil tanker routes, shippers, insurers and exporters could face heightened risk scrutiny, routing delays or disruptions to regional cargo and energy flows.",
+    "refs": [
+     3,
+     2
+    ]
+   },
+   "watch": {
+    "text": "Watch for further UKMTO advisories clarifying maritime incidents off Oman and any official Iraqi statements or investigative findings on the origin of the oil tanker attacks.",
+    "refs": [
+     3,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/",
-   "title": "Iran steps up attacks on shipping in and around Gulf as year draws to close",
-   "publisher": "The National",
-   "publishedAt": "2026-12-24T10:18:49Z"
+   "url": "https://yemenonline.info/special-reports/14976",
+   "title": "Yemen : Saudi-Led Coalition Intercepts Houthi Ballistic Missile Targeting Eastern Saudi Arabia",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-24T11:58:18Z"
   },
   {
-   "url": "https://gulfnews.com/uae/government/uae-condemns-iranian-attack-on-qatari-lng-tanker-in-arabian-gulf-1.500795022",
-   "title": "UAE condemns Iranian attack on Qatari LNG tanker in Arabian Gulf",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-24T09:54:10Z"
+   "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
+   "title": "Turkiye begins transfer of Russian S-400 missile systems",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-24T11:43:44Z"
+  },
+  {
+   "url": "https://yemenonline.info/middle-east/14975",
+   "title": "Iraq Rules Out Its Territory as Launch Point for Oil Tanker Attacks",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-24T11:37:22Z"
+  },
+  {
+   "url": "https://shafaq.com/en/World/UKMTO-Projectile-strikes-tugboat-near-Oman-s-Shinas-coast",
+   "title": "UKMTO: Projectile strikes tugboat near Oman’s Shinas coast",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-24T11:34:50Z"
+  },
+  {
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919248",
+   "title": "Assassinated Iranian chemist worked on covert nuclear, missile programs, documents show",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-24T11:34:43Z"
   }
  ]
 }
