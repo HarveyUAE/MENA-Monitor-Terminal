@@ -1,6 +1,67 @@
 {
- "generated": "2026-12-24T04:45:47Z",
+ "generated": "2026-12-24T05:00:52Z",
  "alerts": [
+  {
+   "key": "30298b1953",
+   "eventId": "30298b1953",
+   "title": "Israel’s Knesset approves Arab lawmaker as Health Committee chair",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T04:55:09Z",
+   "updated": "2026-12-24T04:55:09Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israel-s-knesset-approves-arab-lawmaker-as-health-committee-chair/4169296"
+  },
+  {
+   "key": "adaf666f41",
+   "eventId": "8f4881db3f",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Reuters"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "independentCount": 3,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T15:04:37Z",
+   "updated": "2026-12-24T04:36:40Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
+  },
   {
    "key": "31c24dfdf2",
    "eventId": "31c24dfdf2",
@@ -162,68 +223,6 @@
    "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
   },
   {
-   "key": "f06d2396b2",
-   "eventId": "f06d2396b2",
-   "title": "Iran announces daily two-hour power cuts nationwide",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T03:00:00Z",
-   "updated": "2026-12-24T03:00:00Z",
-   "url": "https://www.arabtimesonline.com/news/iran-announces-daily-two-hour-power-cuts-nationwide/"
-  },
-  {
-   "key": "adaf666f41",
-   "eventId": "8f4881db3f",
-   "title": "Saudi-led coalition intercepts Houthi missile as group claims attacks on kingdom",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Saudi Gazette"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T15:04:37Z",
-   "updated": "2026-12-24T02:43:35Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRXJqVjlmTUJzWjZXOHBjeDZjLVB1SF9aTkk5R2sySmF1cEdfZU5pRmxnWmxhSHJQVDYwNWRxRjJyVkpWN2UxWGV5S0IwVDJoQnVyV1p1NmsyUVpqZFBxckt5MWFsV1hFMldhOU9paEdwazJOSUFVUE93d2lYSHJqbUNyUEFkNFZmUERlUHI2SktKdy1jMXlsVUdsZ0xEelBIbVZPMHM1b0lYV3lPbjh4S2k5ZTJKYjVxeE52a01iSHBuU0hKU2NF?oc=5"
-  },
-  {
    "key": "8771c5ad63",
    "eventId": "8771c5ad63",
    "title": "Live - Multiple oil tankers attacked off Iraq as threats to shipping spread across the region",
@@ -296,17 +295,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 1,
-    "independentCount": 7,
-    "label": "Confirmed by 7 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
