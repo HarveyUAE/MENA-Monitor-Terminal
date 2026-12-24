@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-24T22:46:11Z",
+ "generated": "2026-12-24T22:54:24Z",
  "alerts": [
+  {
+   "key": "1e949364b3",
+   "eventId": "1e949364b3",
+   "title": "2 Indian sailors missing after tanker struck off Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "OM",
+    "IN",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 11,
+    "origins": 0,
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T12:39:54Z",
+   "updated": "2026-12-24T22:49:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLU1MUE0tTHY1SU0zbWJIR0sxSExzWVViUG1vcnQ5Rk9Xd2tnQ0ZoVHNySHZ4OHJveDVjbkVtelhBU1Qxb2JKSThQcFpoWUM3VWpldnpVYTE3X1JWckswQVYyTllqWm0zWGJUamJ1ZmtaNWUwTzNRb3AtMFpvOWg1Y0Z4V0lrM1kxZkNkREhMTC1HUU9kN2xhUnQtVGFXcUtyOGxlQ2NYeTVHdw?oc=5"
+  },
   {
    "key": "8410a28cba",
    "eventId": "8410a28cba",
@@ -92,40 +126,6 @@
    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQVEhRemZwbVoyTDBUbXgzdWFiczFnazhGS1JRV1ROSFhxaEs3VXdya2RwMTRkYTI1RkJfZDZnNVZyM1hpS2J6ajhRdk50Zjc2UHg1MHF1MUx2clN3X2l3c0hZZVI5WHE3aDlTVVViZDRJZF96QnBrVkdzU1ZNN1Zkd0pWQVRfcXVIZVppRzhia1BHMnBKREpNa2hvZlNSbUlTTGNKMHBfbURNWEplSm93cUdHbm1ZclFKMlZEMTFOeFlrTWRiaDQ0ZnZGbk9mblpDeFYwdU1wWVlSOGVRT01DSGJBZFFickRWTGVGS3N5SFd2bTk5?oc=5"
   },
   {
-   "key": "1e949364b3",
-   "eventId": "1e949364b3",
-   "title": "2 Indian sailors missing after tanker struck off Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "IN",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 10,
-    "origins": 0,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T12:39:54Z",
-   "updated": "2026-12-24T21:45:08Z",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLU1MUE0tTHY1SU0zbWJIR0sxSExzWVViUG1vcnQ5Rk9Xd2tnQ0ZoVHNySHZ4OHJveDVjbkVtelhBU1Qxb2JKSThQcFpoWUM3VWpldnpVYTE3X1JWckswQVYyTllqWm0zWGJUamJ1ZmtaNWUwTzNRb3AtMFpvOWg1Y0Z4V0lrM1kxZkNkREhMTC1HUU9kN2xhUnQtVGFXcUtyOGxlQ2NYeTVHdw?oc=5"
-  },
-  {
    "key": "a9570c7429",
    "eventId": "a9570c7429",
    "title": "Israel plans to aid US blockade of Iran, PM says after Mossad visit – report",
@@ -157,37 +157,34 @@
    "url": "https://www.iranintl.com/en/202612244290"
   },
   {
-   "key": "21b481798f",
-   "eventId": "21b481798f",
-   "title": "Hezbollah announces Christmas pause on protests",
-   "theatre": "lebanon",
-   "tag": "Politics",
+   "key": "c904328fd1",
+   "eventId": "c904328fd1",
+   "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
+   "theatre": "gulf",
+   "tag": "Conflict",
    "countries": [
-    "LB",
-    "KW",
-    "IR"
+    "KW"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Reuters"
+     "Yemen Online"
     ],
-    "outlets": 9,
-    "origins": 1,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
+   "phase": "breaking",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-24T03:25:51Z",
+   "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
-   "url": "https://gulfnews.com/world/mena/hezbollah-announces-christmas-pause-on-protests-1.500794936"
+   "url": "https://yemenonline.info/gulf-news/14987"
   },
   {
    "key": "30dac9fb65",
@@ -252,68 +249,6 @@
    "url": "https://shafaq.com/en/Iraq/Tanker-attacks-cost-Iraq-700-million-government-says"
   },
   {
-   "key": "6c690aad75",
-   "eventId": "6c690aad75",
-   "title": "Saudi, Chinese defense ministers discuss global security",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "CN",
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T20:52:47Z",
-   "updated": "2026-12-24T20:52:47Z",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOXzluTjZ1OGFvNE1rVjg1MzV4THBzWWthZnNJYUJNaEVNZEJ1eWhwYnNrV0pGRVBRWHNZSVM2MjJ6V29abHlzcFY0ajJOcjVOV0lwWFJLSDRyaHU3YWhzRWVFYTZkR2tWUmlLeEc4VEtOSkNsWFQ5WDV5cVJlM2VVMmQ2VndWWXlISWg5dERXNHdYVy1OOXJzeGw4VjhDOUktV0Zz?oc=5"
-  },
-  {
-   "key": "2e1c5b1207",
-   "eventId": "2e1c5b1207",
-   "title": "Iranian army says it shot down US drone near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iranian army",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T20:50:59Z",
-   "updated": "2026-12-24T20:50:59Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iranian-army-says-it-shot-down-us-drone-near-strait-of-hormuz/4170466"
-  },
-  {
    "key": "ceda602fd5",
    "eventId": "ceda602fd5",
    "title": "Israel attacks industrial facility and residential building in Gaza City",
@@ -336,7 +271,7 @@
     "sourceScope": "Partisan media only",
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-24T20:47:44Z",
@@ -689,7 +624,7 @@
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jZG93bmtsUmYza0VQeGoxeEVrNjZmTFU2aDh0OWN0SmEweFVyb2xNVi1yQ21lTXVpTnQ3dldWVkw5dFRKSVNZeTY2ZHlkUko4RFJSRlV4b2pPZnFfR1VoTGZISnVadU0tMG5Kdi04OGFoeWJzd1hqWTctekFHUQ?oc=5"
   },
   {
-   "key": "5d102dfe32",
+   "key": "bd29b25828",
    "eventId": "5d102dfe32",
    "title": "Children among 21 civilians killed in Houthi attacks on Yemen’s Taiz, rights group says",
    "theatre": "redsea",
@@ -701,23 +636,23 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Arab News"
+     "Arab News",
+     "Yemen Online"
     ],
-    "outlets": 5,
-    "origins": 1,
+    "outlets": 4,
+    "origins": 0,
     "speaker": "rights group",
-    "independentCount": 3,
+    "independentCount": 2,
     "label": "Attributed to rights group, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T07:14:38Z",
+   "first": "2026-12-24T07:48:16Z",
    "updated": "2026-12-24T16:16:50Z",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaXN1N25qOXZESlliTjVvdWlva0l1ZjhhLUhOWWFmZXFHU2xUb2tzblpRX29jV29WUVduVnE3dnFzU3J0TWM5N2pBalJFZ0NGZ2QzckhQZXVfWk9leGUtTklXLXNsM3hjVndjcHpqOFNiYXRnWG8zY3kzNWtIcmszVzFyWlBHVi15NVdIS2VHeHpjM1M1S3VUTnlKRFJON0FOVzlIM0xicUh3VENrR0JDQk9CU0swM21nLTkyYlJQR2NDNlVYTnN0eHd3?oc=5"
   },
@@ -783,16 +718,14 @@
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcndVUEEyNjdQM3VGYVVSX2RhSkUtYngtYjRlcFotZzF1bERvWkRsMW9nTEtYX0VKem9Ha0g1R0dSeXVrQXpYeGRtRkU2RmFEenUtWFZQb2dwWkdMUUNVaXp2blJNdU5oWldKaUdfYlFxSXdtUFJaN3dzZkljOGpMREdMTFJlc3dWVjUzcTI0MFp2aVpLX0ZJcDE5LXRncEtHZ0FWQ1FDVFA5TS1ZemhLRXFaZVR4dWh3UlVTdUFhTDMtMlRhanE4R2gzTVU?oc=5"
   },
   {
-   "key": "54e8e5d0b0",
-   "eventId": "dbcd88b7e7",
+   "key": "e2376405a8",
+   "eventId": "e2376405a8",
    "title": "UAE residents' update: Middle East tensions, Oman tanker strikes and latest Saudi travel updates",
    "theatre": "gulf",
    "tag": "Shipping",
    "countries": [
     "AE",
     "OM",
-    "GB",
-    "IR",
     "QA",
     "SA"
    ],
@@ -813,7 +746,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-24T03:05:33Z",
+   "first": "2026-12-24T15:33:01Z",
    "updated": "2026-12-24T15:33:01Z",
    "url": "https://gulfnews.com/world/mena/uae-residents-update-middle-east-tensions-oman-tanker-strikes-and-latest-saudi-travel-updates-1.500795435"
   },
@@ -938,6 +871,70 @@
    "first": "2026-12-24T13:26:48Z",
    "updated": "2026-12-24T13:26:48Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-rabbi-proposes-horrific-massacre-french-people-drive-islam-out"
+  },
+  {
+   "key": "321986a330",
+   "eventId": "2f1be64f6a",
+   "title": "UKMTO #267 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "OM",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T09:44:06Z",
+   "updated": "2026-12-24T13:14:33Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
+  },
+  {
+   "key": "20ba00d83b",
+   "eventId": "20ba00d83b",
+   "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "OM",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T08:27:00Z",
+   "updated": "2026-12-24T11:34:50Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
   }
  ]
 }
