@@ -8,54 +8,54 @@ html.term .g60-dev .g60-m {font-size:12px;line-height:1.35}
 html.term .g60-dev .briefing-link {font:400 12px/1.35 var(--font-reading);color:var(--mute);margin:0}
 .briefing-link a {color:var(--data);text-decoration:none}
 .briefing-link a:hover {text-decoration:underline}
-@media(min-width:901px){
+@media(min-width:840px){
  html.term .today-first, html.term[data-focus] .today-first {grid-template-columns:minmax(360px,1fr) minmax(0,1.25fr)}
  html.term .today-first .today-map {grid-area:1/2}
  html.term .today-first .today-g60 {grid-area:1/1}
 }
-@media(min-width:1280px){
+@media(min-width:1200px){
  html.term .today-first {grid-template-columns:minmax(365px,1.1fr) minmax(380px,1.16fr) minmax(318px,.88fr)}
 }
-@media(max-width:700px){
+@media(max-width:839px){
  html.term .today-head time {font-size:12px}
  html.term .today-head .today-cta {gap:8px}
  html.term #g60List[aria-busy]{min-block-size:460px}
  .public-sources-link {font-size:12px}
 }
-@media(max-width:370px){
+@media(max-width:375px){
  html.term .today-head .today-cta .btn{padding-inline:6px}
 }
 .os-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,26%);gap:var(--desk-gap,8px);align-items:start}
 .os-grid>* {min-width:0}
-.os-feed,.os-side {font:400 14px/1.45 var(--font-reading)}
+.os-feed,.os-side {font:400 14px/1.35 var(--font-reading)}
 .os-tools,.os-info,.os-meta,.os-links a,.os-source button {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.os-tools {padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
-#osSearch {flex:1 1 180px;min-width:0;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:5px 10px;border-radius:3px}
+.os-tools {padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+#osSearch {flex:1 1 180px;min-width:0;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:4px 8px;border-radius:4px}
 html.term .os-tools :is(.btn,input) {min-block-size:36px}
 .os-source button[aria-pressed=true]{color:var(--data);background:color-mix(in srgb,var(--data) 10%,var(--panel));border-color:var(--data)}
-.os-info {justify-content:space-between;padding:10px 15px 0;font-weight:600}
+.os-info {justify-content:space-between;padding:8px 16px 0;font-weight:600}
 .os-info a,.os-links a,.os-source a{color:var(--data);text-decoration:none;font-size:12px}
-.os-grid .os-policy,.os-grid #osHealth {color:var(--mute);font-size:12px;margin:4px 15px 10px;max-width:none}
+.os-grid .os-policy,.os-grid #osHealth {color:var(--mute);font-size:12px;margin:4px 16px 8px;max-width:none}
 #osRows {margin:0;padding:0;list-style:none}
-#osRows li{padding:13px 15px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#osRows li{padding:12px 16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
 #osRows li:hover{background:var(--panel2)}
 .os-meta {color:var(--mute);font-size:12px}
 .os-meta strong{color:var(--data);font-weight:600}
 .os-meta time{margin-left:auto;font:400 12px/1.35 var(--font-data)}
-#osRows p {margin:4px 0;max-width:76ch;font:400 16px/1.45 var(--font-reading)}
+#osRows p {margin:4px 0;max-width:76ch;font:400 16px/1.35 var(--font-reading)}
 #osRows p a{color:var(--ink);text-decoration:none}
 #osRows p a:hover {color:var(--data);text-decoration:underline}
 .os-grid small,.os-links span {color:var(--mute);font-size:12px}
-.os-side {display:grid;gap:10px}
-html.term .os-side h2 {font:600 16px/1.35 var(--font-reading);margin:12px 15px 4px;text-transform:none;letter-spacing:normal}
-.os-source,.os-links a{padding:7px 15px 10px;border-top:1px solid var(--line)}
+.os-side {display:grid;gap:8px}
+html.term .os-side h2 {font:600 16px/1.35 var(--font-reading);margin:12px 16px 4px;text-transform:none;letter-spacing:normal}
+.os-source,.os-links a{padding:8px 16px 8px;border-top:1px solid var(--line)}
 .os-source button {justify-content:space-between;width:100%;text-align:left;background:transparent;padding:4px 0;color:var(--ink);font:600 14px/1.35 var(--font-reading);border:0;cursor:pointer}
 .os-source button:hover {color:var(--data)}
 .os-source b {font:500 12px var(--font-data);color:var(--mute)}
 .os-source small {display:block}
 .os-links a {justify-content:space-between;padding-block:12px}
 .os-grid .os-warning,.os-grid #osHealth.os-warning {color:var(--amber)}
-@media(max-width:800px){
+@media(max-width:839px){
  .os-grid {grid-template-columns:minmax(0,1fr)}
  .os-tools{gap:6px;padding:8px}
  #osSearch{flex-basis:100%;order:-1}
@@ -67,31 +67,31 @@ html.term .os-side h2 {font:600 16px/1.35 var(--font-reading);margin:12px 15px 4
 }
 #osHeading,.os-side {scroll-margin-top:64px}
 #osJump {display:none}
-@media(max-width:800px){
+@media(max-width:839px){
  #osJump{display:inline-flex;min-height:40px}
  .os-info>a {display:none}
 }
-@media(max-width:370px){
+@media(max-width:375px){
  html.term .today-head time {font-size:11px}
  html.term .today-head .today-cta .public-sources-link {font-size:12px}
 }
-.portwatch {padding:12px 14px;font:400 14px/1.35 var(--font-reading);overflow-wrap:anywhere}
+.portwatch {padding:12px 12px;font:400 14px/1.35 var(--font-reading);overflow-wrap:anywhere}
 .pw-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
 .pw-head strong {font-size:16px}
 .pw-head a {color:var(--data)}
 .portwatch p {font-size:12px;color:var(--mute);margin:6px 0 0}
 .portwatch .os-warning {color:var(--amber)}
-html.term .portwatch table {width:100%;min-width:0;border-collapse:collapse;margin:7px 0}
+html.term .portwatch table {width:100%;min-width:0;border-collapse:collapse;margin:8px 0}
 html.term .portwatch :is(td,th){padding:6px 2px;border-block-end:1px solid var(--line);text-align:right;font:500 12px/1.35 var(--font-reading);font-variant-numeric:tabular-nums;color:var(--ink);white-space:normal;text-transform:none;letter-spacing:0}
 html.term .portwatch th:first-child{text-align:left}
 html.term .portwatch thead th {color:var(--mute)}
 html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
-@media(max-width:800px){
- .portwatch{padding:10px}
+@media(max-width:839px){
+ .portwatch{padding:8px}
 }
 #cpLadder .ladder {grid-template-columns:1fr 1.5fr 1.4fr 1fr}
 #cpLadder .ladder span {white-space:nowrap}
-@media(max-width:370px){
+@media(max-width:375px){
  #cpLadder .ladder {grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
 }
 
@@ -109,9 +109,9 @@ html.term .portwatch td:nth-child(3){color:var(--data);font-weight:600}
 #todayDesk .monitor-wire {max-height:28rem}
 #todayDesk .today-grid {margin:0}
 #todayDesk .watch-panel-head {flex-wrap:wrap}
-@media(max-width:700px){
+@media(max-width:839px){
  #deskSwitch {display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
- #deskSwitch button {font-size:12px;min-height:44px;padding:3px 0}
+ #deskSwitch button {font-size:12px;min-height:44px;padding:4px 0}
  #todayDesk .today-tools {width:100%}
  #todayDesk .layoutbar, #todayDesk .layoutbar span {min-width:0;max-width:100%;flex-wrap:wrap}
  #todayDesk select {max-width:100%}
@@ -123,7 +123,7 @@ html.term :is([data-view=wires],[data-view=signals]) .workspace-head {
 }
 html.term .workspace-head .news-modes {display:flex;gap:0;flex-wrap:nowrap;padding:0}
 html.term .workspace-head .news-modes .btn {
-  display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 12px;
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;
   border:0;border-radius:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font:500 14px var(--font-reading)
 }
 html.term .workspace-head .news-modes :is([aria-pressed=true],[aria-current],.btn:hover){color:var(--data);border-bottom-color:var(--data)}
@@ -133,26 +133,26 @@ html.term[data-skin="terminal"] .workspace-head .news-modes .btn[aria-pressed="t
 .timeline-link {font:500 12px/1.35 var(--font-reading);color:var(--data)}
 #newsPublic>a,.sit-day {font:600 14px var(--font-reading);color:var(--data)}
 #newsPublic small {display:block;color:var(--mute);font:12px/1.55 var(--font-data)}
-#newsPublic div a {color:var(--ink);font:500 14px/1.45 var(--font-reading);overflow-wrap:anywhere}
+#newsPublic div a {color:var(--ink);font:500 14px/1.35 var(--font-reading);overflow-wrap:anywhere}
 #newsPublic div a:hover{text-decoration:underline}
 .sit-day{margin:0;padding:8px 12px;background:var(--panel2)}
-@media(max-width:760px){
+@media(max-width:839px){
  html.term :is([data-view=wires],[data-view=signals]) .workspace-head{gap:4px 8px}
- html.term .workspace-head .news-modes .btn{font-size:12px;padding-inline:7px}
+ html.term .workspace-head .news-modes .btn{font-size:12px;padding-inline:8px}
 }
 html.term :is([data-view=wires],[data-view=signals]) .workspace-head .workspace-title{flex:0 0 auto}
 html.term :is([data-view=wires],[data-view=signals]) .workspace-head{justify-content:flex-start}
 
 /* Keep every analysis section reachable on small screens. */
 html.term .workspace-head .analysis-nav {
-  order:-10;display:flex;align-items:center;gap:8px 14px;flex:1 0 100%;flex-wrap:wrap;
+  order:-10;display:flex;align-items:center;gap:8px 12px;flex:1 0 100%;flex-wrap:wrap;
   padding-bottom:6px;border-bottom:1px solid var(--line)
 }
 html.term .analysis-nav #scPick {width:auto;flex:0 1 auto;margin:0;padding:0;border:0;min-width:0}
 html.term .analysis-nav select {min-height:36px;color:var(--data);font-size:14px}
 html.term .analysis-nav select option {color:var(--ink);background:var(--panel)}
 html.term [data-view=scenarios] details.dcard > summary {cursor:pointer;min-height:44px}
-@media(max-width:760px){
+@media(max-width:839px){
  html.term .analysis-nav #scPick .btn {min-height:36px}
  html.term .analysis-nav select {max-width:100%}
 }
@@ -167,21 +167,21 @@ html.term [data-market]:is([data-market=commodities],[data-market=breakevens],[d
 html.term [data-market]:not([data-market=overview]) > .grid > :is(.market-stack,#marketCommodities) {grid-column:1/-1}
 html.term [data-market] .market-detail {background:none;border:0}
 html.term [data-market] .market-detail > div {margin:0}
-.market-snapshots-summary {cursor:pointer;padding:10px 12px;font-size:var(--fs-sm,12px);color:var(--mute)}
-.market-expand {display:block;color:var(--data);padding:10px 12px;border-top:1px solid var(--line);font:500 14px var(--font-reading)}
+.market-snapshots-summary {cursor:pointer;padding:8px 12px;font-size:var(--fs-sm,12px);color:var(--mute)}
+.market-expand {display:block;color:var(--data);padding:8px 12px;border-top:1px solid var(--line);font:500 14px var(--font-reading)}
 .market-expand:hover{text-decoration:underline}
-@media(max-width:760px){
+@media(max-width:839px){
  html.term #marketNav{display:none}
- html.term #marketPicker{display:block;min-height:38px;max-width:65%;color:var(--data)}
+ html.term #marketPicker{display:block;min-height:40px;max-width:65%;color:var(--data)}
  html.term [data-view=markets] .workspace-title{flex:1 0 auto}
 }
 html.term [data-market] #marketIndices .scroll,html.term [data-market] .market-panel .scroll {min-block-size:0;max-block-size:none}
-@media(max-width:760px){
+@media(max-width:839px){
  html.term [data-market] table.market-rows {table-layout:fixed;width:100%;min-width:0}
- html.term [data-market] .market-rows :is(th,td) {white-space:normal;padding:7px 5px;overflow-wrap:anywhere}
+ html.term [data-market] .market-rows :is(th,td) {white-space:normal;padding:8px 4px;overflow-wrap:anywhere}
  html.term [data-market] .market-rows th:first-child {width:34%}
  html.term [data-market] .market-rows th:last-child {width:28%}
- html.term [data-market] .market-rows small {white-space:normal;line-height:1.4}
+ html.term [data-market] .market-rows small {white-space:normal;line-height:1.35}
  html.term [data-market] .market-rows .step {display:inline-block}
  html.term [data-market] .market-rows .market-name {max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
@@ -189,13 +189,13 @@ html.term #blocs[hidden],html.term .ch .tools:has(#jumpCompare)[hidden]{display:
 html.term #cmpCard .ch,html.term #cmpCard .tools {flex-wrap:wrap;gap:6px}
 #compareHint{font-size:12px}
 .pct-pos{color:var(--good)}.pct-neg{color:var(--bad)}
-@media(max-width:760px){
+@media(max-width:839px){
  html.term #countryMatrix {max-block-size:none}
 }
 
 /* Give the top-ranked development a distinct reading level. */
 html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {
-  font-size:var(--fs-2xl,26px);
+  font-size:var(--fs-2xl,24px);
   line-height:var(--lh-tight,1.2);
   letter-spacing:-.015em;
 }
@@ -222,14 +222,14 @@ html.term .today-hero:has(.today-brief-more[hidden]) {grid-template-columns:1fr;
 html.term .today-hero .today-story h3 {text-wrap:pretty}
 html.term #todayStrip #tsLights:not(:has(.ts-th)) {flex:1 1 auto}
 html.term #todayStrip .ts-method {font-size:12px}
-@media(min-width:901px) {
+@media(min-width:840px) {
   html.term .today-first #g60List {scrollbar-width:thin}
   html.term .today-hero,html.term .today-utility {align-items:stretch}
   html.term .today-first .chg-row .chg-title {line-height:1.35}
 }
-@media(max-width:700px) {
+@media(max-width:839px) {
   html.term #gulf60 .today-section-head {gap:6px}
-  html.term .today-first .g60-dev .g60-pin {min-height:38px}
+  html.term .today-first .g60-dev .g60-pin {min-height:40px}
 }
 
 /* Today — compact instruments and section hierarchy */
@@ -237,7 +237,7 @@ html.term [data-view="overview"] {--signal:light-dark(#904b00,#ffb65c)}
 .desk-clocks {display:inline-flex;gap:8px;align-items:baseline;color:var(--mute);font:12px var(--font-data)}
 .desk-clocks b {color:var(--ink);font-weight:500;margin-right:6px}
 #jumpChanges {display:none}
-.today-changes-lead {scroll-margin-top:calc(var(--terminal-height) + 10px)}
+.today-changes-lead {scroll-margin-top:calc(var(--terminal-height) + 8px)}
 html.term .today-head h1 {font-size:var(--fs-xl,20px);letter-spacing:-.02em;text-transform:none}
 html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {
   display:inline-flex;align-items:center;gap:8px;
@@ -247,21 +247,21 @@ html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {
 #g60Title .panel-symbol {color:var(--signal)}
 html.term .today-first .today-g60 {border-top:2px solid var(--signal)}
 html.term .today-first .today-g60 .today-section-head {background:color-mix(in srgb,var(--signal) 5%,var(--panel))}
-html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {font-size:var(--fs-2xl,26px);line-height:var(--lh-tight,1.2);letter-spacing:-.02em}
-@media(max-width:900px){
+html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {font-size:var(--fs-2xl,24px);line-height:var(--lh-tight,1.2);letter-spacing:-.02em}
+@media(max-width:839px){
   html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {font-size:var(--fs-xl,20px)}
 }
 html.term .today-first .g60-head {text-wrap:pretty}
 html.term .today-first .g60-dev .g60-k {font:600 12px/1.35 var(--font-reading);color:var(--mute)}
 html.term .today-first .g60-dev:first-child .g60-k {color:var(--signal)}
 html.term .today-first .g60-dev .g60-lv {font:600 12px var(--font-data);width:21px}
-html.term #mainc .today-briefing .today-story-lead h3 {font-size:var(--fs-2xl,26px);line-height:var(--lh-tight,1.2)}
-@media(max-width:760px){
+html.term #mainc .today-briefing .today-story-lead h3 {font-size:var(--fs-2xl,24px);line-height:var(--lh-tight,1.2)}
+@media(max-width:839px){
   html.term #mainc .today-briefing .today-story-lead h3 {font-size:var(--fs-xl,20px)}
 }
 html.term #mainc .today-hero .today-story:not(.today-story-lead) h3 {font-size:var(--fs-lg,16px);line-height:var(--lh-snug,1.35)}
 html.term #mainc .today-hero .today-story h3 a {font-size:inherit;line-height:inherit}
-html.term #todayChangesCount:not(:empty) {background:var(--data);color:var(--onData);font:650 12px var(--font-data);padding:2px 5px;border-radius:3px}
+html.term #todayChangesCount:not(:empty) {background:var(--data);color:var(--onData);font:600 12px var(--font-data);padding:2px 4px;border-radius:4px}
 html.term .today-first .today-actions .btn {font:500 12px var(--font-reading);background:transparent;color:var(--mute);border-color:transparent}
 html.term .today-first .today-actions [data-chg-action="reviewed"] {color:var(--data);margin-left:auto}
 html.term .today-first .today-actions .btn:hover {background:var(--panel);border-color:var(--line)}
@@ -272,7 +272,7 @@ html.term .today-first .today-map .map-open-full:hover {background:var(--panel)}
 #regionalTape .ts-brent {min-inline-size:0;align-items:stretch;flex:1.1 0 195px}
 #regionalTape button {
   position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center;
-  text-align:left;padding:7px 12px;flex:1 0 auto;scroll-snap-align:start;
+  text-align:left;padding:8px 12px;flex:1 0 auto;scroll-snap-align:start;
 }
 #regionalTape button:hover {box-shadow:inset 0 -2px var(--data)}
 #regionalTape button:focus-visible {outline-offset:-3px}
@@ -287,24 +287,24 @@ html.term .today-first .today-map .map-open-full:hover {background:var(--panel)}
 #regionalTape .ts-brent button .ts-move {grid-area:2/2;font:600 12px/1.35 var(--font-data)}
 #regionalTape .ts-brent button .ts-move:is([data-move="1"],[data-move="up"]) {color:light-dark(#00694d,var(--good))}
 #regionalTape .ts-brent button .ts-move:is([data-move="-1"],[data-move="down"]) {color:light-dark(#a4332b,var(--bad))}
-@media(min-width:1280px){
+@media(min-width:1200px){
   html.term .today-first .today-changes-lead{position:relative}
   html.term .today-first .today-changes-lead .today-mount{scrollbar-width:thin}
-  html.term .today-first .today-changes-lead .chg-list{padding-block-end:22px}
+  html.term .today-first .today-changes-lead .chg-list{padding-block-end:20px}
   html.term .today-first .today-changes-lead:not(:has(#todayWatchlist))::after{
     content:"";position:absolute;inset:auto 0 0;height:24px;pointer-events:none;
     background:linear-gradient(to bottom,transparent,var(--panel));
   }
 }
-@media(max-width:1279px){
-  #jumpChanges {display:inline-flex;align-items:center;gap:5px;color:var(--data);font-size:12px;text-decoration:none;min-height:36px}
+@media(max-width:1199px){
+  #jumpChanges {display:inline-flex;align-items:center;gap:4px;color:var(--data);font-size:12px;text-decoration:none;min-height:36px}
   #jumpChanges b {font-family:var(--font-data)}
   .desk-clocks {display:none}
 }
-@media(max-width:760px){
+@media(max-width:839px){
   html.term .today-head .today-cta .public-sources-link {display:none}
-  html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {font-size:12px;gap:5px}
-  #regionalTape button {padding:5px 9px;min-width:160px}
+  html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {font-size:12px;gap:4px}
+  #regionalTape button {padding:4px 8px;min-width:160px}
   #regionalTape .ts-brent {flex-basis:155px}
   #regionalTape button b {font-size:14px}
   #regionalTape button .spark {width:38px}
@@ -328,10 +328,10 @@ html.term .today-first .today-changes-lead:has(#todayWatchlist) #todayChanges {
   min-height:0;overflow:auto;border:0;border-top:1px solid var(--line);margin:0
 }
 #shortDate {display:none}
-@media(max-width:385px) {
+@media(max-width:375px) {
   #todayDate {display:none}
   #shortDate {display:inline}
-  html.term #gulf60 .today-section-head {padding-inline:7px}
+  html.term #gulf60 .today-section-head {padding-inline:8px}
   html.term #gulf60 #g60Title {letter-spacing:0}
   #g60Title .panel-symbol {display:none}
 }
@@ -341,17 +341,17 @@ html.term .today-first .today-changes-lead:has(#todayWatchlist) #todayChanges {
 #todayStrip .ts-stale {grid-column:1/-1}
 html.term .today-story-meta .ev-chip {min-width:0;white-space:normal;overflow-wrap:anywhere}
 html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:4px}
-@media(max-width:1100px) {
-  #todayStrip .ts-unchanged {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px 18px}
+@media(max-width:1199px) {
+  #todayStrip .ts-unchanged {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px 16px}
   #todayStrip .ts-unchanged .ts-k {grid-column:1/-1;padding-block:4px}
   #todayStrip .ts-still {justify-content:space-between;border-top:1px solid var(--line);min-height:36px}
 }
-@media(max-width:600px) {
+@media(max-width:599px) {
   #todayStrip .ts-unchanged {grid-template-columns:repeat(2,minmax(0,1fr))}
   #todayStrip .ts-method {margin-inline:0;width:100%;justify-content:space-between}
   #todayStrip .ts-method .ts-sep {display:none}
   html.term .today-questions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  html.term .today-questions a {min-height:42px;padding-inline:4px;color:var(--data)}
+  html.term .today-questions a {min-height:44px;padding-inline:4px;color:var(--data)}
   html.term .today-questions a:nth-child(even) {border-right:0}
   html.term .today-questions a:nth-child(n+3) {border-top:1px solid var(--line)}
   #regionalTape:not([hidden]) {scroll-snap-type:x mandatory}
@@ -361,7 +361,7 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
   #regionalTape .tape-rest button :is(span,small) {grid-column:1/-1}
   #regionalTape .tape-rest button .spark {grid-row:2;height:20px;width:32px}
 }
-@media(max-width:385px) {
+@media(max-width:375px) {
   #regionalTape .tape-rest button .spark {display:none}
 }
 #nextQuotes {display:none}
@@ -371,8 +371,8 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
   display:block;flex:0 0 32px;margin-block-end:6px;border:1px solid var(--line);border-left:0;
   background:var(--panel2);color:var(--data);font:20px/1 var(--font-reading);cursor:pointer
 }
-@media(max-width:600px) {
-  #regionalTape .ts-brent button {gap:2px 5px;padding-inline:6px}
+@media(max-width:599px) {
+  #regionalTape .ts-brent button {gap:2px 4px;padding-inline:6px}
   #regionalTape .tape-rest button {padding-inline:6px}
   #regionalTape .tape-rest button b {white-space:nowrap}
   .today-map #mapFallback .fallback-map-note {bottom:4px;right:4px;font-size:11px}
@@ -380,7 +380,7 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
 
 /* Keep the assessment clock separate from the wire refresh. */
 .risk-clock,.report-basis,.desk-panel > .assessment-date {
-  display:block;padding:8px 12px;font:500 14px/1.5 var(--font-reading);color:var(--ink);
+  display:block;padding:8px 12px;font:500 14px/1.55 var(--font-reading);color:var(--ink);
   border-inline-start:3px solid var(--data);background:var(--panel2);margin:0 0 8px
 }
 /* Reserve the assessment line before the snapshot arrives. */
@@ -393,7 +393,7 @@ html.term .assessment-date.dated {color:var(--ink);border-inline-start:3px solid
 
 /* Briefing and map first. Readers can dock changes alongside them on wide screens. */
 #columnMode {display:none}
-@media(min-width:1280px){
+@media(min-width:1200px){
   html:not([data-focus]) #columnMode {display:inline-flex}
   html.term .today-first:not(.three-columns) {grid-template-columns:minmax(360px,1fr) minmax(0,1.25fr)}
   html.term .today-first:not(.three-columns) .today-changes-lead {
@@ -403,8 +403,8 @@ html.term .assessment-date.dated {color:var(--ink);border-inline-start:3px solid
   html.term .today-first:not(.three-columns) .today-changes-lead::after {display:none}
 }
 #scBasis {order:-35}
-#scBarCard #scMethod,.case-triggers,.report-basis {font:400 14px/1.5 var(--font-reading);color:var(--ink)}
+#scBarCard #scMethod,.case-triggers,.report-basis {font:400 14px/1.55 var(--font-reading);color:var(--ink)}
 .case-triggers summary,#scBasis summary {cursor:pointer;color:var(--data);padding-block:8px}
-.case-triggers ul {margin:4px 0 10px;padding-inline-start:20px}
+.case-triggers ul {margin:4px 0 8px;padding-inline-start:20px}
 html.term :is(.today-first,.today-head,#scCases,#scBasis,.rd-what) :focus-visible,
 .risk-clock:focus-visible {outline:3px solid var(--ink);outline-offset:-2px}

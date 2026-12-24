@@ -134,7 +134,7 @@
         const active = filter.getAttribute("aria-pressed") === "true";
         flow.replaceCurrent("#signals");
         update("source",active ? "" : s.id);
-        if (matchMedia("(max-width:800px)").matches) byId("osSearch").focus({preventScroll:true});
+        if (matchMedia("(max-width:839px)").matches) byId("osSearch").focus({preventScroll:true});
         panel.scrollIntoView({block:"start"});
       };
       const status = !s.ok ? "Unavailable" : fresh ? "Checked" : "Delayed";

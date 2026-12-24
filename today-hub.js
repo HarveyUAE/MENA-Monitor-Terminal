@@ -860,7 +860,7 @@
   function bindEvents() {
     document.addEventListener("click", e => {
       const head = e.target.closest('.view[data-view="overview"] [data-fold] :is(.today-section-head, .hub-pulse-head)');
-      if (head && !e.target.closest("a, select, input, button:not(.fold-btn)") && matchMedia("(max-width: 760px)").matches) {
+      if (head && !e.target.closest("a, select, input, button:not(.fold-btn)") && matchMedia("(max-width: 839px)").matches) {
         toggleFold(head.querySelector(".fold-btn").dataset.fold);
         return;
       }

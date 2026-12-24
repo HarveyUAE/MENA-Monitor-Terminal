@@ -1,17 +1,17 @@
 /* Rules shared by the event page and the reader (report pairs, background, source detail). The News list lives in news.css. */
-.source-detail{margin:10px 0;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);font-size:var(--fs-sm)}
+.source-detail{margin:8px 0;padding:8px 12px;border:1px solid var(--line);background:var(--panel2);font-size:var(--fs-sm)}
 .source-detail summary{cursor:pointer;overflow-wrap:anywhere}
 .source-detail b,.coverage-shift{color:var(--data);font:500 var(--fs-sm) var(--font-data)}
 .source-detail p,.coverage-shifts{color:var(--mute);line-height:1.55}
 .coverage-shifts{padding-left:20px}
 
 .report-background{grid-column:1/-1;min-width:0;margin:4px 0;border-left:2px solid var(--data);background:var(--panel2);padding:6px 12px;white-space:normal}
-.report-background summary{cursor:pointer;color:var(--data);font-weight:500;font-size:var(--fs-sm);line-height:1.7}
+.report-background summary{cursor:pointer;color:var(--data);font-weight:500;font-size:var(--fs-sm);line-height:1.55}
 .report-background p{margin:8px 0;max-width:76ch;line-height:1.55}
 .report-background small{color:var(--mute);display:block;overflow-wrap:anywhere}
 .report-background>a{display:inline-block;margin:8px 0 2px;font-size:var(--fs-sm)}
-@media(max-width:760px){.report-background summary{padding-block:6px}}
+@media(max-width:839px){.report-background summary{padding-block:6px}}
 html.term .meta a.publisher-link,.publisher-link [aria-hidden]{color:var(--data)}
 html.term a.publisher-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){html.term .meta a.publisher-link{display:inline-flex;gap:3px;align-items:center;min-height:32px}}
+@media(max-width:839px){html.term .meta a.publisher-link{display:inline-flex;gap:4px;align-items:center;min-height:32px}}
 html.term .publisher-link svg{display:inline-block;vertical-align:baseline;flex-shrink:0}

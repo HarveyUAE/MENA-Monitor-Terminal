@@ -17,12 +17,12 @@ html.term #mainc #todayEditorial {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  margin-block: 0 9px;
-  padding: clamp(12px, 1.35vw, 22px);
+  margin-block: 0 8px;
+  padding: clamp(12px, 1.35vw, 20px);
   color: #fff3dc;
   background: radial-gradient(ellipse at 68% 0%, #153b45 0%, #0c2530 40%, #081722 81%);
   border: 1px solid #31515a;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 html.term #mainc #todayEditorial:empty { display: none; }
@@ -41,14 +41,14 @@ html.term #mainc #todayEditorial:empty { display: none; }
 #todayEditorial .today-editorial-head {
   grid-column: 1 / -1;
   margin: 0;
-  padding-block-end: 7px;
+  padding-block-end: 8px;
   border-block-end: 1px solid #78a8ae50;
 }
 
 #todayEditorial :is(.today-editorial-head h2, h3) {
   color: #f4c47b;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .105em;
   text-transform: uppercase;
 }
@@ -61,7 +61,7 @@ html.term #mainc #todayEditorial:empty { display: none; }
 
 #todayEditorial .today-editorial-grid {
   grid-template-columns: minmax(0, 1.75fr) repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
   font-size: 14px;
 }
 
@@ -70,7 +70,7 @@ html.term #mainc #todayEditorial:empty { display: none; }
 #todayEditorial .today-editorial-grid > section:first-child ul { list-style: none; padding: 0; }
 #todayEditorial .today-editorial-grid > section:first-child li:first-child {
   color: #fff3dc;
-  font: 600 clamp(1.3rem, 2vw, 2rem)/1.12 var(--ed-today-serif);
+  font: 600 clamp(1.25rem, 2vw, 2rem)/1.2 var(--ed-today-serif);
   letter-spacing: -.018em;
 }
 #todayEditorial .today-editorial-grid > section:first-child li:first-child a { text-decoration: none; }
@@ -79,7 +79,7 @@ html.term #mainc #todayEditorial:empty { display: none; }
 #todayEditorial .today-editorial-follow {
   display: flex;
   margin: 0;
-  padding: 7px 0 0;
+  padding: 8px 0 0;
   border: 0;
   border-block-start: 1px solid #78a8ae50;
   color: #d7e5e0;
@@ -91,11 +91,11 @@ html.term #mainc #todayEditorial:empty { display: none; }
 html.term #mainc [data-view="overview"] .quote-row {
   background: var(--ed-today-panel);
   border: 1px solid var(--ed-today-line);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 #mainc [data-view="overview"] #regionalTape :is(.ts-k, .hub-tape-link > span) {
   color: var(--ed-today-gold);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: .025em;
 }
 #mainc [data-view="overview"] #regionalTape .num { font-variant-numeric: tabular-nums; }
@@ -104,12 +104,12 @@ html.term #mainc #todayFirst > :is(#gulf60, .today-changes-lead, .today-map) {
   color: var(--ed-today-ivory);
   background: var(--ed-today-panel);
   border: 1px solid var(--ed-today-line);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 html.term #mainc #todayFirst :is(#gulf60, .today-changes-lead) .today-section-head {
   background: color-mix(in srgb, var(--ed-today-panel) 91%, var(--ed-today-teal));
   border-block-end: 1px solid var(--ed-today-line);
-  border-radius: 9px 9px 0 0;
+  border-radius: 8px 8px 0 0;
 }
 #mainc #todayFirst :is(#g60Title, #todayChangesTitle) { color: var(--ed-today-gold); }
 #mainc #todayFirst #g60List .g60-dev:first-child {
@@ -124,7 +124,7 @@ html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
 #mainc #todayFirst :is(.chg-row, .g60-dev):hover {
   background-color: color-mix(in srgb, var(--ed-today-teal) 7%, transparent);
 }
-#mainc #todayFirst .today-map .watch-map { border-radius: 9px 9px 0 0; overflow: hidden; }
+#mainc #todayFirst .today-map .watch-map { border-radius: 8px 8px 0 0; overflow: hidden; }
 #mainc #todayFirst .today-map-filter {
   border-block-start: 1px solid var(--ed-today-line);
   background: var(--ed-today-panel);
@@ -137,23 +137,23 @@ html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
 }
 
 /* Keep the opening three panels and the published risk strip within the desktop landing layout. */
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top) {
     grid-template-rows: clamp(350px, 43vh, 460px);
   }
 }
 
-@media (max-width: 760px) {
-  html.term #mainc #todayEditorial { gap: 10px; padding: 13px; }
+@media (max-width: 839px) {
+  html.term #mainc #todayEditorial { gap: 8px; padding: 12px; }
   #todayEditorial::before { background-position: 44% 0; background-size: 180% auto; }
   #todayEditorial .today-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  #todayEditorial .today-editorial-grid > section + section { padding: 7px 0 0; }
-  #todayEditorial .today-editorial-grid > section:first-child li:first-child { font-size: 26px; }
+  #todayEditorial .today-editorial-grid > section + section { padding: 8px 0 0; }
+  #todayEditorial .today-editorial-grid > section:first-child li:first-child { font-size: 24px; }
   #todayEditorial .today-editorial-follow p { flex-basis: 100%; }
 }
 #todayEditorial .risk-moves {
-  grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:5px 18px;
-  padding-top:7px; border-top:1px solid #78a8ae50; font-size:14px;
+  grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px;
+  padding-top:8px; border-top:1px solid #78a8ae50; font-size:14px;
 }
 #todayEditorial .risk-moves :is(small,h3) {margin:0}
 #todayEditorial .risk-moves a {white-space:nowrap;text-decoration:none}
@@ -161,38 +161,38 @@ html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
 #todayEditorial .risk-moves b {font:500 14px var(--font-data)}
 #todayEditorial .risk-moves .higher {color:#ffb697}
 #todayEditorial .risk-moves :is(.lower,a:last-child) {color:#65e0ca}
-@media(max-width:760px){
-  #todayEditorial .risk-moves {gap:5px 12px}
+@media(max-width:839px){
+  #todayEditorial .risk-moves {gap:4px 12px}
   #todayEditorial .risk-moves a {padding-block:4px}
 }
-@media (min-width:761px) {
+@media (min-width:840px) {
   html.term #mainc .today-head {flex-wrap:wrap}
-  html.term[data-density="compact"] #mainc #todayEditorial {padding-block:10px;gap:6px}
+  html.term[data-density="compact"] #mainc #todayEditorial {padding-block:8px;gap:6px}
   #todayEditorial::before {opacity:.55}
 }
 #todayEditorial .today-editorial-grid .brief-origin {
-  display:block; margin:3px 0 0; font:500 12px/1.3 var(--font-reading);
+  display:block; margin:4px 0 0; font:500 12px/1.35 var(--font-reading);
   color:#c2d4d3; letter-spacing:normal; overflow-wrap:anywhere;
 }
 
 /* Give the live feed, map and change log first priority. */
 html.term #mainc [data-view="overview"] {
-  --desk-gap: 8px;
-  --radius: 5px;
+  --desk-gap: 12px;
+  --radius: 8px;
   gap: var(--desk-gap);
 }
 html.term #mainc .today-head { margin: 0; padding: 0; gap: 4px 12px; }
-html.term #mainc .today-head h1 { font: 650 20px/1.25 var(--font-reading); }
+html.term #mainc .today-head h1 { font: 600 20px/1.2 var(--font-reading); }
 html.term #mainc .today-head #todayDate { color:var(--mute); font-size:14px; }
 html.term #mainc .today-head .today-cta { flex-wrap:wrap; }
-html.term #mainc .today-head .today-cta .btn { min-height:30px; }
+html.term #mainc .today-head .today-cta .btn { min-height:32px; }
 html.term #mainc [data-view="overview"] :is(.quote-row,.pulse-grid,#todayEditorial) { margin:0; }
 html.term #mainc #todayEditorial {
-  scroll-margin-top: calc(var(--terminal-height, 56px) + 10px);
+  scroll-margin-top: calc(var(--terminal-height, 48px) + 8px);
   border-radius:var(--radius);
 }
 html.term #mainc #todayEditorial .today-editorial-grid li:first-child {
-  font-size:clamp(18px,1.45vw,24px);
+  font-size:clamp(20px,1.45vw,24px);
 }
 html.term #mainc #todayFirst > .card,
 html.term #mainc #todayFirst .today-map .watch-map,
@@ -202,30 +202,30 @@ html.term #mainc #todayFirst :is(.today-section-head,.map-bar) {
   border-bottom:1px solid var(--line);
 }
 html.term #mainc #todayFirst :is(#g60Title,#todayChangesTitle,.map-bar h2) {
-  font:600 16px/1.3 var(--font-reading);
+  font:600 16px/1.35 var(--font-reading);
   letter-spacing:-.015em;
   color:var(--ink);
 }
 html.term #mainc #todayFirst .panel-symbol { color:var(--data); }
 html.term #mainc #todayFirst #g60List { padding:0 12px; }
 html.term #mainc #todayFirst #g60List .g60-dev {
-  padding:7px 0; gap:3px; border-inline-start:0;
+  padding:8px 0; gap:4px; border-inline-start:0;
 }
 html.term #mainc #todayFirst .g60-k {
   color:var(--data); min-height:24px; align-items:center;
 }
 html.term #mainc #todayFirst .g60-dev .g60-pin { top:5px; right:0; min-block-size:25px; }
 html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
-  font:650 clamp(18px,1.35vw,22px)/1.2 var(--ed-serif); color:var(--ink);
+  font:600 clamp(20px,1.35vw,20px)/1.2 var(--ed-serif); color:var(--ink);
 }
 #mainc #todayFirst .g60-head a::after { content:" ›"; color:var(--data); }
-#mainc #todayFirst .g60-risk { display:flex; flex-wrap:wrap; gap:2px 10px; align-items:center; }
+#mainc #todayFirst .g60-risk { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
 #mainc #todayFirst .g60-risk:empty { display:none; }
 html.term #mainc #todayFirst .g60-dev .g60-theatre { min-height:20px; color:var(--mute); }
 html.term #mainc #todayFirst .g60-dev .event-severity {
   color:var(--ed-gold); padding:0; border:0; background:none;
 }
-@media(min-width:1100px) {
+@media(min-width:1200px) {
   html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top) {
     grid-template-columns:minmax(310px,1fr) minmax(410px,1.48fr) minmax(320px,1fr);
     grid-template-rows:clamp(365px,42vh,465px);
@@ -237,45 +237,45 @@ html.term #mainc #todayFirst .g60-dev .event-severity {
   html.term[data-density="compact"] #mainc #todayFirst #g60List { overflow:auto; }
   html.term #mainc #todayFirst .today-changes-lead { max-height:none; }
 }
-@media(max-width:760px) {
+@media(max-width:839px) {
   html.term #mainc .today-head { gap:2px; }
-  html.term #mainc .today-head .today-cta { gap:5px; }
+  html.term #mainc .today-head .today-cta { gap:4px; }
   html.term #mainc #todayFirst .g60-k { min-height:32px; }
   html.term #mainc #todayFirst .g60-dev .g60-pin { min-block-size:32px; }
 }
-html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline:9px; }
+html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline:8px; }
 
 /* Permanent theatre panels and daily monitors */
 html.term .view[data-view="overview"] {gap:6px}
-.intel-board {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px}
-.intel-board h2 {grid-column:1/-1;margin:0;font:600 13px/1.45 var(--font-reading);color:var(--data);text-transform:uppercase;letter-spacing:.055em}
+.intel-board {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
+.intel-board h2 {grid-column:1/-1;margin:0;font:600 14px/1.35 var(--font-reading);color:var(--data);text-transform:uppercase;letter-spacing:.055em}
 html.term .intel-card {padding:0;margin:0;min-width:0}
-.intel-card header,.intel-body,.intel-levels,.intel-headlines {display:flex;align-items:center;gap:10px}
-.intel-card header {justify-content:space-between;background:var(--panel2);border-bottom:1px solid var(--line);padding:6px 10px}
-.intel-card h3 {font:600 16px/1.25 var(--font-reading);margin:0}
-.intel-card a {font-size:13px;color:var(--data);text-decoration:none}
+.intel-card header,.intel-body,.intel-levels,.intel-headlines {display:flex;align-items:center;gap:8px}
+.intel-card header {justify-content:space-between;background:var(--panel2);border-bottom:1px solid var(--line);padding:6px 8px}
+.intel-card h3 {font:600 16px/1.2 var(--font-reading);margin:0}
+.intel-card a {font-size:14px;color:var(--data);text-decoration:none}
 .intel-card h3 a {color:var(--ink);font:inherit}
 .intel-card a:hover {text-decoration:underline}
-.intel-body {padding:8px 10px}
+.intel-body {padding:8px 8px}
 .sea-photo {flex:none;width:clamp(68px,6vw,96px);aspect-ratio:1;border-radius:4px;background:url(sea-lanes.webp) left center/200% 100% no-repeat}
 [data-corridor=redsea] .sea-photo {background-position:right center}
 .intel-levels,.intel-headlines {align-items:stretch;flex-direction:column;gap:4px;min-width:0}
 .intel-levels {flex:0 0 137px;align-self:stretch;justify-content:center}
-.intel-levels a {display:flex;align-items:center;gap:5px;justify-content:space-between;min-height:23px}
+.intel-levels a {display:flex;align-items:center;gap:4px;justify-content:space-between;min-height:23px}
 .intel-levels a:has(.badge) {color:var(--ink)}
 .intel-levels .badge {font-size:11px;white-space:normal;text-align:center}
-.intel-headlines {flex:1;border-left:1px solid var(--line);padding-left:10px}
-.intel-headlines a {display:flex;gap:8px;justify-content:space-between;align-items:center;min-height:24px;line-height:1.4;color:var(--ink)}
+.intel-headlines {flex:1;border-left:1px solid var(--line);padding-left:8px}
+.intel-headlines a {display:flex;gap:8px;justify-content:space-between;align-items:center;min-height:24px;line-height:1.35;color:var(--ink)}
 .intel-headlines a+a {border-top:1px solid var(--line);padding-top:4px}
 .intel-headlines a span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .intel-headlines time {white-space:nowrap;font:12px var(--font-data);color:var(--mute)}
 #dossierFold > summary {padding:8px 12px;cursor:pointer;color:var(--data);font-size:14px}
 #dossierFold[open] > summary {border-bottom:1px solid var(--line)}
 html.term #mainc .view[data-view=overview] > :is(.today-pair,.today-utility) {content-visibility:visible;margin:0}
-@media(max-width:1080px){
+@media(max-width:1199px){
   .intel-board {grid-template-columns:1fr}
 }
-@media(max-width:580px){
+@media(max-width:599px){
   .intel-body {flex-wrap:wrap;gap:6px 12px}
   .intel-levels {flex:auto}
   .intel-headlines {flex:1 0 100%;border:0;padding:0}
@@ -283,29 +283,29 @@ html.term #mainc .view[data-view=overview] > :is(.today-pair,.today-utility) {co
   .intel-headlines a span {white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .intel-card header>a {white-space:nowrap}
 }
-html.term #mainc #intelBoard h3 a {color:var(--ink);font:600 16px/1.25 var(--font-reading)}
+html.term #mainc #intelBoard h3 a {color:var(--ink);font:600 16px/1.2 var(--font-reading)}
 html.term #mainc #intelBoard .intel-headlines a {color:var(--ink);font-size:14px}
 html.term #mainc #intelBoard .intel-levels a:has(.badge) {color:var(--mute);white-space:nowrap}
 html.term #mainc #intelBoard a:hover {color:var(--data)}
 .intel-levels {flex-basis:155px}
 html.term #mainc #todayStrip {min-height:0}
 html.term #mainc .view[data-view=overview] > .today-utility {grid-template-columns:minmax(0,1fr)}
-@media(min-width:1080px){
+@media(min-width:1200px){
   html.term #mainc .view[data-view=overview] > .today-utility {grid-template-columns:1.1fr 1.15fr 1fr}
   html.term #mainc .today-utility .today-section-head {flex-wrap:wrap;gap:4px 8px}
-  html.term #mainc .today-utility #rankMini .rrow {min-height:19px;line-height:1.25}
+  html.term #mainc .today-utility #rankMini .rrow {min-height:19px;line-height:1.2}
   html.term #mainc .today-utility #rankMini.is-expanded {overflow:auto;max-height:315px}
   html.term #mainc .today-utility #todayNext,html.term #mainc .today-utility #todayWatchlist {max-height:200px;overflow:auto}
 }
-@media(max-width:580px){
+@media(max-width:599px){
   .intel-levels {flex:auto}
 }
-@media(min-width:1100px){
+@media(min-width:1200px){
   html.term[data-density=compact] #mainc .pulse-grid {margin:0}
-  html.term[data-density=compact] #mainc #todayIdx tbody :is(td,th) {height:22px;line-height:1.2;padding-block:1px}
-  html.term[data-density=compact] #mainc .pulse-grid .today-section-head {min-height:33px;padding-block:3px}
+  html.term[data-density=compact] #mainc #todayIdx tbody :is(td,th) {height:22px;line-height:1.2;padding-block:2px}
+  html.term[data-density=compact] #mainc .pulse-grid .today-section-head {min-height:33px;padding-block:4px}
 }
-@media(max-width:760px){
+@media(max-width:839px){
   html.term[data-density=compact] #mainc #todayFirst #g60List {max-height:370px;overflow-y:auto}
   html.term[data-density=compact] #mainc #todayFirst #todayChanges {max-height:255px;overflow-y:auto}
   html.term[data-density=compact] #mainc #todayStrip #tsLights {grid-template-columns:repeat(3,minmax(0,1fr))}

@@ -16,7 +16,7 @@
   const COLLAPSED_ROWS = 6;
   const MAX_WIRE_CHANGES = 5;
   const GCC = new Set(["AE", "SA", "QA", "KW", "OM", "BH"]);
-  const collapsedRows = () => (window.matchMedia?.("(max-width: 760px)").matches ? 4 : COLLAPSED_ROWS);
+  const collapsedRows = () => (window.matchMedia?.("(max-width: 839px)").matches ? 4 : COLLAPSED_ROWS);
 
   const arr = v => (Array.isArray(v) ? v : []);
   const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -788,7 +788,7 @@
     const m = digestModel();
     const sec = (head, rows, empty) => `<h2>${esc(head)}</h2>${rows.length ? `<ul>${rows.map(r => `<li>${esc(r.text)}${r.url ? `<br><a href="${esc(r.url)}">${esc(r.url)}</a>` : ""}</li>`).join("")}</ul>` : `<p>${esc(empty)}</p>`}`;
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MENA Monitor digest</title>
-      <style>body{font:13px/1.45 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:18px}h2{font-size:13px;letter-spacing:.06em;margin:18px 0 6px;border-bottom:1px solid #999}ul{padding-left:18px}li{margin:4px 0}a{color:#111;word-break:break-all;font-size:11px}p{margin:4px 0}</style></head>
+      <style>body{font:14px/1.35 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:20px}h2{font-size:14px;letter-spacing:.06em;margin:16px 0 6px;border-bottom:1px solid #999}ul{padding-left:16px}li{margin:4px 0}a{color:#111;word-break:break-all;font-size:11px}p{margin:4px 0}</style></head>
       <body><h1>${esc(m.title)}</h1><p>Generated ${esc(m.generated)}. Desk-derived lines are marked Automated with the date of the underlying run.</p>
       ${sec("Changes", m.lines.changes, "No material change.")}${sec("Top 5 events", m.lines.events, "No events in the period.")}${sec("Next 7 days", m.lines.next, "No dated items in the next 7 days.")}${sec("My watchlist", m.lines.watch, "No hits or watchlist is empty.")}</body></html>`;
   }
