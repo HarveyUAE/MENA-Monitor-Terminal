@@ -1,7 +1,9 @@
 """Tests for publication attribution, source adapters and retained results."""
+import json
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
+from fetch_feeds import Holds, moderation_url, title_key
 from refresh_research import (
     PUBLISHERS, collect_publisher, date_stamp, html_records, publication, rss_records,
 )
@@ -66,17 +68,63 @@ class ResearchPublications(unittest.TestCase):
         doha = b"""<div class="post-type-item"><a class="learn-more" href="/publication/b/"></a>
           <span class="author">Advancing Sudan peace talks</span><span class="date">November 26, 2026</span>
           <span class="category">Issue Brief</span></div>"""
-        chatham = b"""<main><article class="teaser--default"><a class="teaser__link" href="/2026/11/c"></a>
-          <h3>Iraq energy investments</h3><p class="c-label">Research paper</p>
-          <time datetime="2026-11-24T12:00:00Z">24 November 2026</time></article></main>"""
-        for publisher, payload, kind in ((MEI, mei, "Policy Memo"), (DOHA, doha, "Issue Brief"), (CHATHAM, chatham, "Research paper")):
+        for publisher, payload, kind in ((MEI, mei, "Policy Memo"), (DOHA, doha, "Issue Brief")):
             with self.subTest(publisher=publisher.name):
                 state, rows = collect_publisher(publisher, [], {}, NOW, lambda _url: payload)
                 self.assertEqual(state["count"], 1)
                 self.assertEqual(rows[0]["kind"], kind)
-                if publisher != CHATHAM:
-                    self.assertNotIn("publishedAt", rows[0])
+                self.assertNotIn("publishedAt", rows[0])
         self.assertEqual(date_stamp("not the date"), ("", ""))
+
+    def test_google_news_publisher_keeps_only_its_own_publication_pages(self):
+        def item(gid, title, outlet="Chatham House", day="24 Nov 2026"):
+            return (f"<item><title>{title} - {outlet}</title><link>https://news.google.com/rss/articles/{gid}?oc=5</link>"
+                    f"<pubDate>{day} 12:00:00 GMT</pubDate></item>")
+
+        payload = ("<rss><channel>" + item("a", "Iraq energy investments") + item("b", "Iraq report annex")
+                   + item("g", "Iraq report | Summary") + item("h", "Iraq in 2020", day="14 Oct 2020")
+                   + item("c", "Iraq reconstruction events") + item("d", "Iraq elsewhere") + item("e", "Iraq copied", "Another Site")
+                   + item("f", "Nigerian elections") + "</channel></rss>").encode()
+        site = "https://www.chathamhouse.org"
+        links = {"a": site + "/2026/11/c", "b": site + "/2026/11/report/acknowledgments", "c": site + "/events/iraq",
+                 "d": "https://elsewhere.test/2026/11/d"}
+        asked = []
+
+        def find(rows, known, **_limits):
+            asked.append(([row["url"].split("/")[-1][0] for row in rows], known))
+            return links
+
+        state, rows = collect_publisher(CHATHAM, [], {}, NOW, lambda _url: payload, find=find)
+        self.assertEqual([row["url"] for row in rows], [site + "/2026/11/c"])
+        self.assertEqual(rows[0]["title"], "Iraq energy investments")
+        self.assertEqual(rows[0]["date"], "2026-11-24")
+        self.assertEqual(state["status"], "checked")
+        self.assertCountEqual(asked[0][0], "abcd")
+        # The next run reuses the addresses already found.
+        collect_publisher(CHATHAM, rows, state, NOW, lambda _url: payload, find=find)
+        self.assertEqual(asked[1][1], links)
+        # Refused lookups are not a successful check, even with one remembered link. Rows and addresses stay.
+        before = {**state, "links": {"a": links["a"]}}
+        failed, kept = collect_publisher(CHATHAM, rows, before, NOW + timedelta(hours=2), lambda _url: payload,
+                                         find=lambda _rows, known, **_limits: known)
+        self.assertEqual((failed["status"], failed["links"], kept), ("retained", before["links"], rows))
+        self.assertEqual(failed["lastSuccessfulCheck"], state["lastSuccessfulCheck"])
+        # The publisher's own earlier record outranks Google's date and kind.
+        own = {**rows[0], "date": "2026-11-20", "kind": "Expert comment"}
+        self.assertEqual(collect_publisher(CHATHAM, [own], state, NOW, lambda _url: payload, find=find)[1], [own])
+        # A held address appears nowhere in this public file, whether the check succeeds or fails.
+        for lookup in (find, lambda *_args, **_limits: {}):
+            state_held, rows_held = collect_publisher(CHATHAM, rows, state, NOW, lambda _url: payload,
+                                                      holds={moderation_url(links["a"])}, find=lookup)
+            self.assertNotIn(links["a"], json.dumps([state_held, rows_held]))
+        # The same when only its title is held: it is not looked up, and a remembered address is not carried forward.
+        holds = Holds()
+        holds.titles = {title_key("Iraq reconstruction events")}
+        state_held, _ = collect_publisher(CHATHAM, rows, {}, NOW, lambda _url: payload, holds=holds, find=find)
+        self.assertNotIn("c", asked[-1][0])
+        state_held, _ = collect_publisher(CHATHAM, rows, state, NOW, lambda _url: payload, holds=holds,
+                                          find=lambda *_args, **_limits: {})
+        self.assertEqual(state_held["links"], {"a": links["a"]})
 
     def test_metadata_rejects_external_hosts_and_bad_dates(self):
         self.assertIsNone(publication(MEI, ("Iran", "https://elsewhere.test/article", "2026-11-05", "Analysis", "")))

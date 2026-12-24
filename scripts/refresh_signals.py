@@ -120,6 +120,10 @@ def collect(key, raw, now):
     return sorted(rows, key=lambda x: x["at"], reverse=True)
 
 
+# EIA has refused clients that name no contact address since 18 December 2026 (HTTP 403).
+USER_AGENT = "MENA-Monitor/1.0 (+https://harveyuae.github.io/MENA-Monitor-Terminal/)"
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
@@ -127,7 +131,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def read(url):
     # Only fixed HTTPS endpoints above. Do not follow a publisher to another host.
-    req = Request(url, headers={"User-Agent": "MENA-Monitor/1.0"})
+    req = Request(url, headers={"User-Agent": USER_AGENT})
     with build_opener(NoRedirect()).open(req, timeout=15) as response:
         return read_capped(response, 2_000_000)
 
