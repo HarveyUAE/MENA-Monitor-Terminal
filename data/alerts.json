@@ -1,6 +1,99 @@
 {
- "generated": "2026-12-24T11:45:50Z",
+ "generated": "2026-12-24T11:49:07Z",
  "alerts": [
+  {
+   "key": "bc38dcabf1",
+   "eventId": "bc38dcabf1",
+   "title": "Baghdad and Erbil remain divided over Kurdistan’s share of Iraq’s 2027 budget",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T11:46:43Z",
+   "updated": "2026-12-24T11:46:43Z",
+   "url": "https://www.iraqinews.com/iraq/baghdad-and-erbil-remain-divided-over-kurdistans-share-of-iraqs-2027-budget/"
+  },
+  {
+   "key": "c42498e6a0",
+   "eventId": "c42498e6a0",
+   "title": "Israeli rabbi proposes ‘horrific massacre’ of French people to drive Islam out of France",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "FR",
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T11:46:08Z",
+   "updated": "2026-12-24T11:46:08Z",
+   "url": "https://www.middleeasteye.net/news/israeli-rabbi-proposes-horrific-massacre-french-people-drive-islam-out-france"
+  },
+  {
+   "key": "dc6a99afd2",
+   "eventId": "dc6a99afd2",
+   "title": "Turkiye begins transfer of Russian S-400 missile systems",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "TR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T11:04:58Z",
+   "updated": "2026-12-24T11:43:44Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss"
+  },
   {
    "key": "dcd9d85abf",
    "eventId": "dcd9d85abf",
@@ -66,7 +159,7 @@
    "key": "20ba00d83b",
    "eventId": "20ba00d83b",
    "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
-   "theatre": "gulf",
+   "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "OM",
@@ -129,7 +222,7 @@
    "eventId": "1650fb2409",
    "title": "Israel sets up first security outpost near Egyptian border",
    "theatre": "levant",
-   "tag": "Politics",
+   "tag": "Other",
    "countries": [
     "EG",
     "IL"
@@ -252,7 +345,7 @@
    "key": "aab8fa67ad",
    "eventId": "aab8fa67ad",
    "title": "UK agency reports deaths, injuries after tanker attacked off Oman",
-   "theatre": "gulf",
+   "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "GB",
@@ -378,7 +471,7 @@
    "eventId": "a41d3b363a",
    "title": "Egypt refuses entry to hundreds approved for urgent medical evacuation from Gaza",
    "theatre": "levant",
-   "tag": "Humanitarian",
+   "tag": "Other",
    "countries": [
     "EG",
     "PS"
@@ -439,7 +532,7 @@
    "key": "221f99d58e",
    "eventId": "221f99d58e",
    "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
-   "theatre": "iran",
+   "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "IQ",
@@ -468,9 +561,9 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
   },
   {
-   "key": "e145003822",
-   "eventId": "e145003822",
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "key": "adaf666f41",
+   "eventId": "8f4881db3f",
+   "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -479,25 +572,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
+    "status": "confirmed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
+     "Asharq Al-Awsat",
      "Reuters"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 4,
-    "label": "Claim, not confirmed"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-23T22:49:54Z",
+   "first": "2026-12-23T15:04:37Z",
    "updated": "2026-12-24T10:53:02Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
+   "url": "https://english.aawsat.com/node/5356305"
   },
   {
    "key": "52460e584a",
@@ -688,7 +781,7 @@
    "eventId": "3c6efd1dc4",
    "title": "Gaza’s last specialist children’s hospital faces closure within 24 hours",
    "theatre": "levant",
-   "tag": "Humanitarian",
+   "tag": "Other",
    "countries": [
     "PS"
    ],
@@ -834,96 +927,6 @@
    "first": "2026-12-24T10:18:49Z",
    "updated": "2026-12-24T10:18:49Z",
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/"
-  },
-  {
-   "key": "f5ec12c38f",
-   "eventId": "f5ec12c38f",
-   "title": "Oil prices, corporate flows push rupee to sharpest weekly fall in sixteen",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:07:48Z",
-   "updated": "2026-12-24T10:07:48Z",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPLWh6WUc0YzFZOERlTktPVXQwWTFwelJZdXcxTGwyLXgxRzBrNUxwanZuekZMazNoZ1JLZ09UQ3NnYTNnR1B3X1JUQkctMTVGMmpYMEV2by1OMnN0aHRYZkJqUHVNanRrOFJFcXB1NWhWbmFaVFRrVnk4SGpQRG1iS2ZmWmN0QU0xRkVKV3Uyby1xcnFibmtvUkRvWkZuSFI0dUN5VGFjZldLZEgzemc?oc=5"
-  },
-  {
-   "key": "d0ff18c8ab",
-   "eventId": "d0ff18c8ab",
-   "title": "Iran says it has shot down 60 US Reaper drones",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:58:29Z",
-   "updated": "2026-12-24T09:58:29Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-it-has-shot-down-60-us-reaper-drones"
-  },
-  {
-   "key": "321986a330",
-   "eventId": "2f1be64f6a",
-   "title": "UKMTO #267 · Attack · Gulf of Oman",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T09:44:06Z",
-   "updated": "2026-12-24T09:56:38Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
   }
  ]
 }
