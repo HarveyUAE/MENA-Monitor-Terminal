@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-24T04:00:49Z",
+ "generated": "2026-12-24T04:16:04Z",
  "alerts": [
+  {
+   "key": "444d1468d7",
+   "eventId": "4a15354001",
+   "title": "Iraq's southern oil exports continue despite attacks, sources say",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Zawya",
+     "Kurdistan24"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "Unnamed sources",
+    "independentCount": 3,
+    "label": "Attributed to Unnamed sources, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T13:57:56Z",
+   "updated": "2026-12-24T04:08:00Z",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQeDk5dkdkeWRrdURGT1duVHBDamJIX0h4WEU1RHBzYmVGc05rV3ZLVlJBT3RrcUc1eVBpR0NfNUxyNW5GbmkxVXZJdDItLWRKMUxUbUtTalQ0T0p0MXJERC16d0ptLXpWY2FvM1F6OGVJNnNuWjNIX20tdWtsa04ySUJxaS13VGRVYnYyWlVXbkl0TDF0YTZ2RTg4VW05VDljSzVQYw?oc=5"
+  },
   {
    "key": "6846a92948",
    "eventId": "6846a92948",
@@ -62,7 +94,7 @@
    "url": "https://www.aa.com.tr/en/middle-east/14-netanyahu-supporters-arrested-during-riots-in-southern-israel/4169291"
   },
   {
-   "key": "a1a343161c",
+   "key": "adaf666f41",
    "eventId": "8f4881db3f",
    "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
    "theatre": "gulf",
@@ -77,22 +109,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Khaleej Times"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 3,
+    "label": "Confirmed by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-23T10:05:00Z",
+   "first": "2026-12-23T15:04:37Z",
    "updated": "2026-12-24T03:25:51Z",
    "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
   },
@@ -156,35 +188,6 @@
    "first": "2026-12-24T02:24:41Z",
    "updated": "2026-12-24T02:24:41Z",
    "url": "https://gulfnews.com/world/mena/trump-threatens-to-finish-off-iran-says-tehran-regime-is-at-the-end-of-the-line-1.500794580"
-  },
-  {
-   "key": "05ac675b9c",
-   "eventId": "05ac675b9c",
-   "title": "Yemen’s Houthis shell Taiz neighborhoods as airstrikes target their positions",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T02:04:06Z",
-   "updated": "2026-12-24T02:04:06Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-shell-taiz-neighborhoods-as-airstrikes-target-their-positions/4169285"
   },
   {
    "key": "8771c5ad63",
@@ -340,37 +343,6 @@
    "first": "2026-12-23T11:59:56Z",
    "updated": "2026-12-23T20:59:38Z",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
-  },
-  {
-   "key": "444d1468d7",
-   "eventId": "4a15354001",
-   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T13:57:56Z",
-   "updated": "2026-12-23T20:47:12Z",
-   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
   },
   {
    "key": "1de1ff4140",
@@ -936,6 +908,38 @@
    "first": "2026-12-23T14:33:15Z",
    "updated": "2026-12-23T14:33:15Z",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
+  },
+  {
+   "key": "fff11df363",
+   "eventId": "fff11df363",
+   "title": "Türkiye, Saudi Arabia seek closer defense ties through joint production",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "TR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News",
+     "The New Arab"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T06:36:00Z",
+   "updated": "2026-12-23T13:28:59Z",
+   "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
   }
  ]
 }
