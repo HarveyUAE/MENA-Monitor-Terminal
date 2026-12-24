@@ -1,82 +1,44 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T23:30:39Z",
- "expiresAt": "2026-12-24T02:30:39Z",
+ "generatedAt": "2026-12-24T00:30:43Z",
+ "expiresAt": "2026-12-24T03:30:43Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Gaza deployment schedule and Israeli border outpost",
+   "headline": "Maritime Tensions Rise Following Tanker Incidents",
    "what": {
-    "text": "Al Jazeera reports an official stated an international force will deploy to Gaza by February, while Anadolu Agency reports Israel began establishing a security outpost in the Negev near Egypt.",
+    "text": "Shafaq News reports that Qatar has accused Iran of targeting the Al Shamal LNG carrier.",
     "refs": [
-     0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "A coordinated deployment could alter border security enforcement if regional governments agree on operating mandates along the frontier.",
+    "text": "If regional friction expands following maritime strikes, commercial shipping corridors and regional energy flows could experience heightened security measures and operational disruption.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "watch": {
-    "text": "Official decisions from regional border authorities on deployment logistics will indicate whether the February timeline is feasible.",
+    "text": "Watch for further official statements from regional foreign ministries or maritime authorities regarding navigation security.",
     "refs": [
-     0,
-     2
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Gulf oil exports and Strait of Hormuz shipping risks",
-   "what": {
-    "text": "Gulf News reports Gulf oil exports recovered despite tanker attacks, while IRNA reported the IRGC stated two more oil tankers caught fire after hitting sea mines in the Strait of Hormuz.",
-    "refs": [
-     1,
-     3
-    ]
-   },
-   "why": {
-    "text": "Recurring attacks could increase maritime insurance premiums and freight rates if passage through the Strait of Hormuz remains hazardous for commercial tankers.",
-    "refs": [
-     1,
-     3
-    ]
-   },
-   "watch": {
-    "text": "Subsequent damage assessments by maritime authorities or insurer advisory notices on Hormuz transit will test navigation conditions.",
-    "refs": [
-     1,
-     3
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-begins-establishing-first-security-outpost-in-negev-near-egyptian-border-report/4169252",
-   "title": "Israel begins establishing first security outpost in Negev near Egyptian border: Report",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T22:13:25Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-foreign-ministry-condemns-attack-qatari-lng-tanker",
+   "title": "Palestinian Foreign Ministry condemns attack on Qatari LNG tanker",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-23T23:45:19Z"
   },
   {
-   "url": "https://gulfnews.com/business/energy/gulf-oil-exports-recover-despite-tanker-attacks-but-hormuz-shipping-comes-at-a-price-1.500793699",
-   "title": "Gulf oil exports recover despite tanker attacks — but Hormuz shipping comes at a price",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-23T22:12:00Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/23/international-force-to-deploy-to-gaza-by-february-board-of-peace-official?traffic_source=rss",
-   "title": "International force to deploy to Gaza by February: Board of Peace official",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-23T21:43:13Z"
-  },
-  {
-   "url": "https://en.irna.ir/news/86357761/Two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-Strait",
-   "title": "Two more oil tankers catch fire after hitting sea mines in Strait of Hormuz: IRGC",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-23T20:59:38Z"
+   "url": "https://shafaq.com/en/Middle-East/Qatar-accuses-Iran-of-targeting-Al-Shamal-LNG-carrier",
+   "title": "Qatar accuses Iran of targeting Al Shamal LNG carrier",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-23T21:29:09Z"
   }
  ]
 }
