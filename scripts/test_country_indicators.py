@@ -1,3 +1,4 @@
+import io
 import json
 from pathlib import Path
 
@@ -48,3 +49,14 @@ def test_published_file_matches_the_collector():
     assert doc["version"] == 1 and set(doc["indicators"]) == set(ind.INDICATORS)
     for row in doc["indicators"].values():
         assert set(row["values"]) <= set(ind.CODES)
+
+
+def test_requests_do_not_claim_to_be_a_browser(monkeypatch):
+    seen = []
+
+    class Reply(io.BytesIO):
+        headers = {}
+
+    monkeypatch.setattr(ind, "open_url", lambda request, timeout: seen.append(request) or Reply(b"{}"))
+    ind.fetch("indicators")
+    assert not seen[0].has_header("User-agent")
