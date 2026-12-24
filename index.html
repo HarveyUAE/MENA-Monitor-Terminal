@@ -42,7 +42,9 @@ if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && wind
 <link rel="alternate" type="application/atom+xml" title="MENA Monitor: material events and the daily brief" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b1928%22/%3E%3Cpath d=%22M5 22l7-8 5 5 10-11%22 stroke=%22%234fc3cf%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
-<script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split(/[\/?]/)[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)})()</script>
+<script>/* Boot view: the Today section is visible in the markup. A deep link to another view hides it before first paint, so no late unhide shifts the page. route() clears the flag. */(function(){var r=location.hash.slice(1).split(/[\/?]/)[0];if(r&&r!=="overview"&&/^(map|following|signals|situation|alerts|scenarios|scorecards|markets|event|wires|brief|reports|tv|review|theatres|exposure|countries|method|ask|commodities|sources|country|lenses)$/.test(r))document.documentElement.setAttribute("data-boot-view",r)
+/* The first headlines, in a file of about 2 KB (scripts/top_stories.mjs), are asked for before anything else. */
+else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})})()</script>
 <style>html[data-boot-view] .view[data-view="overview"],html[data-boot-view] .terminal-foot{display:none!important}</style>
 <script>(function(){try{var s=localStorage.getItem("color-scheme")||"dark";if(s==="light"||s==="dark"||s==="terminal"){document.querySelector('meta[name="color-scheme"]').content=s==="terminal"?"dark":s;if(s==="terminal")document.documentElement.dataset.skin="terminal";document.documentElement.dataset.theme=s==="terminal"?"dark":s}var dn=localStorage.getItem("menaDensity");if(dn==='"comfy"'||dn==="comfy")delete document.documentElement.dataset.density;}catch(e){}})()</script>
 <script>
@@ -692,6 +694,24 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
       <p class="desk-caption"><span id="gulfCount"></span>Severity 3–5 · Last 36 hours</p>
       <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
+      <script>/* Headlines while the full wire downloads. renderGulf60() replaces them with the same rows in full. Text is set as
+        text, links stay inside the site, and a copy more than two hours old is not shown as current. */
+      (window.menaTop||Promise.resolve()).then(function(top){
+        var list=document.getElementById("g60List"),now=Date.now();
+        if(!list||(window.MenaEvents&&window.MenaEvents.ready())||!top||top.version!==1||!Array.isArray(top.rows)||!(now-Date.parse(top.lastSuccessfulCheck)<72e5))return;
+        var add=function(tag,cls,text,to){var el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;to.appendChild(el);return el};
+        var rows=document.createDocumentFragment();
+        top.rows.forEach(function(row,i){
+          var min=(now-Date.parse(row.last))/6e4;
+          if(!row.title||!/^#(event\/|wires)/.test(row.href||"")||!(min<2160))return;
+          var li=add("li","g60-dev is-early"+(i?" is-compact":""),"",rows);li.dataset.eventId=row.id; // focus stays on the story when the full row replaces it
+          var link=add("a","g60-t",row.title,add("h3","g60-head","",li));link.setAttribute("href",row.href);
+          var age=add("time","g60-age",min<60?Math.max(1,Math.round(min))+"m":min<1440?Math.round(min/60)+"h":new Date(row.last).toLocaleDateString("en-GB",{day:"numeric",month:"short"}),li);
+          age.dateTime=row.last;age.setAttribute("aria-hidden","true");
+          if(!row.confirmed)add("span","g60-ev","Unconfirmed",li).title="Details load with the full wire.";
+        });
+        if(rows.childNodes.length){list.replaceChildren(rows);list.setAttribute("aria-busy","false")}
+      }).catch(function(){})</script>
     </section>
 
     <section class="card today-map" aria-label="Explore the regional map">
@@ -5264,6 +5284,8 @@ function nextCheck(row,shownLinks){
 function renderGulf60(){
   const list=$("g60List");if(!list)return;
   const source=window.MenaEvents;
+  // The early headlines stay until the full wire is ready.
+  if(!source?.ready()&&list.querySelector(".is-early"))return;
   const rows=g60Rows();
   $("gulfCount").textContent=rows.length?rows.length+(rows.length===1?" story":" stories")+" · ":"";
   // Keep alternate reporting accessible where the incident was first shown.

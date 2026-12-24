@@ -1,0 +1,73 @@
+// The first headlines on Today come from data/top.json while the full wire is still downloading, and the full wire then
+// takes over without dropping or reordering them. Usage: node tests/first_headlines_smoke.mjs [baseUrl]
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import {modules, topStories} from '../scripts/top_stories.mjs';
+const require = createRequire(import.meta.url);
+let chromium; try { ({chromium} = require('playwright')); } catch { ({chromium} = require('/opt/node-tools/node_modules/playwright/index.js')); }
+const base = new URL(process.argv[2] || 'http://localhost:8765/');
+let failed = 0;
+const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) failed++; };
+// The data files are dated: the page clock is set 15 minutes after the feed was checked.
+const feed = JSON.parse(readFileSync(new URL('../data/feed.json', import.meta.url), 'utf8'));
+const now = Date.parse(feed.lastSuccessfulCheck) + 15 * 60e3;
+const top = topStories(feed, modules(), now);
+const browser = await chromium.launch();
+
+async function open(body, {hash = '', hold = true, late = 0} = {}) {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}});
+  const seen = {errors: [], asked: false};
+  let release; const held = new Promise(resolve => { release = resolve; });
+  page.on('pageerror', e => seen.errors.push(e.message));
+  await page.clock.install({time: now});
+  await page.route(u => u.origin !== base.origin, r => r.abort());
+  await page.route('**/data/top.json*', async r => { seen.asked = true; await new Promise(done => setTimeout(done, late)); return body ? r.fulfill({json: body}) : r.fulfill({status: 404, body: ''}); });
+  await page.route('**/data/feed.json*', async r => { if (hold) await held; await r.continue(); });
+  await page.goto(base.href + hash, {waitUntil: 'commit'});
+  return {page, seen, release};
+}
+const titles = page => page.locator('#g60List .g60-t').allTextContents();
+const expected = top.rows.map(row => row.title);
+
+let {page, seen, release} = await open(top);
+const early = await page.waitForSelector('#g60List .is-early', {timeout: 10000}).then(() => titles(page), () => []);
+check(early.length > 0 && early.join('|') === expected.join('|'), `${early.length} headlines show before the full wire has arrived`);
+await page.waitForFunction(() => window.MenaEvents && document.readyState === 'complete');
+await page.waitForTimeout(800);
+check((await titles(page)).join('|') === expected.join('|'), 'they stay while the rest of the page starts');
+const href = await page.locator('#g60List .g60-t').first().getAttribute('href');
+check(href === top.rows[0].href && href.startsWith('#event/'), 'each opens inside the site');
+const third = await page.locator('#g60List .g60-t').nth(2).evaluate(el => { el.focus(); return el.textContent; });
+release();
+await page.waitForFunction(() => !document.querySelector('#g60List .is-early') && document.querySelector('#g60List .g60-dev'), null, {timeout: 20000});
+check((await titles(page)).join('|') === expected.join('|'), 'the full wire replaces them with the same stories in the same order');
+check(await page.evaluate(() => document.activeElement?.closest('#g60List li')?.querySelector('.g60-t')?.textContent) === third, 'keyboard focus stays on the same story');
+check(!seen.errors.length, 'no script errors' + (seen.errors.length ? ': ' + seen.errors.join(' | ') : ''));
+await page.close();
+
+({page, seen, release} = await open(top, {late: 2000}));
+check(await page.waitForSelector('#g60List .is-early', {timeout: 8000}).then(() => true, () => false), 'headlines that arrive after the page has started still show');
+await page.close();
+
+const hostile = {...top, rows: [
+  {...top.rows[0], title: '<img src=x onerror=window.hit=1>'}, {...top.rows[0], title: 'Off site', href: 'https://example.org/'},
+  {...top.rows[0], title: 'Script', href: 'javascript:window.hit=1'}, {...top.rows[0], title: 'Old', last: new Date(now - 40 * 36e5).toISOString()}]};
+({page, seen, release} = await open(hostile));
+await page.waitForSelector('#g60List .is-early');
+check((await titles(page)).join('|') === hostile.rows[0].title && !await page.locator('#g60List img').count(), 'markup is shown as text; outside links and old stories are left out');
+await page.close();
+
+for (const [name, body] of [['a copy more than two hours old', {...top, lastSuccessfulCheck: new Date(now - 3 * 36e5).toISOString()}], ['a missing file', null]]) {
+  ({page, seen, release} = await open(body));
+  await page.waitForFunction(() => window.MenaEvents && document.readyState === 'complete');
+  await page.waitForTimeout(500);
+  check(!await page.locator('#g60List .is-early').count(), `${name} is not shown`);
+  release();
+  check(await page.waitForSelector('#g60List .g60-dev', {timeout: 20000}).then(() => true, () => false), 'and the full wire still fills the list');
+  await page.close();
+}
+({page, seen} = await open(top, {hash: '#markets', hold: false}));
+await page.waitForFunction(() => window.MenaEvents && document.readyState === 'complete');
+check(!seen.asked, 'a direct visit to another page does not ask for it');
+await browser.close();
+process.exit(failed ? 1 : 0);
