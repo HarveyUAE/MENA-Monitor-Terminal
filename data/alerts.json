@@ -1,6 +1,161 @@
 {
- "generated": "2026-12-24T11:31:07Z",
+ "generated": "2026-12-24T11:45:50Z",
  "alerts": [
+  {
+   "key": "dcd9d85abf",
+   "eventId": "dcd9d85abf",
+   "title": "Iran warns US and Israel of ‘painful and regrettable’ response against further attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T11:39:54Z",
+   "updated": "2026-12-24T11:39:54Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-warns-us-and-israel-painful-and-regrettable-response-against"
+  },
+  {
+   "key": "4a5eb5bafc",
+   "eventId": "4a5eb5bafc",
+   "title": "Iraq Rules Out Its Territory as Launch Point for Oil Tanker Attacks",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T11:37:22Z",
+   "updated": "2026-12-24T11:37:22Z",
+   "url": "https://yemenonline.info/middle-east/14975"
+  },
+  {
+   "key": "20ba00d83b",
+   "eventId": "20ba00d83b",
+   "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
+   "theatre": "gulf",
+   "tag": "Shipping",
+   "countries": [
+    "OM",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T08:27:00Z",
+   "updated": "2026-12-24T11:34:50Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
+  },
+  {
+   "key": "dbfa80f929",
+   "eventId": "dbfa80f929",
+   "title": "Assassinated Iranian chemist worked on covert nuclear, missile programs, documents show",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T21:34:00Z",
+   "updated": "2026-12-24T11:34:43Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919248"
+  },
+  {
+   "key": "1650fb2409",
+   "eventId": "1650fb2409",
+   "title": "Israel sets up first security outpost near Egyptian border",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T10:22:18Z",
+   "updated": "2026-12-24T11:30:46Z",
+   "url": "https://www.hurriyetdailynews.com/israel-sets-up-first-security-outpost-near-egyptian-border-230956"
+  },
   {
    "key": "036a21af90",
    "eventId": "036a21af90",
@@ -124,6 +279,37 @@
    "url": "https://www.aa.com.tr/en/middle-east/uk-agency-reports-deaths-injuries-after-tanker-attacked-off-oman/4169875"
   },
   {
+   "key": "df19c140ac",
+   "eventId": "df19c140ac",
+   "title": "U.K. Branch of Iranian Bank Seeks Administration After Sanctions",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "GB",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Wall Street Journal"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "Sanctions",
+   "first": "2026-12-24T11:09:00Z",
+   "updated": "2026-12-24T11:09:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOc0lBZGUzX0kzNGFpWjJtYnFkZnNSbE5GNV81TTRuYWdlY1RfM3huNzFVX1ZpZlcySmZ2VmpacFNoUEJPWmJGU29LaDROZFlId2pIVjhvaDFoN3pWVHpzTGFTYXJ5MmN2ZVNLZENqMmRtSWxCS1NVRGZfaFduMFZaMmhzekNxS1k3VWp1VFdCalU0Q1czWlczbnpBUUtLSDJfN3c?oc=5"
+  },
+  {
    "key": "8432b03c81",
    "eventId": "8432b03c81",
    "title": "Iran claims to destroy US drone boat in Hormuz",
@@ -218,6 +404,38 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/egypt-refuses-entry-hundreds-approved-urgent-medical-evacuation-gaza-0"
   },
   {
+   "key": "699601549e",
+   "eventId": "699601549e",
+   "title": "Sudan accuses Ethiopia of cross-border drone strikes firing seven missiles",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Sudan",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T10:53:31Z",
+   "updated": "2026-12-24T10:53:31Z",
+   "url": "https://www.egyptindependent.com/sudan-accuses-ethiopia-of-cross-border-drone-strikes-firing-seven-missiles/"
+  },
+  {
    "key": "221f99d58e",
    "eventId": "221f99d58e",
    "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
@@ -250,9 +468,9 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
   },
   {
-   "key": "adaf666f41",
-   "eventId": "8f4881db3f",
-   "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
+   "key": "e145003822",
+   "eventId": "e145003822",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -261,25 +479,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
+    "status": "claimed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
+     "Al Jazeera English",
      "Reuters"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 1,
     "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-23T15:04:37Z",
+   "first": "2026-12-23T22:49:54Z",
    "updated": "2026-12-24T10:53:02Z",
-   "url": "https://english.aawsat.com/node/5356305"
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
   },
   {
    "key": "52460e584a",
@@ -311,42 +529,6 @@
    "first": "2026-12-24T10:21:30Z",
    "updated": "2026-12-24T10:52:55Z",
    "url": "https://www.middleeasteye.net/news/gaza-christmas-grief-christians"
-  },
-  {
-   "key": "dbcd88b7e7",
-   "eventId": "dbcd88b7e7",
-   "title": "Middle East conflict update for UAE residents: Trump, Iran, tanker attacks and Israel strikes",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "OM",
-    "AE",
-    "GB",
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T16:56:03Z",
-   "updated": "2026-12-24T10:47:40Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
   },
   {
    "key": "cfa6f37808",
@@ -411,37 +593,6 @@
    "url": "https://www.haaretz.com/west-bank/2026-12-24/ty-article/.premium/idf-west-bank-chief-ashamed-of-failure-to-curb-settler-attacks-on-palestinians/000001a2-a773-da91-afeb-efff32090000"
   },
   {
-   "key": "538541ac6d",
-   "eventId": "538541ac6d",
-   "title": "Russia expects to finalize military bases deal with Syria soon",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "RU",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:40:25Z",
-   "updated": "2026-12-24T10:40:25Z",
-   "url": "https://www.hurriyetdailynews.com/russia-expects-to-finalize-military-bases-deal-with-syria-soon-230958"
-  },
-  {
    "key": "5eed93f582",
    "eventId": "5eed93f582",
    "title": "Iraq’s Hezbollah Brigades Prepare for Possible Military Escalation, Source Tells Kurdistan24",
@@ -472,37 +623,6 @@
    "first": "2026-12-24T10:36:51Z",
    "updated": "2026-12-24T10:36:51Z",
    "url": "https://www.kurdistan24.net/en/story/962491/iraqs-hezbollah-brigades-prepare-for-possible-military-escalation-source-tells-kurdistan24"
-  },
-  {
-   "key": "af3e354a4b",
-   "eventId": "af3e354a4b",
-   "title": "Macron pledges efforts to facilitate Gaza aid, halt Israeli occupiers' expansion",
-   "theatre": "levant",
-   "tag": "Humanitarian",
-   "countries": [
-    "FR",
-    "IL",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:33:26Z",
-   "updated": "2026-12-24T10:33:26Z",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU1VnX3pCaFM2WVNKQ0NYc1ZqUnpMbVVoRXprb3hrNHlMSTNiQzhPMEYtQ2ZNdkZ6VUY5TGFPNkVSaHBib3FScWR1dExIRWpsNHhsQXFxZzhSWC1VZkdBV1ZhcHA1aDFBelFmM3N3YU1qdDRpc0V0SXBEU0JqU3B1YkY2MTAzX09EdnFBUEJncWJIYUpZTjhxdVBPOG4yWFk1MFpPYkgtYUNxY3N2TWRldEZrcFFRTkV1RWc?oc=5"
   },
   {
    "key": "d3b5a6f593",
@@ -625,8 +745,8 @@
    "url": "https://www.theguardian.com/world/ng-interactive/2026/dec/24/shelter-water-health-food-security-disaster-data-israel-aid-gaza"
   },
   {
-   "key": "6a47c23b05",
-   "eventId": "6a47c23b05",
+   "key": "d4882464e5",
+   "eventId": "d4882464e5",
    "title": "Israeli Strike Kills 2 in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
@@ -634,25 +754,24 @@
     "IL",
     "PS"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Shafaq News"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-23T17:56:28Z",
+   "first": "2026-12-24T10:20:19Z",
    "updated": "2026-12-24T10:20:19Z",
    "url": "https://english.aawsat.com/node/5356418"
   },
@@ -799,139 +918,12 @@
     "independentCount": 2,
     "label": "Official record"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T09:44:06Z",
    "updated": "2026-12-24T09:56:38Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
-  },
-  {
-   "key": "6a7e491d03",
-   "eventId": "6a7e491d03",
-   "title": "Attacks hit Gaza and Saudi Arabia as Christmas celebrations start, and other Mideast news",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:55:00Z",
-   "updated": "2026-12-24T09:55:00Z",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUEJIalBXdkdSVjNiZXY5US1rUUpKSVVmdFl6RGZqTHN1QVFUZC1CV196UW5FX2dyOUJfYnBQaF9hYjhQVE9ZS1lxcjFGZGxrS3dpeWZoODRnSG9NNUxSSGxqY1hkdU9hM0pPTkVfVzJxNmxIT1BWVVJ0dFpwbHpyZFIxR2tmZ01raVJ6d1FuYTl4aHhrd2pCaVQ5SGpwUC1YQVVkakpJQnJwOUZCdDRzSWd3?oc=5"
-  },
-  {
-   "key": "5298cf639b",
-   "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR",
-    "AE",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Doha News"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:37:33Z",
-   "updated": "2026-12-24T09:54:10Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
-  },
-  {
-   "key": "cf0b5af1aa",
-   "eventId": "cf0b5af1aa",
-   "title": "US presses Iraq to shut down Iranian oil smuggling - WSJ",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T09:51:14Z",
-   "updated": "2026-12-24T09:51:14Z",
-   "url": "https://www.iranintl.com/en/202612242569"
-  },
-  {
-   "key": "ef2199bc33",
-   "eventId": "ef2199bc33",
-   "title": "Drone Attack Targets Oil Tanker in Iraqi Waters off Basra Port",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T09:37:30Z",
-   "updated": "2026-12-24T09:50:12Z",
-   "url": "https://www.kurdistan24.net/en/story/962468/drone-attack-targets-oil-tanker-in-iraqi-waters-off-basra-port"
   }
  ]
 }
