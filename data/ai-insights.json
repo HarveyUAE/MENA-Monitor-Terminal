@@ -1,88 +1,100 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T07:30:41Z",
- "expiresAt": "2026-12-24T10:30:41Z",
+ "generatedAt": "2026-12-24T08:30:52Z",
+ "expiresAt": "2026-12-24T11:30:52Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Houthi strikes claimed on Saudi energy sites as air defenses intercept fire",
+   "headline": "Gulf Maritime Incidents Mount Amid Heightened Regional Military Tensions",
    "what": {
-    "text": "Shafaq News reports Houthis claimed three strikes on Saudi energy facilities, while Al Arabiya English reports Saudi air defenses intercepted a ballistic missile and four drones.",
+    "text": "The Arab Weekly reported three oil tankers were attacked off Iraq's Basra port, while IRNA reported the IRGC downed a 60th US MQ-9 drone near Jask.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If cross-border strikes against energy facilities persist despite air defense interceptions, regional security and infrastructure operations could face renewed disruption.",
+    "text": "Attacks targeting commercial shipping and surveillance assets could prompt reinforced naval escorts or retaliatory military operations in Gulf waterways.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "watch": {
-    "text": "Further announcements of attempted attacks by the Houthis or missile and drone interception confirmations by Saudi authorities would test defense resilience.",
+    "text": "Further maritime incident notifications from UKMTO or operational statements from regional military commands would indicate escalating threats.",
     "refs": [
-     1,
-     2
+     2,
+     5
     ]
    }
   },
   "markets": {
-   "headline": "Oil slides on US stance despite reported Strait of Hormuz tanker incidents",
+   "headline": "Crude Eases as Immediate Iran Action Ruled Out Despite Shipping Risks",
    "what": {
-    "text": "Asharq Al-Awsat reports oil fell on Trump comments ruling out immediate Iran action, while Gulf News reports oil prices slid despite regional Gulf tensions.",
+    "text": "Reuters reported oil prices fell after Trump ruled out immediate Iran action, even as The Arab Weekly noted three tankers were attacked off Basra port.",
     "refs": [
      0,
      4
     ]
    },
    "why": {
-    "text": "If traders focus primarily on rhetoric mitigating direct conflict, energy prices may remain subdued conditionally until physical shipping disruptions force a reassessment.",
+    "text": "If geopolitical risk premiums ease following political statements, energy markets could remain vulnerable to swift repricing if physical crude transit is disrupted.",
     "refs": [
-     0,
-     4
+     4,
+     6
     ]
    },
    "watch": {
-    "text": "Reports of further tanker explosions in the Strait of Hormuz or official US statements clarifying Iran policy will test if energy markets maintain a lower risk premium.",
+    "text": "Upcoming crude market updates and trade alerts reporting maritime traffic through the Strait of Hormuz will test supply disruption concerns.",
     "refs": [
      3,
-     4
+     6
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMjBUTzJpMWtWWEVEUFNldHVERU1JTnA2dk5JMk1mNEFEVkQ4V241RWlUSEJiRjZ0aFh1dVJIbm1kek5fcWpPa0FiQkExbFE0TzQ4YVBBMXN3Uk9IMW9BQWZtNFpITk83dzRqY1JTTkdadkdFUGxOdWtuNmNzYXdVYi1keHUzdkxNMWhzalVQRnNXWGc5RXppeQ?oc=5",
+   "title": "Three oil tankers attacked off Basra port as Iraq is caught in regional tensions",
+   "publisher": "The Arab Weekly (via Google News)",
+   "publishedAt": "2026-12-24T08:11:20Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86357968/IRGC-downs-60th-US-MQ-9-drone-near-Jask",
+   "title": "IRGC downs 60th US MQ-9 drone near Jask",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-24T08:09:58Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents?incident=ed9a2ecd-f346-4a54-a27f-215b9c0f043a",
+   "title": "UKMTO #267 · Attack · Gulf of Oman",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-24T08:02:36Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/mellow-christmas-hormuz-tensions-strikes-yemen-and-gaza",
+   "title": "Mellow Christmas with Hormuz tensions, strikes in Yemen and Gaza",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-24T07:45:04Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
+   "title": "Oil falls on Trump comments ruling out immediate Iran action",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-24T07:37:35Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5356343",
+   "title": "Iran’s Revolutionary Guards Say They Destroyed US Unmanned Vessel in Strait of Hormuz",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-24T07:25:33Z"
+  },
+  {
    "url": "https://gulfnews.com/business/energy/oil-prices-slide-despite-gulf-tensions-what-uae-residents-need-to-know-today-dec-24-2026-1.500794794",
    "title": "Oil prices slide despite Gulf tensions: What UAE residents need to know today — Dec. 24, 2026",
    "publisher": "Gulf News",
    "publishedAt": "2026-12-24T07:02:47Z"
-  },
-  {
-   "url": "https://shafaq.com/en/Middle-East/Houthis-claim-three-strikes-on-Saudi-energy-facilities",
-   "title": "Houthis claim three strikes on Saudi energy facilities",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-24T06:54:21Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWWhGWndiRExmQldVWnRibHBnYlBaaGJ6clN3UWlmdjFwQmp5VWJaRWNZQ3FZcC1kMWIxMFZNV3JFWTRWQngxVWdaTzJRbmVtYXQ4UlNKR09pRG4yVXRSRnVvb0lhZ3RpNE51eXRNMUxBSHVPUWFiS2xfc214bmo0eC1Fd25kQWw0LVNqQ0FwcU5IM3hoYmNzcEpTaFRsRUJNZkcwb01vVHhwcFZTR2lndmxOTXV4eHgybE1feVBGNHLSAcYBQVVfeXFMT1Bqcnd4ZHFxUEZiVVdyVnZaNHRRd19UMFB6OXZGMTZPUnFVOFFoOU00R2lkQS10SHZ4TFVjOUhrM3ExYWVsUEE3eGN1OU0wbmJaM3dRT1BzNUx1T1QzdFN4SXFJMGZSLXpnS1RTZlZxMVU2c1JJbGI5Q1Y1Zk9WUDlRRjFrZi10Tl85bGhtUTktczVBdTA2VEVxQ2tOdlphNXlSdXViakVrRExnUjdxRENaV0xMdWNjekFpaXRrdExjamdIcVRB?oc=5",
-   "title": "Saudi air defenses intercept Houthi ballistic missile, four drones",
-   "publisher": "Al Arabiya English (via Google News)",
-   "publishedAt": "2026-12-24T06:49:00Z"
-  },
-  {
-   "url": "https://en.mehrnews.com/news/250322/Four-more-violating-tankers-explode-in-Strait-of-Hormuz",
-   "title": "Four more violating tankers explode in Strait of Hormuz",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-24T06:47:32Z"
-  },
-  {
-   "url": "https://english.aawsat.com/node/5356327",
-   "title": "Oil Falls on Trump Comments Ruling Out Immediate Iran Action",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-24T06:44:12Z"
   }
  ]
 }
