@@ -36,8 +36,8 @@ MONTHS = {name: number for number, name in enumerate(
 
 
 def fetch(path):
-    request = Request(API + path, headers={"User-Agent": "Mozilla/5.0 (MENA Monitor indicators)"})
-    with open_url(request, timeout=20) as response:
+    # No User-Agent of our own: the IMF refuses clients that claim to be a browser and accepts Python's default.
+    with open_url(Request(API + path), timeout=20) as response:
         return json.loads(read_capped(response, 6_000_000).decode("utf-8"))
 
 
@@ -79,7 +79,7 @@ def main():
         document = build(labels, series, date.today().year, now.strftime("%Y-%m-%dT%H:%M:%SZ"))
     except (FetchError, OSError, ValueError, KeyError, TypeError) as error:
         # Keep the published outlook. It carries its own vintage, so it stays correctly dated.
-        print(f"IMF indicators unavailable, keeping the published file: {error}", file=sys.stderr)
+        print(f"::warning::IMF indicators unavailable, keeping the published file: {error}", file=sys.stderr)
         return 0
     try:
         previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
