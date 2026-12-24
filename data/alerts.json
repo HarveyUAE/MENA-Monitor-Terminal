@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-24T06:16:01Z",
+ "generated": "2026-12-24T06:30:48Z",
  "alerts": [
+  {
+   "key": "582181ee46",
+   "eventId": "6264a6b5b3",
+   "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "state media",
+    "independentCount": 1,
+    "label": "Reported by 3 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T17:36:48Z",
+   "updated": "2026-12-24T06:15:57Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
+  },
   {
    "key": "53278683d2",
    "eventId": "53278683d2",
@@ -63,35 +94,34 @@
    "url": "https://english.aawsat.com/node/5356313"
   },
   {
-   "key": "12ece5cf14",
-   "eventId": "6264a6b5b3",
-   "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "74577c02f7",
+   "eventId": "74577c02f7",
+   "title": "Turkish firm strikes deal to acquire Swiss luxury watch brand",
+   "theatre": "turkey",
+   "tag": "Markets",
    "countries": [
-    "IR"
+    "TR"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Times of Israel"
+     "Hurriyet Daily News"
     ],
-    "outlets": 3,
+    "outlets": 1,
     "origins": 0,
-    "speaker": "state media",
     "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
+    "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T12:48:25Z",
-   "updated": "2026-12-24T06:02:01Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T06:05:45Z",
+   "updated": "2026-12-24T06:05:45Z",
+   "url": "https://www.hurriyetdailynews.com/turkish-firm-strikes-deal-to-acquire-swiss-luxury-watch-brand-230940"
   },
   {
    "key": "6cade3ebd2",
@@ -123,9 +153,9 @@
    "url": "https://en.irna.ir/news/86357827/Iranian-FM-Araghchi-leaves-Tehran-to-visit-Uzbekistan"
   },
   {
-   "key": "fdb8f9b5c0",
+   "key": "fff11df363",
    "eventId": "fff11df363",
-   "title": "Turkey, Saudi seek joint production of fighter jets and drones",
+   "title": "Türkiye, Saudi Arabia seek closer defense ties through joint production",
    "theatre": "turkey",
    "tag": "Conflict",
    "countries": [
@@ -135,24 +165,57 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The New Arab",
-     "News of Bahrain"
+     "Hurriyet Daily News",
+     "The New Arab"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T11:24:08Z",
+   "label": "",
+   "first": "2026-12-23T06:36:00Z",
    "updated": "2026-12-24T05:44:49Z",
-   "url": "https://www.newarab.com/news/turkey-saudi-seek-joint-production-fighter-jets-and-drones"
+   "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
+  },
+  {
+   "key": "89b729126c",
+   "eventId": "89b729126c",
+   "title": "Saudi Defence Minister visits China as Houthi attacks intensify",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "CN",
+    "IR",
+    "SA",
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T05:38:37Z",
+   "updated": "2026-12-24T05:38:37Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/24/saudi-defence-minister-visits-china-as-houthi-attacks-intensify/"
   },
   {
    "key": "8f0b87a1f7",
@@ -221,8 +284,38 @@
    "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
   },
   {
-   "key": "0746237911",
-   "eventId": "0746237911",
+   "key": "3daa63a322",
+   "eventId": "3daa63a322",
+   "title": "The row over military service that threatens Israel’s new government",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T05:00:17Z",
+   "updated": "2026-12-24T05:00:17Z",
+   "url": "https://www.ft.com/content/bdc1bfa0-a6a6-4b36-85f9-d816184e75cb?syn-25a6b1a6=1"
+  },
+  {
+   "key": "4d53a6fcd8",
+   "eventId": "4d53a6fcd8",
    "title": "Slow medical evacuations from Gaza leave many Palestinians at risk of dying",
    "theatre": "levant",
    "tag": "Humanitarian",
@@ -246,9 +339,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-24T05:01:52Z",
-   "updated": "2026-12-24T05:01:52Z",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWkRXSmNhNDJtWXVFSFplRkRsRmNSTmgzQmw1aFpvSnNHcS1QU2pHZFdBSnZaQXpyRlNwaFhISUVFSzBSU2V1N1R0UTNueENTa3dKU1ZmR2JpaE84MjFMaWZVbi1pSFVIZEtVenBnUFVvV1Z6bHIwcEphSk9ZWFhzb2ItQ3Y?oc=5"
+   "first": "2026-12-24T05:00:09Z",
+   "updated": "2026-12-24T05:00:09Z",
+   "url": "https://www.ft.com/content/1b9fa522-e82d-42f0-9f30-b1a7dd3dd05c?syn-25a6b1a6=1"
   },
   {
    "key": "30298b1953",
@@ -313,44 +406,11 @@
    "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
   },
   {
-   "key": "31c24dfdf2",
-   "eventId": "31c24dfdf2",
-   "title": "Iran claims all four killed in reported US strike in Iraq were Iranians targeted for nationality",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T04:24:57Z",
-   "updated": "2026-12-24T04:24:57Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919199"
-  },
-  {
-   "key": "444d1468d7",
+   "key": "32faacbbf0",
    "eventId": "4a15354001",
    "title": "Iraq's southern oil exports continue despite attacks, sources say",
    "theatre": "iraq",
-   "tag": "Conflict",
+   "tag": "Shipping",
    "countries": [
     "IQ"
    ],
@@ -372,8 +432,8 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T13:57:56Z",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T16:31:55Z",
    "updated": "2026-12-24T04:08:00Z",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQeDk5dkdkeWRrdURGT1duVHBDamJIX0h4WEU1RHBzYmVGc05rV3ZLVlJBT3RrcUc1eVBpR0NfNUxyNW5GbmkxVXZJdDItLWRKMUxUbUtTalQ0T0p0MXJERC16d0ptLXpWY2FvM1F6OGVJNnNuWjNIX20tdWtsa04ySUJxaS13VGRVYnYyWlVXbkl0TDF0YTZ2RTg4VW05VDljSzVQYw?oc=5"
   },
@@ -876,66 +936,6 @@
    "first": "2026-12-23T16:56:03Z",
    "updated": "2026-12-23T16:56:03Z",
    "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
-  },
-  {
-   "key": "054d8c9382",
-   "eventId": "054d8c9382",
-   "title": "UKMTO reports projectile strike on tanker off Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T16:43:44Z",
-   "updated": "2026-12-23T16:43:44Z",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBmbGctZ1VPNklLcmROWHl1R1h6eU1xSThLZVA5WjAtSXJBNVRaYWVmYTcxVkRZYmQ5UFpQUlB0NWZEb0gwS2c4cDRpRGRmbVBYNHc?oc=5"
-  },
-  {
-   "key": "c0888e9e29",
-   "eventId": "c0888e9e29",
-   "title": "Iran’s navy says another vessel hits mine, catches fire near Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran’s navy",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T16:30:09Z",
-   "updated": "2026-12-23T16:30:09Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irans-navy-says-another-vessel-hits-mine-catches-fire-near-hormuz"
   }
  ]
 }
