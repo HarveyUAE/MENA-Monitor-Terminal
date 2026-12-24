@@ -1,7 +1,15 @@
 (() => {
   "use strict";
 
+  const cleaned = new Map();   // the same story links are cleaned on every redraw
   const canonicalUrl = value => {
+    if (cleaned.has(value)) return cleaned.get(value);
+    if (cleaned.size > 6000) cleaned.clear();
+    const url = cleanUrl(value);
+    cleaned.set(value, url);
+    return url;
+  };
+  const cleanUrl = value => {
     try {
       const url = new URL(value);
       if (url.protocol!=="https:" || url.username || url.password) return "";

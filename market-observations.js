@@ -31,11 +31,12 @@
       frequency:"Delayed futures",retained:!!q?.retained,checkedAt:q?.checkedAt};
   }
   /* Quotes, charts and price tables all give the time in Dubai, so one reading never shows two clock times. */
-  const dubaiParts=(ms,options)=>new Date(ms).toLocaleString("en-GB",{...options,timeZone:"Asia/Dubai"});
+  const dubaiDay=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
+  const dubaiClock=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"});
   function quoteTime(ms,now=Date.now()){
     if(!Number.isFinite(ms)||ms<=0)return "";
-    const day=dubaiParts(ms,{day:"numeric",month:"short"}),clock=dubaiParts(ms,{hour:"2-digit",minute:"2-digit"});
-    return (day===dubaiParts(now,{day:"numeric",month:"short"})?"":day+", ")+clock+" Dubai";
+    const day=dubaiDay.format(ms);
+    return (day===dubaiDay.format(now)?"":day+", ")+dubaiClock.format(ms)+" Dubai";
   }
   /* A figure stored as text ("20.93") is still a figure. Anything else is not a price. */
   function price(value){

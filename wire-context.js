@@ -33,12 +33,14 @@
   const escape = word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const termPattern = terms => terms.length ?
     new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "iu") : null;
-  const matchers = Object.entries(aliases).map(([id, terms]) => [id, termPattern(terms)]);
+  // A plain search first: the pattern is about ten times slower, and most countries are not in most reports.
+  const matchers = Object.entries(aliases).map(([id, terms]) => [id, termPattern(terms), terms.map(term => term.toLowerCase())]);
   const cache = new WeakMap();
   function countries(report) {
     if (!cache.has(report)) {
       const text = [report.title, report.summary].filter(Boolean).join(" ").normalize("NFC");
-      cache.set(report, matchers.filter(([, pattern]) => pattern.test(text)).map(([id]) => id));
+      const low = text.toLowerCase();
+      cache.set(report, matchers.filter(([, pattern, terms]) => terms.some(term => low.includes(term)) && pattern.test(text)).map(([id]) => id));
     }
     return cache.get(report);
   }

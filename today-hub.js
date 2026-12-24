@@ -4,9 +4,15 @@
   "use strict";
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const checkedUrls = new Map();   // the same few thousand story links are checked on every redraw
   const safeUrl = u => {
     if (typeof u !== "string" || /[\r\n]/.test(u)) return "";
-    try { const p = new URL(u); return p.protocol === "https:" && !p.username && !p.password ? p.href : ""; } catch { return ""; }
+    if (checkedUrls.has(u)) return checkedUrls.get(u);
+    let safe = "";
+    try { const p = new URL(u); if (p.protocol === "https:" && !p.username && !p.password) safe = p.href; } catch {}
+    if (checkedUrls.size > 6000) checkedUrls.clear();
+    checkedUrls.set(u, safe);
+    return safe;
   };
   const arr = v => Array.isArray(v) ? v : [];
   const clip = (t, n) => {
