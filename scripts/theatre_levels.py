@@ -62,9 +62,6 @@ PER_THEATRE = 24
 GRAVEST = 16
 GRAVEST_PER_DAY = 3
 PER_STORY = 2
-# Routine news (severity 1) only tops a quiet theatre up to this many reports, so its level can still be read from
-# something. It never pads out a theatre that has real events to weigh.
-QUIET_FILL = 12
 MIN_INTERVAL = timedelta(hours=5, minutes=30)
 HISTORY_LIMIT = 300
 BATCH = 8  # theatres per model call, to keep each reply within the time limit
@@ -125,7 +122,9 @@ def theatres_of(row):
     which an official notice says only in its text.
     """
     title, note = row["title"], row["note"]
-    if off_theatre(title, note) or sports_feature(title):
+    # The drafting model's reading of the story, or the Situation monitor's own scope, comes before the headline rule.
+    off = row["off"] if isinstance(row.get("off"), bool) else off_theatre(title, note)
+    if sports_feature(title) or off:
         return "", set()
     home = classify_theatre(title, note) if theatre_matched(title, note) else canon(row["theatre"])
     notice = bool(UKMTO_NOTICE.match(title))
@@ -143,11 +142,11 @@ def theatres_of(row):
 
 def pick(rows, theatre):
     """Up to PER_THEATRE rows: the gravest first, spread over the week, then the newest. At most PER_STORY per story,
-    and per incident that several outlets report on one day in much the same words."""
+    and per incident that several outlets report on one day in much the same words, unless the report is graver."""
     newest = sorted(rows, key=lambda r: r["publishedAt"], reverse=True)
     # The criteria turn on the gravest events, so those reach the model before routine business news. Between equals, a
     # story filed under this theatre comes before one that only names it.
-    gravest = sorted(newest, key=lambda r: (not strong(r), -min(r["severity"], 4), r["home"] != theatre,
+    gravest = sorted(newest, key=lambda r: (not strong(r), -r["severity"], r["home"] != theatre,
                                             GRADE_RANK.get(r["grade"][:1], 3)))
     picked, stories, titles, days = [], {}, [], {}
 
@@ -155,21 +154,24 @@ def pick(rows, theatre):
         for row in ranked:
             if len(picked) >= limit:
                 return
-            if row in picked or row["severity"] < 2 and len(picked) >= QUIET_FILL:
+            if row in picked:
                 continue
             story, day, words = row["story"], row["publishedAt"][:10], event_tokens(row["title"])
-            alike = sum(1 for seen, other in titles
-                        if seen == day and len(words & other) >= max(2, 0.5 * min(len(words), len(other))))
+            # Alike when most of its own words are already there, so a report that adds something new is kept.
+            alike = sum(1 for seen, other, grave in titles
+                        if seen == day and grave >= row["severity"] and len(words & other) >= max(2, 0.5 * len(words)))
             if story and stories.get(story, 0) >= PER_STORY or alike >= PER_STORY or days.get(day, 0) >= per_day:
                 continue
             stories[story] = stories.get(story, 0) + 1
             days[day] = days.get(day, 0) + 1
-            titles.append((day, words))
+            titles.append((day, words, row["severity"]))
             picked.append(row)
 
     # The highest levels ask what happened on most days of the week, so one busy day must not fill the list.
     take([r for r in gravest if strong(r) and r["severity"] >= 2], GRAVEST, per_day=GRAVEST_PER_DAY)
     take([r for r in newest if strong(r) and r["severity"] >= 2], PER_THEATRE)
+    # A quiet theatre: politics from strong sources, then events that only weak ones report.
+    take([r for r in newest if strong(r)], PER_THEATRE - 2)
     take([r for r in newest if r["severity"] >= 2], PER_THEATRE)
     take(gravest, PER_THEATRE)
     return picked
@@ -184,6 +186,7 @@ def gather_evidence(feed, archive, situation, holds, now):
             "publishedAt": row.get("publishedAt") or row.get("t"), "origin": row.get("reportingOrigin"),
             "grade": row.get("grade"), "label": row.get("label"), "story": row.get("story"),
             "note": row.get("summary"), "theatre": row.get("theatre"), "severity": row.get("severity"),
+            "off": bool(row.get("offTheatre")) if "offTheatre" in (row.get("aiOverrides") or {}) else None,
         })
     for event in situation.get("events", []):
         reports = event.get("reports", [])
@@ -198,6 +201,7 @@ def gather_evidence(feed, archive, situation, holds, now):
                 "grade": "A2" if row.get("kind") == "official" else "", "label": row.get("kind"),
                 "story": event.get("id"), "note": row.get("excerpt"),
                 "theatre": scope if scope in ("hormuz", "redsea") else None,
+                "off": False if scope in ("hormuz", "redsea") else None,
             })
 
     buckets, seen, notices = {key: [] for key in THEATRE_IDS}, set(), set()
@@ -220,7 +224,7 @@ def gather_evidence(feed, archive, situation, holds, now):
         clean = {"title": title, "url": link, "publisher": publisher, "publishedAt": iso(published),
                  "origin": row["origin"] or publisher.split(" (via ", 1)[0], "grade": row["grade"] or "",
                  "label": row["label"] or "", "story": row["story"], "note": note}
-        home, matched = theatres_of({**clean, "theatre": row["theatre"]})
+        home, matched = theatres_of({**clean, "theatre": row["theatre"], "off": row["off"]})
         clean["severity"] = severity({**clean, "severity": row.get("severity")}, home)
         clean["home"] = home
         for key in matched:

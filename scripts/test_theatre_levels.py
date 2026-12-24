@@ -157,10 +157,29 @@ class EvidenceTests(unittest.TestCase):
         self.assertGreaterEqual(len({r["publishedAt"][:10] for r in rows}), 5)
         self.assertIn(calm["title"], [r["title"] for r in rows])
 
-    def test_routine_news_only_tops_up_a_quiet_theatre(self):
-        rows = [item(f"https://example.com/q{n}", f"Libya bakery{n} reopens street{n} shop{n}", hours=n, theatre="libya") for n in range(1, 30)]
-        self.assertTrue(all(tl.severity_of(r["title"]) < 2 for r in rows))
-        self.assertEqual(len(self.titles(rows, "libya")), tl.QUIET_FILL)
+    def test_a_quiet_theatre_shows_politics_before_events_only_weak_sources_report(self):
+        politics = [item(f"https://example.com/q{n}", f"Libya council{n} names envoy{n} chair{n}", hours=n, theatre="libya") for n in range(1, 30)]
+        rumours = [item(f"https://example.com/r{n}", f"Libya militia{n} attacks depot{n} hangar{n}", hours=n, grade="C3", theatre="libya") for n in range(1, 30)]
+        rows = tl.gather_evidence({"items": [*rumours, *politics]}, {}, {}, set(), NOW)["libya"]
+        self.assertEqual(sum(tl.strong(r) for r in rows), tl.PER_THEATRE - 2)
+        self.assertEqual(len(rows), tl.PER_THEATRE)
+
+    def test_the_gravest_event_of_a_busy_day_is_always_shown(self):
+        # Three newer strikes on the same day used to take its places, and the similarity rule could drop it as a repeat.
+        grave = item("https://example.com/300", "Israeli strike kills 300 in Gaza", hours=9, theatre="levant")
+        later = [item(f"https://example.com/s{n}", f"Israeli strike kills {n + 10} in Gaza", hours=n / 4, theatre="levant") for n in range(1, 9)]
+        self.assertEqual(self.titles([*later, grave], "levant")[0], grave["title"])
+
+    def test_the_drafting_models_reading_of_a_story_comes_before_the_headline_rule(self):
+        fair = item("https://example.com/f", "Libya opens craft fair in Tripoli", theatre="libya")
+        ruling = {**item("https://example.com/r", "Libya opens talks in Tripoli", theatre="libya"), "offTheatre": True, "aiOverrides": {"offTheatre": False}}
+        self.assertEqual(self.titles([fair, ruling], "libya"), [fair["title"]])
+
+    def test_a_report_the_situation_monitor_placed_needs_no_place_in_its_headline(self):
+        event = {"id": "e", "scope": "hormuz", "reports": [
+            {"title": "US Navy carries out eighth enforcement strike", "url": "https://example.com/g", "publisher": "gCaptain",
+             "kind": "trade", "publishedAt": tl.iso(NOW - timedelta(hours=2)), "excerpt": "The strike took place in the Gulf of Oman."}]}
+        self.assertEqual(self.titles([], "hormuz", {"events": [event]}), ["US Navy carries out eighth enforcement strike"])
 
     def test_multi_label_holds_cutoff_story_cap_and_ids(self):
         feed = {"items": [

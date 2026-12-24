@@ -168,7 +168,9 @@ The map uses [MapLibre GL](https://maplibre.org/) and CARTO basemaps (© OpenStr
 
 `THEATRES` in `scripts/fetch_feeds.py` files each story by its headline. When two theatres are named equally often, the place where the event happened wins over the capital that commented on it. When an office changes hands, add the new name to `STATE_ANCHOR`, `THEATRES` and `scripts/gazetteer.json`; tests fail if a name that admits a story does not file it, or if `worker/src/index.js` carries different rules.
 
-`off_theatre()` marks stories that say nothing about risk in a theatre: accidents, culture, sport, awards, another country's immigration cases, and stories no theatre rule matched. They stay on the wire but are not listed under a theatre and are not evidence for a level. Each level is read from up to 24 reports: the 16 gravest, at most three a day so that the week is covered, then the newest. `tests/fixtures/story-theatre.json` holds labelled examples.
+`off_theatre()` marks stories that say nothing about risk in a theatre: accidents, culture, sport, awards, another country's immigration cases, and stories that name nowhere in the region. A headline in `SECURITY` (an armed event, a commander, a military aircraft) is never marked. Marked stories stay on the wire but are not listed under a theatre and are not evidence for a level. The rule reads headlines only and misses about two in three off-topic stories, so the model that writes a story's note also answers `bearing`, and its answer replaces the rule unless the event is severity 3 or higher.
+
+Each level is read from up to 24 reports: the 16 gravest, at most three a day so that the week is covered, then the newest. `tests/fixtures/story-theatre.json` holds labelled examples and runs against both the collector and the Worker.
 
 ## News evidence and theatre guides
 

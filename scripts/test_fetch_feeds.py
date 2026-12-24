@@ -100,7 +100,7 @@ class GroupStories(unittest.TestCase):
 
 
 class Relevance(unittest.TestCase):
-    """The relevance gate against 73 labelled headlines (37 drop, 36 keep). worker/test.mjs runs the same file."""
+    """The relevance gate against 90 labelled headlines (37 drop, 53 keep). worker/test.mjs runs the same file."""
 
     @classmethod
     def setUpClass(cls):
@@ -108,8 +108,8 @@ class Relevance(unittest.TestCase):
             cls.records = json.load(f)
 
     def test_fixture_file_is_the_expected_set(self):
-        self.assertEqual(len(self.records), 73)
-        self.assertEqual(sum(r["expect"] == "keep" for r in self.records), 36)
+        self.assertEqual(len(self.records), 90)
+        self.assertEqual(sum(r["expect"] == "keep" for r in self.records), 53)
         self.assertEqual(sum(r["expect"] == "drop" for r in self.records), 37)
 
     def test_every_fixture_is_kept_or_dropped_as_labelled(self):
@@ -221,7 +221,9 @@ class Relevance(unittest.TestCase):
             source = f.read()
         patterns = dict(F.re.findall(r"const ([A-Z_]+) = new RegExp\(String\.raw`([^`]*)`(?:, \"\w*\")?\)", source))
         for name in ("HARD_EXCLUDE", "ACCIDENT", "SIDE_WORD", "SOFT_FILLER", "EXCEPTION", "STATE_ANCHOR", "CITY_ANCHOR", "GLOBAL_ENERGY",
-                     "STRONG", "MEDIUM", "CONFLICT_ACTOR", "LOCAL_MARKET", "TRANSMISSION", "PATH_DENY", "SHIP_HIT_AT_SEA"):
+                     "STRONG", "MEDIUM", "CONFLICT_ACTOR", "LOCAL_MARKET", "TRANSMISSION", "PATH_DENY", "SHIP_HIT_AT_SEA", "SECURITY", "ARMED",
+                     "MARITIME_OFFICE", "ATTACK_CONTEXT", "ROAD_INCIDENT", "CIVIL_DISASTER", "GULF_CITY", "MIDEAST_ENERGY", "DIASPORA",
+                     "HOST_COUNTRY", "PROTECTED_STATUS", "EXPULSION", "ROAD_TOLL", "OFF_TOPIC", "GRAVE"):
             with self.subTest(rule=name):
                 self.assertEqual(patterns[name], getattr(F, name).pattern)
         self.assertEqual(patterns["GENERIC_HEADLINE"], f"^(?:{F.GENERIC_HEADLINE.pattern})$")
@@ -229,6 +231,14 @@ class Relevance(unittest.TestCase):
             block = source.split(f"const {name} = [", 1)[1].split("];", 1)[0]
             self.assertEqual(F.re.findall(r'\["(\w+)", new RegExp\(String\.raw`([^`]*)`, "gi"\)\]', block),
                              [tuple(rule) for rule in getattr(F, name)])
+
+    def test_a_count_after_hit_is_a_statistic_only_with_a_unit(self):
+        for title, level in (("Death toll hits 400 in Gaza", 5), ("Saudi jets hit 40 Houthi positions near Taiz", 4), ("Boats hit 3 tankers in Hormuz", 4)):
+            with self.subTest(title=title):
+                self.assertEqual(F.severity_of(title), level)
+        for title in ("Exports hit eight-month high", "Libya oil output hits 1.4m bpd", "Tadawul turnover hits $2bn"):
+            with self.subTest(title=title):
+                self.assertLess(F.severity_of(title), 3)
 
     def test_event_is_off_theatre_only_when_most_of_its_reports_are(self):
         rows = [item("Three killed as bus overturns on highway near Muscat, Oman police say", "Arab News", "https://a.example/1"),

@@ -246,3 +246,20 @@ def test_a_note_may_not_state_a_mine_strike_as_fact():
     assert note("Iran says two tankers caught fire in the Strait of Hormuz after hitting naval mines overnight.")
     assert "one side's claim" in sn.story_block("s1", event, [])
     assert "one side's claim" not in sn.story_block("s1", {"key": "k", "title": "Kuwait signs a power deal"}, [])
+
+
+def test_the_model_overrides_the_headline_rule_on_whether_a_story_bears_on_risk():
+    note = {"bearing": "no"}
+    fair, strike, marked = {"severity": 1}, {"severity": 4}, {"severity": 1, "offTheatre": True}
+    for row in (fair, strike):
+        sn.fill_bearing(row, note)
+    assert fair["offTheatre"] is True and "offTheatre" not in strike
+    sn.fill_bearing(marked, {"bearing": "yes"})
+    assert "offTheatre" not in marked
+    # A note drafted before the question was asked changes nothing.
+    before = {"severity": 1, "offTheatre": True}
+    sn.fill_bearing(before, {})
+    assert before == {"severity": 1, "offTheatre": True}
+    # Withdrawing the note puts the rule's own answer back.
+    sn.clear_overlays({"items": [fair, marked]})
+    assert "offTheatre" not in fair and marked["offTheatre"] is True
