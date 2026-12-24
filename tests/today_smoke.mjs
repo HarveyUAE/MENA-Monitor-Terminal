@@ -93,12 +93,13 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
     await openPanel(page, 'regional');
-    const headline = page.locator('#todayLead h3 a').first();
+    const headline = page.locator('#todayLead h3 a').first(), headlineHref = await headline.getAttribute('href');
     await headline.click();
     await page.locator('.rd-scorecard').first().waitFor();
     await page.locator("#rdTlH").waitFor();
     await page.locator('#storyReaderClose').click();
-    check(await headline.evaluate(el => document.activeElement === el), `${name}: Back to Today restores headline focus`);
+    // By link, not by node: a data refresh can repaint the list between finding the link and comparing it.
+    check(await page.evaluate(href => document.activeElement.matches('#todayLead h3 a') && document.activeElement.getAttribute('href') === href, headlineHref), `${name}: Back to Today restores headline focus`);
     await openMenu(page, 'mapMenu');
     await page.locator('[data-watch-scope="hormuz"]').click();
     check((await page.locator('#glanceMap').getAttribute('href')).startsWith('#map/'), `${name}: map preview has a shareable focused view`);
