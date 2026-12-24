@@ -387,6 +387,7 @@
   function ingest(feed) {
     if (!feed || typeof feed !== "object") return;
     const r = rowsFrom(feed);
+    wire = feed; theatreRows.clear();
     events = r.rows;
     degraded = r.degraded;
     asOf = feed.latestPublishedAt || feed.updated || feed.checkedAt || "";
@@ -394,6 +395,19 @@
     failed = false;
     render();
     document.dispatchEvent(new Event("mena:events-updated"));
+  }
+
+  /* The highest-ranked events of one theatre, from the whole wire. The list above keeps MAX_ROWS for all theatres
+     together, so a quieter theatre can be missing from it while the wire does hold reports. */
+  let wire = null;
+  const theatreRows = new Map();
+  function inTheatre(id) {
+    if (theatreRows.has(id)) return theatreRows.get(id);
+    const here = row => !row.offTheatre && (row.origin === id || row.theatre === id);
+    const own = Array.isArray(wire?.events) ? wire.events.filter(here) : [];
+    const rows = own.length ? rowsFrom({ ...wire, events: own }).rows : events.filter(here);
+    theatreRows.set(id, rows);
+    return rows;
   }
 
   async function load() {
@@ -457,7 +471,7 @@
   }
 
   window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, relatedGroups, gulfFirst, coverageHref, leadReport, leadUrl,
-    latest: () => events.slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
+    latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
 })();

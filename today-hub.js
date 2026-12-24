@@ -576,7 +576,7 @@
         ${d.stories.length ? `<ul class="dd-stories">${d.stories.map(s => {
           const href = cfg.coverageHref?.(s) || "#wires?theatre=" + encodeURIComponent(d.id);
           return `<li><a class="dd-story-link" href="${esc(href)}">${esc(s.title)}</a><small>${esc(s.sources?.[0] || "Wire")} · ${esc(safeAgo(s.last))}${s.evidence?.label ? " · " + esc(s.evidence.label) : ""}</small></li>`;
-        }).join("")}</ul>` : `<p class="mute">No recent ranked reports in this theatre.</p>`}
+        }).join("")}</ul>` : `<p class="mute">${esc(cfg.noStories?.() || "No recent ranked reports in this theatre.")}</p>`}
       </div>
     </div>`;
 

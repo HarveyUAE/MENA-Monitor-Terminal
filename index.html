@@ -1589,10 +1589,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <!-- preload: written by scripts/bump_asset_versions.py. Chrome does not look ahead for scripts when the security policy is a meta tag. -->
 <link rel="preload" href="country-risk.js?v=64790337" as="script">
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
-<link rel="preload" href="terminal-flow.js?v=1d7101fc" as="script">
+<link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=c5fdb841" as="script">
-<link rel="preload" href="events.js?v=9fe7a046" as="script">
+<link rel="preload" href="events.js?v=08a12649" as="script">
 <link rel="preload" href="implications.js?v=c1066048" as="script">
 <link rel="preload" href="tv.js?v=8eec490c" as="script">
 <link rel="preload" href="exposure.js?v=a934385b" as="script">
@@ -1627,7 +1627,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="situation.js?v=f1dc2d34" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=1912ff7f" as="script">
-<link rel="preload" href="today-hub.js?v=ddbe337e" as="script">
+<link rel="preload" href="today-hub.js?v=f7526351" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
 <link rel="preload" href="signals.js?v=d11fd7b2" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
@@ -1644,10 +1644,10 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </script>
 <script src="country-risk.js?v=64790337"></script>
 <script src="taxonomy.js?v=11ff3a3f"></script>
-<script src="terminal-flow.js?v=1d7101fc"></script>
+<script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=c5fdb841" defer onerror="this.remove()"></script>
-<script src="events.js?v=9fe7a046" defer onerror="this.remove()"></script>
+<script src="events.js?v=08a12649" defer onerror="this.remove()"></script>
 <script src="implications.js?v=c1066048" defer onerror="this.remove()"></script>
 <script src="tv.js?v=8eec490c" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
@@ -1682,7 +1682,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=f1dc2d34"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=1912ff7f"></script>
-<script src="today-hub.js?v=ddbe337e"></script>
+<script src="today-hub.js?v=f7526351"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=d11fd7b2" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
@@ -3597,7 +3597,7 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
     return csList.includes(c.id);
   });
   const sinceText=hasAsOf?`since ${fmtD(String(score.asOf).slice(0,10))} assessment`:"in the last 72h";
-  const pulseHtml=`<div class="sc-wire-pulse${pulseEvs.length?" is-active":""}"><span>Live wire</span> · ${pulseEvs.length?`<b>${pulseEvs.length} high-severity ${pulseEvs.length===1?"event":"events"}</b> in ${esc(c.name)} ${esc(sinceText)}`:liveEvs.length?`No high-severity events in ${esc(c.name)} ${esc(sinceText)}`:siteWireFailed||window.MenaEvents?.failed?.()?"Could not be loaded right now":"Loading…"} · <a href="#wires?country=${esc(c.id)}">View in News →</a></div>`;
+  const pulseHtml=`<div class="sc-wire-pulse${pulseEvs.length?" is-active":""}"><span>Live wire</span> · ${pulseEvs.length?`<b>${pulseEvs.length} high-severity ${pulseEvs.length===1?"event":"events"}</b> in ${esc(c.name)} ${esc(sinceText)}`:liveEvs.length||siteFeed?`No high-severity events in ${esc(c.name)} ${esc(sinceText)}`:siteWireFailed||window.MenaEvents?.failed?.()?"Could not be loaded right now":"Loading…"} · <a href="#wires?country=${esc(c.id)}">View in News →</a></div>`;
   $("profT").textContent=c.name;
   $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div>${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?`<p class="note">${esc(score.method)} · ${esc(score.review?.by)}</p>${reviewLinks(c.reviewSources)}`:""}<div data-travel-advice="${esc(c.id)}"></div>`;fillTravelAdvice(c.id);
   $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
@@ -6494,7 +6494,8 @@ window.MenaTodayHub?.start({
   viewsTitle,viewsNote,cleanPublisher,
   supportedCase:(id,view)=>supportedCase(id,view)?.name||"",
   guideHref:(id,chapter)=>theatreGuideHref(id,chapter),
-  storiesForTheatre:id=>(window.MenaEvents?.latest?.()||[]).filter(r=>!r.offTheatre&&((r.origin||r.theatre)===id||r.theatre===id)).slice(0,3),
+  storiesForTheatre:id=>(window.MenaEvents?.inTheatre?.(id)||[]).slice(0,3),
+  noStories:()=>!window.MenaEvents?.ready()?"Loading…":window.MenaEvents.failed()?"The wire could not be loaded right now.":"No recent ranked reports in this theatre.",
   researchForTheatre:id=>research.map((item,idx)=>({item,idx})).filter(({item})=>researchForTheatre(item,id)),
   reportsForTheatre:id=>reports.filter(r=>researchForTheatre(r,id)),
   reports:()=>reports,

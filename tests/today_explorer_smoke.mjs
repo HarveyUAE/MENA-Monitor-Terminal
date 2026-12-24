@@ -112,6 +112,15 @@ try {
   await p.selectOption('#divePick','sudan');
   assert.equal(await p.locator('#tsLights [data-dive][aria-pressed=true]').count(),0);
   assert.equal(await p.locator('#tsSecondary [data-dive="sudan"][aria-pressed=true]').count(),1);
+  // Every theatre with reports in the wire lists some, also when none is among the 30 events ranked for Today.
+  const held=await p.evaluate(async()=>{
+   const n={};for(const ev of (await (await fetch('data/feed.json')).json()).events)if(!ev.offTheatre)for(const id of new Set([ev.origin,ev.theatre]))if(id)n[id]=(n[id]||0)+1;return n});
+  for(const id of await p.evaluate(()=>[...divePick.options].map(o=>o.value))){
+   await p.selectOption('#divePick',id);
+   const listed=await p.locator('#diveDetail .dd-stories li').count();
+   assert.ok(held[id]?listed>0&&listed<=3:/No recent ranked reports/.test(await p.locator('#diveDetail').textContent()),`${id}: ${held[id]||0} in the wire, ${listed} listed`);
+  }
+  await p.selectOption('#divePick','sudan');
   await p.click('#diveDetail [data-dive-tab="actors"]');
   await p.waitForSelector('#ddPanel-actors');
   await p.click('#diveDetail [data-dive-tab="disagree"]');

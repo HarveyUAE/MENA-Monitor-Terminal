@@ -183,7 +183,7 @@
       try {
         const initial=window.menaBootRequests?.get(url);
         if(initial)window.menaBootRequests.delete(url);
-        const warm=initial&&Date.now()-initial.at<60000 ? await initial.response : null;
+        const warm=initial&&Date.now()-initial.at<75000 ? await initial.response : null;
         const response=warm?.ok?warm:await fetch(url,{cache:revalidate?"no-cache":"default",signal:AbortSignal.timeout(75000)});
         if(!response.ok)return null;
         const raw=await response.text();
