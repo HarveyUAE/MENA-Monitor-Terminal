@@ -1,6 +1,102 @@
 {
- "generated": "2026-12-24T13:31:14Z",
+ "generated": "2026-12-24T13:45:58Z",
  "alerts": [
+  {
+   "key": "1c7f71c079",
+   "eventId": "1c7f71c079",
+   "title": "Israeli attacks kill three Palestinians in Gaza, wound 11",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T13:41:32Z",
+   "updated": "2026-12-24T13:41:32Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-kill-three-palestinians-gaza-wound-11"
+  },
+  {
+   "key": "cd33d397eb",
+   "eventId": "cd33d397eb",
+   "title": "One killed, four injured in Oman tanker incident amid continued maritime attacks",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "OM"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T13:35:42Z",
+   "updated": "2026-12-24T13:35:42Z",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOU2Exc2l4czUyRUlZTUJUTXg2YkdUUDQyVVNVQVBYb29LNVQ1dU90YUw3djlrYlhzMTF4clJRdUFEYW5lc1VnSG1qTXVKdHk2eXAzR2k0WkxRYk4zMUJzck9GVTBSVjRmRU0xNHpoRW5ObFd2S0hwcnVVcnR6U3psSXZ6MWpmQTdTbzktSzQxY2dhTk5PQ2ZYWUY3Q3p2b3JuVzJ6R180dkJBY19JLUlwV0hOZWRoT1F2Y2ZhM3pDczJpZW5uQUxNOUM3bnJybmUxckp4WGV3?oc=5"
+  },
+  {
+   "key": "dbcd88b7e7",
+   "eventId": "dbcd88b7e7",
+   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "OM",
+    "AE",
+    "IN",
+    "IR",
+    "US",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T16:56:03Z",
+   "updated": "2026-12-24T13:32:00Z",
+   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
+  },
   {
    "key": "6bf08f103c",
    "eventId": "6bf08f103c",
@@ -243,42 +339,6 @@
    "first": "2026-12-24T13:20:22Z",
    "updated": "2026-12-24T13:20:22Z",
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOc2E0dHlYV0VPZmlkLVljMlN1a2VJNFc2VHJJR291eGZEc1BHRk9jLUxkR3dva1FzZVYtX3FfZWwtYjNnQTZyRTktYXBabEhpMnNhaU12clJVbEVqa1JLUU5pSm5fNDRjM0F2bG1ualpReFhoblJpUXExd21DRk9yRkRXX0RTN3hfS2Flb2pTVWdQR29tQ2lmUkx2STlkRWR0MFZHVTEtZUE3dUZaZWdyd0h6RXFjeWs0dVdpek9VQlpoUU1LR1NZZ19paw?oc=5"
-  },
-  {
-   "key": "dbcd88b7e7",
-   "eventId": "dbcd88b7e7",
-   "title": "Middle East conflict update for UAE residents: Trump, Iran, tanker attacks and Israel strikes",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "OM",
-    "AE",
-    "IR",
-    "US",
-    "IL",
-    "IN"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T16:56:03Z",
-   "updated": "2026-12-24T13:12:56Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
   },
   {
    "key": "559d019145",
@@ -583,6 +643,37 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-six-more-palestinians-gaza-death-toll-reaches-74968"
   },
   {
+   "key": "52329cf120",
+   "eventId": "52329cf120",
+   "title": "Spain Arrests Four NGO Staff Accused of Financing Hamas",
+   "theatre": "levant",
+   "tag": "Sanctions",
+   "countries": [
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Spain Arrests Four NGO Staff",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T11:57:20Z",
+   "updated": "2026-12-24T12:24:26Z",
+   "url": "https://english.aawsat.com/node/5356456"
+  },
+  {
    "key": "dae8c2728d",
    "eventId": "dae8c2728d",
    "title": "BDF Chief of Staff meets Jordanian Armed Forces Joint Chiefs of Staff, visits Royal Bahrain Naval Force",
@@ -829,98 +920,6 @@
    "first": "2026-12-23T22:49:54Z",
    "updated": "2026-12-24T11:58:18Z",
    "url": "https://english.aawsat.com/node/5356305"
-  },
-  {
-   "key": "52329cf120",
-   "eventId": "52329cf120",
-   "title": "Spain Arrests Four NGO Staff Accused of Financing Hamas",
-   "theatre": "levant",
-   "tag": "Sanctions",
-   "countries": [
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Spain Arrests Four NGO Staff",
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T11:57:20Z",
-   "updated": "2026-12-24T11:57:20Z",
-   "url": "https://english.aawsat.com/node/5356456"
-  },
-  {
-   "key": "dcd9d85abf",
-   "eventId": "dcd9d85abf",
-   "title": "Iran warns US and Israel of ‘painful and regrettable’ response against further attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T11:39:54Z",
-   "updated": "2026-12-24T11:39:54Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-warns-us-and-israel-painful-and-regrettable-response-against"
-  },
-  {
-   "key": "4a5eb5bafc",
-   "eventId": "4a5eb5bafc",
-   "title": "Iraq Rules Out Its Territory as Launch Point for Oil Tanker Attacks",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T11:37:22Z",
-   "updated": "2026-12-24T11:37:22Z",
-   "url": "https://yemenonline.info/middle-east/14975"
   }
  ]
 }
