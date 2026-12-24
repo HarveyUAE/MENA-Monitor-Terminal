@@ -176,7 +176,8 @@ def test_a_run_lists_facts_and_compares_every_published_text(tmp_path, monkeypat
     assert facts.run(first, NOW, tmp_path) == "written"
     n = next(line.split()[0] for line in first.prompts[1].split("\n") if line.endswith(TANKER) and line.startswith("L"))
     key = facts.load(tmp_path)["facts"][0]["id"]
-    second = Model({"facts": [fact()]}, {"conflicts": [{"line": n, "fact": key, "kind": "reversed", "quote": "struck by a missile"}]})
+    second = Model({"facts": [fact()]}, {"conflicts": [{"line": n, "fact": key, "kind": "reversed", "quote": "struck by a missile"}]},
+                   {"answers": [{"n": 1, "answer": "reversed"}]})
     assert facts.run(second, NOW + timedelta(minutes=30), tmp_path) == "fresh"
     assert facts.run(second, NOW + timedelta(hours=1), tmp_path) == "written"
     assert len(facts.load(tmp_path)["conflicts"]) == 1
@@ -301,3 +302,13 @@ def test_a_reshuffle_keeps_both_new_office_holders():
 def test_an_older_report_against_a_newer_text_is_not_called_a_dispute():
     text = "The port is closed."
     assert facts.relabelled(text, conflict(kind="disputed", earlier=True, now="It reopened.")) == text + " Earlier reports say otherwise: It reopened."
+
+
+def test_a_second_reader_can_drop_or_soften_a_finding_but_not_sharpen_it():
+    found = [conflict(), conflict(kind="detail"), conflict(kind="disputed"), conflict(), conflict()]
+    kept = facts.confirmed(found, [{"n": 1, "answer": "detail"}, {"n": 2, "answer": "reversed"}, {"n": 3, "answer": "reversed"},
+                                   {"n": 4, "answer": "none"}])
+    assert [c["kind"] for c in kept] == ["detail", "disputed"]
+    assert facts.confirmed(found, None) == []
+    prompt = facts.confirm_prompt(found[:1], {("theatre:hormuz", "line"): TANKER}, [fact(id="f1")])
+    assert TANKER in prompt and found[0]["now"] in prompt and "Claimed: reversed" in prompt

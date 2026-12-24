@@ -228,13 +228,15 @@ def conflicts_prompt(lines, facts):
     texts = "\n".join(f"L{i} (written {str(x['at'])[:16]}) {x['t']}" for i, x in enumerate(lines, 1))
     return (
         "These lines are on a news-risk site now. Compare each with the list of current facts. Report a line only when a reader who "
-        "believes it would be wrong about something on the list. Kinds:\n"
+        "believes it would be wrong about something on the list, because the two cannot both be true. Kinds:\n"
         "- reversed: the main thing the line says has ended, been paused, been undone, been corrected or is now the opposite;\n"
         "- detail: a number, place, date, ship or name in the line is now different, but its main point stands;\n"
         "- disputed: the line states as settled something the list marks claimed or disputed, without saying who says so.\n"
         "Give one conflict per line, the gravest. A general credit such as 'according to regional media' does not say who says so. "
         "Do not report a line that is only less detailed, that gives the date it refers to, that attributes the claim, that is about a "
-        "different event, or that would merely read better.\n\n"
+        "different event, or that would merely read better. A line about several events, such as attacks on tankers, still stands when "
+        "only one of them was corrected. An attack that was intercepted was still launched. A judgment about what may happen, or an "
+        "item to watch for, is not a statement that it happened.\n\n"
         f"Current facts:\n{listed}\n\nLines:\n{texts}\n\n"
         "For each conflict give the line, the fact id, the kind and quote: the exact words of the line that are wrong, copied, at least "
         'three words.\nReply as {"conflicts":[{"line":"L4","fact":"ab12cd34","kind":"reversed","quote":"..."}]} or {"conflicts":[]}'
@@ -272,6 +274,40 @@ def read_conflicts(raw, lines, facts, now):
         out.append({"where": line["where"], "key": line["key"], "textAt": line["at"], "quote": quote, "kind": kind, **({"earlier": True} if earlier else {}),
                     "fact": fact["id"], "now": said, "since": fact["since"], "changedAt": fact["changedAt"],
                     "refs": [{k: r[k] for k in ("title", "url", "publisher")} for r in fact["refs"][:2]], "at": iso(now)})
+    return out
+
+
+def confirm_prompt(found, texts, facts):
+    listed = "\n".join(f"{f['id']} [{f['status']}] {f['now']}" for f in facts)
+    pairs = "\n\n".join(f"{i}. Text: {texts[c['where'], c['key']]}\nWords in question: {c['quote']}\nFact {c['fact']}: {c['now']}\n"
+                        f"Claimed: {c['kind']}" for i, c in enumerate(found, 1))
+    return (
+        "A first reader says each published text below conflicts with a fact. A wrong correction on a news-risk site is worse than a "
+        "missed one, so test each claim. Ask whether the words in question and the fact can both be true. They can when the fact is "
+        "about another event, or about one of several the text covers while others on the list still support it; when it only adds "
+        "detail or a later stage the text does not deny; when the text already says who claims it; or when the text only says what "
+        "may happen. Answers:\n"
+        "- reversed: the main point of those words is no longer true;\n"
+        "- detail: they give a wrong number, place, date, ship or name, but the main point stands;\n"
+        "- disputed: they state as settled exactly what the fact says is contested;\n"
+        "- none: both can be true.\n\n"
+        f"All current facts:\n{listed}\n\n{pairs}\n\n"
+        'Reply with one answer for every number: {"answers":[{"n":1,"why":"at most 20 words","answer":"none"}]}'
+    )
+
+
+def confirmed(found, raw):
+    """The findings a second reader agrees with. One it did not answer is left out; it may soften a finding, not sharpen it."""
+    answers = {a.get("n"): a.get("answer") for a in raw if isinstance(a, dict)} if isinstance(raw, list) else {}
+    out = []
+    for n, c in enumerate(found, 1):
+        answer = answers.get(n)
+        if answer == c["kind"] or (c["kind"], answer) in (("disputed", "reversed"), ("disputed", "detail")):
+            out.append(c)   # the sources are too weak for more than "disputed"
+        elif c["kind"] == "reversed" and answer in ("detail", "disputed"):
+            out.append({**c, "kind": answer})
+        else:
+            print(f"  not a conflict: {c['where']} {c['key']}: {c['quote'][:90]!r}")
     return out
 
 
@@ -419,6 +455,10 @@ def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
         try:
             reply, _ = models.complete(conflicts_prompt(lines, facts), max_tokens=8000, task="analysis")
             conflicts = read_conflicts(extract_json(reply).get("conflicts"), lines, facts, now)
+            if conflicts:
+                texts = {(x["where"], x["key"]): x["t"] for x in lines}
+                reply, _ = models.complete(confirm_prompt(conflicts, texts, facts), max_tokens=8000, task="check")
+                conflicts = confirmed(conflicts, extract_json(reply).get("answers"))
         except DraftError as error:
             # Keep the earlier findings on texts that have not been rewritten since.
             print(f"::warning::Published texts not compared: {str(error)[:200]}")
