@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-24T00:15:56Z",
+ "generated": "2026-12-24T00:30:51Z",
  "alerts": [
+  {
+   "key": "39d56f83b9",
+   "eventId": "39d56f83b9",
+   "title": "Iran’s tanker war threatens its neighbors’ energy lifelines",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "IR",
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T00:08:43Z",
+   "updated": "2026-12-24T00:08:43Z",
+   "url": "https://www.iranintl.com/en/202612243856"
+  },
   {
    "key": "e5c4843edb",
    "eventId": "e5c4843edb",
@@ -120,66 +151,6 @@
    "first": "2026-12-23T22:49:54Z",
    "updated": "2026-12-23T22:49:54Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthi-attacks-wound-14-civilians-including-six-children-yemens-taiz"
-  },
-  {
-   "key": "0d4739be5e",
-   "eventId": "0d4739be5e",
-   "title": "Football: Ronaldo strikes as Al Nassr win Saudi Super Cup",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf Daily News (Bahrain)"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T22:25:29Z",
-   "updated": "2026-12-23T22:25:29Z",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdGgtckNkMGdoTmpVWXJvYVpBS0NYTWVTNG9HWVBUWk5XMU5SQUdZSFRJTllKX2Q2ZHBoSEdUdS1qdHg1aDhvUFlLZ0ppR0NaV3hUTlQ5Y3ZBZkdvdGhmcnpKTE13a0xMdFp4M05HZTN4V2c3OEZucXYtSTBUNlZsZWtUZHl3SlpvWUFwdjRLUGpiYkk?oc=5"
-  },
-  {
-   "key": "0bbf7c08f1",
-   "eventId": "0bbf7c08f1",
-   "title": "PMF commander rejects reported demands over tanker attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T22:25:24Z",
-   "updated": "2026-12-23T22:25:24Z",
-   "url": "https://shafaq.com/en/Iraq/PMF-commander-rejects-reported-demands-over-tanker-attacks"
   },
   {
    "key": "82b2c0e7c0",
@@ -654,37 +625,6 @@
    "url": "https://www.al-monitor.com/originals/2026/12/israeli-strikes-kill-five-people-gaza-health-ministry-says"
   },
   {
-   "key": "a9db8b23e1",
-   "eventId": "a9db8b23e1",
-   "title": "Iraq Forms Two Committees to Investigate Attacks on Oil Tankers and Security Targets",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T12:16:26Z",
-   "updated": "2026-12-23T17:50:00Z",
-   "url": "https://www.kurdistan24.net/en/story/962272/iraq-forms-two-committees-to-investigate-attacks-on-oil-tankers-and-security-targets"
-  },
-  {
    "key": "444d1468d7",
    "eventId": "4a15354001",
    "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
@@ -931,6 +871,67 @@
    "first": "2026-12-23T15:37:56Z",
    "updated": "2026-12-23T15:37:56Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVBQYmVWVU5ONGZHQ0M3akh2dUFqM2pXSTdLeXZ2ekNhdG1mWVhuT2F4N21kYlNQUUNpakdUandkVmM4UlEwaHJQVk1lY3BBeGNtNFB1UVdodk1Gd2JXdE8tMDNOWkhHNTFVVFdMT1hfZV9ZV3pTalR3WEhINnJ1UzF2TV9hTkhPZjU2RkVVbFphUkM0NVBBc1Y3dFhtWTVMeUlFYmtDQnQ1YzFyWWhLV05SLTk?oc=5"
+  },
+  {
+   "key": "e248373b78",
+   "eventId": "e248373b78",
+   "title": "Two vessels in Iraqi waters targeted amid growing maritime attacks",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T15:05:18Z",
+   "updated": "2026-12-23T15:05:18Z",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZDZ4LTF1WGFVYnlYcUpHLTJVY0VuU1ZiSDZ3REluVnJkcjByY0lnYmVSNnJCaGtzZ2RRZEV3TENaS0pOVjJBU3BLSk1Mak1ZbTNSWWlfamszZnFVeHh4NVBxeld5dUh2REpTRDVtZVZzc1JWQ05SZWozY0k2S1RDSFBPOHY0RjNJVU04WnFNOE1DN2QxbXpQMzJtaHh4WUlKV1BfOEk1OWYzQTVGM0JuclR3WHgxOUdjeHJTbw?oc=5"
+  },
+  {
+   "key": "70da5a79d4",
+   "eventId": "70da5a79d4",
+   "title": "Iran is attacking ships off the coast of Iraq, Baghdad wants it to stop",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T14:33:15Z",
+   "updated": "2026-12-23T14:33:15Z",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTXFuVlpDREVqdFZLcUdfZWFHbFJyQVhkb3B5cHIwemdhSXRVYUQ4ZHdDd1hoemowaXlib2Y3T3RtVG1pVnd2UDVQd1Q3YmtSWVM2LWFwbGw0dG53WE9xOEg4djdmUk5jQ1E?oc=5"
   }
  ]
 }
