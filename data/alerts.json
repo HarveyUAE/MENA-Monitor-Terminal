@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-24T21:31:10Z",
+ "generated": "2026-12-24T21:46:14Z",
  "alerts": [
+  {
+   "key": "1e949364b3",
+   "eventId": "1e949364b3",
+   "title": "2 Indian sailors missing after tanker struck off Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IN",
+    "OM",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 7,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T12:39:54Z",
+   "updated": "2026-12-24T21:45:08Z",
+   "url": "https://www.newarab.com/news/2-indian-sailors-missing-after-tanker-struck-oman"
+  },
   {
    "key": "21b481798f",
    "eventId": "21b481798f",
@@ -33,40 +67,6 @@
    "first": "2026-12-24T03:25:51Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://gulfnews.com/world/mena/hezbollah-announces-christmas-pause-on-protests-1.500794936"
-  },
-  {
-   "key": "1e949364b3",
-   "eventId": "1e949364b3",
-   "title": "2 Indian sailors missing after tanker struck off Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "OM",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T12:39:54Z",
-   "updated": "2026-12-24T21:10:52Z",
-   "url": "https://www.newarab.com/news/2-indian-sailors-missing-after-tanker-struck-oman"
   },
   {
    "key": "4e353310a1",
@@ -536,6 +536,36 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBfdzZzVUV2Q202dldEUWlCT0h3LWkzanJPOGZGQ193eXRGenFacXdMMTlhVWRkc2stYkdMSnRLeTNMX1hwNVFYcEJNMmx0ajVNek5DZUdqZHQwb09pNWlvbEY0blVLRXNWMDEwRnpUSnY1SFdBQXM4V3lNUQ?oc=5"
   },
   {
+   "key": "d880bf5e4b",
+   "eventId": "d880bf5e4b",
+   "title": "Security personnel inspect scene after car explosion kills 3 in Damascus",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T20:12:00Z",
+   "updated": "2026-12-24T20:12:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSURUak56VC1xMVN4bWpvemFBYkJjOS04cGQtSkNZeW5mUS03MThJd180SzdDSFoweEw2RWFvM3lJS21RV2J0ZzhVRmJCVUVKaFY2elV5WGhxaEpkSWoxUDg4dzNIM2FnbU9FSjdrNklwVzJEXzFtdFN5QTdzcXU1WUN1aF9UQlRwb3Z2dFZLSEFZMFJUZVUya1pibm9KYUVnZU5tV2xPTmlPV29PLUNCYjVVSnFrMUhoZ2cyTmVuLTFZZG94TnlXTlBR?oc=5"
+  },
+  {
    "key": "514ea40344",
    "eventId": "514ea40344",
    "title": "Iran says it has equipped army’s combat units with FPV drones",
@@ -661,133 +691,6 @@
    "first": "2026-12-24T19:24:33Z",
    "updated": "2026-12-24T19:44:31Z",
    "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
-  },
-  {
-   "key": "72f2c2461b",
-   "eventId": "72f2c2461b",
-   "title": "Israeli Strike on UNDOF in Syria: Error or Message Before Mandate Renewal? - Enab Baladi",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Enab Baladi"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T19:42:54Z",
-   "updated": "2026-12-24T19:42:54Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZ1hZZkRUNzNEY3dvemVmMjJBQzgwRU1UVGtJZVZISy1veFdXUnc3S2FMNkhvR0VFV2hCWVJ0bWhmWHBzNUU5d3FqSlV4bm9TUEdCVGlINjZ3TXBSSk1UZ2xYMXVXTTBQLTgwWmJMbG1EOXhlamZ6V0h6WEV2dTg5MUhUcHhLN3AxNzQ4WDJGNUlzQl80S0ltdzY1VUR6WEVTSVBFcDNsV0FyS2tFRy1SYnA4VW9XcWx5WWtlR2R30gHDAUFVX3lxTE0zdWlPR05ha283LTVPaVBSdUxBb2FBc0RNMXNBNVlueGlEYTBqUXdFY3dTVEVWOXJUa1h0OVA0dUdfQjhuX3NQRWNNakFWd2d0V3BGN0RXd3pnWWpsSzA5R2JLN1l3aWN5OXNxX004dGxaWkZSLXNUN2V2LVFQdFgyd2E3WU00ZkxvYllnb084Q0p5S3NqRGRUMnlVWTV1bHo5dVd2Qk9VVDBnTXY5S1pSOFNJeDE1QkZsbDc0UjJfd0drbw?oc=5"
-  },
-  {
-   "key": "309354af02",
-   "eventId": "309354af02",
-   "title": "Belgium Arrests Third Suspect in Rotterdam Killing of Moroccan and Turkish Nationals",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "MA",
-    "NL",
-    "TR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Morocco World News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T19:37:32Z",
-   "updated": "2026-12-24T19:37:32Z",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNbGRKSUg5MUJ1bnRBWEhadzNVS1JHVFNqUmt6MkJ1LWUxUE1ESEI1Q1hBeXFFaTZFNTBlcER5aC1DdVR2enI0ajFkSVVLYnNMUjdkOFZDMXRZUThnSWxmejdScDFkNHRfS1U5Y1llVlJHUGlhR2ItV2tPOUZlSFhsOUZHTWRsZFI1VkFWZjA0N3F5N0lPa3ZBSE1Rd3NpbU1rcjJGNWtNeFNHQXBLaXNtaTdMakE4b2VkY0lRbDBCeWZ5S1hFd3JlNC02dm9GZw?oc=5"
-  },
-  {
-   "key": "e198bbfbfb",
-   "eventId": "e198bbfbfb",
-   "title": "UAE welcomes Trump-facilitated temporary ceasefire between Russia, Ukraine",
-   "theatre": "gulf",
-   "tag": "Negotiations",
-   "countries": [
-    "AE",
-    "RU",
-    "UA",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T19:33:12Z",
-   "updated": "2026-12-24T19:33:12Z",
-   "url": "https://www.khaleejtimes.com/world/uae-welcomes-russia-ukraine-temporary-ceasefire-commends-trump"
-  },
-  {
-   "key": "29af08fe7b",
-   "eventId": "29af08fe7b",
-   "title": "Deadly car bomb explodes in Damascus, Syria's health ministry says",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Syria's health ministry",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T19:32:37Z",
-   "updated": "2026-12-24T19:32:37Z",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pNnBZLUZWYjZOZ0EwWDh2eV82UnI3Y21nbDZLZjBfZXVlNS1MUFVMNlJ4alVBb3pVRXBOOXFrVW9QcWdPSmNrajBaY2xUWXQ5dFEwSnRWYlFEOEgyYkxqd0c4RlVENWc?oc=5"
   },
   {
    "key": "8fb34e9c3a",
@@ -941,6 +844,98 @@
    "first": "2026-12-24T16:54:16Z",
    "updated": "2026-12-24T16:54:16Z",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Dd2xFcTVhejZSeUpoUjI2aGhYOFRuX01WRE1oNVFXN2ZwaEtXTkdNX0RHYm0wMkticEIzLVBqSVV1VVdFRW1pbDRjY3AxdXBTc1ZrWWhGLUptOVpBRUM0aUp6dGt6TzdlWWJSSzk4c1kyUQ?oc=5"
+  },
+  {
+   "key": "1b7006e62a",
+   "eventId": "1b7006e62a",
+   "title": "Attack on Iraqi oil tanker",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T16:35:39Z",
+   "updated": "2026-12-24T16:35:39Z",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jZG93bmtsUmYza0VQeGoxeEVrNjZmTFU2aDh0OWN0SmEweFVyb2xNVi1yQ21lTXVpTnQ3dldWVkw5dFRKSVNZeTY2ZHlkUko4RFJSRlV4b2pPZnFfR1VoTGZISnVadU0tMG5Kdi04OGFoeWJzd1hqWTctekFHUQ?oc=5"
+  },
+  {
+   "key": "8011139735",
+   "eventId": "8f4881db3f",
+   "title": "Children among 21 civilians killed in Houthi attacks on Yemen’s Taiz, rights group says",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab News"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "rights group",
+    "independentCount": 4,
+    "label": "Attributed to rights group, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T06:49:00Z",
+   "updated": "2026-12-24T16:16:50Z",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaXN1N25qOXZESlliTjVvdWlva0l1ZjhhLUhOWWFmZXFHU2xUb2tzblpRX29jV29WUVduVnE3dnFzU3J0TWM5N2pBalJFZ0NGZ2QzckhQZXVfWk9leGUtTklXLXNsM3hjVndjcHpqOFNiYXRnWG8zY3kzNWtIcmszVzFyWlBHVi15NVdIS2VHeHpjM1M1S3VUTnlKRFJON0FOVzlIM0xicUh3VENrR0JDQk9CU0swM21nLTkyYlJQR2NDNlVYTnN0eHd3?oc=5"
+  },
+  {
+   "key": "0acd1b8a61",
+   "eventId": "0acd1b8a61",
+   "title": "Iran in 2026: A Year Haunted by the January Massacre",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T16:06:08Z",
+   "updated": "2026-12-24T16:06:08Z",
+   "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
   }
  ]
 }
