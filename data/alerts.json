@@ -1,6 +1,102 @@
 {
- "generated": "2026-12-24T20:41:54Z",
+ "generated": "2026-12-24T20:45:58Z",
  "alerts": [
+  {
+   "key": "1ea8afa027",
+   "eventId": "1ea8afa027",
+   "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-24T20:40:16Z",
+   "url": "https://www.jpost.com/middle-east/article-919326"
+  },
+  {
+   "key": "43b66fcada",
+   "eventId": "43b66fcada",
+   "title": "Ex-Mossad chief: Senior Iranian and Hezbollah officials didn’t know details of October 7 attacks",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T20:39:56Z",
+   "updated": "2026-12-24T20:39:56Z",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVFpzbkRMWS1GV3QyeUNPay1Wb2d2UmJ1Y05iYk9GN3dWYm9DaXhGTnV6TDZLbE14NkV5clJWYzlDM1FkQXhlN3NOR2VNN25xNm1ZWGFrb3R3SE1WTjZQRUJINTE2ekF5X3VCYUdmdDd2bUlwVVFxSkZVX2lYbTdvN2RVQmZxTTQyUXYxSlNmYkNQTmIwQ2JReEtkbWtWSVhKcDN4dmlPQ2duaG1YUlFHamxGaUJmWFhiNFhHNF9Vb2d6ckYxeTJQLUJSdzYxUWJKd3FqbG5ydw?oc=5"
+  },
+  {
+   "key": "21948a84fc",
+   "eventId": "21948a84fc",
+   "title": "Explosion hits vehicles in former Kataib Hezbollah stronghold in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "IraqiNews"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T19:36:19Z",
+   "updated": "2026-12-24T20:36:55Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss"
+  },
   {
    "key": "b91a94cc35",
    "eventId": "b91a94cc35",
@@ -30,39 +126,6 @@
    "first": "2026-12-24T20:36:55Z",
    "updated": "2026-12-24T20:36:55Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/sources-close-pro-iran-armed-group-report-drone-strikes-inside-iraqi"
-  },
-  {
-   "key": "21948a84fc",
-   "eventId": "21948a84fc",
-   "title": "Explosion hits vehicles in former Kataib Hezbollah stronghold in Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "IraqiNews"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T19:36:19Z",
-   "updated": "2026-12-24T20:30:42Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss"
   },
   {
    "key": "0c1c9b423c",
@@ -786,36 +849,6 @@
    "url": "https://shafaq.com/en/Iraq/Al-Sadr-rebukes-Iran-over-strikes-on-Iraqi-vessels"
   },
   {
-   "key": "e4c72fa02a",
-   "eventId": "e4c72fa02a",
-   "title": "Yemeni army says 546 Houthi fighters ‘neutralized’ across multiple fronts",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Yemeni army",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T17:35:52Z",
-   "updated": "2026-12-24T17:35:52Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-546-houthi-fighters-neutralized-across-multiple-fronts/4170314"
-  },
-  {
    "key": "f6a5fdd007",
    "eventId": "f6a5fdd007",
    "title": "Tanker Attacks Snarl Iraq Oil Shipments Near Basrah",
@@ -907,35 +940,6 @@
    "first": "2026-12-24T05:18:02Z",
    "updated": "2026-12-24T16:16:50Z",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaXN1N25qOXZESlliTjVvdWlva0l1ZjhhLUhOWWFmZXFHU2xUb2tzblpRX29jV29WUVduVnE3dnFzU3J0TWM5N2pBalJFZ0NGZ2QzckhQZXVfWk9leGUtTklXLXNsM3hjVndjcHpqOFNiYXRnWG8zY3kzNWtIcmszVzFyWlBHVi15NVdIS2VHeHpjM1M1S3VUTnlKRFJON0FOVzlIM0xicUh3VENrR0JDQk9CU0swM21nLTkyYlJQR2NDNlVYTnN0eHd3?oc=5"
-  },
-  {
-   "key": "0acd1b8a61",
-   "eventId": "0acd1b8a61",
-   "title": "Iran in 2026: A Year Haunted by the January Massacre",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T16:06:08Z",
-   "updated": "2026-12-24T16:06:08Z",
-   "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
   }
  ]
 }
