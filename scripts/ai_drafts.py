@@ -53,6 +53,8 @@ XHIGH_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}   # elsew
 # Gemini's Flex tier gives the same model and effort at half the price, but may be slow or refuse when it is busy. Every
 # call asks for it first. AI_FLEX=off turns it off.
 FLEX_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}
+FLEX_WAITS = (5, 20)        # seconds before each further try when it is busy, which it says at once
+FLEX_REFUSALS = 2           # calls in a row that it may refuse before the run stops asking
 FLEX_SLOW = 0.75            # a reply that took more than this share of the call's time ends Flex for the run
 MAX_OUTPUT = 65_536
 OTHER_MAX_OUTPUT = 32_768   # what Gemini documents for one non-streamed reply from its smaller Gemini 4 model
@@ -189,6 +191,7 @@ class Models:
         self.background = ""   # facts.block(): given to every writer, so that texts written apart agree
         self.failures = {}
         self.flex = env.get("AI_FLEX", "").strip().lower() != "off"
+        self.flex_refused = 0
         self.demoted = set()
         budget = env.get("AI_BUDGET_SECONDS", "").strip()
         self.deadline = time.monotonic() + float(budget) if budget else None
@@ -210,6 +213,7 @@ class Models:
         effort, seconds, thinking = TASKS[task]
         queue = [(model, "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort)
                  for model in sorted(self.gemini_models, key=self.demoted.__contains__)]
+        waits, standard = list(FLEX_WAITS), False   # `standard`: Flex has been given up for this call
         while queue:
             model, level = queue.pop(0)
             limit = MAX_OUTPUT if model in XHIGH_MODELS else OTHER_MAX_OUTPUT
@@ -218,7 +222,7 @@ class Models:
                        "max_tokens": min(max_tokens + thinking, limit)}
             full = max(self.timeout, seconds)
             # Flex only while there is time to ask again at the standard rate.
-            flex = self.flex and model in FLEX_MODELS and self.time_left() >= 2 * full
+            flex = self.flex and not standard and model in FLEX_MODELS and self.time_left() >= 2 * full
             if flex:
                 payload["service_tier"] = "flex"
             allowed = self._time_for(full)
@@ -231,8 +235,8 @@ class Models:
                 if text.strip():
                     self.failures.pop(model, None)
                     usage, took = data.get("usage") or {}, time.monotonic() - started
-                    if flex and took > FLEX_SLOW * full:
-                        self.flex = False
+                    if flex:
+                        self.flex, self.flex_refused = took <= FLEX_SLOW * full, 0
                     print(f"  {model} {task} effort={level} {'flex' if flex else 'standard'} {took:.0f}s tokens "
                           f"in={usage.get('prompt_tokens')} total={usage.get('total_tokens')}", file=sys.stderr)
                     return text, f"google/{model}"
@@ -245,8 +249,14 @@ class Models:
                 queue.insert(0, (model, "high"))
                 continue
             if flex and error != CUT_OFF:   # says nothing about the model: ask it again at once, at the standard rate
-                self.flex = False
                 queue.insert(0, (model, level))
+                if re.match(r"HTTP (?:429|503)\b", error) and waits:
+                    time.sleep(waits.pop(0))
+                    continue
+                standard = True
+                self.flex_refused += 1
+                if self.flex_refused >= FLEX_REFUSALS or not error.startswith("HTTP "):   # or it used up a call's time
+                    self.flex = False
                 continue
             timed_out = time.monotonic() - started >= 0.9 * allowed
             if not (timed_out and allowed < full):   # too little time was left to judge the model by
