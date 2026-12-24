@@ -287,6 +287,8 @@
     }
     /* Repaints the News list and its controls. It never touches the Today panels: index.html does that when data changes. */
     function render({ reset = false } = {}) {
+      // Hidden, only the unread count on the News tab shows. enter() draws the list when the page opens.
+      if (!onNews()) { updateBadge(); return; }
       const t0 = performance.now();
       try { paint({ reset }); } finally {
         /* One sample per repaint (kept to the last 40), read by tests/robustness_smoke.mjs: budget 16 ms for a 60-story page. */
