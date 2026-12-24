@@ -24,7 +24,7 @@ class Checker:
         self.clashes = [*clashes, *((c[1] for c in nx.CONTROLS) if controls else ())]
         self.prompts, self.error = [], error
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.prompts.append(prompt)
         if self.error:
             raise RuntimeError(self.error)
@@ -63,7 +63,7 @@ def test_conflicts_need_real_quotes_from_both_summaries():
     bad = [{**good, "quoteB": "exports have stopped"}, {**good, "quoteA": "export oil"}, {**good, "quoteA": FLOW},
            {**good, "b": "n1"}, {**good, "b": "n99"}, {**good, "kind": "maybe"}, {**good, "quoteA": None}, "x"]
     models = Checker()
-    models.complete = lambda prompt, max_tokens: (json.dumps({"conflicts": bad}), "m")
+    models.complete = lambda prompt, max_tokens, task: (json.dumps({"conflicts": bad}), "m")
     store = nx.empty_store()
     assert nx.run(live(), store, models, NOW)["contradiction"] == 0
     assert day(store)["unverified"] == len(bad) and not store["conflicts"]
@@ -71,7 +71,7 @@ def test_conflicts_need_real_quotes_from_both_summaries():
 
 def test_failure_or_unusable_reply_pauses_and_leaves_pairs_pending():
     unusable = Checker()
-    unusable.complete = lambda prompt, max_tokens: (unusable.prompts.append(prompt), ('{"other": 1}', "m"))[1]
+    unusable.complete = lambda prompt, max_tokens, task: (unusable.prompts.append(prompt), ('{"other": 1}', "m"))[1]
     for models in (Checker(error="HTTP 429"), unusable):
         store = nx.empty_store()
         assert nx.run(live(), store, models, NOW)["pending"] == 1

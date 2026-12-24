@@ -166,7 +166,7 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
             result = review(scenario, {}, rows_by_id)
             result["reasons"] = ["no recent reports"]
         else:
-            text, model = models.complete(build_prompt(key, scenario, rows), max_tokens=16000)
+            text, model = models.complete(build_prompt(key, scenario, rows), max_tokens=16000, task="judgment")
             used.append(model)
             try:
                 proposal = extract_json(text)

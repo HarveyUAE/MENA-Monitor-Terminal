@@ -79,7 +79,7 @@ def ask(rows, models):
     from ai_drafts import extract_json
     listing = "\n".join(f"[n{i + 1}] (latest report {row['last'] or 'unknown'}) {row['summary']}"
                         for i, row in enumerate(rows))
-    text, model = models.complete(PROMPT.format(summaries=listing), max_tokens=4000)
+    text, model = models.complete(PROMPT.format(summaries=listing), max_tokens=4000, task="check")
     reply = extract_json(text).get("conflicts")
     if not isinstance(reply, list):
         raise ValueError("no conflicts list")

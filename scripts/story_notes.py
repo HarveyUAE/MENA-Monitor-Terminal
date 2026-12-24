@@ -272,7 +272,7 @@ def draft(batch, models):
     ids = {f"s{i + 1}": (event, reports) for i, (event, reports) in enumerate(batch)}
     prompt = PROMPT.format(theatres=", ".join(THEATRES), tags=", ".join(TAGS),
                            stories="\n\n".join(story_block(sid, e, r) for sid, (e, r) in ids.items()))
-    text, model = models.complete(prompt, max_tokens=6000)
+    text, model = models.complete(prompt, max_tokens=6000, task="summary")
     reply = extract_json(text)
     rows = {row.get("id"): row for row in reply.get("stories") or () if isinstance(row, dict)}
     return {event["key"]: valid_note(rows.get(sid), event, reports) for sid, (event, reports) in ids.items()}, model

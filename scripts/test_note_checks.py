@@ -28,7 +28,7 @@ class Checker:
     def __init__(self, reply=None, error=None):
         self.prompts, self.reply, self.error = [], reply, error
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.prompts.append(prompt)
         if self.error:
             raise RuntimeError(self.error)

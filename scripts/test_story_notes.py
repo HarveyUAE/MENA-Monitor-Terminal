@@ -46,7 +46,7 @@ class FakeModels:
     def __init__(self, replies=None, error=None):
         self.prompts, self.replies, self.error = [], replies or GOOD, error
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.prompts.append(prompt)
         if self.error:
             raise RuntimeError(self.error)

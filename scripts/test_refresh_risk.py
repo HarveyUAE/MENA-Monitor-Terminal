@@ -446,6 +446,7 @@ def test_levels_ask_the_strongest_model_and_retry_a_light_one_sooner():
     before = list(models.gemini_models), models.timeout
     with risk.strongest(models):
         assert models.gemini_models == list(risk.LEVEL_MODELS)
+        assert models.gemini_models[0] == "gemini-helium"
     assert (models.gemini_models, models.timeout) == before
     assert risk.level_interval({"levelsModel": "google/gemini-3.5-flash-lite"}) == timedelta(hours=1)
     assert risk.level_interval({"levelsModel": "google/gemini-pro-latest"}) == timedelta(hours=4)

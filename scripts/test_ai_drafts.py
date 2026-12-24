@@ -25,7 +25,7 @@ class FakeModels:
         self.replies = list(replies)
         self.calls = 0
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.calls += 1
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
@@ -141,21 +141,75 @@ def test_gemini_is_tried_first_then_openrouter(monkeypatch):
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     monkeypatch.setattr(ai_drafts.time, "sleep", lambda s: None)
     models = ai_drafts.Models({"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"})
-    assert models.complete("hi", 100) == ("{}", "deepseek/deepseek-v4.1-flash")
-    assert [u.split("/")[2] for u, _ in seen] == ["generativelanguage.googleapis.com"] * 2 + ["openrouter.ai"]
-    assert [m for _, m in seen[:2]] == ["gemini-flash-latest", "gemini-3.5-flash-lite"]
+    assert models.complete("hi", 100, "summary") == ("{}", "deepseek/deepseek-v4.1-flash")
+    assert [u.split("/")[2] for u, _ in seen] == ["generativelanguage.googleapis.com"] * 3 + ["openrouter.ai"]
+    assert [m for _, m in seen[:3]] == ["gemini-helium", "gemini-flash-latest", "gemini-3.5-flash-lite"]
 
 
 def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
     def fake_post(url, payload, headers, timeout=90):
-        if payload["model"] == "gemini-flash-latest":
+        if payload["model"] == "gemini-helium":
             raise DraftError("HTTP 404")
         return {"choices": [{"message": {"content": "ok"}}]}
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
-    assert models.complete("a", 10) == ("ok", "google/gemini-3.5-flash-lite")
-    assert models.gemini_models[0] == "gemini-3.5-flash-lite"
+    assert models.complete("a", 10, "summary") == ("ok", "google/gemini-flash-latest")
+    assert models.gemini_models == ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-helium"]
+
+
+def test_effort_time_and_room_to_think_follow_the_kind_of_work(monkeypatch):
+    sent = []
+
+    def fake_post(url, payload, headers, timeout=90):
+        sent.append((payload, timeout))
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
+    for task in ("summary", "check", "analysis", "judgment"):
+        assert models.complete("a", 24000, task) == ("ok", "google/gemini-helium")
+    assert [p["reasoning_effort"] for p, _ in sent] == ["medium", "medium", "high", "xhigh"]
+    assert [t for _, t in sent] == [90, 90, 200, 300]
+    assert [p["max_tokens"] for p, _ in sent] == [32000, 32000, 48000, 64000]
+    assert not any("temperature" in p for p, _ in sent)
+    models.timeout = 250   # a caller may allow longer than the task needs, never less
+    models.complete("a", 10, "analysis")
+    models.complete("a", 60000, "judgment")
+    assert [t for _, t in sent[-2:]] == [250, 300] and sent[-1][0]["max_tokens"] == ai_drafts.MAX_OUTPUT
+
+
+def test_a_fallback_without_the_deepest_level_is_asked_for_high(monkeypatch):
+    sent = []
+
+    def fake_post(url, payload, headers, timeout=90):
+        sent.append((payload["model"], payload["reasoning_effort"]))
+        if payload["model"] == "gemini-helium":
+            raise DraftError("HTTP 503: overloaded")
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    ai_drafts.Models({"GEMINI_API_KEY": "g"}).complete("a", 10, "judgment")
+    assert sent == [("gemini-helium", "xhigh"), ("gemini-flash-latest", "high")]
+
+
+def test_one_dropped_reply_does_not_move_the_run_to_a_weaker_model(monkeypatch):
+    replies = iter(["TimeoutError: slow", None, None, "HTTP 503: overloaded", None, None])
+    asked = []
+
+    def fake_post(url, payload, headers, timeout=90):
+        asked.append(payload["model"])
+        error = next(replies)
+        if error:
+            raise DraftError(error)
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
+    answered = [models.complete("a", 10, "analysis")[1] for _ in range(4)]
+    helium, flash = "google/gemini-helium", "google/gemini-flash-latest"
+    assert answered == [flash, helium, flash, flash]   # back to Helium after one failure, last in line after two
+    assert asked[-1] == "gemini-flash-latest"
 
 
 def test_no_keys_skips_quietly(monkeypatch, capsys):

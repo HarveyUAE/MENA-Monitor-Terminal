@@ -153,7 +153,7 @@ def countries(old, reports, models, now):
     used, supported, totals = [], 0, {}
     for start in range(0, len(cards), 5):
         batch = cards[start:start+5]
-        text, model = models.complete(country_prompt(batch, reports, out["anchors"]), max_tokens=12000)
+        text, model = models.complete(country_prompt(batch, reports, out["anchors"]), max_tokens=12000, task="analysis")
         opinions = extract_json(text)["countries"]
         used.append(model)
         for c in batch:
@@ -185,7 +185,7 @@ def regional(snapshot, evidence, models, now):
     result, used = {}, []
     for start in range(0, len(old), levels.BATCH):
         keys = levels.THEATRE_IDS[start:start+levels.BATCH]
-        text, model = models.complete(levels.build_prompt(evidence, keys), max_tokens=24000)
+        text, model = models.complete(levels.build_prompt(evidence, keys), max_tokens=24000, task="analysis")
         proposals = levels.read_reply(text, keys)
         used.append(model)
         for key in keys:
@@ -302,7 +302,7 @@ def profiles(rows, reports, models, now):
     reviewed = 0
     for start in range(0, len(keys), PROFILE_BATCH):
         batch = {k: by_id[k] for k in keys[start:start+PROFILE_BATCH]}
-        text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000)
+        text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000, task="analysis")
         replies = extract_json(text).get("profiles") or {}
         for key, prof in batch.items():
             reviewed += update_profile(prof, replies.get(key), reports[key], now, model)
@@ -385,7 +385,7 @@ def context(doc_ctx, evidence, models, now):
     reviewed, used = 0, []
     for start in range(0, len(keys), CONTEXT_BATCH):
         batch = {k: theatres[k] for k in keys[start:start+CONTEXT_BATCH]}
-        text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000)
+        text, model = models.complete(context_prompt(batch, evidence), max_tokens=12000, task="analysis")
         used.append(model)
         replies = extract_json(text).get("theatres") or {}
         for key, th in batch.items():
@@ -480,7 +480,7 @@ def chokepoints(snapshot, buckets, models, now):
     points = {k: v for k, v in points.items() if evidence[k]}
     if not points:
         raise DraftError("No chokepoint evidence")
-    text, model = models.complete(choke_prompt(points, evidence), max_tokens=10000)
+    text, model = models.complete(choke_prompt(points, evidence), max_tokens=10000, task="analysis")
     replies = extract_json(text).get("chokepoints") or {}
     done = sum(update_choke(point, replies.get(key), evidence[key], now) for key, point in points.items())
     if not done:
@@ -651,7 +651,7 @@ def scenario_text(rows, buckets, models, now):
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
             continue
-        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000)
+        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000, task="analysis")
         try:
             passed = update_scenario_text(scen, extract_json(text), evidence, now, model)
         except DraftError as error:
@@ -739,7 +739,7 @@ def scenarios(rows, review, now):
 
 
 # The levels are the site's headline judgment, so they ask the strongest model first and fall back in order.
-LEVEL_MODELS = ("gemini-pro-latest", "gemini-flash-latest", "gemini-3.5-flash-lite")
+LEVEL_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest", "gemini-3.5-flash-lite")
 LEVEL_TIMEOUT = 150
 
 

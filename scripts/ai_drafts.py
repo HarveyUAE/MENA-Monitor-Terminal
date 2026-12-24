@@ -36,8 +36,19 @@ DEFAULT_MODELS = (
 )
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-# Gemini models tried in order; reasoning models count thinking toward max_tokens, so limits are generous.
-DEFAULT_GEMINI_MODELS = ("gemini-flash-latest", "gemini-3.5-flash-lite")
+# Gemini models tried in order.
+DEFAULT_GEMINI_MODELS = ("gemini-helium", "gemini-flash-latest", "gemini-3.5-flash-lite")
+# How hard the model thinks, by kind of work. Every call names its task, because a request that names no effort gets
+# the model's own default, which is "minimal" on Flash-Lite. Each row: reasoning effort, the least time to allow the
+# call in seconds, and tokens added to the reply limit for thinking, which Gemini counts toward max_tokens.
+TASKS = {
+    "summary": ("medium", 90, 8_000),     # story notes, event assessments
+    "check": ("medium", 90, 8_000),       # one text compared with another
+    "analysis": ("high", 200, 24_000),    # brief sections, theatre levels, country scores, context, insights
+    "judgment": ("xhigh", 300, 40_000),   # the brief's overview and the scenario odds
+}
+XHIGH_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}   # elsewhere "high" is the deepest level
+MAX_OUTPUT = 65_536
 SITE = "https://harveyuae.github.io/MENA-Monitor-Terminal/"
 MAX_TEXT = 450
 SYSTEM = (
@@ -112,6 +123,7 @@ class Models:
 
     AI_PROVIDERS sets the order (default "gemini,openrouter"). Gemini tries each model in
     GEMINI_MODELS until one answers; OpenRouter falls through AI_MODELS on its side.
+    TASKS sets the reasoning effort for each kind of work.
     """
 
     def __init__(self, env=os.environ):
@@ -125,29 +137,47 @@ class Models:
         self.order = [p for p in order if p in ("gemini", "openrouter")] or ["gemini", "openrouter"]
         self.calls = 0
         self.timeout = 90
+        self.failures = {}
 
     @property
     def available(self):
         return bool(self.openrouter_key or self.gemini_key)
 
-    def _gemini(self, messages, max_tokens, errors):
+    def _gemini(self, messages, max_tokens, errors, task):
+        effort, seconds, thinking = TASKS[task]
         for model in list(self.gemini_models):
-            payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0.2}
+            level = "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort
+            # No temperature: Gemini has ignored it since 3.6 Flash and says later models may refuse it.
+            payload = {"model": model, "messages": messages, "reasoning_effort": level,
+                       "max_tokens": min(max_tokens + thinking, MAX_OUTPUT)}
+            started = time.monotonic()
             try:
                 self.calls += 1
-                text, _ = reply_text(post_json(GEMINI_URL, payload, {"Authorization": f"Bearer {self.gemini_key}"},
-                                              timeout=self.timeout))
+                data = post_json(GEMINI_URL, payload, {"Authorization": f"Bearer {self.gemini_key}"},
+                                 timeout=max(self.timeout, seconds))
+                text, _ = reply_text(data)
                 if text.strip():
-                    # Remember the model that worked so later calls in this run start with it.
-                    self.gemini_models.remove(model)
-                    self.gemini_models.insert(0, model)
+                    usage = data.get("usage") or {}
+                    print(f"  {model} {task} effort={level} {time.monotonic() - started:.0f}s tokens "
+                          f"in={usage.get('prompt_tokens')} total={usage.get('total_tokens')}", file=sys.stderr)
                     return text, f"google/{model}"
-                errors.append(f"Gemini {model}: empty reply")
-            except DraftError as error:
-                errors.append(f"Gemini {model}: {error}")
-                if "HTTP 429" in str(error):
-                    time.sleep(8)
+                error = "empty reply"
+            except DraftError as failure:
+                error = str(failure)
+            errors.append(f"Gemini {model}: {error}")
+            print(f"  {model} {task} effort={level} failed: {error[:160]}", file=sys.stderr)
+            self._note_failure(model, error)
+            if "HTTP 429" in error:
+                time.sleep(8)
         return None
+
+    def _note_failure(self, model, error):
+        """Later calls in this run try the model last once it is refused (HTTP 4xx) or has failed twice. One slow or
+        dropped reply does not move the rest of the run to a weaker model."""
+        self.failures[model] = self.failures.get(model, 0) + 1
+        if error.startswith("HTTP 4") or self.failures[model] >= 2:
+            self.gemini_models.remove(model)
+            self.gemini_models.append(model)
 
     def _openrouter(self, messages, max_tokens, errors):
         # OpenRouter accepts up to three models and falls through them on errors and rate limits.
@@ -167,12 +197,13 @@ class Models:
             time.sleep(3 * (attempt + 1))
         return None
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
+        """Ask for one reply. `max_tokens` is room for the reply itself; `task` is a key of TASKS."""
         messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
         errors = []
         for provider in self.order:
             if provider == "gemini" and self.gemini_key:
-                result = self._gemini(messages, max_tokens, errors)
+                result = self._gemini(messages, max_tokens, errors, task)
             elif provider == "openrouter" and self.openrouter_key:
                 result = self._openrouter(messages, max_tokens, errors)
             else:
@@ -354,7 +385,7 @@ def update_assessments(situation, store, models, now, limit, desk=None, holds=fr
     for event in todo[:limit]:
         try:
             context = implication_context(desk, event, now)
-            text, model = models.complete(assessment_prompt(event, context), max_tokens=4000)
+            text, model = models.complete(assessment_prompt(event, context), max_tokens=4000, task="summary")
             parsed = extract_json(text)
             draft = valid_assessment(parsed, event)
             if not draft:
@@ -563,7 +594,7 @@ def update_insights(path, feed, situation, models, now, holds, force=False):
         return "no recent reports"
     prompt = insight_prompt(sources, now)
     for attempt in range(2):
-        raw, model = models.complete(prompt, max_tokens=6000)
+        raw, model = models.complete(prompt, max_tokens=6000, task="analysis")
         try:
             cards = valid_insights(extract_json(raw), sources, now)
         except DraftError:
@@ -1156,7 +1187,7 @@ def update_brief(path, feed, situation, models, now, every_hours, force=False, d
         return current, "too few sources"
     scenarios, judgments = desk_context(desk or {})
     try:
-        text, model = models.complete(brief_prompt(sources, scenarios, judgments), max_tokens=12000)
+        text, model = models.complete(brief_prompt(sources, scenarios, judgments), max_tokens=12000, task="analysis")
         sets = {}
         for case in scenarios:
             sets.setdefault(case.get("set"), set()).add(case["prob"])

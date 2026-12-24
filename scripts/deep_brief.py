@@ -39,7 +39,7 @@ WIDE = timedelta(hours=48)   # a quiet region may look back two days
 PER_EVENT = 3
 PER_SECTION = 26
 TIMEOUT = 200
-DEFAULT_MODELS = ("gemini-pro-latest", "gemini-helium", "gemini-flash-latest")
+DEFAULT_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest")
 SANCTIONS = "Sanctions and economic statecraft"
 ECONOMIC = {"Energy", "Shipping", "Markets"}
 SECTIONS = (
@@ -387,11 +387,11 @@ def draft_section(models, name, about, events, extra, state, covered=()):
     reports = [r for e in events for r in e["reports"]][:PER_SECTION] + extra
     if len(reports) < 2:
         return [], "no reports"
-    text, model = models.complete(section_prompt(name, about, reports, state, covered), max_tokens=16000)
+    text, model = models.complete(section_prompt(name, about, reports, state, covered), max_tokens=16000, task="analysis")
     good, bad = check_points(extract_json(text).get("points"), reports)
     if bad:
         try:
-            fixed, _ = check_points(extract_json(models.complete(repair_prompt(bad, reports), max_tokens=12000)[0]).get("points"), reports)
+            fixed, _ = check_points(extract_json(models.complete(repair_prompt(bad, reports), max_tokens=12000, task="analysis")[0]).get("points"), reports)
         except DraftError:
             fixed = []
         for point in fixed:
@@ -447,7 +447,7 @@ def synthesise(models, points, context, numbers):
     earlier_names = frozenset(re.findall(r"[A-Z][a-zA-Z]+", earlier))
     prompt, best = synthesis_prompt(points, context), None
     for attempt in range(2):
-        text, model = models.complete(prompt, max_tokens=24000)
+        text, model = models.complete(prompt, max_tokens=24000, task="judgment")
         raw = extract_json(text)
         faults = {}
 

@@ -87,7 +87,7 @@ def test_model_opinion_stays_a_proposal():
     class Models:
         responses = iter([('{"claim":"The House passed a vote.","refs":["1"]}', "draft"),
                           ('{"support":"yes","reason":"Same stage."}', "check")])
-        def complete(self, prompt, max_tokens):
+        def complete(self, prompt, max_tokens, task):
             return next(self.responses)
     result = assess(task, Models())
     assert result["decision"] == "editorial-review-required"

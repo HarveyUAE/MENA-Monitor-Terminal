@@ -86,7 +86,7 @@ class FakeModels:
     def __init__(self, reply):
         self.reply, self.prompts = reply, []
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.prompts.append(prompt)
         return json.dumps(self.reply), "google/test"
 

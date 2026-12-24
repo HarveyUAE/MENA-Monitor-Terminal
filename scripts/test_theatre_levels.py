@@ -127,7 +127,7 @@ class FakeModels:
     def __init__(self, reply):
         self.reply, self.calls = reply, 0
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.calls += 1
         if isinstance(self.reply, Exception):
             raise self.reply

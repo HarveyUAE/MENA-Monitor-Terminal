@@ -31,7 +31,7 @@ class Model:
     def __init__(self, title="Strikes hit targets from Tehran to Darfur"):
         self.calls, self.repairs, self.title = 0, 0, title
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
         self.calls += 1
         place = next((p for p in PLACES.values() if f"hits {p}" in prompt), "Tehran")
         if "failed a check" in prompt:
@@ -151,7 +151,7 @@ def test_the_overview_is_held_to_the_same_rule():
              "change": "Nothing else changed.", "changeS": [1], "onePara": "Iran says two tankers struck naval mines in the strait.", "oneS": [1]}
 
     class Editor:
-        def complete(self, prompt, max_tokens):
+        def complete(self, prompt, max_tokens, task):
             return json.dumps(reply), "m"
     result, _ = deep.synthesise(Editor(), points, {"scenarios": [], "previousBrief": {}, "upcoming": []}, [])
     assert result["title"][0] == "" and result["bottomLine"][0] == ""
