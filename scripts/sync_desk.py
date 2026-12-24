@@ -244,6 +244,8 @@ def apply_holds(doc, holds):
             views = th.get("disagree") if isinstance(th, dict) else None
             if isinstance(views, list) and mentions_held(views, holds):
                 th["disagree"] = [v for v in views if not mentions_held(v, holds)]
+                if len(th["disagree"]) < 2:
+                    th.pop("question", None)
                 removed += len(views) - len(th["disagree"])
     for _, scen in _rows(cols.get("scenarios")):
         for change in scen.get("changes") or []:

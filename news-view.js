@@ -108,7 +108,7 @@
       ["label", s => s.label !== "all", s => s.label + " sources", { label: "all" }],
       ["multi", s => s.multi, () => "Several independent outlets", { multi: false }],
       ["primaryOnly", s => s.primaryOnly, () => "Has a primary record", { primaryOnly: false }],
-      ["hideAgg", s => s.hideAgg, () => "Aggregators hidden", { hideAgg: false }],
+      ["hideAgg", s => s.hideAgg, () => "Google News relays hidden", { hideAgg: false }],
     ];
     /* Facet filters only: triage and search are visible in the bar, theatre in the rail. */
     const facetCount = s => FACETS.filter(f => f[1](s)).length;
@@ -399,7 +399,15 @@
       const hiddenNote = groups && model.hiddenBySignal > 0 && cl.length
         ? `<li class="sc-hidden-note"><span>Signal hides ${model.hiddenBySignal} lower-severity ${model.hiddenBySignal === 1 ? "story" : "stories"}.</span> <button type="button" class="btn sm" data-empty-act="triage-all">Show them</button></li>` : "";
       const emptyRow = `<li class="empty"><span>${esc(model.empty)}</span>${model.emptyAction ? ` <button type="button" class="btn sm" data-empty-act="${model.emptyAction.key}">${esc(model.emptyAction.label)}</button>` : ""}</li>`;
-      terminalFlow.updateList(feed, cl.length ? body + hiddenNote : emptyRow, { reset, scrollReset: reset });
+      /* Saved with nothing to show needs no filters or coverage around it: say what the page is for and lead back. */
+      const bareSaved = saved && !cl.length && news.length > 0 && !facetCount(state) && state.theatre === "all" && !state.q.trim();
+      feed.closest(".news-desk").toggleAttribute("data-saved-empty", bareSaved);
+      const kept = bareSaved ? env.savedCount() : 0;
+      const savedRow = `<li class="empty saved-empty"><h2>${kept ? "Your saved stories have left the wire" : "No saved stories yet"}</h2>
+        <p>${kept ? `You saved ${kept} ${kept === 1 ? "story" : "stories"}. The wire drops most reports after three days, and a saved story goes with its reports.`
+          : "Select the star on any story, or press <kbd>s</kbd>, to keep it here. Saved stories stay in this browser and are not sent anywhere."}</p>
+        <p class="saved-actions"><a class="btn sm pri" href="#wires">Browse stories</a><a class="btn sm" href="#following/saved">Saved briefings</a></p></li>`;
+      terminalFlow.updateList(feed, cl.length ? body + hiddenNote : bareSaved ? savedRow : emptyRow, { reset, scrollReset: reset });
       if (publicRow) document.dispatchEvent(new Event("mena:news-public"));
       for (const d of feed.querySelectorAll("details")) d.open = opened.has(expansion(d));
       showSections();
@@ -569,6 +577,7 @@
       const act = e.target.closest("[data-empty-act]");
       if (!act) return;
       if (act.dataset.emptyAct === "triage-all") apply({ triage: "all" });
+      else if (act.dataset.emptyAct === "saved") apply({ ...NS.defaultState(), triage: "saved" });
       else apply({ ...NS.defaultState(), triage: state.triage === "saved" ? "signal" : state.triage === "unread" ? "unread" : "signal" });
     });
     $("nTriage").addEventListener("click", e => {

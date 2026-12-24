@@ -807,7 +807,7 @@
       if (jump) {
         const target=document.getElementById(jump.dataset.rdJump);
         if (!target || !jump.closest(".rd")?.contains(target)) return;
-        const details=target.closest(".rd-more-detail");
+        const details=target.closest(".rd-more-detail, .rd-evidence");
         if (details) details.open=true;
         target.tabIndex=-1;
         target.focus({preventScroll:true});

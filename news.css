@@ -290,7 +290,7 @@ tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, tran
 #wireRegions .rail-unread .sr, .sc-readsr, .sc-divsr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nav-count-quiet { position: static; vertical-align: middle; }
 /* The divider is a thin rule with a label, so it costs one line (Stories shows one per block that holds new and old stories). */
-#feed > .sc-divider { padding: 0 12px; font: 500 14px/20px var(--font-data); }
+#feed > .sc-divider { padding: 0 12px; font: 500 12px/20px var(--font-reading); }
 .news-bar { flex-wrap: wrap; row-gap: 6px; }
 @media (max-width: 839px) { .news-bar { flex-wrap: nowrap; } }
 
@@ -442,8 +442,8 @@ html.term #feed .sc-row .sc-chip { flex:none }
   html.term #feed.front-page .sc-lead .sc-body { display:contents }
   html.term #feed.front-page .sc-lead .sc-side { display:contents }
   html.term #feed.front-page .sc-lead .sc-top { order:-2; align-items:center; justify-content:space-between; min-height:19px }
-  html.term #feed.front-page .sc-lead .sc-title:not(.btn):not(.more) { font:600 clamp(16px,1.21vw,20px)/1.2 var(--font-reading); text-wrap:pretty }
-  html.term #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font:600 clamp(24px,2vw,32px)/1.2 "Source Serif 4",Georgia,serif; letter-spacing:-.02em; text-wrap:pretty }
+  html.term #feed.front-page .sc-lead .sc-title:not(.btn):not(.more) { font:600 16px/1.35 var(--font-reading); text-wrap:pretty }
+  html.term #feed.front-page .sc-lead:nth-child(2) .sc-title:not(.btn):not(.more) { font:600 20px/1.2 var(--ed-serif); letter-spacing:-.01em; text-wrap:pretty }
   html.term #feed.front-page .sc-lead:nth-child(2) .sc-sum { -webkit-line-clamp:3; font:400 16px/1.55 var(--font-reading); margin-block:4px }
   html.term #feed.front-page .sc-lead:nth-child(2) .sc-why { -webkit-line-clamp:2; margin-block:4px 2px }
   html.term #feed.front-page .sc-lead .sc-ev { margin-top:auto; align-self:flex-start }

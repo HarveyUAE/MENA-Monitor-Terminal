@@ -520,7 +520,7 @@ html.term .tv-own-flag { font-size: var(--fs-xs); font-weight: 600; line-height:
 html.term :is(.chg-prov, .chg-arrow) { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term .chg-prov { font-weight: var(--fw-regular); }
 html.term .chg-arrow { font-weight: inherit; }
-html.term :is(.view, .desk-dialog) :is(small.mute, .hstrip span) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
+html.term :is(.view, .desk-dialog) small.mute { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.view, .desk-dialog) :is(b, strong).num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 
 /* ---------- Pass 2 (package A): component contrast ----------

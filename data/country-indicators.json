@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "source": "IMF World Economic Outlook",
+  "vintage": "2026-10",
+  "year": 2026,
+  "checkedAt": "2026-12-24T09:11:12Z",
+  "indicators": {
+    "growth": {
+      "label": "Real GDP growth",
+      "unit": "%",
+      "sourceUrl": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO",
+      "values": {
+        "AE": -3.9,
+        "SA": -3.3,
+        "QA": -15.6,
+        "KW": -16.7,
+        "OM": 4.1,
+        "BH": -11.3,
+        "IR": -7.6,
+        "IQ": -16.0,
+        "EG": 5.1,
+        "IL": 4.5,
+        "JO": 2.7,
+        "TR": 2.7,
+        "YE": -1.5,
+        "LY": 3.3,
+        "SD": 7.0,
+        "DZ": 3.8,
+        "MA": 4.5,
+        "TN": 2.4
+      }
+    },
+    "inflation": {
+      "label": "Inflation, annual average",
+      "unit": "%",
+      "sourceUrl": "https://www.imf.org/external/datamapper/PCPIPCH@WEO",
+      "values": {
+        "AE": 4.5,
+        "SA": 1.9,
+        "QA": 3.6,
+        "KW": 2.2,
+        "OM": 3.2,
+        "BH": 2.2,
+        "IR": 78.6,
+        "IQ": 3.5,
+        "EG": 13.3,
+        "IL": 1.8,
+        "JO": 2.5,
+        "TR": 31.2,
+        "YE": 5.0,
+        "LY": 14.1,
+        "SD": 41.3,
+        "DZ": 6.2,
+        "MA": 0.9,
+        "TN": 5.5
+      }
+    },
+    "debt": {
+      "label": "Government gross debt",
+      "unit": "% of GDP",
+      "sourceUrl": "https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO",
+      "values": {
+        "AE": 32.8,
+        "SA": 35.4,
+        "QA": 46.4,
+        "KW": 26.6,
+        "OM": 31.1,
+        "BH": 162.8,
+        "IR": 39.1,
+        "IQ": 71.1,
+        "EG": 84.0,
+        "IL": 68.8,
+        "JO": 82.5,
+        "TR": 22.5,
+        "LY": 125.2,
+        "SD": 334.4,
+        "DZ": 51.8,
+        "MA": 66.6,
+        "TN": 86.1
+      }
+    },
+    "currentAccount": {
+      "label": "Current account balance",
+      "unit": "% of GDP",
+      "sourceUrl": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO",
+      "values": {
+        "AE": 4.8,
+        "SA": -3.5,
+        "QA": 7.1,
+        "KW": 18.3,
+        "OM": 5.0,
+        "BH": 3.6,
+        "IR": -1.2,
+        "IQ": -10.8,
+        "EG": -4.4,
+        "IL": 1.1,
+        "JO": -7.5,
+        "TR": -2.9,
+        "YE": -3.3,
+        "LY": 0.9,
+        "SD": -14.6,
+        "DZ": -0.8,
+        "MA": -4.9,
+        "TN": -4.9
+      }
+    }
+  }
+}

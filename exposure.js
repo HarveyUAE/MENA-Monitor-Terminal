@@ -95,6 +95,7 @@
   }
   function countryTable(cs, sc, profs) {
     const hasHistory=cs.some(c=>MenaCountryRisk.change(sc,c));
+    const trendWord={up:"Risk rising",down:"Risk easing",flat:"No change"};
     const rows = cs.map(c => {
       const p = profs[c.id], now = MenaCountryRisk.score(sc,c), d = MenaCountryRisk.change(sc,c);
       const dTxt = d == null ? `<span class="mute" title="Needs at least two dated observations">n/a</span>`
@@ -102,14 +103,14 @@
         : `<span class="${d.delta > 0 ? "up" : "dn"}" title="Higher score means more risk">${d.delta > 0 ? "▲ +" : "▼ "}${d.delta.toFixed(1)}</span> <span class="mute">since ${esc(sd(d.since))}</span>`;
       const exp = sel.chokes.map(k => [k, p?.exposure?.[k]]);
       const expTxt = [...exp, ...EXPOSURE_OTHER.map(([k]) => [k, p?.exposure?.[k]])];
-      const dimTxt = MenaCountryRisk.dimensions(sc).map(k => num(c[k]) == null ? "" : `<span title="${esc(MenaCountryRisk.names[k]||k)} · ${MenaCountryRisk.label(c[k])}">${esc(k[0].toUpperCase())}${esc(c[k])}</span>`).join(" ");
+      const dimTxt = MenaCountryRisk.dimensions(sc).map(k => num(c[k]) == null ? "" : `<span class="ex-dim" title="${MenaCountryRisk.label(c[k])}">${esc(MenaCountryRisk.names[k]||k)} <b>${esc(c[k])}</b></span>`).join("");
       return `<tr><th scope="row"><a href="#scorecards/${esc(c.id)}">${esc(c.name)}</a></th>
         <td class="n" title="${MenaCountryRisk.label(now)}">${now == null ? "n/a" : now.toFixed(1)}</td>${hasHistory?`<td class="ex-change">${dTxt}</td>`:""}
-        <td class="ex-trend">${esc(c.trend || "n/a")}</td><td class="dims">${dimTxt}</td>
-        <td class="ex-detail">${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">n/a in source</span>'}</div>`).join("")}</td></tr>`;
+        ${hasHistory ? "" : `<td class="ex-trend">${esc(trendWord[c.trend] || "Not assessed")}</td>`}<td class="dims"><div class="ex-dims">${dimTxt}</div></td>
+        <td class="ex-detail">${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">Not covered in the profile</span>'}</div>`).join("")}</td></tr>`;
     }).join("");
-    return `<section class="ex-sec" data-desk="scores" data-prov="automated"><h3>Scores and profile exposure ${prov(sc?.asOf, "scores")}</h3>
-      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score / 10</th>${hasHistory?"<th>Change</th>":""}<th>Trend</th><th>Dimensions</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    return `<section class="ex-sec" data-desk="scores" data-prov="automated"><h3>Selected countries: scores and exposure ${prov(sc?.asOf, "scores")}</h3>
+      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score / 10</th>${hasHistory?"<th>Change</th>":"<th>Trend</th>"}<th>Dimensions, each / 10</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
   function caseDelta(set, c) {
     const base=previous(set,row=>row.p?.[c.id]);
@@ -118,8 +119,7 @@
   function scenarioSection(cs, profs) {
     const sectors = sel.sectors.length ? sel.sectors : SECTORS;
     const sets = scenarioSets();
-    if (!sets.length) return `<section class="ex-sec"><h3>Scenario impacts</h3><p class="mute">Scenario data unavailable.</p></section>`;
-    const names = cs.map(c => c.name);
+    if (!sets.length) return `<section class="ex-sec"><h3>Scenario impacts, region-wide</h3><p class="mute">Scenario data unavailable.</p></section>`;
     const html = sets.map(set => {
       const cases = [...(set.cases || [])].sort((a, b) => (b.prob || 0) - (a.prob || 0));
       const rows = cases.map(c => {
@@ -127,16 +127,16 @@
         const dTxt = d == null || d.delta === 0 ? "" : `<span class="${d.delta > 0 ? "up" : "dn"}">${d.delta > 0 ? "+" : ""}${d.delta} ${Math.abs(d.delta) === 1 ? "pt" : "pts"} since ${esc(sd(d.since))}</span>`;
         const cells = sectors.map(s => {
           const text = c.impact?.[s];
-          if (!text) return `<div><b>${esc(s)}</b> <span class="mute">n/a in source</span></div>`;
+          if (!text) return `<div><b>${esc(s)}</b> <span class="mute">Not covered in this case</span></div>`;
           const hits = cs.filter(k => re(k.name).test(text));
-          return `<div><b>${esc(s)}</b> ${esc(text)}${hits.length ? ` <span class="ex-hit">names ${hits.map(h => esc(h.id)).join(", ")}</span>` : ""}</div>`;
+          return `<div><b>${esc(s)}</b> ${esc(text)}${hits.length ? ` <span class="ex-hit">Mentions ${hits.map(h => esc(h.name)).join(", ")}</span>` : ""}</div>`;
         }).join("");
         return `<li><div class="ex-case"><span class="ex-bar" style="--w:${Math.max(0, Math.min(100, c.prob || 0))}%"></span><b>${esc(c.name)}</b> <span class="n">${esc(c.prob)}%</span> ${dTxt}</div>${cells}</li>`;
       }).join("");
       return `<div class="ex-set"><h4>${esc(set.title || set.id)} <span class="mute">${esc(set.horizon || "")}</span> ${prov(set.asOf, "scenarios")}</h4><ol class="ex-cases">${rows}</ol></div>`;
     }).join("");
-    return `<section class="ex-sec" data-desk="scenarios" data-prov="automated"><h3>Scenario impacts by sector</h3>${html}
-      <p class="ex-note">Regional impact text, not a forecast.</p></section>`;
+    return `<section class="ex-sec" data-desk="scenarios" data-prov="automated"><h3>Scenario impacts, region-wide</h3>
+      <p class="ex-note">Written for the region, so the text is the same whichever countries you select. Passages that mention a selected country are marked. Showing ${sel.sectors.length ? esc(sel.sectors.join(", ")) : "all sectors"}. These describe what each case would do. They are not forecasts.</p>${html}</section>`;
   }
   function feedItems(cs, profs) {
     const items = Array.isArray(feed?.items) ? feed.items : [];
@@ -202,13 +202,14 @@
     const body = chosen.length ? countryTable(chosen, sc, profs) + scenarioSection(chosen, profs) + eventSection(chosen, profs) + triggerSection(chosen, profs)
       : `<p class="mute ex-empty">Select one or more countries${wc.length ? ", or use your watchlist," : ""} to see exposure.</p>`;
     mount.innerHTML = `<div class="ex" data-ex-root>
-      <div class="ex-filters"><div class="ex-head"><h2 class="watch-sr">Exposure lens</h2><span class="mute">${chosen.length} ${chosen.length === 1 ? "country" : "countries"} · ${sel.sectors.length || "all"} sector${sel.sectors.length === 1 ? "" : "s"}</span>
+      <div class="ex-filters"><div class="ex-head"><h2 class="watch-sr">Selection</h2><p class="ex-scope" role="status"><b>Showing</b> ${chosen.length ? esc(chosen.map(c => c.name).join(", ")) : "no countries"} · ${sel.sectors.length ? esc(sel.sectors.join(", ")) : "all sectors"} · ${sel.chokes.length ? esc(CHOKES.filter(c => sel.chokes.includes(c[0])).map(c => c[1]).join(" and ")) + " exposure" : "no chokepoint selected"}</p>
         <button type="button" class="ex-chip" data-ex-act="gcc">GCC</button>
         <button type="button" class="ex-chip" data-ex-act="watch"${wc.length ? "" : " disabled"} title="${wc.length ? "Replace the selection with your watchlist countries" : "Your watchlist has no countries"}">Use my watchlist</button>
         <button type="button" class="ex-chip" data-ex-act="clear"${chosen.length ? "" : " disabled"}>Clear</button></div>
       ${chips("Countries", "countries", all.map(c => [c.id, c.name]), sel.countries)}
       ${chips("Sectors", "sectors", SECTORS.map(s => [s, s]), sel.sectors)}
-      ${chips("Chokepoints", "chokes", CHOKES, sel.chokes)}</div>
+      ${chips("Chokepoints", "chokes", CHOKES, sel.chokes)}
+      <p class="ex-note">Countries set the score table, the wire and the dated triggers. Sectors set which scenario impacts are listed. Chokepoints add that route to the exposure column.</p></div>
       ${body}</div>`;
   }
   function onClick(e) {
@@ -241,15 +242,16 @@
 .ex-table th,.ex-table td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
 .ex-table thead th{font-size:var(--fs-xs,11px);color:var(--mute);font-weight:500;white-space:nowrap}.ex-table tbody th{font-weight:600;white-space:nowrap}
 .ex .n{font-variant-numeric:tabular-nums;font-family:var(--font-data,var(--font-mono,ui-monospace,monospace));font-size:var(--fs-sm,12px)}.ex-table td.n,.ex-table th.n{text-align:right}
-.ex .up{color:var(--bad)}.ex .down{color:var(--data)}.ex .mute{color:var(--mute)}.ex .dims{white-space:nowrap;font-size:var(--fs-xs,11px);color:var(--mute)}
+.ex .up{color:var(--bad)}.ex .down{color:var(--data)}.ex .mute{color:var(--mute)}.ex .dims{font-size:var(--fs-sm,12px);color:var(--mute)}
 .ex-cases,.ex-list{list-style:none;margin:0;padding:0}.ex-cases>li{padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-case{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px;position:relative}
 .ex-bar{display:inline-block;width:60px;height:6px;border-radius:var(--radius,8px);background:linear-gradient(90deg,var(--amber) var(--w),var(--line) var(--w))}
-.ex-cases>li>div:not(.ex-case){margin:2px 0 0 0;line-height:1.35}.ex-hit{color:var(--amber);font-size:var(--fs-xs,11px)}
+.ex-cases>li>div:not(.ex-case){margin:2px 0 0 0;line-height:1.35}.ex-hit{color:var(--amber);font-size:var(--fs-sm,12px)}
 .ex-list li{padding:4px 0;border-bottom:1px solid var(--line);line-height:1.35}.ex .g{font-family:var(--font-data,var(--font-mono,ui-monospace,monospace));font-size:var(--fs-xs,11px);color:var(--mute)}
 .ex-prov{display:inline-block;padding:0 8px;border:1px solid var(--line);border-radius:var(--radius,8px);font-size:var(--fs-xs,11px);font-weight:400;color:var(--mute);line-height:18px;white-space:nowrap}
 .ex-prov.dated{color:var(--amber);border-color:var(--amber)}
-.ex-note{margin:6px 0 0;font-size:var(--fs-xs,11px);color:var(--mute);line-height:1.35}.ex-empty{padding:12px 0}
+.ex-scope{margin:0;flex:1 1 60%;font-size:var(--fs-md,14px)}.ex-dims{display:grid;grid-template-columns:repeat(3,max-content);gap:0 12px}.ex-dim{white-space:nowrap}.ex-dim b{color:var(--ink);font-family:var(--font-data)}
+.ex-note{margin:6px 0 0;font-size:var(--fs-sm,12px);color:var(--mute);line-height:1.35}.ex-empty{padding:12px 0}
 @media (pointer:coarse){.ex-chip{min-height:44px;padding:0 12px}}
 @media (max-width:599px){.ex-lab{flex:1 0 100%}}`;
 

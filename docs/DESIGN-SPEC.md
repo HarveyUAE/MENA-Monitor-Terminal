@@ -67,6 +67,13 @@ Weights 400, 500, 600. Line heights 1.2 (headings), 1.35 (rows), 1.55 (reading).
 - **Corners:** 2, 4 or 8px, or fully round. 4px for chips, 8px for panels and controls.
 - **Controls:** 44px targets on touch, at least 24px with a mouse (Apple's Mac minimum is 20pt).
 
+- **Section header:** one bar on every page. The section name (24px serif, 20px under 840px) sits first, its tabs start at the same x position, and status or actions sit at the end. Analysis pages add their own 20px title under the bar.
+- **Data-set choice:** a labelled segmented control or select. Never a second row of tabs.
+- **Table controls:** a control that changes a column sits in the panel header above it, and the note under the table names the current choice.
+- **Scale:** a colored table prints its scale, with words and ranges, above the first row.
+- **Missing value:** say why it is missing ("Not applicable", "No IMF figure", "Monthly data"). A bare dash needs a note under the table.
+- **Explanation:** one line beside the number, the longer method behind a disclosure.
+
 ## Density
 
 Compact is the default. On desktop it sets Today's theatres side by side, uses 24px market rows and drops a panel title that only repeats the selected tab. On the other tabs, long lists run in two columns, short panels are paired, and a market instrument takes one line (`compact-pages.css`). Standard and Reading keep the stacked, roomier layout. Compact removes space and repetition, never information: hidden headings stay available to screen readers.

@@ -151,6 +151,13 @@ test("filters: topic, theatre, country, source type, aggregators, search and rea
   assert.equal(count({ triage: "tier1" }), 3);
 });
 
+test("an empty Saved list offers all saved stories only when a filter is on", () => {
+  const news = [rep("Red Sea convoy", { theatre: "redsea" })];
+  const run = state => NS.buildStories({ news, state: { ...NS.defaultState(), triage: "saved", ...state }, live: false, deps: deps({}) });
+  assert.equal(run({}).emptyAction, null);
+  assert.deepEqual(run({ theatre: "hormuz" }).emptyAction, { key: "saved", label: "Show all saved" });
+});
+
 test("Smart Lenses filter Gulf Direct, Energy & Shipping, and Confirmed stories cleanly", () => {
   const mk = (title, extra, ranked) => ({ lead: rep(title, extra), items: [rep(title, extra)], ranked });
   const clusters = [

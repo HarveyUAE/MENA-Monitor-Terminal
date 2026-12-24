@@ -70,7 +70,9 @@ try {
     }
 
     // Theatre intelligence: each card has its picture, level, three figures and latest updates.
-    assert.equal(await page.locator("#intelBoard h2").textContent(), "Theatre intelligence");
+    assert.equal(await page.locator("#intelBoard h2").textContent(), "Featured theatres");
+    assert.match(await page.locator("#intelBoard .intel-scope").textContent(), /^2 corridors, covering \d+ of 11 theatres$/);
+    assert.equal(await page.locator("#intelBoard .today-section-head a").textContent(), "All 11 theatres →");
     assert.equal(await page.locator("#intelBoard .sea-photo:visible").count(), 2, name + ": both theatre cards show their picture");
     assert.ok((await page.locator("#intelBoard .sea-photo").first().evaluate(el => getComputedStyle(el).backgroundImage)).includes("sea-lanes.webp"));
     assert.equal(await page.locator("#intelBoard h3 .badge").count(), 2, name + ": a level on each card");

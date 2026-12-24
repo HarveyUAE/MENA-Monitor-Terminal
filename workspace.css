@@ -148,12 +148,10 @@ html.term .workspace-head .analysis-nav {
   order:-10;display:flex;align-items:center;gap:8px 12px;flex:1 0 100%;flex-wrap:wrap;
   padding-bottom:6px;border-bottom:1px solid var(--line)
 }
-html.term .analysis-nav #scPick {width:auto;flex:0 1 auto;margin:0;padding:0;border:0;min-width:0}
 html.term .analysis-nav select {min-height:36px;color:var(--data);font-size:14px}
 html.term .analysis-nav select option {color:var(--ink);background:var(--panel)}
 html.term [data-view=scenarios] details.dcard > summary {cursor:pointer;min-height:44px}
 @media(max-width:839px){
- html.term .analysis-nav #scPick .btn {min-height:36px}
  html.term .analysis-nav select {max-width:100%}
 }
 
@@ -187,7 +185,6 @@ html.term [data-market] #marketIndices .scroll,html.term [data-market] .market-p
 }
 html.term #blocs[hidden],html.term .ch .tools:has(#jumpCompare)[hidden]{display:none}
 html.term #cmpCard .ch,html.term #cmpCard .tools {flex-wrap:wrap;gap:6px}
-#compareHint{font-size:12px}
 .pct-pos{color:var(--good)}.pct-neg{color:var(--bad)}
 @media(max-width:839px){
  html.term #countryMatrix {max-block-size:none}

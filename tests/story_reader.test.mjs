@@ -76,6 +76,22 @@ test("source types are counted from report labels", () => {
   assert.deepEqual(mix.map(m => [m.type, m.count]), [["wire", 2], ["state", 1]]);
 });
 
+test("each count says what it counts and leads to the reports behind it", () => {
+  const sources = [src(1, "2026-12-16T08:00:00Z"), src(2, "2026-12-16T09:00:00Z"), src(3, "2026-12-16T10:00:00Z", { publisher: "Outlet 1" })];
+  const html = SR.countsHtml({ sources, evidence: { independentCount: 1 }, event: { eventId: "evt 1", publisherCoverage: { families: ["Outlet 1", "Outlet 2"] } } }, h);
+  assert.match(html, /<b>3<\/b> reports/);
+  assert.match(html, /<b>2<\/b> outlets/);
+  assert.match(html, /<b>2<\/b> reporting families/);
+  assert.match(html, /<b>1<\/b> newsroom\b/);
+  assert.match(html, /href="trust\/#event-evt%201"/);
+  assert.equal(SR.countsHtml({ sources: [] }, h), "");
+});
+
+test("a report that arrives only through Google News is labelled by its route", () => {
+  const [route] = SR.typeMix([{ label: "aggregator", publisher: "Zawya (via Google News)" }]);
+  assert.match(route.name, /Google News/);
+});
+
 test("activity uses dated reporting only and preserves quiet intervals", () => {
   const sources = [
     src(1, "2026-12-16T09:02:33Z"), src(2, "2026-12-16T09:00:23Z"), src(3, "2026-12-16T09:02:00Z"),
