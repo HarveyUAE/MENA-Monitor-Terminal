@@ -1,6 +1,35 @@
 {
- "generated": "2026-12-24T14:00:47Z",
+ "generated": "2026-12-24T14:15:44Z",
  "alerts": [
+  {
+   "key": "1a2ce9bb03",
+   "eventId": "1a2ce9bb03",
+   "title": "Winter storms, cold kill 22 Palestinians in Gaza as flooding threatens 400,000 more",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T14:10:51Z",
+   "updated": "2026-12-24T14:10:51Z",
+   "url": "https://www.aa.com.tr/en/middle-east/winter-storms-cold-kill-22-palestinians-in-gaza-as-flooding-threatens-400-000-more/4170121"
+  },
   {
    "key": "dbcd88b7e7",
    "eventId": "dbcd88b7e7",
@@ -801,97 +830,6 @@
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
-   "key": "4ee3f8cede",
-   "eventId": "4ee3f8cede",
-   "title": "Israeli army detains 16 Palestinians, including girl, elderly woman, in occupied West Bank",
-   "theatre": "levant",
-   "tag": "Markets",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T12:09:02Z",
-   "updated": "2026-12-24T12:09:02Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-detains-16-palestinians-including-girl-elderly-woman-in-occupied-west-bank/4169957"
-  },
-  {
-   "key": "79a913b476",
-   "eventId": "79a913b476",
-   "title": "Israel Detains Quneitra Shepherd, Plans to Charge Hadar Resident",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Enab Baladi"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T12:04:08Z",
-   "updated": "2026-12-24T12:04:08Z",
-   "url": "https://english.enabbaladi.net/archives/2026/12/israel-detains-quneitra-shepherd-plans-to-charge-hadar-resident/"
-  },
-  {
-   "key": "dbb86ed6cc",
-   "eventId": "dbb86ed6cc",
-   "title": "Israel launches airstrikes, shells southern Lebanon despite withdrawal deal",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T12:02:19Z",
-   "updated": "2026-12-24T12:02:19Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952"
-  },
-  {
    "key": "e145003822",
    "eventId": "8f4881db3f",
    "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
@@ -922,6 +860,68 @@
    "first": "2026-12-23T22:49:54Z",
    "updated": "2026-12-24T11:58:18Z",
    "url": "https://english.aawsat.com/node/5356305"
+  },
+  {
+   "key": "20ba00d83b",
+   "eventId": "20ba00d83b",
+   "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "OM",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T08:27:00Z",
+   "updated": "2026-12-24T11:34:50Z",
+   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
+  },
+  {
+   "key": "dbfa80f929",
+   "eventId": "dbfa80f929",
+   "title": "Assassinated Iranian chemist worked on covert nuclear, missile programs, documents show",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T21:34:00Z",
+   "updated": "2026-12-24T11:34:43Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919248"
   }
  ]
 }
