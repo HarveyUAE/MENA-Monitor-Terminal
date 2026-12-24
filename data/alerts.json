@@ -1,36 +1,101 @@
 {
- "generated": "2026-12-24T16:45:52Z",
+ "generated": "2026-12-24T17:00:55Z",
  "alerts": [
   {
-   "key": "ac9768d64a",
-   "eventId": "ac9768d64a",
-   "title": "Three killed, seven injured in car explosion in Syria’s Damascus",
-   "theatre": "lebanon",
+   "key": "3bcf86d3f9",
+   "eventId": "3bcf86d3f9",
+   "title": "Funeral Held in Tehran for Man Killed in Iraq Drone Strike",
+   "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
-    "SY"
+    "IQ",
+    "IR"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "Gulf News"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 6,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-24T15:00:34Z",
-   "updated": "2026-12-24T16:44:26Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss"
+   "first": "2026-12-24T16:58:27Z",
+   "updated": "2026-12-24T16:58:27Z",
+   "url": "https://english.aawsat.com/node/5356571"
+  },
+  {
+   "key": "f6a5fdd007",
+   "eventId": "f6a5fdd007",
+   "title": "Tanker Attacks Snarl Iraq Oil Shipments Near Basrah",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Energy Intelligence"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T16:53:01Z",
+   "updated": "2026-12-24T16:53:01Z",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Dd2xFcTVhejZSeUpoUjI2aGhYOFRuX01WRE1oNVFXN2ZwaEtXTkdNX0RHYm0wMkticEIzLVBqSVV1VVdFRW1pbDRjY3AxdXBTc1ZrWWhGLUptOVpBRUM0aUp6dGt6TzdlWWJSSzk4c1kyUQ?oc=5"
+  },
+  {
+   "key": "5298cf639b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA",
+    "IR",
+    "AE",
+    "PS",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Doha News"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:37:33Z",
+   "updated": "2026-12-24T16:48:24Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
    "key": "d5530b9b8c",
@@ -95,6 +160,37 @@
    "first": "2026-12-24T02:02:13Z",
    "updated": "2026-12-24T16:16:50Z",
    "url": "https://english.aawsat.com/node/5356305"
+  },
+  {
+   "key": "6fab6482ca",
+   "eventId": "6fab6482ca",
+   "title": "Shin Bet probing Iranian efforts to fuel violence through pro-Netanyahu protests",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T16:06:35Z",
+   "updated": "2026-12-24T16:06:35Z",
+   "url": "https://www.haaretz.com/israel-news/2026-12-24/ty-article/.premium/shin-bet-probing-iranian-efforts-to-fuel-violence-through-pro-netanyahu-protests/000001a2-a8c6-da8c-a9e3-fafe668b0000"
   },
   {
    "key": "0acd1b8a61",
@@ -442,37 +538,6 @@
    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html"
   },
   {
-   "key": "1033fa18ed",
-   "eventId": "1033fa18ed",
-   "title": "Al-Alimi lauds Saudi Arabia’s new budget support for Yemen",
-   "theatre": "redsea",
-   "tag": "Markets",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T14:46:43Z",
-   "updated": "2026-12-24T14:46:43Z",
-   "url": "https://saudigazette.com.sa/article/667200/saudi-arabia/al-alimi-lauds-saudi-arabias-new-budget-support-for-yemen"
-  },
-  {
    "key": "f9edd0964b",
    "eventId": "f9edd0964b",
    "title": "Yemeni army claims 140 Houthis killed in Taiz battles",
@@ -596,40 +661,6 @@
    "first": "2026-12-24T08:42:00Z",
    "updated": "2026-12-24T12:15:42Z",
    "url": "https://www.kurdistan24.net/en/story/962468/drone-attack-targets-oil-tanker-in-iraqi-waters-off-basra-port"
-  },
-  {
-   "key": "5298cf639b",
-   "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR",
-    "AE",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Doha News"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:37:33Z",
-   "updated": "2026-12-24T12:10:55Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   },
   {
    "key": "20ba00d83b",
@@ -842,7 +873,7 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-24T08:11:20Z",
-   "updated": "2026-12-24T11:01:48Z",
+   "updated": "2026-12-24T11:01:56Z",
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMjBUTzJpMWtWWEVEUFNldHVERU1JTnA2dk5JMk1mNEFEVkQ4V241RWlUSEJiRjZ0aFh1dVJIbm1kek5fcWpPa0FiQkExbFE0TzQ4YVBBMXN3Uk9IMW9BQWZtNFpITk83dzRqY1JTTkdadkdFUGxOdWtuNmNzYXdVYi1keHUzdkxNMWhzalVQRnNXWGc5RXppeQ?oc=5"
   },
   {
@@ -908,36 +939,6 @@
    "first": "2026-12-24T04:36:40Z",
    "updated": "2026-12-24T09:40:01Z",
    "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
-  },
-  {
-   "key": "983eaf66eb",
-   "eventId": "983eaf66eb",
-   "title": "Oil tanker targeted at Basra anchorage",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T09:10:09Z",
-   "updated": "2026-12-24T09:10:09Z",
-   "url": "https://shafaq.com/en/Security/Oil-tanker-targeted-at-Basra-anchorage"
   }
  ]
 }
