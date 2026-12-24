@@ -8,7 +8,7 @@
   const NS = window.MenaNewsState;
   const SL_SHOWN = 6;
   const RAIL_SHOWN = 4;
-  const narrowQuery = () => window.matchMedia && window.matchMedia("(max-width:760px)").matches;
+  const narrowQuery = () => window.matchMedia && window.matchMedia("(max-width:839px)").matches;
   const pageSize = () => (narrowQuery() ? 30 : NS.PAGE);
 
   function create(env) {

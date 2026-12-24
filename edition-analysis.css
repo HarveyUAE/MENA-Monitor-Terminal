@@ -39,39 +39,39 @@ html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="s
 html.term [data-view="markets"] .futures-board {
   background: var(--analysis-panel);
   border: 1px solid var(--analysis-rule);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 html.term [data-view="markets"] .futures-strip { gap: 0; background: var(--analysis-rule); }
 html.term .view[data-view="markets"] .futures-strip a {
   background: var(--analysis-inset);
-  padding: 7px 12px;
-  gap: 3px 8px;
+  padding: 8px 12px;
+  gap: 4px 8px;
 }
 html.term [data-view="markets"] .futures-strip a:last-child { border-inline-end: 0; }
 html.term .view[data-view="markets"] .futures-strip a:hover { background: var(--analysis-panel); }
 html.term .view[data-view="markets"] .futures-strip a .num {
   color: var(--analysis-text);
-  font-size: clamp(1.125rem, 1.65vw, 1.6rem);
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
   letter-spacing: -.025em;
-  line-height: 1.12;
+  line-height: 1.2;
 }
 html.term [data-view="markets"] .futures-strip .num strong { font-size: .75rem; letter-spacing: normal; }
 html.term [data-view="markets"] .futures-strip svg { color: var(--analysis-teal); }
 html.term [data-view="markets"] .market-rows tbody :is(td, th),
-html.term [data-view="markets"] .market-study tbody :is(td, th) { padding: 5px 9px; }
-html.term [data-view="markets"] .market-basis { margin-block: 0; padding: 6px 9px; color: var(--analysis-muted); }
+html.term [data-view="markets"] .market-study tbody :is(td, th) { padding: 4px 8px; }
+html.term [data-view="markets"] .market-basis { margin-block: 0; padding: 6px 8px; color: var(--analysis-muted); }
 html.term [data-view="markets"] .market-study td { white-space: nowrap; }
-html.term [data-view="markets"] .market-study small { color: var(--analysis-muted); margin-top: 3px; }
+html.term [data-view="markets"] .market-study small { color: var(--analysis-muted); margin-top: 4px; }
 
 /* Scenarios: emphasize each outcome and estimate, followed by supporting evidence. */
 html.term [data-view="scenarios"] #scBarCard {
   border-inline-start: 3px solid var(--analysis-gold);
   background: var(--analysis-inset);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 html.term [data-view="scenarios"] #scBarCard #scMethod {
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 html.term [data-view="scenarios"] #scBarCard #scMethod:not(.stale-flag) { color: var(--analysis-muted); }
 html.term [data-view="scenarios"] #scBasis > summary.ch { min-height: 40px; }
@@ -81,28 +81,28 @@ html.term [data-view="scenarios"] #scCases > .case {
   background: var(--analysis-panel);
   border: 1px solid var(--analysis-rule);
   border-block-start: 3px solid var(--c, var(--analysis-teal));
-  border-radius: 10px;
+  border-radius: 8px;
   padding: clamp(12px, 1.15vw, 16px);
 }
 html.term [data-view="scenarios"] #scCases .top h2 {
   color: var(--analysis-text);
-  font: 600 clamp(1.22rem, 1.85vw, 1.65rem)/1.15 var(--analysis-serif);
+  font: 600 clamp(1.25rem, 1.85vw, 1.5rem)/1.2 var(--analysis-serif);
 }
 html.term [data-view="scenarios"] #scCases .case-estimate {
   flex-wrap: wrap;
-  gap: 6px 10px;
+  gap: 6px 8px;
   color: var(--analysis-text);
   background: var(--analysis-inset);
-  border-radius: 5px;
-  padding: 5px 8px;
+  border-radius: 4px;
+  padding: 4px 8px;
 }
 html.term [data-view="scenarios"] #scCases .pp-pct {
   color: var(--analysis-gold);
-  font-size: clamp(1.45rem, 2.15vw, 2rem);
+  font-size: clamp(1.5rem, 2.15vw, 2rem);
   font-weight: 600;
 }
 html.term [data-view="scenarios"] #scCases .case > p { line-height: 1.55; }
-html.term [data-view="scenarios"] #scCases .thr { padding-inline-start: 10px; border-inline-start: 2px solid var(--analysis-gold); }
+html.term [data-view="scenarios"] #scCases .thr { padding-inline-start: 8px; border-inline-start: 2px solid var(--analysis-gold); }
 html.term [data-view="scenarios"] #ranges { background: var(--analysis-inset); }
 html.term [data-view="scenarios"] #ranges .row { grid-template-columns: minmax(90px, 16%) minmax(0, 1fr); }
 
@@ -120,7 +120,7 @@ html.term [data-view="scorecards"] #heat :is(thead, tbody) :is(th, td):first-chi
 html.term .view:is([data-view="scorecards"], [data-view="scenarios"]) :is(#radar, #cmpRadar, #scoreHist, #scHist) {
   background: var(--analysis-inset);
   border-block: 1px solid var(--analysis-rule);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 html.term [data-view="scorecards"] #prof :is(h3, dt) { color: var(--analysis-teal); }
 
@@ -140,9 +140,9 @@ html.term [data-view="exposure"] [data-ex-root] { display: grid; gap: var(--anal
 html.term [data-view="exposure"] #exposureMount :is(.ex-filters, .ex-sec) {
   background: var(--analysis-panel);
   border: 1px solid var(--analysis-rule);
-  border-radius: 6px;
+  border-radius: 8px;
   margin: 0;
-  padding: 8px 10px;
+  padding: 8px 8px;
 }
 html.term [data-view="exposure"] #exposureMount .ex-filters { background: var(--analysis-inset); }
 html.term [data-view="exposure"] .ex-sec h3 { color: var(--analysis-text); font: 600 20px/1.2 var(--analysis-serif); }
@@ -160,10 +160,10 @@ html.term [data-view="exposure"] .ex-scroll { overflow-x: auto; }
 /* Theatres: reading column for the assessment, compact risk and review columns. */
 html.term [data-view="theatres"] #thGrid > .scroll {
   background: var(--analysis-panel);
-  border-radius: 10px;
+  border-radius: 8px;
   overflow-x: auto;
 }
-html.term [data-view="theatres"] #thGrid .thtab tbody :is(th, td) { padding: 7px 10px; vertical-align: top; }
+html.term [data-view="theatres"] #thGrid .thtab tbody :is(th, td) { padding: 8px 8px; vertical-align: top; }
 html.term [data-view="theatres"] .thtab th[scope="row"] {
   background: transparent;
   text-align: start;
@@ -181,11 +181,11 @@ html.term [data-view="theatres"] .thtab .theatre-name {
 html.term [data-view="theatres"] .thtab .th-now { line-height: 1.55; }
 html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); }
 
-@media (min-width: 761px) {
+@media (min-width: 840px) {
   html.term [data-view="countries"] #countryMatrix :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: end; }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1023px) {
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-change { grid-column: auto; }
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-trend { grid-column: 2; justify-self: end; }
   html.term [data-view="exposure"] #exposureMount .ex-table .dims { white-space: normal; }
@@ -194,28 +194,28 @@ html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); 
   html.term [data-view="theatres"] #thGrid .thtab th[scope="row"] { width: auto; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 839px) {
   html.term [data-view="scenarios"] #scCases > .case,
   html.term [data-view="scorecards"] > .grid > :is(.c7, .c5) { grid-column: 1 / -1; }
-  html.term [data-view="markets"] .market-rows tbody :is(td, th) { padding: 5px 6px; }
-  html.term .view[data-view="markets"] .futures-strip a { padding: 5px 8px; gap: 0 5px; }
+  html.term [data-view="markets"] .market-rows tbody :is(td, th) { padding: 4px 6px; }
+  html.term .view[data-view="markets"] .futures-strip a { padding: 4px 8px; gap: 0 4px; }
   html.term [data-view="markets"] .futures-strip .num { white-space: normal; }
   html.term [data-view="scenarios"] #scJump button { padding-block: 6px; min-block-size: 32px; }
   html.term [data-view="scenarios"] #ranges .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   html.term [data-view="countries"] #countryMatrix #cty :is(th, td) { padding: 0; }
-  html.term [data-view="countries"] #cty tr { gap: 3px 8px; }
+  html.term [data-view="countries"] #cty tr { gap: 4px 8px; }
   html.term [data-view="countries"] #cty td:nth-child(n+4) { grid-template-columns: minmax(76px, 28%) minmax(0, 1fr); }
   html.term [data-view="exposure"] .ex-pick:not(:has([data-ex="countries"])) .ex-lab { flex: 0 0 78px; min-width: 0; }
 }
 /* Reflow the event study by instrument while keeping its column headers accessible. */
-@media(max-width:760px){
+@media(max-width:839px){
   html.term #marketStudyResults .market-study table {display:block; min-width:0; width:100%}
   #marketStudyResults thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   #marketStudyResults tbody {display:block}
   #marketStudyResults tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
   html.term #marketStudyResults tbody :is(th,td) {white-space:normal;text-align:left;overflow-wrap:anywhere;padding:6px 8px;width:auto}
   #marketStudyResults th[scope="row"] {grid-column:1/-1;font-weight:600}
-  #marketStudyResults td::before {content:attr(data-label);display:block;color:var(--mute);font:500 12px/1.5 var(--font-reading)}
+  #marketStudyResults td::before {content:attr(data-label);display:block;color:var(--mute);font:500 12px/1.55 var(--font-reading)}
 }
 
 /* Links that sit inside a sentence need more than colour to be found (WCAG 1.4.1). */
@@ -233,46 +233,46 @@ html.term .view a:is(.timeline-link, .th-dive, .t-meta),
 html.term .view .os-source > a,
 html.term .view :is(th, td, li) > button.fn { display: inline-flex; align-items: center; }
 /* On a phone the exposure table reads one exposure at a time instead of scrolling sideways. */
-@media (max-width: 640px) {
+@media (max-width: 599px) {
   html.term #impact, html.term #impact tbody { display: block; min-width: 0; width: 100%; }
   html.term #impact thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   html.term #impact tbody tr { display: block; padding: 8px 0; border-top: 1px solid var(--line); }
   html.term #impact tbody td { display: block; width: auto; border: 0; padding: 4px 12px; }
-  html.term #impact tbody td[data-label]::before { content: attr(data-label); display: block; color: var(--mute); font: 500 12px/1.5 var(--font-reading); }
+  html.term #impact tbody td[data-label]::before { content: attr(data-label); display: block; color: var(--mute); font: 500 12px/1.55 var(--font-reading); }
 }
 html.term .view[data-market] #mkIdx tbody th small a { display: inline-flex; align-items: center; min-height: 24px; }
 
 /* Match the active section treatment across Analysis, News and Markets. */
 html.term #mainc :is(.analysis-tabs,#marketNav) {gap:2px}
 html.term #mainc :is(.analysis-tabs,#marketNav) a {
-  display:inline-flex;align-items:center;min-height:35px;padding:5px 10px;
+  display:inline-flex;align-items:center;min-height:35px;padding:4px 8px;
   font:500 14px/1.35 var(--font-reading);color:var(--mute);background:none;
   border:0;border-bottom:2px solid transparent;border-radius:0;text-decoration:none
 }
 html.term #mainc :is(.analysis-tabs,#marketNav) a:is(:hover,[aria-current]) {
   color:var(--data);border-bottom-color:currentColor;background:color-mix(in srgb,var(--data) 6%,transparent)
 }
-#thGrid .theatre-paths {display:flex;gap:3px 13px;flex-wrap:wrap;margin-top:3px}
-#thGrid .theatre-paths a {font:500 13px/1.5 var(--font-reading)}
+#thGrid .theatre-paths {display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:4px}
+#thGrid .theatre-paths a {font:500 14px/1.55 var(--font-reading)}
 html.term [data-market=calendar] #eventCalendar {order:-1}
-@media(max-width:760px){
-  html.term #mainc :is(.analysis-nav select,#marketPicker) {min-height:42px;min-width:145px;font-size:15px}
+@media(max-width:839px){
+  html.term #mainc :is(.analysis-nav select,#marketPicker) {min-height:44px;min-width:145px;font-size:16px}
   html.term #mainc .workspace-head .news-modes {flex:1 0 100%;justify-content:space-between;order:2}
   html.term #mainc .workspace-head .news-modes .btn {font-size:14px;padding-inline:4px;min-height:40px;flex:auto}
-  #thGrid .theatre-paths a {padding-block:5px}
-  #mkBeChart .be-row {grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin-block:10px}
+  #thGrid .theatre-paths a {padding-block:4px}
+  #mkBeChart .be-row {grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin-block:8px}
   #mkBeChart .be-track {grid-column:1/-1;grid-row:2;height:10px}
   #mkBeChart .be-row .num {grid-column:2;grid-row:1;font-size:14px}
   #mkBeChart .be-above {font:500 12px var(--font-reading);color:var(--mute)}
 }
-@media(min-width:761px){
+@media(min-width:840px){
   #mkBeChart .be-row {grid-template-columns:7.5rem minmax(0,1fr) 10rem;min-height:28px}
-  html.term #mkBeChart .be-row .num {font-size:15px}
-  #mkBeChart .be-above {font:500 13px var(--font-reading);color:var(--mute)}
+  html.term #mkBeChart .be-row .num {font-size:16px}
+  #mkBeChart .be-above {font:500 14px var(--font-reading);color:var(--mute)}
   html.term #mainc .situation .workspace-title {flex:0 0 auto}
   html.term #mainc .situation #timelineMap {margin-inline-start:auto}
 }
-@media(max-width:760px){
+@media(max-width:839px){
   html.term #mainc .situation .sit-toolbar {order:3}
 }
 

@@ -10,33 +10,33 @@ html.term #storyReader {
 }
 html.term #storyReader .rd-head {
   background: var(--panel);
-  padding-block: 7px 12px;
+  padding-block: 8px 12px;
 }
 html.term #storyReader .rd-head h2 {
   font-size: clamp(20px,1.6vw,24px);
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: -.018em;
-  margin-block-start: 5px;
+  margin-block-start: 4px;
   overflow-wrap: anywhere;
 }
-#storyReader .rd-scope { color: var(--data); margin-inline-end: auto; font-weight: 650; }
+#storyReader .rd-scope { color: var(--data); margin-inline-end: auto; font-weight: 600; }
 #storyReader .rd-position { align-self: center; color: var(--mute); font-size: 12px; font-variant-numeric: tabular-nums; }
 #storyReader .rd-position:empty, #storyReader [data-rd-back][hidden] { display: none; }
 #storyReader [data-rd-back] { flex: none; color: var(--data); }
 #storyReader .rd-head-actions { gap: 4px; }
-#storyReader .rd-head-actions .btn, #storyReader [data-rd-back] { border-radius: 5px; }
+#storyReader .rd-head-actions .btn, #storyReader [data-rd-back] { border-radius: 4px; }
 #storyReader .rd-head-actions [data-rd-step] { font-size: 20px; line-height: 1; }
 #storyReader .rd-jumps { z-index: 3; }
-#storyReader .rd-byline { padding-top: 10px; }
+#storyReader .rd-byline { padding-top: 8px; }
 #storyReader .rd-what { padding-top: 8px; }
-#storyReader .story-summary { font-size: 16px; line-height: 1.5; }
+#storyReader .story-summary { font-size: 16px; line-height: 1.55; }
 #storyReader .rd-actions { z-index: 4; }
-#storyReader .rd-actions .btn, #storyReader .event-more > summary { border-radius: 5px; }
-@media (max-width: 640px) {
+#storyReader .rd-actions .btn, #storyReader .event-more > summary { border-radius: 4px; }
+@media (max-width: 599px) {
   #storyReader .rd-head-actions .btn, #storyReader [data-rd-back] { min-width: 40px; min-height: 40px; }
   #storyReader .rd-head-row { gap: 6px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 375px) {
   #storyReader .rd-position { display: none; }
 }
 #storyReader .rd-actions .pri:has(.rd-publisher) {
@@ -56,12 +56,12 @@ html.term #storyReader .rd-head h2 {
 }
 
 /* The method is for the careful reader: folded, last, and quiet. */
-.story-view details.rd-evidence > summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:7px; color:var(--mute); font:500 var(--fs-sm)/1.4 var(--font-reading); list-style:none; }
+.story-view details.rd-evidence > summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; color:var(--mute); font:500 var(--fs-sm)/1.35 var(--font-reading); list-style:none; }
 .story-view details.rd-evidence > summary::-webkit-details-marker { display:none; }
 .story-view details.rd-evidence > summary::before { content:"\25B8"; font-size:.8em; }
 .story-view details.rd-evidence[open] > summary::before { content:"\25BE"; }
 #storyReader .rd-actions .event-more > summary { white-space:nowrap; }
-@media (max-width: 640px) {
+@media (max-width: 599px) {
   /* The Reports tab already carries the count. */
   #storyReader .rd-sc-jump, #storyReader .rd-scorecard:has(> .rd-sc-jump:only-child) { display:none; }
   /* Five actions share one row on a phone, so More is the dots alone; its accessible name stays "More actions". */

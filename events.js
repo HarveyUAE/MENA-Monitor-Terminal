@@ -319,30 +319,30 @@
 
   const CSS = `
   #${MOUNT_ID} .ev-list{list-style:none;margin:0;padding:0}
-  #${MOUNT_ID} .ev.sc-oneline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;min-block-size:34px;padding:2px 8px 2px 14px}
+  #${MOUNT_ID} .ev.sc-oneline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;min-block-size:32px;padding:2px 8px 2px 12px}
   #${MOUNT_ID} .ev.sc-oneline .sc-h{display:block;flex:none;min-width:0}
   #${MOUNT_ID} .ev.sc-oneline .sc-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-line-clamp:1;font-size:14px;font-weight:600}
   #${MOUNT_ID} .ev.sc-oneline .sc-meta{flex-wrap:nowrap;white-space:nowrap}
   #${MOUNT_ID} .ev.open .sc-title{white-space:normal}
   #${MOUNT_ID} .ev-detail{grid-column:1/-1;padding:2px 8px 8px 0;color:var(--ink,#222)}
-  #${MOUNT_ID} .ev-tg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:28px;min-height:26px;cursor:pointer;border:1px solid transparent;border-radius:3px;font-size:14px;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-tg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:28px;min-height:28px;cursor:pointer;border:1px solid transparent;border-radius:4px;font-size:14px;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-tg:hover{border-color:var(--line,#ccc);color:var(--ink,#222)}
   #${MOUNT_ID} .ev-tg:focus-visible,#${MOUNT_ID} .ev-title:focus-visible{outline:2px solid var(--ink,#222);outline-offset:1px}
   #${MOUNT_ID} .ev-tl{list-style:none;margin:0;padding:0}
-  #${MOUNT_ID} .ev-tl li{padding:2px 0;border-top:1px dotted var(--line,#ddd);line-height:1.4;font-size:14px}
+  #${MOUNT_ID} .ev-tl li{padding:2px 0;border-top:1px dotted var(--line,#ddd);line-height:1.35;font-size:14px}
   #${MOUNT_ID} .ev-tl li:first-child{border-top:0}
   #${MOUNT_ID} .ev-tl time{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-tl a{color:var(--ink,#222)}
   #${MOUNT_ID} .ev-detail p{margin:4px 0 0;font-size:14px;color:var(--mute,#555)}
-  #${MOUNT_ID} .ev-acts{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
+  #${MOUNT_ID} .ev-acts{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
   #${MOUNT_ID} .ev-note{font-size:14px;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-impl:empty{display:none}
-  #${MOUNT_ID} .ev-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;padding:5px 6px;border-top:1px solid var(--line,#ddd);font-size:14px;color:var(--mute,#555)}
+  #${MOUNT_ID} .ev-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;padding:4px 6px;border-top:1px solid var(--line,#ddd);font-size:14px;color:var(--mute,#555)}
   #${MOUNT_ID} .ev-foot button{all:unset;cursor:pointer;color:var(--ink,#222);text-decoration:underline}
   #${MOUNT_ID} .ev-foot button:focus-visible{outline:2px solid var(--ink,#222);outline-offset:2px}
-  #${MOUNT_ID} .ev-empty{padding:9px;color:var(--mute,#555)}
-  @media (max-width:640px){
-    #${MOUNT_ID} .ev.sc-oneline{grid-template-columns:minmax(0,1fr) auto;padding-block:5px}
+  #${MOUNT_ID} .ev-empty{padding:8px;color:var(--mute,#555)}
+  @media (max-width:599px){
+    #${MOUNT_ID} .ev.sc-oneline{grid-template-columns:minmax(0,1fr) auto;padding-block:4px}
     #${MOUNT_ID} .ev.sc-oneline .sc-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2}
     #${MOUNT_ID} .ev.sc-oneline .sc-meta{grid-column:1;grid-row:2;flex-wrap:wrap;white-space:normal}
     #${MOUNT_ID} .ev-tg{grid-column:2;grid-row:1/3}

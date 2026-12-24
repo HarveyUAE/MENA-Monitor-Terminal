@@ -1,0 +1,60 @@
+/* Component contract from docs/DESIGN-SPEC.md. Loaded last, so every page draws the shared parts the same way.
+   Values come from the tokens in reading.css. Page stylesheets may arrange these parts, not restyle them. */
+
+/* Panels: one corner, one inset */
+html.term #mainc#mainc :is(.card, .ex-sec) { border-radius: var(--radius); }
+html.term #mainc#mainc :is(.card.pad, .card > .pad, .ex-sec) { padding-inline: var(--sp-3); }
+
+html.term #mainc#mainc#mainc [data-view="overview"] .card { border-color: var(--line); }
+
+/* Today: one 12px gap between every row and column of panels */
+html.term #mainc#mainc#mainc [data-view="overview"] > :is(.today-head, .today-first, .pulse-grid, #todayEditorial, .glance-tabs, .glance-panel) { margin-block: 0; }
+
+/* Panel headers: 40px, or taller only when they hold a control */
+html.term #mainc#mainc#mainc#mainc :is(.today-section-head, .map-bar, .hub-studio-head, .card > .ch) {
+  padding: var(--sp-1) var(--sp-3);
+  min-block-size: 40px;
+  box-sizing: border-box;
+  align-items: center;
+}
+html.term #mainc#mainc#mainc#mainc [data-view="overview"] :is(.today-section-head, .map-bar, .hub-studio-head) { background: var(--panel2); }
+html.term #mainc#mainc#mainc#mainc :is(.today-section-head, .map-bar, .hub-studio-head, .card > .ch, .guide-library > :first-child) h2,
+html.term #mainc#mainc#mainc#mainc .card.pad > :is(h2, h3) {
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-snug) var(--font-reading);
+  letter-spacing: 0;
+}
+html.term #mainc#mainc .ex-sec h3 { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--font-reading); }
+
+/* Table headers: one label style in every table */
+html.term #mainc#mainc#mainc#mainc thead th,
+html.term #mainc#mainc#mainc#mainc thead th :is(button, a) {
+  font: var(--fw-bold) var(--fs-sm)/var(--lh-snug) var(--font-reading);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+html.term #mainc#mainc#mainc thead th { white-space: nowrap; }
+html.term #mainc#mainc#mainc .today-idx :is(th, td) { vertical-align: middle; }
+/* The outer cells of a table that fills its panel line up with the panel title */
+html.term #mainc#mainc#mainc .card :is(.today-idx, .market-rows, .thtab, .mtable) :is(th, td):first-child { padding-inline-start: var(--sp-3); }
+html.term #mainc#mainc#mainc .card :is(.today-idx, .market-rows, .thtab, .mtable) :is(th, td):last-child { padding-inline-end: var(--sp-3); }
+
+/* Touch: 44px header rows, so the controls inside them stay easy to hit */
+@media (pointer: coarse) {
+  html.term #mainc#mainc#mainc#mainc :is(.today-section-head, .map-bar, .hub-studio-head, .card > .ch) { min-block-size: 44px; }
+}
+
+/* News: the "since" strip is a toolbar row, so its buttons set its height */
+html.term #mainc#mainc #since { padding-block: 0; }
+
+/* Phones: score columns are narrower than their labels, so the labels drop their tracking */
+@media (max-width: 599px) {
+  html.term #mainc#mainc#mainc#mainc .heat :is(thead th, thead th button) { font-size: var(--fs-xs); letter-spacing: 0; padding-inline: 0; }
+}
+
+@media (max-width: 375px) {
+  html.term #mainc#mainc#mainc#mainc thead :is(th, th button, th a) { white-space: normal; letter-spacing: 0; }
+}
+/* Below the desktop layouts each theatre row is a card with its own inset */
+@media (max-width: 839px) {
+  html.term #mainc#mainc#mainc .card .thtab :is(th, td):is(:first-child, :last-child) { padding-inline: 0; }
+}

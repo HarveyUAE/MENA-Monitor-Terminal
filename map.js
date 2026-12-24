@@ -32,7 +32,7 @@
   const TODAY_BOUNDS = [[24, 10], [63.5, 40]], TODAY_BOUNDS_NARROW = [[31, 11], [61, 35]];
   // The short map in Today's first row on wide screens: Suez to Hormuz, Bab el-Mandeb to the northern Gulf.
   const TODAY_BOUNDS_SHORT = [[30, 13], [62, 34]];
-  const todayBounds = () => matchMedia("(max-width: 520px)").matches ? TODAY_BOUNDS_NARROW : matchMedia("(min-width: 1024px)").matches ? TODAY_BOUNDS_SHORT : TODAY_BOUNDS;
+  const todayBounds = () => matchMedia("(max-width: 599px)").matches ? TODAY_BOUNDS_NARROW : matchMedia("(min-width: 1024px)").matches ? TODAY_BOUNDS_SHORT : TODAY_BOUNDS;
   // Region quick-jumps: [key, label, bounds].
   const REGIONS = [
     ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
