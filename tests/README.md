@@ -102,4 +102,5 @@ SERVE_ROOT=$PWD node tests/status_smoke.mjs http://localhost:8765/
 `single_download_smoke.mjs` opens the site at its public address with every file served from the repository. It fails if opening the page sends a data file twice, or if an out-of-date published wire is not replaced by the newer one on `main`.
 - `first_headlines_smoke.mjs`: the first headlines come from `data/top.json` (written by `scripts/top_stories.mjs`) while the full wire downloads, and the wire replaces them with the same stories.
 - `travel_advice_smoke.mjs`: US and UK travel advice on the country card and in the full profile.
+- `opening_budget_smoke.mjs`: limits on what a phone downloads and builds to open Today.
 - `lazy_views_smoke.mjs`: a page is drawn when it opens, not when Today loads.
