@@ -254,6 +254,7 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     doc["cols"]["profiles"] = [[k, profile(id=k)] for k in ("AE", "SA")]
     doc["cols"]["snapshot"][0][1]["levelsAssessedAt"] = risk.iso(NOW)        # regional not due
     doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)                  # countries not due
+    doc["reviewMethods"] = dict.fromkeys(("regional", "countries"), risk.ANALYSIS_METHOD)
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
     monkeypatch.setattr(risk, 'country_reports', lambda *args: dict(AE=PROFILE_ROWS, SA=PROFILE_ROWS))
     model = Mock()
@@ -402,6 +403,7 @@ def test_refresh_reviews_context_after_other_reviews(tmp_path, monkeypatch):
     doc["cols"]["context"] = [["theatres", dict(asOf="2026-11-27", theatres=dict(iraq=theatre(), gulf=theatre()))]]
     doc["cols"]["snapshot"][0][1]["levelsAssessedAt"] = risk.iso(NOW)
     doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
+    doc["reviewMethods"] = dict.fromkeys(("regional", "countries"), risk.ANALYSIS_METHOD)
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
     monkeypatch.setattr(risk.levels, 'gather_evidence', lambda *args: dict(iraq=CTX_ROWS, gulf=CTX_ROWS))
     model = Mock()
@@ -551,3 +553,31 @@ def test_a_held_report_withdraws_the_scenario_review_before_it_is_published(tmp_
     before = scenario_set()["cases"][0]["prob"]
     risk.refresh(tmp_path, model, NOW, Holds({moderation_url("https://example.org/held")}))
     assert json.loads((tmp_path / 'desk.json').read_text())['cols']['scenarios'][0][1]["cases"][0]["prob"] == before
+
+
+def test_every_review_is_done_again_once_when_the_method_changes(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    asked = []
+    monkeypatch.setattr(risk, "regional", lambda snap, *a: asked.append("regional") or {"levelsAssessedAt": risk.iso(NOW), "levelsMethod": risk.levels.METHOD})
+    monkeypatch.setattr(risk, "countries", lambda *a: asked.append("countries") or {"asOf": risk.iso(NOW)})
+    monkeypatch.setattr(risk, "stamp_level_changes", lambda *a: None)
+    monkeypatch.setattr(risk, "record_level_history", lambda *a, **k: None)
+    path = tmp_path / 'desk.json'
+    doc = json.loads(path.read_text())
+    doc["cols"]["snapshot"][0][1].update(levelsAssessedAt=risk.iso(NOW), levelsMethod=risk.levels.METHOD)
+    doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
+    doc["cols"]["scenarios"] = [["iran", {**scenario_set(), "assessedAt": risk.iso(NOW), "stateRefs": [], "textAssessedAt": risk.iso(NOW),
+                                          "textMethod": risk.ANALYSIS_METHOD}]]
+    path.write_text(json.dumps(doc))
+    shadow = lambda made: (tmp_path / 'scenario-shadow.json').write_text(json.dumps(scenario_review(made=made)))
+    odds = lambda: dict(json.loads(path.read_text())["cols"]["scenarios"])["iran"]["cases"][0]["prob"]
+    before = odds()
+    shadow(NOW - timedelta(hours=1))                                   # made before the odds on show
+    risk.refresh(tmp_path, Mock(), NOW, set())
+    assert asked == ["regional", "countries"] and odds() == before
+    later = NOW + timedelta(minutes=30)
+    (tmp_path / 'feed.json').write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(later))))
+    shadow(NOW + timedelta(minutes=15))
+    risk.refresh(tmp_path, Mock(), later, set())
+    assert asked == ["regional", "countries"] and odds() == 43 != before
+    assert json.loads(path.read_text())["reviewMethods"] == dict.fromkeys(("regional", "countries", "scenarios"), risk.ANALYSIS_METHOD)

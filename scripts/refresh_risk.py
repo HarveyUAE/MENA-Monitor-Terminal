@@ -22,6 +22,7 @@ COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".sp
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
 PROFILE_INTERVAL = timedelta(days=7)
 PROFILE_RETRY = timedelta(hours=6)
+ANALYSIS_METHOD = 2  # the same for every other review: raise it and each is done again once, whatever its age
 PROFILE_METHOD = 2   # raise it when the rules change enough that every profile should be reviewed again
 PROFILE_BATCH = 4
 # A review that failed waits this long, so an outage at the provider does not hold up every headline run and a reply that
@@ -739,7 +740,7 @@ def update_scenario_text(scen, reply, rows, now, model):
         "Automated review of the past week's reports; see the cited sources."
     if isinstance(scen.get("ranges"), dict):
         scen["ranges"]["note"] = "Ranges for the end of the horizon under each case, fixed with the scenario framework."
-    scen.update(textAssessedAt=iso(now), textModel=model)
+    scen.update(textAssessedAt=iso(now), textModel=model, textMethod=ANALYSIS_METHOD)
     return True
 
 
@@ -752,7 +753,7 @@ def scenario_text(rows, buckets, models, now):
             continue
         fresh = _parse_ts(scen.get("textAssessedAt"))
         tried = _parse_ts(scen.get("textTriedAt"))
-        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL) or (tried and now - tried < SCENARIO_TEXT_RETRY):
+        if (fresh and now - fresh < SCENARIO_TEXT_INTERVAL and scen.get("textMethod") == ANALYSIS_METHOD) or (tried and now - tried < SCENARIO_TEXT_RETRY):
             continue
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
@@ -902,11 +903,17 @@ def refresh(data, models, now, holds):
         shadow = {}
     # Due when any set's analysis is a week old, except a set that failed within the last six hours.
     text_due = [b for _, b in scen_rows if isinstance(b, dict)
-                and not (_parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
+                and not (b.get("textMethod") == ANALYSIS_METHOD and _parse_ts(b.get("textAssessedAt")) and now - _parse_ts(b["textAssessedAt"]) < SCENARIO_TEXT_INTERVAL)
                 and not (_parse_ts(b.get("textTriedAt")) and now - _parse_ts(b["textTriedAt"]) < SCENARIO_TEXT_RETRY)]
     text_stamp = None if text_due else iso(now)
     if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
            for key, body in scen_rows):
+        scen_stamp = None
+    # Each review is done again once when ANALYSIS_METHOD goes up. The scenario odds come from another job, so they wait for a
+    # review made after the odds now shown.
+    methods = doc.get("reviewMethods") if isinstance(doc.get("reviewMethods"), dict) else {}
+    made = _parse_ts(shadow.get("generatedAt"))
+    if methods.get("scenarios") != ANALYSIS_METHOD and made and scen_stamp and made > max(scen_stamps):
         scen_stamp = None
     failed, model_runs = [], 0
     waiting = {kind: at for kind, at in (doc.get("failedReviews") if isinstance(doc.get("failedReviews"), dict) else {}).items()
@@ -939,6 +946,8 @@ def refresh(data, models, now, holds):
         ("scenario_text", None, text_stamp, SCENARIO_TEXT_INTERVAL),
     ):
         previous = _parse_ts(stamp)
+        if kind in ("regional", "countries", "context", "chokepoints") and methods.get(kind) != ANALYSIS_METHOD:
+            previous = None
         if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
                 or (kind == "profiles" and (not prof_rows or model_runs)) \
                 or (kind == "context" and (not ctx_doc or model_runs)) \
@@ -996,6 +1005,8 @@ def refresh(data, models, now, holds):
             doc["reviewDrafts"] = drafts
         if not doc.get("reviewDrafts"):
             doc.pop("reviewDrafts", None)
+        methods[kind] = ANALYSIS_METHOD
+        doc["reviewMethods"] = methods
         if kind in ("scenarios", "profiles", "context", "scenario_text"):
             doc["cols"]["scenarios" if kind == "scenario_text" else kind] = [["theatres", new]] if kind == "context" else new
             write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)

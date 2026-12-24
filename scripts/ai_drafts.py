@@ -484,6 +484,44 @@ INSIGHT_MAX_AGE = timedelta(hours=8)
 INSIGHT_FRESH_AGE = timedelta(hours=4)
 INSIGHT_FIELDS = ("what", "why", "watch")
 NUMBERS = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
+_MONTH = ("Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|"
+          "Nov(?:ember)?|Dec(?:ember)?")
+_DAY = r"\d{1,2}(?:st|nd|rd|th)?"
+_DAYS = rf"{_DAY}(?:\s*(?:,\s*and\b|,|\band\b|\bto\b|\bor\b|-|–|&)\s*{_DAY})*"
+DATES = re.compile(rf"\b(?:(?P<d1>{_DAYS})\s+(?P<m1>{_MONTH})|(?P<m2>{_MONTH})\s+(?P<d2>{_DAYS}))\b(?:,?\s+(?P<y>20\d\d)\b)?")
+_MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def without_dates(text, reports):
+    """The text without the dates its reports support, for the checks that every number and name is in a report. Writers are
+    asked to date events, and a report seldom spells its date out. Supported are the day a report was published, the day
+    before, and the last of each weekday it names. Any other date stays in the text and has to be in a report's words."""
+    days = set()
+    for row in reports:
+        moment = parse_time(row.get("publishedAt") or row.get("time") or row.get("t"))
+        if not moment:
+            continue
+        words = f"{row.get('title') or ''} {row.get('note') or ''}".casefold()
+        for day in {moment.astimezone(timezone.utc).date(), moment.astimezone(DUBAI).date()}:
+            days |= {day, day - timedelta(days=1)}
+            days |= {day - timedelta(days=(day.weekday() - n) % 7) for n, name in enumerate(_WEEKDAYS) if name in words}
+    known = {(d.month, d.day) for d in days}
+    years = {str(d.year) for d in days}
+
+    def strip(match):
+        month = _MONTHS.index((match["m1"] or match["m2"])[:3].casefold()) + 1
+        listed = match["d1"] or match["d2"]
+        if match["y"] and match["y"] not in years:
+            return match[0]
+        if all((month, int(n)) in known for n in re.findall(r"\d+", listed)):
+            return " "
+        # "killed 12, 23 December": only the day next to the month belongs to it.
+        last = re.search(rf"{_DAY}$", listed) if match["d1"] else None
+        if last and (month, int(re.match(r"\d+", last[0])[0])) in known:
+            return listed[:last.start()] + " "
+        return match[0]
+    return DATES.sub(strip, str(text or ""))
 
 
 def claim_current(claim, now):
@@ -629,7 +667,8 @@ def valid_insights(raw, sources, now):
                 break
             cited_numbers = {n.replace(",", "") for ref in refs for n in
                              NUMBERS.findall(sources[ref - 1]["title"] + " " + sources[ref - 1]["note"])}
-            if any(n.replace(",", "") not in cited_numbers for n in NUMBERS.findall(body)):
+            if any(n.replace(",", "") not in cited_numbers
+                   for n in NUMBERS.findall(without_dates(body, [sources[ref - 1] for ref in refs]))):
                 break
             lines[field] = {"text": body, "refs": list(dict.fromkeys(ref - 1 for ref in refs))}
         if len(lines) != len(INSIGHT_FIELDS):
@@ -643,7 +682,7 @@ def valid_insights(raw, sources, now):
         if key == "markets" and not any(sources[idx]["tag"] in MARKET_TAGS for idx in lines["what"]["refs"]):
             continue
         cited_numbers = {n.replace(",", "") for row in cited for n in NUMBERS.findall(row["title"] + " " + row["note"])}
-        if any(n.replace(",", "") not in cited_numbers for n in NUMBERS.findall(headline)):
+        if any(n.replace(",", "") not in cited_numbers for n in NUMBERS.findall(without_dates(headline, cited))):
             continue
         cards[key] = {"headline": headline, **lines}
     if ("watch" in cards and "markets" in cards and
@@ -890,6 +929,7 @@ def grounded_point(text, refs, sources, generic=frozenset()):
         if re.search(pattern, evidence, re.I) and not re.search(pattern, text, re.I):
             return False
     known = {n.replace(",", "") for n in NUMBERS.findall(evidence)}
+    text = without_dates(text, [sources[r-1] for r in refs])
     if any(n.replace(",", "") not in known for n in NUMBERS.findall(text)):
         return False
     # Capitalised names and acronyms inside the sentence must be in the cited reporting. A sentence's first word

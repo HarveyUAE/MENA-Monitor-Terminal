@@ -62,6 +62,12 @@ def test_a_fact_must_rest_on_its_reports():
     assert again[0]["id"] == kept[0]["id"]
 
 
+def test_a_dated_fact_is_kept_and_a_wrong_date_is_not():
+    dated = "UKMTO said on 24 Dec that the tanker Shinas had an engine fire off Fujairah. Nobody was hurt, reports of 23 and 24 December said."
+    kept, refused = facts.read_facts([fact(now=dated), fact(topic="Wrong day", now="UKMTO said on 14 Dec that the tanker Shinas had an engine fire.")], ROWS)
+    assert [f["now"] for f in kept] == [dated] and "14" in refused[0]
+
+
 def test_a_conflict_must_quote_the_text_and_a_weak_source_cannot_overturn_it():
     kept, _ = facts.read_facts([fact(), fact(topic="Weak", status="confirmed", now="Channel X says 40 ships burned off Fujairah.", before="", refs=[3])], ROWS)
     lines = facts.published(desk())

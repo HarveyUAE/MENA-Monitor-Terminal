@@ -672,3 +672,17 @@ def test_extract_json_removes_em_dashes_but_keeps_ranges():
     assert got["exposure"]["hormuz"] == "medium: tankers hit"
     assert got["note"] == "strikes go on, no deal"
     assert got["range"] == "85–105"
+
+
+def test_a_date_the_reports_support_is_not_an_invented_number():
+    from ai_drafts import without_dates
+    reports = [{"publishedAt": "2026-12-24T21:30:00Z", "title": "Strike killed 12 on Monday", "note": ""}]   # 25 December in Dubai
+    gone = lambda text: " ".join(without_dates(text, reports).split())
+    for date in ("24 Dec", "Dec 24", "25 December 2026", "December 24, 2026", "the 23rd", "23 and 24 Dec", "21 Dec"):
+        text = gone(f"It was hit on {date}, UKMTO said.")
+        assert (text == "It was hit on , UKMTO said.") is (date != "the 23rd"), date
+    # A day no report supports, another year, and a count beside a date all stay to be checked.
+    for text in ("It was hit on 19 Dec.", "It was hit on 24 Dec 2025.", "It was hit on 22 and 24 March."):
+        assert gone(text) == text
+    assert gone("Strikes killed 12, 24 December reports say.") == "Strikes killed 12, reports say."
+    assert gone("In May 24 ships left.") == "In May 24 ships left." and gone("It may 24 times.") == "It may 24 times."

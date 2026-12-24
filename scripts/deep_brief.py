@@ -23,7 +23,7 @@ from pathlib import Path
 
 import ai_drafts as drafts
 import facts
-from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
+from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
                        drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
                        mixes_scenario_sets, now_utc, parse_time, same_fact, sentences, tidy, unique_sentences,
                        unknown_percentages, wire_note, write_json)
@@ -69,7 +69,7 @@ TITLES = frozenset("""United States Nations Emirates Kingdom Arab Islamic Revolu
 Arabian Persian Prime Minister President Foreign Defence Defense Interior Finance Ministry Department Homeland Security
 Council International Organization Organisation Migration Monetary Fund Forces Force Armed Central Command Bank State
 Secretary General King Crown Prince Terminal Port National Company January February March April May June July August
-September October November December European Union US American Americans Monday Tuesday Wednesday Thursday Friday Saturday Sunday""".split())
+September October November December Jan Feb Mar Apr Jun Jul Aug Sept Sep Oct Nov Dec European Union US American Americans Monday Tuesday Wednesday Thursday Friday Saturday Sunday""".split())
 # A capital stands for its government, so it is known when the country is.
 CAPITALS = {"Tehran": "iran", "Riyadh": "saudi", "Baghdad": "iraq", "Beirut": "leban", "Ankara": "turk", "Cairo": "egypt", "Doha": "qatar",
             "Washington": "us", "Damascus": "syria", "Khartoum": "sudan", "Tripoli": "libya", "Jerusalem": "israel", "Sanaa": "houthi",
@@ -251,6 +251,7 @@ def problems(text, refs, sources, allowed=frozenset(), numbers=""):
     if FILLER.search(text):
         out.append(f"filler wording: '{FILLER.search(text)[0]}'")
     evidence = evidence_text(refs, sources)
+    text = without_dates(text, [sources[r] for r in refs])
     known = {n.replace(",", "").rstrip("%") for n in NUMBERS.findall(evidence + " " + numbers)}
     missing = [n for n in NUMBERS.findall(text) if n.replace(",", "").rstrip("%") not in known]
     if missing:
@@ -281,7 +282,8 @@ PUBLISHERS = frozenset({"Reuters", "Axios", "Forbes", "Barrons"})
 OPENERS = frozenset("""The A An But While On In As With For At After Before If This That These Those It Its They Their He She
 And Or By From Under Over Between Both Each Any No Not New One Two Three Four Five Since Until During Within Across Against
 Even Still Such Where When Which Who Because Although Though However Any Longer Renewed Continued Sustained Further Without
-There Here To Of Because Despite Should Would Could May Might Higher Lower Rising Falling Diplomatic Regional Military""".split())
+There Here To Of Because Despite Should Would Could May Might Higher Lower Rising Falling Diplomatic Regional Military
+Nobody None All Some Most Many Several Later Earlier Then Another Others Neither Nor Once Only Also Separately Reports""".split())
 
 
 def why_problems(text, evidence_refs, sources, numbers=""):

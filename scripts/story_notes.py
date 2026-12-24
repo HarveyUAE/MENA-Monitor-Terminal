@@ -30,7 +30,7 @@ DATA = ROOT / "data"
 NOTES_PATH = DATA / "story-notes.json"
 VERSION = 2
 BATCH = 8               # stories per model call
-MAX_CALLS = 2           # model calls per run (each run is about 15 minutes apart)
+MAX_CALLS = 8           # model calls per run, about 10 seconds each; a usual run needs one or two
 BUDGET_SECONDS = 100    # stop starting new calls after this, so the last one has 90 of the step's 190 seconds
 KEEP_DAYS = 4           # notes older than this are dropped (stories leave the wire within about 3 days)
 RETRY_AFTER = timedelta(hours=6)
@@ -68,6 +68,10 @@ Reply with one JSON object: {{"stories": [{{"id": "s1", "summary": "...", "why":
 
 Stories:
 {stories}"""
+
+
+# Notes written under earlier instructions stay up until the new ones have replaced them.
+METHOD = hashlib.sha256(PROMPT.encode()).hexdigest()[:12]
 
 
 def now_utc():
@@ -149,9 +153,10 @@ def references(reports):
             for row in reports]
 
 
-def input_revision(event, reports):
-    # Include the exact model inputs, source identities and any changes to the wider event.
-    inputs = [VERSION, PROMPT, THEATRES, TAGS, story_block("story", event, reports), references(reports),
+def input_revision(event, reports, *prompt):
+    # Include the story as the model saw it, source identities and any changes to the wider event.
+    # Notes from before 24 December 2026 had the prompt in here too, so any change to it dropped every note at once.
+    inputs = [VERSION, *prompt, THEATRES, TAGS, story_block("story", event, reports), references(reports),
               event.get("evidenceRevision"), event.get("last"), event.get("size")]
     return hashlib.sha256(json.dumps(inputs, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
@@ -207,10 +212,10 @@ def prepare(feed, store):
             continue
         reports = select_reports(event, rows)
         revision = input_revision(event, reports)
-        note = cached.get(revision)
+        note = cached.get(revision) or cached.get(input_revision(event, reports, PROMPT))
         if (note and note.get("refs") == references(reports) and parse_time(note.get("at"))
                 and note.get("model") and valid_note(note, event, reports)):
-            store["notes"][key] = dict(note, key=key)
+            store["notes"][key] = {"method": METHOD, **note, "key": key, "inputRevision": revision}
         if failures.get(key, {}).get("inputRevision") == revision:
             store["failed"][key] = failures[key]
         current.append((event, reports, rows))
@@ -254,6 +259,7 @@ def numbers_grounded(text, source):
 
 
 def valid_note(raw, event, reports):
+    from ai_drafts import without_dates
     if not isinstance(raw, dict):
         return None
     summary = clean(raw.get("summary"), 1000)
@@ -267,7 +273,7 @@ def valid_note(raw, event, reports):
     # Publisher names (France 24) and the clock cannot substantiate a casualty count.
     source = " ".join([clean(event.get("title"), 300),
                        *(report_text(row, event.get("summary")) for row in reports)])
-    if not (numbers_grounded(summary, source) and numbers_grounded(why, source)):
+    if not all(numbers_grounded(without_dates(text, reports), source) for text in (summary, why)):
         return None
     theatre = raw.get("theatre") if raw.get("theatre") in THEATRES else None
     tag = raw.get("tag") if raw.get("tag") in TAGS else None
@@ -290,15 +296,16 @@ def draft(batch, models):
 
 
 def write_notes(feed, store, models, now, max_calls=MAX_CALLS, budget=BUDGET_SECONDS):
-    """Draft notes for stories that have none yet. Returns (written, attempted)."""
+    """Draft notes for stories that have none yet, then for those written under earlier instructions. Returns
+    (written, attempted)."""
     current = prepare(feed, store)
     if not models or not getattr(models, "available", False):
         return 0, 0
     todo = [(event, reports) for event, reports, _ in current
-            if event["key"] not in store["notes"] and due(event, store, now)]
+            if store["notes"].get(event["key"], {}).get("method") != METHOD and due(event, store, now)]
     # The biggest and most severe stories first, then the newest.
     todo.sort(key=lambda pair: str(pair[0].get("last") or ""), reverse=True)
-    todo.sort(key=lambda pair: (-(pair[0].get("severity") or 0), -(pair[0].get("size") or 0)))
+    todo.sort(key=lambda pair: (pair[0]["key"] in store["notes"], -(pair[0].get("severity") or 0), -(pair[0].get("size") or 0)))
     written = attempted = 0
     started = time.monotonic()
     for start in range(0, min(len(todo), BATCH * max_calls), BATCH):
@@ -326,7 +333,7 @@ def write_notes(feed, store, models, now, max_calls=MAX_CALLS, budget=BUDGET_SEC
             store["notes"][event["key"]] = {
                 "key": event["key"], "title": clean(event.get("title"), 300), **note,
                 "refs": references(reports), "inputRevision": input_revision(event, reports),
-                "model": model, "at": iso(now)}
+                "method": METHOD, "model": model, "at": iso(now)}
             written += 1
         if quota_exhausted:
             break

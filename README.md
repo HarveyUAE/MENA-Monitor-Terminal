@@ -209,6 +209,25 @@ Gemini Helium is asked first everywhere. How hard it thinks depends on the work,
 
 Each job's log has one line per Gemini call with the model, effort, time and tokens.
 
+### One list of facts for every text
+
+Each text on the site is written on its own, from its own reports and at its own time, so two of them can disagree about the same event. [`scripts/facts.py`](scripts/facts.py) keeps them in step. Every hour, before the other drafts, it writes `data/facts.json`:
+
+- **facts**: up to 24 things that ended, were reversed, corrected or are disputed. Each cites its reports, and a fact with a number or name its reports lack is refused. One weak source can only make a claim, never a confirmed fact.
+- **conflicts**: statements in the latest brief, the theatre lines, the scenario summaries and the lead stories' notes that no longer fit, with the exact words quoted.
+
+What happens with them:
+
+| Where | What |
+|---|---|
+| Every writer | Is given the list, and told not to contradict it |
+| New theatre lines and brief points | Are read a second time against their reports and the list before they go up |
+| Theatre lines, scenario summaries, story notes | Within 15 minutes show "Updated" or "Correction" with the current fact in place of the overtaken sentence. The original is kept in `asWritten` and comes back if the finding is withdrawn |
+| The daily brief | Keeps its words. A box lists what changed since it was written, and the statement itself is marked. Exports carry the same list |
+| A reversed lead, judgment or theatre line | Is also written again on the next run, up to three times a day for the brief, until 23:00 Dubai |
+
+A list older than five hours is not given to the writers, and one older than twelve hours labels nothing. The list is only as good as the reports collected: a change no source on the wire has reported is not found.
+
 Every draft is checked before it is written. Each brief point and the "what" line of an assessment must cite a real source, or it is dropped; its "why" and "watch" lines may stand without one. A percentage is allowed only if it matches a desk scenario probability or appears in a cited report. A line that gives a mine as the cause of a ship attack must name who says so, because that cause is disputed. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
 
 
