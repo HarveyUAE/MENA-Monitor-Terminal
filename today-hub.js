@@ -576,7 +576,7 @@
         ${d.stories.length ? `<ul class="dd-stories">${d.stories.map(s => {
           const href = cfg.coverageHref?.(s) || "#wires?theatre=" + encodeURIComponent(d.id);
           return `<li><a class="dd-story-link" href="${esc(href)}">${esc(s.title)}</a><small>${esc(s.sources?.[0] || "Wire")} · ${esc(safeAgo(s.last))}${s.evidence?.label ? " · " + esc(s.evidence.label) : ""}</small></li>`;
-        }).join("")}</ul>` : `<p class="mute">No recent ranked reports in this theatre.</p>`}
+        }).join("")}</ul>` : `<p class="mute">${esc(cfg.noStories?.() || "No recent ranked reports in this theatre.")}</p>`}
       </div>
     </div>`;
 
@@ -675,7 +675,15 @@
       </div>
       <div class="dd-tabpanel" role="tabpanel" id="ddPanel-${activeDiveTab}" aria-labelledby="ddTab-${activeDiveTab}">${panels[activeDiveTab] || overviewPanel}</div>
     </div>`;
-    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
+    if (box.dataset.h === html) return;
+    // A wire update redraws the box: a reader on one of its links or tabs stays there.
+    const at = box.contains(document.activeElement) ? document.activeElement : null;
+    const mark = el => el.id || el.getAttribute("href") || el.textContent;
+    const same = () => [...box.querySelectorAll(at.tagName)].filter(el => mark(el) === mark(at));
+    const nth = at ? same().indexOf(at) : -1;
+    box.innerHTML = html;
+    box.dataset.h = html;
+    if (nth >= 0) (same()[nth] || same()[0])?.focus({ preventScroll: true });
   }
 
   async function selectTheatreDossier(id) {
@@ -990,6 +998,7 @@
     start,
     selectTheatreDossier,
     renderAll,
+    renderSoon,
     renderEditorialBrief,
     renderExtraQuotes,
     renderTodayBreakevens,

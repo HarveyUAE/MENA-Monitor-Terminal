@@ -92,6 +92,8 @@
 #mapFallback a:hover .fallback-land,#mapFallback a:focus .fallback-land{stroke:var(--data);stroke-width:1.7}
 #mapFallback circle{stroke:light-dark(#233e4c,#def0ee);stroke-width:.6}
 #mapFallback a:hover circle,#mapFallback a:focus circle{stroke-width:2;r:6}
+#mapFallback .fallback-group circle{fill:light-dark(#0f6674,#17788a);stroke:light-dark(#fff,#def0ee);stroke-width:2}
+#mapFallback .fallback-group text{fill:#fff;stroke:none}
 #mapFallback .fallback-choke{fill:light-dark(#805013,#f7c65f);stroke:light-dark(#fff,#08141d);stroke-width:.8}
 #mapFallback text{fill:currentColor;paint-order:stroke;stroke:light-dark(#eaf2f5,#12242e);stroke-width:2.3px;font:600 14px var(--font-reading, system-ui)}
 @media (max-width:839px){#mapFallback text{font-size:1.25rem;stroke-width:3px}}

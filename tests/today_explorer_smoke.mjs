@@ -30,6 +30,9 @@ try {
   await p.route(/\/map\.js(\?|$)/,r=>r.fulfill({body:code,contentType:'application/javascript'}));
   await p.route('https://basemaps.cartocdn.com/**',r=>r.fulfill({json:{version:8,sources:{},layers:[]},headers:{'access-control-allow-origin':'*'}}));
   await p.goto(base,{waitUntil:'domcontentloaded'});
+  // A phone draws the simple map first and loads the interactive one on request.
+  await p.waitForSelector('#mapFallback svg, #mapCanvas.map-ready');
+  await p.locator('#mapProj [data-proj="2d"]').click();
   await p.waitForSelector('#mapCanvas.map-ready');
   await p.locator('#mapCanvas').evaluate(e=>e.scrollIntoView({block:'center'}));
   await p.waitForFunction(()=>window.testCluster);
@@ -112,6 +115,39 @@ try {
   await p.selectOption('#divePick','sudan');
   assert.equal(await p.locator('#tsLights [data-dive][aria-pressed=true]').count(),0);
   assert.equal(await p.locator('#tsSecondary [data-dive="sudan"][aria-pressed=true]').count(),1);
+  // Every theatre with reports in the wire lists some, also when none is among the 30 events ranked for Today.
+  const held=await p.evaluate(async()=>{
+   const n={};for(const ev of (await (await fetch('data/feed.json')).json()).events)if(!ev.offTheatre&&!window.MenaEnglish?.sportsFeature?.(ev.title))for(const id of new Set([ev.origin,ev.theatre]))if(id)n[id]=(n[id]||0)+1;return n});
+  for(const id of await p.evaluate(()=>[...divePick.options].map(o=>o.value))){
+   await p.selectOption('#divePick',id);
+   const listed=await p.locator('#diveDetail .dd-stories li').count();
+   assert.ok(held[id]?listed>0&&listed<=3:/No recent ranked reports/.test(await p.locator('#diveDetail').textContent()),`${id}: ${held[id]||0} in the wire, ${listed} listed`);
+  }
+  const lists=await p.evaluate(async()=>{
+   const push=detail=>document.dispatchEvent(new CustomEvent('mena:feed-updated',{detail}));
+   const feed=await (await fetch('data/feed.json')).json(),now=Date.now();
+   const row=(theatre,i,severity,title)=>({theatre,title,url:`https://example.org/${theatre}/${i}`,t:new Date(now-i*6e4).toISOString(),severity,grade:'C3',source:'Test'});
+   // Without events in the wire, a quiet theatre's list comes from its own reports, not from the 30 ranked for all.
+   const busy=Array.from({length:40},(_,i)=>row('iran',i,5,`Report ${'abcdefghij'[i%10].repeat(5)} ${'klmno'[i%5].repeat(4)} ${i}`));
+   push({events:[],items:[...busy,row('sudan',1,1,'Quiet theatre report')]});
+   const shared=MenaEvents.latest().some(r=>r.theatre==='sudan'),single=MenaEvents.inTheatre('sudan').map(r=>r.title);
+   // One incident under two headlines takes one place.
+   const event=(i,title)=>({...row('levant',i,4,title),key:'k'+i,first:new Date(now).toISOString(),last:new Date(now-i*6e4).toISOString(),items:[`https://example.org/levant/${i}`]});
+   push({events:[event(1,'Israeli strikes kill three Palestinians in Gaza, wound several others'),event(2,"Israeli strikes kill three in Gaza as children's hospital generator fails")],items:[]});
+   const repeated=MenaEvents.inTheatre('levant').length;
+   push(feed);
+   return {shared,single,repeated}});
+  assert.deepEqual(lists,{shared:false,single:['Quiet theatre report'],repeated:1});
+  await p.selectOption('#divePick','sudan');
+  // A wire update that redraws the open dossier leaves a keyboard reader on the same link.
+  const kept=await p.evaluate(async()=>{
+   const link=document.querySelector('#diveDetail .dd-stories a[href]'),href=link.getAttribute('href');link.focus();
+   const feed=await (await fetch('data/feed.json')).json(),now=new Date().toISOString();
+   const fresh={theatre:'sudan',title:'A new report arrives',key:'fresh',severity:1,first:now,last:now,items:['https://example.org/fresh'],timeline:[]};
+   document.dispatchEvent(new CustomEvent('mena:feed-updated',{detail:{...feed,events:[fresh,...feed.events]}}));
+   for(let i=0;i<40&&link.isConnected;i++)await new Promise(r=>setTimeout(r,50));
+   return {redrawn:!link.isConnected,same:document.activeElement?.getAttribute('href')===href}});
+  assert.deepEqual(kept,{redrawn:true,same:true});
   await p.click('#diveDetail [data-dive-tab="actors"]');
   await p.waitForSelector('#ddPanel-actors');
   await p.click('#diveDetail [data-dive-tab="disagree"]');

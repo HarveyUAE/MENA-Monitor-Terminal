@@ -26,6 +26,11 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
     // ---- landing ----
     await page.goto(BASE, {waitUntil:'domcontentloaded'});
+    if (mobile) {
+      // A phone opens with the drawn map and loads the interactive one, measured below, on request.
+      await page.waitForSelector('#mapFallback svg');
+      await page.locator('#mapProj [data-proj="2d"]').tap();
+    }
     await page.waitForFunction(() => document.getElementById('mapCanvas')?.classList.contains('map-ready'), null, {timeout:30000}).catch(()=>{});
     await page.waitForTimeout(4000);
     await page.screenshot({path:OUT+`landing-${name}.png`});
