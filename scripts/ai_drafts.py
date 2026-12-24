@@ -50,6 +50,10 @@ TASKS = {
     "judgment": ("xhigh", 300, 40_000),   # the brief's overview and the scenario odds
 }
 XHIGH_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}   # elsewhere "high" is the deepest level
+# Gemini's Flex tier gives the same model and effort at half the price, but may be slow or refuse when it is busy. Every
+# call asks for it first. AI_FLEX=off turns it off.
+FLEX_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}
+FLEX_SLOW = 0.75            # a reply that took more than this share of the call's time ends Flex for the run
 MAX_OUTPUT = 65_536
 OTHER_MAX_OUTPUT = 32_768   # what Gemini documents for one non-streamed reply from its smaller Gemini 4 model
 MIN_CALL = 20               # seconds; with less than this left in the run's budget no call is started
@@ -184,6 +188,7 @@ class Models:
         self.timeout = 90
         self.background = ""   # facts.block(): given to every writer, so that texts written apart agree
         self.failures = {}
+        self.flex = env.get("AI_FLEX", "").strip().lower() != "off"
         self.demoted = set()
         budget = env.get("AI_BUDGET_SECONDS", "").strip()
         self.deadline = time.monotonic() + float(budget) if budget else None
@@ -212,6 +217,10 @@ class Models:
             payload = {"model": model, "messages": messages, "reasoning_effort": level,
                        "max_tokens": min(max_tokens + thinking, limit)}
             full = max(self.timeout, seconds)
+            # Flex only while there is time to ask again at the standard rate.
+            flex = self.flex and model in FLEX_MODELS and self.time_left() >= 2 * full
+            if flex:
+                payload["service_tier"] = "flex"
             allowed = self._time_for(full)
             started = time.monotonic()
             try:
@@ -221,17 +230,23 @@ class Models:
                 text, _ = reply_text(data)
                 if text.strip():
                     self.failures.pop(model, None)
-                    usage = data.get("usage") or {}
-                    print(f"  {model} {task} effort={level} {time.monotonic() - started:.0f}s tokens "
+                    usage, took = data.get("usage") or {}, time.monotonic() - started
+                    if flex and took > FLEX_SLOW * full:
+                        self.flex = False
+                    print(f"  {model} {task} effort={level} {'flex' if flex else 'standard'} {took:.0f}s tokens "
                           f"in={usage.get('prompt_tokens')} total={usage.get('total_tokens')}", file=sys.stderr)
                     return text, f"google/{model}"
                 error = "empty reply"
             except DraftError as failure:
                 error = str(failure)
             errors.append(f"Gemini {model}: {error}")
-            print(f"  {model} {task} effort={level} failed: {error[:160]}", file=sys.stderr)
+            print(f"  {model} {task} effort={level} {'flex ' if flex else ''}failed: {error[:160]}", file=sys.stderr)
             if error == CUT_OFF and level == "xhigh":   # it thought past the limit, so ask it once more to think less
                 queue.insert(0, (model, "high"))
+                continue
+            if flex and error != CUT_OFF:   # says nothing about the model: ask it again at once, at the standard rate
+                self.flex = False
+                queue.insert(0, (model, level))
                 continue
             timed_out = time.monotonic() - started >= 0.9 * allowed
             if not (timed_out and allowed < full):   # too little time was left to judge the model by
@@ -479,7 +494,7 @@ def update_assessments(situation, store, models, now, limit, desk=None, holds=fr
 MARKET_TAGS = {"Energy", "Shipping", "Markets", "Sanctions"}
 MARKET_SCOPES = {"hormuz": "Shipping", "redsea": "Shipping", "sanctions": "Sanctions"}
 INSIGHT_TTL = timedelta(hours=3)
-INSIGHT_INTERVAL = timedelta(minutes=52)
+INSIGHT_INTERVAL = timedelta(hours=1, minutes=45)   # every second hourly run
 INSIGHT_MAX_AGE = timedelta(hours=8)
 INSIGHT_FRESH_AGE = timedelta(hours=4)
 INSIGHT_FIELDS = ("what", "why", "watch")

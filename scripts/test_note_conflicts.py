@@ -48,7 +48,9 @@ def test_conflict_is_recorded_once_with_controls():
     assert not any(c[0] in json.dumps(store) for c in nx.CONTROLS)  # invented pairs are never stored
     assert nx.run(live(FLOW, HALT), store, models, NOW + timedelta(minutes=15))["contradiction"] == 1
     assert len(models.prompts) == 1
-    assert nx.run(live("Iraq resumed exports."), store, models, NOW + timedelta(minutes=30))["contradiction"] == 0
+    assert nx.run(live("Iraq resumed exports."), store, models, NOW + timedelta(minutes=30))["pending"] == 1
+    assert len(models.prompts) == 1   # measured four times a day, not every run
+    assert nx.run(live("Iraq resumed exports."), store, models, NOW + nx.EVERY)["contradiction"] == 0
     assert len(models.prompts) == 2
 
 

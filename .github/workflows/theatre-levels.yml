@@ -6,7 +6,7 @@ name: Shadow theatre levels and scenario review
 # rule-passing scenario review onto the scenario sets once a day.
 on:
   schedule:
-    - cron: "29 */6 * * *"
+    - cron: "29 0,3,6 * * *"  # once a day, before the morning brief; the later two only make up for a missed run
   workflow_dispatch:
     inputs:
       force:

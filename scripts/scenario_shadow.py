@@ -28,7 +28,7 @@ from theatre_levels import MODEL_TIMEOUT, cited, evidence_ok, gather_evidence, g
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "scenario-shadow.json"
 METHOD = 1
-MIN_INTERVAL = timedelta(hours=5, minutes=30)
+MIN_INTERVAL = timedelta(hours=17)   # once a day; the later scheduled runs are second chances
 MAX_STEP = 15
 MATERIAL = 5
 PER_SET = 24
