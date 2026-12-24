@@ -213,7 +213,7 @@ def rss_records(body):
             )
 
 
-def google_records(body, publisher, known, now, find=resolve):
+def google_records(body, publisher, known, now, find=resolve, holds=frozenset()):
     """Records for a publisher read through Google News, and the link addresses to remember for the next run.
     A row counts only when its link resolves to a dated publication page on the publisher's own site."""
     entries = ElementTree.fromstring(body).findall("./channel/item")
@@ -227,7 +227,8 @@ def google_records(body, publisher, known, now, find=resolve):
         title, url = clean(item.findtext("title")), clean(item.findtext("link"))
         # "Report | Summary" is a chapter page. Skipping it and old pages here saves their lookups for publications.
         if (title.endswith(suffix) and " | " not in title and article_id(url)
-                and REGION.search(title.removesuffix(suffix))):
+                and REGION.search(title.removesuffix(suffix))
+                and news_url_allowed({"url": url, "title": title.removesuffix(suffix)}, holds)):
             _, stamp = date_stamp(clean(item.findtext("pubDate")))
             if stamp > oldest:
                 rows.append((stamp, title.removesuffix(suffix), url))
@@ -316,7 +317,7 @@ def collect_publisher(publisher, previous_items, previous_source, now, read=fetc
     try:
         body = read(publisher.feed or publisher.url)
         if publisher.adapter == "google":
-            records, links = google_records(body, publisher, links, now, find)
+            records, links = google_records(body, publisher, links, now, find, holds)
         else:
             records = rss_records(body) if publisher.adapter == "rss" else html_records(body, publisher.adapter)
         published = [row for raw in records if (row := publication(publisher, raw))]
@@ -329,9 +330,11 @@ def collect_publisher(publisher, previous_items, previous_source, now, read=fetc
     rows = published + previous_items if publisher.adapter == "google" else previous_items + published
     if publisher.adapter == "google" and links:
         # This file is public: a held address must not appear in it anywhere.
+        # After a failed check only links to stored articles are kept, because the title of any other is not known here.
         dropped = {row["url"] for row in rows if not news_url_allowed(row, holds)}
+        stored = {row["url"] for row in previous_items}
         state["links"] = {key: url for key, url in links.items() if news_url_allowed({"url": url}, holds)
-                          and publisher_url(publisher.url, url) not in dropped}
+                          and (page := publisher_url(publisher.url, url)) not in dropped and (successful or page in stored)}
     by_url = {item["url"].rstrip("/"): item for item in rows if news_url_allowed(item, holds)}
     window_start = (now - MAX_AGE).date().isoformat()
     window_end = now.date().isoformat()

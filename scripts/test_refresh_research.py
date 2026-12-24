@@ -3,7 +3,7 @@ import json
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from fetch_feeds import moderation_url
+from fetch_feeds import Holds, moderation_url, title_key
 from refresh_research import (
     PUBLISHERS, collect_publisher, date_stamp, html_records, publication, rss_records,
 )
@@ -83,7 +83,7 @@ class ResearchPublications(unittest.TestCase):
 
         payload = ("<rss><channel>" + item("a", "Iraq energy investments") + item("b", "Iraq report annex")
                    + item("g", "Iraq report | Summary") + item("h", "Iraq in 2020", day="14 Oct 2020")
-                   + item("c", "Iraq events") + item("d", "Iraq elsewhere") + item("e", "Iraq copied", "Another Site")
+                   + item("c", "Iraq reconstruction events") + item("d", "Iraq elsewhere") + item("e", "Iraq copied", "Another Site")
                    + item("f", "Nigerian elections") + "</channel></rss>").encode()
         site = "https://www.chathamhouse.org"
         links = {"a": site + "/2026/11/c", "b": site + "/2026/11/report/acknowledgments", "c": site + "/events/iraq",
@@ -117,6 +117,14 @@ class ResearchPublications(unittest.TestCase):
             state_held, rows_held = collect_publisher(CHATHAM, rows, state, NOW, lambda _url: payload,
                                                       holds={moderation_url(links["a"])}, find=lookup)
             self.assertNotIn(links["a"], json.dumps([state_held, rows_held]))
+        # The same when only its title is held: it is not looked up, and a remembered address is not carried forward.
+        holds = Holds()
+        holds.titles = {title_key("Iraq reconstruction events")}
+        state_held, _ = collect_publisher(CHATHAM, rows, {}, NOW, lambda _url: payload, holds=holds, find=find)
+        self.assertNotIn("c", asked[-1][0])
+        state_held, _ = collect_publisher(CHATHAM, rows, state, NOW, lambda _url: payload, holds=holds,
+                                          find=lambda *_args, **_limits: {})
+        self.assertEqual(state_held["links"], {"a": links["a"]})
 
     def test_metadata_rejects_external_hosts_and_bad_dates(self):
         self.assertIsNone(publication(MEI, ("Iran", "https://elsewhere.test/article", "2026-11-05", "Analysis", "")))

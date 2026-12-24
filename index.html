@@ -5649,7 +5649,8 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   }
   if(insights?.version===1&&insights.cards&&Array.isArray(insights.sources)&&
     Date.parse(insights.generatedAt)>=(Date.parse(siteInsights?.generatedAt)||0))siteInsights=insights;
-  const feeds=[feed,raw].filter(x=>Array.isArray(x?.items)&&wireChecked(x));
+  // A held copy that the stamp was just compared with counts too, or an old failed check would restart the retries.
+  const feeds=[feed,raw,stamp&&siteFeed].filter(x=>Array.isArray(x?.items)&&wireChecked(x));
   const newest=feeds.sort((a,b)=>wireChecked(b)-wireChecked(a)||Date.parse(b.checkedAt||b.updated)-Date.parse(a.checkedAt||a.updated))[0];
   const attempted=newest?.sources?.attempted||0;
   siteWireFailed=!newest||Boolean(attempted&&Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources.reachable*2<attempted);
