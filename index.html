@@ -1596,7 +1596,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-triage.js?v=c36622bf"></script>
 <script src="news-state.js?v=decab5e1"></script>
 <script src="news-coverage.js?v=d2054310"></script>
-<script src="news-view.js?v=fff18952"></script>
+<script src="news-view.js?v=2449e3d6"></script>
 <script src="story-reader.js?v=fc3fd8d4"></script>
 <script src="briefings.js?v=793689d0"></script>
 <script src="theatre-guides.js?v=81519aa6"></script>
@@ -1928,7 +1928,13 @@ function later(view,draw){
   undrawn.get(view).add(draw);
   return true;
 }
-function drawOpened(view){for(const draw of undrawn.get(view)||[])draw()}
+function drawOpened(view){
+  // One failed drawing must not stop the page from opening. It is noted again afterwards, so the next visit retries it.
+  const failed=[...(undrawn.get(view)||[])].filter(draw=>{
+    try{draw();return false}catch(error){console.error("Could not draw part of "+view,error);return true}
+  });
+  failed.forEach(draw=>undrawn.get(view).add(draw));
+}
 let routedView;
 function route(){
   const dialog=activeModal();
@@ -4143,7 +4149,7 @@ function cmdIndex(){
   arr(snap?.kpis).forEach(k=>I.push({g:"Market tape",t:k.label+" · "+k.value+" "+(k.unit||""),s:k.delta+" ("+(k.source||"")+")",run:()=>openChartCard(k.id)}));
   CP.forEach(([id,n])=>{const st=cpSt(id),c=snap?.chokepoints?.[id];I.push({g:"Chokepoints",t:n+(st?" · "+st[0]:""),s:c?.figure||"Chokepoint status",run:()=>location.hash="sources/chokepoints"})});
   evalAlerts().forEach(a=>I.push({g:"Alerts",t:a.label,s:alertState(a)+(a.v!=null?" · "+a.v:"")+(a.basis?" · "+a.basis:""),run:()=>{
-    $("alertFilter").value="all";renderAlerts();location.hash="alerts";
+    $("alertFilter").value="all";location.hash="alerts";renderAlerts();
     requestAnimationFrame(()=>{
       const row=$("alertList").querySelector(`[data-alert-id="${CSS.escape(a.id)}"]`);
       if(!row)return;
@@ -5509,7 +5515,7 @@ use("db").then(async db=>{
   }
   if(newsFirst)setTimeout(drawInitialPanels,0);
   dbRef=snapMode?null:db;
-  if(!db){renderFresh("nodb");["tape","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
+  if(!db){renderFresh("nodb");["tape","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);undrawn.clear();return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?{...s.data(),kpis:withBrent(s.data().kpis)}:null;renderSnap();renderTheatrePanel()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});

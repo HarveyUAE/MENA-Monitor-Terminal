@@ -56,6 +56,49 @@ check(await page.locator('#profT').textContent() !== other, 'a hidden page is le
 await page.evaluate(() => { location.hash = '#scorecards'; });
 await page.waitForTimeout(300);
 check(await page.locator('#profT').textContent() === other, `and shows the change (${other}) when it opens`);
+// An alert chosen in the command palette opens on the first visit to Alerts.
+const open = async (setup = async () => {}) => {
+  const p = await browser.newPage({viewport: {width: 1280, height: 900}});
+  p.on('pageerror', e => errors.push(e.message));
+  await p.route(u => u.origin !== base.origin, r => r.abort());
+  await setup(p);
+  await p.goto(base.href);
+  return p;
+};
+const palette = await open();
+await palette.waitForSelector('#g60List a');
+await palette.keyboard.press('Control+k');
+await palette.keyboard.type('three theatres at level');
+await palette.waitForTimeout(300);
+await palette.keyboard.press('Enter');
+check(await palette.waitForSelector('#alertList details[open]', {timeout: 5000}).then(() => true, () => false), 'an alert chosen in the palette opens');
+await palette.close();
+
+// With no wire at all, News says so instead of loading for ever.
+const empty = await open(p => p.route(/\/data\/(news|feed|wire-archive|feed-stamp|summaries|top)\.json/, r => r.abort()));
+await empty.waitForSelector('#rankMini [data-c]', {state: 'attached'});
+await empty.waitForTimeout(1500);
+await empty.evaluate(() => { location.hash = '#wires'; });
+check(await empty.waitForFunction(() => /next refresh/.test(document.querySelector('#feed').textContent), null, {timeout: 8000}).then(() => true, () => false),
+  'News opened with no wire says when it will fill');
+await empty.close();
+
+// A drawing that fails leaves the rest of its page, and the route, working, and is tried again on the next visit.
+const broken = await open();
+await broken.waitForSelector('#rankMini [data-c]', {state: 'attached'});
+await broken.waitForTimeout(1000);
+await broken.evaluate(() => {
+  const real = document.querySelector('#countryNews');
+  Object.defineProperty(real, 'innerHTML', {configurable: true, set() { throw new Error('test: cannot draw'); }});
+  location.hash = '#scorecards';
+});
+await broken.waitForTimeout(500);
+check(await broken.locator('#heat tbody tr').count() >= 10 && /^(\(\d+\) )?Country risk/.test(await broken.title()), 'one failed drawing leaves the rest of the page and its title in place');
+await broken.evaluate(() => { delete document.querySelector('#countryNews').innerHTML; location.hash = '#overview'; });
+await broken.waitForTimeout(300);
+await broken.evaluate(() => { location.hash = '#scorecards'; });
+check(await broken.waitForSelector('#countryNews .sc', {timeout: 5000}).then(() => true, () => false), 'and it is drawn on the next visit');
+await broken.close();
 check(!errors.length, 'no script errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 await browser.close();
 process.exit(failed ? 1 : 0);
