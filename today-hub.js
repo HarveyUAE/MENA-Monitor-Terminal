@@ -198,9 +198,12 @@
     })) : arr(section?.points).filter(point => point.t).map(point => ({
       text:point.t, href:briefHref,
     }))).slice(0,2);
-    const assessmentText = row => Object.values(row?.implications || {}).flatMap(arr)
+    // A statement that later reports have overtaken does not lead (scripts/facts.py).
+    const stands = (row, key) => !arr(row?.updates).some(update => update?.key === key && update.kind === "reversed");
+    const assessmentText = row => Object.entries(row?.implications || {})
+      .flatMap(([side, texts]) => arr(texts).filter((text, i) => stands(row, `implications.${side}.${i}`)))
       .find(text => typeof text === "string" && text.trim()) ||
-      arr(row?.keyJudgments).find(judgment => judgment.t)?.t || row?.bottomLine;
+      arr(row?.keyJudgments).find((judgment, i) => judgment.t && stands(row, `keyJudgments.${i}`))?.t || row?.bottomLine;
     const assessment = [brief,...arr(deskBriefs)].filter(row =>
       row && !row.wire && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.date <= today && assessmentText(row))
       .sort((a,b) => b.date.localeCompare(a.date))[0];

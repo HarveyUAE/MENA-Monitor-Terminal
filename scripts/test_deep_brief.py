@@ -86,7 +86,7 @@ def test_sections_cannot_use_the_time_kept_for_the_overview(tmp_path):
 
     model = Timed()
     deep.write_brief(tmp_path, model, NOW, set())
-    held = 1980.0 - deep.OVERVIEW_SECONDS
+    held = 1980.0 - deep.OVERVIEW_SECONDS - deep.CHECK_SECONDS
     assert model.seen[0] == ("section", 1980.0) and ("section", held) in model.seen
     assert {limit for kind, limit in model.seen if kind == "overview"} == {1980.0}
 

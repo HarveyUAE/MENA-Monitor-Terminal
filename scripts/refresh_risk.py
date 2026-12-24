@@ -8,6 +8,7 @@ from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
 
+import facts
 import theatre_levels as levels
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
@@ -21,6 +22,7 @@ COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".sp
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
 PROFILE_INTERVAL = timedelta(days=7)
 PROFILE_RETRY = timedelta(hours=6)
+PROFILE_METHOD = 2   # raise it when the rules change enough that every profile should be reviewed again
 PROFILE_BATCH = 4
 # A review that failed waits this long, so an outage at the provider does not hold up every headline run and a reply that
 # keeps failing its checks does not keep the other reviews from their turn.
@@ -193,14 +195,34 @@ def countries(old, reports, models, now, kept=None):
     return out
 
 
-def regional(snapshot, evidence, models, now):
+def newest(rows):
+    """The latest report that can stand alone, as a line that names its publisher."""
+    row = max(rows, key=lambda r: (levels.strong(r), r["publishedAt"]))
+    return f"{row['publisher']}: {row['title']}"
+
+
+def check_lines(result, cited_rows, models, store):
+    """Second reading of the new theatre lines against the reports they cite. A faulty line is corrected, or gives way to
+    the newest cited headline."""
+    reports, items = [], []
+    for key, rows in cited_rows.items():
+        first = len(reports) + 1
+        reports += rows
+        items.append((key, result[key]["line"], list(range(first, first + len(rows)))))
+    for key, (problem, fix) in facts.verify(models, items, reports, store).items():
+        good = fix and len(fix) <= 300 and levels.grounded(fix, cited_rows[key])
+        print(f"::notice::{key} line {'corrected' if good else 'replaced'}: {problem}")
+        result[key]["line"] = fix if good else newest(cited_rows[key])
+
+
+def regional(snapshot, evidence, models, now, store=None):
     """Run the published criteria against the live baseline. Never copy shadow levels."""
     old = snapshot["theatres"]
     # Levels set under an earlier scale are not held or compared: the first review on a new scale starts clean.
     rescaled = snapshot.get("levelsMethod") != levels.METHOD
     if set(old) != set(levels.THEATRE_IDS):
         raise DraftError("Incomplete theatre baseline")
-    result, used = {}, []
+    result, used, cited_rows = {}, [], {}
     for start in range(0, len(old), levels.BATCH):
         keys = levels.THEATRE_IDS[start:start+levels.BATCH]
         text, model = models.complete(levels.build_prompt(evidence, keys), max_tokens=24000, task="analysis")
@@ -220,18 +242,25 @@ def regional(snapshot, evidence, models, now):
                 result[key] = dict(prior, basis="structural", assessedAt=prior.get("assessedAt", snapshot["updated"]))
                 continue
             new = assessed["level"]
-            line = levels.optional_fields(proposal, lookup)["line"] or refs[0]["title"]
+            line = levels.optional_fields(proposal, lookup)["line"] or newest(refs)
+            cited_rows[key] = refs
             result[key] = dict(level=new, lastMet=assessed["lastMet"], assessedAt=iso(now),
                                line=line, reasons=assessed["reasons"], refs=[source(r) for r in refs],
                                trend="flat" if rescaled else "up" if new > prior["level"] else "down" if new < prior["level"] else "flat")
     if sum(v.get("assessedAt") == iso(now) for v in result.values()) < len(result) * 3 // 4:
         raise DraftError("Insufficient regional evidence")
+    check_lines(result, cited_rows, models, store or {})
     if rescaled:
         for row in result.values():
             row.pop("prev", None)
             row.pop("changedAt", None)
         snapshot = dict(snapshot, levelsMethod=levels.METHOD, levelsMethodAt=iso(now))
     return dict(snapshot, theatres=result, levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
+
+
+LASTING = """This text stays on the site for a week, so describe the situation, not the day: no daily price, no count that
+changes from day to day, and no "today" or "this week". Give the date of an event you mention.
+"""
 
 
 def profile_prompt(profiles, reports):
@@ -250,12 +279,31 @@ Every number you write must appear in the reports you cite. For each country ret
   or hurt; then a colon and a short reason, at most 160 characters each;
 - watch: three or four short items, at most 110 characters each, to watch in the coming weeks;
 - actors: the stance of every prior key actor by its position in the prior list (0 first), at most 150 characters;
+- offices: only for a prior key actor whose office has changed hands or whose role has changed, by the same position, the
+  person or body now in that place: name (with the title) and role, both as the reports have them. Otherwise empty;
 - moves: a why for every prior "what moves it" row by its position, at most 200 characters;
 - economyNote: at most 240 characters on the economy, or empty if the reports say nothing new;
 - refs: the report ids you relied on.
 Return exactly {"profiles":{"AE":{"summary":"...","politics":"...","exposure":{"hormuz":"...","redsea":"...",
-"oilPrice":"..."},"watch":["..."],"actors":{"0":"..."},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
-Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
+"oilPrice":"..."},"watch":["..."],"actors":{"0":"..."},"offices":{"1":{"name":"Prime Minister ...","role":"..."}},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
+""" + LASTING + """Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
+
+
+def rename_actors(prof, offices, refs):
+    """Put the person now in office in place of a key actor who left it. Every name must be in the cited reports, and
+    someone who moves up from another entry is not listed twice."""
+    actors, text = prof.get("keyActors") or [], " ".join(f"{r['title']} {r.get('note') or ''}" for r in refs).casefold()
+    for index, new in offices.items() if isinstance(offices, dict) else ():
+        if not (str(index).isdigit() and int(index) < len(actors) and isinstance(new, dict)):
+            continue
+        name, role = tidy(new.get("name"), 80), tidy(new.get("role"), 90)
+        surname = re.findall(r"[^\W\d_][\w'’-]+", name)[-1:]
+        if not (role and surname and surname[0].casefold() in text):
+            continue
+        row = actors[int(index)]
+        if surname[0].casefold() not in str(row.get("name")).casefold():
+            actors[:] = [a for a in actors if a is row or surname[0].casefold() not in str(a.get("name")).casefold()]
+        row.update(name=name, role=role)
 
 
 def update_profile(prof, opinion, rows, now, model):
@@ -301,19 +349,22 @@ def update_profile(prof, opinion, rows, now, model):
             text = tidy(text, limit)
             if str(index).isdigit() and int(index) < len(rows_out) and isinstance(rows_out[int(index)], dict) and ok(text):
                 rows_out[int(index)][field] = text
+    rename_actors(prof, opinion.get("offices"), refs)
     note = tidy(opinion.get("economyNote"), 260)
     if ok(note):
         prof.setdefault("economy", {})["notes"] = note
     prof["sources"] = [{"t": f"{r['publisher']}: {r['title']}", "url": r["url"]} for r in refs[:6]]
-    prof.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now),
+    prof.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now), method=PROFILE_METHOD,
                 review={"by": model, "date": iso(now)[:10], "status": "Automated, no human review"})
     return True
 
 
 def profile_due(prof, now):
-    """A week after its last review, but not within a few hours of a try that produced nothing usable."""
+    """A week after its last review, or at once when that review followed older rules, but not within a few hours of a try
+    that produced nothing usable."""
     done, tried = _parse_ts(prof.get("assessedAt")), _parse_ts(prof.get("triedAt"))
-    return not (done and now - done < PROFILE_INTERVAL) and not (tried and now - tried < PROFILE_RETRY)
+    current = done and now - done < PROFILE_INTERVAL and prof.get("method") == PROFILE_METHOD
+    return not current and not (tried and now - tried < PROFILE_RETRY)
 
 
 def profiles(rows, reports, models, now):
@@ -372,7 +423,7 @@ change. Every number you write must appear in the reports you cite. For each the
   talks, market when it is about prices or trade, otherwise neutral; judge the report, never the outlet), supports
   (base, esc, settle or none), confidence (low, moderate or high);
 - refs: the report ids you relied on.
-Return exactly {"theatres":{"gulf":{"view":"...","actors":{"0":{"aims":"...","redlines":"...","leverage":"..."}},
+""" + LASTING + """Return exactly {"theatres":{"gulf":{"view":"...","actors":{"0":{"aims":"...","redlines":"...","leverage":"..."}},
 "question":"","views":[{"ref":1,"view":"...","stance":"market","supports":"base","confidence":"moderate"}],"refs":[1]}}}
 Theatres and evidence: """ + json.dumps(data, ensure_ascii=False)
 
@@ -570,7 +621,8 @@ Return one JSON object with exactly these keys, shaped like {"cases":{"<case id>
 "impact":{"<key>":"..."},"signposts":[{"text":"...","status":"watch","ref":1}]}},"assumptions":{"<assumption id>":
 {"status":"holding","note":"...","ref":1}},"indicators":{"0":{"current":"...","status":"seen","ref":1}},
 "decisions":{"investors":["..."],"policy":["..."]},"keyDates":[{"date":"2027-01-15","label":"...","ref":1}],
-"confidence":"...","refs":[1]}. Scenario set: """ + json.dumps(frame, ensure_ascii=False)
+"confidence":"...","refs":[1]}.
+""" + LASTING + """Scenario set: """ + json.dumps(frame, ensure_ascii=False)
 
 
 def keyed(value, names=None):
@@ -810,9 +862,13 @@ class strongest:
         self.models.gemini_models = self.held
 
 
-def level_interval(snap):
-    """Four hours, or one when only a light model was free last time."""
-    return timedelta(hours=1 if "lite" in str(snap.get("levelsModel")) else 4)
+def level_interval(snap, store=None):
+    """Four hours, or one when only a light model was free last time or the news has reversed a published line."""
+    # A line the last review could not renew, for want of reports, would not be renewed by another one either.
+    overtaken = any(facts.reversed_since(store or {}, f"theatre:{key}", row["assessedAt"])
+                    for key, row in (snap.get("theatres") or {}).items()
+                    if isinstance(row, dict) and row.get("assessedAt") and row["assessedAt"] == snap.get("levelsAssessedAt"))
+    return timedelta(hours=1 if overtaken or "lite" in str(snap.get("levelsModel")) else 4)
 
 
 def refresh(data, models, now, holds):
@@ -825,6 +881,8 @@ def refresh(data, models, now, holds):
         raise DraftError("Held or stale evidence. Keeping prior release.")
     archive = read("wire-archive")
     snap = levels.snapshot_of(doc)
+    store = facts.load(data, now)
+    models.background = facts.block(store)
     score = dict(doc["cols"]["scorecards"])["latest"]
     scen_rows = doc["cols"].get("scenarios") or []
     prof_rows = doc["cols"].get("profiles") or []
@@ -872,7 +930,7 @@ def refresh(data, models, now, holds):
 
     for kind, baseline, stamp, interval in (
         ("regional", snap, (snap.get("levelsAssessedAt") or snap.get("updated"))
-         if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap)),
+         if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap, store)),
         ("countries", score, score.get("asOf"), timedelta(days=5)),
         ("scenarios", None, scen_stamp, SCENARIO_INTERVAL),
         ("profiles", None, prof_stamp, PROFILE_INTERVAL),
@@ -898,7 +956,7 @@ def refresh(data, models, now, holds):
                 for key, rows in evidence.items():
                     evidence[key] = [r for r in rows if not sports_feature(r["title"])]
                 with strongest(models):
-                    new = regional(snap, evidence, models, now)
+                    new = regional(snap, evidence, models, now, store)
             elif kind == "countries":
                 new = countries(score, country_reports(feed, archive, now, holds), models, now, drafts.get(kind))
             elif kind == "profiles":

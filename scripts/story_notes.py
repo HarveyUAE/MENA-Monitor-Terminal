@@ -386,7 +386,10 @@ def main(argv=None):
         print("::warning::feed.json unreadable; story notes skipped")
         return 0
     from atomic_io import write_json
+    from fetch_feeds import held_news_urls
+    import facts
     now = now_utc()
+    known = facts.load(Path(args.feed).parent)
     store = load_store(args.notes)
     prune(store, now)
     written = attempted = 0
@@ -395,8 +398,11 @@ def main(argv=None):
         # Save the feed with the notes already written before asking for new ones, in case this run is stopped.
         attach(feed, store)
         write_json(args.feed, feed, separators=(",", ":"), newline=False)
-        written, attempted = write_notes(feed, store, Models(), now)
+        models = Models()
+        models.background = facts.block(facts.load(Path(args.feed).parent, now))
+        written, attempted = write_notes(feed, store, models, now)
     attached = attach(feed, store)
+    facts.mark_notes(feed, known, now, held_news_urls())
     store["updated"] = iso(now)
     write_json(args.notes, store, separators=(",", ":"), newline=False)
     write_json(args.feed, feed, separators=(",", ":"), newline=False)

@@ -503,8 +503,8 @@ export async function dispatchRefresh(env, scheduledAt) {
   if (minute === 30 && [0, 5, 9, 16].includes(hour)) workflows.push("refresh-commodities.yml");
   // GitHub's own schedule dropped hours of these runs on 22 Dec; each job skips work that is still fresh.
   if (minute === 30) workflows.push("ai-drafts.yml", "staleness.yml");
-  // 05:00 to 18:00 Dubai. The job writes a brief only when one is due.
-  if (minute === 0 && hour >= 1 && hour <= 14) workflows.push("daily-brief.yml");
+  // 05:00 to 23:00 Dubai. The job writes a brief only when one is due; in the evening, only when the news has reversed it.
+  if (minute === 0 && hour >= 1 && hour <= 19) workflows.push("daily-brief.yml");
   if (minute === 15 && hour % 6 === 3) workflows.push("theatre-levels.yml");
   const results = [];
   for (const wf of new Set(workflows)) {
