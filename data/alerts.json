@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-24T20:30:52Z",
+ "generated": "2026-12-24T20:41:54Z",
  "alerts": [
+  {
+   "key": "b91a94cc35",
+   "eventId": "b91a94cc35",
+   "title": "Sources close to pro-Iran armed group report drone strikes inside Iraqi stronghold",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T20:36:55Z",
+   "updated": "2026-12-24T20:36:55Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/sources-close-pro-iran-armed-group-report-drone-strikes-inside-iraqi"
+  },
+  {
+   "key": "21948a84fc",
+   "eventId": "21948a84fc",
+   "title": "Explosion hits vehicles in former Kataib Hezbollah stronghold in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "IraqiNews"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-24T19:36:19Z",
+   "updated": "2026-12-24T20:30:42Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss"
+  },
   {
    "key": "0c1c9b423c",
    "eventId": "0c1c9b423c",
@@ -33,38 +96,6 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5gwefm3oh2e"
   },
   {
-   "key": "c82d3ac763",
-   "eventId": "c82d3ac763",
-   "title": "Airstrike reportedly targets vehicles linked to Iran-backed Kataib Hezbollah in Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T20:18:13Z",
-   "updated": "2026-12-24T20:25:32Z",
-   "url": "https://www.aa.com.tr/en/middle-east/airstrike-reportedly-targets-vehicles-linked-to-iran-backed-kataib-hezbollah-in-iraq/4170437"
-  },
-  {
    "key": "c28bce2970",
    "eventId": "c28bce2970",
    "title": "Bahrain condemns explosion in Damascus’s Mezzeh District",
@@ -93,6 +124,38 @@
    "first": "2026-12-24T20:20:01Z",
    "updated": "2026-12-24T20:20:01Z",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQMXRvaWx0TDlsME84NE11LWlDLW4xVUNINmk5NXNubG1ENVVTeWxyMXJid3VBdy1wYWNzUDlpZ0luRVhRdUR3LVk1ZUloZk9qcFhvcDliRFQ1bkJBaUIxQXVoYlpXRXh6WGJkVE5uQmZiWWVab3ZBZ3RET2RQTkJKTWZfYy16Zkg1NG5sb1o1MTg2dHQteWlaVWV0dzUzbGFpdm41UHF3eUhUeENtRG93cktZWXdrUHVJUVVXUHpzeDhfeXRZeWhoMg?oc=5"
+  },
+  {
+   "key": "8546d8e9be",
+   "eventId": "8546d8e9be",
+   "title": "Iraq reports deaths in airstrike blamed on US, Israel then backtracks",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "IQ",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T20:20:00Z",
+   "updated": "2026-12-24T20:20:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBuOGxqdlNZNE1FYmRHRlhkcmU4SHRIaXFob0tIZHdMWkVYM3dZOGtLbVBCR01leUxfdTVrSnVYN2V0dXB4dlBVY1ljYmp2NndSNDktTUZNTQ?oc=5"
   },
   {
    "key": "4ee60b7a17",
@@ -316,35 +379,36 @@
    "url": "https://gulfnews.com/uae/government/uae-welcomes-announcement-of-temporary-ceasefire-between-russia-ukraine-commends-us-presidents-efforts-1.500795591"
   },
   {
-   "key": "21948a84fc",
-   "eventId": "21948a84fc",
-   "title": "Explosion hits vehicles in former Kataib Hezbollah stronghold in Iraq",
-   "theatre": "iraq",
+   "key": "edb8727c1d",
+   "eventId": "c64763b3aa",
+   "title": "Kuwait army says intercepting hostile drones",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "IQ"
+    "KW"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "attributed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "i24NEWS"
+     "The National",
+     "Arab News"
     ],
-    "outlets": 2,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "speaker": "Kuwait army",
+    "independentCount": 5,
+    "label": "Attributed to Kuwait army, not independently confirmed"
    },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-24T19:36:19Z",
-   "updated": "2026-12-24T19:51:46Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T17:17:00Z",
+   "updated": "2026-12-24T19:46:47Z",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5"
   },
   {
    "key": "0c5d323891",
@@ -506,36 +570,37 @@
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pNnBZLUZWYjZOZ0EwWDh2eV82UnI3Y21nbDZLZjBfZXVlNS1MUFVMNlJ4alVBb3pVRXBOOXFrVW9QcWdPSmNrajBaY2xUWXQ5dFEwSnRWYlFEOEgyYkxqd0c4RlVENWc?oc=5"
   },
   {
-   "key": "edb8727c1d",
-   "eventId": "c64763b3aa",
-   "title": "Kuwait army says intercepting hostile drones",
-   "theatre": "gulf",
-   "tag": "Conflict",
+   "key": "21b481798f",
+   "eventId": "21b481798f",
+   "title": "Hezbollah announces Christmas pause on protests",
+   "theatre": "lebanon",
+   "tag": "Politics",
    "countries": [
+    "LB",
+    "IR",
     "KW"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
+    "status": "confirmed",
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Arab News"
+     "Khaleej Times",
+     "Reuters"
     ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "Kuwait army",
-    "independentCount": 5,
-    "label": "Attributed to Kuwait army, not independently confirmed"
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 10,
+    "label": "Corroborated by 10 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T17:17:00Z",
-   "updated": "2026-12-24T19:13:32Z",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5"
+   "label": "",
+   "first": "2026-12-24T03:25:51Z",
+   "updated": "2026-12-24T19:16:46Z",
+   "url": "https://naharnet.com/stories/en/324656-hezbollah-announces-christmas-pause-on-protests"
   },
   {
    "key": "fca40925ac",
@@ -658,36 +723,6 @@
    "first": "2026-12-24T08:42:00Z",
    "updated": "2026-12-24T18:48:46Z",
    "url": "https://www.newarab.com/news/new-basra-tanker-strike-iraq-finds-attacks-came-abroad"
-  },
-  {
-   "key": "50a1d5cf28",
-   "eventId": "50a1d5cf28",
-   "title": "After Iran's weapons chief killed, Liberman demurs: 'We will do what needs to be done' - exclusive",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T18:31:45Z",
-   "updated": "2026-12-24T18:31:45Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5kb1lkUmpLaVplXzh2RDFjTzhhUFdVV2ZMcGJFcDlDbmhCSFFRdnN0ZE1iVXk1azQtVnQ5Nl91M3B5TXFQc21URnFFcTNreENZUDhyNTh1UUNaVzA0MG9wT2xqSk96YTZJUWU5SUVB?oc=5"
   },
   {
    "key": "1c6afff4af",
@@ -841,7 +876,7 @@
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1jZG93bmtsUmYza0VQeGoxeEVrNjZmTFU2aDh0OWN0SmEweFVyb2xNVi1yQ21lTXVpTnQ3dldWVkw5dFRKSVNZeTY2ZHlkUko4RFJSRlV4b2pPZnFfR1VoTGZISnVadU0tMG5Kdi04OGFoeWJzd1hqWTctekFHUQ?oc=5"
   },
   {
-   "key": "ec6d59859d",
+   "key": "50b1d27da4",
    "eventId": "8f4881db3f",
    "title": "Children among 21 civilians killed in Houthi attacks on Yemen’s Taiz, rights group says",
    "theatre": "redsea",
@@ -853,23 +888,23 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 8,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Reuters"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
     "speaker": "rights group",
-    "independentCount": 6,
+    "independentCount": 5,
     "label": "Attributed to rights group, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T02:02:13Z",
+   "first": "2026-12-24T05:18:02Z",
    "updated": "2026-12-24T16:16:50Z",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaXN1N25qOXZESlliTjVvdWlva0l1ZjhhLUhOWWFmZXFHU2xUb2tzblpRX29jV29WUVduVnE3dnFzU3J0TWM5N2pBalJFZ0NGZ2QzckhQZXVfWk9leGUtTklXLXNsM3hjVndjcHpqOFNiYXRnWG8zY3kzNWtIcmszVzFyWlBHVi15NVdIS2VHeHpjM1M1S3VUTnlKRFJON0FOVzlIM0xicUh3VENrR0JDQk9CU0swM21nLTkyYlJQR2NDNlVYTnN0eHd3?oc=5"
   },
@@ -901,40 +936,6 @@
    "first": "2026-12-24T16:06:08Z",
    "updated": "2026-12-24T16:06:08Z",
    "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
-  },
-  {
-   "key": "1e949364b3",
-   "eventId": "1e949364b3",
-   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "OM",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T12:39:54Z",
-   "updated": "2026-12-24T16:04:11Z",
-   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
   }
  ]
 }
