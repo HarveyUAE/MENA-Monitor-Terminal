@@ -30,9 +30,9 @@ try {
   await p.route(/\/map\.js(\?|$)/,r=>r.fulfill({body:code,contentType:'application/javascript'}));
   await p.route('https://basemaps.cartocdn.com/**',r=>r.fulfill({json:{version:8,sources:{},layers:[]},headers:{'access-control-allow-origin':'*'}}));
   await p.goto(base,{waitUntil:'domcontentloaded'});
-  // A phone draws the simple map first; any script click on the map asks for the interactive one.
+  // A phone draws the simple map first and loads the interactive one on request.
   await p.waitForSelector('#mapFallback svg, #mapCanvas.map-ready');
-  await p.evaluate(()=>document.querySelector('#mapCanvas').click());
+  await p.locator('#mapProj [data-proj="2d"]').click();
   await p.waitForSelector('#mapCanvas.map-ready');
   await p.locator('#mapCanvas').evaluate(e=>e.scrollIntoView({block:'center'}));
   await p.waitForFunction(()=>window.testCluster);

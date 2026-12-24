@@ -236,6 +236,7 @@
   };
   let watchScope = "all";
   let watchWindow = "24h";
+  const phone = () => compact() && matchMedia("(max-width: 839px) and (pointer: coarse)").matches;
   const compactView = () => scopeViews[watchScope] || scopeViews.all;
 
   // ---------- watchlist (menaWatchlist.v1, written by the watchlist module) ----------
@@ -1153,11 +1154,13 @@
     const countries = data.geo.map(country=>{
       const score = data.scores?.[country.n];
       const risk = score && state.layers.has("risk") ? score.band-1 : -1;
-      if (!outlines.paths.has(country)) outlines.paths.set(country, country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join(""));
-      const path = outlines.paths.get(country);
+      if (!outlines.paths.has(country)) outlines.paths.set(country, {
+        path:country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join(""),
+        seen:country.p.some(poly=>poly.some(ring=>ring.some(pt=>inside(project(pt)))))});
+      const {path, seen} = outlines.paths.get(country);
       const watched = score && watch.countries.has(score.id);
       const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score.toFixed(1)+"/10 · "+MenaCountryRisk.label(score.score) : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
-      return score ? `<a href="#country/${esc(score.id)}"${skip} aria-label="${esc(country.n)} risk profile">${shape}</a>` : `<g aria-hidden="true">${shape}</g>`;
+      return score && (seen || !compact()) ? `<a href="#country/${esc(score.id)}"${skip} aria-label="${esc(country.n)} risk profile">${shape}</a>` : `<g aria-hidden="true">${shape}</g>`;
     }).join("");
     const grid = [];
     for (let lon=-20;lon<=70;lon+=10) {
@@ -1170,8 +1173,17 @@
     }
     // Keep the offline overview legible without a tile provider. Use interior
     // label points and reserve room for the live markers and coastal labels.
-    const recent = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time).slice(0,45);
-    const markers = recent.map(item=>project(item.pt));
+    const mapped = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time);
+    // A finger needs room, so on a phone reports closer than 24 pixels share one counted circle, as on the interactive map.
+    const px = 1 / (Math.min(fallback.clientWidth/width, fallback.clientHeight/height) || 1);
+    const spots = [];
+    if (phone()) for (const item of mapped) {
+      const at = project(item.pt), spot = spots.find(s=>Math.hypot(s.at[0]-at[0], s.at[1]-at[1]) < 24*px);
+      if (spot) spot.n++; else spots.push({item, at, n:1});
+    }
+    const groups = spots.filter(spot=>spot.n>1);
+    const recent = phone() ? spots.filter(spot=>spot.n===1).map(spot=>spot.item) : mapped.slice(0,45);
+    const markers = [...recent.map(item=>[...project(item.pt), 0]), ...groups.map(spot=>[...spot.at, 8*px])];
     const size=compact()||fallback.clientWidth<600 ? 21 : 15;
     const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size):[];
     const names = [["Egypt",28,26],["Saudi Arabia",44,23],["Iran",54,32],["Iraq",43,33],
@@ -1181,7 +1193,7 @@
       const margin=name.length*5;
       const yLabel=[y,y+18,y-18].find(baseline=>baseline>14 && baseline<height-14 &&
         !crossings.some(r=>x+margin>r.left&&x-margin<r.left+r.w&&baseline>r.top&&baseline-18<r.top+r.h)&&
-        !markers.some(([mx,my])=>Math.abs(mx-x)<margin+5 && Math.abs(my-baseline+6)<13));
+        !markers.some(([mx,my,pad])=>Math.abs(mx-x)<margin+5+pad && Math.abs(my-baseline+6)<13+pad));
       return x>margin && x<width-margin && yLabel
         ? `<text x="${x}" y="${yLabel}" text-anchor="middle">${name}</text>` : "";
     }).join("") : "";
@@ -1219,12 +1231,18 @@
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
-      // On Today the drawn map is what a phone reader taps: a finger needs more than a five-pixel dot.
-      const reach = compact() ? `<circle cx="${x}" cy="${y}" r="25" fill="transparent"/>` : "";
-      const marker = `${ring}${reach}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
+      const reach = phone() ? `<circle class="map-reach" cx="${x}" cy="${y}" style="r:${12*px}px;stroke:none;fill:transparent"/>` : "";
+      const marker = `${ring}${reach}<circle cx="${x}" cy="${y}" r="${phone() ? 4*px : item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${skip}${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}${marks}${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
+    const counts = groups.map(({item, at:[x,y], n})=>`<g class="fallback-group" data-map-group="${item.pt.join()}">
+        <circle cx="${x}" cy="${y}" r="${12*px}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${11*px}px">${n}</text></g>`).join("");
+    const note = !phone() ? "Approximate locations" : initializingMap ? "Loading the map…" :
+      mapUnavailable ? "The map could not be loaded. Tap to try again." : groups.length ? "Tap a number to zoom in" : "Approximate locations";
+    // A refresh redraws the map: a keyboard reader on one of its links stays there.
+    const focused = fallback.contains(document.activeElement) && document.activeElement.getAttribute("href");
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}<g${compact() ? ' aria-hidden="true"' : ""}>${counts}${marks}</g>${corridors}</svg><p class="fallback-map-note">${note}</p>`;
+    if (focused) fallback.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
     $("mapHome").hidden = false;
   }
 
@@ -1883,16 +1901,20 @@
     a.removeAttribute("open");
   }
   /* On a phone, Today starts with the drawn map: it shows the same countries, risk, straits and reports. The interactive
-     engine costs a phone about two seconds and 280 KB, so it starts when the reader taps the map or pinches it (scrolling
-     past it does neither), on the full map, and at once for a reader who chose the globe. */
+     engine costs a phone about two seconds and 280 KB, so it starts when the reader taps the map or one of its buttons, or
+     pinches it (scrolling past it does neither), on the full map, and at once for a reader who chose the globe. */
   let mapWanted = false;
-  const drawnMapServes = () => !mapWanted && compact() && !state.globe && matchMedia("(max-width: 839px) and (pointer: coarse)").matches;
+  const drawnMapServes = () => !mapWanted && phone() && !state.globe;
   function wantMap(e) {
     if (mapWanted || !compact() || e.type === "touchstart" && e.touches.length < 2) return;
     // A country, strait or story on the drawn map is a link of its own.
     if (e.type === "click" && (e.defaultPrevented || e.target.closest("a, summary, select, [data-watch-scope]"))) return;
     mapWanted = true;
-    if (!map && isActive()) enter();
+    if (map || !isActive()) return;
+    // A counted circle opens the map at its place, where its reports separate.
+    const group = e.target.closest("[data-map-group]");
+    if (group) state.view = {center:group.dataset.mapGroup.split(",").map(Number), zoom:5.5};
+    enter();
   }
   view.addEventListener("click", wantMap);
   view.addEventListener("touchstart", wantMap, {passive:true});
@@ -1913,9 +1935,12 @@
         map = null;
         mapReady = false;
         mapUnavailable = true;
+        // A reader who asked for the map on a phone can ask again; until then the drawn map shows the whole region.
+        if (mapWanted && compact()) { mapWanted = false; state.view = null; }
         $("mapCanvas").classList.remove("map-ready");
       }).finally(() => { initializingMap = null; if (isActive()) render(); });
       updateStatus();
+      if (phone()) fallbackMap();
     }
   }
   function applyWatchFilter(recenter) {
