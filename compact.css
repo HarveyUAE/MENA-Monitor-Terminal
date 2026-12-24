@@ -365,3 +365,4 @@ html.term[data-density="reading"] table.t :is(th,td) { padding-block:8px; }
 html.term :is(.kpi,table.t,.clock,.case) { font-variant-numeric:tabular-nums; }
 html.term :is(a,button,summary,input,select):focus-visible { outline:2px solid var(--data); outline-offset:2px; }
 html.term :is([dir="rtl"],:lang(ar)) { line-height:1.55; letter-spacing:normal; }
+html.term #heat caption.empty { text-align: start; padding-inline: 12px; }
