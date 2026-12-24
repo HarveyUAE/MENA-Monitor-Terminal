@@ -46,6 +46,7 @@ jobs:
           python-version: "3.12"
       - name: Draft insights, event assessments and brief
         env:
+          AI_BUDGET_SECONDS: "960"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}

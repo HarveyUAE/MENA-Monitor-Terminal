@@ -31,6 +31,9 @@ class Model:
     def __init__(self, title="Strikes hit targets from Tehran to Darfur"):
         self.calls, self.repairs, self.title = 0, 0, title
 
+    def time_left(self):
+        return float("inf")
+
     def complete(self, prompt, max_tokens, task):
         self.calls += 1
         place = next((p for p in PLACES.values() if f"hits {p}" in prompt), "Tehran")
@@ -143,6 +146,22 @@ def test_a_mine_as_the_cause_must_name_who_claims_it():
     assert not fault("Iran says two tankers struck naval mines in the Strait of Hormuz.")
     assert not fault("The IRGC Navy said two tankers struck naval mines in the Strait of Hormuz.")
     assert not fault("Two tankers caught fire near Khasab.")
+
+
+def test_a_failed_second_try_keeps_the_first_overview():
+    points = [{"t": "Strikes hit depots.", "why": "It could raise costs.", "sources": MINE_REPORTS, "section": "x"}]
+    reply = {"title": "Strikes hit depots", "titleS": [1], "bottomLine": "Strikes hit depots.", "bottomS": [1], "onePara": "Strikes hit depots.", "oneS": [1]}
+    answers = iter([(json.dumps(reply), "m"), deep.DraftError("no time left"), ("not json", "m"), (json.dumps(reply), "m")])
+
+    class Editor:
+        def complete(self, prompt, max_tokens, task):
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+    context = {"scenarios": [], "previousBrief": {}, "upcoming": []}
+    for _ in range(2):   # good then failed, then failed and good
+        assert deep.synthesise(Editor(), points, context, [])[0]["onePara"][0] == "Strikes hit depots."
 
 
 def test_the_overview_is_held_to_the_same_rule():

@@ -262,6 +262,47 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     assert model.complete.call_count == 2                             # regional came due; profiles wait a week
 
 
+def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
+    monkeypatch.setattr(risk, "PROFILE_BATCH", 1)
+    rows = [[k, profile(id=k)] for k in ("AE", "SA", "QA")]
+    reports = dict.fromkeys(("AE", "SA", "QA"), PROFILE_ROWS)
+    model = Mock()
+    model.complete.side_effect = [(json.dumps(dict(profiles=dict(AE=reply()))), "gemini"), ("not json", "gemini"), risk.NoReply("slow")]
+    out = dict(risk.profiles(rows, reports, model, NOW))
+    assert out["AE"]["assessedAt"] == risk.iso(NOW)
+    assert "assessedAt" not in out["SA"] and "assessedAt" not in out["QA"]
+    # The unusable reply waits a few hours; the profile nobody answered for is asked again on the next run.
+    assert [k for k, p in out.items() if risk.profile_due(p, NOW + timedelta(minutes=15))] == ["QA"]
+    assert [k for k, p in out.items() if risk.profile_due(p, NOW + timedelta(hours=7))] == ["SA", "QA"]
+    model.complete.side_effect = risk.NoReply("slow")
+    with pytest.raises(risk.NoReply):
+        risk.profiles(rows, reports, model, NOW)
+    # A profile with no reports is not asked about, and does not keep the review due on every run.
+    model.complete.reset_mock()
+    assert not risk.profile_due(dict(risk.profiles(rows, {}, model, NOW))["AE"], NOW + timedelta(minutes=15))
+    assert model.complete.call_count == 0
+
+
+def test_a_review_without_a_reply_waits_an_hour(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    model = Mock()
+    model.complete.side_effect = risk.NoReply("TimeoutError: slow")
+
+    def run(minutes):
+        moment = NOW + timedelta(minutes=minutes)
+        (tmp_path / "feed.json").write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(moment))))
+        risk.refresh(tmp_path, model, moment, set())
+
+    with pytest.raises(risk.DraftError, match="regional, countries"):
+        run(0)
+    assert model.complete.call_count == 2
+    run(15)                                    # both wait, so the headline run is not held up again
+    assert model.complete.call_count == 2
+    with pytest.raises(risk.DraftError, match="regional, countries"):
+        run(61)
+    assert model.complete.call_count == 4
+
+
 def test_holds_reach_profiles_and_scenario_sources():
     held = "https://held.example/a"
     prof = profile(sources=[dict(t="Held", url=held), dict(t="Kept", url="https://ok.example")])

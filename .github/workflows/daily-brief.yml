@@ -34,6 +34,7 @@ jobs:
       - name: Write the brief
         timeout-minutes: 35
         env:
+          AI_BUDGET_SECONDS: "1980"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}

@@ -21,7 +21,7 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
-from ai_drafts import DraftError, Models, extract_json, iso, load_json, now_utc, parse_time, tidy, write_json
+from ai_drafts import DraftError, Models, NoReply, extract_json, iso, load_json, now_utc, parse_time, tidy, write_json
 from fetch_feeds import held_news_urls, mentions_held
 from theatre_levels import MODEL_TIMEOUT, cited, evidence_ok, gather_evidence, grounded
 
@@ -166,13 +166,19 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
             result = review(scenario, {}, rows_by_id)
             result["reasons"] = ["no recent reports"]
         else:
-            text, model = models.complete(build_prompt(key, scenario, rows), max_tokens=16000, task="judgment")
-            used.append(model)
+            proposal, unanswered = {}, None
             try:
+                text, model = models.complete(build_prompt(key, scenario, rows), max_tokens=16000, task="judgment")
+                used.append(model)
                 proposal = extract_json(text)
+            except NoReply as error:   # keep the sets already reviewed; this one keeps its published odds
+                unanswered = error
             except DraftError:
-                proposal = {}
+                pass
             result = review(scenario, proposal, rows_by_id)
+            if unanswered:
+                result["reasons"] = ["no reply from the model"]
+                print(f"::warning::{key}: no reply. {str(unanswered)[:200]}")
         result["title"] = tidy(scenario.get("title"), 160)
         result["names"] = {case["id"]: tidy(case.get("name"), 80) for case in scenario["cases"]}
         results[key] = result
@@ -184,6 +190,8 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
             print(f"::notice::{key}: automated {result['proposed']} vs published {result['published']}")
         else:
             summary["agree"] += 1
+    if not used and any(r["reasons"] == ["no reply from the model"] for r in results.values()):
+        raise DraftError("no model answered")
     output = {"version": 1, "method": METHOD, "mode": "shadow", "generatedAt": iso(now),
               "model": ", ".join(dict.fromkeys(used)), "summary": summary, "sets": results}
     if dry_run:

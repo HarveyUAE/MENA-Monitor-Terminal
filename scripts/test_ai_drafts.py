@@ -1,9 +1,12 @@
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import pytest
 
 import ai_drafts
 from ai_drafts import (DraftError, assessment_prompt, extract_json, implication_context, update_assessments,
@@ -155,7 +158,10 @@ def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
     assert models.complete("a", 10, "summary") == ("ok", "google/gemini-flash-latest")
-    assert models.gemini_models == ["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-helium"]
+    assert models.demoted == {"gemini-helium"}
+    models.calls = 0
+    models.complete("a", 10, "summary")
+    assert models.calls == 1   # a refused model is not asked again while another answers
 
 
 def test_effort_time_and_room_to_think_follow_the_kind_of_work(monkeypatch):
@@ -194,7 +200,8 @@ def test_a_fallback_without_the_deepest_level_is_asked_for_high(monkeypatch):
 
 
 def test_one_dropped_reply_does_not_move_the_run_to_a_weaker_model(monkeypatch):
-    replies = iter(["TimeoutError: slow", None, None, "HTTP 503: overloaded", None, None])
+    slow, busy = "TimeoutError: slow", "HTTP 503: overloaded"
+    replies = iter([slow, None, None, busy, None, slow, None, None])
     asked = []
 
     def fake_post(url, payload, headers, timeout=90):
@@ -206,10 +213,64 @@ def test_one_dropped_reply_does_not_move_the_run_to_a_weaker_model(monkeypatch):
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
     models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
-    answered = [models.complete("a", 10, "analysis")[1] for _ in range(4)]
+    answered = [models.complete("a", 10, "analysis")[1] for _ in range(5)]
     helium, flash = "google/gemini-helium", "google/gemini-flash-latest"
-    assert answered == [flash, helium, flash, flash]   # back to Helium after one failure, last in line after two
-    assert asked[-1] == "gemini-flash-latest"
+    assert answered == [flash, helium, flash, flash, flash]   # last in line only after two failures in a row
+    assert asked[-1] == "gemini-flash-latest" and asked.count("gemini-helium") == 4
+
+
+def test_calls_stop_before_the_step_does(monkeypatch):
+    clock, allowed = [1000.0], []
+
+    def fake_post(url, payload, headers, timeout=90):
+        allowed.append(timeout)
+        clock[0] += timeout
+        raise DraftError("TimeoutError: slow")
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setattr(ai_drafts.time, "monotonic", lambda: clock[0])
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g", "AI_BUDGET_SECONDS": "190"})
+    with pytest.raises(ai_drafts.NoReply, match="no time left"):
+        models.complete("a", 10, "summary")
+    assert allowed == [90, 90] and models.time_left() == 10
+    assert ai_drafts.Models({"GEMINI_API_KEY": "g"}).time_left() == float("inf")
+
+
+def test_every_model_step_has_a_budget_below_its_limit():
+    """GitHub stops a step at its limit and what it had not saved is lost, so its calls must end sooner."""
+    folder, seen = Path(ai_drafts.ROOT) / ".github" / "workflows", 0
+    for path in folder.glob("*.yml"):
+        text = path.read_text()
+        if "secrets.GEMINI_API_KEY" not in text or "run: python" not in text:
+            continue
+        job = int(re.search(r"^    timeout-minutes: (\d+)", text, re.M)[1]) * 60
+        total = 0
+        for step in re.split(r"^      - ", text, flags=re.M)[1:]:
+            if "secrets.GEMINI_API_KEY" not in step:
+                continue
+            budget = int(re.search(r'AI_BUDGET_SECONDS: "(\d+)"', step)[1])
+            limit = re.search(r"^        timeout-minutes: (\d+)", step, re.M)
+            assert budget <= (int(limit[1]) * 60 if limit else job) - 45, (path.name, step[:60])
+            seen, total = seen + 1, total + budget
+        assert total <= job - 180, path.name
+    assert seen == 8
+
+
+def test_a_reply_cut_off_at_the_limit_is_not_used(monkeypatch):
+    sent = []
+
+    def fake_post(url, payload, headers, timeout=90):
+        sent.append((payload["model"], payload["reasoning_effort"], payload["max_tokens"]))
+        cut = payload["reasoning_effort"] == "xhigh" or len(sent) == 5
+        return {"choices": [{"message": {"content": '{"a": 1'}, "finish_reason": "length" if cut else "stop"}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
+    assert models.complete("a", 24000, "judgment")[1] == "google/gemini-helium"
+    assert [s[:2] for s in sent] == [("gemini-helium", "xhigh"), ("gemini-helium", "high")]
+    assert models.complete("a", 24000, "judgment")[1] == "google/gemini-helium"   # thinking too long is not a failing model
+    assert models.complete("a", 24000, "analysis")[1] == "google/gemini-flash-latest"
+    assert sent[-1][2] == ai_drafts.OTHER_MAX_OUTPUT
 
 
 def test_no_keys_skips_quietly(monkeypatch, capsys):

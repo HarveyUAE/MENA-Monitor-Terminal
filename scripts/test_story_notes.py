@@ -1,6 +1,8 @@
 import json
 from datetime import datetime, timedelta, timezone
 
+import pytest
+
 import story_notes as sn
 
 NOW = datetime(2026, 12, 21, 6, 0, tzinfo=timezone.utc)
@@ -130,6 +132,27 @@ def test_cli_rebuilds_news_index(tmp_path, monkeypatch):
     assert sn.main(["--feed", str(path), "--notes", str(notes), "--attach-only"]) == 0
     news = json.loads((tmp_path / "news.json").read_text())
     assert any(event.get("note", {}).get("kind") == "ai" for event in news["events"])
+
+
+def test_known_notes_are_saved_before_any_model_is_asked(tmp_path, monkeypatch):
+    # A stopped step used to publish the feed without the notes it already had.
+    import ai_drafts
+    path, notes = tmp_path / "feed.json", tmp_path / "story-notes.json"
+    store = sn.empty_store()
+    sn.write_notes(feed(), store, FakeModels(), NOW)
+    store["notes"].popitem()   # one story still needs a note, so a model is asked
+    notes.write_text(json.dumps(store))
+    path.write_text(json.dumps(feed()))
+
+    class Stopped(FakeModels):
+        def complete(self, *args, **kwargs):
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(sn, "now_utc", lambda: NOW)
+    monkeypatch.setattr(ai_drafts, "Models", Stopped)
+    with pytest.raises(KeyboardInterrupt):
+        sn.main(["--feed", str(path), "--notes", str(notes)])
+    assert sum("note" in event for event in json.loads(path.read_text())["events"]) == 1
 
 
 def test_revision_tracks_report_versions_publisher_text_and_lead():

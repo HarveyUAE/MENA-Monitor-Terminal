@@ -9,7 +9,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import theatre_levels as levels
-from ai_drafts import DraftError, Models, extract_json, iso, now_utc, parse_time, tidy
+from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
 from fetch_feeds import mentions_held, held_news_urls, news_url_allowed, sports_feature, tag_geo
 from scenario_shadow import evidence_for
@@ -20,7 +20,10 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".split())
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
 PROFILE_INTERVAL = timedelta(days=7)
+PROFILE_RETRY = timedelta(hours=6)
 PROFILE_BATCH = 4
+# A review that got no reply waits this long, so an outage at the provider does not hold up every headline run.
+FAILED_RETRY = timedelta(hours=1)
 EXPOSURE_WORDS = {"hormuz": ("high", "medium", "low", "none"), "redsea": ("high", "medium", "low", "none"),
                   "oilPrice": ("benefits", "mixed", "hurt")}
 CONTEXT_INTERVAL = timedelta(days=7)
@@ -292,22 +295,45 @@ def update_profile(prof, opinion, rows, now, model):
     return True
 
 
+def profile_due(prof, now):
+    """A week after its last review, but not within a few hours of a try that produced nothing usable."""
+    done, tried = _parse_ts(prof.get("assessedAt")), _parse_ts(prof.get("triedAt"))
+    return not (done and now - done < PROFILE_INTERVAL) and not (tried and now - tried < PROFILE_RETRY)
+
+
 def profiles(rows, reports, models, now):
-    """Review every country profile with Gemini, in batches. Returns new rows; unreviewed profiles keep their text."""
+    """Review the country profiles that are due, in batches, oldest first. Returns new rows; unreviewed profiles keep
+    their text. When a later batch fails or time runs out, the batches already reviewed are kept."""
     out = deepcopy(rows)
     by_id = {key: prof for key, prof in out if isinstance(prof, dict)}
     if not by_id:
         raise DraftError("No country profiles")
-    keys = [k for k in by_id if reports.get(k)]
+    keys = sorted((k for k, prof in by_id.items() if profile_due(prof, now)), key=lambda k: by_id[k].get("assessedAt") or "")
+    for key in keys:
+        if not reports.get(key):
+            by_id[key]["triedAt"] = iso(now)
+    keys = [k for k in keys if reports.get(k)]
     reviewed = 0
     for start in range(0, len(keys), PROFILE_BATCH):
         batch = {k: by_id[k] for k in keys[start:start+PROFILE_BATCH]}
-        text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000, task="analysis")
-        replies = extract_json(text).get("profiles") or {}
+        try:
+            text, model = models.complete(profile_prompt(batch, reports), max_tokens=12000, task="analysis")
+        except NoReply as error:
+            if not start:
+                raise
+            print(f"::notice::Profile review stopped after {start} of {len(keys)}: {str(error)[:160]}")
+            break
+        for prof in batch.values():
+            prof["triedAt"] = iso(now)
+        try:
+            replies = extract_json(text).get("profiles")
+        except DraftError as error:
+            print(f"::warning::Profiles {', '.join(batch)} kept: {str(error)[:160]}")
+            continue
         for key, prof in batch.items():
-            reviewed += update_profile(prof, replies.get(key), reports[key], now, model)
-    if reviewed < len(by_id) // 2:
-        raise DraftError(f"Only {reviewed} of {len(by_id)} profiles had cited reports")
+            reviewed += update_profile(prof, (replies if isinstance(replies, dict) else {}).get(key), reports[key], now, model)
+    if len(keys) > reviewed:
+        print(f"::warning::{len(keys) - reviewed} of {len(keys)} country profiles due were not updated")
     return out
 
 
@@ -740,7 +766,6 @@ def scenarios(rows, review, now):
 
 # The levels are the site's headline judgment, so they ask the strongest model first and fall back in order.
 LEVEL_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest", "gemini-3.5-flash-lite")
-LEVEL_TIMEOUT = 150
 
 
 class strongest:
@@ -749,12 +774,12 @@ class strongest:
         self.models = models
 
     def __enter__(self):
-        self.held = getattr(self.models, "gemini_models", None), getattr(self.models, "timeout", None)
-        self.models.gemini_models, self.models.timeout = list(LEVEL_MODELS), LEVEL_TIMEOUT
+        self.held = getattr(self.models, "gemini_models", None)
+        self.models.gemini_models = list(LEVEL_MODELS)
         return self.models
 
     def __exit__(self, *_):
-        self.models.gemini_models, self.models.timeout = self.held
+        self.models.gemini_models = self.held
 
 
 def level_interval(snap):
@@ -781,8 +806,7 @@ def refresh(data, models, now, holds):
     ctx_stamps = [_parse_ts(t.get("assessedAt")) for t in ((ctx_doc or {}).get("theatres") or {}).values()
                   if isinstance(t, dict) and t.get("assessedAt")]
     ctx_stamp = iso(max(ctx_stamps)) if ctx_stamps else None
-    prof_stamps = [_parse_ts(p.get("assessedAt")) for _, p in prof_rows if isinstance(p, dict) and p.get("assessedAt")]
-    prof_stamp = iso(max(prof_stamps)) if prof_stamps else None
+    prof_stamp = None if any(isinstance(p, dict) and profile_due(p, now) for _, p in prof_rows) else iso(now)
     scen_stamps = [_parse_ts(s.get("assessedAt") or s.get("asOf")) for _, s in scen_rows if isinstance(s, dict)]
     scen_stamp = iso(min(scen_stamps)) if scen_stamps and None not in scen_stamps else None
     # A set still showing the pre-Gemini "where we are now" line is refreshed as soon as a review supplies one.
@@ -798,7 +822,7 @@ def refresh(data, models, now, holds):
     if any(isinstance(body, dict) and "stateRefs" not in body and ((shadow.get("sets") or {}).get(key) or {}).get("state")
            for key, body in scen_rows):
         scen_stamp = None
-    failed, model_runs = [], 0
+    failed, model_runs, waiting = [], 0, dict(doc.get("noReply") or {})
     for kind, baseline, stamp, interval in (
         ("regional", snap, (snap.get("levelsAssessedAt") or snap.get("updated"))
          if snap.get("levelsMethod") == levels.METHOD else None, level_interval(snap)),
@@ -816,6 +840,9 @@ def refresh(data, models, now, holds):
                 or (kind == "chokepoints" and (not snap.get("chokepoints") or model_runs)) \
                 or (kind == "scenario_text" and (not scen_rows or model_runs)):
             # Profiles wait for a run with no other model review, so one step stays inside its time limit.
+            continue
+        tried = _parse_ts(waiting.get(kind))
+        if tried and now - FAILED_RETRY < tried <= now:
             continue
         try:
             model_runs += kind in ("regional", "countries", "profiles", "context", "chokepoints")
@@ -849,6 +876,10 @@ def refresh(data, models, now, holds):
                 print(f"::notice::Scenario odds kept: {error}.")
                 continue
             failed.append(kind)
+            if isinstance(error, NoReply):
+                waiting[kind] = iso(now)
+                doc["noReply"] = {k: v for k, v in waiting.items() if now - FAILED_RETRY < _parse_ts(v) <= now}
+                write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
             print(f"::warning::{kind} review rejected ({type(error).__name__}: {str(error)[:160]}). Keeping prior release.")
             continue
         except (KeyError, TypeError, ValueError, AttributeError) as error:

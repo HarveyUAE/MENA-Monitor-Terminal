@@ -39,6 +39,7 @@ WIDE = timedelta(hours=48)   # a quiet region may look back two days
 PER_EVENT = 3
 PER_SECTION = 26
 TIMEOUT = 200
+OVERVIEW_SECONDS = 520   # kept back from the run's time budget: one full Helium call and one fallback
 DEFAULT_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest")
 SANCTIONS = "Sanctions and economic statecraft"
 ECONOMIC = {"Energy", "Shipping", "Markets"}
@@ -447,8 +448,13 @@ def synthesise(models, points, context, numbers):
     earlier_names = frozenset(re.findall(r"[A-Z][a-zA-Z]+", earlier))
     prompt, best = synthesis_prompt(points, context), None
     for attempt in range(2):
-        text, model = models.complete(prompt, max_tokens=24000, task="judgment")
-        raw = extract_json(text)
+        try:
+            text, model = models.complete(prompt, max_tokens=24000, task="judgment")
+            raw = extract_json(text)
+        except DraftError:
+            if best or attempt:   # a failed second try must not lose the first
+                break
+            continue
         faults = {}
 
         def held(key, value, refs, limit, analysis=False, judged=False, before=False):
@@ -521,6 +527,8 @@ def synthesise(models, points, context, numbers):
             break
         prompt = (synthesis_prompt(points, context) + "\n\nA first attempt failed these checks. Avoid them: "
                   + json.dumps(faults, ensure_ascii=False)[:3000])
+    if not best:
+        raise DraftError("No usable overview reply")
     return best[1], best[2]
 
 
@@ -612,6 +620,10 @@ def write_brief(data_dir, models, now, holds, force=False):
     for name, _, _, about in SECTIONS:
         extra = market_reports if name.startswith("Energy") else []
         if not chosen[name]:
+            continue
+        if len(points) >= 8 and models.time_left() < OVERVIEW_SECONDS:   # a brief without an overview is not published
+            failures.append(name)
+            print(f"  {name}: skipped to leave time for the overview")
             continue
         try:
             rows, model = draft_section(models, name, about, chosen[name], extra, state,
