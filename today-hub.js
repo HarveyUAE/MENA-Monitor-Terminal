@@ -95,7 +95,14 @@
     const pct = ((cur - prior) / prior) * 100;
     const dir = pct > 0.5 ? "up" : pct < -0.5 ? "dn" : "flat";
     const sign = pct > 0 ? "+" : "";
-    return { name: String(row?.name || ""), current: cur, prior, pct, dir, text: `${sign}${pct.toFixed(0)}% vs prior 7d` };
+    const week = `${sign}${pct.toFixed(0)}% vs prior 7d`, usual = Number(row?.usual), usualYear = Number(row?.usualYear);
+    // A disrupted strait shows no change from week to week, so an ordinary year is the comparison that comes first.
+    if (usualYear && usual > 0) {
+      const share = (cur / usual) * 100;
+      return { name: String(row?.name || ""), current: cur, prior, pct, dir: share < 75 ? "dn" : dir,
+        text: `${share < 1 && cur ? "<1" : share.toFixed(0)}% of ${usualYear} average · ${week}` };
+    }
+    return { name: String(row?.name || ""), current: cur, prior, pct, dir, text: week };
   }
 
   function buildHoldLabel(levelRow, nowMs = Date.now()) {
@@ -709,7 +716,7 @@
     if (!rows.length) { host.hidden = true; return; }
     host.hidden = false;
     const thru = portwatchData?.through ? `7d through ${portwatchData.through}` : "";
-    host.innerHTML = `<div class="hub-pw-head"><span>IMF PortWatch · all tracked vessels per week</span><small>${portwatchData.ok===false?"Retained · ":""}${esc(thru)}</small></div>
+    host.innerHTML = `<div class="hub-pw-head"><span>IMF PortWatch · vessels per week with AIS on</span><small>${portwatchData.ok===false?"Retained · ":""}${esc(thru)}</small></div>
       <div class="hub-pw-grid">${rows.map(r => {
         const d = formatPortwatchDelta(r);
         return `<div class="hub-pw-cell"><span class="hub-pw-name">${esc(d.name.replace(/\s+Strait$/i, ""))}</span><b>${esc(d.current)}</b><small data-dir="${d.dir}">${esc(d.text)}</small></div>`;

@@ -19,7 +19,7 @@ Object.assign(kpis.find(x=>x.id==="strikes"),{label:"Ships struck in Hormuz (1â€
 Object.assign(kpis.find(x=>x.id==="gccgdp"),{spark:[]});
 Object.assign(kpis.find(x=>x.id==="hormuz"),{delta:"Crude, fuels and LNG, 7-day avg (Vortexa)"});
 // Pin the Hormuz tile to the older tanker figure so the check does not move when PortWatch refreshes desk.json.
-{const hz=kpis.find(x=>x.id==="hormuz");for(const k of ["asOf","observedAt","date","note"])delete hz[k];Object.assign(hz,{label:"Hormuz tanker transits",unit:"/day",source:"Vortexa via Bloomberg"});}
+{const hz=kpis.find(x=>x.id==="hormuz");for(const k of ["asOf","observedAt","date","note","share"])delete hz[k];Object.assign(hz,{label:"Hormuz tanker transits",unit:"/day",source:"Vortexa via Bloomberg"});}
 try {
   for(const futures of [false,true]){
     const page=await browser.newPage({viewport:{width:futures?1440:390,height:900}});

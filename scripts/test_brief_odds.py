@@ -53,6 +53,10 @@ def test_hormuz_tile_reads_portwatch():
     assert tile["asOf"] == "2026-12-20" and "against 24" in tile["delta"]
     assert tile["spark"] == [["2026-12-13", 24], ["2026-12-20", 26]]
     assert B.kpi_mismatches(desk, pw, NOW) == []
+    assert tile["share"] == ""
+    pw["rows"][0].update(usual=599, usualYear=2025)
+    assert B.sync_kpis(desk, pw, NOW) and tile["share"] == "4% of 2025 average, AIS signals only"
+    assert "an average of 599 a week in 2025" in tile["delta"]
     old = dict(pw, through="2026-11-20")
     assert B.hormuz_kpi(old, NOW) is None and B.kpi_mismatches(desk, old, NOW) == []
 
