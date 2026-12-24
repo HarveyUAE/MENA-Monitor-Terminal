@@ -387,6 +387,9 @@ def implication_context(desk, event, now):
             "asOf": scenario.get("asOf", "")}
 
 
+REPORT_IDS = re.compile(r"\s*[\[(]?\b[0-9a-f]{12,}\b(?:\s*[,;]\s*[0-9a-f]{12,}\b)*[\])]?")
+
+
 def valid_implications(raw, event, context):
     """Accept the model's optional picks only when each resolves to a real desk item and the note is cited."""
     if not context or not isinstance(raw, dict):
@@ -395,12 +398,13 @@ def valid_implications(raw, event, context):
     if not isinstance(note, dict):
         return None
     available = {row["id"] for row in event["reports"]}
-    text = tidy(note.get("text"), 300)
+    # The model writes the report ids into the sentence as well. They are kept in refs; in the text they read as figures.
+    text = tidy(REPORT_IDS.sub("", " ".join(str(note.get("text") or "").split())), 300)
     refs = [r for r in dict.fromkeys(map(str, note.get("refs") if isinstance(note.get("refs"), list) else [])) if r in available]
     if not text or not refs:
         return None
-    cited = " ".join(f"{r.get('title', '')} {r.get('excerpt', '')}" for r in event["reports"] if r["id"] in refs)
-    if unknown_percentages(text, {int(n) for n in re.findall(r"(\d{1,3})\s?%", cited)}):
+    rows = [r for r in event["reports"] if r["id"] in refs]
+    if loose_figures(text, " ".join(f"{r.get('title', '')} {r.get('excerpt', '')}" for r in rows), rows):
         return None
 
     def pick(value, items):
@@ -452,8 +456,6 @@ def assessment_prompt(event, context=None):
 
 def valid_assessment(raw, event):
     available = {row["id"] for row in event["reports"]}
-    source_text = " ".join(f"{r.get('title', '')} {r.get('excerpt', '')}" for r in event["reports"])
-    allowed_percent = set(percentages(source_text))
     result = {}
     for field in ("what", "why", "watch"):
         line = raw.get(field)
@@ -463,10 +465,12 @@ def valid_assessment(raw, event):
         refs = line.get("refs", [])
         if not text or not isinstance(refs, list) or leaks_ids(text):
             return None
-        if unknown_percentages(text, allowed_percent):
-            return None
         refs = [ref for ref in dict.fromkeys(map(str, refs)) if ref in available]
         if field == "what" and not refs:
+            return None
+        # A figure has to be in the reports the line cites. "watch" may cite none; then it is held to all of them.
+        rows = [r for r in event["reports"] if not refs or r["id"] in refs]
+        if loose_figures(text, " ".join(f"{r.get('title', '')} {r.get('excerpt', '')}" for r in rows), rows):
             return None
         result[field] = {"text": text, "refs": refs}
     return result
@@ -514,29 +518,37 @@ INSIGHT_FRESH_AGE = timedelta(hours=4)
 INSIGHT_FIELDS = ("what", "why", "watch")
 NUMBERS = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?%?")
 _MONTH = ("Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|"
-          "Nov(?:ember)?|Dec(?:ember)?")
+          "Nov(?:ember)?|Dec(?:ember)?|JAN|FEB|MAR|APR|JUN|JUL|AUG|SEPT?|OCT|NOV|DEC")
+# "Dec. 23" is a date. "It shut in December. 23 crew died" is two sentences: only a shortened month carries a full stop.
+_SHORT_STOP = r"(?<!May)(?<!June)(?<!July)(?<![a-z]{4})\."
 _DAY = r"\d{1,2}(?:st|nd|rd|th)?"
-_DAYS = rf"{_DAY}(?:\s*(?:,\s*and\b|,|\band\b|\bto\b|\bor\b|-|–|&)\s*{_DAY})*"
-DATES = re.compile(rf"\b(?:(?P<d1>{_DAYS})\s+(?P<m1>{_MONTH})|(?P<m2>{_MONTH})\s+(?P<d2>{_DAYS}))\b(?:,?\s+(?P<y>20\d\d)\b)?")
+_DAYS = rf"{_DAY}(?:\s*(?:,\s*and\b|,|\band\b|\bto\b|\bor\b|-|–|&)\s*{_DAY}){{0,7}}"
+DATES = re.compile(rf"\b(?:(?P<d1>{_DAYS})\s+(?:of\s+)?(?P<m1>{_MONTH})|(?P<m2>{_MONTH})(?:{_SHORT_STOP})?\s+(?P<d2>{_DAYS}))\b(?:,?\s+(?P<y>20\d\d)\b)?")
 _MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 _WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def report_days(reports):
+    """((month, day) pairs, years) a report supports without spelling the date out."""
+    days = set()
+    for row in reports:
+        moment = parse_time(row.get("publishedAt") or row.get("time") or row.get("t"))
+        if not moment:
+            continue
+        words = " ".join(str(row.get(key) or "") for key in ("title", "note", "excerpt", "summary")).casefold()
+        for day in {moment.astimezone(timezone.utc).date(), moment.astimezone(DUBAI).date()}:
+            days |= {day, day - timedelta(days=1)}
+            days |= {day - timedelta(days=(day.weekday() - n) % 7) for n, name in enumerate(_WEEKDAYS) if name in words}
+    known = {(d.month, d.day) for d in days}
+    years = {str(d.year) for d in days}
+    return known, years
 
 
 def without_dates(text, reports):
     """The text without the dates its reports support, for the checks that every number and name is in a report. Writers are
     asked to date events, and a report seldom spells its date out. Supported are the day a report was published, the day
     before, and the last of each weekday it names. Any other date stays in the text and has to be in a report's words."""
-    days = set()
-    for row in reports:
-        moment = parse_time(row.get("publishedAt") or row.get("time") or row.get("t"))
-        if not moment:
-            continue
-        words = f"{row.get('title') or ''} {row.get('note') or ''}".casefold()
-        for day in {moment.astimezone(timezone.utc).date(), moment.astimezone(DUBAI).date()}:
-            days |= {day, day - timedelta(days=1)}
-            days |= {day - timedelta(days=(day.weekday() - n) % 7) for n, name in enumerate(_WEEKDAYS) if name in words}
-    known = {(d.month, d.day) for d in days}
-    years = {str(d.year) for d in days}
+    known, years = report_days(reports)
 
     def strip(match):
         month = _MONTHS.index((match["m1"] or match["m2"])[:3].casefold()) + 1
@@ -552,6 +564,105 @@ def without_dates(text, reports):
             return listed[:last.start()] + " "
         return match[0]
     return DATES.sub(strip, str(text or ""))
+
+
+COUNT_WORDS = {word: n for n, word in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+    "nineteen twenty".split(), 1)} | {"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+# Only twenty to ninety take a second word: "two three-man crews" is not five.
+_COUNT = rf"({'|'.join(COUNT_WORDS)})(?:(?<=ty)[- ]({'|'.join(list(COUNT_WORDS)[:9])}))?"
+COUNT_WORD = re.compile(rf"\b{_COUNT}\b", re.I)
+SHARE_WORD = re.compile(rf"\b(?:{_COUNT}|(?:(?:a|one)\s+)?hundred)[\s-]+(?:per\s?cent|percent|pct)\b", re.I)
+PAIR_WORD = re.compile(r"\b(?:pair|twin|twins|couple)\b", re.I)
+# A worded count is checked only beside something the news counts. "The two sides exchanged prisoners" needs no source.
+_TALLIED = "ships|tankers|vessels|carriers|boats|drones|missiles|rockets|aircraft|jets"
+COUNTED = re.compile(
+    rf"\b(?!one\b){_COUNT}\s+(?:(?!(?:sides|countries|nations|states|leaders|governments|parties|groups|cities|men|hours|days|"
+    r"weeks|months|years|said|says|and|or)\b)[a-z-]+\s+){0,2}?(?:people|persons|civilians?|children|women|men|crew|crewmembers|"
+    r"sailors|seafarers|soldiers|troops|fighters|militants|officers|journalists|workers|passengers|hostages|detainees|prisoners|"
+    r"palestinians|israelis|iranians|lebanese|yemenis|sudanese|syrians|iraqis|"
+    r"killed|dead|died|injured|wounded|missing|hurt|casualties|deaths|"
+    rf"warheads|barrels|(?P<tallied>{_TALLIED}))\b", re.I)
+FIGURES = re.compile(
+    r"(?<![\w.])(?:SAR|SR|AED|Dhs?|QAR|QR|LE|TL|KWD|KD|BHD|OMR|EGP|USD|EUR|GBP|Rs)?(\d[\d,]*(?:\.\d+)?)"
+    r"(?:(?:\s?(?:-|–|to)\s?|\s+and\s+(?=[\d.,]+\s?(?:%|per)))(\d[\d,]*(?:\.\d+)?))?([\s-]?(?:%|per\s?cent\b|percent\b|pct\b))?", re.I)
+ISO_DATE = re.compile(r"\b(20\d\d)-(0[1-9]|1[0-2])-([0-3]\d)\b")
+
+
+def _worded(match):
+    return str(COUNT_WORDS[match[1].lower()] + (COUNT_WORDS[match[2].lower()] if match[2] else 0))
+
+
+def _figures(text):
+    """(number, is a percentage) for each figure in digits. "3-4%" states two percentages, and 3.0 is 3."""
+    for match in FIGURES.finditer(text):
+        first, second, share = match.groups()
+        # "from 3% in 2025 to 5%" and "by 500,000 to 3%" are not ranges: a year or a large number is no percentage.
+        apart = second and share and (re.fullmatch(r"(?:19|20)\d\d", first) or "," in first)
+        for number, percent in ((first, share and not apart), (second, share)):
+            if number:
+                yield re.sub(r"\.0+$", "", number.replace(",", "")), bool(percent)
+
+
+def _spelled(text):
+    """One form for dates and percentages: "2026-12-23" as "23 Dec 2026" and "twenty-five percent" as "25%"."""
+    text = ISO_DATE.sub(lambda m: f"{int(m[3])} {_MONTHS[int(m[2]) - 1].title()} {m[1]}", str(text or ""))
+    return SHARE_WORD.sub(lambda m: (_worded(m) if m[1] else "100") + "%", text)
+
+
+def _date_parts(match):
+    """(text beside the date, month, days). In "killed 23, 24 December" and "December 24, 23 killed" only the 24 is a day."""
+    listed = match["d1"] or match["d2"]
+    month = _MONTHS.index((match["m1"] or match["m2"])[:3].casefold()) + 1
+    beside = ""
+    if "," in listed and not re.search(r"(?:and|or|to|&)\s*\d+\S*$", listed):
+        cut = listed.rindex(",") + 1 if match["d1"] else listed.index(",")
+        listed, beside = (listed[cut:], listed[:cut]) if match["d1"] else (listed[:cut], listed[cut:])
+    return beside, month, [int(n) for n in re.findall(r"\d+", listed)]
+
+
+def _without_publishers(text, reports):
+    """The line without its cited publishers' names, so "France 24 reported" states no figure. The names are never evidence."""
+    for row in reports:
+        name = str(row.get("publisher") or row.get("source") or "").split(" (")[0].strip()
+        if re.search(r"[^\W\d_].*\d|\d.*[^\W\d_]", name) and not DATES.search(name):
+            text = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", " ", text, flags=re.I)
+    return text
+
+
+def loose_figures(text, evidence, reports=()):
+    """The figures in a line that its evidence does not state, as written. Empty when every one is supported.
+
+    A date is matched as a date and then set aside on both sides. Left in, "on 23 December" would support "23 killed".
+    Digits and words are equal ("3" and "three"). A worded number of ships or weapons may also be a tally of the cited reports, so it
+    passes when it is no larger than their number."""
+    evidence, text = _spelled(evidence), _spelled(_without_publishers(str(text or ""), reports))
+    days, years = report_days(reports)
+    days, dated, wrong = set(days), set(years), []
+    years = years | set(re.findall(r"\b(?:19|20)\d\d\b", evidence))
+    for match in DATES.finditer(evidence):
+        _, month, listed = _date_parts(match)
+        days |= {(month, day) for day in listed}
+        dated.add(match["y"])
+    stated = DATES.sub(lambda match: f" {_date_parts(match)[0]} ", evidence)
+    figures = set(_figures(stated))
+    percent = {number for number, share in figures if share}
+    plain = {number for number, share in figures if not share} | {_worded(m) for m in COUNT_WORD.finditer(stated)} | years
+    if PAIR_WORD.search(stated):
+        plain.add("2")
+
+    def undated(match):
+        beside, month, listed = _date_parts(match)
+        # The year has to come from a report's own date or a full date in it, not from any year it mentions.
+        if match["y"] and match["y"] not in (dated if reports else dated | years):
+            wrong.append(match[0].strip())
+            return f" {beside} "
+        return f" {beside} {' '.join(str(day) for day in listed if (month, day) not in days)} "
+
+    line = DATES.sub(undated, text)
+    out = [number + ("%" if share else "") for number, share in _figures(line) if number not in (percent if share else plain)]
+    return wrong + out + [m[0] for m in COUNTED.finditer(line)
+                  if (n := _worded(m)) not in plain and not (m["tallied"] and int(n) <= len(reports))]
 
 
 def claim_current(claim, now):
@@ -695,10 +806,8 @@ def valid_insights(raw, sources, now):
             if (not body or not isinstance(refs, list) or not 1 <= len(refs) <= 3
                     or any(type(ref) is not int or not 1 <= ref <= len(sources) for ref in refs)):
                 break
-            cited_numbers = {n.replace(",", "") for ref in refs for n in
-                             NUMBERS.findall(sources[ref - 1]["title"] + " " + sources[ref - 1]["note"])}
-            if any(n.replace(",", "") not in cited_numbers
-                   for n in NUMBERS.findall(without_dates(body, [sources[ref - 1] for ref in refs]))):
+            rows = [sources[ref - 1] for ref in refs]
+            if loose_figures(body, " ".join(f"{row['title']} {row['note']}" for row in rows), rows):
                 break
             lines[field] = {"text": body, "refs": list(dict.fromkeys(ref - 1 for ref in refs))}
         if len(lines) != len(INSIGHT_FIELDS):
@@ -711,8 +820,7 @@ def valid_insights(raw, sources, now):
             continue
         if key == "markets" and not any(sources[idx]["tag"] in MARKET_TAGS for idx in lines["what"]["refs"]):
             continue
-        cited_numbers = {n.replace(",", "") for row in cited for n in NUMBERS.findall(row["title"] + " " + row["note"])}
-        if any(n.replace(",", "") not in cited_numbers for n in NUMBERS.findall(without_dates(headline, cited))):
+        if loose_figures(headline, " ".join(f"{row['title']} {row['note']}" for row in cited), cited):
             continue
         cards[key] = {"headline": headline, **lines}
     if ("watch" in cards and "markets" in cards and
@@ -958,10 +1066,9 @@ def grounded_point(text, refs, sources, generic=frozenset()):
                     r"\b(?:denies|denied|denial|rejects?|rejected|disputes?|disputed)\b"):
         if re.search(pattern, evidence, re.I) and not re.search(pattern, text, re.I):
             return False
-    known = {n.replace(",", "") for n in NUMBERS.findall(evidence)}
-    text = without_dates(text, [sources[r-1] for r in refs])
-    if any(n.replace(",", "") not in known for n in NUMBERS.findall(text)):
+    if loose_figures(text, evidence, [sources[r-1] for r in refs]):
         return False
+    text = without_dates(text, [sources[r-1] for r in refs])
     # Capitalised names and acronyms inside the sentence must be in the cited reporting. A sentence's first word
     # is capitalised by grammar, so it is not taken as a name when it reads as an ordinary word (STARTERS, or an
     # -ed, -ing or -ly form); otherwise every sentence had to open with a publisher or place name.

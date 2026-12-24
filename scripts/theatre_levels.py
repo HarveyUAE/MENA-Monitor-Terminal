@@ -20,7 +20,7 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
-from ai_drafts import (NUMBERS, DraftError, Models, extract_json, iso, load_json, now_utc, parse_time, without_dates,
+from ai_drafts import (DraftError, Models, extract_json, iso, load_json, now_utc, loose_figures, parse_time,
                        tidy, write_json)
 from digest_quality import independent_sources
 from theatre_merge import canon
@@ -294,8 +294,7 @@ def decide(prior, proposal, rows_by_id, floor, now):
 
 def grounded(text, rows):
     """Every number in the text must appear in the cited reports."""
-    known = {n.replace(",", "") for row in rows for n in NUMBERS.findall(row["title"] + " " + row["note"])}
-    return all(n.replace(",", "") in known for n in NUMBERS.findall(without_dates(text, rows)))
+    return not loose_figures(text, " ".join(f"{row['title']} {row['note']}" for row in rows), rows)
 
 
 def optional_fields(proposal, rows_by_id):
