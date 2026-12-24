@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T16:33:05Z",
- "expiresAt": "2026-12-24T19:33:05Z",
+ "generatedAt": "2026-12-24T18:35:27Z",
+ "expiresAt": "2026-12-24T21:35:27Z",
  "model": "google/gemini-helium",
  "cards": {
   "watch": {
-   "headline": "Yemen-Saudi clashes and Damascus blast add to regional security risks",
+   "headline": "Gaza strikes continue amid reported drawdown plan and evacuation call",
    "what": {
-    "text": "Yemen Online reports fierce Taiz clashes, Saudi airstrikes on Sanaa and a Houthi claim of attacking a Saudi gas facility; Middle East Eye reports three killed in a Damascus vehicle blast.",
+    "text": "On 24 Dec, Israeli air strikes injured six Palestinians in Gaza (Middle East Eye), while Anadolu Agency cited a report that Israel's army plans to reduce its troop presence there.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    },
    "why": {
-    "text": "Escalating fighting in Yemen, a claimed attack on a Saudi gas site and a fatal Damascus blast could widen security risks, disrupt stabilization efforts and stretch regional diplomacy.",
+    "text": "If reported drawdown plans proceed, Israel could rely on a smaller Gaza footprint as Haaretz reported Democratic senators urged Eisenkot to evacuate 20,000 ill Gazans to the West Bank.",
     "refs": [
-     0,
-     1
+     2,
+     4
     ]
    },
    "watch": {
-    "text": "Watch for official statements on the claimed Saudi gas-facility attack, updates on Taiz and Sanaa clashes, and details on Saudi Arabia's new budget support for Yemen, per Saudi Gazette.",
+    "text": "Watch for official Israeli military confirmation or force-level announcements in Gaza, and any response from Eisenkot on the senators' medical evacuation request.",
     "refs": [
-     0,
+     2,
      4
     ]
    }
   },
   "markets": {
-   "headline": "Oman tanker attack and Hormuz mine claims raise shipping, travel risks",
+   "headline": "Hormuz tanker reports contrast with slip in oil prices",
    "what": {
-    "text": "Al Jazeera English reports two Indian crew missing off Oman; separately, Iran's military says at least three tankers hit Hormuz mines Thursday. The National reports three Indian sailors injured off Oman.",
+    "text": "On 24 Dec, UKMTO #269 reported a tanker incident 19NM northeast of Khasab, Oman; separately, Anadolu Agency reported Iran said a tanker caught fire after striking a mine in the Strait of Hormuz.",
     "refs": [
-     2,
-     3
+     3,
+     0
     ]
    },
    "why": {
-    "text": "If attacks off Oman or alleged Hormuz mining persist, shipping, crew and energy-transit risks could rise alongside Saudi air disruption as Gulf News notes IndiGo extends its Riyadh suspension to January 15.",
+    "text": "If Strait of Hormuz maritime risks escalate, shipping disruption or higher risk premiums could counter the oil price slip Khaleej Times tied to Trump easing Iran fears.",
     "refs": [
-     2,
+     3,
      5
     ]
    },
    "watch": {
-    "text": "Watch for independent checks on Iran's Hormuz mine claims, Oman casualty updates, and IndiGo notices on its Riyadh suspension through January 15, plus travel updates from Air India and Akasa.",
+    "text": "Watch for follow-up UKMTO notices on #269 or new Strait of Hormuz advisories, and whether oil prices reverse the slip reported by Khaleej Times if Iran tensions intensify.",
     "refs": [
-     2,
+     3,
      5
     ]
    }
@@ -55,40 +55,40 @@
  },
  "sources": [
   {
-   "url": "https://yemenonline.info/special-reports/14978",
-   "title": "Yemen: Fierce Clashes Erupt in Taiz as Saudi Airstrikes Hit Sanaa , Houthis Claim Attack on Saudi Gas Facility",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-24T16:16:50Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-tanker-catches-fire-after-striking-mine-in-strait-of-hormuz/4170361",
+   "title": "Iran says tanker catches fire after striking mine in Strait of Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-24T18:27:10Z"
   },
   {
-   "url": "https://www.middleeasteye.net/news/three-people-killed-vehicle-explodes-syria-damascus",
-   "title": "Three killed after vehicle explodes in Syrian capital Damascus",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-air-strikes-injure-six-palestinians-across-gaza-strip",
+   "title": "Israeli air strikes injure six Palestinians across Gaza Strip",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-24T16:10:27Z"
+   "publishedAt": "2026-12-24T18:27:02Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
-   "title": "Two Indian crew missing after tankers struck off Oman coast",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-24T16:04:11Z"
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-plans-to-reduce-troop-presence-in-gaza-report/4170346",
+   "title": "Israeli army plans to reduce troop presence in Gaza: Report",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-24T18:07:33Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/24/three-indian-sailors-injured-in-attack-on-tanker-off-oman/",
-   "title": "Three Indian sailors injured in attack on tanker off Oman",
-   "publisher": "The National",
-   "publishedAt": "2026-12-24T15:48:10Z"
+   "url": "https://www.ukmto.org/recent-incidents#196978a0-18e1-4505-b734-d237d7ac3cb2",
+   "title": "UKMTO #269 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-24T17:37:29Z"
   },
   {
-   "url": "https://saudigazette.com.sa/article/667200/saudi-arabia/al-alimi-lauds-saudi-arabias-new-budget-support-for-yemen",
-   "title": "Al-Alimi lauds Saudi Arabia’s new budget support for Yemen",
-   "publisher": "Saudi Gazette",
-   "publishedAt": "2026-12-24T14:46:43Z"
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQcXZXaEtuZ1lhYkV6a1kxMUFaUzVtdVJvQ1BSUUFrNmVvekp5Q0pDajJxaXd5eERqT2kwRnhPaEw3eTlLZnF4QzlSYkhySHVHaWd1MTRlcnhYYi1yanVRM3hha1g3OVEtUlBMTkE4OUxCeUVrSHlGV2lIelRzQ25ZZ3pCUTNRZFFsZFNSeVdLc0k4cG1MeTNnNXUwT3ZIUTlPQlRzQXhwQm90Znh5WERkTXREUWtBS3FZaEJ3T2FWVkxLX2hHeTNTZzk3eHl0M2tLMUZLVXl5MnlGMHFpN0lTQV9fOUwtM1FOcHlSV3RxNXM0OC1qSDlza2NwWmJ5bDlUdEVqV29KMi02cE8t?oc=5",
+   "title": "Democratic Senators Urge Eisenkot to Evacuate 20,000 Ill Gazans to West Bank",
+   "publisher": "Haaretz (via Google News)",
+   "publishedAt": "2026-12-24T17:09:00Z"
   },
   {
-   "url": "https://gulfnews.com/business/aviation/indigo-extends-riyadh-flight-suspension-until-january-15-latest-saudi-travel-updates-from-air-india-akasa-1.500795373",
-   "title": "IndiGo extends Riyadh flight suspension until January 15: Latest Saudi travel updates from Air India, Akasa",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-24T14:15:21Z"
+   "url": "https://www.khaleejtimes.com/business/oil-slips-as-trump-eases-iran-fears-but-set-for-big-annual-gain",
+   "title": "Oil slips as Trump eases Iran fears, but set for big annual gain",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-24T16:40:24Z"
   }
  ]
 }
