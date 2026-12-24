@@ -40,7 +40,7 @@ concurrency:
 jobs:
   headlines:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -64,6 +64,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         env:
+          AI_BUDGET_SECONDS: "190"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -77,6 +78,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         env:
+          AI_BUDGET_SECONDS: "120"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -90,6 +92,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         env:
+          AI_BUDGET_SECONDS: "120"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -114,9 +117,10 @@ jobs:
         run: python scripts/brief_fallback.py
       - name: Review regional levels, country scores and scenarios when due
         id: risk
-        timeout-minutes: 9
+        timeout-minutes: 12
         continue-on-error: true
         env:
+          AI_BUDGET_SECONDS: "640"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}

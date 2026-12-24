@@ -92,7 +92,7 @@ def ask(batch, models):
     blocks = [notes.story_block(cid, event, reports) + f"\nSUMMARY TO CHECK: {summary}"
               for cid, summary, event, reports in batch]
     text, model = models.complete(PROMPT.format(problems=", ".join(PROBLEMS), stories="\n\n".join(blocks)),
-                                  max_tokens=6000)
+                                  max_tokens=6000, task="check")
     rows = {r.get("id"): r for r in extract_json(text).get("checks") or () if isinstance(r, dict)}
     return {cid: read_check(rows.get(cid), notes.story_block(cid, event, reports))
             for cid, _summary, event, reports in batch}, model

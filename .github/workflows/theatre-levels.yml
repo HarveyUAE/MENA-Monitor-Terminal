@@ -24,7 +24,7 @@ concurrency:
 jobs:
   levels:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -34,6 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Check theatre levels
         env:
+          AI_BUDGET_SECONDS: "800"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}
@@ -45,6 +46,7 @@ jobs:
       - name: Review scenarios
         # Writes data/scenario-shadow.json; refresh_risk.py publishes it onto the scenarios once a day.
         env:
+          AI_BUDGET_SECONDS: "1200"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_MODELS: ${{ vars.AI_MODELS }}

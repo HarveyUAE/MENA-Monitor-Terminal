@@ -31,7 +31,10 @@ class Model:
     def __init__(self, title="Strikes hit targets from Tehran to Darfur"):
         self.calls, self.repairs, self.title = 0, 0, title
 
-    def complete(self, prompt, max_tokens):
+    def time_left(self):
+        return float("inf")
+
+    def complete(self, prompt, max_tokens, task):
         self.calls += 1
         place = next((p for p in PLACES.values() if f"hits {p}" in prompt), "Tehran")
         if "failed a check" in prompt:
@@ -69,6 +72,23 @@ def test_sections_are_checked_repaired_and_assembled(tmp_path):
     assert [j["conf"] for j in brief["keyJudgments"]] == ["moderate", "low"]
     assert without_repeats(brief) == brief                        # publishing leaves the analysis in place
     assert deep.write_brief(tmp_path, model, NOW + timedelta(hours=2), set()) == "fresh"
+
+
+def test_sections_cannot_use_the_time_kept_for_the_overview(tmp_path):
+    store(tmp_path)
+
+    class Timed(Model):
+        deadline, seen = 1980.0, []
+
+        def complete(self, prompt, max_tokens, task):
+            self.seen.append(("overview" if "You are the editor" in prompt else "section", self.deadline))
+            return super().complete(prompt, max_tokens, task)
+
+    model = Timed()
+    deep.write_brief(tmp_path, model, NOW, set())
+    held = 1980.0 - deep.OVERVIEW_SECONDS
+    assert model.seen[0] == ("section", 1980.0) and ("section", held) in model.seen
+    assert {limit for kind, limit in model.seen if kind == "overview"} == {1980.0}
 
 
 def test_a_weak_overview_keeps_the_previous_brief(tmp_path):
@@ -145,13 +165,29 @@ def test_a_mine_as_the_cause_must_name_who_claims_it():
     assert not fault("Two tankers caught fire near Khasab.")
 
 
+def test_a_failed_second_try_keeps_the_first_overview():
+    points = [{"t": "Strikes hit depots.", "why": "It could raise costs.", "sources": MINE_REPORTS, "section": "x"}]
+    reply = {"title": "Strikes hit depots", "titleS": [1], "bottomLine": "Strikes hit depots.", "bottomS": [1], "onePara": "Strikes hit depots.", "oneS": [1]}
+    answers = iter([(json.dumps(reply), "m"), deep.DraftError("no time left"), ("not json", "m"), (json.dumps(reply), "m")])
+
+    class Editor:
+        def complete(self, prompt, max_tokens, task):
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+    context = {"scenarios": [], "previousBrief": {}, "upcoming": []}
+    for _ in range(2):   # good then failed, then failed and good
+        assert deep.synthesise(Editor(), points, context, [])[0]["onePara"][0] == "Strikes hit depots."
+
+
 def test_the_overview_is_held_to_the_same_rule():
     points = [{"t": "The IRGC Navy said two tankers struck naval mines.", "why": "It could raise premiums.", "sources": MINE_REPORTS, "section": "x"}]
     reply = {"title": "Mine strikes hit tankers in Hormuz", "titleS": [1], "bottomLine": "Two tankers struck naval mines in the strait.", "bottomS": [1],
              "change": "Nothing else changed.", "changeS": [1], "onePara": "Iran says two tankers struck naval mines in the strait.", "oneS": [1]}
 
     class Editor:
-        def complete(self, prompt, max_tokens):
+        def complete(self, prompt, max_tokens, task):
             return json.dumps(reply), "m"
     result, _ = deep.synthesise(Editor(), points, {"scenarios": [], "previousBrief": {}, "upcoming": []}, [])
     assert result["title"][0] == "" and result["bottomLine"][0] == ""

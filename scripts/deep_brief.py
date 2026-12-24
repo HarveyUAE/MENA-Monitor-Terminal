@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+from contextlib import contextmanager
 from datetime import timedelta
 from pathlib import Path
 
@@ -39,7 +40,8 @@ WIDE = timedelta(hours=48)   # a quiet region may look back two days
 PER_EVENT = 3
 PER_SECTION = 26
 TIMEOUT = 200
-DEFAULT_MODELS = ("gemini-pro-latest", "gemini-helium", "gemini-flash-latest")
+OVERVIEW_SECONDS = 520   # kept back from the run's time budget: one full Helium call and one fallback
+DEFAULT_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest")
 SANCTIONS = "Sanctions and economic statecraft"
 ECONOMIC = {"Energy", "Shipping", "Markets"}
 SECTIONS = (
@@ -387,11 +389,11 @@ def draft_section(models, name, about, events, extra, state, covered=()):
     reports = [r for e in events for r in e["reports"]][:PER_SECTION] + extra
     if len(reports) < 2:
         return [], "no reports"
-    text, model = models.complete(section_prompt(name, about, reports, state, covered), max_tokens=16000)
+    text, model = models.complete(section_prompt(name, about, reports, state, covered), max_tokens=16000, task="analysis")
     good, bad = check_points(extract_json(text).get("points"), reports)
     if bad:
         try:
-            fixed, _ = check_points(extract_json(models.complete(repair_prompt(bad, reports), max_tokens=12000)[0]).get("points"), reports)
+            fixed, _ = check_points(extract_json(models.complete(repair_prompt(bad, reports), max_tokens=12000, task="analysis")[0]).get("points"), reports)
         except DraftError:
             fixed = []
         for point in fixed:
@@ -447,8 +449,13 @@ def synthesise(models, points, context, numbers):
     earlier_names = frozenset(re.findall(r"[A-Z][a-zA-Z]+", earlier))
     prompt, best = synthesis_prompt(points, context), None
     for attempt in range(2):
-        text, model = models.complete(prompt, max_tokens=24000)
-        raw = extract_json(text)
+        try:
+            text, model = models.complete(prompt, max_tokens=24000, task="judgment")
+            raw = extract_json(text)
+        except DraftError:
+            if best or attempt:   # a failed second try must not lose the first
+                break
+            continue
         faults = {}
 
         def held(key, value, refs, limit, analysis=False, judged=False, before=False):
@@ -521,6 +528,8 @@ def synthesise(models, points, context, numbers):
             break
         prompt = (synthesis_prompt(points, context) + "\n\nA first attempt failed these checks. Avoid them: "
                   + json.dumps(faults, ensure_ascii=False)[:3000])
+    if not best:
+        raise DraftError("No usable overview reply")
     return best[1], best[2]
 
 
@@ -596,6 +605,19 @@ def due(current, now, force, bands=None, scenario_rows=None):
     return now - made >= REFRESH
 
 
+@contextmanager
+def reserved(models, seconds):
+    """Bring the run's time limit forward for the calls made inside."""
+    held = getattr(models, "deadline", None)
+    if held is not None:
+        models.deadline = held - seconds
+    try:
+        yield
+    finally:
+        if held is not None:
+            models.deadline = held
+
+
 def write_brief(data_dir, models, now, holds, force=False):
     path = data_dir / "ai-brief.json"
     desk = load_json(data_dir / "desk.json", {})
@@ -613,9 +635,11 @@ def write_brief(data_dir, models, now, holds, force=False):
         extra = market_reports if name.startswith("Energy") else []
         if not chosen[name]:
             continue
+        # A brief without an overview is not published, so once there is enough for one its time is out of reach here.
         try:
-            rows, model = draft_section(models, name, about, chosen[name], extra, state,
-                                        [sentences(p["t"])[0] for p in points])
+            with reserved(models, OVERVIEW_SECONDS if len(points) >= 8 else 0):
+                rows, model = draft_section(models, name, about, chosen[name], extra, state,
+                                            [sentences(p["t"])[0] for p in points])
             points += rows
             used.append(model)
         except (DraftError, ValueError, KeyError, TypeError) as error:

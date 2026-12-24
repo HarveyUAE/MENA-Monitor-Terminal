@@ -15,8 +15,10 @@ import argparse
 import http.client
 import json
 import os
+import queue
 import re
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -36,8 +38,21 @@ DEFAULT_MODELS = (
 )
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-# Gemini models tried in order; reasoning models count thinking toward max_tokens, so limits are generous.
-DEFAULT_GEMINI_MODELS = ("gemini-flash-latest", "gemini-3.5-flash-lite")
+# Gemini models tried in order.
+DEFAULT_GEMINI_MODELS = ("gemini-helium", "gemini-flash-latest", "gemini-3.5-flash-lite")
+# How hard the model thinks, by kind of work. Every call names its task, because a request that names no effort gets
+# the model's own default, which is "minimal" on Flash-Lite. Each row: reasoning effort, the least time to allow the
+# call in seconds, and tokens added to the reply limit for thinking, which Gemini counts toward max_tokens.
+TASKS = {
+    "summary": ("medium", 90, 8_000),     # story notes, event assessments
+    "check": ("medium", 90, 8_000),       # one text compared with another
+    "analysis": ("high", 200, 24_000),    # brief sections, theatre levels, country scores, context, insights
+    "judgment": ("xhigh", 300, 40_000),   # the brief's overview and the scenario odds
+}
+XHIGH_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}   # elsewhere "high" is the deepest level
+MAX_OUTPUT = 65_536
+OTHER_MAX_OUTPUT = 32_768   # what Gemini documents for one non-streamed reply from its smaller Gemini 4 model
+MIN_CALL = 20               # seconds; with less than this left in the run's budget no call is started
 SITE = "https://harveyuae.github.io/MENA-Monitor-Terminal/"
 MAX_TEXT = 450
 SYSTEM = (
@@ -51,6 +66,13 @@ SYSTEM = (
 
 class DraftError(RuntimeError):
     pass
+
+
+class NoReply(DraftError):
+    """No model answered, or the run has no time left to ask. Says nothing about the material, so wait before retrying.
+
+    A review made of several calls sets ``kept`` to what the earlier calls produced, so the next run can go on from there."""
+    kept = None
 
 
 def now_utc():
@@ -86,25 +108,51 @@ def write_json(path, data):
 # ---------- model calls ----------
 
 def post_json(url, payload, headers, timeout=90):
+    """One request, finished within ``timeout`` seconds. A socket's own limit restarts for each address, for the headers
+    and for every read, so the request runs in a thread that is abandoned when the time is up."""
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
                                      headers={"Content-Type": "application/json", **headers})
+
+    def send():
+        try:
+            with open_url(request, timeout=timeout) as response:
+                return json.loads(read_capped(response, 8_000_000, seconds=timeout).decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            try:
+                detail = error.read(2000).decode("utf-8", "replace")[:300]
+            except (OSError, http.client.HTTPException):
+                detail = "no message"
+            return DraftError(f"HTTP {error.code}: {detail}")
+        except (OSError, ValueError, http.client.HTTPException) as error:
+            return DraftError(f"{type(error).__name__}: {error}")
+        except Exception as error:  # nothing may end the thread without an answer
+            return error
+
+    answers = queue.SimpleQueue()
+    threading.Thread(target=lambda: answers.put(send()), daemon=True).start()
     try:
-        with open_url(request, timeout=timeout) as response:
-            return json.loads(read_capped(response, 8_000_000, seconds=max(60, timeout)).decode("utf-8"))
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", "replace")[:300]
-        raise DraftError(f"HTTP {error.code}: {detail}") from None
-    except (urllib.error.URLError, TimeoutError, ValueError, OSError, http.client.HTTPException) as error:
-        raise DraftError(f"{type(error).__name__}: {error}") from None
+        answer = answers.get(timeout=timeout)
+    except queue.Empty:
+        raise DraftError(f"TimeoutError: no reply within {timeout:.0f} s") from None
+    if isinstance(answer, Exception):
+        raise answer
+    return answer
+
+
+CUT_OFF = "reply cut off at the token limit"
 
 
 def reply_text(data):
     if data.get("error"):
         raise DraftError(str(data["error"])[:300])
     try:
-        return data["choices"][0]["message"]["content"] or "", data.get("model", "")
+        choice = data["choices"][0]
+        text = choice["message"]["content"] or ""
     except (KeyError, IndexError, TypeError):
         raise DraftError("Response had no message") from None
+    if choice.get("finish_reason") == "length":
+        raise DraftError(CUT_OFF)
+    return text, data.get("model", "")
 
 
 class Models:
@@ -112,6 +160,9 @@ class Models:
 
     AI_PROVIDERS sets the order (default "gemini,openrouter"). Gemini tries each model in
     GEMINI_MODELS until one answers; OpenRouter falls through AI_MODELS on its side.
+    TASKS sets the reasoning effort for each kind of work.
+    AI_BUDGET_SECONDS is the time all calls of the run may take together. Set it below the workflow step's own limit:
+    a step that GitHub stops loses everything it has not saved.
     """
 
     def __init__(self, env=os.environ):
@@ -123,42 +174,83 @@ class Models:
         self.gemini_models = [m.strip() for m in gemini.split(",") if m.strip()] or list(DEFAULT_GEMINI_MODELS)
         order = [p.strip().lower() for p in env.get("AI_PROVIDERS", "").split(",") if p.strip()]
         self.order = [p for p in order if p in ("gemini", "openrouter")] or ["gemini", "openrouter"]
-        self.calls = 0
+        self.calls = self.answered = 0
         self.timeout = 90
+        self.failures = {}
+        self.demoted = set()
+        budget = env.get("AI_BUDGET_SECONDS", "").strip()
+        self.deadline = time.monotonic() + float(budget) if budget else None
+
+    def time_left(self):
+        return float("inf") if self.deadline is None else self.deadline - time.monotonic()
+
+    def _time_for(self, seconds):
+        left = self.time_left()
+        if left < MIN_CALL:
+            raise NoReply("no time left for AI calls in this run")
+        return min(seconds, left)
 
     @property
     def available(self):
         return bool(self.openrouter_key or self.gemini_key)
 
-    def _gemini(self, messages, max_tokens, errors):
-        for model in list(self.gemini_models):
-            payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0.2}
+    def _gemini(self, messages, max_tokens, errors, task):
+        effort, seconds, thinking = TASKS[task]
+        queue = [(model, "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort)
+                 for model in sorted(self.gemini_models, key=self.demoted.__contains__)]
+        while queue:
+            model, level = queue.pop(0)
+            limit = MAX_OUTPUT if model in XHIGH_MODELS else OTHER_MAX_OUTPUT
+            # No temperature: Gemini has ignored it since 3.6 Flash and says later models may refuse it.
+            payload = {"model": model, "messages": messages, "reasoning_effort": level,
+                       "max_tokens": min(max_tokens + thinking, limit)}
+            full = max(self.timeout, seconds)
+            allowed = self._time_for(full)
+            started = time.monotonic()
             try:
                 self.calls += 1
-                text, _ = reply_text(post_json(GEMINI_URL, payload, {"Authorization": f"Bearer {self.gemini_key}"},
-                                              timeout=self.timeout))
+                data = post_json(GEMINI_URL, payload, {"Authorization": f"Bearer {self.gemini_key}"},
+                                 timeout=allowed)
+                text, _ = reply_text(data)
                 if text.strip():
-                    # Remember the model that worked so later calls in this run start with it.
-                    self.gemini_models.remove(model)
-                    self.gemini_models.insert(0, model)
+                    self.failures.pop(model, None)
+                    usage = data.get("usage") or {}
+                    print(f"  {model} {task} effort={level} {time.monotonic() - started:.0f}s tokens "
+                          f"in={usage.get('prompt_tokens')} total={usage.get('total_tokens')}", file=sys.stderr)
                     return text, f"google/{model}"
-                errors.append(f"Gemini {model}: empty reply")
-            except DraftError as error:
-                errors.append(f"Gemini {model}: {error}")
-                if "HTTP 429" in str(error):
-                    time.sleep(8)
+                error = "empty reply"
+            except DraftError as failure:
+                error = str(failure)
+            errors.append(f"Gemini {model}: {error}")
+            print(f"  {model} {task} effort={level} failed: {error[:160]}", file=sys.stderr)
+            if error == CUT_OFF and level == "xhigh":   # it thought past the limit, so ask it once more to think less
+                queue.insert(0, (model, "high"))
+                continue
+            timed_out = time.monotonic() - started >= 0.9 * allowed
+            if not (timed_out and allowed < full):   # too little time was left to judge the model by
+                self._note_failure(model, error, timed_out)
+            if "HTTP 429" in error:
+                time.sleep(8)
         return None
+
+    def _note_failure(self, model, error, timed_out=False):
+        """Later calls in this run try the model last once it is refused (HTTP 4xx), used up a whole call's time or has
+        failed twice in a row. One dropped reply does not move the rest of the run to a weaker model."""
+        self.failures[model] = self.failures.get(model, 0) + 1
+        if timed_out or error.startswith("HTTP 4") or self.failures[model] >= 2:
+            self.demoted.add(model)
 
     def _openrouter(self, messages, max_tokens, errors):
         # OpenRouter accepts up to three models and falls through them on errors and rate limits.
         payload = {"model": self.models[0], "models": self.models[:3], "messages": messages,
                    "max_tokens": max_tokens, "temperature": 0.2}
         for attempt in range(2):
+            allowed = self._time_for(self.timeout)
             try:
                 self.calls += 1
                 text, model = reply_text(post_json(OPENROUTER_URL, payload, {
                     "Authorization": f"Bearer {self.openrouter_key}",
-                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=self.timeout))
+                    "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=allowed))
                 if text.strip():
                     return text, model or self.models[0]
                 errors.append("OpenRouter: empty reply")
@@ -167,19 +259,21 @@ class Models:
             time.sleep(3 * (attempt + 1))
         return None
 
-    def complete(self, prompt, max_tokens):
+    def complete(self, prompt, max_tokens, task):
+        """Ask for one reply. `max_tokens` is room for the reply itself; `task` is a key of TASKS."""
         messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
         errors = []
         for provider in self.order:
             if provider == "gemini" and self.gemini_key:
-                result = self._gemini(messages, max_tokens, errors)
+                result = self._gemini(messages, max_tokens, errors, task)
             elif provider == "openrouter" and self.openrouter_key:
                 result = self._openrouter(messages, max_tokens, errors)
             else:
                 continue
             if result:
+                self.answered += 1
                 return result
-        raise DraftError("; ".join(errors) or "No provider configured")
+        raise NoReply("; ".join(errors) or "No provider configured")
 
 
 def dedash(value):
@@ -354,7 +448,7 @@ def update_assessments(situation, store, models, now, limit, desk=None, holds=fr
     for event in todo[:limit]:
         try:
             context = implication_context(desk, event, now)
-            text, model = models.complete(assessment_prompt(event, context), max_tokens=4000)
+            text, model = models.complete(assessment_prompt(event, context), max_tokens=4000, task="summary")
             parsed = extract_json(text)
             draft = valid_assessment(parsed, event)
             if not draft:
@@ -563,7 +657,7 @@ def update_insights(path, feed, situation, models, now, holds, force=False):
         return "no recent reports"
     prompt = insight_prompt(sources, now)
     for attempt in range(2):
-        raw, model = models.complete(prompt, max_tokens=6000)
+        raw, model = models.complete(prompt, max_tokens=6000, task="analysis")
         try:
             cards = valid_insights(extract_json(raw), sources, now)
         except DraftError:
@@ -1156,7 +1250,7 @@ def update_brief(path, feed, situation, models, now, every_hours, force=False, d
         return current, "too few sources"
     scenarios, judgments = desk_context(desk or {})
     try:
-        text, model = models.complete(brief_prompt(sources, scenarios, judgments), max_tokens=12000)
+        text, model = models.complete(brief_prompt(sources, scenarios, judgments), max_tokens=12000, task="analysis")
         sets = {}
         for case in scenarios:
             sets.setdefault(case.get("set"), set()).add(case["prob"])

@@ -193,11 +193,21 @@ To review an updated chapter, check each linked document directly, including per
 | Setting | Where | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Repository secret | Main provider (Google AI Studio key) |
-| `GEMINI_MODELS` | Repository variable, optional | `gemini-flash-latest,gemini-3.5-flash-lite`, tried in order |
+| `GEMINI_MODELS` | Repository variable, optional | `gemini-helium,gemini-flash-latest,gemini-3.5-flash-lite`, tried in order |
 | `OPENROUTER_API_KEY` | Repository secret, optional | Fallback provider |
 | `AI_MODELS` | Repository variable, optional | `deepseek/deepseek-v4.1-flash,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free` |
 | `AI_PROVIDERS` | Repository variable, optional | `gemini,openrouter` (order tried) |
 | `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
+
+Gemini Helium is asked first everywhere. How hard it thinks depends on the work, set in one table, `TASKS` in `scripts/ai_drafts.py`:
+
+| Kind of work | Reasoning effort |
+|---|---|
+| Story notes, Situation assessments, checks of notes | `medium` |
+| Brief sections, theatre levels, country scores and profiles, theatre context, chokepoints, scenario text, dashboard insights | `high` |
+| The brief's overview and judgments, scenario odds | `xhigh` (`high` on a fallback model that has no `xhigh`) |
+
+Each job's log has one line per Gemini call with the model, effort, time and tokens.
 
 Every draft is checked before it is written. Each brief point and the "what" line of an assessment must cite a real source, or it is dropped; its "why" and "watch" lines may stand without one. A percentage is allowed only if it matches a desk scenario probability or appears in a cited report. A line that gives a mine as the cause of a ship attack must name who says so, because that cause is disputed. Text length is capped. The page re-checks each assessment's evidence version, and ignores AI briefs older than 48 hours.
 

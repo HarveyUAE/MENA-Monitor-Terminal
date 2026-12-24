@@ -70,13 +70,17 @@ def test_clocks_and_retry(tmp_path, monkeypatch):
     reply["countries"]["AE"] = dict(note="Hold", refs=[], changes={})
     model.complete.return_value = json.dumps(reply), "test"
     model.reset_mock()
-    risk.refresh(tmp_path, model, NOW, set())
+    risk.refresh(tmp_path, model, NOW + timedelta(minutes=15), set())   # a rejected review waits an hour
+    assert model.complete.call_count == 0
+    later = NOW + timedelta(minutes=61)
+    (tmp_path / "feed.json").write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(later))))
+    risk.refresh(tmp_path, model, later, set())
     scores = read()['cols']['scorecards'][0][1]
-    assert scores['asOf'] == risk.iso(NOW)
+    assert scores['asOf'] == risk.iso(later)
     assert scores['countries'][0]['basisDates']['energy'] == OLD
     assert scores['countries'][0]['confidence'] == "low"
     assert model.complete.call_count == 4
-    risk.refresh(tmp_path, model, NOW + timedelta(minutes=30), set())
+    risk.refresh(tmp_path, model, later + timedelta(minutes=30), set())
     assert model.complete.call_count == 4
     with pytest.raises(risk.DraftError, match="stale"):
         risk.refresh(tmp_path, model, NOW + timedelta(days=7), set())
@@ -117,10 +121,12 @@ def test_empty_evidence_does_not_reset_clock(tmp_path, monkeypatch):
     model.complete.return_value = json.dumps(dict(theatres=dict.fromkeys(
         risk.levels.THEATRE_IDS, dict(level=5, refs=[99], criterion="Claim")))), "test"
     path = tmp_path / 'desk.json'
-    old = path.read_bytes()
+    old = json.loads(path.read_text())
     with pytest.raises(risk.DraftError, match="regional, countries"):
         risk.refresh(tmp_path, model, NOW, set())
-    assert path.read_bytes() == old
+    new = json.loads(path.read_text())
+    assert new.pop("failedReviews") == dict.fromkeys(("regional", "countries"), risk.iso(NOW))
+    assert new == risk.retire(old)
 
 
 def scenario_set(**extra):
@@ -260,6 +266,86 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     with pytest.raises(risk.DraftError, match="regional"):             # the stub answers with profiles, not levels
         risk.refresh(tmp_path, model, NOW + timedelta(days=2), set())
     assert model.complete.call_count == 2                             # regional came due; profiles wait a week
+
+
+def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
+    monkeypatch.setattr(risk, "PROFILE_BATCH", 1)
+    rows = [[k, profile(id=k)] for k in ("AE", "SA", "QA")]
+    reports = dict.fromkeys(("AE", "SA", "QA"), PROFILE_ROWS)
+    model = Mock()
+    model.complete.side_effect = [(json.dumps(dict(profiles=dict(AE=reply()))), "gemini"), ("not json", "gemini"), risk.NoReply("slow")]
+    out = dict(risk.profiles(rows, reports, model, NOW))
+    assert out["AE"]["assessedAt"] == risk.iso(NOW)
+    assert "assessedAt" not in out["SA"] and "assessedAt" not in out["QA"]
+    # The unusable reply waits a few hours; the profile nobody answered for is asked again on the next run.
+    assert [k for k, p in out.items() if risk.profile_due(p, NOW + timedelta(minutes=15))] == ["QA"]
+    assert [k for k, p in out.items() if risk.profile_due(p, NOW + timedelta(hours=7))] == ["SA", "QA"]
+    model.complete.side_effect = risk.NoReply("slow")
+    with pytest.raises(risk.NoReply) as stopped:
+        risk.profiles(rows, reports, model, NOW)
+    # The batch nobody answered for waits, so the next run starts with the other countries.
+    assert [k for k, p in stopped.value.kept if risk.profile_due(p, NOW + timedelta(hours=1))] == ["SA", "QA"]
+    # A profile with no reports is not asked about, and does not keep the review due on every run.
+    model.complete.reset_mock()
+    assert not risk.profile_due(dict(risk.profiles(rows, {}, model, NOW))["AE"], NOW + timedelta(minutes=15))
+    assert model.complete.call_count == 0
+
+
+def test_a_review_without_a_reply_waits_an_hour(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    model = Mock()
+    model.complete.side_effect = risk.NoReply("TimeoutError: slow")
+
+    def run(minutes):
+        moment = NOW + timedelta(minutes=minutes)
+        (tmp_path / "feed.json").write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(moment))))
+        risk.refresh(tmp_path, model, moment, set())
+
+    with pytest.raises(risk.DraftError, match="regional, countries"):
+        run(0)
+    assert model.complete.call_count == 2
+    run(15)                                    # both wait, so the headline run is not held up again
+    assert model.complete.call_count == 2
+    with pytest.raises(risk.DraftError, match="regional, countries"):
+        run(61)
+    assert model.complete.call_count == 4
+
+
+def test_an_outage_holds_up_one_headline_run_an_hour(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    model = Mock(answered=0)
+    model.complete.side_effect = risk.NoReply("TimeoutError: slow")
+    with pytest.raises(risk.DraftError, match="regional$"):
+        risk.refresh(tmp_path, model, NOW, set())
+    assert model.complete.call_count == 1
+    risk.refresh(tmp_path, model, NOW + timedelta(minutes=15), set())
+    assert model.complete.call_count == 1
+
+
+def test_country_scores_go_on_from_the_batches_already_reviewed(tmp_path, monkeypatch):
+    good = json.dumps(fixture(tmp_path, monkeypatch)), "test"
+    model, slow = Mock(), risk.NoReply("TimeoutError: slow")
+
+    def run(minutes, *answers, holds=()):
+        moment = NOW + timedelta(minutes=minutes)
+        (tmp_path / "feed.json").write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(moment))))
+        model.reset_mock()
+        model.complete.side_effect = answers
+        try:
+            risk.refresh(tmp_path, model, moment, set(holds))
+        except risk.DraftError:
+            pass
+        return json.loads((tmp_path / "desk.json").read_text())
+
+    doc = run(0, good, good, good, good, slow)                 # two level calls, two country batches, then no answer
+    assert len(doc["reviewDrafts"]["countries"]["cards"]) == 10
+    assert doc["cols"]["scorecards"][0][1]["asOf"] == OLD      # nothing is published until all 20 are reviewed
+    assert "reviewDrafts" in merge_desk(doc, dict(cols={}))
+    doc = run(61, good, good)
+    assert model.complete.call_count == 2
+    score = doc["cols"]["scorecards"][0][1]
+    assert score["asOf"] == risk.iso(NOW + timedelta(minutes=61)) and len(score["countries"]) == 20
+    assert len(score["history"][-1]["o"]) == 20 and "reviewDrafts" not in doc
 
 
 def test_holds_reach_profiles_and_scenario_sources():
@@ -446,6 +532,7 @@ def test_levels_ask_the_strongest_model_and_retry_a_light_one_sooner():
     before = list(models.gemini_models), models.timeout
     with risk.strongest(models):
         assert models.gemini_models == list(risk.LEVEL_MODELS)
+        assert models.gemini_models[0] == "gemini-helium"
     assert (models.gemini_models, models.timeout) == before
     assert risk.level_interval({"levelsModel": "google/gemini-3.5-flash-lite"}) == timedelta(hours=1)
     assert risk.level_interval({"levelsModel": "google/gemini-pro-latest"}) == timedelta(hours=4)

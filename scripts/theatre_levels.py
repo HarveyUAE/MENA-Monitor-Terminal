@@ -390,7 +390,7 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     proposals, used = {}, []
     for start in range(0, len(THEATRE_IDS), BATCH):
         keys = THEATRE_IDS[start:start + BATCH]
-        text, model = models.complete(build_prompt(evidence, keys), max_tokens=24000)
+        text, model = models.complete(build_prompt(evidence, keys), max_tokens=24000, task="analysis")
         reply = read_reply(text, keys)
         proposals.update({key: reply[key] for key in keys if key in reply})
         used.append(model)
