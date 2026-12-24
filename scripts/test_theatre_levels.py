@@ -286,11 +286,11 @@ class DriftTests(unittest.TestCase):
         self.assertEqual(tuple(levels[1:]), tl.CRITERIA)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 def test_a_number_a_headline_spells_out_supports_the_figure():
     rows = [{"title": "Israeli drone strikes kill three in Gaza", "note": "Two were children.", "publishedAt": "2026-12-20T17:48:17Z"}]
-    assert levels.grounded("Strikes on 20 Dec killed 3 in Gaza, 2 of them children.", rows)
-    assert levels.unsupported("Strikes killed 4, then 13.", rows) == ["4", "13"]
+    assert tl.grounded("Strikes on 20 Dec killed 3 in Gaza, 2 of them children.", rows)
+    assert tl.unsupported("Strikes killed 4, then 13.", rows) == ["4", "13"]
+
+
+if __name__ == "__main__":
+    unittest.main()

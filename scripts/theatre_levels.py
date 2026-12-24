@@ -299,7 +299,7 @@ def unsupported(text, rows):
     """The numbers in the text that no cited report gives. A headline's "kill three" supports "killed 3"."""
     words = " ".join(f"{row['title']} {row['note']}" for row in rows)
     known = {n.replace(",", "") for n in NUMBERS.findall(words)} | {SPELLED[w] for w in re.findall(r"[a-z]+", words.lower()) if w in SPELLED}
-    return [n for n in NUMBERS.findall(without_dates(text, rows)) if n.replace(",", "") not in known]
+    return [n.strip(",") for n in NUMBERS.findall(without_dates(text, rows)) if n.replace(",", "") not in known]
 
 
 def grounded(text, rows):
