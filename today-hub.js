@@ -842,7 +842,7 @@
     const reviewDay = reviewed ? new Date(reviewed).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"}) : "";
     const period = sinceReview ? `Since your last review${reviewDay ? ", " + reviewDay : ""}` : fromChanges ? "In the last 24 hours" : edition ? "In this brief" : "";
     // One line on the page; the button opens the rest.
-    const line = (edition && !edition.wire && edition.title) || updates[0]?.text || "No briefing published yet.";
+    const line = (edition && !edition.wire && edition.title) || updates[0]?.text || (root.menaDeskNone || String)("No briefing published yet.");
     const open = mount.querySelector("details")?.open;
     const html = `<details><summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 10-13h-7z" fill="currentColor"/></svg>
       <h2>60-second briefing</h2><span class="minute-line" dir="auto">${esc(line)}</span><span class="minute-read" aria-hidden="true"></span></summary>

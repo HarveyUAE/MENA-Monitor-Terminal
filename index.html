@@ -1619,7 +1619,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="news-view.js?v=2449e3d6"></script>
 <script src="story-reader.js?v=fc3fd8d4"></script>
 <script src="briefings.js?v=1f878b8c"></script>
-<script src="theatre-guides.js?v=81519aa6"></script>
+<script src="theatre-guides.js?v=e951b8ee"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
 <script src="forecast-audit.js?v=ec243ad7"></script>
@@ -1632,7 +1632,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=f1dc2d34"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=1912ff7f"></script>
-<script src="today-hub.js?v=c63fdd5b"></script>
+<script src="today-hub.js?v=ddbe337e"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=d11fd7b2" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
@@ -1748,6 +1748,9 @@ const ASK_WORKER=(()=>{try{const u=new URL(document.querySelector('meta[name="me
 if(!SITE)document.getElementById("privateReviewLink").hidden=false;
 const WIRE_POLL=3*60e3,WIRE_DELAY=20*60e3,WIRE_STALE=60*60e3,WIRE_RELAY_POLL=6*60e3,CONTEXT_POLL=15*60e3,OVERVIEW_WINDOW=12*36e5;
 let siteResearch=null,siteInsights=null,lastSiteResearch=[];
+/* What an empty brief, scenario or assessment panel says. When desk.json could not be read, "none yet" would be untrue. */
+let deskUnread=false;
+window.menaDeskNone=text=>deskUnread?"This could not be loaded right now.":text;
 let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let briefArchive=[],briefArchiveRequest=null,briefArchiveDone=false;
@@ -3298,7 +3301,7 @@ function scenarioCondition(set){
   return /conditional on the Iran set.s current base case/i.test(set?.method||"")
     ?"Assumes the Iran base case.":"";
 }
-function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="mute">No scenario set yet.</p>`;return}
+function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="mute">${menaDeskNone("No scenario set yet.")}</p>`;return}
   $("scMini").innerHTML=scMiniAll();
   if(later("scenarios",renderScenarios))return;
   withScen(()=>{const s=scen;const {cs,valid}=normCases();renderScPick();$("scTitle").textContent=s.title||"Scenarios";const guide=$("scGuide");if(guide){guide.hidden=!theatreGuideHref(scenSel,"outlook");guide.href=theatreGuideHref(scenSel,"outlook")||"#reports"}$("scQ").textContent=(s.question||"")+(s.horizon?" Horizon: "+s.horizon+".":"")+" "+scenarioCondition(s);$("scChange").textContent=scenarioChange(s);
@@ -3992,7 +3995,7 @@ function renderIntelBoard(){
     return `<article class="intel-card" data-corridor="${group.id}">
       <a class="sea-photo" href="${route}" tabindex="-1" aria-hidden="true" title="Illustrative image"></a>
       <div class="intel-about"><h3><a href="${route}">${esc(group.name)}</a> ${lvBadge(group.theatres[0])}</h3>
-        <p class="intel-line">${esc(line||"No current assessment summary.")}</p>${line?`<small class="mute">AI-drafted · ${esc(MenaProv.assessment("snapshot",lvl(lead).assessedAt||regionalStamp()))}</small>`:""}</div>
+        <p class="intel-line">${esc(line||menaDeskNone("No current assessment summary."))}</p>${line?`<small class="mute">AI-drafted · ${esc(MenaProv.assessment("snapshot",lvl(lead).assessedAt||regionalStamp()))}</small>`:""}</div>
       <ul class="intel-facts">${corridorFacts(group)}</ul>
       <div class="intel-news"><h4>Latest updates</h4>${leads?`<ul>${leads}</ul>`:'<p class="mute">No dated stories available.</p>'}</div>
     </article>`;
@@ -5626,7 +5629,7 @@ let scMiniSet="";
 const scTone={r1:"var(--good)",r2:"var(--good)",r3:"var(--amber)",r4:"var(--bad)",r5:"var(--bad)"},tone=c=>scTone[c.color]||"var(--mute)";
 function scMiniAll(){
   const ids=Object.keys(scenSets).sort((a,b)=>a==="iran"?-1:b==="iran"?1:0).slice(0,2);
-  if(!ids.length)return `<p class="mute">No scenario set yet.</p>`;
+  if(!ids.length)return `<p class="mute">${menaDeskNone("No scenario set yet.")}</p>`;
   const S0=scenSel,shown=ids.includes(scMiniSet)?scMiniSet:ids[0];
   scenSel=shown;
   const table=withScen(()=>{
@@ -5706,6 +5709,7 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   const raw=newer?await readMainData("feed.json"):null;
   const previousDeskTime=Date.parse(siteDeskSource?.asOf);
   if(desk?.cols&&(!Number.isFinite(previousDeskTime)||Date.parse(desk.asOf)>=previousDeskTime))siteDeskSource=desk;
+  if(withContext)deskUnread=!siteDeskSource;
   const made=Date.parse(aiBrief?.generatedAt);
   const brief=aiBrief?.brief;
   if(aiBrief?.version===2&&brief?.date&&brief.bottomLine&&Array.isArray(brief.sections)&&

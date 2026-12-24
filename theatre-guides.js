@@ -170,7 +170,7 @@
       if (request!==token) return;
       library.innerHTML = `<section aria-labelledby="publishedResearch"><h2 id="publishedResearch">Deep dives</h2><p class="note">Our own long-form analysis of one question, dated and sourced.</p>
         ${reports.length?`<ul class="guide-grid">${reports.map(r=>`<li><a href="#reports/${esc(r.id)}"><strong>${esc(r.title)}</strong><span>${esc(labelDate(r.date))}</span></a></li>`).join("")}</ul>`:
-        '<p class="mute">No deep dives published in the last 30 days.</p>'}</section>
+        `<p class="mute">${(window.menaDeskNone || String)("No deep dives published in the last 30 days.")}</p>`}</section>
         <section aria-labelledby="guideLibraryTitle"><h2 id="guideLibraryTitle">Theatre guides</h2><p class="note">Background on each theatre: actors, history and what to watch. Reviewed less often than the news.</p>
         ${guides ? `<ul class="guide-grid">${guides.map(g=>`<li><a href="${guideHref(g.id)}"><strong>${esc(g.title)}</strong><span>${esc(g.question)}</span></a></li>`).join("")}</ul>`
           : '<p role="status">Theatre guides are temporarily unavailable. <button class="btn sm" type="button" data-guide-retry>Retry</button></p>'}</section>`;
