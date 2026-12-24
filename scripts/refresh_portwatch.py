@@ -59,8 +59,9 @@ def share_of_usual(row):
 CROSSINGS_PAGE = "https://hormuz.data-tracking.net/"
 CROSSINGS_URL = CROSSINGS_PAGE + "api/crossings/daily?days=17"
 CROSSINGS_DAY_URL = CROSSINGS_PAGE + "api/summary?hours=24"
-# The same tracker's estimate of the oil that tankers carried out through Hormuz (each taken as 95% full), and its count
-# for Bab el-Mandeb, which began in December 2026 and so has no earlier year.
+# The same tracker's estimate of the oil that tankers carried out through Hormuz (each taken as 95% full). It is a low one:
+# most large tankers cross with their signal off. A ship that reappears is dated back to its passage, so the latest week
+# still fills up and is not compared with the week before. Its Bab el-Mandeb count has daily crossings from 7 December 2026.
 OIL_URL = CROSSINGS_PAGE + "api/oil_export/daily?days=17"
 BAB_URL = CROSSINGS_PAGE + "api/bab/daily?days=17"
 
@@ -90,8 +91,9 @@ def crossings(daily, summary, now):
     return out
 
 
-def oil_out(payload, now):
-    """Estimated barrels a day out through Hormuz in the last seven full UTC days and the seven before."""
+def oil_out(payload, now, watched):
+    """Estimated barrels a day out through Hormuz in the last seven full UTC days. `watched` holds the days on which the
+    tracker counted any ship there: it lists no oil row for a day without a tanker, nor for a day it was not running."""
     end = now.date() - timedelta(days=1)
     days = {}
     for row in payload["days"]:
@@ -100,13 +102,11 @@ def oil_out(payload, now):
         if day in days or type(barrels) is not int or not 0 <= barrels <= 60_000_000 or not 0 <= ships <= 200:
             raise ValueError("invalid oil estimate")
         days[day] = (barrels, ships)
-    # A day without an outbound tanker has no row, so the list must reach past the window on both sides to be complete.
-    if not days or min(days) > end - timedelta(days=13) or max(days) < end:
+    week = [end - timedelta(days=i) for i in range(7)]
+    if not days or any(day not in days and day not in watched for day in week):
         raise ValueError("incomplete oil days")
-    week = lambda back: [days.get(end - timedelta(days=back + i), (0, 0)) for i in range(7)]
-    current, prior = week(0), week(7)
-    return dict(through=end.isoformat(), current=round(sum(b for b, _ in current) / 7),
-                prior=round(sum(b for b, _ in prior) / 7), tankers=sum(n for _, n in current))
+    rows = [days.get(day, (0, 0)) for day in week]
+    return dict(through=end.isoformat(), current=round(sum(b for b, _ in rows) / 7), tankers=sum(n for _, n in rows))
 
 
 def bab_crossings(payload, now):
@@ -165,14 +165,17 @@ def weekly(payload, today):
 
 def refresh(previous, now, fetch=read):
     result = dict(checked=now.isoformat(), ok=False)
+    watched = set()
     try:
-        wider = crossings(json.loads(fetch(CROSSINGS_URL)), json.loads(fetch(CROSSINGS_DAY_URL)), now)
+        daily = json.loads(fetch(CROSSINGS_URL))
+        watched = {date.fromisoformat(row["day"]) for row in daily}
+        wider = crossings(daily, json.loads(fetch(CROSSINGS_DAY_URL)), now)
     except Exception as error:  # A separate source: the PortWatch week stands without it, and its own date shows its age.
         print("Hormuz crossings unavailable:", type(error).__name__)
         wider = previous.get("crossings")
     if wider:
         result["crossings"] = wider
-    for key, url, build in (("oilOut", OIL_URL, oil_out), ("babCrossings", BAB_URL, bab_crossings)):
+    for key, url, build in (("oilOut", OIL_URL, lambda payload, at: oil_out(payload, at, watched)), ("babCrossings", BAB_URL, bab_crossings)):
         try:
             part = build(json.loads(fetch(url)), now)
         except Exception as error:  # Each stands alone; an old one keeps its own date, and the page drops it after five days.

@@ -22,7 +22,7 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     let down=true;
-    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,oilOut:{current:1107499,prior:2000000,tankers:15,through:time(30).slice(0,10)},babCrossings:{current:373,through:time(24*9).slice(0,10)},crossings:{current:162,prior:208,through:time(30).slice(0,10),day:{total:30,inbound:13,outbound:17,to:time(.3)}},rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
+    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,oilOut:{current:1107499,tankers:8,through:time(30).slice(0,10)},babCrossings:{current:373,through:time(24*9).slice(0,10)},crossings:{current:162,prior:208,through:time(30).slice(0,10),day:{total:30,inbound:13,outbound:17,to:time(.3)}},rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
     await page.route('**/data/signals.json*',r=>down?r.abort():r.fulfill({json:snapshot}));
     await page.goto(new URL('#signals',base).href);
     await page.click('#osHealth button',{trial:true});
@@ -33,7 +33,11 @@ try {
     assert.match(await page.innerText(".os-side .portwatch"),/Last available/);
     assert.deepEqual(await page.locator(".os-side .portwatch tbody td:last-child").allTextContents(),["—","+20.0%"]);
     const [wide,oil,...rest]=await page.locator(".os-side .portwatch .pw-wide").allInnerTexts();
-    assert.match(oil,/^Oil out through Hormuz, estimated: 1\.1 million barrels a day in the 7 days to .*, 2\.0 million the week before\..*15 tankers.*95% full/);
+    assert.match(oil,/^Oil out through Hormuz, a low estimate: 1\.1 million barrels a day in the 7 days to .*each of the 8 tankers found to have left as 95% full.*signal off/);
+    // Every line carries its own credit: it can be there when the crossings above it are not.
+    assert.equal(await page.locator(".os-side .portwatch .pw-wide").nth(1).locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
+    assert.deepEqual(await page.evaluate(day=>{const f=MenaTodayHub.pure.trackerLines,at=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+      return [f({babCrossings:{current:373,through:at(-1)}}).length,f({babCrossings:{current:-1,through:at(-1)}}).length,f({babCrossings:{current:373,through:at(3)}}).length,f({oilOut:{current:5,tankers:"<b>",through:at(-1)}}).length,f(null).length]}),[1,0,0,0,0]);
     assert.equal(rest.length,0,"a Bab el-Mandeb count nine days old is not shown");
     assert.match(wide,/162 crossings in the 7 days to .* and 30 found in the last 24 hours \(13 in, 17 out\)/);
     assert.match(wide,/not comparable with the table/);

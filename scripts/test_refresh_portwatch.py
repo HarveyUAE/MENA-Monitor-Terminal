@@ -53,13 +53,16 @@ class PortWatch(unittest.TestCase):
         return {"days": [{"day": (NOW.date()-timedelta(days=i)).isoformat(), "northbound": 20, "southbound": 30}
                          for i in range(0, 17) if i != skip]}
 
-    def test_oil_estimate_counts_a_day_without_a_tanker_as_none(self):
-        self.assertEqual(oil_out(self.oil(), NOW), {"through": "2026-12-15", "current": 1_400_000, "prior": 1_400_000, "tankers": 21})
-        quiet = oil_out(self.oil(skip=(3, 4)), NOW)   # the tracker leaves such days out
+    def test_oil_estimate_tells_a_day_without_a_tanker_from_an_outage(self):
+        watched = {NOW.date()-timedelta(days=i) for i in range(17)}
+        self.assertEqual(oil_out(self.oil(), NOW, watched), {"through": "2026-12-15", "current": 1_400_000, "tankers": 21})
+        quiet = oil_out(self.oil(skip=(1, 4)), NOW, watched)   # other ships were counted on those days
         self.assertEqual((quiet["current"], quiet["tankers"]), (1_000_000, 15))
-        for bad in (self.oil(skip=(0, 1)), self.oil(skip=(14, 15, 16)), self.oil(total_barrels=-1), self.oil(total_barrels=None), {"days": []}):
+        with self.assertRaises(ValueError):   # nothing at all was counted four days ago: the tracker was down
+            oil_out(self.oil(skip=(1, 4)), NOW, watched - {NOW.date()-timedelta(days=4)})
+        for bad in (self.oil(total_barrels=-1), self.oil(total_barrels=None), {"days": []}):
             with self.assertRaises((ValueError, TypeError)):
-                oil_out(bad, NOW)
+                oil_out(bad, NOW, watched)
 
     def test_bab_count_needs_all_seven_days(self):
         self.assertEqual(bab_crossings(self.bab(), NOW), {"through": "2026-12-15", "current": 350})
