@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-24T02:46:07Z",
+ "generated": "2026-12-24T03:00:54Z",
  "alerts": [
+  {
+   "key": "93aa7335ed",
+   "eventId": "93aa7335ed",
+   "title": "Trump threatens to ‘finish off’ Iran, says Tehran regime is ‘at the end of the line’",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T02:24:41Z",
+   "updated": "2026-12-24T02:24:41Z",
+   "url": "https://gulfnews.com/world/mena/trump-threatens-to-finish-off-iran-says-tehran-regime-is-at-the-end-of-the-line-1.500794580"
+  },
   {
    "key": "d6e44dcb34",
    "eventId": "8f4881db3f",
@@ -904,36 +935,6 @@
    "first": "2026-12-23T06:36:00Z",
    "updated": "2026-12-23T13:28:59Z",
    "url": "https://www.hurriyetdailynews.com/turkiye-saudi-arabia-seek-closer-defense-ties-through-joint-production-230898"
-  },
-  {
-   "key": "b56e7c02dd",
-   "eventId": "b56e7c02dd",
-   "title": "Iranian UN-Recognized Refugee in Turkey Faces Deportation and Possible Execution in Iran",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T12:31:59Z",
-   "updated": "2026-12-23T12:31:59Z",
-   "url": "https://iranwire.com/en/features/161973-iranian-un-recognized-refugee-in-turkey-faces-deportation-and-possible-execution-in-iran/"
   }
  ]
 }
