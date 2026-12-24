@@ -106,6 +106,9 @@ SOURCES = (
     # A calendar source keeps the time of its last good read while it is failing.
     ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items()}, 72),
     ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),
+    # Each government's newest check: the file's own time moves while only one of the two answers.
+    ("travel-advice.json", lambda d: {f"{who.upper()} travel advice": max((c[who].get("checkedAt") or "" for c in d["countries"].values()
+                                                                          if c.get(who)), default="") for who in ("us", "uk")}, 48),
     ("commodities.json", lambda d: {s.get("id"): s.get("lastSuccessAt") for s in d.get("series") or []}, 72),
 )
 
@@ -245,6 +248,7 @@ def main(now=None):
     rates = lambda d: [r.get("asOf") for r in d.get("rates") or [] if isinstance(r, dict)]
     for file, keys, limit in (("market-quotes.json", (quotes,), timedelta(hours=3)),
                               ("shipping.json", (rates,), timedelta(days=21)),
+                              ("travel-advice.json", ("checkedAt",), timedelta(hours=24)),
                               ("layers/gps.json", ("generatedAt",), timedelta(hours=12))):
         if (data / file).exists():
             problem = check(f"data/{file}", data / file, keys, limit, now)

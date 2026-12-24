@@ -1,0 +1,73 @@
+// Official travel advice on the country card and in the full profile. Usage: node tests/travel_advice_smoke.mjs [baseUrl]
+import {createRequire} from 'node:module';
+const require = createRequire(import.meta.url);
+let chromium; try { ({chromium} = require('playwright')); } catch { ({chromium} = require('/opt/node-tools/node_modules/playwright/index.js')); }
+const base = new URL(process.argv[2] || 'http://localhost:8765/');
+let failed = 0;
+const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) failed++; };
+const day = n => new Date(Date.now() - n * 864e5).toISOString();
+const row = (us, uk, checked = day(0)) => ({
+  us: {date: '2026-12-21', url: 'https://travel.state.gov/x.html', checkedAt: checked, ...us},
+  uk: {date: '2026-11-18', url: 'https://www.gov.uk/foreign-travel-advice/x', checkedAt: checked, ...uk}});
+const data = {version: 1, checkedAt: day(0), countries: {
+  AE: row({level: 3, was: 2}, {status: []}),
+  IR: row({level: 4}, {status: ['avoid_all_travel_to_whole_country']}, day(6)),
+  LB: row({level: 4, url: 'javascript:alert(1)'}, {status: ['avoid_all_but_essential_travel_to_whole_country', 'avoid_all_travel_to_parts']}),
+  LY: row({level: 4}, {status: ['avoid_all_travel_to_whole_country', 'avoid_all_but_essential_travel_to_parts']}),
+  EG: row({level: 9}, {status: ['avoid_all_travel_to_parts', 'avoid_all_but_essential_travel_to_parts']})}};
+const browser = await chromium.launch();
+async function open(body, hash = '#scorecards') {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}});
+  const seen = {asked: 0, errors: []};
+  page.on('pageerror', e => seen.errors.push(e.message));
+  await page.route(u => u.origin !== base.origin, r => r.abort());
+  await page.route('**/data/travel-advice.json*', r => { seen.asked++; return body ? r.fulfill({json: body}) : r.fulfill({status: 404, body: ''}); });
+  await page.goto(base.href + hash);
+  return {page, seen};
+}
+const pick = async (page, id) => {
+  await page.locator(`#heat button[data-c="${id}"]`).evaluate(el => el.closest('tr').querySelectorAll('td')[2].click());
+  await page.waitForSelector(`#prof [data-travel-advice="${id}"]`, {state: 'attached'});
+  await page.waitForTimeout(100);
+  return page.locator('#prof [data-travel-advice]').innerText();
+};
+let {page, seen} = await open(data);
+await page.waitForSelector('#heat button[data-c]');
+const uae = await pick(page, 'AE');
+check(/US Level 3 of 4: reconsider travel \(raised from Level 2\)/.test(uae) && /21 Dec/.test(uae), 'US level, its date and what it was before');
+check(/UK has no warning against travel, but gives safety advice/.test(uae), 'no UK warning is stated as that, not as safe');
+check(/Not part of the risk score/.test(uae), 'says it is not part of the score');
+const iran = await pick(page, 'IR');
+check(/advises against all travel/.test(iran) && /last checked/.test(iran), 'an answer not checked for days says so');
+const lebanon = await pick(page, 'LB');
+check(!/US/.test(lebanon) && /all but essential travel, and all travel to some areas/.test(lebanon), 'an unsafe link is dropped; a mixed UK warning is complete');
+check(/against all travel, with some places where it is all but essential/.test(await pick(page, 'LY')), 'a warning for the whole country with exceptions says so');
+const egypt = await pick(page, 'EG');
+check(!/Level/.test(egypt) && /all travel to some areas, and all but essential travel to others/.test(egypt), 'an unknown level is not shown');
+await page.locator('#profOpen').click();
+check(await page.waitForSelector('#drawer .travel-advice li').then(() => true, () => false), 'the full profile shows it too');
+const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+check(wide <= 0, 'nothing overflows on a phone');
+check(!seen.errors.length && seen.asked === 1, `one request, no script errors (${seen.asked}) ${seen.errors.join(' | ')}`);
+await page.close();
+({page, seen} = await open(null));
+await page.waitForSelector('#heat button[data-c]');
+check(await pick(page, 'AE') === '' && !seen.errors.length, 'without the file the card is unchanged');
+await page.close();
+// One failed request is tried again at the next country, and a status this page does not know is not "no warning".
+({page, seen} = await open(null));
+await page.waitForSelector('#heat button[data-c]');
+await pick(page, 'SA');
+await page.route('**/data/travel-advice.json*', r => r.fulfill({json: {...data, countries: {...data.countries, KW: row({level: 3}, {status: ['avoid_everything_new']})}}}));
+await pick(page, 'QA');
+await page.waitForTimeout(200);
+check(/Level 3/.test(await pick(page, 'AE')), 'a failed request is tried again');
+const kuwait = await pick(page, 'KW');
+check(/US/.test(kuwait) && !/UK/.test(kuwait), 'an unknown UK status is left out');
+await page.close();
+({page, seen} = await open(data, ''));
+await page.waitForSelector('#g60List a');
+await page.waitForTimeout(800);
+check(!seen.asked, 'Today does not ask for it');
+await browser.close();
+process.exit(failed ? 1 : 0);
