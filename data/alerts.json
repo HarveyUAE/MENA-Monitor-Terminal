@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-23T23:45:51Z",
+ "generated": "2026-12-24T00:00:59Z",
  "alerts": [
+  {
+   "key": "e5c4843edb",
+   "eventId": "e5c4843edb",
+   "title": "Sudan, South Sudan agree to activate oil, trade and security cooperation",
+   "theatre": "sudan",
+   "tag": "Energy",
+   "countries": [
+    "SD",
+    "SS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Sudan Tribune"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-23T23:53:14Z",
+   "updated": "2026-12-23T23:53:14Z",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBpNWk1UmxNTzR2M2pDYjAtVldvTWdqZ1F4bzJzNFdOMXctSm5RemxLZ2R5Z2NGMGRwX1RlYUhwbTdNUkdzeTFiTnNDbUVCT01i?oc=5"
+  },
   {
    "key": "6dbb1a1235",
    "eventId": "6dbb1a1235",
@@ -210,100 +241,6 @@
    "first": "2026-12-23T22:12:00Z",
    "updated": "2026-12-23T22:12:00Z",
    "url": "https://gulfnews.com/business/energy/gulf-oil-exports-recover-despite-tanker-attacks-but-hormuz-shipping-comes-at-a-price-1.500793699"
-  },
-  {
-   "key": "31f423e0df",
-   "eventId": "31f423e0df",
-   "title": "Fuel prices drop as Trump cools Iran war fears, crude falls nearly 4%",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:52:00Z",
-   "updated": "2026-12-23T21:52:00Z",
-   "url": "https://gulfnews.com/business/energy/fuel-prices-drop-as-trump-cools-iran-war-fears-crude-falls-3-1.500794276"
-  },
-  {
-   "key": "855875e9c4",
-   "eventId": "855875e9c4",
-   "title": "Iranian consul says Iraq drone attack victims targeted for their nationality",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Iranian consul",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:46:27Z",
-   "updated": "2026-12-23T21:46:27Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iranian-consul-says-iraq-drone-attack-victims-targeted-their-nationality"
-  },
-  {
-   "key": "93580746de",
-   "eventId": "93580746de",
-   "title": "Four Israeli vehicles enter Daraa, troops raid home",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:45:57Z",
-   "updated": "2026-12-23T21:45:57Z",
-   "url": "https://shafaq.com/en/Syria/Four-Israeli-vehicles-enter-Daraa-troops-raid-home"
   },
   {
    "key": "82b2c0e7c0",
@@ -932,6 +869,66 @@
    "first": "2026-12-23T16:56:03Z",
    "updated": "2026-12-23T16:56:03Z",
    "url": "https://gulfnews.com/world/mena/middle-east-conflict-update-for-uae-residents-trump-iran-tanker-attacks-and-israel-strikes-1.500794368"
+  },
+  {
+   "key": "054d8c9382",
+   "eventId": "054d8c9382",
+   "title": "UKMTO reports projectile strike on tanker off Iraq",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T16:43:44Z",
+   "updated": "2026-12-23T16:43:44Z",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBmbGctZ1VPNklLcmROWHl1R1h6eU1xSThLZVA5WjAtSXJBNVRaYWVmYTcxVkRZYmQ5UFpQUlB0NWZEb0gwS2c4cDRpRGRmbVBYNHc?oc=5"
+  },
+  {
+   "key": "f2a2541752",
+   "eventId": "83101f2d49",
+   "title": "Iran Reports Another Oil Tanker Ablaze Near the Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T10:00:00Z",
+   "updated": "2026-12-23T16:30:09Z",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Reports-Another-Oil-Tanker-Ablaze-Near-the-Strait-of-Hormuz.html"
   }
  ]
 }
