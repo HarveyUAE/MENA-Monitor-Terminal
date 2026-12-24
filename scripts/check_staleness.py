@@ -234,6 +234,9 @@ def main(now=None):
     ) if p]
     # The story index is written with feed.json by the headline job. Until the first run publishes it the page reads
     # feed.json instead, so a missing file is not stale; once it exists it must be as fresh as the wire.
+    if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
+        problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
+        problems += [problem] if problem else []
     if (data / "news.json").exists():
         problem = check("data/news.json", data / "news.json", ("lastSuccessfulCheck",), feed_limit, now)
         problems += [problem] if problem else []

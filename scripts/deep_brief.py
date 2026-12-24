@@ -22,7 +22,8 @@ from datetime import timedelta
 from pathlib import Path
 
 import ai_drafts as drafts
-from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
+import facts
+from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
                        drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
                        mixes_scenario_sets, now_utc, parse_time, same_fact, sentences, tidy, unique_sentences,
                        unknown_percentages, wire_note, write_json)
@@ -33,6 +34,7 @@ from theatre_merge import canon
 
 ROOT = Path(__file__).resolve().parents[1]
 MORNING = 5            # Dubai hour from which the day's edition is due
+EVENING = 18           # after this Dubai hour only a reversal is a reason to write the day's brief again
 REFRESH = timedelta(hours=9)
 RETRY = timedelta(hours=1)
 WINDOW = timedelta(hours=24)
@@ -40,6 +42,7 @@ WIDE = timedelta(hours=48)   # a quiet region may look back two days
 PER_EVENT = 3
 PER_SECTION = 26
 TIMEOUT = 200
+CHECK_SECONDS = 180      # kept back for the second reading of the points, and again for the overview's
 OVERVIEW_SECONDS = 520   # kept back from the run's time budget: one full Helium call and one fallback
 DEFAULT_MODELS = ("gemini-helium", "gemini-pro-latest", "gemini-flash-latest")
 SANCTIONS = "Sanctions and economic statecraft"
@@ -66,7 +69,7 @@ TITLES = frozenset("""United States Nations Emirates Kingdom Arab Islamic Revolu
 Arabian Persian Prime Minister President Foreign Defence Defense Interior Finance Ministry Department Homeland Security
 Council International Organization Organisation Migration Monetary Fund Forces Force Armed Central Command Bank State
 Secretary General King Crown Prince Terminal Port National Company January February March April May June July August
-September October November December European Union US American Americans Monday Tuesday Wednesday Thursday Friday Saturday Sunday""".split())
+September October November December Jan Feb Mar Apr Jun Jul Aug Sept Sep Oct Nov Dec European Union US American Americans Monday Tuesday Wednesday Thursday Friday Saturday Sunday""".split())
 # A capital stands for its government, so it is known when the country is.
 CAPITALS = {"Tehran": "iran", "Riyadh": "saudi", "Baghdad": "iraq", "Beirut": "leban", "Ankara": "turk", "Cairo": "egypt", "Doha": "qatar",
             "Washington": "us", "Damascus": "syria", "Khartoum": "sudan", "Tripoli": "libya", "Jerusalem": "israel", "Sanaa": "houthi",
@@ -118,6 +121,9 @@ def events_of(feed, now, holds):
         if all(weak(r) for _, r in rows):
             continue
         rows.sort(key=lambda p: (weak(p[1]), not deck(p[1], holds, now), str(p[1].get("grade") or "Z"), -p[0].timestamp()))
+        # The newest report comes first whatever its grade: it may say the event ended, or correct the others.
+        latest = max((p for p in rows if not weak(p[1])), key=lambda p: p[0])
+        rows = [latest] + [p for p in rows if p is not latest]
         picked, names = [], set()
         for when, row in rows:
             if family(row) not in names and len(picked) < PER_EVENT:
@@ -245,6 +251,7 @@ def problems(text, refs, sources, allowed=frozenset(), numbers=""):
     if FILLER.search(text):
         out.append(f"filler wording: '{FILLER.search(text)[0]}'")
     evidence = evidence_text(refs, sources)
+    text = without_dates(text, [sources[r] for r in refs])
     known = {n.replace(",", "").rstrip("%") for n in NUMBERS.findall(evidence + " " + numbers)}
     missing = [n for n in NUMBERS.findall(text) if n.replace(",", "").rstrip("%") not in known]
     if missing:
@@ -275,7 +282,8 @@ PUBLISHERS = frozenset({"Reuters", "Axios", "Forbes", "Barrons"})
 OPENERS = frozenset("""The A An But While On In As With For At After Before If This That These Those It Its They Their He She
 And Or By From Under Over Between Both Each Any No Not New One Two Three Four Five Since Until During Within Across Against
 Even Still Such Where When Which Who Because Although Though However Any Longer Renewed Continued Sustained Further Without
-There Here To Of Because Despite Should Would Could May Might Higher Lower Rising Falling Diplomatic Regional Military""".split())
+There Here To Of Because Despite Should Would Could May Might Higher Lower Rising Falling Diplomatic Regional Military
+Nobody None All Some Most Many Several Later Earlier Then Another Others Neither Nor Once Only Also Separately Reports""".split())
 
 
 def why_problems(text, evidence_refs, sources, numbers=""):
@@ -412,7 +420,7 @@ def desk_state(desk, now):
     """What the desk already holds: scenario odds, levels, chokepoints, the last brief and dated events ahead."""
     cols = desk.get("cols") or {}
     snapshot = dict(cols.get("snapshot") or []).get("latest") or {}
-    scenarios = [{"set": key, "state": tidy(body.get("currentState"), 500),
+    scenarios = [{"set": key, "state": tidy(facts.as_written(body, "currentState"), 500),
                   "cases": [dict({k: c.get(k) for k in ("name", "prob", "threshold")}, band=band(c["prob"]))
                             if isinstance(c.get("prob"), (int, float)) else {k: c.get(k) for k in ("name", "prob", "threshold")}
                             for c in body.get("cases") or [] if isinstance(c, dict)]}
@@ -533,6 +541,61 @@ def synthesise(models, points, context, numbers):
     return best[1], best[2]
 
 
+def second_reading(models, points, store):
+    """Have every point read again beside its reports. A faulty one is corrected if the correction passes the same checks,
+    and otherwise dropped."""
+    reports, place, items = [], {}, []
+    for i, point in enumerate(points):
+        for source in point["sources"]:
+            if source["url"] + source["title"] not in place:
+                reports.append(source)
+                place[source["url"] + source["title"]] = len(reports)
+        items.append((f"P{i + 1}", point["t"], [place[s["url"] + s["title"]] for s in point["sources"]]))
+    faults, out = facts.verify(models, items, reports, store), []
+    for (key, _, refs), point in zip(items, points):
+        if key in faults:
+            problem, fix = faults[key]
+            good = not problems(fix, [r - 1 for r in refs], reports)
+            print(f"  {point['section']}: point {'corrected' if good else 'dropped'}, {problem}")
+            if not good:
+                continue
+            point = {**point, "t": fix, "why": ""}   # the analysis was of the line as it stood
+        out.append(point)
+    return out
+
+
+def check_overview(models, overview, points, context, store):
+    """The same reading for the overview, against the points it cites. Edits `overview` in place."""
+    reports = [{"publisher": p["section"], "title": p["t"], "note": "; ".join(f"{s['publisher']}: {s['title']}" for s in p["sources"][:4])}
+               for p in points]
+    odds = " ".join(f"{c['prob']}%" for s in context["scenarios"] for c in s["cases"] if isinstance(c.get("prob"), (int, float)))
+    earlier = json.dumps(context["previousBrief"], ensure_ascii=False)
+    items = [(key, overview[key][0], [r + 1 for r in overview[key][1]]) for key in ("title", "bottomLine", "change", "onePara") if overview[key][0]]
+    items += [(f"keyJudgments.{i}", j["t"], [r + 1 for r in j["refs"]]) for i, j in enumerate(overview["keyJudgments"])]
+    items += [(f"gulf.{i}", g["t"], [r + 1 for r in g["refs"]]) for i, g in enumerate(overview["gulf"])]
+    items += [(f"{name}.{i}", t, []) for name in ("investors", "policy", "questions") for i, t in enumerate(overview[name])]
+    sets = [{c["prob"] for c in s["cases"] if isinstance(c.get("prob"), (int, float))} for s in context["scenarios"]]
+    items += [(f"{name}.{i}", f"A risk that gets too {'much' if name == 'overrated' else 'little'} attention: {r['risk']} {r['why']}", [r_ + 1 for r_ in r["refs"]])
+              for name in ("overrated", "underrated") for i, r in enumerate(overview[name])]
+    items += [(f"watch.{i}", f"Still to come: {w}", []) for i, w in enumerate(overview["watch"])]
+    refs_of, gone = {key: refs for key, _, refs in items}, {}
+    for key, (problem, fix) in facts.verify(models, items, reports, store).items():
+        name, _, i = key.partition(".")
+        known = earlier if name == "change" else odds
+        good = (name in ("title", "bottomLine", "change", "onePara", "keyJudgments", "gulf") and fix and not mixes_scenario_sets(fix, sets)
+                and not (name == "title" and len(fix) > 140)) and not [
+            p for p in problems(fix, [r - 1 for r in refs_of[key]], reports, WORLD, known) if not p.startswith("the reports are claims")]
+        print(f"  Overview {key} {'corrected' if good else 'dropped'}: {problem}")
+        if not i:
+            overview[name] = (fix, overview[name][1]) if good else ("", [])
+        elif good:
+            overview[name][int(i)].update(t=fix, **({"why": "", "flip": ""} if name == "keyJudgments" else {}))
+        else:
+            gone.setdefault(name, set()).add(int(i))
+    for name, drop in gone.items():
+        overview[name] = [row for i, row in enumerate(overview[name]) if i not in drop]
+
+
 def assemble(points, overview, numbers, day):
     """Number the sources once across the brief and build the edition the Brief page reads."""
     sources, index = [], {}
@@ -583,7 +646,7 @@ def scenario_bands(desk):
     return out
 
 
-def due(current, now, force, bands=None, scenario_rows=None):
+def due(current, now, force, bands=None, scenario_rows=None, reversed_=False):
     if force:
         return True
     made, local = parse_time(current.get("generatedAt")), now.astimezone(DUBAI)
@@ -594,6 +657,11 @@ def due(current, now, force, bands=None, scenario_rows=None):
         return True
     if brief.get("date") != local.date().isoformat():
         return local.hour >= MORNING
+    # The news has reversed the lead or a judgment (facts.py).
+    if reversed_ and (current.get("rewrites") or 0) < facts.MAX_REWRITES:
+        return True
+    if local.hour > EVENING:
+        return False
     # A scenario that moved into another likelihood band changes the day's judgments, not just a figure in them,
     # so today's brief is written again rather than only having its percentages updated (brief_odds.py).
     written = current.get("scenarioBands")
@@ -620,9 +688,11 @@ def reserved(models, seconds):
 
 def write_brief(data_dir, models, now, holds, force=False):
     path = data_dir / "ai-brief.json"
-    desk = load_json(data_dir / "desk.json", {})
-    if not due(load_json(path, {}), now, force, scenario_bands(desk), (desk.get("cols") or {}).get("scenarios")):
+    desk, current, store = load_json(data_dir / "desk.json", {}), load_json(path, {}), facts.load(data_dir, now)
+    overtaken = facts.reversed_since(store, "brief", current.get("generatedAt"))
+    if not due(current, now, force, scenario_bands(desk), (desk.get("cols") or {}).get("scenarios"), overtaken):
         return "fresh"
+    models.background = facts.block(store)
     feed = load_json(data_dir / "feed.json", {})
     numbers, market_reports = figures(data_dir, now)
     count = attack_count(feed, load_json(data_dir / "wire-archive.json", {}), now)
@@ -637,7 +707,7 @@ def write_brief(data_dir, models, now, holds, force=False):
             continue
         # A brief without an overview is not published, so once there is enough for one its time is out of reach here.
         try:
-            with reserved(models, OVERVIEW_SECONDS if len(points) >= 8 else 0):
+            with reserved(models, OVERVIEW_SECONDS + 2 * CHECK_SECONDS if len(points) >= 8 else 0):
                 rows, model = draft_section(models, name, about, chosen[name], extra, state,
                                             [sentences(p["t"])[0] for p in points])
             points += rows
@@ -647,16 +717,24 @@ def write_brief(data_dir, models, now, holds, force=False):
             print(f"  {name}: failed ({type(error).__name__}: {str(error)[:200]})")
     if len(points) < 8:
         raise DraftError(f"Only {len(points)} checked points; failed sections: {', '.join(failures) or 'none'}")
-    overview, model = synthesise(models, points, {**context, "keyNumbers": numbers, "upcoming": upcoming(data_dir, now)}, numbers)
+    with reserved(models, OVERVIEW_SECONDS + CHECK_SECONDS):
+        points = second_reading(models, points, store)
+    if len(points) < 6:
+        raise DraftError(f"Only {len(points)} points passed the second reading")
+    with reserved(models, CHECK_SECONDS):
+        overview, model = synthesise(models, points, {**context, "keyNumbers": numbers, "upcoming": upcoming(data_dir, now)}, numbers)
     used.append(model)
-    if len(overview["keyJudgments"]) < 2:
+    check_overview(models, overview, points, context, store)
+    if not overview["keyJudgments"]:
         raise DraftError("The overview failed its checks")
     brief = assemble(points, overview, numbers, now.astimezone(DUBAI).date().isoformat())
     # The scenario odds and their likelihood words come from the desk, the same scale Scenario outlook shows.
     sync_odds(brief, (desk.get("cols") or {}).get("scenarios"))
     model = ", ".join(m for m in dict.fromkeys(used) if m != "no reports")
+    today = (current.get("brief") or {}).get("date") == brief["date"]
+    rewrites = ((current.get("rewrites") or 0) if today else 0) + bool(today and overtaken)
     write_json(path, {"version": 2, "groundingVersion": 1, "generatedAt": iso(now), "model": model, "window": "24h",
-                      "sourceCount": len(brief["sources"]), "brief": brief, "scenarioBands": scenario_bands(desk),
+                      "sourceCount": len(brief["sources"]), "brief": brief, "scenarioBands": scenario_bands(desk), "rewrites": rewrites,
                       "note": "AI-drafted from public reporting. Check the linked sources."})
     words = sum(len(p["t"].split()) + len(p.get("why", "").split()) for s in brief["sections"] for p in s["points"])
     print(f"Deep brief: {len(brief['sections'])} sections, {sum(len(s['points']) for s in brief['sections'])} points, "

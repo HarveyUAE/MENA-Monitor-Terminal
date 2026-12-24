@@ -259,6 +259,7 @@ def numbers_grounded(text, source):
 
 
 def valid_note(raw, event, reports):
+    from ai_drafts import without_dates
     if not isinstance(raw, dict):
         return None
     summary = clean(raw.get("summary"), 1000)
@@ -272,7 +273,7 @@ def valid_note(raw, event, reports):
     # Publisher names (France 24) and the clock cannot substantiate a casualty count.
     source = " ".join([clean(event.get("title"), 300),
                        *(report_text(row, event.get("summary")) for row in reports)])
-    if not (numbers_grounded(summary, source) and numbers_grounded(why, source)):
+    if not all(numbers_grounded(without_dates(text, reports), source) for text in (summary, why)):
         return None
     theatre = raw.get("theatre") if raw.get("theatre") in THEATRES else None
     tag = raw.get("tag") if raw.get("tag") in TAGS else None
@@ -392,7 +393,10 @@ def main(argv=None):
         print("::warning::feed.json unreadable; story notes skipped")
         return 0
     from atomic_io import write_json
+    from fetch_feeds import held_news_urls
+    import facts
     now = now_utc()
+    known = facts.load(Path(args.feed).parent)
     store = load_store(args.notes)
     prune(store, now)
     written = attempted = 0
@@ -401,8 +405,11 @@ def main(argv=None):
         # Save the feed with the notes already written before asking for new ones, in case this run is stopped.
         attach(feed, store)
         write_json(args.feed, feed, separators=(",", ":"), newline=False)
-        written, attempted = write_notes(feed, store, Models(), now)
+        models = Models()
+        models.background = facts.block(facts.load(Path(args.feed).parent, now))
+        written, attempted = write_notes(feed, store, models, now)
     attached = attach(feed, store)
+    facts.mark_notes(feed, known, now, held_news_urls())
     store["updated"] = iso(now)
     write_json(args.notes, store, separators=(",", ":"), newline=False)
     write_json(args.feed, feed, separators=(",", ":"), newline=False)

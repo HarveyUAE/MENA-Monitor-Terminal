@@ -20,7 +20,7 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
-from ai_drafts import (NUMBERS, DraftError, Models, extract_json, iso, load_json, now_utc, parse_time,
+from ai_drafts import (NUMBERS, DraftError, Models, extract_json, iso, load_json, now_utc, parse_time, without_dates,
                        tidy, write_json)
 from digest_quality import independent_sources
 from theatre_merge import canon
@@ -295,7 +295,7 @@ def decide(prior, proposal, rows_by_id, floor, now):
 def grounded(text, rows):
     """Every number in the text must appear in the cited reports."""
     known = {n.replace(",", "") for row in rows for n in NUMBERS.findall(row["title"] + " " + row["note"])}
-    return all(n.replace(",", "") in known for n in NUMBERS.findall(text))
+    return all(n.replace(",", "") in known for n in NUMBERS.findall(without_dates(text, rows)))
 
 
 def optional_fields(proposal, rows_by_id):
@@ -449,6 +449,8 @@ def main():
     if not models.available:
         print("No GEMINI_API_KEY or OPENROUTER_API_KEY set; skipping the shadow level check.")
         return 0
+    import facts
+    models.background = facts.block(facts.load(ROOT / "data", now_utc()))
     try:
         status = run(models, now_utc(), force=args.force, dry_run=args.dry_run, holds=held_news_urls())
     except DraftError as error:

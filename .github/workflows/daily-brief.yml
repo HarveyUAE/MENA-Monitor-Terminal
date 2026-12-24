@@ -5,7 +5,7 @@ name: Deep daily brief
 # If this fails for 14 hours, ai-drafts.yml writes the short brief instead. No Claude task feeds the site.
 on:
   schedule:
-    - cron: "9 1-13 * * *"
+    - cron: "9 1-19 * * *"
   workflow_dispatch:
     inputs:
       force:

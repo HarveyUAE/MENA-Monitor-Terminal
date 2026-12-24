@@ -981,6 +981,12 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .bt-h { margin: 0 0 6px; color: var(--mute); font-weight: 600; font-size: var(--label-size, .6875rem); text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); }
 .bt-h .mute { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .bt-h a { text-transform: none; letter-spacing: 0; font-weight: 500; margin-inline-start: 6px; }
+/* Statements in the daily brief that later reports have overtaken */
+.b-upd { margin: 0 0 12px; padding: 8px 12px; max-width: 76ch; border-inline-start: 3px solid var(--amber); background: color-mix(in srgb, var(--amber) 9%, transparent); }
+.b-upd ul { margin: 0; padding: 0; list-style: none; }
+.b-upd li + li { margin-top: 8px; }
+.b-upd .b-why { margin: 2px 0 0; color: var(--mute); }
+.b-mark { padding: 0 4px; border: 1px solid var(--amber); border-radius: 4px; font-size: .6875rem; font-weight: 600; white-space: nowrap; }
 .bt-bar { display: flex; gap: 4px; block-size: 10px; border-radius: 4px; overflow: hidden; max-inline-size: 40rem; }
 .bt-bar i { display: block; min-inline-size: 6px; }
 .bt-key { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--fs-sm,12px); }

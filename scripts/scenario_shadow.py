@@ -222,6 +222,8 @@ def main():
     if not models.available:
         print("No GEMINI_API_KEY or OPENROUTER_API_KEY set; skipping the shadow scenario review.")
         return 0
+    import facts
+    models.background = facts.block(facts.load(ROOT / "data", now_utc()))
     try:
         status = run(models, now_utc(), force=args.force, dry_run=args.dry_run, holds=held_news_urls())
     except DraftError as error:
