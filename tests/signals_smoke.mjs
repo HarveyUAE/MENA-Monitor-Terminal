@@ -22,7 +22,7 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     let down=true;
-    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
+    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,crossings:{current:162,prior:208,through:time(30).slice(0,10),day:{total:30,inbound:13,outbound:17,to:time(.3)}},rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
     await page.route('**/data/signals.json*',r=>down?r.abort():r.fulfill({json:snapshot}));
     await page.goto(new URL('#signals',base).href);
     await page.click('#osHealth button',{trial:true});
@@ -32,6 +32,9 @@ try {
     await page.waitForSelector(".os-side .portwatch tbody tr");
     assert.match(await page.innerText(".os-side .portwatch"),/Last available/);
     assert.deepEqual(await page.locator(".os-side .portwatch tbody td:last-child").allTextContents(),["—","+20.0%"]);
+    const wide=await page.innerText(".os-side .portwatch .pw-wide");
+    assert.match(wide,/162 crossings in the 7 days to .* and 30 found in the last 24 hours \(13 in, 17 out\)/);
+    assert.match(wide,/not comparable with the table/);
     /* The list re-renders after a route change: wait (up to 5s) for it to settle on n rows, then assert it. */
     const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('#osRows li').length===n,n,{timeout:5000}).catch(()=>{});assert.equal(await page.locator('#osRows li').count(),n)};
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

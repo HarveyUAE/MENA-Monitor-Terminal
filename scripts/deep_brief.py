@@ -30,7 +30,7 @@ from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, loose_figures, without_
 from digest_quality import digest_eligible, family, unattributed_mine
 from brief_odds import band, mismatches, sync_odds
 from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
-from refresh_portwatch import share_of_usual
+from refresh_portwatch import crossings_note, share_of_usual
 from theatre_merge import canon
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -191,6 +191,14 @@ def figures(data_dir, now):
                 numbers.append({"label": "Hormuz transits, week", "value": str(row["current"]),
                                 "change": f"{row['prior']} the week before, to {through.day} {through:%b}" + (f". {share}, AIS signals only" if share else ""),
                                 "url": url})
+    wider = crossings_note(ports, now)
+    if wider:
+        row = ports["crossings"]
+        # The PortWatch figures it must not be set against.
+        apart = [r.get(k) for r in ports.get("rows") or [] if "Hormuz" in str(r.get("name")) for k in ("current", "prior", "usual")]
+        reports.append({"title": f"Hormuz crossings: {wider}", "url": row["url"], "publisher": row["source"],
+                        "time": iso(parse_time(row["through"])), "note": "", "state": False, 
+                        "wider": {"count": row["current"], "apart": apart}})
     return numbers, reports
 
 
@@ -245,6 +253,32 @@ def known_name(name, vocab, allowed):
                or len(p) >= 4 and any(w.startswith(p.lower()[:max(4, len(p) - 3)]) for w in vocab) for p in parts)
 
 
+# Words that set the wider Hormuz count against another: about any week in a normal year anywhere in the line, and a share or
+# another publisher in the sentence that gives it, since a line may also say that oil rose 3%.
+YARDSTICK = re.compile(r"\baverages?\b|\bnormal(?:ly)?\b|\busual(?:ly)?\b|\bPortWatch\b|\bpre-?war\b|\blast year(?:'s|’s)?\b|\ba year (?:ago|earlier)\b", re.I)
+SHARED = re.compile(r"%|\bper\s?cent\b|\bshare\b|\bIMF\b|\bmost (?:ships|vessels|tankers)\b|\bvanish|\b(?:went|gone|going) dark\b|"
+                    r"\btransponders? (?:off|switched)\b", re.I)
+TRACKER = re.compile(r"\btracker\b|\bdata-tracking\b", re.I)
+
+
+def wider_count(sources):
+    """The mark a line's sources carry when one of them is the wider Hormuz count; passed on from a point to the overview."""
+    return next(({"wider": r["wider"]} for r in sources if r.get("wider")), {})
+
+
+def mixes_hormuz_counts(text, cited):
+    """True when a line that gives the wider Hormuz count also gives a PortWatch count, a share or an average. The wider count
+    includes small vessels and has no ordinary year, so no such comparison holds."""
+    wider = wider_count(cited).get("wider")
+    if not wider:
+        return False
+    figures = lambda part: set(re.findall(r"\d+", drafts.DATES.sub(" ", part).replace(",", "")))
+    text = str(text or "")
+    given = [part for part in sentences(text) if str(wider["count"]) in figures(part) or TRACKER.search(part)]
+    return bool(given) and bool(YARDSTICK.search(text) or figures(text) & {str(n) for n in wider["apart"]}
+                                or any(SHARED.search(part) for part in given))
+
+
 def problems(text, refs, sources, allowed=frozenset(), numbers=""):
     """Why a line cannot be published, in words the model can act on. Empty when it is sound."""
     out = []
@@ -277,6 +311,8 @@ def problems(text, refs, sources, allowed=frozenset(), numbers=""):
         out.append("states who carried out an attack as fact, but the reports only suspect it; say 'suspected' or name who says so")
     if any(unattributed_mine(x) for x in sentences(text)):
         out.append("states a mine as the cause, which is one side's claim; say who claims it in the same sentence")
+    if mixes_hormuz_counts(text, [sources[r] for r in refs]):
+        out.append("compares the wider Hormuz count with PortWatch or a normal year; they count different ships, so give it alone")
     if all(sources[r].get("state") for r in refs):
         out.append("rests only on state or partisan outlets")
     return out
@@ -456,7 +492,7 @@ def synthesise(models, points, context, numbers):
     probs = [c["prob"] for s in context["scenarios"] for c in s["cases"] if isinstance(c.get("prob"), (int, float))]
     sets = [{c["prob"] for c in s["cases"] if isinstance(c.get("prob"), (int, float))} for s in context["scenarios"]]
     rows = [{"title": p["t"], "note": f"{p.get('why') or ''} " + evidence_text(range(len(p["sources"])), p["sources"]),
-             "publisher": "", "state": False} for p in points]
+             "publisher": "", "state": False, **wider_count(p["sources"])} for p in points]
     odds = " ".join(f"{p}%" for p in probs)
     earlier = json.dumps(context["previousBrief"], ensure_ascii=False)
     earlier_names = frozenset(re.findall(r"[A-Z][a-zA-Z]+", earlier))
@@ -571,8 +607,8 @@ def second_reading(models, points, store):
 
 def check_overview(models, overview, points, context, store):
     """The same reading for the overview, against the points it cites. Edits `overview` in place."""
-    reports = [{"publisher": p["section"], "title": p["t"], "note": "; ".join(f"{s['publisher']}: {s['title']}" for s in p["sources"][:4])}
-               for p in points]
+    reports = [{"publisher": p["section"], "title": p["t"], "note": "; ".join(f"{s['publisher']}: {s['title']}" for s in p["sources"][:4]),
+                **wider_count(p["sources"])} for p in points]
     odds = " ".join(f"{c['prob']}%" for s in context["scenarios"] for c in s["cases"] if isinstance(c.get("prob"), (int, float)))
     earlier = json.dumps(context["previousBrief"], ensure_ascii=False)
     items = [(key, overview[key][0], [r + 1 for r in overview[key][1]]) for key in ("title", "bottomLine", "change", "onePara") if overview[key][0]]

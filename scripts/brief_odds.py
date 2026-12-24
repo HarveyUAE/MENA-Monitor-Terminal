@@ -18,7 +18,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from refresh_portwatch import share_of_usual
+from refresh_portwatch import crossings_note, share_of_usual
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 DUBAI = timezone(timedelta(hours=4))
@@ -257,11 +257,13 @@ def hormuz_kpi(portwatch, now):
         return None
     when = f"{through.day} {through:%b}"
     share = share_of_usual(row)
+    wider = crossings_note(portwatch, now)
     normal = f" and an average of {row['usual']} a week in {row['usualYear']}" if share else ""
     return {"value": str(row["current"]), "unit": " vessels/week", "label": "Hormuz transits",
             "source": "IMF PortWatch", "url": "https://portwatch.imf.org/", "asOf": through.date().isoformat(),
-            "delta": f"All vessel types, week to {when}, against {row['prior']} the week before{normal}. PortWatch counts "
-                     "ships broadcasting their position, so it can miss transits made with transponders off.",
+            "delta": f"Cargo ships and tankers, week to {when}, against {row['prior']} the week before{normal}. PortWatch counts "
+                     "ships broadcasting their position, so it can miss transits made with transponders off."
+                     + (f" {wider}." if wider else ""),
             "note": f"week to {when}",
             # Shown on the tile: week on week alone, a disrupted strait reads as steady. Ships that have stopped
             # broadcasting are missing from this week's count but not from the reference year, so the tile says so.

@@ -105,6 +105,14 @@
     return { name: String(row?.name || ""), current: cur, prior, pct, dir, text: week };
   }
 
+  /* The independent Hormuz count beside PortWatch: it also finds ships whose signal disappeared on the way. */
+  const wideDay = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
+  function wideCrossings(row, nowMs = Date.now()) {
+    const end = Date.parse(row?.through || "");
+    if (!Number.isSafeInteger(row?.current) || !(nowMs - end < 5 * 864e5)) return "";
+    return `<p class="hub-pw-wide">Hormuz including ships whose signal disappeared on the way: <b>${row.current}</b> crossings in 7 days to ${wideDay.format(end)}. Tugs, yachts and other small vessels are included, so it is not comparable with the count above. <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0)</p>`;
+  }
+
   function buildHoldLabel(levelRow, nowMs = Date.now()) {
     const reasons = arr(levelRow?.reasons);
     const holdText = reasons.find(r => /hold until/i.test(String(r)));
@@ -720,7 +728,7 @@
       <div class="hub-pw-grid">${rows.map(r => {
         const d = formatPortwatchDelta(r);
         return `<div class="hub-pw-cell"><span class="hub-pw-name">${esc(d.name.replace(/\s+Strait$/i, ""))}</span><b>${esc(d.current)}</b><small data-dir="${d.dir}">${esc(d.text)}</small></div>`;
-      }).join("")}</div>`;
+      }).join("")}</div>${wideCrossings(portwatchData?.crossings)}`;
   }
 
   function renderTodayBreakevens() {

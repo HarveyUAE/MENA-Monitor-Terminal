@@ -53,6 +53,53 @@ def share_of_usual(row):
     return f"{'under 1' if now and not share else share}% of {year} average"
 
 
+# PortWatch has to see a ship cross. This independent tracker also counts one that disappears on one side of Hormuz and
+# reappears on the other, so it finds several times more. It includes small vessels and has no ordinary year to compare
+# with, so it is published beside the PortWatch count and never as a share of it. Reuse is under CC BY 4.0 with credit.
+CROSSINGS_PAGE = "https://hormuz.data-tracking.net/"
+CROSSINGS_URL = CROSSINGS_PAGE + "api/crossings/daily?days=17"
+CROSSINGS_DAY_URL = CROSSINGS_PAGE + "api/summary?hours=24"
+
+
+def crossings(daily, summary, now):
+    """Hormuz crossings in the last seven full UTC days, the seven before, and the last 24 hours when that is current."""
+    days = {}
+    for row in daily:
+        day, n = date.fromisoformat(row["day"]), row["count"]
+        if type(n) is not int or not 0 <= n <= 500:
+            raise ValueError("invalid crossing count")
+        days.setdefault(day, 0)
+        if row["direction"] in ("inbound", "outbound"):   # "in_strait" is ships present, not crossings
+            days[day] += n
+    end = now.date() - timedelta(days=1)
+    dates = [end - timedelta(days=i) for i in reversed(range(14))]
+    if any(day not in days for day in dates):
+        raise ValueError("incomplete crossing days")
+    counts = [days[day] for day in dates]
+    out = dict(source="hormuz.data-tracking.net", url=CROSSINGS_PAGE, through=end.isoformat(),
+               prior=sum(counts[:7]), current=sum(counts[7:]), checked=now.isoformat())
+    polled = datetime.fromisoformat(str(summary.get("last_poll")).replace("Z", "+00:00"))
+    total, both = summary.get("total_crossings"), [summary.get("inbound"), summary.get("outbound")]
+    if (summary.get("period_hours") == 24 and timedelta(0) <= now - polled <= timedelta(hours=6)
+            and all(type(n) is int and 0 <= n <= 500 for n in (total, *both)) and total == sum(both)):
+        out["day"] = dict(total=total, inbound=both[0], outbound=both[1], to=polled.isoformat(timespec="seconds"))
+    return out
+
+
+def crossings_note(data, now):
+    """One sentence on the wider count, or "" when it is missing or more than four days old."""
+    row = (data or {}).get("crossings") or {}
+    try:
+        through = date.fromisoformat(row["through"])
+    except (KeyError, TypeError, ValueError):
+        return ""
+    if not isinstance(row.get("current"), int) or not 0 <= (now.date() - through).days <= 4:
+        return ""
+    return (f"{row['source']}, a tracker that also counts ships whose signal disappeared on the way, found {row['current']} "
+            f"crossings in the week to {through.day} {through:%b}. It includes small vessels such as tugs and yachts, so it is not "
+            "comparable with the PortWatch count, and recent days can still rise")
+
+
 def weekly(payload, today):
     series = {key: {} for key in ROUTES}
     for feature in payload["features"]:
@@ -85,6 +132,13 @@ def weekly(payload, today):
 
 def refresh(previous, now, fetch=read):
     result = dict(checked=now.isoformat(), ok=False)
+    try:
+        wider = crossings(json.loads(fetch(CROSSINGS_URL)), json.loads(fetch(CROSSINGS_DAY_URL)), now)
+    except Exception as error:  # A separate source: the PortWatch week stands without it, and its own date shows its age.
+        print("Hormuz crossings unavailable:", type(error).__name__)
+        wider = previous.get("crossings")
+    if wider:
+        result["crossings"] = wider
     try:
         data = weekly(json.loads(fetch(URL)), now.date())
         if data["through"] < previous.get("through", ""):
