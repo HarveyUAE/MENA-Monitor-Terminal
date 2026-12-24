@@ -1,6 +1,160 @@
 {
- "generated": "2026-12-24T09:30:49Z",
+ "generated": "2026-12-24T09:45:46Z",
  "alerts": [
+  {
+   "key": "2f1be64f6a",
+   "eventId": "2f1be64f6a",
+   "title": "UKMTO #268 · Attack · Gulf of Oman",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "OM",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T03:42:22Z",
+   "updated": "2026-12-24T09:44:06Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8"
+  },
+  {
+   "key": "a87bf4ebf1",
+   "eventId": "a87bf4ebf1",
+   "title": "Iraq Says Counter-Drone System Passed Detection and Shoot-Down Trials",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iraq",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T09:40:21Z",
+   "updated": "2026-12-24T09:40:21Z",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9xLUFsLURYZ2hEYmo4enkxS3BkYVJ2ZmRSZFhGWG5QWDV4RW0wTGpCUFduT2MwYXk4WmNpOUdYd2hOSFlQRUZhR3BhX1lLbTFSbXBETXhPWFM1VGpZSlR5YmJGR2wzLThYVkpPLVY5ZDZSUmNnVlNDYUp3aw?oc=5"
+  },
+  {
+   "key": "25128d90dc",
+   "eventId": "5d102dfe32",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Reuters"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "independentCount": 4,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T04:36:40Z",
+   "updated": "2026-12-24T09:40:01Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
+  },
+  {
+   "key": "3293b68c7e",
+   "eventId": "3293b68c7e",
+   "title": "Projectile hits tanker off Oman, causing several casualties",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "OM"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T09:38:38Z",
+   "updated": "2026-12-24T09:38:38Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/projectile-hits-tanker-oman-causing-several-casualties"
+  },
+  {
+   "key": "32faacbbf0",
+   "eventId": "4a15354001",
+   "title": "Third Oil Tanker Targeted by Drone in Iraqi Territorial Waters",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T16:31:55Z",
+   "updated": "2026-12-24T09:37:30Z",
+   "url": "https://www.kurdistan24.net/en/story/962337/third-oil-tanker-targeted-by-drone-in-iraqi-territorial-waters"
+  },
   {
    "key": "0209b578fc",
    "eventId": "0209b578fc",
@@ -31,6 +185,37 @@
    "first": "2026-12-24T09:28:44Z",
    "updated": "2026-12-24T09:28:44Z",
    "url": "https://english.aawsat.com/node/5356385"
+  },
+  {
+   "key": "ad84eb11f2",
+   "eventId": "ad84eb11f2",
+   "title": "Syrian man captured in Israeli raid in Syria, indicted for selling weapons to IDF soldier, who resold them",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "i24NEWS"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T09:24:00Z",
+   "updated": "2026-12-24T09:24:00Z",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQa1Npell6Qk1mLVUxc1JMN0dqeHA2YWZnR0RGTDZyaXVMZlk3cDNUVlhyUEJvRzYtMWZMYnlLay1qa0Uzc3RBS0RBekhkdDNDX1FKc25xOGtRLXYyVVg3NTNxYWg3QW50VnhOSnFPcC1QUjJieDRhbUtVWmJHLW9YME55NHFxMzRscmdqWlNtX3FHYmJkdExqdjF0TW96a0N1LU9vTG9tZDZkR3Uzb2gtMFB6TFdFVHRpNFhGQkt5OG13QzZxdGw4NzF5RWtGUUo3eWJHRmZwa0JyZzR3M0hzNzdmanlTc09OZEZF?oc=5"
   },
   {
    "key": "bc6924d05b",
@@ -64,37 +249,6 @@
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFlxRDlZMjlOSjdmR05KaGtfVnFBdE50bFl3dWZmNlhsVlE3elhLOTBzRUhjazZkS3lNemREOWllTzhBeFdSWFU3d24xWUdsMHNqaWVhMkJqa3FEeGJaUGxyRVRLY3NVTml1Q0RYQjc1TUJMRHJkcWFsNW5hckdsbTRrNFh3bl9sRk1JbjY3ay1YOTMzU3FOMG03eTlEYmM?oc=5"
   },
   {
-   "key": "32faacbbf0",
-   "eventId": "4a15354001",
-   "title": "Third Oil Tanker Targeted by Drone in Iraqi Territorial Waters",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T16:31:55Z",
-   "updated": "2026-12-24T09:10:09Z",
-   "url": "https://www.kurdistan24.net/en/story/962337/third-oil-tanker-targeted-by-drone-in-iraqi-territorial-waters"
-  },
-  {
    "key": "2eea312277",
    "eventId": "2eea312277",
    "title": "Saudi FM Holds Separate Talks with Pakistani, Jordanian Counterparts on Regional Matters",
@@ -125,37 +279,6 @@
    "first": "2026-12-24T09:08:01Z",
    "updated": "2026-12-24T09:08:01Z",
    "url": "https://english.aawsat.com/node/5356378"
-  },
-  {
-   "key": "be5f1f6861",
-   "eventId": "be5f1f6861",
-   "title": "UKMTO #268 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T08:57:20Z",
-   "updated": "2026-12-24T08:57:20Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8"
   },
   {
    "key": "ff1dff8fdc",
@@ -469,7 +592,7 @@
    "url": "https://www.kurdistan24.net/en/story/962443/qatars-state-minister-arrives-in-erbil-to-mediate-between-kurdistan-region-and-baghdad"
   },
   {
-   "key": "25aa874803",
+   "key": "588d3250d4",
    "eventId": "25aa874803",
    "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
    "theatre": "iraq",
@@ -489,7 +612,7 @@
      "The Jerusalem Post",
      "Al Jazeera English"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 5,
     "label": "Corroborated by 5 newsrooms"
@@ -497,7 +620,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-23T16:13:15Z",
+   "first": "2026-12-23T17:15:14Z",
    "updated": "2026-12-24T08:11:20Z",
    "url": "https://www.jpost.com/middle-east/article-919169"
   },
@@ -563,36 +686,6 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=ed9a2ecd-f346-4a54-a27f-215b9c0f043a"
   },
   {
-   "key": "833d85dc03",
-   "eventId": "833d85dc03",
-   "title": "UN Renews African Union Peacekeeping Mission in Somalia as Funding Doubts Linger",
-   "theatre": "nile",
-   "tag": "Markets",
-   "countries": [
-    "SO"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T07:57:22Z",
-   "updated": "2026-12-24T07:57:22Z",
-   "url": "https://english.aawsat.com/node/5356350"
-  },
-  {
    "key": "adaf666f41",
    "eventId": "8f4881db3f",
    "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
@@ -601,25 +694,25 @@
    "countries": [
     "SA",
     "YE",
-    "GB",
     "IR",
-    "OM",
-    "US"
+    "US",
+    "GB",
+    "IL"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Asharq Al-Awsat"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -627,68 +720,6 @@
    "first": "2026-12-23T15:04:37Z",
    "updated": "2026-12-24T07:48:16Z",
    "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
-  },
-  {
-   "key": "7dc25f35a4",
-   "eventId": "7dc25f35a4",
-   "title": "Mellow Christmas with Hormuz tensions, strikes in Yemen and Gaza",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "PS",
-    "SD",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T07:45:04Z",
-   "updated": "2026-12-24T07:45:04Z",
-   "url": "https://www.newarab.com/news/mellow-christmas-hormuz-tensions-strikes-yemen-and-gaza"
-  },
-  {
-   "key": "367f24dd88",
-   "eventId": "367f24dd88",
-   "title": "Libya’s National Oil Corporation (NOC) Chairman to Take Center Stage at Libya Energy & Economic Summit (LEES) 2027 Amid $40B Expansion Strategy",
-   "theatre": "libya",
-   "tag": "Energy",
-   "countries": [
-    "LY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Zawya"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T07:41:00Z",
-   "updated": "2026-12-24T07:41:00Z",
-   "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQX0liV1BzVmFMUk5rS3VWYkFNTVdDdjNyb0xnemJfYm8tc0dnVnFYSjl3NVgtT1htSUxUcnI0TDMyZzNPb2hnelhCakE3dXVoUGtiX2RudXptSWJQazBSc1VFMS1SN2QzTEJrdFRZLUl3SS1zZU1URkpzM1hQSXhzem1UTE41UUNrenpUdEY1c2JSNjUydnhJZVhGWHRxYW1LcGVQbkthazBLS2djUm52QkFZVjY5Z0J2ZjU2M3dtNkd2eU5PSUo1NXBOaXpFblc0eUI1V0dxN1ozdkVlcks0OHpKZ2pLTV92MnFXQU5TaDlyRkdTbTlJNUpHUGZuSzBSdVlJT29hSTZlanFRV0QxZUxpMF8yV3dQUTdvQUY3SXNHTEU1SGFkZE9iSVM?oc=5"
   },
   {
    "key": "5298cf639b",
@@ -721,38 +752,6 @@
    "first": "2026-12-22T19:37:33Z",
    "updated": "2026-12-24T07:16:00Z",
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
-  },
-  {
-   "key": "25128d90dc",
-   "eventId": "5d102dfe32",
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 3,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T04:36:40Z",
-   "updated": "2026-12-24T07:14:38Z",
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
   },
   {
    "key": "8432b03c81",
