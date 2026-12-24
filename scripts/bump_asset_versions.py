@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TAG = re.compile(r'(<(?:script|link)\b[^>]*?\b(?:src|href)=")([^"?#:]+\.(?:js|css))(?:\?v=[^"]*)?(")', re.I)
 
 SCRIPT = re.compile(r'<script\b[^>]*?\bsrc="([^"?#:]+\.js\?v=[^"]*)"', re.I)
-PRELOADS = re.compile(r"(<!-- preload: .*?-->\n).*?(<!-- /preload -->)", re.S)
+PRELOADS = re.compile(r'(<!-- preload: [^\n]*-->\n)(?:<link rel="preload"[^>\n]*>\n)*(<!-- /preload -->)')
 
 
 def digest(path):

@@ -10,10 +10,11 @@
 <script>
 /* Start the shared snapshots before blocking UI scripts. The ordinary loader adopts each response once and keeps its
    normal revalidation policy. The body is read here, because the time limit also ends a download nobody has read yet.
-   45 s: the headline file takes over 8 s at 1 Mbps, and a stopped download shows no headlines at all. */
+   75 s: on a very slow line (0.3 Mbit/s) the headline file needs about 60 s beside the scripts, and a stopped download
+   starts again from nothing. */
 if(!window.claude && /^https?:$/.test(location.protocol) && window.fetch && window.AbortSignal?.timeout){
   window.menaBootRequests=new Map(["data/feed.json","data/desk.json","data/news.json"].map(path=>[
-    path,{at:Date.now(),response:fetch(path,{cache:"no-cache",priority:"high",signal:AbortSignal.timeout(45000)})
+    path,{at:Date.now(),response:fetch(path,{cache:"no-cache",priority:"high",signal:AbortSignal.timeout(75000)})
       .then(async r=>{const body=await r.text();return {ok:r.ok,text:async()=>body}}).catch(()=>null)}
   ]));
 }
@@ -1588,7 +1589,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <!-- preload: written by scripts/bump_asset_versions.py. Chrome does not look ahead for scripts when the security policy is a meta tag. -->
 <link rel="preload" href="country-risk.js?v=64790337" as="script">
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
-<link rel="preload" href="terminal-flow.js?v=43f0dfc9" as="script">
+<link rel="preload" href="terminal-flow.js?v=1d7101fc" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=c5fdb841" as="script">
 <link rel="preload" href="events.js?v=9fe7a046" as="script">
@@ -1643,7 +1644,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 </script>
 <script src="country-risk.js?v=64790337"></script>
 <script src="taxonomy.js?v=11ff3a3f"></script>
-<script src="terminal-flow.js?v=43f0dfc9"></script>
+<script src="terminal-flow.js?v=1d7101fc"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=c5fdb841" defer onerror="this.remove()"></script>
 <script src="events.js?v=9fe7a046" defer onerror="this.remove()"></script>
@@ -3586,7 +3587,8 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
   const asOfMs=Date.parse(score?.asOf||"");
   const hasAsOf=Number.isFinite(asOfMs);
   const cutoffMs=hasAsOf?asOfMs:Date.now()-72*36e5;
-  const liveEvs=arr(window.MenaEvents?.latest?.()).length?arr(window.MenaEvents.latest()):arr(siteFeed?.events);
+  // The ranked list on Today keeps 30 events for all countries together, so a count per country needs the whole wire.
+  const liveEvs=arr(siteFeed?.events).length?arr(siteFeed.events):arr(window.MenaEvents?.latest?.());
   const pulseEvs=liveEvs.filter(ev=>{
     if(Number(ev?.severity||0)<3)return false;
     const t=Date.parse(ev.last||ev.first||"");
@@ -3595,7 +3597,7 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
     return csList.includes(c.id);
   });
   const sinceText=hasAsOf?`since ${fmtD(String(score.asOf).slice(0,10))} assessment`:"in the last 72h";
-  const pulseHtml=`<div class="sc-wire-pulse${pulseEvs.length?" is-active":""}"><span>Live wire</span> · ${pulseEvs.length?`<b>${pulseEvs.length} high-severity ${pulseEvs.length===1?"event":"events"}</b> in ${esc(c.name)} ${esc(sinceText)}`:`No high-severity events in ${esc(c.name)} ${esc(sinceText)}`} · <a href="#wires?country=${esc(c.id)}">View in News →</a></div>`;
+  const pulseHtml=`<div class="sc-wire-pulse${pulseEvs.length?" is-active":""}"><span>Live wire</span> · ${pulseEvs.length?`<b>${pulseEvs.length} high-severity ${pulseEvs.length===1?"event":"events"}</b> in ${esc(c.name)} ${esc(sinceText)}`:liveEvs.length?`No high-severity events in ${esc(c.name)} ${esc(sinceText)}`:siteWireFailed||window.MenaEvents?.failed?.()?"Could not be loaded right now":"Loading…"} · <a href="#wires?country=${esc(c.id)}">View in News →</a></div>`;
   $("profT").textContent=c.name;
   $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div>${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?`<p class="note">${esc(score.method)} · ${esc(score.review?.by)}</p>${reviewLinks(c.reviewSources)}`:""}<div data-travel-advice="${esc(c.id)}"></div>`;fillTravelAdvice(c.id);
   $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");

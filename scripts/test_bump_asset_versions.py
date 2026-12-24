@@ -36,11 +36,15 @@ class BumpTests(unittest.TestCase):
             self.assertEqual(new.count('rel="preload"'), 2)
             self.assertLess(new.index('href="b.js'), new.index('src="a.js'))
             self.assertEqual(bump.rewrite(new, root), (new, []))
+            # A comment that only looks like the start of the list does not take the page between them with it.
+            page = "<!-- preload: another note -->\n<p>Today</p>\n" + new
+            self.assertEqual(bump.rewrite(page, root), (page, []))
 
     def test_every_script_on_the_page_is_preloaded(self):
         html = (bump.ROOT / "index.html").read_text(encoding="utf-8")
         scripts = bump.SCRIPT.findall(html)
         self.assertGreater(len(scripts), 30)
+        self.assertEqual(html.count(' as="script">'), len(scripts))
         for src in scripts:
             self.assertIn(f'<link rel="preload" href="{src}" as="script">', html[:html.index(f'src="{src}"')])
 
