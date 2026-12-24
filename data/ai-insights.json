@@ -1,100 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T14:34:08Z",
- "expiresAt": "2026-12-24T17:34:08Z",
+ "generatedAt": "2026-12-24T16:33:05Z",
+ "expiresAt": "2026-12-24T19:33:05Z",
  "model": "google/gemini-helium",
  "cards": {
   "watch": {
-   "headline": "Iran Friction Spans Israel Handover Dispute, Iraq and Oman",
+   "headline": "Yemen-Saudi clashes and Damascus blast add to regional security risks",
    "what": {
-    "text": "The Jerusalem Post reported Netanyahu ordered IDF Iran-strike prep before handover; Liberman told Zamir to ignore it. Middle East Eye reported three Indian crew injured, two missing in a tanker attack off Oman.",
+    "text": "Yemen Online reports fierce Taiz clashes, Saudi airstrikes on Sanaa and a Houthi claim of attacking a Saudi gas facility; Middle East Eye reports three killed in a Damascus vehicle blast.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "With Al Jazeera English noting Iran-Iraq friction and The Jerusalem Post reporting Macron condemned actions hostile to France in a Pezeshkian call, tensions could widen diplomatic and security risks.",
+    "text": "Escalating fighting in Yemen, a claimed attack on a Saudi gas site and a fatal Damascus blast could widen security risks, disrupt stabilization efforts and stretch regional diplomacy.",
+    "refs": [
+     0,
+     1
+    ]
+   },
+   "watch": {
+    "text": "Watch for official statements on the claimed Saudi gas-facility attack, updates on Taiz and Sanaa clashes, and details on Saudi Arabia's new budget support for Yemen, per Saudi Gazette.",
+    "refs": [
+     0,
+     4
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Oman tanker attack and Hormuz mine claims raise shipping, travel risks",
+   "what": {
+    "text": "Al Jazeera English reports two Indian crew missing off Oman; separately, Iran's military says at least three tankers hit Hormuz mines Thursday. The National reports three Indian sailors injured off Oman.",
     "refs": [
      2,
      3
     ]
    },
-   "watch": {
-    "text": "Watch for any official Israeli response clarifying reported handover-era strike orders and for updated casualty or search counts on the two missing crew from the Oman tanker attack.",
-    "refs": [
-     0,
-     1
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Strait of Hormuz Shipping Costs and Gulf Oil Buffers",
-   "what": {
-    "text": "Forbes Middle East reported uneven gains and rising costs for global shipping firms amid the Strait of Hormuz crisis, while MEES reported Saudi Arabia is rebuilding crude oil inventories.",
-    "refs": [
-     6,
-     4
-    ]
-   },
    "why": {
-    "text": "If Hormuz disruptions persist, higher costs could weigh on trade flows and keep results uneven for shippers, though continuing record Oman oil output reported by MEES may help buffer supply.",
+    "text": "If attacks off Oman or alleged Hormuz mining persist, shipping, crew and energy-transit risks could rise alongside Saudi air disruption as Gulf News notes IndiGo extends its Riyadh suspension to January 15.",
     "refs": [
-     5,
-     6
+     2,
+     5
     ]
    },
    "watch": {
-    "text": "Watch for subsequent MEES reporting on Saudi crude oil inventories and further disclosures from global shipping companies on how the Strait of Hormuz crisis affects costs and gains.",
+    "text": "Watch for independent checks on Iran's Hormuz mine claims, Oman casualty updates, and IndiGo notices on its Riyadh suspension through January 15, plus travel updates from Air India and Akasa.",
     "refs": [
-     4,
-     6
+     2,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.jpost.com/middle-east/article-919294",
-   "title": "Netanyahu ordered IDF to prepare Iran strike before handover, Liberman told Zamir to ignore it",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-24T14:25:59Z"
+   "url": "https://yemenonline.info/special-reports/14978",
+   "title": "Yemen: Fierce Clashes Erupt in Taiz as Saudi Airstrikes Hit Sanaa , Houthis Claim Attack on Saudi Gas Facility",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-24T16:16:50Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/three-indian-crew-members-injured-two-missing-tanker-attack-oman",
-   "title": "Three Indian crew members injured, two missing in tanker attack off Oman",
+   "url": "https://www.middleeasteye.net/news/three-people-killed-vehicle-explodes-syria-damascus",
+   "title": "Three killed after vehicle explodes in Syrian capital Damascus",
    "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-24T13:59:52Z"
+   "publishedAt": "2026-12-24T16:10:27Z"
   },
   {
-   "url": "https://www.aljazeera.com/features/2026/12/24/from-shareholder-to-mere-neighbour-why-iran-is-lashing-out-at-iraq?traffic_source=rss",
-   "title": "From ‘shareholder’ to mere neighbour? Why Iran is lashing out at Iraq",
+   "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
+   "title": "Two Indian crew missing after tankers struck off Oman coast",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-24T13:54:46Z"
+   "publishedAt": "2026-12-24T16:04:11Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE56ZDFUZnNlMEFMYmNac2FXZlRweW84VW1KamZsazNnNzQ0MDcwSkE0M3VhUnhGeHg4Q3F6cXpLdmhRc3dmbWFpRWQ4OHFnY2FoZk9TVi0waWRJcllBc0VJ?oc=5",
-   "title": "Emmanuel Macron speaks with Iran's Pezeshkian, condemns actions hostile to France",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-24T13:53:26Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/24/three-indian-sailors-injured-in-attack-on-tanker-off-oman/",
+   "title": "Three Indian sailors injured in attack on tanker off Oman",
+   "publisher": "The National",
+   "publishedAt": "2026-12-24T15:48:10Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRjNPeWd2aF84Q05JQVFQbmdfYUllb2xnTFk2SnZoWmlCVjNWZGJySnV5V1hjQ1RlbTJWWGIzQlAzcmUzaW45d1ZUQXRVSVk2d1diTmw1Q29ScmVyNXFYT1RiS1pEOU1RdU9rMXprTWdNRjlwLXZnTlQ2MkdXd0U2a0QxcHZ6cDAxaDQ4ZzVOZERCZUVoczVNMldnb3pWRlFsMFBGSk44ZGY2WGFBQ2ZVWV8wTDdjX1VEbzRhYWFYS1dxd1NIZEY5OFVGTmVBUWpXMFE?oc=5",
-   "title": "Saudi Arabia Rebuilds Crude Oil Inventories",
-   "publisher": "MEES (via Google News)",
-   "publishedAt": "2026-12-24T13:24:31Z"
+   "url": "https://saudigazette.com.sa/article/667200/saudi-arabia/al-alimi-lauds-saudi-arabias-new-budget-support-for-yemen",
+   "title": "Al-Alimi lauds Saudi Arabia’s new budget support for Yemen",
+   "publisher": "Saudi Gazette",
+   "publishedAt": "2026-12-24T14:46:43Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUWkxWW5yOEY1RGswM3IwQ3lNN0VDNjF3TkIwWlltNU1SSU80ejR0ZDVxeU9UNmVQNjFEd1pRNnQ2OXBPdmR1X1FVMnJVZVFQYkJEX3RmZG1Cbi03WFM4dVhNUFNueFNNWDdPREhhYXdyUHdONWQ0RmZfUlJLVFNuU25wQ3BfYld6UGNxMlBHZF9iaGRIOVVGaVBwTmdhTUtPNUszcUxBSXEyUFAyYm53dzFjZk5RNXVtdk1tOHNoSzlIYmhBNWVB?oc=5",
-   "title": "Oman's Record Oil Production Run Continues",
-   "publisher": "MEES (via Google News)",
-   "publishedAt": "2026-12-24T13:24:27Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNdmlXR3ZRT1NwQk5fQk1PY1Q1ZDZZM2JMaFNGSDFuY0dkTC1Cak1BaFdoNS1UT29XU0RZUXhQdnZPaERadXZySDNWVUtLQW9UbE9EcmdtNGV2TXVsOG9MUzBOVFVGRWxiSEtSLXNuYy1BVUNFamtVVDV2TXlLTWVtS2dZaGIzbkRNTEJxbUdGblhxNFFnQTFUVDFmdWdQTGNpNUpPRkp2RkhQa3pjZlE2UnJmdzVOc0pXR0RuTk51UWE4dXdqcXNiYndwTmEwaW5pSVJvcWZudlI2Q3k5VVZDbG9oUGFicGk3X09DdmRoVXhYN01xbFQ2aA?oc=5",
-   "title": "Strait Of Hormuz Crisis: Uneven Gains And Rising Costs For Global Shipping Companies",
-   "publisher": "Forbes Middle East (via Google News)",
-   "publishedAt": "2026-12-24T13:01:06Z"
+   "url": "https://gulfnews.com/business/aviation/indigo-extends-riyadh-flight-suspension-until-january-15-latest-saudi-travel-updates-from-air-india-akasa-1.500795373",
+   "title": "IndiGo extends Riyadh flight suspension until January 15: Latest Saudi travel updates from Air India, Akasa",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-24T14:15:21Z"
   }
  ]
 }
