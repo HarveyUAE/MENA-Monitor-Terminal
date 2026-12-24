@@ -6,6 +6,13 @@ import {chromium} from "playwright";
 
 const base=new URL(process.argv[2]||"http://localhost:8765/");
 const feed=JSON.parse(readFileSync(new URL("../data/feed.json",import.meta.url)));
+// Where a story is filed: its event takes the theatre most of its reports share, so a story listed under Hormuz
+// for one report can be filed elsewhere.
+const filedUnder=href=>{
+  const url=decodeURIComponent(href.replace("#event/wire/","")),report=feed.items.find(x=>x.url===url);
+  assert(report,"the opened story is in the feed: "+href);
+  return feed.events.find(e=>e.key===report.eventKey)?.theatre||report.theatre;
+};
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try {
   for(const width of [1440,390]){
@@ -49,8 +56,9 @@ try {
     assert(dates.length);
     assert.deepEqual(dates,[...dates].sort((a,b)=>b-a));
     await page.evaluate(()=>document.dispatchEvent(new Event("mena:feed-updated")));
-    await page.click("#theatrePanel .tp-story[href^='#event/']");
-    await page.waitForSelector(".rd-links a[href='#theatres/hormuz/news']");
+    const story=page.locator("#theatrePanel .tp-story[href^='#event/']").first(),filed=filedUnder(await story.getAttribute("href"));
+    await story.click();
+    await page.waitForSelector(`.rd-links a[href='#theatres/${filed}/news']`);
     // Beside the page the story opens as a side card; under the sheet it opens its own page.
     if(width>=1280)await page.click("#storyReaderClose");
     else await page.goBack();
