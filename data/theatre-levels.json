@@ -2,12 +2,12 @@
  "version": 1,
  "method": 3,
  "mode": "shadow",
- "generatedAt": "2026-12-23T21:15:38Z",
+ "generatedAt": "2026-12-24T03:15:40Z",
  "model": "google/gemini-flash-latest",
  "summary": {
   "agree": 7,
-  "higher": 0,
-  "lower": 4,
+  "higher": 1,
+  "lower": 3,
   "unassessed": 0
  },
  "theatres": {
@@ -23,14 +23,14 @@
    "reasons": [
     "held at 4: criterion last met 2026-12-23, hold until 2026-12-28"
    ],
-   "criterion": "Repeated security incidents including a projectile strike on a terminal alongside domestic terror plots were met with policy and security reactions while energy flows continue.",
+   "criterion": "A tanker alongside Saudi Arabia's Jizan oil terminal and an anchorage within the UAE were struck by projectiles, alongside foiled terror plots in Kuwait, meeting the criterion for repeated security incidents while trade continues.",
    "refs": [
     {
-     "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-     "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/",
-     "publisher": "Doha News",
-     "publishedAt": "2026-12-23T08:08:57Z",
-     "grade": "B3"
+     "title": "UKMTO #249 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=9b832677-04d3-458c-b91e-2cb9421e22d5",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-17T16:57:56Z",
+     "grade": "A1"
     },
     {
      "title": "UKMTO #260 · Attack · Southern Red Sea",
@@ -49,10 +49,10 @@
    ],
    "trend": "up",
    "flag": "alert",
-   "line": "A tanker was struck at Saudi Arabia's Jizan oil terminal, a Qatari LNG carrier was hit, and Kuwait thwarted a terror plot targeting a vital facility, according to UKMTO, Doha News, and Khaleej Times.",
+   "line": "Gulf energy hubs face repeated incidents after strikes hit a tanker at Jizan terminal and Fujairah anchorage, per UKMTO, while Kuwait foils terror plots, per Khaleej Times.",
    "gulf": {
     "channel": "security",
-    "text": "Further strikes on terminals or domestic infrastructure could disrupt Gulf energy export operations and prompt heightened state security alerts."
+    "text": "Direct hits on Gulf port infrastructure or terminals could disrupt regional energy loadings and spike domestic security posture across the GCC."
    },
    "published": 4,
    "floor": 0
@@ -69,8 +69,15 @@
    "reasons": [
     "criterion 4 met"
    ],
-   "criterion": "Repeated strikes on commercial vessels across multiple days disrupted shipping operations and triggered charter disputes.",
+   "criterion": "Sustained armed violence and repeated strikes on shipping inside the Strait of Hormuz and Gulf of Oman approaches across multiple days are disrupting regional maritime trade and bunkering.",
    "refs": [
+    {
+     "title": "UKMTO #263 · Advisory · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-22T21:22:05Z",
+     "grade": "A1"
+    },
     {
      "title": "UKMTO #262 · Attack · Gulf of Oman",
      "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda",
@@ -86,33 +93,26 @@
      "grade": "A1"
     },
     {
+     "title": "UKMTO #249 · Attack · Gulf of Oman",
+     "url": "https://www.ukmto.org/recent-incidents?incident=9b832677-04d3-458c-b91e-2cb9421e22d5",
+     "publisher": "UKMTO",
+     "publishedAt": "2026-12-17T16:57:56Z",
+     "grade": "A1"
+    },
+    {
      "title": "Shipowners refuse Fujairah orders as Iranian attacks trigger charter disputes",
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUVBQYmVWVU5ONGZHQ0M3akh2dUFqM2pXSTdLeXZ2ekNhdG1mWVhuT2F4N21kYlNQUUNpakdUandkVmM4UlEwaHJQVk1lY3BBeGNtNFB1UVdodk1Gd2JXdE8tMDNOWkhHNTFVVFdMT1hfZV9ZV3pTalR3WEhINnJ1UzF2TV9hTkhPZjU2RkVVbFphUkM0NVBBc1Y3dFhtWTVMeUlFYmtDQnQ1YzFyWWhLV05SLTk?oc=5",
      "publisher": "Lloyd's List (via Google News)",
      "publishedAt": "2026-12-23T15:37:56Z",
      "grade": "B3"
-    },
-    {
-     "title": "UKMTO #265 · Attack · Southern Arabian Gulf",
-     "url": "https://www.ukmto.org/recent-incidents?incident=4c2446db-a24f-4a19-b632-f142d30e3ae3",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-23T12:09:58Z",
-     "grade": "A1"
-    },
-    {
-     "title": "UKMTO #257 · Attack · Strait of Hormuz",
-     "url": "https://www.ukmto.org/recent-incidents?incident=d7bf1f76-893b-48da-a2a3-91cb46833e9f",
-     "publisher": "UKMTO",
-     "publishedAt": "2026-12-21T00:38:53Z",
-     "grade": "A1"
     }
    ],
    "trend": "up",
    "flag": "alert",
-   "line": "Commercial and LNG tankers have been repeatedly struck by projectiles across the Strait of Hormuz and Gulf of Oman, prompting shipowners to refuse orders, according to UKMTO and Lloyd's List.",
+   "line": "Commercial vessels face repeated projectile strikes across Hormuz and the Gulf of Oman, prompting shipowners to refuse Fujairah calls, per UKMTO and Lloyd's List.",
    "gulf": {
     "channel": "shipping",
-    "text": "If tanker strikes persist across key shipping straits, Gulf states could face severe maritime export delays and surging insurance premiums."
+    "text": "Escalating tanker attacks in the Strait of Hormuz and Gulf of Oman threaten to halt Gulf crude and LNG maritime transit and inflate shipping costs."
    },
    "published": 4,
    "floor": 4
@@ -121,16 +121,30 @@
    "level": 4,
    "since": "2026-12-23T14:13:13Z",
    "lastMet": {
-    "1": "2026-12-23T15:43:28Z",
-    "2": "2026-12-23T15:43:28Z",
-    "3": "2026-12-23T15:43:28Z",
+    "1": "2026-12-24T02:24:41Z",
+    "2": "2026-12-24T02:24:41Z",
+    "3": "2026-12-24T02:24:41Z",
     "4": "2026-12-23T15:43:28Z"
    },
    "reasons": [
-    "criterion 4 met"
+    "held at 4: criterion last met 2026-12-23, hold until 2026-12-28"
    ],
-   "criterion": "A blockade and sanctions remain in force, severely disrupting the country's oil exports and energy revenues.",
+   "criterion": "Iran is navigating an ongoing international security crisis and sanctions enforcement while trading threats with the US and repressing domestic unrest without active war on its own territory in the reports.",
    "refs": [
+    {
+     "title": "Iran: Repression intensifies a year after protest crackdown",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169062",
+     "publisher": "UN News",
+     "publishedAt": "2026-12-23T12:00:00Z",
+     "grade": "A2"
+    },
+    {
+     "title": "OFFICE OF FOREIGN ASSETS CONTROL Executive Order 13846 of August 6, 2018 (“Reimposing Certain Sanctions with Respect to Iran G",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4yN19JTXg1YzJwbUljYTR4M0tiN2FKZy1LeUhEZUlXQ2EzR3l1UldHelJCV3l2QllBYkhGQzk4ajROQkpUOW85ZktackJSRUQ4SmNrRVBEbjQ0WUVJYXJIXzgtMG8?oc=5",
+     "publisher": "OFAC (via Google News)",
+     "publishedAt": "2026-12-18T20:07:19Z",
+     "grade": "A1"
+    },
     {
      "title": "Sanctioning Iran’s Trade in Petroleum Products and Petrochemical Products",
      "url": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/sanctioning-irans-trade-in-petroleum-products-and-petrochemical-products/",
@@ -139,26 +153,19 @@
      "grade": "A2"
     },
     {
-     "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB1YTg2MmM1cHNFTERhU1o5OXRST2FtNERNNWJCb3E0MFhGckFrNlR3YzFxZzR3UENHcUJnSlFXTDVaenZxWnpxNHltRjAtS1Nhc21Od3laUFNzbE9pX3huT29oOXJDY1cyczdpU3BUeV9maWJLYllVQlVBVlE1OXc?oc=5",
-     "publisher": "The New York Times (via Google News)",
-     "publishedAt": "2026-12-23T15:43:28Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Iran's new oil minister wins record backing as war, blockade squeeze revenues",
-     "url": "https://amwaj.media/en/media-monitor/irans-new-oil-minister-wins-record-backing-as-war-blockade-squeeze-revenues",
-     "publisher": "Amwaj.media",
-     "publishedAt": "2026-12-23T15:31:13Z",
+     "title": "Trump threatens to ‘finish off’ Iran, says Tehran regime is ‘at the end of the line’",
+     "url": "https://gulfnews.com/world/mena/trump-threatens-to-finish-off-iran-says-tehran-regime-is-at-the-end-of-the-line-1.500794580",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-24T02:24:41Z",
      "grade": "B3"
     }
    ],
    "trend": "flat",
    "flag": null,
-   "line": "Iran's petroleum revenues and oil exports remain squeezed by an ongoing U.S. blockade and economic sanctions, according to The New York Times and Amwaj.media.",
+   "line": "Washington maintains sanctions on Iranian petroleum while Trump issues warnings, as authorities prepare to crack down on domestic protests, per State Department and Gulf News.",
    "gulf": {
     "channel": "energy",
-    "text": "Prolonged blockade of Iranian crude could increase reliance on Gulf producers to offset regional export shortfalls."
+    "text": "Renewed military confrontation with Iran or disrupted Iranian oil flows could trigger abrupt volatility in global energy markets."
    },
    "published": 4,
    "floor": 0
@@ -174,9 +181,9 @@
     "5": "2026-12-23T19:50:40Z"
    },
    "reasons": [
-    "criterion 5 met"
+    "held at 5: criterion last met 2026-12-23, hold until 2026-12-28"
    ],
-   "criterion": "Fighting and strikes inside Iraqi waters across multiple days halted the country's oil exports.",
+   "criterion": "Repeated drone and projectile attacks targeting tankers off Basra and Al Faw have disrupted Iraq's oil exports, meeting the criteria for sustained strikes disrupting trade flows.",
    "refs": [
     {
      "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
@@ -209,10 +216,10 @@
    ],
    "trend": "up",
    "flag": "alert",
-   "line": "Iraq halted oil exports following repeated projectile strikes on tankers near Basra oil terminals over multiple days, according to UKMTO and Al Jazeera.",
+   "line": "Iraq halts oil exports following repeated drone and projectile attacks against commercial tankers near Basra and Al Faw, per Al Jazeera and UKMTO.",
    "gulf": {
     "channel": "energy",
-    "text": "The halt of Iraqi exports could force neighboring Gulf producers to boost crude output to cover supply deficits."
+    "text": "A prolonged halt of southern Iraqi crude exports would reduce regional supply, potentially pressuring Gulf producers to adjust output quotas."
    },
    "published": 5,
    "floor": 0
@@ -221,15 +228,22 @@
    "level": 3,
    "since": "2026-12-23T14:13:13Z",
    "lastMet": {
-    "1": "2026-12-23T16:56:28Z",
-    "2": "2026-12-23T16:56:28Z",
-    "3": "2026-12-23T16:56:28Z"
+    "1": "2026-12-23T22:53:22Z",
+    "2": "2026-12-23T22:53:22Z",
+    "3": "2026-12-23T22:53:22Z"
    },
    "reasons": [
     "criterion 3 met"
    ],
-   "criterion": "A live security and political crisis persists with road closures paralyzing the capital alongside airstrikes inside national territory.",
+   "criterion": "Hezbollah supporters are executing widespread roadblocks and protests paralyzing Beirut and airport access in a live political crisis, while trade and capital struggle on.",
    "refs": [
+    {
+     "title": "Hezbollah supporters block Beirut roads as protests ramp up",
+     "url": "https://gulfnews.com/world/mena/hezbollah-supporters-block-beirut-roads-as-protests-ramp-up-1.500793822",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-23T22:53:22Z",
+     "grade": "B3"
+    },
     {
      "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
      "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero",
@@ -245,44 +259,45 @@
      "grade": "B3"
     },
     {
-     "title": "Israel Says it Hit Hezbollah Arms Storage Site in Bekaa",
-     "url": "https://english.aawsat.com/node/5355986",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-23T11:55:32Z",
+     "title": "Hezbollah steps up anti-government protests in Lebanon",
+     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-steps-anti-government-protests-lebanon",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-23T12:46:35Z",
      "grade": "B3"
-    },
-    {
-     "title": "Hezbollah supporters block roads in escalated anti-government protests in Beirut",
-     "url": "https://www.france24.com/en/middle-east/20261223-hezbollah-supporters-block-roads-in-escalated-anti-government-protests-in-beirut",
-     "publisher": "France 24",
-     "publishedAt": "2026-12-23T08:10:13Z",
-     "grade": "B2"
     }
    ],
    "trend": "up",
-   "flag": "alert",
-   "line": "Hezbollah supporters have paralyzed Beirut and disrupted airport access with widespread roadblocks, while Israel struck a Bekaa arms facility, according to BBC News and Asharq Al-Awsat.",
+   "flag": null,
+   "line": "Pro-Hezbollah demonstrations and roadblocks paralyze traffic in Beirut and disrupt airport access amid a deepening political standoff, per BBC News and Al-Monitor.",
    "gulf": {
     "channel": "security",
-    "text": "Unrest or institutional collapse in Lebanon could destabilize regional diplomacy and draw Gulf states into crisis management."
+    "text": "Severe political and institutional collapse in Lebanon could destabilize regional alignments and reignite border conflicts involving regional actors."
    },
    "published": 4,
    "floor": 0
   },
   "levant": {
-   "level": 4,
-   "since": "2026-12-23T14:13:13Z",
+   "level": 5,
+   "since": "2026-12-24T03:15:40Z",
    "lastMet": {
-    "1": "2026-12-23T14:39:51Z",
-    "2": "2026-12-23T14:39:51Z",
-    "3": "2026-12-23T14:39:51Z",
-    "4": "2026-12-23T13:59:39Z"
+    "1": "2026-12-24T00:23:04Z",
+    "2": "2026-12-24T00:23:04Z",
+    "3": "2026-12-24T00:23:04Z",
+    "4": "2026-12-24T00:23:04Z",
+    "5": "2026-12-24T00:23:04Z"
    },
    "reasons": [
-    "held at 4: criterion last met 2026-12-23, hold until 2026-12-28"
+    "criterion 5 met"
    ],
-   "criterion": "Repeated military strikes and security raids were reported inside the theatre while regional trade and gas flows continue.",
+   "criterion": "War continues inside Gaza with Israeli airstrikes killing people on multiple separate days over the past week, alongside active operations in the West Bank.",
    "refs": [
+    {
+     "title": "Five said killed in strikes across Gaza on Wednesday",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPY2lPakJkM0FQaVIwc1RoNTNqZTI1akZlNTFOZmtuWkR0UU04bVFLRFI2Ri1nX2huMEs4V29RR3NWWmp1RklXSFJPOHNFYzVkTUJRRUhsTlk3QW9OTVJ6NkZOaHpGWEl2RGtsT21iam5XbGlYSW1mUHZiY3c4Q3RXc3pQczZ0TjFpcFJB0gGQAUFVX3lxTE4wc0hPV2FwNXR6ZkExekNtVDd6aG1qTkxGWF80cG9vczFQT21BOGk3UTFLZms5OEFScnR3OHJnckZhd2VwQm1WVG5CSzVSWGZBdy10aDlkSFRVaWVsUlVZNFRfdVk0UFpLSXA2NS01T19tVjA1bGV3aGFndFRPSXdhLWdhMmc5cnExaTRfbTd4Mw?oc=5",
+     "publisher": "The Times of Israel (via Google News)",
+     "publishedAt": "2026-12-24T00:23:04Z",
+     "grade": "B3"
+    },
     {
      "title": "Israeli strikes kill five people in Gaza, health ministry says",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSkNiTVB6bUF0bjRXUVp2aXluREZqR2NpQ243Mk5ZRzl4aGxxOXZyWWZIQnRDV1pnQWsxZlJRTFItRFJUSzZnSHVudE9ZTFpSSWpXb1NkdV94eTBGZEgyTWZhZmFKMG4xNVdyOUVVdU1ja3M5V3FhY0tOUi1FVTV2cFo4dm5GYVVDa09vWnUxY0tSTVdTSVR3X2l0UXh3ckczeUREZHRKVlI5YWNLdFRBeHhR?oc=5",
@@ -298,19 +313,19 @@
      "grade": "B3"
     },
     {
-     "title": "Israeli forces intensify occupied West Bank raids, arrest dozens",
-     "url": "https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-23T12:42:18Z",
-     "grade": "B3"
+     "title": "Worsening conditions in Gaza, West Bank require $4.6 billion in aid: UN",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169046",
+     "publisher": "UN News",
+     "publishedAt": "2026-12-22T12:00:00Z",
+     "grade": "A2"
     }
    ],
    "trend": "flat",
-   "flag": "alert",
-   "line": "Israeli strikes killed people across Gaza and security forces intensified arrest raids in the West Bank, according to Reuters, The Times of Israel, and Al Jazeera.",
+   "flag": null,
+   "line": "Israeli airstrikes kill multiple people across Gaza as UN officials warn humanitarian conditions require billions in urgent aid, per Reuters and UN News.",
    "gulf": {
     "channel": "security",
-    "text": "Escalating combat in Gaza could heighten regional diplomatic tensions and complicate Gulf security coordination."
+    "text": "Persistent fighting in Gaza risks expanding wider regional confrontation, drawing in allied regional factions against Gulf interests."
    },
    "published": 4,
    "floor": 0
@@ -319,15 +334,22 @@
    "level": 3,
    "since": "2026-12-23T14:13:13Z",
    "lastMet": {
-    "1": "2026-12-22T15:46:30Z",
-    "2": "2026-12-22T15:46:30Z",
-    "3": "2026-12-22T15:46:30Z"
+    "1": "2026-12-23T23:14:00Z",
+    "2": "2026-12-23T23:14:00Z",
+    "3": "2026-12-23T23:14:00Z"
    },
    "reasons": [
-    "held at 3: criterion last met 2026-12-22, hold until 2026-12-27"
+    "criterion 3 met"
    ],
-   "criterion": "Political tensions and institutional disputes escalated over military leadership without affecting energy flows or trade.",
+   "criterion": "The country remains locked in a live political crisis with rival parliaments disputing eastern military leadership appointments, even as the Al-Hamada-AZ Zawiya pipeline reopens.",
    "refs": [
+    {
+     "title": "Libya reopens Al-Hamada–AZ Zawiya oil pipeline, resumes operations",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbEtzeFB4bkhmbnFzUkhLYTdnemw0OEQxV0UtUkVYbEg1X1hnWHQxTGVZbU5YYXpmWEQzaDZhNFlKMmFsQkVzTEFhQ25OX2ZCZWJoMHJ6YzBIUmdObEJmRm0tODdtZnVKeWJ4cXZmUFNpTVEtQXhFUWphaFIxZ3l3ZlZ4a0FXdUVHR19Dalp3eWRfV2lTS0p5RXpNTXUxajZIeGpmZnl5WWMxcV9hM3c?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2026-12-23T23:14:00Z",
+     "grade": "B3"
+    },
     {
      "title": "Libya's Tripoli parliament rejects rival chamber's appointment of army chief",
      "url": "https://www.al-monitor.com/originals/2026/12/libyas-tripoli-parliament-rejects-rival-chambers-appointment-army-chief",
@@ -336,43 +358,51 @@
      "grade": "B3"
     },
     {
-     "title": "Deal to unify Libya after 15 years of east-west division falters over incendiary report",
-     "url": "https://www.theguardian.com/world/2026/dec/22/deal-unify-libya-after-15-years-east-west-division-falters-incendiary-report",
-     "publisher": "The Guardian",
-     "publishedAt": "2026-12-22T08:00:03Z",
+     "title": "Saddam Haftar to take over as Libya's eastern military chief, cementing family hold on power, official says",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObXlXMFJzcFZ5YzJ0WTRKWl9XZzBYaUM2R3d4RkdHbDc1OUlrZ0FhRm8xVnM4RnJZVE8yeHF3aXpZcUlUbW1jU29rZnlpMmh1ek9FQ0x2SHdfZnVOa1g0b0E5XzZrS2lnY0UwM2wxYlp3d2pMcHp1OThEZHpMLU0zRk43c0dJbkpHSDBNQmJzMF95NGJtVjJpS3p3SlJPSWZqMGdaRGltU1VfamgzSWhiMVowMlpMMjVxTU40WERINUZBX0JEa3FiVg?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-21T21:54:14Z",
      "grade": "B3"
     },
     {
-     "title": "Libya’s Highway to 2 Million Barrels per Day (BPD) Opens New Frontiers for Oil and Gas Investment",
-     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNVVVXRVFrODhQV0YtVjhySTdpdE1aQnNOekY1eVRVUjEzc3BTazRSdF9MQTZialJxVFhhNkZDZ2xReG1QMXFHYzAyazVTR29hYWMzQ3cySUxCN05IUzZFdVdkREVzcy0tdGtEb21xdGFScXJOb0ZueGNXTk5BQklydGR4Z0JXbW1FNWMxb2lIN2d6ckJSRVJNN1dYWDRpZGhKRmJvSXdlTVgwX2NVVUJhNUxOempCaTZKZ1phSGh0b0cxOTg4ZUVIZjI5WGpDNmsyejRKbHZwVXh5bmMtdHo5azhYMFZ0OXFTS0p3eUF4RWJ0dVB6SHc?oc=5",
-     "publisher": "Zawya (via Google News)",
-     "publishedAt": "2026-12-21T14:41:00Z",
+     "title": "Libya's Khalifa Haftar cements family rule in east with handover to son",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVHBlZkdqSW1yTjlfR001dDkybmZxLWYyQnR4TzlfLXBZUURGYUo4dHFtQkdCR2Q2VWNCcDdEaDJXTG0weDZzQS1IallPajVoRHBycDFiaFRpQ1hpYWpGc1VUWmdKUUNXeE1FTjhna2ZFd1JRdXBURnd0UktvNVZaSXYtdjJXUkVHa2V6dEJsQzgtNk9aTG5MOFFhTnZUdWdnNHBMT2UxcnVQc19qNVJvWFphUQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-21T17:56:42Z",
      "grade": "B3"
     }
    ],
    "trend": "flat",
    "flag": null,
-   "line": "Tripoli's parliament rejected the rival eastern assembly's appointment of Saddam Haftar as army chief as unification efforts stalled, according to Al-Monitor and The Guardian.",
+   "line": "Tripoli rejects eastern military command appointments as Libya reopens the Al-Hamada-AZ Zawiya pipeline, per Al-Monitor and Arab News.",
    "gulf": {
     "channel": "energy",
-    "text": "Renewed political fracture in Libya could threaten Mediterranean oil production, indirectly supporting demand for Gulf crude."
+    "text": "Instability in Libyan oil production could cause erratic supply swings, indirectly impacting Mediterranean crude balances."
    },
    "published": 3,
    "floor": 0
   },
   "nile": {
-   "level": 1,
-   "since": "2026-12-23T14:13:13Z",
+   "level": 2,
+   "since": "2026-12-24T03:15:40Z",
    "lastMet": {
-    "1": "2026-12-23T17:49:23Z"
+    "1": "2026-12-23T17:49:23Z",
+    "2": "2026-12-23T17:49:23Z"
    },
    "reasons": [
-    "criterion 1 met"
+    "criterion 2 met"
    ],
-   "criterion": "No material security or political disruptions occurred, with international mandates and financial issuances proceeding normally.",
+   "criterion": "The theatre experiences rising regional diplomatic tensions between Ethiopia and Sudan alongside domestic political updates, without material armed conflict inside its covered territory.",
    "refs": [
     {
-     "title": "Security Council Extends African Union Support and Stabilization Mission in Somalia For One Year, Unanimously Adopting Resolution 2847 (2026)",
+     "title": "Security Council LIVE: Drones, displacement and a widening war in Sudan",
+     "url": "https://news.un.org/feed/view/en/story/2026/12/1169038",
+     "publisher": "UN News",
+     "publishedAt": "2026-12-21T12:00:00Z",
+     "grade": "A2"
+    },
+    {
+     "title": "Security Council Extends African Union Support and Stabilization Mission in Somalia for One Year, Unanimously Adopting Resolution 2847 (2026)",
      "url": "https://press.un.org/en/2026/sc16556.doc.htm",
      "publisher": "UN Press",
      "publishedAt": "2026-12-23T17:49:23Z",
@@ -384,21 +414,14 @@
      "publisher": "Gulf Business",
      "publishedAt": "2026-12-23T06:35:32Z",
      "grade": "B3"
-    },
-    {
-     "title": "Ethiopia settles exchange offer for its $1 billion Eurobond",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUEpjTVl2SEVvT3NBckhwSFRfdHd4Q19ISVNCSmRKb09fX3VfNVdWcHpMRmxLY21FeFFUMjdJdGhuMF9TNDdqRVBNbGc5b2VrSzBZRHo3a1dodWlERlVNSjhQdEVxUzkwelpwY3dmS0ZFMWgyLUhxTFRvbno5TlhoM1JfZjBqRVJESVB1S3gyOF92U3V6ZUU3aktnMU9DZWww?oc=5",
-     "publisher": "Zawya (via Google News)",
-     "publishedAt": "2026-12-21T13:53:00Z",
-     "grade": "B3"
     }
    ],
    "trend": "flat",
    "flag": null,
-   "line": "The UN Security Council extended the African Union mission in Somalia, while Egypt completed a share offering and Ethiopia settled a Eurobond offer, report UN Press and Zawya.",
+   "line": "UN warns of rising border tensions between Ethiopia and Sudan as the Security Council extends the Somalia mission mandate, per UN News and UN Press.",
    "gulf": {
-    "channel": "capital",
-    "text": "Economic stabilization across Nile states could facilitate cross-border investment and trade opportunities for Gulf sovereign funds."
+    "channel": "security",
+    "text": "Heightened instability in the Horn of Africa could threaten maritime security corridors along the southern approaches to the Red Sea."
    },
    "published": 3,
    "floor": 0
@@ -411,12 +434,12 @@
     "2": "2026-12-23T19:34:56Z",
     "3": "2026-12-23T19:34:56Z",
     "4": "2026-12-23T19:34:56Z",
-    "5": "2026-12-23T04:14:39Z"
+    "5": "2026-12-23T19:34:56Z"
    },
    "reasons": [
-    "held at 5: criterion last met 2026-12-23, hold until 2026-12-28"
+    "criterion 5 met"
    ],
-   "criterion": "Reports across multiple days show sustained armed violence and strikes, including tanker attacks reported by UKMTO and coalition strikes reported by Asharq Al-Awsat.",
+   "criterion": "Fighting, strikes, and naval attacks causing casualties and disruptions occurred across multiple separate days within the past week.",
    "refs": [
     {
      "title": "UKMTO #260 · Attack · Southern Red Sea",
@@ -440,10 +463,10 @@
      "grade": "B3"
     },
     {
-     "title": "Yemen at War: The Houthis Tighten Their Siege on Taiz",
-     "url": "https://www.crisisgroup.org/cmt/middle-east-north-africa/yemen-saudi-arabia/yemen-war-houthis-tighten-their-siege-taiz",
-     "publisher": "Crisis Group",
-     "publishedAt": "2026-12-18T16:08:18Z",
+     "title": "The battle that could decide Yemen’s future",
+     "url": "https://www.ft.com/content/25dc66ad-2f89-4e09-b119-9bf270186318?syn-25a6b1a6=1",
+     "publisher": "Financial Times",
+     "publishedAt": "2026-12-23T11:00:02Z",
      "grade": "B2"
     },
     {
@@ -456,27 +479,28 @@
    ],
    "trend": "up",
    "flag": "alert",
-   "line": "UKMTO reported tanker attacks off Jizan and in the Gulf of Aden, while AP and The National reported coalition strikes on Sanaa and Saudi interceptions of Houthi projectiles.",
+   "line": "UKMTO reported tanker attacks off Jizan and in the Gulf of Aden, while strikes hit Sanaa and fighting surged around Aden and besieged Taiz, according to media reports.",
    "gulf": {
     "channel": "shipping",
-    "text": "If Houthi projectile attacks on tankers and Saudi terminals persist, commercial shipping and tanker traffic serving Gulf ports could face heightened risk and rerouting."
+    "text": "Strikes on tankers alongside Saudi oil facilities and in regional waters could threaten Gulf commercial shipping routes and maritime transit."
    },
    "published": 5,
    "floor": 3
   },
   "sudan": {
-   "level": 4,
-   "since": "2026-12-23T14:13:13Z",
+   "level": 5,
+   "since": "2026-12-24T03:15:40Z",
    "lastMet": {
     "1": "2026-12-23T12:00:00Z",
     "2": "2026-12-23T12:00:00Z",
     "3": "2026-12-23T12:00:00Z",
-    "4": "2026-12-23T12:00:00Z"
+    "4": "2026-12-23T12:00:00Z",
+    "5": "2026-12-23T12:00:00Z"
    },
    "reasons": [
-    "criterion 4 met"
+    "criterion 5 met"
    ],
-   "criterion": "Reports across two different days show sustained armed violence and strikes, with UN News reporting drone strikes and Arab News reporting 115 killed in clashes.",
+   "criterion": "Armed clashes, drone warfare, and fighting causing deaths and displacement occurred across multiple days of the past week.",
    "refs": [
     {
      "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
@@ -500,6 +524,13 @@
      "grade": "A2"
     },
     {
+     "title": "Sharp Sudan-Chad exchange as UNSC warns of regional escalation",
+     "url": "https://www.dabangasudan.org/en/all-news/article/sharp-sudan-chad-exchange-as-unsc-warns-of-regional-escalation",
+     "publisher": "Radio Dabanga",
+     "publishedAt": "2026-12-22T16:02:44Z",
+     "grade": "B3"
+    },
+    {
      "title": "S.Sudan cattle-raid clashes kill 115, say officials",
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNOGxHYUpVYUpWS1ZFb2Jlb1JMUEY4TEpBQzRpdHJIRDhaT0hrQ1l4ejIzTHdxTTctWndGV3R1TXczOXJTeFZjUkhkZDdZNXNiN3Q4X1ZnRHFjWkhIcXNJaWJaUG41dUlUMXlIWmJuNVZsb0xHOXBnem1HSXFlVXljV0k5R05qV3I5dTNyT1laZGJtZw?oc=5",
      "publisher": "Arab News (via Google News)",
@@ -509,10 +540,10 @@
    ],
    "trend": "up",
    "flag": "alert",
-   "line": "UN News reports expanding clashes and deadly drone strikes across Sudan, while Arab News reports 115 people were killed in cattle-raid fighting in South Sudan.",
+   "line": "Intensifying drone strikes and clashes displaced 380,000 in Sudan while cattle-raid fighting killed 115 in South Sudan, according to UN and official reports.",
    "gulf": {
     "channel": "security",
-    "text": "If drone warfare and armed conflict expand further across Sudan, regional instability could spill toward Red Sea trade routes and neighbouring borders."
+    "text": "Spillover and regionalization of the conflict could destabilize neighboring Red Sea littoral zones and draw in Gulf diplomatic or security interests."
    },
    "published": 5,
    "floor": 0
@@ -525,10 +556,17 @@
     "2": "2026-12-22T13:54:57Z"
    },
    "reasons": [
-    "criterion 2 met"
+    "held at 2: criterion last met 2026-12-22, hold until 2026-12-27"
    ],
-   "criterion": "Reports show isolated domestic incidents and diplomatic tensions while domestic energy, trade, and financial frameworks remain functional.",
+   "criterion": "No material security or military incidents occurred inside Turkey, with baseline diplomatic, defense, and economic policies continuing.",
    "refs": [
+    {
+     "title": "Turkey’s finance minister warns of ‘plan B’ over EU’s Made in Europe push",
+     "url": "https://www.al-monitor.com/originals/2026/12/turkeys-finance-minister-warns-plan-b-over-eus-made-europe-push",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-22T13:54:57Z",
+     "grade": "B3"
+    },
     {
      "title": "Turkey Weighs Stock Trading Ban for Officials After Fund Scandal",
      "url": "https://www.bloomberg.com/news/articles/2026-12-22/turkey-weighs-stock-trading-ban-for-officials-after-fund-scandal",
@@ -537,24 +575,17 @@
      "grade": "B2"
     },
     {
-     "title": "One dead, 11 rescued after six-storey building partially collapses in Turkey",
-     "url": "https://gulfnews.com/world/mena/one-dead-11-rescued-after-six-storey-building-partially-collapses-in-turkey-1.500792369",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-22T08:13:29Z",
-     "grade": "B3"
+     "title": "Turkish Finance Chief Says Disinflation Hinges on Oil Prices",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-22/turkish-finance-chief-says-disinflation-hinges-on-oil-prices",
+     "publisher": "Bloomberg",
+     "publishedAt": "2026-12-22T10:44:35Z",
+     "grade": "B2"
     },
     {
-     "title": "New Israel FM backs Cyprus, Greece pact amid Turkiye tension",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQY1dIR3QxUzVqb0xvbFpkRERaSXpPZnBhT0h3S0EwNkNDZXVaOUtqRVl3NFRGdWJLeW5vMzZ4b1hScjBqekdDaE13ejA1VW5nQ0ZnUG43dnVGMkJmcG9VUHpyYkxNZ1FVRkFLV0JsbU1XRmJ3ODAtbmhZVkxyQUNtYTVkamhEMXNFS1VXcW9tV0VVTjdtbkRwdm9pcTgwN2lDc0laYjZzcw?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-21T11:42:20Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Magnitude 5.5 earthquake strikes eastern Turkiye, EMSC says",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONlRZTUhhTTJldEY0QmZCeHpxYUNpVmhRRXRwOEVvekZMa3J3d2pxSGVxNWxxbzNsVkRFYXFCUzc4cnFNMkN4UHpsUHkwMVFsRVdXZVNHSEZ6MGd1ZTdqQ1VrZzRGbFMyUlBJTDBNdE5ldEZ4YVhOUno5WXlEOEJuQ1BfR1dIYmkwUjhyMEpwbm9qcXFoY1o3S1M5ZEtqaFJfYjFYTw?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-19T22:12:36Z",
+     "title": "Turkey wants to dispose of Russian S-400s, defence minister says",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZ2RfS1RCYVJ4dkozRUZvSE1EOWlBb24zdC1nd3BnNnd2QnRSYnV1ZU0wTzBNWVlRYVI4RjFvb19tWWZlT0g0djJieHpsUXFhZmpiVU05blk0REdXZEt1Y1FCYjZoTi1sZEk5MG13Z1ZRb050NlJHNERrOFczZ3pwZHQtNzB1bDMxYjN2N01OR0tRcTJmXzVZc3lyY25zeVI0aVM5OFZFNkpINHc1MVVuUkFn?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-18T19:44:40Z",
      "grade": "B3"
     },
     {
@@ -567,14 +598,42 @@
    ],
    "trend": "flat",
    "flag": null,
-   "line": "Bloomberg reports Turkey is weighing official trading curbs following a fund scandal, while regional diplomacy continues amid friction with Israel over Cyprus and Greece.",
+   "line": "Turkey pursues regional diplomacy and defense partnerships while maintaining economic policy frameworks, Bloomberg and regional media report.",
    "gulf": {
-    "channel": "security",
-    "text": "If joint fighter jet and drone production between Turkey and Saudi Arabia progresses, Gulf-Turkish security and trade cooperation could deepen."
+    "channel": "trade",
+    "text": "Joint Turkish-Saudi defense production talks could expand bilateral industrial and military cooperation if finalized."
    },
    "published": 3,
    "floor": 0
   }
  },
- "history": []
+ "history": [
+  {
+   "theatre": "sudan",
+   "from": 4,
+   "to": 5,
+   "at": "2026-12-24T03:15:40Z",
+   "reasons": [
+    "criterion 5 met"
+   ]
+  },
+  {
+   "theatre": "nile",
+   "from": 1,
+   "to": 2,
+   "at": "2026-12-24T03:15:40Z",
+   "reasons": [
+    "criterion 2 met"
+   ]
+  },
+  {
+   "theatre": "levant",
+   "from": 4,
+   "to": 5,
+   "at": "2026-12-24T03:15:40Z",
+   "reasons": [
+    "criterion 5 met"
+   ]
+  }
+ ]
 }
