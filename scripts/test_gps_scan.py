@@ -144,7 +144,7 @@ class MainRun(unittest.TestCase):
 
     def test_zero_areas_reached_leaves_file_untouched(self):
         before = self.write_previous([scan_at(NOW - timedelta(hours=1), {"2,2": [9, 9]})])
-        self.assertEqual(self.run_main((0, 0, {})), 0)
+        self.assertEqual(self.run_main((0, 0, {})), 1)
         self.assertEqual(self.out.read_text(encoding="utf-8"), before)
 
     def test_zero_areas_and_no_file_writes_nothing(self):

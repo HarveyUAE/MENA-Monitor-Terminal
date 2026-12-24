@@ -165,7 +165,7 @@ def main(now=None):
              if now - datetime.fromisoformat(s["at"].replace("Z", "+00:00")) <= WINDOW]
     if not reached:
         print("No areas reached; leaving the file unchanged.")
-        return 0
+        return 1  # the workflow step warns and carries on
     scans.append({"at": iso(now), "aircraft": aircraft, "cells": {k: list(v) for k, v in cells.items()}})
     data = {"version": 1, "generatedAt": scans[-1]["at"], "windowHours": WINDOW.total_seconds() / 3600,
             "scans": scans, "areas": f"{reached}/{len(POINTS)}",

@@ -13,7 +13,6 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -31,6 +30,7 @@ SCOPES = {
 UKMTO = "https://www.ukmto.org/recent-incidents"
 UKMTO_FEED = "https://sccd.royalnavy.mod.uk/api/ukmto/all"
 OFAC = "https://ofac.treasury.gov/recent-actions"
+OFAC_LIST = OFAC + "/index.json"
 SOURCES = {
     "ukmto": ("UKMTO", UKMTO, ("hormuz", "redsea"), True),
     "ofac": ("OFAC", OFAC, ("sanctions",), True),
@@ -86,31 +86,6 @@ MATERIAL = {
 }
 
 
-class Links(HTMLParser):
-    """Read the labels and targets of links on an official index page."""
-
-    def __init__(self, body):
-        super().__init__(convert_charrefs=True)
-        self.links = []
-        self.link = None
-        self.feed(body)
-        self.close()
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "a":
-            self.link = (dict(attrs).get("href", ""), [])
-
-    def handle_data(self, value):
-        if self.link:
-            self.link[1].append(value)
-
-    def handle_endtag(self, tag):
-        if tag == "a" and self.link:
-            url, text = self.link
-            self.links.append((url, clean(" ".join(text), 300)))
-            self.link = None
-
-
 def changed_key(*values):
     data = json.dumps(values, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(data.encode()).hexdigest()[:20]
@@ -152,17 +127,23 @@ def article(source, title, url, published, summary="", topic=None, precision="mi
 
 
 def ofac_rows(body):
-    entries = {}
-    for href, title in Links(body).links:
-        match = re.fullmatch(r"/recent-actions/(\d{8})(?:-\d+)?", href)
-        if not match or not title:
+    """OFAC's own list of actions, newest first. The page at OFAC fills itself from this file with a script."""
+    actions = json.loads(body)
+    if not isinstance(actions, list):
+        raise ValueError("Not a list of OFAC actions")
+    entries, matched = [], 0
+    for action in actions[:200]:
+        match = re.fullmatch(r"/recent-actions/(\d{8})(?:[-_]\d+)?/?", str(action.get("url") or "")) if isinstance(action, dict) else None
+        title = clean(action.get("title"), 300) if match else ""
+        if not title:
             continue
+        matched += 1
+        href = action["url"].rstrip("/")   # the form kept in earlier snapshots
         date = datetime.strptime(match[1], "%Y%m%d").date().isoformat()
-        entries[href] = article("ofac", title, urljoin(OFAC, href), date,
-                                precision="day", record=href)
-    if not entries:
-        raise ValueError("No action records on the index")
-    return [entry for entry in entries.values() if entry]
+        entries.append(article("ofac", title, urljoin(OFAC, href), date, precision="day", record=href))
+    if not matched:
+        raise ValueError("No action records in the list")
+    return [entry for entry in entries if entry]
 
 
 def ukmto_rows():
@@ -421,8 +402,8 @@ def fetch_source(key, previous):
         if key == "ukmto":
             rows = ukmto_rows()
         else:
-            body = fetch(url, timeout=12)
-            rows = ofac_rows(body.decode("utf-8", errors="replace")) if key == "ofac" else rss_rows(key, body)
+            body = fetch(OFAC_LIST if key == "ofac" else url, timeout=25 if key == "ofac" else 12)
+            rows = ofac_rows(body.decode("utf-8")) if key == "ofac" else rss_rows(key, body)
         return {**metadata, "status": "ok", "lastSuccessAt": now, "rows": rows}
     except (ValueError, RuntimeError, OSError, ET.ParseError, EOFError, zlib.error, http.client.HTTPException) as error:
         print(f"{key}: {type(error).__name__}: {str(error)[:180]}", file=sys.stderr)

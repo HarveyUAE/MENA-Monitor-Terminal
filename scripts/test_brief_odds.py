@@ -122,3 +122,13 @@ def test_one_band_table_for_brief_and_site():
         table = re.search(r"const WEP\s*=\s*(\[\[.*?\]\]);", (root / name).read_text()).group(1)
         site = [(int(lo), word.lower()) for lo, word in re.findall(r"\[(\d+),\s*\"([^\"]+)\"\]", table)]
         assert site == B.BANDS, name
+
+
+def test_an_unchanged_scenario_line_goes_when_the_odds_move():
+    line = "Attacks widened. The baseline scenario of an armed stalemate remains unchanged."
+    brief = {**edition(), "change": line}
+    B.sync_odds(brief, scenarios())
+    assert brief["change"] == "Attacks widened."
+    small = {**edition(), "change": line}
+    B.sync_odds(small, scenarios(base=47, esc=37))
+    assert small["change"] == line
