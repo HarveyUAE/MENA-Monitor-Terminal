@@ -1,6 +1,100 @@
 {
- "generated": "2026-12-24T08:00:55Z",
+ "generated": "2026-12-24T08:15:50Z",
  "alerts": [
+  {
+   "key": "25aa874803",
+   "eventId": "25aa874803",
+   "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ",
+    "AE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T16:13:15Z",
+   "updated": "2026-12-24T08:11:20Z",
+   "url": "https://www.jpost.com/middle-east/article-919169"
+  },
+  {
+   "key": "4e0cc98573",
+   "eventId": "4e0cc98573",
+   "title": "IRGC downs 60th US MQ-9 drone near Jask",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T08:09:58Z",
+   "updated": "2026-12-24T08:09:58Z",
+   "url": "https://en.irna.ir/news/86357968/IRGC-downs-60th-US-MQ-9-drone-near-Jask"
+  },
+  {
+   "key": "7bd75dfff6",
+   "eventId": "7bd75dfff6",
+   "title": "UKMTO #267 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T08:02:36Z",
+   "updated": "2026-12-24T08:02:36Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=ed9a2ecd-f346-4a54-a27f-215b9c0f043a"
+  },
   {
    "key": "833d85dc03",
    "eventId": "833d85dc03",
@@ -495,70 +589,9 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
   },
   {
-   "key": "53278683d2",
-   "eventId": "53278683d2",
-   "title": "Arrest of Prominent Tribal Leader Sparks Tension in Eastern Sudan",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T06:09:45Z",
-   "updated": "2026-12-24T06:09:45Z",
-   "url": "https://english.aawsat.com/node/5356314"
-  },
-  {
-   "key": "bd573f318d",
-   "eventId": "bd573f318d",
-   "title": "Saudi Arabia Warns Houthi Escalation Threatens Regional Security",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T06:07:24Z",
-   "updated": "2026-12-24T06:07:24Z",
-   "url": "https://english.aawsat.com/node/5356313"
-  },
-  {
-   "key": "fdb8f9b5c0",
+   "key": "f358a555eb",
    "eventId": "fff11df363",
-   "title": "Turkey, Saudi seek joint production of fighter jets and drones",
+   "title": "Türkiye and Saudi Arabia Explore Joint Fighter Jet Production",
    "theatre": "turkey",
    "tag": "Conflict",
    "countries": [
@@ -568,24 +601,24 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The New Arab",
-     "News of Bahrain"
+     "News of Bahrain",
+     "Kurdistan24"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-23T11:24:08Z",
+   "label": "",
+   "first": "2026-12-23T13:28:59Z",
    "updated": "2026-12-24T05:44:49Z",
-   "url": "https://www.newarab.com/news/turkey-saudi-seek-joint-production-fighter-jets-and-drones"
+   "url": "https://www.newsofbahrain.com/en/article/turkey-and-saudi-arabia-explore-joint-fighter-jet-production"
   },
   {
    "key": "32faacbbf0",
@@ -864,39 +897,6 @@
    "first": "2026-12-23T14:53:50Z",
    "updated": "2026-12-23T19:56:04Z",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQkszaGdCeXNORzktc2VoR0hYWG1WY2xGcWYtRV94Z2hYRWE5YmJVY3AzdEtkVVQ0dnc4d19EVjRsNDhwcTdnMVQxbEdJUDBqaEg3a251VG1RcmlmN2R3QXVBSmVsbGh6VFZnblBxZzRlaUpmYlM5WEphbEkyR2Vqbm5mTWtVMzY0N2pFWXZUY0tOaHlt?oc=5"
-  },
-  {
-   "key": "25aa874803",
-   "eventId": "25aa874803",
-   "title": "Three oil tankers attacked near Iraq's Basra port as shipping strikes escalate",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ",
-    "AE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Al Jazeera English"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T16:13:15Z",
-   "updated": "2026-12-23T19:50:40Z",
-   "url": "https://www.jpost.com/middle-east/article-919169"
   },
   {
    "key": "60a1f18fa9",
