@@ -714,11 +714,25 @@ def test_the_half_price_tier_is_asked_first(monkeypatch):
 
 
 def test_a_busy_half_price_tier_gives_way_to_the_same_model_at_the_standard_rate(monkeypatch):
-    for error in ("HTTP 503: at capacity", "HTTP 429: quota", "TimeoutError: slow"):
-        models, asked = flex_run(monkeypatch, {}, lambda p: (5, error if "service_tier" in p else None))
-        assert models.complete("a", 10, "judgment")[1] == "google/gemini-helium" and models.complete("a", 10, "judgment")
-        assert asked == [("gemini-helium", "flex"), ("gemini-helium", "standard"), ("gemini-helium", "standard")]
+    flex, standard = ("gemini-helium", "flex"), ("gemini-helium", "standard")
+    for error, asks in (("HTTP 503: at capacity", 3), ("HTTP 429: quota", 3), ("HTTP 400: no such tier", 1)):
+        models, asked = flex_run(monkeypatch, {}, lambda p: (1, error if "service_tier" in p else None))
+        for _ in range(3):
+            assert models.complete("a", 10, "judgment")[1] == "google/gemini-helium"
+        # Tried again after a short wait, and given up for the run once two calls in a row were refused.
+        assert asked == [*[flex] * asks, standard] * 2 + [standard]
         assert not models.demoted and not models.failures
+    models, asked = flex_run(monkeypatch, {}, lambda p: (300 if "service_tier" in p else 5, "TimeoutError: slow" if "service_tier" in p else None))
+    models.complete("a", 10, "judgment")
+    models.complete("a", 10, "judgment")
+    assert asked == [flex, standard, standard]
+
+
+def test_the_half_price_tier_may_answer_on_a_later_try(monkeypatch):
+    replies = iter(["HTTP 503: busy", None])
+    models, asked = flex_run(monkeypatch, {}, lambda p: (1, next(replies)))
+    models.complete("a", 10, "analysis")
+    assert asked == [("gemini-helium", "flex")] * 2 and models.flex and not models.flex_refused
 
 
 def test_a_slow_half_price_tier_does_not_use_up_the_run(monkeypatch):
