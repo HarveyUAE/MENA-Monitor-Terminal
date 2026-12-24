@@ -19,18 +19,21 @@ export function recordEdition(sql, items, now) {
     WHERE headlines.seen < excluded.seen`,hour,JSON.stringify(data));
 }
 
-export function searchHistory(sql, query, now) {
+export function searchHistory(sql, query, now, onRows = () => {}) {
   if (!sql.exec("SELECT name FROM sqlite_master WHERE name='headlines'").toArray().length) return [];
   const words = query.toLowerCase().split(/\s+/).slice(0,8);
   const matches = words.map(() => "instr(lower(title),?) > 0").join(" AND ");
   // A feed is inserted newest first. A descending rowid sort across the
   // entire hour would favour the oldest articles when the edition is large.
   // Collapse matching revisions per URL before applying the result limit.
-  return sql.exec(`WITH revisions AS (
+  const cursor = sql.exec(`WITH revisions AS (
     SELECT url,title,source,published AS t,theatre,seen AS seenHour,
       row_number() OVER (PARTITION BY url ORDER BY seen DESC,rowid DESC) AS revision
     FROM headlines WHERE seen >= ? AND ${matches}
   ) SELECT url,title,source,t,theatre,seenHour FROM revisions
     WHERE revision = 1 ORDER BY julianday(t) DESC,seenHour DESC,url LIMIT 50`,
-    now - WINDOW,...words).toArray();
+    now - WINDOW,...words);
+  const rows = cursor.toArray();
+  onRows(cursor.rowsRead || 0); // known once the cursor has been read
+  return rows;
 }

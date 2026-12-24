@@ -90,7 +90,7 @@ def post_json(url, payload, headers, timeout=90):
                                      headers={"Content-Type": "application/json", **headers})
     try:
         with open_url(request, timeout=timeout) as response:
-            return json.loads(read_capped(response, 8_000_000).decode("utf-8"))
+            return json.loads(read_capped(response, 8_000_000, seconds=max(60, timeout)).decode("utf-8"))
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")[:300]
         raise DraftError(f"HTTP {error.code}: {detail}") from None

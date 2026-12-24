@@ -171,6 +171,17 @@ class Limits(unittest.TestCase):
         with self.assertRaises(safe_http.FetchError):
             safe_http.read_capped(io.BytesIO(b"abcd"), 3)
 
+    def test_a_server_that_drips_bytes_cannot_hold_a_job(self):
+        clock = iter(range(0, 1000, 10))
+        endless = mock.Mock(read1=lambda size: b"x")
+        with mock.patch.object(safe_http.time, "monotonic", lambda: next(clock)):
+            with self.assertRaisesRegex(safe_http.FetchError, "60 seconds"):
+                safe_http.read_capped(endless, 1_000_000)
+
+    def test_a_body_arriving_in_parts_is_read_whole(self):
+        parts = iter([b"ab", b"c", b""])
+        self.assertEqual(safe_http.read_capped(mock.Mock(read1=lambda size: next(parts)), 10), b"abc")
+
     def test_fetch_bytes_caps_both_the_wire_and_the_decoded_size(self):
         bomb = gzip.compress(b"0" * 5_000_000)
         with mock.patch.object(safe_http, "open_url", lambda *a, **k: Response(bomb, "gzip")):

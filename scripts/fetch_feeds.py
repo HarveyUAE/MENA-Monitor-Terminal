@@ -3026,7 +3026,8 @@ def refresh_headlines():
     invalidate_missing_publishers(health, old)
     fresh_background = []
     new, reachable, attempted = collect(now, health, fresh_background)
-    background = merge_background(fresh_background, previous.get("background") or [], now)
+    background = [row for row in merge_background(fresh_background, previous.get("background") or [], now)
+                  if news_url_allowed(row, holds)]
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
     # A failed or heavily degraded pass should not reset the wire's freshness clock.

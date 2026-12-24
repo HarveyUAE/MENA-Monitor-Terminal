@@ -14,7 +14,8 @@ def test_conditional_request_reuses_snapshot_then_forces_full_parse(monkeypatch)
     response.__enter__.return_value = response
     response.geturl.return_value = FEED[1]
     response.headers = {"ETag": '"123"'}
-    response.read.return_value = b"<rss><channel><item><title>Qatar</title><pubDate>2026-12-12T11:00:00Z</pubDate></item></channel></rss>"
+    page = b"<rss><channel><item><title>Qatar</title><pubDate>2026-12-12T11:00:00Z</pubDate></item></channel></rss>"
+    response.read1.side_effect = [page, b"", page, b""]
     requests = []
 
     def serve(request, timeout):
@@ -29,7 +30,7 @@ def test_conditional_request_reuses_snapshot_then_forces_full_parse(monkeypatch)
     for minutes in (0, 15, 60):
         assert f.collect(NOW + timedelta(minutes=minutes), health)[1:] == (1, 1)
         assert health[f.feed_key(FEED)]["unchanged"] == (minutes == 15)
-    assert response.read.call_count == 2
+    assert response.read1.call_count == 4
     assert requests[1].get_header("If-none-match") == '"123"'
 
 
