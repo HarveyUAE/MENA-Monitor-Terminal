@@ -82,6 +82,8 @@ html.term .today-first .g60-head a{color:var(--ink)}
  html.term .today-map-filter #watchScopes button{min-height:34px}
  html.term .today-head h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  html.term .today-head .today-cta a{min-height:36px;display:inline-flex;align-items:center}
+ /* As tall as the Brent button, so the page does not move when the price arrives. */
+ html.term .today-head #jumpChanges{min-height:44px}
 }
 @media(max-width:520px){
  html.term .today-map-filter #watchScopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
@@ -130,9 +132,9 @@ html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[ar
 }
 @media(max-width:700px){
  /* Keep the static navigation in the same bottom row while quick navigation loads. */
- body:not(:has(#mobileNav)) #mtabs {position:fixed;inset:auto 0 0;overflow-x:auto;background:var(--panel);z-index:30}
- body:has(#mobileNav) :is(#mtabs,#openCmd) {display:none}
- html.term:has(#mobileNav) {scroll-padding-top:var(--terminal-height);scroll-padding-bottom:64px}
+ html:not(.has-mnav) body #mtabs {position:fixed;inset:auto 0 0;overflow-x:auto;background:var(--panel);z-index:30}
+ html.has-mnav body :is(#mtabs,#openCmd) {display:none}
+ html.term.has-mnav {scroll-padding-top:var(--terminal-height);scroll-padding-bottom:64px}
  html.term #mobileNav .on {color:var(--data);box-shadow:inset 0 2px var(--data)}
  html.term .today-first .today-g60 {grid-area:1/1}
  html.term #g60List[aria-busy]{min-block-size:390px}
@@ -212,7 +214,7 @@ html.term #heat tr:hover td {box-shadow:inset 0 -1px var(--mute)}
 .sc-wire-pulse {display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 10px;padding:6px 9px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);font:400 12px/1.35 var(--font-reading);color:var(--mute)}
 .sc-wire-pulse > span {font:650 11px/1 var(--font-data);text-transform:uppercase;letter-spacing:.04em;color:var(--data)}
 .sc-wire-pulse.is-active {border-color:color-mix(in srgb,var(--amber) 48%,var(--line));background:color-mix(in srgb,var(--amber) 10%,var(--panel2));color:var(--ink)}
-.sc-wire-pulse.is-active > span {color:var(--amber)}
+.sc-wire-pulse.is-active > span {color:light-dark(#6f4700, var(--amber))}
 .sc-wire-pulse a {color:var(--data);font-weight:550;text-decoration:none;white-space:nowrap}
 .sc-wire-pulse a:hover {text-decoration:underline}
 .sc-basis-stale {display:inline-block;margin-inline-start:6px;padding:0 5px;border-radius:3px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 12%,var(--panel));color:var(--amber);font:600 11px/1.4 var(--font-data)}

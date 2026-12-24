@@ -75,16 +75,17 @@
     return days.map(d => ({ d: d?.d || "", v: Number(d?.counts?.[theatreId]) || 0 }));
   }
 
-  function attentionSparkSvg(series, colorVar = "var(--data)") {
+  /* Report counts start at zero. Prices use their own range, or every move would look flat. */
+  function attentionSparkSvg(series, colorVar = "var(--data)", price = false) {
     const pts = arr(series).map(p => Number(Array.isArray(p) ? p[1] : p?.v) || 0);
     if (pts.length < 2 || pts.every(v => v === 0)) return "";
-    const mx = Math.max(...pts, 1), w = 64, h = 16, pad = 1.5;
+    const lo = price ? Math.min(...pts) : 0, mx = price ? Math.max(...pts) : Math.max(...pts, 1), w = 64, h = 16, pad = 1.5;
     const step = (w - pad * 2) / (pts.length - 1);
-    const coords = pts.map((v, i) => [pad + i * step, h - pad - (v / mx) * (h - pad * 2)]);
+    const coords = pts.map((v, i) => [pad + i * step, h - pad - ((v - lo) / (mx - lo || 1)) * (h - pad * 2)]);
     const line = coords.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
     const area = line + ` L${coords.at(-1)[0].toFixed(1)} ${h} L${coords[0][0].toFixed(1)} ${h}Z`;
     const peak = Math.max(...pts), latest = pts.at(-1);
-    return `<svg class="th-att-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><title>Reporting attention (${pts.length}d): latest ${latest}, peak ${peak}</title><path d="${area}" fill="${colorVar}" fill-opacity="0.14"/><path d="${line}" fill="none" stroke="${colorVar}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    return `<svg class="th-att-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><title>${price ? "Price" : "Reports per day"} (${pts.length}d): latest ${latest}, ${price ? "high" : "peak"} ${peak}</title><path d="${area}" fill="${colorVar}" fill-opacity="0.14"/><path d="${line}" fill="none" stroke="${colorVar}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   }
 
   function formatPortwatchDelta(row) {
@@ -343,7 +344,7 @@
         const dir = ch > 0.05 ? "up" : ch < -0.05 ? "dn" : "flat";
         const move = hasMove ? `${ch > 0 ? "+" : ""}${ch.toFixed(2)}%` : "";
         const trend = late ? [] : arr(q.trend).slice(-24).map((v, i) => [i, v]).filter(p => Number.isFinite(p[1]));
-        const spark = trend.length >= 3 ? attentionSparkSvg(trend, dir === "dn" ? "var(--amber)" : "var(--data)") : "";
+        const spark = trend.length >= 3 ? attentionSparkSvg(trend, dir === "dn" ? "var(--amber)" : "var(--data)", true) : "";
         const url = typeof window.menaFuturesUrl === "function" ? window.menaFuturesUrl(sym) : "";
         const stamp = new Date(q.at*1000);
         if (!Number.isFinite(+stamp)) continue;
@@ -408,10 +409,11 @@
     const cards = insightsData?.cards || {};
     const textOf = v => typeof v === "string" ? v : (v && typeof v.text === "string" ? v.text : "");
     const list = [["Watch", cards.watch], ["Markets", cards.markets]].filter(([, c]) => c && (c.headline || textOf(c.what)));
-    host.hidden = !list.length;
-    if (!list.length) return;
+    const expired = Date.parse(insightsData?.expiresAt) < Date.now();   // written for a few hours only
+    host.hidden = !list.length || expired;
+    if (host.hidden) return;
     const age = safeAgo(insightsData?.generatedAt);
-    host.innerHTML = `<div class="hub-pulse-head"><span class="hub-pulse-title">Live desk pulse <span class="hub-cadence is-live">Live · 15m</span></span>${age ? `<small>Updated ${esc(age)}</small>` : ""}</div>
+    host.innerHTML = `<div class="hub-pulse-head"><span class="hub-pulse-title">Live desk pulse <span class="hub-cadence is-baseline">AI-drafted</span></span>${age ? `<small>Updated ${esc(age)}</small>` : ""}</div>
       <div class="hub-pulse-grid">${list.map(([k, c]) => {
         const why = textOf(c.why);
         const watch = textOf(c.watch);
@@ -498,10 +500,12 @@
       const existing = btn.querySelector(".th-att-spark");
       if (!existing && att.length >= 2) {
         const series = attentionSeries(att, id);
-        const svg = attentionSparkSvg(series, `var(--lv${cfg.levelOf(id) || 3})`);
+        const svg = attentionSparkSvg(series, "var(--mute)");
         if (svg) btn.insertAdjacentHTML("beforeend", svg);
       }
     }
+    if (ul.querySelector(".th-att-spark") && !ul.parentElement.querySelector(".th-att-note"))
+      ul.insertAdjacentHTML("afterend", '<p class="note th-att-note">Small line: reports per day, not risk.</p>');
   }
 
   function refsHtml(ids, sources) {

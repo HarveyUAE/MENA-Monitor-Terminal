@@ -99,7 +99,7 @@
       const p = profs[c.id], now = MenaCountryRisk.score(sc,c), d = MenaCountryRisk.change(sc,c);
       const dTxt = d == null ? `<span class="mute" title="Needs at least two dated observations">n/a</span>`
         : d.delta === 0 ? `<span class="mute">0.0 since ${esc(sd(d.since))}</span>`
-        : `<span class="${d.delta > 0 ? "up" : "down"}" title="Higher score means more risk">${d.delta > 0 ? "▲ +" : "▼ "}${d.delta.toFixed(1)}</span> <span class="mute">since ${esc(sd(d.since))}</span>`;
+        : `<span class="${d.delta > 0 ? "up" : "dn"}" title="Higher score means more risk">${d.delta > 0 ? "▲ +" : "▼ "}${d.delta.toFixed(1)}</span> <span class="mute">since ${esc(sd(d.since))}</span>`;
       const exp = sel.chokes.map(k => [k, p?.exposure?.[k]]);
       const expTxt = [...exp, ...EXPOSURE_OTHER.map(([k]) => [k, p?.exposure?.[k]])];
       const dimTxt = MenaCountryRisk.dimensions(sc).map(k => num(c[k]) == null ? "" : `<span title="${esc(MenaCountryRisk.names[k]||k)} · ${MenaCountryRisk.label(c[k])}">${esc(k[0].toUpperCase())}${esc(c[k])}</span>`).join(" ");
@@ -124,7 +124,7 @@
       const cases = [...(set.cases || [])].sort((a, b) => (b.prob || 0) - (a.prob || 0));
       const rows = cases.map(c => {
         const d = caseDelta(set, c);
-        const dTxt = d == null || d.delta === 0 ? "" : `<span class="${d.delta > 0 ? "up" : "down"}">${d.delta > 0 ? "+" : ""}${d.delta} ${Math.abs(d.delta) === 1 ? "pt" : "pts"} since ${esc(sd(d.since))}</span>`;
+        const dTxt = d == null || d.delta === 0 ? "" : `<span class="${d.delta > 0 ? "up" : "dn"}">${d.delta > 0 ? "+" : ""}${d.delta} ${Math.abs(d.delta) === 1 ? "pt" : "pts"} since ${esc(sd(d.since))}</span>`;
         const cells = sectors.map(s => {
           const text = c.impact?.[s];
           if (!text) return `<div><b>${esc(s)}</b> <span class="mute">n/a in source</span></div>`;

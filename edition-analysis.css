@@ -275,3 +275,12 @@ html.term [data-market=calendar] #eventCalendar {order:-1}
 @media(max-width:760px){
   html.term #mainc .situation .sit-toolbar {order:3}
 }
+
+/* The terminal scheme keeps its own black panels. */
+html.term[data-skin="terminal"] .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="countries"], [data-view="exposure"], [data-view="theatres"]) {
+  --analysis-panel: var(--panel);
+  --analysis-inset: var(--panel2);
+  --analysis-rule: var(--line);
+  --analysis-text: var(--ink);
+  --analysis-muted: var(--mute);
+}

@@ -14,7 +14,7 @@ const index = {
   events: [{ key: "k1", impact: { theatre: "redsea", markets: [], scenarios: [], tv: "redsea" },
     summary: { text: "A tanker sank.", kind: "publisher", publisher: "gCaptain", url: "https://g.example/a" },
     primaryRecords: [{ label: "UKMTO notice", url: "https://ukmto.example/1" }], arabicCount: 2,
-    evidence: { status: "confirmed", label: "Confirmed by 2 newsrooms" },
+    evidence: { status: "confirmed", label: "Corroborated by 2 newsrooms" },
     timeline: [{ kind: "first", i: 0 }, { t: "2026-12-16T18:00:00Z", kind: "confirmation", i: 1 }] }],
 };
 
@@ -32,7 +32,7 @@ test("the index fills the fields a feed.json event lacks and resolves timeline e
   assert.equal(out.summary.kind, "publisher");
   assert.equal(out.primaryRecords[0].url, "https://ukmto.example/1");
   assert.equal(out.arabicCount, 2);
-  assert.equal(out.evidence.label, "Confirmed by 2 newsrooms");
+  assert.equal(out.evidence.label, "Corroborated by 2 newsrooms");
   assert.equal(out.evidence.status, "confirmed");
   assert.deepEqual(out.timeline.map((e) => [e.kind, e.source, e.url]), [["first", "gCaptain", "https://g.example/a"], ["confirmation", "Gulf News", "https://n.example/b"]]);
   assert.equal(out.timeline[0].t, index.items[0].t);

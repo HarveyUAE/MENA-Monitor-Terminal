@@ -31,7 +31,7 @@ def event_for(rows, **extra):
 class EvidenceLabel(unittest.TestCase):
     def test_labels_follow_the_collector_status(self):
         label = N.evidence_label
-        self.assertEqual(label({"status": "confirmed", "independentCount": 3}), "Confirmed by 3 newsrooms")
+        self.assertEqual(label({"status": "confirmed", "independentCount": 3}), "Corroborated by 3 newsrooms")
         self.assertEqual(label({"status": "confirmed", "official": True}), "Official record")
         self.assertEqual(label({"status": "attributed", "speaker": "Iran"}), "Attributed to Iran, not independently confirmed")
         self.assertEqual(label({"status": "claimed", "partisanOnly": True}), "Unverified claim · Partisan or state media only")
@@ -143,7 +143,7 @@ class SlimIndex(unittest.TestCase):
         for entry in event["timeline"]:
             self.assertIn(entry["i"], range(len(doc["items"])))
         self.assertEqual(event["arabicCount"], 1)
-        self.assertEqual(event["evidence"]["label"], "Confirmed by 2 newsrooms")
+        self.assertEqual(event["evidence"]["label"], "Corroborated by 2 newsrooms")
 
     def test_large_index_keeps_summaries_and_only_complete_resolvable_timelines(self):
         feed = self.feed()

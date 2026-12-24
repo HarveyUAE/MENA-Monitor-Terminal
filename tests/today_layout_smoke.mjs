@@ -37,7 +37,7 @@ try {
     const changes = await page.locator("#todayChanges").evaluate(el => ({all: el.querySelectorAll(".chg-row").length, scrolls: getComputedStyle(el).overflowY === "auto" || el.scrollHeight <= el.clientHeight + 1}));
     assert.ok(changes.scrolls, name + ": every change can be reached " + JSON.stringify(changes));
     // A headline without confirmation says so, and a confirmed one does not.
-    const marks = await page.locator("#g60List .g60-dev").evaluateAll(rows => rows.slice(0, 3).map(r => !!r.querySelector(".g60-ev") === !/^(Result c|C)onfirmed/.test(r.querySelector(".g60-m").textContent.trim())));
+    const marks = await page.locator("#g60List .g60-dev").evaluateAll(rows => rows.slice(0, 3).map(r => !!r.querySelector(".g60-ev") === !/^(Result c|C)(onfirmed|orroborated)/.test(r.querySelector(".g60-m").textContent.trim())));
     assert.ok(marks.every(Boolean), name + ": unconfirmed headlines are marked " + marks);
     assert.match(await page.locator("#glanceBrent").innerText(), /Brent \$\d/);
     await page.locator("#glanceBrent").click();

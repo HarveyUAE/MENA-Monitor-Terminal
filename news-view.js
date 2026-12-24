@@ -102,7 +102,7 @@
         s.hours === 1 ? "Last hour" : "Last " + s.hours + " hours", { hours: 0, start: 0 }],
       ["exp", s => s.exp === "gulf", () => "Gulf Direct", { exp: "all" }],
       ["lens", s => s.lens === "energy", () => "Energy & Shipping", { lens: "" }],
-      ["confirmedOnly", s => s.confirmedOnly, () => "Confirmed only", { confirmedOnly: false }],
+      ["confirmedOnly", s => s.confirmedOnly, () => "Corroborated only", { confirmedOnly: false }],
       ["tag", s => s.tag !== "All", s => topicLabel(s.tag), { tag: "All" }],
       ["country", s => s.country !== "all", s => env.countryName(s.country), { country: "all" }],
       ["label", s => s.label !== "all", s => s.label + " sources", { label: "all" }],

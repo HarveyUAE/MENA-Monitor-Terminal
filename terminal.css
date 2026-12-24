@@ -220,7 +220,7 @@ html .main, html.watch-active .main {
 }
 html .inner, html.watch-active .inner { max-width: 1720px; }
 /* Data views may use the width; reading views keep 1720px. */
-html:has(.view:is([data-view="overview"], [data-view="markets"], [data-view="scorecards"], [data-view="tv"], [data-view="map"], [data-view="situation"], [data-view="wires"]):not([hidden])) .inner { max-width: 2240px; }
+html.wide-view .inner { max-width: 2240px; }
 
 .watch-tv-stage {
   position: relative;
@@ -743,6 +743,7 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   .view[data-view="method"] .mgrid > .card { break-inside: avoid; margin: 0 0 var(--desk-gap); display: block; }
   /* Situation: Developments takes the height of the right column and scrolls inside it */
   .sit-grid .sit-developments { contain: size; align-self: stretch; display: flex; flex-direction: column; min-block-size: 36rem; }
+  .sit-grid .sit-developments > .ch { flex: none; }
   .sit-grid .sit-developments > .sit-news { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
 }
 
@@ -857,7 +858,7 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ev-chip.ev-claimed { color: var(--amber, #8a5a00); }
 .ev-chip.ev-attributed { color: var(--amber, #8a5a00); }
 .ev-chip.ev-attributed::before { background: transparent; border: 1.5px solid currentColor; opacity: 1; }
-.age-badge { display: inline-block; padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: var(--amber, #8a5a00); font-weight: 650; font-size: var(--fs-xs, 11px); }
+.age-badge { display: inline-block; padding: 0 5px; border-radius: 3px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: light-dark(#6f4700, var(--amber)); font-weight: 650; font-size: var(--fs-xs, 11px); }
 .today-map-row { margin-block-end: var(--desk-gap); }
 .today-map-row .today-map { max-inline-size: none; --watch-map-height: clamp(280px, 30vw, 420px); }
 /* Research: the title, then one small line of date, outlet, label and topic */

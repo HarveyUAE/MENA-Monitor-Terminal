@@ -310,3 +310,12 @@ html.term #mainc .view[data-view=overview] > .today-utility {grid-template-colum
   html.term[data-density=compact] #mainc #todayFirst #todayChanges {max-height:255px;overflow-y:auto}
   html.term[data-density=compact] #mainc #todayStrip #tsLights {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* The terminal scheme keeps its own black panels. */
+html.term[data-skin="terminal"] #mainc [data-view="overview"] {
+  --ed-today-ground: var(--bg);
+  --ed-today-panel: var(--panel);
+  --ed-today-line: var(--line);
+  --ed-today-ivory: var(--ink);
+  --ed-today-muted: var(--mute);
+}

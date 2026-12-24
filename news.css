@@ -70,8 +70,9 @@ html.term [data-view="wires"] .news-head .wire-details { margin: 0; }
 [data-view="wires"] #topMeta:has(#fresh:empty) { display: none; }
 
 /* ---------- story card ---------- */
-.sc { --sevc: transparent; position: relative; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) 236px; column-gap: 20px; padding: 5px 14px 5px 16px; border-bottom: 1px solid var(--line); background: var(--panel); font: 400 14px/1.45 var(--font-reading); color: var(--ink); }
-.sc::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 3px; background: var(--sevc); }
+/* The score cells of Country risk use the same class name, so table cells are left out. */
+:where(:not(td, th)).sc { --sevc: transparent; position: relative; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) 236px; column-gap: 20px; padding: 5px 14px 5px 16px; border-bottom: 1px solid var(--line); background: var(--panel); font: 400 14px/1.45 var(--font-reading); color: var(--ink); }
+:where(:not(td, th)).sc::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 3px; background: var(--sevc); }
 .sc.sev2 { --sevc: color-mix(in srgb, var(--mute) 55%, transparent); }
 .sc.sev3 { --sevc: var(--amber); }
 .sc.sev4 { --sevc: var(--bad); }
@@ -185,7 +186,7 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
   .nfil-body select { max-inline-size: 60%; min-block-size: 40px; }
   .news-active { padding: 6px 8px; }
 
-  .sc { grid-template-columns: minmax(0, 1fr); row-gap: 3px; padding: 9px 10px 8px 14px; }
+  :where(:not(td, th)).sc { grid-template-columns: minmax(0, 1fr); row-gap: 3px; padding: 9px 10px 8px 14px; }
   .sc-body { display: contents; }
   .sc-h { grid-area: auto; }
   .sc-title { font-size: 16px; max-inline-size: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
@@ -234,7 +235,7 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
 /* ---------- Cross-tab connectivity (Phase 5) ---------- */
 .story-list { list-style: none; margin: 0; padding: 0; }
 .sc-links { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.sc-links .sc-chip { text-decoration: none; }
+.sc-links .sc-chip { text-decoration: none; min-block-size: 24px; }
 .sc-chip.sc-watch { text-decoration: none; }
 tr.ind-hit > td { background: color-mix(in srgb, var(--amber, #c98a2b) 18%, transparent); }
 .rd-impact .rd-act { font-weight: 600; }
