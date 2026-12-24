@@ -139,6 +139,7 @@ def test_a_mine_as_the_cause_must_name_who_claims_it():
     assert fault("Two tankers struck naval mines in the Strait of Hormuz.")
     assert fault("Continued mine strikes in Hormuz could raise premiums.")
     assert fault("Two tankers, reported as gas carriers, caught fire after striking naval mines in the strait.")
+    assert fault("The previous period primarily recorded naval mine incidents in the Strait of Hormuz.")
     assert not fault("Iran says two tankers struck naval mines in the Strait of Hormuz.")
     assert not fault("The IRGC Navy said two tankers struck naval mines in the Strait of Hormuz.")
     assert not fault("Two tankers caught fire near Khasab.")

@@ -153,7 +153,7 @@ test("the status line gives severity, reach, evidence and report count once each
   const model = {
     scope: "Hormuz",
     event: { severity: 4, exposure: "gulf-direct", phase: "developing" },
-    evidence: { status: "confirmed", independentCount: 2, label: "Confirmed by 2 newsrooms" },
+    evidence: { status: "confirmed", independentCount: 2, label: "Corroborated by 2 newsrooms" },
     sources: [
       src(1, "2026-12-16T08:00:00Z", { publisher: "Reuters", label: "wire" }),
       src(2, "2026-12-16T10:00:00Z", { publisher: "Gulf News", label: "regional" }),

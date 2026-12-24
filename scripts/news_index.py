@@ -113,7 +113,7 @@ def evidence_label(evidence):
     if evidence.get("partisanOnly"):
         return "Unverified claim · " + (evidence.get("sourceScope") or "Partisan or state media only")
     if status == "confirmed":
-        return f"Confirmed by {count} newsrooms" if count >= 2 else "Reported, no independent confirmation"
+        return f"Corroborated by {count} newsrooms" if count >= 2 else "Reported, no independent confirmation"
     if status == "attributed":
         who = evidence.get("speaker")
         return f"Attributed to {who}, not independently confirmed" if who else "Attributed, not independently confirmed"

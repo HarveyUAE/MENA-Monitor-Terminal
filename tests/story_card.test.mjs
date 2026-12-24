@@ -33,7 +33,7 @@ test("every variant renders a list item that carries the story key, severity and
 
 test("a story card shows the evidence chip in plain words, the sources and the impact chips", () => {
   const html = render(model(), { variant: "row" });
-  assert.match(html, /class="ev-chip sc-ev ev-confirmed" title="Independent newsrooms confirm the event\."[^>]*>Confirmed · 2 newsrooms</);
+  assert.match(html, /class="ev-chip sc-ev ev-confirmed" title="Independent newsrooms confirm the event\."[^>]*>Corroborated · 2 newsrooms</);
   assert.match(html, /6 outlets|3 outlets/);
   assert.match(html, /<a class="sc-chip sc-theatre" href="#wires\?theatre=redsea"/);
   assert.match(html, /<a class="sc-chip sc-market" href="#markets"/);
@@ -44,7 +44,7 @@ test("a story card shows the evidence chip in plain words, the sources and the i
 
 test("evidence wording never invents verification", () => {
   const e = (status, extra = {}) => SC.evidenceShort({ status, ...extra }, 3).text;
-  assert.equal(e("confirmed", { newsrooms: 4 }), "Confirmed · 4 newsrooms");
+  assert.equal(e("confirmed", { newsrooms: 4 }), "Corroborated · 4 newsrooms");
   assert.equal(e("confirmed", { official: true }), "Official record");
   assert.equal(e("attributed"), "Attributed");
   assert.equal(e("attributed", { speaker: "Iran" }), "Attributed · Iran");

@@ -54,7 +54,7 @@
     switch (ev.status) {
       case "confirmed":
         if (ev.official) return { text: "Official record", status: "confirmed" };
-        return { text: rooms > 1 ? "Confirmed \u00b7 " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
+        return { text: rooms > 1 ? "Corroborated \u00b7 " + rooms + " newsrooms" : "Confirmed", status: "confirmed" };
       case "attributed":
         return { text: ev.speaker ? "Attributed \u00b7 " + clipWord(ev.speaker, 16) : "Attributed", status: "attributed" };
       case "claimed": {
