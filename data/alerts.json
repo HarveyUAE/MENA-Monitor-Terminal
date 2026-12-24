@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-24T12:15:49Z",
+ "generated": "2026-12-24T12:21:10Z",
  "alerts": [
+  {
+   "key": "5298cf639b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA",
+    "IR",
+    "AE",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Doha News"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "independentCount": 10,
+    "label": "Corroborated by 10 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:37:33Z",
+   "updated": "2026-12-24T12:10:55Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
+  },
   {
    "key": "4ee3f8cede",
    "eventId": "4ee3f8cede",
@@ -184,36 +218,6 @@
    "first": "2026-12-24T11:57:20Z",
    "updated": "2026-12-24T11:57:20Z",
    "url": "https://english.aawsat.com/node/5356456"
-  },
-  {
-   "key": "bc38dcabf1",
-   "eventId": "bc38dcabf1",
-   "title": "Baghdad and Erbil remain divided over Kurdistan’s share of Iraq’s 2027 budget",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T11:46:43Z",
-   "updated": "2026-12-24T11:46:43Z",
-   "url": "https://www.iraqinews.com/iraq/baghdad-and-erbil-remain-divided-over-kurdistans-share-of-iraqs-2027-budget/"
   },
   {
    "key": "c42498e6a0",
@@ -526,6 +530,38 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-builds-legal-case-against-us-and-israel-over-attacks-civilians"
   },
   {
+   "key": "5419cc801f",
+   "eventId": "5419cc801f",
+   "title": "Egyptian Naval Forces commander meets with commander of Oman’s Royal Navy",
+   "theatre": "nile",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "GB",
+    "OM"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T11:11:02Z",
+   "updated": "2026-12-24T11:11:02Z",
+   "url": "https://www.egyptindependent.com/egyptian-naval-forces-commander-meets-with-commander-of-omans-royal-navy/"
+  },
+  {
    "key": "aab8fa67ad",
    "eventId": "aab8fa67ad",
    "title": "UK agency reports deaths, injuries after tanker attacked off Oman",
@@ -589,7 +625,7 @@
   {
    "key": "8432b03c81",
    "eventId": "8432b03c81",
-   "title": "Iran claims to destroy US drone boat in Hormuz",
+   "title": "Iran says 3 oil tankers explode after hitting naval mines in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -598,26 +634,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
+    "status": "reported",
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "The Times of Israel"
+     "Al Jazeera English"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
     "speaker": "Iran",
-    "independentCount": 2,
-    "label": "Claim, not confirmed"
+    "independentCount": 1,
+    "label": "Reported by 4 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-24T00:00:00Z",
    "updated": "2026-12-24T11:04:49Z",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbFBVbFRBMXY4eVprTUhHaDBrRjAwOUVjaVZXLWFibFh0VXJFUTl6d3dadm05TncxSWRpdkVpdEZoMDVBQ0prckVtYV9QdmdOYVdzNEhJQXJMT2hma3NtRTNOUWc5a0dwUEFyY1hHUk81dDRCWEpIaXZQRFp4Z3RndTFoVTByMlZ6OGVQeklpZEdwMVNNVDZJ?oc=5"
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-3-oil-tankers-explode-after-hitting-naval-mines-in-strait-of-hormuz/4169730"
   },
   {
    "key": "30c4a4f081",
@@ -898,35 +933,6 @@
    "first": "2026-12-24T10:36:51Z",
    "updated": "2026-12-24T10:36:51Z",
    "url": "https://www.kurdistan24.net/en/story/962491/iraqs-hezbollah-brigades-prepare-for-possible-military-escalation-source-tells-kurdistan24"
-  },
-  {
-   "key": "d3b5a6f593",
-   "eventId": "d3b5a6f593",
-   "title": "Iran vows legal action over Minab, Lamerd attacks as international cartoon expo opens",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-24T10:30:56Z",
-   "updated": "2026-12-24T10:30:56Z",
-   "url": "https://en.irna.ir/news/86358084/Iran-vows-legal-action-over-Minab-Lamerd-attacks-as-international"
   }
  ]
 }
