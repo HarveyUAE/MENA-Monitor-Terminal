@@ -1,82 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-23T22:30:39Z",
- "expiresAt": "2026-12-24T01:30:39Z",
+ "generatedAt": "2026-12-24T05:30:39Z",
+ "expiresAt": "2026-12-24T08:30:39Z",
  "model": "google/gemini-flash-latest",
  "cards": {
   "watch": {
-   "headline": "Security Postures Evolve Along Negev Border and in Gaza",
+   "headline": "Gulf Air Defenses Confront Inbound Houthi Strikes and Alerts",
    "what": {
-    "text": "Anadolu Agency reports Israel has started setting up its first security outpost in the Negev near Egypt, while a Board of Peace official told Al Jazeera an international force will deploy to Gaza by February.",
+    "text": "Al Jazeera English reported Saudi forces downed a missile and drones amid Houthi claims of hits on energy sites, while Khaleej Times noted further missile interceptions and a brief alert in Bahrain.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "why": {
-    "text": "If outpost construction and international deployment advance, regional border management could shift under new security arrangements between Israel, Egypt, and Gaza.",
+    "text": "Continued cross-border projectile launches could test regional air defense stockpiles and prompt Gulf states to tighten security coordination if strikes continue to threaten energy infrastructure.",
     "refs": [
      0,
-     1
+     3
     ]
    },
    "watch": {
-    "text": "Official statements from Cairo regarding border security or formal announcements detailing the mandate and rollout of the Gaza international force.",
+    "text": "Official incident statements from the Saudi-led coalition regarding air defense interceptions and damage assessments across targeted sites.",
     "refs": [
-     0,
-     1
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Conflicting Reports on Iraqi Crude Exports After Tanker Strikes",
+   "headline": "Crude Pressured by US-Iran Stance and Libyan Pipeline Restart",
    "what": {
-    "text": "Al Jazeera reports drone strikes on three tankers near Basra halted oil exports, while Middle East Eye reports Iraq's oil ministry says exports continue.",
+    "text": "Reuters reported oil fell as Trump ruled out immediate action on Iran, while Zawya reported Libya reopened the Al-Hamada–AZ Zawiyah pipeline and resumed operations.",
     "refs": [
-     2,
-     3
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If drone strikes disrupt southern maritime routes, crude liftings from Basra could face operational delays and higher maritime insurance costs.",
+    "text": "Reduced immediate escalation risks combined with restored crude flows from Libyan fields could ease near-term supply tightness if export infrastructure remains operational without fresh halts.",
     "refs": [
-     2,
-     3
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "Loading notices from Basra terminal operators or updated export volume statements from Iraq's oil ministry.",
+    "text": "Further public statements from Washington regarding Iran policy alongside pipeline throughput updates from Libyan operational authorities.",
     "refs": [
-     2,
-     3
+     1,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-begins-establishing-first-security-outpost-in-negev-near-egyptian-border-report/4169252",
-   "title": "Israel begins establishing first security outpost in Negev near Egyptian border: Report",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-23T22:13:25Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/23/international-force-to-deploy-to-gaza-by-february-board-of-peace-official?traffic_source=rss",
-   "title": "International force to deploy to Gaza by February: Board of Peace official",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-23T21:43:13Z"
+   "publishedAt": "2026-12-24T04:36:40Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iraqs-oil-exports-continue-despite-tanker-attacks-oil-ministry-says",
-   "title": "Iraq's oil exports continue despite tanker attacks, oil ministry says",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-23T20:47:12Z"
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
+   "title": "Oil falls on Trump comments ruling out immediate Iran action",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-24T04:03:40Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
-   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-23T19:50:40Z"
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-riyadh-drones-and-houthis-missile/",
+   "title": "Middle East latest: Saudi-led coalition reports interception of drones over Riyadh",
+   "publisher": "The National",
+   "publishedAt": "2026-12-24T03:42:22Z"
+  },
+  {
+   "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
+   "title": "Saudi-led coalition intercepts more Houthi missiles; Bahrain issues brief alert",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-24T03:25:51Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTFNGQlVNSWlOMF9Bbzc5cERZMUM5dm9UUzFxTFl5RlVZSENnYmFISXp0SHVnS2NwS1Nia0VoSnNzX3hfYktMNnhqM2ZMZDZKUC1nazNqaFpST0RFeDF2TU5ZLUVkYk05WjBXV1VYVlNQdkVrU0lpN2JDZnQ3OGdyRldlcThyVm83dXVOZDU3R1lldDBqRnFNSzFuUG9DZENaemhRMllQV1IxVzg?oc=5",
+   "title": "Libya reopens Al-Hamada–AZ Zawiyah oil pipeline, resumes operations",
+   "publisher": "Zawya (via Google News)",
+   "publishedAt": "2026-12-24T03:17:00Z"
   }
  ]
 }

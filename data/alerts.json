@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T22:45:50Z",
+ "generated": "2026-12-24T05:30:58Z",
  "alerts": [
   {
-   "key": "0d4739be5e",
-   "eventId": "0d4739be5e",
-   "title": "Football: Ronaldo strikes as Al Nassr win Saudi Super Cup",
-   "theatre": "gulf",
+   "key": "8f0b87a1f7",
+   "eventId": "8f0b87a1f7",
+   "title": "Palestinians say one killed in Gaza strike",
+   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "SA"
+    "PS"
    ],
    "severity": 3,
    "evidence": {
@@ -17,7 +17,73 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf Daily News (Bahrain)"
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Palestinians",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T05:24:56Z",
+   "updated": "2026-12-24T05:24:56Z",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQVWZ4R3VDS1J5Y3VpR2docmdnak00RXN3ekxHanBZTTZhRkFFQkFqOWF2bE1QYTRleXdOUmFqODMyN1VVUktOekRCV2o0TGxITjVMd2NFLVpDYzY0QWNIdDQtbGFqMkJkS05hLVEzYWtSd254dGhyb25NNXB2UHNBNGVWVFFvNUtDdi0yXzVJWlhFUQ?oc=5"
+  },
+  {
+   "key": "adaf666f41",
+   "eventId": "8f4881db3f",
+   "title": "Middle East war: Trump warns Iran of further strikes as Saudi Arabia intercepts Houthi missile",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "BH",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Confirmed by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T15:04:37Z",
+   "updated": "2026-12-24T05:18:02Z",
+   "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599"
+  },
+  {
+   "key": "0746237911",
+   "eventId": "0746237911",
+   "title": "Slow medical evacuations from Gaza leave many Palestinians at risk of dying",
+   "theatre": "levant",
+   "tag": "Humanitarian",
+   "countries": [
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times"
     ],
     "outlets": 1,
     "origins": 0,
@@ -27,194 +93,253 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-23T22:25:29Z",
-   "updated": "2026-12-23T22:25:29Z",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdGgtckNkMGdoTmpVWXJvYVpBS0NYTWVTNG9HWVBUWk5XMU5SQUdZSFRJTllKX2Q2ZHBoSEdUdS1qdHg1aDhvUFlLZ0ppR0NaV3hUTlQ5Y3ZBZkdvdGhmcnpKTE13a0xMdFp4M05HZTN4V2c3OEZucXYtSTBUNlZsZWtUZHl3SlpvWUFwdjRLUGpiYkk?oc=5"
+   "first": "2026-12-24T05:01:52Z",
+   "updated": "2026-12-24T05:01:52Z",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWkRXSmNhNDJtWXVFSFplRkRsRmNSTmgzQmw1aFpvSnNHcS1QU2pHZFdBSnZaQXpyRlNwaFhISUVFSzBSU2V1N1R0UTNueENTa3dKU1ZmR2JpaE84MjFMaWZVbi1pSFVIZEtVenBnUFVvV1Z6bHIwcEphSk9ZWFhzb2ItQ3Y?oc=5"
   },
   {
-   "key": "0bbf7c08f1",
-   "eventId": "0bbf7c08f1",
-   "title": "PMF commander rejects reported demands over tanker attacks",
+   "key": "6cade3ebd2",
+   "eventId": "6cade3ebd2",
+   "title": "Araghchi leaves Tehran to visit Uzbekistan",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T05:00:32Z",
+   "updated": "2026-12-24T05:00:32Z",
+   "url": "https://en.irna.ir/news/86357827/Iranian-FM-Araghchi-leaves-Tehran-to-visit-Uzbekistan"
+  },
+  {
+   "key": "30298b1953",
+   "eventId": "30298b1953",
+   "title": "Israel’s Knesset approves Arab lawmaker as Health Committee chair",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T04:55:09Z",
+   "updated": "2026-12-24T04:55:09Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israel-s-knesset-approves-arab-lawmaker-as-health-committee-chair/4169296"
+  },
+  {
+   "key": "5d102dfe32",
+   "eventId": "5d102dfe32",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T02:43:35Z",
+   "updated": "2026-12-24T04:36:40Z",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss"
+  },
+  {
+   "key": "31c24dfdf2",
+   "eventId": "31c24dfdf2",
+   "title": "Iran claims all four killed in reported US strike in Iraq were Iranians targeted for nationality",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-24T04:24:57Z",
+   "updated": "2026-12-24T04:24:57Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919199"
+  },
+  {
+   "key": "444d1468d7",
+   "eventId": "4a15354001",
+   "title": "Iraq's southern oil exports continue despite attacks, sources say",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "IQ"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News"
+     "Zawya",
+     "Kurdistan24"
     ],
-    "outlets": 1,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "speaker": "Unnamed sources",
+    "independentCount": 3,
+    "label": "Attributed to Unnamed sources, not independently confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-23T22:25:24Z",
-   "updated": "2026-12-23T22:25:24Z",
-   "url": "https://shafaq.com/en/Iraq/PMF-commander-rejects-reported-demands-over-tanker-attacks"
+   "first": "2026-12-23T13:57:56Z",
+   "updated": "2026-12-24T04:08:00Z",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQeDk5dkdkeWRrdURGT1duVHBDamJIX0h4WEU1RHBzYmVGc05rV3ZLVlJBT3RrcUc1eVBpR0NfNUxyNW5GbmkxVXZJdDItLWRKMUxUbUtTalQ0T0p0MXJERC16d0ptLXpWY2FvM1F6OGVJNnNuWjNIX20tdWtsa04ySUJxaS13VGRVYnYyWlVXbkl0TDF0YTZ2RTg4VW05VDljSzVQYw?oc=5"
   },
   {
-   "key": "10c824d5f9",
-   "eventId": "10c824d5f9",
-   "title": "Gulf oil exports recover despite tanker attacks — but Hormuz shipping comes at a price",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T22:12:00Z",
-   "updated": "2026-12-23T22:12:00Z",
-   "url": "https://gulfnews.com/business/energy/gulf-oil-exports-recover-despite-tanker-attacks-but-hormuz-shipping-comes-at-a-price-1.500793699"
-  },
-  {
-   "key": "31f423e0df",
-   "eventId": "31f423e0df",
-   "title": "Fuel prices drop as Trump cools Iran war fears, crude falls nearly 4%",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:52:00Z",
-   "updated": "2026-12-23T21:52:00Z",
-   "url": "https://gulfnews.com/business/energy/fuel-prices-drop-as-trump-cools-iran-war-fears-crude-falls-3-1.500794276"
-  },
-  {
-   "key": "855875e9c4",
-   "eventId": "855875e9c4",
-   "title": "Iranian consul says Iraq drone attack victims targeted for their nationality",
-   "theatre": "iran",
+   "key": "6846a92948",
+   "eventId": "6846a92948",
+   "title": "Four drones intercepted and destroyed over Riyadh, Saudi-led coalition says",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "IQ",
-    "IR"
+    "SA"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 1,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "The National"
     ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Iranian consul",
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
     "independentCount": 1,
-    "label": "Single source"
+    "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:46:27Z",
-   "updated": "2026-12-23T21:46:27Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iranian-consul-says-iraq-drone-attack-victims-targeted-their-nationality"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-23T20:39:35Z",
+   "updated": "2026-12-24T03:42:22Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/four-drones-intercepted-and-destroyed-over-riyadh-saudi-led-coalition"
   },
   {
-   "key": "d5cdca97ed",
-   "eventId": "d5cdca97ed",
-   "title": "US DOJ closes probe into small coffee shop chain that barred pro-Israel lawmaker",
+   "key": "e9c22f97ea",
+   "eventId": "e9c22f97ea",
+   "title": "14 Netanyahu supporters arrested during riots in southern Israel",
    "theatre": "levant",
    "tag": "Politics",
    "countries": [
-    "IL",
-    "US"
+    "IL"
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
+    "status": "claimed",
     "newsrooms": 1,
-    "partisanOnly": false,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:46:27Z",
-   "updated": "2026-12-23T21:46:27Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/us-doj-closes-probe-small-coffee-shop-chain-barred-pro-israel-lawmaker"
-  },
-  {
-   "key": "93580746de",
-   "eventId": "93580746de",
-   "title": "Four Israeli vehicles enter Daraa, troops raid home",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
+    "confirmers": [],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-23T21:45:57Z",
-   "updated": "2026-12-23T21:45:57Z",
-   "url": "https://shafaq.com/en/Syria/Four-Israeli-vehicles-enter-Daraa-troops-raid-home"
+   "first": "2026-12-24T03:32:54Z",
+   "updated": "2026-12-24T03:32:54Z",
+   "url": "https://www.aa.com.tr/en/middle-east/14-netanyahu-supporters-arrested-during-riots-in-southern-israel/4169291"
+  },
+  {
+   "key": "8771c5ad63",
+   "eventId": "8771c5ad63",
+   "title": "Live - Multiple oil tankers attacked off Iraq as threats to shipping spread across the region",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T23:53:14Z",
+   "updated": "2026-12-23T23:53:14Z",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBQbkRZNmNpNGdaTUNid24yWFNUQWRZRlh5Zkk1YXRKaFNMM3VKczJaUGt6N3k0SkZHRkdhcmlKSEtVcEZISk1qQzBKbkNPM0x1bUZSNDViZ2pHNzlRSnc?oc=5"
   },
   {
    "key": "82b2c0e7c0",
@@ -240,41 +365,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-23T21:34:45Z",
    "updated": "2026-12-23T21:34:45Z",
    "url": "https://yemenonline.info/middle-east/14966"
-  },
-  {
-   "key": "dbfa80f929",
-   "eventId": "dbfa80f929",
-   "title": "Slain chemist worked on Iran’s covert nuclear and missile programs",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:34:00Z",
-   "updated": "2026-12-23T21:34:00Z",
-   "url": "https://www.iranintl.com/en/202612239717"
   },
   {
    "key": "5298cf639b",
@@ -289,17 +385,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 9,
+    "outlets": 6,
     "origins": 1,
-    "independentCount": 8,
-    "label": "Confirmed by 8 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -340,65 +436,6 @@
    "url": "https://shafaq.com/en/Iraq/Sources-Iran-sets-conditions-to-halt-attacks-on-Iraqi-oil-tankers"
   },
   {
-   "key": "8771c5ad63",
-   "eventId": "8771c5ad63",
-   "title": "Live - Multiple oil tankers attacked off Iraq as threats to shipping spread across the region",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T21:13:18Z",
-   "updated": "2026-12-23T21:13:18Z",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBQbkRZNmNpNGdaTUNid24yWFNUQWRZRlh5Zkk1YXRKaFNMM3VKczJaUGt6N3k0SkZHRkdhcmlKSEtVcEZISk1qQzBKbkNPM0x1bUZSNDViZ2pHNzlRSnc?oc=5"
-  },
-  {
-   "key": "871e9abedb",
-   "eventId": "871e9abedb",
-   "title": "LNG Glut Pushed Back as Qatar’s Export Disruptions Drag Into 2027",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "OilPrice"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-23T21:00:00Z",
-   "updated": "2026-12-23T21:00:00Z",
-   "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html"
-  },
-  {
    "key": "6264a6b5b3",
    "eventId": "6264a6b5b3",
    "title": "IRGC says 4 oil tankers on fire near Strait of Hormuz, state media reports",
@@ -429,38 +466,6 @@
    "first": "2026-12-23T11:59:56Z",
    "updated": "2026-12-23T20:59:38Z",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcWZxTkQtN2xJWl9vNGlhU0w4WEdpWGpzbTk3Si02QTZTZHYzQmR3ekVkVm1RUHV4UHJzRV9FVFdiLWxvWUFRZGVWWkFBaGt5Z0FDaUYwajZNakE5dTBOa2laaFNaV0ZaVTRFNDRjR1hPZjVTdVdWR1ZkTDMyakZPYkpHOXdjdG1FdW16bGpScExPS3JLaFpmS1o2dVVaNWhNR3h4VGFNSGxmWU1JSU1hc0tYbnd5VjJub3Zn?oc=5"
-  },
-  {
-   "key": "d6e44dcb34",
-   "eventId": "8f4881db3f",
-   "title": "Coalition: Air defences intercept and destroy UAV launched by terrorist Houthi militia toward Riyadh Region",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain",
-     "Saudi Gazette"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Reported by 5 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T06:55:54Z",
-   "updated": "2026-12-23T20:39:35Z",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQYVZEVHhCbDZlMjRpWkg5NzZGZVNXR0swUjhIOUVQWW40UG9lOEVkZ0ItSXJsZUxxRU5hWi1fRWVTVTlXT3BqM3pxNUxFUkc4YkFPelQwWG1Qa3QtNjNPRDlDWks5RFRSU0p1T0RzUEhKYlZ3QW5td1p6UnlkbXd0aDVaakZrbHBvd0NsQzg3NjQ4cXVNWlBmajhfd1ZrMHZYR3hvbXF3RjBkaW1nTmVvRUNtVTgwNmlrZVVZZlJSZVU3eVlodVBvR25nT0lyWnhuSzhKNGZNQUpSQnlyV2M4NWpB?oc=5"
   },
   {
    "key": "1de1ff4140",
@@ -535,17 +540,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Arab News",
      "Shafaq News"
     ],
-    "outlets": 7,
+    "outlets": 9,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Confirmed by 4 newsrooms"
+    "independentCount": 6,
+    "label": "Confirmed by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -568,14 +573,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Al Jazeera English"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 4,
     "label": "Confirmed by 4 newsrooms"
@@ -685,7 +690,7 @@
   {
    "key": "309a052696",
    "eventId": "8063f6c120",
-   "title": "Israeli strikes kill five people in Gaza, health ministry says",
+   "title": "Israeli strikes kill 5 people in Gaza",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -694,88 +699,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
+    "status": "confirmed",
     "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Arab News"
+     "Arab News",
+     "Reuters"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 1,
-    "speaker": "health ministry",
     "independentCount": 5,
-    "label": "Attributed to health ministry, not independently confirmed"
+    "label": "Confirmed by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-23T11:27:00Z",
    "updated": "2026-12-23T17:56:28Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/israeli-strikes-kill-five-people-gaza-health-ministry-says"
-  },
-  {
-   "key": "a9db8b23e1",
-   "eventId": "a9db8b23e1",
-   "title": "Iraq Forms Two Committees to Investigate Attacks on Oil Tankers and Security Targets",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-23T12:16:26Z",
-   "updated": "2026-12-23T17:50:00Z",
-   "url": "https://www.kurdistan24.net/en/story/962272/iraq-forms-two-committees-to-investigate-attacks-on-oil-tankers-and-security-targets"
-  },
-  {
-   "key": "444d1468d7",
-   "eventId": "4a15354001",
-   "title": "Two Drone Attacks Target Oil Tankers in Iraqi Territorial Waters",
-   "theatre": "iraq",
-   "tag": "Shipping",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T13:57:56Z",
-   "updated": "2026-12-23T17:19:47Z",
-   "url": "https://www.kurdistan24.net/en/story/962295/two-drone-attacks-target-oil-tankers-in-iraqi-territorial-waters"
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQd3c2TzNJX3dmdjF4ZmZCb3g5amEzMzhEMXNnX3dnQjNvQjl2dGMtTUdVTTRyQk1Za2tPOVh2WVp1T1l6c3NrREZkbFI4ZU5vRnFpbkc0Qlo1SWJzczA1U1EtTmlRR3I3ZUNjSlhIZEp4b01mazY4aFY0aWxOeEdZTXJSRUhOT2Y5eEE?oc=5"
   },
   {
    "key": "f5bee54c4c",
@@ -902,13 +844,76 @@
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBmbGctZ1VPNklLcmROWHl1R1h6eU1xSThLZVA5WjAtSXJBNVRaYWVmYTcxVkRZYmQ5UFpQUlB0NWZEb0gwS2c4cDRpRGRmbVBYNHc?oc=5"
   },
   {
-   "key": "f2a2541752",
-   "eventId": "83101f2d49",
-   "title": "Iran Reports Another Oil Tanker Ablaze Near the Strait of Hormuz",
+   "key": "c0888e9e29",
+   "eventId": "c0888e9e29",
+   "title": "Iran’s navy says another vessel hits mine, catches fire near Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran’s navy",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-23T16:30:09Z",
+   "updated": "2026-12-23T16:30:09Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irans-navy-says-another-vessel-hits-mine-catches-fire-near-hormuz"
+  },
+  {
+   "key": "ef3ef66d00",
+   "eventId": "ef3ef66d00",
+   "title": "UKMTO #259 · Attack · Northern Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IQ",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T06:03:33Z",
+   "updated": "2026-12-23T16:25:14Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=61747889-5225-4b26-b896-167fb8bea568"
+  },
+  {
+   "key": "1c2f6ab82e",
+   "eventId": "1c2f6ab82e",
+   "title": "Saudi Arabia intercepts , destroys Houthi drone heading toward Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
@@ -917,19 +922,20 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "OilPrice"
+     "Yemen Online",
+     "Gulf Daily News (Bahrain)"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T10:00:00Z",
-   "updated": "2026-12-23T16:30:09Z",
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Reports-Another-Oil-Tanker-Ablaze-Near-the-Strait-of-Hormuz.html"
+   "label": "GCC security",
+   "first": "2026-12-23T12:56:00Z",
+   "updated": "2026-12-23T16:13:22Z",
+   "url": "https://yemenonline.info/gulf-news/14957"
   }
  ]
 }
