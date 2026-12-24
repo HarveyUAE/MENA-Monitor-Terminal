@@ -492,7 +492,7 @@ async function ask(request, env, cors, origin) {
 export async function dispatchRefresh(env, scheduledAt) {
   if (!env.GITHUB_TOKEN) return [];
   const repo = env.GITHUB_REPO || "HarveyUAE/MENA-Monitor-Terminal";
-  const workflows = (env.REFRESH_WORKFLOWS || "refresh-headlines.yml,refresh-situation.yml").split(",").map(s => s.trim()).filter(Boolean);
+  const workflows = (env.REFRESH_WORKFLOWS || "refresh-headlines.yml").split(",").map(s => s.trim()).filter(Boolean);
   const hour = scheduledAt?.getUTCHours();
   const minute = scheduledAt?.getUTCMinutes();
   if (minute === 45) workflows.push("refresh-signals.yml");
@@ -507,7 +507,7 @@ export async function dispatchRefresh(env, scheduledAt) {
   if (minute === 0 && hour >= 1 && hour <= 19) workflows.push("daily-brief.yml");
   if (minute === 15 && hour % 6 === 3) workflows.push("theatre-levels.yml");
   const results = [];
-  for (const wf of new Set(workflows)) {
+  const start = async wf => {
     try {
       const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(wf)}/dispatches`, {
         method: "POST",
@@ -515,12 +515,18 @@ export async function dispatchRefresh(env, scheduledAt) {
           "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "mena-risk-terminal-worker/1.0", "Content-Type": "application/json"},
         body: JSON.stringify({ref: "main"}),
       });
-      results.push([wf, r.status]);
       if (r.status !== 204) log("dispatch_failed", {workflow: wf, status: r.status, body: (await r.text()).slice(0, 200)});
+      return r.status;
     } catch (error) {
-      results.push([wf, 0]);
       log("dispatch_failed", {workflow: wf, error: safe(error)});
+      return 0;
     }
+  };
+  for (const wf of new Set(workflows)) {
+    let status = await start(wf);
+    // Often only the headline job is due, so one brief GitHub error would read as an expired token. A refusal is final.
+    if (status === 0 || status >= 500) status = await start(wf);
+    results.push([wf, status]);
   }
   // Booleans and timestamps only, shown on /health so an expired token is visible.
   const failed = results.filter(([, status]) => status !== 204).length;

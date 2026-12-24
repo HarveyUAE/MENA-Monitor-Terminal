@@ -133,7 +133,7 @@ Open **Situation** to follow Hormuz, Red Sea and Suez, and Gulf sanctions. The d
 
 The pilot collects direct UKMTO and OFAC records alongside selected English and Arabic feeds. Data is kept by source and URL. Identified syndicated copies are grouped without overwriting the publication time or losing the source links. The existing MENA wire continues to run alongside it.
 
-- `python scripts/event_monitor.py` updates the Pages backup and seven-day comparison in `data/situation.json`.
+- `python scripts/event_monitor.py` updates the Pages backup and seven-day comparison in `data/situation.json`, every 15 minutes, in the same run and commit as the headlines.
 - `python scripts/situation_service.py` runs the independent collector every five minutes. It serves `/situation.json` and `/health`. Set `MENA_SITUATION_STATE` to persistent storage and `PORT` to the listening port. The Dockerfile bundles the initial fallback and drops privileges before it starts listening.
 - The terminal can read the independent service through its `situation-endpoint` meta tag, with the repository snapshot available as a fallback. The scope counts describe the check behind the displayed snapshot.
 - AI-assisted assessments in `data/situation-assessments.json` are shown only while their evidence version and citations still match. New or changed records use an attributed source brief until a matching assessment is published.

@@ -102,16 +102,26 @@ test("cron dispatches each refresh workflow on main", async () => {
   calls.length = 0;
   upstreamReply = () => new Response(null, {status: 204});
   const results = await dispatchRefresh({GITHUB_TOKEN: "t", GITHUB_REPO: "o/r"});
-  assert.deepEqual(results, [["refresh-headlines.yml", 204], ["refresh-situation.yml", 204]]);
+  assert.deepEqual(results, [["refresh-headlines.yml", 204]]);
   assert.equal(calls[0].url, "https://api.github.com/repos/o/r/actions/workflows/refresh-headlines.yml/dispatches");
   assert.deepEqual(JSON.parse(calls[0].init.body), {ref: "main"});
   assert.deepEqual(await dispatchRefresh({}), [], "no token, no calls");
 });
 
+test("cron tries once more after a GitHub error, but not after a refusal", async () => {
+  const answers = [502, 204]; calls.length = 0;
+  upstreamReply = () => { const status = answers.shift(); return new Response(status === 204 ? null : "x", {status}); };
+  assert.deepEqual(await dispatchRefresh({GITHUB_TOKEN: "t"}), [["refresh-headlines.yml", 204]]);
+  assert.equal(calls.length, 2);
+  calls.length = 0; upstreamReply = () => new Response("Bad credentials", {status: 401});
+  assert.deepEqual(await dispatchRefresh({GITHUB_TOKEN: "t"}), [["refresh-headlines.yml", 401]]);
+  assert.equal(calls.length, 1);
+});
+
 test("cron dispatches secondary collectors only at their UTC slots", async () => {
   const env = {GITHUB_TOKEN: "t", GITHUB_REPO: "o/r"};
   upstreamReply = () => new Response(null, {status: 204});
-  const secondary = async time => (await dispatchRefresh(env, new Date(time))).slice(2);
+  const secondary = async time => (await dispatchRefresh(env, new Date(time))).slice(1);
   assert.deepEqual(await secondary("2026-12-03T06:00:00Z"), [["refresh-research.yml", 204], ["daily-brief.yml", 204]]);
   // The evening runs rewrite the brief only when the news has reversed it.
   assert.deepEqual(await secondary("2026-12-03T19:00:00Z"), [["daily-brief.yml", 204]]);
@@ -473,8 +483,8 @@ test("cron records the last dispatch result and /health exposes only booleans an
   await dispatchRefresh({GITHUB_TOKEN: "secret-token"}, new Date("2026-12-06T10:07:00Z"));
   const health = await (await get("/health", env)).json();
   assert.equal(health.lastDispatch.ok, false);
-  assert.equal(health.lastDispatch.failed, 2);
-  assert.equal(health.lastDispatch.total, 2);
+  assert.equal(health.lastDispatch.failed, 1);
+  assert.equal(health.lastDispatch.total, 1);
   assert.match(health.lastDispatch.at, /^\d{4}-\d\d-\d\dT/);
   assert.doesNotMatch(JSON.stringify(health), /secret-token/);
   upstreamReply = () => new Response(null, {status: 204});

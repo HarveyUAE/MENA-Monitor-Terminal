@@ -19,7 +19,7 @@ new_sqlite_classes = ["NewsWire"]
 ALLOWED_ORIGIN = "https://harveyuae.github.io"
 GITHUB_REPO = "HarveyUAE/MENA-Monitor-Terminal"
 GEMINI_MODEL = "gemini-helium"
-REFRESH_WORKFLOWS = "refresh-headlines.yml,refresh-situation.yml"
+REFRESH_WORKFLOWS = "refresh-headlines.yml"
 # Site-wide cap on POST /ask per UTC day, counted in the NEWS_WIRE class (object "ask-quota-v1") for every data centre.
 ASK_DAILY_CAP = "300"
 
