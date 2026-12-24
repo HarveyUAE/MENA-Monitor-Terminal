@@ -111,6 +111,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible
     await page.goto(BASE + '#scenarios'); 
+    // On a phone the card starts closed (phone-folds.js).
+    if (mobile) await page.locator('#scHistCard .pf-btn').click();
     await page.locator('#scHistBox svg').first().waitFor();
     const H = await page.evaluate(() => { const c = document.getElementById('scHistCard'); const s = c.querySelector('svg'); return { shown: c.offsetParent !== null, w: s.getBoundingClientRect().width, paths: s.querySelectorAll('path').length }; });
     check(H.shown && H.w > 200 && H.paths >= 2, `${name}: probability-over-time card shown and drawn (${Math.round(H.w)}px, ${H.paths} lines)`);
