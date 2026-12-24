@@ -3,9 +3,24 @@
  "days": {
   "2026-12-24": {
    "analysis|gemini-helium|flex": {
+    "calls": 2,
+    "in": 27357,
+    "out": 37420
+   },
+   "analysis|gemini-helium|standard": {
     "calls": 1,
-    "in": 7969,
-    "out": 16966
+    "in": 8913,
+    "out": 12878
+   },
+   "check|gemini-helium|standard": {
+    "calls": 1,
+    "in": 10909,
+    "out": 4473
+   },
+   "summary|gemini-helium|standard": {
+    "calls": 1,
+    "in": 3078,
+    "out": 1676
    }
   }
  }
