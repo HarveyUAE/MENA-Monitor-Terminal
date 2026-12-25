@@ -1304,7 +1304,7 @@ let siteResearch=null,siteInsights=null,lastSiteResearch=[];
    deskUnread is null while it loads and true when it could not be read. */
 let deskUnread=SITE?null:false;
 window.menaDeskNone=text=>deskUnread===null?"Loading…":deskUnread?"This could not be loaded right now.":text;
-let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteTop=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
+let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteTop=null,topAsked=false,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let briefArchive=[],briefArchiveRequest=null,briefArchiveDone=false;
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
@@ -5344,7 +5344,9 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   const optional=path=>essentialsOnly?null:context(path);
   const [desk,feed,tv,aiBrief,publications,insights,top]=await Promise.all([
     context("data/desk.json"),readPublishedWire(),optional("data/tv.json"),optional("data/ai-brief.json"),
-    optional("data/research.json"),optional("data/ai-insights.json"),optional("data/top.json")
+    optional("data/research.json"),optional("data/ai-insights.json"),
+    // Today already asked for this one before anything else; later checks read it again.
+    essentialsOnly||!withContext?null:!topAsked&&(topAsked=true)&&window.menaTop||getSiteJson("data/top.json",true)
   ]);
   // GitHub Pages can lag behind main. When the published wire is aging, read the small dated stamp on main and
   // download the whole wire from there only when main really holds a newer one.
