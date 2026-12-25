@@ -23,6 +23,7 @@ from pathlib import Path
 
 import ai_drafts as drafts
 import facts
+import ai_usage
 from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, loose_figures, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
                        drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
                        mixes_scenario_sets, now_utc, parse_time, same_fact, sentences, tidy, unique_sentences,
@@ -803,7 +804,7 @@ def main():
         print(f"Deep brief: {write_brief(Path(args.data), models, now_utc(), held_news_urls(), args.force)}")
     except DraftError as error:
         print(f"::warning::Deep brief not written: {str(error)[:300]}")
-        return 0 if models.limited else 1
+        return 0 if models.limited or ai_usage.stopped() else 1
     print(f"Model calls: {models.calls}")
     return 0
 

@@ -114,8 +114,11 @@ def test_a_long_job_finishes_and_a_small_one_stops(usage, monkeypatch):
                 models.complete("p", 10, "analysis")
 
 
-def test_reaching_the_limit_is_not_a_failed_run():
+def test_reaching_the_limit_is_not_a_failed_run(monkeypatch):
+    monkeypatch.setattr(ai_usage, 'stopped', lambda *a: '')
     assert exit_code(3, 0) == 1
+    monkeypatch.setattr(ai_usage, 'stopped', lambda *a: 'AI writing has stopped')
+    assert exit_code(3, 0) == 0   # an empty account is reported once, by the staleness check
     assert exit_code(3, 0, limited="daily AI limit reached") == 0
 
 
@@ -141,3 +144,15 @@ def test_the_alert_says_which_account_refuses_and_whether_the_other_answers(tmp_
     assert "OpenRouter refuses calls" in found
     same = "- " + found + "\n"
     assert check_staleness.repeat_review(same, same)
+
+
+def test_stopped_only_when_no_account_can_answer(tmp_path):
+    folder = tmp_path / "ai-usage"
+    folder.mkdir()
+    path = folder / "a.json"
+    path.write_text('{"refusedSince": "2026-12-25T06:00:00+00:00", "lastReply": "2026-12-24T06:00:00+00:00"}')
+    assert ai_usage.stopped(tmp_path).startswith("AI writing has stopped")
+    path.write_text('{"refusedSince": "2026-12-25T06:00:00+00:00", "openrouterLastReply": "2026-12-25T07:00:00+00:00"}')
+    assert ai_usage.stopped(tmp_path) == ""
+    path.write_text("{}")
+    assert ai_usage.stopped(tmp_path) == ""

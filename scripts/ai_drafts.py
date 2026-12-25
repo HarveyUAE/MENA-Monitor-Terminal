@@ -1555,6 +1555,9 @@ def exit_code(attempted, produced, limited=False):
         print("Drafts wait: the daily AI limit is reached.")
         return 0
     if attempted and not produced:
+        if reason := ai_usage.stopped():
+            print(f"::warning::{reason}")
+            return 0
         print(f"::error::Open-model drafts: 0 of {attempted} attempted drafts were usable", file=sys.stderr)
         return 1
     return 0

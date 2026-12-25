@@ -320,6 +320,18 @@ def worker_checks(base, now):
     return problems, notices
 
 
+def bypass_checks(data, now):
+    """The routes around the straits are checked by hand, and a war changes them."""
+    path = data / "bypass-routes.json"
+    if not path.exists():
+        return []
+    try:
+        checked = datetime.strptime(json.loads(path.read_text(encoding="utf8"))["checkedOn"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except (OSError, ValueError, KeyError, TypeError):
+        return ["data/bypass-routes.json: cannot read when it was checked"]
+    return [f"Routes around the straits were last checked on {checked:%d %B %Y}. Check capacity and flow against the sources in data/bypass-routes.json"] if now - checked > timedelta(days=60) else []
+
+
 def fatf_checks(data, now):
     """FATF's lists are entered by hand after each plenary (February, June, October): its site refuses automatic readers."""
     try:
@@ -377,7 +389,7 @@ def main(now=None):
     if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
-    problems += fatf_checks(data, now)
+    problems += fatf_checks(data, now) + bypass_checks(data, now)
     if (data / "listed-ships.json").exists():
         def parts(d):   # the oldest of the four; one that has never been read is a problem too
             times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]

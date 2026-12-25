@@ -16,6 +16,23 @@
     document.head.append(tag);
   };
   const voiceText = text => window.MenaImplications?.voice ? window.MenaImplications.voice(text) : String(text ?? "");
+  /* Two outlets on one incident can be two entries here. Entries of the same topic within a day whose titles share four particular
+     words are shown together and called likely, so that nobody counts them twice; neither is dropped. Live blogs and official
+     notices, which have their own numbers, are left alone. */
+  const PLAIN = new Set("after amid with from over near into that this says said more than been have were their three seven eight nine four five first second another attack attacks attacked strike strikes struck iran iranian hormuz strait houthi houthis saudi shipping ships ship vessel vessels gulf region week year report reports source sources".split(" "));
+  const particular = title => new Set((String(title).toLowerCase().match(/[a-z]{4,}/g) || []).map(w => w.replace(/s$/, "")).filter(w => !PLAIN.has(w) && !PLAIN.has(w + "s")));
+  function repeats(events) {
+    const kept = [], under = new Map();
+    for (const event of events) {
+      const own = particular(event.title), at = Date.parse(event.publishedAt);
+      const open = event.reports?.[0]?.kind !== "official" && event.precision !== "day" && !/\blive\b/i.test(event.title);
+      const lead = open && kept.find(k => k.open && k.event.scope === event.scope && Math.abs(k.at - at) < 864e5 && [...own].filter(w => k.own.has(w)).length > 3);
+      if (lead) under.get(lead.event.id).push(event);
+      else { kept.push({event, own, at, open}); under.set(event.id, []); }
+    }
+    return {kept: kept.map(k => k.event), under};
+  }
+  window.MenaSituationRepeats = repeats;
   const windows = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
   const evidenceLabel = {official:"Official record"};
   const sourceLabels = {ok:"Checked", retained:"Previous data retained", unavailable:"Unavailable"};
@@ -315,9 +332,10 @@
       }
       const current = events.find(ev=>ev.id===(state.id || selected)) || events[0];
       selected = current?.id;
-      byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"event":"events"}` : "";
+      const {kept, under} = repeats(events), again = events.length - kept.length;
+      byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"entry":"entries"}${again ? `, ${again} likely the same incident as another` : ""}` : "";
       let lastDay;
-      window.MenaTerminalFlow.updateList($list, events.length ? events.map(ev=> {
+      window.MenaTerminalFlow.updateList($list, events.length ? kept.map(ev=> {
         const stamp=date(activity(ev),ev.precision);
         const updated=Date.parse(activity(ev))>Date.parse(ev.publishedAt);
         const day=stamp.split(",")[0];
@@ -328,7 +346,9 @@
           <span class="sit-row-title">${sourceTitle(lead || ev)}</span>
           <span class="sit-meta">${state.scope==="all"?`<span>${esc(scopeNames[ev.scope])}</span>`:""}<span>${updated?"Updated ":ev.clockLabel==="Notice record created"?"Notice ":""}${esc(stamp.split(", ")[1]||"Date only")}</span>
           ${evidenceLabel[ev.status] ? `<span class="sit-evidence-label">${esc(evidenceLabel[ev.status])}</span>` : ""}${ev.reports.length>1 ? `<span>${ev.reports.length} records</span>` : ""}</span>
-        </a>`;
+        </a>`+under.get(ev.id).map(other => `<a class="sit-row sit-same" data-news-key="${esc(other.id)}" href="${window.MenaBriefings.situationHref(other.id)}" data-sit-event="${esc(other.id)}" aria-current="${other.id===selected}">
+          <span class="sit-meta"><span>Likely the same incident</span><span>${esc(date(activity(other),other.precision).split(", ")[1]||"Date only")}</span></span>
+          <span class="sit-row-title">${sourceTitle(primary(other) || other)}</span></a>`).join("");
       }).join("") : `<p class="empty">${snapshot ? limited ? "No matching events in the available coverage." : "No matching events in this window." : loadFailed ? "The event snapshot is unavailable." : "Loading developments…"}</p>`);
       if (landing) setTimeout(() => $list.querySelector(`[data-sit-event="${CSS.escape(landing.id)}"]`)?.scrollIntoView({block:"center"}), 60);
       byId("sitJump").hidden=!current;

@@ -121,12 +121,13 @@
   const together=(a,b)=>!a.length||!b.length||a.some(place=>b.includes(place));
   // To deny laying mines, or to see none on an image, does not deny that a ship hit one.
   const BLAST=/\b(?:hit|hits|hitting|struck|strik\w+|explo\w+|damag\w+|not mines)\b/i;
+  const LAID=/\bden\w+ (?:\w+ ){0,3}(?:lay|laid|plant|plac|deploy|sow)\w*/i;
   const seenDenials=new WeakMap();
   function dispute(item,items) {
     const title=String(item?.title||""),at=Date.parse(item?.publishedAt||item?.t||item?.at);
     if(!Array.isArray(items)||!Number.isFinite(at)||DENIAL.test(title)||ANSWER.test(title)||!EVENT.test(title))return null;
     if(!seenDenials.has(items))seenDenials.set(items,items.filter(row=>DENIAL.test(row?.title||"")&&EVENT.test(row.title)&&recordUrl(row.url))
-      .map(row=>({row,at:Date.parse(row.publishedAt||row.t),names:names(row.title),mined:mined(row.title)&&BLAST.test(row.title),waters:waters(row.title)})).filter(row=>Number.isFinite(row.at)).sort((a,b)=>b.at-a.at));
+      .map(row=>({row,at:Date.parse(row.publishedAt||row.t),names:names(row.title),mined:mined(row.title)&&BLAST.test(row.title)&&!LAID.test(row.title),waters:waters(row.title)})).filter(row=>Number.isFinite(row.at)).sort((a,b)=>b.at-a.at));
     const own=names(title),mine=mined(title),sea=waters(title);
     return seenDenials.get(items).find(row=>row.at-at<=3*864e5&&at-row.at<=6*36e5&&together(sea,row.waters)&&
       (mine&&row.mined||[...row.names].filter(name=>own.has(name)).length>1))?.row||null;

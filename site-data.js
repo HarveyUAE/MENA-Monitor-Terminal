@@ -109,15 +109,17 @@
       return {date:E.calendarDate(new Date(at)),title:"Regional wire brief",wire:true,generatedAt:top.lastSuccessfulCheck,
         bottomLine:`${points.length} leading headlines reported in the past 24 hours, ranked as on Today.${read?" No AI brief has been written for this day yet.":""}`,sections:[{h:"Leading headlines",points}],sources};
     }
+    const written=([,b])=>!b?.wire&&b?.bottomLine&&E.arr(b.sections).length;
+    const early=(rows,time)=>{const at=Date.parse(time);
+      return new Date(at+4*E.HOUR).getUTCHours()<6&&rows.some(row=>row[0]===E.calendarDate(new Date(at-24*E.HOUR))&&written(row))};
     // `read`: the AI brief's own file was read in this session, so its absence is known and not guessed.
     function withTopBrief(D,top,read=false){
       const brief=D?.cols&&topBrief(top,read),rows=D?.cols?.briefs||[];
-      const written=([,b])=>!b?.wire&&b?.bottomLine&&E.arr(b.sections).length;
       // A brief that a model or a person wrote for the day stands; only the short source-only list gives way.
       if(!brief||rows.some(row=>row[0]===brief.date&&written(row)))return D;
       // The day's AI brief is due from 05:00 Dubai (daily-brief.yml). Until it can be there, yesterday's stays in front.
-      const at=Date.parse(brief.generatedAt),others=rows.filter(([id])=>id!==brief.date);
-      if(new Date(at+4*E.HOUR).getUTCHours()<6&&others.some(row=>row[0]===E.calendarDate(new Date(at-24*E.HOUR))&&written(row)))return {...D,cols:{...D.cols,briefs:others}};
+      const others=rows.filter(([id])=>id!==brief.date);
+      if(early(others,brief.generatedAt))return {...D,cols:{...D.cols,briefs:others}};
       return {...D,cols:{...D.cols,briefs:[[brief.date,brief],...others]}};
     }
     function withWireBrief(D){
@@ -129,6 +131,7 @@
       // A full brief for the day (the desk's or the AI daily brief) stands; the reviewed-claims list only fills a
       // day that has none. Before, one reviewed claim could replace the whole day's brief with a one-line stub.
       if((D.cols.briefs||[]).some(([id,b])=>id===date&&b?.bottomLine&&E.arr(b.sections).length))return D;
+      if(early(D.cols.briefs||[],from))return D;
       const sources=[];
       const points=items.map(row=>({t:row.approvedUpdate.text,s:window.MenaNewsEvidence.citations(row).map(ref=>{
         const idx=sources.length;

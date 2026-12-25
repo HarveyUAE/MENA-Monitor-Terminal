@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=1eff5847">
+<link rel="stylesheet" href="site.css?v=72c615cf">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1098,12 +1098,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="exposure.js?v=a934385b" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=4b529543" as="script">
-<link rel="preload" href="news-evidence.js?v=ae22bd37" as="script">
+<link rel="preload" href="news-evidence.js?v=2b08869f" as="script">
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=1465d902" as="script">
 <link rel="preload" href="wire-clusters.js?v=76e1e017" as="script">
 <link rel="preload" href="story-model.js?v=108b9f15" as="script">
-<link rel="preload" href="site-data.js?v=0abdf4f3" as="script">
+<link rel="preload" href="site-data.js?v=15f66111" as="script">
 <link rel="preload" href="story-helpers.js?v=95c58897" as="script">
 <link rel="preload" href="story-card.js?v=9ed0bd0e" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
@@ -1124,12 +1124,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="market-observations.js?v=068e8952" as="script">
 <link rel="preload" href="commodities.js?v=5ded02f2" as="script">
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
-<link rel="preload" href="situation.js?v=f1dc2d34" as="script">
+<link rel="preload" href="situation.js?v=81388704" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=d846f5fe" as="script">
 <link rel="preload" href="today-hub.js?v=b1a13765" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
-<link rel="preload" href="signals.js?v=6ac9f45a" as="script">
+<link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
 <link rel="preload" href="freight.js?v=fa65b7bb" as="script">
@@ -1154,12 +1154,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=4b529543"></script>
-<script src="news-evidence.js?v=ae22bd37"></script>
+<script src="news-evidence.js?v=2b08869f"></script>
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=1465d902"></script>
 <script src="wire-clusters.js?v=76e1e017"></script>
 <script src="story-model.js?v=108b9f15"></script>
-<script src="site-data.js?v=0abdf4f3"></script>
+<script src="site-data.js?v=15f66111"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=9ed0bd0e"></script>
 <script src="story-links.js?v=932f4e4d"></script>
@@ -1180,12 +1180,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="market-observations.js?v=068e8952"></script>
 <script src="commodities.js?v=5ded02f2"></script>
 <script src="data-health.js?v=d7bd664c"></script>
-<script src="situation.js?v=f1dc2d34"></script>
+<script src="situation.js?v=81388704"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=d846f5fe"></script>
 <script src="today-hub.js?v=b1a13765"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
-<script src="signals.js?v=6ac9f45a" defer></script>
+<script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
 
@@ -1304,7 +1304,7 @@ let siteResearch=null,siteInsights=null,lastSiteResearch=[];
    deskUnread is null while it loads and true when it could not be read. */
 let deskUnread=SITE?null:false;
 window.menaDeskNone=text=>deskUnread===null?"Loading…":deskUnread?"This could not be loaded right now.":text;
-let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteTop=null,topAsked=false,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
+let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteTop=null,topAsked=false,aiBriefRead=false,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let briefArchive=[],briefArchiveRequest=null,briefArchiveDone=false;
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
@@ -5380,7 +5380,8 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&differs(newest,siteFeed))siteFeed=newest;
   const base=siteDeskSource||window.__DESK;
   if(top)siteTop=top;
-  const withBrief=withTopBrief(siteFeed?.newsEvidenceSchema===2?withWireBrief(withAiBrief(base,siteAiBrief)):withAiBrief(base,siteAiBrief),siteTop,Boolean(siteAiBrief));
+  if(withContext&&!essentialsOnly)aiBriefRead=aiBrief?.version===2;   // the last try counts, not one from hours ago
+  const withBrief=withTopBrief(siteFeed?.newsEvidenceSchema===2?withWireBrief(withAiBrief(base,siteAiBrief)):withAiBrief(base,siteAiBrief),siteTop,aiBriefRead);
   if(withBrief?.cols&&differs(withBrief,siteDesk))siteDesk=withBrief;
   renderOverviewChanges();
   renderMarketInsights();
