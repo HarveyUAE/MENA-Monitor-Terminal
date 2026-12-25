@@ -294,7 +294,7 @@ def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
 
 def test_a_review_without_a_reply_waits_an_hour(tmp_path, monkeypatch):
     fixture(tmp_path, monkeypatch)
-    model = Mock(limited="")
+    model = Mock(limited="", no_account=lambda: False)
     model.complete.side_effect = risk.NoReply("TimeoutError: slow")
 
     def run(minutes):
@@ -314,7 +314,7 @@ def test_a_review_without_a_reply_waits_an_hour(tmp_path, monkeypatch):
 
 def test_an_outage_holds_up_one_headline_run_an_hour(tmp_path, monkeypatch):
     fixture(tmp_path, monkeypatch)
-    model = Mock(answered=0, limited="")
+    model = Mock(answered=0, limited="", no_account=lambda: False)
     model.complete.side_effect = risk.NoReply("TimeoutError: slow")
     with pytest.raises(risk.DraftError, match="regional$"):
         risk.refresh(tmp_path, model, NOW, set())
@@ -329,6 +329,18 @@ def test_the_daily_limit_is_a_pause_and_not_a_failed_run(tmp_path, monkeypatch):
     model.complete.side_effect = risk.NoReply("daily AI limit reached")
     risk.refresh(tmp_path, model, NOW, set())
     assert model.complete.call_count == 1
+
+
+def test_only_a_refused_account_is_quiet_and_a_crash_beside_it_is_not(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    model = Mock(answered=0, limited="", no_account=lambda: True)
+    model.complete.side_effect = risk.NoReply("Gemini: HTTP 402")
+    risk.refresh(tmp_path, model, NOW, set())
+    for crash in (KeyError("x"), risk.DraftError("bad reply")):
+        fixture(tmp_path, monkeypatch)
+        model.complete.side_effect = crash
+        with pytest.raises(risk.DraftError, match="Review failed"):
+            risk.refresh(tmp_path, model, NOW, set())
 
 
 def test_country_scores_go_on_from_the_batches_already_reviewed(tmp_path, monkeypatch):

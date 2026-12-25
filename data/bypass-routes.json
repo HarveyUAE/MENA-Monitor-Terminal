@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "checkedOn": "2026-12-25",
+ "groups": [
+  {
+   "around": "Strait of Hormuz",
+   "routes": [
+    {
+     "name": "East–West Pipeline",
+     "path": "Abqaiq to Yanbu, Red Sea",
+     "carries": "Saudi crude",
+     "capacity": "7 mb/d, about 5 of it for export",
+     "now": "Crude loaded at Yanbu was under 3 mb/d in November (Kpler). The pipeline carried 5.8 in early October",
+     "asOf": "2026-12-06",
+     "limit": "Drones hit its pumping stations in September. From Yanbu, cargo for Asia passes Bab el-Mandeb or goes the long way by Suez and the Cape.",
+     "sources": [
+      [
+       "CNBC",
+       "https://www.cnbc.com/2026/03/12/strait-of-hormuz-oil-pipelines-iran-war-saudi-arabia-uae.html"
+      ],
+      [
+       "Modern Diplomacy",
+       "https://moderndiplomacy.eu/2026/12/06/saudi-red-sea-oil-exports-risk-assessment-next-90-days/"
+      ]
+     ]
+    },
+    {
+     "name": "Habshan–Fujairah Pipeline",
+     "path": "Habshan to Fujairah, Gulf of Oman",
+     "carries": "UAE crude",
+     "capacity": "1.5 to 1.8 mb/d",
+     "port": "Fujairah",
+     "now": "At or near capacity",
+     "asOf": "2026-11-17",
+     "limit": "Little room left, and ships were hit off Fujairah and Oman in December 2026. A second line is due in 2027.",
+     "sources": [
+      [
+       "CNBC",
+       "https://www.cnbc.com/2026/03/12/strait-of-hormuz-oil-pipelines-iran-war-saudi-arabia-uae.html"
+      ],
+      [
+       "Oil & Gas Middle East",
+       "https://www.oilandgasmiddleeast.com/news/hormuz-bypass-pipelines"
+      ],
+      [
+       "Seatrade Maritime",
+       "https://www.seatrade-maritime.com/security/iran-hits-five-ships-in-gulf-of-oman-targeting-sts-operations"
+      ]
+     ]
+    },
+    {
+     "name": "Iraq–Türkiye Pipeline",
+     "path": "Kirkuk to Ceyhan, Mediterranean",
+     "carries": "Iraqi crude",
+     "capacity": "1.5 mb/d, says Türkiye’s energy minister",
+     "now": "About 0.2 mb/d. It was 0.3 in mid-November and 0.5 early that month",
+     "asOf": "2026-12-23",
+     "limit": "Most Iraqi oil is in the south. Some is trucked north to reach the line.",
+     "sources": [
+      [
+       "Matrix News",
+       "https://web.matrixnews.in/news/jtbo6kmtjoddu/turkey-backs-increasing-iraqi-oil-flows-to-help-stabilize-global-prices"
+      ],
+      [
+       "Rudaw",
+       "https://www.rudaw.net/english/categories/iraq/1080224"
+      ],
+      [
+       "Iraqi News",
+       "https://www.iraqinews.com/iraq/iraqs-oil-exports-via-turkey-rise-to-500000-barrels-per-day/"
+      ]
+     ]
+    },
+    {
+     "name": "Goreh–Jask Pipeline",
+     "path": "Goreh to Jask, Gulf of Oman",
+     "carries": "Iranian crude",
+     "capacity": "0.3 mb/d, planned for 1",
+     "now": "Satellite images showed at least two tankers loading at Jask in both June and July",
+     "asOf": "2026-08-05",
+     "limit": "Iranian crude is under US sanctions, and a US blockade of Iran’s ports was in force on 22 December 2026.",
+     "sources": [
+      [
+       "Global Energy Monitor",
+       "https://www.gem.wiki/Goreh-Jask_Crude_Oil_Pipeline"
+      ],
+      [
+       "S&P Global",
+       "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/080526-iran-turns-to-crude-exports-via-jask-terminal-amid-hormuz-disruptions"
+      ],
+      [
+       "Soufan Center",
+       "https://thesoufancenter.org/intelbrief-2026-december-22/"
+      ]
+     ]
+    }
+   ],
+   "none": "No pipeline takes Qatar’s LNG, or oil from Kuwait and Bahrain, around the strait."
+  },
+  {
+   "around": "Red Sea and Suez",
+   "routes": [
+    {
+     "name": "Cape of Good Hope",
+     "path": "Around southern Africa",
+     "carries": "Any ship",
+     "capacity": "No fixed limit",
+     "now": "About 15 days longer from the Arabian Sea to Europe",
+     "asOf": "2024-06-11",
+     "limit": "No help for ships inside the Gulf: they must pass Hormuz first.",
+     "sources": [
+      [
+       "US EIA",
+       "https://www.eia.gov/todayinenergy/detail.php?id=62263"
+      ]
+     ]
+    },
+    {
+     "name": "SUMED Pipeline",
+     "path": "Ain Sukhna to Sidi Kerir, Egypt",
+     "carries": "Crude",
+     "capacity": "2.5 mb/d",
+     "now": "No recent figure found",
+     "asOf": null,
+     "limit": "Avoids the canal, not Bab el-Mandeb.",
+     "sources": [
+      [
+       "US EIA",
+       "https://www.eia.gov/todayinenergy/detail.php?id=61025"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

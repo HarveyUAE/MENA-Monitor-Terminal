@@ -114,8 +114,9 @@ def test_a_long_job_finishes_and_a_small_one_stops(usage, monkeypatch):
                 models.complete("p", 10, "analysis")
 
 
-def test_reaching_the_limit_is_not_a_failed_run():
+def test_reaching_the_limit_is_not_a_failed_run(monkeypatch):
     assert exit_code(3, 0) == 1
+    assert exit_code(3, 0, no_account=True) == 0   # reported once, by the staleness check
     assert exit_code(3, 0, limited="daily AI limit reached") == 0
 
 
@@ -141,3 +142,15 @@ def test_the_alert_says_which_account_refuses_and_whether_the_other_answers(tmp_
     assert "OpenRouter refuses calls" in found
     same = "- " + found + "\n"
     assert check_staleness.repeat_review(same, same)
+
+
+
+def test_no_account_goes_by_this_run_only():
+    models = Models.__new__(Models)
+    models.gemini_key, models.openrouter_key, models.no_credit, models.no_openrouter, models.calls, models.answered = "k", "", "402", "", 1, 0
+    assert models.no_account()
+    for change in ({"answered": 1}, {"calls": 0}, {"no_credit": ""}, {"openrouter_key": "k"}):
+        kept = dict(models.__dict__)
+        models.__dict__.update(change)
+        assert not models.no_account(), change
+        models.__dict__ = kept

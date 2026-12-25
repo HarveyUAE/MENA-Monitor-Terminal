@@ -102,6 +102,7 @@ Every collector in its repository was gone through once, for what helps a reader
 | Listed ships near Hormuz | Its idea, our code: by IMO or radio number, never by name |
 | Internet connectivity | Its IODA reader. Its first warning is at a 5% drop; ours needs half for three hours. Replayed over May 2025 to December 2026 that gave Iran's three long shutdowns and nothing else |
 | Calls at 11 ports, against 2025 | The same IMF source, our code |
+| Ways around the straits | Its idea. Its list was checked and rewritten: it sends Gulf cargo round the Cape, which a ship inside the Gulf cannot reach, and leaves out Iraq's line to Türkiye |
 | FATF lists | Not its reader, which FATF's site refuses. Entered by hand three times a year |
 | The way it uses AI: no text without a source, cheap models for routine work, a spending limit | Our code, see `scripts/ai_drafts.py` |
 
