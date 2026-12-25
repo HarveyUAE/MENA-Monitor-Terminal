@@ -609,7 +609,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=9096516d">
 <link rel="stylesheet" href="changes.css?v=8d91859d" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=7ce93265" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=52330f65">
+<link rel="stylesheet" href="compact.css?v=e5cad055">
 <link rel="stylesheet" href="news-nav.css?v=daaa9275">
 <link rel="stylesheet" href="story.css?v=87043b7c">
 <link rel="stylesheet" href="markets.css?v=564fe3fd">
@@ -1041,6 +1041,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><p class="note" id="riskHow"></p></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"><caption class="empty">Loading…</caption></table></div></div>
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
     <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><a class="btn sm" id="cmpEconomy" href="#countries">Compare economies →</a><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
+    <details class="card c12 advice-card" id="adviceCard"><summary>Official travel advice for all 20 countries</summary><div id="adviceTable"><p class="empty">Loading…</p></div></details>
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
 <div class="card c12"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),28px);padding:2px 24px 2px 8px"></select><a class="more" id="countryNewsAll" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scoreKac"></ul></div>
@@ -3556,8 +3557,9 @@ $("riskPlot").addEventListener("click",e=>{const b=e.target.closest("[data-c]");
 /* The headlines card under a country profile follows that country; the menu can still widen it to All countries. */
 let ovCtryFor=null;
 function followProfileCountry(id){if(id===ovCtryFor)return;ovCtryFor=id;if(!CNAME[id])return;ovCtry=id;renderTopNews()}
-/* Official US and UK travel advice (scripts/travel_advice.py), read when a country is opened. It is advice to those governments'
-   own travellers, so it stands beside the risk scores and is never added in. An answer checked over three days ago says so. */
+/* Official travel advice from four governments, US embassy alerts and US health notices (scripts/travel_advice.py), read when a
+   country or the advice table is opened. It is advice to those governments' own travellers, so it stands beside the risk scores and
+   is never added in. An answer checked over three days ago says so. */
 let travelAdvice=null,travelAdviceRead=null;
 const US_ADVICE=["","exercise normal precautions","exercise increased caution","reconsider travel","do not travel"];
 function ukAdvice(status){
@@ -3567,23 +3569,55 @@ function ukAdvice(status){
   if(has(all+parts))return "advises against all travel to some areas"+(has(most+parts)?", and all but essential travel to others":"")+" (its page says which)";
   return has(most+parts)?"advises against all but essential travel to some areas (its page says which)":arr(status).length?"":"has no warning against travel, but gives safety advice to read first";
 }
+const CA_ADVICE=["take normal security precautions","exercise a high degree of caution","avoid non-essential travel","avoid all travel"];
+// Germany's advice is read from its words: [the whole country, some areas], 4 the strongest. 0 is "not read as advice", never "safe".
+const DE_ADVICE=["","advises against non-essential travel","advises against travel","strongly advises against travel","warns against travel"];
+function deAdvice(advice){
+  if(!Array.isArray(advice)||advice.length!==2||!advice.every(n=>Number.isInteger(n)&&n>=0&&n<=4))return "";
+  const [whole,parts]=advice;
+  return whole?DE_ADVICE[whole]+(parts?`, and ${DE_ADVICE[parts]} to some areas`:""):parts?DE_ADVICE[parts]+" to some areas":"gives safety advice; see its page";
+}
+// [government, short name, words] for each answer this page can read. An unknown one is left out: it must never read as "no warning".
+function adviceRows(row,id){
+  const out=[],has=(x,words)=>x&&safeUrl(x.url)&&words&&out.push(words),us=row?.us,uk=row?.uk,ca=row?.ca,de=row?.de;
+  has(us,US_ADVICE[us?.level]&&[us,"US",`Level ${us.level} of 4: ${US_ADVICE[us.level]}`+(us.was?` (${us.was<us.level?"raised":"lowered"} from Level ${us.was})`:"")]);
+  has(uk,Array.isArray(uk?.status)&&ukAdvice(uk.status)&&[uk,"UK",ukAdvice(uk.status)+(id==="IL"?" (its page includes Gaza and the West Bank)":"")]);
+  has(ca,CA_ADVICE[ca?.state]&&[ca,"Canada",CA_ADVICE[ca.state]+(ca.regional?", with stronger advice for some areas":"")+(id==="IL"?" (its page includes Gaza and the West Bank)":"")]);
+  has(de,deAdvice(de?.advice)&&[de,"Germany",deAdvice(de.advice)+" (page in German)"+(id==="IL"?" (it includes Gaza and the West Bank)":"")]);
+  return out;
+}
+const adviceOld=x=>!(Date.now()-Date.parse(x?.checkedAt)<3*864e5);
+const adviceAge=x=>adviceOld(x)?` · last checked ${esc(fmtD(String(x.checkedAt).slice(0,10)))}`:"";
+const recentAlerts=row=>arr(row?.alerts?.items).filter(a=>a&&safeUrl(a.url)&&Date.now()-Date.parse(a.date)<31*864e5);
 function travelAdviceHtml(id){
   const row=travelAdvice?.countries?.[id];
-  const part=(x,who,text)=>{
-    if(!x||!safeUrl(x.url))return "";
-    const old=Date.now()-Date.parse(x.checkedAt)>3*864e5;
-    return `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${who}</b> ${esc(text)}</a> <span class="mute">· ${esc(fmtD(x.date))}${old?` · last checked ${esc(fmtD(String(x.checkedAt).slice(0,10)))}`:""}</span></li>`;
-  };
-  const us=US_ADVICE[row?.us?.level]?part(row.us,"US",`Level ${row.us.level} of 4: ${US_ADVICE[row.us.level]}`+(row.us.was?` (${row.us.was<row.us.level?"raised":"lowered"} from Level ${row.us.was})`:"")):"";
-  // A status this page does not know is left out: it must never read as "no warning".
-  const uk=Array.isArray(row?.uk?.status)&&ukAdvice(row.uk.status)?part(row.uk,"UK",ukAdvice(row.uk.status)+(id==="IL"?" (its page includes Gaza and the West Bank)":"")):"";
-  return us||uk?`<h3 class="sub">Official travel advice</h3><ul class="travel-advice">${us}${uk}</ul><p class="note">For each government's own travellers. Not part of the risk score.</p>`:"";
+  const link=(x,label,text,after)=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(label)}</b> ${esc(text)}</a> <span class="mute">· ${after}</span></li>`;
+  const advice=adviceRows(row,id).map(([x,who,text])=>link(x,who,text,esc(fmtD(x.date))+adviceAge(x))).join("");
+  const recent=recentAlerts(row),alerts=recent.map((a,i)=>link(a,a.kind,i&&a.text===recent[i-1].text?"":a.text||"",esc(fmtD(a.date)))).join("");
+  const health=arr(row?.health?.items).filter(h=>h&&safeUrl(h.url)&&h.level>=1&&h.level<=4).map(h=>link(h,`Level ${h.level} of 4`,h.title,esc(fmtD(h.date)))).join("");
+  if(!advice&&!alerts&&!health)return "";
+  return `<h3 class="sub">Official travel advice</h3>${advice?`<ul class="travel-advice">${advice}</ul>`:""}${alerts?`<h4 class="advice-sub">US embassy alerts${row.alerts.count>recent.length?`, latest ${recent.length} of ${Number(row.alerts.count)}`:""}, last 30 days${adviceAge(row.alerts)}</h4><ul class="travel-advice">${alerts}</ul>`:""}${health?`<h4 class="advice-sub">US health notices</h4><ul class="travel-advice">${health}</ul>`:""}<p class="note">For each government's own travellers. Not part of the risk score.</p>`;
+}
+/* All 20 countries side by side, strongest US level first. Drawn when it is opened. */
+function renderAdviceTable(){
+  const host=$("adviceTable"),short={US:x=>`Level ${x.level}`,UK:x=>arr(x.status).some(s=>/whole/.test(s))?(x.status.includes("avoid_all_travel_to_whole_country")?"No travel"+(x.status.length>1?", some exceptions":""):"Essential only"+(x.status.length>1?" +":"")):arr(x.status).length?"Some areas":"No warning",
+    Canada:x=>["Normal care","High caution","Essential only","No travel"][x.state]+(x.regional?" +":""),Germany:x=>(["","Essential only","Advised against","Strongly against","No travel"][x.advice[0]]||(x.advice[1]?"Some areas":"See its page"))+(x.advice[0]&&x.advice[1]?" +":"")};
+  const rows=Object.entries(travelAdvice?.countries||{}).filter(([id])=>CNAME[id]).sort(([a,x],[b,y])=>(y.us?.level||0)-(x.us?.level||0)||(y.ca?.state||0)-(x.ca?.state||0)||CNAME[a].localeCompare(CNAME[b]));
+  host.innerHTML=rows.length?`<div class="scroll" tabindex="0" role="region" aria-label="Travel advice by country"><table class="t advice-table"><thead><tr><th scope="col">Country</th><th scope="col">US</th><th scope="col">UK</th><th scope="col">Canada</th><th scope="col">Germany</th><th scope="col">Latest US embassy alert</th></tr></thead><tbody>${rows.map(([id,row])=>{
+    const found=Object.fromEntries(adviceRows(row,id).map(r=>[r[1],r])),alert=adviceOld(row.alerts)?null:recentAlerts(row)[0];
+    return `<tr><th scope="row"><a href="#country/${esc(id)}">${esc(CNAME[id])}</a></th>${["US","UK","Canada","Germany"].map(who=>`<td>${found[who]?`<a href="${esc(found[who][0].url)}" target="_blank" rel="noopener" title="${esc(who+" "+found[who][2])}">${esc(short[who](found[who][0]))}</a>${adviceOld(found[who][0])?` <small class="mute" title="Last checked">${esc(fmtD(String(found[who][0].checkedAt).slice(0,10)))}</small>`:""}`:"—"}</td>`).join("")}<td>${alert?`<a href="${esc(alert.url)}" target="_blank" rel="noopener">${esc(alert.kind)}</a>, ${esc(fmtD(alert.date))}`:adviceOld(row.alerts)?"—":"None in 30 days"}</td></tr>`}).join("")}</tbody></table></div>
+    <p class="note pad">Each is advice to that government's own travellers and none is part of the risk score. “Essential only” means avoid all but essential travel; “+” means stronger advice for some areas. “No warning” still comes with safety advice, “See its page” means we could not sum up the German text as advice against travel, and “—” means not read in the last three days. A small date is when an older answer was last checked. Open a country for the full wording and dates.</p>`
+    :'<p class="empty">Travel advice could not be loaded. Close and open this to try again.</p>';
+}
+$("adviceCard").addEventListener("toggle",event=>{if(event.target.open)readTravelAdvice().then(renderAdviceTable)});
+function readTravelAdvice(){
+  travelAdviceRead=travelAdviceRead||getSiteJson("data/travel-advice.json",true).then(d=>{if(d?.version===1)travelAdvice=d;else travelAdviceRead=null});
+  return travelAdviceRead;
 }
 function fillTravelAdvice(id){
   const show=()=>document.querySelectorAll(`[data-travel-advice="${CSS.escape(id)}"]`).forEach(el=>{el.innerHTML=travelAdviceHtml(id)});
   if(travelAdvice){show();return}
-  travelAdviceRead=travelAdviceRead||getSiteJson("data/travel-advice.json",true).then(d=>{if(d?.version===1)travelAdvice=d;else travelAdviceRead=null});
-  travelAdviceRead.then(show);
+  readTravelAdvice().then(show);
 }
 function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id===selC);if(!c)return;followProfileCountry(c.id);const D=dims();const avg=Object.fromEntries(D.map(k=>[k,cs.reduce((a,x)=>a+(Number(x[k])||0),0)/cs.length]));
   const asOfMs=Date.parse(score?.asOf||"");
@@ -4818,7 +4852,7 @@ const S=[["Reliable news: wires and global",[["Reuters Middle East","https://www
 ["Think tanks: global",[["IISS","https://www.iiss.org/research/middle-east-and-north-africa/","Military balance"],["International Crisis Group","https://www.crisisgroup.org/middle-east-north-africa","Field-based analysis"],["Chatham House","https://www.chathamhouse.org/regions/middle-east-and-north-africa","Strategy, governance"],["Carnegie Middle East","https://carnegieendowment.org/middle-east","Political economy"],["CSIS","https://www.csis.org/programs/middle-east-program","US policy, energy security"],["Brookings","https://www.brookings.edu/regions/middle-east-north-africa/","Policy research"],["RAND","https://www.rand.org/topics/middle-east.html","Defence analysis"],["CFR","https://www.cfr.org/middle-east-and-north-africa","Conflict tracker"],["ECFR","https://ecfr.eu/programme/middle-east-and-north-africa/","European view"],["Quincy Institute","https://quincyinst.org","Restraint perspective, for balance"]]],
 ["Think tanks: regional and specialist",[["Washington Institute","https://www.washingtoninstitute.org","Iran, militias"],["Atlantic Council","https://www.atlanticcouncil.org/programs/middle-east-programs/","Rafik Hariri Center"],["Middle East Institute","https://www.mei.edu","Broad coverage"],["Arab Gulf States Institute","https://agsi.org","Gulf economics"],["Critical Threats / ISW","https://www.criticalthreats.org","Daily Iran updates (hawkish)"],["FDD","https://www.fdd.org","Daily brief (hawkish)"],["The Soufan Center","https://thesoufancenter.org","IntelBrief"],["INSS","https://www.inss.org.il","Israeli strategic view"],["Bourse & Bazaar Foundation","https://www.bourseandbazaar.org","Iran's economy"],["Sanaa Center","https://sanaacenter.org","Yemen"],["Rift Valley Institute","https://riftvalley.net","Sudan and the Horn"],["EDAM","https://edam.org.tr/en","Turkey"],["Emirates Policy Center","https://epc.ae","UAE analysis"],["Middle East Council on Global Affairs","https://mecouncil.org","Doha research"]]],
 ["Geoeconomics, energy and shipping",[["Oxford Institute for Energy Studies","https://www.oxfordenergy.org","Oil and gas"],["Columbia CGEP","https://www.energypolicy.columbia.edu","Energy geopolitics"],["KAPSARC","https://www.kapsarc.org","Saudi energy research"],["PIIE","https://www.piie.com","Trade, sanctions, finance"],["IMF Regional Outlook","https://www.imf.org/en/Publications/REO/MECA","Growth, breakevens"],["World Bank MENA","https://www.worldbank.org/en/region/mena","Economic updates"],["IEA Oil Market Report","https://www.iea.org/topics/oil-market-report","Balances"],["S&P Global Commodity Insights","https://www.spglobal.com/energy/en/","Platts prices, shipping"],["Lloyd's List Intelligence","https://www.lloydslistintelligence.com","Hormuz briefs"],["Kpler","https://www.kpler.com","Cargo flows"],["TankerTrackers","https://tankertrackers.com","Iranian exports"],["Windward","https://windward.ai","Maritime risk"],["Global SWF","https://globalswf.com","Sovereign funds"]]],
-["Data, maps and advisories",[["IMF PortWatch","https://portwatch.imf.org","Strait and canal transits"],["ACLED","https://acleddata.com","Conflict events"],["CrisisWatch","https://www.crisisgroup.org/crisiswatch","Monthly tracker"],["UKMTO / JMIC","https://www.ukmto.org","Maritime advisories"],["US travel advisories","https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html","State Department levels, 1 to 4"],["UK travel advice","https://www.gov.uk/foreign-travel-advice","Foreign Office. Contains public sector information licensed under the Open Government Licence v3.0"],["CRS reports","https://www.congress.gov/crs-products","US congressional research"],["The Spectator Index","https://bsky.app/profile/spectatorindexen.bsky.social","Rapid-fire global & MENA breaking alerts (Bluesky RSS). Tracked as uncorroborated leads; excluded from newsroom confirmation."],["World Monitor","https://www.worldmonitor.app","Unvetted aggregator: situational awareness only"]]],
+["Data, maps and advisories",[["IMF PortWatch","https://portwatch.imf.org","Strait and canal transits"],["ACLED","https://acleddata.com","Conflict events"],["CrisisWatch","https://www.crisisgroup.org/crisiswatch","Monthly tracker"],["UKMTO / JMIC","https://www.ukmto.org","Maritime advisories"],["US travel advisories","https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html","State Department levels, 1 to 4"],["UK travel advice","https://www.gov.uk/foreign-travel-advice","Foreign Office. Contains public sector information licensed under the Open Government Licence v3.0"],["Canadian travel advice","https://travel.gc.ca/travelling/advisories","Contains information licensed under the Open Government Licence – Canada"],["German travel advice","https://www.auswaertiges-amt.de/de/ReiseUndSicherheit","Source: Auswärtiges Amt (Federal Foreign Office), open data; summarised here from the German"],["US embassy alerts","https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html","Security alerts from the embassies' own pages"],["US CDC travel health notices","https://wwwnc.cdc.gov/travel/notices","Outbreaks by country"],["CRS reports","https://www.congress.gov/crs-products","US congressional research"],["The Spectator Index","https://bsky.app/profile/spectatorindexen.bsky.social","Rapid-fire global & MENA breaking alerts (Bluesky RSS). Tracked as uncorroborated leads; excluded from newsroom confirmation."],["World Monitor","https://www.worldmonitor.app","Unvetted aggregator: situational awareness only"]]],
 ["US economic statecraft",[["OFAC recent actions","https://ofac.treasury.gov/recent-actions","US designations"],["BIS export controls","https://www.bis.gov","Technology controls"]]]];
 let reg=null;function renderFeeds(){if(!reg){$("feedCard").hidden=true;return}$("feedCard").hidden=location.hash!=="#method/freshness";const S0=arr(reg.sources);const ok=S0.filter(s=>String(s.status)==="200"&&(s.items_found||0)>0);$("feedSum").textContent=`${reg.generated?gulfTime(reg.generated):"Date unavailable"} · ${ok.length}/${S0.length} returned items`;$("feedTable").innerHTML=`<thead><tr><th>Source</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>${[...S0].sort((a,b)=>(String(b.status)==="200")-(String(a.status)==="200")).map(s=>`<tr><td><b>${esc(s.source)}</b></td><td><span class="label">${esc(s.label||"")}</span></td><td>${String(s.status)==="200"&&(s.items_found||0)>0?'<span class="pill ok">Returned items</span>':`<span class="pill absent">${String(s.status)==="200"?"Empty":esc(s.status||"—")}</span>`}</td><td class="mute t-meta">${esc(String(s.notes||"").slice(0,120))}</td></tr>`).join("")}</tbody>`;$("feedX").textContent=reg.x?.summary?"X (Twitter): "+reg.x.summary:""}
 S.forEach(([title],i)=>$("sourceGroup").add(new Option(title,i)));

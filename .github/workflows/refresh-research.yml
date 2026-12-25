@@ -9,7 +9,6 @@ on:
       - scripts/refresh_research.py
       - scripts/google_links.py
       - scripts/test_refresh_research.py
-      - scripts/travel_advice.py
       - .github/workflows/refresh-research.yml
   workflow_dispatch:
 
@@ -38,17 +37,11 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/refresh_research.py
-      - name: Collect official travel advice
-        # A government that cannot be read keeps its last answers; the publications still publish.
-        continue-on-error: true
-        timeout-minutes: 2
-        run: python scripts/travel_advice.py
       - name: Publish research snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/research.json
-          git add data/travel-advice.json 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh research publications"
           bash scripts/publish_snapshot.sh
