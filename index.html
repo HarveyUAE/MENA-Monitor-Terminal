@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=72c615cf">
+<link rel="stylesheet" href="site.css?v=c3f8e560">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1094,10 +1094,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="changes.js?v=8d8887b7" as="script">
 <link rel="preload" href="events.js?v=b2a7d66c" as="script">
 <link rel="preload" href="implications.js?v=c1066048" as="script">
-<link rel="preload" href="tv.js?v=c1264625" as="script">
+<link rel="preload" href="tv.js?v=d10ea8c2" as="script">
 <link rel="preload" href="exposure.js?v=a934385b" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
-<link rel="preload" href="wire-context.js?v=4b529543" as="script">
+<link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
 <link rel="preload" href="news-evidence.js?v=2b08869f" as="script">
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=1465d902" as="script">
@@ -1150,10 +1150,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="changes.js?v=8d8887b7" defer onerror="this.remove()"></script>
 <script src="events.js?v=b2a7d66c" defer onerror="this.remove()"></script>
 <script src="implications.js?v=c1066048" defer onerror="this.remove()"></script>
-<script src="tv.js?v=c1264625" defer onerror="this.remove()"></script>
+<script src="tv.js?v=d10ea8c2" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
-<script src="wire-context.js?v=4b529543"></script>
+<script src="wire-context.js?v=ec3bfab5"></script>
 <script src="news-evidence.js?v=2b08869f"></script>
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=1465d902"></script>
@@ -5643,6 +5643,32 @@ async function briefPdf(){const b=curBrief();if(!b)return;toast("Building brief 
 const EXL={high:5,medium:3,low:2,none:1,hurt:5,mixed:3,benefits:1};
 const exTile=(lab,s)=>{const w=String(s||"n/a").trim().split(/[\s:+,;—–-]+/)[0].toLowerCase();const n=EXL[w]||0;const t=String(s||"n/a").replace(/^(\s*[\w-]+)\s+[—–]\s+/,"$1: ").replace(/\s*—\s*/g,", ");return `<div class="cp-tile" style="--c:${n?RC[n]:"var(--line)"}"><b>${lab}</b>${esc(t)}</div>`};
 const SNS={high:5,medium:3,low:2};
+const WEEK_DAY=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",timeZone:"UTC"});
+/* The week by day and kind, from an extract of the headline archive: the live wire holds little more than today. A mark shows the
+   story's level and opens it; the archive's older stories open at their publisher. */
+let countryWeek=null;
+const WEEK_LANES=["Conflict","Politics","Economy","Other"];
+function countryWeekHtml(id,name){
+  const head='<h3 class="sub">Past seven days</h3>',days=arr(countryWeek?.days),rows=countryWeek?.countries?.[id];
+  if(!days.length)return head+'<p class="mute">Could not be loaded right now.</p>';
+  if(!rows)return head+`<p class="mute">No headline of level 3 or higher named ${esc(name)}.</p>`;
+  const mark=story=>{
+    const href=window.MenaBriefings?.wireHref?.(story.url)||"",label=`Level ${story.level}: ${story.title}`;
+    if(!href&&!safeUrl(story.url))return "";
+    return `<a class="cw-mark" data-level="${Number(story.level)}" ${href?`href="${esc(href)}" data-wire-url="${esc(story.url)}"`:`href="${esc(story.url)}" target="_blank" rel="noopener noreferrer"`} title="${esc(label)}" aria-label="${esc(label)}${href?"":" (publisher)"}">${Number(story.level)}</a>`;
+  };
+  const cell=day=>day?arr(day.top).map(mark).join("")+(day.count>arr(day.top).length?`<span class="mute">+${day.count-day.top.length}</span>`:""):"";
+  return head+`<table class="cw"><caption>Stories that name ${esc(name)} in the headline, by the day first reported (Dubai time). Numbers are levels: 5 is the most severe, below 3 is left out. Select one to read it; + counts further reports.</caption>
+    <thead><tr><td></td>${days.map(d=>`<th scope="col">${WEEK_DAY.format(new Date(d))}</th>`).join("")}</tr></thead>
+    <tbody>${WEEK_LANES.filter(lane=>rows[lane]).map(lane=>`<tr><th scope="row">${lane}</th>${days.map(d=>`<td>${cell(rows[lane][d])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function fillCountryWeek(id,name){
+  getSiteJson("data/country-week.json",true).then(d=>{
+    countryWeek=d||null;
+    const el=$("countryWeek");
+    if(el?.dataset.country===id)el.innerHTML=countryWeekHtml(id,name);
+  });
+}
 function openCountry(id){if(!id)return;const p0=profiles[id]||{};
   /* A profile no new report has backed for 30 days keeps only its fixed facts; its analysis is not shown as current. */
   const p=freshWithin(p0.assessedAt||p0.asOf,30)?p0:{id:p0.id,name:p0.name,capital:p0.capital,keywords:p0.keywords,conflictProximity:p0.conflictProximity,asOf:p0.asOf};
@@ -5676,12 +5702,14 @@ function openCountry(id){if(!id)return;const p0=profiles[id]||{};
   ${arr(p.keyActors).length?`<h3 class="sub">Key actors</h3><div class="scroll" tabindex="0" role="region" aria-label="Key actors in ${esc(name)}"><table class="t stack"><tbody>${p.keyActors.map(a=>`<tr><td data-l="Actor"><b>${esc(a.name)}</b></td><td data-l="Role">${esc(a.role)}</td><td data-l="Stance" class="mute t-body">${esc(a.stance)}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${men.length?`<h3 class="sub">In the scenarios</h3><ul class="tl">${men.slice(0,5).map(m=>`<li><span class="sup" style="--c:${caseC(m.c)}"><i></i>${esc(m.set)} · ${esc(m.c.name)} ${esc(m.c.prob)}%</span> ${esc(m.sent)}</li>`).join("")}</ul>`:""}
   ${arr(p.watch).length?`<h3 class="sub">Watch</h3><ul class="tl">${p.watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  <div id="countryWeek" data-country="${esc(id)}"><h3 class="sub">Past seven days</h3><p class="mute">Loading…</p></div>
   <h3 class="sub">Latest coverage</h3>${nw.length?`<ul class="list">${nw.map(c=>storyCard(c,"compact")).join("")}</ul>`:`<p class="mute">No matching headlines in the last few days.</p>`}
   ${arr(p.sources).length?`<h3 class="sub">Profile sources</h3><ul class="tl">${p.sources.map(s=>`<li>${safeUrl(s.url)?`<button class="fn fn-link" data-url="${esc(s.url)}" data-title="${esc(s.t)}">${esc(s.t)}</button>`:esc(s.t)}</li>`).join("")}</ul>`:""}
   ${reviewNoteHtml(p)}
   <p class="note">Country risk profile${p.asOf?" as of "+esc(p.asOf):""}. Judgments use ICD 203 terms; figures link to sources. Not investment advice.</p>`;
   openDrawer("Country profile",html,true);
   fillTravelAdvice(id);
+  fillCountryWeek(id,name);
   const jump=$("profileJump");
   if(!jump)return;
   profileSections().forEach((h,i)=>jump.add(new Option(h.firstChild.textContent.trim(),i)));

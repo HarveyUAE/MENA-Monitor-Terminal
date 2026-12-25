@@ -35,10 +35,12 @@
     new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "iu") : null;
   // A plain search first: the pattern is about ten times slower, and most countries are not in most reports.
   const matchers = Object.entries(aliases).map(([id, terms]) => [id, termPattern(terms), terms.map(term => term.toLowerCase())]);
+  // An Iraqi militia. Its name does not make a story Lebanese.
+  const KATAIB = /\bkata['’]?[ie]b h[ei]zbollah\b|\bhezbollah brigades\b/gi;
   const cache = new WeakMap();
   function countries(report) {
     if (!cache.has(report)) {
-      const text = [report.title, report.summary].filter(Boolean).join(" ").normalize("NFC");
+      const text = [report.title, report.summary].filter(Boolean).join(" ").normalize("NFC").replace(KATAIB, "Iraqi militia");
       const low = text.toLowerCase();
       cache.set(report, matchers.filter(([, pattern, terms]) => terms.some(term => low.includes(term)) && pattern.test(text)).map(([id]) => id));
     }

@@ -15,6 +15,7 @@ on:
       - scripts/brief_fallback.py
       - scripts/news_index.py
       - scripts/top_stories.mjs
+      - scripts/country_week.py
       - english-coverage.js
       - story-card.js
       - briefings.js
@@ -171,6 +172,8 @@ jobs:
           # The first headlines on Today. Without a new file the old one goes: it could hold a story withdrawn since.
           node scripts/top_stories.mjs || rm -f data/top.json
           git add -A -- data/top.json 2>/dev/null || true
+          python scripts/country_week.py || rm -f data/country-week.json   # for the same reason
+          git add -A -- data/country-week.json 2>/dev/null || true
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
           git add data/situation.json data/situation-archive.json data/layers/gps.json

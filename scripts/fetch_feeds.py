@@ -433,7 +433,7 @@ PUBLIC_DANGER = re.compile(r"\b(?:kill\w*|injur\w*|dead|attack\w*|bomb\w*|massac
 
 
 # In a match report "strikes", "attack" and "shoot" are play; only words for real harm keep the headline.
-MATCH_REPORT = re.compile(r"^(?:football|soccer|cricket|tennis)\s*:|\b(?:Pro League|Super Cup|Champions League)\b", re.I)
+MATCH_REPORT = re.compile(r"^(?:football|soccer|cricket|tennis)\s*:|\b(?:Pro League|ADNOC Pro|Super Cup|Champions League)\b", re.I)
 MATCH_DANGER = re.compile(r"\b(?:kill\w*|injur\w*|dead|deaths?|dies|died|bomb\w*|massacre|missiles?|drones?|gunfire|gunm[ae]n|troops|airstrikes?|air strikes?|stampede|blast\w*|explosion\w*)\b", re.I)
 
 

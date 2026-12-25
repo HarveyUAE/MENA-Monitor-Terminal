@@ -60,6 +60,16 @@ class Build(unittest.TestCase):
         self.assertEqual(e["checkedAt"], "2026-12-02T16:00:00Z")
         self.assertEqual(e["funding"], "Qatar-funded")
 
+    def test_cameras_stand_apart_from_the_channels(self):
+        built = self.build()
+        self.assertEqual(set(built["cameras"]), set(r.CAMERAS))
+        self.assertFalse(set(built["cameras"]) & set(built["channels"]))
+        for name, e in built["cameras"].items():
+            self.assertTrue(e["view"] and e["funding"] and e["video"], name)
+        changed = json.loads(json.dumps(built))
+        changed["cameras"]["Mecca"].pop("video")
+        self.assertNotEqual(r.material(built), r.material(changed))
+
     def test_every_channel_has_funding_and_slot(self):
         for n, e in self.build()["channels"].items():
             self.assertTrue(e.get("funding"), n)
