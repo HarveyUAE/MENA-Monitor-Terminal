@@ -217,6 +217,7 @@ html.term .travel-advice a, html.term .view .travel-advice a:not(.btn):not(.more
 .advice-sub {margin:8px 0 4px;color:var(--mute);font:500 var(--text-body,14px)/1.4 var(--font-reading)}
 .advice-card > summary {padding:12px;cursor:pointer;font-weight:600}
 html.term .advice-table :is(th,td) {white-space:nowrap}
+html.term .advice-table :is(thead th:first-child,tbody th) {position:sticky;left:0;background:var(--panel)}
 html.term .advice-table tbody th {font:500 var(--text-body,14px)/1.4 var(--font-reading);letter-spacing:normal;text-transform:none}
 html.term .view .advice-table a:not(.btn):not(.more):not([role="button"]) {font-weight:400;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:2px}
 .sc-basis-stale {display:inline-block;margin-inline-start:6px;padding:0 4px;border-radius:4px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 12%,var(--panel));color:var(--amber);font:600 11px/1.35 var(--font-data)}

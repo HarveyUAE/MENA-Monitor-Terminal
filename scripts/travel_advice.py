@@ -2,7 +2,8 @@
 
 The US State Department publishes one level per place (public domain); the UK Foreign Office publishes a status and the date of
 its last change (Open Government Licence v3.0); Canada publishes a level for every country (Open Government Licence - Canada);
-Germany's Foreign Office publishes, as open data, whether a formal travel warning is in force. Only the level or status, its
+Germany's Foreign Office publishes its
+advice as open data, in German, with its name as the source. Only the level or status, its
 date and a link are kept. US embassies add dated security alerts and the US CDC health notices (both public domain).
 All are advice to those governments' own travellers, so the page shows them beside the risk scores and never adds them in.
 
@@ -35,7 +36,7 @@ DE_FEED = "https://www.auswaertiges-amt.de/opendata/travelwarning"
 DE_PAGE = "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit"
 CDC_FEED = "https://wwwnc.cdc.gov/travel/rss/notices.xml"
 ALERT_DAYS = 30
-ALERTS_KEPT = 2
+ALERTS_KEPT = 3
 EMBASSIES_A_RUN = 8   # hourly; refusals permitting, every embassy is read several times a day
 EMBASSY_PAUSE = 2
 EMBASSY_REFUSALS = 3
@@ -117,6 +118,16 @@ def full_status(status, text, name):
     return found
 
 
+# GOV.UK lists Iraq province by province, so no sentence names the country even when every province is in the lists.
+IRAQ = ("Anbar", "Diyala", "Kirkuk", "Ninawa", "Salah al-Din", "Babil", "Baghdad", "Wasit", "Maysan", "Basra", "Muthanna", "Qadasiyah",
+        "Dhi Qar", "Karbala", "Najaf")
+
+
+def covers_iraq(text):
+    warned = text.partition("FCDO advises against")[2].partition("Find out more")[0]
+    return all(name in warned for name in IRAQ) and bool(re.search(r"against all (?:but essential )?travel to the Kurdistan Region of Iraq", warned))
+
+
 def uk_name(slug):
     return UK_NAMES.get(slug) or re.escape(next(us for us, key in COUNTRIES.values() if key == slug))
 
@@ -133,6 +144,8 @@ def uk_status(page, slug):
         return None   # an unknown warning, or one only in the words, must not read as "no warning"
     if "avoid_all_travel_to_whole_country" not in status:   # that one already covers everything
         status = full_status(status, text, uk_name(slug))
+        if slug == "iraq" and covers_iraq(text):
+            status = set(status) - {"avoid_all_but_essential_travel_to_parts"} | {"avoid_all_but_essential_travel_to_whole_country"}
     return {"status": sorted(status), "date": date, "url": UK_PAGE + slug}
 
 
@@ -163,43 +176,87 @@ def ca_levels(raw, now):
     for key in COUNTRIES:
         row = payload["data"].get(key) or {}
         slug, date = (row.get("eng") or {}).get("url-slug"), iso_day((row.get("date-published") or {}).get("asp"))
-        if row.get("country-iso") != key or row.get("advisory-state") not in (0, 1, 2, 3) or not date or not re.fullmatch(r"[a-z-]+", slug or ""):
+        if row.get("country-iso") != key or row.get("advisory-state") not in (0, 1, 2, 3) \
+                or row.get("has-regional-advisory") not in (0, 1) or not date or not re.fullmatch(r"[a-z-]+", slug or ""):
             continue
         out[key] = {"state": row["advisory-state"], "regional": bool(row.get("has-regional-advisory")), "date": date, "url": CA_PAGE + slug}
     return out, made.isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def de_warnings(raw):
-    """{scorecard id: {"warning": "whole" | "parts" | "none", "date", "url"}} from the Foreign Office's open data."""
-    out = {}
-    for row in json.loads(raw)["response"].values():
+# How each country stands in "Vor/Von Reisen … wird gewarnt/abgeraten" when the whole of it is meant.
+DE_NAMES = {"AE": "Vereinigten Arabischen Emirate", "SA": "Saudi-Arabien", "QA": "Katar", "KW": "Kuwait", "OM": "Oman", "BH": "Bahrain",
+            "EG": "Ägypten", "IQ": "Irak", "JO": "Jordanien", "IR": "Iran", "IL": "Israel", "TR": "Türkei", "LB": "Libanon", "SD": "Sudan",
+            "YE": "Jemen", "SY": "Syrien", "LY": "Libyen", "TN": "Tunesien", "DZ": "Algerien", "MA": "Marokko"}
+DE_ADVICE = re.compile(r"\b(?:Vor|Von)( nicht notwendigen)? Reisen (.{3,900}?),? wird(?: daher| ebenfalls| weiterhin| derzeit)*( dringend)? (gewarnt|abgeraten)\b")
+
+
+def de_advice(content, key, row):
+    """[whole, parts]: the strongest advice for the whole country and, when stronger, for areas of it. 4 warns against travel,
+    3 strongly advises against it, 2 advises against it, 1 advises against travel that is not necessary, 0 none was read.
+    A formal warning is only the strongest of these: Kuwait has none, yet its page strongly advises against going."""
+    section = re.search(r"<h2[^>]*>(?:\s|<[^>]+>)*Sicherheit\b(?:(?!</h2>).)*</h2>(.*?)(?=<h[23]\b|$)", str(content or ""), re.S)
+    whole = parts = 0
+    for minor, place, strongly, verb in DE_ADVICE.findall(plain_text(section[1]) if section else ""):
+        level = 4 if verb == "gewarnt" else 1 if minor else 3 if strongly else 2
+        name = re.escape(DE_NAMES[key])
+        if re.match(rf"(?:nach|in(?: den| die| das)?) (?:{name}(?: ?[–-] inklusive .*| und .*)?$|(?:andere|übrige|alle anderen|alle übrigen|sonstige|den Rest)\b.*\bLandes)", place) \
+                or re.match(rf"(?:nach|in)\b.*\b(?:andere|übrige|sonstige)n? Landesteile", place):
+            whole = max(whole, level)
+        else:
+            parts = max(parts, level)
+    # The feed's own marks of a formal warning count whatever the words were read as.
+    whole, parts = 4 if row["warning"] else whole, 4 if row["partialWarning"] else parts
+    return [whole, parts if parts > whole else 0]
+
+
+def de_warnings(raw, held, fetch):
+    """{scorecard id: {"advice": [whole, parts], "date", "url", "modified"}} from the Foreign Office's open data. A country's own
+    page is fetched only when it has changed since it was last read."""
+    out, failed = {}, 0
+    for number, row in json.loads(raw)["response"].items():
         key = row.get("countryCode") if isinstance(row, dict) else None
-        flags = [row.get(f) for f in ("warning", "partialWarning")] if key in COUNTRIES else []
-        if not flags or any(type(f) is not bool for f in flags) or type(row.get("lastModified")) is not int:
+        if key not in COUNTRIES or type(row.get("lastModified")) is not int or not number.isdigit() \
+                or any(type(row.get(f)) is not bool for f in ("warning", "partialWarning")):
             continue
-        out[key] = {"warning": "whole" if flags[0] else "parts" if flags[1] else "none",
-                    "date": datetime.fromtimestamp(row["lastModified"], timezone.utc).date().isoformat(), "url": DE_PAGE}
+        old = (held.get(key) or {}).get("de") or {}
+        advice = old.get("advice") if old.get("modified") == row["lastModified"] else None
+        if advice is None and failed < 3:
+            try:
+                page = json.loads(fetch(f"{DE_FEED}/{number}", headers=HEADERS, timeout=10))["response"][number]
+                advice = de_advice(page["content"], key, row)
+            except (OSError, ValueError, KeyError, TypeError):
+                failed += 1
+        if advice is not None:   # otherwise the last answer stays, with its own check time
+            out[key] = {"advice": advice, "modified": row["lastModified"], "url": DE_PAGE,
+                        "date": datetime.fromtimestamp(row["lastModified"], timezone.utc).date().isoformat()}
     return out
 
 
 def embassy_alerts(xml, code, now):
-    """The embassy's own alerts of the last ALERT_DAYS, newest first, each with its first sentence on what happened ("U.S." ends none)."""
+    """(alerts of the last ALERT_DAYS, newest first and at most ALERTS_KEPT, and how many there were). A page without a single
+    item, such as a block page, is a failed read: it must not pass for a quiet month."""
     out, home = [], f"https://{code.lower()}.usembassy.gov/"
-    for item in ElementTree.fromstring(xml).iter("item"):
+    items = list(ElementTree.fromstring(xml).iter("item"))
+    if not items:
+        raise ValueError("no items")
+    for item in items:
         title, link = plain_text(item.findtext("title")), (item.findtext("link") or "").strip()
         kind, date = ALERT.search(title), iso_day(item.findtext("pubDate"))
-        if not kind or not date or not link.startswith(home) or not 0 <= (now.date() - datetime.fromisoformat(date).date()).days <= ALERT_DAYS:
+        if not kind or not link.startswith(home):
+            continue
+        if not date:
+            raise ValueError("an alert without a date")
+        if not 0 <= (now.date() - datetime.fromisoformat(date).date()).days <= ALERT_DAYS:
             continue
         body = plain_text(item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded"))
-        event = re.search(r"\bEvent\s*:\s*(.+?(?<!\b[A-Z])[.!?])(?=\s+[A-Z]|$)", body)
-        text = event[1] if event else ""
+        # The first sentence on what happened: "U.S." does not end it, and one that only points to the advisory says nothing.
+        event = body.partition("Event")[2].lstrip(" :")[:3000]
+        said = [x for x in re.split(r"(?<!\b[A-Z]\.)(?<=[.!?])\s+(?=[A-Z])", event) if x and not re.search(r"\breview\b.*\bTravel Advisory\b", x)]
+        text = said[0] if said else ""
         out.append({"kind": (kind[1] + " alert" if kind[1] else kind[2]).capitalize(), "date": date, "url": link,
                     "text": text if len(text) <= 320 else text[:317].rsplit(" ", 1)[0] + "…"})
     out.sort(key=lambda row: row["date"], reverse=True)
-    # The same warning is often issued again word for word: only its latest issue is kept.
-    seen = set()
-    out = [row for row in out if not row["text"] or not (row["text"] in seen or seen.add(row["text"]))]
-    return out[:ALERTS_KEPT]
+    return out[:ALERTS_KEPT], len(out)
 
 
 def read_embassies(countries, fetch, now, pause=time.sleep):
@@ -212,9 +269,11 @@ def read_embassies(countries, fetch, now, pause=time.sleep):
             pause(EMBASSY_PAUSE)
         entry = countries[key].setdefault("alerts", {"items": []})
         entry["triedAt"] = stamp
+        entry.setdefault("since", stamp)   # for the age check of one that has never answered
         try:
             xml = fetch(f"https://{key.lower()}.usembassy.gov/category/alert/feed/", headers=HEADERS, timeout=10)
-            entry.update(items=embassy_alerts(xml, key, now), checkedAt=stamp)
+            items, count = embassy_alerts(xml, key, now)
+            entry.update(items=items, count=count, checkedAt=stamp)
             done += 1
         except (OSError, ValueError, ElementTree.ParseError):
             refused.append(key)
@@ -277,8 +336,8 @@ def refresh(previous=None, fetch=fetch_bytes, now=None, pause=time.sleep):
             return None
     canada = read("Canada's travel advice", lambda: ca_levels(fetch(CA_FEED, headers=HEADERS, timeout=25), stamp))
     found["ca"], made["ca"] = canada or ({}, now)
-    found["de"] = read("Germany's travel advice", lambda: de_warnings(fetch(DE_FEED, headers=HEADERS, timeout=25))) or {}
-    for source, field in (("us", "level"), ("uk", "status"), ("ca", "state"), ("de", "warning")):
+    found["de"] = read("Germany's travel advice", lambda: de_warnings(fetch(DE_FEED, headers=HEADERS, timeout=25), countries, fetch)) or {}
+    for source, field in (("us", "level"), ("uk", "status"), ("ca", "state"), ("de", "advice")):
         for key, row in found[source].items():
             countries[key][source] = merge(countries[key].get(source), row, field, made.get(source, now))
         if len(found[source]) < len(COUNTRIES):

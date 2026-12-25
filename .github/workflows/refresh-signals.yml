@@ -25,7 +25,7 @@ concurrency:
 jobs:
   signals:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -46,7 +46,7 @@ jobs:
       - name: Collect official travel advice
         # A government that cannot be read keeps its last answers; the other sources still publish.
         continue-on-error: true
-        timeout-minutes: 2
+        timeout-minutes: 4
         run: python scripts/travel_advice.py
       - name: Publish open source snapshot
         run: |

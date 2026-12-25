@@ -113,6 +113,9 @@ SOURCES = (
     # Each source's newest check: the file's own time moves while only one of them answers.
     ("travel-advice.json", lambda d: advice_checks(d, {"us": "US travel advice", "uk": "UK travel advice", "de": "Germany's travel advice",
                                                        "alerts": "US embassy alerts", "health": "US health notices"}), 48),
+    # An embassy that always refuses would hide behind the others.
+    ("travel-advice.json", lambda d: {f"US embassy alerts, {key}": row["alerts"].get("checkedAt") or row["alerts"].get("since")
+                                      for key, row in d["countries"].items() if row.get("alerts")}, 10 * 24),
     # Canada remakes its file only now and then, and its check time is the file's own.
     ("travel-advice.json", lambda d: advice_checks(d, {"ca": "Canada's travel advice"}), 30 * 24),
     ("commodities.json", lambda d: {s.get("id"): s.get("lastSuccessAt") for s in d.get("series") or []}, 72),

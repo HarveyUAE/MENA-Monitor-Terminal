@@ -106,18 +106,53 @@ class TravelAdvice(unittest.TestCase):
         made = int(datetime(2026, 12, 9, 17, tzinfo=timezone.utc).timestamp())
         rows, when = advice.ca_levels(feed(made), now)
         self.assertEqual((rows["SA"], when), ({"state": 2, "regional": True, "date": "2026-12-01", "url": advice.CA_PAGE + "saudi-arabia"}, "2026-12-09T17:00:00Z"))
-        for change in ({"advisory-state": 7}, {"advisory-state": None}, {"country-iso": "AE"}, {"eng": {"url-slug": "../x"}}, {"date-published": None}):
+        for change in ({"advisory-state": 7}, {"advisory-state": None}, {"country-iso": "AE"}, {"has-regional-advisory": None}, {"eng": {"url-slug": "../x"}}, {"date-published": None}):
             self.assertEqual(advice.ca_levels(feed(made, **change), now)[0], {}, change)
         with self.assertRaises(ValueError):
             advice.ca_levels(feed(made + 90 * 86400), now)
 
-    def test_germanys_warning_is_read_only_when_both_flags_are_there(self):
-        def feed(**row):
-            return json.dumps({"response": {"lastModified": 1, "contentList": ["9"], "9": {"countryCode": "SA", "lastModified": 1796831349, **row}}})
-        self.assertEqual(advice.de_warnings(feed(warning=True, partialWarning=False))["SA"], {"warning": "whole", "date": "2026-12-09", "url": advice.DE_PAGE})
-        self.assertEqual(advice.de_warnings(feed(warning=False, partialWarning=True))["SA"]["warning"], "parts")
-        self.assertEqual(advice.de_warnings(feed(warning=False, partialWarning=False))["SA"]["warning"], "none")
-        self.assertEqual(advice.de_warnings(feed(warning=False)), {})   # a missing flag is not "no warning"
+    def test_germanys_words_count_where_there_is_no_formal_warning(self):
+        plain = {"warning": False, "partialWarning": False}
+        def read(key, words, row=plain, title="Sicherheit"):
+            return advice.de_advice(f"<h2>Aktuelles</h2><p>x</p><h3>Sicherheitslage</h3><p>y</p><h2><strong>{title}</strong></h2><p>{words}</p>"
+                                    "<h3>Terrorismus</h3><p>Vor Reisen nach Irak wird gewarnt.</p>", key, row)
+        self.assertEqual(read("KW", "Von Reisen nach Kuwait wird <strong>dringend abgeraten</strong>."), [3, 0])
+        self.assertEqual(read("QA", "Von Reisen nach Katar wird abgeraten."), [2, 0])
+        self.assertEqual(read("AE", "Von nicht notwendigen Reisen in die Vereinigten Arabischen Emirate wird abgeraten."), [1, 0])
+        self.assertEqual(read("YE", "Vor Reisen nach Jemen – inklusive der Insel Sokotra - wird gewarnt.", title="Sicherheit - Reisewarnung"), [4, 0])
+        self.assertEqual(read("IL", "Vor Reisen in den Gazastreifen wird gewarnt. Von Reisen in den Norden Israels wird dringend abgeraten. "
+                              "Von Reisen in andere Landesteile Israels sowie nach Ost-Jerusalem wird abgeraten."), [2, 4])
+        self.assertEqual(read("OM", "Von Reisen in die Exklave Musandam und in die Grenzregion zu Jemen wird abgeraten."), [0, 2])
+        self.assertEqual(read("TN", "Von Reisen<ul><li>in das Gebiet südlich von Douz</li></ul>wird abgeraten."), [0, 2])
+        self.assertEqual(read("TR", "Meiden Sie Demonstrationen."), [0, 0])   # shown as "see its page", never as "no warning"
+        self.assertEqual(read("SA", "Neue Worte.", {"warning": True, "partialWarning": False}), [4, 0])
+        self.assertEqual(read("EG", "Neue Worte.", {"warning": False, "partialWarning": True}), [0, 4])
+
+    def test_germanys_page_is_fetched_only_when_it_changed(self):
+        asked = []
+        feed = lambda **row: json.dumps({"response": {"lastModified": 1, "contentList": ["9"], "9": {"countryCode": "QA", "lastModified": 1796831349,
+                                                                                                     "warning": False, "partialWarning": False, **row}}})
+        def fetch(url, **_):
+            asked.append(url)
+            return json.dumps({"response": {"9": {"content": "<h2>Sicherheit</h2><p>Von Reisen nach Katar wird abgeraten.</p>"}}})
+        def down(url, **_):
+            raise OSError("down")
+        first = advice.de_warnings(feed(), {}, fetch)
+        self.assertEqual(first["QA"], {"advice": [2, 0], "modified": 1796831349, "url": advice.DE_PAGE, "date": "2026-12-09"})
+        self.assertEqual(advice.de_warnings(feed(), {"QA": {"de": first["QA"]}}, down), first)
+        self.assertEqual(asked, [advice.DE_FEED + "/9"])
+        self.assertEqual(advice.de_warnings(feed(lastModified=1796831350), {"QA": {"de": first["QA"]}}, down), {})   # the last answer stays
+        self.assertEqual(advice.de_warnings(feed(warning=None), {}, fetch), {})
+
+    def test_iraq_is_whole_when_every_province_is_listed(self):
+        both = ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"]
+        def status(body):
+            details = {"alert_status": both, "parts": [{"slug": "warnings-and-insurance", "body": body}]}
+            return advice.uk_status({**page("iraq", both), "details": details}, "iraq")["status"]
+        listed = ("FCDO advises against all travel to: Kirkuk province. FCDO advises against all but essential travel to: " + ", ".join(advice.IRAQ)
+                  + ". FCDO advises against all but essential travel to the Kurdistan Region of Iraq. Find out more")
+        self.assertEqual(status(listed), ["avoid_all_but_essential_travel_to_whole_country", "avoid_all_travel_to_parts"])
+        self.assertEqual(status(listed.replace("Karbala", "")), sorted(both))
 
     def test_embassy_alerts_keep_only_recent_alerts_from_that_embassy(self):
         now = datetime(2026, 12, 24, 20, tzinfo=timezone.utc)
@@ -126,10 +161,18 @@ class TravelAdvice(unittest.TestCase):
                     f"<content:encoded><![CDATA[<p>{body}</p>]]></content:encoded></item>")
         def feed(*items):
             return ('<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>' + "".join(items) + "</channel></rss>").encode()
-        rows = advice.embassy_alerts(feed(item("Security Alert: Mission"), item("Security Alert: Mission", date="Fri, 11 Dec 2026 10:00:00 +0000"), item("Holiday closures"), item("Security Alert", link="https://evil.example/x"),
+        rows, count = advice.embassy_alerts(feed(item("Security Alert: Mission"), item("Holiday closures"), item("Security Alert", link="https://evil.example/x"),
                                           item("Security Alert", date="Sun, 01 Nov 2026 10:00:00 +0000"), item("Security Alert", date="Sun, 01 Nov 2027 10:00:00 +0000")), "AE", now)
         self.assertEqual(rows, [{"kind": "Security alert", "date": "2026-12-22", "url": "https://ae.usembassy.gov/x/", "text": "Be careful near the U.S. Embassy."}])
-        long = advice.embassy_alerts(feed(item("Demonstration Alert", body="Event: " + "word " * 100 + ".")), "AE", now)[0]
+        self.assertEqual(count, 1)
+        self.assertEqual(advice.embassy_alerts(feed(*[item("Security Alert")] * 5), "AE", now)[1], 5)
+        points = item("Security Alert", body="Event: We urge U.S. citizens to review the Travel Advisory. Airports are closed.")
+        self.assertEqual(advice.embassy_alerts(feed(points), "AE", now)[0][0]["text"], "Airports are closed.")
+        for broken in (b"<html><body>Access denied</body></html>", feed(), feed(item("Security Alert", date="soon"))):
+            with self.assertRaises(ValueError):   # a failed read, not a quiet month
+                advice.embassy_alerts(broken, "AE", now)
+        self.assertEqual(advice.embassy_alerts(feed(item("Holiday closures")), "AE", now), ([], 0))
+        long = advice.embassy_alerts(feed(item("Demonstration Alert", body="Event: " + "word " * 100 + ".")), "AE", now)[0][0]
         self.assertTrue(long["kind"] == "Demonstration alert" and len(long["text"]) <= 320 and long["text"].endswith("…"))
 
     def test_a_refusing_embassy_site_is_left_alone_and_the_rest_wait_their_turn(self):

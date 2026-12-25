@@ -318,7 +318,7 @@ def test_one_silent_government_is_noticed_while_the_other_answers(tmp_path):
     assert len(found) == 1 and "US travel advice" in found[0]
     late = lambda days: {"checkedAt": stamp(timedelta(days=days))}
     write(tmp_path / "travel-advice.json", {"checkedAt": stamp(timedelta(0)), "countries": {"AE": {**row(1, 1), "ca": late(16), "alerts": late(3)},
-                                                                                            "SA": {"alerts": {"items": [], "triedAt": "x"}}}})
-    assert [n.split(" (")[0] for n in cs.source_checks(tmp_path, NOW)] == ["source US embassy alerts"]
+                                                                                            "SA": {"alerts": {"items": [], "since": stamp(timedelta(days=11))}}}})
+    assert [n.split(" (")[0] for n in cs.source_checks(tmp_path, NOW)] == ["source US embassy alerts", "source US embassy alerts, SA"]
     write(tmp_path / "travel-advice.json", {"checkedAt": stamp(timedelta(0)), "countries": {"AE": {"ca": late(31)}}})
     assert [n.split(" (")[0] for n in cs.source_checks(tmp_path, NOW)] == ["source Canada's travel advice"]
