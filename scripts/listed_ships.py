@@ -114,8 +114,9 @@ def in_week(at, now):
 class Numbers:
     """Each ship's IMO and radio number, by the tracker's ship number. A ship given two different ones has none, and a listed radio
     number that two ships broadcast says nothing about either."""
-    def __init__(self, lists, bypass=None, ships=(), crossed=()):
-        self.lists, self.imo, self.mmsi, users = lists, {}, {}, {}
+    def __init__(self, lists, bypass=None, ships=(), crossed=(), known=None):
+        self.lists, self.imo, self.mmsi, users = lists, dict(known or {}), {}, {}
+        self.disputed = set()   # ships that two sources tie to different listings
         for transfer in ((bypass or {}).get("sts") or {}).get("transfers") or []:
             for ship in (transfer.get("big"), transfer.get("small")):
                 if ship and ship.get("mmsi") and valid_imo(ship.get("imo")):
@@ -134,6 +135,8 @@ class Numbers:
         """(row, whether it could be checked). A hull's own number decides before the radio number."""
         ship = ship or {}
         known = str(ship.get("mmsi"))
+        if known in self.disputed:
+            return described(ship, self.lists, "", []), False
         imo = valid_imo(ship.get("imo")) or self.imo.get(known, "")
         if imo:
             return dict(described(ship, self.lists, "imo", self.lists.with_imo(imo)), imo=imo), True
@@ -185,8 +188,13 @@ def tracker_matches(payload, numbers, now, out):
             row = described(match, lists, f"tracker-{basis}", lists.entry(match))
             found = {x["id"] for x in row.get("lists") or []}
             ours = {x["id"] for x in out[ship]["lists"]} if ship in out else {x["id"] for x in lists.with_imo(numbers.imo.get(ship))}
-            if not found or ship in numbers.shared or (ship in out or numbers.imo.get(ship)) and not found & ours:
+            if not found:   # it ties to no entry here, which says nothing against a match of our own
+                if ship not in out:
+                    untied[ship] = row["name"]
+                continue
+            if ship in numbers.shared or (ship in out or numbers.imo.get(ship)) and not found & ours:
                 untied[ship] = row["name"]
+                numbers.disputed.add(ship)   # for the other parts too
                 out.pop(ship, None)
                 continue
             if ship in untied:
@@ -274,7 +282,10 @@ def update(previous, doc, now, fetch=read):
     ships = ships if isinstance(ships, list) else ships.get("ships") or []
     crossed_rows = optional(CROSSED_URL)
     bypass = optional(BYPASS_URL)
-    numbers = Numbers(lists, bypass, ships, crossed_rows if isinstance(crossed_rows, list) else ())
+    numbers = Numbers(lists, bypass, ships, crossed_rows if isinstance(crossed_rows, list) else (),
+                      known=None if bypass else previous.get("imo"))
+    if numbers.imo:
+        out["imo"] = numbers.imo   # so that a ship its IMO number clears stays cleared while the transfers cannot be read
 
     def part(name, make):
         try:

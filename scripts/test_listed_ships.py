@@ -103,6 +103,12 @@ class TrackerMatches(unittest.TestCase):
         out, _ = crossed([crossing()])
         out, left = tracked(match(), match(entity_id="ofac-58821"), out=out)
         self.assertEqual((out, left["untied"]), ({}, ["MIRAAN"]))
+        ships = [position("MIRAAN", "1", "572469210")]
+        numbers = L.Numbers(LISTS, None, ships, [crossing()])
+        tracked(match(), out=L.crossings([crossing()], numbers, NOW)[0], numbers=numbers)
+        self.assertEqual(L.in_area(ships, numbers, NOW)["rows"], [], "nor is it named in the area")
+        kept, left = tracked(match(listed_name="UNKNOWN"), out=crossed([crossing()])[0])
+        self.assertEqual((list(kept), left["untied"]), (["1"], []), "a match tied to no entry says nothing against ours")
         clean = L.Numbers(LISTS, bypass([transfer(vessel("X", "1087512", "1"), None)]))
         self.assertEqual(tracked(match(), numbers=clean)[0], {})
 
@@ -191,6 +197,12 @@ class Update(unittest.TestCase):
         gone = self.run_at(NOW + timedelta(hours=1), first, doc, everything)
         self.assertEqual([r["name"] for r in gone["crossings"]["rows"]], ["MIRAAN"])
         self.assertEqual((gone["transfers"]["rows"], gone["area"]["rows"], gone["area"]["total"]), ([], [], 0))
+
+    def test_a_ship_cleared_by_its_imo_number_stays_cleared_while_the_transfers_are_down(self):
+        pages = {**self.PAGES, L.SHIPS_URL: [position("CLEAN", "2", "572469210")], L.CROSSED_URL: [crossing("Z", "222222222", "3")]}
+        with mock.patch.object(self, "PAGES", pages):
+            first = self.run_at()
+            self.assertEqual((first["area"]["rows"], self.run_at(NOW + timedelta(hours=1), first, down=[L.BYPASS_URL])["area"]["rows"]), ([], []))
 
     def test_without_both_official_lists_nothing_is_said(self):
         for lost in ("SDN", "uk-fcdo"):
