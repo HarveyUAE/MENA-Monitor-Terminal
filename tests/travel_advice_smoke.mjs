@@ -10,7 +10,12 @@ const row = (us, uk, checked = day(0)) => ({
   us: {date: '2026-12-21', url: 'https://travel.state.gov/x.html', checkedAt: checked, ...us},
   uk: {date: '2026-11-18', url: 'https://www.gov.uk/foreign-travel-advice/x', checkedAt: checked, ...uk}});
 const data = {version: 1, checkedAt: day(0), countries: {
-  AE: row({level: 3, was: 2}, {status: []}),
+  AE: {...row({level: 3, was: 2}, {status: []}),
+    ca: {state: 1, regional: true, date: '2026-12-01', url: 'https://travel.gc.ca/destinations/x', checkedAt: day(15)},
+    de: {warning: 'none', date: '2026-11-13', url: 'https://www.auswaertiges-amt.de/x', checkedAt: day(0)},
+    alerts: {checkedAt: day(0), items: [{kind: 'Security alert', date: day(2).slice(0, 10), url: 'https://ae.usembassy.gov/x/', text: 'Exercise vigilance <b>now</b>.'},
+      {kind: 'Security alert', date: day(40).slice(0, 10), url: 'https://ae.usembassy.gov/old/', text: 'Too old'}, {kind: 'Bad', date: day(1).slice(0, 10), url: 'javascript:1', text: 'Unsafe'}]},
+    health: {checkedAt: day(0), items: [{level: 2, title: 'Global Polio', date: '2026-12-01', url: 'https://wwwnc.cdc.gov/x'}]}},
   IR: row({level: 4}, {status: ['avoid_all_travel_to_whole_country']}, day(6)),
   LB: row({level: 4, url: 'javascript:alert(1)'}, {status: ['avoid_all_but_essential_travel_to_whole_country', 'avoid_all_travel_to_parts']}),
   LY: row({level: 4}, {status: ['avoid_all_travel_to_whole_country', 'avoid_all_but_essential_travel_to_parts']}),
@@ -37,6 +42,10 @@ const uae = await pick(page, 'AE');
 check(/US Level 3 of 4: reconsider travel \(raised from Level 2\)/.test(uae) && /21 Dec/.test(uae), 'US level, its date and what it was before');
 check(/UK has no warning against travel, but gives safety advice/.test(uae), 'no UK warning is stated as that, not as safe');
 check(/Not part of the risk score/.test(uae), 'says it is not part of the score');
+check(/Canada exercise a high degree of caution, with stronger advice for some areas/.test(uae) && /last checked/.test(uae), 'Canada, and that its file is old');
+check(/Germany has no formal warning/.test(uae), 'Germany without a warning is not called safe');
+check(/Security alert Exercise vigilance <b>now<\/b>\./.test(uae) && !/Too old|Unsafe/.test(uae), 'a recent embassy alert as plain text; old and unsafe ones left out');
+check(/Level 2 of 4 Global Polio/.test(uae), 'the health notice');
 const iran = await pick(page, 'IR');
 check(/advises against all travel/.test(iran) && /last checked/.test(iran), 'an answer not checked for days says so');
 const lebanon = await pick(page, 'LB');
@@ -44,6 +53,11 @@ check(!/US/.test(lebanon) && /all but essential travel, and all travel to some a
 check(/against all travel, with some places where it is all but essential/.test(await pick(page, 'LY')), 'a warning for the whole country with exceptions says so');
 const egypt = await pick(page, 'EG');
 check(!/Level/.test(egypt) && /all travel to some areas, and all but essential travel to others/.test(egypt), 'an unknown level is not shown');
+await page.locator('#adviceCard > summary').click();
+await page.waitForSelector('#adviceTable tbody tr');
+const table = await page.locator('#adviceTable').innerText();
+check(await page.locator('#adviceTable tbody tr').count() === 5 && /High caution \+/.test(table) && /Security alert, /.test(table), 'the table compares every country');
+check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the table scrolls inside itself');
 await page.locator('#profOpen').click();
 check(await page.waitForSelector('#drawer .travel-advice li').then(() => true, () => false), 'the full profile shows it too');
 const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

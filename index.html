@@ -609,7 +609,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="theatre-guides.css?v=9096516d">
 <link rel="stylesheet" href="changes.css?v=8d91859d" onerror="this.remove()">
 <link rel="stylesheet" href="tv.css?v=7ce93265" onerror="this.remove()">
-<link rel="stylesheet" href="compact.css?v=52330f65">
+<link rel="stylesheet" href="compact.css?v=cf10a605">
 <link rel="stylesheet" href="news-nav.css?v=daaa9275">
 <link rel="stylesheet" href="story.css?v=87043b7c">
 <link rel="stylesheet" href="markets.css?v=564fe3fd">
@@ -1041,6 +1041,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><p class="note" id="riskHow"></p></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"><caption class="empty">Loading…</caption></table></div></div>
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
     <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><a class="btn sm" id="cmpEconomy" href="#countries">Compare economies →</a><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
+    <details class="card c12 advice-card" id="adviceCard"><summary>Official travel advice for all 20 countries</summary><div id="adviceTable"><p class="empty">Loading…</p></div></details>
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
 <div class="card c12"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),28px);padding:2px 24px 2px 8px"></select><a class="more" id="countryNewsAll" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scoreKac"></ul></div>
@@ -3556,8 +3557,9 @@ $("riskPlot").addEventListener("click",e=>{const b=e.target.closest("[data-c]");
 /* The headlines card under a country profile follows that country; the menu can still widen it to All countries. */
 let ovCtryFor=null;
 function followProfileCountry(id){if(id===ovCtryFor)return;ovCtryFor=id;if(!CNAME[id])return;ovCtry=id;renderTopNews()}
-/* Official US and UK travel advice (scripts/travel_advice.py), read when a country is opened. It is advice to those governments'
-   own travellers, so it stands beside the risk scores and is never added in. An answer checked over three days ago says so. */
+/* Official travel advice from four governments, US embassy alerts and US health notices (scripts/travel_advice.py), read when a
+   country or the advice table is opened. It is advice to those governments' own travellers, so it stands beside the risk scores and
+   is never added in. An answer checked over three days ago says so. */
 let travelAdvice=null,travelAdviceRead=null;
 const US_ADVICE=["","exercise normal precautions","exercise increased caution","reconsider travel","do not travel"];
 function ukAdvice(status){
@@ -3567,23 +3569,48 @@ function ukAdvice(status){
   if(has(all+parts))return "advises against all travel to some areas"+(has(most+parts)?", and all but essential travel to others":"")+" (its page says which)";
   return has(most+parts)?"advises against all but essential travel to some areas (its page says which)":arr(status).length?"":"has no warning against travel, but gives safety advice to read first";
 }
+const CA_ADVICE=["take normal security precautions","exercise a high degree of caution","avoid non-essential travel","avoid all travel"];
+const DE_ADVICE={whole:"warns against travel",parts:"warns against travel to some areas",none:"has no formal warning, but gives safety advice to read first"};
+// [government, short name, words] for each answer this page can read. An unknown one is left out: it must never read as "no warning".
+function adviceRows(row,id){
+  const out=[],has=(x,words)=>x&&safeUrl(x.url)&&words&&out.push(words),us=row?.us,uk=row?.uk,ca=row?.ca,de=row?.de;
+  has(us,US_ADVICE[us?.level]&&[us,"US",`Level ${us.level} of 4: ${US_ADVICE[us.level]}`+(us.was?` (${us.was<us.level?"raised":"lowered"} from Level ${us.was})`:"")]);
+  has(uk,Array.isArray(uk?.status)&&ukAdvice(uk.status)&&[uk,"UK",ukAdvice(uk.status)+(id==="IL"?" (its page includes Gaza and the West Bank)":"")]);
+  has(ca,CA_ADVICE[ca?.state]&&[ca,"Canada",CA_ADVICE[ca.state]+(ca.regional?", with stronger advice for some areas":"")+(id==="IL"?" (its page includes Gaza and the West Bank)":"")]);
+  has(de,Object.hasOwn(DE_ADVICE,de?.warning||"")&&[de,"Germany",DE_ADVICE[de.warning]]);
+  return out;
+}
+const adviceAge=x=>Date.now()-Date.parse(x.checkedAt)>3*864e5?` · last checked ${esc(fmtD(String(x.checkedAt).slice(0,10)))}`:"";
+const recentAlerts=row=>arr(row?.alerts?.items).filter(a=>a&&safeUrl(a.url)&&Date.now()-Date.parse(a.date)<31*864e5);
 function travelAdviceHtml(id){
   const row=travelAdvice?.countries?.[id];
-  const part=(x,who,text)=>{
-    if(!x||!safeUrl(x.url))return "";
-    const old=Date.now()-Date.parse(x.checkedAt)>3*864e5;
-    return `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${who}</b> ${esc(text)}</a> <span class="mute">· ${esc(fmtD(x.date))}${old?` · last checked ${esc(fmtD(String(x.checkedAt).slice(0,10)))}`:""}</span></li>`;
-  };
-  const us=US_ADVICE[row?.us?.level]?part(row.us,"US",`Level ${row.us.level} of 4: ${US_ADVICE[row.us.level]}`+(row.us.was?` (${row.us.was<row.us.level?"raised":"lowered"} from Level ${row.us.was})`:"")):"";
-  // A status this page does not know is left out: it must never read as "no warning".
-  const uk=Array.isArray(row?.uk?.status)&&ukAdvice(row.uk.status)?part(row.uk,"UK",ukAdvice(row.uk.status)+(id==="IL"?" (its page includes Gaza and the West Bank)":"")):"";
-  return us||uk?`<h3 class="sub">Official travel advice</h3><ul class="travel-advice">${us}${uk}</ul><p class="note">For each government's own travellers. Not part of the risk score.</p>`:"";
+  const link=(x,label,text,after)=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(label)}</b> ${esc(text)}</a> <span class="mute">· ${after}</span></li>`;
+  const advice=adviceRows(row,id).map(([x,who,text])=>link(x,who,text,esc(fmtD(x.date))+adviceAge(x))).join("");
+  const alerts=recentAlerts(row).map(a=>link(a,a.kind,a.text||"",esc(fmtD(a.date)))).join("");
+  const health=arr(row?.health?.items).filter(h=>h&&safeUrl(h.url)&&h.level>=1&&h.level<=4).map(h=>link(h,`Level ${h.level} of 4`,h.title,esc(fmtD(h.date)))).join("");
+  if(!advice&&!alerts&&!health)return "";
+  return `<h3 class="sub">Official travel advice</h3>${advice?`<ul class="travel-advice">${advice}</ul>`:""}${alerts?`<h4 class="advice-sub">US embassy alerts, last 30 days${adviceAge(row.alerts)}</h4><ul class="travel-advice">${alerts}</ul>`:""}${health?`<h4 class="advice-sub">US health notices</h4><ul class="travel-advice">${health}</ul>`:""}<p class="note">For each government's own travellers. Not part of the risk score.</p>`;
+}
+/* All 20 countries side by side, strongest US level first. Drawn when it is opened. */
+function renderAdviceTable(){
+  const host=$("adviceTable"),short={US:x=>`Level ${x.level}`,UK:x=>arr(x.status).some(s=>/whole/.test(s))?(x.status.includes("avoid_all_travel_to_whole_country")?"No travel"+(x.status.length>1?", some exceptions":""):"Essential only"+(x.status.length>1?" +":"")):arr(x.status).length?"Some areas":"No warning",
+    Canada:x=>["Normal care","High caution","Essential only","No travel"][x.state]+(x.regional?" +":""),Germany:x=>({whole:"Warning",parts:"Some areas",none:"No warning"})[x.warning]};
+  const rows=Object.entries(travelAdvice?.countries||{}).filter(([id])=>CNAME[id]).sort(([a,x],[b,y])=>(y.us?.level||0)-(x.us?.level||0)||(y.ca?.state||0)-(x.ca?.state||0)||CNAME[a].localeCompare(CNAME[b]));
+  host.innerHTML=rows.length?`<div class="scroll" tabindex="0" role="region" aria-label="Travel advice by country"><table class="t advice-table"><thead><tr><th scope="col">Country</th><th scope="col">US</th><th scope="col">UK</th><th scope="col">Canada</th><th scope="col">Germany</th><th scope="col">Latest US embassy alert</th></tr></thead><tbody>${rows.map(([id,row])=>{
+    const found=Object.fromEntries(adviceRows(row,id).map(r=>[r[1],r])),alert=recentAlerts(row)[0];
+    return `<tr><th scope="row"><a href="#country/${esc(id)}">${esc(CNAME[id])}</a></th>${["US","UK","Canada","Germany"].map(who=>`<td>${found[who]?`<a href="${esc(found[who][0].url)}" target="_blank" rel="noopener" title="${esc(who+" "+found[who][2])}">${esc(short[who](found[who][0]))}</a>`:"—"}</td>`).join("")}<td>${alert?`<a href="${esc(alert.url)}" target="_blank" rel="noopener">${esc(alert.kind)}</a>, ${esc(fmtD(alert.date))}`:row.alerts?.checkedAt?"None in 30 days":"—"}</td></tr>`}).join("")}</tbody></table></div>
+    <p class="note pad">Each is advice to that government's own travellers and none is part of the risk score. “Essential only” means avoid all but essential travel; “+” means stronger advice for some areas. “No warning” still comes with safety advice, and “—” means not read yet. Germany gives only formal warnings. Open a country for the full wording and dates.</p>`
+    :'<p class="empty">Travel advice could not be loaded. Close and open this to try again.</p>';
+}
+$("adviceCard").addEventListener("toggle",event=>{if(event.target.open)readTravelAdvice().then(renderAdviceTable)});
+function readTravelAdvice(){
+  travelAdviceRead=travelAdviceRead||getSiteJson("data/travel-advice.json",true).then(d=>{if(d?.version===1)travelAdvice=d;else travelAdviceRead=null});
+  return travelAdviceRead;
 }
 function fillTravelAdvice(id){
   const show=()=>document.querySelectorAll(`[data-travel-advice="${CSS.escape(id)}"]`).forEach(el=>{el.innerHTML=travelAdviceHtml(id)});
   if(travelAdvice){show();return}
-  travelAdviceRead=travelAdviceRead||getSiteJson("data/travel-advice.json",true).then(d=>{if(d?.version===1)travelAdvice=d;else travelAdviceRead=null});
-  travelAdviceRead.then(show);
+  readTravelAdvice().then(show);
 }
 function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id===selC);if(!c)return;followProfileCountry(c.id);const D=dims();const avg=Object.fromEntries(D.map(k=>[k,cs.reduce((a,x)=>a+(Number(x[k])||0),0)/cs.length]));
   const asOfMs=Date.parse(score?.asOf||"");
