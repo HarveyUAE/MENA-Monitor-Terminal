@@ -10,6 +10,12 @@ import { ofacRegistrationToIdentifier } from './_sema-sanctions.mjs';
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const PROGRAM_CODE_RE = /^(?:[A-Z0-9][A-Z0-9-]{1,24}|CAATSA - [A-Z]+|SOUTH SUDAN)$/;
 
+// MENA Monitor, 25 December 2026: a ship's radio number (MMSI) is kept too.
+function registrationIdentifier(typeName, number) {
+  const digits = String(number || '').trim();
+  return /^MMSI$/i.test(String(typeName).trim()) && /^\d{9}$/.test(digits) ? `mmsi:${digits}` : ofacRegistrationToIdentifier(typeName, number);
+}
+
 function local(name) {
   const colon = name.indexOf(':');
   return colon === -1 ? name : name.slice(colon + 1);
@@ -200,10 +206,10 @@ function parseOfacResponse(response, source, t0) {
       ])].filter((part) => part !== name);
       const identifiers = uniqueSorted([
         ...(idRegDocsByIdentity.get(identityId) || []).map((doc) => (
-          ofacRegistrationToIdentifier(idRegDocTypes.get(doc.typeId) || '', doc.number)
+          registrationIdentifier(idRegDocTypes.get(doc.typeId) || '', doc.number)
         )),
         ...(profileFeatures ?? []).map((feat) => (
-          ofacRegistrationToIdentifier(featureTypes.get(feat.featureTypeId) || '', feat.detail)
+          registrationIdentifier(featureTypes.get(feat.featureTypeId) || '', feat.detail)
         )),
       ]);
       const dobs = uniqueSorted((profileFeatures ?? []).flatMap((feat) => feat.dobs || []));

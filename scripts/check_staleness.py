@@ -367,6 +367,12 @@ def main(now=None):
     if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
+    if (data / "listed-ships.json").exists():
+        def parts(d):   # the oldest of the four; one that has never been read is a problem too
+            times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]
+            return [min(times)] if all(times) else []
+        problem = check("data/listed-ships.json", data / "listed-ships.json", (parts,), timedelta(hours=26), now)
+        problems += [problem] if problem else []
     if (data / "news.json").exists():
         problem = check("data/news.json", data / "news.json", ("lastSuccessfulCheck",), feed_limit, now)
         problems += [problem] if problem else []

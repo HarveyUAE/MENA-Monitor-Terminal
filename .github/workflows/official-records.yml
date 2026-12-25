@@ -12,6 +12,7 @@ on:
   pull_request:  # reads the real sources and prints the result, without publishing
     paths:
       - scripts/official_records.mjs
+      - scripts/listed_ships.py
       - third_party/worldmonitor/**
       - .github/workflows/official-records.yml
   workflow_dispatch:
@@ -39,7 +40,13 @@ jobs:
           node scripts/official_records.mjs /tmp/official
           ls -l /tmp/official
       - name: Show the result
-        run: cat /tmp/official/official-records.json
+        run: |
+          cat /tmp/official/official-records.json
+          grep -iE '"(MACKEREL|CHINTAMANI|BREEZ|NANDA DEVI|IRAN SHAHED)"' /tmp/official/listed-vessels.json || true
+      - name: Find the listed ships near Hormuz
+        run: |
+          python3 scripts/listed_ships.py /tmp/official
+          cat /tmp/official/listed-ships.json
 
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -60,7 +67,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/official-records.json data/official-state.json
+          git add data/official-records.json data/official-state.json data/listed-vessels.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh official records"
           bash scripts/publish_snapshot.sh

@@ -8,6 +8,8 @@ on:
     paths:
       - scripts/refresh_signals.py
       - scripts/refresh_portwatch.py
+      - scripts/listed_ships.py
+      - scripts/test_listed_ships.py
       - scripts/travel_advice.py
       - scripts/test_travel_advice.py
       - scripts/test_refresh_portwatch.py
@@ -36,13 +38,18 @@ jobs:
           python-version: "3.12"
       - name: Check the public source adapters
         working-directory: scripts
-        run: python -m unittest test_refresh_signals test_refresh_portwatch test_travel_advice
+        run: python -m unittest test_refresh_signals test_refresh_portwatch test_travel_advice test_listed_ships
       - name: Collect open sources
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
           python scripts/refresh_signals.py
           python scripts/refresh_portwatch.py
+      - name: Find ships on a sanctions list near Hormuz
+        # Keeps its last answer when the tracker cannot be read.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/listed_ships.py
       - name: Collect official travel advice
         # A government that cannot be read keeps its last answers; the other sources still publish.
         continue-on-error: true
@@ -54,6 +61,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/signals.json data/portwatch.json
           git add data/travel-advice.json 2>/dev/null || true
+          git add data/listed-ships.json 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh open sources"
           bash scripts/publish_snapshot.sh

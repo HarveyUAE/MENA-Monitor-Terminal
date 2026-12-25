@@ -1,5 +1,6 @@
-/* Official records on the Sources page: changes to the OFAC, UK and UN sanctions lists, and navigation warnings.
-   Read from data/official-records.json, written by scripts/official_records.mjs. */
+/* Official records on the Sources page: changes to the OFAC, UK and UN sanctions lists, and navigation warnings, from
+   data/official-records.json (scripts/official_records.mjs), and listed ships near Hormuz, from data/listed-ships.json
+   (scripts/listed_ships.py). */
 (() => {
   const mount = document.getElementById("officialRecords");
   const panel = mount?.closest(".view");
@@ -110,18 +111,76 @@
     return card;
   }
 
+  const count = (n, one, many) => n.toLocaleString("en-GB") + " " + (n === 1 ? one : many);
+  const BASIS = {
+    imo: s => `Same IMO number, ${s.imo}`,
+    mmsi: () => "Broadcasts the radio number (MMSI) on the listing. Such numbers can be reused or faked.",
+    "tracker-imo": () => "Matched on IMO number by the tracker, which does not publish the number.",
+    "tracker-mmsi": () => "Matched on radio number (MMSI) by the tracker. Such numbers can be reused or faked.",
+  };
+  function ships(data) {
+    const card = node("section", "", "card official-ships");
+    card.setAttribute("aria-labelledby", "officialShips");
+    card.append(Object.assign(node("h2", "Ships on a sanctions list near Hormuz, last 7 days"), {id:"officialShips"}));
+    // A file that has not been replaced for days must not go on naming ships.
+    const recent = p => p && {...p, rows: (p.rows || []).filter(r => Date.now() - Date.parse(r.at) < 8 * 24 * HOUR)};
+    const [crossings, transfers, loadings, area] = [data.crossings, data.transfers, data.loadings, late(data.area?.checkedAt) ? data.area && {...data.area, rows: []} : data.area].map(recent);
+    const flag = s => s.flag ? name(s.flag) + " flag" : "";
+    const lists = all => [...new Set(all.flatMap(s => s.lists.map(l => l.by)))].join(", ");
+    const why = s => [...s.lists.map(l => `${l.by}: listed as ${l.name}${l.since > "1971" ? " on " + dayYear.format(Date.parse(l.since)) : ""} (${l.programs.join(", ")})`), BASIS[s.basis]?.(s)].filter(Boolean).join("\n");
+    const make = (hits, at, what) => row(hits.map(called).join(", "), at, [what, ...hits.map(s => [s.type, flag(s)].filter(Boolean).join(", ")), lists(hits)].filter(Boolean).join(" · "),
+      node("p", hits.map(why).join("\n"), "official-text"));
+    // A renamed ship is given with the name it was listed under, so that one ship under two names is seen as one.
+    const called = s => { const old = s.lists[0].name; return s.name + (old.toLowerCase() === s.name.toLowerCase() || /^IMO /.test(old) ? "" : ` (listed as ${old})`); };
+    const passed = {in:"Entered the Gulf", out:"Left the Gulf"};
+    const rows = [
+      ...(crossings?.rows || []).map(s => [s.at, () => make([s], s.at, passed[s.direction] || "In the strait")]),
+      ...(transfers?.rows || []).map(r => [r.at, () => make(r.ships.filter(s => s.lists), r.at, "Side by side at sea" +
+        (r.ships.some(s => !s.lists) ? " with " + r.ships.filter(s => !s.lists).map(s => s.name).join(", ") : "") + (r.area && !/\d/.test(r.area) ? ", " + r.area : ""))]),
+      ...(loadings?.rows || []).map(r => [r.at, () => make(r.ships, r.at, "Loaded crude at Fujairah")]),
+    ].sort((a, b) => b[0].localeCompare(a[0])).map(r => r[1]());
+    if (rows.length) card.append(list(rows, n => `Show ${n} more`));
+    else if ([crossings, transfers, loadings].some(p => p?.checkedAt)) card.append(node("p", "No listed ship was matched by number in what could be read.", "official-note"));
+    if (area?.rows?.length) card.append(more(`Show ${count(area.total, "listed ship", "listed ships")} in the area on ${when(area.checkedAt)}`, area.rows.map(s => make([s], s.at, s.area))));
+
+    const note = node("p", "", "official-note"), text = [];
+    const could = (part, one, many) => part && part.checked + part.unchecked ? `${part.checked.toLocaleString("en-GB")} of ${count(part.checked + part.unchecked, one, many)}` : "";
+    const checked = [could(crossings, "ship that crossed", "ships that crossed"), could(transfers, "ship in oil transfers", "ships in oil transfers"),
+      could(loadings, "tanker loading at Fujairah", "tankers loading at Fujairah"), could(area, "ship in the area", "ships in the area")].filter(Boolean);
+    if (checked.length) text.push("Checked by number: " + checked.join(", ") + ".");
+    const t = crossings?.tracker;
+    if (t?.nameOnly) text.push(`${count(t.nameOnly, "ship that shares", "ships that share")} only a name with a listed one ${t.nameOnly === 1 ? "is" : "are"} left out.`);
+    if (t?.untied?.length) text.push(`Left open: ${t.untied.join(", ")}, which could not be tied to one listing with certainty.`);
+    text.push("Ships with their signal off or a changed number are missed. This is not a screening result.");
+    note.append(text.join(" ") + " Lists read: ");
+    data.listsRead.forEach((l, i) => note.append(i ? ", " : "", link(l.by, l.url), " on " + when(l.readOn)));
+    note.append(". Ship data: ", link("hormuz.data-tracking.net", data.source), " (CC BY 4.0)");
+    if (t) note.append(`; some crossing matches are the tracker's, from `, link("OpenSanctions", "https://www.opensanctions.org/"), ` listings to ${when(t.listingsTo)} (CC BY-NC 4.0)`);
+    note.append(".");
+    const bad = [["crossings", crossings], ["oil transfers", transfers], ["Fujairah loadings", loadings], ["ships in the area", area]].filter(([, p]) => !p || late(p.checkedAt))
+      .map(([k, p]) => p ? `${k} last read ${when(p.checkedAt)}` : `${k} could not be read`);
+    if (t === null) bad.push("the tracker's own matches could not be read");
+    for (const l of data.listsRead) if (!(Date.now() - Date.parse(l.readOn) < 72 * HOUR)) bad.push(`the ${l.by} list was last read ${when(l.readOn)}`);
+    if (bad.length) note.append(node("span", " " + bad.join("; ").replace(/^./, c => c.toUpperCase()) + ".", "official-stale"));
+    card.append(note);
+    return card;
+  }
+
   let shown = "", busy = false;
   async function load() {
     if (panel.hidden || document.hidden || busy) return;
     busy = true;
     try {
-      const data = await window.menaSiteJson("data/official-records.json");
+      const [data, near] = await Promise.all([window.menaSiteJson("data/official-records.json"),
+        window.menaSiteJson("data/listed-ships.json").catch(() => null)]);
       if (data?.version !== 1 || !data.sanctions?.lists || !Array.isArray(data.warnings?.items)) return;
-      if (data.generatedAt === shown) return;   // a redraw would close what the reader has open
+      const version = data.generatedAt + (near?.version === 2 ? near.generatedAt : "");
+      if (version === shown) return;   // a redraw would close what the reader has open
       const cards = [sanctions(data.sanctions), warnings(data.warnings)];
+      if (near?.version === 2 && Array.isArray(near.listsRead)) try { cards.unshift(ships(near)); } catch { /* the other two still show */ }
       mount.replaceChildren(...cards);
       mount.hidden = false;
-      shown = data.generatedAt;
+      shown = version;
     } catch { /* the rest of the page does not depend on these cards */ } finally { busy = false; }
   }
   document.addEventListener("mena:view", load);
