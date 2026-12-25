@@ -242,8 +242,8 @@ def story_block(sid, event, reports):
 
 
 # The daily brief's rule lets a text use any common regional name. A line on one story may not bring in a party its reports lack.
-PARTIES = {"iran": "iran|tehran|irgc", "houthi": "houthi|ansar allah|yemen", "hezbollah": "hezbollah|hizbullah", "hamas": "hamas",
-           "israel": "israel|idf|netanyahu", "russia": "russia|moscow|kremlin", "china": "china|chinese|beijing"}
+PARTIES = {"iran": "iran|tehran|irgc", "houthi": "houthi|ansar allah", "hezbollah": "hezbollah|hizbullah", "hamas": "hamas",
+           "israel": "israel|idf|netanyahu|eisenkot", "russia": "russia|moscow|kremlin", "china": "china|chinese|beijing"}
 
 
 def strange_names(text, reports, summary):
@@ -253,7 +253,7 @@ def strange_names(text, reports, summary):
              "publishedAt": row.get("t") or "", "url": row["url"], "grade": row.get("grade") or "", "state": False} for row in reports]
     text = text[:1].lower() + text[1:]   # a sentence's first word is not a name for being capitalised
     said = " ".join(row["note"] for row in rows).casefold()
-    parties = [name for name, forms in PARTIES.items() if re.search(rf"\b{name}", text, re.I) and not re.search(rf"\b(?:{forms})", said)]
+    parties = [name for name, forms in PARTIES.items() if re.search(rf"\b(?:{forms})", text, re.I) and not re.search(rf"\b(?:{forms})", said)]
     return parties + [p for p in problems(text, list(range(len(rows))), rows, WORLD) if p.startswith("names")]
 
 

@@ -328,7 +328,7 @@ class Models:
             timed_out = time.monotonic() - started >= 0.9 * allowed
             if error != CUT_OFF and not (timed_out and allowed < full):
                 self._note_failure(model, error, timed_out)
-            if timed_out and self.gemini_key and self.time_left() < 2 * full:
+            if timed_out and self.gemini_key and not self.no_credit and self.time_left() < 2 * full:
                 return None   # leave time to ask Gemini
         return None
 

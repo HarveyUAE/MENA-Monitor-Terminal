@@ -119,6 +119,7 @@ def test_a_name_that_no_report_mentions_is_refused():
     assert check("Attacks on merchant ships in Hormuz can raise war-risk insurance.")
     assert check("Attacks in the Arabian Peninsula could raise insurance costs for ships.")
     assert check("Iran and Hezbollah may respond, which could raise insurance costs for ships.") is None
+    assert check("Tehran could exploit this, which could raise insurance costs for ships.") is None
     assert check("Attacks blamed on Ansar al-Sharia could raise war-risk insurance for ships.") is None
 
 
