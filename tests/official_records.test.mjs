@@ -37,6 +37,8 @@ test("the region is a country or a programme about it", () => {
   assert.ok(!regional(entry(1, {countryCodes: ["RU"], programs: ["RUSSIA-EO14024"]})));
   for (const p of ["UN-IRAN", "UN-YEMEN", "UN-LIBYA", "UK-IRAN", "CAATSA - IRAN"]) assert.ok(regional(entry(1, {countryCodes: [], programs: [p]})), p);
   for (const p of ["UN-AL-QAIDA", "UK-ISIL-DA-ESH-AND-AL-QA", "UK-SOUTH-SUDAN"]) assert.ok(!regional(entry(1, {countryCodes: ["ML"], programs: [p]})), p);
+  assert.ok(regional(entry(1, {countryCodes: [], programs: ["UN-AL-QAIDA"], name: "AL-QAIDA IN THE ARABIAN PENINSULA (AQAP)"})));
+  assert.ok(!regional(entry(1, {countryCodes: [], programs: ["UN-AL-QAIDA"], name: "ABU SAYYAF GROUP"})));
   assert.equal(subject(["UK-SOUTH-SUDAN"]), "South Sudan");
   assert.ok(!regional(entry(1, {countryCodes: ["SS"], programs: ["SOUTH SUDAN"]})));
 });
@@ -85,8 +87,15 @@ test("many removals at once wait for a second read, then are reported in full", 
   assert.equal(again.lists.SDN.held, undefined);
   const later = sanctions(read([...many.slice(20), extra]), again.state, now + DAY);
   assert.deepEqual(later.groups.map(g => [g.op, g.count]).sort(), [["listed", 1], ["removed", 20]], "kept, and not repeated");
+  const worse = sanctions(read(many.slice(35)), held.state, now + DAY / 4);
+  assert.deepEqual([worse.groups, worse.lists.SDN.held], [[], 35], "a second file that is worse confirms nothing");
   const back = sanctions(read(many), held.state, now + DAY / 4);
   assert.deepEqual(back.groups, [], "a bad file that comes right leaves no trace");
+});
+
+test("a name that comes back with an old date is not shown as listed", () => {
+  const old = entry(1, {effectiveAt: String(now - 900 * DAY)}), first = sanctions(read(many.slice(1)), null, now - DAY);
+  assert.deepEqual(sanctions(read([old, ...many.slice(1)]), first.state, now).groups.map(g => g.op), ["edited"]);
 });
 
 test("a small list can lose a few names without waiting", () => {
@@ -125,8 +134,9 @@ test("'exercise extreme caution' is not an exercise", () => {
   assert.equal(kind("GPS, GNSS, AND AIS INTERFERENCE REPORTED"), "threat");
   assert.equal(kind("MISSILE OPERATIONS 0530Z TO SUNSET"), "exercise");
   assert.equal(kind("SURVEY OPERATIONS. EXERCISE CAUTION"), "hazard");
+  assert.equal(kind("SURVEY. EXERCISE\nEXTREME CAUTION"), "hazard");
   assert.equal(kind("SURVEY BY M/V PIRAEUS STAR"), "hazard");
-  for (const attack of ["M/V X STRUCK BY ROCKET", "ATTACKED BY MISSILE LAUNCHED FROM YEMEN", "TANKER HIJACKED", "UNEXPLODED ORDNANCE", "BLOCKADE IN FORCE", "PIRATE ATTACK"]) assert.equal(kind(attack), "threat", attack);
+  for (const attack of ["M/V X STRUCK BY ROCKET", "ATTACKED BY MISSILE LAUNCHED FROM YEMEN", "TANKER HIJACKED", "UNEXPLODED ORDNANCE", "BLOCKADE IN FORCE", "PIRATE ATTACK", "SUFFERED A SECURITY\nINCIDENT", "STRUCK\n   BY MISSILE", "MISSILES FIRED AT SHIP", "EXPLOSION REPORTED"]) assert.equal(kind(attack), "threat", attack);
 });
 
 test("no part of the region's sea is missed, and an attack outside every box is placed by its heading", () => {

@@ -27,9 +27,11 @@ export const LISTS = {
 // The 20 scorecard economies, with Israel and the Palestinian territories.
 export const COUNTRIES = new Set("AE SA QA KW BH OM YE IQ IR SY LB JO IL PS EG LY TN DZ MA SD TR".split(" "));
 // A programme about the region counts wherever the name is based: an Iran tanker network is often in Hong Kong. ISIL and
-// Al-Qaida names are worldwide, so those count by country only.
+// Al-Qaida names are worldwide, so those count by country, or by a regional place in the name when no country is recorded.
 const PROGRAMS = /^(?:UK-|UN-)?(?:IRAN|CAATSA - IRAN|IFSR|IFCA|IRGC|HRIT-IR|HRIT-SY|NPWMD-IR|SYRIA|PAARSS|YEMEN|LEBANON|HIFPAA|HIZBALLAH|IRAQ|LIBYA|DARFUR|SUDAN|HAMAS)/;
-export const regional = row => row.countryCodes.some(c => COUNTRIES.has(c)) || row.programs.some(p => PROGRAMS.test(p));
+const PLACES = /\b(?:ARABIAN PENINSULA|IRAQ|LEVANT|SYRIA|SHAM|YEMEN|LIBYA|BENGHAZI|DERNA|TRIPOLI|EGYPT\w*|SINAI|TUNISIA\w*|ALGERIA\w*|MAGHREB|MOROCC\w+|LEBANON|SAUDI ARABIA|SUDAN|TURK\w+)\b/i;
+export const regional = row => row.countryCodes.some(c => COUNTRIES.has(c)) || row.programs.some(p => PROGRAMS.test(p))
+  || (!row.countryCodes.length && row.programs.some(p => /ISIL|QAIDA/.test(p)) && PLACES.test(row.name));
 
 const slim = ({ id, name, entityType, countryCodes, programs, effectiveAt, listedAt }) => ({ id, name, entityType, countryCodes, programs, effectiveAt, ...(listedAt ? { listedAt } : {}) });
 const TYPES = { INDIVIDUAL: "individual", ENTITY: "entity", VESSEL: "vessel", AIRCRAFT: "aircraft" };
@@ -82,7 +84,8 @@ export function sanctions(results, state, now, shown = {}) {
       // The other names are kept as ids alone, to tell a new listing from an old one that has just gained a regional address.
       const elsewhere = [...new Set(got.records.map(r => r.id))].filter(i => !seen.has(i)).sort();
       const removed = (before?.records ?? []).filter(r => !seen.has(r.id));
-      const agreed = before?.pending?.length && before.pending.every(i => !seen.has(i));
+      // Agreed only when every name now gone was already gone last time: a second file that is worse still proves nothing.
+      const agreed = removed.every(r => before?.pending?.includes(r.id));
       if (suspicious(removed, before?.records ?? []) && !agreed) {
         held = removed.length;
         current[id] = { ...before, pending: removed.map(r => r.id) };
@@ -116,8 +119,9 @@ export function sanctions(results, state, now, shown = {}) {
     else if (recent(edited)) items.set(r.id, item(r, list, "edited", edited));
   }
   for (const e of changes.events) {
+    // An addition whose listing date is old is an entry that came back or was renumbered, not a new name.
     if (e.at < since || (e.op === "added" && (items.get(e.id)?.op === "listed" || !rows.has(e.id)))) continue;
-    items.set(e.op === "removed" ? e.id + "|removed" : e.id, { list: e.list, id: e.id, op: { added: "listed", amended: "amended", removed: "removed" }[e.op], at: iso(e.at), name: e.name, type: e.et, countries: e.cc, programs: e.pr });
+    items.set(e.op === "removed" ? e.id + "|removed" : e.id, { list: e.list, id: e.id, op: { added: "edited", amended: "amended", removed: "removed" }[e.op], at: iso(e.at), name: e.name, type: e.et, countries: e.cc, programs: e.pr });
   }
   return { lists, groups: groups([...items.values()]), state: { snapshots: current, changes } };
 }
@@ -160,11 +164,11 @@ const AREAS = [
   ["maghreb", "North African coast", [[30.2, 10, 34.7, 19], [33, 8, 37.7, 11.6], [35, -2.2, 37.4, 8.7], [35, -5.9, 35.7, -2.2], [27.6, -14, 35.8, -5.9]], /\b(?:LIBYA|TUNISIA|ALGERIA|MOROCCO)\b/],
 ];
 // An attack is checked first: "struck by rocket" also names a rocket. "Exercise caution" is advice, not an exercise.
-const ATTACK = /\b(?:SECURITY INCIDENTS?|ATTACK(?:S|ED|ING)?|STRUCK BY|HIT BY|HIJACK\w*|BOARDED|SEIZED|SEIZURE|PIRA(?:CY|TES?|TICAL)|PROJECTILES?|WAR RISK|HOSTIL(?:E|ITIES)|BLOCKADE|MINES?|MINEFIELDS?|UNEXPLODED|LIMPET|GNSS|GPS|JAMMING|SPOOFING|AIS INTERFERENCE)\b/;
+const ATTACK = /\b(?:SECURITY INCIDENTS?|ATTACK(?:S|ED|ING)?|STRUCK BY|HIT BY|HIJACK\w*|BOARDED|SEIZED|SEIZURE|PIRA(?:CY|TES?|TICAL)|PROJECTILES?|WAR RISK|HOSTIL(?:E|ITIES)|BLOCKADE|MINES?|MINEFIELDS?|UNEXPLODED|LIMPET|EXPLOSIONS?|MISSILES? (?:FIRED|DEBRIS|STRIKES?)|GNSS|GPS|JAMMING|SPOOFING|AIS INTERFERENCE)\b/;
 const EXERCISE = /\b(?:GUNNERY|FIRING|EXERCISES?|ROCKETS?|MISSILES?|HAZARDOUS OPERATIONS)\b/;
 const THREAT = /\b(?:DRONES?|UAVS?|ARMED|THREATS?)\b/;
 export const kindOf = text => {
-  const plain = text.replace(/\bEXERCISE (?:(?:EXTREME|GREAT|DUE|UTMOST) )?(?:CAUTION|CARE|VIGILANCE)\b/g, "");
+  const plain = text.replace(/\s+/g, " ").replace(/\bEXERCISE (?:(?:EXTREME|GREAT|DUE|UTMOST) )?(?:CAUTION|CARE|VIGILANCE)\b/g, "");
   return ATTACK.test(plain) ? "threat" : EXERCISE.test(plain) ? "exercise" : THREAT.test(plain) ? "threat" : "hazard";
 };
 
