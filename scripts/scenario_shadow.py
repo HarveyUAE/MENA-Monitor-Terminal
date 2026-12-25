@@ -91,9 +91,9 @@ def review(scenario, proposal, rows_by_id):
             reasons.append(f"{cid} moved {prob - before:+d} points, more than {MAX_STEP} in one review")
         elif type(before) is int and abs(prob - before) >= MATERIAL and not evidence_ok(rows):
             reasons.append(f"{cid} moved {prob - before:+d} points without reports that pass the evidence rule")
-        elif type(before) is int and prob != before and rows and all(is_estimate(r) for r in rows):
-            # Small steps add up, so a tracker's figure alone does not move the odds at all.
-            reasons.append(f"{cid} moved {prob - before:+d} points on trackers' estimates alone")
+        elif type(before) is int and prob != before and all(is_estimate(r) for r in rows) and (rows or any(map(is_estimate, rows_by_id.values()))):
+            # Small steps add up, so the odds do not move at all on a tracker's figure alone, or with nothing cited when one was shown.
+            reasons.append(f"{cid} moved {prob - before:+d} points without a report")
         result["cases"][cid] = {"prob": prob, "note": note if note and rows and grounded(note, rows) else "",
                                 "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt", "grade")}
                                          for r in rows[:3]]}
@@ -137,7 +137,7 @@ def build_prompt(key, scenario, rows):
         "Using only these reports, give each case a probability as a whole number; the probabilities "
         f"must add up to 100. Move a case by {MATERIAL} points or more only when the reports you cite "
         "support it: one source graded B3 or better, or two independent sources. Partisan or state media "
-        f"alone do not count. {ESTIMATE_RULE} No case may move more than {MAX_STEP} points. If the reports change nothing, "
+        f"alone do not count. {ESTIMATE_RULE} No case may move more than {MAX_STEP} points. Any change must cite at least one report that is not an estimate. If the reports change nothing, "
         "keep the published figures. For each case give refs (report ids) and a note of at most 240 "
         "characters on what moved it, with no numbers that are not in the cited reports. List only the "
         "signposts whose status the reports change, with refs. Also give state: one or two plain sentences, at "

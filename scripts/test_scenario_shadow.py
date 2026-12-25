@@ -69,6 +69,7 @@ class ReviewRules(unittest.TestCase):
         count = row(1, grade="", label="estimate")
         self.assertIsNone(self.review(proposal(38, 46, 16), [count])["proposed"])
         self.assertIsNone(self.review(proposal(45, 39, 16), [count])["proposed"])   # small steps add up
+        self.assertIsNone(self.review(proposal(45, 39, 16, refs=()), [count])["proposed"])   # nor by citing nothing
         self.assertIsNotNone(self.review(proposal(48, 36, 16), [count])["proposed"])
         self.assertIsNotNone(self.review(proposal(45, 39, 16, refs=(1, 2)), [count, row(2)])["proposed"])
         posts = [{"case": "settle", "n": 1, "status": "seen", "refs": [1]}]
