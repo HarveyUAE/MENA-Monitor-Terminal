@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-25T21:01:28Z",
+ "generated": "2026-12-25T21:15:00Z",
  "alerts": [
+  {
+   "key": "bbb7f2fa10",
+   "eventId": "bbb7f2fa10",
+   "title": "Bangladesh Pushes Morocco Trade Deal to Reach African, European Markets",
+   "theatre": "libya",
+   "tag": "Markets",
+   "countries": [
+    "MA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Morocco World News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T21:09:27Z",
+   "updated": "2026-12-25T21:09:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWnJxdnVYZjVNTXhSVi1VNkhZamh1ck1mMzZ0Y3M5RmFmWTh3WFpreHpRRVpiNVFmcE5PbVpOOVBwb0tZaGpoNUhsaWx3aFE0OXZuc0xHY3ZLaGM0b1VqeXo0ejZhVWFCNk40WDRkUGZvYUlYX1Y2SEZ2cWItVE9GV1NZS2JTNFBEdjlZMTF0S2dDOU14Y3ZvOERPMGUzWFNmd1Z5NzE3QzdQZXBjbFpQeUxmczBvUlVoQ0JZ?oc=5"
+  },
   {
    "key": "d10fb1305e",
    "eventId": "d10fb1305e",
@@ -136,7 +166,7 @@
    "url": "https://www.jpost.com/middle-east/article-919365"
   },
   {
-   "key": "edb8727c1d",
+   "key": "e02972201f",
    "eventId": "edb8727c1d",
    "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
    "theatre": "iraq",
@@ -150,23 +180,23 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 14,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 14,
+    "outlets": 13,
     "origins": 0,
     "speaker": "Kuwait",
-    "independentCount": 11,
+    "independentCount": 10,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T17:17:00Z",
+   "first": "2026-12-24T18:39:30Z",
    "updated": "2026-12-25T20:28:32Z",
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
   },
@@ -698,6 +728,39 @@
    "url": "https://www.newarab.com/news/iraqis-protest-outside-iran-embassy-over-attacks-tankers"
   },
   {
+   "key": "1d2dc7e95b",
+   "eventId": "c1630958c6",
+   "title": "Explosion involving Kataib Hezbollah vehicles kills five in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The National"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 7,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:51:46Z",
+   "updated": "2026-12-25T11:15:53Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
+  },
+  {
    "key": "221f99d58e",
    "eventId": "221f99d58e",
    "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
@@ -884,71 +947,6 @@
    "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://yemenonline.info/gulf-news/14987"
-  },
-  {
-   "key": "1ea8afa027",
-   "eventId": "1ea8afa027",
-   "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:40:16Z",
-   "updated": "2026-12-24T20:40:16Z",
-   "url": "https://www.jpost.com/middle-east/article-919326"
-  },
-  {
-   "key": "6e3af5c86a",
-   "eventId": "b458280f0b",
-   "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR",
-    "AE",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Doha News",
-     "The National"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "independentCount": 7,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T21:51:00Z",
-   "updated": "2026-12-24T20:14:08Z",
-   "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
   }
  ]
 }
