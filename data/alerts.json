@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-25T12:16:27Z",
+ "generated": "2026-12-25T12:31:06Z",
  "alerts": [
+  {
+   "key": "1251b48af7",
+   "eventId": "1251b48af7",
+   "title": "Pope prays for Gaza, Sudan, Ukraine in Christmas blessing",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "PS",
+    "SD",
+    "UA"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "Ahram Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-25T11:57:17Z",
+   "updated": "2026-12-25T12:21:58Z",
+   "url": "https://www.newarab.com/news/pope-prays-gaza-sudan-ukraine-christmas-blessing"
+  },
   {
    "key": "c59a81b48c",
    "eventId": "c59a81b48c",
@@ -158,37 +191,6 @@
    "first": "2026-12-24T19:24:33Z",
    "updated": "2026-12-25T11:54:54Z",
    "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
-  },
-  {
-   "key": "1ea387f123",
-   "eventId": "1ea387f123",
-   "title": "Iran Designates Australian Navy as ‘Terrorist Organization’ in Reciprocal Move",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-25T11:36:40Z",
-   "updated": "2026-12-25T11:49:45Z",
-   "url": "https://english.aawsat.com/node/5356787"
   },
   {
    "key": "ce2a0a0bc6",
@@ -488,7 +490,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-25T10:30:41Z",
@@ -562,9 +564,9 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
   },
   {
-   "key": "1551e50e12",
-   "eventId": "310c8998df",
-   "title": "Saudi-led coalition says it destroyed Houthi drone heading towards Riyadh",
+   "key": "198a6452c8",
+   "eventId": "198a6452c8",
+   "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -573,26 +575,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
+    "status": "confirmed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "The Peninsula"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 5,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T03:21:47Z",
+   "first": "2026-12-25T07:50:48Z",
    "updated": "2026-12-25T09:53:00Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-25-2026"
+   "url": "https://english.aawsat.com/node/5356756"
   },
   {
    "key": "f089590f27",
