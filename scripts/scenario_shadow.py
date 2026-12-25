@@ -91,6 +91,9 @@ def review(scenario, proposal, rows_by_id):
             reasons.append(f"{cid} moved {prob - before:+d} points, more than {MAX_STEP} in one review")
         elif type(before) is int and abs(prob - before) >= MATERIAL and not evidence_ok(rows):
             reasons.append(f"{cid} moved {prob - before:+d} points without reports that pass the evidence rule")
+        elif type(before) is int and prob != before and rows and all(is_estimate(r) for r in rows):
+            # Small steps add up, so a tracker's figure alone does not move the odds at all.
+            reasons.append(f"{cid} moved {prob - before:+d} points on trackers' estimates alone")
         result["cases"][cid] = {"prob": prob, "note": note if note and rows and grounded(note, rows) else "",
                                 "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt", "grade")}
                                          for r in rows[:3]]}

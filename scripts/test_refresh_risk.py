@@ -493,9 +493,12 @@ def test_a_tracker_figure_can_be_quoted_but_never_moves_a_chokepoint():
     point = choke()
     assert not risk.update_choke(point, choke_reply(figure="82 dry cargo ships crossed.", criteria=facts, refs=[1, 2]), rows, NOW)
     assert point["figure"] == "Old figure." and point["ladder"] == "Conditional"
-    weak = [*rows[:2], dict(rows[2], grade="C3")]
-    assert risk.update_choke(point, choke_reply(figure="82 dry cargo ships crossed.", criteria=facts, refs=[1, 2, 3]), weak, NOW)
-    assert (point["figure"], point["ladder"]) == ("82 dry cargo ships crossed.", "Conditional")
+    reply = choke_reply(figure="82 dry cargo ships crossed.", criteria=facts, refs=[1, 2, 3], status="open", ladder="Open")
+    assert not risk.update_choke(point, reply, [*rows[:2], dict(rows[2], grade="C3")], NOW)   # nor beside one weak report
+    assert (point["figure"], point["status"], point["ladder"]) == ("Old figure.", "disrupted", "Conditional")
+    assert risk.update_choke(point, dict(reply, status="restricted", ladder="Restricted"), [*rows[:2], dict(rows[2], grade="A2")], NOW)
+    assert (point["figure"], point["status"]) == ("82 dry cargo ships crossed.", "restricted")
+    assert point["history"][-1]["url"] == ROW["url"]
     assert risk.newest([dict(oil, publishedAt="2026-12-20T00:00:00Z"), dict(ROW, publishedAt="2026-12-18T00:00:00Z")]).endswith(ROW["title"])
 
 

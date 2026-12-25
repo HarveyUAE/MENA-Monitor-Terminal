@@ -214,49 +214,64 @@ def portwatch_line(row, through):
     return text
 
 
+def counted(number, noun):
+    return f"{number + 0} {noun}{'' if number == 1 else 's'}"
+
+
+def fujairah_lines(row, week):
+    title = (f"Crude loaded at Fujairah, which avoids Hormuz: an estimated {millions(row['current'])} on {counted(row['loadings'], 'tanker')} {week}, "
+             f"against {millions(row['prior'])} on {row['priorLoadings'] + 0} the week before")
+    if row.get("usual"):
+        title += f". The source gives {millions(row['usual'])} as the 2025 average"
+    note = ("Each tanker is taken as 95% full and dated when it leaves, so one large tanker moves a week by about 0.3 million. Mid-size tankers at "
+            "the port are left out, and the latest days can still be revised.")
+    sea = row.get("atSea")
+    if isinstance(sea, dict) and type(sea.get("current")) is int and sea["current"]:
+        note += f" A further {millions(sea['current'])} left after transfer between ships in the Gulf of Oman."
+    return title, note
+
+
 def estimates(data, now):
     """{theatre: rows} for the reviews of theatre levels, chokepoints and scenario odds. The label "estimate" marks them there:
     a review may use them to judge scale, but no level or probability moves on them alone."""
-    out = {"hormuz": [], "gulf": [], "redsea": []}
+    out, data = {"hormuz": [], "gulf": [], "redsea": []}, data if isinstance(data, dict) else {}
 
     def add(theatre, title, note, through, publisher="hormuz.data-tracking.net", url=CROSSINGS_PAGE):
         out[theatre].append(dict(title=title, note=note, url=url, publisher=publisher, origin=publisher, label="estimate", grade="",
                                  publishedAt=f"{through.isoformat()}T23:59:59+00:00", story=None, severity=1, home=theatre))
 
-    data = data if isinstance(data, dict) else {}
-    try:
+    def portwatch():
         week = date.fromisoformat(data["through"])
         for row in data["rows"] if data.get("ok") and 0 <= (now.date() - week).days <= 14 else []:
-            if type(row.get("current")) is int and type(row.get("prior")) is int:
-                add("hormuz" if "Hormuz" in row["name"] else "redsea", portwatch_line(row, week), "", week,
-                    "IMF PortWatch", "https://portwatch.imf.org/")
-    except (KeyError, TypeError, ValueError):
-        pass
-    if through := recent(data.get("crossings"), now):
-        add("hormuz", f"Hormuz crossings: {crossings_note(data, now)}", "", through)
-    oil, gas, cargo, port, bab = (data.get(key) for key in ("oilOut", "gasOut", "dryCargo", "fujairah", "babCrossings"))
-    if through := recent(oil, now):
-        add("hormuz", f"Oil out through Hormuz, a low estimate: {millions(oil['current'])} in the week to {through.day} {through:%b}, "
-            f"from {oil['tankers']} tankers found to have left",
-            "Most large tankers cross with their signal off, so this is a small part of the oil that moves. Never set it against "
-            "total exports from other sources.", through)
-    if through := recent(gas, now):
-        add("hormuz", f"Gas out through Hormuz, a low estimate: {gas['current']:,} tonnes of LNG and LPG on {gas['ships']} "
-            f"{'carrier' if gas['ships'] == 1 else 'carriers'} in the week to {through.day} {through:%b}", "Only carriers whose passage was seen.", through)
-    if through := recent(cargo, now):
-        add("hormuz", f"Dry cargo through Hormuz: {cargo['current']} bulk, container and general cargo ships in the week to "
-            f"{through.day} {through:%b}, both ways", "Only ships whose passage was seen.", through)
-    if through := recent(port, now):
-        usual_rate = f". The source gives {millions(port['usual'])} as the 2025 average" if port.get("usual") else ""
-        sea = port.get("atSea") or {}
-        moved = (f" A further {millions(sea['current'])} left after transfer between ships in the Gulf of Oman."
-                 if type(sea.get("current")) is int and sea["current"] else "")
-        add("gulf", f"Crude loaded at Fujairah, which avoids Hormuz: an estimated {millions(port['current'])} on {port['loadings']} "
-            f"tankers in the week to {through.day} {through:%b}, against {millions(port['prior'])} the week before{usual_rate}",
-            f"Each tanker is taken as 95% full and dated when it leaves, so one large tanker moves a week by about 0.3 million.{moved}", through)
-    if through := recent(bab, now):
-        add("redsea", f"Bab el-Mandeb, by a second tracker: {bab['current']} crossings in the week to {through.day} {through:%b}",
-            "It counts more kinds of ship than PortWatch, so the two are not comparable.", through)
+            add("hormuz" if "Hormuz" in row["name"] else "redsea", portwatch_line(row, week), "", week, "IMF PortWatch", "https://portwatch.imf.org/")
+
+    def tracked(key, build):
+        def one():
+            if through := recent(data.get(key), now):
+                build(data[key], f"in the week to {through.day} {through:%b}", through)
+        return one
+
+    # A malformed figure is left out by itself: it must not stop the reviews that read the others.
+    for part in (portwatch,
+                 tracked("crossings", lambda row, _, day: add("hormuz", f"Hormuz crossings: {crossings_note(data, now)}", "", day)),
+                 tracked("oilOut", lambda row, week, day: add(
+                     "hormuz", f"Oil out through Hormuz, a low estimate: {millions(row['current'])} {week}, from {counted(row['tankers'], 'tanker')} found to have left",
+                     "Most large tankers cross with their signal off, so this is a small part of the oil that moves. Never set it against "
+                     "total exports from other sources.", day)),
+                 tracked("gasOut", lambda row, week, day: add(
+                     "hormuz", f"Gas out through Hormuz, a low estimate: {row['current']:,} tonnes of LNG and LPG {week}, on {counted(row['ships'], 'carrier')}",
+                     "Only carriers whose passage was found.", day)),
+                 tracked("dryCargo", lambda row, week, day: add(
+                     "hormuz", f"Dry cargo through Hormuz: {row['current']} bulk, container and general cargo ships {week}, both ways",
+                     "Only ships whose passage was found.", day)),
+                 tracked("fujairah", lambda row, week, day: add("gulf", *fujairah_lines(row, week), day)),
+                 tracked("babCrossings", lambda row, week, day: add(
+                     "redsea", f"Bab el-Mandeb, by a second tracker: {row['current']} crossings {week}",
+                     "It also counts ships whose signal disappeared on the way, so it is not comparable with PortWatch.", day))):
+        try:
+            part()
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
     return out
 
 
@@ -309,7 +324,8 @@ def refresh(previous, now, fetch=read):
     watched = set()
     try:
         daily = json.loads(fetch(CROSSINGS_URL))
-        watched = {date.fromisoformat(row["day"]) for row in daily}
+        # Ships present that day. A crossing is dated back when a ship reappears, so it can fall on a day of outage.
+        watched = {date.fromisoformat(row["day"]) for row in daily if row["direction"] == "in_strait" and row["count"] > 0}
         wider = crossings(daily, json.loads(fetch(CROSSINGS_DAY_URL)), now)
     except Exception as error:  # A separate source: the PortWatch week stands without it, and its own date shows its age.
         print("Hormuz crossings unavailable:", type(error).__name__)

@@ -120,10 +120,15 @@ class PortWatch(unittest.TestCase):
         rows = [row for group in found.values() for row in group]
         self.assertEqual({key: len(group) for key, group in found.items()}, {"hormuz": 3, "gulf": 1, "redsea": 3})
         self.assertTrue(all(row["label"] == "estimate" and row["publishedAt"] == "2026-12-15T23:59:59+00:00" for row in rows))
-        self.assertIn("1.0 million barrels a day on 4 tankers in the week to 15 Dec, against 2.0 million", found["gulf"][0]["title"])
+        self.assertIn("1.0 million barrels a day on 4 tankers in the week to 15 Dec, against 2.0 million barrels a day on 8 the week before", found["gulf"][0]["title"])
         self.assertIn("Never set it against total exports", found["hormuz"][2]["note"])
         self.assertEqual(sum(map(len, estimates(data, NOW + timedelta(days=5)).values())), 3)   # PortWatch alone runs a week late
         self.assertEqual(sum(map(len, estimates(data, NOW + timedelta(days=30)).values())), 0)
+        # One malformed figure is left out alone.
+        for change in ({"fujairah": {**data["fujairah"], "loadings": None}}, {"oilOut": {"through": "2026-12-15", "current": 5}},
+                       {"crossings": {"through": "2026-12-15", "current": 5}}, {"babCrossings": "x"}, {"rows": [1]}):
+            left = sum(map(len, estimates({**data, **change}, NOW).values()))
+            self.assertEqual(left, 4 if "rows" in change else 6, change)
         for broken in (None, {}, {"ok": True, "through": "x", "rows": [1]}, {"oilOut": {"through": "2026-12-15", "current": "5"}}):
             self.assertEqual(sum(map(len, estimates(broken, NOW).values())), 0)
 

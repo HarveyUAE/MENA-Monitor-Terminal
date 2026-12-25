@@ -1433,7 +1433,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement or a war next door does not raise a level.</li>
 <li><b>Breadth.</b> Level 4 needs reports from at least two days and level 5 from at least three, with two independent sources or an official record. A claim that falls short is lowered.</li>
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. Other criteria can raise the theatre above this minimum.</li>
-<li><b>Ship counts.</b> Theatre levels, chokepoint reviews and projections also weigh trackers’ estimates of ships, oil, gas and Fujairah loadings. These see only part of the traffic, so they cannot raise a level, move a chokepoint or change a probability by 5 points or more without reports that support it.</li>
+<li><b>Ship counts.</b> Theatre levels, chokepoint reviews and projections also weigh trackers’ estimates of ships, oil, gas and Fujairah loadings. These see only part of the traffic, so none of these moves on them alone.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 5 days, so one quiet day does not reset it.</li>
 <li><b>Markers.</b> ▲/▼ direction of the last level change on Today or latest review in Theatres · Risk alert: credible risk of moving up within about 30 days · Resolution opportunity: credible chance of moving down · ◎ Convergence: three or more distinct, sourced event types (for example military, maritime, energy, diplomatic) in the last 24 hours · ◇ Structural: previous assessment retained until sufficient evidence is available · Change badge: the level moved.</li>
 </ul><div id="lvShadow" style="padding:0 16px 12px" hidden></div><div id="scShadow" style="padding:0 16px 12px" hidden></div></div>
@@ -1629,7 +1629,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="situation.js?v=f1dc2d34" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=3eaa7cd3" as="script">
-<link rel="preload" href="today-hub.js?v=d76d5b1b" as="script">
+<link rel="preload" href="today-hub.js?v=9750b42f" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
 <link rel="preload" href="signals.js?v=1f4eb5fa" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
@@ -1684,7 +1684,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=f1dc2d34"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=3eaa7cd3"></script>
-<script src="today-hub.js?v=d76d5b1b"></script>
+<script src="today-hub.js?v=9750b42f"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=1f4eb5fa" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
@@ -4079,7 +4079,7 @@ function shippingHtml(id){
 function renderScShipping(){
   const host=$("scShipping"),table=corridorTransits&&window.MenaTodayHub?MenaTodayHub.pure.trackerTable(corridorTransits,{theatres:scenSel==="redsea"?["redsea","gulf"]:["hormuz","gulf"],title:"7 days to"}):"";
   host.hidden=!table;
-  host.innerHTML=table?`<h2>Oil and ships now</h2><p class="note">The daily review weighs these figures. They cannot change a probability by 5 points or more without reports that support it.</p>${table}`:"";
+  host.innerHTML=table?`<h2>Oil and ships now</h2><p class="note">The daily review weighs these figures. No probability moves on them alone.</p>${table}`:"";
 }
 function theatreAnalysis(id){
   const t=TM[id];

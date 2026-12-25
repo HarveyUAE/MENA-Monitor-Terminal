@@ -188,13 +188,13 @@ def figures(data_dir, now):
                 numbers.append({"label": "Hormuz transits, week", "value": str(row["current"]),
                                 "change": f"{row['prior']} the week before, to {through.day} {through:%b}" + (f". {share}, AIS signals only" if share else ""),
                                 "url": url})
-    # For comparison only: a key number, never a report, so no line of the brief can be written from it.
+    # For comparison only: a key number, never a report, and kept from the model that writes the overview.
     port, oil = ports.get("fujairah"), ports.get("oilOut")
     if day := recent(port, now):
-        beside = (f". For comparison, {millions(oil['current'])} seen leaving through Hormuz, a low estimate"
+        beside = (f". For comparison, {millions(oil['current'])} found to have left through Hormuz, a low estimate"
                   if recent(oil, now) else "")
         numbers.append({"label": "Crude loaded at Fujairah, estimate", "value": f"{port['current'] / 1e6:.1f}m barrels a day",
-                        "change": f"{port['prior'] / 1e6:.1f}m the week before, to {day.day} {day:%b}{beside}", "url": CROSSINGS_PAGE})
+                        "change": f"{port['prior'] / 1e6:.1f}m the week before, to {day.day} {day:%b}{beside}", "url": CROSSINGS_PAGE, "compare": True})
     wider = crossings_note(ports, now)
     if wider:
         row = ports["crossings"]
@@ -671,7 +671,7 @@ def assemble(points, overview, numbers, day):
     risks = lambda rows: [{"risk": r["risk"], "why": r["why"], "url": points[r["refs"][0]]["sources"][0]["url"]} for r in rows]
     return {
         "date": day, "depth": "deep", "title": tidy(title, 140) or "Daily brief", "bottomLine": bottom, "leadRefs": lead,
-        "change": overview["change"][0], "keyNumbers": numbers[:KEY_NUMBERS], "onePara": unique_sentences(overview["onePara"][0]),
+        "change": overview["change"][0], "keyNumbers": [{k: v for k, v in n.items() if k != "compare"} for n in numbers[:KEY_NUMBERS]], "onePara": unique_sentences(overview["onePara"][0]),
         "keyJudgments": [{k: j[k] for k in ("t", "conf", "why", "flip") if j[k]} | {"s": pooled(j["refs"], 3)} for j in overview["keyJudgments"]],
         "sections": sections,
         "gulf": [{"channel": g["channel"], "t": g["t"], "s": pooled(g["refs"], 3)} for g in overview["gulf"]],
@@ -767,7 +767,8 @@ def write_brief(data_dir, models, now, holds, force=False):
     if len(points) < 6:
         raise DraftError(f"Only {len(points)} points passed the second reading")
     with reserved(models, CHECK_SECONDS):
-        overview, model = synthesise(models, points, {**context, "keyNumbers": numbers, "upcoming": upcoming(data_dir, now)}, numbers)
+        told = [n for n in numbers if not n.get("compare")]
+        overview, model = synthesise(models, points, {**context, "keyNumbers": told, "upcoming": upcoming(data_dir, now)}, told)
     used.append(model)
     check_overview(models, overview, points, context, store)
     if not overview["keyJudgments"]:

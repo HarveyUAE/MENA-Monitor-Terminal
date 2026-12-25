@@ -627,12 +627,12 @@ def update_choke(point, opinion, rows, now):
         if text and levels.grounded(text, [row]):
             criteria.append({"t": text, "url": row["url"]})
     figure = tidy(opinion.get("figure"), 220)
-    if not (any(not levels.is_estimate(r) for r in refs) and len(criteria) >= 2 and figure and levels.grounded(figure, refs)):
+    # The text and the status change together or not at all, and only on reports that pass the evidence rule.
+    if not (levels.evidence_ok(refs) and len(criteria) >= 2 and figure and levels.grounded(figure, refs)):
         return False
     point.update(figure=figure, criteria=criteria[:6])
     ladder, prior = opinion.get("ladder"), point.get("ladder")
-    if ladder in LADDER and prior in LADDER and abs(LADDER.index(ladder) - LADDER.index(prior)) == 1 \
-            and levels.evidence_ok(refs):
+    if ladder in LADDER and prior in LADDER and abs(LADDER.index(ladder) - LADDER.index(prior)) == 1:
         point["ladder"], point["since"] = ladder, iso(now)[:10]
         point["history"] = [*(point.get("history") or [])[-29:],
                             {"d": iso(now)[:10], "level": ladder, "why": figure,

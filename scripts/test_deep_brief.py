@@ -213,7 +213,7 @@ def test_fujairah_is_a_key_number_for_comparison_and_never_a_report(tmp_path):
     write()
     numbers, reports = deep.figures(tmp_path, NOW)
     assert reports == [] and [(n["label"], n["value"]) for n in numbers] == [("Crude loaded at Fujairah, estimate", "1.4m barrels a day")]
-    assert numbers[0]["change"] == ("2.9m the week before, to 22 Dec. For comparison, 1.1 million barrels a day seen leaving "
+    assert numbers[0]["change"] == ("2.9m the week before, to 22 Dec. For comparison, 1.1 million barrels a day found to have left "
                                     "through Hormuz, a low estimate")
     ports["oilOut"]["through"] = "2026-12-10"
     write()

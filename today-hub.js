@@ -127,16 +127,16 @@
       "Also counts ships whose signal disappeared on the way" + (whole(all.day?.total) && whole(all.day.inbound) && whole(all.day.outbound) && nowMs - Date.parse(all.day.to) < 8 * 36e5 ?
         `. Last 24 hours: ${all.day.total} (${all.day.inbound} in, ${all.day.outbound} out)` : ""));
     add("hormuz", oil, "Oil out through Hormuz, a low estimate", () => `${millions(oil.current)} barrels a day`, () =>
-      `${ships(oil.tankers, "tanker", "tankers")} seen leaving. Most large tankers hide their signal, so this is a small part of the oil that moves`, oil?.tankers);
+      `${ships(oil.tankers, "tanker", "tankers")} found to have left. Most large tankers hide their signal, so this is a small part of the oil that moves`, oil?.tankers);
     add("hormuz", gas, "Gas out through Hormuz, a low estimate", () => `${gas.current.toLocaleString("en-GB")} tonnes a week`, () =>
-      `LNG and LPG, ${ships(gas.ships, "carrier", "carriers")} seen leaving`, gas?.ships);
+      `LNG and LPG, ${ships(gas.ships, "carrier", "carriers")} found to have left`, gas?.ships);
     add("hormuz", cargo, "Dry cargo through Hormuz", () => `${ships(cargo.current, "ship", "ships")} a week`, () =>
-      `Bulk, container and general cargo: about ${millions(cargo.tonsIn)} tonnes in, ${millions(cargo.tonsOut)} out`, cargo?.tonsIn, cargo?.tonsOut);
+      `Bulk, container and general cargo: at least ${millions(cargo.tonsIn)} tonnes in, ${millions(cargo.tonsOut)} out, as some ships give no size`, cargo?.tonsIn, cargo?.tonsOut);
     add("gulf", port, "Crude loaded at Fujairah, outside Hormuz", () => `${millions(port.current)} barrels a day`, () =>
-      `${ships(port.loadings, "tanker", "tankers")}. ${millions(port.prior)} the week before${whole(port.usual) ? `; the source gives ${millions(port.usual)} as the 2025 average` : ""}`, port?.loadings, port?.prior);
+      `${ships(port.loadings, "tanker", "tankers")}, against ${millions(port.prior)} on ${port.priorLoadings} the week before${whole(port.usual) ? `; the source gives ${millions(port.usual)} as the 2025 average` : ""}. Leaves out mid-size tankers at the port, which may carry fuel oil`, port?.loadings, port?.prior, port?.priorLoadings);
     add("gulf", port?.atSea && {...port.atSea, through:port.through}, "Oil moved between ships in the Gulf of Oman, then exported", () => `${millions(port.atSea.current)} barrels a day`, () =>
-      `${ships(port.atSea.transfers, "transfer", "transfers")}, less what is counted above`, port?.atSea?.transfers);
-    add("redsea", bab, "Bab el-Mandeb crossings", () => `${bab.current} a week`, () => "Counts more kinds of ship than PortWatch");
+      `${ships(port.atSea.transfers, "transfer", "transfers")}, less barrels already counted at Hormuz or Fujairah`, port?.atSea?.transfers);
+    add("redsea", bab, "Bab el-Mandeb crossings", () => `${bab.current} a week`, () => "Also counts ships whose signal disappeared on the way");
     return rows;
   }
 
@@ -162,7 +162,7 @@
         `<li><span>${esc(r.label)}<small>${esc(r.note)}${r.through === through ? "" : `. To ${day(r.through)}`}.</small></span><b>${esc(r.value)}</b></li>`).join("")}</ul>
       ${left.length ? `<details><summary>Latest tankers loaded at Fujairah</summary><ul>${left.map(s =>
         `<li><span>${esc(s.name)}<small>${countryOf(s.flag) ? `${esc(countryOf(s.flag))} flag, ` : ""}${esc(boundFor(s.to))}. Left ${day(s.left)}.</small></span><b>${(s.barrels / 1e6).toFixed(1)}m barrels if full</b></li>`).join("")}</ul></details>` : ""}
-      <p class="ship-est-note">Estimates from ship signals. Tankers are taken as 95% full, and recent days can still rise. Not comparable with PortWatch or with total exports from other sources. Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.</p></div>`;
+      <p class="ship-est-note">Estimates from ship signals. Tankers are taken as 95% full, and recent days can still change. Not comparable with PortWatch or with total exports from other sources. Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.</p></div>`;
   }
 
   function buildHoldLabel(levelRow, nowMs = Date.now()) {
