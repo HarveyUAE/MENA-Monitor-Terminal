@@ -187,23 +187,33 @@ def ca_levels(raw, now):
 DE_NAMES = {"AE": "Vereinigten Arabischen Emirate", "SA": "Saudi-Arabien", "QA": "Katar", "KW": "Kuwait", "OM": "Oman", "BH": "Bahrain",
             "EG": "Ägypten", "IQ": "Irak", "JO": "Jordanien", "IR": "Iran", "IL": "Israel", "TR": "Türkei", "LB": "Libanon", "SD": "Sudan",
             "YE": "Jemen", "SY": "Syrien", "LY": "Libyen", "TN": "Tunesien", "DZ": "Algerien", "MA": "Marokko"}
-DE_ADVICE = re.compile(r"\b(?:Vor|Von)( nicht notwendigen)? Reisen (.{3,900}?),? wird(?: daher| ebenfalls| weiterhin| derzeit)*( dringend)? (gewarnt|abgeraten)\b")
+DE_ADVICE = re.compile(r"\b(?:Vor|Von)( nicht (?:unbedingt |zwingend )?(?:notwendigen|erforderlichen))?(?: allen| jeglichen| touristischen)* Reisen (.{3,900}?),? wird"
+                       r"((?: \w+){0,5}?) (gewarnt|abgeraten)\b")
+# Advice in words the pattern above does not know. It makes the read a failed one, so the last answer stays with its date.
+DE_UNREAD = re.compile(r"\bReisen\b[^.]*\b(?:gewarnt|abgeraten)\b|\b(?:gewarnt|abgeraten)\b[^.]*\bReisen\b|\brät\b|\braten\b[^.]*\bab\b", re.I)
+DE_AVOID = re.compile(r"\bVermeiden Sie(?: alle)? nicht (?:zwingend|unbedingt)? ?(?:erforderlichen|notwendigen) Reisen\b")
 
 
 def de_advice(content, key, row):
     """[whole, parts]: the strongest advice for the whole country and, when stronger, for areas of it. 4 warns against travel,
-    3 strongly advises against it, 2 advises against it, 1 advises against travel that is not necessary, 0 none was read.
-    A formal warning is only the strongest of these: Kuwait has none, yet its page strongly advises against going."""
+    3 strongly advises against it, 2 advises against it, 1 advises against travel that is not necessary, 0 none was found.
+    None when the page could not be read. A formal warning is only the strongest of these: Kuwait has none, yet its page
+    strongly advises against going."""
     section = re.search(r"<h2[^>]*>(?:\s|<[^>]+>)*Sicherheit\b(?:(?!</h2>).)*</h2>(.*?)(?=<h[23]\b|$)", str(content or ""), re.S)
-    whole = parts = 0
-    for minor, place, strongly, verb in DE_ADVICE.findall(plain_text(section[1]) if section else ""):
-        level = 4 if verb == "gewarnt" else 1 if minor else 3 if strongly else 2
-        name = re.escape(DE_NAMES[key])
-        if re.match(rf"(?:nach|in(?: den| die| das)?) (?:{name}(?: ?[–-] inklusive .*| und .*)?$|(?:andere|übrige|alle anderen|alle übrigen|sonstige|den Rest)\b.*\bLandes)", place) \
-                or re.match(rf"(?:nach|in)\b.*\b(?:andere|übrige|sonstige)n? Landesteile", place):
+    if not section:
+        return None
+    lead, whole, parts, name = plain_text(section[1]), 0, 0, re.escape(DE_NAMES[key])
+    if DE_UNREAD.search(DE_ADVICE.sub(" ", lead)):
+        return None
+    for minor, place, how, verb in DE_ADVICE.findall(lead):
+        level = 4 if verb == "gewarnt" else 1 if minor else 3 if "dringend" in how else 2
+        if re.match(rf"(?:nach|in(?: den| die| das)?) (?:ganz |gesamten? |Staat )*(?:{name})(?!\w)", place) \
+                or re.match(r"(?:nach|in)\b.*\b(?:andere|übrige|sonstige)n? Landesteile|in den Rest des Landes", place):
             whole = max(whole, level)
         else:
             parts = max(parts, level)
+    if DE_AVOID.search(plain_text(content)):   # Turkey's border areas, under a later heading
+        parts = max(parts, 1)
     # The feed's own marks of a formal warning count whatever the words were read as.
     whole, parts = 4 if row["warning"] else whole, 4 if row["partialWarning"] else parts
     return [whole, parts if parts > whole else 0]
@@ -224,6 +234,8 @@ def de_warnings(raw, held, fetch):
             try:
                 page = json.loads(fetch(f"{DE_FEED}/{number}", headers=HEADERS, timeout=10))["response"][number]
                 advice = de_advice(page["content"], key, row)
+                if advice is None:
+                    print(f"::warning title=Germany's travel advice::the text for {key} could not be read; the last answer is kept")
             except (OSError, ValueError, KeyError, TypeError):
                 failed += 1
         if advice is not None:   # otherwise the last answer stays, with its own check time

@@ -125,6 +125,16 @@ class TravelAdvice(unittest.TestCase):
         self.assertEqual(read("OM", "Von Reisen in die Exklave Musandam und in die Grenzregion zu Jemen wird abgeraten."), [0, 2])
         self.assertEqual(read("TN", "Von Reisen<ul><li>in das Gebiet südlich von Douz</li></ul>wird abgeraten."), [0, 2])
         self.assertEqual(read("TR", "Meiden Sie Demonstrationen."), [0, 0])   # shown as "see its page", never as "no warning"
+        self.assertEqual(read("TR", "Vermeiden Sie alle nicht zwingend erforderlichen Reisen in die Grenzgebiete."), [0, 1])
+        for words, level in (("Von Reisen nach Kuwait wird aktuell dringend abgeraten.", 3), ("Von Reisen nach Kuwait wird bis auf Weiteres abgeraten.", 2),
+                             ("Von nicht unbedingt notwendigen Reisen nach Kuwait wird abgeraten.", 1), ("Von allen Reisen nach ganz Kuwait wird abgeraten.", 2),
+                             ("Vor Reisen in den Staat Kuwait wird gewarnt.", 4), ("Von Reisen nach Kuwait (inkl. Inseln) wird abgeraten.", 2)):
+            self.assertEqual(read("KW", words), [level, 0], words)
+        # Advice in words the reader does not know is a failed read, never "none found".
+        for words in ("Es wird dringend von Reisen nach Kuwait abgeraten.", "Es wird vor Reisen nach Kuwait gewarnt.", "Das Auswärtige Amt rät von Reisen nach Kuwait ab."):
+            self.assertIsNone(read("KW", words), words)
+        self.assertIsNone(read("KW", "Von Reisen nach Kuwait wird abgeraten.", title="Lage"))
+        self.assertIsNone(advice.de_advice("Access denied", "KW", plain))
         self.assertEqual(read("SA", "Neue Worte.", {"warning": True, "partialWarning": False}), [4, 0])
         self.assertEqual(read("EG", "Neue Worte.", {"warning": False, "partialWarning": True}), [0, 4])
 
