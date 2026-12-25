@@ -116,7 +116,7 @@ Every collector in its repository was gone through once, for what helps a reader
 | Prediction markets, radiation, cyclones, displacement, food prices, tenders, sovereign funds | Not here. Few readers of this site would act on them |
 | Lists kept by hand in its code (bases, pipelines, cables) | Already here, with sources |
 
-Its page code was compared the same evening. A country timeline, panels that wait until needed and city webcams follow in a second change; nothing else is planned. A new feature there is worth a look only if it answers a question this site cannot.
+Nothing else is planned. A new feature there is worth a look only if it answers a question this site cannot.
 
 ## Not adopted, by design
 

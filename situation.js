@@ -21,12 +21,20 @@
      notices, which have their own numbers, are left alone. */
   const PLAIN = new Set("after amid with from over near into that this says said more than been have were their three seven eight nine four five first second another attack attacks attacked strike strikes struck iran iranian hormuz strait houthi houthis saudi shipping ships ship vessel vessels gulf region week year report reports source sources".split(" "));
   const particular = title => new Set((String(title).toLowerCase().match(/[a-z]{4,}/g) || []).map(w => w.replace(/s$/, "")).filter(w => !PLAIN.has(w) && !PLAIN.has(w + "s")));
+  // One ship and two ships are two attacks, and so is "another". A plural without a number says nothing.
+  const NUMBERS = {one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10};
+  const ships = title => {
+    const text = String(title).toLowerCase(), said = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:[a-z-]+ ){0,2}(?:tankers?|ships?|vessels?)\b/.exec(text);
+    if (said) return NUMBERS[said[1]] || Number(said[1]);
+    return /\b(?:tanker|ship|vessel)\b/.test(text) && !/\b(?:tankers|ships|vessels)\b/.test(text) ? 1 : 0;
+  };
+  const apart = (a, b) => /\b(?:another|more)\b/i.test(a + " " + b) || Boolean(ships(a) && ships(b) && ships(a) !== ships(b));
   function repeats(events) {
     const kept = [], under = new Map();
     for (const event of events) {
       const own = particular(event.title), at = Date.parse(event.publishedAt);
       const open = event.reports?.[0]?.kind !== "official" && event.precision !== "day" && !/\blive\b/i.test(event.title);
-      const lead = open && kept.find(k => k.open && k.event.scope === event.scope && Math.abs(k.at - at) < 864e5 && [...own].filter(w => k.own.has(w)).length > 3);
+      const lead = open && kept.find(k => k.open && k.event.scope === event.scope && Math.abs(k.at - at) < 864e5 && !apart(k.event.title, event.title) && [...own].filter(w => k.own.has(w)).length > 3);
       if (lead) under.get(lead.event.id).push(event);
       else { kept.push({event, own, at, open}); under.set(event.id, []); }
     }

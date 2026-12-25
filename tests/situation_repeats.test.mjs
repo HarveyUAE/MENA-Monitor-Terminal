@@ -21,6 +21,8 @@ test("similar but separate reports stay apart", () => {
   for (const [one, two, over] of [
     ["Two more ships attacked in Hormuz as Iran remains defiant", "Three More Ships Attacked as Gulf Shipping Security Crisis Deepens"],
     ["Two LNG Tanker Attacks Near Hormuz Jolt European Gas Market", "Tanker Attacks Mount Off Iraq as Gulf Shipping Faces Sustained Onslaught"],
+    ["Iran says tanker catches fire after hitting sea mine in Hormuz", "IRGC says two oil tankers caught fire after hitting mines, sea traffic slows"],
+    ["Tanker catches fire after hitting naval mine east of Oman coast", "Another tanker catches fire after hitting naval mine off Oman coast"],
     ["Iran war live: IRGC says 2 tankers on fire after hitting mines in Hormuz", "Iran war live: IRGC says 3 tankers on fire after hitting mines"],
     ["Two Indian crew missing after tankers struck off Oman coast", "Indian crew missing after tanker struck off Oman", {publishedAt: "2026-12-26T16:04:00Z"}],
     ["Two Indian crew missing after tankers struck off Oman coast", "Indian crew missing after tanker struck off Oman", {scope: "redsea"}]])
