@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=c3f8e560">
+<link rel="stylesheet" href="site.css?v=1d33b52a">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -5645,7 +5645,7 @@ const exTile=(lab,s)=>{const w=String(s||"n/a").trim().split(/[\s:+,;—–-]+/)
 const SNS={high:5,medium:3,low:2};
 const WEEK_DAY=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",timeZone:"UTC"});
 /* The week by day and kind, from an extract of the headline archive: the live wire holds little more than today. A mark shows the
-   story's level and opens it; the archive's older stories open at their publisher. */
+   story's level and opens it. */
 let countryWeek=null;
 const WEEK_LANES=["Conflict","Politics","Economy","Other"];
 function countryWeekHtml(id,name){
@@ -5653,13 +5653,12 @@ function countryWeekHtml(id,name){
   if(!days.length)return head+'<p class="mute">Could not be loaded right now.</p>';
   if(!rows)return head+`<p class="mute">No headline of level 3 or higher named ${esc(name)}.</p>`;
   const mark=story=>{
-    const href=window.MenaBriefings?.wireHref?.(story.url)||"",label=`Level ${story.level}: ${story.title}`;
-    if(!href&&!safeUrl(story.url))return "";
-    return `<a class="cw-mark" data-level="${Number(story.level)}" ${href?`href="${esc(href)}" data-wire-url="${esc(story.url)}"`:`href="${esc(story.url)}" target="_blank" rel="noopener noreferrer"`} title="${esc(label)}" aria-label="${esc(label)}${href?"":" (publisher)"}">${Number(story.level)}</a>`;
+    const href=window.MenaBriefings?.wireHref?.(story.url),level=Number(story.level),label=esc(`Level ${level}: ${story.title}`);
+    return href?`<a class="cw-mark" data-level="${level}" href="${esc(href)}" data-wire-url="${esc(story.url)}" title="${label}" aria-label="${label}">${level}</a>`:"";
   };
   const cell=day=>day?arr(day.top).map(mark).join("")+(day.count>arr(day.top).length?`<span class="mute">+${day.count-day.top.length}</span>`:""):"";
   return head+`<table class="cw"><caption>Stories that name ${esc(name)} in the headline, by the day first reported (Dubai time). Numbers are levels: 5 is the most severe, below 3 is left out. Select one to read it; + counts further reports.</caption>
-    <thead><tr><td></td>${days.map(d=>`<th scope="col">${WEEK_DAY.format(new Date(d))}</th>`).join("")}</tr></thead>
+    <thead><tr><td></td>${days.map(d=>`<th scope="col">${WEEK_DAY.format(new Date(d)).replace(" "," <br>")}</th>`).join("")}</tr></thead>
     <tbody>${WEEK_LANES.filter(lane=>rows[lane]).map(lane=>`<tr><th scope="row">${lane}</th>${days.map(d=>`<td>${cell(rows[lane][d])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 function fillCountryWeek(id,name){
