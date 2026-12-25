@@ -193,6 +193,7 @@ class Models:
         self.failures = {}
         self.flex = env.get("AI_FLEX", "").strip().lower() != "off"
         self.flex_refused = 0
+        self.limited = ""     # the daily limit on spending was reached
         self.no_credit = ""   # the account has run out: no model will answer in this run
         self.demoted = set()
         budget = env.get("AI_BUDGET_SECONDS", "").strip()
@@ -215,9 +216,14 @@ class Models:
         if self.no_credit:
             errors.append(self.no_credit)
             return None
-        if reason := ai_usage.over_limit():   # the backup provider, on its own account, may still answer
-            errors.append(f"Gemini: {reason}")
-            print(f"::notice title=Daily AI limit::{reason}")
+        # A long job that has begun is allowed to finish: half a brief costs as much and is worth nothing. The backup provider,
+        # on its own account, may still answer.
+        if not self.limited and (not self.calls or ai_usage.is_routine()):
+            self.limited = ai_usage.over_limit()
+            if self.limited:
+                print(f"::notice title=Daily AI limit::{self.limited}")
+        if self.limited:
+            errors.append(f"Gemini: {self.limited}")
             return None
         effort, seconds, thinking = TASKS[task]
         queue = [(model, "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort)
@@ -1507,8 +1513,12 @@ def withdraw_held_drafts(data_dir, holds):
     return withdrawn
 
 
-def exit_code(attempted, produced):
-    """Non-zero only when drafts were attempted and none was usable (partial failure stays green)."""
+def exit_code(attempted, produced, limited=False):
+    """Non-zero only when drafts were attempted and none was usable (partial failure stays green). Reaching the daily limit on
+    spending is a pause, not a failure."""
+    if limited and not produced:
+        print("Drafts wait: the daily AI limit is reached.")
+        return 0
     if attempted and not produced:
         print(f"::error::Open-model drafts: 0 of {attempted} attempted drafts were usable", file=sys.stderr)
         return 1
@@ -1552,7 +1562,7 @@ def main():
         print(f"Dashboard insights skipped: {error}", file=sys.stderr)
     if args.insights_only:
         print(f"Model calls: {models.calls}")
-        return exit_code(attempted, produced)
+        return exit_code(attempted, produced, models.limited)
     store_path = ROOT / "data" / "situation-assessments.json"
     store, written, pending, failures = update_assessments(
         situation, load_json(store_path, {}), models, now, args.max_events,
@@ -1584,7 +1594,7 @@ def main():
         attempted += 1
         print(f"Brief failed: {error}", file=sys.stderr)
     print(f"Model calls: {models.calls}")
-    return exit_code(attempted, produced)
+    return exit_code(attempted, produced, models.limited)
 
 
 if __name__ == "__main__":

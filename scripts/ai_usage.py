@@ -20,7 +20,7 @@ KEEP_DAYS = 35
 # counted at twice that. It is an estimate to steer by, not the bill, which can be lower while a discount runs.
 PRICE = (1.50, 7.50)
 DAILY_USD = 10.0       # the repository variable AI_DAILY_USD changes it; 0 turns the limit off
-ROUTINE_SHARE = 0.75   # frequent small jobs stop here, so the brief, levels and reviews can still run
+ROUTINE_SHARE = 0.75   # what the frequent small jobs may spend between them, so the deep brief, levels and reviews can still run
 ROUTINE = {"story_notes", "note_checks", "note_conflicts", "facts", "ai_drafts"}
 
 
@@ -70,10 +70,12 @@ def cost(model, tier, row):
     return rate * (row.get("in", 0) * PRICE[0] + row.get("out", 0) * PRICE[1]) / 1e6
 
 
-def spent(folder, day):
-    """Estimated dollars billed by every job on one UTC day. A file that cannot be read counts as nothing."""
+def spent(folder, day, jobs=None):
+    """Estimated dollars billed on one UTC day, by every job or by those named. A file that cannot be read counts as nothing."""
     total = 0.0
     for path in Path(folder).glob("*.json"):
+        if jobs and path.stem not in jobs:
+            continue
         try:
             for name, row in json.loads(path.read_text(encoding="utf-8"))["days"].get(day, {}).items():
                 _, model, tier = name.split("|")
@@ -81,6 +83,10 @@ def spent(folder, day):
         except (OSError, ValueError, KeyError, AttributeError, TypeError):
             continue
     return total
+
+
+def is_routine():
+    return Path(sys.argv[0]).stem in ROUTINE
 
 
 def over_limit(now=None):
@@ -93,8 +99,10 @@ def over_limit(now=None):
     if not folder or not limit > 0:
         return ""
     now = now or datetime.now(timezone.utc)
-    allowed = limit * (ROUTINE_SHARE if Path(sys.argv[0]).stem in ROUTINE else 1)
-    used = spent(folder, now.strftime("%Y-%m-%d"))
+    day = now.strftime("%Y-%m-%d")
+    used, allowed, whose = spent(folder, day), limit, "all jobs"
+    if used < allowed and is_routine():
+        used, allowed, whose = spent(folder, day, ROUTINE), limit * ROUTINE_SHARE, "the small jobs"
     if used < allowed:
         return ""
 
@@ -103,7 +111,7 @@ def over_limit(now=None):
             return False
         store["limitedOn"] = now.strftime("%Y-%m-%d")
     edit(change, now)
-    return f"daily AI limit reached: about ${used:.2f} of ${allowed:.2f} for this job"
+    return f"daily AI limit reached: about ${used:.2f} of ${allowed:.2f} for {whose}"
 
 
 def totals(folder, since):

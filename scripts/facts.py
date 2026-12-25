@@ -33,10 +33,11 @@ OUTPUT = "facts.json"
 VERSION = 1
 MIN_INTERVAL = timedelta(hours=1, minutes=45)   # every second hourly run, when the news calls for it
 QUIET_INTERVAL = timedelta(hours=3, minutes=45)   # otherwise every fourth, so a list never outlives FRESH
-GRAVE, GRAVE_REPORTS = 4, 4      # this many new reports of severity 4 or 5 call for a new list
+GRAVE, GRAVE_REPORTS = 4, 4      # this many new stories of severity 4 or 5 call for a new list
 TURN = re.compile(r"\b(?:correct(?:s|ed|ion)|retract\w*|den(?:y|ies|ied)|not struck|reopen\w*|resum\w+|ceasefire|truce|halt(?:s|ed)?|"
                   r"suspend\w*|lift(?:s|ed)?|postpon\w*|cancel\w*|call(?:s|ed) off|ends?|ended|sank|sinks)\b", re.I)
-TURNS = 3                        # or this many new reports that something ended, reopened or was corrected
+TURNS = 3                        # or this many stories in which something ended, reopened or was corrected
+AMENDS = re.compile(r"\b(?:correct(?:s|ed|ion)|retract\w*|den(?:y|ies|ied)|(?:was|were) not (?:struck|hit|attacked)|UPDATE \d+)\b", re.I)
 FRESH = timedelta(hours=5)       # an older list is not given to the writers
 PER_THEATRE = 14                 # reports shown for each theatre
 MAX_FACTS = 24
@@ -444,8 +445,10 @@ def verify(models, items, reports, store, theatres=None):
 def moved(rows, made):
     """Whether the news since the last list is enough to make a new one before QUIET_INTERVAL has passed."""
     fresh = [r for r in rows if (parse_time(r.get("publishedAt")) or made) > made]
-    return (sum((r.get("severity") or 0) >= GRAVE for r in fresh) >= GRAVE_REPORTS
-            or sum((r.get("severity") or 0) >= 3 and bool(TURN.search(r["title"])) for r in fresh) >= TURNS)
+    return (len({r.get("story") or r["title"] for r in fresh if (r.get("severity") or 0) >= GRAVE}) >= GRAVE_REPORTS
+            or len({r.get("story") or r["title"] for r in fresh if (r.get("severity") or 0) >= 3 and TURN.search(r["title"])}) >= TURNS
+            # One official body changing its account is enough: it may have said it only in the text.
+            or any(r.get("label") == "official" and AMENDS.search(f"{r['title']} {r.get('note') or ''}") for r in fresh))
 
 
 def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):

@@ -60,6 +60,7 @@ jobs:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/scenario_shadow.py ${{ inputs.force && '--force' || '' }}
       - name: Publish comparison
+        if: ${{ !cancelled() }}   # a failed run still keeps its AI usage
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -38,7 +38,7 @@ NO_REPLY_RETRY = timedelta(hours=1)   # no model answered, which says nothing ab
 MAX_ATTEMPTS = 2
 # Every new report rewrites a story's note: on 23 and 24 December 2026 that was 2,030 notes in 354 calls, one story 31 times. These
 # three limits bring the same two days to about 800 notes in 127 calls, and the first 12 stories have a current note 90% of the time.
-TOP_STORIES = 30                      # of some 160 ranked stories; the rest show the publisher's own summary
+TOP_STORIES = 30                      # of some 160 ranked, and any of severity 5; the rest show the publisher's own summary
 MIN_BATCH = 6                         # stories waiting before a call is worth making
 MAX_WAIT = timedelta(minutes=45)      # or one of them has waited this long
 URGENT_RANK, URGENT_SEVERITY = 10, 5  # or one of the gravest is near the top
@@ -315,8 +315,8 @@ def write_notes(feed, store, models, now, max_calls=MAX_CALLS, budget=BUDGET_SEC
     if not models or not getattr(models, "available", False):
         return 0, 0
     rank = {event["key"]: place for place, (event, _, _) in enumerate(current)}   # the feed lists stories by rank
-    todo = [(event, reports) for event, reports, _ in current[:TOP_STORIES]
-            if store["notes"].get(event["key"], {}).get("method") != METHOD and due(event, store, now)]
+    todo = [(event, reports) for event, reports, _ in current
+            if (rank[event["key"]] < TOP_STORIES or (event.get("severity") or 0) >= URGENT_SEVERITY) and store["notes"].get(event["key"], {}).get("method") != METHOD and due(event, store, now)]
     if not worth_a_call(todo, rank, store, now):
         return 0, 0
     # The biggest and most severe stories first, then the newest.

@@ -331,6 +331,10 @@ def test_a_quiet_stretch_makes_no_new_list_but_never_lets_one_run_out(tmp_path, 
     assert facts.moved([row(n, 4) for n in range(facts.GRAVE_REPORTS)], made)
     assert facts.moved([row(n, 3, "Port reopens after truce") for n in range(facts.TURNS)], made)
 
+    assert not facts.moved([{**row(n, 3, "Port reopens"), "story": "one"} for n in range(9)], made), "copies of one story count once"
+    amended = {**row(1, 2, "UKMTO #267 · Attack · Gulf of Oman"), "label": "official", "note": "UPDATE 001: UKMTO has confirmed that the tanker was not struck."}
+    assert facts.moved([amended], made) and not facts.moved([{**amended, "label": "regional"}], made)
+
     class Never:
         def complete(self, *_, **__):
             raise AssertionError("no model should be asked")

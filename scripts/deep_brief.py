@@ -803,7 +803,7 @@ def main():
         print(f"Deep brief: {write_brief(Path(args.data), models, now_utc(), held_news_urls(), args.force)}")
     except DraftError as error:
         print(f"::warning::Deep brief not written: {str(error)[:300]}")
-        return 1
+        return 0 if models.limited else 1
     print(f"Model calls: {models.calls}")
     return 0
 
