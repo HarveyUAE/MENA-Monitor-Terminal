@@ -45,7 +45,8 @@ def edit(change, now=None):
         print(f"  usage not recorded: {type(error).__name__}", file=sys.stderr)
 
 
-STATE = {"gemini": ("refusedSince", "lastReply"), "openrouter": ("openrouterRefusedSince", "openrouterLastReply")}
+STATE = {"gemini": ("refusedSince", "lastReply"), "openrouter": ("openrouterRefusedSince", "openrouterLastReply"),
+         "openai": ("openaiRefusedSince", "openaiLastReply")}
 
 
 def out_of_credit(now=None, provider="gemini"):
@@ -62,7 +63,7 @@ def out_of_credit(now=None, provider="gemini"):
 
 def record(task, model, tier, usage, now=None):
     def change(store, now):
-        refused, replied = STATE["openrouter" if tier == "openrouter" else "gemini"]
+        refused, replied = STATE[tier if tier in STATE else "gemini"]
         store.pop(refused, None)
         store[replied] = now.isoformat(timespec="seconds")
         row = store["days"].setdefault(now.strftime("%Y-%m-%d"), {}).setdefault(f"{task}|{model}|{tier}", {"calls": 0, "in": 0, "out": 0})

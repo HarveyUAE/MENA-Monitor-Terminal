@@ -224,7 +224,7 @@ def main():
     models = Models()
     models.timeout = MODEL_TIMEOUT
     if not models.available:
-        print("No GEMINI_API_KEY or OPENROUTER_API_KEY set; skipping the shadow scenario review.")
+        print("No GEMINI_API_KEY, OPENAI_API_KEY or OPENROUTER_API_KEY set; skipping the shadow scenario review.")
         return 0
     import facts
     models.background = facts.block(facts.load(ROOT / "data", now_utc()))
