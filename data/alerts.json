@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-25T08:46:02Z",
+ "generated": "2026-12-25T09:01:08Z",
  "alerts": [
+  {
+   "key": "c1630958c6",
+   "eventId": "c1630958c6",
+   "title": "Explosion involving Kataib Hezbollah vehicles kills five in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "LB",
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 13,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The Jerusalem Post"
+    ],
+    "outlets": 13,
+    "origins": 1,
+    "independentCount": 12,
+    "label": "Corroborated by 12 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:00:16Z",
+   "updated": "2026-12-25T08:52:13Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
+  },
+  {
+   "key": "92f6fafc02",
+   "eventId": "92f6fafc02",
+   "title": "Iran targets families and lawyers of January protesters as anniversary nears",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T08:46:59Z",
+   "updated": "2026-12-25T08:46:59Z",
+   "url": "https://www.iranintl.com/en/202612258424"
+  },
   {
    "key": "f089590f27",
    "eventId": "f089590f27",
@@ -64,9 +127,9 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE42ZUk2emF0NHF0ajN3UUE0TzdWVTI3SjUzcHpndDNQWEtvX21zTlpVOXJLSm51V0dLNDZTZlFJTE5FVFdfSnpPZExvZUduM3p0X0kydQ?oc=5"
   },
   {
-   "key": "1551e50e12",
+   "key": "ef5c8619b2",
    "eventId": "310c8998df",
-   "title": "Saudi-led coalition says it destroyed Houthi drone heading towards Riyadh",
+   "title": "Saudi-led coalition releases footage of alleged airstrikes on Houthi supplies in Taiz",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -75,26 +138,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
+    "status": "claimed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "The Peninsula"
+     "The Peninsula",
+     "Al Arabiya English"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 3,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "independentCount": 2,
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T03:21:47Z",
+   "first": "2026-12-25T06:46:32Z",
    "updated": "2026-12-25T08:23:00Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-25-2026"
+   "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-releases-footage-of-alleged-airstrikes-on-houthi-supplies-in-taiz/4170578"
   },
   {
    "key": "6e44bc9cd8",
@@ -126,38 +188,6 @@
    "first": "2026-12-25T08:19:13Z",
    "updated": "2026-12-25T08:19:13Z",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBNNnRST2M5MWxMcmljQU85NUlSRWdqaVNUT19EUVJpdjFFTVRndEhBRlFMOC0yekZGYUVjUzBiZW1JTVU5VFBob1pzankwN3lRazRYRl9saw?oc=5"
-  },
-  {
-   "key": "9527876099",
-   "eventId": "9527876099",
-   "title": "Beyond trade: How education is shaping the future of UAE-China diplomatic relations",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "CN",
-    "AE",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-25T07:00:00Z",
-   "updated": "2026-12-25T07:52:18Z",
-   "url": "https://gulfnews.com/uae/beyond-trade-how-education-is-shaping-the-future-of-uae-china-diplomatic-relations-1.500795382"
   },
   {
    "key": "9410ae9c1f",
@@ -341,39 +371,9 @@
    "url": "https://en.mehrnews.com/news/250339/IRGC-spokesman-mocks-US-over-loss-of-61st-MQ-9-drone"
   },
   {
-   "key": "ce20c2c061",
-   "eventId": "ce20c2c061",
-   "title": "Iran’s IRGC threatens to cripple Middle East oil, gas production in Christmas message",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T06:50:35Z",
-   "updated": "2026-12-25T06:50:35Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12WU1vZTNWWHhud2hkOE5SYi1kR2NiSy1ZMFItV1ZVRVFwSUp3LUVveV9CWWtGZE5Ga0hFRXhQdVRfc3FITmIwWENhclBpTGVQTUpmV19EY2E3NFZoU0R0U1dhSQ?oc=5"
-  },
-  {
    "key": "1e949364b3",
    "eventId": "1e949364b3",
-   "title": "2 Indian sailors missing after tanker struck off Oman: minister",
+   "title": "Two Indian sailors missing after tanker struck off Oman: Minister",
    "theatre": "hormuz",
    "tag": "Conflict",
    "countries": [
@@ -387,24 +387,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 16,
+    "newsrooms": 17,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 17,
+    "outlets": 18,
     "origins": 0,
-    "independentCount": 14,
-    "label": "Corroborated by 14 newsrooms"
+    "independentCount": 15,
+    "label": "Corroborated by 15 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T12:39:54Z",
    "updated": "2026-12-25T06:12:48Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSml1MG04WkZ0WGZXZUJHVTBaQWJKUlBNTFNZQ01CcG9BWGN0M3pZSkZvTEpFcmN4bUgycUV6ZzBDZmdqQTZCc1EyWTctdDRVOTRuVVB3ZlpBRGl1NDhIRVg2dzF2QkJqN1UySjVQVTkydkFlMmxxMThlTWdBdl94dG1Xb0tZVGl4M2NLYzlIdzd3ZXZPM3o4bVVVVzI2LVNveVQ4aFl6TnNlU2c?oc=5"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-25-2026"
   },
   {
    "key": "1b7006e62a",
@@ -437,39 +437,6 @@
    "first": "2026-12-24T16:35:39Z",
    "updated": "2026-12-25T06:08:14Z",
    "url": "https://shafaq.com/en/Iraq/Al-Sadr-rebukes-Iran-over-strikes-on-Iraqi-vessels"
-  },
-  {
-   "key": "21948a84fc",
-   "eventId": "21948a84fc",
-   "title": "Five Killed in Iraq Kataib Hezbollah Incident, Cause Disputed",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The Jerusalem Post"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "independentCount": 7,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T19:36:19Z",
-   "updated": "2026-12-25T05:28:47Z",
-   "url": "https://english.aawsat.com/node/5356683"
   },
   {
    "key": "0c5d323891",
@@ -903,35 +870,67 @@
    "url": "https://gulfnews.com/world/mena/uae-residents-update-middle-east-tensions-oman-tanker-strikes-and-latest-saudi-travel-updates-1.500795435"
   },
   {
-   "key": "f9edd0964b",
-   "eventId": "f9edd0964b",
-   "title": "Yemeni army claims 140 Houthis killed in Taiz battles",
-   "theatre": "redsea",
-   "tag": "Conflict",
+   "key": "9e99fdda1c",
+   "eventId": "9e99fdda1c",
+   "title": "Casualties reported after ship struck off Oman, maritime monitor says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "YE"
+    "OM"
    ],
-   "severity": 5,
+   "severity": 4,
    "evidence": {
-    "status": "claimed",
+    "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News"
+     "Al Arabiya English"
     ],
     "outlets": 1,
     "origins": 0,
-    "speaker": "Yemeni army",
+    "speaker": "maritime monitor",
     "independentCount": 1,
-    "label": "Claim, not confirmed"
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-24T14:33:07Z",
-   "updated": "2026-12-24T14:33:07Z",
-   "url": "https://shafaq.com/en/World/Yemeni-army-claims-140-Houthis-killed-in-Taiz-battles"
+   "first": "2026-12-24T13:32:00Z",
+   "updated": "2026-12-24T13:32:00Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQXlNYjZQbVBJclRsMmp6RF9rNTdRdHBZM3Fab0ZXRFl3QkxIYkJSQXJ2UHhpc1czcm94V2EyRTNnTUlzbHQteVNZZ3lWa1M2VHBTUVVjbDNSREt2bUR4Qi1lQU96ZFBVVkFfYkJTam9tY3hvaTVkUFc5M2tYNGROWmJPRlhDa3BKTnBMcXY0N3BkYkFlbTJXNnBVdms4a01YOGZzWEJKNks3SWtyTVVJUXBhMl9rSmQ5ckg1SnNjd2NOdVBr0gHKAUFVX3lxTE1hQ2lKS3d5LXYwZi1fVjlmalhSd25nakc1WHlGVVpETHNocWdnakhaRUx6aGJ1VUpJanIzVzRMdVZTeVhLaTFCRUtfYlYxdGFjQlJhd3FnblRBSUVLdkQzZW9tN18xRUR6ZUJ6VXduNWxSbWMzdFMzTWxORExlbUx3eHBpdmxPQkV6YTRUNWR3UjJ2NEc1bWZMakFUN2tkRnVNOGtKVXpjWGVoRXk5RWRxZW5Jamc0akl0dlRWMHU5T1JwMFhOUWF3WUE?oc=5"
+  },
+  {
+   "key": "321986a330",
+   "eventId": "2f1be64f6a",
+   "title": "UKMTO #267 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "OM",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T09:44:06Z",
+   "updated": "2026-12-24T13:14:33Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
   }
  ]
 }
