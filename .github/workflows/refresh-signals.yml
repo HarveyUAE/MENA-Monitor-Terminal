@@ -9,6 +9,7 @@ on:
       - scripts/refresh_signals.py
       - scripts/refresh_portwatch.py
       - scripts/listed_ships.py
+      - scripts/connectivity.mjs
       - scripts/test_listed_ships.py
       - scripts/travel_advice.py
       - scripts/test_travel_advice.py
@@ -45,6 +46,10 @@ jobs:
         run: |
           python scripts/refresh_signals.py
           python scripts/refresh_portwatch.py
+      - name: Measure internet connectivity
+        continue-on-error: true
+        timeout-minutes: 1
+        run: node scripts/connectivity.mjs
       - name: Find ships on a sanctions list near Hormuz
         # Keeps its last answer when the tracker cannot be read.
         continue-on-error: true
@@ -62,6 +67,7 @@ jobs:
           git add data/signals.json data/portwatch.json
           git add data/travel-advice.json 2>/dev/null || true
           git add data/listed-ships.json 2>/dev/null || true
+          git add data/connectivity.json 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh open sources"
           bash scripts/publish_snapshot.sh

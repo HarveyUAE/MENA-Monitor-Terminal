@@ -390,3 +390,20 @@ def test_a_listed_source_without_a_date_is_a_notice(tmp_path):
     notices = []
     assert cs.source_checks(tmp_path, NOW, notices) == []
     assert notices == ["source INSS, newest publication (data/research.json): no date, so never read or missing"]
+
+
+def test_a_missed_fatf_plenary_is_reported(tmp_path):
+    write(tmp_path / "fatf.json", {"nextPlenary": "2027-02"})
+    asks = lambda now: cs.fatf_checks(tmp_path, now)
+    assert asks(datetime(2027, 2, 27, tzinfo=timezone.utc)) == []
+    assert "2027-02 plenary" in asks(datetime(2027, 3, 10, tzinfo=timezone.utc))[0]
+
+
+def test_the_fatf_file_names_only_countries_on_the_page():
+    root = Path(__file__).resolve().parent.parent
+    fatf = json.loads((root / "data/fatf.json").read_text(encoding="utf8"))
+    countries = json.loads((root / "data/travel-advice.json").read_text(encoding="utf8"))["countries"]
+    assert set(fatf["countries"]) == set(countries)   # each is looked up, also those on neither list
+    datetime.strptime(fatf["nextPlenary"], "%Y-%m")
+    assert all(row["list"] in {*fatf["sources"], "neither"} for row in fatf["countries"].values())
+    assert all(url.startswith("https://www.fatf-gafi.org/") for url in fatf["sources"].values())

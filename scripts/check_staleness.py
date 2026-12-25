@@ -320,6 +320,16 @@ def worker_checks(base, now):
     return problems, notices
 
 
+def fatf_checks(data, now):
+    """FATF's lists are entered by hand after each plenary (February, June, October): its site refuses automatic readers."""
+    try:
+        plenary = json.loads((data / "fatf.json").read_text(encoding="utf8"))["nextPlenary"]
+        due = datetime.strptime(plenary, "%Y-%m").replace(tzinfo=timezone.utc) + timedelta(days=35)
+    except (OSError, ValueError, KeyError, TypeError):
+        return ["data/fatf.json: cannot read the date of the next FATF plenary"] if (data / "fatf.json").exists() else []
+    return [f"FATF lists: the {plenary} plenary has passed. Check https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html and update data/fatf.json"] if now > due else []
+
+
 def hours(name, default):
     return timedelta(hours=float(os.environ.get(name, default)))
 
@@ -367,6 +377,7 @@ def main(now=None):
     if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
+    problems += fatf_checks(data, now)
     if (data / "listed-ships.json").exists():
         def parts(d):   # the oldest of the four; one that has never been read is a problem too
             times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]
@@ -382,6 +393,7 @@ def main(now=None):
     for file, keys, limit in (("market-quotes.json", (quotes,), timedelta(hours=3)),
                               ("shipping.json", (rates,), timedelta(days=21)),
                               ("travel-advice.json", ("checkedAt",), timedelta(hours=24)),
+                              ("connectivity.json", ("generatedAt",), timedelta(hours=8)),
                               ("official-records.json", ("generatedAt",), timedelta(hours=26)),
                               ("layers/gps.json", ("generatedAt",), timedelta(hours=12))):
         if (data / file).exists():

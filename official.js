@@ -1,4 +1,4 @@
-/* Official records on the Sources page: changes to the OFAC, UK and UN sanctions lists, and navigation warnings, from
+/* Official records on the Sources page: changes to the OFAC, UK, UN and EU sanctions lists, and navigation warnings, from
    data/official-records.json (scripts/official_records.mjs), and listed ships near Hormuz, from data/listed-ships.json
    (scripts/listed_ships.py). */
 (() => {
@@ -67,15 +67,25 @@
     // An edit to an old entry is not a new listing, so it waits behind a tap.
     const main = data.groups.filter(g => g.op !== "edited"), edits = data.groups.filter(g => g.op === "edited");
     if (main.length) card.append(list(main.map(make), n => `Show ${n} earlier`));
-    else if (Object.values(data.lists).some(l => l.checkedAt)) card.append(node("p", `No new regional listings or removals in the last ${data.days} days.`, "official-note"));
+    else {   // only lists that answered can say that nothing changed
+      const read = Object.values(data.lists).filter(l => l.ok), both = read.filter(l => !l.additionsOnly), says = (what, lists) => lists.length ? `No new regional ${what} in the last ${data.days} days on: ${lists.map(l => l.by).join(", ")}.` : "";
+      const text = [says("listings or removals", both), says("listings", read.filter(l => l.additionsOnly))].filter(Boolean).join(" ");
+      if (text) card.append(node("p", text, "official-note"));
+    }
     if (edits.length) card.append(more(`Show edits to older entries (${edits.reduce((n, g) => n + g.count, 0)} names)`, edits.map(make)));
     const note = node("p", "", "official-note");
     note.append("Entries linked to the region. Check a name on the official list: ");
     const pages = new Map(Object.values(data.lists).map(l => [l.by, l.url]));
     [...pages].forEach(([by, url], i) => note.append(i ? ", " : "", link(by, url)));
     note.append(".");
+    const about = title => /\bin view of (.+)$|\bagainst (.+)$/.exec(title || "")?.slice(1).find(Boolean)?.slice(0, 90);
+    const eu = Object.values(data.lists).find(l => l.additionsOnly);
+    if (eu) note.append(" EU rows are names that a law adds and ties to this region. EU removals are not covered, and this is not a screening list.");
+    if (eu?.unread) note.append(node("span", ` ${eu.unread.length === 1 ? "One recent EU law" : eu.unread.length + " recent EU laws"} could not be read: ${eu.unread.map(u => about(u.title) || u.celex).join("; ")}.`, "official-stale"));
     const old = Object.values(data.lists).filter(l => late(l.checkedAt));
     if (old.length) note.append(node("span", " " + old.map(l => l.name + (l.checkedAt ? " last read " + when(l.checkedAt) : " not available")).join("; ") + ".", "official-stale"));
+    const failed = Object.values(data.lists).filter(l => !l.ok && !l.unread && !late(l.checkedAt));
+    if (failed.length) note.append(node("span", " " + failed.map(l => `${l.name} could not be read at the last check; last read ${when(l.checkedAt)}`).join("; ") + ".", "official-stale"));
     const held = Object.values(data.lists).filter(l => l.held);
     if (held.length) note.append(node("span", " " + held.map(l => `${l.name}: ${l.held} removals are being confirmed`).join("; ") + ".", "official-stale"));
     card.append(note);

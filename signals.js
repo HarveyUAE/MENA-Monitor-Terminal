@@ -196,6 +196,31 @@
   const date = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
   const day = 86400000;
   let loading = false, last = 0;
+  // Calls at ports, to show cargo moving to the coast outside Hormuz. Small numbers, so no percentages.
+  function ports(mount, data) {
+    const end = Date.parse(data?.through), rows = (data?.rows || []).filter(r => [r.usual, r.prior, r.current].every(v => Number.isSafeInteger(v) && v >= 0));
+    if (!Number.isFinite(end) || !rows.length || Date.now() - end > 21 * day) return;
+    const line = (text, cls) => { const p = document.createElement("p"); p.textContent = text; if (cls) p.className = cls; mount.append(p); };
+    const head = document.createElement("div"), title = document.createElement("strong");
+    head.className = "pw-head"; title.textContent = "Ship calls at ports / week"; head.append(title); mount.append(head);
+    line(date.format(end - 6 * day) + " \u2013 " + date.format(end) + " vs the week before (UTC)", Date.now() - end > 12 * day ? "os-warning" : "");
+    const table = document.createElement("table");
+    table.className = "pw-ports";
+    table.setAttribute("aria-label", "Estimated weekly ship calls at ports");
+    table.innerHTML = `<thead><tr><th>Port</th><th>${Number(data.year)} average</th><th>Prior</th><th>Latest</th></tr></thead>`;
+    for (const group of [...new Set(rows.map(r => r.group))]) {
+      const body = table.createTBody(), label = document.createElement("th");
+      label.colSpan = 4; label.scope = "rowgroup"; label.className = "mute"; label.textContent = group;
+      body.insertRow().append(label);
+      for (const r of rows.filter(x => x.group === group)) {
+        const tr = body.insertRow(), th = document.createElement("th");
+        th.scope = "row"; th.textContent = r.name; tr.append(th);
+        for (const v of [r.usual, r.prior, r.current]) tr.insertCell().textContent = v;
+      }
+    }
+    mount.append(table);
+    line("Ships seen calling by satellite and shore receivers. One with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: almost no calls have been counted there since August, when tankers were reported hiding theirs.");
+  }
   function paint(mount, data) {
     const end = Date.parse(data?.through);
     mount.innerHTML = '<div class="pw-head"><strong>All tracked vessel transits / week</strong><a target="_blank" rel="noopener" href="https://portwatch.imf.org/">IMF PortWatch</a></div>';
@@ -237,6 +262,7 @@
     mount.insertAdjacentHTML("beforeend", window.MenaTodayHub?.pure?.trackerTable?.(data) || "");
     const checkedText=Number.isFinite(checked)?" Source checked "+date.format(checked)+".":"";
     note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed."+(normal?" Normal year: the weekly average of the last full year before each passage was disrupted.":"")+" The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
+    if (markets.contains(mount)) ports(mount, data.ports);
   }
   async function refresh(){
     if(loading || document.hidden || Date.now()-last<300000 ||
