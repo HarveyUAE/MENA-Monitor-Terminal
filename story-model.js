@@ -97,7 +97,6 @@
           if(story)text={text:E.tidyText(story.text),by:story.publisher+(story.note?` (${story.note})`:""),kind:"publisher"};
           else if(preview)text={text:preview,by:E.outletName(x),kind:"preview"};
           else if(c.kept?.summary)text={text:E.tidyText(c.kept.summary.text),by:c.kept.summary.publisher,kind:"publisher"};
-          else if(note?.summary)text={text:E.tidyText(note.summary),by:"AI brief",kind:"ai"};
         }
       }
       const countries=(r?.impact?.countries||r?.countries||[...new Set(c.items.flatMap(E.wireCountries))]).filter(id=>E.CNAME[id]);

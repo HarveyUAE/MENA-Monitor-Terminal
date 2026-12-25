@@ -22,6 +22,7 @@ concurrency:
 
 env:
   AI_USAGE_DIR: data/ai-usage
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD }}  # optional; scripts/ai_usage.py has the default
 
 jobs:
   brief:
@@ -40,7 +41,10 @@ jobs:
           AI_BUDGET_SECONDS: "1980"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          AI_MODELS: ${{ vars.AI_MODELS }}
+          AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
+          AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
+          AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
+          GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
           DEEP_GEMINI_MODELS: ${{ vars.DEEP_GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/deep_brief.py ${{ inputs.force && '--force' || '' }}

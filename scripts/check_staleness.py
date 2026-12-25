@@ -194,22 +194,45 @@ def source_checks(data, now, notices=None):
 
 
 def credit_checks(data):
-    """The AI account has no credit left. Said first, because it is why the briefs, facts and reviews below grow old."""
-    refused, replies = [], []
+    """An AI account that refuses calls. Said first, because it can be why the briefs, facts and reviews below grow old."""
+    from ai_usage import STATE
+    since, replied = {}, {}
+    for provider, (refused_key, reply_key) in STATE.items():
+        refused, replies = [], []
+        for path in sorted((data / "ai-usage").glob("*.json")):
+            try:
+                store = json.loads(path.read_text(encoding="utf8"))
+                refused.append(parse_time(store.get(refused_key)))
+                replies.append(parse_time(store.get(reply_key)))
+            except (OSError, ValueError, AttributeError):
+                continue
+        # A reply to any script after a note means credit came back, also for a script that has not run since.
+        replied[provider] = max((s for s in replies if s), default=None)
+        refused = [s for s in refused if s and (not replied[provider] or s > replied[provider])]
+        if refused:
+            since[provider] = min(refused)
+    problems = []
+    if "gemini" in since:
+        covered = replied["openrouter"] and replied["openrouter"] > since["gemini"] and "openrouter" not in since
+        problems.append(("AI writing runs on the backup" if covered else "AI writing has stopped") + ": the Gemini account is out of prepaid "
+                        f"credits (first refused {since['gemini'].isoformat()}). Add credits at https://aistudio.google.com/projects. "
+                        "Briefs, facts and theatre reviews resume by themselves")
+    if "openrouter" in since:
+        problems.append(f"AI writing: OpenRouter refuses calls (first {since['openrouter'].isoformat()}): its credits are used up or the key "
+                        "is no longer valid. Check https://openrouter.ai/settings/credits. Gemini does its work meanwhile, if it has credit")
+    return problems
+
+
+def limit_checks(data, now):
+    """The daily limit on AI spending was reached today, which is why some texts wait until midnight UTC."""
+    held = []
     for path in sorted((data / "ai-usage").glob("*.json")):
         try:
-            store = json.loads(path.read_text(encoding="utf8"))
-            refused.append(parse_time(store.get("refusedSince")))
-            replies.append(parse_time(store.get("lastReply")))
+            if json.loads(path.read_text(encoding="utf8")).get("limitedOn") == now.strftime("%Y-%m-%d"):
+                held.append(path.stem)
         except (OSError, ValueError, AttributeError):
             continue
-    # A reply to any script after a note means credit came back, also for a script that has not run since.
-    replied = max((s for s in replies if s), default=None)
-    refused = [s for s in refused if s and (not replied or s > replied)]
-    if not refused:
-        return []
-    return [f"AI writing has stopped: the Gemini account is out of prepaid credits (first refused {min(refused).isoformat()}). "
-            "Add credits at https://aistudio.google.com/projects. Briefs, facts, notes and theatre reviews resume by themselves"]
+    return [f"Daily AI limit reached today: {', '.join(held)} wait until 00:00 UTC. The repository variable AI_DAILY_USD changes the limit"] if held else []
 
 
 def silent_feeds(data, now):
@@ -358,7 +381,7 @@ def main(now=None):
         if (data / file).exists():
             problem = check(f"data/{file}", data / file, keys, limit, now)
             problems += [problem] if problem else []
-    early = []
+    early = limit_checks(data, now)
     problems += source_checks(data, now, early)
     for notice in early:
         print(f"::warning title=Close to its limit, or quiet::{notice}")
@@ -377,14 +400,15 @@ def main(now=None):
             print(f"::warning::{notice}")
     for notice in silent_feeds(data, now):
         print(f"::warning title=Silent news feed::{notice}")
-    # Story notes: the headline job rewrites the file every run, and new stories arrive every hour, so a newest note
+    # Story notes: the headline job rewrites the file every run, and each line is written again after six hours, so a newest one
     # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
     if (data / "story-notes.json").exists():
-        notes = lambda d: [n.get("at") for n in (d.get("notes") or {}).values() if isinstance(n, dict)]
+        notes = lambda d: [n.get("at") for n in (d.get("notes") or {}).values() if isinstance(n, dict)] + [d.get("lastWritten")]
         for problem in (check("data/story-notes.json", data / "story-notes.json", ("updated",), feed_limit, now),
-                        check("Story notes (newest Gemini note)", data / "story-notes.json", (notes,),
+                        check("Story notes (newest line)", data / "story-notes.json", (notes,),
                               hours("NOTES_MAX_HOURS", "12"), now)):
-            problems += [problem] if problem else []
+            if problem and not (problem.endswith("no valid timestamp for this check") and credit_checks(data)):   # already explained
+                problems.append(problem)
     for problem in problems:
         print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing')) else 'Stale data: '}{problem}")
     if not problems:
@@ -403,7 +427,7 @@ def repeat_review(report, previous):
     pattern = re.compile(
         r"- (data/desk\.json scenarios\.[\w-]+|source .+? \(data/[\w-]+\.json\)): last updated ([\dT:+.-]+) "
         r"\(\d+ minutes ago, limit (\d+)\)"
-        r"|- AI writing has stopped: .+?first refused ([\dT:+.-]+)\).*"
+        r"|- AI writing(?: has stopped| runs on the backup)?: .+?first (?:refused )?([\dT:+.-]+)\).*"
     )
 
     def identities(body):

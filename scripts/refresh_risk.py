@@ -231,7 +231,7 @@ def rewrite_headlines(result, cited_rows, models, store):
             "For each theatre write one line on where things stand now, for a news-risk site: what has happened over the days these reports "
             "cover and what holds today, at most 280 characters. Do not repeat one headline. Use only these reports, and only numbers that "
             "appear in them. Name the publisher of anything only one side claims.\n"
-            'Reply as {"lines":{"levant":"..."}}\nTheatres: ' + json.dumps(data, ensure_ascii=False), max_tokens=4000, task="summary")
+            'Reply as {"lines":{"levant":"..."}}\nTheatres: ' + json.dumps(data, ensure_ascii=False), max_tokens=4000, task="note")
         replies = extract_json(text).get("lines")
     except DraftError as error:
         print(f"::notice::Headlines kept as theatre lines: {str(error)[:160]}")
@@ -1094,7 +1094,9 @@ def refresh(data, models, now, holds):
             record_level_history(doc, path=data / "level-history.json", now=now)
         write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
         print(f"Published {kind} review at {iso(now)}")
-    if failed:
+    if failed and models.limited:   # a pause until midnight UTC, not a failure
+        print("Reviews wait: the daily AI limit is reached: " + ", ".join(failed))
+    elif failed:
         raise DraftError("Review failed: " + ", ".join(failed))
 
 

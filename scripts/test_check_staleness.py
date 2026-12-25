@@ -170,7 +170,7 @@ def test_story_notes_are_checked_once_they_exist(tmp_path, monkeypatch, capsys):
     assert cs.main(NOW) == 0
     write(tmp_path / "data" / "story-notes.json", notes(timedelta(minutes=10), timedelta(hours=20)))
     assert cs.main(NOW) == 1
-    assert "newest Gemini note" in capsys.readouterr().out
+    assert "newest line" in capsys.readouterr().out
 
 
 def test_report_file_lists_problems_or_is_empty(tmp_path, monkeypatch):

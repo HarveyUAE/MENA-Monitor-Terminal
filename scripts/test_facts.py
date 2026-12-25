@@ -121,17 +121,15 @@ def test_a_held_report_takes_its_label_with_it():
     assert line_of(doc) == TANKER
 
 
-def test_story_notes_are_compared_and_labelled():
-    note = {"summary": TANKER, "at": WRITTEN}
-    feed = {"events": [{"key": "k1", "note": dict(note)}, {"key": "k2"}]}
-    assert facts.published({}, feed) == [{"where": "story:k1", "key": "summary", "t": TANKER, "at": WRITTEN}]
-    facts.mark_notes(feed, store(conflict(where="story:k1", key="summary")), NOW)
-    assert feed["events"][0]["note"]["summary"].startswith("Updated 24 Dec")
-    for kind, first in (("reversed", "Updated 24 Dec, 14:00 Dubai: The tanker"), ("disputed", "The tanker Shinas was struck")):
-        long = {"events": [{"key": "k1", "note": {"summary": TANKER + " " + "More was said about it. " * 16, "at": WRITTEN}}]}
-        facts.mark_notes(long, store(conflict(where="story:k1", key="summary", kind=kind)), NOW)
-        summary = long["events"][0]["note"]["summary"]
-        assert summary.startswith(first) and "engine fire" in summary and len(summary) <= facts.NOTE_CHARS
+def test_a_story_line_that_no_longer_fits_the_facts_comes_down():
+    feed = {"events": [{"key": "k1", "note": {"why": TANKER, "at": WRITTEN}}, {"key": "k2"}],
+            "items": [{"eventKey": "k1", "why": TANKER, "whyBy": "ai"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]}
+    assert facts.published({}, feed) == [{"where": "story:k1", "key": "why", "t": TANKER, "at": WRITTEN}]
+    assert facts.mark_notes(feed, store(), NOW) == []
+    assert "note" in feed["events"][0]
+    assert facts.mark_notes(feed, store(conflict(where="story:k1", key="why")), NOW) == ["k1"]
+    assert "note" not in feed["events"][0]
+    assert feed["items"] == [{"eventKey": "k1"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]
 
 
 def test_a_reversal_brings_the_next_review_forward():
@@ -158,6 +156,7 @@ def test_an_old_list_is_not_given_to_the_writers(tmp_path):
 
 def test_a_run_lists_facts_and_compares_every_published_text(tmp_path, monkeypatch):
     monkeypatch.setattr(facts, "MIN_FACTS", 1)
+    monkeypatch.setattr(facts, "moved", lambda *_: True)
     monkeypatch.setattr(facts.levels, "gather_evidence", lambda *_: {"hormuz": ROWS})
     (tmp_path / "desk.json").write_text(json.dumps(desk()))
 
@@ -165,7 +164,7 @@ def test_a_run_lists_facts_and_compares_every_published_text(tmp_path, monkeypat
         def __init__(self, *replies):
             self.replies, self.prompts = list(replies), []
 
-        def complete(self, prompt, max_tokens, task):
+        def complete(self, prompt, max_tokens, task, unlike=""):
             self.prompts.append(prompt)
             reply = self.replies.pop(0)
             if isinstance(reply, Exception):
@@ -194,7 +193,7 @@ class Reader:
     def __init__(self, *faults):
         self.faults = list(faults)
 
-    def complete(self, prompt, max_tokens, task):
+    def complete(self, prompt, max_tokens, task, unlike=""):
         if not self.faults:
             raise NoReply("slow")
         return json.dumps({"faults": self.faults}), "m"
@@ -318,3 +317,30 @@ def test_the_second_reading_also_sets_the_lines_against_each_other():
     items = [("P1", "Two tankers were hit off Basra on 23 December.", [1]), ("P2", "Three tankers were hit off Basra on 23 December.", [2])]
     prompt = facts.verify_prompt(items, [row(1, "Two tankers hit"), row(2, "Three tankers hit")], {}, None)
     assert items[0][1] in prompt and items[1][1] in prompt and "than a different line here for the same event" in prompt
+
+
+def test_a_quiet_stretch_makes_no_new_list_but_never_lets_one_run_out(tmp_path, monkeypatch):
+    made = NOW - timedelta(hours=2)
+
+    def row(n, severity, title="Tanker hit off Oman", hours=1):
+        return {"title": f"{title} {n}", "severity": severity, "publishedAt": facts.iso(NOW - timedelta(hours=hours))}
+    assert not facts.moved([row(n, 3) for n in range(20)], made)
+    assert not facts.moved([row(n, 5, hours=9) for n in range(20)], made), "reports the last list had already"
+    assert facts.moved([row(n, 4) for n in range(facts.GRAVE_REPORTS)], made)
+    assert facts.moved([row(n, 3, "Port reopens after truce") for n in range(facts.TURNS)], made)
+
+    assert not facts.moved([{**row(n, 3, "Port reopens"), "story": "one"} for n in range(9)], made), "copies of one story count once"
+    amended = {**row(1, 2, "UKMTO #267 · Attack · Gulf of Oman"), "label": "official", "note": "UPDATE 001: UKMTO has confirmed that the tanker was not struck."}
+    assert facts.moved([amended], made) and not facts.moved([{**amended, "label": "regional"}], made)
+
+    class Never:
+        def complete(self, *_, **__):
+            raise AssertionError("no model should be asked")
+    monkeypatch.setattr(facts.levels, "gather_evidence", lambda *_: {"hormuz": ROWS})
+    monkeypatch.setattr(facts, "moved", lambda *_: False)
+    (tmp_path / "facts.json").write_text(json.dumps({**store(rows=[]), "generatedAt": facts.iso(made)}))
+    assert facts.run(Never(), NOW, tmp_path) == "nothing much has changed"
+    with pytest.raises(AssertionError, match="no model"):
+        facts.run(Never(), NOW + timedelta(hours=1, minutes=46), tmp_path)
+    # Runs come hourly, so the next one after QUIET_INTERVAL is still inside FRESH.
+    assert facts.QUIET_INTERVAL + timedelta(hours=1) < facts.FRESH

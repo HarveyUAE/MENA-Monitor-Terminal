@@ -31,7 +31,13 @@ import theatre_levels as levels
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "facts.json"
 VERSION = 1
-MIN_INTERVAL = timedelta(hours=1, minutes=45)   # every second hourly run
+MIN_INTERVAL = timedelta(hours=1, minutes=45)   # every second hourly run, when the news calls for it
+QUIET_INTERVAL = timedelta(hours=3, minutes=45)   # otherwise every fourth, so a list never outlives FRESH
+GRAVE, GRAVE_REPORTS = 4, 4      # this many new stories of severity 4 or 5 call for a new list
+TURN = re.compile(r"\b(?:correct(?:s|ed|ion)|retract\w*|den(?:y|ies|ied)|not struck|reopen\w*|resum\w+|ceasefire|truce|halt(?:s|ed)?|"
+                  r"suspend\w*|lift(?:s|ed)?|postpon\w*|cancel\w*|call(?:s|ed) off|ends?|ended|sank|sinks)\b", re.I)
+TURNS = 3                        # or this many stories in which something ended, reopened or was corrected
+AMENDS = re.compile(r"\b(?:correct(?:s|ed|ion)|retract\w*|den(?:y|ies|ied)|(?:was|were) not (?:struck|hit|attacked)|UPDATE \d+)\b", re.I)
 FRESH = timedelta(hours=5)       # an older list is not given to the writers
 PER_THEATRE = 14                 # reports shown for each theatre
 MAX_FACTS = 24
@@ -218,7 +224,7 @@ def published(desk, feed=None):
     out += [{"where": where, "key": key, "t": as_written(row, key), "at": row.get("assessedAt")} for where, row, key in slots(desk)]
     for event in [e for e in (feed or {}).get("events") or [] if isinstance(e.get("note"), dict)][:STORIES]:
         note = event["note"]
-        out.append({"where": f"story:{event['key']}", "key": "summary", "t": as_written(note, "summary"), "at": note.get("at")})
+        out.append({"where": f"story:{event['key']}", "key": "why", "t": note.get("why"), "at": note.get("at")})
     return out
 
 
@@ -376,12 +382,19 @@ def apply(desk, store, now, holds=frozenset()):
 
 
 def mark_notes(feed, store, now, holds=frozenset()):
-    """The same for the lead stories' notes, which story_notes.py attaches afresh on every run."""
-    find = finder(store, now, holds)
+    """Take down a lead story's "why it matters" line that no longer fits the facts. The publisher's own summary stays, and
+    story_notes.py forgets the stories returned here, so that it writes them a new line."""
+    find, down = finder(store, now, holds), []
     for event in feed.get("events") or []:
         note = event.get("note")
-        if isinstance(note, dict) and (c := find(f"story:{event.get('key')}", "summary", note.get("at"), as_written(note, "summary"))):
-            label(note, "summary", c, NOTE_CHARS)
+        if isinstance(note, dict) and find(f"story:{event.get('key')}", "why", note.get("at"), note.get("why") or ""):
+            event.pop("note")
+            down.append(event["key"])
+            for row in feed.get("items") or []:   # its reports carry the same line
+                if row.get("eventKey") == event.get("key") and row.get("whyBy") == "ai":
+                    row.pop("why", None)
+                    row.pop("whyBy")
+    return down
 
 
 def reversed_since(store, where, written):
@@ -436,6 +449,15 @@ def verify(models, items, reports, store, theatres=None):
 
 # ---------- the hourly run ----------
 
+def moved(rows, made):
+    """Whether the news since the last list is enough to make a new one before QUIET_INTERVAL has passed."""
+    fresh = [r for r in rows if (parse_time(r.get("publishedAt")) or made) > made]
+    return (len({r.get("story") or r["title"] for r in fresh if (r.get("severity") or 0) >= GRAVE}) >= GRAVE_REPORTS
+            or len({r.get("story") or r["title"] for r in fresh if (r.get("severity") or 0) >= 3 and TURN.search(r["title"])}) >= TURNS
+            # One official body changing its account is enough: it may have said it only in the text.
+            or any(r.get("label") == "official" and AMENDS.search(f"{r['title']} {r.get('note') or ''}") for r in fresh))
+
+
 def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
     data_dir = Path(data_dir)
     store, path = load(data_dir), data_dir / OUTPUT
@@ -447,6 +469,8 @@ def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
                                              load_json(data_dir / "situation.json", {}), holds, now))
     if not rows:
         return "no recent reports"
+    if not force and made and timedelta(0) <= now - made < QUIET_INTERVAL and not moved(rows, made):
+        return "nothing much has changed"
     text, model = models.complete(facts_prompt(rows, store.get("facts") or [], now), max_tokens=16000, task="analysis")
     facts, refused = read_facts(extract_json(text).get("facts"), rows, store.get("facts") or [], now)
     for line in refused[:10]:
@@ -456,11 +480,11 @@ def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
     lines, conflicts = published(desk, feed), []
     if lines:
         try:
-            reply, _ = models.complete(conflicts_prompt(lines, facts), max_tokens=8000, task="analysis")
+            reply, finder_model = models.complete(conflicts_prompt(lines, facts), max_tokens=8000, task="digest")
             conflicts = read_conflicts(extract_json(reply).get("conflicts"), lines, facts, now)
             if conflicts:
                 texts = {(x["where"], x["key"]): x["t"] for x in lines}
-                reply, _ = models.complete(confirm_prompt(conflicts, texts, facts), max_tokens=8000, task="check")
+                reply, _ = models.complete(confirm_prompt(conflicts, texts, facts), max_tokens=8000, task="check", unlike=finder_model)
                 conflicts = confirmed(conflicts, extract_json(reply).get("answers"))
         except DraftError as error:
             # Keep the earlier findings on texts that have not been rewritten since.
