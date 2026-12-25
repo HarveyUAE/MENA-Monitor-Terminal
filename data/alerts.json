@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T10:10:31Z",
+ "generated": "2026-12-25T10:16:06Z",
  "alerts": [
   {
    "key": "1d3be3e1e7",
@@ -34,6 +34,40 @@
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNXFlTDFXaEpXdzBEWUdXQkRGTHVRYjFNWDFqTUpNVldFbkwxNGQybVNBTnN5ZTNfSnBDV2lGSEFmalZ1TkprQ2k1bzRyMldQNTA4dkw2cl9sdi1ndEl0TDRWMXdfZjFMa2NxenE3b3VPWU91NzFQTzJfeU1NWENYQVZSMGNaX2ctalkzbFhVaUFqcFk0c2VOZUpDMlRhRW1y?oc=5"
   },
   {
+   "key": "c1630958c6",
+   "eventId": "c1630958c6",
+   "title": "Explosion involving Kataib Hezbollah vehicles kills five in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "LB",
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The Jerusalem Post"
+    ],
+    "outlets": 16,
+    "origins": 1,
+    "independentCount": 13,
+    "label": "Corroborated by 13 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:00:16Z",
+   "updated": "2026-12-25T09:58:12Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
+  },
+  {
    "key": "ce6ed26c22",
    "eventId": "ce6ed26c22",
    "title": "Iranians stranded after Thailand halts flights by US-sanctioned Mahan Air",
@@ -64,38 +98,35 @@
    "url": "https://www.iranintl.com/en/202612253557"
   },
   {
-   "key": "c1630958c6",
-   "eventId": "c1630958c6",
-   "title": "Explosion involving Kataib Hezbollah vehicles kills five in Iraq",
-   "theatre": "iraq",
+   "key": "b383a487cb",
+   "eventId": "b383a487cb",
+   "title": "Israel continues strikes in south Lebanon on Christmas Day",
+   "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
-    "IQ",
-    "IR",
-    "LB",
-    "OM"
+    "IL",
+    "LB"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 15,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "The Jerusalem Post"
+     "L'Orient Today"
     ],
-    "outlets": 15,
-    "origins": 1,
-    "independentCount": 12,
-    "label": "Corroborated by 12 newsrooms"
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T19:00:16Z",
-   "updated": "2026-12-25T09:55:05Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T09:52:59Z",
+   "updated": "2026-12-25T09:52:59Z",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSXluZ1NTSDhHMFBlbkkydTJmdld6TGNzTV9Ic1BUOEJZUmlMbWM2Q29BV3BKcGZDWWhkRWtzUnJ0MVFZRzl4Yk5XcXlpQXc4YmllMEszXzhBeGFRNW0tQ3ZMV1F5ZDRGYkZfVHNscDg2VS1Mby1Nd1pvTXotZWFTckpBYzMzcml4SURmSU1LTHRIS2FpcGZmb2E4R2dQMk1yV0Y3WWJMZWV3WWRLLTl3eQ?oc=5"
   },
   {
    "key": "f089590f27",
@@ -904,37 +935,6 @@
    "first": "2026-12-24T09:44:06Z",
    "updated": "2026-12-24T13:14:33Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
-  },
-  {
-   "key": "e479f2f951",
-   "eventId": "e479f2f951",
-   "title": "Yemen : Saudi-Led Coalition Intercepts Houthi Ballistic Missile Targeting Eastern Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T11:58:18Z",
-   "updated": "2026-12-24T11:58:18Z",
-   "url": "https://yemenonline.info/special-reports/14976"
   }
  ]
 }
