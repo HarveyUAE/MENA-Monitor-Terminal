@@ -103,12 +103,19 @@ def advice_checks(data, names):
     return {name: max((c[key].get("checkedAt") or "" for c in data["countries"].values() if c.get(key)), default="") for key, name in names.items()}
 
 
+def opec_ahead(calendar):
+    """OPEC's site has refused our reads since 30 November 2026, and it names one meeting at a time, months ahead. While the
+    meeting we hold is still to come the page is right, so the refusal is a notice; once it has passed it is an incident."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    return any(str(item.get("id")).startswith("opec-") and str(item.get("date")) >= today for item in calendar.get("items") or [])
+
+
 # A file stays fresh while any one of its sources answers, so each source is also held to its own limit.
 SOURCES = (
     ("situation.json", lambda d: {k: s.get("lastSuccessAt") for k, s in (d.get("sources") or {}).items()}, 24),
     ("signals.json", lambda d: {f"{s.get('name')} {s.get('kind') or ''}".strip(): s.get("checked") for s in d.get("sources") or []}, 48),
     # A calendar source keeps the time of its last good read while it is failing.
-    ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items()}, 72),
+    ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items() if k != "opec" or not opec_ahead(d)}, 72),
     ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),
     # Each source's newest check: the file's own time moves while only one of them answers.
     ("travel-advice.json", lambda d: advice_checks(d, {"us": "US travel advice", "uk": "UK travel advice", "de": "Germany's travel advice",
@@ -144,6 +151,7 @@ CONTENT = (
     ("portwatch.json", lambda d: {f"{name}, newest day": (d.get(key) or {}).get("through") for key, name in TRACKED.items()}, 5, True),
     ("commodities.json", lambda d: readings(d, False), 12, True),
     ("commodities.json", lambda d: readings(d, True), 80, True),   # dated on the first of the month they cover
+    ("calendar.json", lambda d: {"opec, held date still to come": d["sources"]["opec"]["checkedAt"]} if opec_ahead(d) else {}, 3, False),
     ("research.json", lambda d: {f"{org}, newest publication": day for org, day in newest_by(d.get("items"), "org", "date").items()}, 45, False),
 )
 EARLY = .8   # say so before a limit is reached, while there is time to look

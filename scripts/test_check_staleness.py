@@ -357,3 +357,12 @@ def test_an_empty_ai_account_is_named_until_a_reply_comes_back(tmp_path):
     write(usage / "story_notes.json", {"lastReply": stamp(timedelta(hours=1))})
     assert cs.credit_checks(tmp_path) == []
     assert cs.credit_checks(tmp_path / "none") == []
+
+
+def test_a_refusing_opec_is_an_incident_only_once_its_held_meeting_has_passed(tmp_path):
+    calendar = lambda day: {"sources": {"opec": {"checkedAt": stamp(timedelta(days=25))}}, "items": [{"id": "opec-ministerial-43", "date": day}]}
+    notices = []
+    write(tmp_path / "calendar.json", calendar("2999-06-06"))
+    assert cs.source_checks(tmp_path, NOW, notices) == [] and "opec, held date" in notices[0]
+    write(tmp_path / "calendar.json", calendar("2020-06-06"))
+    assert "source opec (" in cs.source_checks(tmp_path, NOW)[0]
