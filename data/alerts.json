@@ -1,6 +1,75 @@
 {
- "generated": "2026-12-25T22:16:08Z",
+ "generated": "2026-12-25T22:31:15Z",
  "alerts": [
+  {
+   "key": "d10fb1305e",
+   "eventId": "d10fb1305e",
+   "title": "Iran says 2 tankers hit mines, catch fire west of Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post",
+     "Rudaw"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T13:07:02Z",
+   "updated": "2026-12-25T22:26:26Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-tankers-hit-mines-catch-fire-west-of-strait-of-hormuz/4171412"
+  },
+  {
+   "key": "e02972201f",
+   "eventId": "edb8727c1d",
+   "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "AE",
+    "SA",
+    "BH"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 14,
+    "origins": 0,
+    "speaker": "Kuwait",
+    "independentCount": 11,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T18:39:30Z",
+   "updated": "2026-12-25T22:16:33Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
+  },
   {
    "key": "e32f7a7c06",
    "eventId": "e32f7a7c06",
@@ -96,41 +165,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8xZGdzSGdpREZJdDhSdXJNczVORjVoUm5WcEJoS1FPcDFlcmg1U1FGV0ZscHAxS01VaXI3WGktcHFmYVc0Tll6Wk5oOV8zZm9aNXZKaVlB?oc=5"
   },
   {
-   "key": "e02972201f",
-   "eventId": "edb8727c1d",
-   "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "AE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 14,
-    "origins": 0,
-    "speaker": "Kuwait",
-    "independentCount": 11,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T18:39:30Z",
-   "updated": "2026-12-25T21:18:02Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
-  },
-  {
    "key": "bbb7f2fa10",
    "eventId": "bbb7f2fa10",
    "title": "Bangladesh Pushes Morocco Trade Deal to Reach African, European Markets",
@@ -159,39 +193,6 @@
    "first": "2026-12-25T21:11:15Z",
    "updated": "2026-12-25T21:11:15Z",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWnJxdnVYZjVNTXhSVi1VNkhZamh1ck1mMzZ0Y3M5RmFmWTh3WFpreHpRRVpiNVFmcE5PbVpOOVBwb0tZaGpoNUhsaWx3aFE0OXZuc0xHY3ZLaGM0b1VqeXo0ejZhVWFCNk40WDRkUGZvYUlYX1Y2SEZ2cWItVE9GV1NZS2JTNFBEdjlZMTF0S2dDOU14Y3ZvOERPMGUzWFNmd1Z5NzE3QzdQZXBjbFpQeUxmczBvUlVoQ0JZ?oc=5"
-  },
-  {
-   "key": "d10fb1305e",
-   "eventId": "d10fb1305e",
-   "title": "Iran says 2 tankers hit mines, catch fire west of Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post",
-     "Rudaw"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T13:07:02Z",
-   "updated": "2026-12-25T20:50:12Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-tankers-hit-mines-catch-fire-west-of-strait-of-hormuz/4171412"
   },
   {
    "key": "b9c2612659",
@@ -665,39 +666,6 @@
    "url": "https://www.newarab.com/news/iraqis-protest-outside-iran-embassy-over-attacks-tankers"
   },
   {
-   "key": "1d2dc7e95b",
-   "eventId": "c1630958c6",
-   "title": "Explosion involving Kataib Hezbollah vehicles kills five in Iraq",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The National"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T19:51:46Z",
-   "updated": "2026-12-25T11:15:53Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
-  },
-  {
    "key": "221f99d58e",
    "eventId": "221f99d58e",
    "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
@@ -884,6 +852,37 @@
    "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://yemenonline.info/gulf-news/14987"
+  },
+  {
+   "key": "1ea8afa027",
+   "eventId": "1ea8afa027",
+   "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-24T20:40:16Z",
+   "url": "https://www.jpost.com/middle-east/article-919326"
   },
   {
    "key": "0acd1b8a61",
