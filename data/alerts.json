@@ -1,6 +1,101 @@
 {
- "generated": "2026-12-25T07:46:30Z",
+ "generated": "2026-12-25T08:01:10Z",
  "alerts": [
+  {
+   "key": "310c8998df",
+   "eventId": "310c8998df",
+   "title": "Saudi-led coalition says it destroyed Houthi drone heading towards Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Yemen Online"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 2,
+    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T10:53:02Z",
+   "updated": "2026-12-25T07:57:18Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-25-2026"
+  },
+  {
+   "key": "9527876099",
+   "eventId": "9527876099",
+   "title": "Beyond trade: How education is shaping the future of UAE-China diplomatic relations",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "CN",
+    "AE",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-25T07:00:00Z",
+   "updated": "2026-12-25T07:52:18Z",
+   "url": "https://gulfnews.com/uae/beyond-trade-how-education-is-shaping-the-future-of-uae-china-diplomatic-relations-1.500795382"
+  },
+  {
+   "key": "9ad7e71336",
+   "eventId": "9ad7e71336",
+   "title": "Despite Geopolitical Challenges, Saudi Exports Continue Flowing to Global Markets",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T07:50:02Z",
+   "updated": "2026-12-25T07:50:02Z",
+   "url": "https://english.aawsat.com/node/5356716"
+  },
   {
    "key": "72a8d430ef",
    "eventId": "72a8d430ef",
@@ -93,37 +188,6 @@
    "url": "https://en.mehrnews.com/news/250339/IRGC-spokesman-mocks-US-over-loss-of-61st-MQ-9-drone"
   },
   {
-   "key": "9527876099",
-   "eventId": "9527876099",
-   "title": "Beyond trade: How education is shaping the future of UAE-China diplomatic relations",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "AE",
-    "CN"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T07:00:00Z",
-   "updated": "2026-12-25T07:00:00Z",
-   "url": "https://gulfnews.com/uae/beyond-trade-how-education-is-shaping-the-future-of-uae-china-diplomatic-relations-1.500795382"
-  },
-  {
    "key": "ce20c2c061",
    "eventId": "ce20c2c061",
    "title": "Iran’s IRGC threatens to cripple Middle East oil, gas production in Christmas message",
@@ -152,66 +216,6 @@
    "first": "2026-12-25T06:50:35Z",
    "updated": "2026-12-25T06:50:35Z",
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12WU1vZTNWWHhud2hkOE5SYi1kR2NiSy1ZMFItV1ZVRVFwSUp3LUVveV9CWWtGZE5Ga0hFRXhQdVRfc3FITmIwWENhclBpTGVQTUpmV19EY2E3NFZoU0R0U1dhSQ?oc=5"
-  },
-  {
-   "key": "310c8998df",
-   "eventId": "310c8998df",
-   "title": "Attacks by Yemen's Houthis injure civilians in Taiz as clashes continue with Saudi-led coalition",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T10:53:02Z",
-   "updated": "2026-12-25T06:46:32Z",
-   "url": "https://www.middleeasteye.net/news/attacks-yemen-houthis-injure-civilians-taiz-clashes-continue-saudi-led-coalition"
-  },
-  {
-   "key": "e1928537a9",
-   "eventId": "e1928537a9",
-   "title": "Two more violating tankers catch fire in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-25T05:54:43Z",
-   "updated": "2026-12-25T06:44:29Z",
-   "url": "https://en.mehrnews.com/news/250337/Two-more-violating-tankers-catch-fire-in-Strait-of-Hormuz"
   },
   {
    "key": "b22756cb77",
@@ -309,7 +313,7 @@
   {
    "key": "1e949364b3",
    "eventId": "1e949364b3",
-   "title": "Two Indian sailors missing after tanker struck off Oman: Minister",
+   "title": "2 Indian sailors missing after tanker struck off Oman: minister",
    "theatre": "hormuz",
    "tag": "Conflict",
    "countries": [
@@ -323,24 +327,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 16,
+    "newsrooms": 15,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 17,
+    "outlets": 16,
     "origins": 0,
-    "independentCount": 14,
-    "label": "Corroborated by 14 newsrooms"
+    "independentCount": 13,
+    "label": "Corroborated by 13 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T12:39:54Z",
    "updated": "2026-12-25T06:12:48Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-25-2026"
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSml1MG04WkZ0WGZXZUJHVTBaQWJKUlBNTFNZQ01CcG9BWGN0M3pZSkZvTEpFcmN4bUgycUV6ZzBDZmdqQTZCc1EyWTctdDRVOTRuVVB3ZlpBRGl1NDhIRVg2dzF2QkJqN1UySjVQVTkydkFlMmxxMThlTWdBdl94dG1Xb0tZVGl4M2NLYzlIdzd3ZXZPM3o4bVVVVzI2LVNveVQ4aFl6TnNlU2c?oc=5"
   },
   {
    "key": "1b7006e62a",
@@ -375,37 +379,6 @@
    "url": "https://shafaq.com/en/Iraq/Al-Sadr-rebukes-Iran-over-strikes-on-Iraqi-vessels"
   },
   {
-   "key": "f9edd0964b",
-   "eventId": "f9edd0964b",
-   "title": "Simultaneous Houthi Attacks Thwarted on Multiple Taiz Fronts",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T14:33:07Z",
-   "updated": "2026-12-25T05:53:22Z",
-   "url": "https://english.aawsat.com/node/5356688"
-  },
-  {
    "key": "21948a84fc",
    "eventId": "21948a84fc",
    "title": "Five Killed in Iraq Kataib Hezbollah Incident, Cause Disputed",
@@ -437,6 +410,38 @@
    "first": "2026-12-24T19:36:19Z",
    "updated": "2026-12-25T05:28:47Z",
    "url": "https://english.aawsat.com/node/5356683"
+  },
+  {
+   "key": "8fb34e9c3a",
+   "eventId": "8fb34e9c3a",
+   "title": "Iran: 12 vessels hit mines near Hormuz in 2 days",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T19:05:12Z",
+   "updated": "2026-12-25T00:00:00Z",
+   "url": "https://shafaq.com/en/World/Iran-12-vessels-hit-mines-near-Hormuz-in-2-days"
   },
   {
    "key": "0c5d323891",
@@ -686,36 +691,6 @@
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5"
   },
   {
-   "key": "8fb34e9c3a",
-   "eventId": "8fb34e9c3a",
-   "title": "Iran: 12 vessels hit mines near Hormuz in 2 days",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T19:05:12Z",
-   "updated": "2026-12-24T19:05:12Z",
-   "url": "https://shafaq.com/en/World/Iran-12-vessels-hit-mines-near-Hormuz-in-2-days"
-  },
-  {
    "key": "8e15d739c0",
    "eventId": "8e15d739c0",
    "title": "Fourth oil tanker attacked off Iraq’s Basra coast",
@@ -868,6 +843,37 @@
    "first": "2026-12-24T15:33:01Z",
    "updated": "2026-12-24T15:33:01Z",
    "url": "https://gulfnews.com/world/mena/uae-residents-update-middle-east-tensions-oman-tanker-strikes-and-latest-saudi-travel-updates-1.500795435"
+  },
+  {
+   "key": "f9edd0964b",
+   "eventId": "f9edd0964b",
+   "title": "Yemeni army claims 140 Houthis killed in Taiz battles",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Yemeni army",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T14:33:07Z",
+   "updated": "2026-12-24T14:33:07Z",
+   "url": "https://shafaq.com/en/World/Yemeni-army-claims-140-Houthis-killed-in-Taiz-battles"
   },
   {
    "key": "d4376279ee",
