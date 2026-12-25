@@ -36,6 +36,12 @@ KEEP_DAYS = 4           # notes older than this are dropped (stories leave the w
 RETRY_AFTER = timedelta(hours=6)
 NO_REPLY_RETRY = timedelta(hours=1)   # no model answered, which says nothing about the story
 MAX_ATTEMPTS = 2
+# Every new report rewrites a story's note: on 23 and 24 December 2026 that was 2,030 notes in 354 calls, one story 31 times. These
+# three limits bring the same two days to about 800 notes in 127 calls, and the first 12 stories have a current note 90% of the time.
+TOP_STORIES = 30                      # of some 160 ranked stories; the rest show the publisher's own summary
+MIN_BATCH = 6                         # stories waiting before a call is worth making
+MAX_WAIT = timedelta(minutes=45)      # or one of them has waited this long
+URGENT_RANK, URGENT_SEVERITY = 10, 5  # or one of the gravest is near the top
 REPORTS_PER_STORY = 4
 THEATRES = ("hormuz", "iran", "redsea", "levant", "lebanon", "sudan", "iraq", "turkey",
             "gulf", "libya", "nile")
@@ -118,6 +124,7 @@ def load_store(path=NOTES_PATH):
         return empty_store()
     store.setdefault("notes", {})
     store.setdefault("failed", {})
+    store.setdefault("waiting", {})
     return store
 
 
@@ -289,14 +296,29 @@ def draft(batch, models):
     return {event["key"]: valid_note(rows.get(sid), event, reports) for sid, (event, reports) in ids.items()}, model
 
 
+def worth_a_call(todo, rank, store, now):
+    """Whether to ask now or let more stories gather. store["waiting"] keeps when each story began to wait."""
+    waiting = store.get("waiting") or {}
+    since = {event["key"]: waiting.get(event["key"]) or iso(now) for event, _ in todo}
+    ready = bool(todo) and (
+        len(todo) >= MIN_BATCH
+        or any(now - (parse_time(at) or now) >= MAX_WAIT for at in since.values())
+        or any(rank[event["key"]] < URGENT_RANK and (event.get("severity") or 0) >= URGENT_SEVERITY for event, _ in todo))
+    store["waiting"] = {} if ready else since
+    return ready
+
+
 def write_notes(feed, store, models, now, max_calls=MAX_CALLS, budget=BUDGET_SECONDS):
     """Draft notes for stories that have none yet, then for those written under earlier instructions. Returns
     (written, attempted)."""
     current = prepare(feed, store)
     if not models or not getattr(models, "available", False):
         return 0, 0
-    todo = [(event, reports) for event, reports, _ in current
+    rank = {event["key"]: place for place, (event, _, _) in enumerate(current)}   # the feed lists stories by rank
+    todo = [(event, reports) for event, reports, _ in current[:TOP_STORIES]
             if store["notes"].get(event["key"], {}).get("method") != METHOD and due(event, store, now)]
+    if not worth_a_call(todo, rank, store, now):
+        return 0, 0
     # The biggest and most severe stories first, then the newest.
     todo.sort(key=lambda pair: str(pair[0].get("last") or ""), reverse=True)
     todo.sort(key=lambda pair: (pair[0]["key"] in store["notes"], -(pair[0].get("severity") or 0), -(pair[0].get("size") or 0)))

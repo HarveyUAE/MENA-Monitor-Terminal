@@ -31,7 +31,12 @@ import theatre_levels as levels
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "facts.json"
 VERSION = 1
-MIN_INTERVAL = timedelta(hours=1, minutes=45)   # every second hourly run
+MIN_INTERVAL = timedelta(hours=1, minutes=45)   # every second hourly run, when the news calls for it
+QUIET_INTERVAL = timedelta(hours=3, minutes=45)   # otherwise every fourth, so a list never outlives FRESH
+GRAVE, GRAVE_REPORTS = 4, 4      # this many new reports of severity 4 or 5 call for a new list
+TURN = re.compile(r"\b(?:correct(?:s|ed|ion)|retract\w*|den(?:y|ies|ied)|not struck|reopen\w*|resum\w+|ceasefire|truce|halt(?:s|ed)?|"
+                  r"suspend\w*|lift(?:s|ed)?|postpon\w*|cancel\w*|call(?:s|ed) off|ends?|ended|sank|sinks)\b", re.I)
+TURNS = 3                        # or this many new reports that something ended, reopened or was corrected
 FRESH = timedelta(hours=5)       # an older list is not given to the writers
 PER_THEATRE = 14                 # reports shown for each theatre
 MAX_FACTS = 24
@@ -436,6 +441,13 @@ def verify(models, items, reports, store, theatres=None):
 
 # ---------- the hourly run ----------
 
+def moved(rows, made):
+    """Whether the news since the last list is enough to make a new one before QUIET_INTERVAL has passed."""
+    fresh = [r for r in rows if (parse_time(r.get("publishedAt")) or made) > made]
+    return (sum((r.get("severity") or 0) >= GRAVE for r in fresh) >= GRAVE_REPORTS
+            or sum((r.get("severity") or 0) >= 3 and bool(TURN.search(r["title"])) for r in fresh) >= TURNS)
+
+
 def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
     data_dir = Path(data_dir)
     store, path = load(data_dir), data_dir / OUTPUT
@@ -447,6 +459,8 @@ def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
                                              load_json(data_dir / "situation.json", {}), holds, now))
     if not rows:
         return "no recent reports"
+    if not force and made and timedelta(0) <= now - made < QUIET_INTERVAL and not moved(rows, made):
+        return "nothing much has changed"
     text, model = models.complete(facts_prompt(rows, store.get("facts") or [], now), max_tokens=16000, task="analysis")
     facts, refused = read_facts(extract_json(text).get("facts"), rows, store.get("facts") or [], now)
     for line in refused[:10]:

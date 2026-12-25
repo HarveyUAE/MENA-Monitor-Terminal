@@ -48,6 +48,7 @@ concurrency:
 
 env:
   AI_USAGE_DIR: data/ai-usage
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD }}  # optional; scripts/ai_usage.py has the default
 
 jobs:
   headlines:

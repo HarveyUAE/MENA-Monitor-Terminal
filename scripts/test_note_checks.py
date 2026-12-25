@@ -1,5 +1,7 @@
 import copy
 import json
+
+import pytest
 from datetime import timedelta
 
 import note_checks as nc
@@ -7,6 +9,11 @@ import story_notes as sn
 from test_story_notes import NOW, FakeModels, feed
 
 QUOTE = "A fire broke out after 2 projectiles hit the ship"
+
+
+@pytest.fixture(autouse=True)
+def ask_at_once(monkeypatch):
+    monkeypatch.setattr(sn, "MIN_BATCH", 1)
 
 
 def written():

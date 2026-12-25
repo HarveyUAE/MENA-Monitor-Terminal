@@ -215,6 +215,10 @@ class Models:
         if self.no_credit:
             errors.append(self.no_credit)
             return None
+        if reason := ai_usage.over_limit():   # the backup provider, on its own account, may still answer
+            errors.append(f"Gemini: {reason}")
+            print(f"::notice title=Daily AI limit::{reason}")
+            return None
         effort, seconds, thinking = TASKS[task]
         queue = [(model, "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort)
                  for model in sorted(self.gemini_models, key=self.demoted.__contains__)]

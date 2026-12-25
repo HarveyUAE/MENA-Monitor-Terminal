@@ -8,6 +8,16 @@ import story_notes as sn
 NOW = datetime(2026, 12, 21, 6, 0, tzinfo=timezone.utc)
 
 
+BATCHING = {"test_a_call_waits_for_a_batch_an_age_or_a_grave_story", "test_the_wait_survives_saving_and_only_top_stories_are_sent"}
+
+
+@pytest.fixture(autouse=True)
+def ask_at_once(request, monkeypatch):
+    """Most tests are about the notes, not about when a call is worth making."""
+    if request.node.name not in BATCHING:
+        monkeypatch.setattr(sn, "MIN_BATCH", 1)
+
+
 def feed():
     return {
         "events": [
@@ -323,3 +333,36 @@ def test_a_note_keyed_with_the_prompt_is_kept_and_rekeyed():
         note.pop("method")
         note["inputRevision"] = sn.input_revision(event, reports, sn.PROMPT)
     assert sn.attach(feed(), store) == 2 and sn.write_notes(feed(), store, FakeModels(), NOW) == (0, 0)
+
+
+def many(count, severity=3):
+    items = [{"url": f"https://gulfnews.com/{i}", "eventKey": f"key{i:07}", "title": f"Port story number {i} in Oman", "source": "Gulf News",
+              "label": "regional", "t": "2026-12-21T02:00:00Z", "tag": "Shipping", "theatre": "gulf"} for i in range(count)]
+    events = [{"key": r["eventKey"], "title": r["title"], "theatre": "gulf", "tag": "Shipping", "severity": severity, "size": 1,
+               "last": r["t"], "items": [r["url"]]} for r in items]
+    return {"events": events, "items": items}
+
+
+def test_a_call_waits_for_a_batch_an_age_or_a_grave_story():
+    store, models = sn.empty_store(), FakeModels(replies={})
+    assert sn.write_notes(many(2), store, models, NOW) == (0, 0) and not models.prompts
+    assert sn.write_notes(many(2), store, models, NOW + timedelta(minutes=30)) == (0, 0)
+    sn.write_notes(many(2), store, models, NOW + timedelta(minutes=46))
+    assert len(models.prompts) == 1 and store["waiting"] == {}
+    sn.write_notes(many(sn.MIN_BATCH), sn.empty_store(), models, NOW)
+    assert len(models.prompts) == 2
+    sn.write_notes(many(1, severity=5), sn.empty_store(), models, NOW)
+    assert len(models.prompts) == 3
+
+
+def test_the_wait_survives_saving_and_only_top_stories_are_sent(tmp_path):
+    store, models, path = sn.empty_store(), FakeModels(replies={}), tmp_path / "notes.json"
+    sn.write_notes(many(2), store, models, NOW)
+    path.write_text(json.dumps(store))
+    store = sn.load_store(path)
+    sn.write_notes(many(2), store, models, NOW + timedelta(minutes=46))
+    assert len(models.prompts) == 1
+    models = FakeModels(replies={})
+    _, attempted = sn.write_notes(many(sn.TOP_STORIES + 20), sn.empty_store(), models, NOW)
+    assert attempted == sn.TOP_STORIES
+    assert not any(f"number {sn.TOP_STORIES} " in p for p in models.prompts)

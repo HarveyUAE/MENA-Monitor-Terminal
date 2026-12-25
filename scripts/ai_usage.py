@@ -16,6 +16,12 @@ import atomic_io
 
 ROOT = Path(__file__).resolve().parents[1]
 KEEP_DAYS = 35
+# US dollars for a million tokens in and out at Gemini Helium's list price (21 December 2026); Flex is half. A dearer model is
+# counted at twice that. It is an estimate to steer by, not the bill, which can be lower while a discount runs.
+PRICE = (1.50, 7.50)
+DAILY_USD = 10.0       # the repository variable AI_DAILY_USD changes it; 0 turns the limit off
+ROUTINE_SHARE = 0.75   # frequent small jobs stop here, so the brief, levels and reviews can still run
+ROUTINE = {"story_notes", "note_checks", "note_conflicts", "facts", "ai_drafts"}
 
 
 def edit(change, now=None):
@@ -57,6 +63,49 @@ def record(task, model, tier, usage, now=None):
     edit(change, now)
 
 
+def cost(model, tier, row):
+    if tier == "openrouter":   # another account
+        return 0.0
+    rate = (0.5 if tier == "flex" else 1) * (2 if "pro" in model else 1)
+    return rate * (row.get("in", 0) * PRICE[0] + row.get("out", 0) * PRICE[1]) / 1e6
+
+
+def spent(folder, day):
+    """Estimated dollars billed by every job on one UTC day. A file that cannot be read counts as nothing."""
+    total = 0.0
+    for path in Path(folder).glob("*.json"):
+        try:
+            for name, row in json.loads(path.read_text(encoding="utf-8"))["days"].get(day, {}).items():
+                _, model, tier = name.split("|")
+                total += cost(model, tier, row)
+        except (OSError, ValueError, KeyError, AttributeError, TypeError):
+            continue
+    return total
+
+
+def over_limit(now=None):
+    """Why this job may not call Gemini any more today, or an empty string."""
+    folder = os.environ.get("AI_USAGE_DIR", "").strip()
+    try:
+        limit = float(os.environ.get("AI_DAILY_USD", "").strip() or DAILY_USD)
+    except ValueError:
+        limit = DAILY_USD
+    if not folder or not limit > 0:
+        return ""
+    now = now or datetime.now(timezone.utc)
+    allowed = limit * (ROUTINE_SHARE if Path(sys.argv[0]).stem in ROUTINE else 1)
+    used = spent(folder, now.strftime("%Y-%m-%d"))
+    if used < allowed:
+        return ""
+
+    def change(store, now):
+        if store.get("limitedOn") == now.strftime("%Y-%m-%d"):
+            return False
+        store["limitedOn"] = now.strftime("%Y-%m-%d")
+    edit(change, now)
+    return f"daily AI limit reached: about ${used:.2f} of ${allowed:.2f} for this job"
+
+
 def totals(folder, since):
     out = {}
     for path in sorted(Path(folder).glob("*.json")):
@@ -72,3 +121,6 @@ if __name__ == "__main__":
     print(f"Since {week}\n{'script':20}{'work':10}{'model':26}{'tier':10}{'calls':>7}{'in':>12}{'out':>12}")
     for (script, task, model, tier), n in sorted(totals(ROOT / "data/ai-usage", week).items(), key=lambda x: -x[1]["out"]):
         print(f"{script:20}{task:10}{model:26}{tier:10}{n['calls']:>7}{n['in']:>12}{n['out']:>12}")
+    for back in range(7):
+        day = (datetime.now(timezone.utc) - timedelta(days=back)).strftime("%Y-%m-%d")
+        print(f"{day}  about ${spent(ROOT / 'data/ai-usage', day):.2f}")

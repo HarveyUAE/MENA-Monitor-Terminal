@@ -158,6 +158,7 @@ def test_an_old_list_is_not_given_to_the_writers(tmp_path):
 
 def test_a_run_lists_facts_and_compares_every_published_text(tmp_path, monkeypatch):
     monkeypatch.setattr(facts, "MIN_FACTS", 1)
+    monkeypatch.setattr(facts, "moved", lambda *_: True)
     monkeypatch.setattr(facts.levels, "gather_evidence", lambda *_: {"hormuz": ROWS})
     (tmp_path / "desk.json").write_text(json.dumps(desk()))
 
@@ -318,3 +319,26 @@ def test_the_second_reading_also_sets_the_lines_against_each_other():
     items = [("P1", "Two tankers were hit off Basra on 23 December.", [1]), ("P2", "Three tankers were hit off Basra on 23 December.", [2])]
     prompt = facts.verify_prompt(items, [row(1, "Two tankers hit"), row(2, "Three tankers hit")], {}, None)
     assert items[0][1] in prompt and items[1][1] in prompt and "than a different line here for the same event" in prompt
+
+
+def test_a_quiet_stretch_makes_no_new_list_but_never_lets_one_run_out(tmp_path, monkeypatch):
+    made = NOW - timedelta(hours=2)
+
+    def row(n, severity, title="Tanker hit off Oman", hours=1):
+        return {"title": f"{title} {n}", "severity": severity, "publishedAt": facts.iso(NOW - timedelta(hours=hours))}
+    assert not facts.moved([row(n, 3) for n in range(20)], made)
+    assert not facts.moved([row(n, 5, hours=9) for n in range(20)], made), "reports the last list had already"
+    assert facts.moved([row(n, 4) for n in range(facts.GRAVE_REPORTS)], made)
+    assert facts.moved([row(n, 3, "Port reopens after truce") for n in range(facts.TURNS)], made)
+
+    class Never:
+        def complete(self, *_, **__):
+            raise AssertionError("no model should be asked")
+    monkeypatch.setattr(facts.levels, "gather_evidence", lambda *_: {"hormuz": ROWS})
+    monkeypatch.setattr(facts, "moved", lambda *_: False)
+    (tmp_path / "facts.json").write_text(json.dumps({**store(rows=[]), "generatedAt": facts.iso(made)}))
+    assert facts.run(Never(), NOW, tmp_path) == "nothing much has changed"
+    with pytest.raises(AssertionError, match="no model"):
+        facts.run(Never(), NOW + timedelta(hours=1, minutes=46), tmp_path)
+    # Runs come hourly, so the next one after QUIET_INTERVAL is still inside FRESH.
+    assert facts.QUIET_INTERVAL + timedelta(hours=1) < facts.FRESH

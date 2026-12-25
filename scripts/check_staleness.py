@@ -212,6 +212,18 @@ def credit_checks(data):
             "Add credits at https://aistudio.google.com/projects. Briefs, facts, notes and theatre reviews resume by themselves"]
 
 
+def limit_checks(data, now):
+    """The daily limit on AI spending was reached today, which is why some texts wait until midnight UTC."""
+    held = []
+    for path in sorted((data / "ai-usage").glob("*.json")):
+        try:
+            if json.loads(path.read_text(encoding="utf8")).get("limitedOn") == now.strftime("%Y-%m-%d"):
+                held.append(path.stem)
+        except (OSError, ValueError, AttributeError):
+            continue
+    return [f"Daily AI limit reached today: {', '.join(held)} wait until 00:00 UTC. The repository variable AI_DAILY_USD changes the limit"] if held else []
+
+
 def silent_feeds(data, now):
     """Notices for news feeds that look healthy and are not: one that answers but has published nothing for a month (a feed
     the publisher has abandoned), and one refused for a week that has no working backup. The wire carries on without them,
@@ -358,7 +370,7 @@ def main(now=None):
         if (data / file).exists():
             problem = check(f"data/{file}", data / file, keys, limit, now)
             problems += [problem] if problem else []
-    early = []
+    early = limit_checks(data, now)
     problems += source_checks(data, now, early)
     for notice in early:
         print(f"::warning title=Close to its limit, or quiet::{notice}")
