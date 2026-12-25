@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import http.client
 import json
+import math
 import os
 import re
 import sys
@@ -146,6 +147,31 @@ def ofac_rows(body):
     return [entry for entry in entries if entry]
 
 
+# Each sea UKMTO names, as [south, west, north, east]. Its coordinates are typed by hand: notice 261 of 2026, 7 miles off Khor
+# Fakkan, was given 65.48E for 56.48E. A position outside the sea in the same notice is not used.
+UKMTO_SEAS = (
+    (re.compile(r"\bhormuz\b", re.I), (25, 54.8, 27.6, 57.6)),
+    (re.compile(r"\bgulf of oman\b", re.I), (22, 56, 26.4, 62)),
+    (re.compile(r"\b(?:arabian|persian) gulf\b", re.I), (23.5, 47.5, 30.7, 56.7)),
+    (re.compile(r"\bbab[ -]?(?:el|al)[ -]man[dt]\w+", re.I), (11.3, 42, 14.2, 44.8)),
+    (re.compile(r"\bred sea\b", re.I), (12.2, 32.2, 30.2, 44)),
+    (re.compile(r"\bgulf of aden\b", re.I), (10.2, 42.8, 16, 55)),
+    (re.compile(r"\barabian sea\b", re.I), (5, 50, 26, 75)),
+    (re.compile(r"\b(?:indian ocean|somali\w*)\b", re.I), (-12, 39, 16, 80)),
+)
+
+
+def ukmto_position(record):
+    """The [longitude, latitude] UKMTO gives, to about 100 m, or None when it is missing or not in the sea the notice names."""
+    lat, lon = record.get("locationLatitude"), record.get("locationLongitude")
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in (lat, lon)):
+        return None
+    box = next((box for sea, box in UKMTO_SEAS if sea.search(str(record.get("place") or ""))), None)
+    if not box or not (box[0] <= lat <= box[2] and box[1] <= lon <= box[3]):
+        return None
+    return [round(lon, 3), round(lat, 3)]
+
+
 def ukmto_rows():
     documents = json.loads(fetch(UKMTO_FEED, timeout=12))
     if not isinstance(documents, list) or not any(isinstance(r,dict) and r.get("sitecoreId") and r.get("utcDateCreated") for r in documents):
@@ -173,6 +199,8 @@ def ukmto_rows():
             row["clockLabel"] = "Notice record created"
             observed = to_utc(record.get("utcDateOfIncident"))
             row["eventAt"] = iso(observed) if observed else None
+            if position := ukmto_position(record):
+                row["position"] = position
             if shown_number:
                 # UKMTO reissues a notice under the same number when it adds detail; each issue gets a new record key.
                 row["notice"] = f"ukmto:{shown_number.strip(' #')}:{created.year}"
