@@ -23,7 +23,7 @@
     if (!/^https:\/\//.test(url || "")) return node("span", text);
     return Object.assign(node("a", text), {href:url, target:"_blank", rel:"noopener noreferrer"});
   };
-  const CHANGE = {added:"Added", removed:"Removed", amended:"Program changed", dated:"Listed or updated"};
+  const CHANGE = {listed:"Listed", removed:"Removed", amended:"Program changed", edited:"Entry edited"};
   const TYPE = {individual:["person","people"], entity:["organization","organizations"], vessel:["ship","ships"], aircraft:["aircraft","aircraft"], unspecified:["name","names"]};
   const KIND = {threat:"Security", exercise:"Exercise or hazardous operations", hazard:"Navigation"};
   const name = code => { try { return country.of(code); } catch { return code; } };
@@ -37,17 +37,18 @@
     li.append(box);
     return li;
   }
-  function list(rows, more) {
+  function list(rows, label) {
     const out = document.createDocumentFragment(), first = node("ol");
     first.append(...rows.slice(0, SHOWN));
     out.append(first);
-    if (rows.length > SHOWN) {
-      const rest = node("details", "", "official-more"), ol = node("ol");
-      ol.append(...rows.slice(SHOWN));
-      rest.append(node("summary", more(rows.length - SHOWN)), ol);
-      out.append(rest);
-    }
+    if (rows.length > SHOWN) out.append(more(label(rows.length - SHOWN), rows.slice(SHOWN)));
     return out;
+  }
+  function more(label, rows) {
+    const box = node("details", "", "official-more"), ol = node("ol");
+    ol.append(...rows);
+    box.append(node("summary", label), ol);
+    return box;
   }
   const late = checkedAt => !(Date.now() - Date.parse(checkedAt) < 26 * HOUR);
 
@@ -55,14 +56,18 @@
     const card = node("section", "", "card");
     card.setAttribute("aria-labelledby", "officialSanctions");
     card.append(Object.assign(node("h2", "Sanctions list changes"), {id:"officialSanctions"}));
-    const rows = data.groups.map(g => {
+    const make = g => {
       const by = data.lists[g.list]?.by || g.list;
       const types = Object.entries(g.types).sort((a, b) => b[1] - a[1]).map(([t, n]) => n + " " + (TYPE[t] || TYPE.unspecified)[n === 1 ? 0 : 1]).join(", ");
       const places = Object.entries(g.countries).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c]) => name(c)).join(", ");
       const names = g.names.map(n => n.name).join("; ") + (g.count > g.names.length ? `; and ${g.count - g.names.length} more` : "");
       return row(by + (g.subject ? " · " + g.subject : ""), g.date, [CHANGE[g.op] || "Changed", types, places].filter(Boolean).join(" · "), node("p", names, "official-names"));
-    });
-    card.append(rows.length ? list(rows, n => `Show ${n} earlier`) : node("p", `No regional entries in the last ${data.days} days.`, "official-note"));
+    };
+    // An edit to an old entry is not a new listing, so it waits behind a tap.
+    const main = data.groups.filter(g => g.op !== "edited"), edits = data.groups.filter(g => g.op === "edited");
+    if (main.length) card.append(list(main.map(make), n => `Show ${n} earlier`));
+    else if (Object.values(data.lists).some(l => l.checkedAt)) card.append(node("p", `No new regional listings or removals in the last ${data.days} days.`, "official-note"));
+    if (edits.length) card.append(more(`Show edits to older entries (${edits.reduce((n, g) => n + g.count, 0)} names)`, edits.map(make)));
     const note = node("p", "", "official-note");
     note.append("Entries linked to the region. Check a name on the official list: ");
     const pages = new Map(Object.values(data.lists).map(l => [l.by, l.url]));
@@ -70,6 +75,8 @@
     note.append(".");
     const old = Object.values(data.lists).filter(l => late(l.checkedAt));
     if (old.length) note.append(node("span", " " + old.map(l => l.name + (l.checkedAt ? " last read " + when(l.checkedAt) : " not available")).join("; ") + ".", "official-stale"));
+    const held = Object.values(data.lists).filter(l => l.held);
+    if (held.length) note.append(node("span", " " + held.map(l => `${l.name}: ${l.held} removals are being confirmed`).join("; ") + ".", "official-stale"));
     card.append(note);
     return card;
   }
@@ -88,16 +95,17 @@
     const live = data.items.filter(i => !i.until || Date.parse(i.until) > Date.now());
     const make = i => row(i.areaName + " · " + KIND[i.kind], i.issuedAt, gist(i.text), node("p", i.id + (i.until ? " · Until " + when(i.until) : "") + "\n" + i.text, "official-text"));
     const main = live.filter(i => i.kind !== "hazard"), routine = live.filter(i => i.kind === "hazard");
-    card.append(main.length ? list(main.map(make), n => `Show ${n} more`) : node("p", "No security warnings in force.", "official-note"));
-    if (routine.length) {
-      const rest = node("details", "", "official-more"), ol = node("ol");
-      ol.append(...routine.map(make));
-      rest.append(node("summary", `Show ${routine.length} routine ${routine.length === 1 ? "notice" : "notices"}`), ol);
-      card.append(rest);
+    if (!data.checkedAt) {
+      const failed = node("p", "Warnings could not be read. Check the ", "official-note official-stale");
+      failed.append(link("official page", data.url), ".");
+      card.append(failed);
+      return card;
     }
+    card.append(main.length ? list(main.map(make), n => `Show ${n} more`) : node("p", "No security warnings in the last list read.", "official-note"));
+    if (routine.length) card.append(more(`Show ${routine.length} routine ${routine.length === 1 ? "notice" : "notices"}`, routine.map(make)));
     const note = node("p", "", "official-note");
-    note.append("In force, from the ", link(data.name, data.url), ". Not for navigation.");
-    if (late(data.checkedAt)) note.append(node("span", data.checkedAt ? " Last read " + when(data.checkedAt) + "." : " Not available.", "official-stale"));
+    note.append(`In force on ${when(data.asOf || data.checkedAt)}, from the `, link(data.name, data.url), ". Not for navigation.");
+    if (late(data.checkedAt)) note.append(node("span", " Last read " + when(data.checkedAt) + ".", "official-stale"));
     card.append(note);
     return card;
   }

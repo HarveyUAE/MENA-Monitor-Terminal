@@ -1,5 +1,7 @@
 # MENA Monitor
 
+> `third_party/worldmonitor` and `scripts/official_records.mjs`, which uses it, are under AGPL-3.0-only. See [its notice](third_party/worldmonitor/README.md).
+
 **Live site:** [harveyuae.github.io/MENA-Monitor-Terminal](https://harveyuae.github.io/MENA-Monitor-Terminal/)
 
 Geopolitical and market risk across 20 MENA economies and 11 active theatres — live headlines, maritime chokepoints, ICD-203 probabilistic scenarios, 20-country risk scorecards, where published views differ, Gulf markets, regulatory wires, and a 4-screen live TV watch wall in one zero-build web application.

@@ -137,6 +137,7 @@ export async function parseUnXmlStream(input, { maxBytes = UN_MAX_BYTES } = {}) 
       programs: [program],
       sourceLists: [UN_SOURCE],
       effectiveAt: String(effectiveMs),
+      ...(cur.listedAt ? { listedAt: String(cur.listedAt) } : {}), // MENA Monitor, 25 December 2026
       isNew: false,
       note,
       _aliases: aliases,
@@ -195,7 +196,7 @@ export async function parseUnXmlStream(input, { maxBytes = UN_MAX_BYTES } = {}) 
       case 'COMMENTS1': if (t) cur.comments = t; break;
       case 'LISTED_ON': {
         const ms = parseIsoDateMs(t);
-        if (ms > 0) cur.dates.push(ms);
+        if (ms > 0) { cur.dates.push(ms); cur.listedAt = ms; } // listedAt: MENA Monitor, 25 December 2026
         break;
       }
       case 'VALUE':

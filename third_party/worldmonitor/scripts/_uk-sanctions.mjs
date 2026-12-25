@@ -199,6 +199,7 @@ export async function parseUkXmlStream(input, { maxBytes = UK_MAX_BYTES } = {}) 
       programs: [program],
       sourceLists: [UK_SOURCE],
       effectiveAt: String(effectiveMs),
+      ...(cur.listedAt ? { listedAt: String(cur.listedAt) } : {}), // MENA Monitor, 25 December 2026
       isNew: false,
       note,
       ...(flag ? { _flagCode: flag.code, _flagName: flag.name } : {}),
@@ -256,6 +257,7 @@ export async function parseUkXmlStream(input, { maxBytes = UK_MAX_BYTES } = {}) 
       case 'DateDesignated':
       case 'LastUpdated': {
         const ms = parseUkDateMs(t);
+        if (ms > 0 && name === 'DateDesignated') cur.listedAt = ms; // MENA Monitor, 25 December 2026
         if (ms > 0) cur.dates.push(ms);
         break;
       }

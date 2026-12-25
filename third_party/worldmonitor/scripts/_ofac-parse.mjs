@@ -1,13 +1,14 @@
 // Extracted from World Monitor, scripts/seed-sanctions-pressure.mjs, commit b473c1aa5ecf196251d5b4bdd90e2ad8a0fecec8.
 // Copyright (C) 2024-2026 Elie Habib. Licensed under AGPL-3.0-only; see ../LICENSE.
-// Changed for MENA Monitor on 25 December 2026: only the OFAC parser and its helpers are kept, and the parser is exported.
+// Changed for MENA Monitor on 25 December 2026: only the OFAC parser and its helpers are kept,
+// the parser is exported, and the three programme codes that contain spaces are accepted.
 import sax from 'sax';
 import { aircraftRegistrationCountry } from './shared/aircraft-registration-country.mjs';
 import { countryNameToIso2, COUNTRY_NAME_TO_ISO2, normalizeCountryToken } from './shared/country-name-to-iso2.cjs';
 import { ofacRegistrationToIdentifier } from './_sema-sanctions.mjs';
 
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
-const PROGRAM_CODE_RE = /^[A-Z0-9][A-Z0-9-]{1,24}$/;
+const PROGRAM_CODE_RE = /^(?:[A-Z0-9][A-Z0-9-]{1,24}|CAATSA - [A-Z]+|SOUTH SUDAN)$/;
 
 function local(name) {
   const colon = name.indexOf(':');
