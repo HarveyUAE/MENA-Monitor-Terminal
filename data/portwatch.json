@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T13:55:02+00:00",
+  "checked": "2026-12-25T14:10:38+00:00",
   "ok": true,
   "crossings": {
     "source": "hormuz.data-tracking.net",
@@ -7,12 +7,12 @@
     "through": "2026-12-24",
     "prior": 204,
     "current": 160,
-    "checked": "2026-12-25T13:55:02+00:00",
+    "checked": "2026-12-25T14:10:38+00:00",
     "day": {
-      "total": 38,
-      "inbound": 21,
-      "outbound": 17,
-      "to": "2026-12-25T13:31:25+00:00"
+      "total": 41,
+      "inbound": 23,
+      "outbound": 18,
+      "to": "2026-12-25T14:01:18+00:00"
     }
   },
   "oilOut": {
@@ -104,6 +104,89 @@
   "babCrossings": {
     "through": "2026-12-24",
     "current": 360
+  },
+  "ports": {
+    "through": "2026-12-18",
+    "year": 2025,
+    "rows": [
+      {
+        "name": "Jebel Ali",
+        "group": "Inside Hormuz",
+        "current": 39,
+        "prior": 28,
+        "usual": 177
+      },
+      {
+        "name": "Dammam",
+        "group": "Inside Hormuz",
+        "current": 20,
+        "prior": 9,
+        "usual": 39
+      },
+      {
+        "name": "Hamad",
+        "group": "Inside Hormuz",
+        "current": 12,
+        "prior": 8,
+        "usual": 23
+      },
+      {
+        "name": "Ras Laffan",
+        "group": "Inside Hormuz",
+        "current": 8,
+        "prior": 1,
+        "usual": 33
+      },
+      {
+        "name": "Umm Qasr",
+        "group": "Inside Hormuz",
+        "current": 22,
+        "prior": 18,
+        "usual": 61
+      },
+      {
+        "name": "Bandar Abbas (Shahid Rajaee)",
+        "group": "Inside Hormuz",
+        "current": 2,
+        "prior": 3,
+        "usual": 20
+      },
+      {
+        "name": "Fujairah",
+        "group": "Outside Hormuz",
+        "current": 44,
+        "prior": 36,
+        "usual": 73
+      },
+      {
+        "name": "Khor Fakkan",
+        "group": "Outside Hormuz",
+        "current": 12,
+        "prior": 11,
+        "usual": 8
+      },
+      {
+        "name": "Sohar",
+        "group": "Outside Hormuz",
+        "current": 37,
+        "prior": 36,
+        "usual": 46
+      },
+      {
+        "name": "Salalah",
+        "group": "Outside Hormuz",
+        "current": 36,
+        "prior": 40,
+        "usual": 30
+      },
+      {
+        "name": "Jeddah",
+        "group": "Red Sea",
+        "current": 14,
+        "prior": 21,
+        "usual": 59
+      }
+    ]
   },
   "through": "2026-12-20",
   "rows": [
