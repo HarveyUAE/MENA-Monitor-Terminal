@@ -1,19 +1,60 @@
 {
  "version": 1,
- "checkedAt": "2026-12-25T04:00:39Z",
+ "checkedAt": "2026-12-25T05:32:07Z",
  "countries": {
   "AE": {
    "us": {
     "level": 3,
     "date": "2026-12-21",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/united-arab-emirates",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     1,
+     0
+    ],
+    "modified": 1794577135,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-11-13",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [
+     {
+      "kind": "Security alert",
+      "date": "2026-12-22",
+      "url": "https://ae.usembassy.gov/security-alert-u-s-mission-united-arab-emirates-december-22-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-11",
+      "url": "https://ae.usembassy.gov/security-alert-u-s-mission-united-arab-emirates-december-11-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     }
+    ],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 2,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "SA": {
@@ -21,7 +62,7 @@
     "level": 3,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -30,7 +71,54 @@
     ],
     "date": "2026-12-15",
     "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 2,
+    "regional": true,
+    "date": "2026-12-07",
+    "url": "https://travel.gc.ca/destinations/saudi-arabia",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     4,
+     0
+    ],
+    "modified": 1796831349,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [
+     {
+      "kind": "Security alert",
+      "date": "2026-12-22",
+      "url": "https://sa.usembassy.gov/security-alert-u-s-mission-saudi-arabia-december-22-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-16",
+      "url": "https://sa.usembassy.gov/security-alert-u-s-mission-to-saudi-arabia-december-16-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-11",
+      "url": "https://sa.usembassy.gov/security-alert-u-s-mission-saudi-arabia-december-11-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     }
+    ],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 4,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "QA": {
@@ -38,13 +126,54 @@
     "level": 3,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/qatar",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": false,
+    "date": "2026-12-09",
+    "url": "https://travel.gc.ca/destinations/qatar",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     2,
+     0
+    ],
+    "modified": 1793282750,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-29",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [
+     {
+      "kind": "Security alert",
+      "date": "2026-12-22",
+      "url": "https://qa.usembassy.gov/security-alertu-s-embassy-doha-december-22-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-11",
+      "url": "https://qa.usembassy.gov/security-alert-security-alert-u-s-embassy-doha-december-11-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     }
+    ],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 2,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "KW": {
@@ -52,13 +181,60 @@
     "level": 3,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/kuwait",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 2,
+    "regional": true,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/kuwait",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     3,
+     0
+    ],
+    "modified": 1797325515,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-12-15",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [
+     {
+      "kind": "Security alert",
+      "date": "2026-12-22",
+      "url": "https://kw.usembassy.gov/security-alert-u-s-embassy-kuwait-december-22-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-16",
+      "url": "https://kw.usembassy.gov/security-alert-u-s-embassy-kuwait-december-16-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-11",
+      "url": "https://kw.usembassy.gov/security-alert-u-s-embassy-kuwait-december-11-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     }
+    ],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 4,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "OM": {
@@ -66,13 +242,54 @@
     "level": 3,
     "date": "2026-12-11",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/oman",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-12-07",
+    "url": "https://travel.gc.ca/destinations/oman",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     0,
+     2
+    ],
+    "modified": 1793283028,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-29",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [
+     {
+      "kind": "Security alert",
+      "date": "2026-12-22",
+      "url": "https://om.usembassy.gov/security-alert-u-s-embassy-muscat-december-22-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-11",
+      "url": "https://om.usembassy.gov/security-alert-u-s-embassy-muscat-december-11-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     }
+    ],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 2,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "BH": {
@@ -80,13 +297,60 @@
     "level": 3,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhr.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/bahrain",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 2,
+    "regional": false,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/bahrain",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     3,
+     0
+    ],
+    "modified": 1795789645,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-11-27",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [
+     {
+      "kind": "Security alert",
+      "date": "2026-12-22",
+      "url": "https://bh.usembassy.gov/security-alert-u-s-embassy-manama-december-22-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-16",
+      "url": "https://bh.usembassy.gov/security-alert-u-s-embassy-manama-december-16-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-11",
+      "url": "https://bh.usembassy.gov/security-alert-u-s-embassy-manama-december-11-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     }
+    ],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 4,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "EG": {
@@ -94,7 +358,7 @@
     "level": 2,
     "date": "2026-11-24",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.egy.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -103,7 +367,35 @@
     ],
     "date": "2026-12-04",
     "url": "https://www.gov.uk/foreign-travel-advice/egypt",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/egypt",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     0,
+     4
+    ],
+    "modified": 1794214888,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-11-09",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 0,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "IQ": {
@@ -111,16 +403,57 @@
     "level": 4,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irq.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
-     "avoid_all_but_essential_travel_to_parts",
+     "avoid_all_but_essential_travel_to_whole_country",
      "avoid_all_travel_to_parts"
     ],
     "date": "2026-12-22",
     "url": "https://www.gov.uk/foreign-travel-advice/iraq",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 3,
+    "regional": false,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/iraq",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     4,
+     0
+    ],
+    "modified": 1795790272,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-11-27",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "alerts": {
+    "items": [
+     {
+      "kind": "Security alert",
+      "date": "2026-12-22",
+      "url": "https://iq.usembassy.gov/security-alert-u-s-mission-iraq-december-22-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     },
+     {
+      "kind": "Security alert",
+      "date": "2026-12-11",
+      "url": "https://iq.usembassy.gov/security-alert-u-s-mission-iraq-december-11-2026/",
+      "text": "Americans in the Middle East should exercise heightened vigilance due to the increased threat of armed attacks by Iranian-supported Houthis and Iranian efforts to target U.S. government officials and facilities in the region."
+     }
+    ],
+    "triedAt": "2026-12-25T05:32:07Z",
+    "since": "2026-12-25T05:32:07Z",
+    "count": 2,
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "JO": {
@@ -128,7 +461,7 @@
     "level": 3,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -136,7 +469,28 @@
     ],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/jordan",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/jordan",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     1,
+     3
+    ],
+    "modified": 1793283466,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-29",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "IR": {
@@ -144,7 +498,7 @@
     "level": 4,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.irn.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -152,7 +506,28 @@
     ],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/iran",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 3,
+    "regional": false,
+    "date": "2026-10-13",
+    "url": "https://travel.gc.ca/destinations/iran",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     4,
+     0
+    ],
+    "modified": 1793284089,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-29",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "IL": {
@@ -160,7 +535,7 @@
     "level": 3,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.isr.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -169,7 +544,28 @@
     ],
     "date": "2026-12-01",
     "url": "https://www.gov.uk/foreign-travel-advice/israel",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 2,
+    "regional": true,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/israel-and-palestine",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     2,
+     4
+    ],
+    "modified": 1797336923,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-12-15",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "TR": {
@@ -177,7 +573,7 @@
     "level": 2,
     "date": "2026-06-09",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tur.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -185,7 +581,28 @@
     ],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/turkey",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-12-08",
+    "url": "https://travel.gc.ca/destinations/turkiye",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     0,
+     1
+    ],
+    "modified": 1793971529,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-11-06",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "LB": {
@@ -193,7 +610,7 @@
     "level": 4,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lbn.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -202,7 +619,28 @@
     ],
     "date": "2026-12-15",
     "url": "https://www.gov.uk/foreign-travel-advice/lebanon",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 3,
+    "regional": false,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/lebanon",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     3,
+     4
+    ],
+    "modified": 1796832047,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "SD": {
@@ -210,7 +648,7 @@
     "level": 4,
     "date": "2026-05-15",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sdn.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -219,7 +657,35 @@
     ],
     "date": "2026-05-11",
     "url": "https://www.gov.uk/foreign-travel-advice/sudan",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 3,
+    "regional": false,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/sudan",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     4,
+     0
+    ],
+    "modified": 1791886088,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-13",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [
+     {
+      "level": 2,
+      "title": "Global Polio",
+      "date": "2026-12-09",
+      "url": "https://wwwnc.cdc.gov/travel/notices/level2/global-polio"
+     }
+    ],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "YE": {
@@ -227,7 +693,7 @@
     "level": 4,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.yem.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -235,7 +701,41 @@
     ],
     "date": "2026-12-10",
     "url": "https://www.gov.uk/foreign-travel-advice/yemen",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 3,
+    "regional": false,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/yemen",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     4,
+     0
+    ],
+    "modified": 1793284180,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-29",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [
+     {
+      "level": 2,
+      "title": "Global Polio",
+      "date": "2026-12-09",
+      "url": "https://wwwnc.cdc.gov/travel/notices/level2/global-polio"
+     },
+     {
+      "level": 1,
+      "title": "Paratyphoid Fever in Yemen",
+      "date": "2026-08-26",
+      "url": "https://wwwnc.cdc.gov/travel/notices/level1/paratyphoid-fever-yemen"
+     }
+    ],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "SY": {
@@ -243,7 +743,7 @@
     "level": 4,
     "date": "2026-10-23",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.syr.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -251,7 +751,28 @@
     ],
     "date": "2026-11-18",
     "url": "https://www.gov.uk/foreign-travel-advice/syria",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 3,
+    "regional": false,
+    "date": "2026-10-14",
+    "url": "https://travel.gc.ca/destinations/syria",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     4,
+     0
+    ],
+    "modified": 1793283608,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-29",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "LY": {
@@ -259,7 +780,7 @@
     "level": 4,
     "date": "2026-08-31",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lby.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -268,7 +789,35 @@
     ],
     "date": "2026-07-21",
     "url": "https://www.gov.uk/foreign-travel-advice/libya",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 3,
+    "regional": false,
+    "date": "2026-12-01",
+    "url": "https://travel.gc.ca/destinations/libya",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     4,
+     0
+    ],
+    "modified": 1791884917,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-13",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [
+     {
+      "level": 2,
+      "title": "Global Polio",
+      "date": "2026-12-09",
+      "url": "https://wwwnc.cdc.gov/travel/notices/level2/global-polio"
+     }
+    ],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "TN": {
@@ -276,7 +825,7 @@
     "level": 2,
     "date": "2026-05-21",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tun.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -285,7 +834,28 @@
     ],
     "date": "2026-07-24",
     "url": "https://www.gov.uk/foreign-travel-advice/tunisia",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-12-09",
+    "url": "https://travel.gc.ca/destinations/tunisia",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     0,
+     2
+    ],
+    "modified": 1791886405,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-10-13",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "DZ": {
@@ -293,7 +863,7 @@
     "level": 2,
     "date": "2026-08-25",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dza.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [
@@ -302,7 +872,35 @@
     ],
     "date": "2026-09-25",
     "url": "https://www.gov.uk/foreign-travel-advice/algeria",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-12-02",
+    "url": "https://travel.gc.ca/destinations/algeria",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     0,
+     4
+    ],
+    "modified": 1797956528,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-12-22",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [
+     {
+      "level": 2,
+      "title": "Global Polio",
+      "date": "2026-12-09",
+      "url": "https://wwwnc.cdc.gov/travel/notices/level2/global-polio"
+     }
+    ],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   },
   "MA": {
@@ -310,13 +908,34 @@
     "level": 2,
     "date": "2026-09-04",
     "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mar.html",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
    },
    "uk": {
     "status": [],
     "date": "2026-08-19",
     "url": "https://www.gov.uk/foreign-travel-advice/morocco",
-    "checkedAt": "2026-12-25T04:00:39Z"
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "ca": {
+    "state": 1,
+    "regional": true,
+    "date": "2026-11-30",
+    "url": "https://travel.gc.ca/destinations/morocco",
+    "checkedAt": "2026-12-09T17:40:17Z"
+   },
+   "de": {
+    "advice": [
+     0,
+     3
+    ],
+    "modified": 1793624797,
+    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit",
+    "date": "2026-11-02",
+    "checkedAt": "2026-12-25T05:32:07Z"
+   },
+   "health": {
+    "items": [],
+    "checkedAt": "2026-12-25T05:32:07Z"
    }
   }
  }
