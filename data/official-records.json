@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T10:25:44Z",
+ "generatedAt": "2026-12-25T13:54:57Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-25T10:25:44Z",
+    "checkedAt": "2026-12-25T13:54:57Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-25T10:25:44Z",
+    "checkedAt": "2026-12-25T13:54:57Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-25T10:25:44Z",
+    "checkedAt": "2026-12-25T13:54:57Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-23T00:00:00Z"
@@ -39,10 +39,29 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-25T10:25:44Z",
+    "checkedAt": "2026-12-25T13:54:57Z",
     "total": 1008,
     "regional": 442,
     "publishedAt": "2026-12-25T00:00:03Z"
+   },
+   "eu-oj": {
+    "by": "EU",
+    "name": "EU sanctions laws (Official Journal)",
+    "url": "https://www.sanctionsmap.eu/",
+    "additionsOnly": true,
+    "ok": false,
+    "checkedAt": "2026-12-25T13:54:57Z",
+    "laws": 22,
+    "unread": [
+     {
+      "celex": "32026R2836",
+      "title": "Council Implementing Regulation (EU) 2026/2836 of 18 December 2026 implementing Regulation (EU) 2024/287 concerning restrictive measures in view of the situation in Guatemala"
+     },
+     {
+      "celex": "32026R2841",
+      "title": "Council Implementing Regulation (EU) 2026/2841 of 18 December 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s destabilising activities"
+     }
+    ]
    }
   },
   "groups": [
@@ -138,6 +157,35 @@
     ]
    },
    {
+    "list": "eu-oj",
+    "date": "2026-12-17",
+    "op": "listed",
+    "subject": "Russia",
+    "law": "32026R2829",
+    "count": 3,
+    "types": {
+     "entity": 3
+    },
+    "countries": {
+     "AE": 1,
+     "TR": 1
+    },
+    "names": [
+     {
+      "name": "D-Zell Petroleum DMCC",
+      "type": "entity"
+     },
+     {
+      "name": "Opet Petrolculuk Anonim Sirketi",
+      "type": "entity"
+     },
+     {
+      "name": "Turkis Enerji Sanayi ve Ticaret A.Ş.",
+      "type": "entity"
+     }
+    ]
+   },
+   {
     "list": "uk-fcdo",
     "date": "2026-12-17",
     "op": "edited",
@@ -153,6 +201,39 @@
      {
       "name": "Ashraf al-Qizani",
       "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "eu-oj",
+    "date": "2026-12-14",
+    "op": "listed",
+    "subject": "Cyber",
+    "law": "32026R2748",
+    "count": 4,
+    "types": {
+     "individual": 3,
+     "entity": 1
+    },
+    "countries": {
+     "IR": 3
+    },
+    "names": [
+     {
+      "name": "Hamid Reza LASHGARIAN",
+      "type": "individual"
+     },
+     {
+      "name": "Mahdi LASHGARIAN",
+      "type": "individual"
+     },
+     {
+      "name": "Reza SALARVAND",
+      "type": "individual"
+     },
+     {
+      "name": "Shahid Kaveh",
+      "type": "entity"
      }
     ]
    },
@@ -827,6 +908,129 @@
     ]
    },
    {
+    "list": "eu-oj",
+    "date": "2026-11-16",
+    "op": "listed",
+    "subject": "Russia",
+    "law": "32026R2574",
+    "count": 20,
+    "types": {
+     "individual": 1,
+     "entity": 19
+    },
+    "countries": {
+     "RU": 3,
+     "AE": 16,
+     "SC": 2,
+     "HK": 1
+    },
+    "names": [
+     {
+      "name": "Artur Robertovich PARANYANTS",
+      "type": "individual"
+     },
+     {
+      "name": "AP International Petroleum Trading DMCC",
+      "type": "entity"
+     },
+     {
+      "name": "Lidoil DMCC",
+      "type": "entity"
+     },
+     {
+      "name": "Spikoil DMCC",
+      "type": "entity"
+     },
+     {
+      "name": "Tongoil DMCC",
+      "type": "entity"
+     },
+     {
+      "name": "“Lead Capital” LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Lynx Ship Management FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "Serpentine Marine SPC",
+      "type": "entity"
+     },
+     {
+      "name": "Stalwart Shipmanagement FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "Grace Shipmanagement FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "Greenlight Shipmanagement FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "Cariba Carriers Ltd",
+      "type": "entity"
+     },
+     {
+      "name": "Nitara Carriers Ltd",
+      "type": "entity"
+     },
+     {
+      "name": "Limited Liability Company “Legacy Marine”",
+      "type": "entity"
+     },
+     {
+      "name": "Amur Investments Limited",
+      "type": "entity"
+     },
+     {
+      "name": "BARRELION TRADING FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "Imperium Trading FZE",
+      "type": "entity"
+     },
+     {
+      "name": "LINGLONG TRADING GROUP FZE",
+      "type": "entity"
+     },
+     {
+      "name": "TRADE X MIDDLE EAST FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "Prospect International Shipping Limited",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "eu-oj",
+    "date": "2026-11-16",
+    "op": "listed",
+    "subject": "Counter-terrorism",
+    "law": "32026R2568",
+    "count": 2,
+    "types": {
+     "individual": 1,
+     "entity": 1
+    },
+    "countries": {},
+    "names": [
+     {
+      "name": "Mustafa Moin AYASH",
+      "type": "individual"
+     },
+     {
+      "name": "Gaza Now",
+      "type": "entity"
+     }
+    ]
+   },
+   {
     "list": "uk-fcdo",
     "date": "2026-11-12",
     "op": "listed",
@@ -878,7 +1082,7 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-25T10:25:44Z",
+  "checkedAt": "2026-12-25T13:54:57Z",
   "asOf": "2026-12-24T14:35:00Z",
   "read": 420,
   "items": [
