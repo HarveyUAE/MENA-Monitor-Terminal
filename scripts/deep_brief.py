@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the deep daily brief with Gemini: one call per section, then one call to pull the day together.
+"""Write the deep daily brief: one call per section, then one call to pull the day together.
 
 A single prompt over headlines gives a thin brief, because the model spends one answer on every region and the
 checks then drop much of it. Here each section gets its own reports, with their text and the desk's market figures,

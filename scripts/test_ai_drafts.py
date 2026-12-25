@@ -225,24 +225,42 @@ def test_a_refused_openrouter_account_is_asked_once_and_reported(monkeypatch, tm
 DIRECT = {"AI_FLEX": "off", "GEMINI_API_KEY": "g", "OPENAI_API_KEY": "k"}
 
 
-def test_openai_is_asked_directly_for_routine_work_and_backs_up_judgments(monkeypatch):
-    sent, urls = [], []
+def test_openai_uses_a_model_for_each_kind_of_work_and_gemini_backs_it_up(monkeypatch):
+    sent = answering(monkeypatch)
+    models = ai_drafts.Models({**DIRECT, "AI_FLEX": ""})
+    answered = {task: models.complete("a", 100, task)[1] for task in ai_drafts.TASKS}
+    assert answered == {"note": "openai/gpt-6-luna", "check": "openai/gpt-6-luna", "digest": "openai/gpt-6-luna",
+                        "analysis": "openai/gpt-6.1-terra", "judgment": "openai/gpt-6.2-sol"}
+    assert [p["reasoning_effort"] for p in sent] == ["low", "medium", "medium", "high", "high"]
+    assert [p.get("service_tier") for p in sent] == [None, None, None, "flex", None]
+    assert sent[0]["max_completion_tokens"] == 6100 and not any({"max_tokens", "temperature", "reasoning"} & set(p) for p in sent)
+    sent = answering(monkeypatch, lambda model: "HTTP 503: down" if model.startswith("gpt") else None)
+    assert ai_drafts.Models(DIRECT).complete("a", 100, "judgment")[1] == "google/gemini-helium"
+    assert [p["model"] for p in sent] == ["gpt-6.2-sol", "gpt-6.1-terra", "gemini-helium"]
+
+
+def test_openai_flex_falls_back_to_the_standard_rate_and_costs_half(monkeypatch, tmp_path):
+    monkeypatch.setenv("AI_USAGE_DIR", str(tmp_path))
+    tiers = []
 
     def fake_post(url, payload, headers, timeout=90):
-        sent.append(payload)
-        urls.append((url, headers["Authorization"]))
-        if payload["model"].startswith("gemini"):
-            raise DraftError("HTTP 402: Your prepayment credits are depleted")
-        return {"model": "gpt-6-luna-20260922", "choices": [{"message": {"content": "ok"}}]}
+        assert url == ai_drafts.OPENAI_URL and headers["Authorization"] == "Bearer k"
+        tiers.append(payload.get("service_tier"))
+        if len(tiers) == 2:
+            raise DraftError("HTTP 429: Resource unavailable")
+        return {"model": "gpt-6.1-terra-20261026", "choices": [{"message": {"content": "ok"}}],
+                "usage": {"prompt_tokens": 1_000_000, "total_tokens": 2_000_000}}
 
     monkeypatch.setattr(ai_drafts, "post_json", fake_post)
-    models = ai_drafts.Models(DIRECT)
-    assert models.complete("a", 100, "note") == ("ok", "openai/gpt-6-luna-20260922")
-    assert urls == [("https://api.openai.com/v1/chat/completions", "Bearer k")]
-    assert sent[0]["model"] == "gpt-6-luna" and sent[0]["reasoning_effort"] == "low" and sent[0]["max_completion_tokens"] == 6100
-    assert not {"max_tokens", "temperature", "reasoning"} & set(sent[0])   # GPT-6 refuses the first two
-    assert models.complete("a", 100, "judgment")[1] == "openai/gpt-6-luna-20260922"
-    assert [p["model"] for p in sent[1:]] == ["gemini-helium", "gpt-6-luna"] and sent[-1]["reasoning_effort"] == "high"
+    models = ai_drafts.Models({**DIRECT, "AI_FLEX": ""})
+    for _ in range(3):
+        assert models.complete("a", 10, "analysis")[1] == "openai/gpt-6.1-terra-20261026"
+    assert tiers == ["flex", "flex", None, None] and not models.demoted
+    (path,) = tmp_path.glob("*.json")
+    store = json.loads(path.read_text())
+    assert "openaiLastReply" in store
+    costs = {name.split("|")[2]: ai_drafts.ai_usage.cost(*name.split("|")[1:], row) for rows in store["days"].values() for name, row in rows.items()}
+    assert costs == {"openai-flex": 3.0, "openai": 12.0}   # one reply at half price, two at the full one
 
 
 def slow_openai(monkeypatch):
@@ -266,6 +284,42 @@ def test_a_slow_openai_leaves_time_for_gemini(monkeypatch):
     models = ai_drafts.Models({**DIRECT, "OPENROUTER_API_KEY": "o", "AI_BUDGET_SECONDS": "190"})
     assert models.complete("a", 10, "note")[1] == "google/gemini-3.5-flash-lite"
     assert asked == ["gpt-6-luna", "gemini-3.5-flash-lite"]
+
+
+def test_slow_flex_leaves_gemini_a_whole_call(monkeypatch):
+    asked = slow_openai(monkeypatch)
+    models = ai_drafts.Models({**DIRECT, "AI_FLEX": "", "AI_BUDGET_SECONDS": "480"})
+    assert models.complete("a", 10, "analysis")[1] == "google/gemini-helium"
+    assert asked == ["gpt-6.1-terra", "gemini-helium"]
+    assert models.complete("a", 10, "analysis")[1] == "google/gemini-helium" and len(asked) == 3   # OpenAI is now last
+
+
+def test_openrouter_still_has_its_turn_after_a_slow_openai_and_a_refusing_gemini(monkeypatch):
+    clock, asked = [1000.0], []
+
+    def fake_post(url, payload, headers, timeout=90):
+        asked.append(payload["model"])
+        if url == ai_drafts.OPENAI_URL:
+            clock[0] += timeout
+            raise DraftError("TimeoutError: slow")
+        if url == ai_drafts.GEMINI_URL:
+            raise DraftError("HTTP 402: Your prepayment credits are depleted")
+        return {"model": payload["model"], "choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setattr(ai_drafts.time, "monotonic", lambda: clock[0])
+    models = ai_drafts.Models({**DIRECT, "OPENROUTER_API_KEY": "o", "AI_BUDGET_SECONDS": "700"})
+    assert models.complete("a", 10, "judgment")[1] == "anthropic/claude-sonnet-5.6"
+    assert asked == ["gpt-6.2-sol", "gemini-helium", "anthropic/claude-sonnet-5.6"]
+
+
+def test_a_second_reading_goes_to_another_company_than_the_writer(monkeypatch):
+    sent = answering(monkeypatch)
+    models = ai_drafts.Models(DIRECT)
+    models.complete("a", 10, "analysis")
+    import facts
+    facts.verify(models, [("k", "text", [1])], [{"title": "t", "publisher": "p"}], {})
+    assert [p["model"] for p in sent] == ["gpt-6.1-terra", "gemini-3.5-flash-lite"]
 
 
 def test_a_failing_openai_goes_last_for_the_rest_of_the_run(monkeypatch):
