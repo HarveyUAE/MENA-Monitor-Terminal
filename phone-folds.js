@@ -12,7 +12,7 @@
     { sel: '[data-view="scorecards"] > .grid > .card:not(:first-child, #profCard, #cmpCard)' },
     { sel: "#exposureMount .ex-sec", open: [0] },
     { sel: "#marketEventStudy" },
-    { sel: "#methodStandards > .card" },
+    { sel: "#methodStandards > .card", open: [0] },
   ];
   // Lists that start short: how many rows show.
   const LISTS = { osRows: 12, mapList: 8, sitList: 14 };
@@ -31,9 +31,14 @@
     for (const { sel, open = [] } of SECTIONS) document.querySelectorAll(sel).forEach((section, i) => {
       const head = headOf(section);
       if (!head) return;
-      const title = (head.matches("h2, h3") ? head : head.querySelector("h2, h3"))?.textContent.trim();
+      const heading = head.matches("h2, h3") ? head : head.querySelector("h2, h3");
+      const title = (heading?.firstChild?.textContent || "").trim();
       if (!title) return;
-      section.dataset.pfKey = sel + "|" + (section.id || i);
+      const identity = section.closest('[data-view="brief"]')
+        ? [$("bDate").dateTime, title] : section.dataset.caseKey || section.id || title;
+      const key = JSON.stringify([sel, identity]);
+      const changed = section.dataset.pfKey !== key;
+      section.dataset.pfKey = key;
       head.dataset.pfHead = "";
       let button = section.querySelector(".pf-btn");
       if (!button) {
@@ -41,7 +46,7 @@
         head.after(button);
       }
       if (button.getAttribute("aria-label") !== title) button.setAttribute("aria-label", title);
-      if (!section.dataset.pf) setSection(section, chosen.get(section.dataset.pfKey) ?? open.includes(i));
+      if (changed) setSection(section, chosen.get(key) ?? open.includes(i));
     });
   }
   function markLists() {
@@ -54,7 +59,13 @@
       if (!button) {
         button = make("button", { type: "button", id: id + "More", className: "btn pf-more" });
         button.setAttribute("aria-controls", id);
-        button.addEventListener("click", () => { showAll(list); });
+        button.addEventListener("click", () => {
+          showAll(list);
+          const row = list.children[shown];
+          if (!row) return;
+          if (row.tabIndex < 0) row.tabIndex = -1;
+          row.focus();
+        });
         list.after(button);
       }
       button.hidden = !more || list.dataset.pfList === "all";
@@ -71,7 +82,10 @@
      receive no event, so the two calls that every such jump ends in are where this has to happen. */
   function reveal(el) {
     const section = el.closest?.('[data-pf="closed"]');
-    if (section && !el.matches(".pf-btn")) setSection(section, true);
+    if (section && !el.matches(".pf-btn")) {
+      chosen.set(section.dataset.pfKey, true);
+      setSection(section, true);
+    }
     const list = el.closest?.('[data-pf-list="short"]');
     if (list && el !== list && !el.checkVisibility?.()) showAll(list);
   }

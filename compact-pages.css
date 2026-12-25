@@ -75,11 +75,17 @@
 }
 
 /* Phones: folds and short lists (phone-folds.js), then rows that waste a line */
-.pf-btn, .pf-more { display: none; }
+.pf-btn, .pf-summary { display: none; }
+.pf-more[hidden], html:not([data-density="compact"]) .pf-more { display: none !important; }
+@media print, (min-width: 600px) {
+  .pf-more { display: none !important; }
+}
 @media screen and (max-width: 599px) {
   html.term[data-density="compact"] #mainc#mainc [data-pf] { position: relative; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > :not([data-pf-head], .pf-btn, .case-estimate) { display: none !important; }
-  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > .ch > :not(:has(h2), h2) { display: none; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > .ch > :not(:has(h2, #rngNote), h2, .pf-summary),
+  html.term[data-density="compact"] #mainc [data-pf="closed"] [data-png="ranges"] { display: none; }
+  html.term[data-density="compact"] #mainc [data-pf="closed"] .pf-summary { display: inline-flex; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] { min-block-size: 0; }
   html.term[data-density="compact"] #mainc#mainc#mainc#mainc#mainc [data-pf] > [data-pf-head] { min-block-size: 44px; margin: 0; padding-inline-end: 48px; display: flex; align-items: center; cursor: pointer; }
   html.term[data-density="compact"] #mainc#mainc#mainc [data-pf] > [data-pf-head].ch { flex-wrap: wrap; }

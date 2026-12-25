@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 
 const base = new URL(process.argv[2] || "http://localhost:8765/");
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const why = "The shipping delay raises freight costs for Gulf importers and could push up delivered prices after existing stocks run out. The next scheduled shipment will show whether the disruption persists.";
 const open = async (width, hash) => {
   const page = await browser.newPage({ viewport: { width, height: 844 }, hasTouch: width < 600, reducedMotion: "reduce" });
   page.errors = [];
@@ -21,8 +22,18 @@ const open = async (width, hash) => {
     await page.route("**/data/ai-brief.json*", route => route.fulfill({ status: 404 }));
     await page.route("**/data/desk.json*", async route => {
       const desk = await (await route.fetch()).json();
-      desk.cols.briefs = [[brief.date, brief]];
+      desk.cols.briefs = [[brief.date, brief], ["2026-12-23", { ...brief, date: "2026-12-23" }]];
       await route.fulfill({ json: desk });
+    });
+  }
+  if (hash === "#wires") {
+    await page.route("**/data/feed.json*", async route => {
+      const feed = await (await route.fetch()).json();
+      for (const event of feed.events) {
+        const ref = feed.items.find(item => item.eventKey === event.key);
+        if (ref) event.note = { kind: "ai", at: new Date().toISOString(), inputRevision: "a".repeat(64), refs: [ref], why };
+      }
+      await route.fulfill({ json: feed });
     });
   }
   await page.goto(new URL(hash, base).href);
@@ -52,6 +63,13 @@ try {
   // The jump menu opens what it jumps to.
   await page.selectOption("#briefJump", "3");
   assert.ok(await body(3).isVisible(), "Jump to section opens the section");
+  await page.evaluate(() => renderBrief());
+  await sections.nth(3).locator(".pf-btn").waitFor();
+  assert.ok(await body(3).isVisible(), "a jump survives redraw");
+  await page.evaluate(() => { location.hash = "#brief/2026-12-23"; });
+  await page.locator('#bDate[datetime="2026-12-23"]').waitFor({ state: "attached" });
+  await sections.nth(3).locator(".pf-btn").waitFor();
+  assert.ok(!await body(3).isVisible(), "a different date starts closed");
   await page.click("#briefSources");
   assert.ok(await page.locator("#bSrc li").first().isVisible(), "Sources opens the source list");
   assert.deepEqual(page.errors, []);
@@ -65,8 +83,68 @@ try {
     assert.equal(await page.locator("#osRows > li:visible").count(), 12);
     await page.click("#osRowsMore");
     assert.equal(await page.locator("#osRows > li:visible").count(), total);
+    assert.ok(await page.locator("#osRows > li").nth(12).evaluate(el => el === document.activeElement));
     assert.ok(!await page.locator("#osRowsMore").isVisible());
   }
+  assert.deepEqual(page.errors, []);
+  await page.close();
+
+  page = await open(390, "#scenarios");
+  const second = page.locator("#scCases .case").nth(1).locator(".pf-btn");
+  await second.click();
+  assert.equal(await second.getAttribute("aria-expanded"), "true");
+  await page.locator('[data-scs="redsea"]').click();
+  await page.locator('#scCases [data-case-key^="redsea|"] .pf-btn').first().waitFor();
+  assert.equal(await second.getAttribute("aria-expanded"), "false");
+  await page.locator('[data-scs="iran"]').click();
+  await page.locator('#scCases [data-case-key^="iran|"] .pf-btn').first().waitFor();
+  assert.equal(await second.getAttribute("aria-expanded"), "true");
+  await page.locator("#rngNote").waitFor();
+  await page.evaluate(() => { location.hash = "#scorecards"; });
+  await page.locator("#scoreLevel .conf").waitFor();
+  await page.evaluate(() => { location.hash = "#method"; });
+  await page.locator("#lvdefs .pf-btn").waitFor();
+  assert.equal(await page.locator("#lvdefs").getAttribute("data-pf"), "open");
+  assert.deepEqual(page.errors, []);
+  await page.close();
+
+  // Exercise the actual touch button rules, even at desktop widths.
+  page = await open(390, "#map");
+  for (const [view, id, count] of [["map", "mapList", 8], ["signals", "osRows", 12], ["situation", "sitList", 14]]) {
+    await page.evaluate(v => { location.hash = "#" + v; }, view);
+    await page.locator('[data-view="' + view + '"]:visible').first().waitFor();
+    const more = page.locator("#" + id + "More");
+    // Keep the list long enough even on quiet days.
+    await page.evaluate(({ id, count }) => {
+      const list = document.getElementById(id);
+      while (list.children.length <= count) list.append(Object.assign(document.createElement("li"), { textContent: "Extra row" }));
+    }, { id, count });
+    await more.waitFor();
+    for (const width of [600, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert.ok(!await more.isVisible(), view + " at " + width);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ media: "print" });
+    assert.ok(!await more.isVisible(), view + " in print");
+    await page.emulateMedia({ media: "screen" });
+    for (const density of ["standard", "reading", "compact"]) {
+      await page.evaluate(d => { document.documentElement.dataset.density = d; }, density);
+      assert.equal(await more.isVisible(), density === "compact", view + " in " + density);
+    }
+  }
+  assert.deepEqual(page.errors, []);
+  await page.close();
+
+  page = await open(390, "#wires");
+  const impact = page.locator("#feed .sc-why").first();
+  await impact.waitFor({ state: "attached" });
+  assert.ok(!await impact.isVisible());
+  await impact.locator("..").locator(".sc-title").click();
+  const callout = page.locator(".rd-why-callout:visible").first();
+  await callout.waitFor();
+  assert.equal((await callout.innerText()).replace(/\s+/g, " "), "Why it matters " + why);
+  assert.ok(await callout.evaluate(el => el.scrollHeight <= el.clientHeight));
   assert.deepEqual(page.errors, []);
   await page.close();
 
