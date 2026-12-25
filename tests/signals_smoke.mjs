@@ -22,7 +22,7 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     let down=true;
-    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,oilOut:{current:1107499,tankers:8,through:time(30).slice(0,10)},fujairah:{through:time(30).slice(0,10),current:1404475,loadings:7,prior:2909254,priorLoadings:12,usual:1200000,ships:[{name:"SESTREA",flag:"LR",barrels:1103847,left:time(30).slice(0,10),to:"IDBPN"},{name:"<b>LONG SAIL</b>",flag:"",barrels:1043460,left:time(50).slice(0,10),to:"AE FJR"},{name:"NO CARGO",flag:"LR",barrels:null,left:time(50).slice(0,10),to:""}]},babCrossings:{current:373,through:time(24*9).slice(0,10)},crossings:{current:162,prior:208,through:time(30).slice(0,10),day:{total:30,inbound:13,outbound:17,to:time(.3)}},rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
+    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,oilOut:{current:1107499,tankers:8,through:time(30).slice(0,10)},fujairah:{through:time(30).slice(0,10),current:1404475,loadings:7,prior:2909254,priorLoadings:12,usual:1200000,ships:[{name:"SESTREA",flag:"LR",barrels:1103847,left:time(30).slice(0,10),to:"IDBPN"},{name:"<b>LONG SAIL</b>",flag:"",barrels:1043460,left:time(50).slice(0,10),to:"AE FJR"},{name:"NO CARGO",flag:"LR",barrels:null,left:time(50).slice(0,10),to:""}]},babCrossings:{current:373,through:time(24*9).slice(0,10)},crossings:{current:162,prior:208,through:time(30).slice(0,10),day:{total:30,inbound:13,outbound:17,to:time(.3)}},ports:{through:time(24*8).slice(0,10),year:2025,rows:[{name:"Jebel Ali",group:"Inside Hormuz",current:39,prior:28,usual:177},{name:"<b>Yanbu</b>",group:"Red Sea",current:0,prior:0,usual:25},{name:"Bad",group:"Red Sea",current:null,prior:1,usual:2}]},rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
     await page.route('**/data/signals.json*',r=>down?r.abort():r.fulfill({json:snapshot}));
     await page.goto(new URL('#signals',base).href);
     await page.click('#osHealth button',{trial:true});
@@ -89,6 +89,9 @@ try {
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);
     await page.waitForSelector("#chokepointDetails .portwatch tbody tr");
+    const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
+    assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port 2025 average prior latest","inside hormuz","jebel ali 177 28 39","red sea","<b>yanbu</b> 25 0 0"]);
+    assert.equal(await page.locator('.os-side table[aria-label="Estimated weekly ship calls at ports"]').count(),0);
     await fits();
     await page.goto(new URL('#overview',base).href);
     await page.waitForSelector('#g60List h3 a');

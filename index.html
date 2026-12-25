@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=e10ca367">
+<link rel="stylesheet" href="site.css?v=8e519983">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1126,11 +1126,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=f1dc2d34" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=dc9a0c8d" as="script">
+<link rel="preload" href="map.js?v=ecba3866" as="script">
 <link rel="preload" href="today-hub.js?v=b1a13765" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
-<link rel="preload" href="signals.js?v=1f4eb5fa" as="script">
-<link rel="preload" href="official.js?v=1cf1eeaf" as="script">
+<link rel="preload" href="signals.js?v=6af3b035" as="script">
+<link rel="preload" href="official.js?v=36ae7d42" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
 <link rel="preload" href="freight.js?v=fa65b7bb" as="script">
 <!-- /preload -->
@@ -1182,11 +1182,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=f1dc2d34"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=dc9a0c8d"></script>
+<script src="map.js?v=ecba3866"></script>
 <script src="today-hub.js?v=b1a13765"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
-<script src="signals.js?v=1f4eb5fa" defer></script>
-<script src="official.js?v=1cf1eeaf" defer></script>
+<script src="signals.js?v=6af3b035" defer></script>
+<script src="official.js?v=36ae7d42" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
 
 <script>
@@ -3130,7 +3130,19 @@ function readTravelAdvice(){
   travelAdviceRead=travelAdviceRead||getSiteJson("data/travel-advice.json",true).then(d=>{if(d?.version===1)travelAdvice=d;else travelAdviceRead=null});
   return travelAdviceRead;
 }
+/* FATF lists change three times a year and its site refuses automatic readers, so data/fatf.json is checked by hand after each plenary.
+   check_staleness.py asks for it. A country on neither list says so, unless the file has missed a plenary. */
+function fatfHtml(d,id){
+  if(d?.version!==1||!CNAME[id])return "";
+  const row=d.countries?.[id],day=x=>esc(fmtD(x)),due=Date.now()>Date.parse(d.nextPlenary+"-01")+35*864e5;
+  const url=safeUrl(d.sources?.[row?.list||"monitoring"]),words=!row?"on neither of its lists":row.list==="call"?`subject to a call for action${row.measure==="countermeasures"?", with countermeasures":""}`:`under increased monitoring${row.since?" since "+day(row.since):""}`;
+  return `<p><b>FATF:</b> ${url?link(url,words):words} <span class="mute">· as of ${day(d.plenary)}${due?", before the latest plenary":""}. Not part of the risk score.</span></p>`;
+}
+function fillFatf(id){
+  getSiteJson("data/fatf.json").then(d=>document.querySelectorAll(`[data-fatf="${CSS.escape(id)}"]`).forEach(el=>{el.innerHTML=fatfHtml(d,id)})).catch(()=>{});
+}
 function fillTravelAdvice(id){
+  fillFatf(id);
   const show=()=>document.querySelectorAll(`[data-travel-advice="${CSS.escape(id)}"]`).forEach(el=>{el.innerHTML=travelAdviceHtml(id)});
   if(travelAdvice){show();return}
   readTravelAdvice().then(show);
@@ -3151,7 +3163,7 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
   const sinceText=hasAsOf?`since ${fmtD(String(score.asOf).slice(0,10))} assessment`:"in the last 72h";
   const pulseHtml=`<div class="sc-wire-pulse${pulseEvs.length?" is-active":""}"><span>Live wire</span> · ${pulseEvs.length?`<b>${pulseEvs.length} high-severity ${pulseEvs.length===1?"event":"events"}</b> in ${esc(c.name)} ${esc(sinceText)}`:liveEvs.length||siteFeed?`No high-severity events in ${esc(c.name)} ${esc(sinceText)}`:siteWireFailed||window.MenaEvents?.failed?.()?"Could not be loaded right now":"Loading…"} · <a href="#wires?country=${esc(c.id)}">View in News →</a></div>`;
   $("profT").textContent=c.name;
-  $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div>${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?`<p class="note">${esc(score.method)} · ${esc(score.review?.by)}</p>${reviewLinks(c.reviewSources)}`:""}<div data-travel-advice="${esc(c.id)}"></div>`;fillTravelAdvice(c.id);
+  $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div>${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?`<p class="note">${esc(score.method)} · ${esc(score.review?.by)}</p>${reviewLinks(c.reviewSources)}`:""}<div data-fatf="${esc(c.id)}"></div><div data-travel-advice="${esc(c.id)}"></div>`;fillTravelAdvice(c.id);
   $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
   const why=c.why||{},src=c.src||{};$("dimt").innerHTML=`<thead><tr><th>Dimension</th><th class="sc">Score</th><th>Rationale</th></tr></thead><tbody>${D.map(k=>`<tr><td>${DN[k]||k}</td><td class="sc"><span style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k])}</span></td><td>${c.basisDates?.[k]?`<div class="mute">${arr(c.revisedDimensions).includes(k)?"Changed":arr(c.restatedDimensions).includes(k)?"Held":"Retained"} · Basis ${esc(c.basisDates[k])}</div>`:""}${esc(why[k]||"—")}${safeUrl(src[k])?` <button class="fn" data-url="${esc(src[k])}" data-title="${esc(c.name+": "+(DN[k]||k))}" aria-label="Source for ${esc(c.name)} · ${esc(DN[k]||k)}">Source ↗</button>`:' <span class="mute">(judgment)</span>'}</td></tr>`).join("")}</tbody>`;
   $("detSide").innerHTML=`<h3 style="margin-bottom:6px">What would change the score</h3><h4 class="mute" style="margin:8px 0 4px">Would raise risk</h4><ul class="tl">${arr(c.up).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4 class="mute" style="margin:12px 0 4px">Would lower risk</h4><ul class="tl">${arr(c.down).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><p class="note">Confidence ${esc(c.confidence||"—")}${scoreHist()?" · "+({up:"Risk up",down:"Risk down"}[c.trend]||"No change")+" since the previous review":""}</p>`;
@@ -5641,6 +5653,7 @@ function openCountry(id){if(!id)return;const p0=profiles[id]||{};
   </div>
   ${quiet?`<p class="note">No new reports strong enough to update this profile this week${p.summary?". It was last updated "+esc(p0.asOf):", and its last analysis is more than 30 days old"}.</p>`:""}
   ${p.summary?`<p class="bl" style="margin-top:8px">${esc(p.summary)}</p>`:sc?.note?`<p class="bl" style="margin-top:8px">${esc(sc.note)}</p>`:`<p class="mute">A full country profile is unavailable. Recent reporting and nearby risk areas are shown below.</p>`}
+  <div data-fatf="${esc(id)}"></div>
   <div data-travel-advice="${esc(id)}"></div>
   ${p.politics?`<p><b>Politics:</b> ${esc(p.politics)}</p>`:""}
   ${p.exposure?`<div class="cp-tiles">${exTile("Hormuz exposure",p.exposure.hormuz)}${exTile("Red Sea exposure",p.exposure.redsea)}${exTile("Oil price effect",p.exposure.oilPrice)}</div>`:""}

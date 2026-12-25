@@ -39,7 +39,7 @@ time to publication. The [News desk review](NEWS-DESK.md) separates feed reach, 
 ## How the two are built (read from its public code, 24 December 2026)
 
 World Monitor's code is AGPL-3.0. Since 25 December 2026 this project uses some of it, unchanged or as noted, to read the OFAC,
-UK and UN sanctions lists and US navigation warnings: see [third_party/worldmonitor](../third_party/worldmonitor/README.md). The
+UK and UN sanctions lists, EU sanctions laws, US navigation warnings and internet connectivity: see [third_party/worldmonitor](../third_party/worldmonitor/README.md). The
 Trust page uses its published credibility formula and part of its public publisher tables, and says so. A separate comparison
 job runs its public code only to measure news coverage.
 
@@ -51,7 +51,7 @@ job runs its public code only to measure news coverage.
 | Size and speed limits | Code size, startup requests and API response time are checked on code changes, and layout time twice a day on the live site | On every pull request: page code, map library, data, page elements, and the time to the first and largest item, time blocked, movement and files that hold back the first paint, on a computer and a slowed phone; the times again twice a day on the live site | Level for what each site has: ours has no API times to limit beyond the Worker, which is not timed |
 | A source that answers but has gone silent | A content-age limit for many sources, with a warning at 80% of it | For ship traffic and commodity prices, a limit on the age of the newest reading as well as on our last check, with a warning at 80% of the limit; a notice for think tanks that are silent for 45 days, and news feeds silent for 30 | Level in kind; theirs covers more sources |
 | AI text | In its main and country briefs, a sentence is dropped if its figures or names are not in what it cites; its chat adds a warning to unsupported prices, scores and probabilities | Figures are checked against the reports behind the text, and a line that fails is not published, with some gaps for numbers written as words; the brief is also checked for names, blame and claims; Ask leaves out lines whose figures are not in the cited records | Level: the same kind of check, not a comparison of accuracy |
-| Ship traffic | PortWatch against a year earlier, its own ship tracking, and the same second Hormuz count as ours, every 30 minutes, with cargo, transfers and sanctions checks | PortWatch against a normal year for three straits; from the second source, hourly: crossings of Hormuz and Bab el-Mandeb that include ships whose signal disappeared, low estimates of the oil and gas leaving through Hormuz, dry cargo, crude loaded at Fujairah with its tankers, and oil moved between ships in the Gulf of Oman. These feed the theatre levels, chokepoints and projections | Level on what is counted. Theirs also follows ships itself, checks them against sanctions lists, and is renewed twice as often |
+| Ship traffic | PortWatch against a year earlier, its own ship tracking, and the same second Hormuz count as ours, every 30 minutes, with cargo, transfers and sanctions checks | PortWatch against a normal year for three straits; from the second source, hourly: crossings of Hormuz and Bab el-Mandeb that include ships whose signal disappeared, low estimates of the oil and gas leaving through Hormuz, dry cargo, crude loaded at Fujairah with its tankers, and oil moved between ships in the Gulf of Oman. These feed the theatre levels, chokepoints and projections | Level on what is counted. Ours also checks ships near Hormuz against the US and UK lists by number. Theirs follows ships itself and is renewed twice as often |
 | Travel advice | US, UK and Australian advice worldwide, US embassy alerts and health notices, hourly; in a panel, and it raises the country index | US, UK, Canadian and German advice for 20 countries and US health notices, checked hourly (Canada renews its file only every week or two), and US embassy alerts a few embassies an hour, with date and link; on each country and side by side in one table, kept out of the score | Level for our region: four governments against three. Theirs covers the world and has Australia, whose site did not answer us |
 | When data fails to load | We did not test theirs; it has browser tests for its country brief | Each main data file was failed once by hand on a computer-size screen, and the false "nothing happened" messages found were fixed; tests repeat this for the desk file and the wire | Not compared |
 | Accounts, alerts by email, an API and an MCP server | Yes, partly paid | No | Theirs. Left out by choice, see below |
@@ -86,10 +86,36 @@ Read from its code; these features were not tried on its live site.
   the UAE and Saudi Arabia, and series on displacement, reservoirs and fuel shortages. We have none of these.
 - **Reach:** the whole world, against 20 countries here.
 - **Scale:** its servers and collectors carry far more sources, and renew ship data every 30 minutes against hourly here.
-- **Ships:** its own tracking, and checks of ships against sanctions lists.
+- **Ships:** its own tracking.
 - **First paint:** by 0.2 to 0.4 s, with less work for the browser on a computer and fewer elements on a phone.
 - **Apps and accounts:** it can be installed as an app, and offers sign-in, alerts by email, Slack, Discord, Telegram and the browser,
   an API and an MCP server. Accounts are left out here by choice.
+
+## What was taken from its code (closed 25 December 2026)
+
+Every collector in its repository was gone through once, for what helps a reader in this region. This is the full result.
+
+| Taken | How |
+|---|---|
+| Sanctions changes (US, UK, UN) and US navigation warnings | Its readers, with our regional filter |
+| EU sanctions listings | Its reader of the Official Journal. The EU's own file needs a login since 17 December 2026. Names added only, no removals |
+| Listed ships near Hormuz | Its idea, our code: by IMO or radio number, never by name |
+| Internet connectivity | Its IODA reader. Its limit is a 5% drop; ours is a fifth for three hours, because a warning every day would be ignored |
+| Calls at 12 ports, against 2025 | The same IMF source, our code |
+| FATF lists | Not its reader, which FATF's site refuses. Entered by hand three times a year |
+| The way it uses AI: no text without a source, cheap models for routine work, a spending limit | Our code, see `scripts/ai_drafts.py` |
+
+| Looked at and left out | Why |
+|---|---|
+| Oil production (JODI) | Most Gulf figures are blank in the months that matter |
+| Conflict events (ACLED, UCDP) | Need an account, with limits on publishing the data |
+| Flight notices, military flights, Cloudflare outages | Need paid or private keys. Flights already come from adsb.lol; the outage layer uses Cloudflare Radar too if a key is added |
+| Sirens in Israel, Telegram channels | Need a server inside Israel, or a session that never sleeps. Worth another look if the site gets a server |
+| US Entity List and other trade lists | One file of 113 MB for a few regional names. The sanctions lists come first |
+| Prediction markets, radiation, earthquakes, cyclones, displacement, food prices, tenders, sovereign funds | Already here in another form, or few readers here would act on them |
+| Lists kept by hand in its code (bases, pipelines, cables) | Already here, with sources |
+
+Nothing else is planned. A new feature there is worth a look only if it answers a question this site cannot.
 
 ## Not adopted, by design
 

@@ -1,4 +1,4 @@
-/* Official records on the Sources page: changes to the OFAC, UK and UN sanctions lists, and navigation warnings, from
+/* Official records on the Sources page: changes to the OFAC, UK, UN and EU sanctions lists, and navigation warnings, from
    data/official-records.json (scripts/official_records.mjs), and listed ships near Hormuz, from data/listed-ships.json
    (scripts/listed_ships.py). */
 (() => {
@@ -74,6 +74,9 @@
     const pages = new Map(Object.values(data.lists).map(l => [l.by, l.url]));
     [...pages].forEach(([by, url], i) => note.append(i ? ", " : "", link(by, url)));
     note.append(".");
+    const eu = Object.values(data.lists).find(l => l.additionsOnly);
+    if (eu) note.append(" EU rows come from the laws that add names; EU removals are not covered.");
+    if (eu?.unread) note.append(node("span", ` ${eu.unread.length === 1 ? "One recent EU law" : eu.unread.length + " recent EU laws"} could not be read (${eu.unread.join(", ")}).`, "official-stale"));
     const old = Object.values(data.lists).filter(l => late(l.checkedAt));
     if (old.length) note.append(node("span", " " + old.map(l => l.name + (l.checkedAt ? " last read " + when(l.checkedAt) : " not available")).join("; ") + ".", "official-stale"));
     const held = Object.values(data.lists).filter(l => l.held);

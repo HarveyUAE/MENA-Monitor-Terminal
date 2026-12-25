@@ -53,7 +53,7 @@
     // Regulation is excluded from the wire feed (see README), so it gets no layer of its own.
     // "Diplomacy" is the old default topic; its reports now draw on the Politics layer.
     ...Object.entries(TAG_COLORS).filter(([tag]) => tag !== "Regulation" && tag !== "Diplomacy").map(([tag, color]) => ["w-" + tag.toLowerCase(), "Live wire", window.MenaTopicLabel?.(tag) || tag, color, "wire"]),
-    ["outages", "Infrastructure", "Internet outages (Cloudflare Radar)", "#7c4dff", "point", "worker"],
+    ["outages", "Infrastructure", "Internet outages", "#7c4dff", "point", ""],
     ["chokepoints", "Infrastructure", "Chokepoints", CHOKEPOINT_COLOR, "point"],
     ["energy", "Infrastructure", "Energy terminals", "#ff9800", "point"],
     ["pipelines", "Infrastructure", "Pipelines (approx.)", "#ff7043", "line"],
@@ -71,7 +71,7 @@
   const LAYER_INFO = {
     risk:"Shades each country by its overall 1–10 risk score from the MENA scorecards.",
     maritime:"Warnings and incident reports from UKMTO and other maritime authorities.",
-    outages:"Internet disruptions detected by Cloudflare Radar; a proxy for power cuts, shutdowns and conflict damage.",
+    outages:"Countries where at least a fifth fewer networks than usual have answered from outside for three hours (IODA, Georgia Tech). A shutdown, a power cut and conflict damage look the same. Yemen has too few measured networks.",
     chokepoints:"Hormuz, Bab el-Mandeb, Suez and other maritime chokepoints with current status.",
     energy:"Oil and LNG terminals and refineries (approximate positions).",
     pipelines:"Major oil and gas pipelines; routes are approximate.",
@@ -609,30 +609,41 @@
       } else data.errors.air = true;
     } else data.aircraft = [];
   }
-  // Fires and outages need keys, so they come only from the edge worker.
+  // Fires need a key, so they come only from the edge worker. Outages come from data/connectivity.json (scripts/connectivity.mjs), and from
+  // the worker too when it has a Cloudflare Radar key.
+  const radarItems = body => body.items.flatMap((x, i) => {
+    const name = ISO_NAME[x.country], place = D.places.find(p => p[0] === name), t = Date.parse(x.start);
+    if (!place || !Number.isFinite(t)) return [];
+    const cause = String(x.cause || "Outage").toLowerCase().replace(/_/g, " ");
+    return [{id:"o" + x.country + t + i, layer:"outages", title:`${name}: internet outage (${cause})`, source:"Cloudflare Radar",
+             url:x.url || "https://radar.cloudflare.com/outage-center", time:t, tag:"Outage", where:x.end ? "Ended " + timeFmt.format(Date.parse(x.end)) + " Dubai" : "Ongoing",
+             note:x.description, asns:x.asns, approx:true, pt:jitter([place[1], place[2]], x.country + t, 0.6)}];
+  });
+  const iodaItems = body => Object.entries(body.countries).flatMap(([code, x]) => {
+    const name = ISO_NAME[code], place = D.places.find(p => p[0] === name), t = Date.parse(x.since);
+    if (x.state !== "low" || !place || !Number.isFinite(t) || !Number.isFinite(x.share)) return [];
+    return [{id:"oi" + code, layer:"outages", title:`${name}: ${x.share}% of its usual networks reachable`, source:"IODA, Georgia Tech", url:"https://ioda.inetintel.cc.gatech.edu/country/" + code,
+             time:t, tag:"Outage", where:"Ongoing at " + timeFmt.format(Date.parse(x.at)) + " Dubai", approx:true, pt:jitter([place[1], place[2]], code, 0.6),
+             note:"Measured from outside. A shutdown, a power cut and damage look the same." + (Number.isFinite(x.announced) ? ` ${x.announced}% are still announced to the rest of the internet.` : "")}];
+  });
   async function loadWorkerLayers() {
-    if (!WORKER) return;
-    await ensureHealth();
-    const [f, o] = await Promise.allSettled([
-      state.layers.has("fires") && available("fires") ? getJson(WORKER + "/firms", 20000) : null,
-      state.layers.has("outages") && available("outages") ? getJson(WORKER + "/outages", 20000) : null,
+    if (WORKER) await ensureHealth();
+    const wanted = state.layers.has("outages"), radar = wanted && WORKER && features?.outages === true;
+    const [f, o, i] = await Promise.allSettled([
+      WORKER && state.layers.has("fires") && available("fires") ? getJson(WORKER + "/firms", 20000) : null,
+      radar ? getJson(WORKER + "/outages", 20000) : null,
+      wanted ? siteJson("data/connectivity.json") : null,
     ]);
-    if (state.layers.has("fires") && available("fires")) {
+    if (WORKER && state.layers.has("fires") && available("fires")) {
       if (f.status === "fulfilled" && f.value?.features) { data.fires = f.value; data.loaded.fires = f.value.generatedAt; delete data.errors.fires; }
       else data.errors.fires = true;
     }
-    if (state.layers.has("outages") && available("outages")) {
-      if (o.status === "fulfilled" && Array.isArray(o.value?.items)) {
-        data.outages = o.value.items.flatMap((x, i) => {
-          const name = ISO_NAME[x.country], place = D.places.find(p => p[0] === name), t = Date.parse(x.start);
-          if (!place || !Number.isFinite(t)) return [];
-          const cause = String(x.cause || "Outage").toLowerCase().replace(/_/g, " ");
-          return [{id:"o" + x.country + t + i, layer:"outages", title:`${name}: internet outage (${cause})`, source:"Cloudflare Radar",
-                   url:x.url || "https://radar.cloudflare.com/outage-center", time:t, tag:"Outage", where:x.end ? "Ended " + timeFmt.format(Date.parse(x.end)) + " Dubai" : "Ongoing",
-                   note:x.description, asns:x.asns, approx:true, pt:jitter([place[1], place[2]], x.country + t, 0.6)}];
-        });
-        data.loaded.outages = o.value.generatedAt; delete data.errors.outages;
-      } else data.errors.outages = true;
+    if (wanted) {
+      const ioda = i.status === "fulfilled" && i.value?.version === 1 && Date.now() - Date.parse(i.value.generatedAt) < 6 * 36e5 ? i.value : null;
+      const seen = o.status === "fulfilled" && Array.isArray(o.value?.items) ? o.value : null;
+      data.outages = [...(ioda ? iodaItems(ioda) : []), ...(seen ? radarItems(seen) : [])];
+      if (ioda || seen) { data.loaded.outages = ioda?.generatedAt || seen.generatedAt; delete data.errors.outages; }
+      else data.errors.outages = true;
     }
   }
 
@@ -988,7 +999,7 @@
     }
     const item = itemById(p.id);
     if (item?.layer === "outages") {
-      return `<div class="mp-tag" style="--c:#7c4dff">Internet outage · Cloudflare Radar</div><b>${esc(item.title)}</b>
+      return `<div class="mp-tag" style="--c:#7c4dff">Internet outage · ${esc(item.source)}</div><b>${esc(item.title)}</b>
         <div class="mp-meta">Started ${esc(timeFmt.format(item.time))} Dubai · ${esc(item.where)}</div>
         ${item.note ? `<p>${esc(item.note)}</p>` : ""}${item.asns?.length ? `<div class="mp-meta">Networks: ${esc(item.asns.join(", "))}</div>` : ""}
         <div class="mp-acts"><a class="btn sm pri" href="${esc(safeUrl(item.url) || "https://radar.cloudflare.com/outage-center")}" target="_blank" rel="noopener">Details ↗</a></div>`;
@@ -1464,7 +1475,7 @@
       ["quakes", "earthquakes", state.layers.has("quakes"), 20],
       ["natural", "natural events", state.layers.has("natural"), 20],
       ["air", "aircraft", enabled.some(id => id.startsWith("aircraft-")), 20],
-      ["outages", "outages", enabled.includes("outages"), 60],
+      ["outages", "outages", enabled.includes("outages"), 180],
       ["fires", "satellite fires", enabled.includes("fires"), 60],
       ["gps", "GPS coverage", state.layers.has("gps"), 720],
     ].filter(([, , active]) => active);
@@ -1589,7 +1600,7 @@
     render(); saveHash();
     // Fetch live air data when an air layer is newly switched on.
     if (["aircraft-mil", "aircraft-emg", "gps"].some(id => state.layers.has(id) && !airBefore.includes(id))) loadAir(true).then(render);
-    if (WORKER && ((state.layers.has("fires") && !data.fires) || (state.layers.has("outages") && !data.loaded.outages))) loadWorkerLayers().then(render);
+    if ((WORKER && state.layers.has("fires") && !data.fires) || (state.layers.has("outages") && !data.loaded.outages)) loadWorkerLayers().then(render);
   }
   function resetView(animate = true) {
     userMoved = false; state.view = null;
@@ -1716,7 +1727,7 @@
       if (force) document.dispatchEvent(new CustomEvent("map:refreshed"));
     });
     track("air", loadAir(force));
-    track("outages", WORKER ? loadWorkerLayers() : null);
+    track("outages", loadWorkerLayers());
     renderControls();
     if (!compact()) renderList();
     return refreshing;

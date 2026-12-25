@@ -1,4 +1,4 @@
-// Sanctions list changes (OFAC, UK, UN) and navigation warnings (US NGA) for the region, from the official files.
+// Sanctions list changes (OFAC, UK, UN, EU) and navigation warnings (US NGA) for the region, from the official files.
 // The readers are World Monitor's (third_party/worldmonitor, AGPL-3.0-only). This file, which uses them, is under the same
 // licence. It picks the region, keeps the last good copy of each source and writes three files:
 //   data/official-records.json   what the page shows
@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { parseOfacResponse } from "../third_party/worldmonitor/scripts/_ofac-parse.mjs";
 import { ingestUkEntries } from "../third_party/worldmonitor/scripts/_uk-sanctions.mjs";
 import { ingestUnEntries } from "../third_party/worldmonitor/scripts/_un-sanctions.mjs";
+import { ingestEuOfficialJournal } from "../third_party/worldmonitor/scripts/_eu-official-journal.mjs";
 import { buildSanctionsChanges } from "../third_party/worldmonitor/scripts/_sanctions-changes.mjs";
 import { CHROME_UA } from "../third_party/worldmonitor/scripts/_seed-utils.mjs";
 import { fetchNgaWarningEvidence } from "../third_party/worldmonitor/server/_shared/nga-broadcast-warnings.ts";
@@ -29,7 +30,7 @@ export const LISTS = {
 export const COUNTRIES = new Set("AE SA QA KW BH OM YE IQ IR SY LB JO IL PS EG LY TN DZ MA SD TR".split(" "));
 // A programme about the region counts wherever the name is based: an Iran tanker network is often in Hong Kong. ISIL and
 // Al-Qaida names are worldwide, so those count by country, or by a regional place in the name when no country is recorded.
-const PROGRAMS = /^(?:UK-|UN-)?(?:IRAN|CAATSA - IRAN|IFSR|IFCA|IRGC|HRIT-IR|HRIT-SY|NPWMD-IR|SYRIA|PAARSS|YEMEN|LEBANON|HIFPAA|HIZBALLAH|IRAQ|LIBYA|DARFUR|SUDAN|HAMAS)/;
+const PROGRAMS = /^EU-(?:IRN|SYR|YEM|LBY|IRQ|SDNZ?|HAM|TUN)$|^(?:UK-|UN-)?(?:IRAN|CAATSA - IRAN|IFSR|IFCA|IRGC|HRIT-IR|HRIT-SY|NPWMD-IR|SYRIA|PAARSS|YEMEN|LEBANON|HIFPAA|HIZBALLAH|IRAQ|LIBYA|DARFUR|SUDAN|HAMAS)/;
 const PLACES = /\b(?:ARABIAN PENINSULA|IRAQ|LEVANT|SYRIA|SHAM|YEMEN|LIBYA|BENGHAZI|DERNA|TRIPOLI|EGYPT\w*|SINAI|TUNISIA\w*|ALGERIA\w*|MAGHREB|MOROCC\w+|LEBANON|SAUDI ARABIA|SUDAN|TURK\w+)\b/i;
 export const regional = row => row.countryCodes.some(c => COUNTRIES.has(c)) || row.programs.some(p => PROGRAMS.test(p))
   || (!row.countryCodes.length && row.programs.some(p => /ISIL|QAIDA/.test(p)) && PLACES.test(row.name));
@@ -89,7 +90,7 @@ export function vessels(results, lists, before, now) {
 const suspicious = (removed, before) => removed.length > 10 && removed.length > before.length * 0.05;
 
 /** Compare the lists just read with the names kept from the last run. `results[list]` is {records, publishedAt} or {error}. */
-export function sanctions(results, state, now, shown = {}) {
+export function sanctions(results, state, now, shown = {}, eu = null) {
   const previous = { ...state?.snapshots }, current = {}, health = {}, lists = {}, gone = [];
   const listedBefore = new Set(Object.values(previous).flatMap(l => l.elsewhere ?? []));
   for (const [id, about] of Object.entries(LISTS)) {
@@ -142,13 +143,28 @@ export function sanctions(results, state, now, shown = {}) {
     if (e.at < since || (e.op === "added" && (items.get(e.id)?.op === "listed" || !rows.has(e.id)))) continue;
     items.set(e.op === "removed" ? e.id + "|removed" : e.id, { list: e.list, id: e.id, op: { added: "edited", amended: "amended", removed: "removed" }[e.op], at: iso(e.at), name: e.name, type: e.et, countries: e.cc, programs: e.pr });
   }
-  return { lists, groups: groups([...items.values()]), state: { snapshots: current, changes } };
+  if (eu) lists[EU.id] = eu.about;
+  return { lists, groups: groups([...items.values()], eu?.groups), state: { snapshots: current, changes } };
+}
+
+/** The EU's own file needs a login since 17 December 2026, so its new names are read from the laws that add them. Removals are not
+ *  covered. A law that lists again names from years ago gives their old dates, and those are not new. */
+export const EU = { id: "eu-oj", by: "EU", name: "EU sanctions laws (Official Journal)", url: "https://www.sanctionsmap.eu/" };
+export function euListings(result, now, before = {}) {
+  const since = now - RECENT_DAYS * DAY, records = result?.supplement?.records, kept = before.lists?.[EU.id];
+  const { id, ...about } = EU;
+  // Without the index of laws nothing was read; what was shown stays until it is too old.
+  if (!result?.supplement || (result.error && !result.supplement.acts.length)) return { about: { ...about, additionsOnly: true, ok: false, ...(kept?.checkedAt ? { checkedAt: kept.checkedAt } : {}), error: String(result?.error ?? "not read").slice(0, 160) },
+    groups: (before.groups ?? []).filter(g => g.list === id && Date.parse(g.date) >= since) };
+  const items = records.filter(r => Number(r.effectiveAt) >= since && Number(r.effectiveAt) <= now + DAY && regional(r)).map(r => ({ list: id, id: r.id, op: "listed", at: iso(Number(r.effectiveAt)),
+    name: r.name, type: TYPES[r.entityType.split("_").pop()] ?? "unspecified", countries: r.countryCodes, programs: r.programs }));
+  return { about: { ...about, additionsOnly: true, ok: !result.error, checkedAt: iso(now), laws: result.supplement.acts.length, ...(result.unread?.length ? { unread: result.unread } : {}) }, groups: groups(items) };
 }
 
 const SUBJECTS = [
-  [/IRAN|IFSR|IFCA|IRGC|HRIT-IR|NPWMD-IR/, "Iran"], [/SYRIA|HRIT-SY|PAARSS/, "Syria"], [/YEMEN/, "Yemen"], [/LEBANON|HIFPAA|HIZBALLAH/, "Lebanon"],
-  [/IRAQ/, "Iraq"], [/LIBYA/, "Libya"], [/SOUTH.SUDAN/, "South Sudan"], [/DARFUR|SUDAN/, "Sudan"], [/ISIL|QAIDA/, "ISIL and Al-Qaida"], [/SDGT|TERROR|HAMAS|FTO/, "Counter-terrorism"],
-  [/RUSSIA|UKRAINE/, "Russia"], [/DRUGS|SDNTK/, "Narcotics"], [/HUMAN-RIGHTS|GLOMAG/, "Human rights"], [/CYBER/, "Cyber"], [/NPWMD/, "Weapons proliferation"],
+  [/IRAN|IFSR|IFCA|IRGC|HRIT-IR|NPWMD-IR|EU-IRN/, "Iran"], [/SYRIA|HRIT-SY|PAARSS|EU-SYR/, "Syria"], [/YEM/, "Yemen"], [/LEBANON|HIFPAA|HIZBALLAH/, "Lebanon"],
+  [/IRAQ|EU-IRQ/, "Iraq"], [/LIBYA|EU-LBY/, "Libya"], [/SOUTH.SUDAN|EU-SSD/, "South Sudan"], [/DARFUR|SUDAN|EU-SDN/, "Sudan"], [/ISIL|QAIDA|EU-TAQA|EU-EUAQ/, "ISIL and Al-Qaida"], [/SDGT|TERR|HAMAS|FTO|EU-HAM/, "Counter-terrorism"],
+  [/RUSSIA|UKRAINE|EU-(?:UKR|RUS)/, "Russia"], [/EU-BLR/, "Belarus"], [/EU-TUN/, "Tunisia"], [/DRUGS|SDNTK/, "Narcotics"], [/HUMAN-RIGHTS|GLOMAG|EU-HR$/, "Human rights"], [/CYB/, "Cyber"], [/NPWMD/, "Weapons proliferation"],
 ];
 /** The programme in plain words. Codes with no plain name here are shown as they are. */
 export const subject = programs => {
@@ -157,7 +173,7 @@ export const subject = programs => {
 };
 
 /** One row per list, day, kind of change and subject: a single round can name fifty ships. */
-export function groups(items) {
+export function groups(items, more = []) {
   const out = new Map();
   for (const i of items) {
     // The parser puts the list's own name where an entry names no programme.
@@ -169,7 +185,7 @@ export function groups(items) {
     if (g.names.length < 40) g.names.push({ name: i.name, type: i.type });
     out.set(key, g);
   }
-  return [...out.values()].sort((a, b) => b.date.localeCompare(a.date) || b.count - a.count).slice(0, 60);
+  return [...out.values(), ...more].sort((a, b) => b.date.localeCompare(a.date) || b.count - a.count).slice(0, 60);
 }
 
 // Navigation warnings. Boxes are [south, west, north, east]; the first that holds a point of the warning wins.
@@ -266,7 +282,9 @@ async function main(folder) {
     try { results[id] = await read(); } catch (e) { results[id] = { error: e.message }; console.log(`::warning title=Sanctions list not read::${LISTS[id].name}: ${e.message}`); }
   }
   const evidence = await fetchNgaWarningEvidence({ userAgent: CHROME_UA, timeoutMs: 60_000 }).catch(() => null);
-  const lists = sanctions(results, state, now, before?.sanctions?.lists), nav = warnings(evidence, before?.warnings, now);
+  const eu = euListings(await ingestEuOfficialJournal({ heldRecords: [], publishedAt: now }).catch(e => ({ error: e.message })), now, before?.sanctions);
+  if (!eu.about.ok) console.log(`::warning title=EU sanctions laws::${eu.about.unread ? "not read in full: " + eu.about.unread.join(", ") : eu.about.error}`);
+  const lists = sanctions(results, state, now, before?.sanctions?.lists, eu), nav = warnings(evidence, before?.warnings, now);
   if (!nav.ok) console.log("::warning title=Navigation warnings not read::kept the last copy");
   if (!nav.ok && !Object.values(lists.lists).some(l => l.ok)) throw new Error("No official source could be read");
   save(out, JSON.stringify({ version: 1, generatedAt: iso(now), sanctions: { days: RECENT_DAYS, lists: lists.lists, groups: lists.groups }, warnings: nav }, null, 1) + "\n");
@@ -276,7 +294,7 @@ async function main(folder) {
   if (JSON.stringify(ships) !== JSON.stringify(shipsBefore)) save(shipsPath, JSON.stringify(ships).replace(/\},\{"id"/g, '},\n{"id"') + "\n");
   console.log(`Ships listed: ${Object.values(ships.lists).map(l => `${l.by} ${l.ships}`).join(", ")}; ${ships.ships.filter(s => s.imo.length).length} with an IMO number`);
   for (const l of Object.values(lists.lists)) if (l.held) console.log(`::warning title=Removals held::${l.name}: ${l.held} names are gone; waiting for a second read to agree`);
-  for (const l of Object.values(lists.lists)) console.log(`${l.name}: ${l.ok ? "read" : "NOT READ"}, ${l.total ?? 0} names, ${l.regional ?? 0} regional, list date ${l.publishedAt ?? "unknown"}`);
+  for (const l of Object.values(lists.lists)) console.log(`${l.name}: ${l.ok ? "read" : "NOT READ"}, ${l.laws ? `${l.laws} laws` : `${l.total ?? 0} names, ${l.regional ?? 0} regional, list date ${l.publishedAt ?? "unknown"}`}`);
   console.log(`${lists.groups.length} groups of changes; ${nav.read ?? 0} warnings read, ${nav.items.length} regional`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main(process.argv[2] ?? fileURLToPath(new URL("../data", import.meta.url)));
