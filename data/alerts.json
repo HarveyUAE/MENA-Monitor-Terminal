@@ -1,6 +1,131 @@
 {
- "generated": "2026-12-25T18:16:15Z",
+ "generated": "2026-12-25T18:31:07Z",
  "alerts": [
+  {
+   "key": "faaf437b4b",
+   "eventId": "b36e78c4ec",
+   "title": "Sudan repels RSF cross-border attack from Ethiopia, military says",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD",
+    "AE",
+    "EG",
+    "RU"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Al Jazeera English"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "speaker": "military",
+    "independentCount": 8,
+    "label": "Attributed to military, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-25T07:34:30Z",
+   "updated": "2026-12-25T18:30:22Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkdqZXA5em1tX04wYzV5QlVsYk15Z1RIYlg1S2JlbTRQSkRCMjk5WTl3Zmc0aUlRX2ZhS1RFMGJIeEphYXpDVGtVNWRTVUMzXzBNUnJ1dlJyQ2Y2UXJ5aHZEX3hidU5ScEFPbWh0b1pZNkk4ZGhGTWt1MVBUdFdhMlZ4ZF8xRTBIWHNGUXpqanI4NG1FVmVGZWtvUlVXZWItMUx4OHcwYk9KZFliWHJGUEVrbEk0Umc?oc=5"
+  },
+  {
+   "key": "6f77cb7db8",
+   "eventId": "6f77cb7db8",
+   "title": "UN Security Council to hold emergency meeting Monday on Sudan-Ethiopia tensions",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T18:21:07Z",
+   "updated": "2026-12-25T18:21:07Z",
+   "url": "https://www.aa.com.tr/en/middle-east/un-security-council-to-hold-emergency-meeting-monday-on-sudan-ethiopia-tensions/4171317"
+  },
+  {
+   "key": "be3aa22bf0",
+   "eventId": "be3aa22bf0",
+   "title": "Houthi attacks damage 121 houses in Yemen's Taiz since October",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T18:21:04Z",
+   "updated": "2026-12-25T18:21:04Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthi-attacks-damage-121-houses-yemens-taiz-october"
+  },
+  {
+   "key": "f5370615ef",
+   "eventId": "f5370615ef",
+   "title": "Civilians killed, wounded in drone strike against displacement camp in southeastern Sudan",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T18:19:10Z",
+   "updated": "2026-12-25T18:19:10Z",
+   "url": "https://www.aa.com.tr/en/middle-east/civilians-killed-wounded-in-drone-strike-against-displacement-camp-in-southeastern-sudan/4171313"
+  },
   {
    "key": "dbf3e2a137",
    "eventId": "dbf3e2a137",
@@ -129,6 +254,72 @@
    "url": "https://english.aawsat.com/node/5356917"
   },
   {
+   "key": "51cf2ba614",
+   "eventId": "b20a591d51",
+   "title": "Middle East war: Trump threatens Iran, IRGC vows 'crushing response' as Tehran reports 14 vessels struck by mines near Hormuz",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "IQ",
+    "KW",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-25T03:34:17Z",
+   "updated": "2026-12-25T17:45:12Z",
+   "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685"
+  },
+  {
+   "key": "198a6452c8",
+   "eventId": "198a6452c8",
+   "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Shafaq News"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 7,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T07:57:54Z",
+   "updated": "2026-12-25T17:43:58Z",
+   "url": "https://english.aawsat.com/node/5356756"
+  },
+  {
    "key": "9437a56df8",
    "eventId": "9437a56df8",
    "title": "Lebanese President: Taif Agreement Is Red Line, No Retreat from Govt Decisions",
@@ -250,36 +441,6 @@
    "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-it-neutralized-987-houthi-fighters-in-latest-operations/4171249"
   },
   {
-   "key": "2488c3953b",
-   "eventId": "2488c3953b",
-   "title": "In Syria’s Idlib, a Christmas mass signals a village’s comeback after years of dispossession",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "SY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-25T16:26:00Z",
-   "updated": "2026-12-25T16:42:09Z",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZ09idXJwemc0WEYtc29Jc2RPZGN5M1JjSWdoZThpd0hobWtHdEUzZzZtTHZNZ0V2OHpXcVhkMG44b0JFTi1Qcld0c21oSEhNWWM0a0U4OXU3ODhLWDdEbUtXaWNqVUw2T2hqT05TMUp6SmtaLVVBckEtb3dMVUJORmwydzYyc0ZMZlBoMlI2bnJoVGZBX19COGdEWXZibFFGQzVZc0UtWlZxNlhfSjIw?oc=5"
-  },
-  {
    "key": "49caf5365a",
    "eventId": "6d39916c6b",
    "title": "UKMTO: Tanker hit off Saudi Arabia’s Jubail",
@@ -310,66 +471,6 @@
    "first": "2026-12-25T15:38:07Z",
    "updated": "2026-12-25T16:35:41Z",
    "url": "https://shafaq.com/en/World/UKMTO-Tanker-hit-off-Saudi-Arabia-s-Jubail"
-  },
-  {
-   "key": "532d04451c",
-   "eventId": "532d04451c",
-   "title": "Qatari emir condemns Damascus blast in call with Syrian president",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "QA",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T16:33:37Z",
-   "updated": "2026-12-25T16:33:37Z",
-   "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-condemns-damascus-blast-in-call-with-syrian-president/4171230"
-  },
-  {
-   "key": "5d2c62bd5d",
-   "eventId": "5d2c62bd5d",
-   "title": "Syria announces arrest of former Assad-era military commander, son",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T16:16:00Z",
-   "updated": "2026-12-25T16:16:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1tUksxLXpXUE1WdEd0azd0d3diU1JvZVpkNDZqaUMtZ3NudVNXNHEtSjRweW53NHRUc1p4UVFybV95Rkh2MHJKN1ZyNWxmM3A3T0dKT1N1Z3JrQ1NRVnpfMEhRY08?oc=5"
   },
   {
    "key": "68401883e3",
@@ -585,38 +686,6 @@
    "first": "2026-12-25T13:36:58Z",
    "updated": "2026-12-25T13:36:58Z",
    "url": "https://english.aawsat.com/node/5356808"
-  },
-  {
-   "key": "198a6452c8",
-   "eventId": "198a6452c8",
-   "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Shafaq News"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T07:57:54Z",
-   "updated": "2026-12-25T13:22:07Z",
-   "url": "https://english.aawsat.com/node/5356756"
   },
   {
    "key": "1d2dc7e95b",
@@ -873,68 +942,6 @@
    "first": "2026-12-24T20:13:27Z",
    "updated": "2026-12-24T20:13:27Z",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DMHYzTlVpeXUxRlFLdmFxal9XeGZiNHJLMHlaU3RMSWwwQjNMcnpnUkpsMGlCOVJlTmtHSWNpNm5tUjZ0dElyV2pKeFQtQWRKQThrbVhNR1g5eWc?oc=5"
-  },
-  {
-   "key": "0acd1b8a61",
-   "eventId": "0acd1b8a61",
-   "title": "Iran in 2026: A Year Haunted by the January Massacre",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T16:06:08Z",
-   "updated": "2026-12-24T16:06:08Z",
-   "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
-  },
-  {
-   "key": "e2376405a8",
-   "eventId": "e2376405a8",
-   "title": "UAE residents' update: Middle East tensions, Oman tanker strikes and latest Saudi travel updates",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "OM",
-    "QA",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T15:33:01Z",
-   "updated": "2026-12-24T15:33:01Z",
-   "url": "https://gulfnews.com/world/mena/uae-residents-update-middle-east-tensions-oman-tanker-strikes-and-latest-saudi-travel-updates-1.500795435"
   }
  ]
 }
