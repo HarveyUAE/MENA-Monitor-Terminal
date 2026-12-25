@@ -1,6 +1,67 @@
 {
- "generated": "2026-12-25T08:16:05Z",
+ "generated": "2026-12-25T08:31:03Z",
  "alerts": [
+  {
+   "key": "080a2defd8",
+   "eventId": "080a2defd8",
+   "title": "Iranian Foreign Minister: Region needs new security structure, discussions already underway",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T08:24:00Z",
+   "updated": "2026-12-25T08:24:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE42ZUk2emF0NHF0ajN3UUE0TzdWVTI3SjUzcHpndDNQWEtvX21zTlpVOXJLSm51V0dLNDZTZlFJTE5FVFdfSnpPZExvZUduM3p0X0kydQ?oc=5"
+  },
+  {
+   "key": "6e44bc9cd8",
+   "eventId": "6e44bc9cd8",
+   "title": "IDF strikes Hamas commanders tied to Oct. 7 as terror group seeks to rebuild",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T08:19:13Z",
+   "updated": "2026-12-25T08:19:13Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBNNnRST2M5MWxMcmljQU85NUlSRWdqaVNUT19EUVJpdjFFTVRndEhBRlFMOC0yekZGYUVjUzBiZW1JTVU5VFBob1pzankwN3lRazRYRl9saw?oc=5"
+  },
   {
    "key": "310c8998df",
    "eventId": "310c8998df",
@@ -158,6 +219,36 @@
    "url": "https://www.iranintl.com/en/202612253646"
   },
   {
+   "key": "3c865edc3c",
+   "eventId": "3c865edc3c",
+   "title": "Reports in Lebanon of strike in southern village",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T07:25:19Z",
+   "updated": "2026-12-25T07:25:19Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5yMTRqU3JyWHJXUXdFa0tJWXJ5Rm1SOHI2ajRtUWVDTzNiXzJRV2VvYXZQMTlOX09GUFRlM3Q5VmQ2WkVfV1NPQ3VNOU1nZm05djEySg?oc=5"
+  },
+  {
    "key": "9b4a1a044d",
    "eventId": "9b4a1a044d",
    "title": "3 Hamas Terrorists Eliminated in Gaza, Including Cell Leader Who Raided Be'eri on Oct. 7",
@@ -279,36 +370,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/25/iraqs-prime-minister-says-army-to-be-deployed-across-country?traffic_source=rss"
   },
   {
-   "key": "1240b591fb",
-   "eventId": "1240b591fb",
-   "title": "Economic sanctions is a failed policy: FM Araghchi",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T06:24:57Z",
-   "updated": "2026-12-25T06:24:57Z",
-   "url": "https://en.mehrnews.com/news/250338/Economic-sanctions-is-a-failed-policy-FM-Araghchi"
-  },
-  {
    "key": "1e949364b3",
    "eventId": "1e949364b3",
    "title": "2 Indian sailors missing after tanker struck off Oman: minister",
@@ -325,17 +386,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 15,
+    "newsrooms": 16,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 16,
+    "outlets": 17,
     "origins": 0,
-    "independentCount": 13,
-    "label": "Corroborated by 13 newsrooms"
+    "independentCount": 14,
+    "label": "Corroborated by 14 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -608,17 +669,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 10,
+    "outlets": 9,
     "origins": 1,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -872,67 +933,6 @@
    "first": "2026-12-24T14:33:07Z",
    "updated": "2026-12-24T14:33:07Z",
    "url": "https://shafaq.com/en/World/Yemeni-army-claims-140-Houthis-killed-in-Taiz-battles"
-  },
-  {
-   "key": "d4376279ee",
-   "eventId": "d4376279ee",
-   "title": "Drone attack kills 12 in Sudan’s Darfur: medical source",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SD"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T13:49:31Z",
-   "updated": "2026-12-24T13:49:31Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQnZSaHo1UHpsUjF0Qy1GNW90azk0X0ZhM1g4V3hsYmFvY1k3ajVLTXpYTm0zV1BvZGd1TVJIZ1pwOUNmdEJ5eUtRaVFrLWZIU051U1BtWFJyY19GeGJyb1lvanJhbjRxb1NPczBfcHh2TVBQY2ZWeDRaak84cG5IcVhQd21mWm5zRVk2bDUxZHBSMURzYzhad2ZNcjNsT1k?oc=5"
-  },
-  {
-   "key": "9e99fdda1c",
-   "eventId": "9e99fdda1c",
-   "title": "Casualties reported after ship struck off Oman, maritime monitor says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "maritime monitor",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T13:32:00Z",
-   "updated": "2026-12-24T13:32:00Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQXlNYjZQbVBJclRsMmp6RF9rNTdRdHBZM3Fab0ZXRFl3QkxIYkJSQXJ2UHhpc1czcm94V2EyRTNnTUlzbHQteVNZZ3lWa1M2VHBTUVVjbDNSREt2bUR4Qi1lQU96ZFBVVkFfYkJTam9tY3hvaTVkUFc5M2tYNGROWmJPRlhDa3BKTnBMcXY0N3BkYkFlbTJXNnBVdms4a01YOGZzWEJKNks3SWtyTVVJUXBhMl9rSmQ5ckg1SnNjd2NOdVBr0gHKAUFVX3lxTE1hQ2lKS3d5LXYwZi1fVjlmalhSd25nakc1WHlGVVpETHNocWdnakhaRUx6aGJ1VUpJanIzVzRMdVZTeVhLaTFCRUtfYlYxdGFjQlJhd3FnblRBSUVLdkQzZW9tN18xRUR6ZUJ6VXduNWxSbWMzdFMzTWxORExlbUx3eHBpdmxPQkV6YTRUNWR3UjJ2NEc1bWZMakFUN2tkRnVNOGtKVXpjWGVoRXk5RWRxZW5Jamc0akl0dlRWMHU5T1JwMFhOUWF3WUE?oc=5"
   }
  ]
 }
