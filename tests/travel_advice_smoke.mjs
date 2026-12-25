@@ -50,9 +50,11 @@ check(/under increased monitoring since 13 Feb/.test(await fatf('KW')) && /incre
 await pick(page, 'AE');
 {
   const broken = await open(data); await broken.page.unroute('**/data/fatf.json*').catch(() => {});
-  await broken.page.route('**/data/fatf.json*', r => r.fulfill({json: {version: 1, plenary: '2026-10-30', nextPlenary: '2027-02', sources: {}}}));
+  await broken.page.route('**/data/fatf.json*', r => r.fulfill({json: {version: 1, plenary: '2026-10-30', nextPlenary: '2027-02', sources: {}, countries: {AE: {list: 'neither'}, KW: {list: 'monitoring'}}}}));
   await broken.page.reload(); await broken.page.waitForSelector('#heat button[data-c]'); await pick(broken.page, 'IR');
   check(/status not available here/.test(await broken.page.locator('#prof [data-fatf]').innerText()), 'an incomplete FATF file never reads as "on neither list"');
+  await pick(broken.page, 'AE');
+  check(/on neither of its lists/.test(await broken.page.locator('#prof [data-fatf]').innerText()), 'a country looked up and on neither list still says so');
   await broken.page.close();
 }
 check(/Canada exercise a high degree of caution, with stronger advice for some areas/.test(uae) && /last checked/.test(uae), 'Canada, and that its file is old');

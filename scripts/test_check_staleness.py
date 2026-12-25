@@ -403,7 +403,7 @@ def test_the_fatf_file_names_only_countries_on_the_page():
     root = Path(__file__).resolve().parent.parent
     fatf = json.loads((root / "data/fatf.json").read_text(encoding="utf8"))
     countries = json.loads((root / "data/travel-advice.json").read_text(encoding="utf8"))["countries"]
-    assert set(fatf["countries"]) <= set(fatf["covers"]) == set(countries)
+    assert set(fatf["countries"]) == set(countries)   # each is looked up, also those on neither list
     datetime.strptime(fatf["nextPlenary"], "%Y-%m")
-    assert all(row["list"] in fatf["sources"] for row in fatf["countries"].values())
+    assert all(row["list"] in {*fatf["sources"], "neither"} for row in fatf["countries"].values())
     assert all(url.startswith("https://www.fatf-gafi.org/") for url in fatf["sources"].values())

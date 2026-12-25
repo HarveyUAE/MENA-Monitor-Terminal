@@ -36,8 +36,8 @@ export function country(probes, routes, before, now) {
   // Gaps are not evidence of either, so nearly all of the three hours must have been measured.
   const enough = recent.length >= HOURS * HOUR / (+probes.step * 1000);
   const down = held && !lasting;
-  if (!enough && !down) return unknown;
-  if (!(down ? recent.some(low) || !enough : recent.every(low))) return { state: "normal", ...row };
+  if (!enough) return unknown;
+  if (!(down ? recent.some(low) : recent.every(low))) return { state: "normal", ...row };
   let first = known.length - 1;
   while (first > 0 && low(known[first - 1])) first--;
   const announced = readings(routes).at(-1), route = computeBaseline(routes).baseline;

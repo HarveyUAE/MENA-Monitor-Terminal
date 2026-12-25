@@ -3134,11 +3134,11 @@ function readTravelAdvice(){
    check_staleness.py asks for it. A country on neither list says so, unless the file has missed a plenary. */
 function fatfHtml(d,id){
   if(!CNAME[id])return "";
-  // "On neither list" is a statement too: it needs a whole file that says this country was looked up.
-  const whole=d?.version===1&&d.covers?.includes?.(id)&&Object.keys(d.countries||{}).length&&Object.values(d.countries).every(r=>r?.list==="call"||r?.list==="monitoring")&&Number.isFinite(Date.parse(d.plenary))&&Number.isFinite(Date.parse(d.nextPlenary+"-01"));
+  // "On neither list" is a statement too, so the file says it for each country; one with no entry was dropped or never looked up.
+  const row=d?.version===1&&d.countries?.[id],whole=["call","monitoring","neither"].includes(row?.list)&&Number.isFinite(Date.parse(d.plenary))&&Number.isFinite(Date.parse(d.nextPlenary+"-01"));
   if(!whole)return '<p><b>FATF:</b> status not available here. Check <a href="https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html" target="_blank" rel="noopener">its lists</a>.</p>';
-  const row=d.countries?.[id],day=x=>esc(fmtD(x)),due=Date.now()>Date.parse(d.nextPlenary+"-01")+35*864e5;
-  const url=safeUrl(d.sources?.[row?.list||"monitoring"]),words=!row?"on neither of its lists":row.list==="call"?`subject to a call for action${row.measure==="countermeasures"?", with countermeasures":""}`:`under increased monitoring${row.since?" since "+day(row.since):""}`;
+  const day=x=>esc(fmtD(x)),due=Date.now()>Date.parse(d.nextPlenary+"-01")+35*864e5;
+  const url=safeUrl(d.sources?.[row.list==="call"?"call":"monitoring"]),words=row.list==="neither"?"on neither of its lists":row.list==="call"?`subject to a call for action${row.measure==="countermeasures"?", with countermeasures":""}`:`under increased monitoring${row.since?" since "+day(row.since):""}`;
   return `<p><b>FATF:</b> ${due?"last checked before its latest meeting, when it was: ":""}${url?link(url,words):words} <span class="mute">· as of ${day(d.plenary)}. Not part of the risk score.</span></p>`;
 }
 function fillFatf(id){

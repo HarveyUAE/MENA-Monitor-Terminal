@@ -70,6 +70,14 @@ test("missing readings are not evidence of an outage", () => {
   assert.equal(country(series([100, 100, 100, null, 100, 100, 100, 100]), null, null, now).state, "low", "one gap");
 });
 
+test("too few readings during an outage neither end it nor call it ongoing", () => {
+  const before = {state: "low", usual: 1000, since: "2026-12-24T00:00:00Z"};
+  const sparse = country(series([100, null, null, null, null, null, 1000]), null, before, now);
+  assert.deepEqual(sparse, {state: "unknown", usual: 1000, since: before.since});
+  assert.deepEqual([country(series(Array(8).fill(100)), null, sparse, now)].map(r => [r.state, r.since]), [["low", before.since]]);
+  assert.equal(country(series(Array(8).fill(950)), null, sparse, now).state, "normal");
+});
+
 test("the routes can fail without losing the answer, the pings cannot", async () => {
   const get = bad => async (codes, source) => { if (source === bad) throw new Error("slow"); return new Map(codes.map(c => [c, series()])); };
   assert.equal((await build(null, now, get("bgp"))).countries.IR.state, "normal");
