@@ -140,19 +140,28 @@ def newest_by(rows, name, stamp):
     return out
 
 
-def readings(data, monthly):
-    return {f"{s.get('title') or s.get('id')}, newest reading": (s.get("observations") or [[""]])[-1][0] for s in data.get("series") or []
-            if (s.get("frequency") == "Monthly") == monthly}
+def readings(data, group):
+    kind = lambda s: "monthly" if s.get("frequency") == "Monthly" else "urea" if s.get("id") == "urea" else "daily"
+    return {f"{s.get('title') or s.get('id')}, newest reading": (s.get("observations") or [[""]])[-1][0]
+            for s in data.get("series") or [] if kind(s) == group}
+
+
+def publications(data):
+    newest = newest_by(data.get("items"), "org", "date")
+    return {f"{name}, newest publication": newest.get(name) for name in
+            {*newest, *(s.get("name") for s in data.get("sources") or [] if s.get("lastSuccessfulCheck"))}}   # one never read is named above
 
 
 TRACKED = {"crossings": "Hormuz crossings", "oilOut": "Hormuz oil", "gasOut": "Hormuz gas", "dryCargo": "Hormuz dry cargo",
            "fujairah": "Fujairah loadings", "babCrossings": "Bab el-Mandeb crossings"}
 CONTENT = (
     ("portwatch.json", lambda d: {f"{name}, newest day": (d.get(key) or {}).get("through") for key, name in TRACKED.items()}, 5, True),
-    ("commodities.json", lambda d: readings(d, False), 12, True),
-    ("commodities.json", lambda d: readings(d, True), 80, True),   # dated on the first of the month they cover
+    ("portwatch.json", lambda d: {"PortWatch, newest day": d.get("through")}, 10, True),
+    ("commodities.json", lambda d: readings(d, "daily"), 12, True),
+    ("commodities.json", lambda d: readings(d, "urea"), 20, True),   # its market has been quiet for two weeks at a time
+    ("commodities.json", lambda d: readings(d, "monthly"), 80, True),   # dated on the first of the month they cover
     ("calendar.json", lambda d: {"opec, held date still to come": d["sources"]["opec"]["checkedAt"]} if opec_ahead(d) else {}, 3, False),
-    ("research.json", lambda d: {f"{org}, newest publication": day for org, day in newest_by(d.get("items"), "org", "date").items()}, 45, False),
+    ("research.json", publications, 45, False),
 )
 EARLY = .8   # say so before a limit is reached, while there is time to look
 
@@ -169,7 +178,10 @@ def source_checks(data, now, notices=None):
             continue  # an unreadable file is already reported by its own check
         for name, value in found.items():
             stamp = parse_time(value, now)
-            if not stamp or now - stamp <= limit * EARLY:
+            if not stamp:
+                notices.append(f"source {name} (data/{file}): no date, so never read or missing")
+                continue
+            if now - stamp <= limit * EARLY:
                 continue
             line = (f"source {name} (data/{file}): last updated {stamp.isoformat()} "
                     f"({int((now - stamp).total_seconds() // 60)} minutes ago, limit {int(limit.total_seconds() // 60)})")
@@ -187,9 +199,10 @@ def credit_checks(data):
             replies.append(parse_time(store.get("lastReply")))
         except (OSError, ValueError, AttributeError):
             continue
-    refused, replies = [s for s in refused if s], [s for s in replies if s]
-    # Each script clears its own note at its next reply, so a reply to any of them after the last note means credit is back.
-    if not refused or replies and max(replies) > max(refused):
+    # A reply to any script after a note means credit came back, also for a script that has not run since.
+    replied = max((s for s in replies if s), default=None)
+    refused = [s for s in refused if s and (not replied or s > replied)]
+    if not refused:
         return []
     return [f"AI writing has stopped: the Gemini account is out of prepaid credits (first refused {min(refused).isoformat()}). "
             "Add credits at https://aistudio.google.com/projects. Briefs, facts, notes and theatre reviews resume by themselves"]
@@ -302,7 +315,6 @@ def main(now=None):
     problems = credit_checks(data) + [p for p in (
         check("data/signals.json", data / "signals.json", (successful_sources,), timedelta(hours=3), now),
         check("data/portwatch.json", data / "portwatch.json", ("checked",), timedelta(hours=3), now),
-        check("PortWatch observation", data / "portwatch.json", ("through",), timedelta(days=10), now),
         check("data/feed.json", data / "feed.json", ("lastSuccessfulCheck",), feed_limit, now),
         # The desk's own asOf was set by the retired Claude sync; the Gemini reviews stamp their own sections.
         check("data/desk.json", data / "desk.json", (desk_written,), desk_limit, now),
@@ -345,6 +357,8 @@ def main(now=None):
     problems += source_checks(data, now, early)
     for notice in early:
         print(f"::warning title=Close to its limit, or quiet::{notice}")
+    if os.environ.get("STALENESS_NOTICES"):   # shown under the problems when an alert is open; never opens one
+        Path(os.environ["STALENESS_NOTICES"]).write_text("".join(f"* {notice}\n" for notice in early), encoding="utf8")
     problems += scenario_checks(data / "desk.json", hours("SCENARIO_MAX_HOURS", "48"), now)
     # The daily brief is dated by its Gulf day, so 36 hours after the end of that day means a morning was missed.
     briefs = lambda d: [body.get("date") for _, body in desk_rows(d, "briefs")]
@@ -379,17 +393,19 @@ def main(now=None):
 
 
 def repeat_review(report, previous):
-    """Only identical overdue scenario assessments and single failed sources may share an existing incident."""
+    """Only identical overdue scenario assessments, single failed sources and an AI account still out of credit may share an
+    existing incident."""
     pattern = re.compile(
         r"- (data/desk\.json scenarios\.[\w-]+|source .+? \(data/[\w-]+\.json\)): last updated ([\dT:+.-]+) "
         r"\(\d+ minutes ago, limit (\d+)\)"
+        r"|- AI writing has stopped: .+?first refused ([\dT:+.-]+)\).*"
     )
 
     def identities(body):
         rows = [pattern.fullmatch(line) for line in body.splitlines() if line.startswith("- ")]
         if not rows or not all(rows):
             return None
-        return sorted(row.groups() for row in rows)
+        return sorted((row.groups() for row in rows), key=str)
 
     current = identities(report)
     return bool(current and current == identities(previous))

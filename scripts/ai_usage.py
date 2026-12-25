@@ -35,7 +35,8 @@ def edit(change, now=None):
 def out_of_credit(now=None):
     """Note when the account was first refused for lack of credit. The next billed reply clears it; check_staleness.py reads it."""
     def change(store, now):
-        if store.get("refusedSince"):
+        replies = [json.loads(path.read_text(encoding="utf-8")).get("lastReply") or "" for path in Path(os.environ["AI_USAGE_DIR"].strip()).glob("*.json")]
+        if store.get("refusedSince", "") > max(replies, default=""):   # the same outage: keep its first time
             return False
         store["refusedSince"] = now.isoformat(timespec="seconds")
     edit(change, now)
@@ -43,8 +44,9 @@ def out_of_credit(now=None):
 
 def record(task, model, tier, usage, now=None):
     def change(store, now):
-        store.pop("refusedSince", None)
-        store["lastReply"] = now.isoformat(timespec="seconds")
+        if tier != "openrouter":   # the backup answers for another account
+            store.pop("refusedSince", None)
+            store["lastReply"] = now.isoformat(timespec="seconds")
         row = store["days"].setdefault(now.strftime("%Y-%m-%d"), {}).setdefault(f"{task}|{model}|{tier}", {"calls": 0, "in": 0, "out": 0})
         asked = int((usage or {}).get("prompt_tokens") or 0)
         row["calls"] += 1

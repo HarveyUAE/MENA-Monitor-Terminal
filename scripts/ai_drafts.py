@@ -251,7 +251,7 @@ class Models:
                 error = str(failure)
             errors.append(f"Gemini {model}: {error}")
             print(f"  {model} {task} effort={level} {'flex ' if flex else ''}failed: {error[:160]}", file=sys.stderr)
-            if error.startswith("HTTP 402"):
+            if error.startswith("HTTP 402") or re.search(r"credits are depleted|spend(?:ing)? cap", error, re.I):
                 self.no_credit = f"Gemini: {error}"
                 print("::error title=AI credits used up::Gemini refuses every call until credits are added in AI Studio")
                 ai_usage.out_of_credit()

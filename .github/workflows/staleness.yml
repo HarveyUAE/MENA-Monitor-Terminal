@@ -36,6 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           STALENESS_REPORT: ${{ runner.temp }}/staleness.md
+          STALENESS_NOTICES: ${{ runner.temp }}/notices.md
           # The live Worker: its last start of the refresh jobs, and the aircraft route.
           CHECK_WORKER: https://mena-desk.mena-terminal.workers.dev
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -64,6 +65,7 @@ jobs:
               echo
               cat "$REPORT"
               echo
+              if [ -s "$STALENESS_NOTICES" ]; then echo "Close to a limit, or quiet:"; echo; cat "$STALENESS_NOTICES"; echo; fi
               echo "Checked $(date -u '+%d %b %Y %H:%M UTC'). [Run log]($RUN_URL)."
               echo
               echo "This issue updates itself every hour and closes when everything is fresh again."

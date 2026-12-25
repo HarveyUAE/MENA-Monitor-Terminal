@@ -767,6 +767,12 @@ def test_no_more_calls_once_the_account_is_out_of_credit(monkeypatch, tmp_path):
     first = json.loads(path.read_text())["refusedSince"]
     ai_usage.out_of_credit()
     assert json.loads(path.read_text())["refusedSince"] == first   # the first refusal is the one kept
-    # A backup provider still answers, and its reply clears the note.
+    # A backup provider still answers, but its reply says nothing about the Gemini account.
     assert ai_drafts.Models({"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"}).complete("a", 10, "judgment")[1] == "backup"
+    assert json.loads(path.read_text())["refusedSince"] == first
+    # Another script got a reply since, so the next refusal is a new outage with its own time.
+    (tmp_path / "other.json").write_text(json.dumps({"lastReply": "2998-01-01T00:00:00+00:00"}))
+    ai_usage.out_of_credit(datetime(2999, 1, 1, tzinfo=timezone.utc))
+    assert json.loads(path.read_text())["refusedSince"].startswith("2999-01-01")
+    ai_usage.record("judgment", "m", "standard", {})
     assert "refusedSince" not in json.loads(path.read_text())
