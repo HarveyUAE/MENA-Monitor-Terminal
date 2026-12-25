@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-25T05:46:26Z",
+ "generated": "2026-12-25T05:57:32Z",
  "alerts": [
+  {
+   "key": "f9edd0964b",
+   "eventId": "f9edd0964b",
+   "title": "Simultaneous Houthi Attacks Thwarted on Multiple Taiz Fronts",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-24T14:33:07Z",
+   "updated": "2026-12-25T05:53:22Z",
+   "url": "https://english.aawsat.com/node/5356688"
+  },
   {
    "key": "21948a84fc",
    "eventId": "21948a84fc",
@@ -33,6 +64,38 @@
    "first": "2026-12-24T19:36:19Z",
    "updated": "2026-12-25T05:28:47Z",
    "url": "https://english.aawsat.com/node/5356683"
+  },
+  {
+   "key": "47c432ba51",
+   "eventId": "47c432ba51",
+   "title": "US Says It Did Not Strike Jurf al-Sakhar, Iraqi Security Source Tells AFP",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "US",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T05:27:34Z",
+   "updated": "2026-12-25T05:27:34Z",
+   "url": "https://www.kurdistan24.net/en/story/962646/us-says-it-did-not-strike-jurf-al-sakhar-iraqi-security-source-tells-afp"
   },
   {
    "key": "8067f1b5d2",
@@ -160,37 +223,6 @@
    "first": "2026-12-25T04:06:35Z",
    "updated": "2026-12-25T04:06:35Z",
    "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-25/ty-article/.premium/hezbollahs-growing-isolation-opens-door-for-israeli-lebanese-security-deal/000001a2-a969-d43f-a1ae-a9edfd9a0000"
-  },
-  {
-   "key": "f9edd0964b",
-   "eventId": "f9edd0964b",
-   "title": "Yemeni army claims 140 Houthis killed in Taiz battles",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Yemeni army",
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T14:33:07Z",
-   "updated": "2026-12-25T01:43:32Z",
-   "url": "https://shafaq.com/en/World/Yemeni-army-claims-140-Houthis-killed-in-Taiz-battles"
   },
   {
    "key": "f089590f27",
@@ -903,36 +935,6 @@
    "first": "2026-12-24T10:47:40Z",
    "updated": "2026-12-24T11:34:50Z",
    "url": "https://shafaq.com/en/World/UKMTO-Projectile-strikes-tugboat-near-Oman-s-Shinas-coast"
-  },
-  {
-   "key": "163fc5c553",
-   "eventId": "163fc5c553",
-   "title": "Gaza Death Toll Rises to 74,968 Martyrs, 176,750 Injured",
-   "theatre": "levant",
-   "tag": "Humanitarian",
-   "countries": [
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T11:21:43Z",
-   "updated": "2026-12-24T11:21:43Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-968-Martyrs-176-750-Injured-60451"
   }
  ]
 }
