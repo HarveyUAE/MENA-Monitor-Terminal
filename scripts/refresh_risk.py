@@ -1094,7 +1094,9 @@ def refresh(data, models, now, holds):
             record_level_history(doc, path=data / "level-history.json", now=now)
         write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
         print(f"Published {kind} review at {iso(now)}")
-    if failed:
+    if failed and models.limited:   # a pause until midnight UTC, not a failure
+        print("Reviews wait: the daily AI limit is reached: " + ", ".join(failed))
+    elif failed:
         raise DraftError("Review failed: " + ", ".join(failed))
 
 

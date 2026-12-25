@@ -44,7 +44,7 @@ def test_a_new_scale_starts_clean_and_merged_theatres_do_not_block_it(tmp_path, 
     snap["theatres"]["iran"] = dict(held)
     snap["theatres"]["syria"] = dict(held)                             # stored before the theatre was merged
     path.write_text(json.dumps(doc))
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(reply), "test"
     risk.refresh(tmp_path, model, NOW, set())
     snap = risk.levels.snapshot_of(json.loads(path.read_text()))
@@ -58,7 +58,7 @@ def test_a_new_scale_starts_clean_and_merged_theatres_do_not_block_it(tmp_path, 
 def test_clocks_and_retry(tmp_path, monkeypatch):
     reply = fixture(tmp_path, monkeypatch)
     del reply["countries"]["AE"]
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(reply), "test"
     with pytest.raises(risk.DraftError, match="countries"):
         risk.refresh(tmp_path, model, NOW, set())
@@ -117,7 +117,7 @@ def test_held_dimensions_get_this_reviews_reason():
 
 def test_empty_evidence_does_not_reset_clock(tmp_path, monkeypatch):
     fixture(tmp_path, monkeypatch)
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(dict(theatres=dict.fromkeys(
         risk.levels.THEATRE_IDS, dict(level=5, refs=[99], criterion="Claim")))), "test"
     path = tmp_path / 'desk.json'
@@ -187,7 +187,7 @@ def test_refresh_publishes_scenarios_daily(tmp_path, monkeypatch):
     doc["cols"]["scenarios"] = [["iran", scenario_set()]]
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
     (tmp_path / 'scenario-shadow.json').write_text(json.dumps(scenario_review()))
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(reply), "test"
     risk.refresh(tmp_path, model, NOW, set())
     read = lambda: json.loads((tmp_path / 'desk.json').read_text())['cols']['scenarios'][0][1]
@@ -257,7 +257,7 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     doc["reviewMethods"] = dict.fromkeys(("regional", "countries"), risk.ANALYSIS_METHOD)
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
     monkeypatch.setattr(risk, 'country_reports', lambda *args: dict(AE=PROFILE_ROWS, SA=PROFILE_ROWS))
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(dict(profiles=dict(AE=reply(), SA=reply()))), "gemini"
     risk.refresh(tmp_path, model, NOW, set())
     rows = dict(json.loads((tmp_path / 'desk.json').read_text())['cols']['profiles'])
@@ -273,7 +273,7 @@ def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
     monkeypatch.setattr(risk, "PROFILE_BATCH", 1)
     rows = [[k, profile(id=k)] for k in ("AE", "SA", "QA")]
     reports = dict.fromkeys(("AE", "SA", "QA"), PROFILE_ROWS)
-    model = Mock()
+    model = Mock(limited="")
     model.complete.side_effect = [(json.dumps(dict(profiles=dict(AE=reply()))), "gemini"), ("not json", "gemini"), risk.NoReply("slow")]
     out = dict(risk.profiles(rows, reports, model, NOW))
     assert out["AE"]["assessedAt"] == risk.iso(NOW)
@@ -294,7 +294,7 @@ def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
 
 def test_a_review_without_a_reply_waits_an_hour(tmp_path, monkeypatch):
     fixture(tmp_path, monkeypatch)
-    model = Mock()
+    model = Mock(limited="")
     model.complete.side_effect = risk.NoReply("TimeoutError: slow")
 
     def run(minutes):
@@ -314,7 +314,7 @@ def test_a_review_without_a_reply_waits_an_hour(tmp_path, monkeypatch):
 
 def test_an_outage_holds_up_one_headline_run_an_hour(tmp_path, monkeypatch):
     fixture(tmp_path, monkeypatch)
-    model = Mock(answered=0)
+    model = Mock(answered=0, limited="")
     model.complete.side_effect = risk.NoReply("TimeoutError: slow")
     with pytest.raises(risk.DraftError, match="regional$"):
         risk.refresh(tmp_path, model, NOW, set())
@@ -323,9 +323,17 @@ def test_an_outage_holds_up_one_headline_run_an_hour(tmp_path, monkeypatch):
     assert model.complete.call_count == 1
 
 
+def test_the_daily_limit_is_a_pause_and_not_a_failed_run(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    model = Mock(answered=0, limited="daily AI limit reached")
+    model.complete.side_effect = risk.NoReply("daily AI limit reached")
+    risk.refresh(tmp_path, model, NOW, set())
+    assert model.complete.call_count == 1
+
+
 def test_country_scores_go_on_from_the_batches_already_reviewed(tmp_path, monkeypatch):
     good = json.dumps(fixture(tmp_path, monkeypatch)), "test"
-    model, slow = Mock(), risk.NoReply("TimeoutError: slow")
+    model, slow = Mock(limited=""), risk.NoReply("TimeoutError: slow")
 
     def run(minutes, *answers, holds=()):
         moment = NOW + timedelta(minutes=minutes)
@@ -409,7 +417,7 @@ def test_each_theatre_has_its_own_context_clock():
 
 def test_a_context_round_for_one_theatre_leaves_the_others_and_notes_a_failed_try():
     doc = dict(asOf="2026-12-18", theatres=dict(iraq=theatre(triedAt="2026-12-01T00:00:00Z"), gulf=theatre(), libya=theatre(), nile=theatre()))
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(dict(theatres=dict(iraq=ctx_reply()))), "gemini"
     out = risk.context(doc, dict(iraq=CTX_ROWS, gulf=CTX_ROWS), model, NOW, due=["iraq", "nile"])
     assert "gulf" not in model.complete.call_args.args[0].split("Theatres and evidence:")[1]
@@ -423,7 +431,7 @@ def test_a_context_round_for_one_theatre_leaves_the_others_and_notes_a_failed_tr
 def test_a_bare_headline_is_written_again_and_kept_only_if_that_fails():
     rows = [dict(CTX_ROWS[0], origin="Reuters", grade="B2"), dict(CTX_ROWS[1], origin="Al-Monitor", grade="B2")]
     def lines(*replies):
-        result, model = dict(iraq=dict(level=4, line=risk.newest(rows))), Mock()
+        result, model = dict(iraq=dict(level=4, line=risk.newest(rows))), Mock(limited="")
         model.complete.side_effect = [(r, "gemini") for r in replies]
         risk.rewrite_headlines(result, dict(iraq=rows), model, {})
         return result["iraq"]["line"], model.complete.call_count
@@ -444,7 +452,7 @@ def test_refresh_reviews_context_after_other_reviews(tmp_path, monkeypatch):
     doc["reviewMethods"] = dict.fromkeys(("regional", "countries"), risk.ANALYSIS_METHOD)
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
     monkeypatch.setattr(risk.levels, 'gather_evidence', lambda *args: dict(iraq=CTX_ROWS, gulf=CTX_ROWS))
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(dict(theatres=dict(iraq=ctx_reply(), gulf=ctx_reply()))), "gemini"
     risk.refresh(tmp_path, model, NOW, set())
     ctx = json.loads((tmp_path / 'desk.json').read_text())['cols']['context'][0][1]
@@ -504,7 +512,7 @@ def test_a_tracker_figure_can_be_quoted_but_never_moves_a_chokepoint():
 
 def test_chokepoints_publish_on_snapshot():
     snap = dict(updated=OLD, chokepoints=dict(babelmandeb=choke(), suez=choke(ladder="Open")))
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(dict(chokepoints=dict(babelmandeb=choke_reply()))), "gemini"
     out = risk.chokepoints(snap, dict(redsea=CHOKE_ROWS), model, NOW)
     assert out["chokepointsAssessedAt"] == risk.iso(NOW) and out["chokepoints"]["babelmandeb"]["ladder"] == "Restricted"
@@ -575,7 +583,7 @@ def test_scenario_text_backs_off_a_failing_set(monkeypatch):
     rows = [["iran", scenario_set()], ["redsea", scenario_set()]]
     bad = scen_text_reply()
     bad["cases"]["esc"]["signposts"] = []
-    model = Mock()
+    model = Mock(limited="")
     model.complete.side_effect = [(json.dumps(scen_text_reply()), "gemini"), (json.dumps(bad), "gemini")]
     out = risk.scenario_text(rows, {}, model, NOW)
     assert out[0][1]["textAssessedAt"] == risk.iso(NOW) and out[1][1]["textTriedAt"] == risk.iso(NOW)
@@ -605,7 +613,7 @@ def test_a_held_report_withdraws_the_scenario_review_before_it_is_published(tmp_
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
     review = scenario_review() | dict(evidence=[dict(url="https://example.org/held")])
     (tmp_path / 'scenario-shadow.json').write_text(json.dumps(review))
-    model = Mock()
+    model = Mock(limited="")
     model.complete.return_value = json.dumps(reply), "test"
     before = scenario_set()["cases"][0]["prob"]
     risk.refresh(tmp_path, model, NOW, Holds({moderation_url("https://example.org/held")}))
@@ -630,11 +638,11 @@ def test_every_review_is_done_again_once_when_the_method_changes(tmp_path, monke
     odds = lambda: dict(json.loads(path.read_text())["cols"]["scenarios"])["iran"]["cases"][0]["prob"]
     before = odds()
     shadow(NOW - timedelta(hours=1))                                   # made before the odds on show
-    risk.refresh(tmp_path, Mock(), NOW, set())
+    risk.refresh(tmp_path, Mock(limited=""), NOW, set())
     assert asked == ["regional", "countries"] and odds() == before
     later = NOW + timedelta(minutes=30)
     (tmp_path / 'feed.json').write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(later))))
     shadow(NOW + timedelta(minutes=15))
-    risk.refresh(tmp_path, Mock(), later, set())
+    risk.refresh(tmp_path, Mock(limited=""), later, set())
     assert asked == ["regional", "countries"] and odds() == 43 != before
     assert json.loads(path.read_text())["reviewMethods"] == dict.fromkeys(("regional", "countries", "scenarios"), risk.ANALYSIS_METHOD)
