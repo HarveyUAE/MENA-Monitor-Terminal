@@ -1,6 +1,68 @@
 {
- "generated": "2026-12-25T13:46:10Z",
+ "generated": "2026-12-25T14:01:14Z",
  "alerts": [
+  {
+   "key": "b1011e2758",
+   "eventId": "b1011e2758",
+   "title": "Yemen: Airstrikes Target Houthi Positions in Al-Dhalea as Operation “Dawn of Yemen” Continues",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T13:54:02Z",
+   "updated": "2026-12-25T13:54:02Z",
+   "url": "https://yemenonline.info/special-reports/14993"
+  },
+  {
+   "key": "329cb54b9e",
+   "eventId": "4eefd19ae9",
+   "title": "Iraqis to protest outside Iran embassy over attacks on tankers",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "Arab Times"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T11:55:20Z",
+   "updated": "2026-12-25T13:43:00Z",
+   "url": "https://www.newarab.com/news/iraqis-protest-outside-iran-embassy-over-attacks-tankers"
+  },
   {
    "key": "b792f6c0b3",
    "eventId": "b792f6c0b3",
@@ -125,7 +187,7 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBwam1MSzlJYTliQ3RlamdjaUZURU1ZOEJCZjJvX2pEbWJrX3RnemJZU0RjSDRlSlAwZ0xQTGtia3k4NW9KcHc3b2U0UklPY2g2ZlZNR1VXTkhuQjJJeDhhd0RkQ3BfYUVsbVJoYXdB?oc=5"
   },
   {
-   "key": "198a6452c8",
+   "key": "b0143268ae",
    "eventId": "198a6452c8",
    "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
    "theatre": "redsea",
@@ -152,7 +214,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T07:50:48Z",
+   "first": "2026-12-25T07:57:18Z",
    "updated": "2026-12-25T13:22:07Z",
    "url": "https://english.aawsat.com/node/5356756"
   },
@@ -283,39 +345,6 @@
    "url": "https://english.aawsat.com/node/5356683"
   },
   {
-   "key": "1251b48af7",
-   "eventId": "1251b48af7",
-   "title": "Pope Leo XIV decries suffering in Gaza, Sudan and Ukraine in Christmas message",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "PS",
-    "SD",
-    "UA"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-25T11:57:17Z",
-   "updated": "2026-12-25T13:10:07Z",
-   "url": "https://www.thenationalnews.com/news/europe/2026/12/25/pope-leo-xiv-decries-suffering-in-gaza-sudan-and-ukraine-in-christmas-message/"
-  },
-  {
    "key": "f089590f27",
    "eventId": "f089590f27",
    "title": "Iran: 14 tankers hit naval mines near Hormuz in 72 hours",
@@ -377,37 +406,6 @@
    "first": "2026-12-25T13:06:02Z",
    "updated": "2026-12-25T13:06:02Z",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOWmJJSHhkT2dNUDd1V1JyZWR0RVhwaFYwaUdSeHI2SmFUR054Rmg5TlNTMmFSTXdLT05UamF1TjBLTFg5QzNPbkJTQnRBQ3VYOVhkeWxrclU4YXlMSjAwdmVBT2RVX21wWWVnM0laTjNzMjBiRmxZZTlOUi1QSXBId2pYdjA1TG9yZFIyT0ZUbkpMMnhpMnRqSE1ocnJNSUkzbDlvN2I4TTV0NnhFeGdF?oc=5"
-  },
-  {
-   "key": "329cb54b9e",
-   "eventId": "4eefd19ae9",
-   "title": "Iraqis to protest outside Iran embassy over attacks on tankers",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T11:55:20Z",
-   "updated": "2026-12-25T13:03:36Z",
-   "url": "https://www.newarab.com/news/iraqis-protest-outside-iran-embassy-over-attacks-tankers"
   },
   {
    "key": "07605711bf",
@@ -500,36 +498,6 @@
    "url": "https://en.irna.ir/news/86358754/Ghalibaf-Iran-China-ties-must-elevate-from-mere-trade-to-joint"
   },
   {
-   "key": "4a29e6e967",
-   "eventId": "4a29e6e967",
-   "title": "Israeli protesters wave flag glorifying Jewish settler and mass murderer Baruch Goldstein",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T11:59:29Z",
-   "updated": "2026-12-25T11:59:29Z",
-   "url": "https://www.middleeasteye.net/news/israeli-protesters-wave-flag-glorifying-jewish-settler-massacred-29-palestinians"
-  },
-  {
    "key": "0c5d323891",
    "eventId": "0c5d323891",
    "title": "UAE strongly condemns bombing in Syria that killed 3 people",
@@ -611,14 +579,14 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 15,
+    "newsrooms": 14,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 16,
+    "outlets": 15,
     "origins": 0,
     "independentCount": 13,
     "label": "Corroborated by 13 newsrooms"
@@ -766,17 +734,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 9,
+    "outlets": 10,
     "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -935,6 +903,35 @@
    "first": "2026-12-24T16:54:16Z",
    "updated": "2026-12-24T16:54:16Z",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Dd2xFcTVhejZSeUpoUjI2aGhYOFRuX01WRE1oNVFXN2ZwaEtXTkdNX0RHYm0wMkticEIzLVBqSVV1VVdFRW1pbDRjY3AxdXBTc1ZrWWhGLUptOVpBRUM0aUp6dGt6TzdlWWJSSzk4c1kyUQ?oc=5"
+  },
+  {
+   "key": "0acd1b8a61",
+   "eventId": "0acd1b8a61",
+   "title": "Iran in 2026: A Year Haunted by the January Massacre",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T16:06:08Z",
+   "updated": "2026-12-24T16:06:08Z",
+   "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
   }
  ]
 }
