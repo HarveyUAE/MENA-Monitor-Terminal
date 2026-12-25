@@ -121,17 +121,15 @@ def test_a_held_report_takes_its_label_with_it():
     assert line_of(doc) == TANKER
 
 
-def test_story_notes_are_compared_and_labelled():
-    note = {"summary": TANKER, "at": WRITTEN}
-    feed = {"events": [{"key": "k1", "note": dict(note)}, {"key": "k2"}]}
-    assert facts.published({}, feed) == [{"where": "story:k1", "key": "summary", "t": TANKER, "at": WRITTEN}]
-    facts.mark_notes(feed, store(conflict(where="story:k1", key="summary")), NOW)
-    assert feed["events"][0]["note"]["summary"].startswith("Updated 24 Dec")
-    for kind, first in (("reversed", "Updated 24 Dec, 14:00 Dubai: The tanker"), ("disputed", "The tanker Shinas was struck")):
-        long = {"events": [{"key": "k1", "note": {"summary": TANKER + " " + "More was said about it. " * 16, "at": WRITTEN}}]}
-        facts.mark_notes(long, store(conflict(where="story:k1", key="summary", kind=kind)), NOW)
-        summary = long["events"][0]["note"]["summary"]
-        assert summary.startswith(first) and "engine fire" in summary and len(summary) <= facts.NOTE_CHARS
+def test_a_story_line_that_no_longer_fits_the_facts_comes_down():
+    feed = {"events": [{"key": "k1", "note": {"why": TANKER, "at": WRITTEN}}, {"key": "k2"}],
+            "items": [{"eventKey": "k1", "why": TANKER, "whyBy": "ai"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]}
+    assert facts.published({}, feed) == [{"where": "story:k1", "key": "why", "t": TANKER, "at": WRITTEN}]
+    facts.mark_notes(feed, store(), NOW)
+    assert "note" in feed["events"][0]
+    facts.mark_notes(feed, store(conflict(where="story:k1", key="why")), NOW)
+    assert "note" not in feed["events"][0]
+    assert feed["items"] == [{"eventKey": "k1"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]
 
 
 def test_a_reversal_brings_the_next_review_forward():
@@ -166,7 +164,7 @@ def test_a_run_lists_facts_and_compares_every_published_text(tmp_path, monkeypat
         def __init__(self, *replies):
             self.replies, self.prompts = list(replies), []
 
-        def complete(self, prompt, max_tokens, task):
+        def complete(self, prompt, max_tokens, task, unlike=""):
             self.prompts.append(prompt)
             reply = self.replies.pop(0)
             if isinstance(reply, Exception):
@@ -195,7 +193,7 @@ class Reader:
     def __init__(self, *faults):
         self.faults = list(faults)
 
-    def complete(self, prompt, max_tokens, task):
+    def complete(self, prompt, max_tokens, task, unlike=""):
         if not self.faults:
             raise NoReply("slow")
         return json.dumps({"faults": self.faults}), "m"

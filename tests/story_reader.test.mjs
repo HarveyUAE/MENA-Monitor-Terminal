@@ -111,17 +111,19 @@ test("milestones retain date when an intermediate report starts the day", () => 
   assert.match(SR.timelineHtml({sources},h).split('data-kind="latest"')[1], /class="rd-d">12-16/);
 });
 
-test("AI notes must match exact report versions and include the latest report", () => {
+test("AI notes must match exact report versions and be recent", () => {
   const ref = {source:"Outlet", title:"Title", url:"https://e.test/1", t:"2026-12-16T12:00:00Z", sourceVersion:"v1"};
   const row = {...ref, eventKey:"event"};
-  const note = {kind:"ai", summary:"A report on the shipping situation.", why:"The shipping route could change.",
-    at:ref.t, inputRevision:"f".repeat(64), refs:[ref]};
+  const note = {kind:"ai", why:"The shipping route could change.",
+    at:new Date(Date.now()-36e5).toISOString(), inputRevision:"f".repeat(64), refs:[ref]};
   const event = {key:"event", last:ref.t, note};
   const check = (e, r=row) => SR.supportedNote(e, [r], h.safeUrl);
   assert.equal(check(event), note);
   assert.equal(check(event, {...row,sourceVersion:"v2"}), null);
   assert.equal(check(event, {...row,eventKey:"other"}), null);
-  assert.equal(check({...event,last:"2026-12-16T13:00:00Z"}), null);
+  const later = {...event,last:"2026-12-16T13:00:00Z"};
+  assert.equal(check(later), note);   // another outlet's report does not take it down
+  assert.equal(check({...event,note:{...note,at:new Date(Date.now()-13*36e5).toISOString()}}), null);
   assert.equal(check({...event,note:{...note,inputRevision:null}}), null);
   assert.equal(check({...event,note:{...note,refs:undefined}}), null);
   assert.equal(check({...event,note:{...note,refs:[{...ref,url:"javascript:alert(1)"}]}}), null);

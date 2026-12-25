@@ -43,7 +43,7 @@ Open **News → Coverage** to inspect the past 6, 24 or 72 hours. Pick a time ba
 | [Open sources](https://harveyuae.github.io/MENA-Monitor-Terminal/#signals) | Original Bluesky posts from eight accounts and four public web feeds. Separate from wire ranking, corroboration and scoring. | Hourly target | [Collector](scripts/refresh_signals.py) matches the account domain and stable ID, excludes replies and reposts, and keeps up to 15 regional items per source for 14 days. Source checks show failed attempts and the last successful check. |
 | Shipping activity | IMF PortWatch weekly transit estimates at Hormuz, Bab el-Mandeb and Suez; from hormuz.data-tracking.net (CC BY 4.0), crossings of Hormuz and Bab el-Mandeb, low estimates of oil and gas leaving through Hormuz, dry cargo, and crude loaded at Fujairah with the latest tankers. Theatre levels, chokepoint reviews and scenario odds weigh these as estimates that cannot carry a change alone; the brief shows one key number for comparison | Checked hourly | [Collector](scripts/refresh_portwatch.py) compares the last two complete seven-day periods available across all three routes. It excludes today and labels retained observations. AIS tracking can undercount traffic. The separate Vortexa series measures tankers per day. |
 | Headlines | Public publisher feeds and scoped news searches (Bloomberg, BBC, FT, France 24, Al Jazeera, The National, EnterpriseAM, AGBI, Al-Monitor, Reuters & AP via Google News, shipping & energy wires), filtered to MENA, de-duplicated, clustered and Admiralty-graded | Targets every 15 minutes | The Cloudflare Worker cron dispatches the workflow every 15 minutes; GitHub's own schedule is an hourly fallback (`:07`). The workflow runs [`scripts/fetch_feeds.py`](scripts/fetch_feeds.py) and commits `data/feed.json` |
-| Regional and scenario assessments | Regional levels, scenario probabilities and the AI daily brief | Regional levels every four hours; scenario odds daily; deep brief from 05:00 Dubai, refreshed after nine hours | All written by Gemini, with an open-model fallback and no Claude input. [`scripts/refresh_risk.py`](scripts/refresh_risk.py) reviews levels and publishes the daily scenario review from [`scripts/scenario_shadow.py`](scripts/scenario_shadow.py); [`scripts/brief_fallback.py`](scripts/brief_fallback.py) makes the newest Gemini brief the day's edition. Rules are applied in code before anything is published. |
+| Regional and scenario assessments | Regional levels, scenario probabilities and the AI daily brief | Regional levels every four hours; scenario odds daily; deep brief from 05:00 Dubai, refreshed after nine hours | Written by Gemini, with Claude and OpenAI models as backup. [`scripts/refresh_risk.py`](scripts/refresh_risk.py) reviews levels and publishes the daily scenario review from [`scripts/scenario_shadow.py`](scripts/scenario_shadow.py); [`scripts/brief_fallback.py`](scripts/brief_fallback.py) makes the newest Gemini brief the day's edition. Rules are applied in code before anything is published. |
 | Level check (comparison only) | Model-proposed theatre levels with the published rules applied in code | Once a day | [`scripts/theatre_levels.py`](scripts/theatre_levels.py) writes `data/theatre-levels.json`; published levels are unchanged |
 | Country risk | 20-country, six-dimension scorecards and country profiles | Scores every five days; profiles weekly | Gemini reviews each dimension against the past week's reports in [`scripts/refresh_risk.py`](scripts/refresh_risk.py); each move needs a dated source and is limited to one point. Profiles are rewritten from cited reports only, and any field whose numbers are not in those reports is cleared. A new scorecard is published when at least 15 of the 20 countries have supported reviews; the others keep their scores. |
 | Markets and research | Commodities, calendar and research publications | Four times a day, every six hours and every two hours, respectively | Scheduled collectors. Commodities retain source observation dates. Equity closes, sovereign credit and fiscal projections use dated source releases. |
@@ -186,32 +186,46 @@ To review an updated chapter, check each linked document directly, including per
 
 `python scripts/wire_coverage.py data/feed.json` measures how many ranked events have eligible additive excerpts. Reason counts describe omissions. They do not measure factual accuracy. Run the Python, Node and browser suites before release, then check the next published refresh and open an old event bookmark and a direct guide chapter. To roll back guide rendering, revert the interface commit while retaining the reviewed dossier data and previous URLs. To roll back the claim schema, leave the reader on the headline fallback until the corresponding publisher is restored.
 
-## AI drafts (Gemini first)
+## AI drafts
+
+The site uses as little AI as it can. Code collects, sorts and ranks the news, publishers' own words say what happened, and code checks every AI text before it is shown. Two tiers of model do the rest:
+
+| Tier | Work | Order tried |
+|---|---|---|
+| Routine: small, frequent jobs | One line on why each of the 12 leading stories matters; the insight cards; event assessments; comparing published texts with the fact list; second readings | OpenRouter: `openai/gpt-6-luna`, `anthropic/claude-haiku-5.5`; then Gemini: `gemini-3.5-flash-lite`, `gemini-flash-latest` |
+| Strong: a few long judgments | The daily brief, theatre levels, country scores and profiles, chokepoints, scenario odds, the list of facts | Gemini: `gemini-helium`, `gemini-flash-latest`; then OpenRouter: `anthropic/claude-sonnet-5.6`, `openai/gpt-6.1-sol` |
+
+Either key alone is enough. A finding that a published text is wrong is confirmed by another company's model when both are available. A story's line is written again when its lead, summary, severity, a correction or an official report changes, or after six hours, and comes down after nine. The design follows World Monitor's: rules first, a cheap model for bounded jobs, one shared text for all readers.
+
+**Daily limit.** When the day's estimated spending on both accounts reaches `AI_DAILY_USD` (UTC day), new AI work waits until midnight UTC. The small jobs may use three quarters of it. The news, its order and the publishers' summaries do not depend on AI and go on.
 
 [`scripts/deep_brief.py`](scripts/deep_brief.py) writes the **deep daily brief** with Gemini (`daily-brief.yml`). It drafts one section per call from that region's reports and their text, returns a line that fails a check to the model once, then makes one call for the bottom line, judgments and implications. Reported fact and analysis stay in separate fields, and key numbers come from the desk's market and shipping data. Set `DEEP_GEMINI_MODELS` to change the model order. If it fails for 14 hours, the short brief below replaces it.
 
 [`scripts/ai_drafts.py`](scripts/ai_drafts.py) drafts the **daily brief** and the Situation assessments ("What changed / Why it matters / What to watch"). The old headline-only workflow remains available during transition for independent Situation assessments and older snapshots. On evidence-versioned snapshots, the public wire brief and market updates consume only approved source excerpts. Earlier briefs stay in the archive. The workflow [`ai-drafts.yml`](.github/workflows/ai-drafts.yml) runs hourly, and writes a new brief every 6 hours. Only public headlines and notices are sent to the model. API keys stay in repository secrets and never reach the browser.
 
-**Cost.** Every Gemini call asks first for the [Flex tier](https://ai.google.dev/gemini-api/docs/flex-inference): the same model and reasoning effort at half the price. If that is busy after three tries, or slow, the same model is asked at the standard rate. Each call logs its tier and tokens. Set `AI_FLEX=off` to turn Flex off. The fact list and dashboard insights run every two hours, the scenario odds and level check once a day, and the two measurement checks on story notes four times a day.
+**Cost.** Every Gemini call asks first for the [Flex tier](https://ai.google.dev/gemini-api/docs/flex-inference): the same model and reasoning effort at half the price. If that is busy after three tries, or slow, the same model is asked at the standard rate. Each call logs its tier and tokens. Set `AI_FLEX=off` to turn Flex off. Dashboard insights run every two hours, the fact list every two to four hours depending on the news, the scenario odds and level check once a day.
 
 | Setting | Where | Default |
 |---|---|---|
-| `GEMINI_API_KEY` | Repository secret | Main provider (Google AI Studio key) |
-| `GEMINI_MODELS` | Repository variable, optional | `gemini-helium,gemini-flash-latest,gemini-3.5-flash-lite`, tried in order |
-| `OPENROUTER_API_KEY` | Repository secret, optional | Fallback provider |
-| `AI_MODELS` | Repository variable, optional | `deepseek/deepseek-v4.1-flash,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free` |
-| `AI_PROVIDERS` | Repository variable, optional | `gemini,openrouter` (order tried) |
+| `GEMINI_API_KEY` | Repository secret | Google AI Studio key: strong work, and the backup for routine work |
+| `GEMINI_MODELS` | Repository variable, optional | `gemini-helium,gemini-flash-latest,gemini-3.5-flash-lite`, tried in order for strong work (the last only without an OpenRouter key) |
+| `GEMINI_ROUTINE_MODELS` | Repository variable, optional | `gemini-3.5-flash-lite,gemini-flash-latest` |
+| `OPENROUTER_API_KEY` | Repository secret, optional | Routine work, and the backup for strong work |
+| `AI_ROUTINE_MODELS`, `AI_STRONG_MODELS` | Repository variables, optional | The OpenRouter models in the table above |
+| `AI_PROVIDERS` | Repository variable, optional | Unset: each tier has its own order. `gemini,openrouter` would fix it for both |
+| `AI_DAILY_USD` | Repository variable, optional | `10`; `0` turns the limit off |
 | `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
 
-Gemini Helium is asked first everywhere. How hard it thinks depends on the work, set in one table, `TASKS` in `scripts/ai_drafts.py`:
+The tier and how hard the model thinks depend on the work, set in one table, `TASKS` in `scripts/ai_drafts.py`:
 
 | Kind of work | Reasoning effort |
 |---|---|
-| Story notes, Situation assessments, checks of notes | `medium` |
-| Brief sections, theatre levels, country scores and profiles, theatre context, chokepoints, scenario text, dashboard insights | `high` |
+| Story lines, Situation assessments | `low` |
+| Insight cards, second readings, published texts against the fact list | `medium` |
+| Brief sections, the fact list, theatre levels, country scores and profiles, theatre context, chokepoints, scenario text | `high` |
 | The brief's overview and judgments, scenario odds | `xhigh` (`high` on a fallback model that has no `xhigh`) |
 
-Each job's log has one line per Gemini call with the model, effort, time and tokens.
+Each job's log has one line per call with the model, effort, time and tokens.
 
 **Token log.** `data/ai-usage/<script>.json` adds up calls and tokens by day, kind of work, model and tier for 35 days. `python scripts/ai_usage.py` prints the last week. Embedding calls, calls that got no reply, and jobs that fail before they publish are not in it.
 
@@ -240,7 +254,8 @@ What happens with them:
 |---|---|
 | Every writer | Is given the list, and told not to contradict it |
 | New theatre lines and brief points | Are read a second time against their reports and the list before they go up |
-| Theatre lines, scenario summaries, story notes | Within 15 minutes show "Updated" or "Correction" with the current fact first, in place of the overtaken sentence, or "Sources differ" when the point is not settled. The original is kept in `asWritten` and comes back if the finding is withdrawn |
+| "Why it matters" lines on stories | Within 15 minutes the line comes down; the publisher's summary stays |
+| Theatre lines, scenario summaries | Within 15 minutes show "Updated" or "Correction" with the current fact first, in place of the overtaken sentence, or "Sources differ" when the point is not settled. The original is kept in `asWritten` and comes back if the finding is withdrawn |
 | The daily brief | Keeps its words. A box lists what changed since it was written, and the statement itself is marked. Exports carry the same list |
 | A reversed lead, judgment or theatre line | Is also written again on the next run, up to three times a day for the brief, until 23:00 Dubai |
 
@@ -256,9 +271,5 @@ The scheduled headlines refresh accepts explicit desk records in `data/evidence-
 Use `python scripts/claim_review_packet.py data/feed.json --retrieve` to prepare work for the highest-ranked missing stories and pull registered structured evidence. The registered U.S. House roll-call adapter records the chamber vote, time, totals and content hash. It does not infer enactment or implementation. Other publisher pages remain link-only unless the available source and reuse permissions support more. The feed collects no full articles. With a configured provider, `--model-review` runs up to five proposals through separately prompted source checks and leaves every result awaiting a desk decision. Its output is for editorial work outside the public data directory.
 
 The refresh records a timestamped numerator and denominator for each 15-minute Dubai-time slot in `data/evidence-quality.json`, matching the headline dispatch schedule. If multiple healthy checks finish in one slot, the latest supplies its measurement. The ledger reports each day's latest and lowest observed coverage, sample count, missed and pending slots, and share of scheduled measurements meeting the target. A day meets the target after it closes if its latest reading and at least 80% of its scheduled readings each have approved updates for eight of ten ranked events. The release coverage gate requires seven closed, contiguous Dubai days with observations and at least 80% of all scheduled readings meeting the target. Counts for reviewed updates are stored separately. Legacy opening-only aggregates cannot satisfy the timestamped gate. `python scripts/evidence_quality.py SNAPSHOT [SNAPSHOT ...]` selects up to 100 unique event revisions across theatre and publication outcome for independent factual scoring.
-
-**Checked summaries (measurement only).** [`scripts/note_checks.py`](scripts/note_checks.py) runs a second AI check on the notes for the ten highest-ranked stories. It compares each summary with the report text it was written from and records `supported`, `unsupported` or `uncertain` in `data/note-checks.json`. A pass counts only if the checker quotes the reports word for word. When a summary names a suitable country, the batch also carries a copy with that country swapped, and the file records how often the checker rejects it. Nothing on the site reads this file. A pass means the summary matches its reports. It does not mean the reports are true, and it is never counted as a human review.
-
-**Conflicting summaries (measurement only).** [`scripts/note_conflicts.py`](scripts/note_conflicts.py) compares those ten summaries with each other, because two stories can each match their own reports and still contradict one another. It records a conflict in `data/note-conflicts.json` only when the checker quotes both summaries word for word. Each batch carries an invented pair that conflicts and one that only looks as if it does, and the file counts misses and false alarms. Nothing on the site reads this file. A conflict does not say which summary is right.
 
 Evaluate the independent scoring results with `python scripts/editorial_gate.py REVIEW_RESULTS.json data/evidence-quality.json`. In the version 1 review input, each case has a unique evidence revision, a reviewer-completed flag named `reviewed` and an outcome of `published` or `headline-only`. For a published case, enter each clause's support decision as `supported`, `unsupported` or `uncertain`, and one citation resolution boolean per cited source. Enter a `falseOmission` boolean for headline-only cases. Record critical error codes under `critical`. The command scores the 100-case, 98% support, citation and critical-error requirements separately from the seven-day coverage result. It does not publish material or substitute for the reader study.

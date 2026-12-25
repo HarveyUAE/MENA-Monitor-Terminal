@@ -201,7 +201,7 @@
         market: /\b(?:wheat|grain prices?|grain exports?|grain imports?)\b/i.test(lead.title) ? "food" :
           energyScopes.has(lead.theatre) || isOilStory(lead) ? "energy" : "",
         sourceName:lead.source,
-        // AI-drafted note (scripts/story_notes.py): shown only where the publishers give no summary, and labelled.
+        // One AI-drafted line on why the story matters (scripts/story_notes.py), labelled.
         note, significance: note?.why || "",
         summary: window.MenaStorySummary?.forRows(group.items, lead) || group.kept?.summary || null, kept: group.kept,
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
@@ -428,7 +428,6 @@
       }
       if (model.analysis) return "";
       const text=cleanSummary(lead?.summary,lead?.title||model.title);
-      if (!text && model.note) return `<div class="story-summary-block" data-summary-kind="ai"><p class="story-summary">${esc(tidyText(model.note.summary))}</p><p class="story-attribution">AI-drafted from the reports below, not the publishers' words. Check the sources.</p></div>`;
       if (!text) return "";
       const publisher=shownPublisher(lead.publisher);
       return `<div class="story-summary-block" data-summary-kind="feed"><p class="story-summary">${esc(tidyText(text))}</p>${publisher?`<p class="story-attribution">Summary by ${esc(publisher)}</p>`:""}</div>`;

@@ -224,7 +224,7 @@ def published(desk, feed=None):
     out += [{"where": where, "key": key, "t": as_written(row, key), "at": row.get("assessedAt")} for where, row, key in slots(desk)]
     for event in [e for e in (feed or {}).get("events") or [] if isinstance(e.get("note"), dict)][:STORIES]:
         note = event["note"]
-        out.append({"where": f"story:{event['key']}", "key": "summary", "t": as_written(note, "summary"), "at": note.get("at")})
+        out.append({"where": f"story:{event['key']}", "key": "why", "t": note.get("why"), "at": note.get("at")})
     return out
 
 
@@ -382,12 +382,17 @@ def apply(desk, store, now, holds=frozenset()):
 
 
 def mark_notes(feed, store, now, holds=frozenset()):
-    """The same for the lead stories' notes, which story_notes.py attaches afresh on every run."""
+    """Take down a lead story's "why it matters" line that no longer fits the facts. The publisher's own summary stays, and
+    story_notes.py writes a new line when the story changes or the line falls due."""
     find = finder(store, now, holds)
     for event in feed.get("events") or []:
         note = event.get("note")
-        if isinstance(note, dict) and (c := find(f"story:{event.get('key')}", "summary", note.get("at"), as_written(note, "summary"))):
-            label(note, "summary", c, NOTE_CHARS)
+        if isinstance(note, dict) and find(f"story:{event.get('key')}", "why", note.get("at"), note.get("why") or ""):
+            event.pop("note")
+            for row in feed.get("items") or []:   # its reports carry the same line
+                if row.get("eventKey") == event.get("key") and row.get("whyBy") == "ai":
+                    row.pop("why", None)
+                    row.pop("whyBy")
 
 
 def reversed_since(store, where, written):
@@ -473,11 +478,11 @@ def run(models, now, data_dir=ROOT / "data", force=False, holds=frozenset()):
     lines, conflicts = published(desk, feed), []
     if lines:
         try:
-            reply, _ = models.complete(conflicts_prompt(lines, facts), max_tokens=8000, task="analysis")
+            reply, finder_model = models.complete(conflicts_prompt(lines, facts), max_tokens=8000, task="digest")
             conflicts = read_conflicts(extract_json(reply).get("conflicts"), lines, facts, now)
             if conflicts:
                 texts = {(x["where"], x["key"]): x["t"] for x in lines}
-                reply, _ = models.complete(confirm_prompt(conflicts, texts, facts), max_tokens=8000, task="check")
+                reply, _ = models.complete(confirm_prompt(conflicts, texts, facts), max_tokens=8000, task="check", unlike=finder_model)
                 conflicts = confirmed(conflicts, extract_json(reply).get("answers"))
         except DraftError as error:
             # Keep the earlier findings on texts that have not been rewritten since.

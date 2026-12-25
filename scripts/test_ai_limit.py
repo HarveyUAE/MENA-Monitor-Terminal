@@ -27,12 +27,19 @@ def write(folder, name, rows, day=DAY):
     (folder / f"{name}.json").write_text(json.dumps({"version": 1, "days": {day: rows}}))
 
 
-def test_cost_counts_flex_at_half_and_the_backup_at_nothing(usage):
-    row = {"in": 1_000_000, "out": 1_000_000}
+def test_cost_by_model_and_as_openrouter_states_it(usage):
+    folder, _ = usage
+    row = {"calls": 1, "in": 1_000_000, "out": 1_000_000}
     assert ai_usage.cost("gemini-helium", "standard", row) == 9.0
     assert ai_usage.cost("gemini-helium", "flex", row) == 4.5
     assert ai_usage.cost("gemini-pro-latest", "standard", row) == 18.0
-    assert ai_usage.cost("deepseek/deepseek-v4.1-flash", "openrouter", row) == 0
+    assert ai_usage.cost("openai/gpt-6-luna-20260922", "openrouter", row) == pytest.approx(0.6)
+    assert ai_usage.cost("anthropic/claude-sonnet-5.6", "openrouter", row) == 12.0
+    ai_usage.record("note", "openai/gpt-6-luna", "openrouter", {"prompt_tokens": 10, "total_tokens": 20, "cost": 0.25}, NOW)
+    assert ai_usage.spent(folder, DAY) == 0.25
+    # One reply without a stated cost, and the whole row is counted by its tokens again.
+    ai_usage.record("note", "openai/gpt-6-luna", "openrouter", {"prompt_tokens": 1_000_000, "total_tokens": 1_000_000}, NOW)
+    assert ai_usage.spent(folder, DAY) == pytest.approx(0.1, abs=1e-4)
 
 
 def test_small_jobs_stop_first_and_the_brief_goes_on(usage):
@@ -62,7 +69,7 @@ def test_unreadable_usage_never_stops_a_job(usage):
     assert ai_usage.over_limit(NOW) == ""
 
 
-def test_no_call_is_sent_past_the_limit_but_the_backup_may_answer(usage, monkeypatch):
+def test_no_call_is_sent_past_the_limit_to_either_provider(usage, monkeypatch):
     folder, _ = usage
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     write(folder, "story_notes", {"summary|gemini-helium|standard": {"calls": 9, "in": 0, "out": 5_000_000}}, today)
@@ -72,11 +79,11 @@ def test_no_call_is_sent_past_the_limit_but_the_backup_may_answer(usage, monkeyp
         sent.append(url)
         return {"choices": [{"message": {"content": "ok"}}], "model": "backup", "usage": {}}
     monkeypatch.setattr("ai_drafts.post_json", post)
-    with pytest.raises(NoReply, match="daily AI limit"):
-        Models({"GEMINI_API_KEY": "k"}).complete("p", 10, "summary")
+    for keys in ({"GEMINI_API_KEY": "k"}, {"GEMINI_API_KEY": "k", "OPENROUTER_API_KEY": "o"}):
+        for task in ("note", "judgment"):
+            with pytest.raises(NoReply, match="daily AI limit"):
+                Models(keys).complete("p", 10, task)
     assert sent == []
-    assert Models({"GEMINI_API_KEY": "k", "OPENROUTER_API_KEY": "o"}).complete("p", 10, "summary") == ("ok", "backup")
-    assert len(sent) == 1 and "openrouter" in sent[0]
 
 
 def test_a_costly_brief_does_not_stop_the_small_jobs(usage):
@@ -119,3 +126,16 @@ def test_the_alert_names_the_limit(tmp_path):
     (tmp_path / "ai-usage/facts.json").write_text(json.dumps({"limitedOn": DAY}))
     assert "facts wait until 00:00 UTC" in check_staleness.limit_checks(tmp_path, NOW)[0]
     assert check_staleness.limit_checks(tmp_path, NOW + timedelta(days=1)) == []
+
+
+def test_the_alert_says_which_account_refuses_and_whether_the_other_answers(tmp_path):
+    folder = tmp_path / "ai-usage"
+    folder.mkdir()
+    put = lambda **state: (folder / "facts.json").write_text(json.dumps(state))
+    put(refusedSince="2026-12-25T01:00:00+00:00", openrouterLastReply="2026-12-25T00:00:00+00:00")
+    assert check_staleness.credit_checks(tmp_path)[0].startswith("AI writing has stopped")
+    put(refusedSince="2026-12-25T01:00:00+00:00", openrouterLastReply="2026-12-25T02:00:00+00:00")
+    assert check_staleness.credit_checks(tmp_path)[0].startswith("AI writing runs on the backup")
+    put(lastReply="2026-12-25T01:00:00+00:00", openrouterRefusedSince="2026-12-25T02:00:00+00:00")
+    (found,) = check_staleness.credit_checks(tmp_path)
+    assert "OpenRouter refuses calls" in found

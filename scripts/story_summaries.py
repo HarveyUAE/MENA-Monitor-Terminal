@@ -148,9 +148,21 @@ def aligned(text, title, titles=(), lead=""):
     if not summary_matches(title or "", text) or not summary_matches(lead, text, title or ""):
         return False
     body = alignment_terms(text)
+    # A report grouped with the story can be about something else that happened in the same place, so text taken from it must
+    # share two specific words with the lead headline. UKMTO reissues a notice under one number, which is proof enough.
+    if lead and title and plain(lead).casefold() != plain(title).casefold() and not same_notice(lead, title):
+        wanted = alignment_terms(lead) - GENERIC
+        if len(wanted & body) < min(2, len(wanted)):
+            return False
     if (alignment_terms(title or "") & body) - GENERIC:
         return True
     return any(len((alignment_terms(t) & body) - GENERIC) >= 2 for t in titles if t)
+
+
+def same_notice(one, other):
+    from fetch_feeds import UKMTO_NOTICE
+    found = [match and match.group(0).casefold() for match in map(UKMTO_NOTICE.search, (one, other))]
+    return bool(found[0]) and found[0] == found[1]
 
 
 def page_description(page):

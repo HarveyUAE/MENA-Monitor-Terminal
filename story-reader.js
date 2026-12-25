@@ -151,18 +151,19 @@
       stamp(b.lead.t) - stamp(a.lead.t)).slice(0, 3);
   }
 
-  // An AI draft is secondary context. Every input must still belong to this exact version
-  // of the story, including the newest report. Never revive notes from an old snapshot.
+  // One AI-drafted line on why the story matters; what happened is told in the publisher's words. Every report it rests on
+  // must still belong to the story in the version the model read. story_notes.py writes it again when the lead, the
+  // summary, a correction or an official report changes, and takes it down after nine hours.
+  const NOTE_LIFE = 12 * 36e5;   // longer than the nine hours, for a page served while the headline job is late
   function supportedNote(event, items, safeUrl) {
     const note = event?.note;
     const valid = v => typeof v === "string" && v.trim().length >= 30 && v.length <= 420 && !/https?:|[<>]/.test(v);
-    if (note?.kind !== "ai" || !valid(note.summary) || !valid(note.why) || !/^[0-9a-f]{64}$/.test(note.inputRevision)
+    if (note?.kind !== "ai" || !valid(note.why) || !/^[0-9a-f]{64}$/.test(note.inputRevision)
         || !Number.isFinite(stamp(note.at)) || !Array.isArray(note.refs) || !note.refs.length || note.refs.length > 4) return null;
     const bound = ref => ref && safeUrl(ref.url) && ref.title && ref.source && Number.isFinite(stamp(ref.t))
       && items.some(row => row.eventKey === event.key && row.url === ref.url && row.title === ref.title
         && row.source === ref.source && row.t === ref.t && (row.sourceVersion || "") === (ref.sourceVersion || ""));
-    if (!note.refs.every(bound) || Math.max(...note.refs.map(ref => stamp(ref.t))) !== stamp(event.last)) return null;
-    return note;
+    return note.refs.every(bound) && Date.now() - stamp(note.at) < NOTE_LIFE ? note : null;
   }
 
   // One bar per Dubai clock interval. Keep undated and day-only records out of an intraday chart.

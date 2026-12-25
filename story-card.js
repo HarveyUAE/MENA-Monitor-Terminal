@@ -146,7 +146,7 @@
   function summaryHtml(m) {
     const s = m.summary;
     if (!s || !s.text) return "";
-    const by = s.by ? `<span class="sc-by${s.kind === "ai" ? " sc-by-ai" : ""}">${esc(s.by)}</span>` : "";
+    const by = s.by ? `<span class="sc-by">${esc(s.by)}</span>` : "";
     return `<p class="sc-sum" dir="auto"${s.claimId ? ` data-claim-id="${esc(s.claimId)}"` : ""}>${by}${by ? " " : ""}${esc(s.text)}</p>`;
   }
 

@@ -231,7 +231,7 @@ def rewrite_headlines(result, cited_rows, models, store):
             "For each theatre write one line on where things stand now, for a news-risk site: what has happened over the days these reports "
             "cover and what holds today, at most 280 characters. Do not repeat one headline. Use only these reports, and only numbers that "
             "appear in them. Name the publisher of anything only one side claims.\n"
-            'Reply as {"lines":{"levant":"..."}}\nTheatres: ' + json.dumps(data, ensure_ascii=False), max_tokens=4000, task="summary")
+            'Reply as {"lines":{"levant":"..."}}\nTheatres: ' + json.dumps(data, ensure_ascii=False), max_tokens=4000, task="note")
         replies = extract_json(text).get("lines")
     except DraftError as error:
         print(f"::notice::Headlines kept as theatre lines: {str(error)[:160]}")

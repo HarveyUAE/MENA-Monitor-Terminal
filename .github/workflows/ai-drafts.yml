@@ -57,7 +57,9 @@ jobs:
           AI_BUDGET_SECONDS: "480"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AI_MODELS: ${{ vars.AI_MODELS }}
+          AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
+          AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
+          GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
@@ -80,7 +82,9 @@ jobs:
           AI_BUDGET_SECONDS: "960"  # below the time limit: a stopped step loses unsaved work
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AI_MODELS: ${{ vars.AI_MODELS }}
+          AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
+          AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
+          GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}

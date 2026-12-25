@@ -3,10 +3,11 @@
 
 Runs in GitHub Actions. The API keys stay in repository secrets and never reach the browser.
 
-Providers, tried in the order set by AI_PROVIDERS (default "gemini,openrouter"):
-  - Gemini API (GEMINI_API_KEY): the main model. GEMINI_MODELS lists models to try in order.
-  - OpenRouter (OPENROUTER_API_KEY), optional: AI_MODELS, a comma-separated list. The first model
-    is the primary; OpenRouter falls through the rest on errors or rate limits.
+Two tiers of model, set by the kind of work (TASKS):
+  - routine work, small and frequent: a cheap model on OpenRouter (OPENROUTER_API_KEY), then a small Gemini model.
+  - strong work, the few long judgments: Gemini (GEMINI_API_KEY), then a strong model on OpenRouter.
+Either key alone is enough. Repository variables change the lists: AI_ROUTINE_MODELS and AI_STRONG_MODELS for OpenRouter,
+GEMINI_ROUTINE_MODELS and GEMINI_MODELS for Gemini, each a comma-separated list in the order to try.
 
 Citations must point at real reports and text is length-limited. Situation drafts carry an
 evidence version. The dashboard insights have a short expiry.
@@ -32,23 +33,22 @@ from safe_http import open_url, read_capped
 from fetch_feeds import held_news_urls, mentions_held, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODELS = (
-    "deepseek/deepseek-v4.1-flash",
-    "google/gemma-4-31b-it:free",
-    "nvidia/nemotron-3-ultra-550b-a55b:free",
-)
+# OpenRouter models, tried in order, each from another company so that one outage or price change does not stop the desk.
+ROUTINE_MODELS = ("openai/gpt-6-luna", "anthropic/claude-haiku-5.5")
+STRONG_MODELS = ("anthropic/claude-sonnet-5.6", "openai/gpt-6.1-sol")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 # Gemini models tried in order.
 DEFAULT_GEMINI_MODELS = ("gemini-helium", "gemini-flash-latest", "gemini-3.5-flash-lite")
-# How hard the model thinks, by kind of work. Every call names its task, because a request that names no effort gets
-# the model's own default, which is "minimal" on Flash-Lite. Each row: reasoning effort, the least time to allow the
-# call in seconds, and tokens added to the reply limit for thinking, which Gemini counts toward max_tokens.
+GEMINI_ROUTINE_MODELS = ("gemini-3.5-flash-lite", "gemini-flash-latest")
+# Every call names its task. Each row: the tier, how hard the model thinks, the least time to allow the call in seconds, and
+# tokens added to the reply limit for thinking, which providers count toward it and bill as output.
 TASKS = {
-    "summary": ("medium", 90, 8_000),     # story notes, event assessments
-    "check": ("medium", 90, 8_000),       # one text compared with another
-    "analysis": ("high", 200, 24_000),    # brief sections, theatre levels, country scores, context, insights
-    "judgment": ("xhigh", 300, 40_000),   # the brief's overview and the scenario odds
+    "note": ("routine", "low", 90, 6_000),             # one line on a story, an event assessment
+    "check": ("routine", "medium", 90, 8_000),         # one text compared with another
+    "digest": ("routine", "medium", 150, 16_000),      # the insight cards, and published texts against the fact list
+    "analysis": ("strong", "high", 200, 24_000),       # brief sections, theatre levels, country scores, context
+    "judgment": ("strong", "xhigh", 300, 40_000),      # the brief's overview and the scenario odds
 }
 XHIGH_MODELS = {"gemini-helium", "gemini-4-neon", "gemini-4-hydrogen"}   # elsewhere "high" is the deepest level
 # Gemini's Flex tier gives the same model and effort at half the price, but may be slow or refuse when it is busy. Every
@@ -171,9 +171,8 @@ def reply_text(data):
 class Models:
     """Call the configured providers in order and record which model answered.
 
-    AI_PROVIDERS sets the order (default "gemini,openrouter"). Gemini tries each model in
-    GEMINI_MODELS until one answers; OpenRouter falls through AI_MODELS on its side.
-    TASKS sets the reasoning effort for each kind of work.
+    TASKS sets the tier and the reasoning effort for each kind of work; the tier decides which provider and models come first.
+    AI_PROVIDERS, when set, fixes the order of the providers for both tiers.
     AI_BUDGET_SECONDS is the time all calls of the run may take together. Set it below the workflow step's own limit:
     a step that GitHub stops loses everything it has not saved.
     """
@@ -181,12 +180,12 @@ class Models:
     def __init__(self, env=os.environ):
         self.openrouter_key = env.get("OPENROUTER_API_KEY", "").strip()
         self.gemini_key = env.get("GEMINI_API_KEY", "").strip()
-        listed = [m.strip() for m in env.get("AI_MODELS", "").split(",") if m.strip()]
-        self.models = listed or list(DEFAULT_MODELS)
-        gemini = env.get("GEMINI_MODELS", "") or env.get("GEMINI_MODEL", "")
-        self.gemini_models = [m.strip() for m in gemini.split(",") if m.strip()] or list(DEFAULT_GEMINI_MODELS)
-        order = [p.strip().lower() for p in env.get("AI_PROVIDERS", "").split(",") if p.strip()]
-        self.order = [p for p in order if p in ("gemini", "openrouter")] or ["gemini", "openrouter"]
+        listed = lambda name, default: [m.strip() for m in env.get(name, "").split(",") if m.strip()] or list(default)
+        self.routine_models = listed("AI_ROUTINE_MODELS", ROUTINE_MODELS)
+        self.strong_models = listed("AI_STRONG_MODELS", STRONG_MODELS)
+        self.gemini_routine = listed("GEMINI_ROUTINE_MODELS", GEMINI_ROUTINE_MODELS)
+        self.gemini_models = listed("GEMINI_MODELS", listed("GEMINI_MODEL", DEFAULT_GEMINI_MODELS))
+        self.order = [p for p in map(str.lower, listed("AI_PROVIDERS", ())) if p in ("gemini", "openrouter")]
         self.calls = self.answered = 0
         self.timeout = 90
         self.background = ""   # facts.block(): given to every writer, so that texts written apart agree
@@ -194,7 +193,8 @@ class Models:
         self.flex = env.get("AI_FLEX", "").strip().lower() != "off"
         self.flex_refused = 0
         self.limited = ""     # the daily limit on spending was reached
-        self.no_credit = ""   # the account has run out: no model will answer in this run
+        self.no_credit = ""   # the Gemini account has run out: no model of it will answer in this run
+        self.no_openrouter = ""   # the same for OpenRouter, or its key is refused
         self.demoted = set()
         budget = env.get("AI_BUDGET_SECONDS", "").strip()
         self.deadline = time.monotonic() + float(budget) if budget else None
@@ -216,18 +216,12 @@ class Models:
         if self.no_credit:
             errors.append(self.no_credit)
             return None
-        # A long job that has begun is allowed to finish: half a brief costs as much and is worth nothing. The backup provider,
-        # on its own account, may still answer.
-        if not self.limited and (not self.calls or ai_usage.is_routine()):
-            self.limited = ai_usage.over_limit()
-            if self.limited:
-                print(f"::notice title=Daily AI limit::{self.limited}")
-        if self.limited:
-            errors.append(f"Gemini: {self.limited}")
-            return None
-        effort, seconds, thinking = TASKS[task]
+        tier, effort, seconds, thinking = TASKS[task]
+        listed = self.gemini_routine if tier == "routine" else self.gemini_models
+        if tier == "strong" and self.openrouter_key and not self.no_openrouter:   # a strong model there beats a light one here
+            listed = [m for m in listed if "lite" not in m] or listed
         queue = [(model, "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort)
-                 for model in sorted(self.gemini_models, key=self.demoted.__contains__)]
+                 for model in sorted(listed, key=self.demoted.__contains__)]
         waits, standard = list(FLEX_WAITS), False   # `standard`: Flex has been given up for this call
         while queue:
             model, level = queue.pop(0)
@@ -293,43 +287,76 @@ class Models:
         if timed_out or error.startswith("HTTP 4") or self.failures[model] >= 2:
             self.demoted.add(model)
 
-    def _openrouter(self, messages, max_tokens, errors, task):
-        # OpenRouter accepts up to three models and falls through them on errors and rate limits.
-        payload = {"model": self.models[0], "models": self.models[:3], "messages": messages,
-                   "max_tokens": max_tokens, "temperature": 0.2}
-        for attempt in range(2):
-            allowed = self._time_for(self.timeout)
+    def _openrouter(self, messages, max_tokens, errors, task, unlike=""):
+        """Ask one model at a time, not a list in one request: OpenRouter refuses the whole request for one name it no longer has."""
+        if self.no_openrouter:
+            errors.append(self.no_openrouter)
+            return None
+        tier, effort, seconds, thinking = TASKS[task]
+        listed = self.routine_models if tier == "routine" else self.strong_models
+        for model in sorted(listed, key=lambda m: (m in self.demoted, bool(unlike) and family_of(m) == family_of(unlike))):
+            full = max(self.timeout, seconds)
+            allowed = self._time_for(full)
+            payload = {"model": model, "messages": messages, "max_tokens": min(max_tokens + thinking, MAX_OUTPUT),
+                       "reasoning": {"effort": effort}}
+            started = time.monotonic()
             try:
                 self.calls += 1
                 data = post_json(OPENROUTER_URL, payload, {
                     "Authorization": f"Bearer {self.openrouter_key}",
                     "HTTP-Referer": SITE, "X-Title": "MENA Risk Terminal"}, timeout=allowed)
-                ai_usage.record(task, data.get("model") or self.models[0], "openrouter", data.get("usage"))
-                text, model = reply_text(data)
+                ai_usage.record(task, data.get("model") or model, "openrouter", data.get("usage"))
+                text, answered = reply_text(data)
                 if text.strip():
-                    return text, model or self.models[0]
-                errors.append("OpenRouter: empty reply")
-            except DraftError as error:
-                errors.append(f"OpenRouter: {error}")
-            time.sleep(3 * (attempt + 1))
+                    self.failures.pop(model, None)
+                    usage = data.get("usage") or {}
+                    print(f"  {model} {task} effort={effort} {time.monotonic() - started:.0f}s tokens "
+                          f"in={usage.get('prompt_tokens')} total={usage.get('total_tokens')}", file=sys.stderr)
+                    return text, answered or model
+                error = "empty reply"
+            except DraftError as failure:
+                error = str(failure)
+            errors.append(f"OpenRouter {model}: {error}")
+            print(f"  {model} {task} failed: {error[:160]}", file=sys.stderr)
+            if re.match(r"HTTP 40[12]\b", error):   # the key or the account, not the model
+                self.no_openrouter = f"OpenRouter: {error}"
+                print("::warning title=OpenRouter refuses calls::Its key is refused or its credits are used up. Gemini takes over.")
+                ai_usage.out_of_credit(provider="openrouter")
+                return None
+            timed_out = time.monotonic() - started >= 0.9 * allowed
+            if error != CUT_OFF and not (timed_out and allowed < full):
+                self._note_failure(model, error, timed_out)
         return None
 
-    def complete(self, prompt, max_tokens, task):
-        """Ask for one reply. `max_tokens` is room for the reply itself; `task` is a key of TASKS."""
+    def complete(self, prompt, max_tokens, task, unlike=""):
+        """Ask for one reply. `max_tokens` is room for the reply itself; `task` is a key of TASKS. `unlike` names the model whose
+        work is being checked: another company's model is asked first, since a model seldom sees its own mistakes."""
         known = self.background if task != "check" else ""   # a check is given the list in its prompt
         messages = [{"role": "system", "content": SYSTEM + known}, {"role": "user", "content": prompt}]
         errors = []
-        for provider in self.order:
+        # A long job that has begun is allowed to finish: half a brief costs as much and is worth nothing.
+        if not self.limited and (not self.calls or ai_usage.is_routine()):
+            self.limited = ai_usage.over_limit()
+            if self.limited:
+                print(f"::notice title=Daily AI limit::{self.limited}")
+        if self.limited:
+            raise NoReply(self.limited)
+        for provider in self.order or (("openrouter", "gemini") if TASKS[task][0] == "routine" else ("gemini", "openrouter")):
             if provider == "gemini" and self.gemini_key:
                 result = self._gemini(messages, max_tokens, errors, task)
             elif provider == "openrouter" and self.openrouter_key:
-                result = self._openrouter(messages, max_tokens, errors, task)
+                result = self._openrouter(messages, max_tokens, errors, task, unlike)
             else:
                 continue
             if result:
                 self.answered += 1
                 return result
         raise NoReply("; ".join(errors) or "No provider configured")
+
+
+def family_of(model):
+    """The company behind a model name: "openai" for "openai/gpt-6-luna"."""
+    return str(model).split("/")[0]
 
 
 def dedash(value):
@@ -508,7 +535,7 @@ def update_assessments(situation, store, models, now, limit, desk=None, holds=fr
     for event in todo[:limit]:
         try:
             context = implication_context(desk, event, now)
-            text, model = models.complete(assessment_prompt(event, context), max_tokens=4000, task="summary")
+            text, model = models.complete(assessment_prompt(event, context), max_tokens=4000, task="note")
             parsed = extract_json(text)
             draft = valid_assessment(parsed, event)
             if not draft:
@@ -861,7 +888,7 @@ def update_insights(path, feed, situation, models, now, holds, force=False):
         return "no recent reports"
     prompt = insight_prompt(sources, now)
     for attempt in range(2):
-        raw, model = models.complete(prompt, max_tokens=6000, task="analysis")
+        raw, model = models.complete(prompt, max_tokens=6000, task="digest")
         try:
             cards = valid_insights(extract_json(raw), sources, now)
         except DraftError:

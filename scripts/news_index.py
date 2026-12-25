@@ -367,7 +367,7 @@ def compact_index(doc):
         nonlocal used
         for row, event in pairs:
             note = event.get("note")
-            if row.get("note") or not isinstance(note, dict) or not (note.get("why") or note.get("summary")):
+            if row.get("note") or not isinstance(note, dict) or not note.get("why"):
                 continue
             cost = size({"note": note}) - 1
             if used + cost < INDEX_BUDGET:
