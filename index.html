@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=122761d2">
+<link rel="stylesheet" href="site.css?v=0c4950cd">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -639,6 +639,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     </div>
     <a id="osBack" class="btn sm" hidden>Back to coverage</a>
   </header>
+  <div class="official-grid" id="officialRecords" hidden></div>
   <div class="os-grid">
     <section class="card os-feed" aria-label="Regional source updates">
       <div class="os-tools">
@@ -960,6 +961,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <details class="card dcard" id="feedCard" style="margin-top:16px"><summary class="ch"><h2>Feed audit</h2><p id="feedSum"></p></summary><div class="scroll" tabindex="0" role="region" aria-label="Feed audit" style="max-height:340px"><table class="t" id="feedTable"></table></div><p class="note" style="padding:0 16px 12px" id="feedX"></p></details>
   <details class="card market-detail" id="marketSourceDirectory"><summary>Source directory</summary>
     <p class="pad"><a href="#signals">Open sources</a> lists public accounts, investigations, humanitarian reporting and the last successful check for each feed.</p>
+    <p class="pad">Sanctions list changes and navigation warnings are read from the official files with code from <a href="https://github.com/HarveyUAE/MENA-Monitor-Terminal/tree/main/third_party/worldmonitor" target="_blank" rel="noopener">World Monitor</a>, used under AGPL-3.0.</p>
   <div class="source-tools">
     <input id="sq" type="search" placeholder="Publisher, topic or domain" aria-label="Filter sources">
     <select class="btn sm" id="sourceGroup" aria-label="Source category"><option value="">All categories</option></select>
@@ -1128,6 +1130,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="today-hub.js?v=b1a13765" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
 <link rel="preload" href="signals.js?v=1f4eb5fa" as="script">
+<link rel="preload" href="official.js?v=20e2612b" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
 <link rel="preload" href="freight.js?v=fa65b7bb" as="script">
 <!-- /preload -->
@@ -1183,6 +1186,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="today-hub.js?v=b1a13765"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=1f4eb5fa" defer></script>
+<script src="official.js?v=20e2612b" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
 
 <script>

@@ -1,0 +1,62 @@
+// The two official-record cards on the Sources page: what they say, that publisher text cannot run, and what shows without data.
+// Usage: node tests/official_records_smoke.mjs [baseUrl]
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+const require = createRequire(import.meta.url);
+let chromium; try { ({chromium} = require('playwright')); } catch { ({chromium} = require('/opt/node-tools/node_modules/playwright/index.js')); }
+const base = new URL(process.argv[2] || 'http://localhost:8765/');
+const time = hours => new Date(Date.now() - hours * 36e5).toISOString();
+const list = (by, over) => ({by, name: by + ' list', url: 'https://example.org/' + by, ok: true, checkedAt: time(1), total: 10, regional: 5, ...over});
+const group = (n, over) => ({list: 'SDN', date: time(24 * n).slice(0, 10), op: 'listed', subject: 'Iran', count: 1, types: {vessel: 1}, countries: {AE: 1}, names: [{name: 'Ship ' + n, type: 'vessel'}], ...over});
+const data = {version: 1, generatedAt: time(1),
+  sanctions: {days: 45, lists: {SDN: list('OFAC SDN', {held: 12}), 'uk-fcdo': list('UK', {ok: false, checkedAt: time(80)}), 'un-sc': list('UN', {url: 'javascript:alert(1)'})},
+    groups: [group(1, {count: 60, types: {entity: 57, vessel: 3}, countries: {AE: 40, IR: 20}, names: [{name: '<img src=x onerror=window.hacked=1>', type: 'entity'}]}), ...[2, 3, 4, 5, 6, 7].map(n => group(n)), group(1, {op: 'edited', count: 9, names: [{name: 'Old entry', type: 'entity'}]})]},
+  warnings: {name: 'US NGA', url: 'https://msi.nga.mil/NavWarnings', ok: true, checkedAt: time(1), items: [
+    {id: 'HYDROPAC 1/2026', area: 'hormuz', areaName: 'Gulf and Hormuz', kind: 'threat', issuedAt: time(48), text: 'STRAIT OF HORMUZ.\nOMAN.\n1. MINE REPORTED IN 26-24.58N 056-20.67E. <b>X</b>'},
+    {id: 'HYDROPAC 2/2026', area: 'hormuz', areaName: 'Gulf and Hormuz', kind: 'threat', issuedAt: time(90), until: time(2), text: 'EXPIRED'},
+    {id: 'HYDROPAC 3/2026', area: 'redsea', areaName: 'Red Sea and Gulf of Aden', kind: 'hazard', issuedAt: time(90), text: 'RED SEA.\nLIGHT UNLIT.'}]}};
+const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+try {
+  for (const width of [1440, 390, 320]) {
+    const page = await browser.newPage({viewport: {width, height: 860}});
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.route(u => u.origin !== base.origin, r => r.abort());
+    await page.route('**/data/official-records.json*', r => r.fulfill({json: data}));
+    await page.goto(new URL('#signals', base).href);
+    const [lists, nav] = [page.locator('#officialRecords .card').nth(0), page.locator('#officialRecords .card').nth(1)];
+    await nav.waitFor();
+    assert.match(await lists.locator('summary').first().innerText(), /OFAC SDN · Iran[^]*Listed · 57 organizations, 3 ships · United Arab Emirates, Iran/);
+    assert.equal(await lists.locator('ol').first().locator(':scope > li').count(), width < 840 ? 3 : 5);
+    await lists.locator('summary').first().click();
+    assert.match(await lists.locator('.official-names').first().innerText(), /<img src=x[^]*and 59 more/);
+    assert.equal(await page.evaluate(() => window.hacked), undefined);
+    assert.equal(await lists.locator('a[href^="javascript"]').count(), 0);
+    await lists.getByText(`Show ${width < 840 ? 4 : 2} earlier`).click();
+    assert.ok(await lists.getByText('Ship 7').count());
+    assert.ok(await lists.getByText('Old entry').isHidden(), 'edits wait behind a tap');
+    await lists.getByText('Show edits to older entries (9 names)').click();
+    assert.match(await lists.locator('.official-note').innerText(), /UK list last read \d+ \w+\.[^]*OFAC SDN list: 12 removals are being confirmed/);
+    assert.match(await nav.locator('summary').first().innerText(), /Gulf and Hormuz · Security[^]*MINE REPORTED/);
+    assert.ok(!(await nav.textContent()).includes('EXPIRED'));
+    await nav.getByText('Show 1 routine notice').click();
+    assert.ok(await nav.getByText('LIGHT UNLIT.').first().isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling at ' + width);
+    if (width < 840) for (const box of await page.locator('#officialRecords summary:visible').evaluateAll(all => all.map(s => s.getBoundingClientRect().height))) assert.ok(box >= 44, 'touch target ' + box);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+  const blind = await browser.newPage();
+  await blind.route(u => u.origin !== base.origin, r => r.abort());
+  await blind.route('**/data/official-records.json*', r => r.fulfill({json: {...data, warnings: {name: 'US NGA', url: data.warnings.url, ok: false, items: []}}}));
+  await blind.goto(new URL('#signals', base).href);
+  await blind.getByText('Warnings could not be read').waitFor();
+  assert.ok(!(await blind.locator('#officialRecords').innerText()).includes('No security warnings'), 'a failed read is not an all-clear');
+  await blind.close();
+  const page = await browser.newPage();
+  await page.route(u => u.origin !== base.origin, r => r.abort());
+  await page.route('**/data/official-records.json*', r => r.fulfill({status: 404, body: ''}));
+  await page.goto(new URL('#signals', base).href);
+  await page.waitForSelector('#osRows li');
+  assert.ok(await page.locator('#officialRecords').isHidden(), 'nothing is shown until there is data');
+  console.log('official records: passed');
+} finally { await browser.close(); }

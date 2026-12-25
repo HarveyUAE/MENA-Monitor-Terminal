@@ -38,7 +38,8 @@ time to publication. The [News desk review](NEWS-DESK.md) separates feed reach, 
 
 ## How the two are built (read from its public code, 24 December 2026)
 
-World Monitor's code is AGPL-3.0. Ideas and data sources are compared here; none of its program code is part of this site. The
+World Monitor's code is AGPL-3.0. Since 25 December 2026 this project uses some of it, unchanged or as noted, to read the OFAC,
+UK and UN sanctions lists and US navigation warnings: see [third_party/worldmonitor](../third_party/worldmonitor/README.md). The
 Trust page uses its published credibility formula and part of its public publisher tables, and says so. A separate comparison
 job runs its public code only to measure news coverage.
 

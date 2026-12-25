@@ -127,6 +127,9 @@ SOURCES = (
     # Canada remakes its file only now and then, and its check time is the file's own.
     ("travel-advice.json", lambda d: advice_checks(d, {"ca": "Canada's travel advice"}), 30 * 24),
     ("commodities.json", lambda d: {s.get("id"): s.get("lastSuccessAt") for s in d.get("series") or []}, 72),
+    # A list that has never been read carries no time, which is reported too.
+    ("official-records.json", lambda d: {**{row["name"]: row.get("checkedAt") for row in d["sanctions"]["lists"].values()},
+                                         "US navigation warnings": d["warnings"].get("checkedAt")}, 72),
 )
 
 
@@ -350,6 +353,7 @@ def main(now=None):
     for file, keys, limit in (("market-quotes.json", (quotes,), timedelta(hours=3)),
                               ("shipping.json", (rates,), timedelta(days=21)),
                               ("travel-advice.json", ("checkedAt",), timedelta(hours=24)),
+                              ("official-records.json", ("generatedAt",), timedelta(hours=26)),
                               ("layers/gps.json", ("generatedAt",), timedelta(hours=12))):
         if (data / file).exists():
             problem = check(f"data/{file}", data / file, keys, limit, now)
