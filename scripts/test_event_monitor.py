@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import datetime, timedelta, timezone
 from tempfile import TemporaryDirectory
@@ -6,7 +7,7 @@ from unittest.mock import patch
 
 from event_monitor import (
     MINE_LIVE_BLOG, MINE_LIVE_HEADLINE, MINE_WIRE, UKMTO,
-    article, build_events, collect_snapshot, ofac_rows, rss_rows,
+    article, build_events, collect_snapshot, ofac_rows, rss_rows, ukmto_rows,
 )
 from fetch_feeds import merge
 
@@ -15,6 +16,22 @@ TITLE = "Authorities report strike on tanker in Strait of Hormuz"
 
 
 class EventMonitorTests(unittest.TestCase):
+    def test_ukmto_keeps_the_position_in_its_own_feed(self):
+        def record(number, lat, lon):
+            return {"incidentIssuer": "UKMTO", "incidentNumber": number, "sitecoreId": f"key-{number}", "utcDateCreated": "2026-11-28T08:00:00Z",
+                    "utcDateOfIncident": "2026-11-28T07:55:00Z", "incidentTypeName": "Attack", "place": "Strait of Hormuz",
+                    "otherDetails": "UKMTO has received a report of an incident.", "locationLatitude": lat, "locationLongitude": lon}
+        cases = [(1, 26.6, 56.516666666666666, [56.517, 26.6]), (2, 0, 0, None), (3, None, 56.5, None), (4, "26.6", "56.5", None),
+                 (5, 126.6, 56.5, None), (6, True, True, None), (7, 26, 56, [56, 26])]
+        with patch("event_monitor.fetch", return_value=json.dumps([record(*case[:3]) for case in cases]).encode()):
+            rows = ukmto_rows()
+        self.assertEqual([row.get("position") for row in rows], [case[3] for case in cases])
+        # A position added to a notice we already hold is not new evidence, so no assessment is written again.
+        bare = [{k: v for k, v in row.items() if k != "position"} for row in rows]
+        before = build_events(bare[:1], [], NOW)
+        self.assertEqual(build_events(rows[:1], before, NOW)[0]["evidenceVersion"], before[0]["evidenceVersion"])
+        self.assertEqual(build_events(rows[:1], before, NOW)[0]["reports"][0]["position"], [56.517, 26.6])
+
     def test_broad_merge_preserves_dates_and_urls(self):
         old = {"url":"https://www.bbc.com/news/older","title":TITLE,
                "source":"BBC News","t":"2026-11-28T09:10:00Z","grade":"B2"}

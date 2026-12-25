@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import http.client
 import json
+import math
 import os
 import re
 import sys
@@ -146,6 +147,16 @@ def ofac_rows(body):
     return [entry for entry in entries if entry]
 
 
+def ukmto_position(record):
+    """The [longitude, latitude] UKMTO gives, to about 100 m, or None. Some notices leave it at 0, 0."""
+    lat, lon = record.get("locationLatitude"), record.get("locationLongitude")
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in (lat, lon)):
+        return None
+    if abs(lat) > 90 or abs(lon) > 180 or (abs(lat) < 0.01 and abs(lon) < 0.01):
+        return None
+    return [round(lon, 3), round(lat, 3)]
+
+
 def ukmto_rows():
     documents = json.loads(fetch(UKMTO_FEED, timeout=12))
     if not isinstance(documents, list) or not any(isinstance(r,dict) and r.get("sitecoreId") and r.get("utcDateCreated") for r in documents):
@@ -173,6 +184,8 @@ def ukmto_rows():
             row["clockLabel"] = "Notice record created"
             observed = to_utc(record.get("utcDateOfIncident"))
             row["eventAt"] = iso(observed) if observed else None
+            if position := ukmto_position(record):
+                row["position"] = position
             if shown_number:
                 # UKMTO reissues a notice under the same number when it adds detail; each issue gets a new record key.
                 row["notice"] = f"ukmto:{shown_number.strip(' #')}:{created.year}"
