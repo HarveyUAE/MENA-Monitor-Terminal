@@ -1,24 +1,105 @@
 {
-  "checked": "2026-12-25T04:45:41+00:00",
+  "checked": "2026-12-25T05:24:39+00:00",
   "ok": true,
   "crossings": {
     "source": "hormuz.data-tracking.net",
     "url": "https://hormuz.data-tracking.net/",
     "through": "2026-12-24",
     "prior": 204,
-    "current": 157,
-    "checked": "2026-12-25T04:45:41+00:00",
+    "current": 158,
+    "checked": "2026-12-25T05:24:39+00:00",
     "day": {
-      "total": 28,
-      "inbound": 13,
-      "outbound": 15,
-      "to": "2026-12-25T04:31:25+00:00"
+      "total": 31,
+      "inbound": 15,
+      "outbound": 16,
+      "to": "2026-12-25T05:01:16+00:00"
     }
   },
   "oilOut": {
     "through": "2026-12-24",
     "current": 1128837,
     "tankers": 11
+  },
+  "gasOut": {
+    "through": "2026-12-24",
+    "current": 51972,
+    "ships": 1
+  },
+  "dryCargo": {
+    "through": "2026-12-24",
+    "current": 83,
+    "tonsIn": 958934,
+    "tonsOut": 1265844
+  },
+  "fujairah": {
+    "through": "2026-12-24",
+    "current": 1404475,
+    "loadings": 7,
+    "prior": 2909254,
+    "priorLoadings": 12,
+    "ships": [
+      {
+        "name": "SESTREA",
+        "flag": "LR",
+        "barrels": 1103847,
+        "left": "2026-12-25",
+        "to": "IDBPN"
+      },
+      {
+        "name": "LONG SAIL",
+        "flag": "MH",
+        "barrels": 1043460,
+        "left": "2026-12-24",
+        "to": "AE FJR"
+      },
+      {
+        "name": "ACHILLEAS",
+        "flag": "GR",
+        "barrels": 1099418,
+        "left": "2026-12-23",
+        "to": "NO SAUDI ISRAEL US C"
+      },
+      {
+        "name": "FRONT CRYSTAL",
+        "flag": "MH",
+        "barrels": 1096118,
+        "left": "2026-12-23",
+        "to": "AEFJR"
+      },
+      {
+        "name": "C.ETERNITY",
+        "flag": "PA",
+        "barrels": 2203439,
+        "left": "2026-12-22",
+        "to": "KRUSN"
+      },
+      {
+        "name": "SPITFIRE",
+        "flag": "LR",
+        "barrels": 1146986,
+        "left": "2026-12-18",
+        "to": "MY PGG FOR ORDER"
+      },
+      {
+        "name": "XIN MAO YANG",
+        "flag": "SG",
+        "barrels": 2141778,
+        "left": "2026-12-18",
+        "to": "JIE YANG"
+      },
+      {
+        "name": "COMPASS",
+        "flag": "IN",
+        "barrels": 1100129,
+        "left": "2026-12-18",
+        "to": "MUMBAI"
+      }
+    ],
+    "usual": 1200000,
+    "atSea": {
+      "current": 912704,
+      "transfers": 3
+    }
   },
   "babCrossings": {
     "through": "2026-12-24",
