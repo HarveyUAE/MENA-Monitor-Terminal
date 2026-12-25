@@ -15,5 +15,7 @@ MENA Monitor is not affiliated with or endorsed by World Monitor.
 `_sema-sanctions.mjs` is here for its name helpers. Canada's list is not read. `node_modules/sax` is
 [sax](https://github.com/isaacs/sax-js) 1.8.1, under its own licence.
 
+`scripts/listed_ships.py` in the main project follows the idea of `scripts/seed-hormuz-monitor.mjs`, which is not copied.
+
 `scripts/official_records.mjs` in the main project uses these files. To update them, copy the newer versions over, change the
 commit above and run `node --test tests/official_records.test.mjs`.

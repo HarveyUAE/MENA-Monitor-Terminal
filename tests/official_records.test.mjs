@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {parseOfacResponse} from "../third_party/worldmonitor/scripts/_ofac-parse.mjs";
 import {parseUnXmlStream} from "../third_party/worldmonitor/scripts/_un-sanctions.mjs";
 import {parseUkXmlStream} from "../third_party/worldmonitor/scripts/_uk-sanctions.mjs";
-import {regional, sameState, sanctions, separate, stamp, subject, warning, warnings, points} from "../scripts/official_records.mjs";
+import {regional, sameState, sanctions, separate, stamp, subject, vessels, warning, warnings, points} from "../scripts/official_records.mjs";
 
 const DAY = 864e5, now = Date.UTC(2026, 11, 25, 6);
 const entry = (n, over = {}) => ({id: "SDN:" + n, name: "Name " + n, entityType: "SANCTIONS_ENTITY_TYPE_ENTITY", countryCodes: ["AE"], programs: ["IRAN-EO13902"], effectiveAt: "0", ...over});
@@ -170,4 +170,13 @@ test("when the warnings cannot be read the last copy stays, without expired ones
   assert.equal(warnings({areas: memo}, null, now).asOf, new Date(asOfMs).toISOString().replace(".000", ""), "the daily list keeps its own time");
   const partial = {coverage: "partial", areas: [{navArea: "P", warnings: [nav("RED SEA.\nX.")]}]};
   assert.equal(warnings(partial, null, now).ok, false, "without HYDROLANT the Mediterranean would look clear");
+});
+
+test("every listed ship is kept with its IMO number, and a list that fails or is held keeps its last ships", () => {
+  const ship = (n, over = {}) => entry(n, {entityType: "SANCTIONS_ENTITY_TYPE_VESSEL", countryCodes: [], programs: ["RUSSIA-EO14024"], effectiveAt: String(now), _aliases: ["OLD NAME"], _identifiers: ["imo:9187629", "uk:RUS1"], ...over});
+  const ok = {SDN: {}, "uk-fcdo": {}};
+  const first = vessels({SDN: {records: [ship(2), ship(1), entry(3)], publishedAt: now}, "uk-fcdo": {records: [ship(9, {id: "uk-fcdo:R9"})], publishedAt: now}}, ok, null);
+  assert.deepEqual(first.ships.map(s => [s.id, s.imo[0], s.aka[0]]), [["SDN:1", "9187629", "OLD NAME"], ["SDN:2", "9187629", "OLD NAME"], ["uk-fcdo:R9", "9187629", "OLD NAME"]], "not only the regional ones");
+  const next = vessels({SDN: {error: "down"}, "uk-fcdo": {records: [entry(1)], publishedAt: now}}, {...ok, "uk-fcdo": {held: 1}}, first);
+  assert.deepEqual(next, first);
 });

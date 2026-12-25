@@ -15,6 +15,11 @@ const data = {version: 1, generatedAt: time(1),
     {id: 'HYDROPAC 1/2026', area: 'hormuz', areaName: 'Gulf and Hormuz', kind: 'threat', issuedAt: time(48), text: 'STRAIT OF HORMUZ.\nOMAN.\n1. MINE REPORTED IN 26-24.58N 056-20.67E. <b>X</b>'},
     {id: 'HYDROPAC 2/2026', area: 'hormuz', areaName: 'Gulf and Hormuz', kind: 'threat', issuedAt: time(90), until: time(2), text: 'EXPIRED'},
     {id: 'HYDROPAC 3/2026', area: 'redsea', areaName: 'Red Sea and Gulf of Aden', kind: 'hazard', issuedAt: time(90), text: 'RED SEA.\nLIGHT UNLIT.'}]}};
+const on = {by: 'OFAC SDN', name: 'Old Name', programs: ['IRAN-EO13902'], since: '2026-04-24'};
+const near = {version: 1, generatedAt: time(1), days: 7, source: 'https://hormuz.data-tracking.net/', listsRead: [{by: 'OFAC SDN', url: 'https://example.org/ofac'}],
+  crossings: {ok: true, checkedAt: time(1), nameOnly: 4, notOnLists: 0, rows: [{name: '<b>NEWNAME</b>', flag: 'KM', type: 'Crude Oil Tanker', basis: 'IMO number', at: time(30), direction: 'out', lists: [on]}]},
+  transfers: {ok: true, checkedAt: time(1), checked: 5, unchecked: 2, rows: [{at: time(20), open: false, area: 'Muscat', ships: [{name: 'LISTED ONE', flag: 'PA', imo: '9187629', lists: [on]}, {name: 'OTHER SHIP', flag: 'LR', imo: '1087512'}]}]},
+  loadings: {ok: false, checkedAt: time(80), checked: 1, unchecked: 6, rows: []}};
 const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
 try {
   for (const width of [1440, 390, 320]) {
@@ -22,9 +27,14 @@ try {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await page.route(u => u.origin !== base.origin, r => r.abort());
     await page.route('**/data/official-records.json*', r => r.fulfill({json: data}));
+    await page.route('**/data/listed-ships.json*', r => r.fulfill({json: near}));
     await page.goto(new URL('#signals', base).href);
-    const [lists, nav] = [page.locator('#officialRecords .card').nth(0), page.locator('#officialRecords .card').nth(1)];
+    const [ships, lists, nav] = [0, 1, 2].map(n => page.locator('#officialRecords > .card').nth(n));
     await nav.waitFor();
+    assert.match(await ships.innerText(), /LISTED ONE[^]*Side by side at sea with OTHER SHIP, Muscat · Panama flag · OFAC SDN[^]*<b>NEWNAME<\/b>[^]*Left the Gulf · Crude Oil Tanker · Comoros flag/);
+    assert.match(await ships.locator('.official-note').innerText(), /4 ships that share only a name[^]*5 of 7 ships in oil transfers, 1 of 7 tankers loading at Fujairah[^]*not a screening result[^]*Loadings last read/);
+    await ships.locator('summary').nth(1).click();
+    assert.match(await ships.locator('.official-text').nth(1).innerText(), /OFAC SDN: listed as Old Name on 24 Apr 2026 \(IRAN-EO13902\)\s+Matched by IMO number/);
     assert.match(await lists.locator('summary').first().innerText(), /OFAC SDN · Iran[^]*Listed · 57 organizations, 3 ships · United Arab Emirates, Iran/);
     assert.equal(await lists.locator('ol').first().locator(':scope > li').count(), width < 840 ? 3 : 5);
     await lists.locator('summary').first().click();
@@ -48,6 +58,7 @@ try {
   const blind = await browser.newPage();
   await blind.route(u => u.origin !== base.origin, r => r.abort());
   await blind.route('**/data/official-records.json*', r => r.fulfill({json: {...data, warnings: {name: 'US NGA', url: data.warnings.url, ok: false, items: []}}}));
+  await blind.route('**/data/listed-ships.json*', r => r.fulfill({status: 404, body: ''}));
   await blind.goto(new URL('#signals', base).href);
   await blind.getByText('Warnings could not be read').waitFor();
   assert.ok(!(await blind.locator('#officialRecords').innerText()).includes('No security warnings'), 'a failed read is not an all-clear');
