@@ -5,9 +5,9 @@ Runs in GitHub Actions. The API keys stay in repository secrets and never reach 
 
 Two tiers of model, set by the kind of work (TASKS):
   - routine work, small and frequent: a cheap OpenAI model (OPENAI_API_KEY), then OpenRouter (OPENROUTER_API_KEY), then a small Gemini model.
-  - strong work, the few long judgments: Gemini (GEMINI_API_KEY), then OpenAI, then a strong model on OpenRouter.
-Any one key is enough. Repository variables change the lists: OPENAI_ROUTINE_MODELS and OPENAI_STRONG_MODELS for OpenAI,
-AI_ROUTINE_MODELS and AI_STRONG_MODELS for OpenRouter, GEMINI_ROUTINE_MODELS and GEMINI_MODELS for Gemini, each a
+  - strong work, the few long judgments: a stronger OpenAI model, then Gemini (GEMINI_API_KEY), then a strong model on OpenRouter.
+Any one key is enough. Repository variables change the lists: OPENAI_ROUTINE_MODELS, OPENAI_ANALYSIS_MODELS and
+OPENAI_JUDGMENT_MODELS for OpenAI, AI_ROUTINE_MODELS and AI_STRONG_MODELS for OpenRouter, GEMINI_ROUTINE_MODELS and GEMINI_MODELS for Gemini, each a
 comma-separated list in the order to try.
 
 Citations must point at real reports and text is length-limited. Situation drafts carry an
@@ -37,8 +37,12 @@ ROOT = Path(__file__).resolve().parents[1]
 # OpenRouter models, tried in order, each from another company so that one outage or price change does not stop the desk.
 ROUTINE_MODELS = ("openai/gpt-6-luna", "anthropic/claude-haiku-5.5")
 STRONG_MODELS = ("anthropic/claude-sonnet-5.6", "openai/gpt-6.1-sol")
-# OpenAI's own API. The backup for strong work is the cheap model too, so that a Gemini outage cannot drain the account.
-OPENAI_ROUTINE_MODELS = OPENAI_STRONG_MODELS = ("gpt-6-luna",)
+# OpenAI's own API, by the kind of work: Luna for small jobs, Terra for the longer texts at half of Sol's price, Sol for the
+# few judgments that the site leads with.
+OPENAI_ROUTINE_MODELS = ("gpt-6-luna",)
+OPENAI_ANALYSIS_MODELS = ("gpt-6.1-terra",)
+OPENAI_JUDGMENT_MODELS = ("gpt-6.2-sol", "gpt-6.1-terra")
+OPENAI_FLEX_MODELS = {"gpt-6.1-terra"}   # half price, as Gemini's Flex; OpenAI does not offer it for Sol 6.2
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
@@ -189,7 +193,8 @@ class Models:
         self.routine_models = listed("AI_ROUTINE_MODELS", ROUTINE_MODELS)
         self.strong_models = listed("AI_STRONG_MODELS", STRONG_MODELS)
         self.openai_routine = listed("OPENAI_ROUTINE_MODELS", OPENAI_ROUTINE_MODELS)
-        self.openai_strong = listed("OPENAI_STRONG_MODELS", OPENAI_STRONG_MODELS)
+        self.openai_analysis = listed("OPENAI_ANALYSIS_MODELS", OPENAI_ANALYSIS_MODELS)
+        self.openai_judgment = listed("OPENAI_JUDGMENT_MODELS", OPENAI_JUDGMENT_MODELS)
         self.gemini_routine = listed("GEMINI_ROUTINE_MODELS", GEMINI_ROUTINE_MODELS)
         self.gemini_models = listed("GEMINI_MODELS", listed("GEMINI_MODEL", DEFAULT_GEMINI_MODELS))
         self.order = [p for p in map(str.lower, listed("AI_PROVIDERS", ())) if p in ("gemini", "openai", "openrouter")]
@@ -199,11 +204,13 @@ class Models:
         self.failures = {}
         self.flex = env.get("AI_FLEX", "").strip().lower() != "off"
         self.flex_refused = 0
+        self.openai_flex = self.flex
         self.limited = ""     # the daily limit on spending was reached
         self.no_credit = ""   # the Gemini account has run out: no model of it will answer in this run
         self.no_openrouter = ""   # the same for OpenRouter, or its key is refused
         self.no_openai = ""       # the same for OpenAI
         self.hurry = False        # OpenAI used up a call's time: this call goes on to Gemini, not to the same model on OpenRouter
+        self.writer = ""          # the model that wrote last, so that a second reading can go to another company
         self.demoted = set()
         budget = env.get("AI_BUDGET_SECONDS", "").strip()
         self.deadline = time.monotonic() + float(budget) if budget else None
@@ -341,37 +348,47 @@ class Models:
                 return None   # leave time to ask Gemini
         return None
 
+    def _openai_models(self, task):
+        return self.openai_routine if TASKS[task][0] == "routine" else self.openai_judgment if task == "judgment" else self.openai_analysis
+
     def _openai(self, messages, max_tokens, errors, task):
         if self.no_openai:
             errors.append(self.no_openai)
             return None
-        tier, effort, seconds, thinking = TASKS[task]
-        listed = self.openai_routine if tier == "routine" else self.openai_strong
+        _, effort, seconds, thinking = TASKS[task]
         level = "high" if effort == "xhigh" else effort
-        for model in sorted(listed, key=lambda m: m in self.demoted):
+        queue, standard = sorted(self._openai_models(task), key=lambda m: m in self.demoted), False
+        while queue:
+            model = queue.pop(0)
             full = max(self.timeout, seconds)
             allowed = self._time_for(full)
             # GPT-6 refuses max_tokens and any temperature but its own.
             payload = {"model": model, "messages": messages, "reasoning_effort": level,
                        "max_completion_tokens": min(max_tokens + thinking, MAX_OUTPUT)}
+            # Flex only while there is time to ask again at the standard rate.
+            flex = self.openai_flex and not standard and model in OPENAI_FLEX_MODELS and self.time_left() >= 2 * full
+            if flex:
+                payload["service_tier"] = "flex"
             started = time.monotonic()
             try:
                 self.calls += 1
                 data = post_json(OPENAI_URL, payload, {"Authorization": f"Bearer {self.openai_key}"}, timeout=allowed)
                 name = f"openai/{data.get('model') or model}"   # as OpenRouter names it, for the price list and family_of
-                ai_usage.record(task, name, "openai", data.get("usage"))
+                ai_usage.record(task, name, "openai-flex" if flex else "openai", data.get("usage"))
                 text, _ = reply_text(data)
                 if text.strip():
                     self.failures.pop(model, None)
                     usage = data.get("usage") or {}
-                    print(f"  openai {model} {task} effort={level} {time.monotonic() - started:.0f}s tokens "
+                    if flex:
+                        self.openai_flex = time.monotonic() - started <= FLEX_SLOW * full
+                    print(f"  openai {model} {task} effort={level} {'flex ' if flex else ''}{time.monotonic() - started:.0f}s tokens "
                           f"in={usage.get('prompt_tokens')} total={usage.get('total_tokens')}", file=sys.stderr)
                     return text, name
                 error = "empty reply"
             except DraftError as failure:
                 error = str(failure)
             errors.append(f"OpenAI {model}: {error}")
-            print(f"  openai {model} {task} failed: {error[:160]}", file=sys.stderr)
+            print(f"  openai {model} {task} {'flex ' if flex else ''}failed: {error[:160]}", file=sys.stderr)
             # OpenAI says that an account is out of credit with HTTP 429, the code it also uses for "too fast".
             if re.match(r"HTTP 40[12]\b", error) or re.search(r"insufficient_quota|exceeded your current quota|billing_hard_limit", error, re.I):
                 self.no_openai = f"OpenAI: {error}"
@@ -379,9 +396,16 @@ class Models:
                 ai_usage.out_of_credit(provider="openai")
                 return None
             timed_out = time.monotonic() - started >= 0.9 * allowed
+            others = self.gemini_key and not self.no_credit and self.time_left() < 2 * full   # too late to ask OpenAI again as well
+            if flex and error != CUT_OFF:
+                self.openai_flex = False
+                if not (timed_out and others):   # busy or slow says nothing about the model: ask it at the standard rate
+                    standard = True
+                    queue.insert(0, model)
+                    continue
             if error != CUT_OFF and not (timed_out and allowed < full):
                 self._note_failure(model, error, timed_out)
-            if timed_out and self.gemini_key and not self.no_credit and self.time_left() < 2 * full:
+            if timed_out and others:
                 self.hurry = True   # leave time to ask Gemini
                 return None
         return None
@@ -408,10 +432,9 @@ class Models:
         if self.limited:
             raise NoReply(self.limited)
         strong = TASKS[task][0] == "strong"
-        order = self.order or (["gemini", "openai", "openrouter"] if strong else ["openai", "openrouter", "gemini"])
+        order = self.order or (["openai", "gemini", "openrouter"] if strong else ["openai", "openrouter", "gemini"])
         own_work = unlike and family_of(unlike) == "openai"   # OpenAI does not check its own work while another company can
-        listed = self.openai_strong if strong else self.openai_routine
-        if own_work or self.demoted.issuperset(listed):       # or it is failing in this run, so the others go first
+        if own_work or self.demoted.issuperset(self._openai_models(task)):       # or it is failing in this run, so the others go first
             order = sorted(order, key=lambda p: p == "openai")
         # For a judgment, a strong model of the backup comes before a light Gemini one, which is asked last.
         split = strong and bool(self.openai_key and "openai" in order or self.openrouter_key and "openrouter" in order)
@@ -419,6 +442,7 @@ class Models:
         for provider in [*order, "light"] if split and "gemini" in order else order:
             if provider in ("gemini", "light") and self.gemini_key:
                 result = self._gemini(messages, max_tokens, errors, task, unlike, provider == "light" if split else None)
+                self.hurry = False   # Gemini has had its turn, so OpenRouter may use what time is left
             elif provider == "openai" and self.openai_key:
                 result = self._openai(messages, max_tokens, errors, task)
             elif provider == "openrouter" and self.openrouter_key and not self.hurry:
@@ -427,6 +451,8 @@ class Models:
                 continue
             if result:
                 self.answered += 1
+                if task != "check":
+                    self.writer = result[1]
                 return result
         raise NoReply("; ".join(errors) or "No provider configured")
 

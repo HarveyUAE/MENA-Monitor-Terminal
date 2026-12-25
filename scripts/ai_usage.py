@@ -25,6 +25,8 @@ PRICES = {
     "anthropic/claude-haiku-5.5": (0.10, 0.50),
     "anthropic/claude-sonnet-5.6": (2.00, 10.00),
     "openai/gpt-6.1-sol": (2.00, 10.00),
+    "openai/gpt-6.2-sol": (2.00, 10.00),
+    "openai/gpt-6.1-terra": (1.00, 5.00),
 }
 DAILY_USD = 10.0       # the repository variable AI_DAILY_USD changes it; 0 turns the limit off
 ROUTINE_SHARE = 0.75   # what the frequent small jobs may spend between them, so the deep brief, levels and reviews can still run
@@ -63,7 +65,7 @@ def out_of_credit(now=None, provider="gemini"):
 
 def record(task, model, tier, usage, now=None):
     def change(store, now):
-        refused, replied = STATE[tier if tier in STATE else "gemini"]
+        refused, replied = STATE["openai" if tier.startswith("openai") else tier if tier in STATE else "gemini"]
         store.pop(refused, None)
         store[replied] = now.isoformat(timespec="seconds")
         row = store["days"].setdefault(now.strftime("%Y-%m-%d"), {}).setdefault(f"{task}|{model}|{tier}", {"calls": 0, "in": 0, "out": 0})
@@ -84,7 +86,7 @@ def cost(model, tier, row):
     if row.get("usd") is not None and row.get("usdCalls") == row.get("calls"):
         return row["usd"]
     price = next((p for name, p in PRICES.items() if model.startswith(name)), PRICE)
-    rate = (0.5 if tier == "flex" else 1) * (2 if "pro" in model and price is PRICE else 1)
+    rate = (0.5 if tier.endswith("flex") else 1) * (2 if "pro" in model and price is PRICE else 1)
     return rate * (row.get("in", 0) * price[0] + row.get("out", 0) * price[1]) / 1e6
 
 

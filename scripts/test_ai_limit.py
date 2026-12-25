@@ -137,6 +137,11 @@ def test_the_alert_says_which_account_refuses_and_whether_the_other_answers(tmp_
     assert check_staleness.credit_checks(tmp_path)[0].startswith("AI writing has stopped")
     put(refusedSince="2026-12-25T01:00:00+00:00", openrouterLastReply="2026-12-25T02:00:00+00:00")
     assert check_staleness.credit_checks(tmp_path)[0].startswith("AI writing runs on the backup")
+    put(refusedSince="2026-12-25T01:00:00+00:00", openaiLastReply="2026-12-25T02:00:00+00:00")
+    notices = []
+    assert check_staleness.credit_checks(tmp_path, notices) == [] and "backup for AI writing is out of credit" in notices[0]
+    put(refusedSince="2026-12-25T01:00:00+00:00", openaiLastReply="2026-12-25T02:00:00+00:00", openaiRefusedSince="2026-12-25T03:00:00+00:00")
+    assert [p.split(":")[0] for p in check_staleness.credit_checks(tmp_path)] == ["AI writing has stopped", "AI writing"]
     put(lastReply="2026-12-25T01:00:00+00:00", openrouterRefusedSince="2026-12-25T02:00:00+00:00")
     (found,) = check_staleness.credit_checks(tmp_path)
     assert "OpenRouter refuses calls" in found

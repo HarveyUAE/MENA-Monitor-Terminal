@@ -193,7 +193,7 @@ def source_checks(data, now, notices=None):
     return problems
 
 
-def credit_checks(data):
+def credit_checks(data, notices=None):
     """An AI account that refuses calls. Said first, because it can be why the briefs, facts and reviews below grow old."""
     from ai_usage import STATE
     since, replied = {}, {}
@@ -213,10 +213,15 @@ def credit_checks(data):
             since[provider] = min(refused)
     problems = []
     if "gemini" in since:
-        covered = any(replied[p] and replied[p] > since["gemini"] and p not in since for p in ("openai", "openrouter"))
-        problems.append(("AI writing runs on the backup" if covered else "AI writing has stopped") + ": the Gemini account is out of prepaid "
-                        f"credits (first refused {since['gemini'].isoformat()}). Add credits at https://aistudio.google.com/projects. "
-                        "Briefs, facts and theatre reviews resume by themselves")
+        covered = replied["openrouter"] and replied["openrouter"] > since["gemini"] and "openrouter" not in since
+        main = replied["openai"] and replied["openai"] > since["gemini"] and "openai" not in since
+        if main:   # OpenAI does the work, and Gemini is asked too seldom for its next reply to clear this
+            if notices is not None:
+                notices.append(f"The backup for AI writing is out of credit: Gemini refused a call on {since['gemini'].isoformat()} and has not answered since")
+        else:
+            problems.append(("AI writing runs on the backup" if covered else "AI writing has stopped") + ": the Gemini account is out of prepaid "
+                            f"credits (first refused {since['gemini'].isoformat()}). Add credits at https://aistudio.google.com/projects. "
+                            "Briefs, facts and theatre reviews resume by themselves")
     if "openai" in since:
         problems.append(f"AI writing: OpenAI refuses calls (first {since['openai'].isoformat()}): its credit is used up or the key "
                         "is no longer valid. Check https://platform.openai.com/settings/organization/billing. The other providers do its work meanwhile, if they have credit")
@@ -415,6 +420,7 @@ def main(now=None):
             problem = check(f"data/{file}", data / file, keys, limit, now)
             problems += [problem] if problem else []
     early = limit_checks(data, now)
+    credit_checks(data, early)
     problems += source_checks(data, now, early)
     for notice in early:
         print(f"::warning title=Close to its limit, or quiet::{notice}")

@@ -437,7 +437,8 @@ def verify(models, items, reports, store, theatres=None):
     if not items:
         return {}
     try:
-        text, _ = models.complete(verify_prompt(items, reports, store, theatres), max_tokens=8000, task="check")
+        text, _ = models.complete(verify_prompt(items, reports, store, theatres), max_tokens=8000, task="check",
+                                  unlike=getattr(models, "writer", ""))
         raw = extract_json(text).get("faults")
     except DraftError as error:
         print(f"::notice::Second reading skipped: {str(error)[:160]}")
