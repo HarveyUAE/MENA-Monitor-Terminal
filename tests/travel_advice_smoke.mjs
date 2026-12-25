@@ -48,6 +48,13 @@ check(/on neither of its lists · as of 30 Oct/.test(await fatf('AE')), 'a count
 check(/subject to a call for action, with countermeasures/.test(await fatf('IR')) && /call-for-action/.test(await page.locator('#prof [data-fatf] a').getAttribute('href')), 'FATF call for action, linked to its statement');
 check(/under increased monitoring since 13 Feb/.test(await fatf('KW')) && /increased monitoring · as of/.test(await fatf('LB')), 'FATF increased monitoring, with a start only where it was checked');
 await pick(page, 'AE');
+{
+  const broken = await open(data); await broken.page.unroute('**/data/fatf.json*').catch(() => {});
+  await broken.page.route('**/data/fatf.json*', r => r.fulfill({json: {version: 1, plenary: '2026-10-30', nextPlenary: '2027-02', sources: {}}}));
+  await broken.page.reload(); await broken.page.waitForSelector('#heat button[data-c]'); await pick(broken.page, 'IR');
+  check(/status not available here/.test(await broken.page.locator('#prof [data-fatf]').innerText()), 'an incomplete FATF file never reads as "on neither list"');
+  await broken.page.close();
+}
 check(/Canada exercise a high degree of caution, with stronger advice for some areas/.test(uae) && /last checked/.test(uae), 'Canada, and that its file is old');
 check(/Germany advises against non-essential travel \(page in German\)/.test(uae), 'Germany by its words, not only its formal warnings');
 check(/Security alert Exercise vigilance <b>now<\/b>\./.test(uae) && !/Too old|Unsafe/.test(uae), 'a recent embassy alert as plain text; old and unsafe ones left out');

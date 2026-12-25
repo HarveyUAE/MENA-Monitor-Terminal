@@ -641,6 +641,7 @@
     if (wanted) {
       const ioda = i.status === "fulfilled" && i.value?.version === 1 && Date.now() - Date.parse(i.value.generatedAt) < 6 * 36e5 ? i.value : null;
       const seen = o.status === "fulfilled" && Array.isArray(o.value?.items) ? o.value : null;
+      data.unmeasured = ioda ? Object.values(ioda.countries).filter(x => x.state === "unknown").length : 0;
       data.outages = [...(ioda ? iodaItems(ioda) : []), ...(seen ? radarItems(seen) : [])];
       if (ioda || seen) { data.loaded.outages = ioda?.generatedAt || seen.generatedAt; delete data.errors.outages; }
       else data.errors.outages = true;
@@ -1486,6 +1487,7 @@
         const bad = Object.entries(data.airKinds || {}).filter(([, k]) => !k.ok).map(([kind]) => names[kind] + " unavailable");
         if (bad.length) return bad;
       }
+      if (id === "outages" && Number.isFinite(updated) && data.unmeasured) return [`outages not measured in ${data.unmeasured} ${data.unmeasured === 1 ? "country" : "countries"}`];
       if (Number.isFinite(updated)) return [];
       if (pending.has(id)) return [];
       if (data.errors[id] || checked && !Number.isFinite(updated)) return [label + " unavailable"];

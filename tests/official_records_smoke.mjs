@@ -81,4 +81,12 @@ try {
   await page.waitForSelector('#osRows li');
   assert.ok(await page.locator('#officialRecords').isHidden(), 'nothing is shown until there is data');
   console.log('official records: passed');
+  // Nothing changed, one list failed an hour ago: the page must not say that list is clear.
+  const quiet = await browser.newPage();
+  await quiet.route(u => u.origin !== base.origin, r => r.abort());
+  await quiet.route('**/data/official-records.json*', r => r.fulfill({json: {...data, sanctions: {days: 45, groups: [], lists: {SDN: list('OFAC SDN'), 'uk-fcdo': list('UK'), 'eu-oj': list('EU', {ok: false, additionsOnly: true, error: 'timeout'})}}}}));
+  await quiet.goto(new URL('#signals', base).href);
+  const card = quiet.locator('section[aria-labelledby="officialSanctions"]'); await card.waitFor();
+  assert.match(await card.innerText(), /No new regional listings or removals in the last 45 days on: OFAC SDN, UK\.[^]*EU list could not be read at the last check; last read/);
+  await quiet.close();
 } finally { await browser.close(); }

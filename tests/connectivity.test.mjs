@@ -58,6 +58,24 @@ test("too few networks, no answer and an old answer are not called normal", () =
   assert.equal(country(series(), null, null, now + 7 * HOUR).state, "unknown");
 });
 
+test("a blackout of weeks is read against the level before it", () => {
+  const before = {state: "low", usual: 1000, since: "2026-12-05T00:00:00Z"};
+  const row = country(series(Array(800).fill(0)), null, before, now);
+  assert.deepEqual([row.state, row.share, row.usual], ["low", 0, 1000]);
+  assert.equal(country(series([], 0), null, null, now).state, "unknown");
+});
+
+test("missing readings are not evidence of an outage", () => {
+  assert.equal(country(series([100, null, null, null, null, null, 100]), null, null, now).state, "unknown");
+  assert.equal(country(series([100, 100, 100, null, 100, 100, 100, 100]), null, null, now).state, "low", "one gap");
+});
+
+test("the routes can fail without losing the answer, the pings cannot", async () => {
+  const get = bad => async (codes, source) => { if (source === bad) throw new Error("slow"); return new Map(codes.map(c => [c, series()])); };
+  assert.equal((await build(null, now, get("bgp"))).countries.IR.state, "normal");
+  await assert.rejects(build(null, now, get("ping-slash24")), /slow/);
+});
+
 test("an answer with few countries is refused, so the last file stays", async () => {
   const some = n => async (codes, source) => new Map(codes.slice(0, n).map(c => [c, series()]));
   assert.equal(Object.keys((await build(null, now, some(20))).countries).length, COUNTRIES.length);

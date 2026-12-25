@@ -201,6 +201,7 @@ test("EU names come from the laws that add them, by their own date, and only for
   const eu = euListings(euRead([euRow(1), euRow(2, {countryCodes: ["CN"]}), euRow(3, {countryCodes: ["RU"], programs: ["EU-IRN"]}),
     euRow(4, {effectiveAt: String(now - 900 * DAY)}), euRow(5, {effectiveAt: "0"})]), now);
   assert.deepEqual(eu.groups.map(g => [g.list, g.op, g.subject, g.count]), [[EU.id, "listed", "Russia", 1], [EU.id, "listed", "Iran", 1]], "a name listed again from years ago is not new");
+  for (const p of ["EU-TAQA", "EU-EUAQ"]) assert.deepEqual(["Example Iraq Branch", "Example Mali Branch"].map(name => regional(euRow(1, {name, countryCodes: [], programs: [p]}))), [true, false]);
   const told = note => euListings(euRead([euRow(1, {countryCodes: [], note})]), now).groups.length;
   assert.deepEqual(["X is an Emirati company based in Abu Dhabi.", "X is a unit of the Islamic Revolutionary Guard Corps.", "X is a Turkish company.", "X is based in Moscow and claims to be independent.", "X is in Haiti."].map(told), [1, 1, 1, 0, 0], "a country given only in the reasons");
   const doc = sanctions(read(many), null, now, {}, eu);

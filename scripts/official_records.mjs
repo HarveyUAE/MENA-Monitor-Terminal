@@ -33,7 +33,7 @@ export const COUNTRIES = new Set("AE SA QA KW BH OM YE IQ IR SY LB JO IL PS EG L
 const PROGRAMS = /^EU-(?:IRN|SYR|YEM|LBY|IRQ|SDNZ?|HAM|TUN)$|^(?:UK-|UN-)?(?:IRAN|CAATSA - IRAN|IFSR|IFCA|IRGC|HRIT-IR|HRIT-SY|NPWMD-IR|SYRIA|PAARSS|YEMEN|LEBANON|HIFPAA|HIZBALLAH|IRAQ|LIBYA|DARFUR|SUDAN|HAMAS)/;
 const PLACES = /\b(?:ARABIAN PENINSULA|IRAQ|LEVANT|SYRIA|SHAM|YEMEN|LIBYA|BENGHAZI|DERNA|TRIPOLI|EGYPT\w*|SINAI|TUNISIA\w*|ALGERIA\w*|MAGHREB|MOROCC\w+|LEBANON|SAUDI ARABIA|SUDAN|TURK\w+)\b/i;
 export const regional = row => row.countryCodes.some(c => COUNTRIES.has(c)) || row.programs.some(p => PROGRAMS.test(p))
-  || (!row.countryCodes.length && row.programs.some(p => /ISIL|QAIDA/.test(p)) && PLACES.test(row.name));
+  || (!row.countryCodes.length && row.programs.some(p => /ISIL|QAIDA|EU-(?:TAQA|EUAQ)/.test(p)) && PLACES.test(row.name));
 
 const slim = ({ id, name, entityType, countryCodes, programs, effectiveAt, listedAt }) => ({ id, name, entityType, countryCodes, programs, effectiveAt, ...(listedAt ? { listedAt } : {}) });
 const TYPES = { INDIVIDUAL: "individual", ENTITY: "entity", VESSEL: "vessel", AIRCRAFT: "aircraft" };

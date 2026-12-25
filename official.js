@@ -67,7 +67,11 @@
     // An edit to an old entry is not a new listing, so it waits behind a tap.
     const main = data.groups.filter(g => g.op !== "edited"), edits = data.groups.filter(g => g.op === "edited");
     if (main.length) card.append(list(main.map(make), n => `Show ${n} earlier`));
-    else if (Object.values(data.lists).some(l => l.checkedAt)) card.append(node("p", `No new regional listings or removals in the last ${data.days} days.`, "official-note"));
+    else {   // only lists that answered can say that nothing changed
+      const read = Object.values(data.lists).filter(l => l.ok), both = read.filter(l => !l.additionsOnly), says = (what, lists) => lists.length ? `No new regional ${what} in the last ${data.days} days on: ${lists.map(l => l.by).join(", ")}.` : "";
+      const text = [says("listings or removals", both), says("listings", read.filter(l => l.additionsOnly))].filter(Boolean).join(" ");
+      if (text) card.append(node("p", text, "official-note"));
+    }
     if (edits.length) card.append(more(`Show edits to older entries (${edits.reduce((n, g) => n + g.count, 0)} names)`, edits.map(make)));
     const note = node("p", "", "official-note");
     note.append("Entries linked to the region. Check a name on the official list: ");
@@ -80,6 +84,8 @@
     if (eu?.unread) note.append(node("span", ` ${eu.unread.length === 1 ? "One recent EU law" : eu.unread.length + " recent EU laws"} could not be read: ${eu.unread.map(u => about(u.title) || u.celex).join("; ")}.`, "official-stale"));
     const old = Object.values(data.lists).filter(l => late(l.checkedAt));
     if (old.length) note.append(node("span", " " + old.map(l => l.name + (l.checkedAt ? " last read " + when(l.checkedAt) : " not available")).join("; ") + ".", "official-stale"));
+    const failed = Object.values(data.lists).filter(l => !l.ok && !l.unread && !late(l.checkedAt));
+    if (failed.length) note.append(node("span", " " + failed.map(l => `${l.name} could not be read at the last check; last read ${when(l.checkedAt)}`).join("; ") + ".", "official-stale"));
     const held = Object.values(data.lists).filter(l => l.held);
     if (held.length) note.append(node("span", " " + held.map(l => `${l.name}: ${l.held} removals are being confirmed`).join("; ") + ".", "official-stale"));
     card.append(note);
