@@ -206,6 +206,23 @@ def test_a_point_links_all_five_of_its_sources():
     assert len(deep.assemble(points, empty, [], "2026-12-23")["sections"][0]["points"][0]["s"]) == 5
 
 
+def test_fujairah_is_a_key_number_for_comparison_and_never_a_report(tmp_path):
+    ports = {"fujairah": {"through": "2026-12-22", "current": 1404475, "prior": 2909254, "loadings": 7},
+             "oilOut": {"through": "2026-12-22", "current": 1128837, "tankers": 11}}
+    write = lambda: (tmp_path / "portwatch.json").write_text(json.dumps(ports), encoding="utf8")
+    write()
+    numbers, reports = deep.figures(tmp_path, NOW)
+    assert reports == [] and [(n["label"], n["value"]) for n in numbers] == [("Crude loaded at Fujairah, estimate", "1.4m barrels a day")]
+    assert numbers[0]["change"] == ("2.9m the week before, to 22 Dec. For comparison, 1.1 million barrels a day seen leaving "
+                                    "through Hormuz, a low estimate")
+    ports["oilOut"]["through"] = "2026-12-10"
+    write()
+    assert "Hormuz" not in deep.figures(tmp_path, NOW)[0][0]["change"]
+    ports["fujairah"]["through"] = "2026-12-10"
+    write()
+    assert deep.figures(tmp_path, NOW)[0] == []
+
+
 def test_the_wider_hormuz_count_stands_alone(tmp_path):
     ports = {"ok": True, "through": "2026-12-20", "rows": [{"name": "Strait of Hormuz", "current": 26, "prior": 27, "usual": 599, "usualYear": 2025}],
              "crossings": {"source": "hormuz.data-tracking.net", "url": "https://hormuz.data-tracking.net/", "through": "2026-12-22",

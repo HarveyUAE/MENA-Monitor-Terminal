@@ -23,6 +23,7 @@ from pathlib import Path
 from ai_drafts import (DraftError, Models, extract_json, iso, load_json, now_utc, loose_figures, parse_time,
                        tidy, write_json)
 from digest_quality import independent_sources
+from refresh_portwatch import estimates
 from theatre_merge import canon
 from fetch_feeds import (SHIP_HIT_AT_SEA, THEATRES, UKMTO_NOTICE, classify_theatre, event_tokens, held_news_urls, mentions_held, moderation_url,
                          news_url_allowed, off_theatre, severity_of, sports_feature, theatre_matched)
@@ -69,7 +70,12 @@ MODEL_TIMEOUT = 200
 # Bump when the way levels are derived changes, so earlier state is not carried into the new comparison.
 METHOD = 3
 HISTORY_WINDOW = timedelta(days=120)
-WEAK_LABELS = {"partisan", "state", "social", "osint"}
+# A tracker's count of ships ("estimate", from refresh_portwatch.estimates) tells a review how large the disruption is. It
+# is not a report of an event, so it never meets the evidence rule, adds a day or renews a level.
+WEAK_LABELS = {"partisan", "state", "social", "osint", "estimate"}
+ESTIMATE_RULE = ('Rows labelled "estimate" are trackers\' counts of ships and cargo. Use them to judge the scale of disruption to shipping, '
+                 "and give such a figure only as an estimate, with its limits. They cannot support a change on their own, and must "
+                 "never be compared with a figure or threshold from another source.")
 CHANNELS = {"energy", "shipping", "trade", "capital", "security"}
 GRADE_RANK = {"A": 0, "B": 1, "C": 2}
 
@@ -79,6 +85,10 @@ def is_weak(row):
     return row.get("label") in WEAK_LABELS or (
         row.get("label") == "aggregator" and not src.endswith(" (via Google News)")
     )
+
+
+def is_estimate(row):
+    return row.get("label") == "estimate"
 
 
 def strong(row):
@@ -95,6 +105,7 @@ def evidence_ok(rows):
 
 def supported(claim, rows):
     """The highest level up to the claim that the cited reports are broad enough to carry."""
+    rows = [row for row in rows if not is_estimate(row)]
     days = {row["publishedAt"][:10] for row in rows}
     names = [{"source": row["origin"], "title": row.get("title") or "", "summary": row.get("note")}
              for row in rows if not is_weak(row)]
@@ -177,8 +188,8 @@ def pick(rows, theatre):
     return picked
 
 
-def gather_evidence(feed, archive, situation, holds, now):
-    """Return {theatre: [rows]} with ids unique across theatres."""
+def gather_evidence(feed, archive, situation, holds, now, shipping=None):
+    """Return {theatre: [rows]} with ids unique across theatres. `shipping` is data/portwatch.json: its estimates come first."""
     candidates = []
     for row in list(feed.get("items", [])) + list(archive.get("items", [])):
         candidates.append({
@@ -232,9 +243,9 @@ def gather_evidence(feed, archive, situation, holds, now):
             if key == home or clean["severity"] >= 2:
                 buckets[key].append(clean)
 
-    number = 0
+    measured, number = estimates(shipping, now) if shipping else {}, 0
     for key in THEATRE_IDS:
-        rows = pick(buckets[key], key)
+        rows = [row for row in measured.get(key, []) if news_url_allowed(row, holds)] + pick(buckets[key], key)
         buckets[key] = [{**row, "id": number + n} for n, row in enumerate(rows, 1)]
         number += len(buckets[key])
     return buckets
@@ -266,7 +277,7 @@ def decide(prior, proposal, rows_by_id, floor, now):
             claim = supported(level, rows)
             if claim < level:
                 reasons.append(f"lowered from {level}: too few days or independent sources for that level")
-            met = max(row["publishedAt"] for row in rows)
+            met = max(row["publishedAt"] for row in rows if not is_estimate(row))
             for step in range(1, claim + 1):
                 last_met[str(step)] = max(last_met.get(str(step), ""), met)
     else:
@@ -332,6 +343,7 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         "even with no new incident. Level 5 needs reports of fighting or strikes from at least three different days, level 4 from "
         "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "
         "better, or two independent sources; partisan or state media alone cannot raise a level.\n"
+        f"{ESTIMATE_RULE}\n"
         "For each theatre give: level; criterion (one sentence on how the cited reports meet it); refs "
         "(report ids from that theatre only); trend (up, down or flat); flag (alert, opp or null); line "
         "(at most 280 characters, what is happening now, attributed); gulf (channel: energy, shipping, "
@@ -376,8 +388,8 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     if not published:
         return "no published snapshot"
     evidence = gather_evidence(load_json(data_dir / "feed.json", {}), load_json(data_dir / "wire-archive.json", {}),
-                               load_json(data_dir / "situation.json", {}), holds, now)
-    if not any(evidence.values()):
+                               load_json(data_dir / "situation.json", {}), holds, now, load_json(data_dir / "portwatch.json", {}))
+    if not any(not is_estimate(row) for rows in evidence.values() for row in rows):
         return "no recent reports"
 
     # The check is independent: neither the published level nor an earlier automated one is shown to

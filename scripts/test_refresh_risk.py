@@ -483,6 +483,22 @@ def test_chokepoint_rules():
     assert thin["figure"] == "Old figure."
 
 
+def test_a_tracker_figure_can_be_quoted_but_never_moves_a_chokepoint():
+    count = lambda n, title: dict(ROW, id=n, url="https://hormuz.data-tracking.net/", title=title, note="", grade="", label="estimate")
+    oil, cargo = count(1, "Oil out through Hormuz: 1.1 million barrels a day"), count(2, "Dry cargo through Hormuz: 82 ships")
+    rows = risk.choke_evidence(dict(hormuz=[oil, cargo, ROW]), "hormuz")
+    assert [r["title"] for r in rows] == [oil["title"], cargo["title"], ROW["title"]] and [r["id"] for r in rows] == [1, 2, 3]
+    assert risk.choke_evidence(dict(hormuz=[oil, cargo]), "hormuz") == []   # nothing happened that a report shows: no review
+    facts = [dict(t="An estimated 1.1 million barrels a day left.", ref=1), dict(t="82 dry cargo ships crossed.", ref=2)]
+    point = choke()
+    assert not risk.update_choke(point, choke_reply(figure="82 dry cargo ships crossed.", criteria=facts, refs=[1, 2]), rows, NOW)
+    assert point["figure"] == "Old figure." and point["ladder"] == "Conditional"
+    weak = [*rows[:2], dict(rows[2], grade="C3")]
+    assert risk.update_choke(point, choke_reply(figure="82 dry cargo ships crossed.", criteria=facts, refs=[1, 2, 3]), weak, NOW)
+    assert (point["figure"], point["ladder"]) == ("82 dry cargo ships crossed.", "Conditional")
+    assert risk.newest([dict(oil, publishedAt="2026-12-20T00:00:00Z"), dict(ROW, publishedAt="2026-12-18T00:00:00Z")]).endswith(ROW["title"])
+
+
 def test_chokepoints_publish_on_snapshot():
     snap = dict(updated=OLD, chokepoints=dict(babelmandeb=choke(), suez=choke(ladder="Open")))
     model = Mock()

@@ -111,27 +111,58 @@
     return { name: String(row?.name || ""), current: cur, prior, pct, dir, text: week };
   }
 
-  /* The independent Hormuz count beside PortWatch: it also finds ships whose signal disappeared on the way. */
-  const wideDay = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
-  function wideCrossings(row, nowMs = Date.now()) {
-    const end = Date.parse(row?.through || "");
-    if (!Number.isSafeInteger(row?.current) || !(nowMs - end < 5 * 864e5)) return "";
-    return `<p class="hub-pw-wide">Hormuz including ships whose signal disappeared on the way: <b>${row.current}</b> crossings in 7 days to ${wideDay.format(end)}. Tugs, yachts and other small vessels are included, so it is not comparable with the count above. <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0)</p>`;
+  const shortDay = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});
+  /* The same tracker's other figures, each checked before it is shown and dropped when more than five days old. `theatres`
+     picks the ones that bear on a page; the oil that leaves without crossing Hormuz belongs to the Gulf. */
+  function trackerRows(data, theatres, nowMs = Date.now()) {
+    const whole = n => Number.isSafeInteger(n) && n >= 0;
+    const {crossings:all, oilOut:oil, gasOut:gas, dryCargo:cargo, fujairah:port, babCrossings:bab} = data || {}, rows = [];
+    const add = (theatre, row, label, value, note, ...needed) => {
+      const age = nowMs - Date.parse(row?.through || "");
+      if ((!theatres || theatres.includes(theatre)) && age >= 0 && age < 5 * 864e5 && [row.current, ...needed].every(whole))
+        rows.push({label, value:value(), note:note(), through:row.through});
+    };
+    const millions = n => (n / 1e6).toFixed(1) + "m", ships = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    add("hormuz", all, "Hormuz crossings, small vessels included", () => `${all.current} a week`, () =>
+      "Also counts ships whose signal disappeared on the way" + (whole(all.day?.total) && whole(all.day.inbound) && whole(all.day.outbound) && nowMs - Date.parse(all.day.to) < 8 * 36e5 ?
+        `. Last 24 hours: ${all.day.total} (${all.day.inbound} in, ${all.day.outbound} out)` : ""));
+    add("hormuz", oil, "Oil out through Hormuz, a low estimate", () => `${millions(oil.current)} barrels a day`, () =>
+      `${ships(oil.tankers, "tanker", "tankers")} seen leaving. Most large tankers hide their signal, so this is a small part of the oil that moves`, oil?.tankers);
+    add("hormuz", gas, "Gas out through Hormuz, a low estimate", () => `${gas.current.toLocaleString("en-GB")} tonnes a week`, () =>
+      `LNG and LPG, ${ships(gas.ships, "carrier", "carriers")} seen leaving`, gas?.ships);
+    add("hormuz", cargo, "Dry cargo through Hormuz", () => `${ships(cargo.current, "ship", "ships")} a week`, () =>
+      `Bulk, container and general cargo: about ${millions(cargo.tonsIn)} tonnes in, ${millions(cargo.tonsOut)} out`, cargo?.tonsIn, cargo?.tonsOut);
+    add("gulf", port, "Crude loaded at Fujairah, outside Hormuz", () => `${millions(port.current)} barrels a day`, () =>
+      `${ships(port.loadings, "tanker", "tankers")}. ${millions(port.prior)} the week before${whole(port.usual) ? `; the source gives ${millions(port.usual)} as the 2025 average` : ""}`, port?.loadings, port?.prior);
+    add("gulf", port?.atSea && {...port.atSea, through:port.through}, "Oil moved between ships in the Gulf of Oman, then exported", () => `${millions(port.atSea.current)} barrels a day`, () =>
+      `${ships(port.atSea.transfers, "transfer", "transfers")}, less what is counted above`, port?.atSea?.transfers);
+    add("redsea", bab, "Bab el-Mandeb crossings", () => `${bab.current} a week`, () => "Counts more kinds of ship than PortWatch");
+    return rows;
   }
 
-  /* The same tracker's low estimate of the oil leaving through Hormuz and its count for Bab el-Mandeb. Each has its own
-     date and credit, because each can be there without the others; none is shown when old. */
-  function trackerLines(data, nowMs = Date.now()) {
-    const recent = row => {
-      const age = nowMs - Date.parse(row?.through || "");
-      return Number.isSafeInteger(row?.current) && row.current >= 0 && age >= 0 && age < 5 * 864e5;
-    };
-    const lines = [], {oilOut:oil, babCrossings:bab} = data || {}, ships = oil?.tankers;
-    const week = row => `in the 7 days to ${wideDay.format(Date.parse(row.through))}`;
-    const credit = ` Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.`;
-    if (recent(oil) && Number.isSafeInteger(ships) && ships > 0) lines.push(`Oil out through Hormuz, a low estimate: <b>${(oil.current / 1e6).toFixed(1)} million barrels a day</b> ${week(oil)}, taking ${ships === 1 ? "the 1 tanker" : `each of the ${ships} tankers`} found to have left as 95% full. Most large tankers now cross with their signal off, so the source calls this a small part of the oil that moves. Recent days can still rise.${credit}`);
-    if (recent(bab)) lines.push(`Bab el-Mandeb, by a second tracker: <b>${bab.current}</b> crossings ${week(bab)}. Not comparable with the PortWatch count.${credit}`);
-    return lines;
+  const country = new Intl.DisplayNames(["en"], {type:"region", fallback:"none"});
+  const countryOf = code => { try { return country.of(code) || ""; } catch { return ""; } };
+  // Where a tanker says it is going. A port code (KRUSN, MY PGG) gets its country, for the countries this oil goes to: any
+  // five letters look like a code. Other text is shown as sent.
+  const PORTS = new Set("SG MY ID KR CN JP IN TH TW VN PH PK LK BD EG ZA KE NL IT ES FR GB US AE OM SA".split(" "));
+  function boundFor(text) {
+    if (!text) return "no destination given";
+    if (/^AE ?FJR$|FUJ/.test(text)) return "destination not updated";   // still names the port it has left
+    const code = /^([A-Z]{2}) ?[A-Z]{3}$/.exec(text)?.[1];
+    return `bound for ${PORTS.has(code) ? `${countryOf(code)} (${text})` : text}`;
+  }
+
+  function trackerTable(data, {theatres = null, ships = true, title = "Oil and ships, 7 days to"} = {}, nowMs = Date.now()) {
+    const rows = trackerRows(data, theatres, nowMs);
+    if (!rows.length) return "";
+    const day = value => shortDay.format(Date.parse(value)), through = rows.map(r => r.through).sort().at(-1);
+    const left = ships && (!theatres || theatres.includes("gulf")) && nowMs - Date.parse(data.fujairah?.through || "") < 5 * 864e5 ? arr(data.fujairah.ships)
+      .filter(s => s && typeof s.name === "string" && Number.isSafeInteger(s.barrels) && Number.isFinite(Date.parse(s.left))) : [];
+    return `<div class="ship-est"><p class="ship-est-head">${title} ${day(through)}</p><ul>${rows.map(r =>
+        `<li><span>${esc(r.label)}<small>${esc(r.note)}${r.through === through ? "" : `. To ${day(r.through)}`}.</small></span><b>${esc(r.value)}</b></li>`).join("")}</ul>
+      ${left.length ? `<details><summary>Latest tankers loaded at Fujairah</summary><ul>${left.map(s =>
+        `<li><span>${esc(s.name)}<small>${countryOf(s.flag) ? `${esc(countryOf(s.flag))} flag, ` : ""}${esc(boundFor(s.to))}. Left ${day(s.left)}.</small></span><b>${(s.barrels / 1e6).toFixed(1)}m barrels if full</b></li>`).join("")}</ul></details>` : ""}
+      <p class="ship-est-note">Estimates from ship signals. Tankers are taken as 95% full, and recent days can still rise. Not comparable with PortWatch or with total exports from other sources. Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.</p></div>`;
   }
 
   function buildHoldLabel(levelRow, nowMs = Date.now()) {
@@ -294,7 +325,7 @@
     return [...leads].sort((a,b)=>b.stamp-a.stamp);
   }
   const pure = {
-    trackerLines,
+    trackerTable,
     theatreLeads,
     theatreStories,
     riskMoves,
@@ -758,7 +789,7 @@
       <div class="hub-pw-grid">${rows.map(r => {
         const d = formatPortwatchDelta(r);
         return `<div class="hub-pw-cell"><span class="hub-pw-name">${esc(d.name.replace(/\s+Strait$/i, ""))}</span><b>${esc(d.current)}</b><small data-dir="${d.dir}">${esc(d.text)}</small></div>`;
-      }).join("")}</div>${wideCrossings(portwatchData?.crossings)}${trackerLines(portwatchData).map(line => `<p class="hub-pw-wide">${line}</p>`).join("")}`;
+      }).join("")}</div>${trackerTable(portwatchData, {ships:false})}`;
   }
 
   function renderTodayBreakevens() {

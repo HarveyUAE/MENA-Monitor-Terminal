@@ -199,7 +199,7 @@ def countries(old, reports, models, now, kept=None):
 
 def newest(rows):
     """The latest report that can stand alone, as a line that names its publisher."""
-    row = max(rows, key=lambda r: (levels.strong(r), r["publishedAt"]))
+    row = max([r for r in rows if not levels.is_estimate(r)] or rows, key=lambda r: (levels.strong(r), r["publishedAt"]))
     return f"{row['publisher']}: {row['title']}"
 
 
@@ -575,20 +575,23 @@ def choke_evidence(buckets, key):
     rows, seen = [], set()
     for theatre in CHOKE_THEATRES[key]:
         for row in buckets.get(theatre, []):
-            if row["url"] not in seen:
-                seen.add(row["url"])
+            key_ = row["title"] if levels.is_estimate(row) else row["url"]   # one tracker, several figures, one address
+            if key_ not in seen:
+                seen.add(key_)
                 rows.append(row)
     rows.sort(key=lambda r: r["publishedAt"], reverse=True)
-    return [dict(r, id=i) for i, r in enumerate(rows[:24], 1)]
+    counts, reports = [r for r in rows if levels.is_estimate(r)], [r for r in rows if not levels.is_estimate(r)][:24]
+    return [dict(r, id=i) for i, r in enumerate(counts + reports, 1)] if reports else []
 
 
 def choke_prompt(points, evidence):
     data = {key: {"prior": {k: point.get(k) for k in ("ladder", "status", "figure")},
-                  "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")}
+                  "reports": [{k: r.get(k) for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")}
                               for r in evidence[key]]} for key, point in points.items()}
     return """Review each shipping chokepoint from the past week's reports, for shipping, energy and insurance desks.
 The ladder is Open, Conditional, Restricted, Closed. Move at most one step, and only when the reports you cite show it.
-Every number you write must appear in the reports you cite. For each chokepoint return:
+Every number you write must appear in the reports you cite. """ + levels.ESTIMATE_RULE + """
+For each chokepoint return:
 - ladder: one of Open, Conditional, Restricted, Closed;
 - status: one of open, recovering, disrupted, restricted, closed;
 - figure: one sentence, at most 200 characters, on where traffic and risk stand now;
@@ -624,7 +627,7 @@ def update_choke(point, opinion, rows, now):
         if text and levels.grounded(text, [row]):
             criteria.append({"t": text, "url": row["url"]})
     figure = tidy(opinion.get("figure"), 220)
-    if not (refs and len(criteria) >= 2 and figure and levels.grounded(figure, refs)):
+    if not (any(not levels.is_estimate(r) for r in refs) and len(criteria) >= 2 and figure and levels.grounded(figure, refs)):
         return False
     point.update(figure=figure, criteria=criteria[:6])
     ladder, prior = opinion.get("ladder"), point.get("ladder")
@@ -632,7 +635,8 @@ def update_choke(point, opinion, rows, now):
             and levels.evidence_ok(refs):
         point["ladder"], point["since"] = ladder, iso(now)[:10]
         point["history"] = [*(point.get("history") or [])[-29:],
-                            {"d": iso(now)[:10], "level": ladder, "url": refs[0]["url"], "why": figure}]
+                            {"d": iso(now)[:10], "level": ladder, "why": figure,
+                             "url": next(r["url"] for r in refs if not levels.is_estimate(r))}]
     if opinion.get("status") in CHOKE_STATUS:
         point["status"] = opinion["status"]
     cover = opinion.get("insurance") if isinstance(opinion.get("insurance"), dict) else {}
@@ -949,6 +953,9 @@ def refresh(data, models, now, holds):
     if feed.get("curatedOnly") or not checked or not now-timedelta(minutes=90) <= checked <= now:
         raise DraftError("Held or stale evidence. Keeping prior release.")
     archive = read("wire-archive")
+    # Trackers' figures for the reviews that judge the present: levels, chokepoints and (in scenario_shadow) the odds. The texts
+    # that stay up for a week do without them.
+    shipping = read("portwatch") if (data / "portwatch.json").exists() else {}
     snap = levels.snapshot_of(doc)
     store = facts.load(data, now)
     models.background = facts.block(store)
@@ -1028,7 +1035,7 @@ def refresh(data, models, now, holds):
         try:
             model_runs += kind in ("regional", "countries", "profiles", "context", "chokepoints")
             if kind == "regional":
-                evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now)
+                evidence = levels.gather_evidence(feed, archive, read("situation"), holds, now, shipping)
                 for key, rows in evidence.items():
                     evidence[key] = [r for r in rows if not sports_feature(r["title"])]
                 with strongest(models):
@@ -1042,7 +1049,7 @@ def refresh(data, models, now, holds):
                 new = scenario_text(doc["cols"].get("scenarios") or [], {k: [r for r in v if not sports_feature(r["title"])]
                                                 for k, v in buckets.items()}, models, now)
             elif kind == "chokepoints":
-                buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now)
+                buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now, shipping)
                 new = chokepoints(snap, {k: [r for r in rows if not sports_feature(r["title"])]
                                          for k, rows in buckets.items()}, models, now)
             elif kind == "context":

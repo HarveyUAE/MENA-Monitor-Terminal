@@ -22,7 +22,7 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     let down=true;
-    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,oilOut:{current:1107499,tankers:8,through:time(30).slice(0,10)},babCrossings:{current:373,through:time(24*9).slice(0,10)},crossings:{current:162,prior:208,through:time(30).slice(0,10),day:{total:30,inbound:13,outbound:17,to:time(.3)}},rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
+    await page.route("**/data/portwatch.json*",r=>r.fulfill({json:{through:"2026-11-20",checked:time(0),ok:false,oilOut:{current:1107499,tankers:8,through:time(30).slice(0,10)},fujairah:{through:time(30).slice(0,10),current:1404475,loadings:7,prior:2909254,priorLoadings:12,usual:1200000,ships:[{name:"SESTREA",flag:"LR",barrels:1103847,left:time(30).slice(0,10),to:"IDBPN"},{name:"<b>LONG SAIL</b>",flag:"",barrels:1043460,left:time(50).slice(0,10),to:"AE FJR"},{name:"NO CARGO",flag:"LR",barrels:null,left:time(50).slice(0,10),to:""}]},babCrossings:{current:373,through:time(24*9).slice(0,10)},crossings:{current:162,prior:208,through:time(30).slice(0,10),day:{total:30,inbound:13,outbound:17,to:time(.3)}},rows:[{name:"Suez Canal",prior:0,current:14},{name:"Strait of Hormuz",prior:15,current:18}]}}));
     await page.route('**/data/signals.json*',r=>down?r.abort():r.fulfill({json:snapshot}));
     await page.goto(new URL('#signals',base).href);
     await page.click('#osHealth button',{trial:true});
@@ -32,15 +32,21 @@ try {
     await page.waitForSelector(".os-side .portwatch tbody tr");
     assert.match(await page.innerText(".os-side .portwatch"),/Last available/);
     assert.deepEqual(await page.locator(".os-side .portwatch tbody td:last-child").allTextContents(),["—","+20.0%"]);
-    const [wide,oil,...rest]=await page.locator(".os-side .portwatch .pw-wide").allInnerTexts();
-    assert.match(oil,/^Oil out through Hormuz, a low estimate: 1\.1 million barrels a day in the 7 days to .*each of the 8 tankers found to have left as 95% full.*signal off/);
-    // Every line carries its own credit: it can be there when the crossings above it are not.
-    assert.equal(await page.locator(".os-side .portwatch .pw-wide").nth(1).locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
-    assert.deepEqual(await page.evaluate(day=>{const f=MenaTodayHub.pure.trackerLines,at=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
-      return [f({babCrossings:{current:373,through:at(-1)}}).length,f({babCrossings:{current:-1,through:at(-1)}}).length,f({babCrossings:{current:373,through:at(3)}}).length,f({oilOut:{current:5,tankers:"<b>",through:at(-1)}}).length,f(null).length]}),[1,0,0,0,0]);
-    assert.equal(rest.length,0,"a Bab el-Mandeb count nine days old is not shown");
-    assert.match(wide,/162 crossings in the 7 days to .* and 30 found in the last 24 hours \(13 in, 17 out\)/);
-    assert.match(wide,/not comparable with the table/);
+    const rows=await page.locator(".os-side .portwatch .ship-est > ul > li").allInnerTexts();
+    assert.equal(rows.length,3,"a Bab el-Mandeb count nine days old is not shown");
+    assert.match(rows[0],/small vessels included[^]*Last 24 hours: 30 \(13 in, 17 out\)[^]*162 a week/);
+    assert.match(rows[1],/^Oil out through Hormuz, a low estimate[^]*8 tankers seen leaving\. Most large tankers hide their signal[^]*1\.1m barrels a day/);
+    assert.match(rows[2],/^Crude loaded at Fujairah, outside Hormuz[^]*7 tankers\. 2\.9m the week before; the source gives 1\.2m as the 2025 average[^]*1\.4m barrels a day/);
+    const note=page.locator(".os-side .portwatch .ship-est-note");
+    assert.match(await note.innerText(),/Not comparable with PortWatch or with total exports[^]*CC BY 4\.0/);
+    assert.equal(await note.locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);
+    await page.click(".os-side .portwatch summary");
+    assert.deepEqual((await page.locator(".os-side .portwatch details li").allInnerTexts()).map(t=>t.replace(/\s+/g," ")).map(t=>t.replace(/Left \d+ \w+/,"Left D")),
+      ["SESTREA Liberia flag, bound for Indonesia (IDBPN). Left D. 1.1m barrels if full","<b>LONG SAIL</b> destination not updated. Left D. 1.0m barrels if full"]);
+    // Nothing is shown for a missing, malformed, future or old figure, and each page gets only its own waters.
+    assert.deepEqual(await page.evaluate(()=>{const f=(d,o)=>(MenaTodayHub.pure.trackerTable(d,o).match(/<li>/g)||[]).length,at=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+      const bab=(current,n)=>({babCrossings:{current,through:at(n)}});
+      return [f(bab(373,-1)),f(bab(-1,-1)),f(bab(373,3)),f(bab(373,-9)),f({oilOut:{current:5,tankers:"<b>",through:at(-1)}}),f({gasOut:{current:5,through:at(-1)}}),f(null),f(bab(373,-1),{theatres:["hormuz"]}),f(bab(373,-1),{theatres:["redsea"]})]}),[1,0,0,0,0,0,0,0,1]);
     /* The list re-renders after a route change: wait (up to 5s) for it to settle on n rows, then assert it. */
     const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('#osRows li').length===n,n,{timeout:5000}).catch(()=>{});assert.equal(await page.locator('#osRows li').count(),n)};
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

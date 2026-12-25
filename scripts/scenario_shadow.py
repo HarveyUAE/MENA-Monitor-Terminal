@@ -23,7 +23,7 @@ from pathlib import Path
 
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, load_json, now_utc, parse_time, tidy, write_json
 from fetch_feeds import held_news_urls, mentions_held
-from theatre_levels import MODEL_TIMEOUT, cited, evidence_ok, gather_evidence, grounded
+from theatre_levels import ESTIMATE_RULE, MODEL_TIMEOUT, cited, evidence_ok, gather_evidence, grounded, is_estimate
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "scenario-shadow.json"
@@ -57,7 +57,8 @@ def evidence_for(key, buckets):
                 seen.add(row["id"])
                 picked.append(row)
     picked.sort(key=lambda r: r["publishedAt"], reverse=True)
-    return picked[:PER_SET]
+    # The trackers' figures are few and must not push out a report, nor be pushed out by the newest ones.
+    return [r for r in picked if is_estimate(r)] + [r for r in picked if not is_estimate(r)][:PER_SET]
 
 
 def signposts_of(scenario):
@@ -133,7 +134,7 @@ def build_prompt(key, scenario, rows):
         "Using only these reports, give each case a probability as a whole number; the probabilities "
         f"must add up to 100. Move a case by {MATERIAL} points or more only when the reports you cite "
         "support it: one source graded B3 or better, or two independent sources. Partisan or state media "
-        f"alone do not count. No case may move more than {MAX_STEP} points. If the reports change nothing, "
+        f"alone do not count. {ESTIMATE_RULE} No case may move more than {MAX_STEP} points. If the reports change nothing, "
         "keep the published figures. For each case give refs (report ids) and a note of at most 240 "
         "characters on what moved it, with no numbers that are not in the cited reports. List only the "
         "signposts whose status the reports change, with refs. Also give state: one or two plain sentences, at "
@@ -155,14 +156,14 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     if not sets:
         return "no published scenarios"
     buckets = gather_evidence(load_json(data_dir / "feed.json", {}), load_json(data_dir / "wire-archive.json", {}),
-                              load_json(data_dir / "situation.json", {}), holds, now)
+                              load_json(data_dir / "situation.json", {}), holds, now, load_json(data_dir / "portwatch.json", {}))
 
     results, used = {}, []
     summary = {"agree": 0, "differ": 0, "unreviewed": 0}
     for key, scenario in sets.items():
         rows = evidence_for(key, buckets)
         rows_by_id = {row["id"]: row for row in rows}
-        if not rows:
+        if not any(not is_estimate(row) for row in rows):
             result = review(scenario, {}, rows_by_id)
             result["reasons"] = ["no recent reports"]
         else:

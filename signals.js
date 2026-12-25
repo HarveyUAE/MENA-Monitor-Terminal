@@ -233,22 +233,8 @@
       tr.insertCell().textContent = change===null ? "—" : (change>0?"+":"")+change+"%";
     }
     mount.append(table);
-    const wide = data.crossings, wideEnd = Date.parse(wide?.through);
-    if (Number.isSafeInteger(wide?.current) && Date.now()-wideEnd<5*day) {
-      const dayText = Number.isSafeInteger(wide.day?.total) && Date.now()-Date.parse(wide.day.to)<8*3600000 ?
-        ` and ${wide.day.total} found in the last 24 hours (${wide.day.inbound} in, ${wide.day.outbound} out)` : "";
-      const p = note(`Hormuz, also counting ships whose signal disappeared on the way: ${wide.current} crossings in the 7 days to ${date.format(wideEnd)}${dayText}. Small vessels are included, so this is not comparable with the table. Recent days can rise as ships reappear. Source: `);
-      p.className = "pw-wide";
-      const a = document.createElement("a");
-      a.href = "https://hormuz.data-tracking.net/"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "hormuz.data-tracking.net";
-      p.append(a, " (CC BY 4.0).");
-    }
-    // Numbers and fixed words only: trackerLines() checks each value before it writes the line.
-    for (const line of window.MenaTodayHub?.pure?.trackerLines?.(data) || []) {
-      const p = note("");
-      p.className = "pw-wide";
-      p.innerHTML = line;
-    }
+    // Every value is checked and escaped by trackerTable() before it is written.
+    mount.insertAdjacentHTML("beforeend", window.MenaTodayHub?.pure?.trackerTable?.(data) || "");
     const checkedText=Number.isFinite(checked)?" Source checked "+date.format(checked)+".":"";
     note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed."+(normal?" Normal year: the weekly average of the last full year before each passage was disrupted.":"")+" The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
   }
