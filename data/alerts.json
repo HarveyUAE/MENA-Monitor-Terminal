@@ -1,6 +1,67 @@
 {
- "generated": "2026-12-25T16:16:08Z",
+ "generated": "2026-12-25T16:24:13Z",
  "alerts": [
+  {
+   "key": "e8af9adfe2",
+   "eventId": "e8af9adfe2",
+   "title": "Syria arrests former Assad regime officer Talal Tlass, his son",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-25T15:42:21Z",
+   "updated": "2026-12-25T16:16:00Z",
+   "url": "https://www.aa.com.tr/en/middle-east/syria-arrests-former-assad-regime-officer-talal-tlass-his-son/4171191"
+  },
+  {
+   "key": "dd407b0186",
+   "eventId": "dd407b0186",
+   "title": "Israeli forces abduct 3 people in southern Syria, state media report",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "state media",
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T16:15:09Z",
+   "updated": "2026-12-25T16:15:09Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-abduct-3-people-in-southern-syria-state-media-report/4171218"
+  },
   {
    "key": "dd00075c0b",
    "eventId": "dd00075c0b",
@@ -185,35 +246,6 @@
    "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-off-saudi-arabia-ukmto/4171179"
   },
   {
-   "key": "e8af9adfe2",
-   "eventId": "e8af9adfe2",
-   "title": "Syria arrests former Assad regime officer Talal Tlass, his son",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:42:21Z",
-   "updated": "2026-12-25T15:42:21Z",
-   "url": "https://www.aa.com.tr/en/middle-east/syria-arrests-former-assad-regime-officer-talal-tlass-his-son/4171191"
-  },
-  {
    "key": "fdcab4c7f4",
    "eventId": "fdcab4c7f4",
    "title": "Arab States Condemn Damascus Mezzeh Blast, Back Syria’s Stability",
@@ -270,35 +302,6 @@
    "first": "2026-12-25T15:23:38Z",
    "updated": "2026-12-25T15:23:38Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MdVl3RlBZdDVGWWM2WXlBYkpSLTd4WE9fRFVfYnJsTlF1aUsyUDQ5dG4xMWNISzV5UG0yak53NG5FOVN1VlhWWnBrVFFzV2prUXhscA?oc=5"
-  },
-  {
-   "key": "8a51d04d9f",
-   "eventId": "8a51d04d9f",
-   "title": "Israeli premier warns against violence, racism ahead of Netanyahu-backed protests",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:22:00Z",
-   "updated": "2026-12-25T15:22:00Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-premier-warns-against-violence-racism-ahead-of-netanyahu-backed-protests/4171180"
   },
   {
    "key": "7a31f60ca0",
@@ -581,36 +584,6 @@
    "url": "https://yemenonline.info/special-reports/14996"
   },
   {
-   "key": "efa8ccb378",
-   "eventId": "efa8ccb378",
-   "title": "Iraqi forces raid suspected drug hub in Maysan, arrest over 30",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T14:16:44Z",
-   "updated": "2026-12-25T14:16:44Z",
-   "url": "https://shafaq.com/en/Security/Iraqi-forces-raid-suspected-drug-hub-in-Maysan-arrest-over-30"
-  },
-  {
    "key": "329cb54b9e",
    "eventId": "4eefd19ae9",
    "title": "Iraqis to protest outside Iran embassy over attacks on tankers",
@@ -771,39 +744,6 @@
    "url": "https://shafaq.com/en/World/Iran-14-tankers-hit-naval-mines-near-Hormuz-in-72-hours"
   },
   {
-   "key": "0c5d323891",
-   "eventId": "0c5d323891",
-   "title": "UAE strongly condemns bombing in Syria that killed 3 people",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "SY",
-    "AE",
-    "TR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T19:24:33Z",
-   "updated": "2026-12-25T12:15:00Z",
-   "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
-  },
-  {
    "key": "221f99d58e",
    "eventId": "221f99d58e",
    "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
@@ -831,8 +771,8 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-25T10:07:30Z",
-   "updated": "2026-12-25T10:07:30Z",
+   "first": "2026-12-25T10:16:53Z",
+   "updated": "2026-12-25T10:16:53Z",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
   },
   {
@@ -872,6 +812,38 @@
    "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
   },
   {
+   "key": "0c5d323891",
+   "eventId": "0c5d323891",
+   "title": "UAE strongly condemns bombing in Syria that killed 3 people",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:24:33Z",
+   "updated": "2026-12-24T23:32:01Z",
+   "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
+  },
+  {
    "key": "a9570c7429",
    "eventId": "a9570c7429",
    "title": "Israel plans to aid US blockade of Iran, PM says after Mossad visit – report",
@@ -901,6 +873,38 @@
    "first": "2026-12-24T21:41:01Z",
    "updated": "2026-12-24T21:41:01Z",
    "url": "https://www.iranintl.com/en/202612244290"
+  },
+  {
+   "key": "066766440b",
+   "eventId": "2f1be64f6a",
+   "title": "UKMTO #267 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "OM",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T09:56:38Z",
+   "updated": "2026-12-24T21:22:13Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
   },
   {
    "key": "c904328fd1",
