@@ -745,7 +745,7 @@ def write_brief(data_dir, models, now, holds, force=False):
         numbers.insert(1, count)
     chosen, context = assign(events_of(feed, now, holds), now), desk_state(desk, now)
     state = json.dumps({"scenarios": context["scenarios"], "chokepoints": context["chokepoints"]}, ensure_ascii=False)
-    points, used, failures = [], [], []
+    points, used, failures, silent = [], [], [], True   # silent: every failed section got no reply at all
     for name, _, _, about in SECTIONS:
         extra = market_reports if name.startswith("Energy") else []
         if not chosen[name]:
@@ -759,9 +759,10 @@ def write_brief(data_dir, models, now, holds, force=False):
             used.append(model)
         except (DraftError, ValueError, KeyError, TypeError) as error:
             failures.append(name)
+            silent &= isinstance(error, NoReply)
             print(f"  {name}: failed ({type(error).__name__}: {str(error)[:200]})")
     if len(points) < 8:
-        raise DraftError(f"Only {len(points)} checked points; failed sections: {', '.join(failures) or 'none'}")
+        raise (NoReply if failures and silent else DraftError)(f"Only {len(points)} checked points; failed sections: {', '.join(failures) or 'none'}")
     with reserved(models, OVERVIEW_SECONDS + CHECK_SECONDS):
         points = second_reading(models, points, store)
     if len(points) < 6:

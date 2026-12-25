@@ -91,6 +91,19 @@ def test_sections_cannot_use_the_time_kept_for_the_overview(tmp_path):
     assert {limit for kind, limit in model.seen if kind == "overview"} == {1980.0 - deep.CHECK_SECONDS}
 
 
+def test_only_a_brief_that_got_no_reply_at_all_says_so(tmp_path):
+    store(tmp_path)
+    for later, expected in ((deep.NoReply("HTTP 402"), True), (deep.DraftError("bad reply"), False), (KeyError("x"), False)):
+        model, errors = Model(), [deep.NoReply("HTTP 402")]
+
+        def complete(*args, **kwargs):
+            raise errors.pop() if errors else later
+        model.complete = complete
+        with pytest.raises(deep.DraftError) as raised:
+            deep.write_brief(tmp_path, model, NOW, set())
+        assert isinstance(raised.value, deep.NoReply) is expected
+
+
 def test_a_weak_overview_keeps_the_previous_brief(tmp_path):
     store(tmp_path)
     (tmp_path / "feed.json").write_text(json.dumps({"items": [report(1, "iran", "Tehran"), report(2, "iran", "Tehran")]}))

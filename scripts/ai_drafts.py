@@ -1629,13 +1629,13 @@ def main():
     for failure in failures:
         print("  " + failure[:300], file=sys.stderr)
     try:
-        _, status = update_brief(ROOT / "data" / "ai-brief.json", feed, situation, models, now,
+        brief, status = update_brief(ROOT / "data" / "ai-brief.json", feed, situation, models, now,
                                  args.brief_hours, args.force_brief,
                                  desk=load_json(ROOT / "data" / "desk.json", {}), holds=holds)
         print(f"Brief: {status}")
         if status == "written":
             attempted += 1
-            produced += 1
+            produced += bool(brief.get("model"))   # a list of attributed headlines needs no model, so it does not show that one works
     except DraftError as error:
         attempted += 1
         print(f"Brief failed: {error}", file=sys.stderr)
