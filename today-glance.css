@@ -46,10 +46,13 @@ html.term #mainc #todayFirst #g60List .g60-dev .g60-head a.g60-t { font: 500 14p
 html.term #mainc #todayFirst #g60List a.g60-t::after { display: none; }
 .g60-age { color: var(--mute); font: 12px/1.55 var(--font-data); }
 html.term #mainc #todayChanges .chg-row {
-  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 8px 0; border: 0; min-block-size: 0;
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 8px 0; border: 0; min-block-size: 0;
 }
 html.term #mainc #todayChanges .chg-row + .chg-row { border-top: 1px solid var(--line); }
-html.term #mainc #todayChanges .chg-row > :not(.chg-sev, .chg-title) { display: none; }
+html.term #mainc #todayChanges .chg-row > :not(.chg-sev, .chg-title, .chg-when) { display: none; }
+html.term #mainc #todayChanges .chg-row > .chg-when { display: block; grid-area: 1 / 3; align-self: start; color: var(--mute); font: 12px/1.55 var(--font-data); }
+html.term #mainc #todayChanges .chg-sev { width: 28px; }
+html.term #mainc #todayChanges .chg-sev small { display: inline; }
 html.term #mainc #todayChanges .chg-row > .chg-sev { grid-area: 1 / 1; justify-self: center; }
 html.term #mainc #todayChanges .chg-row > .chg-title { grid-area: 1 / 2; font: 500 14px/1.35 var(--font-reading); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 html.term #mainc #todayFirst .today-changes-lead .today-mount { padding: 0 12px; min-block-size: 0 !important; }

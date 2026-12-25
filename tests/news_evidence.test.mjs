@@ -113,3 +113,29 @@ test("event membership cannot transfer an automatic excerpt to the lead or a fil
   assert.equal(evidence.visibleEventUpdate(group,e,()=>true,a),b);
   assert.equal(evidence.eventUpdates(group,e,{title:"Different headline"}).length,0);
 });
+
+test("a claim that another report denies is marked with that report, and nothing else is",()=>{
+  const at=h=>new Date(Date.UTC(2026,11,25,12)-h*36e5).toISOString();
+  const item=(title,h=1)=>({title,publishedAt:at(h),url:"https://example.org/"+encodeURIComponent(title),source:"X"});
+  const mines=item("US says Iran is lying about tankers hitting mines in Hormuz"), jurf=item("Iraq finds no evidence of Jurf al-Sakhar airstrike"), kuwait=item("Kuwait denies attack on airport");
+  const items=[mines,jurf,kuwait], found=(title,h)=>evidence.dispute(item(title,h),items)?.title;
+  assert.equal(found("Iran: 14 tankers hit naval mines near Hormuz in 72 hours"),mines.title);
+  assert.equal(found("Five killed in Jurf al-Sakhar in apparent attack on vehicles"),jurf.title);
+  assert.equal(found("Iran: 14 tankers hit naval mines near Hormuz in 72 hours",90),undefined,"days apart");
+  assert.equal(found("US says it did not strike Jurf al-Sakhar"),undefined,"a denial is not the claim");
+  assert.equal(found("Iraq strike kills five near Baghdad"),undefined,"a country in common is not enough");
+  assert.equal(found("Mines cleared from Kuwait farm after attack"),undefined);
+  assert.equal(found("Drone attack reported at Kuwait airport"),undefined,"a country and a kind of place can be two incidents");
+  assert.equal(found("Iran: 14 tankers hit naval mines near Hormuz in 72 hours",-20),undefined,"an old denial does not answer a later claim");
+  assert.equal(found("Hezbollah vehicles struck in Jurf al-Sakhr, five killed"),jurf.title,"two spellings of one place");
+  for(const [claim,other] of [["Two Doctors Without Borders staff killed in Gaza strike","Doctors Without Borders Workers Killed; Israel Alleges Hamas Ties, Shows No Evidence"],
+    ["SpaceX says report of Starlink strike role is patently false","SpaceX denies Starlink guided strike"],["CENTCOM rejects Iranian claim that mines hit tankers near Hormuz",mines.title],
+    ["Houthis Claim Five Attacks on Saudi Pipeline, Jeddah Port, Riyadh","CENTCOM Rejects IRGC Claim That Five Tankers Hit Mines in Strait of Hormuz"],
+    ["Tanker hits mines in the Strait of Hormuz","Iran denies laying mines in the Strait of Hormuz"],["Tanker hits mines in the Strait of Hormuz","Satellite imagery shows no evidence of mines near tanker in Hormuz"],
+    ["Iran releases first footage of naval mines near Hormuz that hit ships",mines.title],["Israeli strike hits hospital in Gaza City","Israel denies strike on Lebanon hospital"]])
+    assert.equal(evidence.dispute(item(claim),[item(other)]),null,claim);
+  assert.equal(evidence.dispute(item("Tankers hit by mines near Hormuz"),[item("19 tankers lying empty after mines close Hormuz")]),null,"lying at anchor");
+  assert.equal(evidence.dispute(item("Tanker hits mines in the Strait of Hormuz"),[item("Egypt denies ships hit mines in the Suez Canal")]),null,"other waters");
+  assert.equal(evidence.dispute({title:"Tankers hit mines near Hormuz"},items),null,"no date");
+  assert.equal(evidence.dispute(item("Tankers hit mines near Hormuz"),undefined),null);
+});
