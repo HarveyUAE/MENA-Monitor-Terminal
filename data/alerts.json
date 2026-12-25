@@ -1,6 +1,68 @@
 {
- "generated": "2026-12-25T10:01:10Z",
+ "generated": "2026-12-25T10:10:31Z",
  "alerts": [
+  {
+   "key": "1d3be3e1e7",
+   "eventId": "1d3be3e1e7",
+   "title": "Israel says soldier likely killed by Israeli strikes after abducted by Hamas, and other Mideast news",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Israel",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-25T09:46:00Z",
+   "updated": "2026-12-25T10:01:31Z",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNXFlTDFXaEpXdzBEWUdXQkRGTHVRYjFNWDFqTUpNVldFbkwxNGQybVNBTnN5ZTNfSnBDV2lGSEFmalZ1TkprQ2k1bzRyMldQNTA4dkw2cl9sdi1ndEl0TDRWMXdfZjFMa2NxenE3b3VPWU91NzFQTzJfeU1NWENYQVZSMGNaX2ctalkzbFhVaUFqcFk0c2VOZUpDMlRhRW1y?oc=5"
+  },
+  {
+   "key": "ce6ed26c22",
+   "eventId": "ce6ed26c22",
+   "title": "Iranians stranded after Thailand halts flights by US-sanctioned Mahan Air",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T09:57:33Z",
+   "updated": "2026-12-25T09:57:33Z",
+   "url": "https://www.iranintl.com/en/202612253557"
+  },
   {
    "key": "c1630958c6",
    "eventId": "c1630958c6",
@@ -34,67 +96,6 @@
    "first": "2026-12-24T19:00:16Z",
    "updated": "2026-12-25T09:55:05Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
-  },
-  {
-   "key": "1d3be3e1e7",
-   "eventId": "1d3be3e1e7",
-   "title": "Israel says soldier likely killed by Israeli strikes after abducted by Hamas, and other Mideast news",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Israel",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T09:46:00Z",
-   "updated": "2026-12-25T09:46:00Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNXFlTDFXaEpXdzBEWUdXQkRGTHVRYjFNWDFqTUpNVldFbkwxNGQybVNBTnN5ZTNfSnBDV2lGSEFmalZ1TkprQ2k1bzRyMldQNTA4dkw2cl9sdi1ndEl0TDRWMXdfZjFMa2NxenE3b3VPWU91NzFQTzJfeU1NWENYQVZSMGNaX2ctalkzbFhVaUFqcFk0c2VOZUpDMlRhRW1y?oc=5"
-  },
-  {
-   "key": "1b62a9c59a",
-   "eventId": "1b62a9c59a",
-   "title": "Türkiye close to mass production of Kaan fighter jet after prototype flight",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T09:32:04Z",
-   "updated": "2026-12-25T09:32:04Z",
-   "url": "https://www.aa.com.tr/en/economy/turkiye-close-to-mass-production-of-kaan-fighter-jet-after-prototype-flight/4170812"
   },
   {
    "key": "f089590f27",
