@@ -45,8 +45,8 @@ job runs its public code only to measure news coverage.
 | Part | worldmonitor.app | MENA Monitor | Verdict |
 |---|---|---|---|
 | Serving data | Vercel edge functions over Redis, about 280 collector scripts on Railway, cache tiers from 1 minute to 1 day | Static files on GitHub Pages, written by GitHub Actions (headlines every 15 minutes, other data less often); one Cloudflare Worker reads 39 news feeds every 3 minutes and rests those that fail | Theirs scales further. Ours has far fewer parts to run |
-| First screen | A shell that already contains the current World Brief, then two groups of cached data | The first headlines come from a file of about 1.5 KB compressed, before the full wire | Theirs shows text sooner |
-| Drawing | Panels load when needed | A page is drawn when it is opened; a phone gets a drawn map first and loads the interactive one on a tap | Theirs builds fewer elements |
+| First screen | A shell that already contains the current World Brief, then two groups of cached data | One style file and one small data file with the first headlines, today's briefing title and the lines on the featured theatres, before the full wire | Theirs paints first by 0.2 to 0.4 s. On a phone its first large text was a placeholder in our visits, ours a headline |
+| Drawing | Panels load when needed | A page is drawn when it is opened; a phone gets a drawn map first and loads the interactive one on a tap | About level on a computer; theirs builds fewer elements on a phone |
 | Size and speed limits | Code size, startup requests and API response time are checked on code changes, and layout time twice a day on the live site | On every pull request: page code, map library, data, page elements, and the time to the first and largest item, time blocked, movement and files that hold back the first paint, on a computer and a slowed phone; the times again twice a day on the live site | Level for what each site has: ours has no API times to limit beyond the Worker, which is not timed |
 | A source that answers but has gone silent | A content-age limit for many sources, with a warning at 80% of it | For ship traffic and commodity prices, a limit on the age of the newest reading as well as on our last check, with a warning at 80% of the limit; a notice for think tanks that are silent for 45 days, and news feeds silent for 30 | Level in kind; theirs covers more sources |
 | AI text | In its main and country briefs, a sentence is dropped if its figures or names are not in what it cites; its chat adds a warning to unsupported prices, scores and probabilities | Figures are checked against the reports behind the text, and a line that fails is not published, with some gaps for numbers written as words; the brief is also checked for names, blame and claims; Ask leaves out lines whose figures are not in the cited records | Level: the same kind of check, not a comparison of accuracy |
@@ -57,25 +57,38 @@ job runs its public code only to measure news coverage.
 
 ### Opening the page, measured the same way
 
-Chromium in one data centre, new visit each time, 24 December 2026, 22:55 to 22:58 UTC, the middle of three runs. The phone is
-Chromium with an iPhone 13 screen, not Safari, with the processor slowed four times. "Blocked" is the time the page could not react to a touch in the
-first 15 seconds, counted in stretches over 50 ms. World Monitor was measured at `/dashboard`.
+Chromium in one data centre, new visit each time, 25 December 2026, 06:02 to 06:05 UTC, the middle of three runs. The phone is
+Chromium with an iPhone 13 screen, not Safari, with the processor slowed four times. "Blocked" is the time the page could not
+react to a touch in the first 15 seconds, counted in stretches over 50 ms. World Monitor was measured at `/dashboard`.
 
 | | Computer: World Monitor | Computer: ours | Phone: World Monitor | Phone: ours |
 |---|---|---|---|---|
-| First thing drawn | **0.2 s** | 0.9 s | **0.2 s** | 0.9 s |
-| Largest item drawn | **0.2 s** | 1.9 s | **2.3 s** | 3.8 s (0.6 to 4.5 s) |
-| Blocked | **0.02 s** | 0.5 s | 1.9 s | 2.0 s |
-| Elements | **4,167** | 7,672 | **2,525** | 6,886 |
-| Downloaded | 3.1 MB | **2.4 MB** | 2.9 MB | **2.0 MB** |
-| Requests | 344 | **119** | 346 | **112** |
+| First thing drawn | **0.2 s** | 0.5 s | **0.2 s** | 0.4 s |
+| Largest item drawn | **0.2 s** | 0.5 s | **0.2 s**, a placeholder text | 0.6 s, a headline |
+| Blocked | **0.03 s** | 0.5 s | 1.7 s | 1.5 s, about the same |
+| Elements | **4,140** | 4,619 | **2,496** | 4,483 |
+| Downloaded | 3.1 MB | **2.3 MB** | 2.9 MB | **1.9 MB** |
+| Requests | 341 | **91** | 341 | **84** |
 
-Before this work, in a single run at 21:24 UTC the same day, ours took 5.2 s to draw the largest item on a computer, and a
-phone was blocked for 4.1 s. Not everything improved: in that run the phone drew its largest item in 0.8 s, and this figure
-varies a lot between runs. World Monitor still opens faster. Ours downloads less and asks for a third as many files. On a phone
-both are blocked for about the same time, but ours builds almost three times as many elements. The network was not slowed, and
-content inside embedded frames from other sites may not be counted. Three runs from one place show the size of a difference, not
-its exact value.
+Seven hours earlier, measured the same way, ours drew its largest item after 1.9 s on a computer and 3.8 s on a phone, and
+built 7,672 and 6,886 elements. World Monitor still paints first, and on a computer it is blocked for far less time. The network
+was not slowed, and content inside embedded frames from other sites may not be counted. Three runs from one place show the size
+of a difference, not its exact value.
+
+## Where World Monitor is still ahead
+
+Read from its code; these features were not tried on its live site.
+
+- **Language:** its interface is available in Arabic, Persian, Turkish and more than 20 other languages, with a right-to-left layout.
+  Ours is in English only. For readers in this region this is probably its clearest lead.
+- **Local signals:** sirens in Israel, Telegram channels, webcams in cities such as Mecca, Jerusalem and Beirut, grocery prices in
+  the UAE and Saudi Arabia, and series on displacement, reservoirs and fuel shortages. We have none of these.
+- **Reach:** the whole world, against 20 countries here.
+- **Scale:** its servers and collectors carry far more sources, and renew ship data every 30 minutes against hourly here.
+- **Ships:** its own tracking, and checks of ships against sanctions lists.
+- **First paint:** by 0.2 to 0.4 s, with less work for the browser on a computer and fewer elements on a phone.
+- **Apps and accounts:** it can be installed as an app, and offers sign-in, alerts by email, Slack, Discord, Telegram and the browser,
+  an API and an MCP server. Accounts are left out here by choice.
 
 ## Not adopted, by design
 
