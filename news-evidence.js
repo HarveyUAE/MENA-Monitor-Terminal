@@ -100,5 +100,25 @@
     return status==="disputed" ? "Disputed or differing accounts" : status==="official-statement" ? "Official statement" : "";
   }
 
-  window.MenaNewsEvidence = {update, citations, eventUpdates, visibleEventUpdate, fromReports, statusLabel};
+  /* A headline that another report denies, so the reader sees both. Headlines only, no AI: a denial and a claim within three days
+     that name the same thing: two particular names, or tankers and mines. Nothing is said about who is right. */
+  const DENIAL=/\b(?:den(?:y|ies|ied)|denial|lying|not mines|did not|(?:no|lacks?|without) evidence)\b/i;
+  const EVENT=/\b(?:strikes?|struck|striking|airstrikes?|attack\w*|hit|hits|hitting|explo\w+|mines?|killed|downs?|downed)\b/i;
+  const COMMON=new Set(("Iran Iranian Iraq Iraqi Israel Israeli Yemen Yemeni Syria Syrian Lebanon Lebanese Gaza Palestinian Saudi Arabia Emirates Qatar Kuwait Oman Bahrain Jordan Egypt "+
+    "Turkey Sudan Libya Trump United States American Houthi Houthis Hezbollah Hamas Tehran Baghdad Washington Minister President Foreign Ministry Defense Defence Middle East West Bank Gulf Strait "+
+    "Hormuz Drone Drones Strike Strikes Airstrike Airstrikes Army Navy Guard Guards Tanker Tankers Military Revolutionary Attack Attacks Report Reports Reported Says Said Naval Mines Vessels "+
+    "Security Official Officials Force Forces Government Killed Missile Missiles Monday Tuesday Wednesday Thursday Friday Saturday Sunday December January February After Over Near With From").split(" "));
+  const names=title=>new Set((title.match(/\b[A-Z][\w\u2019'-]{3,}/g)||[]).map(word=>word.replace(/[\u2019'].*$/,"")).filter(word=>word.length>3&&!COMMON.has(word)));
+  const mined=title=>/\bmines?\b/i.test(title)&&/\b(?:tankers?|vessels?|ships?|hormuz)\b/i.test(title);
+  const seenDenials=new WeakMap();
+  function dispute(item,items) {
+    const title=String(item?.title||""),at=Date.parse(item?.publishedAt||item?.t||item?.at);
+    if(!Array.isArray(items)||!Number.isFinite(at)||DENIAL.test(title)||!EVENT.test(title))return null;
+    if(!seenDenials.has(items))seenDenials.set(items,items.filter(row=>DENIAL.test(row?.title||"")&&EVENT.test(row.title)&&recordUrl(row.url))
+      .map(row=>({row,at:Date.parse(row.publishedAt||row.t),names:names(row.title),mined:mined(row.title)})).filter(row=>Number.isFinite(row.at)).sort((a,b)=>b.at-a.at));
+    const own=names(title),mine=mined(title);
+    return seenDenials.get(items).find(row=>Math.abs(row.at-at)<=3*864e5&&(mine&&row.mined||[...row.names].filter(name=>own.has(name)).length>1))?.row||null;
+  }
+
+  window.MenaNewsEvidence = {dispute, update, citations, eventUpdates, visibleEventUpdate, fromReports, statusLabel};
 })();

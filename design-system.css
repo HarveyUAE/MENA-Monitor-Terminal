@@ -200,7 +200,9 @@ html.term #mainc#mainc #feed > .saved-empty { display: grid; justify-items: star
 .market-tools label { color: var(--mute); font: 400 var(--fs-sm)/var(--lh-snug) var(--font-reading); }
 .market-rows .basis { color: var(--ink); }
 html.term .view[data-market=overview] :is(.basis-key, .idx-day) { display: none; }
-@media (max-width: 599px) { html.term .view[data-market] .idx-day { display: none; } }
+html.term .idx-day-in, .be-basis { display: none; }
+html.term .view[data-market=overview] .idx-day-in { display: block; }
+@media (max-width: 599px) { html.term .view[data-market] .idx-day { display: none; } html.term .view[data-market] .idx-day-in { display: block; } }
 
 /* Shipping: the status reads first, its evidence opens on request */
 .cp-files { display: grid; align-content: start; gap: var(--sp-1); }

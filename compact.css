@@ -316,6 +316,7 @@ html.term #heat th button {box-sizing:border-box;white-space:nowrap;font-size:11
  #cty td:nth-child(2),#cty td:nth-child(3){display:flex;align-items:center;flex-direction:column;font-size:var(--fs-sm)}
  #cty td:nth-child(2)::before{content:"Risk / 10";color:var(--mute)}
  #cty td:nth-child(3)::before{content:"Breakeven";color:var(--mute)}
+ #cty .be-basis{display:block;color:var(--mute);font-size:var(--fs-xs,11px)}
  #cty td.empty{grid-column:1/-1}
 }
 

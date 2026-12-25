@@ -595,3 +595,4 @@ html.term #feed .sc-incident > div { border:0; padding-inline:0 }
   html.term [data-view="wires"] .news-head .wire-status { flex: 1 1 0; min-inline-size: 0; justify-content: flex-end; }
   html.term .view[data-view="wires"] .news-head .wire-status [data-wire-state] { min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 }
+html.term .view .sc a.sc-dispute:not(.btn):not(.more) { color: var(--amber); font: 600 12px/1.35 var(--font-reading); white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }

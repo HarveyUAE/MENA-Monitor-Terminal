@@ -533,9 +533,10 @@
     const link = item.external ? ` target="_blank" rel="noopener noreferrer"` : "";
     const when = item.at ? (item.atWord ? item.atWord + " " : "") + ago(item.at) : "";
     return `<li class="chg-row" data-type="${item.type}" data-key="${esc(item.key)}" data-sev="${item.severity}" data-prov="${prov}"${item.watch ? ' data-watch="1"' : ""}>
-      <span class="chg-sev" title="Severity ${item.severity} of 5"><span class="sr">Severity </span>${item.severity}</span>
+      <span class="chg-sev" title="Severity ${item.severity} of 5"><span class="sr">Severity </span>${item.severity}<small aria-hidden="true">/5</small><span class="sr"> of 5</span></span>
       <span class="chg-type">${esc(item.typeLabel || TYPE_LABEL[item.type] || item.type)}</span>
       <a class="chg-title" href="${esc(item.href || "#")}"${link}${item.detail && !hasVals ? ` title="${esc(item.detail)}"` : ""}>${esc(item.title)}</a>
+      ${item.at ? `<time class="chg-when" datetime="${esc(new Date(item.at).toISOString())}">${esc(ago(item.at))}</time>` : ""}
       ${change}
       <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${item.tag && !item.title.includes(item.tag) ? `<span class="chg-tag">${esc(item.tag)}</span>` : ""}${item.evidence && window.MenaEvidenceChip ? window.MenaEvidenceChip(item.evidence) : item.grade ? `<span class="chg-grade" title="${esc(gradeTitle(item.grade))}">${esc(item.grade)}</span>` : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
     </li>`;
