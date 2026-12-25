@@ -125,8 +125,13 @@ test("a claim that another report denies is marked with that report, and nothing
   assert.equal(found("US says it did not strike Jurf al-Sakhar"),undefined,"a denial is not the claim");
   assert.equal(found("Iraq strike kills five near Baghdad"),undefined,"a country in common is not enough");
   assert.equal(found("Mines cleared from Kuwait farm after attack"),undefined);
-  assert.equal(found("Drone attack reported at Kuwait airport"),kuwait.title,"a country and the same target");
-  assert.equal(found("Drone attack reported at Bahrain airport"),undefined);
+  assert.equal(found("Drone attack reported at Kuwait airport"),undefined,"a country and a kind of place can be two incidents");
+  assert.equal(found("Iran: 14 tankers hit naval mines near Hormuz in 72 hours",-20),undefined,"an old denial does not answer a later claim");
+  assert.equal(found("Hezbollah vehicles struck in Jurf al-Sakhr, five killed"),jurf.title,"two spellings of one place");
+  for(const [claim,other] of [["Two Doctors Without Borders staff killed in Gaza strike","Doctors Without Borders Workers Killed; Israel Alleges Hamas Ties, Shows No Evidence"],
+    ["SpaceX says report of Starlink strike role is patently false","SpaceX denies Starlink guided strike"],["CENTCOM rejects Iranian claim that mines hit tankers near Hormuz",mines.title],
+    ["Iran releases first footage of naval mines near Hormuz that hit ships",mines.title],["Israeli strike hits hospital in Gaza City","Israel denies strike on Lebanon hospital"]])
+    assert.equal(evidence.dispute(item(claim),[item(other)]),null,claim);
   assert.equal(evidence.dispute(item("Tankers hit by mines near Hormuz"),[item("19 tankers lying empty after mines close Hormuz")]),null,"lying at anchor");
   assert.equal(evidence.dispute(item("Tanker hits mines in the Strait of Hormuz"),[item("Egypt denies ships hit mines in the Suez Canal")]),null,"other waters");
   assert.equal(evidence.dispute({title:"Tankers hit mines near Hormuz"},items),null,"no date");

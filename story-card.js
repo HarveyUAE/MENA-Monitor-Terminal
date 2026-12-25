@@ -92,7 +92,7 @@
   }
 
   // The label sits beside the title and opens the report that denies it.
-  const disputeHtml = (m) => m.dispute && link(m.dispute.url) ? ` <a class="sc-dispute" href="${esc(m.dispute.url)}" target="_blank" rel="noopener" title="Denied in another report: ${esc(m.dispute.title)} (${esc(m.dispute.source)})">Disputed</a>` : "";
+  const disputeHtml = (m) => m.dispute && link(m.dispute.url) ? ` <a class="sc-dispute" href="${esc(m.dispute.url)}" target="_blank" rel="noopener" title="Another report disputes this: ${esc(m.dispute.title)} (${esc(m.dispute.source)})">Disputed</a>` : "";
   function titleHtml(m, o) { return linkedTitle(m, o) + disputeHtml(m); }
   function linkedTitle(m, o) {
     const cls = `sc-title${o.titleClass ? " " + esc(o.titleClass) : ""}`;
@@ -121,7 +121,7 @@
   function evidenceHtml(m) {
     // Newsrooms repeating a claim that another report denies do not confirm it.
     const told = m.dispute && normalizeEvidence(m.evidence);
-    if (told && told.status === "confirmed") return `<span class="ev-chip sc-ev ev-reported" title="Another report denies this: ${esc(m.dispute.title)}">Reported${Number.isInteger(m.independent) ? ` \u00b7 ${m.independent} ${m.independent === 1 ? "newsroom" : "newsrooms"}` : ""}</span>`;
+    if (told && told.status === "confirmed") return `<span class="ev-chip sc-ev ev-reported" title="Another report disputes this: ${esc(m.dispute.title)}">Reported${Number.isInteger(m.independent) ? ` \u00b7 ${m.independent} ${m.independent === 1 ? "newsroom" : "newsrooms"}` : ""}</span>`;
     const e = evidenceShort(m.evidence, m.reports);
     const ev = normalizeEvidence(m.evidence);
     const tip = ev?.partisanOnly
