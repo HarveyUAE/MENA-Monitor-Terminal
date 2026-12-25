@@ -15,7 +15,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from news_evidence import citations
 
 SITE = "https://harveyuae.github.io/MENA-Monitor-Terminal/"
 TAG = "tag:harveyuae.github.io,2026:mena-monitor"
@@ -90,17 +89,9 @@ def brief_entry(doc: dict) -> dict | None:
 
 def build(feed: dict, brief: dict | None, now: datetime | None = None) -> str:
     entries = [e for e in (event_entry(ev) for ev in feed.get("events") or [] if is_material(ev)) if e]
-    if feed.get("newsEvidenceSchema") == 2:
-        ids = feed.get("briefClaimIds", [])
-        selected = {row["approvedUpdate"]["claimId"]:
-                    f"{row['approvedUpdate']['text']} (" + "; ".join(f"{ref['publisher']}: {ref['url']}" for ref in citations(row)) + ")"
-                    for row in feed.get("items", []) if row.get("approvedUpdate")}
-        lines = [selected[key] for key in ids if key in selected][:3]
-        stamp = _ts(feed.get("lastSuccessfulCheck"))
-        brief = ({"generatedAt": stamp.isoformat(), "brief": {
-            "date": stamp.astimezone(timezone(timedelta(hours=4))).date().isoformat(),
-            "title": "Regional wire brief", "bottomLine": " ".join(lines),
-        }} if lines and stamp else {})
+    # A list made without a model stays out: the page builds its own from Today's headlines, and the two would differ.
+    if feed.get("newsEvidenceSchema") == 2 and not (brief or {}).get("model"):
+        brief = {}
     b = brief_entry(brief or {})
     if b:
         entries.append(b)

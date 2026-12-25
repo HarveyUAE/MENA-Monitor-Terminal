@@ -37,9 +37,28 @@ test("without an AI brief the day shows the headlines that lead Today, with outl
   assert.equal(brief.length, 2);
   assert.deepEqual(brief[0][1].sections[0].points.map(p => p.t), ["Arab News: Headline 1.", "news.example: Headline 2. Another report disputes this.", "news.example: Headline 3."]);
   assert.deepEqual([brief[0][1].sections[0].points[1].s, brief[0][1].sources[2].url], [[1, 2], url(9)]);
-  assert.match(brief[0][1].bottomLine, /^3 leading headlines .* has not been written\.$/);
+  assert.equal(brief[0][1].bottomLine, "3 leading headlines reported in the past 24 hours, ranked as on Today.", "no claim about a file that was not read");
+  assert.match(withTopBrief({ cols: { briefs: [] } }, top, true).cols.briefs[0][1].bottomLine, / No AI brief has been written for this day yet\.$/);
+  assert.equal(brief[0][1].sources[2].denial, true);
   const written = { cols: { briefs: [[day, { ...stub, wire: false }]] } };
   assert.equal(withTopBrief(written, top), written);
   for (const bad of [null, { ...top, lastSuccessfulCheck: at(5) }, { ...top, rows: top.rows.slice(0, 2) }]) assert.equal(withTopBrief({ cols: { briefs: [] } }, bad).cols.briefs.length, 0);
   delete window.MenaNewsEvidence;
+});
+
+test("before the morning brief is due, yesterday's stays in front", t => {
+  const dubai = d => new Date(+d + 4 * 36e5).toISOString().slice(0, 10), url = n => "https://news.example/" + n;
+  const { withTopBrief } = create({ HOUR: 36e5, arr: x => (Array.isArray(x) ? x : []), siteFeed: { items: [] }, safeUrl: u => u, calendarDate: dubai });
+  const written = { bottomLine: "Written.", sections: [{ h: "A", points: [] }] }, stub = { ...written, wire: true };
+  const show = (hour, briefs) => {
+    const now = Date.UTC(2026, 11, 25, hour - 4); t.mock.timers.reset(); t.mock.timers.enable({ apis: ["Date"], now });
+    const at = new Date(now - 6e4).toISOString();
+    const rows = [1, 2, 3].map(n => ({ title: n + " killed?", href: "#event/wire/" + encodeURIComponent(url(n)), last: at }));
+    return withTopBrief({ cols: { briefs } }, { version: 1, lastSuccessfulCheck: at, rows }, true).cols.briefs;
+  };
+  assert.deepEqual(show(1, [["2026-12-25", stub], ["2026-12-24", written]]).map(r => r[0]), ["2026-12-24"]);
+  const later = show(7, [["2026-12-25", stub], ["2026-12-24", written]]);
+  assert.deepEqual(later.map(r => r[0]), ["2026-12-25", "2026-12-24"]);
+  assert.equal(later[0][1].sections[0].points[0].t, "news.example: 1 killed?");
+  assert.equal(show(1, [["2026-12-24", stub]])[0][0], "2026-12-25", "no written brief yesterday");
 });
