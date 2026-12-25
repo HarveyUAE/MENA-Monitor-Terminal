@@ -1,5 +1,6 @@
 """Compare complete, aligned weeks of public IMF PortWatch shipping estimates."""
 import json
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -64,6 +65,12 @@ CROSSINGS_DAY_URL = CROSSINGS_PAGE + "api/summary?hours=24"
 # still fills up and is not compared with the week before. Its Bab el-Mandeb count has daily crossings from 7 December 2026.
 OIL_URL = CROSSINGS_PAGE + "api/oil_export/daily?days=17"
 BAB_URL = CROSSINGS_PAGE + "api/bab/daily?days=17"
+# Its other counts of what moves in and around the strait: gas carriers and dry cargo through Hormuz, and the crude that
+# leaves without crossing it. Fujairah lies outside the strait, at the end of Abu Dhabi's pipeline.
+GAS_URL = CROSSINGS_PAGE + "api/gas_export/daily?days=17"
+CARGO_URL = CROSSINGS_PAGE + "api/dry_cargo?hours=168"
+FUJAIRAH_URL = CROSSINGS_PAGE + "api/bypass?hours=168"
+LOADINGS_SHOWN = 8
 
 
 def crossings(daily, summary, now):
@@ -119,6 +126,155 @@ def bab_crossings(payload, now):
     return dict(through=end.isoformat(), current=sum(map(sum, counts)))
 
 
+def daily_sums(rows, now, watched, fields, limit, weeks=1):
+    """Sums over each of the last `weeks` runs of seven full UTC days, newest first. The tracker lists no row for a day with
+    nothing to count, so such a day is zero only if it counted some ship in the strait that day (`watched`)."""
+    days = {}
+    for row in rows:
+        day, values = date.fromisoformat(row["day"]), [row[field] for field in fields]
+        if day in days or any(type(v) is not int or not 0 <= v <= limit for v in values):
+            raise ValueError("invalid daily figures")
+        days[day] = values
+    end = now.date() - timedelta(days=1)
+    sums = []
+    for week in range(weeks):
+        dates = [end - timedelta(days=7 * week + i) for i in range(7)]
+        if any(day not in days and day not in watched for day in dates):
+            raise ValueError("incomplete days")
+        sums.append([sum(values) for values in zip(*(days.get(day, [0] * len(fields)) for day in dates))])
+    return end.isoformat(), sums
+
+
+def gas_out(payload, now, watched):
+    """Tonnes of LNG and LPG out through Hormuz in the last seven full UTC days, each carrier taken as 95% full."""
+    through, [(tons, ships)] = daily_sums(payload["days"], now, watched, ("tons", "ships"), 5_000_000)
+    return dict(through=through, current=tons, ships=ships)
+
+
+def dry_cargo(payload, now, watched):
+    """Bulk, container and general cargo ships through Hormuz, both ways, in the last seven full UTC days."""
+    through, [(ships, inward, outward)] = daily_sums(payload["days"], now, watched, ("ships", "in_tons", "out_tons"), 20_000_000)
+    return dict(through=through, current=ships, tonsIn=inward, tonsOut=outward)
+
+
+def plain(value, limit):
+    """A ship's own broadcast text: letters, digits and simple marks only."""
+    return re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 .,/'()&-]", " ", str(value or ""))).strip()[:limit]
+
+
+def fujairah(payload, now, watched):
+    """Crude loaded at Fujairah, in barrels a day, and the latest tankers that left with it, each taken as 95% full. Also the
+    oil passed between ships in the Gulf of Oman and then carried out of the region, less what is counted elsewhere."""
+    made = datetime.fromisoformat(str(payload["generated"]).replace("Z", "+00:00"))
+    if not timedelta(minutes=-10) <= now - made <= timedelta(hours=6):
+        raise ValueError("old Fujairah figures")
+    through, sums = daily_sums(payload["days"], now, watched, ("barrels", "calls"), 60_000_000, weeks=2)
+    usual_rate = payload.get("prewar_bbl_per_day")
+    ships = []
+    for call in payload["calls"]:
+        if call["status"] != "counted" or not call["left"] or not plain(call["name"], 40):
+            continue
+        left, barrels = datetime.fromisoformat(call["left"]), call["barrels"]
+        if left > now or type(barrels) is not int or not 0 < barrels <= 5_000_000:
+            raise ValueError("invalid loading")
+        ships.append((left, dict(name=plain(call["name"], 40), flag=plain(call["flag"], 2), barrels=barrels,
+                                 left=left.date().isoformat(), to=plain(call["destination"], 30))))
+    ships.sort(key=lambda pair: pair[0], reverse=True)
+    out = dict(through=through, current=round(sums[0][0] / 7), loadings=sums[0][1], prior=round(sums[1][0] / 7),
+               priorLoadings=sums[1][1], ships=[ship for _, ship in ships[:LOADINGS_SHOWN]])
+    if type(usual_rate) is int and 0 < usual_rate <= 5_000_000:
+        out["usual"] = usual_rate   # the source's average for 2025
+    try:
+        _, [(barrels, moved)] = daily_sums(payload["sts"]["exports"], now, watched, ("barrels", "transfers"), 60_000_000)
+        out["atSea"] = dict(current=round(barrels / 7), transfers=moved)
+    except (KeyError, TypeError, ValueError):   # the loadings stand without it
+        pass
+    return out
+
+
+def millions(barrels):
+    return f"{barrels / 1e6:.1f} million barrels a day"
+
+
+def recent(row, now):
+    """The day a figure runs to, or None when it is missing, malformed or more than four days old."""
+    try:
+        through = date.fromisoformat(row["through"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return through if type(row.get("current")) is int and row["current"] >= 0 and 0 <= (now.date() - through).days <= 4 else None
+
+
+def portwatch_line(row, through):
+    text = f"{row['name']}: {row['current']} vessel transits in the week to {through.day} {through:%b}, against {row['prior']} the week before"
+    share = share_of_usual(row)
+    if share:
+        text += (f" and an average of {row['usual']} a week in {row['usualYear']}. That is {share} for ships "
+                 "broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher")
+    return text
+
+
+def counted(number, noun):
+    return f"{number + 0} {noun}{'' if number == 1 else 's'}"
+
+
+def fujairah_lines(row, week):
+    title = (f"Crude loaded at Fujairah, which avoids Hormuz: an estimated {millions(row['current'])} on {counted(row['loadings'], 'tanker')} {week}, "
+             f"against {millions(row['prior'])} on {row['priorLoadings'] + 0} the week before")
+    if row.get("usual"):
+        title += f". The source gives {millions(row['usual'])} as the 2025 average"
+    note = ("Each tanker is taken as 95% full and dated when it leaves, so one large tanker moves a week by about 0.3 million. Mid-size tankers at "
+            "the port are left out, and the latest days can still be revised.")
+    sea = row.get("atSea")
+    if isinstance(sea, dict) and type(sea.get("current")) is int and sea["current"]:
+        note += f" A further {millions(sea['current'])} left after transfer between ships in the Gulf of Oman."
+    return title, note
+
+
+def estimates(data, now):
+    """{theatre: rows} for the reviews of theatre levels, chokepoints and scenario odds. The label "estimate" marks them there:
+    a review may use them to judge scale, but no level or probability moves on them alone."""
+    out, data = {"hormuz": [], "gulf": [], "redsea": []}, data if isinstance(data, dict) else {}
+
+    def add(theatre, title, note, through, publisher="hormuz.data-tracking.net", url=CROSSINGS_PAGE):
+        out[theatre].append(dict(title=title, note=note, url=url, publisher=publisher, origin=publisher, label="estimate", grade="",
+                                 publishedAt=f"{through.isoformat()}T23:59:59+00:00", story=None, severity=1, home=theatre))
+
+    def portwatch():
+        week = date.fromisoformat(data["through"])
+        for row in data["rows"] if data.get("ok") and 0 <= (now.date() - week).days <= 14 else []:
+            add("hormuz" if "Hormuz" in row["name"] else "redsea", portwatch_line(row, week), "", week, "IMF PortWatch", "https://portwatch.imf.org/")
+
+    def tracked(key, build):
+        def one():
+            if through := recent(data.get(key), now):
+                build(data[key], f"in the week to {through.day} {through:%b}", through)
+        return one
+
+    # A malformed figure is left out by itself: it must not stop the reviews that read the others.
+    for part in (portwatch,
+                 tracked("crossings", lambda row, _, day: add("hormuz", f"Hormuz crossings: {crossings_note(data, now)}", "", day)),
+                 tracked("oilOut", lambda row, week, day: add(
+                     "hormuz", f"Oil out through Hormuz, a low estimate: {millions(row['current'])} {week}, from {counted(row['tankers'], 'tanker')} found to have left",
+                     "Most large tankers cross with their signal off, so this is a small part of the oil that moves. Never set it against "
+                     "total exports from other sources.", day)),
+                 tracked("gasOut", lambda row, week, day: add(
+                     "hormuz", f"Gas out through Hormuz, a low estimate: {row['current']:,} tonnes of LNG and LPG {week}, on {counted(row['ships'], 'carrier')}",
+                     "Only carriers whose passage was found.", day)),
+                 tracked("dryCargo", lambda row, week, day: add(
+                     "hormuz", f"Dry cargo through Hormuz: {row['current']} bulk, container and general cargo ships {week}, both ways",
+                     "Only ships whose passage was found.", day)),
+                 tracked("fujairah", lambda row, week, day: add("gulf", *fujairah_lines(row, week), day)),
+                 tracked("babCrossings", lambda row, week, day: add(
+                     "redsea", f"Bab el-Mandeb, by a second tracker: {row['current']} crossings {week}",
+                     "It also counts ships whose signal disappeared on the way, so it is not comparable with PortWatch.", day))):
+        try:
+            part()
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return out
+
+
 def crossings_note(data, now):
     """One sentence on the wider count, or "" when it is missing or more than four days old."""
     row = (data or {}).get("crossings") or {}
@@ -168,16 +324,18 @@ def refresh(previous, now, fetch=read):
     watched = set()
     try:
         daily = json.loads(fetch(CROSSINGS_URL))
-        watched = {date.fromisoformat(row["day"]) for row in daily}
+        # Ships present that day. A crossing is dated back when a ship reappears, so it can fall on a day of outage.
+        watched = {date.fromisoformat(row["day"]) for row in daily if row["direction"] == "in_strait" and row["count"] > 0}
         wider = crossings(daily, json.loads(fetch(CROSSINGS_DAY_URL)), now)
     except Exception as error:  # A separate source: the PortWatch week stands without it, and its own date shows its age.
         print("Hormuz crossings unavailable:", type(error).__name__)
         wider = previous.get("crossings")
     if wider:
         result["crossings"] = wider
-    for key, url, build in (("oilOut", OIL_URL, lambda payload, at: oil_out(payload, at, watched)), ("babCrossings", BAB_URL, bab_crossings)):
+    for key, url, build in (("oilOut", OIL_URL, oil_out), ("gasOut", GAS_URL, gas_out), ("dryCargo", CARGO_URL, dry_cargo),
+                            ("fujairah", FUJAIRAH_URL, fujairah), ("babCrossings", BAB_URL, lambda payload, at, _: bab_crossings(payload, at))):
         try:
-            part = build(json.loads(fetch(url)), now)
+            part = build(json.loads(fetch(url)), now, watched)
         except Exception as error:  # Each stands alone; an old one keeps its own date, and the page drops it after five days.
             print(key, "unavailable:", type(error).__name__)
             part = previous.get(key)

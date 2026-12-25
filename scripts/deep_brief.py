@@ -30,7 +30,7 @@ from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, loose_figures, without_
 from digest_quality import digest_eligible, family, unattributed_mine
 from brief_odds import band, mismatches, sync_odds
 from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
-from refresh_portwatch import crossings_note, share_of_usual
+from refresh_portwatch import CROSSINGS_PAGE, crossings_note, millions, portwatch_line, recent, share_of_usual
 from theatre_merge import canon
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,7 @@ MORNING = 5            # Dubai hour from which the day's edition is due
 EVENING = 18           # after this Dubai hour only a reversal is a reason to write the day's brief again
 REFRESH = timedelta(hours=9)
 RETRY = timedelta(hours=1)
+KEY_NUMBERS = 7
 WINDOW = timedelta(hours=24)
 WIDE = timedelta(hours=48)   # a quiet region may look back two days
 PER_EVENT = 3
@@ -181,16 +182,19 @@ def figures(data_dir, now):
         for row in ports.get("rows") or []:
             if not isinstance(row.get("current"), (int, float)) or not isinstance(row.get("prior"), (int, float)):
                 continue
-            text = f"{row['name']}: {row['current']} vessel transits in the week to {through.day} {through:%b}, against {row['prior']} the week before"
-            share = share_of_usual(row)
-            if share:
-                text += (f" and an average of {row['usual']} a week in {row['usualYear']}. That is {share} for ships "
-                         "broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher")
+            share, text = share_of_usual(row), portwatch_line(row, through)
             reports.append({"title": text, "url": url, "publisher": "IMF PortWatch", "time": iso(through), "note": "", "state": False})
             if "Hormuz" in row["name"]:
                 numbers.append({"label": "Hormuz transits, week", "value": str(row["current"]),
                                 "change": f"{row['prior']} the week before, to {through.day} {through:%b}" + (f". {share}, AIS signals only" if share else ""),
                                 "url": url})
+    # For comparison only: a key number, never a report, and kept from the model that writes the overview.
+    port, oil = ports.get("fujairah"), ports.get("oilOut")
+    if day := recent(port, now):
+        beside = (f". For comparison, {millions(oil['current'])} found to have left through Hormuz, a low estimate"
+                  if recent(oil, now) else "")
+        numbers.append({"label": "Crude loaded at Fujairah, estimate", "value": f"{port['current'] / 1e6:.1f}m barrels a day",
+                        "change": f"{port['prior'] / 1e6:.1f}m the week before, to {day.day} {day:%b}{beside}", "url": CROSSINGS_PAGE, "compare": True})
     wider = crossings_note(ports, now)
     if wider:
         row = ports["crossings"]
@@ -667,7 +671,7 @@ def assemble(points, overview, numbers, day):
     risks = lambda rows: [{"risk": r["risk"], "why": r["why"], "url": points[r["refs"][0]]["sources"][0]["url"]} for r in rows]
     return {
         "date": day, "depth": "deep", "title": tidy(title, 140) or "Daily brief", "bottomLine": bottom, "leadRefs": lead,
-        "change": overview["change"][0], "keyNumbers": numbers[:6], "onePara": unique_sentences(overview["onePara"][0]),
+        "change": overview["change"][0], "keyNumbers": [{k: v for k, v in n.items() if k != "compare"} for n in numbers[:KEY_NUMBERS]], "onePara": unique_sentences(overview["onePara"][0]),
         "keyJudgments": [{k: j[k] for k in ("t", "conf", "why", "flip") if j[k]} | {"s": pooled(j["refs"], 3)} for j in overview["keyJudgments"]],
         "sections": sections,
         "gulf": [{"channel": g["channel"], "t": g["t"], "s": pooled(g["refs"], 3)} for g in overview["gulf"]],
@@ -763,7 +767,8 @@ def write_brief(data_dir, models, now, holds, force=False):
     if len(points) < 6:
         raise DraftError(f"Only {len(points)} points passed the second reading")
     with reserved(models, CHECK_SECONDS):
-        overview, model = synthesise(models, points, {**context, "keyNumbers": numbers, "upcoming": upcoming(data_dir, now)}, numbers)
+        told = [n for n in numbers if not n.get("compare")]
+        overview, model = synthesise(models, points, {**context, "keyNumbers": told, "upcoming": upcoming(data_dir, now)}, told)
     used.append(model)
     check_overview(models, overview, points, context, store)
     if not overview["keyJudgments"]:

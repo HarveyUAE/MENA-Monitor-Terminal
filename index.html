@@ -616,7 +616,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="stylesheet" href="workspace.css?v=435fe8f6">
 <link rel="stylesheet" href="news.css?v=d6034760">
 <link rel="stylesheet" href="today-dense.css?v=c0d165f1">
-<link rel="stylesheet" href="today-hub.css?v=4e518599">
+<link rel="stylesheet" href="today-hub.css?v=417e02e4">
 <link rel="stylesheet" href="edition.css?v=0de62aaf">
 <link rel="stylesheet" href="edition-today.css?v=6b9506db">
 <link rel="stylesheet" href="edition-news.css?v=6e8a1736">
@@ -1018,6 +1018,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
       <ul class="list story-list" id="scNewsList"></ul>
     </section>
     <div class="c12 grid" id="scCases"></div>
+    <section class="card c12 pad" id="scShipping" aria-label="Oil and ships now" hidden></section>
     <details class="card c12 dcard" id="scExtraCard" hidden><summary class="ch"><h2>Indicators and decision dates</h2><span id="scExtraCount" class="mute"></span></summary><div class="pad" id="scExtra"></div></details>
     <div class="card c12"><div class="ch"><h2>Market ranges by scenario</h2><a class="more" href="#markets">Current prices →</a><div class="tools"><p id="rngNote" style="margin-right:8px"></p><button class="ib" data-png="ranges" title="Download as PNG">↓ PNG</button></div></div><div class="rng" id="ranges"></div></div>
     <div class="card c12" id="impactCard"><div class="ch"><h2>Exposure by scenario</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact table"><table class="impact" id="impact"></table></div></div>
@@ -1432,6 +1433,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement or a war next door does not raise a level.</li>
 <li><b>Breadth.</b> Level 4 needs reports from at least two days and level 5 from at least three, with two independent sources or an official record. A claim that falls short is lowered.</li>
 <li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. Other criteria can raise the theatre above this minimum.</li>
+<li><b>Ship counts.</b> Theatre levels, chokepoint reviews and projections also weigh trackers’ estimates of ships, oil, gas and Fujairah loadings. These see only part of the traffic, so none of these moves on them alone.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 5 days, so one quiet day does not reset it.</li>
 <li><b>Markers.</b> ▲/▼ direction of the last level change on Today or latest review in Theatres · Risk alert: credible risk of moving up within about 30 days · Resolution opportunity: credible chance of moving down · ◎ Convergence: three or more distinct, sourced event types (for example military, maritime, energy, diplomatic) in the last 24 hours · ◇ Structural: previous assessment retained until sufficient evidence is available · Change badge: the level moved.</li>
 </ul><div id="lvShadow" style="padding:0 16px 12px" hidden></div><div id="scShadow" style="padding:0 16px 12px" hidden></div></div>
@@ -1627,9 +1629,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <link rel="preload" href="situation.js?v=f1dc2d34" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=3eaa7cd3" as="script">
-<link rel="preload" href="today-hub.js?v=a00fe4d3" as="script">
+<link rel="preload" href="today-hub.js?v=9750b42f" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
-<link rel="preload" href="signals.js?v=6df7f56e" as="script">
+<link rel="preload" href="signals.js?v=1f4eb5fa" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
 <link rel="preload" href="freight.js?v=fa65b7bb" as="script">
 <!-- /preload -->
@@ -1682,9 +1684,9 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 <script src="situation.js?v=f1dc2d34"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=3eaa7cd3"></script>
-<script src="today-hub.js?v=a00fe4d3"></script>
+<script src="today-hub.js?v=9750b42f"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
-<script src="signals.js?v=6df7f56e" defer></script>
+<script src="signals.js?v=1f4eb5fa" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
 
 <script>
@@ -3368,7 +3370,7 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("scJump").hidden=!valid;
   $("scBands").textContent=probabilityBands.map(([word,range])=>word.toLowerCase()+" "+range).join(", ")+".";
   $("scMethod").classList.toggle("stale-flag",!valid);
-  $("scState").innerHTML=s.currentState?stateHtml(s.currentState):"";$("scState").hidden=!s.currentState;
+  $("scState").innerHTML=s.currentState?stateHtml(s.currentState):"";$("scState").hidden=!s.currentState;renderScShipping();
   $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
@@ -4011,7 +4013,7 @@ function shownAbove(){
 /* Status and weekly ship counts for the straits on each corridor: [chokepoint id, label, PortWatch row name]. */
 const CORRIDOR_STRAITS={hormuz:[["hormuz","Strait","Strait of Hormuz"]],redsea:[["babelmandeb","Bab el-Mandeb","Bab el-Mandeb Strait"],["suez","Suez","Suez Canal"]]};
 let corridorTransits=null;
-window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard();renderTheatrePanel()}}).catch(()=>{});
+window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard();renderTheatrePanel();renderScShipping()}}).catch(()=>{});
 const FACT_ICON={
   risk:"M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z",
   strait:"M4 13l1.5 6h13L20 13zM7 13V8h10v5M12 8V4",
@@ -4068,6 +4070,17 @@ function intelBoardSoon(){if(!intelFrame)intelFrame=requestAnimationFrame(()=>{i
 {const again=intelBoardSoon;
  document.addEventListener("mena:feed-updated",again);
  for(const id of ["g60List","todayChanges"]){const el=$(id);if(el)new MutationObserver(again).observe(el,{childList:true})}}
+const TRACKED={hormuz:["hormuz","gulf"],gulf:["gulf"],redsea:["redsea"]};
+function shippingHtml(id){
+  const table=TRACKED[id]&&corridorTransits?MenaTodayHub.pure.trackerTable(corridorTransits,{theatres:TRACKED[id],title:"7 days to"}):"";
+  return table?`<h3 class="sub">Oil and ships now</h3>${table}`:"";
+}
+// The projections weigh these figures, but no probability moves on them alone (scripts/scenario_shadow.py).
+function renderScShipping(){
+  const host=$("scShipping"),table=corridorTransits&&window.MenaTodayHub?MenaTodayHub.pure.trackerTable(corridorTransits,{theatres:scenSel==="redsea"?["redsea","gulf"]:["hormuz","gulf"],title:"7 days to"}):"";
+  host.hidden=!table;
+  host.innerHTML=table?`<h2>Oil and ships now</h2><p class="note">The daily review weighs these figures. No probability moves on them alone.</p>${table}`:"";
+}
 function theatreAnalysis(id){
   const t=TM[id];
   const s=lvl(id);
@@ -4079,7 +4092,7 @@ function theatreAnalysis(id){
   ${c.asOf?`<p class="note">Context · ${esc(c.asOf)}${c.assessedAt?" · Automated, no human review":""}</p>`:""}
   ${arr(c.actors).length?`<h3 class="sub">Actors: aims, red lines, leverage</h3>${c.actors.map(a=>`<div class="actor"><b>${esc(a.name)}</b><dl><dt>Aims</dt><dd>${esc(a.aims)}</dd><dt>Red lines</dt><dd>${esc(a.redlines)}</dd><dt>Leverage</dt><dd>${esc(a.leverage)}</dd></dl></div>`).join("")}`:""}
   ${arr(c.disagree).length?`<h3 class="sub">${esc(viewsTitle(c))}</h3><p class="note">${esc(viewsNote(c))}</p>${autoNote("context")}${localAssessment(c)}${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv">${esc(c.deskView)}</div>`:""}`:""}
-  ${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:16px">${esc(x)}</li>`).join("")}</ul>
+  ${shippingHtml(id)}${id==="hormuz"?`<h3 class="sub">Transits by source</h3><p class="note" style="margin:0 0 6px">${esc(snap?.transits?.note||"")}</p><div class="scroll" tabindex="0" role="region" aria-label="Hormuz transits by source"><table class="t">${$("trTable").innerHTML}</table></div>`:""}<h3 class="sub">Indicators to watch</h3><ul class="tl">${t[5].map(x=>`<li class="u4" style="padding-left:16px">${esc(x)}</li>`).join("")}</ul>
   ${rr.length?`<h3 class="sub">Research</h3><ul class="rel">${rr.map(([y,j])=>`<li><button data-rd="t:${j}">${esc(y.title)}</button><div class="mute">${esc(y.org)}</div></li>`).join("")}</ul>`:""}
   ${reviewNoteHtml(c)}`;
 }

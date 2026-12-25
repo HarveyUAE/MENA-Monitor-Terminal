@@ -13,8 +13,8 @@ from ai_drafts import iso
 NOW = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
 
 
-def row(rid, grade="B2", origin="Reuters", title="Strike on tanker reported", note=""):
-    return {"id": rid, "grade": grade, "label": "", "origin": origin, "title": title, "note": note,
+def row(rid, grade="B2", origin="Reuters", title="Strike on tanker reported", note="", label=""):
+    return {"id": rid, "grade": grade, "label": label, "origin": origin, "title": title, "note": note,
             "publishedAt": iso(NOW - timedelta(hours=3)), "url": f"https://example.com/{rid}", "publisher": origin}
 
 
@@ -64,6 +64,25 @@ class ReviewRules(unittest.TestCase):
         self.assertNotIn("state", weak)
         made_up = self.review(proposal(46, 38, 16, state={"text": "Strikes hit 9 tankers.", "refs": [1]}), [row(1)])
         self.assertNotIn("state", made_up)
+
+    def test_an_estimate_cannot_move_the_odds_or_a_signpost(self):
+        count = row(1, grade="", label="estimate")
+        self.assertIsNone(self.review(proposal(38, 46, 16), [count])["proposed"])
+        self.assertIsNone(self.review(proposal(45, 39, 16), [count])["proposed"])   # small steps add up
+        self.assertIsNone(self.review(proposal(45, 39, 16, refs=()), [count])["proposed"])   # nor by citing nothing
+        self.assertIsNotNone(self.review(proposal(48, 36, 16), [count])["proposed"])
+        self.assertIsNotNone(self.review(proposal(45, 39, 16, refs=(1, 2)), [count, row(2)])["proposed"])
+        posts = [{"case": "settle", "n": 1, "status": "seen", "refs": [1]}]
+        self.assertEqual(self.review(proposal(48, 36, 16, signposts=posts), [count])["signposts"], [])
+
+    def test_estimates_are_never_crowded_out(self):
+        reports = [dict(row(i), publishedAt=iso(NOW)) for i in range(2, 60)]
+        count = dict(row(1, grade="", label="estimate"), publishedAt=iso(NOW - timedelta(days=2)))
+        picked = ss.evidence_for("iran", {"hormuz": [*reports, count]})
+        self.assertEqual((picked[0]["id"], len(picked)), (1, ss.PER_SET + 1))
+        prompt = ss.build_prompt("iran", SCENARIO, picked)
+        self.assertIn("more than 15 points", prompt)
+        self.assertNotIn("{", prompt.split("Using only these reports")[1].split("Reply as")[0])
 
     def test_signpost_changes_need_evidence(self):
         posts = [{"case": "settle", "n": 1, "status": "seen", "refs": [1]},

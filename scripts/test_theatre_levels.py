@@ -56,6 +56,28 @@ class DecideTests(unittest.TestCase):
         # A report belonging to another theatre is not in rows_by_id and cannot support a claim.
         self.assertEqual(self.decide(prior(3), claim(5, (99,)), [row(1)])["level"], None)
 
+    def test_a_trackers_estimate_informs_but_never_carries_a_level(self):
+        count = row(9, "", "estimate", "hormuz.data-tracking.net", "Oil out through Hormuz: 1.1 million barrels a day", published=ago(hours=1))
+        self.assertIsNone(self.decide(prior(3), claim(4, (9,)), [count])["level"])
+        # Nor beside one weak report, as a second source.
+        self.assertIsNone(self.decide(prior(3), claim(4, (1, 9)), [row(1, "C3"), count])["level"])
+        # Beside a good one it is cited, but adds no day and does not renew the level.
+        result = self.decide(prior(3), claim(4, (1, 9)), [row(1, "A1", published=ago(days=1)), count])
+        self.assertEqual((result["level"], len(result["refs"])), (3, 2))
+        self.assertEqual(result["lastMet"]["3"], ago(days=1))
+
+    def test_estimates_reach_the_review_first_and_only_when_asked(self):
+        feed = {"items": [{"title": "Tanker struck in Hormuz", "url": "https://example.com/a", "source": "Reuters", "theatre": "hormuz",
+                           "publishedAt": ago(hours=2), "grade": "B2"}]}
+        shipping = {"oilOut": {"through": "2026-12-02", "current": 1_100_000, "tankers": 8}}
+        self.assertEqual([r["label"] for r in tl.gather_evidence(feed, {}, {}, set(), NOW)["hormuz"]], [""])
+        rows = tl.gather_evidence(feed, {}, {}, set(), NOW, shipping)["hormuz"]
+        self.assertEqual([r["label"] for r in rows], ["estimate", ""])
+        self.assertEqual(len({r["id"] for r in rows}), 2)
+        prompt = tl.build_prompt({key: rows if key == "hormuz" else [] for key in tl.THEATRE_IDS})
+        self.assertIn("cannot support a change on their own", prompt)
+        self.assertIn("1.1 million barrels a day", prompt)
+
     def test_breadth_caps_a_claim(self):
         days = lambda *n: [row(i, "B2", origin=o, title=f"Report {o}", published=ago(days=d)) for i, (o, d) in enumerate(zip("ABC", n), 1)]
         level = lambda rows, top=5: self.decide(prior(2), claim(top, [r["id"] for r in rows]), rows)["level"]

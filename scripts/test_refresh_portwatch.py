@@ -2,8 +2,9 @@ from datetime import datetime, timedelta, timezone
 import json
 import unittest
 
-from refresh_portwatch import (BAB_URL, CROSSINGS_DAY_URL, CROSSINGS_URL, OIL_URL, ROUTES, USUAL_URL, bab_crossings, crossings,
-                               crossings_note, oil_out, refresh, share_of_usual, usual, weekly)
+from refresh_portwatch import (BAB_URL, CROSSINGS_DAY_URL, CROSSINGS_URL, FUJAIRAH_URL, LOADINGS_SHOWN, OIL_URL, ROUTES, USUAL_URL,
+                               bab_crossings, crossings, crossings_note, dry_cargo, estimates, fujairah, gas_out, oil_out, refresh,
+                               share_of_usual, usual, weekly)
 
 NOW = datetime(2026, 12, 16, tzinfo=timezone.utc)
 
@@ -75,6 +76,61 @@ class PortWatch(unittest.TestCase):
         self.assertEqual((good["ok"], good["oilOut"]["tankers"], good["babCrossings"]["current"]), (True, 21, 350))
         later = refresh(good, NOW + timedelta(days=1), lambda url: "<html>" if url == OIL_URL else pages.get(url) or json.dumps(sample()))
         self.assertEqual((later["ok"], later["oilOut"]), (True, good["oilOut"]))
+
+    WATCHED = {NOW.date()-timedelta(days=i) for i in range(17)}
+
+    @staticmethod
+    def port(**change):
+        ago = lambda i: (NOW-timedelta(days=i)).isoformat()
+        call = lambda i, **c: {"name": f"SHIP {i}", "flag": "LR", "status": "counted", "barrels": 1_000_000, "left": ago(i), "destination": "KRUSN", **c}
+        return {"generated": (NOW-timedelta(minutes=15)).isoformat(), "prewar_bbl_per_day": 1_200_000,
+                "days": [{"day": ago(i)[:10], "barrels": 7_000_000, "calls": 4} for i in (0, 2, 9, 10)],
+                "calls": [call(i) for i in range(1, 12)] + [call(1, status="port_midsize"), call(1, left=None),
+                                                            call(0.5, name="<b>X\u202e</b>", destination="<img src=x>")],
+                "sts": {"exports": [{"day": ago(3)[:10], "barrels": 700_000, "transfers": 1}]}, **change}
+
+    def test_fujairah_counts_whole_weeks_and_lists_only_counted_tankers(self):
+        out = fujairah(self.port(), NOW, self.WATCHED)
+        self.assertEqual((out["through"], out["current"], out["loadings"], out["prior"], out["priorLoadings"], out["usual"]),
+                         ("2026-12-15", 1_000_000, 4, 2_000_000, 8, 1_200_000))   # today's loading is not in a full week
+        self.assertEqual(out["atSea"], {"current": 100_000, "transfers": 1})
+        self.assertEqual(len(out["ships"]), LOADINGS_SHOWN)
+        self.assertEqual((out["ships"][0]["name"], out["ships"][0]["to"]), ("b X /b", "img src x"))   # a ship's own text is cleaned
+        self.assertNotIn("atSea", fujairah(self.port(sts={}), NOW, self.WATCHED))
+        for bad in (self.port(generated=(NOW-timedelta(hours=7)).isoformat()), self.port(days=[{"day": "2026-12-14", "barrels": -1, "calls": 1}])):
+            with self.assertRaises(ValueError):
+                fujairah(bad, NOW, self.WATCHED)
+        with self.assertRaises(ValueError):   # the tracker saw nothing at all that day, so its silence is not a quiet port
+            fujairah(self.port(), NOW, self.WATCHED - {NOW.date()-timedelta(days=5)})
+
+    def test_gas_and_dry_cargo_sum_seven_full_days(self):
+        day = lambda i: (NOW.date()-timedelta(days=i)).isoformat()
+        self.assertEqual(gas_out({"days": [{"day": day(2), "tons": 50_000, "ships": 1}, {"day": day(8), "tons": 9, "ships": 1}]}, NOW, self.WATCHED),
+                         {"through": "2026-12-15", "current": 50_000, "ships": 1})
+        self.assertEqual(gas_out({"days": []}, NOW, self.WATCHED)["current"], 0)
+        cargo = {"days": [{"day": day(i), "ships": 10, "in_tons": 5, "out_tons": 6, "tons": 11} for i in range(8)]}
+        self.assertEqual(dry_cargo(cargo, NOW, self.WATCHED), {"through": "2026-12-15", "current": 70, "tonsIn": 35, "tonsOut": 42})
+
+    def test_estimates_are_marked_dated_and_dropped_when_old(self):
+        pages = {OIL_URL: json.dumps(self.oil()), BAB_URL: json.dumps(self.bab()), FUJAIRAH_URL: json.dumps(self.port()),
+                 CROSSINGS_URL: json.dumps(self.tracker()[0]), CROSSINGS_DAY_URL: json.dumps(self.tracker()[1])}
+        data = refresh({}, NOW, lambda url: pages.get(url) or json.dumps(sample()))
+        self.assertNotIn("gasOut", data)
+        found = estimates(data, NOW)
+        rows = [row for group in found.values() for row in group]
+        self.assertEqual({key: len(group) for key, group in found.items()}, {"hormuz": 3, "gulf": 1, "redsea": 3})
+        self.assertTrue(all(row["label"] == "estimate" and row["publishedAt"] == "2026-12-15T23:59:59+00:00" for row in rows))
+        self.assertIn("1.0 million barrels a day on 4 tankers in the week to 15 Dec, against 2.0 million barrels a day on 8 the week before", found["gulf"][0]["title"])
+        self.assertIn("Never set it against total exports", found["hormuz"][2]["note"])
+        self.assertEqual(sum(map(len, estimates(data, NOW + timedelta(days=5)).values())), 3)   # PortWatch alone runs a week late
+        self.assertEqual(sum(map(len, estimates(data, NOW + timedelta(days=30)).values())), 0)
+        # One malformed figure is left out alone.
+        for change in ({"fujairah": {**data["fujairah"], "loadings": None}}, {"oilOut": {"through": "2026-12-15", "current": 5}},
+                       {"crossings": {"through": "2026-12-15", "current": 5}}, {"babCrossings": "x"}, {"rows": [1]}):
+            left = sum(map(len, estimates({**data, **change}, NOW).values()))
+            self.assertEqual(left, 4 if "rows" in change else 6, change)
+        for broken in (None, {}, {"ok": True, "through": "x", "rows": [1]}, {"oilOut": {"through": "2026-12-15", "current": "5"}}):
+            self.assertEqual(sum(map(len, estimates(broken, NOW).values())), 0)
 
     def test_an_old_wider_count_is_not_quoted(self):
         data = {"crossings": crossings(*self.tracker(), NOW)}
