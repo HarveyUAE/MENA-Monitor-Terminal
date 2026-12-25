@@ -131,7 +131,7 @@
   // Spread items that share a place so they don't sit exactly on top of each other.
   // "26.40N 56.53E" in the label also keeps two incidents in the same sea apart.
   const officialPlace = (publisher, [lon, lat]) => ({pt:[lon, lat], exact:true, approx:false,
-    where:`${publisher} position ${Math.abs(lat).toFixed(2)}${lat < 0 ? "S" : "N"} ${Math.abs(lon).toFixed(2)}${lon < 0 ? "W" : "E"}`});
+    where:`Position given by ${publisher}: ${Math.abs(lat).toFixed(2)}${lat < 0 ? "S" : "N"} ${Math.abs(lon).toFixed(2)}${lon < 0 ? "W" : "E"}`});
   const validPoint = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
   const jitter = (pt, key, amount = 0.12) => [pt[0] + ((hash(key) % 1000) / 1000) * amount - amount / 2,
                                               pt[1] + ((hash(key + "y") % 1000) / 1000) * amount - amount / 2];
@@ -337,6 +337,7 @@
   };
   // The wire carries the same UKMTO notices without their positions, under the same record key.
   const noticeKey = url => /[?#](?:incident=)?([0-9a-f-]{36})$/i.exec(url || "")?.[1]?.toLowerCase();
+  const noticeNumber = title => /^UKMTO (#?[\d-]+) · /.exec(title || "")?.[1] || "";
   function noticePositions(situation) {
     const out = new Map();
     for (const event of Array.isArray(situation?.events) ? situation.events : [])
@@ -369,10 +370,13 @@
     const mapped = [];
     for (const [key, group] of groups) {
       const pause = breathe(); if (pause) await pause;
-      const notices = group.filter(row => row.report.label === "official" && positions.has(noticeKey(row.report.url)));
+      // A group can hold two incidents. The position used is that of the notice shown, or of the only one the news can mean.
+      const numbers = new Set(group.map(row => noticeNumber(row.report.title)).filter(Boolean));
+      const shown = noticeNumber([...group].sort(order)[0].report.title) || (numbers.size === 1 ? [...numbers][0] : "");
+      const notice = shown && group.filter(row => noticeNumber(row.report.title) === shown && positions.has(noticeKey(row.report.url))).sort((a, b) => b.time - a.time)[0];
       for (const row of group.sort(order)) {
         const {report} = row;
-        const loc = notices.length ? officialPlace("UKMTO", positions.get(noticeKey(notices.sort((a, b) => b.time - a.time)[0].report.url))) : locate(report.title, "") || locate(report.summary || "", report.theatre);
+        const loc = notice ? officialPlace("UKMTO", positions.get(noticeKey(notice.report.url))) : locate(report.title, "") || locate(report.summary || "", report.theatre);
         if (!loc) continue;
         mapped.push({key, group, lead:row, loc});
         break;
@@ -388,7 +392,7 @@
       const match = matches.get(key);
       const linked = !!match || group.some(row => peers.has(row.report.eventKey));
       let pin = title && candidates.find(p => !(p.linked && linked) &&
-        p.loc.where === loc.where && sameHeadline(p.anchor, lead.report));
+        (p.loc.where === loc.where || noticeNumber(p.anchor.title) && noticeNumber(p.anchor.title) === noticeNumber(lead.report.title)) && sameHeadline(p.anchor, lead.report));
       if (!pin) {
         pin = {anchor:lead.report, lead, loc, key, rows:[], ids:new Set()};
         pins.push(pin);
@@ -1000,7 +1004,7 @@
       return `<div class="mp-tag" style="--c:${esc(p.color)}">${esc(window.MenaTopicLabel?.(item.tag) || item.tag)}</div>
         <b>${esc(item.title)}</b>
         <div class="mp-meta">${esc(String(item.source || "").replace(/\s*\(via Google News\)\s*$/i, ""))} · ${esc(timeFmt.format(item.publishedAt || item.time))} Dubai</div>
-        <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
+        <div class="mp-meta">${item.approx || /^Theatre: /.test(item.where || "") ? "Approximate position" : /^Position given by /.test(item.where || "") ? esc(item.where) : "Located from: " + esc(item.where)}${item.reports > 1 ? ` · ${item.reports} grouped reports` : ""}</div>
         <div class="mp-acts">${coverage ? `<a class="btn sm pri" href="${esc(coverage)}">Full coverage</a>` : ""}
         ${url ? `<a class="btn sm${coverage ? "" : " pri"}" href="${esc(url)}" target="_blank" rel="noopener">Open source ${externalMark}</a>` : ""}
         ${theatreNews(item.theatre)}</div>${reportLinks(item)}`;
@@ -1407,7 +1411,7 @@
       setText(age, st.text);
       age?.classList.toggle("ml-warn", !!st.warn);
     }
-    setText($("mapNote"), `Positions of wire stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open. Earthquakes and natural events show the last 7 days whatever the time window.${data.gpsCoverage ? ` GPS layer: ${data.gpsAircraft} aircraft observations, ${data.gpsCoverage}.` : ""}`);
+    setText($("mapNote"), `Ship incidents sit at the position UKMTO gives, where there is one. Positions of other stories come from place names in the headline; theatre-only stories are placed approximately. Static sites are approximate. Live air layers use public ADS-B data, refreshed every 5 minutes while the map is open. Earthquakes and natural events show the last 7 days whatever the time window.${data.gpsCoverage ? ` GPS layer: ${data.gpsAircraft} aircraft observations, ${data.gpsCoverage}.` : ""}`);
     const ws = $("mapWindowSel"), ps = $("mapPresetSel");
     if (ws && ws.value !== state.window) ws.value = state.window;
     view.querySelectorAll("#mapRange [data-range]").forEach(b => { const on = b.dataset.range === state.window; b.setAttribute("aria-pressed", String(on)); b.classList.toggle("on", on); });

@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from event_monitor import (
     MINE_LIVE_BLOG, MINE_LIVE_HEADLINE, MINE_WIRE, UKMTO,
-    article, build_events, collect_snapshot, ofac_rows, rss_rows, ukmto_rows,
+    article, build_events, collect_snapshot, ofac_rows, rss_rows, ukmto_position, ukmto_rows,
 )
 from fetch_feeds import merge
 
@@ -17,15 +17,20 @@ TITLE = "Authorities report strike on tanker in Strait of Hormuz"
 
 class EventMonitorTests(unittest.TestCase):
     def test_ukmto_keeps_the_position_in_its_own_feed(self):
-        def record(number, lat, lon):
+        def record(number, lat, lon, place="Strait of Hormuz"):
             return {"incidentIssuer": "UKMTO", "incidentNumber": number, "sitecoreId": f"key-{number}", "utcDateCreated": "2026-11-28T08:00:00Z",
-                    "utcDateOfIncident": "2026-11-28T07:55:00Z", "incidentTypeName": "Attack", "place": "Strait of Hormuz",
+                    "utcDateOfIncident": "2026-11-28T07:55:00Z", "incidentTypeName": "Attack", "place": place,
                     "otherDetails": "UKMTO has received a report of an incident.", "locationLatitude": lat, "locationLongitude": lon}
         cases = [(1, 26.6, 56.516666666666666, [56.517, 26.6]), (2, 0, 0, None), (3, None, 56.5, None), (4, "26.6", "56.5", None),
                  (5, 126.6, 56.5, None), (6, True, True, None), (7, 26, 56, [56, 26])]
+        # Real mistakes in UKMTO's figures: off Pakistan for Khor Fakkan, and inland Saudi Arabia for Al Faw.
+        seas = [(25.267, 65.483, "Gulf of Oman", None), (21.15, 48.933, "Northern Arabian Gulf", None), (24.967, 56.533, "Gulf of Oman", [56.533, 24.967]),
+                (29.4, 49.0, "Northern Arabian Gulf", [49.0, 29.4]), (17.3, 42.1, "Southern Red Sea", [42.1, 17.3]), (26.4, 56.5, "A sea not listed", None)]
         with patch("event_monitor.fetch", return_value=json.dumps([record(*case[:3]) for case in cases]).encode()):
             rows = ukmto_rows()
         self.assertEqual([row.get("position") for row in rows], [case[3] for case in cases])
+        for lat, lon, place, expected in seas:
+            self.assertEqual(ukmto_position(record(8, lat, lon, place)), expected, place)
         # A position added to a notice we already hold is not new evidence, so no assessment is written again.
         bare = [{k: v for k, v in row.items() if k != "position"} for row in rows]
         before = build_events(bare[:1], [], NOW)
