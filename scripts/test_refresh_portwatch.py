@@ -189,7 +189,7 @@ class PortWatch(unittest.TestCase):
 
     @staticmethod
     def ports(first=1, **change):
-        days = [{"attributes": {"portid": key, "portname": said, "portcalls": 0 if key == "port570" else i, "date": (NOW.date()-timedelta(days=i)).isoformat(), **change}}
+        days = [{"attributes": {"portid": key, "portname": said, "portcalls": 0 if key == "port518" else i, "date": (NOW.date()-timedelta(days=i)).isoformat(), **change}}
                 for key, (_, _, said) in PORTS.items() for i in range(first, first + 20)]
         year = [{"attributes": {"portid": key, "ships": 730, "days": 365}} for key in PORTS]
         return {"features": days}, {"features": year}
@@ -199,7 +199,7 @@ class PortWatch(unittest.TestCase):
         result = port_calls(days, port_usual(year), NOW)
         self.assertEqual((result["through"], result["year"], len(result["rows"])), ("2026-12-09", 2025, len(PORTS)))
         self.assertEqual({k: result["rows"][0][k] for k in ("name", "current", "prior", "usual")}, {"name": "Jebel Ali", "current": 70, "prior": 119, "usual": 14})
-        self.assertEqual([r["current"] for r in result["rows"] if r["name"] == "Yanbu"], [0])
+        self.assertEqual([r["current"] for r in result["rows"] if r["name"] == "Jeddah"], [0])
         with self.assertRaises(ValueError):
             port_calls(days, port_usual(year), NOW + timedelta(days=30))   # too old to call recent
         for bad in ({"error": {"code": 429}}, self.ports(portname="Another Port")[0], self.ports(portcalls=-1)[0], {"features": days["features"][20:]}):

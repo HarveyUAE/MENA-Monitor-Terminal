@@ -74,9 +74,10 @@
     const pages = new Map(Object.values(data.lists).map(l => [l.by, l.url]));
     [...pages].forEach(([by, url], i) => note.append(i ? ", " : "", link(by, url)));
     note.append(".");
+    const about = title => /\bin view of (.+)$|\bagainst (.+)$/.exec(title || "")?.slice(1).find(Boolean)?.slice(0, 90);
     const eu = Object.values(data.lists).find(l => l.additionsOnly);
-    if (eu) note.append(" EU rows come from the laws that add names; EU removals are not covered.");
-    if (eu?.unread) note.append(node("span", ` ${eu.unread.length === 1 ? "One recent EU law" : eu.unread.length + " recent EU laws"} could not be read (${eu.unread.join(", ")}).`, "official-stale"));
+    if (eu) note.append(" EU rows are names that a law adds and ties to this region. EU removals are not covered, and this is not a screening list.");
+    if (eu?.unread) note.append(node("span", ` ${eu.unread.length === 1 ? "One recent EU law" : eu.unread.length + " recent EU laws"} could not be read: ${eu.unread.map(u => about(u.title) || u.celex).join("; ")}.`, "official-stale"));
     const old = Object.values(data.lists).filter(l => late(l.checkedAt));
     if (old.length) note.append(node("span", " " + old.map(l => l.name + (l.checkedAt ? " last read " + when(l.checkedAt) : " not available")).join("; ") + ".", "official-stale"));
     const held = Object.values(data.lists).filter(l => l.held);

@@ -194,13 +194,15 @@ test("every listed ship is kept with its IMO number, and a list that fails or is
   assert.deepEqual([first.ships[0].mmsi, first.lists.SDN.readOn], [["572469210"], "2026-12-25"]);
 });
 
-const euRow = (n, over = {}) => entry(n, {id: "eu-oj:" + n, programs: ["EU-UKR"], effectiveAt: String(now - 2 * DAY), _aliases: [], ...over});
+const euRow = (n, over = {}) => entry(n, {id: "eu-oj:oj-32026R1-2-" + n, programs: ["EU-UKR"], effectiveAt: String(now - 2 * DAY), _aliases: [], ...over});
 const euRead = (records, over = {}) => ({error: null, unread: [], supplement: {acts: [{celex: "32026R1"}], records}, ...over});
 
 test("EU names come from the laws that add them, by their own date, and only for the region", () => {
   const eu = euListings(euRead([euRow(1), euRow(2, {countryCodes: ["CN"]}), euRow(3, {countryCodes: ["RU"], programs: ["EU-IRN"]}),
     euRow(4, {effectiveAt: String(now - 900 * DAY)}), euRow(5, {effectiveAt: "0"})]), now);
   assert.deepEqual(eu.groups.map(g => [g.list, g.op, g.subject, g.count]), [[EU.id, "listed", "Russia", 1], [EU.id, "listed", "Iran", 1]], "a name listed again from years ago is not new");
+  const told = note => euListings(euRead([euRow(1, {countryCodes: [], note})]), now).groups.length;
+  assert.deepEqual(["X is an Emirati company based in Abu Dhabi.", "X is a unit of the Islamic Revolutionary Guard Corps.", "X is a Turkish company.", "X is based in Moscow and claims to be independent.", "X is in Haiti."].map(told), [1, 1, 1, 0, 0], "a country given only in the reasons");
   const doc = sanctions(read(many), null, now, {}, eu);
   assert.deepEqual([doc.lists[EU.id].ok, doc.lists[EU.id].laws, doc.groups.length, doc.state.snapshots[EU.id]], [true, 1, 2, undefined]);
   assert.deepEqual(["EU-TAQA", "EU-TERR", "EU-SDNZ", "EU-HR", "EU-CYB", "EU-BLR", "EU-SYR"].map(p => subject([p])), ["ISIL and Al-Qaida", "Counter-terrorism", "Sudan", "Human rights", "Cyber", "Belarus", "Syria"]);
@@ -208,8 +210,8 @@ test("EU names come from the laws that add them, by their own date, and only for
 
 test("an EU law that cannot be read is named, and no index at all keeps the earlier rows and their time", () => {
   const before = {lists: {[EU.id]: {checkedAt: "2026-12-24T00:00:00Z"}}, groups: euListings(euRead([euRow(1)]), now).groups};
-  const partly = euListings(euRead([euRow(2)], {error: "EU_OJ_ACTS_UNREAD", unread: ["32026R9"]}), now, before);
-  assert.deepEqual([partly.about.ok, partly.about.unread, partly.groups[0].names[0].name], [false, ["32026R9"], "Name 2"]);
+  const partly = euListings(euRead([euRow(2)], {error: "EU_OJ_ACTS_UNREAD", unread: [{celex: "32026R1", title: "T"}, {celex: "32026R9", title: "U"}], supplement: {acts: [{celex: "32026R2"}], records: [euRow(2, {id: "eu-oj:oj-32026R2-2-1"})]}}), now, before);
+  assert.deepEqual([partly.about.ok, partly.about.unread[1].celex, partly.groups.map(g => [g.law, g.names[0].name])], [false, "32026R9", [["32026R2", "Name 2"], ["32026R1", "Name 1"]]], "rows of a law read earlier stay");
   for (const nothing of [{error: "down"}, {error: "HTTP 503", supplement: {acts: [], records: []}}]) {
     const kept = euListings(nothing, now, before);
     assert.deepEqual([kept.about.ok, kept.about.checkedAt, kept.groups.length], [false, "2026-12-24T00:00:00Z", 1]);

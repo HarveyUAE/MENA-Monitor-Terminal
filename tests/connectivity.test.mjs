@@ -8,12 +8,26 @@ const from = now / 1000 - (N - 1) * STEP;
 // 28 days at 1,000 networks; `last` replaces the end.
 const series = (last = [], level = 1000) => ({from, step: STEP, values: [...Array(N - last.length).fill(level), ...last]});
 
-test("a fifth fewer networks for three hours is low, and says since when", () => {
-  const row = country(series(Array(8).fill(700)), series([400], 500), null, now);
-  assert.deepEqual([row.state, row.share, row.usual, row.announced, row.since], ["low", 70, 1000, 80, new Date(now - 7 * HOUR / 2).toISOString().replace(".000", "")]);
+test("half the networks gone for three hours is low, and says since when", () => {
+  const row = country(series(Array(8).fill(400)), series([400], 500), null, now);
+  assert.deepEqual([row.state, row.share, row.usual, row.announced, row.since], ["low", 40, 1000, 80, new Date(now - 7 * HOUR / 2).toISOString().replace(".000", "")]);
   assert.equal(country(series(Array(3).fill(100)), null, null, now).state, "normal", "an hour and a half is not enough");
   assert.equal(country(series([100, 100, 100, 950, 100, 100, 100]), null, null, now).state, "normal", "broken by a normal reading");
-  assert.equal(country(series(Array(8).fill(850)), null, null, now).state, "normal", "a drop of 15%");
+  assert.equal(country(series(Array(8).fill(600)), null, null, now).state, "normal", "a drop of 40%");
+});
+
+test("once low, one good reading or a missed answer does not end it", () => {
+  const before = {state: "low", usual: 1000, since: "2026-12-24T00:00:00Z"};
+  assert.deepEqual([country(series([100, 100, 100, 950]), null, before, now)].map(r => [r.state, r.since]), [["low", before.since]]);
+  const missed = country(undefined, null, before, now);
+  assert.deepEqual([missed, country(series(Array(8).fill(100)), null, missed, now).since], [{state: "unknown", usual: 1000, since: before.since}, before.since]);
+  assert.equal(country(series([100, ...Array(8).fill(950)]), null, before, now).state, "normal");
+});
+
+test("a network that shrank for good is released after 30 days", () => {
+  const before = {state: "low", usual: 1000, since: "2026-11-01T00:00:00Z"};
+  assert.equal(country(series([], 400), null, before, now).state, "normal");
+  assert.equal(country(series([], 400), null, {...before, since: "2026-12-10T00:00:00Z"}, now).state, "low");
 });
 
 test("a shutdown that leaves the routes announced still counts", () => {

@@ -9,7 +9,7 @@ const time = hours => new Date(Date.now() - hours * 36e5).toISOString();
 const list = (by, over) => ({by, name: by + ' list', url: 'https://example.org/' + by, ok: true, checkedAt: time(1), total: 10, regional: 5, ...over});
 const group = (n, over) => ({list: 'SDN', date: time(24 * n).slice(0, 10), op: 'listed', subject: 'Iran', count: 1, types: {vessel: 1}, countries: {AE: 1}, names: [{name: 'Ship ' + n, type: 'vessel'}], ...over});
 const data = {version: 1, generatedAt: time(1),
-  sanctions: {days: 45, lists: {SDN: list('OFAC SDN', {held: 12}), 'uk-fcdo': list('UK', {ok: false, checkedAt: time(80)}), 'un-sc': list('UN', {url: 'javascript:alert(1)'}), 'eu-oj': list('EU', {ok: false, additionsOnly: true, unread: ['32026R9']})},
+  sanctions: {days: 45, lists: {SDN: list('OFAC SDN', {held: 12}), 'uk-fcdo': list('UK', {ok: false, checkedAt: time(80)}), 'un-sc': list('UN', {url: 'javascript:alert(1)'}), 'eu-oj': list('EU', {ok: false, additionsOnly: true, unread: [{celex: '32026R9', title: 'Regulation concerning restrictive measures in view of the situation in Guatemala'}]})},
     groups: [group(1, {count: 60, types: {entity: 57, vessel: 3}, countries: {AE: 40, IR: 20}, names: [{name: '<img src=x onerror=window.hacked=1>', type: 'entity'}]}), ...[2, 3, 4, 5, 6, 7].map(n => group(n)), group(1, {op: 'edited', count: 9, names: [{name: 'Old entry', type: 'entity'}]})]},
   warnings: {name: 'US NGA', url: 'https://msi.nga.mil/NavWarnings', ok: true, checkedAt: time(1), items: [
     {id: 'HYDROPAC 1/2026', area: 'hormuz', areaName: 'Gulf and Hormuz', kind: 'threat', issuedAt: time(48), text: 'STRAIT OF HORMUZ.\nOMAN.\n1. MINE REPORTED IN 26-24.58N 056-20.67E. <b>X</b>'},
@@ -53,7 +53,7 @@ try {
     assert.ok(await lists.getByText('Old entry').isHidden(), 'edits wait behind a tap');
     await lists.getByText('Show edits to older entries (9 names)').click();
     assert.match(await lists.locator('.official-note').innerText(), /UK list last read \d+ \w+\.[^]*OFAC SDN list: 12 removals are being confirmed/);
-    assert.match(await lists.locator('.official-note').innerText(), /EU rows come from the laws that add names; EU removals are not covered\. One recent EU law could not be read \(32026R9\)/);
+    assert.match(await lists.locator('.official-note').innerText(), /names that a law adds and ties to this region\. EU removals are not covered[^]*One recent EU law could not be read: the situation in Guatemala\./);
     assert.match(await nav.locator('summary').first().innerText(), /Gulf and Hormuz · Security[^]*MINE REPORTED/);
     assert.ok(!(await nav.textContent()).includes('EXPIRED'));
     await nav.getByText('Show 1 routine notice').click();

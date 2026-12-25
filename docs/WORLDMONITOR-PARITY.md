@@ -98,10 +98,10 @@ Every collector in its repository was gone through once, for what helps a reader
 | Taken | How |
 |---|---|
 | Sanctions changes (US, UK, UN) and US navigation warnings | Its readers, with our regional filter |
-| EU sanctions listings | Its reader of the Official Journal. The EU's own file needs a login since 17 December 2026. Names added only, no removals |
+| EU sanctions listings | Its reader of the Official Journal. The EU's own file has not been updated without a login since 16 December 2026. Names added only, no removals |
 | Listed ships near Hormuz | Its idea, our code: by IMO or radio number, never by name |
-| Internet connectivity | Its IODA reader. Its limit is a 5% drop; ours is a fifth for three hours, because a warning every day would be ignored |
-| Calls at 12 ports, against 2025 | The same IMF source, our code |
+| Internet connectivity | Its IODA reader. Its first warning is at a 5% drop; ours needs half for three hours. Replayed over May 2025 to December 2026 that gave Iran's three long shutdowns and nothing else |
+| Calls at 11 ports, against 2025 | The same IMF source, our code |
 | FATF lists | Not its reader, which FATF's site refuses. Entered by hand three times a year |
 | The way it uses AI: no text without a source, cheap models for routine work, a spending limit | Our code, see `scripts/ai_drafts.py` |
 
@@ -110,9 +110,9 @@ Every collector in its repository was gone through once, for what helps a reader
 | Oil production (JODI) | Most Gulf figures are blank in the months that matter |
 | Conflict events (ACLED, UCDP) | Need an account, with limits on publishing the data |
 | Flight notices, military flights, Cloudflare outages | Need paid or private keys. Flights already come from adsb.lol; the outage layer uses Cloudflare Radar too if a key is added |
-| Sirens in Israel, Telegram channels | Need a server inside Israel, or a session that never sleeps. Worth another look if the site gets a server |
+| Sirens in Israel, Telegram channels | Need an Israeli proxy, or a session that never sleeps. Worth another look if the site gets a server |
 | US Entity List and other trade lists | One file of 113 MB for a few regional names. The sanctions lists come first |
-| Prediction markets, radiation, earthquakes, cyclones, displacement, food prices, tenders, sovereign funds | Already here in another form, or few readers here would act on them |
+| Prediction markets, radiation, cyclones, displacement, food prices, tenders, sovereign funds | Not here. Few readers of this site would act on them |
 | Lists kept by hand in its code (bases, pipelines, cables) | Already here, with sources |
 
 Nothing else is planned. A new feature there is worth a look only if it answers a question this site cannot.

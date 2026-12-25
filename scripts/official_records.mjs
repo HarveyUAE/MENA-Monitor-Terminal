@@ -149,16 +149,22 @@ export function sanctions(results, state, now, shown = {}, eu = null) {
 
 /** The EU's own file needs a login since 17 December 2026, so its new names are read from the laws that add them. Removals are not
  *  covered. A law that lists again names from years ago gives their old dates, and those are not new. */
+const LAW = /3\d{4}R\d+/;
 export const EU = { id: "eu-oj", by: "EU", name: "EU sanctions laws (Official Journal)", url: "https://www.sanctionsmap.eu/" };
+// Its reader leaves the country out where the law gives it only in the reasons ("an Emirati company based in Abu Dhabi").
+const REASONS = /\b(?:United Arab Emirates|UAE|Emirati|Dubai|Abu Dhabi|Sharjah|Fujairah|Ras Al[- ]Khaimah|Ajman|Saudi|Qatari?|Doha|Kuwaiti?|Bahraini?|Omani?|Muscat|Yemen\w*|Houthis?|Iraqi?|Baghdad|Iran(?:ian)?|Islamic Revolutionary Guard|Tehran|Syrian?|Damascus|Leban\w+|Beirut|Hezbollah|Hizballah|Jordan(?:ian)?|Israeli?|Palestin\w+|Gaza|Hamas|Egypt(?:ian)?|Cairo|Libyan?|Tripoli|Benghazi|Tunisian?|Algerian?|Morocc\w+|Sudan(?:ese)?|Khartoum|Türkiye|Turkey|Turkish|Istanbul)\b/i;
 export function euListings(result, now, before = {}) {
   const since = now - RECENT_DAYS * DAY, records = result?.supplement?.records, kept = before.lists?.[EU.id];
+  const shown = (before.groups ?? []).filter(g => g.list === EU.id && Date.parse(g.date) >= since);
   const { id, ...about } = EU;
   // Without the index of laws nothing was read; what was shown stays until it is too old.
   if (!result?.supplement || (result.error && !result.supplement.acts.length)) return { about: { ...about, additionsOnly: true, ok: false, ...(kept?.checkedAt ? { checkedAt: kept.checkedAt } : {}), error: String(result?.error ?? "not read").slice(0, 160) },
-    groups: (before.groups ?? []).filter(g => g.list === id && Date.parse(g.date) >= since) };
-  const items = records.filter(r => Number(r.effectiveAt) >= since && Number(r.effectiveAt) <= now + DAY && regional(r)).map(r => ({ list: id, id: r.id, op: "listed", at: iso(Number(r.effectiveAt)),
-    name: r.name, type: TYPES[r.entityType.split("_").pop()] ?? "unspecified", countries: r.countryCodes, programs: r.programs }));
-  return { about: { ...about, additionsOnly: true, ok: !result.error, checkedAt: iso(now), laws: result.supplement.acts.length, ...(result.unread?.length ? { unread: result.unread } : {}) }, groups: groups(items) };
+    groups: shown };
+  const items = records.filter(r => Number(r.effectiveAt) >= since && Number(r.effectiveAt) <= now + DAY && (regional(r) || REASONS.test(r.note ?? ""))).map(r => ({ list: id, id: r.id, op: "listed", at: iso(Number(r.effectiveAt)),
+    name: r.name, type: TYPES[r.entityType.split("_").pop()] ?? "unspecified", countries: r.countryCodes, programs: r.programs, law: LAW.exec(r.id)?.[0] }));
+  // A law that was read before and is not today keeps its rows.
+  const missed = new Set((result.unread ?? []).map(u => u.celex)), held = shown.filter(g => missed.has(g.law));
+  return { about: { ...about, additionsOnly: true, ok: !result.error, checkedAt: iso(now), laws: result.supplement.acts.length, ...(result.unread?.length ? { unread: result.unread } : {}) }, groups: groups(items, held) };
 }
 
 const SUBJECTS = [
@@ -178,8 +184,8 @@ export function groups(items, more = []) {
   for (const i of items) {
     // The parser puts the list's own name where an entry names no programme.
     const about = subject(i.programs.filter(p => p !== i.list));
-    const key = [i.list, i.at.slice(0, 10), i.op, about].join("|");
-    const g = out.get(key) ?? { list: i.list, date: i.at.slice(0, 10), op: i.op, subject: about, count: 0, types: {}, countries: {}, names: [] };
+    const key = [i.list, i.at.slice(0, 10), i.op, about, i.law].join("|");
+    const g = out.get(key) ?? { list: i.list, date: i.at.slice(0, 10), op: i.op, subject: about, ...(i.law ? { law: i.law } : {}), count: 0, types: {}, countries: {}, names: [] };
     g.count++; g.types[i.type] = (g.types[i.type] ?? 0) + 1;
     for (const c of i.countries) g.countries[c] = (g.countries[c] ?? 0) + 1;
     if (g.names.length < 40) g.names.push({ name: i.name, type: i.type });
@@ -283,7 +289,7 @@ async function main(folder) {
   }
   const evidence = await fetchNgaWarningEvidence({ userAgent: CHROME_UA, timeoutMs: 60_000 }).catch(() => null);
   const eu = euListings(await ingestEuOfficialJournal({ heldRecords: [], publishedAt: now }).catch(e => ({ error: e.message })), now, before?.sanctions);
-  if (!eu.about.ok) console.log(`::warning title=EU sanctions laws::${eu.about.unread ? "not read in full: " + eu.about.unread.join(", ") : eu.about.error}`);
+  if (!eu.about.ok) console.log(`::warning title=EU sanctions laws::${eu.about.unread ? "not read in full: " + eu.about.unread.map(u => u.celex).join(", ") : eu.about.error}`);
   const lists = sanctions(results, state, now, before?.sanctions?.lists, eu), nav = warnings(evidence, before?.warnings, now);
   if (!nav.ok) console.log("::warning title=Navigation warnings not read::kept the last copy");
   if (!nav.ok && !Object.values(lists.lists).some(l => l.ok)) throw new Error("No official source could be read");

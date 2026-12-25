@@ -326,7 +326,7 @@ def fatf_checks(data, now):
         plenary = json.loads((data / "fatf.json").read_text(encoding="utf8"))["nextPlenary"]
         due = datetime.strptime(plenary, "%Y-%m").replace(tzinfo=timezone.utc) + timedelta(days=35)
     except (OSError, ValueError, KeyError, TypeError):
-        return []   # its own test guards the file
+        return ["data/fatf.json: cannot read the date of the next FATF plenary"] if (data / "fatf.json").exists() else []
     return [f"FATF lists: the {plenary} plenary has passed. Check https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html and update data/fatf.json"] if now > due else []
 
 

@@ -265,7 +265,7 @@ function parseRow({ cells, columns, celex, tableNumber, program, sectionType }) 
     sourceLists: [EU_SOURCE],
     effectiveAt: String(listedMs),
     isNew: false,
-    note: reasons.length > 240 ? `${reasons.slice(0, 237)}...` : reasons,
+    note: reasons.length > 1500 ? `${reasons.slice(0, 1497)}...` : reasons, // MENA Monitor, 25 December 2026: 240 there; the regional filter reads it
     _aliases: [...new Set([...names.slice(1), ...fields.aliases])].filter(alias => normalizeName(alias) !== legalName),
     _identifiers: [...new Set(fields.identifiers)],
     ...(fields.dobs.length ? { _dobs: [...new Set(fields.dobs)] } : {}),
@@ -609,5 +609,5 @@ export async function ingestEuOfficialJournal({
   }
   const { current, deletions: settled } = applyDeletions(records, deletions, lists, heldRecords, unread);
   const currentLists = Object.fromEntries(current.map(({ id }) => [id, lists[id]]));
-  return { supplement: { version: EU_OJ_VERSION, fileDate: publishedAt, acts: [...acts].sort(), records: current, deletions: settled, lists: currentLists }, error: unread.length ? 'EU_OJ_ACTS_UNREAD' : null, unread: unread.map(({ celex }) => celex).sort() }; // MENA Monitor: `unread` added
+  return { supplement: { version: EU_OJ_VERSION, fileDate: publishedAt, acts: [...acts].sort(), records: current, deletions: settled, lists: currentLists }, error: unread.length ? 'EU_OJ_ACTS_UNREAD' : null, unread: unread.map(({ celex, title }) => ({ celex, title })).sort((a, b) => a.celex.localeCompare(b.celex)) }; // MENA Monitor: `unread` added
 }

@@ -71,7 +71,7 @@
   const LAYER_INFO = {
     risk:"Shades each country by its overall 1–10 risk score from the MENA scorecards.",
     maritime:"Warnings and incident reports from UKMTO and other maritime authorities.",
-    outages:"Countries where at least a fifth fewer networks than usual have answered from outside for three hours (IODA, Georgia Tech). A shutdown, a power cut and conflict damage look the same. Yemen has too few measured networks.",
+    outages:"Countries where fewer than half of the usual networks have answered from outside for three hours (IODA, Georgia Tech). A shutdown, a power cut and conflict damage look the same. Short cuts, such as those on exam days, are not shown. Yemen has too few measured networks.",
     chokepoints:"Hormuz, Bab el-Mandeb, Suez and other maritime chokepoints with current status.",
     energy:"Oil and LNG terminals and refineries (approximate positions).",
     pipelines:"Major oil and gas pipelines; routes are approximate.",

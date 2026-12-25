@@ -45,6 +45,7 @@ def usual(payload):
     return found
 
 
+# Yanbu is left out: PortWatch has counted no call there since August, while tankers were reported hiding theirs.
 # Ports whose traffic shows cargo leaving the Gulf by another way: inside Hormuz, on the coast outside it, and on the Red Sea. The names
 # shown are ours; the last one is PortWatch's own, checked in case an id is given to another port.
 PORTS_LAYER = LAYER.replace("Daily_Chokepoints_Data", "Daily_Ports_Data")
@@ -52,7 +53,7 @@ PORTS = {
     "port744": ("Jebel Ali", "Inside Hormuz", "Jebel Ali"), "port275": ("Dammam", "Inside Hormuz", "Dammam"), "port2026": ("Hamad", "Inside Hormuz", "Hamad Port"),
     "port1090": ("Ras Laffan", "Inside Hormuz", "Ras Laffan"), "port1341": ("Umm Qasr", "Inside Hormuz", "Umm Qasr"), "port106": ("Bandar Abbas (Shahid Rajaee)", "Inside Hormuz", "Bandar Shahid Rajaee"),
     "port362": ("Fujairah", "Outside Hormuz", "Fujairah"), "port561": ("Khor Fakkan", "Outside Hormuz", "Khor Fakkan"), "port988": ("Sohar", "Outside Hormuz", "Port of Sohar"),
-    "port746": ("Salalah", "Outside Hormuz", "Salalah"), "port518": ("Jeddah", "Red Sea", "Jeddah"), "port570": ("Yanbu", "Red Sea", "Yanbu (King Fahd Port)"),
+    "port746": ("Salalah", "Outside Hormuz", "Salalah"), "port518": ("Jeddah", "Red Sea", "Jeddah"),
 }
 PORTS_WHERE = f"portid IN ({','.join(repr(p) for p in PORTS)})"
 PORTS_URL = PORTS_LAYER + "/query?" + urlencode(dict(f="json", where=PORTS_WHERE, outFields="date,portid,portname,portcalls", orderByFields="date DESC",

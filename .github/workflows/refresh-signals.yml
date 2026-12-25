@@ -48,7 +48,7 @@ jobs:
           python scripts/refresh_portwatch.py
       - name: Measure internet connectivity
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 1
         run: node scripts/connectivity.mjs
       - name: Find ships on a sanctions list near Hormuz
         # Keeps its last answer when the tracker cannot be read.
