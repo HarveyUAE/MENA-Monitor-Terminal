@@ -151,11 +151,11 @@ def ofac_rows(body):
 # Fakkan, was given 65.48E for 56.48E. A position outside the sea in the same notice is not used.
 UKMTO_SEAS = (
     (re.compile(r"\bhormuz\b", re.I), (25, 54.8, 27.6, 57.6)),
-    (re.compile(r"\bgulf of oman\b", re.I), (22, 56, 26.4, 61.8)),
+    (re.compile(r"\bgulf of oman\b", re.I), (22, 56, 26.4, 62)),
     (re.compile(r"\b(?:arabian|persian) gulf\b", re.I), (23.5, 47.5, 30.7, 56.7)),
     (re.compile(r"\bbab[ -]?(?:el|al)[ -]man[dt]\w+", re.I), (11.3, 42, 14.2, 44.8)),
     (re.compile(r"\bred sea\b", re.I), (12.2, 32.2, 30.2, 44)),
-    (re.compile(r"\bgulf of aden\b", re.I), (10.2, 42.8, 16, 53)),
+    (re.compile(r"\bgulf of aden\b", re.I), (10.2, 42.8, 16, 55)),
     (re.compile(r"\barabian sea\b", re.I), (5, 50, 26, 75)),
     (re.compile(r"\b(?:indian ocean|somali\w*)\b", re.I), (-12, 39, 16, 80)),
 )
