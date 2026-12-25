@@ -128,7 +128,7 @@
         `. Last 24 hours: ${all.day.total} (${all.day.inbound} in, ${all.day.outbound} out)` : ""));
     add("hormuz", oil, "Oil out through Hormuz, a low estimate", () => `${millions(oil.current)} barrels a day`, () =>
       `${ships(oil.tankers, "tanker", "tankers")} found to have left. Most large tankers hide their signal, so this is a small part of the oil that moves`, oil?.tankers);
-    add("hormuz", gas, "Gas out through Hormuz, a low estimate", () => `${gas.current.toLocaleString("en-GB")} tonnes a week`, () =>
+    add("hormuz", gas, "Gas out through Hormuz, a low estimate", () => `${(Math.round(gas.current/1000)*1000).toLocaleString("en-GB")} tonnes a week`, () =>
       `LNG and LPG, ${ships(gas.ships, "carrier", "carriers")} found to have left`, gas?.ships);
     add("hormuz", cargo, "Dry cargo through Hormuz", () => `${ships(cargo.current, "ship", "ships")} a week`, () =>
       `Bulk, container and general cargo: at least ${millions(cargo.tonsIn)} tonnes in, ${millions(cargo.tonsOut)} out, as some ships give no size`, cargo?.tonsIn, cargo?.tonsOut);
