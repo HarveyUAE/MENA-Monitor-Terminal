@@ -6,9 +6,9 @@ from fetch_feeds import sports_feature, tag_geo
 NOW = datetime(2026, 12, 25, 18, tzinfo=timezone.utc)
 
 
-def row(title, t, source="Reuters", key=""):
+def row(title, t, source="Reuters", key="", label="global"):
     url = f"https://example.test/{source}/{abs(hash(title + t))}"
-    return dict(title=title, t=t, tag="Conflict", eventKey=key or url, url=url, source=source, label="global", grade="B2")
+    return dict(title=title, t=t, tag="Conflict", eventKey=key or url, url=url, source=source, label=label, grade="B2")
 
 
 def two(first, second, t):
@@ -21,7 +21,7 @@ def titles(rows, country, holds=frozenset()):
 
 def test_a_story_stands_once_on_the_dubai_day_of_its_report():
     rows = [row("Tanker hit by missile off Oman coast near Sohar", "2026-12-23T21:00:00Z"),            # 24 December in Dubai
-            row("Missile hits a tanker off Oman near Sohar", "2026-12-24T22:00:00Z", "Arab News"),
+            row("Missile hits a tanker off Oman near Sohar", "2026-12-24T02:00:00Z", "Arab News"),
             *two("Drone attack hits port at Duqm in Oman", "Duqm port in Oman hit by drone attack", "2026-12-18T09:00:00Z"),    # too old
             *two("Drone attack hits port at Duqm in Oman", "Duqm port in Oman hit by drone attack", "2026-12-26T09:00:00Z")]    # ahead of now
     assert titles(rows, "OM") == {"2026-12-24": ["Tanker hit by missile off Oman coast near Sohar"]}
@@ -67,3 +67,28 @@ def test_kataib_hezbollah_is_iraqi_and_football_is_not_conflict():
         assert tag_geo(name + " commander killed in car attack")[0] == ["IQ"], name
     assert tag_geo("Hezbollah rally in Beirut")[0] == ["LB"]
     assert sports_feature("Al Ain beats Sharjah in ADNOC Pro clash")
+
+
+def test_an_outlet_that_reported_something_else_does_not_vouch_for_a_headline():
+    t = "2026-12-23T10:00:00Z"
+    rows = [row("Two oil tankers hit mines near Khasab, east of Musandam in Oman", t, "Mehr News Agency", "a", "state"),
+            row("Two oil tankers hit by projectiles off Khasab in Oman", "2026-12-23T12:00:00Z", "Arab News", "a"),
+            row("Oil tankers hit by projectiles near Khasab in Oman", "2026-12-23T13:00:00Z", "Reuters", "a")]
+    shown = week.build(dict(items=rows), NOW)["countries"]["OM"]["2026-12-23"]
+    assert [(s["title"], s["outlets"]) for s in shown] == [("Two oil tankers hit by projectiles off Khasab in Oman", 2)]
+
+
+def test_two_agencies_of_one_side_are_one_side():
+    title = "Iran to take UAE’s admission of involvement in attack to UNSC"
+    rows = [row(title, "2026-12-21T09:00:00Z", "Mehr News Agency", label="state"), row(title + " soon", "2026-12-21T10:00:00Z", "IRNA", label="state")]
+    assert not titles(rows, "AE") and not titles(rows, "IR")
+
+
+def test_a_denial_supports_nothing():
+    t = "2026-12-23T10:00:00Z"
+    assert not titles([row("Missile strike hits Muscat airport in Oman", t), row("Oman denies missile strike on Muscat airport", t, "Arab News")], "OM")
+
+
+def test_a_bad_row_does_not_cost_the_file():
+    rows = two("Drone attack hits port at Duqm in Oman", "Duqm port in Oman hit by drone attack", "2026-12-24T09:00:00")   # no zone
+    assert titles([*rows, dict(t=None), dict(title=5, t="2026-12-24", url=None), {}], "OM")
