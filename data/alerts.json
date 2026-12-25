@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-25T17:16:11Z",
+ "generated": "2026-12-25T17:31:17Z",
  "alerts": [
+  {
+   "key": "edb8727c1d",
+   "eventId": "edb8727c1d",
+   "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Khaleej Times"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "speaker": "Kuwait Foreign Ministry",
+    "independentCount": 8,
+    "label": "Attributed to Kuwait Foreign Ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T17:17:00Z",
+   "updated": "2026-12-25T17:29:21Z",
+   "url": "https://english.aawsat.com/node/5356912"
+  },
+  {
+   "key": "9e1cf2a92a",
+   "eventId": "9e1cf2a92a",
+   "title": "Israeli occupation forces arrest three Syrians in Quneitra",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T17:24:31Z",
+   "updated": "2026-12-25T17:24:31Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSjEwQjFyMi1KTHdaZ3k5OXUzRXhMWjQ2MnFMXzZ6T283UllPanJkZnVnZ3p4RDZOaG1VVk1sd1BWeWlsRk9lTk1QcDlyYnNCUGpNWEpMMUVJX2JfUXJmeTh5N1lhSk4wbGJwUHIwM0NaODhfT2xxTjBQdExWUkwtUUZJZjF6ZDdBOVFzbG95OWtsOFd0Zy1HMlBia0RYcFYyZ0ZjMVRQTzJmZjA?oc=5"
+  },
   {
    "key": "52a2952cdf",
    "eventId": "52a2952cdf",
@@ -30,39 +94,6 @@
    "first": "2026-12-25T14:44:14Z",
    "updated": "2026-12-25T17:08:39Z",
    "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-it-neutralized-987-houthi-fighters-in-latest-operations/4171249"
-  },
-  {
-   "key": "edb8727c1d",
-   "eventId": "edb8727c1d",
-   "title": "Kuwait army says intercepting hostile drones",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Khaleej Times"
-    ],
-    "outlets": 9,
-    "origins": 0,
-    "speaker": "Kuwait army",
-    "independentCount": 7,
-    "label": "Attributed to Kuwait army, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T17:17:00Z",
-   "updated": "2026-12-25T16:56:39Z",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPOXBzYTExS09XbFNCTEdFU2k2Z3VRS283R0d3UG1pR0xHU05aUFFEUEJFSElVZ1pPTml3SjB1V3haRmhWNlEyeTRRV3BhbXZNSG5odTA5Yjh5NElfYVZodUc1NEU5WFRBVkNIQ3pQeTNRa3NWVDRUZlBJS1lZcjBQcklSbkl5V2g4RVB6bUdsMXNPT0k?oc=5"
   },
   {
    "key": "2488c3953b",
@@ -392,42 +423,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-25T15:23:38Z",
    "updated": "2026-12-25T15:23:38Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MdVl3RlBZdDVGWWM2WXlBYkpSLTd4WE9fRFVfYnJsTlF1aUsyUDQ5dG4xMWNISzV5UG0yak53NG5FOVN1VlhWWnBrVFFzV2prUXhscA?oc=5"
-  },
-  {
-   "key": "7a31f60ca0",
-   "eventId": "7a31f60ca0",
-   "title": "Israeli forces wound five-year-old Palestinian child during raid near Jerusalem",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:19:22Z",
-   "updated": "2026-12-25T15:19:22Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-forces-wound-five-year-old-palestinian-child-during-raid-near"
   },
   {
    "key": "3d77aac145",
@@ -783,37 +784,6 @@
    "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
   },
   {
-   "key": "a9570c7429",
-   "eventId": "a9570c7429",
-   "title": "Israel plans to aid US blockade of Iran, PM says after Mossad visit – report",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T21:41:01Z",
-   "updated": "2026-12-24T21:41:01Z",
-   "url": "https://www.iranintl.com/en/202612244290"
-  },
-  {
    "key": "c904328fd1",
    "eventId": "c904328fd1",
    "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
@@ -858,17 +828,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 11,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 9,
+    "outlets": 11,
     "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
+    "independentCount": 10,
+    "label": "Corroborated by 10 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -935,6 +905,35 @@
    "first": "2026-12-24T16:54:16Z",
    "updated": "2026-12-24T16:54:16Z",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Dd2xFcTVhejZSeUpoUjI2aGhYOFRuX01WRE1oNVFXN2ZwaEtXTkdNX0RHYm0wMkticEIzLVBqSVV1VVdFRW1pbDRjY3AxdXBTc1ZrWWhGLUptOVpBRUM0aUp6dGt6TzdlWWJSSzk4c1kyUQ?oc=5"
+  },
+  {
+   "key": "0acd1b8a61",
+   "eventId": "0acd1b8a61",
+   "title": "Iran in 2026: A Year Haunted by the January Massacre",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T16:06:08Z",
+   "updated": "2026-12-24T16:06:08Z",
+   "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
   }
  ]
 }
