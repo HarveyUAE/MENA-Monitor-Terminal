@@ -125,9 +125,9 @@ def test_a_story_line_that_no_longer_fits_the_facts_comes_down():
     feed = {"events": [{"key": "k1", "note": {"why": TANKER, "at": WRITTEN}}, {"key": "k2"}],
             "items": [{"eventKey": "k1", "why": TANKER, "whyBy": "ai"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]}
     assert facts.published({}, feed) == [{"where": "story:k1", "key": "why", "t": TANKER, "at": WRITTEN}]
-    facts.mark_notes(feed, store(), NOW)
+    assert facts.mark_notes(feed, store(), NOW) == []
     assert "note" in feed["events"][0]
-    facts.mark_notes(feed, store(conflict(where="story:k1", key="why")), NOW)
+    assert facts.mark_notes(feed, store(conflict(where="story:k1", key="why")), NOW) == ["k1"]
     assert "note" not in feed["events"][0]
     assert feed["items"] == [{"eventKey": "k1"}, {"eventKey": "k1", "why": "Reviewed", "whyBy": "desk"}]
 

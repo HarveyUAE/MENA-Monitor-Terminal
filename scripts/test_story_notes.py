@@ -117,6 +117,8 @@ def test_a_name_that_no_report_mentions_is_refused():
     f = feed()
     check = lambda why: sn.valid_note({"why": why}, f["events"][0], f["items"][:2])
     assert check("Attacks on merchant ships in Hormuz can raise war-risk insurance.")
+    assert check("Attacks in the Arabian Peninsula could raise insurance costs for ships.")
+    assert check("Iran and Hezbollah may respond, which could raise insurance costs for ships.") is None
     assert check("Attacks blamed on Ansar al-Sharia could raise war-risk insurance for ships.") is None
 
 
@@ -138,9 +140,10 @@ def test_rejects_invented_numbers_and_links():
     store = sn.empty_store()
     assert sn.write_notes(feed(), store, FakeModels(bad), NOW) == (0, 2)
     assert set(store["failed"]) == {"aaa1111111", "bbb2222222"}
-    # Not retried before 6 hours, retried after, and given up after two attempts.
+    # Retried every two hours, and given up after three attempts.
     assert sn.write_notes(feed(), store, FakeModels(bad), NOW + timedelta(hours=1)) == (0, 0)
-    assert sn.write_notes(feed(), store, FakeModels(bad), NOW + timedelta(hours=7)) == (0, 2)
+    assert sn.write_notes(feed(), store, FakeModels(bad), NOW + timedelta(hours=2)) == (0, 2)
+    assert sn.write_notes(feed(), store, FakeModels(bad), NOW + timedelta(hours=4)) == (0, 2)
     assert sn.write_notes(feed(), store, FakeModels(bad), NOW + timedelta(hours=14)) == (0, 0)
 
 
@@ -317,3 +320,22 @@ def test_new_instructions_do_not_take_down_the_notes_already_up(monkeypatch):
     assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=7)) == (2, 2)
     assert {n["method"] for n in store["notes"].values()} == {"changed"}
     assert sn.write_notes(feed(), store, FakeModels(), NOW + timedelta(hours=8)) == (0, 0)
+
+
+def test_a_line_the_facts_contradict_is_forgotten_and_does_not_come_back(tmp_path, monkeypatch):
+    import facts
+    path, notes = tmp_path / "feed.json", tmp_path / "story-notes.json"
+    store = sn.empty_store()
+    sn.write_notes(feed(), store, FakeModels(), NOW)
+    notes.write_text(json.dumps(store))
+    path.write_text(json.dumps(feed()))
+    monkeypatch.setattr(sn, "now_utc", lambda: NOW)
+    original = facts.finder
+    monkeypatch.setattr(facts, "finder", lambda *_: lambda where, *__: where == "story:aaa1111111")
+    run = lambda: sn.main(["--feed", str(path), "--notes", str(notes), "--attach-only"])
+    run()
+    monkeypatch.setattr(facts, "finder", original)   # the next list of facts finds nothing to say about it
+    run()
+    first, second = json.loads(path.read_text())["events"]
+    assert "note" not in first and "note" in second
+    assert sn.write_notes(feed(), json.loads(notes.read_text()), FakeModels(), NOW) == (1, 1)   # a new line may be written at once

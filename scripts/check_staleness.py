@@ -403,11 +403,12 @@ def main(now=None):
     # Story notes: the headline job rewrites the file every run, and each line is written again after six hours, so a newest one
     # older than 12 hours means the model step has stopped writing (key, quota or reply checks).
     if (data / "story-notes.json").exists():
-        notes = lambda d: [n.get("at") for n in (d.get("notes") or {}).values() if isinstance(n, dict)] or [d.get("lastWritten")]
+        notes = lambda d: [n.get("at") for n in (d.get("notes") or {}).values() if isinstance(n, dict)] + [d.get("lastWritten")]
         for problem in (check("data/story-notes.json", data / "story-notes.json", ("updated",), feed_limit, now),
                         check("Story notes (newest line)", data / "story-notes.json", (notes,),
                               hours("NOTES_MAX_HOURS", "12"), now)):
-            problems += [problem] if problem else []
+            if problem and not (problem.endswith("no valid timestamp for this check") and credit_checks(data)):   # already explained
+                problems.append(problem)
     for problem in problems:
         print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing')) else 'Stale data: '}{problem}")
     if not problems:
@@ -426,7 +427,7 @@ def repeat_review(report, previous):
     pattern = re.compile(
         r"- (data/desk\.json scenarios\.[\w-]+|source .+? \(data/[\w-]+\.json\)): last updated ([\dT:+.-]+) "
         r"\(\d+ minutes ago, limit (\d+)\)"
-        r"|- AI writing has stopped: .+?first refused ([\dT:+.-]+)\).*"
+        r"|- AI writing(?: has stopped| runs on the backup)?: .+?first (?:refused )?([\dT:+.-]+)\).*"
     )
 
     def identities(body):

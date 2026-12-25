@@ -383,16 +383,18 @@ def apply(desk, store, now, holds=frozenset()):
 
 def mark_notes(feed, store, now, holds=frozenset()):
     """Take down a lead story's "why it matters" line that no longer fits the facts. The publisher's own summary stays, and
-    story_notes.py writes a new line when the story changes or the line falls due."""
-    find = finder(store, now, holds)
+    story_notes.py forgets the stories returned here, so that it writes them a new line."""
+    find, down = finder(store, now, holds), []
     for event in feed.get("events") or []:
         note = event.get("note")
         if isinstance(note, dict) and find(f"story:{event.get('key')}", "why", note.get("at"), note.get("why") or ""):
             event.pop("note")
+            down.append(event["key"])
             for row in feed.get("items") or []:   # its reports carry the same line
                 if row.get("eventKey") == event.get("key") and row.get("whyBy") == "ai":
                     row.pop("why", None)
                     row.pop("whyBy")
+    return down
 
 
 def reversed_since(store, where, written):

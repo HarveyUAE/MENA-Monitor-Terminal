@@ -212,16 +212,17 @@ class Models:
     def available(self):
         return bool(self.openrouter_key or self.gemini_key)
 
-    def _gemini(self, messages, max_tokens, errors, task):
+    def _gemini(self, messages, max_tokens, errors, task, unlike="", light=None):
+        """`light`: False leaves out the light models, True asks only those, None asks all."""
         if self.no_credit:
             errors.append(self.no_credit)
             return None
         tier, effort, seconds, thinking = TASKS[task]
         listed = self.gemini_routine if tier == "routine" else self.gemini_models
-        if tier == "strong" and self.openrouter_key and not self.no_openrouter:   # a strong model there beats a light one here
-            listed = [m for m in listed if "lite" not in m] or listed
+        if light is not None:
+            listed = [m for m in listed if ("lite" in m) is light]
         queue = [(model, "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort)
-                 for model in sorted(listed, key=self.demoted.__contains__)]
+                 for model in sorted(listed, key=lambda m: (m in self.demoted, unlike == f"google/{m}"))]
         waits, standard = list(FLEX_WAITS), False   # `standard`: Flex has been given up for this call
         while queue:
             model, level = queue.pop(0)
@@ -318,7 +319,8 @@ class Models:
                 error = str(failure)
             errors.append(f"OpenRouter {model}: {error}")
             print(f"  {model} {task} failed: {error[:160]}", file=sys.stderr)
-            if re.match(r"HTTP 40[12]\b", error):   # the key or the account, not the model
+            # The key or the account, not the model. A refusal can also come inside a normal reply, as {"code": 402}.
+            if re.match(r"HTTP 40[12]\b", error) or re.search(r"'code': 40[12]\b|key limit|insufficient credits", error, re.I):
                 self.no_openrouter = f"OpenRouter: {error}"
                 print("::warning title=OpenRouter refuses calls::Its key is refused or its credits are used up. Gemini takes over.")
                 ai_usage.out_of_credit(provider="openrouter")
@@ -326,11 +328,13 @@ class Models:
             timed_out = time.monotonic() - started >= 0.9 * allowed
             if error != CUT_OFF and not (timed_out and allowed < full):
                 self._note_failure(model, error, timed_out)
+            if timed_out and self.gemini_key and self.time_left() < 2 * full:
+                return None   # leave time to ask Gemini
         return None
 
     def complete(self, prompt, max_tokens, task, unlike=""):
         """Ask for one reply. `max_tokens` is room for the reply itself; `task` is a key of TASKS. `unlike` names the model whose
-        work is being checked: another company's model is asked first, since a model seldom sees its own mistakes."""
+        work is being checked: another company's model is asked first, or with one key another model, since a model seldom sees its own mistakes."""
         known = self.background if task != "check" else ""   # a check is given the list in its prompt
         messages = [{"role": "system", "content": SYSTEM + known}, {"role": "user", "content": prompt}]
         errors = []
@@ -341,9 +345,13 @@ class Models:
                 print(f"::notice title=Daily AI limit::{self.limited}")
         if self.limited:
             raise NoReply(self.limited)
-        for provider in self.order or (("openrouter", "gemini") if TASKS[task][0] == "routine" else ("gemini", "openrouter")):
-            if provider == "gemini" and self.gemini_key:
-                result = self._gemini(messages, max_tokens, errors, task)
+        strong = TASKS[task][0] == "strong"
+        order = self.order or (["gemini", "openrouter"] if strong else ["openrouter", "gemini"])
+        # For a judgment, a strong model of the backup comes before a light Gemini one, which is asked last.
+        split = strong and self.openrouter_key and "openrouter" in order
+        for provider in [*order, "light"] if split and "gemini" in order else order:
+            if provider in ("gemini", "light") and self.gemini_key:
+                result = self._gemini(messages, max_tokens, errors, task, unlike, provider == "light" if split else None)
             elif provider == "openrouter" and self.openrouter_key:
                 result = self._openrouter(messages, max_tokens, errors, task, unlike)
             else:

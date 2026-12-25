@@ -7,7 +7,7 @@ theatre and topic. A model is asked only for what neither can give: why the stor
 Runs inside the headline job (every 15 minutes) after wire collection. A line is written again when what it rests on changes:
 the lead headline, the publisher's summary, the severity, a correction or an official report. Another outlet repeating the story
 does not count. A line is also rewritten after REWRITE_AFTER and taken down after EXPIRE_AFTER, so none outlives the news by long.
-Failures back off for six hours and are retried once per revision. A hold withdraws all generated notes.
+Failures back off for two hours and are retried twice per revision. A hold withdraws all generated notes.
 
 Code rejects figures missing from the underlying text. It does not establish that the model read a source correctly.
 Without a model key the run only re-attaches cached notes. A failed model call never stops the wire.
@@ -36,9 +36,9 @@ MAX_CALLS = 2           # model calls per run
 BUDGET_SECONDS = 90     # stop starting new calls after this, so the last one has 90 of the step's 190 seconds
 REWRITE_AFTER = timedelta(hours=6)
 EXPIRE_AFTER = timedelta(hours=9)
-RETRY_AFTER = timedelta(hours=6)
+RETRY_AFTER = timedelta(hours=2)
 NO_REPLY_RETRY = timedelta(hours=1)   # no model answered, which says nothing about the story
-MAX_ATTEMPTS = 2
+MAX_ATTEMPTS = 3
 REPORTS_PER_STORY = 4
 WHY_CHARS = (30, 300)
 AMENDS = re.compile(r"\b(?:correct(?:s|ed|ion)|retract\w*|den(?:y|ies|ied)|(?:was|were) not (?:struck|hit|attacked)|UPDATE 0\d+)\b", re.I)   # UKMTO numbers its updates 001
@@ -241,13 +241,20 @@ def story_block(sid, event, reports):
     return "\n".join(lines)
 
 
+# The daily brief's rule lets a text use any common regional name. A line on one story may not bring in a party its reports lack.
+PARTIES = {"iran": "iran|tehran|irgc", "houthi": "houthi|ansar allah|yemen", "hezbollah": "hezbollah|hizbullah", "hamas": "hamas",
+           "israel": "israel|idf|netanyahu", "russia": "russia|moscow|kremlin", "china": "china|chinese|beijing"}
+
+
 def strange_names(text, reports, summary):
-    """Names in the line that none of its reports mention, by the rule the daily brief uses."""
+    """Names in the line that none of its reports mention."""
     from deep_brief import WORLD, problems
     rows = [{"title": row.get("title") or "", "note": report_text(row, summary), "publisher": row.get("source") or "",
              "publishedAt": row.get("t") or "", "url": row["url"], "grade": row.get("grade") or "", "state": False} for row in reports]
     text = text[:1].lower() + text[1:]   # a sentence's first word is not a name for being capitalised
-    return [p for p in problems(text, list(range(len(rows))), rows, WORLD) if p.startswith("names")]
+    said = " ".join(row["note"] for row in rows).casefold()
+    parties = [name for name, forms in PARTIES.items() if re.search(rf"\b{name}", text, re.I) and not re.search(rf"\b(?:{forms})", said)]
+    return parties + [p for p in problems(text, list(range(len(rows))), rows, WORLD) if p.startswith("names")]
 
 
 def valid_note(raw, event, reports):
@@ -361,7 +368,9 @@ def main(argv=None):
         models.background = facts.block(facts.load(Path(args.feed).parent, now))
         written, attempted = write_notes(feed, store, models, now)
     attached = attach(feed, store)
-    facts.mark_notes(feed, known, now, held_news_urls())
+    # Forgotten as well as hidden: the next comparison sees only what is published, so it would not find the line again.
+    for key in facts.mark_notes(feed, known, now, held_news_urls()):
+        store["notes"].pop(key, None)
     store["updated"] = iso(now)
     if written:
         store["lastWritten"] = iso(now)   # expired lines are dropped, so the staleness check needs this

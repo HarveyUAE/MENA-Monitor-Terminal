@@ -164,7 +164,7 @@ def test_routine_work_goes_to_a_cheap_model_and_judgments_to_a_strong_one(monkey
 def test_each_tier_falls_back_across_companies(monkeypatch):
     sent = answering(monkeypatch, lambda model: "HTTP 400: not a valid model ID")
     for task, order in (("note", ["openai/gpt-6-luna", "anthropic/claude-haiku-5.5", "gemini-3.5-flash-lite", "gemini-flash-latest"]),
-                        ("judgment", ["gemini-helium", "gemini-flash-latest", "anthropic/claude-sonnet-5.6", "openai/gpt-6.1-sol"])):
+                        ("judgment", ["gemini-helium", "gemini-flash-latest", "anthropic/claude-sonnet-5.6", "openai/gpt-6.1-sol", "gemini-3.5-flash-lite"])):
         sent.clear()
         with pytest.raises(ai_drafts.NoReply):
             ai_drafts.Models(BOTH).complete("a", 100, task)
@@ -181,6 +181,32 @@ def test_a_check_is_made_by_another_company_than_the_writer(monkeypatch):
     models = ai_drafts.Models(BOTH)
     assert models.complete("a", 10, "check", unlike="openai/gpt-6-luna-20260922")[1] == "anthropic/claude-haiku-5.5"
     assert models.complete("a", 10, "check", unlike="anthropic/claude-haiku-5.5")[1] == "openai/gpt-6-luna"
+    alone = ai_drafts.Models({"AI_FLEX": "off", "GEMINI_API_KEY": "g"})   # with one key, at least another model
+    assert alone.complete("a", 10, "check", unlike="google/gemini-3.5-flash-lite")[1] == "google/gemini-flash-latest"
+
+
+@pytest.mark.parametrize("refusal", ["{'message': 'Insufficient credits', 'code': 402}", "HTTP 403: Key limit exceeded"])
+def test_other_forms_of_an_openrouter_refusal(monkeypatch, refusal):
+    sent = answering(monkeypatch, lambda model: refusal if "/" in model else None)
+    models = ai_drafts.Models(BOTH)
+    models.complete("a", 10, "note")
+    assert models.no_openrouter and [p["model"] for p in sent] == ["openai/gpt-6-luna", "gemini-3.5-flash-lite"]
+
+
+def test_a_slow_first_provider_leaves_time_for_the_second(monkeypatch):
+    clock, asked = [1000.0], []
+
+    def fake_post(url, payload, headers, timeout=90):
+        asked.append(payload["model"])
+        if "/" in payload["model"]:
+            clock[0] += timeout
+            raise DraftError("TimeoutError: slow")
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setattr(ai_drafts.time, "monotonic", lambda: clock[0])
+    assert ai_drafts.Models({**BOTH, "AI_BUDGET_SECONDS": "190"}).complete("a", 10, "note")[1] == "google/gemini-3.5-flash-lite"
+    assert asked == ["openai/gpt-6-luna", "gemini-3.5-flash-lite"]
 
 
 def test_a_refused_openrouter_account_is_asked_once_and_reported(monkeypatch, tmp_path):

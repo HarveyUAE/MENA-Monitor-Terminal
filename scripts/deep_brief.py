@@ -65,7 +65,7 @@ Ukraine London Brussels America American Africa African Mediterranean Israel Isr
 Turkish Egypt Egyptian Sudan Libya Yemen Syria Lebanon Jordan Houthi Houthis Hormuz Mandeb Bab Suez Red Sea Strait OPEC
 Brent LNG US UN EU GCC IMF Fed Treasury Congress Security Council Western Global Hezbollah IRGC NATO Sahel Levant Horn Eastern Northern Southern
 Atlantic Cape Hope Basra Yanbu Fujairah Jazan Gaza West Bank Palestinian Palestinians Kurdish Syrian Lebanese Yemeni Omani
-Kuwaiti Qatari Emirati Bahraini Jordanian Libyan Tunisian Algerian Moroccan Ethiopian Somali High Direct Foreign Cooperation""".split())
+Kuwaiti Qatari Emirati Bahraini Jordanian Libyan Tunisian Algerian Moroccan Ethiopian Somali High Direct Foreign Cooperation Peninsula Province""".split())
 # Full forms of names the reports shorten, titles and dates. They identify nothing new, so a line may use them.
 TITLES = frozenset("""United States Nations Emirates Kingdom Arab Islamic Revolutionary Guard Guards Corps Navy Strait Gulf
 Arabian Persian Prime Minister President Foreign Defence Defense Interior Finance Ministry Department Homeland Security

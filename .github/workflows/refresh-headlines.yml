@@ -104,6 +104,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
           AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
+          AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
           GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
@@ -135,6 +136,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
           AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
+          AI_PROVIDERS: ${{ vars.AI_PROVIDERS }}
           GEMINI_ROUTINE_MODELS: ${{ vars.GEMINI_ROUTINE_MODELS }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
