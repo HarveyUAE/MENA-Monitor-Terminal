@@ -1,6 +1,42 @@
 {
- "generated": "2026-12-25T16:46:19Z",
+ "generated": "2026-12-25T17:01:10Z",
  "alerts": [
+  {
+   "key": "1e949364b3",
+   "eventId": "1e949364b3",
+   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "OM",
+    "IN",
+    "KW",
+    "IQ",
+    "IR",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 15,
+    "origins": 0,
+    "independentCount": 13,
+    "label": "Corroborated by 13 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T12:39:54Z",
+   "updated": "2026-12-25T16:56:39Z",
+   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
+  },
   {
    "key": "2488c3953b",
    "eventId": "2488c3953b",
@@ -186,6 +222,37 @@
    "first": "2026-12-25T16:15:09Z",
    "updated": "2026-12-25T16:15:09Z",
    "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-abduct-3-people-in-southern-syria-state-media-report/4171218"
+  },
+  {
+   "key": "dd00075c0b",
+   "eventId": "dd00075c0b",
+   "title": "Syria, Russia hold talks on future of Moscow's military presence",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T15:58:56Z",
+   "updated": "2026-12-25T15:58:56Z",
+   "url": "https://www.newarab.com/news/syria-russia-hold-talks-future-moscows-military-presence"
   },
   {
    "key": "971bc081cd",
@@ -428,38 +495,6 @@
    "first": "2026-12-25T15:02:24Z",
    "updated": "2026-12-25T15:02:24Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709"
-  },
-  {
-   "key": "70e4559514",
-   "eventId": "70e4559514",
-   "title": "Iraqi army says seized 74 ISIS rockets in Salahaddin province",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iraqi army",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:00:16Z",
-   "updated": "2026-12-25T15:00:16Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PX005MVFPUXVwRnd0UTNGVHJ3X3pBZERrWWFDQm5DR2IwVmJzNFFGY2hsVk1DQVB0eEV1bVZ1dGMyQXVhZXpOY3ROemFKYUp5SkFYbjlHc1F6S1dra0pkNlFGdw?oc=5"
   },
   {
    "key": "1868225598",
@@ -747,42 +782,6 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
   },
   {
-   "key": "1e949364b3",
-   "eventId": "1e949364b3",
-   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "IN",
-    "IR",
-    "AE",
-    "IQ",
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 11,
-    "origins": 0,
-    "independentCount": 10,
-    "label": "Corroborated by 10 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T12:39:54Z",
-   "updated": "2026-12-25T09:14:12Z",
-   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
-  },
-  {
    "key": "0c5d323891",
    "eventId": "0c5d323891",
    "title": "UAE strongly condemns bombing in Syria that killed 3 people",
@@ -876,36 +875,6 @@
    "url": "https://yemenonline.info/gulf-news/14987"
   },
   {
-   "key": "ceda602fd5",
-   "eventId": "ceda602fd5",
-   "title": "Israel attacks industrial facility and residential building in Gaza City",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T20:47:44Z",
-   "updated": "2026-12-24T20:47:44Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-attacks-target-industrial-facility-and-residential-building-gaza"
-  },
-  {
    "key": "5298cf639b",
    "eventId": "b458280f0b",
    "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
@@ -938,6 +907,35 @@
    "first": "2026-12-22T19:37:33Z",
    "updated": "2026-12-24T20:14:08Z",
    "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
+  },
+  {
+   "key": "8b9bfddda3",
+   "eventId": "8b9bfddda3",
+   "title": "Al Ain beats Sharjah in ADNOC Pro clash",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T20:13:27Z",
+   "updated": "2026-12-24T20:13:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DMHYzTlVpeXUxRlFLdmFxal9XeGZiNHJLMHlaU3RMSWwwQjNMcnpnUkpsMGlCOVJlTmtHSWNpNm5tUjZ0dElyV2pKeFQtQWRKQThrbVhNR1g5eWc?oc=5"
   }
  ]
 }
