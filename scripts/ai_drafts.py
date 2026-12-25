@@ -332,6 +332,12 @@ class Models:
                 return None   # leave time to ask Gemini
         return None
 
+    def no_account(self):
+        """This run asked, and every account it has refused it for credit or its key. The hourly staleness check reports that with what
+        to do, so the run says so and stays green. It goes by this run only: a crash, a timeout or a bad reply is still a failure."""
+        accounts = [refused for key, refused in ((self.gemini_key, self.no_credit), (self.openrouter_key, self.no_openrouter)) if key]
+        return bool(self.calls and not self.answered and accounts and all(accounts))
+
     def complete(self, prompt, max_tokens, task, unlike=""):
         """Ask for one reply. `max_tokens` is room for the reply itself; `task` is a key of TASKS. `unlike` names the model whose
         work is being checked: another company's model is asked first, or with one key another model, since a model seldom sees its own mistakes."""
@@ -1548,15 +1554,15 @@ def withdraw_held_drafts(data_dir, holds):
     return withdrawn
 
 
-def exit_code(attempted, produced, limited=False):
+def exit_code(attempted, produced, limited=False, no_account=False):
     """Non-zero only when drafts were attempted and none was usable (partial failure stays green). Reaching the daily limit on
     spending is a pause, not a failure."""
     if limited and not produced:
         print("Drafts wait: the daily AI limit is reached.")
         return 0
     if attempted and not produced:
-        if reason := ai_usage.stopped():
-            print(f"::warning::{reason}")
+        if no_account:
+            print("::warning::No drafts: every AI account refused this run.")
             return 0
         print(f"::error::Open-model drafts: 0 of {attempted} attempted drafts were usable", file=sys.stderr)
         return 1
@@ -1587,6 +1593,7 @@ def main():
     # A run fails only when it tried to draft something and produced nothing usable.
     # Partial success exits 0 so the drafts that did work are still published.
     attempted = produced = 0
+    broken = False   # something other than an account failed
     holds = held_news_urls()
     try:
         status = update_insights(ROOT / "data" / "ai-insights.json", feed, situation, models, now,
@@ -1597,10 +1604,11 @@ def main():
             produced += 1
     except (DraftError, OSError, ValueError) as error:
         attempted += 1
+        broken = not isinstance(error, NoReply)
         print(f"Dashboard insights skipped: {error}", file=sys.stderr)
     if args.insights_only:
         print(f"Model calls: {models.calls}")
-        return exit_code(attempted, produced, models.limited)
+        return exit_code(attempted, produced, models.limited, models.no_account() and not broken)
     store_path = ROOT / "data" / "situation-assessments.json"
     store, written, pending, failures = update_assessments(
         situation, load_json(store_path, {}), models, now, args.max_events,
@@ -1632,7 +1640,7 @@ def main():
         attempted += 1
         print(f"Brief failed: {error}", file=sys.stderr)
     print(f"Model calls: {models.calls}")
-    return exit_code(attempted, produced, models.limited)
+    return exit_code(attempted, produced, models.limited, models.no_account() and not broken)
 
 
 if __name__ == "__main__":

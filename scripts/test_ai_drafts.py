@@ -548,7 +548,6 @@ def run_main(monkeypatch, tmp_path, insights, assessments, brief, argv=("ai_draf
 
 
 def test_exit_is_nonzero_only_when_nothing_attempted_was_usable(monkeypatch, tmp_path):
-    monkeypatch.setattr("ai_usage.stopped", lambda *a: "")
     ok_store = ({"version": 1, "entries": {}}, 2, 2, [])
     none_store = ({"version": 1, "entries": {}}, 0, 3, ["e1: Draft failed validation"])
     idle_store = ({"version": 1, "entries": {}}, 0, 0, [])

@@ -192,6 +192,5 @@ jobs:
       - name: Report missed assessment after publishing the wire
         if: steps.risk.outcome == 'failure'
         run: |
-          if python scripts/ai_usage.py stopped; then exit 0; fi  # only credit is missing; the staleness check says so
           echo "::error::Assessment incomplete. The next headline cycle will retry outstanding reviews."
           exit 1

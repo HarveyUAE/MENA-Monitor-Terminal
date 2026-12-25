@@ -60,17 +60,6 @@ def out_of_credit(now=None, provider="gemini"):
     edit(change, now)
 
 
-def stopped(data=ROOT / "data"):
-    """Why no AI text can be written, when that is only an account without credit, else "". The hourly staleness check reports it
-    with what to do, so the jobs that meet it say so and stay green: a red run then means something is broken."""
-    try:
-        from check_staleness import credit_checks
-        return next((line for line in credit_checks(Path(data)) if line.startswith("AI writing has stopped")), "")
-    except Exception as error:
-        print(f"  credit state not read: {type(error).__name__}", file=sys.stderr)
-        return ""
-
-
 def record(task, model, tier, usage, now=None):
     def change(store, now):
         refused, replied = STATE["openrouter" if tier == "openrouter" else "gemini"]
@@ -153,10 +142,6 @@ def totals(folder, since):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["stopped"]:   # for the workflows: 0 when only credit is missing
-        reason = stopped()
-        print(f"::warning::{reason}" if reason else "AI accounts answer.")
-        sys.exit(0 if reason else 1)
     week = (datetime.now(timezone.utc) - timedelta(days=6)).strftime("%Y-%m-%d")
     print(f"Since {week}\n{'script':20}{'work':10}{'model':26}{'tier':10}{'calls':>7}{'in':>12}{'out':>12}")
     for (script, task, model, tier), n in sorted(totals(ROOT / "data/ai-usage", week).items(), key=lambda x: -x[1]["out"]):
