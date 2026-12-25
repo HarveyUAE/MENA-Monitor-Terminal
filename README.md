@@ -276,3 +276,26 @@ Use `python scripts/claim_review_packet.py data/feed.json --retrieve` to prepare
 The refresh records a timestamped numerator and denominator for each 15-minute Dubai-time slot in `data/evidence-quality.json`, matching the headline dispatch schedule. If multiple healthy checks finish in one slot, the latest supplies its measurement. The ledger reports each day's latest and lowest observed coverage, sample count, missed and pending slots, and share of scheduled measurements meeting the target. A day meets the target after it closes if its latest reading and at least 80% of its scheduled readings each have approved updates for eight of ten ranked events. The release coverage gate requires seven closed, contiguous Dubai days with observations and at least 80% of all scheduled readings meeting the target. Counts for reviewed updates are stored separately. Legacy opening-only aggregates cannot satisfy the timestamped gate. `python scripts/evidence_quality.py SNAPSHOT [SNAPSHOT ...]` selects up to 100 unique event revisions across theatre and publication outcome for independent factual scoring.
 
 Evaluate the independent scoring results with `python scripts/editorial_gate.py REVIEW_RESULTS.json data/evidence-quality.json`. In the version 1 review input, each case has a unique evidence revision, a reviewer-completed flag named `reviewed` and an outcome of `published` or `headline-only`. For a published case, enter each clause's support decision as `supported`, `unsupported` or `uncertain`, and one citation resolution boolean per cited source. Enter a `falseOmission` boolean for headline-only cases. Record critical error codes under `critical`. The command scores the 100-case, 98% support, citation and critical-error requirements separately from the seven-day coverage result. It does not publish material or substitute for the reader study.
+
+## Calling ChatGPT or Claude from GitHub
+
+[`ai-handoff.yml`](.github/workflows/ai-handoff.yml) lets ChatGPT and Claude work together on issues and pull requests here. The rules are in [`scripts/ai_handoff.mjs`](scripts/ai_handoff.mjs).
+
+| What happens | Who answers |
+|---|---|
+| A comment has a line starting `/chatgpt` or `/claude`, then a question | That AI |
+| A comment has a line starting `/both` | ChatGPT, then Claude, who reads ChatGPT's answer first |
+| A pull request opens from a `chatgpt/` branch | Claude reviews it |
+| A pull request opens from a `claude/` branch | ChatGPT reviews it |
+
+New commits do not start another review. Ask for one with a comment, such as `/chatgpt check the two fixes`.
+
+Only the repository owner's comments count, and only branches in this repository. Comments by anyone else are never shown to the models. Both AIs can only read files: they cannot run code, push, merge or approve. An automatic reply cannot call the next AI, so there is no loop.
+
+| Secret | For |
+|---|---|
+| `OPENAI_API_KEY` | ChatGPT. Billed by OpenAI per use, apart from a ChatGPT subscription |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Claude, on a Claude subscription. Made with `claude setup-token` |
+| `ANTHROPIC_API_KEY` | Claude, billed per use. Used only without the token above |
+
+An AI with no secret is skipped, and a comment that calls it gets a reply saying so. The repository variable `HANDOFF_CHATGPT_MODEL` sets ChatGPT's model.
