@@ -147,6 +147,7 @@ def test_the_alert_says_which_account_refuses_and_whether_the_other_answers(tmp_
 
 def test_no_account_goes_by_this_run_only():
     models = Models.__new__(Models)
+    models.openai_key, models.no_openai, models.order = "", "", []
     models.gemini_key, models.openrouter_key, models.no_credit, models.no_openrouter, models.calls, models.answered = "k", "", "402", "", 1, 0
     assert models.no_account()
     for change in ({"answered": 1}, {"calls": 0}, {"no_credit": ""}, {"openrouter_key": "k"}):
@@ -154,3 +155,7 @@ def test_no_account_goes_by_this_run_only():
         models.__dict__.update(change)
         assert not models.no_account(), change
         models.__dict__ = kept
+    models.openai_key = "k"                      # it has not refused
+    assert not models.no_account()
+    models.order = ["gemini", "openrouter"]      # but AI_PROVIDERS leaves it out
+    assert models.no_account()

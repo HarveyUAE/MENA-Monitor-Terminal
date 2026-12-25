@@ -4,10 +4,11 @@
 Runs in GitHub Actions. The API keys stay in repository secrets and never reach the browser.
 
 Two tiers of model, set by the kind of work (TASKS):
-  - routine work, small and frequent: a cheap model on OpenRouter (OPENROUTER_API_KEY), then a small Gemini model.
-  - strong work, the few long judgments: Gemini (GEMINI_API_KEY), then a strong model on OpenRouter.
-Either key alone is enough. Repository variables change the lists: AI_ROUTINE_MODELS and AI_STRONG_MODELS for OpenRouter,
-GEMINI_ROUTINE_MODELS and GEMINI_MODELS for Gemini, each a comma-separated list in the order to try.
+  - routine work, small and frequent: a cheap OpenAI model (OPENAI_API_KEY), then OpenRouter (OPENROUTER_API_KEY), then a small Gemini model.
+  - strong work, the few long judgments: Gemini (GEMINI_API_KEY), then OpenAI, then a strong model on OpenRouter.
+Any one key is enough. Repository variables change the lists: OPENAI_ROUTINE_MODELS and OPENAI_STRONG_MODELS for OpenAI,
+AI_ROUTINE_MODELS and AI_STRONG_MODELS for OpenRouter, GEMINI_ROUTINE_MODELS and GEMINI_MODELS for Gemini, each a
+comma-separated list in the order to try.
 
 Citations must point at real reports and text is length-limited. Situation drafts carry an
 evidence version. The dashboard insights have a short expiry.
@@ -36,6 +37,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # OpenRouter models, tried in order, each from another company so that one outage or price change does not stop the desk.
 ROUTINE_MODELS = ("openai/gpt-6-luna", "anthropic/claude-haiku-5.5")
 STRONG_MODELS = ("anthropic/claude-sonnet-5.6", "openai/gpt-6.1-sol")
+# OpenAI's own API. The backup for strong work is the cheap model too, so that a Gemini outage cannot drain the account.
+OPENAI_ROUTINE_MODELS = OPENAI_STRONG_MODELS = ("gpt-6-luna",)
+OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 # Gemini models tried in order.
@@ -178,14 +182,17 @@ class Models:
     """
 
     def __init__(self, env=os.environ):
+        self.openai_key = env.get("OPENAI_API_KEY", "").strip()
         self.openrouter_key = env.get("OPENROUTER_API_KEY", "").strip()
         self.gemini_key = env.get("GEMINI_API_KEY", "").strip()
         listed = lambda name, default: [m.strip() for m in env.get(name, "").split(",") if m.strip()] or list(default)
         self.routine_models = listed("AI_ROUTINE_MODELS", ROUTINE_MODELS)
         self.strong_models = listed("AI_STRONG_MODELS", STRONG_MODELS)
+        self.openai_routine = listed("OPENAI_ROUTINE_MODELS", OPENAI_ROUTINE_MODELS)
+        self.openai_strong = listed("OPENAI_STRONG_MODELS", OPENAI_STRONG_MODELS)
         self.gemini_routine = listed("GEMINI_ROUTINE_MODELS", GEMINI_ROUTINE_MODELS)
         self.gemini_models = listed("GEMINI_MODELS", listed("GEMINI_MODEL", DEFAULT_GEMINI_MODELS))
-        self.order = [p for p in map(str.lower, listed("AI_PROVIDERS", ())) if p in ("gemini", "openrouter")]
+        self.order = [p for p in map(str.lower, listed("AI_PROVIDERS", ())) if p in ("gemini", "openai", "openrouter")]
         self.calls = self.answered = 0
         self.timeout = 90
         self.background = ""   # facts.block(): given to every writer, so that texts written apart agree
@@ -195,6 +202,8 @@ class Models:
         self.limited = ""     # the daily limit on spending was reached
         self.no_credit = ""   # the Gemini account has run out: no model of it will answer in this run
         self.no_openrouter = ""   # the same for OpenRouter, or its key is refused
+        self.no_openai = ""       # the same for OpenAI
+        self.hurry = False        # OpenAI used up a call's time: this call goes on to Gemini, not to the same model on OpenRouter
         self.demoted = set()
         budget = env.get("AI_BUDGET_SECONDS", "").strip()
         self.deadline = time.monotonic() + float(budget) if budget else None
@@ -210,7 +219,7 @@ class Models:
 
     @property
     def available(self):
-        return bool(self.openrouter_key or self.gemini_key)
+        return bool(self.openai_key or self.openrouter_key or self.gemini_key)
 
     def _gemini(self, messages, max_tokens, errors, task, unlike="", light=None):
         """`light`: False leaves out the light models, True asks only those, None asks all."""
@@ -322,7 +331,7 @@ class Models:
             # The key or the account, not the model. A refusal can also come inside a normal reply, as {"code": 402}.
             if re.match(r"HTTP 40[12]\b", error) or re.search(r"'code': 40[12]\b|key limit|insufficient credits", error, re.I):
                 self.no_openrouter = f"OpenRouter: {error}"
-                print("::warning title=OpenRouter refuses calls::Its key is refused or its credits are used up. Gemini takes over.")
+                print("::warning title=OpenRouter refuses calls::Its key is refused or its credits are used up. The other providers take over.")
                 ai_usage.out_of_credit(provider="openrouter")
                 return None
             timed_out = time.monotonic() - started >= 0.9 * allowed
@@ -332,10 +341,57 @@ class Models:
                 return None   # leave time to ask Gemini
         return None
 
+    def _openai(self, messages, max_tokens, errors, task):
+        if self.no_openai:
+            errors.append(self.no_openai)
+            return None
+        tier, effort, seconds, thinking = TASKS[task]
+        listed = self.openai_routine if tier == "routine" else self.openai_strong
+        level = "high" if effort == "xhigh" else effort
+        for model in sorted(listed, key=lambda m: m in self.demoted):
+            full = max(self.timeout, seconds)
+            allowed = self._time_for(full)
+            # GPT-6 refuses max_tokens and any temperature but its own.
+            payload = {"model": model, "messages": messages, "reasoning_effort": level,
+                       "max_completion_tokens": min(max_tokens + thinking, MAX_OUTPUT)}
+            started = time.monotonic()
+            try:
+                self.calls += 1
+                data = post_json(OPENAI_URL, payload, {"Authorization": f"Bearer {self.openai_key}"}, timeout=allowed)
+                name = f"openai/{data.get('model') or model}"   # as OpenRouter names it, for the price list and family_of
+                ai_usage.record(task, name, "openai", data.get("usage"))
+                text, _ = reply_text(data)
+                if text.strip():
+                    self.failures.pop(model, None)
+                    usage = data.get("usage") or {}
+                    print(f"  openai {model} {task} effort={level} {time.monotonic() - started:.0f}s tokens "
+                          f"in={usage.get('prompt_tokens')} total={usage.get('total_tokens')}", file=sys.stderr)
+                    return text, name
+                error = "empty reply"
+            except DraftError as failure:
+                error = str(failure)
+            errors.append(f"OpenAI {model}: {error}")
+            print(f"  openai {model} {task} failed: {error[:160]}", file=sys.stderr)
+            # OpenAI says that an account is out of credit with HTTP 429, the code it also uses for "too fast".
+            if re.match(r"HTTP 40[12]\b", error) or re.search(r"insufficient_quota|exceeded your current quota|billing_hard_limit", error, re.I):
+                self.no_openai = f"OpenAI: {error}"
+                print("::warning title=OpenAI refuses calls::Its key is refused or its credit is used up. The other providers take over.")
+                ai_usage.out_of_credit(provider="openai")
+                return None
+            timed_out = time.monotonic() - started >= 0.9 * allowed
+            if error != CUT_OFF and not (timed_out and allowed < full):
+                self._note_failure(model, error, timed_out)
+            if timed_out and self.gemini_key and not self.no_credit and self.time_left() < 2 * full:
+                self.hurry = True   # leave time to ask Gemini
+                return None
+        return None
+
     def no_account(self):
         """This run asked, and every account it has refused it for credit or its key. The hourly staleness check reports that with what
         to do, so the run says so and stays green. It goes by this run only: a crash, a timeout or a bad reply is still a failure."""
-        accounts = [refused for key, refused in ((self.gemini_key, self.no_credit), (self.openrouter_key, self.no_openrouter)) if key]
+        accounts = [refused for name, key, refused in (
+            ("gemini", self.gemini_key, self.no_credit), ("openai", self.openai_key, self.no_openai),
+            ("openrouter", self.openrouter_key, self.no_openrouter)) if key and (not self.order or name in self.order)]
         return bool(self.calls and not self.answered and accounts and all(accounts))
 
     def complete(self, prompt, max_tokens, task, unlike=""):
@@ -352,13 +408,20 @@ class Models:
         if self.limited:
             raise NoReply(self.limited)
         strong = TASKS[task][0] == "strong"
-        order = self.order or (["gemini", "openrouter"] if strong else ["openrouter", "gemini"])
+        order = self.order or (["gemini", "openai", "openrouter"] if strong else ["openai", "openrouter", "gemini"])
+        own_work = unlike and family_of(unlike) == "openai"   # OpenAI does not check its own work while another company can
+        listed = self.openai_strong if strong else self.openai_routine
+        if own_work or self.demoted.issuperset(listed):       # or it is failing in this run, so the others go first
+            order = sorted(order, key=lambda p: p == "openai")
         # For a judgment, a strong model of the backup comes before a light Gemini one, which is asked last.
-        split = strong and self.openrouter_key and "openrouter" in order
+        split = strong and bool(self.openai_key and "openai" in order or self.openrouter_key and "openrouter" in order)
+        self.hurry = False
         for provider in [*order, "light"] if split and "gemini" in order else order:
             if provider in ("gemini", "light") and self.gemini_key:
                 result = self._gemini(messages, max_tokens, errors, task, unlike, provider == "light" if split else None)
-            elif provider == "openrouter" and self.openrouter_key:
+            elif provider == "openai" and self.openai_key:
+                result = self._openai(messages, max_tokens, errors, task)
+            elif provider == "openrouter" and self.openrouter_key and not self.hurry:
                 result = self._openrouter(messages, max_tokens, errors, task, unlike)
             else:
                 continue
@@ -1583,7 +1646,7 @@ def main():
         print(f"Withdrew {name}: it cites a held URL.")
     models = Models()
     if not models.available:
-        print("No OPENROUTER_API_KEY or GEMINI_API_KEY set; skipping open-model drafts.")
+        print("No OPENAI_API_KEY, OPENROUTER_API_KEY or GEMINI_API_KEY set; skipping open-model drafts.")
         return 0
     now = now_utc()
     import facts

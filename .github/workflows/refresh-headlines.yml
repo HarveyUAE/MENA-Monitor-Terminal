@@ -102,6 +102,9 @@ jobs:
         env:
           AI_BUDGET_SECONDS: "190"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_STRONG_MODELS: ${{ vars.OPENAI_STRONG_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
           AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
@@ -133,6 +136,9 @@ jobs:
         continue-on-error: true
         env:
           AI_BUDGET_SECONDS: "640"  # below the time limit: a stopped step loses unsaved work
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_STRONG_MODELS: ${{ vars.OPENAI_STRONG_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}

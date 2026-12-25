@@ -198,12 +198,12 @@ The site uses as little AI as it can. Code collects, sorts and ranks the news, p
 
 | Tier | Work | Order tried |
 |---|---|---|
-| Routine: small, frequent jobs | One line on why each of the 12 leading stories matters; the insight cards; event assessments; comparing published texts with the fact list; second readings | OpenRouter: `openai/gpt-6-luna`, `anthropic/claude-haiku-5.5`; then Gemini: `gemini-3.5-flash-lite`, `gemini-flash-latest` |
-| Strong: a few long judgments | The daily brief, theatre levels, country scores and profiles, chokepoints, scenario odds, the list of facts | Gemini: `gemini-helium`, `gemini-flash-latest`; then OpenRouter: `anthropic/claude-sonnet-5.6`, `openai/gpt-6.1-sol` |
+| Routine: small, frequent jobs | One line on why each of the 12 leading stories matters; the insight cards; event assessments; comparing published texts with the fact list; second readings | OpenAI: `gpt-6-luna`; then OpenRouter: `openai/gpt-6-luna`, `anthropic/claude-haiku-5.5`; then Gemini: `gemini-3.5-flash-lite`, `gemini-flash-latest` |
+| Strong: a few long judgments | The daily brief, theatre levels, country scores and profiles, chokepoints, scenario odds, the list of facts | Gemini: `gemini-helium`, `gemini-flash-latest`; then OpenAI: `gpt-6-luna`; then OpenRouter: `anthropic/claude-sonnet-5.6`, `openai/gpt-6.1-sol` |
 
-Either key alone is enough. A finding that a published text is wrong is confirmed by another company's model when both are available. A story's line is written again when its lead, summary, severity, a correction or an official report changes, or after six hours, and comes down after nine. The design follows World Monitor's: rules first, a cheap model for bounded jobs, one shared text for all readers.
+Any one key is enough, and a provider without a key is skipped. A finding that a published text is wrong is confirmed by another company's model when both are available. A story's line is written again when its lead, summary, severity, a correction or an official report changes, or after six hours, and comes down after nine. The design follows World Monitor's: rules first, a cheap model for bounded jobs, one shared text for all readers.
 
-**Daily limit.** When the day's estimated spending on both accounts reaches `AI_DAILY_USD` (UTC day), new AI work waits until midnight UTC. The small jobs may use three quarters of it. The news, its order and the publishers' summaries do not depend on AI and go on.
+**Daily limit.** When the day's estimated spending on all accounts reaches `AI_DAILY_USD` (UTC day), new AI work waits until midnight UTC. The small jobs may use three quarters of it. The news, its order and the publishers' summaries do not depend on AI and go on.
 
 [`scripts/deep_brief.py`](scripts/deep_brief.py) writes the **deep daily brief** with Gemini (`daily-brief.yml`). It drafts one section per call from that region's reports and their text, returns a line that fails a check to the model once, then makes one call for the bottom line, judgments and implications. Reported fact and analysis stay in separate fields, and key numbers come from the desk's market and shipping data. Set `DEEP_GEMINI_MODELS` to change the model order. If it fails for 14 hours, the short brief below replaces it.
 
@@ -214,11 +214,13 @@ Either key alone is enough. A finding that a published text is wrong is confirme
 | Setting | Where | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Repository secret | Google AI Studio key: strong work, and the backup for routine work |
-| `GEMINI_MODELS` | Repository variable, optional | `gemini-helium,gemini-flash-latest,gemini-3.5-flash-lite`, tried in order for strong work (the last only without an OpenRouter key) |
+| `GEMINI_MODELS` | Repository variable, optional | `gemini-helium,gemini-flash-latest,gemini-3.5-flash-lite`, tried in order for strong work (the last only when no other provider's key is set, or none of them answers) |
 | `GEMINI_ROUTINE_MODELS` | Repository variable, optional | `gemini-3.5-flash-lite,gemini-flash-latest` |
+| `OPENAI_API_KEY` | Repository secret, optional | Routine work, and the first backup for strong work |
+| `OPENAI_ROUTINE_MODELS`, `OPENAI_STRONG_MODELS` | Repository variables, optional | `gpt-6-luna` for both |
 | `OPENROUTER_API_KEY` | Repository secret, optional | Routine work, and the backup for strong work |
 | `AI_ROUTINE_MODELS`, `AI_STRONG_MODELS` | Repository variables, optional | The OpenRouter models in the table above |
-| `AI_PROVIDERS` | Repository variable, optional | Unset: each tier has its own order. `gemini,openrouter` would fix it for both |
+| `AI_PROVIDERS` | Repository variable, optional | Unset: each tier has its own order. `gemini,openrouter` would fix it for both (`openai` is the third name) |
 | `AI_DAILY_USD` | Repository variable, optional | `10`; `0` turns the limit off |
 | `AI_MAX_EVENTS`, `AI_BRIEF_HOURS` | Environment | 8 events per run; a new brief every 6 hours |
 

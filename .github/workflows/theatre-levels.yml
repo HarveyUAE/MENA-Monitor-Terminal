@@ -39,6 +39,9 @@ jobs:
       - name: Check theatre levels
         env:
           AI_BUDGET_SECONDS: "800"  # below the time limit: a stopped step loses unsaved work
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_STRONG_MODELS: ${{ vars.OPENAI_STRONG_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
@@ -53,6 +56,9 @@ jobs:
         # Writes data/scenario-shadow.json; refresh_risk.py publishes it onto the scenarios once a day.
         env:
           AI_BUDGET_SECONDS: "1200"  # below the time limit: a stopped step loses unsaved work
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_STRONG_MODELS: ${{ vars.OPENAI_STRONG_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}

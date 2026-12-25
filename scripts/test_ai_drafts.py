@@ -222,6 +222,77 @@ def test_a_refused_openrouter_account_is_asked_once_and_reported(monkeypatch, tm
     assert "openrouterRefusedSince" not in json.loads(path.read_text())
 
 
+DIRECT = {"AI_FLEX": "off", "GEMINI_API_KEY": "g", "OPENAI_API_KEY": "k"}
+
+
+def test_openai_is_asked_directly_for_routine_work_and_backs_up_judgments(monkeypatch):
+    sent, urls = [], []
+
+    def fake_post(url, payload, headers, timeout=90):
+        sent.append(payload)
+        urls.append((url, headers["Authorization"]))
+        if payload["model"].startswith("gemini"):
+            raise DraftError("HTTP 402: Your prepayment credits are depleted")
+        return {"model": "gpt-6-luna-20260922", "choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    models = ai_drafts.Models(DIRECT)
+    assert models.complete("a", 100, "note") == ("ok", "openai/gpt-6-luna-20260922")
+    assert urls == [("https://api.openai.com/v1/chat/completions", "Bearer k")]
+    assert sent[0]["model"] == "gpt-6-luna" and sent[0]["reasoning_effort"] == "low" and sent[0]["max_completion_tokens"] == 6100
+    assert not {"max_tokens", "temperature", "reasoning"} & set(sent[0])   # GPT-6 refuses the first two
+    assert models.complete("a", 100, "judgment")[1] == "openai/gpt-6-luna-20260922"
+    assert [p["model"] for p in sent[1:]] == ["gemini-helium", "gpt-6-luna"] and sent[-1]["reasoning_effort"] == "high"
+
+
+def slow_openai(monkeypatch):
+    clock, asked = [1000.0], []
+
+    def fake_post(url, payload, headers, timeout=90):
+        asked.append(payload["model"])
+        if "gemini" not in payload["model"]:
+            clock[0] += timeout
+            raise DraftError("TimeoutError: slow")
+        clock[0] += 5
+        return {"choices": [{"message": {"content": "ok"}}]}
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setattr(ai_drafts.time, "monotonic", lambda: clock[0])
+    return asked
+
+
+def test_a_slow_openai_leaves_time_for_gemini(monkeypatch):
+    asked = slow_openai(monkeypatch)
+    models = ai_drafts.Models({**DIRECT, "OPENROUTER_API_KEY": "o", "AI_BUDGET_SECONDS": "190"})
+    assert models.complete("a", 10, "note")[1] == "google/gemini-3.5-flash-lite"
+    assert asked == ["gpt-6-luna", "gemini-3.5-flash-lite"]
+
+
+def test_a_failing_openai_goes_last_for_the_rest_of_the_run(monkeypatch):
+    asked = slow_openai(monkeypatch)
+    models = ai_drafts.Models({**DIRECT, "AI_BUDGET_SECONDS": "960"})
+    assert {models.complete("a", 10, "note")[1] for _ in range(10)} == {"google/gemini-3.5-flash-lite"}
+    assert asked.count("gpt-6-luna") == 1
+
+
+def test_openai_does_not_check_its_own_work_while_gemini_answers(monkeypatch):
+    answering(monkeypatch)
+    models = ai_drafts.Models(DIRECT)
+    assert models.complete("a", 10, "check", unlike="openai/gpt-6-luna-20260922")[1] == "google/gemini-3.5-flash-lite"
+    assert models.complete("a", 10, "check", unlike="google/gemini-helium")[1] == "openai/gpt-6-luna"
+
+
+@pytest.mark.parametrize("refusal,closed", [("HTTP 429: You exceeded your current quota, please check your plan", True),
+                                            ("HTTP 401: Incorrect API key provided", True), ("HTTP 429: Rate limit reached", False)])
+def test_an_openai_account_without_credit_is_told_from_a_busy_one(monkeypatch, tmp_path, refusal, closed):
+    monkeypatch.setenv("AI_USAGE_DIR", str(tmp_path))
+    answering(monkeypatch, lambda model: refusal if model == "gpt-6-luna" else None)
+    models = ai_drafts.Models(DIRECT)
+    assert models.complete("a", 10, "note")[1] == "google/gemini-3.5-flash-lite"
+    assert bool(models.no_openai) is closed
+    assert any("openaiRefusedSince" in p.read_text() for p in tmp_path.glob("*.json")) is closed
+
+
 def test_gemini_only_uses_the_first_model_that_answers(monkeypatch):
     def fake_post(url, payload, headers, timeout=90):
         if payload["model"] == "gemini-helium":

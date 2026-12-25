@@ -213,13 +213,16 @@ def credit_checks(data):
             since[provider] = min(refused)
     problems = []
     if "gemini" in since:
-        covered = replied["openrouter"] and replied["openrouter"] > since["gemini"] and "openrouter" not in since
+        covered = any(replied[p] and replied[p] > since["gemini"] and p not in since for p in ("openai", "openrouter"))
         problems.append(("AI writing runs on the backup" if covered else "AI writing has stopped") + ": the Gemini account is out of prepaid "
                         f"credits (first refused {since['gemini'].isoformat()}). Add credits at https://aistudio.google.com/projects. "
                         "Briefs, facts and theatre reviews resume by themselves")
+    if "openai" in since:
+        problems.append(f"AI writing: OpenAI refuses calls (first {since['openai'].isoformat()}): its credit is used up or the key "
+                        "is no longer valid. Check https://platform.openai.com/settings/organization/billing. The other providers do its work meanwhile, if they have credit")
     if "openrouter" in since:
         problems.append(f"AI writing: OpenRouter refuses calls (first {since['openrouter'].isoformat()}): its credits are used up or the key "
-                        "is no longer valid. Check https://openrouter.ai/settings/credits. Gemini does its work meanwhile, if it has credit")
+                        "is no longer valid. Check https://openrouter.ai/settings/credits. The other providers do its work meanwhile, if they have credit")
     return problems
 
 
