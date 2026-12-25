@@ -2,9 +2,8 @@ from datetime import datetime, timedelta, timezone
 import json
 import unittest
 
-from refresh_portwatch import (BAB_URL, CROSSINGS_DAY_URL, CROSSINGS_URL, FUJAIRAH_URL, LOADINGS_SHOWN, OIL_URL, PORTS, PORTS_URL,
-                               PORTS_USUAL_URL, ROUTES, USUAL_URL,
-                               bab_crossings, crossings, crossings_note, dry_cargo, estimates, fujairah, gas_out, oil_out, port_calls, port_usual, refresh,
+from refresh_portwatch import (BAB_URL, CROSSINGS_DAY_URL, CROSSINGS_URL, FUJAIRAH_URL, LOADINGS_SHOWN, OIL_URL, PORTS, PORTS_URL, ROUTES, USUAL_URL,
+                               bab_crossings, crossings, crossings_note, dry_cargo, estimates, fujairah, gas_out, oil_out, port_calls, refresh,
                                share_of_usual, usual, weekly)
 
 NOW = datetime(2026, 12, 16, tzinfo=timezone.utc)
@@ -190,36 +189,24 @@ class PortWatch(unittest.TestCase):
     @staticmethod
     def ports(first=1, **change):
         days = [{"attributes": {"portid": key, "portname": said, "portcalls": 0 if key == "port518" else i, "date": (NOW.date()-timedelta(days=i)).isoformat(), **change}}
-                for key, (_, _, said) in PORTS.items() for i in range(first, first + 20)]
-        year = [{"attributes": {"portid": key, "ships": 730, "days": 365}} for key in PORTS]
-        return {"features": days}, {"features": year}
+                for key, (_, _, said, _) in PORTS.items() for i in range(first, first + 20)]
+        return {"features": days}
 
     def test_port_calls_sum_whole_weeks_and_keep_a_zero(self):
-        days, year = self.ports(first=7)
-        result = port_calls(days, port_usual(year), NOW)
+        days = self.ports(first=7)
+        result = port_calls(days, NOW)
         self.assertEqual((result["through"], result["year"], len(result["rows"])), ("2026-12-09", 2025, len(PORTS)))
-        self.assertEqual({k: result["rows"][0][k] for k in ("name", "current", "prior", "usual")}, {"name": "Jebel Ali", "current": 70, "prior": 119, "usual": 14})
+        self.assertEqual({k: result["rows"][0][k] for k in ("name", "current", "prior", "usual")}, {"name": "Jebel Ali", "current": 70, "prior": 119, "usual": 177})
         self.assertEqual([r["current"] for r in result["rows"] if r["name"] == "Jeddah"], [0])
         with self.assertRaises(ValueError):
-            port_calls(days, port_usual(year), NOW + timedelta(days=30))   # too old to call recent
-        for bad in ({"error": {"code": 429}}, self.ports(portname="Another Port")[0], self.ports(portcalls=-1)[0], {"features": days["features"][20:]}):
+            port_calls(days, NOW + timedelta(days=30))   # too old to call recent
+        for bad in ({"error": {"code": 429}}, self.ports(portname="Another Port"), self.ports(portcalls=-1), {"features": days["features"][20:]}):
             with self.assertRaises(ValueError):
-                port_calls(bad, port_usual(year), NOW)
-        for bad in ({"error": {"code": 400}}, {"features": [{"attributes": {"portid": key, "ships": 9, "days": 40}} for key in PORTS]}):
-            with self.assertRaises(ValueError):
-                port_usual(bad)
+                port_calls(bad, NOW)
 
-    def test_port_calls_fail_alone_and_the_year_is_read_once(self):
-        days, year = self.ports()
-        asked = []
-        def fetch(url):
-            asked.append(url)
-            return json.dumps(days if url == PORTS_URL else year if url == PORTS_USUAL_URL else sample())
-        good = refresh({}, NOW, fetch)
+    def test_port_calls_fail_alone(self):
+        good = refresh({}, NOW, lambda url: json.dumps(self.ports() if url == PORTS_URL else sample()))
         self.assertTrue(good["ok"] and good["ports"])
-        asked.clear()
-        self.assertEqual(refresh(good, NOW, fetch)["ports"], good["ports"])
-        self.assertNotIn(PORTS_USUAL_URL, asked)
         kept = refresh(good, NOW, lambda url: '{"error": {"code": 429}}' if url == PORTS_URL else json.dumps(sample()))
         self.assertEqual((kept["ok"], kept["ports"]), (True, good["ports"]))
 
