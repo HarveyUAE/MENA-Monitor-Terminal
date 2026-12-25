@@ -4292,6 +4292,25 @@ html.term .assessment-date.dated {color:var(--ink);border-inline-start:3px solid
 .case-triggers ul {margin:4px 0 8px;padding-inline-start:20px}
 html.term :is(.today-first,.today-head,#scCases,#scBasis,.rd-what) :focus-visible,
 .risk-clock:focus-visible {outline:3px solid var(--ink);outline-offset:-2px}
+.official-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin-bottom:var(--sp-2);align-items:start}
+.official-grid[hidden]{display:none}
+.official-grid .card{font:400 var(--fs-md)/1.35 var(--font-reading);min-width:0}
+html.term .official-grid h2{font:600 var(--fs-lg)/1.35 var(--font-reading);margin:12px 16px 8px;text-transform:none;letter-spacing:normal}
+.official-grid ol{list-style:none;margin:0;padding:0}
+.official-grid li{border-top:1px solid var(--line)}
+html.term #officialRecords summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 16px;cursor:pointer;list-style:none;min-height:44px;box-sizing:border-box;align-content:center}
+.official-grid summary::-webkit-details-marker{display:none}
+.official-grid summary:hover strong{color:var(--data)}
+.official-grid summary strong{font-weight:600}
+.official-grid summary time{font:400 var(--fs-sm)/1.35 var(--font-data);color:var(--mute);white-space:nowrap}
+.official-grid summary span{grid-column:1/-1;color:var(--mute);font-size:var(--fs-sm);overflow-wrap:anywhere}
+html.term #officialRecords .official-more>summary{display:flex;align-items:center;color:var(--data);font-size:var(--fs-sm);border-top:1px solid var(--line)}
+.official-grid :is(.official-names,.official-text){margin:0;padding:0 16px 12px;font-size:var(--fs-sm);overflow-wrap:anywhere}
+.official-grid .official-text{white-space:pre-wrap;font-family:var(--font-data)}
+.official-grid .official-note{margin:0;padding:8px 16px 12px;border-top:1px solid var(--line);color:var(--mute);font-size:var(--fs-sm);max-width:none}
+.official-grid .official-note a{color:var(--data)}
+.official-grid .official-stale{color:var(--amber)}
+@media(max-width:839px){.official-grid{grid-template-columns:minmax(0,1fr)}}
 /* news.css */
 html.term [data-view="wires"] .news-head { align-items: center; row-gap: 0; }
 html.term [data-view="wires"] .news-head .wire-status { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; padding: 0; flex: 0 1 auto; background: none; border: 0; }
