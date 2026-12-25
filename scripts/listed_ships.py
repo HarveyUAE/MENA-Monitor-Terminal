@@ -111,18 +111,52 @@ def in_week(at, now):
     return timedelta(0) <= now - at <= timedelta(days=DAYS)
 
 
-def crossings(rows, lists, now):
-    """{tracker's ship number: row} for the ships that broadcast a listed radio number, and how many ships crossed."""
-    out, seen = {}, set()
+class Numbers:
+    """Each ship's IMO and radio number, by the tracker's ship number. A ship given two different ones has none, and a listed radio
+    number that two ships broadcast says nothing about either."""
+    def __init__(self, lists, bypass=None, ships=(), crossed=()):
+        self.lists, self.imo, self.mmsi, users = lists, {}, {}, {}
+        for transfer in ((bypass or {}).get("sts") or {}).get("transfers") or []:
+            for ship in (transfer.get("big"), transfer.get("small")):
+                if ship and ship.get("mmsi") and valid_imo(ship.get("imo")):
+                    self.keep(self.imo, ship["mmsi"], valid_imo(ship["imo"]))
+        for ship in (*ships, *crossed):
+            if isinstance(ship, dict) and ship.get("mmsi") and re.fullmatch(r"\d{9}", str(ship.get("ais_mmsi") or "")):
+                self.keep(self.mmsi, ship["mmsi"], str(ship["ais_mmsi"]))
+                users.setdefault(str(ship["ais_mmsi"]), {})[str(ship["mmsi"])] = plain(ship.get("ship_name") or ship.get("name"), 40)
+        self.shared = {ship: name for number, by in users.items() if len(by) > 1 and lists.with_mmsi(number) for ship, name in by.items()}
+
+    @staticmethod
+    def keep(numbers, ship, number):
+        numbers[str(ship)] = number if numbers.get(str(ship), number) == number else ""
+
+    def side(self, ship):
+        """(row, whether it could be checked). A hull's own number decides before the radio number."""
+        ship = ship or {}
+        known = str(ship.get("mmsi"))
+        imo = valid_imo(ship.get("imo")) or self.imo.get(known, "")
+        if imo:
+            return dict(described(ship, self.lists, "imo", self.lists.with_imo(imo)), imo=imo), True
+        radio = "" if known in self.shared else self.mmsi.get(known, "")
+        return described(ship, self.lists, "mmsi", self.lists.with_mmsi(radio)), bool(radio)
+
+
+def crossings(rows, numbers, now):
+    """{tracker's ship number: row} for the listed ships that crossed, and how many ships were checked or could not be."""
+    out, known, unknown = {}, set(), set()
     for crossing in rows:
-        at, ship = moment(crossing["detected_at"]), str(crossing["mmsi"])
-        if not in_week(at, now):
+        try:
+            at, ship = moment(crossing["detected_at"]), str(crossing["mmsi"])
+            if not in_week(at, now):
+                continue
+            row, could = numbers.side(crossing)
+            (known if could else unknown).add(ship)
+            add(out, ship, row, at, crossing["direction"])
+        except (KeyError, TypeError, ValueError, AttributeError):
             continue
-        seen.add(ship)
-        add(out, ship, described(crossing, lists, "mmsi", lists.with_mmsi(crossing.get("ais_mmsi"))), at, crossing["direction"])
-    if not seen:
+    if not known:
         raise ValueError("no ship crossed in a week")
-    return out, len(seen)
+    return out, dict(checked=len(known), unchecked=len(unknown - known))
 
 
 def add(out, ship, row, at, direction):
@@ -134,12 +168,12 @@ def add(out, ship, row, at, direction):
         kept.update(at=stamp(at), direction={"inbound": "in", "outbound": "out"}.get(direction, ""))
 
 
-def tracker_matches(payload, lists, now, out):
-    """Add the tracker's own number matches to `out`. Returns what was left out, and the day its listings run to."""
+def tracker_matches(payload, numbers, now, out):
+    """Add the tracker's own number matches to `out`. One that disagrees with our own check takes both down. Returns what was left out, and the day its listings run to."""
     listings = moment(payload["last_refreshed"])   # its copy of the lists, not its last look at the ships
     if not timedelta(minutes=-10) <= now - listings <= timedelta(days=30):
         raise ValueError("old listings")
-    names, untied, unread = set(), {}, 0
+    lists, names, untied, unread = numbers.lists, set(), dict(numbers.shared), 0
     for match in payload["matches"]:
         try:
             at, ship, basis = moment(match["detected_at"]), str(match["mmsi"]), match["confidence"]
@@ -149,54 +183,34 @@ def tracker_matches(payload, lists, now, out):
                 names.add(ship)
                 continue
             row = described(match, lists, f"tracker-{basis}", lists.entry(match))
-            if "lists" not in row:
+            found = {x["id"] for x in row.get("lists") or []}
+            ours = {x["id"] for x in out[ship]["lists"]} if ship in out else {x["id"] for x in lists.with_imo(numbers.imo.get(ship))}
+            if not found or ship in numbers.shared or (ship in out or numbers.imo.get(ship)) and not found & ours:
                 untied[ship] = row["name"]
-            elif ship in out and out[ship]["basis"] == "mmsi":   # both agree, and the tracker had the hull's number
+                out.pop(ship, None)
+                continue
+            if ship in untied:
+                continue
+            if ship in out and out[ship]["basis"] == "mmsi":   # both agree, and the tracker may have had the hull's number
                 out[ship]["basis"] = f"tracker-{basis}"
             add(out, ship, row, at, match["direction"])
         except (KeyError, TypeError, ValueError, AttributeError):
             unread += 1
-    return dict(listingsTo=listings.date().isoformat(), nameOnly=len(names - set(out)), untied=sorted({n for s, n in untied.items() if s not in out})[:12], unread=unread)
+    return dict(listingsTo=listings.date().isoformat(), nameOnly=len(names - set(out)), untied=sorted({n for n in untied.values() if n})[:12], unread=unread)
 
 
-class Numbers:
-    """Each ship's IMO and radio number, by the tracker's ship number. A ship given two different ones has none."""
-    def __init__(self, bypass, ships):
-        self.imo, self.mmsi = {}, {}
-        for transfer in bypass["sts"]["transfers"]:
-            for ship in (transfer.get("big"), transfer.get("small")):
-                if ship and ship.get("mmsi") and valid_imo(ship.get("imo")):
-                    self.keep(self.imo, ship["mmsi"], valid_imo(ship["imo"]))
-        for ship in ships:
-            if ship.get("mmsi") and re.fullmatch(r"\d{9}", str(ship.get("ais_mmsi") or "")):
-                self.keep(self.mmsi, ship["mmsi"], str(ship["ais_mmsi"]))
-
-    @staticmethod
-    def keep(numbers, ship, number):
-        numbers[str(ship)] = number if numbers.get(str(ship), number) == number else ""
-
-    def side(self, ship, lists):
-        """(row, whether it could be checked). A hull's own number decides before the radio number."""
-        ship = ship or {}
-        imo = valid_imo(ship.get("imo")) or self.imo.get(str(ship.get("mmsi")), "")
-        if imo:
-            return dict(described(ship, lists, "imo", lists.with_imo(imo)), imo=imo), True
-        radio = self.mmsi.get(str(ship.get("mmsi")), "")
-        return described(ship, lists, "mmsi", lists.with_mmsi(radio)), bool(radio)
-
-
-def at_sea(payload, ships, lists, now):
+def at_sea(payload, numbers, now):
     """The week's transfers and loadings with a listed ship, and how many ships could be checked."""
     if not timedelta(minutes=-10) <= now - moment(payload["generated"]) <= MAX_AGE:
         raise ValueError("old transfers")
-    numbers, parts = Numbers(payload, ships), []
+    parts = []
     week = lambda value: value and in_week(min(moment(value), now), now)
     transfers = [(t["start"], [t.get("big"), t.get("small")], dict(area=plain(t.get("area"), 40))) for t in payload["sts"]["transfers"] if week(t["end"])]
     loadings = [(c["left"], [c], {}) for c in payload["calls"] if c["status"] == "counted" and week(c["left"])]
     for group in (transfers, loadings):
         rows, known, unknown = [], set(), set()
         for at, both, more in group:
-            sides = [numbers.side(s, lists) for s in both]
+            sides = [numbers.side(s) for s in both]
             for ship, (row, could) in zip(both, sides):
                 (known if could else unknown).add(str((ship or {}).get("mmsi") or row["name"]))
             if any("lists" in row for row, _ in sides):
@@ -205,17 +219,23 @@ def at_sea(payload, ships, lists, now):
     return parts
 
 
-def in_area(ships, lists, now):
-    """Listed ships at the latest poll, by the radio number they broadcast."""
-    polled = max(moment(s["timestamp"]) for s in ships)
+def in_area(ships, numbers, now):
+    """Listed ships at the latest poll."""
+    def seen(ship):
+        try:
+            return moment(ship["timestamp"])
+        except (KeyError, TypeError, ValueError):
+            return None
+    timed = [(s, at) for s in ships if (at := seen(s))]
+    polled = max(at for _, at in timed)
     if not timedelta(minutes=-10) <= now - polled <= MAX_AGE:
         raise ValueError("old positions")
     zones = {"persian_gulf": "The Gulf", "gulf_of_oman": "Gulf of Oman", "strait": "Strait of Hormuz"}
-    fresh = [s for s in ships if polled - moment(s["timestamp"]) <= timedelta(hours=12) and s.get("zone") in zones]
-    rows = [dict(row, at=stamp(moment(s["timestamp"])), area=zones[s["zone"]]) for s in fresh
-            if "lists" in (row := described(s, lists, "mmsi", lists.with_mmsi(s.get("ais_mmsi"))))]
+    sides = [(s, at, *numbers.side(s)) for s, at in timed if polled - at <= timedelta(hours=12) and s.get("zone") in zones]
+    rows = [dict(row, at=stamp(at), area=zones[s["zone"]]) for s, at, row, _ in sides if "lists" in row]
     rows.sort(key=lambda r: (["Strait of Hormuz", "Gulf of Oman", "The Gulf"].index(r["area"]), r["name"]))
-    return dict(rows=rows[:AREA_SHOWN], total=len(rows), checked=sum(bool(s.get("ais_mmsi")) for s in fresh), unchecked=sum(not s.get("ais_mmsi") for s in fresh))
+    could = sum(c for *_, c in sides)
+    return dict(rows=rows[:AREA_SHOWN], total=len(rows), checked=could, unchecked=len(sides) - could)
 
 
 def carried(part, lists, now):
@@ -230,7 +250,7 @@ def carried(part, lists, now):
         row = dict(row, ships=[still(s) for s in row["ships"]]) if "ships" in row else still(row)
         if any("lists" in s for s in row.get("ships", [row])):
             rows.append(row)
-    return dict(part, rows=rows, ok=False)
+    return dict(part, rows=rows, ok=False, **({"total": len(rows)} if "total" in part else {}))
 
 
 def update(previous, doc, now, fetch=read):
@@ -245,9 +265,16 @@ def update(previous, doc, now, fetch=read):
             pages[url] = json.loads(fetch(url))
         return pages[url]
 
-    def ships():
-        doc_ = page(SHIPS_URL)
-        return doc_["ships"] if isinstance(doc_, dict) else doc_
+    def optional(url):   # helps the others, which go on without it
+        try:
+            return page(url)
+        except Exception:
+            return {}
+    ships = optional(SHIPS_URL)
+    ships = ships if isinstance(ships, list) else ships.get("ships") or []
+    crossed_rows = optional(CROSSED_URL)
+    bypass = optional(BYPASS_URL)
+    numbers = Numbers(lists, bypass, ships, crossed_rows if isinstance(crossed_rows, list) else ())
 
     def part(name, make):
         try:
@@ -258,26 +285,20 @@ def update(previous, doc, now, fetch=read):
                 out[name] = carried(previous[name], lists, now)
 
     def crossed():
-        rows, seen = crossings(page(CROSSED_URL), lists, now)
+        rows, counts = crossings(page(CROSSED_URL), numbers, now)
         tracker = {}
         if USE_TRACKER_MATCHES:
             try:
-                tracker = dict(tracker=tracker_matches(page(MATCHES_URL), lists, now, rows))
+                tracker = dict(tracker=tracker_matches(page(MATCHES_URL), numbers, now, rows))
             except Exception as error:
                 print(f"::warning title=Listed ships::tracker's matches not read: {type(error).__name__}: {str(error)[:160]}")
                 tracker = dict(tracker=None)
-        return dict(rows=sorted(rows.values(), key=lambda r: r["at"], reverse=True), seen=seen, **tracker)
+        return dict(rows=sorted(rows.values(), key=lambda r: r["at"], reverse=True), **counts, **tracker)
 
-    def oil(which):
-        try:
-            positions = ships()
-        except Exception:   # the transfers carry IMO numbers of their own
-            positions = []
-        return at_sea(page(BYPASS_URL), positions, lists, now)[which]
     part("crossings", crossed)
-    part("transfers", lambda: oil(0))
-    part("loadings", lambda: oil(1))
-    part("area", lambda: in_area(ships(), lists, now))
+    part("transfers", lambda: at_sea(page(BYPASS_URL), numbers, now)[0])
+    part("loadings", lambda: at_sea(page(BYPASS_URL), numbers, now)[1])
+    part("area", lambda: in_area(ships, numbers, now))
     return out
 
 

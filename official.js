@@ -122,12 +122,16 @@
     const card = node("section", "", "card official-ships");
     card.setAttribute("aria-labelledby", "officialShips");
     card.append(Object.assign(node("h2", "Ships on a sanctions list near Hormuz, last 7 days"), {id:"officialShips"}));
-    const {crossings, transfers, loadings, area} = data;
+    // A file that has not been replaced for days must not go on naming ships.
+    const recent = p => p && {...p, rows: (p.rows || []).filter(r => Date.now() - Date.parse(r.at) < 8 * 24 * HOUR)};
+    const [crossings, transfers, loadings, area] = [data.crossings, data.transfers, data.loadings, late(data.area?.checkedAt) ? data.area && {...data.area, rows: []} : data.area].map(recent);
     const flag = s => s.flag ? name(s.flag) + " flag" : "";
     const lists = all => [...new Set(all.flatMap(s => s.lists.map(l => l.by)))].join(", ");
     const why = s => [...s.lists.map(l => `${l.by}: listed as ${l.name}${l.since > "1971" ? " on " + dayYear.format(Date.parse(l.since)) : ""} (${l.programs.join(", ")})`), BASIS[s.basis]?.(s)].filter(Boolean).join("\n");
-    const make = (hits, at, what) => row(hits.map(s => s.name).join(", "), at, [what, ...hits.map(s => [s.type, flag(s)].filter(Boolean).join(", ")), lists(hits)].filter(Boolean).join(" · "),
+    const make = (hits, at, what) => row(hits.map(called).join(", "), at, [what, ...hits.map(s => [s.type, flag(s)].filter(Boolean).join(", ")), lists(hits)].filter(Boolean).join(" · "),
       node("p", hits.map(why).join("\n"), "official-text"));
+    // A renamed ship is given with the name it was listed under, so that one ship under two names is seen as one.
+    const called = s => { const old = s.lists[0].name; return s.name + (old.toLowerCase() === s.name.toLowerCase() || /^IMO /.test(old) ? "" : ` (listed as ${old})`); };
     const passed = {in:"Entered the Gulf", out:"Left the Gulf"};
     const rows = [
       ...(crossings?.rows || []).map(s => [s.at, () => make([s], s.at, passed[s.direction] || "In the strait")]),
@@ -141,12 +145,12 @@
 
     const note = node("p", "", "official-note"), text = [];
     const could = (part, one, many) => part && part.checked + part.unchecked ? `${part.checked.toLocaleString("en-GB")} of ${count(part.checked + part.unchecked, one, many)}` : "";
-    const checked = [crossings?.seen ? count(crossings.seen, "ship that crossed", "ships that crossed") : "", could(transfers, "ship in oil transfers", "ships in oil transfers"),
+    const checked = [could(crossings, "ship that crossed", "ships that crossed"), could(transfers, "ship in oil transfers", "ships in oil transfers"),
       could(loadings, "tanker loading at Fujairah", "tankers loading at Fujairah"), could(area, "ship in the area", "ships in the area")].filter(Boolean);
     if (checked.length) text.push("Checked by number: " + checked.join(", ") + ".");
     const t = crossings?.tracker;
     if (t?.nameOnly) text.push(`${count(t.nameOnly, "ship that shares", "ships that share")} only a name with a listed one ${t.nameOnly === 1 ? "is" : "are"} left out.`);
-    if (t?.untied?.length) text.push(`The tracker also matches ${t.untied.join(", ")}, which could not be tied to one entry on the lists read here.`);
+    if (t?.untied?.length) text.push(`Left open: ${t.untied.join(", ")}, which could not be tied to one listing with certainty.`);
     text.push("Ships with their signal off or a changed number are missed. This is not a screening result.");
     note.append(text.join(" ") + " Lists read: ");
     data.listsRead.forEach((l, i) => note.append(i ? ", " : "", link(l.by, l.url), " on " + when(l.readOn)));

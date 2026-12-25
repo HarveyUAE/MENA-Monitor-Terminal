@@ -31,26 +31,46 @@ def match(**over):
                    listing_date="2026-04-24", mmsi="1", ship_name="MIRAAN", ship_category="Oil Products Tanker"), **over}
 
 
-def tracked(*matches, out=None, last=4):
+def tracked(*matches, out=None, last=4, numbers=None):
     out = {} if out is None else out
-    return out, L.tracker_matches(dict(last_refreshed=ago(days=last), matches=[*matches]), LISTS, NOW, out)
+    return out, L.tracker_matches(dict(last_refreshed=ago(days=last), matches=[*matches]), numbers or L.Numbers(LISTS), NOW, out)
+
+
+def crossed(rows, bypass=None, ships=()):
+    return L.crossings(rows, L.Numbers(LISTS, bypass, ships, rows), NOW)
 
 
 class OwnMatches(unittest.TestCase):
     def test_a_ship_that_broadcasts_a_listed_number_is_shown_with_every_list_its_hull_is_on(self):
-        out, seen = L.crossings([crossing(days=3, direction="outbound"), crossing(), crossing("CLEAN", "222222222", "2"), crossing("OLD", mmsi="3", days=8)], LISTS, NOW)
-        self.assertEqual((list(out), seen), (["1"], 2))
+        out, counts = crossed([crossing(days=3, direction="outbound"), crossing(), crossing("CLEAN", "222222222", "2"), crossing("OLD", "333333333", "3", days=8)])
+        self.assertEqual((list(out), counts), (["1"], dict(checked=2, unchecked=0)))
         row = out["1"]
         self.assertEqual((row["name"], row["basis"], row["direction"], row["at"]), ("KAITY", "mmsi", "in", "2026-12-24T10:00:00Z"))
         self.assertEqual([(x["by"], x["name"]) for x in row["lists"]], [("OFAC SDN", "MACKEREL"), ("UK", "BREEZE ONE")])
 
     def test_a_number_on_two_listings_or_a_listed_name_proves_nothing(self):
-        out, _ = L.crossings([crossing("TWIN", "111111111"), crossing("MACKEREL", None, "2")], LISTS, NOW)
+        out, _ = crossed([crossing("TWIN", "111111111"), crossing("MACKEREL", None, "2")])
         self.assertEqual(out, {})
+
+    def test_a_hulls_own_number_clears_it_everywhere(self):
+        known = bypass([transfer(vessel("X", "1087512", "1"), None)])
+        self.assertEqual(crossed([crossing(), crossing("Y", "222222222", "2")], known)[0], {})
+        ships = [position("X", "1", "572469210")]
+        self.assertEqual(L.in_area(ships, L.Numbers(LISTS, known, ships), NOW)["rows"], [])
+
+    def test_two_ships_on_one_listed_number_are_both_left_open(self):
+        rows, ships = [crossing(), crossing("Z", "222222222", "3")], [position("KAITY", "1", "572469210"), position("OTHER", "2", "572469210")]
+        numbers = L.Numbers(LISTS, None, ships, rows)
+        out, _ = L.crossings(rows, numbers, NOW)
+        self.assertEqual((out, L.in_area(ships, numbers, NOW)["rows"]), ({}, []))
+        self.assertEqual(tracked(match(confidence="mmsi", entity_id="ofac-58821"), numbers=numbers)[1]["untied"], ["MIRAAN", "OTHER"])
+
+    def test_one_bad_crossing_loses_only_itself(self):
+        self.assertEqual(list(crossed([None, dict(mmsi="4"), crossing(), dict(crossing(), detected_at="soon")])[0]), ["1"])
 
     def test_an_empty_week_is_an_error(self):
         with self.assertRaises(ValueError):
-            L.crossings([], LISTS, NOW)
+            crossed([])
 
 
 class TrackerMatches(unittest.TestCase):
@@ -75,9 +95,16 @@ class TrackerMatches(unittest.TestCase):
             self.assertEqual([x["by"] for x in out["1"]["lists"]], ["OFAC SDN", "UK"], over)
 
     def test_it_strengthens_our_own_match_and_one_bad_row_loses_only_itself(self):
-        out, _ = L.crossings([crossing()], LISTS, NOW)
+        out, _ = crossed([crossing()])
         out, left = tracked(None, {"mmsi": "9"}, match(entity_id="ofac-58821"), out=out)
         self.assertEqual((out["1"]["basis"], len(out), left["unread"]), ("tracker-imo", 1, 2))
+
+    def test_two_checks_that_disagree_take_the_ship_down(self):
+        out, _ = crossed([crossing()])
+        out, left = tracked(match(), match(entity_id="ofac-58821"), out=out)
+        self.assertEqual((out, left["untied"]), ({}, ["MIRAAN"]))
+        clean = L.Numbers(LISTS, bypass([transfer(vessel("X", "1087512", "1"), None)]))
+        self.assertEqual(tracked(match(), numbers=clean)[0], {})
 
     def test_listings_a_month_old_are_refused(self):
         with self.assertRaises(ValueError):
@@ -100,34 +127,38 @@ call = lambda name, mmsi: dict(name=name, mmsi=mmsi, flag="LR", status="counted"
 position = lambda name, mmsi, radio, zone="gulf_of_oman", hours=1: dict(name=name, mmsi=mmsi, ais_mmsi=radio, zone=zone, flag="IR", ship_category="Tanker", timestamp=ago(hours=hours))
 
 
+def sea(page, ships=()):
+    return L.at_sea(page, L.Numbers(LISTS, page, ships), NOW)
+
+
 class AtSea(unittest.TestCase):
     def test_transfers_are_checked_by_imo_and_the_unknown_are_counted(self):
-        part, _ = L.at_sea(bypass([transfer(vessel("AY 7", "9187629", "1"), vessel("CLEAN", "1087512", "2")), transfer(vessel("A", None, "3"), vessel("MACKEREL", None, "4")),
-                                   transfer(vessel("OLD", "9187629", "5"), None, days=12)]), [], LISTS, NOW)
+        part, _ = sea(bypass([transfer(vessel("AY 7", "9187629", "1"), vessel("CLEAN", "1087512", "2")), transfer(vessel("A", None, "3"), vessel("MACKEREL", None, "4")),
+                                   transfer(vessel("OLD", "9187629", "5"), None, days=12)]))
         (row,) = part["rows"]
         self.assertEqual([("lists" in s, s["name"], s["imo"]) for s in row["ships"]], [(True, "AY 7", "9187629"), (False, "CLEAN", "1087512")])
         self.assertEqual((part["checked"], part["unchecked"]), (2, 2))
 
     def test_a_loading_is_checked_by_an_earlier_transfer_or_by_radio_number(self):
-        _, part = L.at_sea(bypass([transfer(vessel("SESTREA", "9187629", "1"), vessel("B"), days=20)], [call("SESTREA", "1"), call("KAITY", "8"), call("MACKEREL", "9")]),
-                           [position("KAITY", "8", "572469210")], LISTS, NOW)
+        _, part = sea(bypass([transfer(vessel("SESTREA", "9187629", "1"), vessel("B"), days=20)], [call("SESTREA", "1"), call("KAITY", "8"), call("MACKEREL", "9")]), [position("KAITY", "8", "572469210")])
         self.assertEqual([(r["ships"][0]["name"], r["ships"][0]["basis"]) for r in part["rows"]], [("SESTREA", "imo"), ("KAITY", "mmsi")])
         self.assertEqual((part["checked"], part["unchecked"]), (2, 1))
 
     def test_a_hull_known_to_be_another_ship_is_not_accused_by_its_radio_number(self):
-        _, part = L.at_sea(bypass([transfer(vessel("X", "1087512", "8"), None)], [call("X", "8")]), [position("X", "8", "572469210")], LISTS, NOW)
+        _, part = sea(bypass([transfer(vessel("X", "1087512", "8"), None)], [call("X", "8")]), [position("X", "8", "572469210")])
         self.assertEqual((part["rows"], part["checked"]), ([], 1))
 
     def test_a_tracker_number_given_two_hulls_is_unknown(self):
         both = [transfer(vessel("X", "1087512", "8"), None, days=20), transfer(vessel("Y", "9187629", "8"), None, days=15), transfer(vessel("X", "1087512", "8"), None, days=12)]
-        _, part = L.at_sea(bypass(both, [call("X", "8")]), [], LISTS, NOW)
+        _, part = sea(bypass(both, [call("X", "8")]))
         self.assertEqual((part["rows"], part["unchecked"]), ([], 1))
 
     def test_a_mistyped_number_is_no_number(self):
         self.assertEqual((L.valid_imo("9187629"), L.valid_imo("9187628"), L.valid_imo(None), L.valid_imo("918762")), ("9187629", "", "", ""))
 
     def test_the_area_now(self):
-        part = L.in_area([position("A", "1", "572469210"), position("B", "2", None), position("GONE", "3", "572469210", hours=40), position("RED SEA", "4", "572469210", "other")], LISTS, NOW)
+        ships = [position("A", "1", "572469210"), position("B", "2", None), position("GONE", "3", "333333333", hours=40), position("RED SEA", "4", "444444444", "other"), dict(name="NO TIME")]
+        part = L.in_area(ships, L.Numbers(LISTS, None, ships), NOW)
         self.assertEqual(([r["name"] for r in part["rows"]], part["total"], part["checked"], part["unchecked"]), (["A"], 1, 1, 1))
 
 
@@ -159,7 +190,7 @@ class Update(unittest.TestCase):
         doc["ships"] = [s for s in doc["ships"] if s["id"] not in ("SDN:58821", "uk-fcdo:R1")]
         gone = self.run_at(NOW + timedelta(hours=1), first, doc, everything)
         self.assertEqual([r["name"] for r in gone["crossings"]["rows"]], ["MIRAAN"])
-        self.assertEqual((gone["transfers"]["rows"], gone["area"]["rows"]), ([], []))
+        self.assertEqual((gone["transfers"]["rows"], gone["area"]["rows"], gone["area"]["total"]), ([], [], 0))
 
     def test_without_both_official_lists_nothing_is_said(self):
         for lost in ("SDN", "uk-fcdo"):
