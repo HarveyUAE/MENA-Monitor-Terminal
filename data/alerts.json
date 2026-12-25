@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-25T22:31:15Z",
+ "generated": "2026-12-25T22:42:42Z",
  "alerts": [
+  {
+   "key": "d027fe423c",
+   "eventId": "d027fe423c",
+   "title": "Iraq arrests two Baghdad officials over corruption allegations",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T22:36:32Z",
+   "updated": "2026-12-25T22:36:32Z",
+   "url": "https://shafaq.com/en/society/Iraq-arrests-two-Baghdad-officials-over-corruption-allegations"
+  },
   {
    "key": "d10fb1305e",
    "eventId": "d10fb1305e",
@@ -480,7 +510,7 @@
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-25T15:38:07Z",
-   "updated": "2026-12-25T16:35:41Z",
+   "updated": "2026-12-25T16:39:57Z",
    "url": "https://shafaq.com/en/World/UKMTO-Tanker-hit-off-Saudi-Arabia-s-Jubail"
   },
   {
@@ -664,6 +694,39 @@
    "first": "2026-12-25T11:55:20Z",
    "updated": "2026-12-25T13:43:00Z",
    "url": "https://www.newarab.com/news/iraqis-protest-outside-iran-embassy-over-attacks-tankers"
+  },
+  {
+   "key": "28f1ea6fbf",
+   "eventId": "c1630958c6",
+   "title": "Explosion involving Kataib Hezbollah vehicles kills five in Iraq",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The National"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 7,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:30:42Z",
+   "updated": "2026-12-25T11:15:53Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/25/explosion-involving-kataib-hezbollah-vehicles-kills-five-in-iraq/"
   },
   {
    "key": "221f99d58e",
@@ -852,66 +915,6 @@
    "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://yemenonline.info/gulf-news/14987"
-  },
-  {
-   "key": "1ea8afa027",
-   "eventId": "1ea8afa027",
-   "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:40:16Z",
-   "updated": "2026-12-24T20:40:16Z",
-   "url": "https://www.jpost.com/middle-east/article-919326"
-  },
-  {
-   "key": "0acd1b8a61",
-   "eventId": "0acd1b8a61",
-   "title": "Iran in 2026: A Year Haunted by the January Massacre",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T16:06:08Z",
-   "updated": "2026-12-24T16:06:08Z",
-   "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
   },
   {
    "key": "e2376405a8",
