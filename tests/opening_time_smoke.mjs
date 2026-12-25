@@ -67,5 +67,5 @@ for (const [name, device, slower] of [['computer', {viewport: {width: 1440, heig
   });
 }
 await browser.close();
-server?.close();
+if (server) server.close();
 process.exit(failed);
