@@ -88,6 +88,38 @@
       const claims=new Map(E.arr(E.siteFeed?.items).filter(row=>E.approvedNews(row)).map(row=>[row.approvedUpdate.claimId,row]));
       return E.arr(ids).flatMap(id=>claims.has(id)?[claims.get(id)]:[]);
     }
+    // The headlines that lead Today, for a day whose AI brief was not written: each with its outlet, in the outlet's words.
+    function topBrief(top,read){
+      const at=Date.parse(top?.lastSuccessfulCheck),now=Date.now();
+      if(top?.version!==1||!(now-at<3*E.HOUR&&at-now<5*6e4))return null;
+      const items=E.arr(E.siteFeed?.items),byUrl=new Map(items.map(row=>[row.url,row]));
+      const sources=[],points=[],cite=(name,title,url)=>sources.push({t:name+" · "+title,url})-1;
+      for(const row of E.arr(top.rows)){
+        let url="";
+        try{url=decodeURIComponent(String(row.href||"").split("#event/wire/")[1]||"")}catch{}
+        if(!row.title||!E.safeUrl(url)||!(now-Date.parse(row.last)<24*E.HOUR))continue;
+        const host=new URL(url).hostname.replace(/^www\./,"");
+        // A Google News address does not name the outlet.
+        const name=byUrl.get(url)?.source||(host==="news.google.com"?"":host),s=[cite(name||"Report",row.title,url)];
+        const denial=window.MenaNewsEvidence?.dispute?.({title:row.title,at:row.last},items);
+        if(denial){s.push(cite(denial.source,denial.title,denial.url));sources.at(-1).denial=true}   // not a further report
+        points.push({t:(name?name+": ":"")+String(row.title).trim().replace(/([^.?!…])$/,"$1.")+(denial?" Another report disputes this.":""),s});
+      }
+      if(points.length<3)return null;
+      return {date:E.calendarDate(new Date(at)),title:"Regional wire brief",wire:true,generatedAt:top.lastSuccessfulCheck,
+        bottomLine:`${points.length} leading headlines reported in the past 24 hours, ranked as on Today.${read?" No AI brief has been written for this day yet.":""}`,sections:[{h:"Leading headlines",points}],sources};
+    }
+    // `read`: the AI brief's own file was read in this session, so its absence is known and not guessed.
+    function withTopBrief(D,top,read=false){
+      const brief=D?.cols&&topBrief(top,read),rows=D?.cols?.briefs||[];
+      const written=([,b])=>!b?.wire&&b?.bottomLine&&E.arr(b.sections).length;
+      // A brief that a model or a person wrote for the day stands; only the short source-only list gives way.
+      if(!brief||rows.some(row=>row[0]===brief.date&&written(row)))return D;
+      // The day's AI brief is due from 05:00 Dubai (daily-brief.yml). Until it can be there, yesterday's stays in front.
+      const at=Date.parse(brief.generatedAt),others=rows.filter(([id])=>id!==brief.date);
+      if(new Date(at+4*E.HOUR).getUTCHours()<6&&others.some(row=>row[0]===E.calendarDate(new Date(at-24*E.HOUR))&&written(row)))return {...D,cols:{...D.cols,briefs:others}};
+      return {...D,cols:{...D.cols,briefs:[[brief.date,brief],...others]}};
+    }
     function withWireBrief(D){
       const from=E.siteFeed?.lastSuccessfulCheck;
       if(!D?.cols||!from||Date.now()-Date.parse(from)>48*E.HOUR)return D;
@@ -133,7 +165,7 @@
       if(/\b(minister\w*|embassy|ambassador|election\w*|parliament|cabinet|government|president|crown prince|emir|king)\b/i.test(title))return "Politics";
       return "Other";
     }
-    return {deskDb, editorialKeep, isLiveBlogReport, retainNews, publicReviewStatus, readPublishedWire, preferPublishedNews, canonicalWireUrl, wireClaims, withWireBrief, withAiBrief, publisherTag};
+    return {deskDb, editorialKeep, isLiveBlogReport, retainNews, publicReviewStatus, readPublishedWire, preferPublishedNews, canonicalWireUrl, wireClaims, withWireBrief,withTopBrief, withAiBrief, publisherTag};
   }
   const api={create};
   if(typeof module==="object"&&module.exports)module.exports=api;

@@ -1103,7 +1103,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="story-summary.js?v=1465d902" as="script">
 <link rel="preload" href="wire-clusters.js?v=76e1e017" as="script">
 <link rel="preload" href="story-model.js?v=108b9f15" as="script">
-<link rel="preload" href="site-data.js?v=2f8cae20" as="script">
+<link rel="preload" href="site-data.js?v=0abdf4f3" as="script">
 <link rel="preload" href="story-helpers.js?v=95c58897" as="script">
 <link rel="preload" href="story-card.js?v=9ed0bd0e" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
@@ -1159,7 +1159,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="story-summary.js?v=1465d902"></script>
 <script src="wire-clusters.js?v=76e1e017"></script>
 <script src="story-model.js?v=108b9f15"></script>
-<script src="site-data.js?v=2f8cae20"></script>
+<script src="site-data.js?v=0abdf4f3"></script>
 <script src="story-helpers.js?v=95c58897"></script>
 <script src="story-card.js?v=9ed0bd0e"></script>
 <script src="story-links.js?v=932f4e4d"></script>
@@ -1192,7 +1192,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script>
 {
 const {reportUpdate,storySpark,previewText,storyModel,storiesWhere,storyListHtml,renderMarketNews,renderScenarioNews,renderTodayLinks,storyCard}=window.MenaStoryModel.create({get $(){return $},get CNAME(){return CNAME},get EVIDENCE_WORD(){return EVIDENCE_WORD},get NV(){return NV},get SPARK_BUCKETS(){return SPARK_BUCKETS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get cachedFeedEventId(){return cachedFeedEventId},get canonicalWireUrl(){return canonicalWireUrl},get chipLink(){return chipLink},get esc(){return esc},get eventPrimaryRecords(){return eventPrimaryRecords},get evidenceTip(){return evidenceTip},get feedEvent(){return feedEvent},get isNew(){return isNew},get isRead(){return isRead},get isSaved(){return isSaved},get itemKey(){return itemKey},get kwHit(){return kwHit},get news(){return news},get outletName(){return outletName},get ovCtry(){return ovCtry},get reports(){return reports},get safeUrl(){return safeUrl},get scenSel(){return scenSel},get siteFeed(){return siteFeed},get tidyText(){return tidyText},get topicLabel(){return topicLabel},get topicOf(){return topicOf},get wireCountries(){return wireCountries},get wireEvents(){return wireEvents}});
-const {deskDb,editorialKeep,isLiveBlogReport,retainNews,publicReviewStatus,readPublishedWire,preferPublishedNews,canonicalWireUrl,wireClaims,withWireBrief,withAiBrief,publisherTag}=window.MenaSiteData.create({get DISCIPLINARY_ACTION(){return DISCIPLINARY_ACTION},get ECONOMIC_STATECRAFT(){return ECONOMIC_STATECRAFT},get FINANCIAL_SUPERVISOR(){return FINANCIAL_SUPERVISOR},get GENERIC_WIRE_HEADLINE(){return GENERIC_WIRE_HEADLINE},get HOUR(){return HOUR},get ROUTINE_COMPLIANCE(){return ROUTINE_COMPLIANCE},get STRATEGIC_ECONOMICS(){return STRATEGIC_ECONOMICS},get SUPERVISORY_ACTION(){return SUPERVISORY_ACTION},get approvedNews(){return approvedNews},get arr(){return arr},get calendarDate(){return calendarDate},get safeUrl(){return safeUrl},get siteFeed(){return siteFeed}});
+const {deskDb,editorialKeep,isLiveBlogReport,retainNews,publicReviewStatus,readPublishedWire,preferPublishedNews,canonicalWireUrl,wireClaims,withWireBrief,withTopBrief,withAiBrief,publisherTag}=window.MenaSiteData.create({get DISCIPLINARY_ACTION(){return DISCIPLINARY_ACTION},get ECONOMIC_STATECRAFT(){return ECONOMIC_STATECRAFT},get FINANCIAL_SUPERVISOR(){return FINANCIAL_SUPERVISOR},get GENERIC_WIRE_HEADLINE(){return GENERIC_WIRE_HEADLINE},get HOUR(){return HOUR},get ROUTINE_COMPLIANCE(){return ROUTINE_COMPLIANCE},get STRATEGIC_ECONOMICS(){return STRATEGIC_ECONOMICS},get SUPERVISORY_ACTION(){return SUPERVISORY_ACTION},get approvedNews(){return approvedNews},get arr(){return arr},get calendarDate(){return calendarDate},get safeUrl(){return safeUrl},get siteFeed(){return siteFeed}});
 const {feedEvent,cachedFeedEventId,publisherPreview,newsUpdate,citedIn,storyMeta,storyActions,storyReferences,storyReportRows,openStoryRoute,storyBackground,sourceDetail,evidenceLink,sourceRecord,eventPrimaryRecords,primaryEvidence,openStoryFrom}=window.MenaStoryHelpers.create({get DN(){return DN},get PRIMARY_RECORDS(){return PRIMARY_RECORDS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get briefs(){return briefs},get esc(){return esc},get fmtP(){return fmtP},get gulfTime(){return gulfTime},get hostOf(){return hostOf},get news(){return news},get openResearch(){return openResearch},get openUrl(){return openUrl},get reports(){return reports},get safeUrl(){return safeUrl},get scen(){return scen},get score(){return score},get siteFeed(){return siteFeed},get snap(){return snap},get tidyText(){return tidyText},get toast(){return toast}});
 const $=id=>document.getElementById(id);
 const terminalFlow=window.MenaTerminalFlow;
@@ -1304,7 +1304,7 @@ let siteResearch=null,siteInsights=null,lastSiteResearch=[];
    deskUnread is null while it loads and true when it could not be read. */
 let deskUnread=SITE?null:false;
 window.menaDeskNone=text=>deskUnread===null?"Loading…":deskUnread?"This could not be loaded right now.":text;
-let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
+let siteDesk=null,siteDeskSource=null,siteAiBrief=null,siteTop=null,topAsked=false,siteFeed=null,siteTV=null,siteWireFailed=false,liveWireItems=[],siteChecking=false,edgeWireAt=0,edgeWireChecked=0,edgeWireSources=null,edgeWireRetryAt=0;
 let snapMode=false,profiles={},scenSets={},scenSel=store.get("menaScen","iran");
 let briefArchive=[],briefArchiveRequest=null,briefArchiveDone=false;
 let snap=null,briefs=[],news=[],reports=[],research=[],scen=null,score=null,ctx=null,alertsCfg=null,challenges=[],selDate=null,selRep=null,selC="KW",myId=null,canEdit=false,dbRef=null,desktop=null,downloads=null;
@@ -4077,7 +4077,7 @@ function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].
   // A published AI brief records each source's theatre, so its bar reads the same on every load; other briefs
   // place their sources by today's wire.
   const src=arr(b.sources),counts=new Map(),stamped=src.some(x=>x?.th);let found=0;
-  for(const x of src){const th=stamped?x.th:byUrl.get(x.url);if(!th||!MenaTaxonomy.theatre(th))continue;found++;counts.set(th,(counts.get(th)||0)+1)}
+  for(const x of src){if(x?.denial)continue;const th=stamped?x.th:byUrl.get(x.url);if(!th||!MenaTaxonomy.theatre(th))continue;found++;counts.set(th,(counts.get(th)||0)+1)}
   if(!src.length||found<Math.max(3,src.length*0.5))return [];
   return [...counts].sort((a,c)=>c[1]-a[1]||lv(c[0])-lv(a[0])).map(([id,n])=>({id,n,name:MenaTaxonomy.short(id),level:lv(id)}))}
 function briefTheatreBar(b,max=6,brief=false){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
@@ -5342,9 +5342,11 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   if(!essentialsOnly)window.MenaNewsIndex?.load();
   const context=path=>withContext?(path==="data/desk.json"?window.menaSiteJson(path,{maxAgeMs:15e3}):getSiteJson(path,true)):null;
   const optional=path=>essentialsOnly?null:context(path);
-  const [desk,feed,tv,aiBrief,publications,insights]=await Promise.all([
+  const [desk,feed,tv,aiBrief,publications,insights,top]=await Promise.all([
     context("data/desk.json"),readPublishedWire(),optional("data/tv.json"),optional("data/ai-brief.json"),
-    optional("data/research.json"),optional("data/ai-insights.json")
+    optional("data/research.json"),optional("data/ai-insights.json"),
+    // Today already asked for this one before anything else; later checks read it again.
+    essentialsOnly||!withContext?null:!topAsked&&(topAsked=true)&&window.menaTop||getSiteJson("data/top.json",true)
   ]);
   // GitHub Pages can lag behind main. When the published wire is aging, read the small dated stamp on main and
   // download the whole wire from there only when main really holds a newer one.
@@ -5377,7 +5379,8 @@ async function loadSiteSnapshots(checkRaw=true,withContext=true,essentialsOnly=f
   siteWireFailed=!newest||Boolean(attempted&&Date.parse(newest.checkedAt)>wireChecked(newest)&&newest.sources.reachable*2<attempted);
   if(newest&&wireChecked(newest)>=wireChecked(siteFeed)&&differs(newest,siteFeed))siteFeed=newest;
   const base=siteDeskSource||window.__DESK;
-  const withBrief=siteFeed?.newsEvidenceSchema===2?withWireBrief(withAiBrief(base,siteAiBrief)):withAiBrief(base,siteAiBrief);
+  if(top)siteTop=top;
+  const withBrief=withTopBrief(siteFeed?.newsEvidenceSchema===2?withWireBrief(withAiBrief(base,siteAiBrief)):withAiBrief(base,siteAiBrief),siteTop,Boolean(siteAiBrief));
   if(withBrief?.cols&&differs(withBrief,siteDesk))siteDesk=withBrief;
   renderOverviewChanges();
   renderMarketInsights();
