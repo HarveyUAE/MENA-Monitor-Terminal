@@ -193,6 +193,7 @@ class Models:
         self.failures = {}
         self.flex = env.get("AI_FLEX", "").strip().lower() != "off"
         self.flex_refused = 0
+        self.no_credit = ""   # the account has run out: no model will answer in this run
         self.demoted = set()
         budget = env.get("AI_BUDGET_SECONDS", "").strip()
         self.deadline = time.monotonic() + float(budget) if budget else None
@@ -211,6 +212,9 @@ class Models:
         return bool(self.openrouter_key or self.gemini_key)
 
     def _gemini(self, messages, max_tokens, errors, task):
+        if self.no_credit:
+            errors.append(self.no_credit)
+            return None
         effort, seconds, thinking = TASKS[task]
         queue = [(model, "high" if effort == "xhigh" and model not in XHIGH_MODELS else effort)
                  for model in sorted(self.gemini_models, key=self.demoted.__contains__)]
@@ -247,6 +251,11 @@ class Models:
                 error = str(failure)
             errors.append(f"Gemini {model}: {error}")
             print(f"  {model} {task} effort={level} {'flex ' if flex else ''}failed: {error[:160]}", file=sys.stderr)
+            if error.startswith("HTTP 402") or re.search(r"credits are depleted|spend(?:ing)? cap", error, re.I):
+                self.no_credit = f"Gemini: {error}"
+                print("::error title=AI credits used up::Gemini refuses every call until credits are added in AI Studio")
+                ai_usage.out_of_credit()
+                return None
             if error == CUT_OFF and level == "xhigh":   # it thought past the limit, so ask it once more to think less
                 queue.insert(0, (model, "high"))
                 continue

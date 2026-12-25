@@ -127,7 +127,7 @@ def test_recent_attempt_does_not_mask_stale_source_data(tmp_path, monkeypatch, c
               portwatch={"checked": stamp(timedelta()), "through": stamp(timedelta(days=12))})
     assert cs.main(NOW) == 1
     report = capsys.readouterr().out
-    assert "data/signals.json" in report and "PortWatch observation" in report
+    assert "data/signals.json" in report and "PortWatch, newest day" in report
 
 
 def test_story_index_is_checked_once_it_exists(tmp_path, monkeypatch, capsys):
@@ -272,7 +272,7 @@ def test_every_limit_catches_a_dead_collector(tmp_path, monkeypatch, capsys):
         assert cs.main(NOW) == 1, name
         assert f"data/{name}.json: last updated" in capsys.readouterr().out
     write_all(tmp_path, portwatch={"checked": stamp(timedelta(hours=1)), "through": old})
-    assert cs.main(NOW) == 1 and "PortWatch observation" in capsys.readouterr().out
+    assert cs.main(NOW) == 1 and "PortWatch, newest day" in capsys.readouterr().out
 
 
 def test_the_worker_is_checked_for_stopped_refreshes(monkeypatch):
@@ -322,3 +322,71 @@ def test_one_silent_government_is_noticed_while_the_other_answers(tmp_path):
     assert [n.split(" (")[0] for n in cs.source_checks(tmp_path, NOW)] == ["source US embassy alerts", "source US embassy alerts, SA"]
     write(tmp_path / "travel-advice.json", {"checkedAt": stamp(timedelta(0)), "countries": {"AE": {"ca": late(31)}}})
     assert [n.split(" (")[0] for n in cs.source_checks(tmp_path, NOW)] == ["source Canada's travel advice"]
+
+
+def test_what_a_source_says_has_its_own_age_limit_with_an_early_warning(tmp_path):
+    day = lambda n: (NOW - timedelta(days=n)).date().isoformat()
+    # Checked a minute ago, but the tracker's newest day is old.
+    write(tmp_path / "portwatch.json", {"checked": stamp(timedelta(minutes=1)), "through": day(4), "fujairah": {"through": day(7)}, "oilOut": {"through": day(5)},
+                                          **{key: {"through": day(1)} for key in ("crossings", "gasOut", "dryCargo", "babCrossings")}})
+    write(tmp_path / "commodities.json", {"series": [
+        {"id": "brent", "title": "Brent", "lastSuccessAt": stamp(timedelta(hours=1)), "frequency": "Daily", "observations": [[day(20), 1]]},
+        {"id": "rice", "title": "Rice", "lastSuccessAt": stamp(timedelta(hours=60)), "frequency": "Monthly", "observations": [[day(50), 1]]}]})
+    write(tmp_path / "research.json", {"items": [{"org": "RUSI", "date": day(90)}, {"org": "RUSI", "date": day(60)}, {"org": "INSS", "date": day(3)}]})
+    notices = []
+    problems = cs.source_checks(tmp_path, NOW, notices)
+    assert [p.split(" (")[0] for p in problems] == ["source Fujairah loadings, newest day", "source Brent, newest reading"]
+    assert [n.split(" (")[0] for n in notices] == ["source rice", "source Hormuz oil, newest day", "source RUSI, newest publication"]
+    # A repeat of the same silence stays in the open incident instead of raising a new one.
+    report = "- " + problems[0]
+    assert cs.repeat_review(report, report)
+
+
+def test_an_early_warning_is_no_failure(tmp_path):
+    write(tmp_path / "portwatch.json", {"fujairah": {"through": (NOW - timedelta(days=5)).date().isoformat()}})
+    assert cs.source_checks(tmp_path, NOW) == []
+
+
+def test_an_empty_ai_account_is_named_until_a_reply_comes_back(tmp_path):
+    usage = tmp_path / "ai-usage"
+    usage.mkdir()
+    write(usage / "facts.json", {"refusedSince": stamp(timedelta(hours=7)), "lastReply": stamp(timedelta(hours=9))})
+    write(usage / "ai_drafts.json", {"refusedSince": stamp(timedelta(hours=6))})
+    write(usage / "story_notes.json", {"days": {}})
+    found = cs.credit_checks(tmp_path)
+    assert len(found) == 1 and stamp(timedelta(hours=7))[:16] in found[0]
+    write(usage / "story_notes.json", {"lastReply": stamp(timedelta(hours=1))})
+    assert cs.credit_checks(tmp_path) == []
+    assert cs.credit_checks(tmp_path / "none") == []
+
+
+def test_a_refusing_opec_is_an_incident_only_once_its_held_meeting_has_passed(tmp_path):
+    calendar = lambda day: {"sources": {"opec": {"checkedAt": stamp(timedelta(days=25))}}, "items": [{"id": "opec-ministerial-43", "date": day}]}
+    notices = []
+    write(tmp_path / "calendar.json", calendar("2999-06-06"))
+    assert cs.source_checks(tmp_path, NOW, notices) == [] and "opec, held date" in notices[0]
+    write(tmp_path / "calendar.json", calendar("2020-06-06"))
+    assert "source opec (" in cs.source_checks(tmp_path, NOW)[0]
+    write(tmp_path / "calendar.json", {"sources": {}, "items": [{"id": "opec-ministerial-43", "date": "2999-06-06"}]})
+    assert cs.source_checks(tmp_path, NOW) == []   # an odd file must not stop the whole check
+
+
+def test_an_old_credit_note_does_not_hide_or_date_a_second_outage(tmp_path):
+    usage = tmp_path / "ai-usage"
+    usage.mkdir()
+    write(usage / "weekly.json", {"refusedSince": stamp(timedelta(days=9))})   # has not run since the first outage
+    write(usage / "facts.json", {"lastReply": stamp(timedelta(days=2)), "refusedSince": stamp(timedelta(hours=3))})
+    found = cs.credit_checks(tmp_path)
+    assert stamp(timedelta(hours=3))[:16] in found[0]
+    same = "- " + found[0]
+    assert cs.repeat_review(same, same)
+    write(usage / "facts.json", {"lastReply": stamp(timedelta(days=2)), "refusedSince": stamp(timedelta(hours=1))})
+    assert not cs.repeat_review("- " + cs.credit_checks(tmp_path)[0], same)
+
+
+def test_a_listed_source_without_a_date_is_a_notice(tmp_path):
+    write(tmp_path / "research.json", {"sources": [{"name": "INSS", "lastSuccessfulCheck": stamp(timedelta(hours=1))},
+                                                     {"name": "Carnegie", "status": "directory"}], "items": []})
+    notices = []
+    assert cs.source_checks(tmp_path, NOW, notices) == []
+    assert notices == ["source INSS, newest publication (data/research.json): no date, so never read or missing"]

@@ -1,0 +1,31 @@
+name: Speed of the live site
+
+# Opens the published site twice a day and fails when it passes a time limit in tests/opening_time_smoke.mjs. The same
+# test runs on pull requests; this one also sees the real server, the real data and what other sites add.
+on:
+  schedule:
+    - cron: "37 3,15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: speed
+  cancel-in-progress: true
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Install Playwright (not a project dependency)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Open the live site
+        run: node tests/opening_time_smoke.mjs https://harveyuae.github.io/MENA-Monitor-Terminal/

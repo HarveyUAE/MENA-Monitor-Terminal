@@ -190,7 +190,7 @@ DE_NAMES = {"AE": "Vereinigten Arabischen Emirate", "SA": "Saudi-Arabien", "QA":
 DE_ADVICE = re.compile(r"\b(?:Vor|Von)( nicht (?:unbedingt |zwingend )?(?:notwendigen|erforderlichen))?(?: allen| jeglichen| touristischen)* Reisen (.{3,900}?),? wird"
                        r"((?: \w+){0,5}?) (gewarnt|abgeraten)\b")
 # Advice in words the pattern above does not know. It makes the read a failed one, so the last answer stays with its date.
-DE_UNREAD = re.compile(r"\bReisen\b[^.]*\b(?:gewarnt|abgeraten)\b|\b(?:gewarnt|abgeraten)\b[^.]*\bReisen\b|\brät\b|\braten\b[^.]*\bab\b", re.I)
+DE_UNREAD = re.compile(r"\bReisen?\b[^.]*\b(?:gewarnt|abgeraten)\b|\b(?:gewarnt|abgeraten)\b[^.]*\bReisen?\b|\bVermeiden Sie(?: alle)? Reisen\b|\brät\b|\braten\b[^.]*\bab\b", re.I)
 DE_AVOID = re.compile(r"\bVermeiden Sie(?: alle)? nicht (?:zwingend|unbedingt)? ?(?:erforderlichen|notwendigen) Reisen\b")
 
 
@@ -200,11 +200,12 @@ def de_advice(content, key, row):
     None when the page could not be read. A formal warning is only the strongest of these: Kuwait has none, yet its page
     strongly advises against going."""
     section = re.search(r"<h2[^>]*>(?:\s|<[^>]+>)*Sicherheit\b(?:(?!</h2>).)*</h2>(.*?)(?=<h[23]\b|$)", str(content or ""), re.S)
+    formal = [4, 0] if row["warning"] else None   # a formal warning for the whole country needs no words
     if not section:
-        return None
+        return formal
     lead, whole, parts, name = plain_text(section[1]), 0, 0, re.escape(DE_NAMES[key])
     if DE_UNREAD.search(DE_ADVICE.sub(" ", lead)):
-        return None
+        return formal
     for minor, place, how, verb in DE_ADVICE.findall(lead):
         level = 4 if verb == "gewarnt" else 1 if minor else 3 if "dringend" in how else 2
         if re.match(rf"(?:nach|in(?: den| die| das)?) (?:ganz |gesamten? |Staat )*(?:{name})(?!\w)", place) \

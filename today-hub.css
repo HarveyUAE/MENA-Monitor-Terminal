@@ -377,7 +377,7 @@ html.term #todayStrip #tsLights [aria-pressed="true"] {
 .ship-est ul { margin: 4px 0 0; padding: 0; list-style: none; }
 .ship-est li { display: flex; gap: 12px; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
 .ship-est li span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.ship-est li b { flex: 0 1 auto; max-width: 45%; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.ship-est li b { flex: 0 0 104px; overflow-wrap: normal; word-break: normal; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .ship-est small { display: block; color: var(--mute); font-size: 12px; }
 .ship-est summary { min-height: 28px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--data); cursor: pointer; }
 .ship-est-note { margin: 8px 0 0; color: var(--mute); font-size: 12px; }

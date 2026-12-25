@@ -103,13 +103,21 @@ def advice_checks(data, names):
     return {name: max((c[key].get("checkedAt") or "" for c in data["countries"].values() if c.get(key)), default="") for key, name in names.items()}
 
 
+def opec_ahead(calendar):
+    """OPEC's site has refused our reads since 30 November 2026, and it names one meeting at a time, months ahead. While the
+    meeting we hold is still to come the page is right, so the refusal is a notice; once it has passed it is an incident."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    return any(str(item.get("id")).startswith("opec-") and str(item.get("date")) >= today for item in calendar.get("items") or [])
+
+
 # A file stays fresh while any one of its sources answers, so each source is also held to its own limit.
 SOURCES = (
     ("situation.json", lambda d: {k: s.get("lastSuccessAt") for k, s in (d.get("sources") or {}).items()}, 24),
     ("signals.json", lambda d: {f"{s.get('name')} {s.get('kind') or ''}".strip(): s.get("checked") for s in d.get("sources") or []}, 48),
     # A calendar source keeps the time of its last good read while it is failing.
-    ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items()}, 72),
-    ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),
+    ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items() if k != "opec" or not opec_ahead(d)}, 72),
+    # A publisher listed as a link only has nothing to read.
+    ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or [] if s.get("status") != "directory"}, 72),
     # Each source's newest check: the file's own time moves while only one of them answers.
     ("travel-advice.json", lambda d: advice_checks(d, {"us": "US travel advice", "uk": "UK travel advice", "de": "Germany's travel advice",
                                                        "alerts": "US embassy alerts", "health": "US health notices"}), 48),
@@ -122,19 +130,83 @@ SOURCES = (
 )
 
 
-def source_checks(data, now):
-    problems = []
-    for file, stamps, limit in SOURCES:
+# The age of what a source says, not of our last look at it: a file that is read every hour and never changes looks fresh above.
+# (file, the newest dated item of each source, days, whether passing the limit is an incident or a notice). Think tanks publish
+# when they like, so their silence is only a notice.
+def newest_by(rows, name, stamp):
+    out = {}
+    for row in rows or []:
+        if isinstance(row, dict) and row.get(name):
+            out[row[name]] = max(out.get(row[name], ""), str(row.get(stamp) or ""))
+    return out
+
+
+def readings(data, group):
+    kind = lambda s: "monthly" if s.get("frequency") == "Monthly" else "urea" if s.get("id") == "urea" else "daily"
+    return {f"{s.get('title') or s.get('id')}, newest reading": (s.get("observations") or [[""]])[-1][0]
+            for s in data.get("series") or [] if kind(s) == group}
+
+
+def publications(data):
+    newest = newest_by(data.get("items"), "org", "date")
+    return {f"{name}, newest publication": newest.get(name) for name in
+            {*newest, *(s.get("name") for s in data.get("sources") or [] if s.get("lastSuccessfulCheck"))}}   # one never read is named above
+
+
+TRACKED = {"crossings": "Hormuz crossings", "oilOut": "Hormuz oil", "gasOut": "Hormuz gas", "dryCargo": "Hormuz dry cargo",
+           "fujairah": "Fujairah loadings", "babCrossings": "Bab el-Mandeb crossings"}
+CONTENT = (
+    ("portwatch.json", lambda d: {f"{name}, newest day": (d.get(key) or {}).get("through") for key, name in TRACKED.items()}, 5, True),
+    ("portwatch.json", lambda d: {"PortWatch, newest day": d.get("through")}, 10, True),
+    ("commodities.json", lambda d: readings(d, "daily"), 12, True),
+    ("commodities.json", lambda d: readings(d, "urea"), 20, True),   # its market has been quiet for two weeks at a time
+    ("commodities.json", lambda d: readings(d, "monthly"), 80, True),   # dated on the first of the month they cover
+    ("calendar.json", lambda d: {"opec, held date still to come": d["sources"]["opec"]["checkedAt"]} if opec_ahead(d) else {}, 3, False),
+    ("research.json", publications, 45, False),
+)
+EARLY = .8   # say so before a limit is reached, while there is time to look
+
+
+def source_checks(data, now, notices=None):
+    """Sources past their limit. One past EARLY of it, or silent where silence is no incident, goes to `notices` instead."""
+    problems, notices = [], [] if notices is None else notices
+    table = [(file, stamps, timedelta(hours=limit), True) for file, stamps, limit in SOURCES] + \
+            [(file, stamps, timedelta(days=limit), incident) for file, stamps, limit, incident in CONTENT]
+    for file, stamps, limit, incident in table:
         try:
             found = stamps(json.loads((data / file).read_text(encoding="utf8")))
-        except (OSError, ValueError, AttributeError, TypeError):
+        except (OSError, ValueError, AttributeError, TypeError, LookupError):
             continue  # an unreadable file is already reported by its own check
         for name, value in found.items():
             stamp = parse_time(value, now)
-            if stamp and now - stamp > timedelta(hours=limit):
-                problems.append(f"source {name} (data/{file}): last updated {stamp.isoformat()} "
-                                f"({int((now - stamp).total_seconds() // 60)} minutes ago, limit {limit * 60})")
+            if not stamp:
+                notices.append(f"source {name} (data/{file}): no date, so never read or missing")
+                continue
+            if now - stamp <= limit * EARLY:
+                continue
+            line = (f"source {name} (data/{file}): last updated {stamp.isoformat()} "
+                    f"({int((now - stamp).total_seconds() // 60)} minutes ago, limit {int(limit.total_seconds() // 60)})")
+            (problems if incident and now - stamp > limit else notices).append(line)
     return problems
+
+
+def credit_checks(data):
+    """The AI account has no credit left. Said first, because it is why the briefs, facts and reviews below grow old."""
+    refused, replies = [], []
+    for path in sorted((data / "ai-usage").glob("*.json")):
+        try:
+            store = json.loads(path.read_text(encoding="utf8"))
+            refused.append(parse_time(store.get("refusedSince")))
+            replies.append(parse_time(store.get("lastReply")))
+        except (OSError, ValueError, AttributeError):
+            continue
+    # A reply to any script after a note means credit came back, also for a script that has not run since.
+    replied = max((s for s in replies if s), default=None)
+    refused = [s for s in refused if s and (not replied or s > replied)]
+    if not refused:
+        return []
+    return [f"AI writing has stopped: the Gemini account is out of prepaid credits (first refused {min(refused).isoformat()}). "
+            "Add credits at https://aistudio.google.com/projects. Briefs, facts, notes and theatre reviews resume by themselves"]
 
 
 def silent_feeds(data, now):
@@ -241,10 +313,9 @@ def main(now=None):
                               *[b.get("assessedAt") for _, b in desk_rows(d, "scenarios")]]
     series = lambda d: [s.get("lastSuccessAt") or s.get("checkedAt") for s in d.get("series", []) if isinstance(s, dict)]
     successful_sources = lambda d: [s.get("checked") for s in d.get("sources", []) if isinstance(s, dict)]
-    problems = [p for p in (
+    problems = credit_checks(data) + [p for p in (
         check("data/signals.json", data / "signals.json", (successful_sources,), timedelta(hours=3), now),
         check("data/portwatch.json", data / "portwatch.json", ("checked",), timedelta(hours=3), now),
-        check("PortWatch observation", data / "portwatch.json", ("through",), timedelta(days=10), now),
         check("data/feed.json", data / "feed.json", ("lastSuccessfulCheck",), feed_limit, now),
         # The desk's own asOf was set by the retired Claude sync; the Gemini reviews stamp their own sections.
         check("data/desk.json", data / "desk.json", (desk_written,), desk_limit, now),
@@ -283,7 +354,12 @@ def main(now=None):
         if (data / file).exists():
             problem = check(f"data/{file}", data / file, keys, limit, now)
             problems += [problem] if problem else []
-    problems += source_checks(data, now)
+    early = []
+    problems += source_checks(data, now, early)
+    for notice in early:
+        print(f"::warning title=Close to its limit, or quiet::{notice}")
+    if os.environ.get("STALENESS_NOTICES"):   # shown under the problems when an alert is open; never opens one
+        Path(os.environ["STALENESS_NOTICES"]).write_text("".join(f"* {notice}\n" for notice in early), encoding="utf8")
     problems += scenario_checks(data / "desk.json", hours("SCENARIO_MAX_HOURS", "48"), now)
     # The daily brief is dated by its Gulf day, so 36 hours after the end of that day means a morning was missed.
     briefs = lambda d: [body.get("date") for _, body in desk_rows(d, "briefs")]
@@ -306,7 +382,7 @@ def main(now=None):
                               hours("NOTES_MAX_HOURS", "12"), now)):
             problems += [problem] if problem else []
     for problem in problems:
-        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ')) else 'Stale data: '}{problem}")
+        print(f"::error::{'' if problem.startswith(('figures disagree', 'Worker ', 'AI writing')) else 'Stale data: '}{problem}")
     if not problems:
         print("All published data files are within their freshness limits.")
     report = os.environ.get("STALENESS_REPORT")
@@ -318,17 +394,19 @@ def main(now=None):
 
 
 def repeat_review(report, previous):
-    """Only identical overdue scenario assessments and single failed sources may share an existing incident."""
+    """Only identical overdue scenario assessments, single failed sources and an AI account still out of credit may share an
+    existing incident."""
     pattern = re.compile(
         r"- (data/desk\.json scenarios\.[\w-]+|source .+? \(data/[\w-]+\.json\)): last updated ([\dT:+.-]+) "
         r"\(\d+ minutes ago, limit (\d+)\)"
+        r"|- AI writing has stopped: .+?first refused ([\dT:+.-]+)\).*"
     )
 
     def identities(body):
         rows = [pattern.fullmatch(line) for line in body.splitlines() if line.startswith("- ")]
         if not rows or not all(rows):
             return None
-        return sorted(row.groups() for row in rows)
+        return sorted((row.groups() for row in rows), key=str)
 
     current = identities(report)
     return bool(current and current == identities(previous))

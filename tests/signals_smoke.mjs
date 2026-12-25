@@ -37,6 +37,10 @@ try {
     assert.match(rows[0],/small vessels included[^]*Last 24 hours: 30 \(13 in, 17 out\)[^]*162 a week/);
     assert.match(rows[1],/^Oil out through Hormuz, a low estimate[^]*8 tankers found to have left\. Most large tankers hide their signal[^]*1\.1m barrels a day/);
     assert.match(rows[2],/^Crude loaded at Fujairah, outside Hormuz[^]*7 tankers, against 2\.9m on 12 the week before; the source gives 1\.2m as the 2025 average[^]*1\.4m barrels a day/);
+    const split=await page.locator(".os-side .portwatch .ship-est > ul > li b").evaluateAll(figures=>figures.flatMap(figure=>[...figure.firstChild.data.matchAll(/\S+/g)].filter(word=>{
+      const range=document.createRange();range.setStart(figure.firstChild,word.index);range.setEnd(figure.firstChild,word.index+word[0].length);
+      return new Set([...range.getClientRects()].map(box=>Math.round(box.top))).size>1}).map(word=>word[0])));
+    assert.deepEqual(split,[],"no word of a figure is broken over two lines");
     const note=page.locator(".os-side .portwatch .ship-est-note");
     assert.match(await note.innerText(),/Not comparable with PortWatch or with total exports[^]*CC BY 4\.0/);
     assert.equal(await note.locator('a[href="https://hormuz.data-tracking.net/"]').count(),1);

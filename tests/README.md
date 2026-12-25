@@ -106,3 +106,5 @@ SERVE_ROOT=$PWD node tests/status_smoke.mjs http://localhost:8765/
 - `failed_data_smoke.mjs`: a file that fails to load is not reported as "nothing".
 - `phone_map_smoke.mjs`: a phone gets the drawn map first and the interactive one on request.
 - `lazy_views_smoke.mjs`: a page is drawn when it opens, not when Today loads.
+
+`opening_time_smoke.mjs` measures how long Today takes to open on a computer and on a slowed phone and fails past the limits at its top. Without an https address it serves this repository itself, compressed as on GitHub Pages. `.github/workflows/speed.yml` runs it on the live site twice a day.
