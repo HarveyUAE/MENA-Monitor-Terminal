@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T16:24:13Z",
+ "generated": "2026-12-25T16:31:18Z",
  "alerts": [
   {
    "key": "e8af9adfe2",
@@ -576,7 +576,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-25T14:24:38Z",
@@ -685,8 +685,8 @@
    "tag": "Conflict",
    "countries": [
     "IQ",
-    "LB",
     "IR",
+    "LB",
     "OM"
    ],
    "severity": 4,
@@ -875,38 +875,6 @@
    "url": "https://www.iranintl.com/en/202612244290"
   },
   {
-   "key": "066766440b",
-   "eventId": "2f1be64f6a",
-   "title": "UKMTO #267 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "OM",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T09:56:38Z",
-   "updated": "2026-12-24T21:22:13Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
-  },
-  {
    "key": "c904328fd1",
    "eventId": "c904328fd1",
    "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
@@ -935,6 +903,36 @@
    "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://yemenonline.info/gulf-news/14987"
+  },
+  {
+   "key": "ceda602fd5",
+   "eventId": "ceda602fd5",
+   "title": "Israel attacks industrial facility and residential building in Gaza City",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-24T20:47:44Z",
+   "updated": "2026-12-24T20:47:44Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-attacks-target-industrial-facility-and-residential-building-gaza"
   }
  ]
 }
