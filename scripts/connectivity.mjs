@@ -22,9 +22,11 @@ export function country(probes, routes, before, now) {
   const held = before?.since && (before.state === "low" || before.state === "unknown") ? before : null;
   const known = readings(probes), last = known.at(-1), median = computeBaseline(probes).baseline;
   // Not measured is not recovered: the start and the old level wait for the next answer.
-  if (!last || now - last[0] > MAX_AGE || !(median > 0)) return { state: "unknown", ...(held ? { usual: held.usual, since: held.since } : {}) };
-  const lasting = held && now - Date.parse(held.since) > LASTING * DAY && last[1] >= CUT_OFF * held.usual;
-  const usual = held && !lasting ? Math.max(held.usual, median) : median;
+  if (!last || now - last[0] > MAX_AGE || !(median > 0)) return { state: "unknown", ...(before?.usual ? { usual: before.usual } : {}), ...(held ? { since: held.since } : {}) };
+  const lasting = held && now - Date.parse(held.since) > LASTING * DAY && median >= CUT_OFF * held.usual;
+  // Just after a long shutdown the median is still the shutdown's, and would hide a second one.
+  const after = !held && before?.usual && median < LOW * before.usual;
+  const usual = (held && !lasting) || after ? Math.max(before.usual, median) : median;
   if (usual < FEWEST) return { state: "too few" };
   const recent = known.filter(([t]) => t >= last[0] - HOURS * HOUR), low = ([, v]) => v < LOW * usual;
   const row = { usual: Math.round(usual), share: Math.round(last[1] / usual * 100), at: iso(last[0]) };

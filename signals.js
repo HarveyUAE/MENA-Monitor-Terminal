@@ -219,7 +219,7 @@
       }
     }
     mount.append(table);
-    line("Ships seen calling by satellite and shore receivers. One with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: no call has been counted there since August, when tankers were reported hiding theirs.");
+    line("Ships seen calling by satellite and shore receivers. One with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: almost no calls have been counted there since August, when tankers were reported hiding theirs.");
   }
   function paint(mount, data) {
     const end = Date.parse(data?.through);

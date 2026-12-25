@@ -45,7 +45,7 @@ def usual(payload):
     return found
 
 
-# Yanbu is left out: PortWatch has counted no call there since August, while tankers were reported hiding theirs.
+# Yanbu is left out: PortWatch has counted almost no calls there since August, while tankers were reported hiding theirs.
 # Ports whose traffic shows cargo leaving the Gulf by another way: inside Hormuz, on the coast outside it, and on the Red Sea. The names
 # shown are ours; the last one is PortWatch's own, checked in case an id is given to another port.
 PORTS_LAYER = LAYER.replace("Daily_Chokepoints_Data", "Daily_Ports_Data")

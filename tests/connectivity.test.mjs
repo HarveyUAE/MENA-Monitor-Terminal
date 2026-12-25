@@ -42,6 +42,15 @@ test("a long shutdown does not become the usual level", () => {
   assert.equal(country(series([], 990), null, before, now).state, "normal");
 });
 
+test("a long shutdown is not ended by one better reading, and a second one soon after is caught", () => {
+  const before = {state: "low", usual: 1000, since: "2026-11-15T00:00:00Z"};
+  assert.equal(country(series([210], 150), null, before, now).state, "low");
+  const back = country(series(Array(10).fill(980), 40), null, before, now);
+  assert.deepEqual([back.state, back.usual, back.share], ["normal", 1000, 98]);
+  const gap = country(undefined, null, back, now);
+  for (const last of [back, gap]) assert.equal(country(series([...Array(144).fill(980), ...Array(8).fill(40)], 40), null, last, now).state, "low");
+});
+
 test("too few networks, no answer and an old answer are not called normal", () => {
   assert.equal(country(series([], 20), null, null, now).state, "too few");
   assert.equal(country(undefined, null, null, now).state, "unknown");
