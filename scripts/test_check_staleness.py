@@ -322,3 +322,38 @@ def test_one_silent_government_is_noticed_while_the_other_answers(tmp_path):
     assert [n.split(" (")[0] for n in cs.source_checks(tmp_path, NOW)] == ["source US embassy alerts", "source US embassy alerts, SA"]
     write(tmp_path / "travel-advice.json", {"checkedAt": stamp(timedelta(0)), "countries": {"AE": {"ca": late(31)}}})
     assert [n.split(" (")[0] for n in cs.source_checks(tmp_path, NOW)] == ["source Canada's travel advice"]
+
+
+def test_what_a_source_says_has_its_own_age_limit_with_an_early_warning(tmp_path):
+    day = lambda n: (NOW - timedelta(days=n)).date().isoformat()
+    # Checked a minute ago, but the tracker's newest day is old.
+    write(tmp_path / "portwatch.json", {"checked": stamp(timedelta(minutes=1)), "fujairah": {"through": day(7)}, "oilOut": {"through": day(5)}, "gasOut": {"through": day(1)}})
+    write(tmp_path / "commodities.json", {"series": [
+        {"id": "brent", "title": "Brent", "lastSuccessAt": stamp(timedelta(hours=1)), "frequency": "Daily", "observations": [[day(20), 1]]},
+        {"id": "rice", "title": "Rice", "lastSuccessAt": stamp(timedelta(hours=60)), "frequency": "Monthly", "observations": [[day(50), 1]]}]})
+    write(tmp_path / "research.json", {"items": [{"org": "RUSI", "date": day(90)}, {"org": "RUSI", "date": day(60)}, {"org": "INSS", "date": day(3)}]})
+    notices = []
+    problems = cs.source_checks(tmp_path, NOW, notices)
+    assert [p.split(" (")[0] for p in problems] == ["source Fujairah loadings, newest day", "source Brent, newest reading"]
+    assert [n.split(" (")[0] for n in notices] == ["source rice", "source Hormuz oil, newest day", "source RUSI, newest publication"]
+    # A repeat of the same silence stays in the open incident instead of raising a new one.
+    report = "- " + problems[0]
+    assert cs.repeat_review(report, report)
+
+
+def test_an_early_warning_is_no_failure(tmp_path):
+    write(tmp_path / "portwatch.json", {"fujairah": {"through": (NOW - timedelta(days=5)).date().isoformat()}})
+    assert cs.source_checks(tmp_path, NOW) == []
+
+
+def test_an_empty_ai_account_is_named_until_a_reply_comes_back(tmp_path):
+    usage = tmp_path / "ai-usage"
+    usage.mkdir()
+    write(usage / "facts.json", {"refusedSince": stamp(timedelta(hours=7)), "lastReply": stamp(timedelta(hours=9))})
+    write(usage / "ai_drafts.json", {"refusedSince": stamp(timedelta(hours=6))})
+    write(usage / "story_notes.json", {"days": {}})
+    found = cs.credit_checks(tmp_path)
+    assert len(found) == 1 and stamp(timedelta(hours=7))[:16] in found[0]
+    write(usage / "story_notes.json", {"lastReply": stamp(timedelta(hours=1))})
+    assert cs.credit_checks(tmp_path) == []
+    assert cs.credit_checks(tmp_path / "none") == []

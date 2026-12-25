@@ -744,3 +744,29 @@ def test_a_slow_half_price_tier_does_not_use_up_the_run(monkeypatch):
     models, asked = flex_run(monkeypatch, {"AI_BUDGET_SECONDS": "390"}, lambda p: (40, None))
     models.complete("a", 10, "analysis")
     assert asked == [("gemini-helium", "standard")]
+
+
+def test_no_more_calls_once_the_account_is_out_of_credit(monkeypatch, tmp_path):
+    import ai_usage
+    asked = []
+
+    def fake_post(url, payload, headers, timeout=90):
+        asked.append(url)
+        if url == ai_drafts.OPENROUTER_URL:
+            return {"model": "backup", "choices": [{"message": {"content": "hello"}, "finish_reason": "stop"}]}
+        raise DraftError("HTTP 402: Your prepayment credits are depleted.")
+
+    monkeypatch.setattr(ai_drafts, "post_json", fake_post)
+    monkeypatch.setenv("AI_USAGE_DIR", str(tmp_path))
+    models = ai_drafts.Models({"GEMINI_API_KEY": "g"})
+    for _ in range(2):
+        with pytest.raises(ai_drafts.NoReply, match="402"):
+            models.complete("a", 10, "judgment")
+    assert len(asked) == 1
+    (path,) = tmp_path.glob("*.json")
+    first = json.loads(path.read_text())["refusedSince"]
+    ai_usage.out_of_credit()
+    assert json.loads(path.read_text())["refusedSince"] == first   # the first refusal is the one kept
+    # A backup provider still answers, and its reply clears the note.
+    assert ai_drafts.Models({"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "o"}).complete("a", 10, "judgment")[1] == "backup"
+    assert "refusedSince" not in json.loads(path.read_text())

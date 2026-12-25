@@ -18,14 +18,33 @@ ROOT = Path(__file__).resolve().parents[1]
 KEEP_DAYS = 35
 
 
-def record(task, model, tier, usage, now=None):
+def edit(change, now=None):
+    """Apply `change(store, now)` to this script's file, when the run keeps one."""
     folder = os.environ.get("AI_USAGE_DIR", "").strip()
     if not folder:
         return
     try:
         path = Path(folder) / f"{Path(sys.argv[0]).stem or 'other'}.json"
-        now = now or datetime.now(timezone.utc)
         store = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"version": 1, "days": {}}
+        if change(store, now or datetime.now(timezone.utc)) is not False:
+            atomic_io.write_json(path, store, indent=1)
+    except Exception as error:   # a lost count must not lose a brief
+        print(f"  usage not recorded: {type(error).__name__}", file=sys.stderr)
+
+
+def out_of_credit(now=None):
+    """Note when the account was first refused for lack of credit. The next billed reply clears it; check_staleness.py reads it."""
+    def change(store, now):
+        if store.get("refusedSince"):
+            return False
+        store["refusedSince"] = now.isoformat(timespec="seconds")
+    edit(change, now)
+
+
+def record(task, model, tier, usage, now=None):
+    def change(store, now):
+        store.pop("refusedSince", None)
+        store["lastReply"] = now.isoformat(timespec="seconds")
         row = store["days"].setdefault(now.strftime("%Y-%m-%d"), {}).setdefault(f"{task}|{model}|{tier}", {"calls": 0, "in": 0, "out": 0})
         asked = int((usage or {}).get("prompt_tokens") or 0)
         row["calls"] += 1
@@ -33,9 +52,7 @@ def record(task, model, tier, usage, now=None):
         row["out"] += max(0, int((usage or {}).get("total_tokens") or 0) - asked)   # thinking is billed as output
         oldest = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
         store["days"] = {day: rows for day, rows in store["days"].items() if day >= oldest}
-        atomic_io.write_json(path, store, indent=1)
-    except Exception as error:   # a lost count must not lose a brief
-        print(f"  usage not recorded: {type(error).__name__}", file=sys.stderr)
+    edit(change, now)
 
 
 def totals(folder, since):
