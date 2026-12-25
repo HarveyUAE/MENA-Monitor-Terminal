@@ -19,6 +19,8 @@
 .chg-row:last-child, .wl-hit:last-child { border-bottom: 0; }
 .chg-row[data-watch] { box-shadow: inset 3px 0 0 var(--amber); }
 .chg-sev { display: inline-block; width: 20px; border-radius: 2px; text-align: center; font: 600 .75rem/1.55 var(--font-data, var(--font-mono, ui-monospace, monospace)); color: var(--panel); background: var(--mute); }
+.chg-sev small { display: none; font-size: inherit; font-weight: 500; }
+.chg-when { display: none; }
 .chg-row[data-sev="5"] .chg-sev { background: var(--bad); }
 .chg-row[data-sev="4"] .chg-sev { background: color-mix(in srgb, var(--bad) 78%, var(--ink)); }
 .chg-row[data-sev="3"] .chg-sev { background: var(--amber); }

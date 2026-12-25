@@ -34,8 +34,9 @@ try {
     await nav.waitFor();
     assert.match(await ships.innerText(), /LISTED ONE \(listed as Old Name\)[^]*Side by side at sea with OTHER SHIP, Muscat · Tanker, Panama flag · OFAC SDN[^]*<b>NEWNAME<\/b>[^]*Left the Gulf · Crude Oil Tanker, Comoros flag/);
     assert.ok(!(await ships.textContent()).includes('LONG GONE'), 'an old file does not go on naming ships');
-    const said = await ships.locator('.official-note').innerText();
-    assert.match(said, /150 of 153 ships that crossed, 5 of 7 ships in oil transfers, 1 of 7 tankers loading at Fujairah, 1,900 of 1,940 ships in the area\. 4 ships that share only a name[^]*Left open: BREEZ[^]*not a screening result/);
+    assert.match(await ships.locator('h2 + .official-first').innerText(), /^Partial coverage, not a screening result\./, 'the limits come before any ship');
+    const said = (await ships.locator('.official-note').allInnerTexts()).join(' ');
+    assert.match(said, /150 of 153 ships that crossed, 5 of 7 ships in oil transfers, 1 of 7 tankers loading at Fujairah, 1,900 of 1,940 ships in the area\. 4 ships that share only a name[^]*Left open: BREEZ/);
     assert.match(said, /listings to 21 Dec \(CC BY-NC 4\.0\)[^]*Fujairah loadings last read[^]*the UK list was last read/);
     await ships.locator('summary').nth(1).click();
     assert.match(await ships.locator('.official-text').nth(1).innerText(), /OFAC SDN: listed as Old Name on 24 Apr 2026 \(IRAN-EO13902\)\s+Broadcasts the radio number/);

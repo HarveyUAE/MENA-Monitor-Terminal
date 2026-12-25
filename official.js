@@ -149,19 +149,20 @@
         (r.ships.some(s => !s.lists) ? " with " + r.ships.filter(s => !s.lists).map(s => s.name).join(", ") : "") + (r.area && !/\d/.test(r.area) ? ", " + r.area : ""))]),
       ...(loadings?.rows || []).map(r => [r.at, () => make(r.ships, r.at, "Loaded crude at Fujairah")]),
     ].sort((a, b) => b[0].localeCompare(a[0])).map(r => r[1]());
+    // What could be checked comes before any ship is named.
+    const could = (part, one, many) => part && part.checked + part.unchecked ? `${part.checked.toLocaleString("en-GB")} of ${count(part.checked + part.unchecked, one, many)}` : "";
+    const checked = [could(crossings, "ship that crossed", "ships that crossed"), could(transfers, "ship in oil transfers", "ships in oil transfers"),
+      could(loadings, "tanker loading at Fujairah", "tankers loading at Fujairah"), could(area, "ship in the area", "ships in the area")].filter(Boolean);
+    card.append(node("p", "Partial coverage, not a screening result." + (checked.length ? " Checked by number: " + checked.join(", ") + "." : ""), "official-note official-first"));
     if (rows.length) card.append(list(rows, n => `Show ${n} more`));
     else if ([crossings, transfers, loadings].some(p => p?.checkedAt)) card.append(node("p", "No listed ship was matched by number in what could be read.", "official-note"));
     if (area?.rows?.length) card.append(more(`Show ${count(area.total, "listed ship", "listed ships")} in the area on ${when(area.checkedAt)}`, area.rows.map(s => make([s], s.at, s.area))));
 
     const note = node("p", "", "official-note"), text = [];
-    const could = (part, one, many) => part && part.checked + part.unchecked ? `${part.checked.toLocaleString("en-GB")} of ${count(part.checked + part.unchecked, one, many)}` : "";
-    const checked = [could(crossings, "ship that crossed", "ships that crossed"), could(transfers, "ship in oil transfers", "ships in oil transfers"),
-      could(loadings, "tanker loading at Fujairah", "tankers loading at Fujairah"), could(area, "ship in the area", "ships in the area")].filter(Boolean);
-    if (checked.length) text.push("Checked by number: " + checked.join(", ") + ".");
     const t = crossings?.tracker;
     if (t?.nameOnly) text.push(`${count(t.nameOnly, "ship that shares", "ships that share")} only a name with a listed one ${t.nameOnly === 1 ? "is" : "are"} left out.`);
     if (t?.untied?.length) text.push(`Left open: ${t.untied.join(", ")}, which could not be tied to one listing with certainty.`);
-    text.push("Ships with their signal off or a changed number are missed. This is not a screening result.");
+    text.push("Ships with their signal off or a changed number are missed.");
     note.append(text.join(" ") + " Lists read: ");
     data.listsRead.forEach((l, i) => note.append(i ? ", " : "", link(l.by, l.url), " on " + when(l.readOn)));
     note.append(". Ship data: ", link("hormuz.data-tracking.net", data.source), " (CC BY 4.0)");

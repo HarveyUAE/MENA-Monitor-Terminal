@@ -2979,6 +2979,8 @@ html.term .case .pp.pp-w { font-size: var(--fs-lg); white-space: nowrap; }
 .chg-row:last-child, .wl-hit:last-child { border-bottom: 0; }
 .chg-row[data-watch] { box-shadow: inset 3px 0 0 var(--amber); }
 .chg-sev { display: inline-block; width: 20px; border-radius: 2px; text-align: center; font: 600 .75rem/1.55 var(--font-data, var(--font-mono, ui-monospace, monospace)); color: var(--panel); background: var(--mute); }
+.chg-sev small { display: none; font-size: inherit; font-weight: 500; }
+.chg-when { display: none; }
 .chg-row[data-sev="5"] .chg-sev { background: var(--bad); }
 .chg-row[data-sev="4"] .chg-sev { background: color-mix(in srgb, var(--bad) 78%, var(--ink)); }
 .chg-row[data-sev="3"] .chg-sev { background: var(--amber); }
@@ -3432,6 +3434,7 @@ html.term #heat th button {box-sizing:border-box;white-space:nowrap;font-size:11
  #cty td:nth-child(2),#cty td:nth-child(3){display:flex;align-items:center;flex-direction:column;font-size:var(--fs-sm)}
  #cty td:nth-child(2)::before{content:"Risk / 10";color:var(--mute)}
  #cty td:nth-child(3)::before{content:"Breakeven";color:var(--mute)}
+ #cty .be-basis{display:block;color:var(--mute);font-size:var(--fs-xs,11px)}
  #cty td.empty{grid-column:1/-1}
 }
 html.term [data-view="method"] [hidden]{display:none!important}
@@ -4863,6 +4866,7 @@ html.term #feed .sc-incident > div { border:0; padding-inline:0 }
   html.term [data-view="wires"] .news-head .wire-status { flex: 1 1 0; min-inline-size: 0; justify-content: flex-end; }
   html.term .view[data-view="wires"] .news-head .wire-status [data-wire-state] { min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 }
+html.term .view .sc a.sc-dispute:not(.btn):not(.more) { flex: none; color: var(--amber); font: 600 12px/1.35 var(--font-reading); white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
 /* today-dense.css */
 html.term .view[data-view="overview"] :is(.today-hero, .today-utility, .today-split, .today-pair) .today-section-head {
   min-height: 32px; padding: 4px 8px; gap: 8px;
@@ -7350,10 +7354,13 @@ html.term #mainc #todayFirst #g60List .g60-dev .g60-head a.g60-t { font: 500 14p
 html.term #mainc #todayFirst #g60List a.g60-t::after { display: none; }
 .g60-age { color: var(--mute); font: 12px/1.55 var(--font-data); }
 html.term #mainc #todayChanges .chg-row {
-  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 8px 0; border: 0; min-block-size: 0;
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 8px 0; border: 0; min-block-size: 0;
 }
 html.term #mainc #todayChanges .chg-row + .chg-row { border-top: 1px solid var(--line); }
-html.term #mainc #todayChanges .chg-row > :not(.chg-sev, .chg-title) { display: none; }
+html.term #mainc #todayChanges .chg-row > :not(.chg-sev, .chg-title, .chg-when) { display: none; }
+html.term #mainc #todayChanges .chg-row > .chg-when { display: block; grid-area: 1 / 3; align-self: start; color: var(--mute); font: 12px/1.55 var(--font-data); }
+html.term #mainc #todayChanges .chg-sev { width: 28px; }
+html.term #mainc #todayChanges .chg-sev small { display: inline; }
 html.term #mainc #todayChanges .chg-row > .chg-sev { grid-area: 1 / 1; justify-self: center; }
 html.term #mainc #todayChanges .chg-row > .chg-title { grid-area: 1 / 2; font: 500 14px/1.35 var(--font-reading); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 html.term #mainc #todayFirst .today-changes-lead .today-mount { padding: 0 12px; min-block-size: 0 !important; }
@@ -7708,7 +7715,9 @@ html.term #mainc#mainc #feed > .saved-empty { display: grid; justify-items: star
 .market-tools label { color: var(--mute); font: 400 var(--fs-sm)/var(--lh-snug) var(--font-reading); }
 .market-rows .basis { color: var(--ink); }
 html.term .view[data-market=overview] :is(.basis-key, .idx-day) { display: none; }
-@media (max-width: 599px) { html.term .view[data-market] .idx-day { display: none; } }
+html.term .idx-day-in, .be-basis { display: none; }
+html.term .view[data-market=overview] .idx-day-in { display: block; }
+@media (max-width: 599px) { html.term .view[data-market] .idx-day { display: none; } html.term .view[data-market] .idx-day-in { display: block; } }
 .cp-files { display: grid; align-content: start; gap: var(--sp-1); }
 .cp-evidence > summary { min-block-size: 24px; padding: 2px 0; color: var(--data); font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading); cursor: pointer; }
 .cp-evidence ul { margin-block: var(--sp-1) var(--sp-2); }
