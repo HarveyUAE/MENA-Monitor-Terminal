@@ -1,6 +1,103 @@
 {
- "generated": "2026-12-25T18:46:23Z",
+ "generated": "2026-12-25T19:01:55Z",
  "alerts": [
+  {
+   "key": "edb8727c1d",
+   "eventId": "edb8727c1d",
+   "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "AE",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Khaleej Times"
+    ],
+    "outlets": 17,
+    "origins": 1,
+    "speaker": "Kuwait",
+    "independentCount": 13,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T17:17:00Z",
+   "updated": "2026-12-25T18:59:18Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
+  },
+  {
+   "key": "29f47e2a7d",
+   "eventId": "29f47e2a7d",
+   "title": "Iraqi Delegation To Visit Iran Within Two Days, Government Says",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Government",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T18:51:55Z",
+   "updated": "2026-12-25T18:51:55Z",
+   "url": "https://www.kurdistan24.net/en/story/962775/iraqi-delegation-to-visit-iran-within-two-days-government-says"
+  },
+  {
+   "key": "bfabfa44e1",
+   "eventId": "bfabfa44e1",
+   "title": "Iran executed 1,303 people in 2026, 41 over January protests – rights group",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T18:44:00Z",
+   "updated": "2026-12-25T18:44:00Z",
+   "url": "https://www.iranintl.com/en/202612251706"
+  },
   {
    "key": "faaf437b4b",
    "eventId": "b36e78c4ec",
@@ -155,40 +252,6 @@
    "first": "2026-12-25T18:10:58Z",
    "updated": "2026-12-25T18:10:58Z",
    "url": "https://www.aa.com.tr/en/middle-east/11-palestinians-injured-in-israeli-occupiers-attack-west-bank-raid/4171304"
-  },
-  {
-   "key": "edb8727c1d",
-   "eventId": "edb8727c1d",
-   "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Khaleej Times"
-    ],
-    "outlets": 15,
-    "origins": 1,
-    "speaker": "Kuwait",
-    "independentCount": 11,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T17:17:00Z",
-   "updated": "2026-12-25T18:00:15Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
   },
   {
    "key": "204198afdd",
@@ -701,17 +764,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "The National"
     ],
-    "outlets": 10,
+    "outlets": 9,
     "origins": 0,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -879,69 +942,6 @@
    "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://yemenonline.info/gulf-news/14987"
-  },
-  {
-   "key": "5298cf639b",
-   "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR",
-    "AE",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Doha News"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:37:33Z",
-   "updated": "2026-12-24T20:14:08Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
-  },
-  {
-   "key": "8b9bfddda3",
-   "eventId": "8b9bfddda3",
-   "title": "Al Ain beats Sharjah in ADNOC Pro clash",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T20:13:27Z",
-   "updated": "2026-12-24T20:13:27Z",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DMHYzTlVpeXUxRlFLdmFxal9XeGZiNHJLMHlaU3RMSWwwQjNMcnpnUkpsMGlCOVJlTmtHSWNpNm5tUjZ0dElyV2pKeFQtQWRKQThrbVhNR1g5eWc?oc=5"
   }
  ]
 }
