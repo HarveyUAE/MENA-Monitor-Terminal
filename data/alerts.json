@@ -1,6 +1,67 @@
 {
- "generated": "2026-12-25T06:46:05Z",
+ "generated": "2026-12-25T07:01:10Z",
  "alerts": [
+  {
+   "key": "ce20c2c061",
+   "eventId": "ce20c2c061",
+   "title": "Iran’s IRGC threatens to cripple Middle East oil, gas production in Christmas message",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T06:50:35Z",
+   "updated": "2026-12-25T06:50:35Z",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12WU1vZTNWWHhud2hkOE5SYi1kR2NiSy1ZMFItV1ZVRVFwSUp3LUVveV9CWWtGZE5Ga0hFRXhQdVRfc3FITmIwWENhclBpTGVQTUpmV19EY2E3NFZoU0R0U1dhSQ?oc=5"
+  },
+  {
+   "key": "310c8998df",
+   "eventId": "310c8998df",
+   "title": "Attacks by Yemen's Houthis injure civilians in Taiz as clashes continue with Saudi-led coalition",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 3 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T10:53:02Z",
+   "updated": "2026-12-25T06:46:32Z",
+   "url": "https://www.middleeasteye.net/news/attacks-yemen-houthis-injure-civilians-taiz-clashes-continue-saudi-led-coalition"
+  },
   {
    "key": "e1928537a9",
    "eventId": "e1928537a9",
@@ -29,6 +90,37 @@
    "first": "2026-12-25T05:54:43Z",
    "updated": "2026-12-25T06:44:29Z",
    "url": "https://en.mehrnews.com/news/250337/Two-more-violating-tankers-catch-fire-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "b22756cb77",
+   "eventId": "b22756cb77",
+   "title": "Iraq’s prime minister says army to be deployed across country",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iraq’s prime minister",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T06:40:04Z",
+   "updated": "2026-12-25T06:40:04Z",
+   "url": "https://www.aljazeera.com/news/2026/12/25/iraqs-prime-minister-says-army-to-be-deployed-across-country?traffic_source=rss"
   },
   {
    "key": "77321b2131",
@@ -624,37 +716,6 @@
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Dd2xFcTVhejZSeUpoUjI2aGhYOFRuX01WRE1oNVFXN2ZwaEtXTkdNX0RHYm0wMkticEIzLVBqSVV1VVdFRW1pbDRjY3AxdXBTc1ZrWWhGLUptOVpBRUM0aUp6dGt6TzdlWWJSSzk4c1kyUQ?oc=5"
   },
   {
-   "key": "310c8998df",
-   "eventId": "310c8998df",
-   "title": "Attacks by Yemen's Houthis injure civilians in Taiz as clashes continue with Saudi-led coalition",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T10:53:02Z",
-   "updated": "2026-12-24T16:16:50Z",
-   "url": "https://www.middleeasteye.net/news/attacks-yemen-houthis-injure-civilians-taiz-clashes-continue-saudi-led-coalition"
-  },
-  {
    "key": "0acd1b8a61",
    "eventId": "0acd1b8a61",
    "title": "Iran in 2026: A Year Haunted by the January Massacre",
@@ -870,68 +931,6 @@
    "first": "2026-12-24T09:44:06Z",
    "updated": "2026-12-24T13:14:33Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
-  },
-  {
-   "key": "20ba00d83b",
-   "eventId": "20ba00d83b",
-   "title": "Tanker struck by unknown projectile off Oman’s Shinas coast",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T08:27:00Z",
-   "updated": "2026-12-24T11:34:50Z",
-   "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
-  },
-  {
-   "key": "163fc5c553",
-   "eventId": "163fc5c553",
-   "title": "Gaza Death Toll Rises to 74,968 Martyrs, 176,750 Injured",
-   "theatre": "levant",
-   "tag": "Humanitarian",
-   "countries": [
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T11:21:43Z",
-   "updated": "2026-12-24T11:21:43Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Death-Toll-Rises-to-74-968-Martyrs-176-750-Injured-60451"
   }
  ]
 }
