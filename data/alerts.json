@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T21:15:00Z",
+ "generated": "2026-12-25T21:16:33Z",
  "alerts": [
   {
    "key": "bbb7f2fa10",
@@ -145,17 +145,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
-     "Al Jazeera English"
+     "Shafaq News"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
     "speaker": "Houthis",
-    "independentCount": 3,
+    "independentCount": 2,
     "label": "Attributed to Houthis, not independently confirmed"
    },
    "phase": "sustained",
@@ -180,17 +180,17 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 13,
+    "newsrooms": 14,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 13,
+    "outlets": 14,
     "origins": 0,
     "speaker": "Kuwait",
-    "independentCount": 10,
+    "independentCount": 11,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
@@ -480,6 +480,36 @@
    "first": "2026-12-25T07:34:30Z",
    "updated": "2026-12-25T18:30:22Z",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSERKWm0xXzR6X3kzWnV5Rkc4N0pUX29Fblg4QXZBWjI4amlrZjNGUHgtblpZblNmd0tIVDJ2MEEzcnE4SUhLRUV0anBSMTZzNjcwT2Ixb2l5WXpyTUZmVWlCSXdoaFNlNFpFUkpGWE9KQ0FVRU1wbUtLQURLNzV6enZabllTYzhMRi0yNHJNbDhuMFliVkpsNVJnTmswVTNtcVVTUkhheDZVLWg0SHc?oc=5"
+  },
+  {
+   "key": "9b23b41a22",
+   "eventId": "9b23b41a22",
+   "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T17:51:58Z",
+   "updated": "2026-12-25T17:51:58Z",
+   "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss"
   },
   {
    "key": "198a6452c8",
@@ -917,36 +947,6 @@
    "first": "2026-12-24T19:24:33Z",
    "updated": "2026-12-24T23:32:01Z",
    "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
-  },
-  {
-   "key": "c904328fd1",
-   "eventId": "c904328fd1",
-   "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T21:20:18Z",
-   "updated": "2026-12-24T21:20:18Z",
-   "url": "https://yemenonline.info/gulf-news/14987"
   }
  ]
 }
