@@ -1,36 +1,64 @@
 {
- "generated": "2026-12-25T19:16:18Z",
+ "generated": "2026-12-25T19:31:16Z",
  "alerts": [
   {
-   "key": "b792f6c0b3",
-   "eventId": "b792f6c0b3",
-   "title": "Iraq’s Al-Zaidi Reveals Assassination Threats Amid Jurf al-Sakhar Tensions",
-   "theatre": "iraq",
-   "tag": "Other",
+   "key": "6814afa2b2",
+   "eventId": "6814afa2b2",
+   "title": "Israeli settlers attack Palestinian farmer ploughing his land in occupied West Bank",
+   "theatre": "levant",
+   "tag": "Conflict",
    "countries": [
-    "IQ"
+    "IL",
+    "PS"
    ],
-   "severity": 5,
+   "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "IraqiNews"
-    ],
-    "outlets": 2,
+    "confirmers": [],
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-25T13:36:58Z",
-   "updated": "2026-12-25T19:05:13Z",
-   "url": "https://english.aawsat.com/node/5356808"
+   "first": "2026-12-25T19:30:00Z",
+   "updated": "2026-12-25T19:30:00Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-settlers-attack-palestinian-farmer-ploughing-his-land-occupied"
+  },
+  {
+   "key": "b03dff7054",
+   "eventId": "b03dff7054",
+   "title": "Araghchi meets with head of Presidential Office of Uzbekistan",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T19:29:26Z",
+   "updated": "2026-12-25T19:29:26Z",
+   "url": "https://en.irna.ir/news/86358980/Araghchi-meets-with-head-of-Presidential-Office-of-Uzbekistan"
   },
   {
    "key": "edb8727c1d",
@@ -64,8 +92,72 @@
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T17:17:00Z",
-   "updated": "2026-12-25T18:59:18Z",
+   "updated": "2026-12-25T19:26:00Z",
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
+  },
+  {
+   "key": "19915d19a2",
+   "eventId": "1868225598",
+   "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Yemeni government military sources",
+    "independentCount": 2,
+    "label": "Attributed to Yemeni government military sources, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T14:52:38Z",
+   "updated": "2026-12-25T19:19:51Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
+  },
+  {
+   "key": "b792f6c0b3",
+   "eventId": "b792f6c0b3",
+   "title": "Iraq’s Al-Zaidi Reveals Assassination Threats Amid Jurf al-Sakhar Tensions",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "IraqiNews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T13:36:58Z",
+   "updated": "2026-12-25T19:05:13Z",
+   "url": "https://english.aawsat.com/node/5356808"
   },
   {
    "key": "29f47e2a7d",
@@ -444,37 +536,6 @@
    "url": "https://english.aawsat.com/node/5356915"
   },
   {
-   "key": "9e1cf2a92a",
-   "eventId": "9e1cf2a92a",
-   "title": "Israeli occupation forces arrest three Syrians in Quneitra",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Peninsula"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T17:24:31Z",
-   "updated": "2026-12-25T17:24:31Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSjEwQjFyMi1KTHdaZ3k5OXUzRXhMWjQ2MnFMXzZ6T283UllPanJkZnVnZ3p4RDZOaG1VVk1sd1BWeWlsRk9lTk1QcDlyYnNCUGpNWEpMMUVJX2JfUXJmeTh5N1lhSk4wbGJwUHIwM0NaODhfT2xxTjBQdExWUkwtUUZJZjF6ZDdBOVFzbG95OWtsOFd0Zy1HMlBia0RYcFYyZ0ZjMVRQTzJmZjA?oc=5"
-  },
-  {
    "key": "52a2952cdf",
    "eventId": "52a2952cdf",
    "title": "Yemeni army says it ‘neutralized’ 987 Houthi fighters in latest operations",
@@ -627,39 +688,6 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709"
   },
   {
-   "key": "1868225598",
-   "eventId": "1868225598",
-   "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "military sources",
-    "independentCount": 2,
-    "label": "Attributed to military sources, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T13:15:12Z",
-   "updated": "2026-12-25T14:52:38Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
-  },
-  {
    "key": "9c660aaf0e",
    "eventId": "9c660aaf0e",
    "title": "Measles Kills 111 Children in Yemen as Infections Surge to Over 19,000 Amid Worsening Health Crisis",
@@ -735,17 +763,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "The National"
     ],
-    "outlets": 10,
+    "outlets": 9,
     "origins": 0,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -913,36 +941,6 @@
    "first": "2026-12-24T19:24:33Z",
    "updated": "2026-12-24T23:32:01Z",
    "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
-  },
-  {
-   "key": "c904328fd1",
-   "eventId": "c904328fd1",
-   "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T21:20:18Z",
-   "updated": "2026-12-24T21:20:18Z",
-   "url": "https://yemenonline.info/gulf-news/14987"
   }
  ]
 }
