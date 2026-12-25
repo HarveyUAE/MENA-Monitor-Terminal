@@ -23,6 +23,8 @@ test("similar but separate reports stay apart", () => {
     ["Two LNG Tanker Attacks Near Hormuz Jolt European Gas Market", "Tanker Attacks Mount Off Iraq as Gulf Shipping Faces Sustained Onslaught"],
     ["Iran says tanker catches fire after hitting sea mine in Hormuz", "IRGC says two oil tankers caught fire after hitting mines, sea traffic slows"],
     ["Tanker catches fire after hitting naval mine east of Oman coast", "Another tanker catches fire after hitting naval mine off Oman coast"],
+    ["Gas tanker on fire after projectile strike off UAE, maritime agency says", "Tanker on fire after projectile strike off the coast of Iraq, maritime agency says"],
+    ["Second tanker burning after projectile strike near Khor Fakkan", "Third tanker burning after projectile strike near Khor Fakkan"],
     ["Iran war live: IRGC says 2 tankers on fire after hitting mines in Hormuz", "Iran war live: IRGC says 3 tankers on fire after hitting mines"],
     ["Two Indian crew missing after tankers struck off Oman coast", "Indian crew missing after tanker struck off Oman", {publishedAt: "2026-12-26T16:04:00Z"}],
     ["Two Indian crew missing after tankers struck off Oman coast", "Indian crew missing after tanker struck off Oman", {scope: "redsea"}]])

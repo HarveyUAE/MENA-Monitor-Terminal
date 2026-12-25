@@ -28,7 +28,10 @@
     if (said) return NUMBERS[said[1]] || Number(said[1]);
     return /\b(?:tanker|ship|vessel)\b/.test(text) && !/\b(?:tankers|ships|vessels)\b/.test(text) ? 1 : 0;
   };
-  const apart = (a, b) => /\b(?:another|more)\b/i.test(a + " " + b) || Boolean(ships(a) && ships(b) && ships(a) !== ships(b));
+  const ordinal = title => /\b(?:second|third|fourth|fifth|sixth)\b/i.exec(title)?.[0].toLowerCase();
+  const waters = title => /\boff (?:the )?(?:coast of )?([A-Z]\w+)/.exec(title)?.[1];
+  const differ = (read, a, b) => Boolean(read(a) && read(b) && read(a) !== read(b));
+  const apart = (a, b) => /\b(?:another|more)\b/i.test(a + " " + b) || differ(ships, a, b) || differ(ordinal, a, b) || differ(waters, a, b);
   function repeats(events) {
     const kept = [], under = new Map();
     for (const event of events) {
