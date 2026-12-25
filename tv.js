@@ -669,7 +669,7 @@
     }
     if (t.closest("#tvBrowse, #tvClear")) { findChannel(""); return; }
     if (t.closest("#tvPlayAll")) { st.slots.forEach((_, i) => playSlot(i)); return; }
-    if (t.closest("#tvStopAll")) { st.slots.forEach((_, i) => renderSlotStage(i)); return; }
+    if (t.closest("#tvStopAll")) { stopCamera(); renderCameras(); st.slots.forEach((_, i) => renderSlotStage(i)); return; }
     if (t.closest("#tvResetSlots")) { st.slots = DEFAULT_SLOTS.slice(); savePrefs(); renderWall(); return; }
     const wp = t.closest("[data-tv-wallpick]");
     if (wp) {

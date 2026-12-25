@@ -116,15 +116,14 @@ Every collector in its repository was gone through once, for what helps a reader
 | Prediction markets, radiation, cyclones, displacement, food prices, tenders, sovereign funds | Not here. Few readers of this site would act on them |
 | Lists kept by hand in its code (bases, pipelines, cables) | Already here, with sources |
 
-Nothing else is planned.
+Nothing else is planned. A new feature there is worth a look only if it answers a question this site cannot.
 
 Taken from its page on 25 December and changed:
 
 - **Country timeline.** Theirs draws the events now in memory. Ours is built from the seven-day headline archive, because the live wire
-  holds little more than today and made a busy week look quiet. Each mark opens its story.
+  holds little more than today and made a busy week look quiet. It shows headlines, not dots, and only stories that two outlets carried.
 - **City cameras.** Theirs lists fixed videos; those for Mecca and Medina had ended. Ours reads the operator's channel every three hours and
   hides a camera that is not live. Beirut and Tel Aviv have no stream whose operator can be named, so they are left out.
- A new feature there is worth a look only if it answers a question this site cannot.
 
 ## Not adopted, by design
 

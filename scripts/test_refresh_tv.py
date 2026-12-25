@@ -64,8 +64,13 @@ class Build(unittest.TestCase):
         built = self.build()
         self.assertEqual(set(built["cameras"]), set(r.CAMERAS))
         self.assertFalse(set(built["cameras"]) & set(built["channels"]))
+        # The fixture is Al Jazeera's page, so a camera whose name leads there is refused.
         for name, e in built["cameras"].items():
-            self.assertTrue(e["view"] and e["funding"] and e["video"], name)
+            self.assertTrue(e["view"] and e["funding"] and not e["video"], name)
+        html = fixture().replace("UCNye-wNBqNL5ZzHSJj3l8Bg", r.CAMERAS["Mecca"]["channel"]).encode()
+        built = self.build(fetch=lambda url, timeout=20: (200, html))
+        self.assertTrue(built["cameras"]["Mecca"]["video"])
+        self.assertFalse(built["cameras"]["Medina"]["video"])
         changed = json.loads(json.dumps(built))
         changed["cameras"]["Mecca"].pop("video")
         self.assertNotEqual(r.material(built), r.material(changed))

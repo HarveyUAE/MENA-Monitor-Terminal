@@ -278,14 +278,15 @@ html.term .prox .num{font-size:var(--fs-md,14px);font-weight:var(--fw-bold,600)}
 .opara h4{font-size:var(--fs-xs,11px);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
 .idot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);vertical-align:-1px;margin-right:6px}
 .kdates{display:flex;gap:8px;flex-wrap:wrap}.kdates>div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:150px}.kdates b{display:block;font-size:var(--fs-md,14px)}.kdates span{font-size:var(--fs-sm,12px);color:var(--mute)}
-.cw{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--fs-sm,12px)}
-.cw caption{text-align:start;color:var(--mute);padding-bottom:4px}
-.cw th,.cw td{padding:4px 0;text-align:center;vertical-align:top;font-weight:400;border-bottom:1px solid var(--line)}
-.cw :is(th[scope=row],thead td){width:64px;text-align:start}
-.cw td>*{display:block;margin:0 auto 4px}
-.cw .cw-mark{display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;line-height:1;border-radius:4px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line)}
-.cw .cw-mark[data-level="3"]{border-color:var(--amber);color:var(--amber)}
-.cw .cw-mark:is([data-level="4"],[data-level="5"]){background:var(--bad);border-color:var(--bad);color:var(--panel)}
+.cw{margin:8px 0}
+.cw>div{display:grid;grid-template-columns:56px minmax(0,1fr);padding:4px 0;border-top:1px solid var(--line)}
+.cw dt{color:var(--mute);font-size:var(--fs-sm,12px);padding-top:4px}
+.cw dd{margin:0}
+.cw ul{list-style:none;margin:0;padding:0}
+.cw li{position:relative;padding:4px 0 4px 32px}
+.cw .mute{font-size:var(--fs-sm,12px);white-space:nowrap}
+.cw-level{position:absolute;inset-inline-start:0;top:4px;width:20px;line-height:20px;text-align:center;border-radius:4px;font-size:var(--fs-sm,12px);font-weight:600;border:1px solid var(--amber);color:var(--amber)}
+.cw-level:is([data-level="4"],[data-level="5"]){background:var(--bad);border-color:var(--bad);color:var(--panel)}
 @media(max-width:599px){.cp-tiles{grid-template-columns:1fr}.prox{grid-template-columns:1fr 60px}.prox .rel{grid-column:1/-1;margin-bottom:6px}}
 .lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .lens .card{padding:16px}

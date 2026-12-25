@@ -246,6 +246,9 @@ def build(prev_tv, now, fetch=http, embed_check=oembed):
         channels[name] = link_out_entry(meta, now)
     seen = (prev_tv or {}).get("cameras", {})
     cameras = {name: check_channel(name, meta, seen.get(name, {}), now, fetch, embed_check) for name, meta in CAMERAS.items()}
+    for name, meta in CAMERAS.items():
+        if cameras[name].get("channel") != meta["channel"]:   # the name now leads to someone else's channel
+            cameras[name].update(video=None, live=False, embeddable=None)
     return {"updated": iso(now), "schema": 2, "channels": channels, "cameras": cameras}
 
 
