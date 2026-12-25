@@ -1,6 +1,103 @@
 {
- "generated": "2026-12-25T18:01:14Z",
+ "generated": "2026-12-25T18:16:15Z",
  "alerts": [
+  {
+   "key": "dbf3e2a137",
+   "eventId": "dbf3e2a137",
+   "title": "11 Palestinians injured in Israeli occupiers’ attack, West Bank raid",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T18:10:58Z",
+   "updated": "2026-12-25T18:10:58Z",
+   "url": "https://www.aa.com.tr/en/middle-east/11-palestinians-injured-in-israeli-occupiers-attack-west-bank-raid/4171304"
+  },
+  {
+   "key": "edb8727c1d",
+   "eventId": "edb8727c1d",
+   "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Khaleej Times"
+    ],
+    "outlets": 15,
+    "origins": 1,
+    "speaker": "Kuwait",
+    "independentCount": 11,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T17:17:00Z",
+   "updated": "2026-12-25T18:00:15Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
+  },
+  {
+   "key": "204198afdd",
+   "eventId": "204198afdd",
+   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Al Jazeera English"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Houthis",
+    "independentCount": 3,
+    "label": "Attributed to Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T15:13:31Z",
+   "updated": "2026-12-25T17:51:58Z",
+   "url": "https://www.jpost.com/middle-east/article-919365"
+  },
   {
    "key": "079f981a77",
    "eventId": "079f981a77",
@@ -30,40 +127,6 @@
    "first": "2026-12-25T17:51:27Z",
    "updated": "2026-12-25T17:51:27Z",
    "url": "https://english.aawsat.com/node/5356917"
-  },
-  {
-   "key": "edb8727c1d",
-   "eventId": "edb8727c1d",
-   "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Khaleej Times"
-    ],
-    "outlets": 15,
-    "origins": 1,
-    "speaker": "Kuwait Foreign Ministry",
-    "independentCount": 11,
-    "label": "Attributed to Kuwait Foreign Ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T17:17:00Z",
-   "updated": "2026-12-25T17:50:16Z",
-   "url": "https://english.aawsat.com/node/5356912"
   },
   {
    "key": "9437a56df8",
@@ -277,39 +340,6 @@
    "first": "2026-12-25T16:33:37Z",
    "updated": "2026-12-25T16:33:37Z",
    "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-condemns-damascus-blast-in-call-with-syrian-president/4171230"
-  },
-  {
-   "key": "204198afdd",
-   "eventId": "204198afdd",
-   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Shafaq News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Houthis",
-    "independentCount": 2,
-    "label": "Attributed to Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T15:13:31Z",
-   "updated": "2026-12-25T16:32:54Z",
-   "url": "https://www.jpost.com/middle-east/article-919365"
   },
   {
    "key": "5d2c62bd5d",
@@ -720,39 +750,6 @@
    "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
   },
   {
-   "key": "51cf2ba614",
-   "eventId": "51cf2ba614",
-   "title": "Middle East war: Trump claims US controls Iran's oil and Hormuz as Tehran says three US drones downed",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "KW",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-25T03:34:17Z",
-   "updated": "2026-12-25T03:34:17Z",
-   "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685"
-  },
-  {
    "key": "0c5d323891",
    "eventId": "0c5d323891",
    "title": "UAE strongly condemns bombing in Syria that killed 3 people",
@@ -829,17 +826,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Doha News"
     ],
-    "outlets": 10,
+    "outlets": 9,
     "origins": 1,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
