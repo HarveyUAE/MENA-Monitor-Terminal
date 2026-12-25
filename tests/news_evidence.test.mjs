@@ -130,6 +130,7 @@ test("a claim that another report denies is marked with that report, and nothing
   assert.equal(found("Hezbollah vehicles struck in Jurf al-Sakhr, five killed"),jurf.title,"two spellings of one place");
   for(const [claim,other] of [["Two Doctors Without Borders staff killed in Gaza strike","Doctors Without Borders Workers Killed; Israel Alleges Hamas Ties, Shows No Evidence"],
     ["SpaceX says report of Starlink strike role is patently false","SpaceX denies Starlink guided strike"],["CENTCOM rejects Iranian claim that mines hit tankers near Hormuz",mines.title],
+    ["Houthis Claim Five Attacks on Saudi Pipeline, Jeddah Port, Riyadh","CENTCOM Rejects IRGC Claim That Five Tankers Hit Mines in Strait of Hormuz"],
     ["Iran releases first footage of naval mines near Hormuz that hit ships",mines.title],["Israeli strike hits hospital in Gaza City","Israel denies strike on Lebanon hospital"]])
     assert.equal(evidence.dispute(item(claim),[item(other)]),null,claim);
   assert.equal(evidence.dispute(item("Tankers hit by mines near Hormuz"),[item("19 tankers lying empty after mines close Hormuz")]),null,"lying at anchor");

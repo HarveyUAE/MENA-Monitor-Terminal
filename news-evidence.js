@@ -107,7 +107,8 @@
   // An answer to a claim, a check of it or its pictures do not make it.
   const ANSWER=/\b(?:reject\w*|refut\w*|disput\w*|false|myths?|mock\w*|fact.?check|footage|video|stocks|bourses)\b/i;
   const EVENT=/\b(?:strikes?|struck|striking|airstrikes?|attack\w*|hit|hits|hitting|explo\w+|mines?|killed|downs?|downed)\b/i;
-  const COMMON=new Set(("Iran Iranian Iraq Iraqi Israel Israeli Yemen Yemeni Syria Syrian Lebanon Lebanese Gaza Palestinian Saudi Arabia Emirates Qatar Kuwait Oman Bahrain Jordan Egypt "+
+  const COMMON=new Set(("Claim Claims Claimed Denies Rejects Refutes Three Four Five Seven Eight Nine Saudi-led US-led Iran-backed "+
+    "Iran Iranian Iraq Iraqi Israel Israeli Yemen Yemeni Syria Syrian Lebanon Lebanese Gaza Palestinian Saudi Arabia Emirates Qatar Kuwait Oman Bahrain Jordan Egypt "+
     "Turkey Sudan Libya Trump United States American Houthi Houthis Hezbollah Hamas Tehran Baghdad Washington Minister President Foreign Ministry Defense Defence Middle East West Bank Gulf Strait "+
     "Hormuz Drone Drones Strike Strikes Airstrike Airstrikes Army Navy Guard Guards Tanker Tankers Military Revolutionary Attack Attacks Report Reports Reported Says Said Naval Mines Vessels "+
     "Security Official Officials Force Forces Government Killed Missile Missiles Monday Tuesday Wednesday Thursday Friday Saturday Sunday December January February After Over Near With From").split(" "));
