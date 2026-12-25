@@ -1,10 +1,133 @@
 {
- "generated": "2026-12-25T09:16:20Z",
+ "generated": "2026-12-25T09:31:10Z",
  "alerts": [
+  {
+   "key": "f089590f27",
+   "eventId": "f089590f27",
+   "title": "Iran: 14 tankers hit naval mines near Hormuz in 72 hours",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T00:00:00Z",
+   "updated": "2026-12-25T09:28:50Z",
+   "url": "https://shafaq.com/en/World/Iran-14-tankers-hit-naval-mines-near-Hormuz-in-72-hours"
+  },
+  {
+   "key": "d67c84764d",
+   "eventId": "d67c84764d",
+   "title": "Iranian Army Unveils Production Lines for FPV Suicide Drones",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T09:28:33Z",
+   "updated": "2026-12-25T09:28:33Z",
+   "url": "https://english.aawsat.com/node/5356763"
+  },
+  {
+   "key": "2ec07773b9",
+   "eventId": "2ec07773b9",
+   "title": "Iraqi forces arrest six suspects, seize 24 rifles in Maysan operation",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T09:20:30Z",
+   "updated": "2026-12-25T09:20:30Z",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Xclh5TmtSUTVQV3Y1RU9KcnpEOFdMVjNnV3U4R19mWFFsRVUtRTFpbVctVldmVGxYbi1LOWZ3TXY1TnY4TkNSV1pWNTkwRjhmVTBBYVZwOFlZVkxoVi1ObXkzRQ?oc=5"
+  },
+  {
+   "key": "49b932f9b1",
+   "eventId": "49b932f9b1",
+   "title": "Araghchi: US Sanctions Hurt Iranians and Neighbors but Will Not Break Iran's Will",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T09:16:34Z",
+   "updated": "2026-12-25T09:16:34Z",
+   "url": "https://www.kurdistan24.net/en/story/962690/araghchi-us-sanctions-hurt-iranians-and-neighbors-but-will-not-break-irans-will"
+  },
   {
    "key": "1e949364b3",
    "eventId": "1e949364b3",
-   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
+   "title": "Two Indian sailors missing after tanker struck off Oman: Minister",
    "theatre": "hormuz",
    "tag": "Conflict",
    "countries": [
@@ -18,29 +141,29 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 16,
+    "newsrooms": 17,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 17,
+    "outlets": 18,
     "origins": 0,
-    "independentCount": 14,
-    "label": "Corroborated by 14 newsrooms"
+    "independentCount": 15,
+    "label": "Corroborated by 15 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T12:39:54Z",
    "updated": "2026-12-25T09:12:42Z",
-   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-25-2026"
   },
   {
-   "key": "1551e50e12",
+   "key": "ef5c8619b2",
    "eventId": "310c8998df",
-   "title": "Saudi-led coalition says it destroyed Houthi drone heading towards Riyadh",
+   "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -49,26 +172,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
+    "status": "confirmed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Asharq Al-Awsat"
+     "Asharq Al-Awsat",
+     "The Peninsula"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "speaker": "Saudi-led coalition",
-    "independentCount": 5,
-    "label": "Attributed to Saudi-led coalition, not independently confirmed"
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T03:21:47Z",
+   "first": "2026-12-25T06:46:32Z",
    "updated": "2026-12-25T09:08:35Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-25-2026"
+   "url": "https://english.aawsat.com/node/5356756"
   },
   {
    "key": "c1630958c6",
@@ -167,34 +289,32 @@
    "url": "https://www.khaleejtimes.com/business/aviation/uae-top-diplomat-commends-gulf-airlines-crisis"
   },
   {
-   "key": "f089590f27",
-   "eventId": "f089590f27",
+   "key": "24ee8730e7",
+   "eventId": "24ee8730e7",
    "title": "Iran says 2 oil tankers exploded after hitting naval mines near Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR",
-    "US"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
+    "confirmers": [],
+    "outlets": 1,
     "origins": 0,
     "speaker": "Iran",
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
-   "phase": "sustained",
+   "phase": "developing",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T00:00:00Z",
+   "label": "",
+   "first": "2026-12-25T08:38:01Z",
    "updated": "2026-12-25T08:38:01Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-oil-tankers-exploded-after-hitting-naval-mines-near-hormuz/4170754"
   },
@@ -349,36 +469,6 @@
    "first": "2026-12-25T07:35:17Z",
    "updated": "2026-12-25T07:35:17Z",
    "url": "https://www.iranintl.com/en/202612253646"
-  },
-  {
-   "key": "3c865edc3c",
-   "eventId": "3c865edc3c",
-   "title": "Reports in Lebanon of strike in southern village",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T07:25:19Z",
-   "updated": "2026-12-25T07:25:19Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5yMTRqU3JyWHJXUXdFa0tJWXJ5Rm1SOHI2ajRtUWVDTzNiXzJRV2VvYXZQMTlOX09GUFRlM3Q5VmQ2WkVfV1NPQ3VNOU1nZm05djEySg?oc=5"
   },
   {
    "key": "1b7006e62a",
@@ -842,100 +932,6 @@
    "first": "2026-12-24T15:33:01Z",
    "updated": "2026-12-24T15:33:01Z",
    "url": "https://gulfnews.com/world/mena/uae-residents-update-middle-east-tensions-oman-tanker-strikes-and-latest-saudi-travel-updates-1.500795435"
-  },
-  {
-   "key": "9e99fdda1c",
-   "eventId": "9e99fdda1c",
-   "title": "Casualties reported after ship struck off Oman, maritime monitor says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Arabiya English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "maritime monitor",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T13:32:00Z",
-   "updated": "2026-12-24T13:32:00Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQXlNYjZQbVBJclRsMmp6RF9rNTdRdHBZM3Fab0ZXRFl3QkxIYkJSQXJ2UHhpc1czcm94V2EyRTNnTUlzbHQteVNZZ3lWa1M2VHBTUVVjbDNSREt2bUR4Qi1lQU96ZFBVVkFfYkJTam9tY3hvaTVkUFc5M2tYNGROWmJPRlhDa3BKTnBMcXY0N3BkYkFlbTJXNnBVdms4a01YOGZzWEJKNks3SWtyTVVJUXBhMl9rSmQ5ckg1SnNjd2NOdVBr0gHKAUFVX3lxTE1hQ2lKS3d5LXYwZi1fVjlmalhSd25nakc1WHlGVVpETHNocWdnakhaRUx6aGJ1VUpJanIzVzRMdVZTeVhLaTFCRUtfYlYxdGFjQlJhd3FnblRBSUVLdkQzZW9tN18xRUR6ZUJ6VXduNWxSbWMzdFMzTWxORExlbUx3eHBpdmxPQkV6YTRUNWR3UjJ2NEc1bWZMakFUN2tkRnVNOGtKVXpjWGVoRXk5RWRxZW5Jamc0akl0dlRWMHU5T1JwMFhOUWF3WUE?oc=5"
-  },
-  {
-   "key": "321986a330",
-   "eventId": "2f1be64f6a",
-   "title": "UKMTO #267 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "OM",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T09:44:06Z",
-   "updated": "2026-12-24T13:14:33Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
-  },
-  {
-   "key": "e479f2f951",
-   "eventId": "e479f2f951",
-   "title": "Yemen : Saudi-Led Coalition Intercepts Houthi Ballistic Missile Targeting Eastern Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T11:58:18Z",
-   "updated": "2026-12-24T11:58:18Z",
-   "url": "https://yemenonline.info/special-reports/14976"
   }
  ]
 }
