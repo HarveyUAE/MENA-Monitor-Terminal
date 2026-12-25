@@ -1,6 +1,8 @@
+import copy
 import json
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 import listed_ships as L
 
@@ -8,100 +10,163 @@ NOW = datetime(2026, 12, 25, 10, 0, tzinfo=timezone.utc)
 ago = lambda **t: (NOW - timedelta(**t)).isoformat()
 
 
-def ship(n, name, imo=(), list="SDN", listed="2026-10-08", aka=()):
-    return dict(id=f"{list}:{n}", list=list, name=name, aka=[*aka], imo=[*imo], programs=["IRAN-EO13902"], listed=listed)
+def ship(n, name, imo=(), mmsi=(), list="SDN", listed="2026-10-08", aka=()):
+    return dict(id=f"{list}:{n}", list=list, name=name, aka=[*aka], imo=[*imo], mmsi=[*mmsi], programs=["IRAN-EO13902"], listed=listed)
 
 
-DOC = dict(version=1, lists={"SDN": dict(by="OFAC SDN", url="https://ofac.example", publishedAt="2026-12-18T00:00:00Z", ships=4),
-                             "uk-fcdo": dict(by="UK", url="https://uk.example", publishedAt="2026-12-23T00:00:00Z", ships=1)},
-           ships=[ship(58821, "MACKEREL", ["9187629"]), ship(2, "Chintamani", ["9232503"], listed="2026-04-24"),
-                  ship(3, "Twin", ["9468853"]), ship(4, "TWIN", ["9272709"]),
+about = lambda by: dict(by=by, url="https://list.example", publishedAt="2026-12-18T00:00:00Z", readOn="2026-12-25", ships=5)
+DOC = dict(version=1, lists={"SDN": about("OFAC SDN"), "uk-fcdo": about("UK"), "un-sc": dict(about("UN"), ships=0)},
+           ships=[ship(58821, "MACKEREL", ["9187629"], ["572469210"]), ship(2, "Chintamani", ["9232503"], listed="2026-04-24"),
+                  ship(3, "Twin", ["9468853"], ["111111111"]), ship(4, "TWIN", ["9272709"], ["111111111"]), ship(5, "NO NUMBER"),
                   ship("R1", "BREEZE ONE", ["9187629"], list="uk-fcdo", listed="2025-01-10")])
 LISTS = L.Lists(DOC)
 
 
+def crossing(name="KAITY", radio="572469210", mmsi="1", days=1, direction="inbound"):
+    return dict(ship_name=name, ais_mmsi=radio, mmsi=mmsi, detected_at=ago(days=days), direction=direction, flag="HT", ship_category="Tanker")
+
+
 def match(**over):
-    return {**dict(confidence="imo", detected_at=ago(days=1), direction="inbound", dwt=1, entity_id="NK-x", flag="HT", ship_flag="HT", listed_name="Chintamani",
+    return {**dict(confidence="imo", detected_at=ago(days=1), direction="inbound", entity_id="NK-x", flag="HT", ship_flag="HT", listed_name="Chintamani",
                    listing_date="2026-04-24", mmsi="1", ship_name="MIRAAN", ship_category="Oil Products Tanker"), **over}
 
 
-def crossed(*matches):
-    return L.crossings(dict(last_refreshed=ago(hours=1), matches=[*matches]), LISTS, NOW)
+def tracked(*matches, out=None, last=4):
+    out = {} if out is None else out
+    return out, L.tracker_matches(dict(last_refreshed=ago(days=last), matches=[*matches]), LISTS, NOW, out)
 
 
-class Crossings(unittest.TestCase):
-    def test_a_renamed_ship_is_shown_with_the_name_it_was_listed_under(self):
-        (row,), left = crossed(match())
-        self.assertEqual((row["name"], row["lists"][0]["name"], row["basis"], row["direction"]), ("MIRAAN", "Chintamani", "IMO number", "in"))
-        self.assertEqual(left, dict(nameOnly=0, notOnLists=0))
+class OwnMatches(unittest.TestCase):
+    def test_a_ship_that_broadcasts_a_listed_number_is_shown_with_every_list_its_hull_is_on(self):
+        out, seen = L.crossings([crossing(days=3, direction="outbound"), crossing(), crossing("CLEAN", "222222222", "2"), crossing("OLD", mmsi="3", days=8)], LISTS, NOW)
+        self.assertEqual((list(out), seen), (["1"], 2))
+        row = out["1"]
+        self.assertEqual((row["name"], row["basis"], row["direction"], row["at"]), ("KAITY", "mmsi", "in", "2026-12-24T10:00:00Z"))
+        self.assertEqual([(x["by"], x["name"]) for x in row["lists"]], [("OFAC SDN", "MACKEREL"), ("UK", "BREEZE ONE")])
+
+    def test_a_number_on_two_listings_or_a_listed_name_proves_nothing(self):
+        out, _ = L.crossings([crossing("TWIN", "111111111"), crossing("MACKEREL", None, "2")], LISTS, NOW)
+        self.assertEqual(out, {})
+
+    def test_an_empty_week_is_an_error(self):
+        with self.assertRaises(ValueError):
+            L.crossings([], LISTS, NOW)
+
+
+class TrackerMatches(unittest.TestCase):
+    def test_a_match_tied_to_one_entry_is_shown_and_its_listings_dated(self):
+        out, left = tracked(match())
+        self.assertEqual((out["1"]["name"], out["1"]["basis"], out["1"]["lists"][0]["name"]), ("MIRAAN", "tracker-imo", "Chintamani"))
+        self.assertEqual(left, dict(listingsTo="2026-12-21", nameOnly=0, untied=[], unread=0))
 
     def test_a_name_alone_never_counts(self):
-        rows, left = crossed(match(confidence="name_only", ship_name="NANDA DEVI", listed_name="NANDA DEVI"))
-        self.assertEqual((rows, left["nameOnly"]), ([], 1))
+        out, left = tracked(match(confidence="name_only", ship_name="NANDA DEVI", listed_name="Chintamani"))
+        self.assertEqual((out, left["nameOnly"]), ({}, 1))
 
-    def test_a_match_the_official_lists_do_not_confirm_is_left_out(self):
+    def test_a_match_that_cannot_be_tied_to_one_entry_is_named_as_that(self):
         for over in (dict(listed_name="UNKNOWN"), dict(listing_date="2020-01-01"), dict(listed_name="twin", listing_date="2026-10-08"),
-                     dict(entity_id="ofac-999", listed_name="UNKNOWN")):
-            rows, left = crossed(match(**over))
-            self.assertEqual((rows, left["notOnLists"]), ([], 1), over)
+                     dict(listed_name="NO NUMBER", listing_date="2026-10-08"), dict(entity_id="ofac-999", listed_name="UNKNOWN")):
+            out, left = tracked(match(**over))
+            self.assertEqual((out, left["untied"]), ({}, ["MIRAAN"]), over)
 
-    def test_ofacs_own_entry_number_and_an_imo_in_the_name_lead_to_every_list(self):
+    def test_ofacs_entry_number_and_an_imo_in_the_name_lead_to_every_list(self):
         for over in (dict(entity_id="ofac-58821", listed_name="?"), dict(listed_name='IMO 9187629 ("KURDOS III")')):
-            (row,), _ = crossed(match(**over))
-            self.assertEqual([x["by"] for x in row["lists"]], ["OFAC SDN", "UK"], over)
+            out, _ = tracked(match(**over))
+            self.assertEqual([x["by"] for x in out["1"]["lists"]], ["OFAC SDN", "UK"], over)
 
-    def test_one_row_for_each_ship_with_its_latest_crossing(self):
-        (row,), _ = crossed(match(detected_at=ago(days=3), direction="outbound"), match(), match(detected_at=ago(days=2), direction="outbound"))
-        self.assertEqual((row["at"], row["direction"]), ("2026-12-24T10:00:00Z", "in"))
-        self.assertEqual(crossed(match(detected_at=ago(days=9)))[0], [])
+    def test_it_strengthens_our_own_match_and_one_bad_row_loses_only_itself(self):
+        out, _ = L.crossings([crossing()], LISTS, NOW)
+        out, left = tracked(None, {"mmsi": "9"}, match(entity_id="ofac-58821"), out=out)
+        self.assertEqual((out["1"]["basis"], len(out), left["unread"]), ("tracker-imo", 1, 2))
 
-    def test_old_matches_are_an_error(self):
+    def test_listings_a_month_old_are_refused(self):
         with self.assertRaises(ValueError):
-            L.crossings(dict(last_refreshed=ago(days=5), matches=[]), LISTS, NOW)
+            tracked(match(), last=31)
 
 
 def vessel(name, imo=None, mmsi="7"):
-    return dict(name=name, imo=imo, mmsi=mmsi, flag="LR")
+    return dict(name=name, imo=imo, mmsi=mmsi, flag="LR", category="Tanker")
+
+
+def transfer(big, small, days=1):
+    return dict(big=big, small=small, start=ago(days=days, hours=5), end=ago(days=days), area="Muscat")
 
 
 def bypass(transfers=(), calls=()):
     return dict(generated=ago(hours=1), sts=dict(transfers=[*transfers]), calls=[*calls])
 
 
-def transfer(big, small, days=1):
-    return dict(big=big, small=small, start=ago(days=days, hours=5), end=ago(days=days), open=False, area="Muscat")
+call = lambda name, mmsi: dict(name=name, mmsi=mmsi, flag="LR", status="counted", left=ago(days=2))
+position = lambda name, mmsi, radio, zone="gulf_of_oman", hours=1: dict(name=name, mmsi=mmsi, ais_mmsi=radio, zone=zone, flag="IR", ship_category="Tanker", timestamp=ago(hours=hours))
 
 
 class AtSea(unittest.TestCase):
-    def test_a_listed_ship_in_a_transfer_is_shown_with_the_other_and_the_unknown_are_counted(self):
+    def test_transfers_are_checked_by_imo_and_the_unknown_are_counted(self):
         part, _ = L.at_sea(bypass([transfer(vessel("AY 7", "9187629", "1"), vessel("CLEAN", "1087512", "2")), transfer(vessel("A", None, "3"), vessel("MACKEREL", None, "4")),
-                                   transfer(vessel("OLD", "9187629", "5"), None, days=12)]), LISTS, NOW)
+                                   transfer(vessel("OLD", "9187629", "5"), None, days=12)]), [], LISTS, NOW)
         (row,) = part["rows"]
-        self.assertEqual([("lists" in s, s["name"]) for s in row["ships"]], [(True, "AY 7"), (False, "CLEAN")])
+        self.assertEqual([("lists" in s, s["name"], s["imo"]) for s in row["ships"]], [(True, "AY 7", "9187629"), (False, "CLEAN", "1087512")])
         self.assertEqual((part["checked"], part["unchecked"]), (2, 2))
 
-    def test_a_loading_is_checked_through_an_earlier_transfer_or_counted_as_unchecked(self):
-        call = lambda name, mmsi: dict(name=name, mmsi=mmsi, flag="LR", status="counted", left=ago(days=2))
-        _, part = L.at_sea(bypass([transfer(vessel("SESTREA", "9187629", "1"), vessel("B"), days=20)], [call("SESTREA", "1"), call("MACKEREL", "9")]), LISTS, NOW)
-        self.assertEqual(([r["ships"][0]["name"] for r in part["rows"]], part["checked"], part["unchecked"]), (["SESTREA"], 1, 1))
+    def test_a_loading_is_checked_by_an_earlier_transfer_or_by_radio_number(self):
+        _, part = L.at_sea(bypass([transfer(vessel("SESTREA", "9187629", "1"), vessel("B"), days=20)], [call("SESTREA", "1"), call("KAITY", "8"), call("MACKEREL", "9")]),
+                           [position("KAITY", "8", "572469210")], LISTS, NOW)
+        self.assertEqual([(r["ships"][0]["name"], r["ships"][0]["basis"]) for r in part["rows"]], [("SESTREA", "imo"), ("KAITY", "mmsi")])
+        self.assertEqual((part["checked"], part["unchecked"]), (2, 1))
+
+    def test_a_hull_known_to_be_another_ship_is_not_accused_by_its_radio_number(self):
+        _, part = L.at_sea(bypass([transfer(vessel("X", "1087512", "8"), None)], [call("X", "8")]), [position("X", "8", "572469210")], LISTS, NOW)
+        self.assertEqual((part["rows"], part["checked"]), ([], 1))
+
+    def test_a_tracker_number_given_two_hulls_is_unknown(self):
+        both = [transfer(vessel("X", "1087512", "8"), None, days=20), transfer(vessel("Y", "9187629", "8"), None, days=15), transfer(vessel("X", "1087512", "8"), None, days=12)]
+        _, part = L.at_sea(bypass(both, [call("X", "8")]), [], LISTS, NOW)
+        self.assertEqual((part["rows"], part["unchecked"]), ([], 1))
 
     def test_a_mistyped_number_is_no_number(self):
         self.assertEqual((L.valid_imo("9187629"), L.valid_imo("9187628"), L.valid_imo(None), L.valid_imo("918762")), ("9187629", "", "", ""))
 
+    def test_the_area_now(self):
+        part = L.in_area([position("A", "1", "572469210"), position("B", "2", None), position("GONE", "3", "572469210", hours=40), position("RED SEA", "4", "572469210", "other")], LISTS, NOW)
+        self.assertEqual(([r["name"] for r in part["rows"]], part["total"], part["checked"], part["unchecked"]), (["A"], 1, 1, 1))
+
 
 class Update(unittest.TestCase):
-    def test_a_part_that_fails_keeps_its_last_answer_and_the_other_goes_on(self):
-        good = {L.MATCHES_URL: dict(last_refreshed=ago(hours=1), matches=[match()]), L.BYPASS_URL: bypass()}
-        first = L.update({}, DOC, NOW, lambda url: json.dumps(good[url]))
-        self.assertTrue(first["crossings"]["ok"] and first["transfers"]["ok"] and first["loadings"]["ok"])
-        later = L.update(first, DOC, NOW + timedelta(hours=1), lambda url: json.dumps(good[url]) if url == L.BYPASS_URL else "<html>")
-        self.assertEqual((later["crossings"]["ok"], later["crossings"]["checkedAt"], len(later["crossings"]["rows"])), (False, "2026-12-25T10:00:00Z", 1))
-        self.assertEqual(later["transfers"]["checkedAt"], "2026-12-25T11:00:00Z")
-        self.assertNotIn("crossings", L.update({}, DOC, NOW, lambda url: "<html>"))
+    PAGES = {L.CROSSED_URL: [crossing()], L.MATCHES_URL: dict(last_refreshed=ago(days=4), matches=[match(mmsi="5")]), L.SHIPS_URL: [position("A", "1", "572469210")],
+             L.BYPASS_URL: bypass([transfer(vessel("AY 7", "9187629", "1"), vessel("CLEAN", "1087512", "2"))])}
 
-    def test_without_the_official_ships_nothing_is_said(self):
-        with self.assertRaises(ValueError):
-            L.Lists(dict(version=1, lists={}, ships=[]))
+    def run_at(self, now=NOW, previous=None, doc=DOC, down=()):
+        return L.update(previous or {}, doc, now, lambda url: "<html>" if url in down else json.dumps(self.PAGES[url]))
+
+    def test_every_part_is_read_and_only_lists_with_ships_are_named(self):
+        out = self.run_at()
+        self.assertEqual([(p, out[p]["ok"], len(out[p]["rows"])) for p in ("crossings", "transfers", "loadings", "area")],
+                         [("crossings", True, 2), ("transfers", True, 1), ("loadings", True, 0), ("area", True, 1)])
+        self.assertEqual([x["by"] for x in out["listsRead"]], ["OFAC SDN", "UK"])
+
+    def test_our_own_matches_do_not_need_the_trackers(self):
+        out = self.run_at(down=[L.MATCHES_URL])["crossings"]
+        self.assertEqual((out["ok"], len(out["rows"]), out["tracker"]), (True, 1, None))
+        with mock.patch.object(L, "USE_TRACKER_MATCHES", False):
+            self.assertNotIn("tracker", self.run_at()["crossings"])
+
+    def test_an_old_answer_loses_what_has_aged_out_or_left_the_lists(self):
+        first, everything = self.run_at(), list(self.PAGES)
+        soon = self.run_at(NOW + timedelta(hours=1), first, down=everything)
+        self.assertEqual((soon["crossings"]["ok"], soon["crossings"]["checkedAt"], len(soon["crossings"]["rows"])), (False, "2026-12-25T10:00:00Z", 2))
+        self.assertEqual([len(self.run_at(NOW + timedelta(days=8), first, down=everything)[p]["rows"]) for p in ("crossings", "transfers", "area")], [0, 0, 0])
+        doc = copy.deepcopy(DOC)
+        doc["ships"] = [s for s in doc["ships"] if s["id"] not in ("SDN:58821", "uk-fcdo:R1")]
+        gone = self.run_at(NOW + timedelta(hours=1), first, doc, everything)
+        self.assertEqual([r["name"] for r in gone["crossings"]["rows"]], ["MIRAAN"])
+        self.assertEqual((gone["transfers"]["rows"], gone["area"]["rows"]), ([], []))
+
+    def test_without_both_official_lists_nothing_is_said(self):
+        for lost in ("SDN", "uk-fcdo"):
+            doc = copy.deepcopy(DOC)
+            del doc["lists"][lost]
+            with self.assertRaises(ValueError):
+                self.run_at(doc=doc)
 
 
 if __name__ == "__main__":

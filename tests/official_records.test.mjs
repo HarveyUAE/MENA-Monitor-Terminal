@@ -27,6 +27,17 @@ test("OFAC's file is parsed: name, type, country, programme and date", async () 
     ["Example Shipping LLC", ["AE"], ["IRAN-EO13902"], Date.UTC(2026, 11, 18)]);
 });
 
+test("OFAC gives a ship's IMO and radio numbers", async () => {
+  const doc = (id, type, number) => `<IDRegDocument ID="${id}" IDRegDocTypeID="${type}" IdentityID="70"><IDRegistrationNo>${number}</IDRegistrationNo></IDRegDocument>`;
+  const xml = `<Sanctions><ReferenceValueSets><IDRegDocTypeValues><IDRegDocType ID="1">Vessel Registration Identification</IDRegDocType><IDRegDocType ID="2">MMSI</IDRegDocType></IDRegDocTypeValues></ReferenceValueSets>
+    <IDRegDocuments>${doc(1, 1, "IMO 9187629")}${doc(2, 2, "572469210")}</IDRegDocuments>
+    <DistinctParties><DistinctParty FixedRef="7"><Profile ID="7" PartySubTypeID="1"><Identity ID="70"><Alias Primary="true" AliasTypeID="1403">
+      <DocumentedName DocNameStatusID="1"><DocumentedNamePart><NamePartValue>ALPHA</NamePartValue></DocumentedNamePart></DocumentedName></Alias></Identity></Profile></DistinctParty></DistinctParties>
+    <SanctionsEntries><SanctionsEntry ID="7" ProfileID="7"/></SanctionsEntries></Sanctions>`;
+  const {entries} = await parseOfacResponse({body: [Buffer.from(xml)]}, {label: "SDN"}, Date.now());
+  assert.deepEqual([entries[0].entityType, entries[0]._identifiers], ["SANCTIONS_ENTITY_TYPE_VESSEL", ["imo:9187629", "mmsi:572469210"]]);
+});
+
 test("a UK file that is cut off is an error, not a shorter list", async () => {
   await assert.rejects(parseUkXmlStream("<Designations><Designation><UniqueID>IRN0001</UniqueID>"), /UK_XML_INCOMPLETE/);
 });
@@ -173,10 +184,11 @@ test("when the warnings cannot be read the last copy stays, without expired ones
 });
 
 test("every listed ship is kept with its IMO number, and a list that fails or is held keeps its last ships", () => {
-  const ship = (n, over = {}) => entry(n, {entityType: "SANCTIONS_ENTITY_TYPE_VESSEL", countryCodes: [], programs: ["RUSSIA-EO14024"], effectiveAt: String(now), _aliases: ["OLD NAME"], _identifiers: ["imo:9187629", "uk:RUS1"], ...over});
+  const ship = (n, over = {}) => entry(n, {entityType: "SANCTIONS_ENTITY_TYPE_VESSEL", countryCodes: [], programs: ["RUSSIA-EO14024"], effectiveAt: String(now), _aliases: ["OLD NAME"], _identifiers: ["imo:9187629", "mmsi:572469210", "uk:RUS1"], ...over});
   const ok = {SDN: {}, "uk-fcdo": {}};
-  const first = vessels({SDN: {records: [ship(2), ship(1), entry(3)], publishedAt: now}, "uk-fcdo": {records: [ship(9, {id: "uk-fcdo:R9"})], publishedAt: now}}, ok, null);
+  const first = vessels({SDN: {records: [ship(2), ship(1), entry(3)], publishedAt: now}, "uk-fcdo": {records: [ship(9, {id: "uk-fcdo:R9"})], publishedAt: now}}, ok, null, now);
   assert.deepEqual(first.ships.map(s => [s.id, s.imo[0], s.aka[0]]), [["SDN:1", "9187629", "OLD NAME"], ["SDN:2", "9187629", "OLD NAME"], ["uk-fcdo:R9", "9187629", "OLD NAME"]], "not only the regional ones");
-  const next = vessels({SDN: {error: "down"}, "uk-fcdo": {records: [entry(1)], publishedAt: now}}, {...ok, "uk-fcdo": {held: 1}}, first);
+  const next = vessels({SDN: {error: "down"}, "uk-fcdo": {records: [entry(1)], publishedAt: now}}, {...ok, "uk-fcdo": {held: 1}}, first, now + DAY);
   assert.deepEqual(next, first);
+  assert.deepEqual([first.ships[0].mmsi, first.lists.SDN.readOn], [["572469210"], "2026-12-25"]);
 });

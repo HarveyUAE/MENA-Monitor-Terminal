@@ -368,7 +368,9 @@ def main(now=None):
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
     if (data / "listed-ships.json").exists():
-        parts = lambda d: [min((p.get("checkedAt") for p in (d.get("crossings"), d.get("transfers")) if isinstance(p, dict)), default=None)]
+        def parts(d):   # the oldest of the four; one that has never been read is a problem too
+            times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]
+            return [min(times)] if all(times) else []
         problem = check("data/listed-ships.json", data / "listed-ships.json", (parts,), timedelta(hours=26), now)
         problems += [problem] if problem else []
     if (data / "news.json").exists():

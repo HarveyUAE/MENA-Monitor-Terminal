@@ -67,18 +67,19 @@ export const READERS = {
   "un-sc": ingest(ingestUnEntries),
 };
 
-/** Every ship on the lists with its IMO number, which stays with the hull through changes of name and flag. A list that could not be
+/** Every ship on the lists with its IMO number, which stays with the hull through changes of name and flag, and its radio number. A list that could not be
  *  read, or whose loss of names is waiting to be confirmed, keeps the ships it had. */
-export function vessels(results, lists, before) {
+export function vessels(results, lists, before, now) {
   const out = { version: 1, lists: {}, ships: [] };
+  const numbers = (r, form) => (r._identifiers ?? []).filter(i => form.test(i)).map(i => i.split(":")[1]);
   for (const [list, about] of Object.entries(LISTS)) {
     const got = results[list], fresh = got?.records?.length && !lists[list]?.held;
     const kept = before?.lists?.[list];
     if (!fresh && !kept) continue;
     const ships = !fresh ? before.ships.filter(s => s.list === list) : got.records.filter(r => r.entityType === "SANCTIONS_ENTITY_TYPE_VESSEL").map(r => ({
-      id: r.id, list, name: r.name, aka: [...new Set(r._aliases ?? [])].slice(0, 12), imo: (r._identifiers ?? []).filter(i => /^imo:\d{7}$/.test(i)).map(i => i.slice(4)),
+      id: r.id, list, name: r.name, aka: [...new Set(r._aliases ?? [])].slice(0, 12), imo: numbers(r, /^imo:\d{7}$/), mmsi: numbers(r, /^mmsi:\d{9}$/),
       programs: r.programs, listed: iso(Number(r.listedAt ?? r.effectiveAt) || 0).slice(0, 10) }));
-    out.lists[list] = fresh ? { by: about.by, url: about.url, publishedAt: iso(got.publishedAt || 0), ships: ships.length } : kept;
+    out.lists[list] = fresh ? { by: about.by, url: about.url, publishedAt: iso(got.publishedAt || 0), readOn: iso(now).slice(0, 10), ships: ships.length } : kept;
     out.ships.push(...ships.sort((a, b) => (a.id < b.id ? -1 : 1)));
   }
   return out;
@@ -271,7 +272,7 @@ async function main(folder) {
   save(out, JSON.stringify({ version: 1, generatedAt: iso(now), sanctions: { days: RECENT_DAYS, lists: lists.lists, groups: lists.groups }, warnings: nav }, null, 1) + "\n");
   if (!sameState(state, lists.state)) save(statePath, JSON.stringify(lists.state).replace(/\},\{"id"/g, '},\n{"id"').replace(/","(?=(?:SDN|CONSOLIDATED|uk-fcdo|un-sc):)/g, '",\n"') + "\n");
   const shipsPath = join(folder, "listed-vessels.json"), shipsBefore = existsSync(shipsPath) ? JSON.parse(readFileSync(shipsPath, "utf8")) : null;
-  const ships = vessels(results, lists.lists, shipsBefore);
+  const ships = vessels(results, lists.lists, shipsBefore, now);
   if (JSON.stringify(ships) !== JSON.stringify(shipsBefore)) save(shipsPath, JSON.stringify(ships).replace(/\},\{"id"/g, '},\n{"id"') + "\n");
   console.log(`Ships listed: ${Object.values(ships.lists).map(l => `${l.by} ${l.ships}`).join(", ")}; ${ships.ships.filter(s => s.imo.length).length} with an IMO number`);
   for (const l of Object.values(lists.lists)) if (l.held) console.log(`::warning title=Removals held::${l.name}: ${l.held} names are gone; waiting for a second read to agree`);
