@@ -1,6 +1,131 @@
 {
- "generated": "2026-12-25T16:31:18Z",
+ "generated": "2026-12-25T16:46:19Z",
  "alerts": [
+  {
+   "key": "2488c3953b",
+   "eventId": "2488c3953b",
+   "title": "In Syria’s Idlib, a Christmas mass signals a village’s comeback after years of dispossession",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "SY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-25T16:26:00Z",
+   "updated": "2026-12-25T16:42:09Z",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZ09idXJwemc0WEYtc29Jc2RPZGN5M1JjSWdoZThpd0hobWtHdEUzZzZtTHZNZ0V2OHpXcVhkMG44b0JFTi1Qcld0c21oSEhNWWM0a0U4OXU3ODhLWDdEbUtXaWNqVUw2T2hqT05TMUp6SmtaLVVBckEtb3dMVUJORmwydzYyc0ZMZlBoMlI2bnJoVGZBX19COGdEWXZibFFGQzVZc0UtWlZxNlhfSjIw?oc=5"
+  },
+  {
+   "key": "6d39916c6b",
+   "eventId": "6d39916c6b",
+   "title": "Tanker struck by unknown projectile off Saudi Arabia: UKMTO",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Investing.com"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T15:20:31Z",
+   "updated": "2026-12-25T16:35:41Z",
+   "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-off-saudi-arabia-ukmto/4171179"
+  },
+  {
+   "key": "532d04451c",
+   "eventId": "532d04451c",
+   "title": "Qatari emir condemns Damascus blast in call with Syrian president",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "QA",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-25T16:33:37Z",
+   "updated": "2026-12-25T16:33:37Z",
+   "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-condemns-damascus-blast-in-call-with-syrian-president/4171230"
+  },
+  {
+   "key": "204198afdd",
+   "eventId": "204198afdd",
+   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Houthis",
+    "independentCount": 2,
+    "label": "Attributed to Houthis, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T15:13:31Z",
+   "updated": "2026-12-25T16:32:54Z",
+   "url": "https://www.jpost.com/middle-east/article-919365"
+  },
   {
    "key": "e8af9adfe2",
    "eventId": "e8af9adfe2",
@@ -61,37 +186,6 @@
    "first": "2026-12-25T16:15:09Z",
    "updated": "2026-12-25T16:15:09Z",
    "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-abduct-3-people-in-southern-syria-state-media-report/4171218"
-  },
-  {
-   "key": "dd00075c0b",
-   "eventId": "dd00075c0b",
-   "title": "Syria, Russia hold talks on future of Moscow's military presence",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "RU",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:58:56Z",
-   "updated": "2026-12-25T15:58:56Z",
-   "url": "https://www.newarab.com/news/syria-russia-hold-talks-future-moscows-military-presence"
   },
   {
    "key": "971bc081cd",
@@ -215,67 +309,6 @@
    "url": "https://www.newarab.com/news/iraqi-pm-says-some-parties-considering-assassinating-him"
   },
   {
-   "key": "6d39916c6b",
-   "eventId": "6d39916c6b",
-   "title": "Tanker struck by unknown projectile off Saudi Arabia: UKMTO",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T15:20:31Z",
-   "updated": "2026-12-25T15:43:50Z",
-   "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-off-saudi-arabia-ukmto/4171179"
-  },
-  {
-   "key": "fdcab4c7f4",
-   "eventId": "fdcab4c7f4",
-   "title": "Arab States Condemn Damascus Mezzeh Blast, Back Syria’s Stability",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Enab Baladi"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:30:04Z",
-   "updated": "2026-12-25T15:30:04Z",
-   "url": "https://english.enabbaladi.net/archives/2026/12/arab-states-condemn-damascus-mezzeh-blast-back-syrias-stability/"
-  },
-  {
    "key": "0bc27f8ead",
    "eventId": "0bc27f8ead",
    "title": "Report: Tanker hit by projectile in Persian Gulf",
@@ -366,70 +399,6 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/25/sudanese-military-says-it-pushed-back-major-rsf-offensive-in-eastern-region/"
   },
   {
-   "key": "1868225598",
-   "eventId": "1868225598",
-   "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "military sources",
-    "independentCount": 3,
-    "label": "Attributed to military sources, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T13:15:12Z",
-   "updated": "2026-12-25T15:13:31Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
-  },
-  {
-   "key": "8e10f4d5d7",
-   "eventId": "8e10f4d5d7",
-   "title": "IRGC Spokesman Threatens US AI Centers, Carriers If War Resumes",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-25T14:43:50Z",
-   "updated": "2026-12-25T15:06:59Z",
-   "url": "https://www.kurdistan24.net/en/story/962744/irgc-spokesman-threatens-us-ai-centers-carriers-if-war-resumes"
-  },
-  {
    "key": "3d77aac145",
    "eventId": "3d77aac145",
    "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
@@ -493,6 +462,39 @@
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PX005MVFPUXVwRnd0UTNGVHJ3X3pBZERrWWFDQm5DR2IwVmJzNFFGY2hsVk1DQVB0eEV1bVZ1dGMyQXVhZXpOY3ROemFKYUp5SkFYbjlHc1F6S1dra0pkNlFGdw?oc=5"
   },
   {
+   "key": "1868225598",
+   "eventId": "1868225598",
+   "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "military sources",
+    "independentCount": 2,
+    "label": "Attributed to military sources, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T13:15:12Z",
+   "updated": "2026-12-25T14:52:38Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
+  },
+  {
    "key": "52a2952cdf",
    "eventId": "52a2952cdf",
    "title": "Yemeni government forces say nearly 1,000 Houthis killed in latest operations",
@@ -515,43 +517,12 @@
     "sourceScope": "Partisan media only",
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-25T14:44:14Z",
    "updated": "2026-12-25T14:44:14Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemeni-forces-say-nearly-1000-houthis-killed-latest-operations"
-  },
-  {
-   "key": "417b485ecc",
-   "eventId": "417b485ecc",
-   "title": "Liberman demands criminal investigation into Netanyahu over last-minute Iran strike directive",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T14:42:26Z",
-   "updated": "2026-12-25T14:42:26Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5lSTNkVUdUZk1TclNqcDJ3SmZsZ3diMXkwTVNYWlpPaTBvS0NzVGxfMXZJbzVpQnlIZmRsX3BIOFVYR2swR3VIUHo1ZDluM2kzajZYUHdn?oc=5"
   },
   {
    "key": "9c660aaf0e",
@@ -933,6 +904,40 @@
    "first": "2026-12-24T20:47:44Z",
    "updated": "2026-12-24T20:47:44Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-attacks-target-industrial-facility-and-residential-building-gaza"
+  },
+  {
+   "key": "5298cf639b",
+   "eventId": "b458280f0b",
+   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA",
+    "IR",
+    "AE",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Doha News"
+    ],
+    "outlets": 9,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-22T19:37:33Z",
+   "updated": "2026-12-24T20:14:08Z",
+   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
   }
  ]
 }
