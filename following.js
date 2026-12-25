@@ -222,7 +222,7 @@
     document.dispatchEvent(new CustomEvent("mena:watchlist",{detail:wlGet()}));
   });
   function ensureCss() {
-    if (document.querySelector('link[href^="changes.css"]')) return;
+    if (document.querySelector('link[href^="changes.css"],link[href^="site.css"]')) return;
     const link=document.createElement("link");
     link.rel="stylesheet"; link.href="changes.css?v=1";
     link.onerror=()=>link.remove();

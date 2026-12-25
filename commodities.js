@@ -174,7 +174,8 @@
         (period.value==="war"?" Monthly averages compare with January 2026.":["1","7"].includes(period.value)?" Monthly averages have no change this short.":"")+
         " Interest rates move in basis points (bp).";
       tbody.closest("table").tHead.rows[0].cells[2].textContent=period.value==="war"?"vs pre-war":selected+" change";
-      renderRows(tbody,keys,period.value);
+      // The Markets table is drawn when that page is open; Today has its own short list.
+      if(!window.menaLater?.("markets",render))renderRows(tbody,keys,period.value);
       if(todayAsset.value)renderRows(todayPrices,groups[todayAsset.value]);
       if(!study.closest("[hidden]"))renderStudy();
     }

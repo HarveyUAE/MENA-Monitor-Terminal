@@ -15,8 +15,15 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
   await page.route(u => u.origin !== base.origin, r => r.abort());
   // A request that is never answered is a file that is still loading.
   await page.route('**/data/desk.json*', r => state === 'has failed' ? r.fulfill({status: 503, body: ''}) : undefined);
+  // With early texts on the page: a failure must replace them at once, and they stay while the file loads.
+  const line = {brief: {date: new Date(Date.now() + 4 * 36e5).toISOString().slice(0, 10), title: 'Early title'}, corridors: [{id: 'hormuz', name: 'Hormuz', line: 'Early line.'}]};
+  await page.route('**/data/top.json*', r => r.fulfill({json: {version: 1, lastSuccessfulCheck: new Date().toISOString(), rows: [], ...line}}));
+  await page.route('**/data/ai-brief.json*', r => state === 'has failed' ? r.fulfill({status: 503, body: ''}) : undefined);
   await page.goto(base.href);
   await page.waitForFunction(text => document.querySelector('#scMini')?.textContent.includes(text), words, {timeout: 20000});
+  await page.waitForTimeout(1500);
+  const today = await page.locator('#todayEditorial, #intelBoard').allInnerTexts();
+  check(today.length === 2 && today.every(text => state === 'has failed' ? text.includes(words) && !/Early/.test(text) : /Early/.test(text)), `desk.json ${state}: Today ${state === 'has failed' ? 'says so' : 'keeps its early texts'}`);
   for (const view of ['overview', 'theatres', 'scorecards', 'scenarios', 'reports', 'brief', 'alerts', 'markets/chokepoints']) {
     await page.evaluate(v => { location.hash = v; }, view);
     await page.waitForTimeout(500);

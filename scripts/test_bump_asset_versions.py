@@ -24,6 +24,18 @@ class BumpTests(unittest.TestCase):
             (root / "a.js").write_text("two")
             self.assertEqual(bump.rewrite(new, root)[1], ["a.js"])
 
+    def test_the_named_styles_are_joined_in_order_without_their_comments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "b.css").write_text("/* note */\nb{color:red}\n")
+            (root / "a.css").write_text("a{background:url(x.webp)}")
+            joined = bump.joined_styles("<!-- styles: b.css a.css -->", root)
+            self.assertLess(joined.index("b{color:red}"), joined.index("a{background:url(x.webp)}"))
+            self.assertNotIn("note", joined)
+            self.assertIsNone(bump.joined_styles("<p>none</p>", root))
+            with self.assertRaises(FileNotFoundError):   # a sheet that is missing must not go unnoticed
+                bump.joined_styles("<!-- styles: gone.css -->", root)
+
     def test_the_preload_list_follows_the_script_tags(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -49,7 +61,9 @@ class BumpTests(unittest.TestCase):
             self.assertIn(f'<link rel="preload" href="{src}" as="script">', html[:html.index(f'src="{src}"')])
 
     def test_index_html_versions_are_current(self):
-        self.assertEqual(bump.rewrite((bump.ROOT / "index.html").read_text(encoding="utf-8"))[1], [], "run scripts/bump_asset_versions.py")
+        html = (bump.ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(bump.rewrite(html)[1], [], "run scripts/bump_asset_versions.py")
+        self.assertTrue(bump.joined_styles(html) == (bump.ROOT / "site.css").read_text(encoding="utf-8"), "site.css is old: run scripts/bump_asset_versions.py")
 
 
 if __name__ == "__main__":

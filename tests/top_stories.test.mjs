@@ -1,7 +1,7 @@
 // The small file behind the first headlines must hold what the page would choose from the full wire.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { modules, topStories } from "../scripts/top_stories.mjs";
+import { modules, topStories, topTexts } from "../scripts/top_stories.mjs";
 
 const now = Date.parse("2026-12-14T16:00:00Z");
 const hour = 3600e3;
@@ -34,4 +34,14 @@ test("a material Gulf event leads, as on the page", () => {
 
 test("an empty wire gives an empty list, not an old one", () => {
   assert.equal(JSON.stringify(topStories({ items: [], events: [] }, site, now).rows), "[]");
+});
+
+test("the newest briefing's title and each featured theatre's line come with the headlines", () => {
+  const taxonomy = { coverageGroups: [{ id: "hormuz", name: "Hormuz", theatres: ["hormuz", "iran"] }, { id: "redsea", name: "Red Sea", theatres: ["redsea"] }] };
+  const desk = { cols: { snapshot: [["latest", { theatres: { iran: { line: "Talks stall." }, redsea: {} } }]], briefs: [["a", { date: "2026-12-13", title: "Old" }]] } };
+  assert.deepEqual(topTexts(desk, { brief: { date: "2026-12-14", title: "New" } }, taxonomy),
+    { brief: { date: "2026-12-14", title: "New" }, corridors: [{ id: "hormuz", name: "Hormuz", line: "Talks stall." }] });
+  assert.equal(topTexts(desk, null, taxonomy).brief.title, "Old");
+  assert.equal(topTexts(desk, { brief: { date: "2026-12-14", title: "New", wire: true } }, taxonomy).brief, null);
+  assert.deepEqual(topTexts(null, null, {}), { brief: null, corridors: [] });
 });

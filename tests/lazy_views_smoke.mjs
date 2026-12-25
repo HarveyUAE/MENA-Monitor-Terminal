@@ -16,13 +16,21 @@ const PAGES = [
   ['scorecards', '#scorecards', '#countryNews .sc', 1],
   ['countries', '#countries', '#cty tr', 10],
   ['theatres', '#theatres', '#thGrid tbody tr', 8],
+  ['theatres', '#theatres/hormuz', '[aria-label="Hormuz transits by source"] tbody tr', 3], // the same rows as a table in Markets
   ['scenarios', '#scenarios', '#scCases .case', 2],
   ['brief', '#brief', '#bBody .bl', 1],
   ['alerts', '#alerts', '#alertList > li', 1],
   ['method', '#sources', '#srcs .card', 3],
   ['method', '#method', '#anchorT tr', 3],
   ['markets', '#markets/calendar', '#evAll > li', 1],
+  ['markets', '#markets/indices', '#mkIdx [data-equity-chart]', 3],
+  ['markets', '#markets/commodities', '#commodityRows [data-commodity-chart]', 5],
+  ['markets', '#markets/chokepoints', '#cpLadder .cprow', 3],
+  ['markets', '#markets/breakevens', '#mkBreakeven .fiscal-country', 5],
+  ['reports', '#reports', '#rfeed > li.item', 5],
+  ['method', '#method/freshness', '#feedTable tr', 5],
   ['tv', '#tv', '#tvTable tbody tr', 5],
+  ['tv', '#tv', '#tvDir tbody tr', 5],
 ];
 const browser = await chromium.launch();
 const page = await browser.newPage({viewport: {width: 1280, height: 900}});
@@ -37,7 +45,7 @@ await page.waitForTimeout(1500);
 const count = sel => page.locator(sel).count();
 for (const [, , sel] of PAGES) check(await count(sel) === 0, `Today does not build ${sel}`);
 const hidden = await page.evaluate(() => [...document.querySelectorAll('.view[hidden]')].reduce((n, v) => n + v.querySelectorAll('*').length, 0));
-check(hidden < 6000, `pages that are not open hold ${hidden} elements (limit 6000)`);
+check(hidden < 2800, `pages that are not open hold ${hidden} elements (limit 2800)`);
 
 for (const [view, hash, sel, least] of PAGES) {
   await page.evaluate(h => { location.hash = h; }, hash);

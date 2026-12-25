@@ -11,7 +11,7 @@ const LIMITS = {
   'map library (KB)': 0, // a phone draws a simple map first and loads the interactive one on request
   'data before the first headline (KB)': 25,
   'data in all (KB)': 1700, // grows with the news, so there is room for a busy day
-  'elements on the page': 8000,
+  'elements on the page': 5500, // pages that are not open are not drawn
 };
 const DAY = 864e5;
 const browser = await chromium.launch();
