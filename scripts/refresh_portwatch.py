@@ -47,35 +47,22 @@ def usual(payload):
 
 # Yanbu is left out: PortWatch has counted almost no calls there since August, while tankers were reported hiding theirs.
 # Ports whose traffic shows cargo leaving the Gulf by another way: inside Hormuz, on the coast outside it, and on the Red Sea. The names
-# shown are ours; the last one is PortWatch's own, checked in case an id is given to another port.
+# shown are ours; the next is PortWatch's own, checked in case an id is given to another port. The number is an average week of 2025,
+# summed from PortWatch on 25 December 2026: the query is slow, and the year does not change.
 PORTS_LAYER = LAYER.replace("Daily_Chokepoints_Data", "Daily_Ports_Data")
 PORTS = {
-    "port744": ("Jebel Ali", "Inside Hormuz", "Jebel Ali"), "port275": ("Dammam", "Inside Hormuz", "Dammam"), "port2026": ("Hamad", "Inside Hormuz", "Hamad Port"),
-    "port1090": ("Ras Laffan", "Inside Hormuz", "Ras Laffan"), "port1341": ("Umm Qasr", "Inside Hormuz", "Umm Qasr"), "port106": ("Bandar Abbas (Shahid Rajaee)", "Inside Hormuz", "Bandar Shahid Rajaee"),
-    "port362": ("Fujairah", "Outside Hormuz", "Fujairah"), "port561": ("Khor Fakkan", "Outside Hormuz", "Khor Fakkan"), "port988": ("Sohar", "Outside Hormuz", "Port of Sohar"),
-    "port746": ("Salalah", "Outside Hormuz", "Salalah"), "port518": ("Jeddah", "Red Sea", "Jeddah"),
+    "port744": ("Jebel Ali", "Inside Hormuz", "Jebel Ali", 177), "port275": ("Dammam", "Inside Hormuz", "Dammam", 39), "port2026": ("Hamad", "Inside Hormuz", "Hamad Port", 23),
+    "port1090": ("Ras Laffan", "Inside Hormuz", "Ras Laffan", 33), "port1341": ("Umm Qasr", "Inside Hormuz", "Umm Qasr", 61), "port106": ("Bandar Abbas (Shahid Rajaee)", "Inside Hormuz", "Bandar Shahid Rajaee", 20),
+    "port362": ("Fujairah", "Outside Hormuz", "Fujairah", 73), "port561": ("Khor Fakkan", "Outside Hormuz", "Khor Fakkan", 8), "port988": ("Sohar", "Outside Hormuz", "Port of Sohar", 46),
+    "port746": ("Salalah", "Outside Hormuz", "Salalah", 30), "port518": ("Jeddah", "Red Sea", "Jeddah", 59),
 }
 PORTS_WHERE = f"portid IN ({','.join(repr(p) for p in PORTS)})"
 PORTS_URL = PORTS_LAYER + "/query?" + urlencode(dict(f="json", where=PORTS_WHERE, outFields="date,portid,portname,portcalls", orderByFields="date DESC",
                                                      resultRecordCount=30 * len(PORTS), returnGeometry="false"))
 PORTS_YEAR = 2025
-PORTS_USUAL_URL = PORTS_LAYER + "/query?" + urlencode(dict(
-    f="json", where=f"{PORTS_WHERE} AND date >= DATE '{PORTS_YEAR}-01-01' AND date <= DATE '{PORTS_YEAR}-12-31'", groupByFieldsForStatistics="portid",
-    returnGeometry="false", outStatistics=json.dumps([dict(statisticType="sum", onStatisticField="portcalls", outStatisticFieldName="ships"),
-                                                      dict(statisticType="count", onStatisticField="portcalls", outStatisticFieldName="days")])))
 
 
-def port_usual(payload):
-    """An average week of the reference year for each port."""
-    if payload.get("error"):   # sent with HTTP 200
-        raise ValueError(str(payload["error"])[:120])
-    year = {f["attributes"]["portid"]: f["attributes"] for f in payload["features"]}
-    if any(not 360 <= year[port]["days"] <= 366 for port in PORTS):
-        raise ValueError("incomplete reference year")
-    return {PORTS[port][0]: round(year[port]["ships"] / year[port]["days"] * 7) for port in PORTS}
-
-
-def port_calls(payload, usual, now):
+def port_calls(payload, now):
     """Ship calls at each port in the last full week all of them have and the week before."""
     if payload.get("error"):
         raise ValueError(str(payload["error"])[:120])
@@ -93,8 +80,8 @@ def port_calls(payload, usual, now):
     if not end or not timedelta(0) <= now.date() - end <= timedelta(days=21):
         raise ValueError("no recent two weeks")
     week = lambda port, back: sum(days[port][end - timedelta(days=back + i)] for i in range(7))
-    return dict(through=end.isoformat(), year=PORTS_YEAR, rows=[dict(name=name, group=group, current=week(port, 0), prior=week(port, 7), usual=usual[name])
-                                                                for port, (name, group, _) in PORTS.items()])
+    return dict(through=end.isoformat(), year=PORTS_YEAR, rows=[dict(name=name, group=group, current=week(port, 0), prior=week(port, 7), usual=usual)
+                                                                for port, (name, group, _, usual) in PORTS.items()])
 
 
 def share_of_usual(row):
@@ -394,11 +381,7 @@ def refresh(previous, now, fetch=read):
         if part:
             result[key] = part
     try:
-        kept = previous.get("ports") or {}   # the reference year does not change, so its slow query runs once
-        known = {r["name"]: r["usual"] for r in kept.get("rows", [])} if kept.get("year") == PORTS_YEAR else {}
-        if set(known) != {name for name, *_ in PORTS.values()}:
-            known = port_usual(json.loads(fetch(PORTS_USUAL_URL)))
-        result["ports"] = port_calls(json.loads(fetch(PORTS_URL)), known, now)
+        result["ports"] = port_calls(json.loads(fetch(PORTS_URL)), now)
     except Exception as error:   # a week that runs a week behind is still worth keeping; its own date shows its age
         print("Port calls unavailable:", type(error).__name__, str(error)[:120])
         if previous.get("ports"):
