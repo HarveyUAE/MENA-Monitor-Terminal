@@ -1,45 +1,6 @@
 {
  "version": 1,
  "entries": {
-  "8b6b971dcc78e0f525c4": {
-   "evidenceVersion": "43555e93628cb1b639f7",
-   "generatedAt": "2026-12-18T02:45:08Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "Al Jazeera English reports that Iran struck at least eight oil tankers in the Strait of Hormuz within 24 hours, marking a record daily tally since the US-Israel war began.",
-    "refs": [
-     "7a350e9a4bc2aeebeb93"
-    ]
-   },
-   "why": {
-    "text": "The strikes could disrupt commercial shipping through Hormuz and may significantly increase security and insurance risks for maritime energy transport.",
-    "refs": [
-     "7a350e9a4bc2aeebeb93"
-    ]
-   },
-   "watch": {
-    "text": "Watch for maritime security advisories in the Strait of Hormuz and reports of further tanker incidents.",
-    "refs": []
-   },
-   "implications": {
-    "scenario": "iran",
-    "deskAsOf": "17 Dec 2026",
-    "countries": [
-     "IR"
-    ],
-    "note": {
-     "text": "The event directly bears on the tally of tankers struck in Hormuz by reporting eight tankers hit in a single day [7a350e9a4bc2aeebeb93].",
-     "refs": [
-      "7a350e9a4bc2aeebeb93"
-     ]
-    },
-    "indicator": "Tankers struck in Hormuz (month to date)",
-    "trigger": {
-     "date": "2026-12-21",
-     "label": "Approx.: Trump to host Israeli PM Eisenkot (Mar-a-Lago, 'next week'; date not confirmed) with Iran on the agenda (Axios)"
-    }
-   }
-  },
   "4d2f4379a3c26eeba3dd": {
    "evidenceVersion": "2290e18426fd42e7951a",
    "generatedAt": "2026-12-18T20:48:33Z",
@@ -200,27 +161,6 @@
    },
    "watch": {
     "text": "Watch for further flag-verification boardings or announcements from Operation Atalanta regarding vessels operating without nationality in the Gulf of Aden.",
-    "refs": []
-   }
-  },
-  "3abc3cd2d1bea4056b26": {
-   "evidenceVersion": "2fe56cf2f8952139516d",
-   "generatedAt": "2026-12-18T20:48:33Z",
-   "model": "google/gemini-flash-latest",
-   "what": {
-    "text": "According to OFAC, the agency issued Counter Terrorism, Cuba, Iran-related, and Transnational Criminal Organization designations, updates, and removals, alongside Iran-related and amended Russia-related General Licenses and FAQs.",
-    "refs": [
-     "6a0334f20446e61a1bef"
-    ]
-   },
-   "why": {
-    "text": "The updated designations and general licenses may require immediate updates to sanctions screening lists and could affect compliance requirements for permitted Iran- and Russia-related transactions.",
-    "refs": [
-     "6a0334f20446e61a1bef"
-    ]
-   },
-   "watch": {
-    "text": "Watch for detailed entity schedules, designation identifiers, and terms published within the new and amended general licenses.",
     "refs": []
    }
   },
