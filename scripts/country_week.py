@@ -92,9 +92,10 @@ def build(archive, now, holds=frozenset()):
             by_country[country].append(report)
     days, countries = [dubai_day(now - timedelta(days=n)) for n in range(DAYS)], {}
     for country, found in sorted(by_country.items()):
-        kept = [story for r in found if r["event"] and dubai_day(r["at"]) in days and (story := weigh(r, found))]
+        # A state or partisan outlet can support a headline but not supply it: its wording carries its side's case.
+        kept = [story for r in found if r["event"] and neutral(r) and dubai_day(r["at"]) in days and (story := weigh(r, found))]
         shown = []
-        for story in sorted(kept, key=lambda s: (-s["level"], s["louder"], -s["outlets"], not neutral(s), s["at"])):
+        for story in sorted(kept, key=lambda s: (-s["level"], s["louder"], -s["outlets"], s["at"])):
             # Three words in common with one already chosen from the same days is most often the same story told again.
             if not any(len(story["words"] & s["words"]) >= 3 and abs(story["at"] - s["at"]) < timedelta(days=2) for s in shown):
                 shown.append(story)

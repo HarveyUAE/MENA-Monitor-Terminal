@@ -29,7 +29,7 @@ const browser = await chromium.launch({
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', geojson: 'application/json' };
 async function open(vp, mobile, feedBody, seed, now) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, ignoreHTTPSErrors: true });
-  await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }); } catch { await r.abort(); } });
+  await ctx.route(/workers\.dev/, async r => { try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } }); } catch { await r.abort().catch(() => {}); } });
   await ctx.route(url => url.origin === new URL(BASE).origin, r => {
     let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
     if (p === '/data/feed.json' && feedBody) return r.fulfill({ status: 200, contentType: 'application/json', body: feedBody });

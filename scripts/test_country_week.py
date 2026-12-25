@@ -92,3 +92,10 @@ def test_a_denial_supports_nothing():
 def test_a_bad_row_does_not_cost_the_file():
     rows = two("Drone attack hits port at Duqm in Oman", "Duqm port in Oman hit by drone attack", "2026-12-24T09:00:00")   # no zone
     assert titles([*rows, dict(t=None), dict(title=5, t="2026-12-24", url=None), {}], "OM")
+
+
+def test_a_partisan_outlet_does_not_supply_the_headline():
+    t = "2026-12-19T10:00:00Z"
+    rows = [row("Yemen strikes three power plants in southern Saudi Arabia", t, "Mehr News Agency", label="state"),
+            row("Houthis claim strikes on three power plants in southern Saudi Arabia", t)]
+    assert titles(rows, "SA") == {"2026-12-19": ["Houthis claim strikes on three power plants in southern Saudi Arabia"]}
