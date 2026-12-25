@@ -110,6 +110,18 @@ LINK_OUT = {
                      site="https://www.presstv.ir/live"),
 }
 
+# City cameras, for the picture on the ground. Read through the operator's own channel, not by a fixed video: World Monitor's fixed
+# videos for Mecca and Medina had both ended by 25 December 2026. Anonymous relays of city skylines are left out, because nobody
+# can say whose camera it is or whether the picture is live.
+CAMERAS = {
+    "Jerusalem": dict(channel="UCnsR6NZFdu_kOljI3SWiGJw", handle="Mt.ofOlivesPrayerBridge", view="Western Wall",
+                      funding="Mt. of Olives Prayer Bridge"),
+    "Mecca": dict(channel="UCos52azQNBgW63_9uDJoPDA", handle="SaudiQuranTv", view="Grand Mosque",
+                  funding="Saudi Broadcasting Authority"),
+    "Medina": dict(channel="UCROKYPep-UuODNwyipe6JMw", handle="SaudiSunnahTv", view="Prophet’s Mosque",
+                   funding="Saudi Broadcasting Authority"),
+}
+
 VIDEO_ID = re.compile(r'"videoId":"([A-Za-z0-9_-]{11})"')
 HANDLE_ID = re.compile(r'"channelId":"(UC[\w-]{22})"')
 
@@ -181,7 +193,7 @@ def oembed(video):
 
 def check_channel(name, meta, prev, now, fetch=http, embed_check=oembed):
     """Build the tv.json entry for one embeddable-candidate channel."""
-    entry = {k: meta[k] for k in ("handle", "slot", "lang", "funding", "perspective", "site") if meta.get(k)}
+    entry = {k: meta[k] for k in ("handle", "slot", "lang", "funding", "perspective", "site", "view") if meta.get(k)}
     channel = meta.get("channel") or prev.get("channel")
     video, embeddable, title, live = None, None, None, False
     try:
@@ -232,14 +244,19 @@ def build(prev_tv, now, fetch=http, embed_check=oembed):
         channels[name] = check_channel(name, meta, prev.get(name, {}), now, fetch, embed_check)
     for name, meta in LINK_OUT.items():
         channels[name] = link_out_entry(meta, now)
-    return {"updated": iso(now), "schema": 2, "channels": channels}
+    seen = (prev_tv or {}).get("cameras", {})
+    cameras = {name: check_channel(name, meta, seen.get(name, {}), now, fetch, embed_check) for name, meta in CAMERAS.items()}
+    for name, meta in CAMERAS.items():
+        if cameras[name].get("channel") != meta["channel"]:   # the name now leads to someone else's channel
+            cameras[name].update(video=None, live=False, embeddable=None)
+    return {"updated": iso(now), "schema": 2, "channels": channels, "cameras": cameras}
 
 
 def material(tv):
     """tv.json with timestamps removed, to decide whether a rewrite is needed."""
     def strip(e):
         return {k: v for k, v in e.items() if k != "checkedAt"}
-    return {n: strip(e) for n, e in (tv or {}).get("channels", {}).items()}
+    return {kind: {n: strip(e) for n, e in (tv or {}).get(kind, {}).items()} for kind in ("channels", "cameras")}
 
 
 def main():

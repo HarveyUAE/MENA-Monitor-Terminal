@@ -29,7 +29,10 @@
     return /\b(?:tanker|ship|vessel)\b/.test(text) && !/\b(?:tankers|ships|vessels)\b/.test(text) ? 1 : 0;
   };
   const ordinal = title => /\b(?:second|third|fourth|fifth|sixth)\b/i.exec(title)?.[0].toLowerCase();
-  const waters = title => /\boff (?:the )?(?:coast of )?([A-Z]\w+)/.exec(title)?.[1];
+  const waters = title => {
+    const place = /\boff (?:the )?(?:coast of )?([A-Z]\w+)/.exec(title)?.[1];
+    return place === "Basra" ? "Iraq" : place;
+  };
   const differ = (read, a, b) => Boolean(read(a) && read(b) && read(a) !== read(b));
   const apart = (a, b) => /\b(?:another|more)\b/i.test(a + " " + b) || differ(ships, a, b) || differ(ordinal, a, b) || differ(waters, a, b);
   function repeats(events) {

@@ -82,7 +82,7 @@ Read from its code; these features were not tried on its live site.
 
 - **Language:** its interface is available in Arabic, Persian, Turkish and more than 20 other languages, with a right-to-left layout.
   Ours is in English only. For readers in this region this is probably its clearest lead.
-- **Local signals:** sirens in Israel, Telegram channels, webcams in cities such as Mecca, Jerusalem and Beirut, grocery prices in
+- **Local signals:** sirens in Israel, Telegram channels, grocery prices in
   the UAE and Saudi Arabia, and series on displacement, reservoirs and fuel shortages. We have none of these.
 - **Reach:** the whole world, against 20 countries here.
 - **Scale:** its servers and collectors carry far more sources, and renew ship data every 30 minutes against hourly here.
@@ -117,6 +117,13 @@ Every collector in its repository was gone through once, for what helps a reader
 | Lists kept by hand in its code (bases, pipelines, cables) | Already here, with sources |
 
 Nothing else is planned. A new feature there is worth a look only if it answers a question this site cannot.
+
+Taken from its page on 25 December and changed:
+
+- **Country timeline.** Theirs draws the events now in memory. Ours is built from the seven-day headline archive, because the live wire
+  holds little more than today and made a busy week look quiet. It shows headlines, not dots, and only stories that two outlets carried, and worded by one that is neither state nor partisan.
+- **City cameras.** Theirs lists fixed videos; those for Mecca and Medina had ended. Ours reads the operator's channel every three hours and
+  hides a camera that is not live. Beirut and Tel Aviv have no stream whose operator can be named, so they are left out.
 
 ## Not adopted, by design
 
