@@ -88,6 +88,31 @@
       const claims=new Map(E.arr(E.siteFeed?.items).filter(row=>E.approvedNews(row)).map(row=>[row.approvedUpdate.claimId,row]));
       return E.arr(ids).flatMap(id=>claims.has(id)?[claims.get(id)]:[]);
     }
+    // The headlines that lead Today, for a day whose AI brief was not written: each with its outlet, in the outlet's words.
+    function topBrief(top){
+      const at=Date.parse(top?.lastSuccessfulCheck),now=Date.now();
+      if(top?.version!==1||!(now-at<3*E.HOUR&&at-now<5*6e4))return null;
+      const items=E.arr(E.siteFeed?.items),byUrl=new Map(items.map(row=>[row.url,row]));
+      const sources=[],points=[],cite=(name,title,url)=>sources.push({t:name+" · "+title,url})-1;
+      for(const row of E.arr(top.rows)){
+        let url="";
+        try{url=decodeURIComponent(String(row.href||"").split("#event/wire/")[1]||"")}catch{}
+        if(!row.title||!E.safeUrl(url)||!(now-Date.parse(row.last)<24*E.HOUR))continue;
+        const name=byUrl.get(url)?.source||new URL(url).hostname.replace(/^www\./,""),s=[cite(name,row.title,url)];
+        const denial=window.MenaNewsEvidence?.dispute?.({title:row.title,at:row.last},items);
+        if(denial)s.push(cite(denial.source,denial.title,denial.url));
+        points.push({t:name+": "+String(row.title).replace(/[.\s]+$/,"")+"."+(denial?" Another report disputes this.":""),s});
+      }
+      if(points.length<3)return null;
+      return {date:E.calendarDate(new Date(at)),title:"Regional wire brief",wire:true,generatedAt:top.lastSuccessfulCheck,
+        bottomLine:`${points.length} leading headlines of the past 24 hours, ranked as on Today. The AI brief for this day has not been written.`,sections:[{h:"Leading headlines",points}],sources};
+    }
+    function withTopBrief(D,top){
+      const brief=D?.cols&&topBrief(top),rows=D?.cols?.briefs||[];
+      // A brief that a model or a person wrote for the day stands; only the short source-only list gives way.
+      if(!brief||rows.some(([id,b])=>id===brief.date&&!b?.wire&&b?.bottomLine&&E.arr(b.sections).length))return D;
+      return {...D,cols:{...D.cols,briefs:[[brief.date,brief],...rows.filter(([id])=>id!==brief.date)]}};
+    }
     function withWireBrief(D){
       const from=E.siteFeed?.lastSuccessfulCheck;
       if(!D?.cols||!from||Date.now()-Date.parse(from)>48*E.HOUR)return D;
@@ -133,7 +158,7 @@
       if(/\b(minister\w*|embassy|ambassador|election\w*|parliament|cabinet|government|president|crown prince|emir|king)\b/i.test(title))return "Politics";
       return "Other";
     }
-    return {deskDb, editorialKeep, isLiveBlogReport, retainNews, publicReviewStatus, readPublishedWire, preferPublishedNews, canonicalWireUrl, wireClaims, withWireBrief, withAiBrief, publisherTag};
+    return {deskDb, editorialKeep, isLiveBlogReport, retainNews, publicReviewStatus, readPublishedWire, preferPublishedNews, canonicalWireUrl, wireClaims, withWireBrief,withTopBrief, withAiBrief, publisherTag};
   }
   const api={create};
   if(typeof module==="object"&&module.exports)module.exports=api;

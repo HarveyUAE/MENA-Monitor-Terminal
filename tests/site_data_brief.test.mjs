@@ -24,3 +24,22 @@ test("a newer draft than the desk's edition still replaces it", () => {
   assert.equal(out.cols.briefs[0][1].keyJudgments[0].t, "Armed stalemate at 46 per cent.");
   assert.equal(out.cols.briefs[0][1].generatedAt, made);
 });
+
+test("without an AI brief the day shows the headlines that lead Today, with outlets, and a written brief stands", () => {
+  const at = h => new Date(Date.now() - h * 36e5).toISOString(), url = n => "https://news.example/" + n;
+  const items = [{ url: url(1), source: "Arab News" }];
+  const { withTopBrief } = create({ HOUR: 36e5, arr: x => (Array.isArray(x) ? x : []), siteFeed: { items }, safeUrl: u => (/^https:/.test(u) ? u : ""), calendarDate: d => d.toISOString().slice(0, 10) });
+  const row = (n, last = 2) => ({ title: "Headline " + n, href: "#event/wire/" + encodeURIComponent(url(n)), last: at(last) });
+  const top = { version: 1, lastSuccessfulCheck: at(0.1), rows: [row(1), row(2), row(3), row(4, 30), { title: "Bad", href: "#event/wire/javascript%3Aalert(1)", last: at(1) }] };
+  const day = top.lastSuccessfulCheck.slice(0, 10), stub = { date: day, wire: true, bottomLine: "Two holiday stories.", sections: [{ h: "A", points: [] }] };
+  window.MenaNewsEvidence = { dispute: r => (r.title === "Headline 2" ? { title: "Denial", source: "AFP", url: url(9) } : null) };
+  const brief = withTopBrief({ cols: { briefs: [[day, stub], ["2026-01-01", {}]] } }, top).cols.briefs;
+  assert.equal(brief.length, 2);
+  assert.deepEqual(brief[0][1].sections[0].points.map(p => p.t), ["Arab News: Headline 1.", "news.example: Headline 2. Another report disputes this.", "news.example: Headline 3."]);
+  assert.deepEqual([brief[0][1].sections[0].points[1].s, brief[0][1].sources[2].url], [[1, 2], url(9)]);
+  assert.match(brief[0][1].bottomLine, /^3 leading headlines .* has not been written\.$/);
+  const written = { cols: { briefs: [[day, { ...stub, wire: false }]] } };
+  assert.equal(withTopBrief(written, top), written);
+  for (const bad of [null, { ...top, lastSuccessfulCheck: at(5) }, { ...top, rows: top.rows.slice(0, 2) }]) assert.equal(withTopBrief({ cols: { briefs: [] } }, bad).cols.briefs.length, 0);
+  delete window.MenaNewsEvidence;
+});
