@@ -38,6 +38,7 @@ try{
   await today('tasi').waitFor();
   assert.equal(await today('fadgi').count(),0);
   assert.equal(await today('legacy').count(),0);
+  await page.goto(new URL('#markets/indices',base).href);   // its table is drawn when the page is opened
   assert.match(await markets('legacy').textContent(),/Unverified/);
   assert.equal(await markets('legacy').locator('a').getAttribute('href'),'https://finance.yahoo.com/quote/DFMGI.AE/');
   assert.equal(await markets('kw_premier').locator('td a').textContent(),'24 Feb 2026');
@@ -74,6 +75,7 @@ try{
   await cached.locator('#todayIdx [data-equity-chart=legacy]').waitFor();
   assert.match(await cached.locator('#todayMktNote').textContent(),/Unverified/);
   assert.deepEqual(await cached.locator('#todayIdx tbody td').allTextContents(),['11,000','—','20 Dec']);
+  await cached.goto(new URL('#markets/indices',base).href);
   assert.equal(await cached.locator('#mkIdx tbody td:last-child').textContent(),'—');
   console.log('Equity close, source and comparator checks passed');
 }finally{await browser.close()}

@@ -885,7 +885,9 @@
   function renderEditorialBrief() {
     const mount = document.getElementById("todayEditorial");
     if (!cfg || !mount) return;
-    const inputs=cfg.editorialInputs(), model = editorialBrief(inputs);
+    const inputs=cfg.editorialInputs();
+    if (!inputs.brief && mount.querySelector(".is-early") && root.menaDeskNone?.("") === "Loading…") return; // keep the first line while the desk file loads
+    const model = editorialBrief(inputs);
     const risk = !model.followed && riskMoves(inputs.score);
     const stamp = d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"});
     const link = ({text,href}) => {
@@ -927,8 +929,10 @@
         <a href="#scorecards">All scores →</a>
       </section>` : ""}</details>`;
     if (mount.dataset.h !== html) {
+      const focused = document.activeElement?.tagName === "SUMMARY" && mount.contains(document.activeElement);
       mount.innerHTML = html;
       mount.querySelector("details").open = Boolean(open);
+      if (focused) mount.querySelector("summary").focus({preventScroll:true});
       mount.dataset.h = html;
     }
   }

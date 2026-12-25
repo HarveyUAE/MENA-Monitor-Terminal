@@ -612,6 +612,10 @@
       if (!st.cardPlaying) renderCardStage();
       renderCardMeta(); renderCardLead(); renderCardHeads();
     }
+    renderWallWhenOpen();
+  }
+  function renderWallWhenOpen() {
+    if (window.menaLater?.("tv", renderWallWhenOpen)) return;
     if (ensureWall()) { if(st.wallPlaying.some(Boolean)) renderDirectory(); else renderWall(); renderWallHeads(); }
   }
 
@@ -671,7 +675,7 @@
   }
 
   function injectCss() {
-    if (document.querySelector('link[href*="tv.css"]')) return;
+    if (document.querySelector('link[href*="tv.css"],link[href^="site.css"]')) return;
     const me = SELF || [...document.scripts].find((s) => /tv\.js/.test(s.src));
     const base = me?.src ? me.src.replace(/tv\.js.*$/, "") : "";
     const l = document.createElement("link");

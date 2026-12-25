@@ -1,6 +1,6 @@
 /* The first headlines a visitor sees. data/feed.json is over half a megabyte compressed, so the list on Today would wait
-   for all of it. This writes the same rows, chosen by the site's own ranking code, to a file of about 2 KB that the page
-   shows until the full feed is ready.
+   for all of it. This writes the same rows, chosen by the site's own ranking code, to a file of about 3 KB that the page
+   shows until the full feed is ready, with the briefing's title and the line on each featured theatre.
    Run after holds are applied and before the commit, so both files carry the same decisions: node scripts/top_stories.mjs */
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -21,6 +21,20 @@ export function modules(read = name => readFileSync(new URL("../" + name, import
   return window;
 }
 
+/** The two other texts at the top of Today: the newest briefing's title and each featured theatre's current line. */
+export function topTexts(desk, aiBrief, taxonomy) {
+  // Each collection is a list of [id, record].
+  const rows = name => (desk?.cols?.[name] || []).map(([, record]) => record);
+  const snap = rows("snapshot")[0] || {};
+  const brief = [aiBrief?.brief, ...rows("briefs")].filter(row => row?.date && row.title)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+  return {
+    brief: brief && !brief.wire ? { date: brief.date, title: brief.title } : null,
+    corridors: (taxonomy.coverageGroups || []).map(({ id, name, theatres }) => ({ id, name,
+      line: theatres.map(key => snap.theatres?.[key]?.line).find(Boolean) || "" })).filter(row => row.line),
+  };
+}
+
 export function topStories(feed, site = modules(), now = Date.now()) {
   const { MenaEvents: events, MenaStoryCard: card } = site;
   const recent = events.gulfFirst(events.rowsFrom(feed).rows)
@@ -35,7 +49,10 @@ export function topStories(feed, site = modules(), now = Date.now()) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const at = name => new URL("../data/" + name, import.meta.url);
-  const text = JSON.stringify(topStories(JSON.parse(readFileSync(at("feed.json"), "utf8")))) + "\n";
+  const read = name => { try { return JSON.parse(readFileSync(at(name), "utf8")); } catch { return null; } };
+  // The headlines must be there; the other two texts are left out when their files cannot be read.
+  const text = JSON.stringify({ ...topStories(JSON.parse(readFileSync(at("feed.json"), "utf8"))),
+    ...topTexts(read("desk.json"), read("ai-brief.json"), read("taxonomy.json") || {}) }) + "\n";
   writeFileSync(at("top.json.tmp"), text);
   renameSync(at("top.json.tmp"), at("top.json"));
   console.log(`top.json: ${JSON.parse(text).rows.length} rows, ${text.length} bytes`);

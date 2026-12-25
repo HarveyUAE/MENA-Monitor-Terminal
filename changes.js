@@ -894,7 +894,7 @@
   const rerender = () => { if (S.cur) { S.diff = diff(S.cur, S.seen); emit(); } render(); };
 
   function start() {
-    if (!document.querySelector('link[href^="changes.css"]')) {
+    if (!document.querySelector('link[href^="changes.css"],link[href^="site.css"]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet"; link.href = "changes.css?v=20261211a"; link.onerror = () => link.remove();
       document.head.append(link);
