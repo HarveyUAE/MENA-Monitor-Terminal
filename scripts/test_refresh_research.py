@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from fetch_feeds import Holds, moderation_url, title_key
 from refresh_research import (
-    PUBLISHERS, collect_publisher, date_stamp, html_records, publication, rss_records,
+    PUBLISHERS, byline, collect_publisher, date_stamp, html_records, publication, rss_records,
 )
 
 
@@ -19,6 +19,11 @@ class ResearchPublications(unittest.TestCase):
         row = ("Gaza force", "https://responsiblestatecraft.org/gaza-force/", "2026-11-29", "Analysis", "")
         self.assertEqual(publication(statecraft, row)["label"], "advocacy")
         self.assertEqual(publication(MEI, ("Iraq oil", "https://mei.edu/iraq-oil", "2026-11-29", "Analysis", ""))["label"], "analysis")
+
+    def test_an_author_line_keeps_names_only(self):
+        for text, shown in (("hschaub", ""), ("Alaa Zoubi, Alaa Zoubi", "Alaa Zoubi"), ("Alex King,[object Object]", "Alex King"),
+                            ("Dareen Khalifa , Noah Bonsey", "Dareen Khalifa, Noah Bonsey"), ("Ezra Karmel, Gregory Waters…", "Ezra Karmel, Gregory Waters…"), (None, "")):
+            self.assertEqual(byline(text), shown)
 
     def test_verified_english_rss_publisher_keeps_its_first_party_link(self):
         publisher = next(p for p in PUBLISHERS if p.name == "World Politics Review")

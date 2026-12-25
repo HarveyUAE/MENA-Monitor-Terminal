@@ -367,6 +367,8 @@ def test_a_refusing_opec_is_an_incident_only_once_its_held_meeting_has_passed(tm
     assert cs.source_checks(tmp_path, NOW, notices) == [] and "opec, held date" in notices[0]
     write(tmp_path / "calendar.json", calendar("2020-06-06"))
     assert "source opec (" in cs.source_checks(tmp_path, NOW)[0]
+    write(tmp_path / "calendar.json", {"sources": {}, "items": [{"id": "opec-ministerial-43", "date": "2999-06-06"}]})
+    assert cs.source_checks(tmp_path, NOW) == []   # an odd file must not stop the whole check
 
 
 def test_an_old_credit_note_does_not_hide_or_date_a_second_outage(tmp_path):
@@ -383,7 +385,8 @@ def test_an_old_credit_note_does_not_hide_or_date_a_second_outage(tmp_path):
 
 
 def test_a_listed_source_without_a_date_is_a_notice(tmp_path):
-    write(tmp_path / "research.json", {"sources": [{"name": "INSS", "lastSuccessfulCheck": stamp(timedelta(hours=1))}], "items": []})
+    write(tmp_path / "research.json", {"sources": [{"name": "INSS", "lastSuccessfulCheck": stamp(timedelta(hours=1))},
+                                                     {"name": "Carnegie", "status": "directory"}], "items": []})
     notices = []
     assert cs.source_checks(tmp_path, NOW, notices) == []
     assert notices == ["source INSS, newest publication (data/research.json): no date, so never read or missing"]

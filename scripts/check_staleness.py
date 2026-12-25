@@ -116,7 +116,8 @@ SOURCES = (
     ("signals.json", lambda d: {f"{s.get('name')} {s.get('kind') or ''}".strip(): s.get("checked") for s in d.get("sources") or []}, 48),
     # A calendar source keeps the time of its last good read while it is failing.
     ("calendar.json", lambda d: {k: s.get("checkedAt") for k, s in (d.get("sources") or {}).items() if k != "opec" or not opec_ahead(d)}, 72),
-    ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or []}, 72),
+    # A publisher listed as a link only has nothing to read.
+    ("research.json", lambda d: {s.get("name"): s.get("lastSuccessfulCheck") for s in d.get("sources") or [] if s.get("status") != "directory"}, 72),
     # Each source's newest check: the file's own time moves while only one of them answers.
     ("travel-advice.json", lambda d: advice_checks(d, {"us": "US travel advice", "uk": "UK travel advice", "de": "Germany's travel advice",
                                                        "alerts": "US embassy alerts", "health": "US health notices"}), 48),
@@ -174,7 +175,7 @@ def source_checks(data, now, notices=None):
     for file, stamps, limit, incident in table:
         try:
             found = stamps(json.loads((data / file).read_text(encoding="utf8")))
-        except (OSError, ValueError, AttributeError, TypeError, IndexError):
+        except (OSError, ValueError, AttributeError, TypeError, LookupError):
             continue  # an unreadable file is already reported by its own check
         for name, value in found.items():
             stamp = parse_time(value, now)

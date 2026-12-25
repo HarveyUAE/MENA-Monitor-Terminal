@@ -74,7 +74,8 @@ PUBLISHERS = (
     Publisher("Carnegie Middle East Center", "https://carnegieendowment.org/middle-east",
               "Beirut-based field research and commentary on conflict, institutions and political economy."),
     Publisher("International Crisis Group", "https://www.crisisgroup.org/middle-east-north-africa",
-              "Conflict analysis and recommendations grounded in regional field research."),
+              "Conflict analysis and recommendations grounded in regional field research.",
+              "rss", "https://www.crisisgroup.org/rss.xml"),
     Publisher("Arab Gulf States Institute", "https://agsi.org/",
               "Specialist Gulf analysis on energy, political economy and regional security."),
     Publisher("European Council on Foreign Relations", "https://ecfr.eu/",
@@ -162,6 +163,12 @@ def selector(node, tag=None, cls=None):
 def field_text(node, tag=None, cls=None):
     field = selector(node, tag, cls)
     return clean(field.text()) if field else ""
+
+
+def byline(text):
+    """The names in an author line, once each. A site may put a login name ("hschaub") or a script's error there."""
+    names = [name.strip() for name in str(text or "").split(",")]
+    return ", ".join(dict.fromkeys(name for name in names if name and name != "[object Object]" and not re.fullmatch(r"[a-z0-9._-]+", name)))
 
 
 def html_card(title, anchor, date, kind="Analysis", author=""):
@@ -286,6 +293,7 @@ def publisher_url(base, link):
 
 def publication(publisher, raw):
     title, link, date, kind, author = raw
+    author = byline(author)
     url = publisher_url(publisher.url, link)
     day, timestamp = date_stamp(date)
     if not url or not day or not title or len(title) > 350:
@@ -360,7 +368,8 @@ def update(path, now=None, holds=None):
     previous_sources = {source["name"]: source for source in previous.get("sources", [])}
 
     def collect(publisher):
-        rows = [row for row in previous_items if row["org"] == publisher.name]
+        rows = [{key: value for key, value in {**row, "author": byline(row.get("author"))}.items() if value or key != "author"}
+                for row in previous_items if row["org"] == publisher.name]
         return collect_publisher(publisher, rows, previous_sources.get(publisher.name, {}), now, holds=holds)
 
     with ThreadPoolExecutor(max_workers=6) as pool:
