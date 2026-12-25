@@ -1,0 +1,1363 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-25T07:12:27Z",
+ "sanctions": {
+  "days": 45,
+  "lists": {
+   "SDN": {
+    "by": "OFAC SDN",
+    "name": "US sanctions list (SDN)",
+    "url": "https://ofac.treasury.gov/recent-actions",
+    "ok": true,
+    "checkedAt": "2026-12-25T07:12:27Z",
+    "total": 19821,
+    "regional": 6190,
+    "publishedAt": "2026-12-18T00:00:00Z"
+   },
+   "CONSOLIDATED": {
+    "by": "OFAC non-SDN",
+    "name": "US consolidated list (non-SDN)",
+    "url": "https://ofac.treasury.gov/recent-actions",
+    "ok": true,
+    "checkedAt": "2026-12-25T07:12:27Z",
+    "total": 1068,
+    "regional": 56,
+    "publishedAt": "2026-11-04T00:00:00Z"
+   },
+   "uk-fcdo": {
+    "by": "UK",
+    "name": "UK sanctions list",
+    "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+    "ok": true,
+    "checkedAt": "2026-12-25T07:12:27Z",
+    "total": 6478,
+    "regional": 1668,
+    "publishedAt": "2026-12-23T00:00:00Z"
+   },
+   "un-sc": {
+    "by": "UN",
+    "name": "UN Security Council list",
+    "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
+    "ok": true,
+    "checkedAt": "2026-12-25T07:12:27Z",
+    "total": 1008,
+    "regional": 442,
+    "publishedAt": "2026-12-25T00:00:03Z"
+   }
+  },
+  "groups": [
+   {
+    "list": "SDN",
+    "date": "2026-12-18",
+    "op": "listed",
+    "subject": "Iran",
+    "count": 17,
+    "types": {
+     "entity": 12,
+     "individual": 4,
+     "vessel": 1
+    },
+    "countries": {
+     "CN": 1,
+     "IN": 5,
+     "IR": 2,
+     "TR": 5,
+     "AE": 1,
+     "OM": 1,
+     "PK": 1
+    },
+    "names": [
+     {
+      "name": "Shanghai Breeze Shipping Co Ltd",
+      "type": "entity"
+     },
+     {
+      "name": "Aacen Shipping Agencies Private Limited",
+      "type": "entity"
+     },
+     {
+      "name": "KRISHNAMURTHI Gangaikondan Ramasubramaniyan",
+      "type": "individual"
+     },
+     {
+      "name": "U M KHONA AND CO",
+      "type": "entity"
+     },
+     {
+      "name": "Lapsia Harsh Jayant",
+      "type": "individual"
+     },
+     {
+      "name": "Lapsia Jayant Laxmichand",
+      "type": "individual"
+     },
+     {
+      "name": "SARMAYEH BONYAN FARAD COMPANY",
+      "type": "entity"
+     },
+     {
+      "name": "BHD DIS TICARET ANONIM SIRKETI",
+      "type": "entity"
+     },
+     {
+      "name": "ARYA POLIMER NIKAN MEHR CO",
+      "type": "entity"
+     },
+     {
+      "name": "EKONET TEKSTIL VE AMBALAJ SANAYI TICARET ANONIM SIRKETI",
+      "type": "entity"
+     },
+     {
+      "name": "GULYUVA Kadir Fikret",
+      "type": "individual"
+     },
+     {
+      "name": "QAA ALBAHAR MARINE SERVICES",
+      "type": "entity"
+     },
+     {
+      "name": "GAS CONCEPT",
+      "type": "vessel"
+     },
+     {
+      "name": "SONIC PETROKIMYA URUNLERI SANAYI VE DIS TICARET LIMITED SIRKETI",
+      "type": "entity"
+     },
+     {
+      "name": "AGS PARAFIN SANAYI VE TICARET ANONIM SIRKETI",
+      "type": "entity"
+     },
+     {
+      "name": "BRIDGE ALNAHDAH UNITED INVESTMENT",
+      "type": "entity"
+     },
+     {
+      "name": "SALAM AND CO",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-12-17",
+    "op": "edited",
+    "subject": "ISIL and Al-Qaida",
+    "count": 1,
+    "types": {
+     "individual": 1
+    },
+    "countries": {
+     "TN": 1
+    },
+    "names": [
+     {
+      "name": "Ashraf al-Qizani",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-12-11",
+    "op": "edited",
+    "subject": "ISIL and Al-Qaida",
+    "count": 12,
+    "types": {
+     "individual": 12
+    },
+    "countries": {
+     "IQ": 6,
+     "SY": 2,
+     "SA": 2,
+     "DE": 1,
+     "DZ": 1,
+     "EG": 3,
+     "GB": 1,
+     "TN": 1,
+     "IT": 1
+    },
+    "names": [
+     {
+      "name": "'ABD AL-RAHMAN MOHAMMAD MUSTAFA ABD AL-QADER QADDU AL SHAYKHLAR AL-QADULI",
+      "type": "individual"
+     },
+     {
+      "name": "AKRAM TURKI HISHAN AL-MAZIDIH",
+      "type": "individual"
+     },
+     {
+      "name": "AZZAM ABDULLAH ZUREIK AL-MAULID AL-SUBHI",
+      "type": "individual"
+     },
+     {
+      "name": "FARED SAAL",
+      "type": "individual"
+     },
+     {
+      "name": "FARHAD KANABI AHMAD",
+      "type": "individual"
+     },
+     {
+      "name": "GHAZY FEZZA HISHAN AL-MAZIDIH",
+      "type": "individual"
+     },
+     {
+      "name": "HANI AL-SAYYID AL-SEBAI YUSIF",
+      "type": "individual"
+     },
+     {
+      "name": "MOHAMED LAKHAL",
+      "type": "individual"
+     },
+     {
+      "name": "MOHAMMAD TAHIR HAMMID HUSSEIN",
+      "type": "individual"
+     },
+     {
+      "name": "MUHAMMAD JAMAL ABD-AL RAHIM AHMAD AL-KASHIF",
+      "type": "individual"
+     },
+     {
+      "name": "Radi Abd El Samie Abou El Yazid EL AYASHI",
+      "type": "individual"
+     },
+     {
+      "name": "TARAD MOHAMMAD ALNORI ALFARES ALJARBA",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "un-sc",
+    "date": "2026-12-10",
+    "op": "edited",
+    "subject": "ISIL and Al-Qaida",
+    "count": 13,
+    "types": {
+     "individual": 13
+    },
+    "countries": {
+     "TN": 2,
+     "EG": 3,
+     "IQ": 6,
+     "SY": 2,
+     "SA": 2,
+     "DE": 1,
+     "DZ": 1
+    },
+    "names": [
+     {
+      "name": "MOHAMED LAKHAL",
+      "type": "individual"
+     },
+     {
+      "name": "RADI ABD EL SAMIE ABOU EL YAZID EL AYASHI",
+      "type": "individual"
+     },
+     {
+      "name": "MOHAMMAD TAHIR HAMMID HUSSEIN",
+      "type": "individual"
+     },
+     {
+      "name": "HANI AL-SAYYID AL-SEBAI YUSIF",
+      "type": "individual"
+     },
+     {
+      "name": "FARHAD KANABI AHMAD",
+      "type": "individual"
+     },
+     {
+      "name": "AKRAM TURKI HISHAN AL-MAZIDIH",
+      "type": "individual"
+     },
+     {
+      "name": "GHAZY FEZZA HISHAN AL-MAZIDIH",
+      "type": "individual"
+     },
+     {
+      "name": "MUHAMMAD JAMAL ABD-AL RAHIM AHMAD AL-KASHIF",
+      "type": "individual"
+     },
+     {
+      "name": "AZZAM ABDULLAH ZUREIK AL-MAULID AL-SUBHI",
+      "type": "individual"
+     },
+     {
+      "name": "‘ABD AL-RAHMAN MOHAMMAD MUSTAFA ABD AL-QADER QADDU AL SHAYKHLAR",
+      "type": "individual"
+     },
+     {
+      "name": "TARAD MOHAMMAD Alnori Alfares ALJARBA",
+      "type": "individual"
+     },
+     {
+      "name": "FARED SAAL",
+      "type": "individual"
+     },
+     {
+      "name": "ASHRAF AL-QIZANI",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-12-10",
+    "op": "listed",
+    "subject": "Counter-terrorism",
+    "count": 2,
+    "types": {
+     "individual": 2
+    },
+    "countries": {
+     "YE": 2
+    },
+    "names": [
+     {
+      "name": "al-Awlaki Sa'ad bin Atef",
+      "type": "individual"
+     },
+     {
+      "name": "al-Qosi Ibrahim Ahmed Mahmoud",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-12-08",
+    "op": "listed",
+    "subject": "Iran",
+    "count": 26,
+    "types": {
+     "entity": 19,
+     "individual": 5,
+     "vessel": 2
+    },
+    "countries": {
+     "SC": 1,
+     "AE": 3,
+     "CN": 2,
+     "VG": 1,
+     "GR": 1,
+     "MH": 2,
+     "GB": 9,
+     "MD": 5,
+     "RU": 1,
+     "SG": 1,
+     "IR": 1
+    },
+    "names": [
+     {
+      "name": "Sapphire Maritime LTD",
+      "type": "entity"
+     },
+     {
+      "name": "Ivanov Mykhailo",
+      "type": "individual"
+     },
+     {
+      "name": "HAO FAN",
+      "type": "vessel"
+     },
+     {
+      "name": "Powerful Super Limited",
+      "type": "entity"
+     },
+     {
+      "name": "Zinger Shipping LLC FZ",
+      "type": "entity"
+     },
+     {
+      "name": "SALUTE LEGEND",
+      "type": "vessel"
+     },
+     {
+      "name": "Allied Chartering S.A.",
+      "type": "entity"
+     },
+     {
+      "name": "Kuznetsov Oleksii",
+      "type": "individual"
+     },
+     {
+      "name": "Romanovscaia Ludmila",
+      "type": "individual"
+     },
+     {
+      "name": "MRK Shipmanagement SRL",
+      "type": "entity"
+     },
+     {
+      "name": "Baranskyi Viktor",
+      "type": "individual"
+     },
+     {
+      "name": "Equus Mare Shipping and Trading Co. PTE. LTD.",
+      "type": "entity"
+     },
+     {
+      "name": "Zolos Shipping SRL",
+      "type": "entity"
+     },
+     {
+      "name": "Samson Alina",
+      "type": "individual"
+     },
+     {
+      "name": "Ocean Wind Shipping LTD",
+      "type": "entity"
+     },
+     {
+      "name": "Amstrad Maritime LP",
+      "type": "entity"
+     },
+     {
+      "name": "Dominion Ship Services LP",
+      "type": "entity"
+     },
+     {
+      "name": "Everloading LP",
+      "type": "entity"
+     },
+     {
+      "name": "Olima Ship Services LP",
+      "type": "entity"
+     },
+     {
+      "name": "Porto Shipping LP",
+      "type": "entity"
+     },
+     {
+      "name": "Progressive Tankers LP",
+      "type": "entity"
+     },
+     {
+      "name": "Selma Shipping LP",
+      "type": "entity"
+     },
+     {
+      "name": "Naema Trading LP",
+      "type": "entity"
+     },
+     {
+      "name": "Amstrad Maritime Co., Limited",
+      "type": "entity"
+     },
+     {
+      "name": "Sync Solution, SRL",
+      "type": "entity"
+     },
+     {
+      "name": "Lakan Prison",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-12-08",
+    "op": "listed",
+    "subject": "Counter-terrorism",
+    "count": 3,
+    "types": {
+     "entity": 2,
+     "individual": 1
+    },
+    "countries": {
+     "AE": 2,
+     "TR": 1
+    },
+    "names": [
+     {
+      "name": "Aradas Energy FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "Averin Kirill Vladimirovich",
+      "type": "individual"
+     },
+     {
+      "name": "Victoria Shipping Ventures LLC FZ",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-12-02",
+    "op": "listed",
+    "subject": "Iran",
+    "count": 1,
+    "types": {
+     "individual": 1
+    },
+    "countries": {
+     "AE": 1
+    },
+    "names": [
+     {
+      "name": "Butt Omer Farooq",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-11-24",
+    "op": "listed",
+    "subject": "Human rights",
+    "count": 1,
+    "types": {
+     "individual": 1
+    },
+    "countries": {
+     "YE": 1
+    },
+    "names": [
+     {
+      "name": "Abdul Hakim AL KHAIWANI",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-11-24",
+    "op": "listed",
+    "subject": "Libya",
+    "count": 1,
+    "types": {
+     "vessel": 1
+    },
+    "countries": {},
+    "names": [
+     {
+      "name": "IMO 8027705",
+      "type": "vessel"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-11-24",
+    "op": "edited",
+    "subject": "Yemen",
+    "count": 1,
+    "types": {
+     "entity": 1
+    },
+    "countries": {},
+    "names": [
+     {
+      "name": "The Houthis",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "un-sc",
+    "date": "2026-11-24",
+    "op": "listed",
+    "subject": "Libya",
+    "count": 1,
+    "types": {
+     "entity": 1
+    },
+    "countries": {},
+    "names": [
+     {
+      "name": "Aegean",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-11-23",
+    "op": "listed",
+    "subject": "Iran",
+    "count": 30,
+    "types": {
+     "entity": 22,
+     "individual": 8
+    },
+    "countries": {
+     "AE": 16,
+     "IR": 12,
+     "TR": 1,
+     "CN": 1
+    },
+    "names": [
+     {
+      "name": "H N B TRADING CO LLC",
+      "type": "entity"
+     },
+     {
+      "name": "GRAND TARGET HEAVY EQUIPMENT AND MACHINERY SPARE PARTS TRADING L.L.C",
+      "type": "entity"
+     },
+     {
+      "name": "RECAZ STAR GENERAL TRADING LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Rahbar Bazargani Nesim Baharan Qeshm Company",
+      "type": "entity"
+     },
+     {
+      "name": "HEMRAJ TRADING L.L.C",
+      "type": "entity"
+     },
+     {
+      "name": "Mina Fashki and Partners Exchange Company",
+      "type": "entity"
+     },
+     {
+      "name": "OGA GLOBAL GENERAL TRADING L.L.C",
+      "type": "entity"
+     },
+     {
+      "name": "EWAN AL MADEENA GENERAL TRADING LLC",
+      "type": "entity"
+     },
+     {
+      "name": "DEXTEROUS GLOBAL DMCC",
+      "type": "entity"
+     },
+     {
+      "name": "Kalhor Ali",
+      "type": "individual"
+     },
+     {
+      "name": "GESPL INTERNATIONAL GENERAL TRADING LLC",
+      "type": "entity"
+     },
+     {
+      "name": "MEETHALE RAW MATERIALS TRADING COMPANY LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Hemmati Valiollah",
+      "type": "individual"
+     },
+     {
+      "name": "Jalali Sayyed Mohammad",
+      "type": "individual"
+     },
+     {
+      "name": "Fashki Mina",
+      "type": "individual"
+     },
+     {
+      "name": "Fashki Farzad",
+      "type": "individual"
+     },
+     {
+      "name": "BOGAZICI GUMRUKLEME ITHALAT IHRACAT TURIZM PETROL URUNLERI SANAYI VE TICARET LIMITED SIRKETI",
+      "type": "entity"
+     },
+     {
+      "name": "GRANDEZ TRADING LIMITED",
+      "type": "entity"
+     },
+     {
+      "name": "KHORE AL HILAL GOODS WHOLESALERS TRADING LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Royah Altahabia Trading L.L.C",
+      "type": "entity"
+     },
+     {
+      "name": "Nordic International Trading LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Alam Al Sahra Building Materials Trading Co. L.L.C",
+      "type": "entity"
+     },
+     {
+      "name": "Berkeley Trading LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Integral Petro Energy Trading LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Robust Trading LLC",
+      "type": "entity"
+     },
+     {
+      "name": "Iran Center for Exchange of Currency and Gold",
+      "type": "entity"
+     },
+     {
+      "name": "Mellat Exchange Company",
+      "type": "entity"
+     },
+     {
+      "name": "Akhlaghi Mahmoud",
+      "type": "individual"
+     },
+     {
+      "name": "Fazlju Parviz",
+      "type": "individual"
+     },
+     {
+      "name": "Abbasi Mohammad Hossein",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-11-20",
+    "op": "listed",
+    "subject": "Iran",
+    "count": 4,
+    "types": {
+     "individual": 4
+    },
+    "countries": {
+     "IR": 4
+    },
+    "names": [
+     {
+      "name": "Arabnejad Mojtaba",
+      "type": "individual"
+     },
+     {
+      "name": "BAVAND Mohammad Javad",
+      "type": "individual"
+     },
+     {
+      "name": "TAJ Majid",
+      "type": "individual"
+     },
+     {
+      "name": "SERVATI Mohammadhossein",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-11-19",
+    "op": "listed",
+    "subject": "Narcotics",
+    "count": 1,
+    "types": {
+     "individual": 1
+    },
+    "countries": {
+     "AE": 1,
+     "IT": 1
+    },
+    "names": [
+     {
+      "name": "Coffen Marco Francis",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "SDN",
+    "date": "2026-11-18",
+    "op": "listed",
+    "subject": "Counter-terrorism",
+    "count": 6,
+    "types": {
+     "individual": 3,
+     "entity": 3
+    },
+    "countries": {
+     "LB": 5,
+     "TR": 1
+    },
+    "names": [
+     {
+      "name": "Khechen Hassan",
+      "type": "individual"
+     },
+     {
+      "name": "Khechen Ibrahim",
+      "type": "individual"
+     },
+     {
+      "name": "Gold Global Company",
+      "type": "entity"
+     },
+     {
+      "name": "Sankari Gold Kuyumculuk Ticaret Limited Sirketi",
+      "type": "entity"
+     },
+     {
+      "name": "Wa Ta'awanu Association",
+      "type": "entity"
+     },
+     {
+      "name": "Chouman Afif Abdel Rida",
+      "type": "individual"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-11-17",
+    "op": "listed",
+    "subject": "Human rights",
+    "count": 2,
+    "types": {
+     "entity": 2
+    },
+    "countries": {
+     "IL": 2
+    },
+    "names": [
+     {
+      "name": "ARIEL RESIDENTIAL JUDEA AND SAMARIA LIMITED",
+      "type": "entity"
+     },
+     {
+      "name": "Z.F. BUILDING COMPANY LTD",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-11-12",
+    "op": "listed",
+    "subject": "Russia",
+    "count": 3,
+    "types": {
+     "entity": 3
+    },
+    "countries": {
+     "AE": 3
+    },
+    "names": [
+     {
+      "name": "FORTEZA TRADING DMCC",
+      "type": "entity"
+     },
+     {
+      "name": "PATERA FZCO",
+      "type": "entity"
+     },
+     {
+      "name": "NOVUS ENERGY DMCC",
+      "type": "entity"
+     }
+    ]
+   },
+   {
+    "list": "uk-fcdo",
+    "date": "2026-11-12",
+    "op": "edited",
+    "subject": "Russia",
+    "count": 1,
+    "types": {
+     "entity": 1
+    },
+    "countries": {
+     "AE": 1
+    },
+    "names": [
+     {
+      "name": "ALTRUM GROUP FZCO",
+      "type": "entity"
+     }
+    ]
+   }
+  ]
+ },
+ "warnings": {
+  "name": "US National Geospatial-Intelligence Agency",
+  "url": "https://msi.nga.mil/NavWarnings",
+  "ok": true,
+  "checkedAt": "2026-12-25T07:12:27Z",
+  "asOf": "2026-12-24T14:35:00Z",
+  "read": 420,
+  "items": [
+   {
+    "id": "HYDROPAC 3692/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "threat",
+    "issuedAt": "2026-12-14T04:28:00Z",
+    "at": [
+     26.337,
+     56.515
+    ],
+    "text": "STRAIT OF HORMUZ.\nOMAN.\nVESSEL EMIRAT 5 SUFFERED A SECURITY INCIDENT,\nAND ON FIRE IN 26-20.20N 056-30.90E.\nVESSELS ARE ADVISED TO KEEP CLEAR OF THIS\nPOSITION AND TO EXERCISE EXTREME CAUTION."
+   },
+   {
+    "id": "HYDROPAC 2875/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "threat",
+    "issuedAt": "2026-10-04T15:16:00Z",
+    "at": [
+     26.383,
+     56.438
+    ],
+    "text": "STRAIT OF HORMUZ.\nOMAN.\nM/V LIPSI SUFFERED A SECURITY INCIDENT,\nDISABLED AND ADRIFT IN 26-23.00N 056-26.30E.\nVESSELS ARE ADVISED TO KEEP CLEAR OF THIS\nPOSITION AND TO EXERCISE EXTREME CAUTION."
+   },
+   {
+    "id": "HYDROPAC 1772/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "threat",
+    "issuedAt": "2026-06-18T21:34:00Z",
+    "at": [
+     26.41,
+     56.344
+    ],
+    "text": "STRAIT OF HORMUZ.\nOMAN.\n1. MINE REPORTED IN 26-24.58N 056-20.67E.\n2. CANCEL HYDROPAC 1586/26."
+   },
+   {
+    "id": "HYDROPAC 627/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "threat",
+    "issuedAt": "2026-03-03T16:47:00Z",
+    "at": [
+     25.122,
+     56.334
+    ],
+    "text": "ARABIAN SEA.\nGULF OF OMAN.\nSTRAIT OF HORMUZ.\nU.A.E.\nDNC 10.\nGPS, GNSS, AND AIS INTERFERENCE REPORTED IN\nVICINITY OF FUJAIRAH (25-07.33N 056-20.05E).\nVESSELS ARE ADVISED TO NAVIGATE WITH EXTREME\nCAUTION."
+   },
+   {
+    "id": "HYDROPAC 3519/2026",
+    "area": "arabian",
+    "areaName": "Arabian Sea",
+    "kind": "exercise",
+    "issuedAt": "2026-11-27T15:54:00Z",
+    "until": "2026-12-31T20:00:00Z",
+    "at": [
+     24.6,
+     61.751
+    ],
+    "text": "ARABIAN SEA.\nPAKISTAN.\n1. HAZARDOUS OPERATIONS 0300Z-1900Z DAILY\n   01 THRU 04, 07 THRU 11, 14 THRU 18, 21 THRU 25,\n   AND 28 THRU 31 DEC IN AREAS BOUND BY:\n   A. 24-24.30N 066-42.00E, 24-19.00N 066-58.00E,\n      24-00.00N 066-39.00E, 24-11.00N 066-27.00E.\n   B. 24-36.02N 062-30.03E, 24-36.02N 063-15.03E,\n      24-21.02N 063-15.03E, 24-21.02N 062-30.03E.\n   C. 24-36.02N 061-45.03E, 24-36.02N 062-30.03E,\n      24-21.02N 062-30.03E, 24-21.02N 061-45.03E.\n   D. 24-22.00N 066-27.00E, 24-16.30N 066-33.00E,\n      24-10.30N 066-27.00E, 24-16.18N 066-20.50E.\n2. CANCEL THIS MSG 312000Z DEC 26."
+   },
+   {
+    "id": "HYDROPAC 2362/2026",
+    "area": "redsea",
+    "areaName": "Red Sea and Gulf of Aden",
+    "kind": "exercise",
+    "issuedAt": "2026-08-17T13:30:00Z",
+    "at": [
+     21.532,
+     38.914
+    ],
+    "text": "RED SEA.\nSAUDI ARABIA.\nHAZARDOUS OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE IN AREA BOUND BY\n21-31.95N 038-54.85E, 21-29.50N 038-47.80E,\n21-19.60N 038-51.70E, 21-21.60N 038-57.50E,\n21-23.45N 038-58.20E."
+   },
+   {
+    "id": "HYDROLANT 2579/2026",
+    "area": "maghreb",
+    "areaName": "North African coast",
+    "kind": "hazard",
+    "issuedAt": "2026-12-23T21:53:00Z",
+    "until": "2026-12-26T21:53:00Z",
+    "at": [
+     33.758,
+     -7.553
+    ],
+    "text": "NORTH ATLANTIC.\nMOROCCO.\n1. DERELICT VESSEL PARTIALLY SUBMERGED AND\n   ADRIFT IN 33-45.47N 007-33.17W AT 231500Z DEC.\n   REPORTS TO NAVAREA II,\n   EMAIL: COORD.NAVAREA2@SHOM.FR.\n2. CANCEL THIS MSG 262153Z DEC 26."
+   },
+   {
+    "id": "HYDROPAC 3821/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-12-23T15:33:00Z",
+    "until": "2026-12-27T00:01:00Z",
+    "at": [
+     25.131,
+     56.364
+    ],
+    "text": "GULF OF OMAN.\nU.A.E.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 26 DEC\n   BY BARGE GHAGHA 2 IN AREA BOUND BY\n   25-07.84N 056-21.85E, 25-07.56N 056-22.25E,\n   25-07.48N 056-23.00E, 25-08.62N 056-22.82E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 270001Z DEC 26."
+   },
+   {
+    "id": "HYDROPAC 3812/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-12-22T23:11:00Z",
+    "at": [
+     26.223,
+     56.125
+    ],
+    "text": "STRAIT OF HORMUZ.\nU.A.E.\n1. M/V MSV NOORE AL AHEMAD SANK IN\n   26-13.40N 056-07.50E.\n2. CANCEL HYDROPAC 3806/26."
+   },
+   {
+    "id": "HYDROPAC 3749/2026",
+    "area": "redsea",
+    "areaName": "Red Sea and Gulf of Aden",
+    "kind": "hazard",
+    "issuedAt": "2026-12-18T01:29:00Z",
+    "at": [
+     11.9,
+     43.317
+    ],
+    "text": "GULF OF ADEN.\nDJIBOUTI.\n1. VESSEL ADRIFT IN VICINITY 11-54.00N 043-19.00E.\n   4 PERSONS MISSING. VESSELS IN VICINITY\n   REQUESTED TO KEEP A SHARP LOOKOUT,\n   ASSIST IF POSSIBLE. REPORTS TO ANY COASTAL\n   RADIO STATION.\n2. CANCEL HYDROPAC 3732/26."
+   },
+   {
+    "id": "HYDROLANT 2536/2026",
+    "area": "maghreb",
+    "areaName": "North African coast",
+    "kind": "hazard",
+    "issuedAt": "2026-12-16T16:51:00Z",
+    "until": "2027-01-03T00:01:00Z",
+    "at": [
+     35.752,
+     -5.949
+    ],
+    "text": "NORTH ATLANTIC.\nSTRAIT OF GIBRALTAR.\nSPAIN.\n1. PIPELINE OPERATIONS 21 THRU 02 JAN 27\n   BY M/V STRIL SERVER ALONG TRACKLINE JOINING\n   36-06.64N 005-52.21W, 35-45.14N 005-56.96W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 030001Z JAN 27."
+   },
+   {
+    "id": "HYDROPAC 3728/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-12-16T16:32:00Z",
+    "at": [
+     26.61,
+     51.893
+    ],
+    "text": "PERSIAN GULF.\nIRAN.\n1. UNDERWATER OPERATIONS IN PROGRESS UNTIL\n   FURTHER NOTICE BY M/V CONSTRUCTOR\n   IN AREA BOUND BY\n   26-36.57N 051-53.58E, 26-36.97N 051-56.67E,\n   26-36.69N 051-53.50E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3000/26."
+   },
+   {
+    "id": "HYDROPAC 3619/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-12-06T14:16:00Z",
+    "at": [
+     26.477,
+     56.538
+    ],
+    "text": "STRAIT OF HORMUZ.\nOMAN.\nDIDAMAR LIGHT IN 26-28.60N 056-32.30E.\nUNLIT AND RACON INOPERATIVE."
+   },
+   {
+    "id": "HYDROPAC 3545/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-11-30T01:23:00Z",
+    "until": "2027-01-01T00:01:00Z",
+    "at": [
+     25.957,
+     51.547
+    ],
+    "text": "PERSIAN GULF.\nBAHRAIN.\n1. CABLE OPERATIONS IN PROGRESS UNTIL\n   31 DEC BY M/V HONG KUN MEI GUI\n   ALONG TRACKLINE JOINING\n   25-57.40N 051-32.80E, 25-58.20N 051-33.20E,\n   25-58.60N 051-34.10E, 25-58.50N 051-40.00E,\n   25-58.90N 051-41.70E, 25-58.90N 051-48.10E,\n   25-52.30N 051-53.30E, 25-51.60N 051-55.70E,\n   25-51.90N 051-55.60E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 010001Z JAN 27."
+   },
+   {
+    "id": "HYDROPAC 3540/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-11-29T14:21:00Z",
+    "at": [
+     26.468,
+     51.951
+    ],
+    "text": "PERSIAN GULF.\nBAHRAIN.\nPIPELINE OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE\nBY BARGE MC DERMOTT DB30 IN AREA BOUND BY\n26-28.10N 051-57.06E, 26-24.71N 052-00.73E,\n26-11.03N 051-45.59E, 26-14.45N 051-42.07E.\nTWO MILE BERTH REQUESTED."
+   },
+   {
+    "id": "HYDROPAC 3539/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-11-29T14:15:00Z",
+    "at": [
+     29.052,
+     48.168
+    ],
+    "text": "PERSIAN GULF.\nKUWAIT.\nSURVEY OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE\nIN AREA BOUND BY\n29-03.09N 048-10.06E, 29-03.12N 048-11.59E,\n29-02.04N 048-11.62E, 29-02.01N 048-10.09E.\nWIDE BERTH REQUESTED."
+   },
+   {
+    "id": "HYDROLANT 2369/2026",
+    "area": "maghreb",
+    "areaName": "North African coast",
+    "kind": "hazard",
+    "issuedAt": "2026-11-24T16:33:00Z",
+    "until": "2027-01-01T00:01:00Z",
+    "at": [
+     35,
+     -5
+    ],
+    "text": "STRAIT OF GIBRALTAR.\nMOROCCO.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL\n   31 DEC BY M/V ANGELES ALVARINO\n   IN AREA BOUND BY\n   36-00.00N 006-00.00W, 36-00.00N 005-00.00W,\n   35-00.00N 005-00.00W, 35-00.00N 006-00.00W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 010001Z JAN 27."
+   },
+   {
+    "id": "HYDROPAC 3410/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-11-19T17:41:00Z",
+    "at": [
+     26.18,
+     50.785
+    ],
+    "text": "PERSIAN GULF.\nSAUDI ARABIA.\nSURVEY OPERATIONS IN PROGRESS UNTIL\nFURTHER NOTICE IN AREA BOUND BY\n26-10.77N 050-47.10E, 26-08.76N 050-47.09E,\n26-08.76N 050-45.20E, 26-09.30N 050-45.18E,\n26-09.43N 050-45.47E, 26-09.82N 050-45.51E,\n26-09.83N 050-46.44E, 26-10.79N 050-46.52E.\nWIDE BERTH REQUESTED."
+   },
+   {
+    "id": "HYDROPAC 3390/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-11-18T13:01:00Z",
+    "at": [
+     25.187,
+     56.36
+    ],
+    "text": "GULF OF OMAN.\nU.A.E.\nSURVEY OPERATIONS IN PROGRESS UNTIL FURTHER\nNOTICE BY M/V SKATE 3D IN AREA BOUND BY\n25-11.20N 056-21.60E, 25-11.20N 056-23.00E,\n25-07.30N 056-23.00E, 25-07.30N 056-21.60E.\nWIDE BERTH REQUESTED."
+   },
+   {
+    "id": "HYDROLANT 2267/2026",
+    "area": "med",
+    "areaName": "Eastern Mediterranean",
+    "kind": "hazard",
+    "issuedAt": "2026-11-11T10:16:00Z",
+    "until": "2027-03-20T00:01:00Z",
+    "at": [
+     34.708,
+     28.68
+    ],
+    "text": "EASTERN MEDITERRANEAN SEA.\n1. CABLE OPERATIONS IN PROGRESS UNTIL\n   19 MAR 27 BY M/V ABEILLE MARENGO\n   ALONG TRACKLINES JOINING:\n   A. 35-20.46N 027-15.61E, 35-19.85N 027-25.20E,\n      35-13.14N 027-35.10E, 35-01.94N 027-42.89E,\n      34-47.85N 028-10.04E, 34-42.47N 028-40.81E,\n      34-26.64N 029-25.47E, 34-23.31N 029-32.66E,\n      34-17.27N 029-52.26E, 34-11.80N 029-58.14E,\n      34-11.30N 030-05.12E, 34-11.39N 030-10.16E,\n      34-14.77N 030-22.77E, 34-16.58N 030-47.94E,\n      34-16.21N 031-01.50E, 34-12.98N 031-58.64E,\n      34-11.33N 032-12.28E, 34-11.59N 032-16.26E.\n   B. 35-19.06N 027-15.23E, 35-18.46N 027-24.34E,\n      35-12.52N 027-33.34E, 35-00.55N 027-40.43E,\n      34-45.86N 028-08.84E, 34-40.75N 028-39.87E,\n      34-25.15N 029-24.13E, 34-21.91N 029-31.56E,\n      34-16.29N 029-50.62E, 34-10.31N 029-56.42E,\n      34-08.69N 030-03.04E, 34-09.16N 030-08.66E,\n      34-09.41N 030-12.39E, 34-11.58N 030-25.77E,\n      34-12.79N 030-44.83E, 34-13.69N 030-55.76E,\n      34-13.60N 031-07.73E, 34-12.80N 031-21.45E,\n      34-11.13N 031-31.70E, 34-08.16N 032-15.96E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 200001Z MAR 27."
+   },
+   {
+    "id": "HYDROPAC 3272/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-11-09T15:49:00Z",
+    "at": [
+     29.021,
+     48.158
+    ],
+    "text": "PERSIAN GULF.\nKUWAIT.\n1. SURVEY OPERATIONS IN PROGRESS\n   UNTIL FURTHER NOTICE BY M/V MOSAAID 01001,\n   M/V VISION 2, M/V KNOZE 7, M/V NAIA,\n   M/V AL-NOWKHADA ABOODAH, M/V SEP 2\n   IN AREA BOUND BY\n   29-01.26N 048-09.51E, 29-01.61N 048-11.35E,\n   29-01.72N 048-11.32E, 29-01.84N 048-11.94E,\n   29-01.42N 048-12.09E, 29-01.30N 048-11.46E,\n   29-01.40N 048-11.42E, 29-01.04N 048-09.56E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 2999/26."
+   },
+   {
+    "id": "HYDROLANT 2151/2026",
+    "area": "med",
+    "areaName": "Eastern Mediterranean",
+    "kind": "hazard",
+    "issuedAt": "2026-10-27T06:36:00Z",
+    "at": [
+     33.878,
+     31.677
+    ],
+    "text": "EASTERN MEDITERRANEAN SEA.\n1. CABLE OPERATIONS IN PROGRESS UNTIL\n   FURTHER NOTICE BY M/V KOBI RUEGG\n   ALONG TRACKLINES JOINING:\n   A. 33-52.69N 031-40.64E, 33-53.25N 031-39.63E,\n      34-07.00N 031-26.26E, 34-15.76N 031-22.46E,\n      34-25.90N 031-14.97E, 34-38.63N 031-03.99E,\n      34-41.88N 030-57.11E, 34-43.23N 030-46.80E,\n      34-45.50N 030-09.43E, 34-49.61N 029-43.56E,\n      34-49.45N 029-35.24E, 34-46.10N 029-28.47E,\n      34-45.82N 029-14.53E, 34-46.98N 029-02.24E,\n      34-49.21N 028-45.52E, 34-42.70N 028-22.87E,\n      34-29.57N 027-52.13E, 34-17.90N 027-27.64E,\n      34-16.33N 027-03.89E, 34-11.53N 026-32.40E.\n   B. 33-48.39N 032-16.30E, 33-49.09N 032-15.77E,\n      34-06.10N 031-56.22E, 34-17.54N 031-52.27E,\n      34-27.23N 031-47.10E, 34-39.13N 031-38.51E,\n      34-53.39N 031-20.74E, 35-01.43N 030-53.91E,\n      35-05.66N 029-59.98E, 35-07.18N 029-36.03E,\n      35-09.06N 028-59.96E, 35-08.82N 028-58.02E,\n      35-07.46N 028-53.98E, 35-02.00N 028-44.86E,\n      35-01.04N 028-38.39E, 35-02.03N 028-34.33E,\n      35-01.54N 028-29.62E, 35-01.62N 028-21.96E,\n      34-56.80N 028-12.64E, 34-53.56N 028-07.78E,\n      34-48.39N 027-56.16E, 34-39.37N 027-32.66E,\n      34-39.39N 0..."
+   },
+   {
+    "id": "HYDROLANT 2112/2026",
+    "area": "med",
+    "areaName": "Eastern Mediterranean",
+    "kind": "hazard",
+    "issuedAt": "2026-10-23T15:57:00Z",
+    "until": "2027-01-01T00:59:00Z",
+    "at": [
+     36.028,
+     32.762
+    ],
+    "text": "EASTERN MEDITERRANEAN SEA.\nTURKEY.\n1. UNDERWATER OPERATIONS 26 OCT TO 31 DEC BY\n   M/V DENAR ECHO, M/V KIRICI, M/V DENAR EXPLORER,\n   M/V DENAR PATHFINDER IN AREA BOUND BY\n   36-01.65N 032-45.72E, 36-00.97N 032-48.22E,\n   36-04.41N 032-52.90E, 36-05.97N 032-57.70E,\n   35-49.44N 033-07.64E, 35-48.34N 033-04.13E,\n   35-29.77N 033-20.96E, 35-20.39N 033-30.58E,\n   35-19.87N 033-23.33E, 35-27.98N 033-17.81E,\n   35-47.12N 033-00.26E, 35-45.04N 032-53.67E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 010059Z JAN 27."
+   },
+   {
+    "id": "HYDROPAC 2987/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-10-14T15:40:00Z",
+    "at": [
+     25.881,
+     52.702
+    ],
+    "text": "PERSIAN GULF.\nSURVEY OPERATIONS 15 OCT UNTIL FURTHER NOTICE\nIN AREA BOUND BY\n25-52.86N 052-42.10E, 25-52.84N 052-43.83E,\n25-53.56N 052-43.84E, 25-53.58N 052-42.11E.\nWIDE BERTH REQUESTED."
+   },
+   {
+    "id": "HYDROPAC 2717/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-09-18T20:44:00Z",
+    "at": [
+     28.812,
+     48.834
+    ],
+    "text": "PERSIAN GULF.\nSAUDI ARABIA.\nSURVEY OPERATIONS IN PROGRESS UNTIL\nFURTHER NOTICE IN AREA BOUND BY\n28-48.72N 048-50.06E, 28-42.06N 048-55.57E,\n28-30.44N 048-34.57E, 28-34.33N 048-29.94E,\n28-35.19N 048-29.08E.\nWIDE BERTH REQUESTED."
+   },
+   {
+    "id": "HYDROPAC 2273/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-08-07T16:07:00Z",
+    "at": [
+     26.64,
+     51.948
+    ],
+    "text": "PERSIAN GULF.\nQATAR.\nBH JACKET LIGHT FL(R) 4 SEC TEMPORARILY\nESTABLISHED IN 26-38.41N 051-56.90E."
+   },
+   {
+    "id": "HYDROPAC 1903/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-07-02T15:32:00Z",
+    "at": [
+     25.443,
+     55.098
+    ],
+    "text": "PERSIAN GULF.\nU.A.E.\nANCHORING PROHIBITED IN AREA BOUND BY\n25-26.59N 055-05.88E, 25-28.17N 055-06.69E,\n25-28.32N 055-09.15E, 25-28.15N 055-09.36E,\n25-27.12N 055-09.36E, 25-26.60N 055-10.65E,\n25-25.39N 055-10.75E, 25-24.52N 055-08.77E,\n25-24.19N 055-06.88E, 25-25.85N 055-05.93E."
+   },
+   {
+    "id": "HYDROPAC 598/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-02-28T03:55:00Z",
+    "at": [
+     28.827,
+     50.715
+    ],
+    "text": "PERSIAN GULF.\nIRAN.\nDNC 10.\nODAS BUOY RELOCATED TO 28-49.63N 050-42.93E."
+   },
+   {
+    "id": "HYDROPAC 540/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-02-23T16:45:00Z",
+    "at": [
+     26.66,
+     51.954
+    ],
+    "text": "PERSIAN GULF.\nQATAR.\nDNC 10.\nWAVE RIDER BUOY, FL 5 Y 10 SEC, TEMPORARILY\nESTABLISHED IN 26-39.57N 051-57.22E."
+   },
+   {
+    "id": "HYDROPAC 473/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-02-16T16:43:00Z",
+    "at": [
+     24.15,
+     52.753
+    ],
+    "text": "U.A.E.\nDNC 10.\n12.9 METER DEPTHS REPORTED IN BOROUGE CHANNEL\n24-09.00N 052-45.20E."
+   },
+   {
+    "id": "HYDROPAC 379/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-02-08T14:06:00Z",
+    "at": [
+     29.234,
+     48.687
+    ],
+    "text": "PERSIAN GULF.\nKUWAIT.\nDNC 10.\nBARGE DREAM 1 SANK IN 29-14.06N 048-41.22E."
+   },
+   {
+    "id": "HYDROPAC 2558/2025",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2025-10-05T16:29:00Z",
+    "at": [
+     25.109,
+     53.418
+    ],
+    "text": "PERSIAN GULF.\nU.A.E.\nDNC 10.\nZAQQUM BUOY IN 25-06.56N 053-25.06E.\nLIGHT AND RACON UNRELIABLE."
+   },
+   {
+    "id": "HYDROPAC 1605/2025",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2025-06-19T16:50:00Z",
+    "at": [
+     25.616,
+     56.414
+    ],
+    "text": "GULF OF OMAN.\nU.A.E.\nDNC 10.\nDERELICT 274 METER M/V ADALYNN UNLIT AND ANCHORED\nIN 25-36.99N 056-24.85E."
+   },
+   {
+    "id": "HYDROPAC 1415/2025",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2025-06-01T05:43:00Z",
+    "at": [
+     29.218,
+     48.74
+    ],
+    "text": "PERSIAN GULF.\nKUWAIT.\nDNC 10.\nNAVIGATION PROHIBITED UNTIL FURTHER NOTICE\nIN AREA WITHIN 600 METERS OF 29-13.10N 048-44.42E."
+   },
+   {
+    "id": "HYDROPAC 28/2025",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2025-01-06T10:36:00Z",
+    "at": [
+     28.875,
+     48.361
+    ],
+    "text": "PERSIAN GULF.\nKUWAIT.\nDNC 10.\nNAVIGATION PROHIBITED UNTIL FURTHER\nNOTICE IN AREA WITHIN 600 METERS OF\n28-52.49N 048-21.63E."
+   },
+   {
+    "id": "HYDROLANT 2306/2024",
+    "area": "med",
+    "areaName": "Eastern Mediterranean",
+    "kind": "hazard",
+    "issuedAt": "2024-11-07T13:56:00Z",
+    "at": [
+     33.557,
+     31.918
+    ],
+    "text": "EASTERN MEDITERRANEAN SEA.\nCYPRUS.\nDNC 10.\nODAS BUOY 33-33.41N 031-55.09E REPORTED MISSING."
+   },
+   {
+    "id": "HYDROPAC 1114/2024",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2024-04-07T17:02:00Z",
+    "at": [
+     25.637,
+     57.764
+    ],
+    "text": "GULF OF OMAN.\nIRAN.\nDNC 10.\nLATTICE BEACON 25-38.19N 057-45.86E\nINOPERATIVE."
+   },
+   {
+    "id": "HYDROPAC 582/2024",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2024-02-19T15:13:00Z",
+    "at": [
+     25.194,
+     54.169
+    ],
+    "text": "PERSIAN GULF.\nU.A.E.\nDNC 10.\nPARTIALLY SUBMERGED WRECK\nIN VICINITY 25-11.64N 054-10.12E."
+   },
+   {
+    "id": "HYDROPAC 311/2024",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2024-01-25T15:48:00Z",
+    "at": [
+     29.091,
+     48.368
+    ],
+    "text": "PERSIAN GULF.\nKUWAIT.\nDNC 10.\nDANGEROUS WRECK MARKED BY BUOY IN 29-05.49N 048-22.09E."
+   }
+  ]
+ }
+}
