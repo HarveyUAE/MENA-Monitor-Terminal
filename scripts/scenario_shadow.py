@@ -43,12 +43,21 @@ SET_THEATRES = {
 DEFAULT_THEATRES = ("gulf", "hormuz", "redsea")
 
 
-def resolution_rules(scenario):
+def resolution_rules(scenario, sets=None):
     """Freeze the rules that govern the question, excluding adjudication and its evidence."""
     resolution = scenario.get("resolution") or {}
     rules = {k: resolution[k] for k in ("date", "criteria", "precedence", "condition") if k in resolution}
-    if "condition" not in rules and re.search(r"\bconditional on the Iran set.s current base case", scenario.get("method") or "", re.I):
+    if resolution and "condition" not in rules and re.search(r"\bconditional on the Iran set.s current base case", scenario.get("method") or "", re.I):
         rules["condition"] = {"set": "iran", "outcome": "base"}
+    if "condition" in rules:
+        condition = rules["condition"]
+        parent = (sets or {}).get(condition.get("set")) if isinstance(condition, dict) else None
+        definition = (parent or {}).get("resolution") or {}
+        if (not parent or not definition.get("date") or definition["date"] != rules.get("date")
+                or not (definition.get("criteria") or {}).get(condition.get("outcome"))
+                or not definition.get("precedence") or definition.get("condition")):
+            raise DraftError("Missing or incompatible parent forecast definition")
+        rules["parent"] = {k: definition[k] for k in ("date", "criteria", "precedence")}
     return deepcopy(rules)
 
 
@@ -86,12 +95,12 @@ def signposts_of(scenario):
     return out
 
 
-def review(scenario, proposal, rows_by_id):
+def review(scenario, proposal, rows_by_id, sets=None):
     """Apply the rules to one set's proposal. Pure: no I/O and no model."""
     proposal = proposal if isinstance(proposal, dict) else {}
     published = {case["id"]: case.get("prob") for case in scenario["cases"]}
     raw = proposal.get("cases") if isinstance(proposal.get("cases"), dict) else {}
-    result = {"rules": resolution_rules(scenario), "published": published, "proposed": None, "reasons": [], "cases": {}, "signposts": []}
+    result = {"rules": resolution_rules(scenario, sets), "published": published, "proposed": None, "reasons": [], "cases": {}, "signposts": []}
 
     probs, reasons = {}, []
     for cid, before in published.items():
@@ -141,7 +150,7 @@ def review(scenario, proposal, rows_by_id):
     return result
 
 
-def build_prompt(key, scenario, rows):
+def build_prompt(key, scenario, rows, sets=None):
     cases = [{"id": c["id"], "name": c.get("name"), "threshold": tidy(c.get("threshold"), 300),
               "published": c.get("prob")} for c in scenario["cases"]]
     posts = [{k: p[k] for k in ("case", "n", "text", "published", "direction")} for p in signposts_of(scenario)]
@@ -149,7 +158,7 @@ def build_prompt(key, scenario, rows):
     return (
         f"Review the scenario set '{tidy(scenario.get('title'), 160)}'.\n"
         f"Question: {tidy(scenario.get('question'), 300)}\n"
-        f"Frozen resolution rules: {json.dumps(resolution_rules(scenario), ensure_ascii=False)}\n"
+        f"Frozen resolution rules: {json.dumps(resolution_rules(scenario, sets), ensure_ascii=False)}\n"
         "Apply the exact criteria, date and precedence over any shorthand. When a condition is specified, "
         "assume that outcome for its parent set. Do not blend in other parent outcomes.\n"
         f"Cases with their published probabilities: {json.dumps(cases, ensure_ascii=False)}\n"
@@ -185,22 +194,28 @@ def run(models, now, data_dir=ROOT / "data", force=False, dry_run=False, holds=f
     results, used = {}, []
     summary = {"agree": 0, "differ": 0, "unreviewed": 0}
     for key, scenario in sets.items():
+        try:
+            resolution_rules(scenario, sets)
+        except DraftError as exc:
+            results[key] = {"proposed": None, "reasons": [str(exc)]}
+            summary["unreviewed"] += 1
+            continue
         rows = evidence_for(key, buckets)
         rows_by_id = {row["id"]: row for row in rows}
         if not any(not is_estimate(row) for row in rows):
-            result = review(scenario, {}, rows_by_id)
+            result = review(scenario, {}, rows_by_id, sets)
             result["reasons"] = ["no recent reports"]
         else:
             proposal, unanswered = {}, None
             try:
-                text, model = models.complete(build_prompt(key, scenario, rows), max_tokens=16000, task="judgment")
+                text, model = models.complete(build_prompt(key, scenario, rows, sets), max_tokens=16000, task="judgment")
                 used.append(model)
                 proposal = extract_json(text)
             except NoReply as error:   # keep the sets already reviewed; this one keeps its published odds
                 unanswered = error
             except DraftError:
                 pass
-            result = review(scenario, proposal, rows_by_id)
+            result = review(scenario, proposal, rows_by_id, sets)
             if unanswered:
                 result["reasons"] = ["no reply from the model"]
                 print(f"::warning::{key}: no reply. {str(unanswered)[:200]}")

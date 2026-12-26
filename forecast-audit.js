@@ -33,15 +33,24 @@ function forecastAudit(s, today = new Date().toISOString().slice(0,10), parent =
   }
   const rows = [...days].sort(([a],[b]) => a.localeCompare(b));
   const resolved = adjudicated(s) && (conditionStatus === null || conditionStatus === "met");
-  const scores = resolved ? rows.map(([,values]) => values.reduce((sum,v,i) =>
-    sum + (v/100 - Number(ids[i] === outcome)) ** 2, 0) + Number(outcome === "other")) : [];
+  // These escalation criteria can be satisfied before the scheduled resolution date.
+  // The adjudicator records the first day the outcome was knowable from the cited evidence.
+  // Retain later observations in the chart, but never reward forecasts made with hindsight.
+  const early = resolved && outcome === "esc" && (s.id === "iran" || s.id === "redsea");
+  const knownOn = early && day(s.resolution.knownOn) && s.resolution.knownOn <= date ? s.resolution.knownOn : null;
+  const knownOnRequired = early && !knownOn;
+  const eligible = resolved && !knownOnRequired ? rows.filter(([d]) => !knownOn || d < knownOn) : [];
+  const scores = eligible.map(([,values]) => values.reduce((sum,v,i) =>
+    sum + (v/100 - Number(ids[i] === outcome)) ** 2, 0) + Number(outcome === "other"));
   // Compare questions at a common lead time using only what was available on the cutoff day.
   const checkpoints = [];
-  if (resolved) for (const lead of [30, 7]) {
+  if (scores.length) for (const lead of [30, 7]) {
     const cutoff = new Date(Date.parse(date) - lead * 86400000).toISOString().slice(0,10);
-    const i = rows.findLastIndex(([d])=>d<=cutoff);
-    if (i >= 0) checkpoints.push({lead, asOf:rows[i][0], score:scores[i]});
+    if (knownOn && cutoff >= knownOn) continue;
+    const i = eligible.findLastIndex(([d])=>d<=cutoff);
+    if (i >= 0) checkpoints.push({lead, asOf:eligible[i][0], score:scores[i]});
   }
-  return {rows, conditionStatus, checkpoints, firstScore:scores[0] ?? null, score: scores.length ? scores.reduce((a,b)=>a+b,0)/scores.length : null};
+  return {rows, conditionStatus, knownOn, knownOnRequired, scoredDays:scores.length, checkpoints,
+    firstScore:scores[0] ?? null, score: scores.length ? scores.reduce((a,b)=>a+b,0)/scores.length : null};
 }
 if (typeof module !== "undefined") module.exports = forecastAudit;

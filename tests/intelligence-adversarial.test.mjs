@@ -93,6 +93,7 @@ test("a repeated claim cannot restart the verification window or create a second
   const e={eventId:"a",title:"Reported closure",newFactAt:"2026-12-26T13:00Z",last:"2026-12-26T17:59Z",
     incidentKey:"x",severity:4,digestEligible:true,evidence:{status:"claimed"}};
   assert.equal(site.pendingReports([e,{...e,eventId:"b"}],now).length,1);
+  assert.equal(site.pendingReports([{...e,evidence:{status:"reported",independentCount:1}}],now).length,1);
   assert.equal(site.pendingReports([e],now+3600000).length,0);
   for(const patch of [{digestEligible:false},{evidence:{status:"confirmed"}},{evidence:{status:"claimed",partisanOnly:true}},
     {severity:3},{newFactAt:"2027-01-01"}])assert.equal(site.pendingReports([{...e,...patch}],now).length,0);

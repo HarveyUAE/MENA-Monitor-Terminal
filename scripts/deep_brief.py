@@ -556,8 +556,10 @@ def synthesise(models, points, context, numbers):
         result["keyJudgments"] = judgments[:6]
         result["gulf"] = [{"channel": item["channel"], "t": t, "refs": refs} for item, t, refs in many("gulf", 5, 520)
                           if item.get("channel") in GULF_CHANNELS]
-        result["investors"] = [t for _, t, _ in many("investors", 3, 420)]
-        result["policy"] = [t for _, t, _ in many("policy", 3, 420)]
+        for key in ("investors", "policy"):
+            lines = many(key, 3, 420)
+            result[key] = [t for _, t, _ in lines]
+            result[key + "Refs"] = [refs for _, _, refs in lines]
         for key in ("overrated", "underrated"):
             pairs = []
             for i, (item, risk, refs) in enumerate(many(key, 2, 160, False, "risk")):
@@ -677,7 +679,7 @@ def assemble(points, overview, numbers, day):
     def judgment(j):
         groups = [{"point": points[r]["t"], "s": pooled([r])} for r in j["refs"]]
         return {k: j[k] for k in ("t", "conf", "why", "flip") if j[k]} | {"s": pooled(j["refs"]), "evidence": groups}
-    lead = pooled(overview["bottomLine"][1]) if overview["bottomLine"][0] else cite(points[0]["sources"])
+    lead = pooled(overview["bottomLine"][1]) if overview["bottomLine"][0] else pooled([0, 1])
     sections = []
     for name, *_ in SECTIONS:
         rows = [{"t": p["t"], **({"why": p["why"]} if p.get("why") else {}), "s": cite(p["sources"], 5)} for p in points if p["section"] == name]
@@ -685,7 +687,13 @@ def assemble(points, overview, numbers, day):
             sections.append({"h": name, "points": rows})
     sections = drop_repeats(sections)
     said = [j["t"] for j in overview["keyJudgments"]] + [g["t"] for g in overview["gulf"]]
-    fresh = lambda rows: [t for i, t in enumerate(rows) if not any(same_fact(t, old) for old in said + rows[:i])]
+    implications, implication_refs = {}, {}
+    for key in ("investors", "policy"):
+        rows = overview[key]
+        refs = overview.get(key + "Refs", [])
+        kept = [i for i, t in enumerate(rows) if not any(same_fact(t, old) for old in said + rows[:i])]
+        implications[key] = [rows[i] for i in kept]
+        implication_refs[key] = [pooled(refs[i]) if i < len(refs) else [] for i in kept]
     title = overview["title"][0] or next((s["title"] for p in points for s in p["sources"] if not s["title"].startswith("UKMTO #") and not unattributed_mine(s["title"])), "")
     bottom = overview["bottomLine"][0] or " ".join(sentences(points[0]["t"])[:2] + sentences(points[1]["t"])[:1])
     risks = lambda rows: [{"risk": r["risk"], "why": r["why"], "url": points[r["refs"][0]]["sources"][0]["url"]} for r in rows]
@@ -695,7 +703,7 @@ def assemble(points, overview, numbers, day):
         "keyJudgments": [judgment(j) for j in overview["keyJudgments"]],
         "sections": sections,
         "gulf": [{"channel": g["channel"], "t": g["t"], "s": pooled(g["refs"])} for g in overview["gulf"]],
-        "implications": {"investors": fresh(overview["investors"]), "policy": fresh(overview["policy"])},
+        "implications": implications, "implicationRefs": implication_refs,
         "redHerrings": risks(overview["overrated"]), "underRadar": risks(overview["underrated"]),
         "watchRefs": [pooled(refs) for refs in overview.get("watchRefs", [])],
         "questionsRefs": [pooled(refs) for refs in overview.get("questionsRefs", [])],

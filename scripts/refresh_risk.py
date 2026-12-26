@@ -712,11 +712,11 @@ def chokepoints(snapshot, buckets, models, now):
     return out
 
 
-def scenario_text_prompt(scen, rows):
+def scenario_text_prompt(scen, rows, sets=None):
     cases = [{"id": c["id"], "name": c.get("name"), "threshold": c.get("threshold"), "prob": c.get("prob"),
               "priorNarrative": c.get("narrative"), "priorMarkets": c.get("markets"), "impactKeys": list(c.get("impact") or {})}
              for c in scen["cases"]]
-    frame = {"resolution": resolution_rules(scen), "question": scen.get("question"), "horizon": scen.get("horizon"), "cases": cases,
+    frame = {"resolution": resolution_rules(scen, sets), "question": scen.get("question"), "horizon": scen.get("horizon"), "cases": cases,
              "assumptions": [{"id": a.get("id"), "text": a.get("text")} for a in scen.get("keyAssumptions") or []],
              "indicators": [{"name": i.get("name"), "threshold": i.get("threshold")} for i in scen.get("indicators") or []],
              "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")} for r in rows]}
@@ -877,7 +877,12 @@ def scenario_text(rows, buckets, models, now):
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
             continue
-        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000, task="analysis")
+        try:
+            prompt = scenario_text_prompt(scen, evidence, dict(rows))
+        except DraftError as exc:
+            print(f"::notice::{key}: {exc}")
+            continue
+        text, model = models.complete(prompt, max_tokens=16000, task="analysis")
         try:
             passed = update_scenario_text(scen, extract_json(text), evidence, now, model)
         except DraftError as error:
@@ -926,7 +931,10 @@ def scenarios(rows, review, now):
         if result.get("published") != before or set(after) != set(before) or sum(after.values()) != 100:
             continue
         notes = result.get("cases") or {}
-        rules = resolution_rules(scen)
+        try:
+            rules = resolution_rules(scen, dict(rows))
+        except DraftError:
+            continue
         if scen.get("resolution"):
             # Older unbound reviews must not change a dated contract, even with matching prior odds.
             if result.get("rules") != rules or day >= (rules.get("date") or "") or scen["resolution"].get("outcome"):

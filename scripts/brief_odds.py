@@ -54,19 +54,40 @@ def cases(scenario_rows):
     return out
 
 
+# Only bridge a name and figure with language describing the forecast itself.
+# A historic probability can also be a perfectly valid price or transit change.
+ODDS_BEFORE = re.compile(r"\s*(?:chance|probability|likelihood|odds)\s+(?:of|that)\s+(?:(?:a|an|the)\s+)?", re.I)
+ODDS_AFTER = re.compile(
+    r"(?:between (?:the US and Iran|Iran and the US) )?"
+    r"(?:scenario )?"
+    r"(?:(?:probability|odds|chance|likelihood) )?"
+    r"(?:(?:is|are|has|have|stands|holds|remains|stays|persists|sits|rose to|fell to|moved to|"
+    r"rises to|falls to|moves to) )?"
+    r"(?:(?:at )?(?:a )?(?:almost certain(?:ly)?|(?:very )?(?:un)?likely|roughly even (?:chance|odds)(?: bet)?|"
+    r"almost no chance|chance|probability|odds|likelihood) )?"
+    r"(?:(?:to (?:persist|emerge)|of (?:persisting|emerging)) )?"
+    r"(?:at (?:a )?|[:(] ?)?", re.I)
+
+
 def _tied(sentence, known):
-    """(case, percentage match) pairs: each percentage goes to the nearest case named in the same sentence."""
-    named = [(m.start(), c) for c in known for m in c["pattern"].finditer(sentence)]
-    if not named:
-        return []
+    """Associate only explicit forecast phrases. Skip ambiguous and cross-clause numbers."""
+    named = [(match, c) for c in known for match in c["pattern"].finditer(sentence)]
     pairs = []
     for m in PERCENT.finditer(sentence):
-        # An operational movement can equal a historic forecast by coincidence.
-        if re.search(r"\b(?:by|fell to|cut to|rose to|down|up)\s*$", sentence[:m.start()], re.I):
-            continue
-        _, case = min(named, key=lambda n: abs(n[0] - m.start()))
-        if float(m.group(1)) in case["past"]:
-            pairs.append((case, m))
+        matches = []
+        for name, case in named:
+            if name.end() <= m.start():
+                bridge = sentence[name.end():m.start()]
+                # Allow the common parenthetical wording "crisis, at 52 per cent".
+                bridge = re.sub(r",\s+(?=at\s)", " ", bridge, flags=re.I)
+                bridge = " ".join(bridge.split())
+                if not ODDS_AFTER.fullmatch(bridge + " " if bridge else ""):
+                    continue
+            elif not ODDS_BEFORE.fullmatch(sentence[m.end():name.start()]):
+                continue
+            matches.append(case)
+        if len(matches) == 1 and float(m.group(1)) in matches[0]["past"]:
+            pairs.append((matches[0], m))
     return pairs
 
 

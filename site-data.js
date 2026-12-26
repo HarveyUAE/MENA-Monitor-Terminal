@@ -185,7 +185,7 @@
       const odds=after.match(/\b(?:100|\d{1,2})(?:\.\d+)?\s*(?:%|per\s*cent\b)/);
       if(!odds)return false;
       const link=after.slice(0,odds.index).trim();
-      if(/^(?:scenario )?(?:,? ?at(?: a)?|is|remains at|stands at|rises to|falls to|moves to|:|\()?$/.test(link))return true;
+      if(/^(?:scenario )?(?:,? ?at(?: a)?|is|remains at|stands at|holds at|rose to|fell to|rises to|falls to|moves to|:|\()?$/.test(link))return true;
       return link.length<100 && /(?:\(|\bat(?: a)?)$/.test(link) &&
         /\b(?:chance|odds|likely|unlikely|probable|probability|likeliest|persists)\b/.test(link);
     });
@@ -213,7 +213,7 @@
       const at=Date.parse(e?.newFactAt||e?.first), proof=e?.evidence;
       if(!Number.isFinite(at)||at>now||now-at>=6*3600000||!e.title||!e.eventId||
          e.digestEligible!==true||!(e.severity>=4)||!proof||proof.official||proof.partisanOnly||
-         !["claimed","attributed","single","unconfirmed"].includes(proof.status))continue;
+         !["claimed","attributed","reported","single","unconfirmed"].includes(proof.status))continue;
       const key=e.incidentKey||e.eventId;
       if(seen.has(key))continue;
       seen.add(key);

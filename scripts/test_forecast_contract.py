@@ -16,6 +16,8 @@ SCEN = {"method": "Cases are conditional on the Iran set's current base case.",
                        "precedence": "Check closure first"},
         "cases": [{"id": "a", "prob": 50, "signposts": [{"status": "watch", "text": "Port reopens"}]},
                   {"id": "b", "prob": 50}]}
+PARENT = {"iran": {"resolution": {"date": "2027-02-28", "criteria": {"base": "Restrictions persist"},
+                                   "precedence": "Check armed escalation before stalemate"}}}
 REPORTS = {i: {"id": i, "publisher": "Reuters", "title": "Port reopens", "note": "Traffic resumes",
                "publishedAt": risk.iso(NOW), "url": f"https://example.org/{i}", "grade": "A1", "label": ""}
            for i in range(1, 6)}
@@ -27,24 +29,24 @@ def draft():
             "signposts": [{"case": "a", "n": 1, "status": "seen", "refs": [5], "direction": "weakens"}]}
 
 
-def publish(scen, result):
+def publish(scen, result, parent=PARENT):
     review = {"method": 1, "generatedAt": risk.iso(NOW), "sets": {"redsea": result}}
-    return risk.scenarios([["redsea", scen]], review, NOW)[0][1]
+    return risk.scenarios([["redsea", scen], *parent.items()], review, NOW)[0][1]
 
 
 def test_prompts_and_review_are_bound_to_resolution():
     scen = deepcopy(SCEN)
-    for prompt in [shadow.build_prompt("redsea", scen, []), risk.scenario_text_prompt(scen, [])]:
-        for field in ["Seven days of closure", "Check closure first", "2027-02-28", '"set": "iran"', '"outcome": "base"']:
+    for prompt in [shadow.build_prompt("redsea", scen, [], PARENT), risk.scenario_text_prompt(scen, [], PARENT)]:
+        for field in ["Restrictions persist", "Check armed escalation before stalemate", "Seven days of closure", "Check closure first", "2027-02-28", '"set": "iran"', '"outcome": "base"']:
             assert field in prompt
-    result = shadow.review(scen, draft(), REPORTS)
+    result = shadow.review(scen, draft(), REPORTS, PARENT)
     scen["resolution"]["criteria"]["a"] = "Two days of closure"
     with pytest.raises(risk.DraftError):
         publish(scen, result)
 
 
 def test_preserve_sources_by_move_and_honor_withdrawals():
-    scen = publish(SCEN, shadow.review(SCEN, draft(), REPORTS))
+    scen = publish(SCEN, shadow.review(SCEN, draft(), REPORTS, PARENT))
     assert scen["resolution"]["condition"] == {"set": "iran", "outcome": "base"}
     assert scen["cases"][0]["signposts"][0]["direction"] == "weakens"
     log = scen["changes"][-1]
@@ -58,6 +60,14 @@ def test_preserve_sources_by_move_and_honor_withdrawals():
 def test_invalid_direction_and_unsupported_change():
     proposal = draft()
     proposal["signposts"][0]["direction"] = "maybe"
-    assert shadow.review(SCEN, proposal, REPORTS)["signposts"][0]["direction"] == "unclear"
+    assert shadow.review(SCEN, proposal, REPORTS, PARENT)["signposts"][0]["direction"] == "unclear"
     proposal["cases"]["b"]["refs"] = []
-    assert shadow.review(SCEN, proposal, REPORTS)["proposed"] is None
+    assert shadow.review(SCEN, proposal, REPORTS, PARENT)["proposed"] is None
+
+def test_changed_or_missing_parent_blocks_publication():
+    result = shadow.review(SCEN, draft(), REPORTS, PARENT)
+    parent = deepcopy(PARENT)
+    parent["iran"]["resolution"]["criteria"]["base"] = "Restrictions lifted"
+    for sets in [parent, {}]:
+        with pytest.raises(risk.DraftError):
+            publish(SCEN, result, sets)
