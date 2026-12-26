@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T01:01:16Z",
+ "generated": "2026-12-26T01:16:26Z",
  "alerts": [
   {
    "key": "28f1ea6fbf",
@@ -12,8 +12,7 @@
     "KW",
     "US",
     "IR",
-    "LB",
-    "OM"
+    "LB"
    ],
    "severity": 4,
    "evidence": {
@@ -73,7 +72,7 @@
    "url": "https://www.jpost.com/middle-east/article-919365"
   },
   {
-   "key": "71df1594b8",
+   "key": "b9c2612659",
    "eventId": "edb8727c1d",
    "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
    "theatre": "iraq",
@@ -89,23 +88,23 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 17,
+    "newsrooms": 19,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 17,
+    "outlets": 19,
     "origins": 0,
     "speaker": "Kuwait",
-    "independentCount": 13,
+    "independentCount": 15,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T23:36:54Z",
+   "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-25T23:21:11Z",
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
   },
@@ -797,35 +796,6 @@
    "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
   },
   {
-   "key": "0acd1b8a61",
-   "eventId": "0acd1b8a61",
-   "title": "Iran in 2026: A Year Haunted by the January Massacre",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T16:06:08Z",
-   "updated": "2026-12-24T16:06:08Z",
-   "url": "https://iranwire.com/en/features/161978-iran-in-2026-a-year-haunted-by-the-january-massacre/"
-  },
-  {
    "key": "e2376405a8",
    "eventId": "e2376405a8",
    "title": "UAE residents' update: Middle East tensions, Oman tanker strikes and latest Saudi travel updates",
@@ -952,6 +922,36 @@
    "first": "2026-12-24T08:57:20Z",
    "updated": "2026-12-24T08:57:20Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8"
+  },
+  {
+   "key": "ae48a73728",
+   "eventId": "ae48a73728",
+   "title": "UKMTO #263 · Advisory · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T21:22:05Z",
+   "updated": "2026-12-22T21:22:05Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f"
   }
  ]
 }
