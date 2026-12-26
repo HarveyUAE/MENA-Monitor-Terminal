@@ -44,7 +44,7 @@
     if (loading) return loading;
     const files=["desk","feed","hormuz-exposure","bypass-routes","portwatch","calendar","calendar-regional","market-quotes"];
     loading = Promise.allSettled(files.map(name=>siteJson("data/"+name+".json",60000))).then(results=>{
-      [desk,feed,oil,bypass,flows,calendarFeed,regional]=results.map(r=>r.status==="fulfilled"?r.value:null);
+      [desk,feed,oil,bypass,flows,calendarFeed,regional,quotes]=results.map(r=>r.status==="fulfilled"?r.value:null);
       loadError = !desk?.cols;
     }).finally(()=>{ loading=null; });
     return loading;

@@ -74,6 +74,7 @@ try {
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:deskFixture(mode)}));
     await page.route("**/data/feed.json*",r=>r.fulfill({json:feed}));
+    await page.route("**/data/market-quotes.json*",r=>r.fulfill({json:{BZ:{at:Date.parse(ago(3))/1000,price:74.25}}}));
     const root=page.locator("#exposureMount");
     const route=id=>root.locator('.ex-route[data-route="'+id+'"]');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),
@@ -97,6 +98,7 @@ try {
     assert.doesNotMatch(await root.textContent(),/canal toll revenue/i,"a new profile date cannot renew expired carried evidence");
     assert.ok(await root.locator('a[href="'+sourceURL+'"],[data-url="'+sourceURL+'"]').count(),"cited mechanism needs a source");
     for(const id of ["hormuz","babelmandeb","suez"]) assert.equal(await route(id).count(),1,id+" route migration");
+    assert.match(await root.locator(".ex-market summary").innerText(),/Brent futures.*Stale.*74\.25 USD\/bbl/i);
     const wire=root.locator(".ex-wire");
     assert.equal(await wire.locator('a[href="#wires/story/facade0001"]').count(),1);
     assert.equal(await route("babelmandeb").locator('a[href="#wires/story/facade0006"]').count(),1,"route-only report uses first publication");
