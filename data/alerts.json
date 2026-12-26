@@ -1,6 +1,107 @@
 {
- "generated": "2026-12-26T18:46:07Z",
+ "generated": "2026-12-26T18:52:21Z",
  "alerts": [
+  {
+   "key": "6d59623f29",
+   "eventId": "6d59623f29",
+   "title": "Libya’s Oil Sector Benefits from Hormuz Closure",
+   "theatre": "hormuz",
+   "tag": "Energy",
+   "countries": [
+    "DZ",
+    "GB",
+    "LY"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Libya Review"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T18:51:32Z",
+   "updated": "2026-12-26T18:51:32Z",
+   "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/"
+  },
+  {
+   "key": "70d3dd12df",
+   "eventId": "e5b4a25a8f",
+   "title": "Iraq sends top delegation to Iran over tanker attacks",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Gulf News"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T07:11:22Z",
+   "updated": "2026-12-26T18:45:11Z",
+   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
+  },
+  {
+   "key": "d6809161cb",
+   "eventId": "855ffc7382",
+   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "IR",
+    "EG",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 15,
+    "origins": 2,
+    "independentCount": 12,
+    "reactions": 4,
+    "label": "Corroborated by 12 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T03:20:44Z",
+   "updated": "2026-12-26T18:39:22Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
+  },
   {
    "key": "ee54efd1b3",
    "eventId": "ee54efd1b3",
@@ -98,43 +199,6 @@
    "first": "2026-12-26T07:22:36Z",
    "updated": "2026-12-26T18:27:47Z",
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "d6809161cb",
-   "eventId": "855ffc7382",
-   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "IR",
-    "EG",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
-    ],
-    "outlets": 15,
-    "origins": 2,
-    "independentCount": 12,
-    "reactions": 3,
-    "label": "Corroborated by 12 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T03:20:44Z",
-   "updated": "2026-12-26T18:27:24Z",
-   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
   {
    "key": "e852a976bf",
@@ -504,7 +568,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-26T16:50:20Z",
@@ -543,38 +607,6 @@
    "first": "2026-12-26T16:06:41Z",
    "updated": "2026-12-26T16:06:41Z",
    "url": "https://www.bloomberg.com/news/audio/2026-12-26/russia-strikes-kyiv-post-truce-houthis-ramp-up-saudi-attacks"
-  },
-  {
-   "key": "70d3dd12df",
-   "eventId": "e5b4a25a8f",
-   "title": "Iraq sends top delegation to Iran over tanker attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Gulf News"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T07:11:22Z",
-   "updated": "2026-12-26T15:08:42Z",
-   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
   },
   {
    "key": "dc260f6d60",
@@ -719,17 +751,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 22,
+    "newsrooms": 21,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "The Jerusalem Post"
     ],
-    "outlets": 24,
+    "outlets": 23,
     "origins": 2,
     "speaker": "Iran-backed Iraqi militia",
-    "independentCount": 21,
+    "independentCount": 20,
     "reactions": 17,
     "label": "Attributed to Iran-backed Iraqi militia, not independently confirmed"
    },
@@ -926,37 +958,6 @@
    "first": "2026-12-26T04:22:37Z",
    "updated": "2026-12-26T04:22:37Z",
    "url": "https://www.thenationalnews.com/news/uae/2026/12/26/from-nuclear-power-to-drones-and-space-emiratis-test-limits-of-ai-in-governance/"
-  },
-  {
-   "key": "ca9278d805",
-   "eventId": "75dfa8dfb3",
-   "title": "Coalition intercepts Houthi drone launched toward Riyadh, releases footage of airstrikes in Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T17:43:58Z",
-   "updated": "2026-12-25T17:43:58Z",
-   "url": "https://saudigazette.com.sa/article/667228/saudi-arabia/coalition-intercepts-houthi-drone-launched-toward-riyadh-releases-footage-of-airstrikes-in-taiz"
   }
  ]
 }
