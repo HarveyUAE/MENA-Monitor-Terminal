@@ -195,6 +195,9 @@ def only_stopped(headline, text):
 FIRST_SENTENCE = re.compile(r"[^.!?]*")
 
 
+SPOKEN = re.compile(r"[A-Z][^:]{2,40}:\s")      # "GCC Sec-Gen: Continued Houthi Attacks Are Criminal" is itself a statement
+
+
 def tells(headline, text, report_title=""):
     """Whether a publisher's text can stand under this headline as its summary: "yes", "background" or "".
 
@@ -207,7 +210,7 @@ def tells(headline, text, report_title=""):
     own = " ".join(str(report_title or "").casefold().split()) in {"", " ".join(str(headline).casefold().split())}
     share = coverage(headline, text)
     if other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
-            or other_country(headline, text) or reacts(FIRST_SENTENCE.match(text)[0]) and not reacts(headline):
+            or other_country(headline, text) or reacts(FIRST_SENTENCE.match(text)[0]) and not (reacts(headline) or own and SPOKEN.match(headline)):
         return ""
     if own:
         return "yes" if share >= TELLS else "background"
@@ -226,19 +229,37 @@ NEGATED = re.compile(r"\b(?:den(?:y|ies|ied)|refutes?|refuted|disputes?|(?<!caus
 _MONEY = r"\b(?:oil|crude|brent|gold|stocks?|shares|prices?|rial|lira|bourse|index)\b"
 OPPOSITES = [(re.compile(a, re.I), re.compile(b, re.I)) for a, b in (
     (_MONEY + r".*\b(?:rises?|rose|jump(?:s|ed)?|surge[sd]?|climb(?:s|ed)?|gain(?:s|ed)?|soar(?:s|ed)?|tops?|up)\b",
-     _MONEY + r".*\b(?:falls?|fell|drop(?:s|ped)?|slid(?:es?)?|slip(?:s|ped)?|tumble[sd]?|plunge[sd]?|eases?|sinks?|lower|down)\b"),
+     _MONEY + r".*\b(?:falls?|fell|drop(?:s|ped)?|slid(?:es?)?|slip(?:s|ped)?|tumble[sd]?|plunge[sd]?|eases?|sinks?|retreat(?:s|ed)?|lower|down)\b"),
     (r"\b(?:reopen\w*|resum(?:es?|ed|ing)|restor(?:es?|ed)|continues? (?:\w+ ){0,2}despite)\b", r"\b(?:close[sd]?|closure|shut\w*|halt(?:s|ed)?|suspend(?:s|ed)?|grinds? to a halt)\b"),
     (r"\b(?:accept(?:s|ed)?|agree[sd]?|approve[sd]?)\b", r"\b(?:reject(?:s|ed)?|refuse[sd]?|veto(?:es|ed)?|collapse[sd]?)\b"))]
 
 
+# Any wording that also says no: "says it will not disarm" agrees with "refuses to disarm".
+SAYS_NO = re.compile(NEGATED.pattern + r"|\b(?:not|won['’]?t|can['’]?t|no|ruling out|turn(?:s|ed)? down|without)\b", re.I)
+CLAUSE_END = re.compile(r"[,;:]|\b(?:after|as|amid|while|despite|says?|said)\b", re.I)
+ACTORS = frozenset({"hezbollah", "houthi", "hamas", "irgc", "kataib", "kataeb", "trump", "eisenkot", "netanyahu"})     # sharing only a name is not sharing an event
+
+
+def denied(text):
+    """What a headline says did not happen: the words the denial governs, or all of it for "claims are baseless"."""
+    m = NEGATED.search(text)
+    if not m or re.search(r"\bif\b", text[:m.start()], re.I):
+        return frozenset()
+    what = ideas(CLAUSE_END.split(text[m.end():].lstrip(" ,"), maxsplit=1)[0])[0] - ACTORS
+    return what or (ideas(text)[0] - ACTORS if re.search(r"fals|baseless|fabricat|untrue|disput|debunk|lying|n['’]?t$", m[0], re.I) else what)
+
+
 def contradicts(headline, text):
-    """One says something happened and the other that it did not, or that the opposite did."""
+    """One says something happened and the other that it did not, or that the opposite did. A report that is silent on what the
+    other denies does not contradict it."""
     cut = lambda t: SECOND_CLAUSE.sub("", OPENING.sub("", str(t)))
     ours, theirs = cut(headline), cut(text)
     denies = [bool(NEGATED.search(t)) for t in (ours, theirs)]
     # "Trump: no immediate plan on Iran" and "Oil falls after Trump rules out strikes" agree, wherever the denial stands.
-    if denies[0] != denies[1] and not NEGATED.search(text if denies[0] else headline):
-        return True
+    if denies[0] != denies[1] and not SAYS_NO.search(text if denies[0] else headline):
+        no, yes = (ours, text) if denies[0] else (theirs, headline)
+        if denied(no) & ideas(yes)[0]:
+            return True
     return any(a.search(x) and b.search(y) and not a.search(y) and not b.search(x)
                for a, b in OPPOSITES for x, y in ((ours, theirs), (theirs, ours)))
 

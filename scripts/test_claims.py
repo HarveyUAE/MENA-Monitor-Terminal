@@ -171,6 +171,18 @@ def test_small_tolls_have_to_agree():
 def test_a_condemnation_in_the_text_is_no_summary_either():
     lead = "Iran-backed Iraqi militia says it struck U.S. base in Kuwait"
     assert not C.tells(lead, "The Arab League on Saturday strongly condemned drone attacks on Kuwait by armed groups in Iraq.", lead)
+    statement = "Saudi Arabia: Attacks on Kuwait a Dangerous Escalation Undermining Regional Security"
+    assert C.tells(statement, "Saudi Arabia strongly condemned the drone attacks on Kuwait and called them a dangerous escalation.", statement)
+
+
+def test_silence_and_agreement_are_no_contradiction():
+    meeting = "Trump Meets Eisenkot, Says No Immediate Plan to Hit Iran"
+    for lead, other in ((meeting, "Israel's Eisenkot meets Trump for first talks"), (meeting, "Trump Meets with Israeli PM Eisenkot"),
+                        ("Hezbollah refuses to disarm", "Hezbollah says it will not disarm"), ("Trump rules out strike on Iran", "Trump says US won't strike Iran"),
+                        ("Israel gives Hamas three months to disarm", "If Hamas not disarmed in 3 months, Israel will act")):
+        assert not C.contradicts(lead, other) and not C.contradicts(other, lead), (lead, other)
+    assert C.contradicts("Trump orders strike on Iran", "Trump says he has 'no immediate plan' to strike Iran")
+    assert C.contradicts("Oil price climbs on tanker attacks", "Oil price retreats after tanker attacks")
 
 
 def test_a_clause_after_a_colon_is_no_speaker():
