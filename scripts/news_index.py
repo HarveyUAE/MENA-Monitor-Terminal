@@ -318,7 +318,7 @@ def annotate_feed(feed):
 # ---- slim news.json ---------------------------------------------------------------------------------------------
 
 EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
-                "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
+                "newFactAt", "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
                 "primaryRecords", "arabicCount", "regionalLinks", "material", "digestEligible", "note")
 # The reader resolves milestones from these reports. Keep theatre for brief_fallback
 # and attribution for reviewed updates. Per-report filter tags, country lists and

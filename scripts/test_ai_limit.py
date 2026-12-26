@@ -146,7 +146,8 @@ def test_the_alert_says_which_account_refuses_and_whether_the_other_answers(tmp_
     (found,) = check_staleness.credit_checks(tmp_path)
     assert "OpenRouter refuses calls" in found
     same = "- " + found + "\n"
-    assert check_staleness.repeat_review(same, same)
+    now = datetime(2026, 12, 25, 3, tzinfo=timezone.utc)
+    assert not check_staleness.alert(same, check_staleness.alert(same, "", now)[1], now)[0]
 
 
 

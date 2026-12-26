@@ -58,7 +58,9 @@ try {
     await page.locator(".market-snapshots-summary").click();
     assert.match(await page.locator("#tape [data-kpi=strikes]").textContent(),/Ships struck[\s\S]*1–14 Dec/);
     assert.equal(await page.locator("#tape [data-kpi=gccgdp]").count(),0);
-    for(const [id,,spark,expected] of cases){
+    // The war-risk premium was last entered for July: over 30 days old, so it is not shown.
+    assert.equal(await page.locator("#tape [data-kpi=warrisk]").count(),0);
+    for(const [id,,spark,expected] of cases.filter(([id])=>id!=="warrisk")){
       await page.locator(`#tape [data-kpi=${id}]`).click();
       const svg=page.locator("#marketChartBody svg");
       await svg.waitFor();

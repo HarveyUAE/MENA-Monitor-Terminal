@@ -98,6 +98,35 @@ test("ask requires the page origin and the desk prompt, streams from Gemini, and
   assert.deepEqual(statuses, [200, 200, 200, 429]);
 });
 
+test("ask tries OpenAI first, in the form GPT-6 accepts, and Gemini when it fails", async () => {
+  const both = {...env, OPENAI_API_KEY: "o"};
+  const send = (e, ip) => worker.fetch(new Request("https://w.example/ask", {method: "POST",
+    headers: {Origin: ORIGIN, "Content-Type": "application/json", "CF-Connecting-IP": ip}, body: JSON.stringify(ASK_BODY)}), e, ctx);
+  store.clear(); calls.length = 0;
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  const first = await send(both, "21.0.0.1");
+  assert.equal(first.status, 200);
+  assert.equal(first.headers.get("X-Model"), "gpt-6-luna");
+  const asked = () => calls.filter(c => c.url.includes("/chat/completions"));
+  assert.equal(asked().length, 1);
+  assert.equal(asked()[0].url, "https://api.openai.com/v1/chat/completions");
+  assert.equal(asked()[0].init.headers.Authorization, "Bearer o");
+  const sent = JSON.parse(asked()[0].init.body);
+  assert.ok(sent.max_completion_tokens > 0 && sent.reasoning_effort === "medium");
+  assert.ok(!("max_tokens" in sent) && !("temperature" in sent));
+  for (const broken of [() => new Response("no credit", {status: 429}), () => { throw new Error("down"); }]) {
+    store.clear(); calls.length = 0;
+    upstreamReply = url => String(url).includes("api.openai.com") ? broken() : new Response("data: {}\n\n", {status: 200});
+    const r = await send(both, "21.0.0.2");
+    assert.equal(r.status, 200);
+    assert.deepEqual(asked().map(c => new URL(c.url).hostname), ["api.openai.com", "generativelanguage.googleapis.com"]);
+    assert.equal(asked()[1].init.headers.Authorization, "Bearer g");
+  }
+  upstreamReply = () => new Response("data: {}\n\n", {status: 200});
+  assert.equal((await send({...env, GEMINI_API_KEY: "", OPENAI_API_KEY: "o"}, "21.0.0.3")).status, 200, "one key is enough");
+  assert.equal((await send({...env, GEMINI_API_KEY: ""}, "21.0.0.4")).status, 501);
+});
+
 test("cron dispatches each refresh workflow on main", async () => {
   calls.length = 0;
   upstreamReply = () => new Response(null, {status: 204});

@@ -2282,6 +2282,60 @@ STATEMENT_ONLY = re.compile(r"\b(?:condemns?|condemned|denounces?|deplores?|welc
 ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
 
 
+# What can be new in a headline about a known event. A condemnation, or the same claim from another outlet, adds none of these.
+FACT_WORDS = (
+    ("toll", re.compile(r"\b(?:kill\w*|dead|deaths?|dies|died)\b", re.I)), ("wounded", re.compile(r"\b(?:wound\w*|injur\w*)\b", re.I)),
+    ("missing", re.compile(r"\bmissing\b", re.I)), ("sunk", re.compile(r"\b(?:sinks?|sank|sunk|capsiz\w*)\b", re.I)),
+    ("claimed", re.compile(r"\b(?:claims?|claimed|admits?) (?:\w+ ){0,3}(?:attacks?|strikes?|responsib\w*|drones?)\b|\bconfirms? it\b", re.I)),
+    ("blamed", re.compile(r"\b(?:blames?|blamed|accuses?|accused|launched (?:from|by))\b", re.I)),
+    ("denied", re.compile(r"\b(?:den(?:y|ies|ied)|retract\w*|correct(?:s|ed|ion))\b", re.I)),
+    ("answered", re.compile(r"\b(?:retaliat\w*|respond(?:s|ed) with|strikes back|launches (?:strikes|raids))\b", re.I)),
+    ("closed", re.compile(r"\b(?:clos(?:es|ed|ure)|shut(?:s|down)?|suspend\w*|halt(?:s|ed)?|evacuat\w*)\b", re.I)),
+    ("reopened", re.compile(r"\b(?:reopen\w*|resum\w+|restor\w+)\b", re.I)),
+    ("truce", re.compile(r"\b(?:ceasefire|truce|agreement|deal)\b", re.I)), ("arrested", re.compile(r"\b(?:arrest\w*|detain\w*|seiz\w*)\b", re.I)),
+)
+
+
+ANOTHER_ATTACK = re.compile(r"\b(second|third|fourth|another|fresh|new|renewed)\s+(?:\w+\s+){0,2}(?:attacks?|strikes?|airstrikes?|waves?|barrages?|drones?|missiles?|raids?)\b", re.I)
+# A figure is news when it counts one of these. "Two identical letters" and "a two-day visit" count neither people, weapons nor ships.
+COUNTED = (("toll", r"killed|dead|die[sd]?|dying|deaths?|slain|martyred"), ("wounded", r"wounded|injured|hurt|injuries"), ("missing", r"missing"),
+           ("weapon", r"drones?|missiles?|rockets?|mines?"), ("ship", r"tankers?|ships?|vessels?|freighters?|carriers?"))
+
+
+def counted(title):
+    """The figures in a headline with what they count: {"toll:5", "weapon:12"}."""
+    # A date is not a figure: "24 December drone attack".
+    plain = re.sub(r"\b\d{1,2}(?:st|nd|rd|th)?[ -](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b[Dd]ay \d+", " ", title)
+    found = {f"toll:{int(n.replace(',', ''))}" for m in CASUALTY_COUNT.finditer(plain) for n in m.groups() if n}
+    found |= {f"toll:{int(n.replace(',', ''))}" for n in re.findall(r"\btoll\b\D{0,60}?(\d[\d,]*)", plain, re.I)}
+    value = lambda n: WORD_NUMBERS.get(n) or int(n.replace(",", ""))
+    for m in re.finditer(r"\b(kill|injur|wound)\w*\s+(?:at least |more than |nearly |about |around )?(\d[\d,]*|" + "|".join(WORD_NUMBERS) + r")\b", plain.lower()):
+        found.add(f"{'toll' if m[1] == 'kill' else 'wounded'}:{value(m[2])}")
+    number = r"(?<![\w.])(\d[\d,]*|" + "|".join(WORD_NUMBERS) + r")(?![\w.]*\d)"
+    for m in re.finditer(number + r"((?:[ -][a-z'-]+){1,4})", plain.lower()):
+        for word in m[2].split():   # the first thing counted after the figure
+            kind = next((name for name, words in COUNTED if re.fullmatch(words, word)), None)
+            if kind:
+                found.add(f"{kind}:{value(m[1])}")
+                break
+    return found
+
+
+def new_fact_at(members):
+    """When a report last added something to the event: a count of people, weapons or ships, another attack, or a kind of fact that no
+    earlier headline had. `members` is in time order. The first report always counts."""
+    known, at = set(), members[0]["t"]
+    for m in members:
+        title = m.get("title", "")
+        if STATEMENT_ONLY.search(title):
+            continue
+        facts = counted(title) | {name for name, rule in FACT_WORDS if rule.search(title)} | {f"again:{a[1].lower()}" for a in ANOTHER_ATTACK.finditer(title)}
+        if facts - known:
+            known |= facts
+            at = max(at, m["t"])
+    return at
+
+
 # Spelled-out tolls ("Thirteen people die", "dozens killed") count like figures.
 WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
                 "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
@@ -2927,6 +2981,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "severity": sev,
             "first": members[0]["t"],
             "last": members[-1]["t"],
+            "newFactAt": new_fact_at(members),
             "size": len(members),
             "grades": mix,
             "gradeMix": " · ".join(f"{n}×{g}" for g, n in mix.items()),

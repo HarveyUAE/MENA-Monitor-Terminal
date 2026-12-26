@@ -22,16 +22,17 @@ export function modules(read = name => readFileSync(new URL("../" + name, import
 }
 
 /** The two other texts at the top of Today: the newest briefing's title and each featured theatre's current line. */
-export function topTexts(desk, aiBrief, taxonomy) {
+export function topTexts(desk, aiBrief, taxonomy, now = Date.now()) {
   // Each collection is a list of [id, record].
   const rows = name => (desk?.cols?.[name] || []).map(([, record]) => record);
   const snap = rows("snapshot")[0] || {};
+  const ended = row => now - Date.parse(row?.assessedAt || snap.levelsAssessedAt || snap.updated || snap.asOf) > 72 * 3600e3;   // LEVELS_END in index.html
   const brief = [aiBrief?.brief, ...rows("briefs")].filter(row => row?.date && row.title)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   return {
     brief: brief && !brief.wire ? { date: brief.date, title: brief.title } : null,
     corridors: (taxonomy.coverageGroups || []).map(({ id, name, theatres }) => ({ id, name,
-      line: theatres.map(key => snap.theatres?.[key]?.line).find(Boolean) || "" })).filter(row => row.line),
+      line: theatres.map(key => ended(snap.theatres?.[key]) ? "" : snap.theatres?.[key]?.line).find(Boolean) || "" })).filter(row => row.line),
   };
 }
 
@@ -39,7 +40,7 @@ export function topStories(feed, site = modules(), now = Date.now()) {
   const { MenaEvents: events, MenaStoryCard: card } = site;
   const recent = events.gulfFirst(events.rowsFrom(feed).rows)
     .filter(row => now - Date.parse(row.last) < WINDOW && Number(row.severity || 0) >= MIN_SEVERITY);
-  const rows = events.distinctRows(recent, LIMIT, { incidents: true }).map(row => ({
+  const rows = events.distinctRows(events.freshLead(recent, now), LIMIT, { incidents: true }).map(row => ({
     id: String(row.eventId || row.key), title: row.title, href: events.coverageHref(row) || "#wires",
     theatre: row.origin || row.theatre || "", first: row.first || row.last, last: row.last,
     confirmed: card.normalizeEvidence(row.evidence)?.status === "confirmed",

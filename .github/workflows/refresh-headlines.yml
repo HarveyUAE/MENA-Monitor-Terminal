@@ -47,7 +47,7 @@ concurrency:
 
 env:
   AI_USAGE_DIR: data/ai-usage
-  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '5' }}  # US dollars a day for all AI work
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '3' }}  # US dollars a day for all AI work
 
 jobs:
   headlines:
