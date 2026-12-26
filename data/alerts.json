@@ -1,6 +1,103 @@
 {
- "generated": "2026-12-26T19:01:14Z",
+ "generated": "2026-12-26T19:06:56Z",
  "alerts": [
+  {
+   "key": "fa4ea2d70e",
+   "eventId": "fa4ea2d70e",
+   "title": "Following Escalation by Kata'ib Hezbollah, Iraq Vows to Confront Any Threat",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T19:10:32Z",
+   "updated": "2026-12-26T19:10:32Z",
+   "url": "https://yemenonline.info/middle-east/15020"
+  },
+  {
+   "key": "d6809161cb",
+   "eventId": "855ffc7382",
+   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "EG",
+    "IR",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 16,
+    "origins": 2,
+    "independentCount": 12,
+    "reactions": 5,
+    "label": "Corroborated by 12 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T03:20:44Z",
+   "updated": "2026-12-26T19:04:39Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
+  },
+  {
+   "key": "7e719c6b67",
+   "eventId": "7e719c6b67",
+   "title": "Israel kills freed Palestinian prisoner in Gaza strike, reports say",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T19:01:54Z",
+   "updated": "2026-12-26T19:01:54Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-freed-palestinian-prisoner-gaza-strike-reports-say"
+  },
   {
    "key": "6d59623f29",
    "eventId": "6d59623f29",
@@ -34,75 +131,6 @@
    "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/"
   },
   {
-   "key": "70d3dd12df",
-   "eventId": "e5b4a25a8f",
-   "title": "Iraq sends top delegation to Iran over tanker attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Gulf News"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T07:11:22Z",
-   "updated": "2026-12-26T18:45:11Z",
-   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
-  },
-  {
-   "key": "d6809161cb",
-   "eventId": "855ffc7382",
-   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "EG",
-    "IR",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
-    ],
-    "outlets": 16,
-    "origins": 2,
-    "independentCount": 12,
-    "reactions": 4,
-    "label": "Corroborated by 12 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T03:20:44Z",
-   "updated": "2026-12-26T18:39:22Z",
-   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
-  },
-  {
    "key": "ee54efd1b3",
    "eventId": "ee54efd1b3",
    "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
@@ -115,57 +143,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Asharq Al-Awsat"
     ],
-    "outlets": 9,
+    "outlets": 10,
     "origins": 1,
-    "independentCount": 7,
-    "label": "Corroborated by 7 newsrooms"
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T11:09:09Z",
-   "updated": "2026-12-26T18:30:20Z",
+   "updated": "2026-12-26T18:50:52Z",
    "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss"
-  },
-  {
-   "key": "37511660fb",
-   "eventId": "37511660fb",
-   "title": "IDF says it struck senior Hamas commander in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "IDF",
-    "independentCount": 2,
-    "label": "Attributed to IDF, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T17:23:56Z",
-   "updated": "2026-12-26T18:30:03Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPS3BRQVNrUUVva2pDcTYzSExEam1KQWhKSnQ5R01MY2tsdllNSWJOeXVqVzNHdkFKclNTSWxFbC1nSllqSnoyQXFWS3JnN2tnVGhTUU9oZk03UEtQWFQxTTFRY1JNTUJudzF0QzlyQ2l3R3JxcHNvM1hhYXlnb0xrM3VKS2luRDRyeWpwcS1iYlNJbDhMVW4xeDdZYw?oc=5"
   },
   {
    "key": "da48a7f046",
@@ -197,8 +192,40 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T07:22:36Z",
-   "updated": "2026-12-26T18:27:47Z",
+   "updated": "2026-12-26T18:48:52Z",
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "70d3dd12df",
+   "eventId": "e5b4a25a8f",
+   "title": "Iraq sends top delegation to Iran over tanker attacks",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Gulf News"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T07:11:22Z",
+   "updated": "2026-12-26T18:45:11Z",
+   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
   },
   {
    "key": "e852a976bf",
@@ -480,37 +507,6 @@
    "url": "https://shafaq.com/en/Middle-East/Attacks-in-Yemen-and-Saudi-Arabia-kill-10-injure-48"
   },
   {
-   "key": "32725cfc56",
-   "eventId": "32725cfc56",
-   "title": "Iraq's Ambassador to Iran Says Talks With Iran Continue in Positive Atmosphere",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T17:03:24Z",
-   "updated": "2026-12-26T17:03:24Z",
-   "url": "https://www.kurdistan24.net/en/story/962986/iraqs-ambassador-to-iran-says-talks-with-iran-continue-in-positive-atmosphere"
-  },
-  {
    "key": "ea4ffe9fa0",
    "eventId": "a7b20a3663",
    "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
@@ -735,7 +731,7 @@
    "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
   },
   {
-   "key": "b9c2612659",
+   "key": "fc951bc82c",
    "eventId": "0c5d323891",
    "title": "Iran-backed Iraqi militia says it struck U.S. base in Kuwait",
    "theatre": "iraq",
@@ -751,24 +747,24 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 21,
+    "newsrooms": 20,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "The Jerusalem Post"
+     "The Jerusalem Post",
+     "Reuters"
     ],
-    "outlets": 23,
+    "outlets": 22,
     "origins": 2,
     "speaker": "Iran-backed Iraqi militia",
-    "independentCount": 20,
+    "independentCount": 19,
     "reactions": 17,
     "label": "Attributed to Iran-backed Iraqi militia, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T20:40:16Z",
+   "first": "2026-12-25T18:48:18Z",
    "updated": "2026-12-26T12:45:03Z",
    "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
   },
