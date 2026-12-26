@@ -2296,7 +2296,7 @@ FACT_WORDS = (
 )
 
 
-ANOTHER_ATTACK = re.compile(r"\b(second|third|fourth|another|fresh|new|renewed)\s+(?:\w+\s+){0,2}(?:attacks?|strikes?|airstrikes?|waves?|barrages?|drones?|missiles?|raids?)\b", re.I)
+ANOTHER_ATTACK = re.compile(r"\b(second|third|fourth|another|fresh|new|renewed)\s+(?:\w+\s+){0,2}(?:attacks?|strikes?|airstrikes?|waves?|barrages?|drones?|missiles?|raids?|tankers?|ships?|vessels?)\b", re.I)
 # A figure is news when it counts one of these. "Two identical letters" and "a two-day visit" count neither people, weapons nor ships.
 COUNTED = (("toll", r"killed|dead|die[sd]?|dying|deaths?|slain|martyred"), ("wounded", r"wounded|injured|hurt|injuries"), ("missing", r"missing"),
            ("weapon", r"drones?|missiles?|rockets?|mines?"), ("ship", r"tankers?|ships?|vessels?|freighters?|carriers?"))
@@ -2856,19 +2856,20 @@ def select_events(ranked, limit):
     return [e for e in ranked if e["key"] in selected]
 
 
-LIVE_PAGE_TITLE = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:", re.I)
+LIVE_PAGE_TITLE = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:|\b(?:latest|live) updates\b|^(?:middle east|iran|gulf) (?:war|crisis|conflict)\s*:", re.I)
 FRESH_LEAD_SIZE, FRESH_LEAD_HOURS = 6, 8
 
 
 def lead_report(members):
     """The report whose headline stands for the story: the event before reactions, round-ups and live pages, then the best
-    grade, then one that comes with its own text (so the headline and its summary match), then the earliest.
+    grade, then an independent outlet before a state or partisan one, then one that comes with its own text (so the headline and its summary match), then the earliest.
     A long-running story is led from its latest hours, by the headline most of that reporting agrees with."""
     title = lambda m: m.get("title", "")
     # 2: a round-up or live page. 1: a reaction ("Arab Parliament condemns..."). 0: the event itself.
     plain = lambda m: 2 if ROUNDUP_TITLE.search(title(m)) or LIVE_PAGE_TITLE.search(title(m)) else int(bool(STATEMENT_ONLY.search(title(m))))
     text = lambda m: not str(m.get("summary") or m.get("snippet") or "").strip()
-    first = min(members, key=lambda m: (plain(m), grade_rank(m), text(m), m["_ts"]))
+    rank = lambda m: (grade_rank(m)[0], m.get("label") in {"state", "partisan"}, grade_rank(m)[1:], text(m), m["_ts"])
+    first = min(members, key=lambda m: (plain(m), *rank(m)))
     newest = max(m["_ts"] for m in members)
     if len(members) < FRESH_LEAD_SIZE or newest - first["_ts"] <= timedelta(hours=FRESH_LEAD_HOURS):
         return first
@@ -2877,10 +2878,11 @@ def lead_report(members):
     pool = [m for m in recent if not plain(m) and grade_rank(m)[0] == grade]
     if len(recent) < 3 or not pool:
         return first
+    pool = [m for m in pool if m.get("label") not in {"state", "partisan"}] or pool
     words = {id(m): event_tokens(title(m)) for m in recent}
     shared = lambda m: sum(len(words[id(m)] & words[id(o)]) / max(1, len(words[id(m)] | words[id(o)]))
                            for o in recent if o is not m)
-    return min(pool, key=lambda m: (-round(shared(m), 3), grade_rank(m), text(m), m["_ts"]))
+    return min(pool, key=lambda m: (-round(shared(m), 3), *rank(m)))
 
 
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):

@@ -30,3 +30,4 @@ def test_a_rising_toll_and_another_attack_are_new_but_a_letter_is_not():
     assert at("Drone attack on Kuwait", "Two-day Kuwait visit goes ahead after drone attack") == 0
     assert at("Strike kills two in Kuwait", "Strike kills five in Kuwait") == 1
     assert at("Strike injures seven in Kuwait", "Strike wounds 14 in Kuwait") == 1
+    assert at("Two tankers hit mines east of Hormuz", "Third oil tanker hit by mine east of Hormuz") == 1
