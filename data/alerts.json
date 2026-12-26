@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T21:01:07Z",
+ "generated": "2026-12-26T21:04:20Z",
  "alerts": [
   {
    "key": "6bb1a05541",
@@ -573,8 +573,8 @@
    "url": "https://yemenonline.info/middle-east/15020"
   },
   {
-   "key": "6f31c0b8c4",
-   "eventId": "6f31c0b8c4",
+   "key": "6468179553",
+   "eventId": "6468179553",
    "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
    "theatre": "levant",
    "tag": "Conflict",
@@ -592,47 +592,17 @@
     "confirmers": [
      "BBC News"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 1,
-    "label": "Single source"
+    "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T19:03:59Z",
    "updated": "2026-12-26T19:03:59Z",
    "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "7e719c6b67",
-   "eventId": "7e719c6b67",
-   "title": "Israel kills freed Palestinian prisoner in Gaza strike, reports say",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T19:01:54Z",
-   "updated": "2026-12-26T19:01:54Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-freed-palestinian-prisoner-gaza-strike-reports-say"
   },
   {
    "key": "8b841dd017",
@@ -952,6 +922,38 @@
    "first": "2026-12-26T16:06:41Z",
    "updated": "2026-12-26T16:06:41Z",
    "url": "https://www.bloomberg.com/news/audio/2026-12-26/russia-strikes-kyiv-post-truce-houthis-ramp-up-saudi-attacks"
+  },
+  {
+   "key": "15ae5d2f99",
+   "eventId": "b36e78c4ec",
+   "title": "Ethiopia calls Sudan border conflict alarming, denies supporting RSF",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T14:39:02Z",
+   "updated": "2026-12-26T15:06:59Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLU1fYWYyVWxjbXRWZUdRQzZaWUJNek9VY3k3RVBnYXRaWXhIdmZtSEVyekh0YkVLZW4wa09xNVJjbWgwdWp4ck1hVFMwaEo2NnZyRDU1SXBQVnJjalEwSGlCdzR2V2I3R0xPRy1CMzBETjg5QTVUMVo3Q0dKSjJySS1yeVZpRW9ZVzVZakJFS0VqMzVwdUVNbTFsbWd2M2JXcmZUNWduR21jalNTZm9SXzdUSTFISkRXYWl1LXdBR2d0WlBXVnBZ?oc=5"
   }
  ]
 }
