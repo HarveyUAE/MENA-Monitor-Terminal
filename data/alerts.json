@@ -1,14 +1,13 @@
 {
- "generated": "2026-12-26T17:31:10Z",
+ "generated": "2026-12-26T17:46:13Z",
  "alerts": [
   {
-   "key": "37511660fb",
-   "eventId": "37511660fb",
-   "title": "IDF and Shin Bet: We Struck Senior Hamas Terrorist in Gaza",
+   "key": "0d87c2a1c2",
+   "eventId": "0d87c2a1c2",
+   "title": "Target of Gaza Strike - Head of Hamas West Bank Operations",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "IL",
     "PS"
    ],
    "severity": 3,
@@ -28,9 +27,75 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
+   "first": "2026-12-26T17:39:56Z",
+   "updated": "2026-12-26T17:39:56Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE14Yl9yYno5VWJHcGE3aDRIY3hxelZrQlNhaWlBQ1MwLTV5bHhGR09IQlZDdVRzQU94cjlEemFFOUtNdU5XRHFqSWx4M1JPSEI5eTU0aQ?oc=5"
+  },
+  {
+   "key": "37511660fb",
+   "eventId": "37511660fb",
+   "title": "IDF says it struck senior Hamas commander in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "IDF",
+    "independentCount": 2,
+    "label": "Attributed to IDF, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
    "first": "2026-12-26T17:23:56Z",
-   "updated": "2026-12-26T17:23:56Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBDS3lkaXJFblBNcXhLMzlfdDBXelBfVmVlOGQ2emhGa2NSX3VXOEZGTWJaU1ZHRFZmUDZFOWJqeUtWSzFuZ2MxdzZTSWZhUjV2cFlPcA?oc=5"
+   "updated": "2026-12-26T17:35:13Z",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPS3BRQVNrUUVva2pDcTYzSExEam1KQWhKSnQ5R01MY2tsdllNSWJOeXVqVzNHdkFKclNTSWxFbC1nSllqSnoyQXFWS3JnN2tnVGhTUU9oZk03UEtQWFQxTTFRY1JNTUJudzF0QzlyQ2l3R3JxcHNvM1hhYXlnb0xrM3VKS2luRDRyeWpwcS1iYlNJbDhMVW4xeDdZYw?oc=5"
+  },
+  {
+   "key": "ab36ca2779",
+   "eventId": "be3aa22bf0",
+   "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The Guardian"
+    ],
+    "outlets": 8,
+    "origins": 1,
+    "independentCount": 6,
+    "label": "Reported by 6 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T13:30:06Z",
+   "updated": "2026-12-26T17:35:09Z",
+   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
   },
   {
    "key": "855ffc7382",
@@ -49,17 +114,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 12,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Gulf News"
     ],
-    "outlets": 12,
+    "outlets": 13,
     "origins": 2,
-    "independentCount": 10,
-    "label": "Corroborated by 10 newsrooms"
+    "independentCount": 11,
+    "label": "Corroborated by 11 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -67,6 +132,36 @@
    "first": "2026-12-26T11:32:42Z",
    "updated": "2026-12-26T17:16:46Z",
    "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
+  },
+  {
+   "key": "0d54ae3788",
+   "eventId": "8895e8d3bb",
+   "title": "Hezbollah stages longest sit-in yet outside Beirut airport, disrupting travelers’ access",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T17:00:03Z",
+   "updated": "2026-12-26T17:16:45Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSmpGbFNBcFNwUFdhRlktLVBiRVY3YW4yTDJONWYya2FjNWJtZnF4WHd2RloxSExBaExRQjYtTGZCVl9RQjRBUWlYWmlrVTNCYXRuTTM3VVB1S1JEV0JWRGUwbExjWVVuRkZSQzJiS3RuX09lSTM5Z2NOT2pQcWxUMU5ZWWo3MlJWeG9YdU5XejdqSzc4by1qaFdROU1rUmJJVXJTc21pODIwZ1VYN3Q4T2xnSk15UzY2ZVRaSUhWMHpjRDVMQkItcGx0OFo?oc=5"
   },
   {
    "key": "8d1c86b5c2",
@@ -126,38 +221,6 @@
    "first": "2026-12-26T17:15:21Z",
    "updated": "2026-12-26T17:15:21Z",
    "url": "https://english.aawsat.com/node/5357167"
-  },
-  {
-   "key": "5e5ea609d4",
-   "eventId": "5e5ea609d4",
-   "title": "Ghalibaf: US, Israel 'Defeated' Despite Military Power",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 3 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T15:39:25Z",
-   "updated": "2026-12-26T17:14:45Z",
-   "url": "https://www.kurdistan24.net/en/story/962978/ghalibaf-us-israel-defeated-despite-military-power"
   },
   {
    "key": "d36d626fbc",
@@ -222,36 +285,6 @@
    "url": "https://www.kurdistan24.net/en/story/962986/iraqs-ambassador-to-iran-says-talks-with-iran-continue-in-positive-atmosphere"
   },
   {
-   "key": "8895e8d3bb",
-   "eventId": "8895e8d3bb",
-   "title": "Hezbollah stages longest sit-in yet outside Beirut airport, disrupting travelers’ access",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T16:51:43Z",
-   "updated": "2026-12-26T17:00:03Z",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQnFvMmpRWjNLUmZYMlVJWmZ4YmVuSXgwSV9fdkZ4VWI1UmJ5aTVYRkpSN0NNS0hQQnV0T2QwNEN1WmFnMHRtVjFFb29ydmpNRldxWWFHWEF4SFlTOXBPUklEX2RobjdsOGRNMUx4UjREeVNwQXdGbDVlejZRdzd2dXA5Mm5TRDRtV1ZUR254LUFtSURyc1M0RUhYREV6SGRmaVNHV1VDb2VRbVZoWTlmOUdpX3VPRTBuaTJZYnFSMktVMEFndWJCdzNvekhPZw?oc=5"
-  },
-  {
    "key": "ea4ffe9fa0",
    "eventId": "a7b20a3663",
    "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
@@ -282,70 +315,6 @@
    "first": "2026-12-26T09:24:18Z",
    "updated": "2026-12-26T16:55:29Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss"
-  },
-  {
-   "key": "2fed24012f",
-   "eventId": "2fed24012f",
-   "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T16:40:00Z",
-   "updated": "2026-12-26T16:53:12Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5"
-  },
-  {
-   "key": "ab36ca2779",
-   "eventId": "be3aa22bf0",
-   "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The Guardian"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 5,
-    "label": "Reported by 5 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T13:30:06Z",
-   "updated": "2026-12-26T16:51:55Z",
-   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
   },
   {
    "key": "7a408973db",
@@ -692,7 +661,7 @@
    "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
   },
   {
-   "key": "80ac04069c",
+   "key": "96cb0f2825",
    "eventId": "b36e78c4ec",
    "title": "Sudan says Ethiopia’s ‘aggression’ through RSF is a ‘declaration of war’",
    "theatre": "sudan",
@@ -709,9 +678,9 @@
     "official": false,
     "confirmers": [
      "Al Jazeera English",
-     "Arab News"
+     "Al Arabiya English"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
     "speaker": "Sudan",
     "independentCount": 3,
@@ -720,7 +689,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T04:10:45Z",
+   "first": "2026-12-26T05:11:00Z",
    "updated": "2026-12-26T15:06:59Z",
    "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss"
   },
@@ -945,6 +914,41 @@
    "first": "2026-12-26T08:45:06Z",
    "updated": "2026-12-26T08:45:06Z",
    "url": "https://yemenonline.info/special-reports/14998"
+  },
+  {
+   "key": "399a49b33a",
+   "eventId": "399a49b33a",
+   "title": "Middle East war: Iran-backed militia claims Kuwait attack as Yemen port hit",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "KW",
+    "SA",
+    "AE",
+    "EG",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T02:33:43Z",
+   "updated": "2026-12-26T05:52:57Z",
+   "url": "https://gulfnews.com/world/mena/middle-east-war-iran-backed-militia-claims-kuwait-attack-as-yemen-port-hit-1.500796422"
   }
  ]
 }
