@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-26T22:01:53Z",
+ "generated": "2026-12-26T22:16:08Z",
  "alerts": [
+  {
+   "key": "2d1dbb328d",
+   "eventId": "2d1dbb328d",
+   "title": "Foreign Minister: Iran’s nuclear policy remains intact",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Foreign Minister",
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T20:46:26Z",
+   "updated": "2026-12-26T22:00:56Z",
+   "url": "https://en.irna.ir/news/86359972/Foreign-Minister-Iran-s-nuclear-policy-remains-intact"
+  },
   {
    "key": "4d1638a478",
    "eventId": "4d1638a478",
@@ -85,7 +117,7 @@
      "BBC News",
      "France 24"
     ],
-    "outlets": 21,
+    "outlets": 20,
     "origins": 2,
     "independentCount": 16,
     "label": "Corroborated by 16 newsrooms"
@@ -252,38 +284,6 @@
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hY21BRTlTZGZkZ1B5UElfdFRGaWdfeXpPZDc2V283ZzJXMEJEa1NIeTczNEJfN3k2cWRTUHlSVEtZZkhydUV0YS04bEE1dUFVbUR2LUdjQVRjTHY3dVZPUzNFRldQWlE?oc=5"
   },
   {
-   "key": "2d1dbb328d",
-   "eventId": "2d1dbb328d",
-   "title": "Foreign Minister: Iran’s nuclear policy remains intact",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Foreign Minister",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T20:46:26Z",
-   "updated": "2026-12-26T20:46:26Z",
-   "url": "https://en.irna.ir/news/86359972/Foreign-Minister-Iran-s-nuclear-policy-remains-intact"
-  },
-  {
    "key": "d6809161cb",
    "eventId": "855ffc7382",
    "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
@@ -352,67 +352,6 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5keWVMSWdaZTBPc0hmWERlejNMNGJQNDU3Q1Y4S2xXdnhDTmlsb3dsTVNvTk1DZ0Y4OC1IWkYteDVzNkFRSTVHZ1E5VE9UbFBDSGlWUU81RQ?oc=5"
   },
   {
-   "key": "d6d88f290f",
-   "eventId": "d6d88f290f",
-   "title": "CAIR condemns ‘myth’ of Gaza ceasefire after Israeli attacks kill 7 Palestinians",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T20:14:13Z",
-   "updated": "2026-12-26T20:14:13Z",
-   "url": "https://www.aa.com.tr/en/americas/cair-condemns-myth-of-gaza-ceasefire-after-israeli-attacks-kill-7-palestinians/4172081"
-  },
-  {
-   "key": "3047a6db3c",
-   "eventId": "3047a6db3c",
-   "title": "Israel’s new leader warns against incitement as latest anti-government protest begins",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T20:10:00Z",
-   "updated": "2026-12-26T20:10:00Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMjUtS3hrMmkzZVNaWWRjNUFuX3YtN0U0QUxpaTZJMzJ5Mlh3VVhXRDYwZzBEekE4RnFpN1pWZGYtN1lrNW1GQk9sVmFHTWNXbWpCS3NpV1Y3bVlrWExQaHNoTkhVRzBmSmpLVzFXY2tHUkR4a0p0RzNxRUZQQ01QeWdRNGNoT0pBSnV3UEJiajB2MjhxZnhGN2xVR01lYjMx?oc=5"
-  },
-  {
    "key": "8b1332292c",
    "eventId": "8b1332292c",
    "title": "Israel Attempts to Assassinate Hezbollah's Military Chief Deep Inside Lebanon",
@@ -436,7 +375,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T20:05:00Z",
@@ -444,9 +383,9 @@
    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOd2NqbnNhWkFnZTc1UkZCYmFQMW96X3lwZGNRTlFteF94czNrOThIUVBGSEZ4aWo4OEpwc0hoUWYwb2tBcy1ORDBpemctTkhyY0w4Vld0N1lzYVI4SkVZTEo0cVBWVG5nUkN6YVBzd0g3LVQxbmU2Ungyd2tIQ2p6bUFyMkRGREJPbU93Wm9pYUF4b2o1SjlFWnlqcFR1NU83aGtmZElaa3dZQ3J1X0FuWFMtQ0UzNG9jaUtOTWdaOHJRTy1VejdkNUtERHVKc2FrU1BINk92cDRzVWx6WGtsb0tVSzRZRmlxRmZ0MFVIbktpU2lQSm5KZUVGZzFvZElhOG9fM0ZmMTk?oc=5"
   },
   {
-   "key": "b81a60de74",
+   "key": "bad5d82664",
    "eventId": "0c5d323891",
-   "title": "Iran-backed Iraqi group Kataeb Hezbollah claims responsibility for Kuwait attack",
+   "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -459,26 +398,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
+    "status": "attributed",
     "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Haaretz"
+     "Reuters",
+     "Gulf News"
     ],
-    "outlets": 10,
+    "outlets": 11,
     "origins": 1,
+    "speaker": "Iran-backed Iraq militia",
     "independentCount": 10,
     "reactions": 12,
-    "label": "Claim, not confirmed"
+    "label": "Attributed to Iran-backed Iraq militia, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T21:18:02Z",
+   "first": "2026-12-25T20:46:27Z",
    "updated": "2026-12-26T19:34:25Z",
-   "url": "https://gulfnews.com/world/mena/iran-backed-iraqi-group-kataeb-hezbollah-claims-responsibility-for-kuwait-attack-1.500796297"
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait"
   },
   {
    "key": "bcc6f90e18",
@@ -955,6 +895,64 @@
    "first": "2026-12-26T11:56:05Z",
    "updated": "2026-12-26T13:10:41Z",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSktqTV8xMk54VnNDUndLRUZJSlMyWEo2RFBvRWZuWGhmWnlaQjdpamFMeHlaeWZQU1NySGlqNFdxSVdzOWdGdmR4Y1JkakdlQVBmaUpudGVTQzlGaUNRSW5FX0o0QUw3aWtkUWs3eGlseUhnV0tUb25weEI5Q0NNT1FBS3ZQM0VLN0VmRWY4MFJuNU1ZMlg2SUI0NTZCcldWQUM1cHNDQndOelFxZ3ln?oc=5"
+  },
+  {
+   "key": "ddcc033ff9",
+   "eventId": "ddcc033ff9",
+   "title": "'Another political assassination': Israel braces for more anti-Arab violence as Netanyahu rallies supporters",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T13:04:52Z",
+   "updated": "2026-12-26T13:04:52Z",
+   "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
+  },
+  {
+   "key": "34ae397bed",
+   "eventId": "34ae397bed",
+   "title": "Four Tankers Hit Mines near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-26T11:30:24Z",
+   "updated": "2026-12-26T11:30:24Z",
+   "url": "https://english.aawsat.com/node/5357073"
   }
  ]
 }
