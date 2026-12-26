@@ -1,6 +1,129 @@
 {
- "generated": "2026-12-26T13:01:10Z",
+ "generated": "2026-12-26T13:16:06Z",
  "alerts": [
+  {
+   "key": "75dfa8dfb3",
+   "eventId": "75dfa8dfb3",
+   "title": "Saudi-led coalition intercepts Houthi cruise missile toward Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Yemen Online"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T13:22:07Z",
+   "updated": "2026-12-26T13:10:41Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
+  {
+   "key": "377171de38",
+   "eventId": "377171de38",
+   "title": "Amiri Reportedly Cuts Short Tehran Visit, Returns To Baghdad",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T13:05:54Z",
+   "updated": "2026-12-26T13:05:54Z",
+   "url": "https://www.kurdistan24.net/en/story/962930/amiri-reportedly-cuts-short-tehran-visit-returns-to-baghdad"
+  },
+  {
+   "key": "ddcc033ff9",
+   "eventId": "ddcc033ff9",
+   "title": "'Another political assassination': Israel braces for more anti-Arab violence as Netanyahu rallies supporters",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T13:04:52Z",
+   "updated": "2026-12-26T13:04:52Z",
+   "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
+  },
+  {
+   "key": "7f7fabe06d",
+   "eventId": "7f7fabe06d",
+   "title": "Sources: Iraqi PM defies Kataib Hezbollah threats over arrests",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T13:04:50Z",
+   "updated": "2026-12-26T13:04:50Z",
+   "url": "https://shafaq.com/en/Iraq/Sources-Iraqi-PM-defies-Kataib-Hezbollah-threats-over-arrests"
+  },
   {
    "key": "b9c2612659",
    "eventId": "0c5d323891",
@@ -37,6 +160,36 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-26T12:45:03Z",
    "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
+  },
+  {
+   "key": "ff6d012bb8",
+   "eventId": "ff6d012bb8",
+   "title": "Egypt condemns terrorist attack in Lake Chad region - Foreign Affairs - Egypt",
+   "theatre": "nile",
+   "tag": "Conflict",
+   "countries": [
+    "EG"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T12:43:01Z",
+   "updated": "2026-12-26T12:43:01Z",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ2RjS0pneTRnT1l0NXVfU0Zyb0JES3kwa3pTMmNpelBBNlVCbGlrbkM1eGRfME9tWTBSRVIycXp1NEJEQmRoVWtsekFzWTA2N0l5eDg3YzhmM19nYXhzVmE0TTNYcmZqREVteW0yZkZEMDhfbE4xdmQzN1B6TlZraFdMeUJaWDlqNGItOU1LdlpVYWhrUm82bEpCOFJyM2pOcExiYkZTRm1XQ3hvRkg3Y1N3?oc=5"
   },
   {
    "key": "6d41e03105",
@@ -98,38 +251,6 @@
    "first": "2026-12-26T12:39:00Z",
    "updated": "2026-12-26T12:39:00Z",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPT3pNdUduXzExRVZBMmZLMU9BOFRFYUhFNVUzZk5CQlNGZzY0MGlUV3FPTzVtWmJLYmExSGJnU3RXTXZGNkVWbDdYaTJZWXU2d09pMmVMZE5aSEY3VTNpRXNjY2ExLUlmdDJFQ2dSYkFNdVQyNkN5ZER4dmZQMm44UlRLT0tyTDZNU0xxU24tbzRTQQ?oc=5"
-  },
-  {
-   "key": "2fed24012f",
-   "eventId": "2fed24012f",
-   "title": "Israeli Fire Kills at Least Four People in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Associated Press"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T11:03:00Z",
-   "updated": "2026-12-26T12:23:00Z",
-   "url": "https://english.aawsat.com/node/5357070"
   },
   {
    "key": "30aba96639",
@@ -252,38 +373,6 @@
    "first": "2026-12-26T11:57:05Z",
    "updated": "2026-12-26T11:57:05Z",
    "url": "https://www.iraqinews.com/iraq-war/iraq-launches-arrest-campaign-targeting-kataib-hezbollah-leaders/"
-  },
-  {
-   "key": "75dfa8dfb3",
-   "eventId": "75dfa8dfb3",
-   "title": "Saudi-led coalition intercepts Houthi cruise missile toward Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Yemen Online"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T13:22:07Z",
-   "updated": "2026-12-26T11:56:05Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
   },
   {
    "key": "362e6a3020",
@@ -529,95 +618,6 @@
    "first": "2026-12-26T11:28:42Z",
    "updated": "2026-12-26T11:28:42Z",
    "url": "https://www.kurdistan24.net/en/story/962899/prime-minister-barzani-joins-iraqi-leaders-on-erbil-baghdad-disputes"
-  },
-  {
-   "key": "1e5f381ebc",
-   "eventId": "1e5f381ebc",
-   "title": "Iraq Puts Budget Vote On Hold As Revenue Issues Persist",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T11:10:59Z",
-   "updated": "2026-12-26T11:10:59Z",
-   "url": "https://www.kurdistan24.net/en/story/962893/iraq-puts-budget-vote-on-hold-as-revenue-issues-persist"
-  },
-  {
-   "key": "77f0f6a3a1",
-   "eventId": "77f0f6a3a1",
-   "title": "Air strikes hit Yemeni capital of Sanaa",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T11:10:37Z",
-   "updated": "2026-12-26T11:10:37Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/air-strikes-hit-yemeni-capital-sanaa"
-  },
-  {
-   "key": "474d1003cf",
-   "eventId": "474d1003cf",
-   "title": "Kurdish figures meet over Baghdad-Erbil deadlock",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T11:04:22Z",
-   "updated": "2026-12-26T11:04:22Z",
-   "url": "https://shafaq.com/en/Kurdistan/Kurdish-figures-meet-over-Baghdad-Erbil-deadlock"
   },
   {
    "key": "24b2a89677",
