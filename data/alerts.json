@@ -1,6 +1,102 @@
 {
- "generated": "2026-12-26T21:46:07Z",
+ "generated": "2026-12-26T22:01:53Z",
  "alerts": [
+  {
+   "key": "4d1638a478",
+   "eventId": "4d1638a478",
+   "title": "Thousands rally in Tel Aviv against Israel's new govt",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T21:30:27Z",
+   "updated": "2026-12-26T21:54:34Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/thousands-rally-tel-aviv-against-israels-new-govt"
+  },
+  {
+   "key": "00bf9c490d",
+   "eventId": "00bf9c490d",
+   "title": "Israel targets Hezbollah military commander in air strike south of Beirut",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "QA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 18,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The National"
+    ],
+    "outlets": 20,
+    "origins": 2,
+    "independentCount": 16,
+    "label": "Corroborated by 16 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-26T19:27:58Z",
+   "updated": "2026-12-26T21:52:00Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
+  },
+  {
+   "key": "bd09564e70",
+   "eventId": "da48a7f046",
+   "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 17,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "France 24"
+    ],
+    "outlets": 21,
+    "origins": 2,
+    "independentCount": 16,
+    "label": "Corroborated by 16 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T12:25:03Z",
+   "updated": "2026-12-26T21:48:04Z",
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
+  },
   {
    "key": "1e7c550003",
    "eventId": "1e7c550003",
@@ -31,41 +127,6 @@
    "first": "2026-12-26T20:36:00Z",
    "updated": "2026-12-26T21:40:18Z",
    "url": "https://shafaq.com/en/Iraq/Iran-appoints-former-IRGC-commander-ambassador-to-Iraq"
-  },
-  {
-   "key": "00bf9c490d",
-   "eventId": "00bf9c490d",
-   "title": "Israel targets Hezbollah military commander in air strike south of Beirut",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL",
-    "IQ",
-    "IR",
-    "QA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 17,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "The National"
-    ],
-    "outlets": 19,
-    "origins": 2,
-    "independentCount": 14,
-    "label": "Corroborated by 14 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-26T21:38:24Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
   },
   {
    "key": "c2d831bd98",
@@ -161,39 +222,6 @@
    "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
-   "key": "bd09564e70",
-   "eventId": "da48a7f046",
-   "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 16,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "France 24"
-    ],
-    "outlets": 20,
-    "origins": 2,
-    "independentCount": 15,
-    "label": "Corroborated by 15 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T12:25:03Z",
-   "updated": "2026-12-26T21:05:45Z",
-   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
    "key": "6bb1a05541",
    "eventId": "6bb1a05541",
    "title": "What its like to land in Beirut during Hezbollah's blockade",
@@ -222,36 +250,6 @@
    "first": "2026-12-26T20:58:35Z",
    "updated": "2026-12-26T20:58:35Z",
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hY21BRTlTZGZkZ1B5UElfdFRGaWdfeXpPZDc2V283ZzJXMEJEa1NIeTczNEJfN3k2cWRTUHlSVEtZZkhydUV0YS04bEE1dUFVbUR2LUdjQVRjTHY3dVZPUzNFRldQWlE?oc=5"
-  },
-  {
-   "key": "4b3b6bb702",
-   "eventId": "4b3b6bb702",
-   "title": "Pro-Netanyahu protesters clash with Israeli police, set fires",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T20:39:43Z",
-   "updated": "2026-12-26T20:46:27Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdHdOZEZwMmJBODVsQk9XalpSd2dWa0pfOVRQM1ZueS1hT3NpU25mQzhQdGEzUDlwbTE2TXlEMDdBRVFkNThmdm55ZkF1MkhOTFZsUk9CNVpjemxsdWFRUGJhSVlCZGZobTRsXzBkX3NsYVZvcmU5MUtYQUlzSXAzYktXcVZkOUczMEtNcDN2dHEzZC1YelFYZnE0dDByejY3dXFxTzJfcHducTNILUt6emtxbWY?oc=5"
   },
   {
    "key": "2d1dbb328d",
@@ -446,7 +444,7 @@
    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOd2NqbnNhWkFnZTc1UkZCYmFQMW96X3lwZGNRTlFteF94czNrOThIUVBGSEZ4aWo4OEpwc0hoUWYwb2tBcy1ORDBpemctTkhyY0w4Vld0N1lzYVI4SkVZTEo0cVBWVG5nUkN6YVBzd0g3LVQxbmU2Ungyd2tIQ2p6bUFyMkRGREJPbU93Wm9pYUF4b2o1SjlFWnlqcFR1NU83aGtmZElaa3dZQ3J1X0FuWFMtQ0UzNG9jaUtOTWdaOHJRTy1VejdkNUtERHVKc2FrU1BINk92cDRzVWx6WGtsb0tVSzRZRmlxRmZ0MFVIbktpU2lQSm5KZUVGZzFvZElhOG9fM0ZmMTk?oc=5"
   },
   {
-   "key": "fc951bc82c",
+   "key": "b81a60de74",
    "eventId": "0c5d323891",
    "title": "Iran-backed Iraqi group Kataeb Hezbollah claims responsibility for Kuwait attack",
    "theatre": "gulf",
@@ -462,23 +460,23 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 12,
+    "newsrooms": 10,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Haaretz"
     ],
-    "outlets": 12,
+    "outlets": 10,
     "origins": 1,
-    "independentCount": 11,
-    "reactions": 13,
+    "independentCount": 10,
+    "reactions": 12,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T18:48:18Z",
+   "first": "2026-12-25T21:18:02Z",
    "updated": "2026-12-26T19:34:25Z",
    "url": "https://gulfnews.com/world/mena/iran-backed-iraqi-group-kataeb-hezbollah-claims-responsibility-for-kuwait-attack-1.500796297"
   },
@@ -709,8 +707,8 @@
    "tag": "Conflict",
    "countries": [
     "YE",
-    "SA",
-    "IR"
+    "IR",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
@@ -766,7 +764,7 @@
    "url": "https://shafaq.com/en/Middle-East/Attacks-in-Yemen-and-Saudi-Arabia-kill-10-injure-48"
   },
   {
-   "key": "f3c6d21bcd",
+   "key": "947760b1b6",
    "eventId": "a7b20a3663",
    "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
    "theatre": "hormuz",
@@ -777,23 +775,23 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
-     "Shafaq News"
+     "Investing.com"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
     "speaker": "Iran",
-    "independentCount": 3,
+    "independentCount": 2,
     "label": "Attributed to Iran, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-26T10:19:35Z",
+   "first": "2026-12-26T10:31:44Z",
    "updated": "2026-12-26T16:55:29Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss"
   },
