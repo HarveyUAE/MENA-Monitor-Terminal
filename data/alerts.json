@@ -1,10 +1,193 @@
 {
- "generated": "2026-12-26T11:05:09Z",
+ "generated": "2026-12-26T11:16:04Z",
  "alerts": [
+  {
+   "key": "1e5f381ebc",
+   "eventId": "1e5f381ebc",
+   "title": "Iraq Puts Budget Vote On Hold As Revenue Issues Persist",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:10:59Z",
+   "updated": "2026-12-26T11:10:59Z",
+   "url": "https://www.kurdistan24.net/en/story/962893/iraq-puts-budget-vote-on-hold-as-revenue-issues-persist"
+  },
+  {
+   "key": "77f0f6a3a1",
+   "eventId": "77f0f6a3a1",
+   "title": "Air strikes hit Yemeni capital of Sanaa",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:10:37Z",
+   "updated": "2026-12-26T11:10:37Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/air-strikes-hit-yemeni-capital-sanaa"
+  },
+  {
+   "key": "5955a98d7a",
+   "eventId": "5955a98d7a",
+   "title": "IDF kills two terrorists crossing northern Gaza 'yellow line,' names Palestinian Islamic Jihad man",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T10:36:34Z",
+   "updated": "2026-12-26T11:09:47Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nU2N0VS1kMm9FaTN2QlRrTzFWWjVqMlNjYlJpM19YSmR3VmtqbDBwNXhpV01razMxZG1mYnQ1NkRNbTdwSWdaTUJITDR5M3lHbEJrRUFMWm1mQlNYbFV4TWZackcwcmNjSXJZVGJ3?oc=5"
+  },
+  {
+   "key": "2fed24012f",
+   "eventId": "2fed24012f",
+   "title": "Israeli Fire Kills at Least Four People in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Associated Press"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T11:03:00Z",
+   "updated": "2026-12-26T11:08:59Z",
+   "url": "https://english.aawsat.com/node/5357070"
+  },
+  {
+   "key": "7b2207ec1f",
+   "eventId": "7b2207ec1f",
+   "title": "Netanyahu Calls Fresh Anti-Govt Protest One Week After Violent Clashes",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:04:57Z",
+   "updated": "2026-12-26T11:04:57Z",
+   "url": "https://english.aawsat.com/node/5357069"
+  },
+  {
+   "key": "474d1003cf",
+   "eventId": "474d1003cf",
+   "title": "Kurdish figures meet over Baghdad-Erbil deadlock",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:04:22Z",
+   "updated": "2026-12-26T11:04:22Z",
+   "url": "https://shafaq.com/en/Kurdistan/Kurdish-figures-meet-over-Baghdad-Erbil-deadlock"
+  },
   {
    "key": "b9c2612659",
    "eventId": "0c5d323891",
-   "title": "Middle East war: From Kuwait drone attacks to Hormuz tensions, the latest updates for UAE residents",
+   "title": "Iran-backed Iraqi militia says it struck U.S. base in Kuwait",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
@@ -17,7 +200,7 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
+    "status": "attributed",
     "newsrooms": 30,
     "partisanOnly": false,
     "official": false,
@@ -27,15 +210,16 @@
     ],
     "outlets": 34,
     "origins": 2,
+    "speaker": "Iran-backed Iraqi militia",
     "independentCount": 27,
-    "label": "Corroborated by 27 newsrooms"
+    "label": "Attributed to Iran-backed Iraqi militia, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-26T10:51:49Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
+   "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
   },
   {
    "key": "5707ccd207",
@@ -194,6 +378,36 @@
    "url": "https://www.iranintl.com/en/202612263736"
   },
   {
+   "key": "08cae6a656",
+   "eventId": "08cae6a656",
+   "title": "Clashes erupt in Beirut as Hezbollah protests Lebanon weapons truck ruling",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T10:08:48Z",
+   "updated": "2026-12-26T10:08:48Z",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9lSGk4dnF6bkRjbWt2ZDdKWnd0cUZySnJpTWF4M0hXRVBNZEpSVm53ZlNXSVBtckxDem9KSGpZbkJzTlRSa251N0kzQjlqNFBjUTdSeTVKWlRRN1pU?oc=5"
+  },
+  {
    "key": "fbce59c28e",
    "eventId": "fbce59c28e",
    "title": "UN: Yemen's 2026 Humanitarian Response Plan Records Lowest Funding Level in 11 Years",
@@ -348,36 +562,6 @@
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdVU3M3M5eFZWMmV1eHd4b0huUnRsbDhjU3lkUk1OdTFjY2xJTHA2cUtJV1J0dE1rU0JVVjN6RkgzTVgtcnVOQ2tyUW9yWXlLcTM3VjhrSXVoalplODJHQkYyeTBoMkk3QUdrM05ZenNGYzB3bFVyUUNzTEVKVHZTMHRJbXlscnVQcU5CbjhIMjRkRnB4RThKU3hnLXRHZ2c2UkFucVBRTDNmTERGTktGT0phOE5oZUNlNUZJcjRqOA?oc=5"
   },
   {
-   "key": "08cae6a656",
-   "eventId": "08cae6a656",
-   "title": "Clashes erupt in Beirut as Hezbollah protests Lebanon weapons truck ruling",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T09:33:29Z",
-   "updated": "2026-12-26T09:33:29Z",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9lSGk4dnF6bkRjbWt2ZDdKWnd0cUZySnJpTWF4M0hXRVBNZEpSVm53ZlNXSVBtckxDem9KSGpZbkJzTlRSa251N0kzQjlqNFBjUTdSeTVKWlRRN1pU?oc=5"
-  },
-  {
    "key": "73fcf9d927",
    "eventId": "73fcf9d927",
    "title": "Oman to Hold ‘Smart’ Municipal Elections on Sunday",
@@ -467,36 +651,6 @@
    "first": "2026-12-26T09:24:21Z",
    "updated": "2026-12-26T09:24:21Z",
    "url": "https://www.kurdistan24.net/en/story/962868/qatar-steps-in-to-mediate-erbil-baghdad-budget-standoff"
-  },
-  {
-   "key": "dde5063bd4",
-   "eventId": "dde5063bd4",
-   "title": "UN Warns 900,000 People in Yemen's Taiz Face Severe Drinking Water Shortages",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T09:14:21Z",
-   "updated": "2026-12-26T09:14:21Z",
-   "url": "https://yemenonline.info/special-reports/15001"
   },
   {
    "key": "9c660aaf0e",
@@ -589,6 +743,40 @@
    "first": "2026-12-26T06:12:10Z",
    "updated": "2026-12-26T06:12:10Z",
    "url": "https://www.aa.com.tr/en/middle-east/houthis-report-airstrikes-on-2-red-sea-ports-in-western-yemen/4171477"
+  },
+  {
+   "key": "de3314afdc",
+   "eventId": "de3314afdc",
+   "title": "Middle East war: From Kuwait drone attacks to Hormuz tensions, the latest updates for UAE residents",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IQ",
+    "IR",
+    "KW",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T05:52:57Z",
+   "updated": "2026-12-26T05:52:57Z",
+   "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
   },
   {
    "key": "567c4f1a88",
@@ -745,192 +933,6 @@
    "first": "2026-12-25T15:13:31Z",
    "updated": "2026-12-25T20:43:34Z",
    "url": "https://www.jpost.com/middle-east/article-919365"
-  },
-  {
-   "key": "b792f6c0b3",
-   "eventId": "b792f6c0b3",
-   "title": "Iraq’s Al-Zaidi Reveals Assassination Threats Amid Jurf al-Sakhar Tensions",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "IraqiNews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T13:36:58Z",
-   "updated": "2026-12-25T19:05:13Z",
-   "url": "https://english.aawsat.com/node/5356808"
-  },
-  {
-   "key": "bfabfa44e1",
-   "eventId": "bfabfa44e1",
-   "title": "Iran executed 1,303 people in 2026, 41 over January protests – rights group",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T18:44:00Z",
-   "updated": "2026-12-25T18:44:00Z",
-   "url": "https://www.iranintl.com/en/202612251706"
-  },
-  {
-   "key": "9b23b41a22",
-   "eventId": "9b23b41a22",
-   "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T17:51:58Z",
-   "updated": "2026-12-25T17:51:58Z",
-   "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss"
-  },
-  {
-   "key": "198a6452c8",
-   "eventId": "198a6452c8",
-   "title": "Saudi Arabia intercepts Houthi drone as fighting intensifies in Yemen",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "Yemen Online"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Reported by 6 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T07:57:54Z",
-   "updated": "2026-12-25T17:43:58Z",
-   "url": "https://shafaq.com/en/Middle-East/Saudi-Arabia-intercepts-Houthi-drone-as-fighting-intensifies-in-Yemen"
-  },
-  {
-   "key": "28783212cd",
-   "eventId": "6d39916c6b",
-   "title": "UKMTO: Tanker hit off Saudi Arabia’s Jubail",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "Investing.com"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T15:20:36Z",
-   "updated": "2026-12-25T16:39:57Z",
-   "url": "https://shafaq.com/en/World/UKMTO-Tanker-hit-off-Saudi-Arabia-s-Jubail"
-  },
-  {
-   "key": "68401883e3",
-   "eventId": "68401883e3",
-   "title": "Iraqi PM says ‘some parties’ considering assassinating him",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iraqi PM",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T15:44:37Z",
-   "updated": "2026-12-25T15:44:37Z",
-   "url": "https://www.newarab.com/news/iraqi-pm-says-some-parties-considering-assassinating-him"
   }
  ]
 }
