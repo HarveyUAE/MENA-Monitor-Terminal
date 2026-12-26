@@ -3592,6 +3592,8 @@ a.rd-pill:is(:hover, :focus-visible), .rd-pill:has(a:is(:hover, :focus-visible))
 .rd-tl-src { margin: 0; font-size: var(--fs-sm); line-height: 1.35; }
 .rd-tl-src strong { font-weight: 600; color: var(--ink); }
 .rd-tl-kind { color: var(--ink); }
+.rd-timeline .rd-tl-step { margin: 0 0 2px; font-size: var(--fs-sm); font-weight: 700; line-height: 1.35; color: var(--ink); }
+.rd-timeline .rd-tl-note { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--mute); }
 .rd-tl-title, .rd-tl-meta, .rd-tl-more { margin: 2px 0 0; }
 .rd-tl-title { font-size: var(--fs-md); line-height: 1.35; }
 .rd-tl-meta, .rd-tl-more { font-size: var(--fs-sm); color: var(--mute); }

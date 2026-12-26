@@ -45,17 +45,27 @@ for (const scheme of ["dark", "light"]) {
     await page.addScriptTag({ path: AXE.pathname });
 
     // ---- Stories ----
-    // On phones the bottom tab bar is fixed, so the story row that happens to sit at the screen's lower edge is partly
-    // under it; that row is reachable by scrolling. Measure with the page at the top and leave out only that row.
-    await page.evaluate(() => {
-      scrollTo(0, 0);
-      const bar = document.querySelector("#mobileNav:not([hidden]), .mobile-nav");
-      const edge = bar && getComputedStyle(bar).position === "fixed" ? bar.getBoundingClientRect().top : innerHeight;
-      for (const row of document.querySelectorAll("#feed > li"))
-        if (row.getBoundingClientRect().bottom > edge) row.setAttribute("data-under-nav", "");
-    });
-    await axe(page, L("Stories"));
-    await page.evaluate(() => document.querySelectorAll("[data-under-nav]").forEach(el => el.removeAttribute("data-under-nav")));
+    // On phones the bottom tab bar is fixed, so the row that happens to sit at the screen's lower edge is partly under it;
+    // that row is reachable by scrolling. Measure with the page at the top and leave out only the rows the bar covers.
+    // Rows off screen have a placeholder height (content-visibility), so their buttons seem to lie under the next row.
+    // Give every row its real height first, or the check measures a layout nobody sees.
+    await page.addStyleTag({ content: "#feed > li { content-visibility: visible !important; }" });
+    const axeFromTop = async label => {
+      const skipped = await page.evaluate(() => {
+        scrollTo(0, 0);
+        const bar = document.querySelector("#mobileNav:not([hidden]), .mobile-nav");
+        const box = bar && getComputedStyle(bar).position === "fixed" && bar.offsetHeight ? bar.getBoundingClientRect() : null;
+        for (const row of box ? document.querySelectorAll("#feed > li") : []) {
+          const { top, bottom } = row.getBoundingClientRect();
+          if (bottom > box.top && top < box.bottom) row.setAttribute("data-under-nav", "");
+        }
+        return document.querySelectorAll("#feed > [data-under-nav]").length;
+      });
+      assert.ok(skipped <= 3, `${label}: ${skipped} rows left out of the touch-size check, only those under the tab bar may be`);
+      await axe(page, label);
+      await page.evaluate(() => document.querySelectorAll("[data-under-nav]").forEach(el => el.removeAttribute("data-under-nav")));
+    };
+    await axeFromTop(L("Stories"));
     assert.equal(await page.locator('[data-view="wires"]:not([hidden]) h1').count(), 1, "one h1");
     assert.equal(await page.getAttribute("#feed", "role"), "feed");
     const badge = page.locator('[data-nav-badge="news"]');
@@ -120,7 +130,7 @@ for (const scheme of ["dark", "light"]) {
     // ---- Wire ----
     await page.goto(new URL("#wires/wire", base).href);
     await page.waitForSelector("#feed > .sc");
-    await axe(page, L("Wire"));
+    await axeFromTop(L("Wire"));     // the same bar covers a row here
 
     // ---- Today ----
     await page.goto(new URL("#overview", base).href);

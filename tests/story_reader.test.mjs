@@ -32,8 +32,7 @@ test("collector milestones (kind, delta) mark their reports and one report is fi
   assert.equal(all[2].kind, "number-change");
   assert.equal(all[2].delta, "casualties 2 to 4");
   const html = SR.timelineHtml(model, h);
-  assert.match(html, /Figure changed/);
-  assert.match(html, /casualties 2 to 4/);
+  assert.match(html, /class="rd-tl-step">Casualties 2 to 4</);
   assert.doesNotMatch(html, /data-rd-tl=/, "a short list is shown whole");
   assert.ok(html.indexOf("Report 1") < html.indexOf("Report 3") && html.indexOf("Report 3") < html.indexOf("Report 4"));
 });
@@ -47,6 +46,30 @@ test("a long list opens on its key reports and offers the rest", () => {
   assert.match(html, /6 more reports follow/);
   assert.match(html, /class="rd-activity"/);
   for (const row of sources) assert.ok(html.includes(row.url), row.url);
+});
+
+test("a long story opens on its key events, each named by what it added", () => {
+  const sources = Array.from({length:9}, (_, i) => src(i + 1, `2026-12-16T${String(i + 8).padStart(2, "0")}:00:00Z`));
+  const mark = (n, kind, delta) => ({ url: `https://e.test/${n}`, kind, ...(delta ? { delta } : {}) });
+  const model = { sources, event: { timeline: [mark(1, "first"), mark(2, "confirmation"), mark(4, "development", "Envoys sent"),
+    mark(6, "confirmation", "Denial"), mark(7, "number-change", "deaths 3 to 5"), mark(9, "update")] } };
+  const all = SR.milestones(model);
+  assert.deepEqual(all.filter(e => e.milestone).map(e => e.order), [0, 3, 5, 6], "a second newsroom that adds nothing and the latest report are no events");
+  const html = SR.timelineHtml(model, h);
+  assert.match(html, /Key events \(4\)/);
+  assert.match(html, /All \(9\)/);
+  for (const label of ["First report", "Envoys sent", "Denial", "Deaths 3 to 5"]) assert.ok(html.includes(`class="rd-tl-step">${label}<`), label);
+  assert.match(html, /automatic and can be wrong\. They confirm nothing/);
+  assert.match(html, /Second newsroom/, "still marked in the full list");
+  assert.equal(all.reduce((n, e) => n + (e.after || 0), 0), 5, "every other report is counted under a step");
+  assert.doesNotMatch(SR.timelineHtml({ sources }, h), /rd-tl-step|automatic and can be wrong/, "no steps, no labels");
+});
+
+test("the first report is the one that began this event, not an older one about something else", () => {
+  const sources = Array.from({length:7}, (_, i) => src(i + 1, `2026-12-16T${String(i + 8).padStart(2, "0")}:00:00Z`));
+  const all = SR.milestones({ sources, event: { timeline: [{ url: "https://e.test/1", kind: "update" }, { url: "https://e.test/3", kind: "first" }, { url: "https://e.test/5", kind: "development", delta: "Denial" }] } });
+  assert.deepEqual(all.filter(e => e.milestone).map(e => [e.order, e.kind]), [[2, "first"], [4, "development"]]);
+  assert.equal(SR.milestones({ sources })[0].kind, "first", "a feed without marks starts at its oldest report");
 });
 
 test("a single report gets no toggle or milestone label", () => {

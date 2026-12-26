@@ -19,6 +19,7 @@ from maritime_incidents import location_conflict
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 import claims  # noqa: E402
+import key_events  # noqa: E402
 import news_index  # noqa: E402
 from theatre_merge import retire  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
@@ -1982,6 +1983,7 @@ GCC_RANK_FACTOR = 1.15
 # The terminal's readers follow what moves Gulf and MENA risk and markets: deal teams, risk analysts, energy and
 # shipping desks. An event is "material" for them when it is one of the kinds below and is well sourced. Material
 # events rank higher on Today and are listed in "What changed". Like the GCC nudge, this never admits an item.
+STALE_STEP = 12    # hours: the most a story loses, on top of its age, for reports that add nothing (build_events)
 MATERIAL_RANK_FACTOR = 1.3
 # Rate decisions that move Gulf funding costs: GCC banks, the Fed (the anchor for the pegs) and the larger regional banks.
 RATE_SUBJECTS = GCC_STATES | {"US", "EG", "JO", "TR", "IL", "MA"}
@@ -2307,58 +2309,13 @@ STATEMENT_ONLY = re.compile(r"\b(?:condemns?|condemned|denounces?|deplores?|welc
 ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
 
 
-# What can be new in a headline about a known event. A condemnation, or the same claim from another outlet, adds none of these.
-FACT_WORDS = (
-    ("toll", re.compile(r"\b(?:kill\w*|dead|deaths?|dies|died)\b", re.I)), ("wounded", re.compile(r"\b(?:wound\w*|injur\w*)\b", re.I)),
-    ("missing", re.compile(r"\bmissing\b", re.I)), ("sunk", re.compile(r"\b(?:sinks?|sank|sunk|capsiz\w*)\b", re.I)),
-    ("claimed", re.compile(r"\b(?:claims?|claimed|admits?) (?:\w+ ){0,3}(?:attacks?|strikes?|responsib\w*|drones?)\b|\bconfirms? it\b", re.I)),
-    ("blamed", re.compile(r"\b(?:blames?|blamed|accuses?|accused|launched (?:from|by))\b", re.I)),
-    ("denied", re.compile(r"\b(?:den(?:y|ies|ied)|retract\w*|correct(?:s|ed|ion))\b", re.I)),
-    ("answered", re.compile(r"\b(?:retaliat\w*|respond(?:s|ed) with|strikes back|launches (?:strikes|raids))\b", re.I)),
-    ("closed", re.compile(r"\b(?:clos(?:es|ed|ure)|shut(?:s|down)?|suspend\w*|halt(?:s|ed)?|evacuat\w*)\b", re.I)),
-    ("reopened", re.compile(r"\b(?:reopen\w*|resum\w+|restor\w+)\b", re.I)),
-    ("truce", re.compile(r"\b(?:ceasefire|truce|agreement|deal)\b", re.I)), ("arrested", re.compile(r"\b(?:arrest\w*|detain\w*|seiz\w*)\b", re.I)),
-)
+def last_step(members, headline=""):
+    """The report that last moved the event on (key_events.py). `members` is in time order. The first report always counts."""
+    return members[key_events.developments(members, headline)[-1][0]]
 
 
-ANOTHER_ATTACK = re.compile(r"\b(second|third|fourth|another|fresh|new|renewed)\s+(?:\w+\s+){0,2}(?:attacks?|strikes?|airstrikes?|waves?|barrages?|drones?|missiles?|raids?|tankers?|ships?|vessels?)\b", re.I)
-# A figure is news when it counts one of these. "Two identical letters" and "a two-day visit" count neither people, weapons nor ships.
-COUNTED = (("toll", r"killed|dead|die[sd]?|dying|deaths?|slain|martyred"), ("wounded", r"wounded|injured|hurt|injuries"), ("missing", r"missing"),
-           ("weapon", r"drones?|missiles?|rockets?|mines?"), ("ship", r"tankers?|ships?|vessels?|freighters?|carriers?"))
-
-
-def counted(title):
-    """The figures in a headline with what they count: {"toll:5", "weapon:12"}."""
-    # A date is not a figure: "24 December drone attack".
-    plain = re.sub(r"\b\d{1,2}(?:st|nd|rd|th)?[ -](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b[Dd]ay \d+", " ", title)
-    found = {f"toll:{int(n.replace(',', ''))}" for m in CASUALTY_COUNT.finditer(plain) for n in m.groups() if n}
-    found |= {f"toll:{int(n.replace(',', ''))}" for n in re.findall(r"\btoll\b\D{0,60}?(\d[\d,]*)", plain, re.I)}
-    value = lambda n: WORD_NUMBERS.get(n) or int(n.replace(",", ""))
-    for m in re.finditer(r"\b(kill|injur|wound)\w*\s+(?:at least |more than |nearly |about |around )?(\d[\d,]*|" + "|".join(WORD_NUMBERS) + r")\b", plain.lower()):
-        found.add(f"{'toll' if m[1] == 'kill' else 'wounded'}:{value(m[2])}")
-    number = r"(?<![\w.])(\d[\d,]*|" + "|".join(WORD_NUMBERS) + r")(?![\w.]*\d)"
-    for m in re.finditer(number + r"((?:[ -][a-z'-]+){1,4})", plain.lower()):
-        for word in m[2].split():   # the first thing counted after the figure
-            kind = next((name for name, words in COUNTED if re.fullmatch(words, word)), None)
-            if kind:
-                found.add(f"{kind}:{value(m[1])}")
-                break
-    return found
-
-
-def new_fact_at(members):
-    """When a report last added something to the event: a count of people, weapons or ships, another attack, or a kind of fact that no
-    earlier headline had. `members` is in time order. The first report always counts."""
-    known, at = set(), members[0]["t"]
-    for m in members:
-        title = m.get("title", "")
-        if STATEMENT_ONLY.search(title):
-            continue
-        facts = counted(title) | {name for name, rule in FACT_WORDS if rule.search(title)} | {f"again:{a[1].lower()}" for a in ANOTHER_ATTACK.finditer(title)}
-        if facts - known:
-            known |= facts
-            at = max(at, m["t"])
-    return at
+def new_fact_at(members, headline=""):
+    return last_step(members, headline)["t"]
 
 
 # Spelled-out tolls ("Thirteen people die", "dozens killed") count like figures.
@@ -2956,7 +2913,7 @@ def mark_roles(lead, members):
 
 
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
-    """Top clusters by rank = severity x source diversity x recency x best grade."""
+    """Top clusters by rank = severity x source diversity x freshness (newest report and last development) x best grade."""
     gn = " (via Google News)"
     events = []
     clusters_by_key = {}
@@ -3015,7 +2972,13 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             if diversity >= 2 and age_h < 18:
                 floor = 4 if profile["stage"] == "reported-result" else 3.5
                 weight = max(weight, floor if profile["type"] != "rate-decision" else floor - 1)
-        score = weight * (1 + 0.5 * math.log2(min(5, diversity or 1))) * (0.5 ** (age_h / 24)) * grade_factor
+        # Freshness is halfway between the newest report and the last thing that happened. By the newest report alone, a story that
+        # outlets only repeat stays on top; by the last event alone, any lone new article passes a story everyone is covering. The
+        # gap counts for at most STALE_STEP hours, because the detector misses some steps. An article with no news in it gets it all.
+        step = last_step(members, lead.get("title", ""))
+        gap_h = (last - step["_ts"]).total_seconds() / 3600 if not all(map(key_events.skipped, members)) else STALE_STEP
+        fact_h = age_h + min(max(gap_h, 0), STALE_STEP)
+        score = weight * (1 + 0.5 * math.log2(min(5, diversity or 1))) * (0.5 ** ((age_h + fact_h) / 48)) * grade_factor
         if not eligible_leads:
             score *= 0.35
         tally = lambda f: [k for k, _ in sorted(
@@ -3057,7 +3020,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "severity": sev,
             "first": members[0]["t"],
             "last": members[-1]["t"],
-            "newFactAt": new_fact_at(members),
+            "newFactAt": step["t"],
             "size": len(members),
             "grades": mix,
             "gradeMix": " · ".join(f"{n}×{g}" for g, n in mix.items()),

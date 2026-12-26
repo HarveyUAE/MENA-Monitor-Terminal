@@ -1,0 +1,226 @@
+"""What counts as a step in a story, and what only repeats it."""
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import claims as C
+import fetch_feeds as F
+import key_events as K
+import news_index as N
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def rows(*titles):
+    start = datetime(2026, 12, 20, tzinfo=timezone.utc)
+    return [{"title": t, "t": (start + timedelta(hours=i)).isoformat().replace("+00:00", "Z"), "url": f"https://e.test/{i}", "source": f"Paper {i}", "label": "wire"}
+            for i, t in enumerate(titles)]
+
+
+def added(*titles, headline=""):
+    return [(i, label) for i, kind, label in K.developments(rows(*titles), headline) if kind != "first"]
+
+
+def test_diplomacy_and_politics_move_a_story():
+    assert added("Oil tanker attacked off Basra", "Tanker attacked near Iraq's Basra port", "Iraq to send delegation to Iran over tanker attack",
+                 "Iraqi delegation arrives in Tehran", "Iraq and Iran agree to joint patrols after tanker attack") == [
+        (2, "Envoys sent"), (3, "Arrival"), (4, "Agreement")]
+
+
+def test_a_late_report_of_an_earlier_step_is_not_new():
+    assert added("Trump and Eisenkot to discuss Iran", "Eisenkot meets Trump in Florida", "Eisenkot arrives at Mar-a-Lago for meeting with Trump") == [(1, "Talks held")]
+
+
+def test_a_toll_moves_a_story_only_when_it_rises():
+    assert added("Israeli strike kills 3 in Gaza", "Three killed in Israeli strike on Gaza", "Israeli strikes kill five in Gaza", "Israeli strike kills 4 in Gaza") == [(2, "deaths 3 to 5")]
+    assert added("Israeli strike kills peacekeepers", "UN probe urged into Israeli fire that killed four peacekeepers") == []
+    assert added("Hezbollah chief gives speech", "Hezbollah chief says 10,000 killed by Israel") == []
+
+
+def test_a_repeat_a_condemnation_and_a_round_up_add_nothing():
+    lead = "Drones hit oil tanker off Basra"
+    for title in ("Oil tanker hit by drones off Iraq's Basra", "Saudi Arabia condemns drone attack on tanker off Basra", "Middle East latest: tanker hit off Basra, talks held in Doha",
+                  "Why the tanker attack off Basra matters", "Iran could close Strait of Hormuz after tanker attack"):
+        assert added(lead, title) == [], title
+
+
+def test_what_did_not_happen_is_no_step():
+    assert added("Eisenkot arrives for Trump meeting", "Trump didn't press for withdrawal from Syria, Eisenkot says") == []
+    assert added("Trump and Eisenkot to discuss Iran", "Eisenkot to meet Trump in Florida") == []
+    assert all(label != "Another attack" for _, label in added("Trump meets Eisenkot", "Trump has 'no immediate plan' for new strikes on Iran"))
+
+
+def test_a_report_from_elsewhere_is_no_step_in_the_story():
+    talks = "Trump, Israel's Eisenkot to meet for first time, with Iran and Gaza on agenda"
+    assert added(talks, "Israeli Strikes Kill Six in Gaza Ahead of Eisenkot-Trump Talks", headline=talks) == []
+    lebanon = "Israeli strike kills two in southern Lebanon"
+    found = K.developments(rows("Israeli strike in central Gaza kills three", lebanon, "Israeli strike kills two in south Lebanon"), lebanon)
+    assert found == [(1, "first", "First report")], "the story starts with its own first report"
+
+
+def test_the_benchmark():
+    hit = missed = wrong = 0
+    for story in json.loads((ROOT / "tests/fixtures/key-events-benchmark.json").read_text())["stories"]:
+        found = K.developments(story["reports"], story["headline"])
+        steps, first = {i for i, kind, _ in found if kind != "first"}, {i for i, kind, _ in found if kind == "first"}
+        for i, row in enumerate(story["reports"]):
+            if i in first:      # shown, as "First report"
+                continue
+            hit += row.get("step") == "yes" and i in steps
+            missed += row.get("step") == "yes" and i not in steps
+            wrong += row.get("step", "no") == "no" and i in steps
+    assert hit / (hit + missed) >= .78 and hit / (hit + wrong) >= .9, (hit, missed, wrong)
+
+
+def test_the_timeline_names_each_step():
+    members = rows("Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra, sources say", "Iran denies role in Basra tanker attack")
+    marks = N.milestones(members, members[0]["title"])
+    assert [marks[m["url"]] for m in members] == [("first", ""), ("confirmation", ""), ("development", "Denial")]
+
+
+def test_a_figure_is_people_not_an_age_a_date_or_no_one():
+    for title, told in {
+        "No one killed in drone attack on Kuwait airport": {}, "Palestinian man, 34, killed in Israeli strike": {}, "Israeli strike kills 2-year-old girl in Gaza": {},
+        "Drone hits two days after strike killed general": {}, "Thirty-five killed in strike on Sanaa": {"deaths": 35}, "Iran arrests 30, four killed": {"deaths": 4},
+        "Twenty-nine police wounded as protests turn violent": {"injured": 29}, "Yemeni forces say nearly 1,000 Houthis killed": {"deaths": 1000},
+        "1 Filipino killed, 2 others injured in port attack": {"deaths": 1, "injured": 2}, "Israel kills six more in Gaza as death toll reaches 74,968": {"deaths": 6},
+    }.items():
+        assert N.stated_counts(title) == told, title
+    for title in ("Militia commander, 3 Iranians killed in Iraq", "Strike kills three Iranians and militia commander", "Strike kills nurse, 5 others", "Five soldiers and a child killed"):
+        assert "deaths" not in N.stated_counts(title), f"{title}: the figure leaves someone out"
+    assert N.stated_counts("Two hundred killed in quake") == {"deaths": 200}
+    assert added("Three injured on tanker off Oman", "One killed, four injured in Oman tanker incident") == [(1, "Deaths: 1")], "first deaths before more injured"
+    assert added("Dozens injured in Tel Aviv protests", "More than 40 police injured in Tel Aviv protests") == []
+    assert added("Protests in Tel Aviv", "More than 40 police wounded in Tel Aviv protests", "43 police wounded in Tel Aviv protests") == [(1, "Injured: 40")]
+    assert added("Nine killed in Gaza strike", "Gaza death toll rises to 74,956") == []
+
+
+def test_a_toll_that_jumps_is_news():
+    quake = "Earthquake kills 20 in western Iran"
+    assert added(quake, "Iran earthquake kills at least 20", "Iran earthquake death toll rises to 300") == [(2, "deaths 20 to 300")]
+    assert added("Quake kills 90 in Iran", "Iran quake death toll climbs to 2,000") == [(1, "deaths 90 to 2000")]
+    assert added("Earthquake hits Iran", "Iran earthquake kills 2,000") == [(1, "Deaths: 2000")]
+    assert C.role(quake, "Iran earthquake death toll rises to 40") == "carries", "a higher toll confirms the lower one"
+    assert C.role(quake, "Strike kills 40 in Yemen") != "carries"
+    assert added("Strike in Iraq kills three Iranians and militia commander", "Three Iranians killed in drone strike in Iraq") == [], "four were named already"
+    assert added("Strike hits Taiz", "Strike kills 3 people and wounds 5 children in Taiz") == [(1, "Deaths: 3")]
+
+
+def test_a_running_total_or_the_wounded_are_not_this_toll():
+    taiz = "Children among 21 civilians killed in Houthi attacks on Yemen's Taiz"
+    assert added(taiz, "Houthi attacks kill 214 civilians in Yemen's Taiz since August") == []
+    assert added("Israeli strikes kill 104 in Gaza", "Gaza Death Toll Rises to 74,956 Since Start of Israeli Offensive") == []
+    assert C.role("Strike on Taiz kills 21", "Taiz death toll rises to 214 this year") != "carries"
+    assert added("Strike on Gaza tent kills child, 22 wounded", "Gaza tent strike kills 9") == [(1, "Deaths: 9")]
+    assert N.named_dead("Blast kills officer, 3 injured") == 0
+    assert N.stated_counts("Strikes kill 11 including three children and a woman") == {"deaths": 11}
+    assert added("US accuses Iran of tanker attack", "Iran accused of attacking tanker") == [], "no second accuser is named"
+
+
+def test_only_what_is_denied_is_no_step():
+    for first, then, label in (
+        ("Gaza ceasefire plan announced", "Gaza ceasefire plan rejected by Hamas", "Rejection"), ("Officials meet in Baghdad", "Assassination attempt foiled in Baghdad", "Plot foiled"),
+        ("OPEC weighs output plan", "OPEC output plan approved", "Decision or vote"), ("Sirens in Kuwait", "No casualties as Kuwait intercepts drones", "Drones intercepted"),
+        ("Tanker hit off Oman", "Iran accused of attacking tanker off Oman", "Blame assigned"),
+    ):
+        assert added(first, then) == [(1, label)], then
+
+
+def test_a_label_says_no_more_than_the_headline():
+    def labels(title, first="Tension in the Gulf region", **row):
+        return [label for _, label in added(first, title)]
+    for title, wrong in {
+        "Knesset to probe claims of Iran strike": "Claim of responsibility", "Iran dismisses claims of attack on Kuwait": "Claim of responsibility",
+        "Iran to refer UAE to UN over official's claim on strikes": "Claim of responsibility", "Freshly-ousted Netanyahu attacks new government": "Resignation or removal",
+        "Oil steadies with Trump-Eisenkot meet in focus": "Talks held", "Gaza death toll passes 70,000": "Decision or vote", "Iran closes in on nuclear deal": "Closure or disruption",
+        "Saudi stock index closes lower": "Closure or disruption", "Ballistic missile lands near Kuwait City": "Arrival", "Basra official: tanker attacks not traced to Iraq": "Blame assigned",
+        "Coalition rejects claims it ordered evacuation of schools": "Evacuation call", "Beirut blast arrests are a test Lebanon can't fail": "Arrests or seizure",
+        "Lebanon charges 50 over blast, Hezbollah not blamed": "Blame assigned", "Ship accused of trying to breach Hormuz blockade seized": "Blame assigned",
+        "Israeli gunfire kills woman in Gaza": "Clashes", "Stock market closes slightly lower": "Closure or disruption", "Nepal demands to probe attack": "Investigation",
+        "PM challenges Hezbollah to seek referendum": "Account disputed", "Kuwait air defences responding to drones": "Drones intercepted",
+        "Iran says no serious ceasefire talks with US under way": "Talks held", "Judge halts bid to expel refugees": "Expulsion",
+    }.items():
+        assert wrong not in labels(title), title
+    assert labels("Iran shoots down second US drone over Hormuz", "Iran shoots down US drone over Hormuz") == ["Another interception"]
+    assert labels("Coalition targets Houthi assets, takes action against three vessels", "Coalition strikes ship at Houthi port") == []
+    assert labels("Iran dismisses claims of attack on Kuwait") == ["Denial"]
+    ships = "Tanker catches fire in Strait of Hormuz"
+    assert labels("Two more tankers hit mines in Strait of Hormuz", ships) == ["Another incident"]
+    assert labels("Drones hit second tanker in Strait of Hormuz", ships) == ["Another attack"]
+
+
+def test_the_same_second_incident_told_twice_is_one_step():
+    members = rows("Tanker explodes in Strait of Hormuz", "Two more tankers explode in Strait of Hormuz", "2 more oil tankers rocked by explosions in Hormuz")
+    members[2]["t"] = "2026-12-20T01:11:00Z"
+    assert [i for i, kind, _ in K.developments(members) if kind != "first"] == [1]
+    members[2]["t"] = "2026-12-20T14:00:00Z"
+    assert [i for i, kind, _ in K.developments(members) if kind != "first"] == [1, 2]
+    assert added("Tanker explodes in Hormuz", "Two more tankers explode in Hormuz", "Three more tankers catch fire in Hormuz") == [(1, "Another incident"), (2, "Another incident")]
+
+
+def test_a_new_accuser_is_a_step_and_a_suspected_attacker_is_not_yet_blame():
+    assert added("Suspected US strike kills militia commander in Iraq", "Kataib Hezbollah blames US, Israel for strike in Iraq", "Iran accuses US of strike in Iraq") == [
+        (1, "Blame assigned"), (2, "Blame assigned")]
+
+
+def test_the_same_news_in_other_words_is_no_step():
+    assert added("Saudi forces down missile as Houthis claim hits on energy sites", "Saudi-led coalition intercepts Houthi missile as group claims attacks on energy sites") == []
+    assert added("Iran attacks Qatari LNG carrier, Qatar says", "Qatar accuses Iran of attack on LNG carrier") == []
+    assert added("Iran fires missiles at Israel", "Israel intercepts Iranian missiles") == [(1, "Missile intercepted")], "another side acts"
+    assert added("Kataib Hezbollah blames US for Iraq strike", "Iran blames US for Iraq strike") == [(1, "Blame assigned")], "another side accuses"
+    assert added("Jordan sentences nine over church attack", "Jordan executes nine over church attack") == [(1, "Execution")], "an act counts, however short the headline"
+
+
+def test_other_kinds_of_step():
+    for first, then, label in (
+        ("Jordan sentences nine over church attack", "Jordan executes nine over church attack", "Execution"), ("Truce agreed in Gaza", "Gaza ceasefire takes effect", "Truce or pause"),
+        ("Houthi drone hits Jeddah plant", "Saudi Arabia intercepts Houthi missile over Jeddah", "Missile intercepted"), ("Iran and Australia in row", "Australia expels Iranian ambassador", "Expulsion"),
+        ("Houthis strike power station in Jazan", "Houthis attack second power station in Jazan", "Another attack"),
+        ("Houthis strike power station in Jazan", "Houthis claim attacks on 3 power stations in Jazan", "3 sites reported hit"),
+    ):
+        assert added(first, then) == [(1, label)], then
+
+
+def test_one_speaker_is_not_two_events():
+    assert added("Strike in Iraq hits car", "IRGC says four Iranians killed in Iraq strike, vows 'harsh' response to US") == [(1, "Deaths: 4")]
+    assert added("Israeli strike hits Gaza", "Israeli strike kills 4 in Gaza; Houthis threaten Saudi ports") == [(1, "Deaths: 4")]
+
+
+def test_the_timeline_starts_at_the_event_and_stays_short():
+    lebanon = "Israeli strike kills two in southern Lebanon"
+    members = rows("Israeli strike in central Gaza kills three", lebanon)
+    assert [kind for kind, _ in N.milestones(members, lebanon).values()] == ["update", "first"]
+    long = rows("Strike hits Sanaa", *(f"Strike on Sanaa kills {n}" for n in range(3, 15)))
+    timeline = N.milestone_timeline({"title": long[0]["title"], "timeline": []}, long)
+    assert len(timeline) == N.MAX_TIMELINE and timeline[0]["kind"] == "first" and timeline[-1]["delta"] == "deaths 13 to 14"
+    fixed = rows("Strike hits Sanaa", "Correction: strike on Sanaa killed five")
+    assert N.milestones(fixed)[fixed[1]["url"]] == ("correction", "Deaths: 5")
+
+
+def test_a_story_that_is_only_repeated_sinks():
+    now = datetime(2026, 12, 21, tzinfo=timezone.utc)
+    def story(titles, hours, theatre, key):
+        return {"members": [{"title": t, "t": (now - timedelta(hours=h)).isoformat().replace("+00:00", "Z"), "_ts": now - timedelta(hours=h), "url": f"https://{key}.test/{h}",
+                             "source": f"{key} {h}", "label": "wire", "grade": "A1", "severity": 4, "theatre": theatre, "tag": "Security", "eventKey": key, "countries": ["IQ"]}
+                            for t, h in zip(titles, hours)], "identity": None}
+    repeated = story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra", "Oil tanker attacked near Basra"], [20, 10, 1], "gulf", "a")
+    moving = story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra", "Attack on oil tanker off Basra kills two"], [20, 10, 1], "gulf", "b")
+    a, b = (F.build_events([c], now)[0] for c in (repeated, moving))
+    assert a["newFactAt"] < b["newFactAt"] and a["score"] < b["score"]
+    denied = F.build_events([story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra", "Iran denies role in Basra tanker attack"], [20, 10, 1], "gulf", "g")], now)[0]
+    assert denied["newFactAt"] == b["newFactAt"], "a denial is a step, though it adds no newsroom to the count"
+    day = story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra"], [20, 2], "gulf", "c")
+    older = story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra"], [60, 2], "gulf", "d")
+    a, b = (F.build_events([c], now)[0] for c in (day, older))
+    assert a["score"] == b["score"], "the penalty stops at twelve hours, because a step can be missed"
+    feature, report = (F.build_events([story([t], [5], "gulf", k)], now)[0] for t, k in (("The 12 hours of terror on a tanker off Basra", "e"), ("Oil tanker attacked off Basra", "f")))
+    assert feature["score"] < report["score"], "an article with no news in it is not fresh news"
+
+
+def test_an_odd_date_does_not_stop_the_run():
+    now = datetime(2026, 12, 21, tzinfo=timezone.utc)
+    for t in ("2026-12-20T10:00:00", "2026-12-20", "Sun, 20 Dec 2026 10:00:00 GMT", ""):
+        assert K.developments([{"title": "Oil tanker attacked off Basra", "t": t}, {"title": "Another tanker attacked off Basra", "t": t}])
+        row = {"title": "Oil tanker attacked off Basra", "t": t, "_ts": now - timedelta(hours=9), "url": "https://e.test/1", "source": "Paper", "label": "wire", "grade": "A1", "severity": 4,
+               "theatre": "gulf", "tag": "Security", "eventKey": "x", "countries": ["IQ"]}
+        assert F.build_events([{"members": [row], "identity": None}], now)
