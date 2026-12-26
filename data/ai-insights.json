@@ -1,26 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T16:30:41Z",
- "expiresAt": "2026-12-26T19:30:41Z",
+ "generatedAt": "2026-12-26T18:30:38Z",
+ "expiresAt": "2026-12-26T21:30:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Beirut access disruption and Iraq’s alert test regional security",
+   "headline": "Yemen and Riyadh incidents keep regional security in focus",
    "what": {
-    "text": "Al Jazeera reported that on 26 December Hezbollah supporters blocked roads to Beirut airport as protests resumed.",
+    "text": "Asharq reports Yemen’s government said a Houthi drone strike on a school in Taiz killed seven and wounded 60; Gulf News reports the UAE condemned a Houthi attack on Riyadh that killed two.",
     "refs": [
+     1,
      0
     ]
    },
    "why": {
-    "text": "If Beirut roadblocks persist, airport access may stay disrupted; separately, The Jerusalem Post reported Iraq raised its alert on 26 December amid Kataib Hezbollah tensions, potentially adding security demands.",
+    "text": "If the incidents prompt further cross-border retaliation or tighter security measures, civilian risk and regional disruption could rise; neither report establishes a link between them.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "Further Beirut airport-road access reports and any new Iraqi security notice would test whether disruption lasts; neither is stated as scheduled.",
+    "text": "Further Saudi or Yemeni official attribution, or an announced security response, would test whether either incident prompts wider measures.",
     "refs": [
      0,
      1
@@ -28,24 +29,23 @@
    }
   },
   "markets": {
-   "headline": "Iraq budget delay keeps fiscal approval in focus",
+   "headline": "Hormuz tanker claim puts shipping exposure in focus",
    "what": {
-    "text": "Rudaw reported on 26 December that Iraq’s cabinet delayed the 2027 budget vote for a third time amid disputes with Erbil.",
+    "text": "Al Jazeera reports Iran’s navy said a tanker caught fire after hitting a mine in the Strait of Hormuz.",
     "refs": [
-     2
-    ]
-   },
-   "why": {
-    "text": "If the Erbil dispute keeps approval on hold, uncertainty over Iraq’s spending and revenue allocations could persist; Shafaq separately linked the delay to a Qatari diplomatic push.",
-    "refs": [
-     2,
      3
     ]
    },
-   "watch": {
-    "text": "A next budget vote or a public Baghdad-Erbil agreement would test whether the fiscal impasse is easing; the reports do not say either is scheduled.",
+   "why": {
+    "text": "If the claim is confirmed and prompts precautionary rerouting, shipping and energy flows could face disruption; Mehr separately reports a fire at Iraq’s Baiji oil refinery, with no operational impact specified.",
     "refs": [
-     2,
+     3,
+     2
+    ]
+   },
+   "watch": {
+    "text": "A further Iranian navy update or an official vessel-status or route notice would test the tanker claim and whether shipping is affected.",
+    "refs": [
      3
     ]
    }
@@ -53,28 +53,28 @@
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-block-beirut-airport-road-as-protests-resume?traffic_source=rss",
-   "title": "Hezbollah supporters block Beirut airport road as protests resume",
+   "url": "https://gulfnews.com/uae/uae-strongly-condemns-houthi-attack-on-riyadh-that-killed-two-1.500796994",
+   "title": "UAE strongly condemns Houthi attack on Riyadh that killed two",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-26T17:58:37Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5357172",
+   "title": "Seven Killed, 60 Wounded in Houthi Drone Strike on School in Yemen’s Taiz, Govt Says",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-26T17:35:09Z"
+  },
+  {
+   "url": "https://en.mehrnews.com/news/250371/Big-fire-breaks-out-at-Baiji-oil-refinery-in-northern-Iraq",
+   "title": "Big fire breaks out at Baiji oil refinery in northern Iraq",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-26T17:33:12Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+   "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-26T15:42:01Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1DU2Frb1l2T1I0Q3dLRWFMZ2VHSmR6bHVObUtPUXl5bnRGRGFHS0N0clBsV3lyb1N2dWZoWGs1ckt0cTUxM21sa1NXa01NY2dwMjc3Zk9jN2lXUTAw?oc=5",
-   "title": "Iraq raises alert to highest level amid rising tensions with Kataib Hezbollah",
-   "publisher": "The Jerusalem Post (via Google News)",
-   "publishedAt": "2026-12-26T15:32:01Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPS3hCSzN0dE5odjZGS3VValFWR1FkQXFXSmt0ZndWMjhXV19QWEJoX01rVkZWSjF6R0lzME9yZjdtUHM2RklOSmZQbHJrNnlyemdFcl9GSmFhWWVqei01cTBhQWxrZk90a0NaUnlEMDRWR0oxUUlvU21INW0xNmFJRlQtaDUzVlZCNWZZU1dEbVItZVB4eHd2a3hrTGxXNG5IZkRYa3VDOEk5NkdtVmhieFdBWENTYkItdGNBQVBkbmViVGpFUXlLMXJ0UQ?oc=5",
-   "title": "Iraqi cabinet delays 2027 budget vote for third time amid disputes with Erbil",
-   "publisher": "Rudaw (via Google News)",
-   "publishedAt": "2026-12-26T14:35:38Z"
-  },
-  {
-   "url": "https://shafaq.com/en/Iraq/Iraq-s-2027-budget-vote-delayed-amid-Qatari-diplomatic-push",
-   "title": "Iraq’s 2027 budget vote delayed amid Qatari diplomatic push",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-26T13:43:47Z"
+   "publishedAt": "2026-12-26T16:55:29Z"
   }
  ]
 }
