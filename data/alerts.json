@@ -1,10 +1,105 @@
 {
- "generated": "2026-12-26T14:46:04Z",
+ "generated": "2026-12-26T15:01:04Z",
  "alerts": [
   {
-   "key": "d1b3f2b019",
+   "key": "9109622fa7",
+   "eventId": "9109622fa7",
+   "title": "Deputy Prime Minister holds phone call with Syrian Minister of Defense",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T14:57:20Z",
+   "updated": "2026-12-26T14:57:20Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbXZCekNFN1F3T2NUWDQwREZEVWR2VGxkMDd6dDFzcEFXYmxVTlhRbkRXeHpKZVNuRjlldU56MkQ5aFktbWZhU2trUzFwbExKcWEtXzF1MEZtam9QNTd0R0JUeXVkVFJySjZMX0VJSzdZXzliWnFicDNpdGhtN1FPdE5pNUozYUJhc3lnNjctallNR1BfT0ZqdmRnQzQxN0JfNTUzZUYwd3lMcGJxOTJ5RDZZTUZ2S1doVnVF?oc=5"
+  },
+  {
+   "key": "962dd7ae2b",
+   "eventId": "962dd7ae2b",
+   "title": "Israeli strikes in Gaza kill eight people, Palestinian officials say",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Palestinian officials",
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T14:26:09Z",
+   "updated": "2026-12-26T14:46:28Z",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOU0JSb3VRSUp2cnRTSmhYWHZHOVFRLWV3MmgzdkFtdmcxNXJtRkY1N0JnVzYzVWt6RmZCUkd5Ukt2dzllQXNkZHk3WlI5bmtPN09PSUo0UGJIS1BJUGFtM2YydjBwNlFETWJ6UlV6THp0Ylp3UlVSYmpPZE1WY2NiV0dqTE5LSmxPSm12cVA5X1hrWjlFMEs4NWVxYlBIQ1RXcVlpYThMc2I0RUhkQ3BBdTlydkFIQmh6eEE?oc=5"
+  },
+  {
+   "key": "d6809161cb",
+   "eventId": "d6809161cb",
+   "title": "2 women killed, 24 injured in Saudi Arabia after Houthi missile debris falls in Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Arab Times"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T03:20:44Z",
+   "updated": "2026-12-26T14:43:00Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
+  {
+   "key": "2aec85ce0d",
    "eventId": "b36e78c4ec",
-   "title": "Sudan says Ethiopia ‘aggression’ through RSF is a ‘declaration of war’",
+   "title": "Sudan says Ethiopia’s ‘aggression’ through RSF is a ‘declaration of war’",
    "theatre": "sudan",
    "tag": "Conflict",
    "countries": [
@@ -14,23 +109,23 @@
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al-Monitor",
      "Al Jazeera English"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 1,
     "speaker": "Sudan",
-    "independentCount": 5,
+    "independentCount": 6,
     "label": "Attributed to Sudan, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-25T18:30:22Z",
+   "first": "2026-12-25T12:07:46Z",
    "updated": "2026-12-26T14:39:02Z",
    "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss"
   },
@@ -126,38 +221,6 @@
    "first": "2026-12-26T14:32:57Z",
    "updated": "2026-12-26T14:32:57Z",
    "url": "https://yemenonline.info/special-reports/15011"
-  },
-  {
-   "key": "d6809161cb",
-   "eventId": "d6809161cb",
-   "title": "2 women killed, 24 injured in Saudi Arabia after Houthi missile debris falls in Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T03:20:44Z",
-   "updated": "2026-12-26T14:30:00Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
   },
   {
    "key": "403b034b9b",
@@ -469,39 +532,6 @@
    "first": "2026-12-26T13:38:24Z",
    "updated": "2026-12-26T13:42:44Z",
    "url": "https://shafaq.com/en/Security/Iraq-raises-military-alert-to-highest-level"
-  },
-  {
-   "key": "df84f68447",
-   "eventId": "df84f68447",
-   "title": "Kataib Hezbollah threatens to attack US embassy in Baghdad as commanders arrested",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "The Jerusalem Post"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T12:57:39Z",
-   "updated": "2026-12-26T13:42:37Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/iran-backed-kataib-hezbollah-threatens-to-attack-us-embassy-in-baghdad-as-commanders-arrested/"
   },
   {
    "key": "c5e75f8483",
@@ -911,36 +941,6 @@
    "first": "2026-12-26T05:25:58Z",
    "updated": "2026-12-26T05:25:58Z",
    "url": "https://english.aawsat.com/node/5356992"
-  },
-  {
-   "key": "e8f4057ffc",
-   "eventId": "e8f4057ffc",
-   "title": "Two tankers hit mines east of Hormuz, Iranian navy says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iranian navy",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T22:26:26Z",
-   "updated": "2026-12-26T05:19:08Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-hit-mines-east-hormuz-iranian-navy-says"
   }
  ]
 }
