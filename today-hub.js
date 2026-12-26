@@ -287,16 +287,16 @@
   }
 
   function riskMoves(score) {
-    const [previous,current] = arr(score?.history).filter(r=>r?.o && /^\d{4}-\d{2}-\d{2}$/.test(r.d))
-      .sort((a,b)=>a.d.localeCompare(b.d)).slice(-2);
-    if (!current || previous.d===current.d) return null;
-    const moves = arr(score.countries).flatMap(({id,name})=>{
-      const a=previous.o[id], b=current.o[id];
-      if (![a,b].every(n=>Number.isFinite(n)&&n>=0&&n<=10)) return [];
-      const delta=Math.round((b-a)*100)/100;
-      return delta ? [{id,name,delta}] : [];
+    const risk = root.MenaCountryRisk || (typeof module !== "undefined" && require("./country-risk.js"));
+    const release = risk?.validRelease?.(score);
+    if (!release?.history.length) return null;
+    const moves = release.countries.flatMap(country=>{
+      const change = risk.change(release,country);
+      return change?.delta ? [{id:country.id,name:country.name,...change}] : [];
     }).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3);
-    return moves.length ? {from:previous.d,to:current.d,moves} : null;
+    if (!moves.length) return null;
+    const from = moves.every(m=>m.since===moves[0].since) ? moves[0].since : null;
+    return {from,to:release.asOf,moves};
   }
   // Coverage groups combine reporting only. Published ratings stay attached to their theatre.
   function theatreStories(items,group) {
@@ -924,9 +924,9 @@
       ${followed ? `<section class="today-editorial-follow" aria-label="Personalized briefing">
         <h3>My watchlist</h3><p>${link(followed)}</p><a href="#following">Open watchlist</a>
       </section>` : risk ? `<section class="risk-moves" aria-label="Largest country risk changes in points">
-        <h3>Country risk, between assessments</h3><small>${stamp(risk.from)} → ${stamp(risk.to)}, not your review period</small>
-        ${risk.moves.map(m=>`<a href="#scorecards/${encodeURIComponent(m.id)}">${esc(m.name)}
-          <b class="${m.delta>0?"higher":"lower"}">${m.delta>0?"+":""}${m.delta.toFixed(2)}</b></a>`).join("")}
+        <h3>Country risk, between assessments</h3><small>${risk.from ? stamp(risk.from)+" → " : "As of "}${stamp(risk.to)}, not your review period</small>
+        ${risk.moves.map(m=>`<a href="#scorecards/${encodeURIComponent(m.id)}">${esc(m.name)}${risk.from ? "" : " since "+stamp(m.since)}
+          <b class="${m.delta>0?"higher":"lower"}">${m.delta>0?"+":""}${m.delta.toFixed(1)}</b></a>`).join("")}
         <a href="#scorecards">All scores →</a>
       </section>` : ""}</details>`;
     if (mount.dataset.h !== html) {

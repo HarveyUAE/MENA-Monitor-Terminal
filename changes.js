@@ -81,26 +81,16 @@
 
   /* ---------- current state ---------- */
   // Market rules use the terminal's dated observations. Desk commentary may quote another instrument.
-  let marketBreaches = [];
+  let marketBreaches = [], pausedMarkets = [];
   function syncMarketAlerts(rules) {
     const next = rules.filter(a => a.observation && a.on);
-    if (JSON.stringify(next) === JSON.stringify(marketBreaches)) return;
+    const paused = rules.filter(a => a.observation && a.v == null).map(a => a.id);
+    if (JSON.stringify(next) === JSON.stringify(marketBreaches) && JSON.stringify(paused) === JSON.stringify(pausedMarkets)) return;
+    pausedMarkets = paused;
     marketBreaches = next;
     if (!S.cur) return;
     S.cur.alerts = [...S.cur.alerts.filter(a => !a.observation), ...marketBreaches];
     rerender();
-  }
-
-  function overallScore(country, scoreCard) {
-    if(window.MenaCountryRisk)return MenaCountryRisk.score(scoreCard,country);
-    const weights = obj(scoreCard?.weights);
-    const dims = arr(scoreCard?.dims).length ? scoreCard.dims : DIMS;
-    let s = 0, w = 0;
-    if (Object.keys(weights).length) {
-      for (const d of dims) { const ww = Number(weights[d]) || 0; s += (Number(country[d]) || 0) * ww; w += ww; }
-      return w ? s / w : 0;
-    }
-    return dims.reduce((a, d) => a + (Number(country[d]) || 0), 0) / (dims.length || 1);
   }
 
   function buildCurrent(desk, situation, feed, alerts) {
@@ -109,15 +99,19 @@
     for (const [id, set] of deskRows(desk, "scenarios")) {
       const cases = {};
       const names = {};
-      for (const c of arr(set?.cases)) { const p = num(c.prob); if (p != null) { cases[c.id] = p; names[c.id] = c.name || c.id; } }
+      for (const c of arr(set?.cases)) {
+        if (!Number.isFinite(c?.prob) || c.prob < 0 || c.prob > 100) continue;
+        cases[c.id] = c.prob;
+        names[c.id] = c.name || c.id;
+      }
       cur.scen[id] = cases;
       cur.meta["scen:" + id] = { title: set?.title || id, asOf: set?.asOf || "", names, history: arr(set?.history), grade: gradeOf(set?.evidenceGrade) };
     }
-    const sc = deskRow(desk, "scorecards", "latest");
+    const sc = window.MenaCountryRisk?.validRelease?.(deskRow(desk, "scorecards", "latest"));
     if (sc) {
       cur.meta.scores = { asOf: sc.asOf || "", history: arr(sc.history), dims: arr(sc.dims).length ? sc.dims : DIMS };
       for (const c of arr(sc.countries)) {
-        const row = { o: round1(overallScore(c, sc)) };
+        const row = { o: MenaCountryRisk.score(sc, c) };
         for (const d of cur.meta.scores.dims) { const v = num(c[d]); if (v != null) row[d] = v; }
         cur.scores[c.id] = row;
         cur.meta["country:" + c.id] = c.name || c.id;
@@ -188,13 +182,16 @@
     const upcoming = deskRow(desk, "events", "upcoming");
     cur.meta.calAsOf = upcoming?.asOf || "";
     cur.cal = arr(upcoming?.items).map(i => ({ key: (i.date || "") + "|" + (i.title || ""), ...i }));
-    cur.alerts = evalAlerts(desk, snap, cur, feed).filter(a => a.on).concat(marketBreaches);
+    const rules = evalAlerts(desk, sc, cur, feed);
+    cur.meta.pausedAssessments = rules.filter(a => a.paused).map(a => a.id);
+    cur.alerts = rules.filter(a => a.on).concat(marketBreaches);
     cur.meta.alertsAsOf = desk?.asOf || "";
     return cur;
   }
 
   /* Alert rules: shared desk rules plus this browser's local rules. Mirrors the metric grammar used by the Alerts view. */
-  function evalAlerts(desk, snap, cur, feed) {
+  function evalAlerts(desk, sc, cur, feed) {
+    const iran = deskRow(desk, "scenarios", "iran");
     const cfg = deskRow(desk, "alerts", "config");
     let local = lsGet(USER_ALERTS_KEY);
     local = arr(local).map(r => ({ ...r, local: true }));
@@ -202,10 +199,8 @@
     const cmp = (v, op, x) => (op === ">" ? v > x : op === ">=" ? v >= x : op === "<" ? v < x : v <= x);
     const metric = (id, op = "", x = NaN) => {
       const p = String(id).split(":");
-      if (p[0] === "scen") {
-        for (const setId of ["iran", ...Object.keys(cur.scen)]) { if (cur.scen[setId]?.[p[1]] != null) return cur.scen[setId][p[1]]; }
-        return null;
-      }
+      // A different scenario set can reuse the same case IDs with different conditions.
+      if (p[0] === "scen") return cur.scen.iran?.[p[1]] ?? null;
       if (p[0] === "score") {
         const row = cur.scores[p[1]];
         if (!row) return null;
@@ -224,8 +219,15 @@
       return null;
     };
     return rules.filter(r => r?.id && r.metric).map(r => {
-      const x = Number(r.value), v = metric(r.metric, r.op, x);
-      return { id: String(r.id), label: r.label || r.id, metric: r.metric, v, on: v != null && Number.isFinite(x) && cmp(v, r.op, x), local: r.local, meaning: r.meaning || "" };
+      const assessment = /^(score|scen):/.test(r.metric);
+      const paused = assessment && (!window.MenaCountryRisk?.pauseReason || !window.MenaProv?.stale ||
+        !!MenaCountryRisk.pauseReason(r.metric, sc, iran, MenaProv.stale, r.op, r.value));
+      const x = paused ? null : Number(r.value), v = paused ? null : metric(r.metric, r.op, x);
+      const assessedAt = assessment ? (String(r.metric).startsWith("score:") ? sc?.asOf : iran?.assessedAt || iran?.asOf) : null;
+      return {
+        id: String(r.id), label: r.label || r.id, metric: r.metric, v, paused, assessedAt,
+        on: v != null && Number.isFinite(x) && cmp(v, r.op, x), local: r.local, meaning: r.meaning || "",
+      };
     });
   }
 
@@ -244,6 +246,8 @@
       wire: cur.wire.map(w => w.key),
       wireState: Object.fromEntries(cur.wire.map(w => [w.key, [w.severity, w.evidence?.status || ""]])),
       alerts: cur.alerts.map(a => a.id),
+      // A paused reading was neither OK nor a recovery. It cannot establish a crossing.
+      pausedAlerts: [...cur.meta.pausedAssessments, ...pausedMarkets],
       cal: cur.cal.map(c => c.key),
     };
   }
@@ -301,6 +305,9 @@
       if (!seen) {
         const last = priorSnapshot(cur.meta.scores?.history);
         base = last && obj(last.o)[id] != null ? { o: Number(obj(last.o)[id]) } : null;
+        const points = last?.dimensions?.[id];
+        if (base && points && cur.meta.scores.dims.every(k=>Number.isInteger(points[k]) && points[k]>=1 && points[k]<=10))
+          for (const k of cur.meta.scores.dims) base[k] = points[k];
       }
       if (!base) continue;
       const asOf = cur.meta.scores?.asOf;
@@ -411,12 +418,12 @@
 
     /* alert breaches and dated additions only have a baseline once menaSeen.v1 exists */
     if (seen) {
-      const seenAlerts = new Set(arr(seen.alerts));
+      const seenAlerts = new Set([...arr(seen.alerts), ...arr(seen.pausedAlerts)]);
       for (const a of cur.alerts) {
         if (seenAlerts.has(a.id)) continue;
         add({
           type: "alert", key: "alert:" + a.id, severity: 4, title: a.label, label: a.label, before: "OK", after: "Breached" + (a.basis ? " · " + a.v + " · " + a.basis : a.v != null ? " · now " + fmtN(round1(a.v)) : ""),
-          dir: "worse", href: "#alerts", at: Date.now(), prov: { kind: a.local ? "local" : "automated", asOf: a.observation?.observedAt || cur.meta.alertsAsOf },
+          dir: "worse", href: "#alerts", at: Date.now(), prov: { kind: a.local ? "local" : "automated", asOf: a.observation?.observedAt || a.assessedAt || cur.meta.alertsAsOf },
         });
       }
       if (Array.isArray(seen.cal)) {
@@ -735,10 +742,15 @@
     if (String(a.metric || "").startsWith("scen:") || /%/.test(a.label || "")) return "now " + num + "%";
     return "now " + num;
   }
+  function pausedSummary() {
+    const n = S.cur.meta.pausedAssessments.length + pausedMarkets.length;
+    return n ? n + (n === 1 ? " rule paused" : " rules paused") : "";
+  }
   function alertBlock(alerts) {
     if (!S.cur) return "";
-    if (!alerts.length) return `<p class="chg-note">No alert thresholds breached. <a href="#alerts">Manage alerts</a></p>`;
-    return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#alerts">${esc(a.label)}</a>
+    const paused = pausedSummary();
+    if (!alerts.length) return `<p class="chg-note">${paused || "No alert thresholds breached"}. <a href="#alerts">Manage alerts</a></p>`;
+    return `<div class="wl-alerts"><h3 class="chg-sub">Alerts breached${paused ? " · " + paused : ""}</h3><ul class="wl-hits">${alerts.slice(0, 5).map(a => `<li class="wl-hit" data-kind="alert"><span class="chg-type">Alert</span><a href="#alerts">${esc(a.label)}</a>
       <span class="chg-delta" data-dir="worse">${alertVal(a)}</span><span class="chg-meta">${a.basis ? esc(a.basis) : a.local ? '<span class="chg-prov chg-prov-local">Your rule</span>' : chip("automated", S.cur.meta.alertsAsOf)}</span></li>`).join("")}</ul></div>`;
   }
 
@@ -773,6 +785,7 @@
     for (const { r } of hits.reg) lines.watch.push({ text: `${r.regulator}: ${r.title} (${plainProv("automated", cur.meta.regAsOf)})`, url: safeExt(r.url) });
     for (const { x } of hits.wire.slice(0, 8)) lines.watch.push({ text: `${x.title} (${x.source || "source"})`, url: safeExt(x.url) });
     for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.basis ? " (" + a.v + ") · " + a.basis : a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#alerts") });
+    if (pausedSummary()) lines.watch.push({ text: pausedSummary(), url: siteUrl("#alerts") });
     const title = `MENA Monitor digest, ${baselineText(d)}`;
     return { title, generated: clockText(now), lines };
   }

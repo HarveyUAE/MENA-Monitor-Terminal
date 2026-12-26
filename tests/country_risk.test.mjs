@@ -39,3 +39,27 @@ test("mixed historical precision and same-day updates do not invent country risk
   assert.equal(risk.change(review,{...country,trend:"up",revisedDimensions:["b"]}).delta,.3);
   assert.equal(risk.change(review,{...country,id:"SA"}),null);
 });
+
+test("a country link counts only one dated new fact per incident with an addressable story",()=>{
+  const since=Date.parse("2026-01-02"),now=Date.parse("2026-01-04");
+  const event={eventId:"a",title:"Report",severity:3,countries:["EG"],first:"2026-01-03",incidentKey:"key"};
+  const rows=[event,{...event,eventId:"b",newFactAt:"2026-01-03T14:00Z"},
+    ...[{eventId:"a/b"},{first:"2026-01-02",last:"2026-01-03"},{newFactAt:"bad"},
+        {first:"2026-01-05"},{severity:2},{countries:["KW"]}].map(x=>({...event,incidentKey:null,...x}))];
+  assert.deepEqual(risk.developments(rows,"EG",since,now).map(r=>r.event.eventId),["b"]);
+});
+test("ambiguous scores, identity swaps and incompatible history cannot distort the published scale",()=>{
+  const weights={political:.2,security:.2,macro:.15,fx:.15,energy:.1,credit:.2};
+  const dims=Object.keys(weights),c={id:"EG",name:"Kuwait",...Object.fromEntries(dims.map(d=>[d,6]))};
+  const release={dims,weights,countries:[c],asOf:"2026-02-20",history:[
+    {d:"2026-02-10",o:{EG:7}},{d:"2026-02-10",o:{EG:4}},{d:"2026-02-22",o:{EG:9}},
+    {d:"2026-02-12",weights:{...weights,security:.3},o:{EG:7}}]};
+  const valid=risk.validRelease(release);
+  assert.equal(valid.countries[0].name,"Egypt");
+  assert.equal(valid.history.length,0);
+  assert.equal(risk.validRelease({...release,countries:[c,c]}),null);
+  assert.equal(risk.score(release,{...c,fx:null}),null);
+  assert.equal(risk.validRelease({...release,weights:{...weights,fx:.10,energy:.15}}),null);
+  assert.match(risk.pauseReason("score:EG:fx",valid,null,()=>"fresh",undefined,4),/threshold/);
+  assert.match(risk.pauseReason("scen:base",null,{cases:[{id:"base",prob:50},{id:"base",prob:50}]},()=>"fresh"),/unavailable/);
+});

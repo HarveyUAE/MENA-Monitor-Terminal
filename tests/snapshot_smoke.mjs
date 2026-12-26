@@ -95,8 +95,16 @@ try {
   await Promise.all([poll(page,"desk",200),page.locator("#mapRefresh").click()]);
   assert.equal(await count.textContent(), expectedCount);
   assert.equal((await status.textContent()).trim(), label);
+  // A successful new snapshot without a valid latest scorecard supersedes the old layer.
+  // The archive must not become a substitute for the published release.
+  const scores = Object.fromEntries(desk.cols.scorecards).latest;
+  desk.cols.scorecards = [["archive", scores], ["latest", {...scores, countries:[]}]];
+  await page.clock.setFixedTime(new Date(nextTime.getTime() + 10 * 60e3));
+  await Promise.all([poll(page,"desk",200),page.locator("#mapRefresh").click()]);
+  await page.waitForFunction(() => document.querySelector("[data-ml-count=risk]")?.textContent.trim() === "0");
+  assert.match(await status.textContent(), /unavailable/i);
   assert.deepEqual(errors, []);
-  console.log("Scenario ledger, daily brief rollover, and map failure and recovery passed.");
+  console.log("Scenario ledger, daily brief rollover, map failure, recovery and invalidation passed.");
 } finally {
   await browser.close();
 }

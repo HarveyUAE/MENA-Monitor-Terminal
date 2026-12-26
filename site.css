@@ -3501,6 +3501,12 @@ html.term :is(.kpi,table.t,.clock,.case) { font-variant-numeric:tabular-nums; }
 html.term :is(a,button,summary,input,select):focus-visible { outline:2px solid var(--data); outline-offset:2px; }
 html.term :is([dir="rtl"],:lang(ar)) { line-height:1.55; letter-spacing:normal; }
 html.term #heat caption.empty { text-align: start; padding-inline: 12px; }
+.sc-wire-pulse details {width:100%}
+.sc-wire-pulse summary {cursor:pointer;font-weight:650;padding:6px 0}
+.sc-wire-pulse ol {margin:6px 0;padding-inline-start:20px}
+.sc-wire-pulse li {padding:6px 0;border-top:1px solid var(--line)}
+.sc-wire-pulse li a {white-space:normal;overflow-wrap:anywhere;font-size:var(--fs-sm)}
+#dimt [data-risk-alert] {white-space:nowrap;min-height:28px}
 /* news-nav.css */
 .source-detail{margin:8px 0;padding:8px 12px;border:1px solid var(--line);background:var(--panel2);font-size:var(--fs-sm)}
 .source-detail summary{cursor:pointer;overflow-wrap:anywhere}
