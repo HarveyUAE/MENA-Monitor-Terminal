@@ -114,6 +114,9 @@ test("a leader with nothing new for twelve hours gives the top to a serious stor
   for (const weak of [{ severity: 3 }, { digestEligible: false }, { score: 7 }, { title: "Middle East latest: Saudi Arabia intercepts drones" }, { title: "Coalition says it destroyed Houthi drone heading towards Riyadh" }, { title: "Middle East war: Trump warns Iran" },
     { evidence: { independentCount: 1 } }, { evidence: { independentCount: 2, status: "claimed" } }, { evidence: { independentCount: 2, partisanOnly: true } }])
     assert.equal(keys([story("a", 13), story("b", 1, weak)]), "ab");
+  for (const title of ["US fighter jet downed over Iran", "Missiles heading for Riyadh: airport evacuated", "Houthi drones intercepted, debris sets Aramco refinery alight"])
+    assert.equal(keys([story("a", 13), story("b", 1, { title })]), "ba", title);
+  assert.equal(keys([story("a", 13), story("b", 1, { title: "UKMTO #267 · Attack · Gulf of Oman" })]), "ab");
   assert.equal(keys([{ key: "a", severity: 4 }, story("b", 1)]), "ab", "a feed from before the field keeps its order");
 });
 

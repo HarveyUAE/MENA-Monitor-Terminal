@@ -2308,13 +2308,15 @@ def counted(title):
     plain = re.sub(r"\b\d{1,2}(?:st|nd|rd|th)?[ -](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b[Dd]ay \d+", " ", title)
     found = {f"toll:{int(n.replace(',', ''))}" for m in CASUALTY_COUNT.finditer(plain) for n in m.groups() if n}
     found |= {f"toll:{int(n.replace(',', ''))}" for n in re.findall(r"\btoll\b\D{0,60}?(\d[\d,]*)", plain, re.I)}
+    value = lambda n: WORD_NUMBERS.get(n) or int(n.replace(",", ""))
+    for m in re.finditer(r"\b(kill|injur|wound)\w*\s+(?:at least |more than |nearly |about |around )?(\d[\d,]*|" + "|".join(WORD_NUMBERS) + r")\b", plain.lower()):
+        found.add(f"{'toll' if m[1] == 'kill' else 'wounded'}:{value(m[2])}")
     number = r"(?<![\w.])(\d[\d,]*|" + "|".join(WORD_NUMBERS) + r")(?![\w.]*\d)"
     for m in re.finditer(number + r"((?:[ -][a-z'-]+){1,4})", plain.lower()):
-        value = WORD_NUMBERS.get(m[1]) or int(m[1].replace(",", ""))
         for word in m[2].split():   # the first thing counted after the figure
             kind = next((name for name, words in COUNTED if re.fullmatch(words, word)), None)
             if kind:
-                found.add(f"{kind}:{value}")
+                found.add(f"{kind}:{value(m[1])}")
                 break
     return found
 

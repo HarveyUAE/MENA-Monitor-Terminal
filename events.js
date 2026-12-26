@@ -145,9 +145,9 @@
   /* A story leads for twelve hours after its last new fact (new_fact_at in fetch_feeds.py). Then the first serious story with something
      new takes the top, a Gulf one before others, and the old leader stays right below it. With nothing newer it keeps its place. */
   const LEAD_HOURS = 12;
-  const ROUND_UP = /\b(?:latest|live(?: updates?)?|round-?up|briefing)\s*[:|–-]|^(?:middle east|iran|gulf|yemen)(?: \w+)? (?:war|crisis|conflict)\s*:/i;
-  const STOPPED = /\b(?:intercept\w*|shot down|shoots down|down(?:s|ed)|destroy(?:s|ed)\b.{0,20}\b(?:drones?|missiles?)|(?:drones?|missiles?) (?:towards?|heading))\b/i;
-  const HARMED = /\b(?:kill\w*|dead|die[sd]?|wound\w*|injur\w*|hit|hits|struck|fire|ablaze|damag\w*)\b/i;
+  const ROUND_UP = /^UKMTO #\d+|\b(?:latest|live(?: updates?)?|round-?up|briefing)\s*[:|–-]|^(?:middle east|iran|gulf|yemen)(?: \w+)? (?:war|crisis|conflict)\s*:/i;
+  const STOPPED = /\b(?:intercept\w*|sh(?:ot|oots) down|down(?:s|ed)|destroy(?:s|ed))\b.{0,30}\b(?:drones?|missiles?|rockets?)\b|\b(?:drones?|missiles?|rockets?)\b.{0,30}\b(?:intercepted|shot down|downed|destroyed)\b/i;
+  const HARMED = /\b(?:kill\w*|dead|die[sd]?|wound\w*|injur\w*|hit|hits|struck|fire|ablaze|alight|burn\w*|damag\w*|debris|evacuat\w*)\b/i;
   function freshLead(ranked, now = Date.now()) {
     const fresh = row => !row?.newFactAt || now - ms(row.newFactAt) <= LEAD_HOURS * 3600e3;
     if (!ranked.length || fresh(ranked[0])) return ranked.slice();
