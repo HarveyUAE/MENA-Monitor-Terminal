@@ -1,6 +1,76 @@
 {
- "generated": "2026-12-26T20:17:21Z",
+ "generated": "2026-12-26T20:31:06Z",
  "alerts": [
+  {
+   "key": "d6809161cb",
+   "eventId": "855ffc7382",
+   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "EG",
+    "SY",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 16,
+    "origins": 2,
+    "independentCount": 13,
+    "reactions": 5,
+    "label": "Corroborated by 13 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T03:20:44Z",
+   "updated": "2026-12-26T20:30:23Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
+  },
+  {
+   "key": "e3f9ba440d",
+   "eventId": "da48a7f046",
+   "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 17,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "France 24"
+    ],
+    "outlets": 21,
+    "origins": 2,
+    "independentCount": 16,
+    "label": "Corroborated by 16 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T09:33:29Z",
+   "updated": "2026-12-26T20:30:23Z",
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
+  },
   {
    "key": "b4fba18ac0",
    "eventId": "b4fba18ac0",
@@ -8,35 +78,66 @@
    "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "LB"
+    "LB",
+    "IL"
    ],
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "L'Orient Today"
     ],
-    "outlets": 6,
+    "outlets": 10,
     "origins": 1,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
    "first": "2026-12-26T19:39:52Z",
-   "updated": "2026-12-26T20:13:56Z",
+   "updated": "2026-12-26T20:18:58Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
+  },
+  {
+   "key": "700b1758fa",
+   "eventId": "700b1758fa",
+   "title": "Israel must ensure any Syria deal protects the Druze in Sweida - opinion",
+   "theatre": "lebanon",
+   "tag": "Markets",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T20:16:51Z",
+   "updated": "2026-12-26T20:16:51Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5keWVMSWdaZTBPc0hmWERlejNMNGJQNDU3Q1Y4S2xXdnhDTmlsb3dsTVNvTk1DZ0Y4OC1IWkYteDVzNkFRSTVHZ1E5VE9UbFBDSGlWUU81RQ?oc=5"
   },
   {
    "key": "00bf9c490d",
    "eventId": "00bf9c490d",
-   "title": "IDF says it struck senior Hezbollah commander in Lebanon to ‘remove imminent threat’",
+   "title": "Israeli military says it struck senior Hezbollah member",
    "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
@@ -51,90 +152,82 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Times of Israel",
-     "Reuters"
+     "Reuters",
+     "The Times of Israel"
     ],
     "outlets": 6,
     "origins": 1,
-    "speaker": "IDF",
+    "speaker": "Israeli military",
     "independentCount": 3,
-    "label": "Attributed to IDF, not independently confirmed"
+    "label": "Attributed to Israeli military, not independently confirmed"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "GCC security",
    "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-26T20:07:58Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZUdBZzhqc25yTGFWcjBTVG1vRFN6VUkwSnIzSHhtU1hGUTExNnBqcjlBeFI0TmQ4UHZLZ3FiYlJBLWp5YUg3MlhkU1ExY2dwV2JYcjg0cDZJRWViMklYT3drV2ZXa1dMMTIwekVBNHhQaWVkcTNUMkthY2h0WlBSX3FTRGVxMDhJM3V4ek5QWVZvRFZlZEJGejB6NkUxdFBVU0YtcU55eWtMMU9JS2o1cTcwUGhoYjc2VWRQYzU1QkoxbzAyLWVB?oc=5"
+   "updated": "2026-12-26T20:15:03Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-says-it-struck-senior-hezbollah-member"
   },
   {
-   "key": "56240f6e84",
-   "eventId": "56240f6e84",
-   "title": "IDF strikes Hezbollah chief of staff near Beirut, fate unclear",
-   "theatre": "lebanon",
+   "key": "d6d88f290f",
+   "eventId": "d6d88f290f",
+   "title": "CAIR condemns ‘myth’ of Gaza ceasefire after Israeli attacks kill 7 Palestinians",
+   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "LB",
-    "IL"
+    "IL",
+    "PS",
+    "US"
    ],
    "severity": 3,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Ynetnews"
-    ],
-    "outlets": 3,
+    "confirmers": [],
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-26T19:56:31Z",
-   "updated": "2026-12-26T20:07:25Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE56TGhuT016QXRKWklhUnF1dnlpSjd0cjRqZVRyUFlCRU91Tm9yUFBrOEhmWHNoUjdhb1cxdkNYN0g3bEVxcEJYM2lybjhWc2g4bkhMODRJajFQUmo5T1E1Mk4wZWdXQ29ZOTdFVzFB?oc=5"
+   "first": "2026-12-26T20:14:13Z",
+   "updated": "2026-12-26T20:14:13Z",
+   "url": "https://www.aa.com.tr/en/americas/cair-condemns-myth-of-gaza-ceasefire-after-israeli-attacks-kill-7-palestinians/4172081"
   },
   {
-   "key": "d6809161cb",
-   "eventId": "855ffc7382",
-   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
-   "theatre": "redsea",
-   "tag": "Conflict",
+   "key": "3047a6db3c",
+   "eventId": "3047a6db3c",
+   "title": "Israel’s new leader warns against incitement as latest anti-government protest begins",
+   "theatre": "levant",
+   "tag": "Politics",
    "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "EG",
-    "SY",
-    "BH"
+    "IL"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 16,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
+     "Associated Press"
     ],
-    "outlets": 17,
-    "origins": 2,
-    "independentCount": 13,
-    "reactions": 5,
-    "label": "Corroborated by 13 newsrooms"
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T03:20:44Z",
-   "updated": "2026-12-26T20:06:18Z",
-   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T20:10:00Z",
+   "updated": "2026-12-26T20:10:00Z",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMjUtS3hrMmkzZVNaWWRjNUFuX3YtN0U0QUxpaTZJMzJ5Mlh3VVhXRDYwZzBEekE4RnFpN1pWZGYtN1lrNW1GQk9sVmFHTWNXbWpCS3NpV1Y3bVlrWExQaHNoTkhVRzBmSmpLVzFXY2tHUkR4a0p0RzNxRUZQQ01QeWdRNGNoT0pBSnV3UEJiajB2MjhxZnhGN2xVR01lYjMx?oc=5"
   },
   {
    "key": "5925b2093b",
@@ -166,36 +259,6 @@
    "first": "2026-12-26T19:39:53Z",
    "updated": "2026-12-26T19:39:53Z",
    "url": "https://libyareview.com/70608/tunisia-explores-trade-corridor-to-chad-and-niger-via-south-libya/"
-  },
-  {
-   "key": "3047a6db3c",
-   "eventId": "3047a6db3c",
-   "title": "Israeli leader warns against ‘immediate threat’ as latest anti-government protest begins",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T19:36:00Z",
-   "updated": "2026-12-26T19:36:00Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMjUtS3hrMmkzZVNaWWRjNUFuX3YtN0U0QUxpaTZJMzJ5Mlh3VVhXRDYwZzBEekE4RnFpN1pWZGYtN1lrNW1GQk9sVmFHTWNXbWpCS3NpV1Y3bVlrWExQaHNoTkhVRzBmSmpLVzFXY2tHUkR4a0p0RzNxRUZQQ01QeWdRNGNoT0pBSnV3UEJiajB2MjhxZnhGN2xVR01lYjMx?oc=5"
   },
   {
    "key": "630ec0221f",
@@ -294,6 +357,37 @@
    "first": "2026-12-26T19:32:47Z",
    "updated": "2026-12-26T19:32:47Z",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVEo3NE44ZldjOURHRnlZOFI3U1RJTHFFemJwRGxKX0ppUloybEN0S0o1OVEya0EzbmcyUmhucjU2RFhvcGpnd2J2aXpCNUdMTy1EaTJBV2hZY1RmcTFxanJHNEtaQk9QejVYbk13YlZUb2EwbkVFZzZ2SHdlclBfOTJsS3p4TWIzSGV3RW43bC1KNjRhX2MwOXpzMmRkUVFaMG02Vm11dw?oc=5"
+  },
+  {
+   "key": "bcc6f90e18",
+   "eventId": "bcc6f90e18",
+   "title": "Riyadh deputy emir visits hospitals to reassure health of people injured in Houthi attack",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:25:31Z",
+   "updated": "2026-12-26T19:25:31Z",
+   "url": "https://saudigazette.com.sa/article/667244/saudi-arabia/riyadh-deputy-emir-visits-hospitals-to-reassure-health-of-people-injured-in-houthi-attack"
   },
   {
    "key": "219d428c6e",
@@ -481,6 +575,38 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-freed-palestinian-prisoner-gaza-strike-reports-say"
   },
   {
+   "key": "8b841dd017",
+   "eventId": "e5b4a25a8f",
+   "title": "Iraq sends top delegation to Iran over tanker attacks",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Gulf News"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T09:33:22Z",
+   "updated": "2026-12-26T18:55:29Z",
+   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
+  },
+  {
    "key": "6d59623f29",
    "eventId": "6d59623f29",
    "title": "Libya’s Oil Sector Benefits from Hormuz Closure",
@@ -511,71 +637,6 @@
    "first": "2026-12-26T18:51:32Z",
    "updated": "2026-12-26T18:51:32Z",
    "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/"
-  },
-  {
-   "key": "e3f9ba440d",
-   "eventId": "da48a7f046",
-   "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "The Jerusalem Post"
-    ],
-    "outlets": 20,
-    "origins": 2,
-    "independentCount": 14,
-    "label": "Corroborated by 14 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T09:33:29Z",
-   "updated": "2026-12-26T18:48:52Z",
-   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "8b841dd017",
-   "eventId": "e5b4a25a8f",
-   "title": "Iraq sends top delegation to Iran over tanker attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Gulf News"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T09:33:22Z",
-   "updated": "2026-12-26T18:45:11Z",
-   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
   },
   {
    "key": "20f7e156cb",
@@ -638,36 +699,6 @@
    "url": "https://yemenonline.info/middle-east/15019"
   },
   {
-   "key": "e852a976bf",
-   "eventId": "e852a976bf",
-   "title": "Iraq targets 29% increase in Kirkuk oil production capacity, approves new exploration",
-   "theatre": "iraq",
-   "tag": "Energy",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T18:25:40Z",
-   "updated": "2026-12-26T18:25:40Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Pcnlua0tRblBTdXRmekc1WGV1bU13V1U1WTExSzdLQXBpTnR0MWQwNV9vbjFISFVkTGRuSl9NLV85YVJUU1gxRmlXMzlYSEFqNFNlcHNuSTN0aHZTS2l6SmtMaw?oc=5"
-  },
-  {
    "key": "88a98ec595",
    "eventId": "88a98ec595",
    "title": "Abdelatty orders consular support for family of Egyptian killed in Riyadh attack",
@@ -691,42 +722,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T18:23:47Z",
    "updated": "2026-12-26T18:23:47Z",
    "url": "https://dailynewsegypt.com/2026/12/26/abdelatty-orders-consular-support-for-family-of-egyptian-killed-in-riyadh-attack/"
-  },
-  {
-   "key": "4f72a13405",
-   "eventId": "4f72a13405",
-   "title": "Protesters breach Ayalon Highway barriers as Netanyahu accuses Eisenkot of seeking dictatorship",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T18:23:00Z",
-   "updated": "2026-12-26T18:23:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE93RGlfM01ZV2E0d0paRHU4QlM1UnluVVJPUEV4V0d1ZzRnNnJ5UWI0OV90MUx2eTdXNHZUaTVSdGplY2h2M25NTGJkZHhfZG1fZi05RGx6VQ?oc=5"
   },
   {
    "key": "91a861328a",
