@@ -1,75 +1,75 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T20:15:40Z",
- "expiresAt": "2026-12-26T23:15:40Z",
+ "generatedAt": "2026-12-26T22:30:46Z",
+ "expiresAt": "2026-12-27T01:30:46Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Regional tensions could test Iraq’s protection posture",
+   "headline": "Beirut airport disruption and Sudan border tensions test containment",
    "what": {
-    "text": "Ynetnews reported a strike targeting Hezbollah’s chief of staff in Lebanon on 26 December; separately, the Financial Times reported a Shia militia threat against the US embassy and the Iraqi prime minister’s business in Baghdad.",
+    "text": "On 26 Dec in Beirut, The Jerusalem Post said Hezbollah protests halted more than 30 flights; on Sudan’s borders, Sudan Tribune reported the US urged an end to attacks and warned neighbours against backing the war.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If the reported Baghdad threat coincides with wider regional tensions, authorities may face pressure to protect diplomatic sites; Iran’s call for restraint signals concern, not proof it controls the militia.",
+    "text": "If disruption and border attacks continue, Lebanese authorities could face pressure to restore airport access while Washington presses Sudan’s neighbours to avoid deeper involvement.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Whether Iraq’s intelligence service reports concrete protection steps for foreigners and state institutions would test the authorities’ response; it has vowed to protect them, IraqiNews reported.",
+    "text": "Watch for Beirut airport’s next operating notice and any response from Sudan’s neighbours to the US warning.",
     "refs": [
-     5
+     2,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker claim spotlights shipping exposure",
+   "headline": "Hormuz disruption could redirect attention to Libyan oil",
    "what": {
-    "text": "On 26 December, Al Jazeera reported Iran’s navy claimed a tanker caught fire after hitting a mine in the Strait of Hormuz; separately that day, Libya Review said Libya’s oil sector benefits from a Hormuz closure.",
+    "text": "On 26 Dec, Libya Review said Libya’s oil sector was benefiting from a Hormuz closure; Al Jazeera reported Iran’s navy said a tanker caught fire after hitting a mine there.",
     "refs": [
-     4,
-     3
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If vessel traffic is disrupted, the Hormuz claim could raise concern about shipping continuity, while Libya Review’s report points to a possible alternative-supply channel, not confirmed extra Libyan output.",
+    "text": "If disruption to Hormuz shipping persists, commercial attention could shift toward Libyan supply, potentially supporting the sector; the reports do not establish the scale of any shift.",
     "refs": [
-     4,
-     3
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Further shipping-safety notices or confirmation of vessel status, alongside a Libyan oil-sector production or export update, would test whether disruption is affecting shipping or alternative supply.",
+    "text": "Watch for a new shipping notice or independent account confirming or disputing Iran’s navy’s tanker-fire claim.",
     "refs": [
-     4,
-     3
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5pLUw3WUFGUlJTa1BmSWpQUGlNeU9CRHM0aUxzcWZ3Sm1wWnFDNTdpVlpyMGoxUkdTSjJ4d2E2OTU2ZEkyQ1NYQVZtYW1sREp0c1NkcQ?oc=5",
-   "title": "Target of Strike in Lebanon: Hezbollah Chief of Staff",
-   "publisher": "Ynetnews (via Google News)",
-   "publishedAt": "2026-12-26T19:56:31Z"
+   "url": "https://www.jpost.com/middle-east/article-919425",
+   "title": "Hezbollah resumes massive sit-in protests after Christmas, halts over 30 flights from Beirut",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-26T21:48:04Z"
   },
   {
-   "url": "https://www.ft.com/content/7112a3c2-2f12-4a49-8ab3-18fa58577363?syn-25a6b1a6=1",
-   "title": "Shia militia threatens US embassy in Baghdad and Iraqi PM’s business empire",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-26T19:48:09Z"
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ldXN1b0xFd3h3dDZhN2lWekdlTm1RR3ViTnZsRy1Wd1NfOG15dGNEd3ZiaWg5MTl0VlVocm1PbFpkdlRPQnJ5YU4tZ01MdmVy?oc=5",
+   "title": "U.S. urges halt to Sudan border attacks, warns neighbours against backing war",
+   "publisher": "Sudan Tribune (via Google News)",
+   "publishedAt": "2026-12-26T21:37:20Z"
   },
   {
-   "url": "https://shafaq.com/en/Iraq/Iran-voices-concern-over-developments-in-Iraq-calls-for-restraint",
-   "title": "Iran voices concern over developments in Iraq, calls for restraint",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-26T19:39:06Z"
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNckpFTkdyMUM5VnVjWk5rTDJBbGRORkpwYzJ4WU5tUTVQMHEwcXY0NTdUU2t5MmdDME5XUTN4U3NnNi14bDJlaHVkWnZHOXczZWNwNVZxLWR1NEluT091bUxkMTItMjZZYnY0dkZnM0phTWM5WURzSVVDSGl3bGRUTkp2cUJwWnVFRDVremhzdzFCRnJQTzdFUUNXYkhLTjVrSmttMHBxOVRZY3oyakNXcGdKMnF4RU9CTkE?oc=5",
+   "title": "Beirut airport suspends Sunday morning flights due to Hezbollah protests",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-26T21:05:03Z"
   },
   {
    "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/",
@@ -82,12 +82,6 @@
    "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-26T16:55:29Z"
-  },
-  {
-   "url": "https://www.iraqinews.com/iraq/iraq-intelligence-service-vows-protect-foreigners-activates-alert-level-c-december-26-2026/",
-   "title": "Iraqi Intelligence Service vows to protect foreigners and state institutions",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-26T16:42:09Z"
   }
  ]
 }
