@@ -73,7 +73,7 @@ test('buildHoldLabel prefers explicit hold reason and otherwise computes days el
   );
 });
 
-test('computeBreakevenRows sorts high-to-low and flags exporters above Brent spot', () => {
+test('computeBreakevenRows sorts high-to-low and flags projected breakevens above Brent futures', () => {
   const rows = pure.computeBreakevenRows(
     { SA: 91, AE: 52, BH: 124, QA: null },
     [['SA', 'Saudi Arabia'], ['AE', 'UAE'], ['BH', 'Bahrain'], ['QA', 'Qatar']],
@@ -84,6 +84,11 @@ test('computeBreakevenRows sorts high-to-low and flags exporters above Brent spo
   assert.equal(rows[0].diff, -50);
   assert.equal(rows[2].over, false);
   assert.equal(rows[2].diff, 22);
+  const equal = pure.computeBreakevenRows({ SA: 86.6 }, [['SA', 'Saudi Arabia']], 86.6);
+  assert.equal(equal[0].over, false);
+  const unavailable = pure.computeBreakevenRows({ SA: 86.6 }, [['SA', 'Saudi Arabia']], null);
+  assert.equal(unavailable[0].diff, null);
+  assert.equal(unavailable[0].over, false);
 });
 
 test('filterOsintItems filters Spectator Index vs institutional leads cleanly', () => {

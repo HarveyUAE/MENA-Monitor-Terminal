@@ -127,7 +127,22 @@
       before%10===0&&Math.abs(now-before)===5;
     return {since:prior.since,delta:unchanged?0:(tenths(now)-tenths(before))/10};
   }
-  const api={validRelease,pauseReason,developments,dimensions,names,ceilings,band,label,round,score,change};
+  // Route observations have their own review clock. A newer market snapshot
+  // cannot renew an older chokepoint assessment.
+  function routeReading(snapshot,id,...rule){
+    const route=snapshot?.chokepoints?.[id];
+    const stamp=route?.assessedAt;
+    const elapsed=Date.now()-Date.parse(stamp);
+    const value=["Open","Conditional","Restricted","Closed"].indexOf(route?.ladder)+1;
+    const [op,threshold]=rule;
+    const reason=!["hormuz","babelmandeb","suez"].includes(id)||!value?"Unavailable route":
+      route.evidenceWithdrawn?"Evidence withdrawn":
+      !(elapsed>=0)||typeof stamp!=="string"||!/^\d{4}-\d\d-\d\dT/.test(stamp)?"Unknown review date":elapsed>48*3600e3?"Outdated route assessment":
+      rule.length&&(![">",">=","<","<="].includes(op)||!Number.isInteger(threshold)||threshold<1||threshold>4)?"Invalid threshold":"";
+    return {stamp,value:reason?null:value,reason:reason?"Paused · "+reason:""};
+  }
+
+  const api={routeReading,validRelease,pauseReason,developments,dimensions,names,ceilings,band,label,round,score,change};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else root.MenaCountryRisk=api;
 })(typeof window!=="undefined"?window:null);

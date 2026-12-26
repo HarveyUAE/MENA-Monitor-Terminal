@@ -115,6 +115,7 @@
         ${guide.chapters.map(sec=>`<section id="guide-${esc(sec.id)}" tabindex="-1" class="guide-chapter">
           <h2>${esc(sec.title)}</h2><p class="note">Sources reviewed ${esc(labelDate(sec.reviewed))}</p>
           ${sec.entries.map(entry=>`<p>${esc(entry.text)} ${refs(entry.sources,guide)}</p>`).join("")||'<p class="mute">Source coverage is temporarily unavailable.</p>'}
+          ${sec.id==="spillovers"&&["hormuz","redsea"].includes(guide.id)?`<p><a href="#markets/chokepoints">Check shipping flows →</a> · <a href="#exposure?route=${guide.id}">Trace country exposure →</a></p>`:""}
           ${sec.id==="outlook"&&scenarioSet?.asOf?`<p><a data-scs="${esc(guide.id)}" href="#scenarios">Open scenario ledger</a> <span class="note">${esc(labelDate(scenarioSet.asOf))}</span></p>`:""}
         </section>`).join("")}
         <section id="guide-timeline" tabindex="-1" class="guide-chapter"><h2>Timeline</h2>

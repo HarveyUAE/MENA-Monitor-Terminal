@@ -94,7 +94,7 @@
     const n = daysUntil(day);
     return n === 0 ? "today" : n === 1 ? "tomorrow" : n > 1 ? `in ${n} days` : `${-n} days ago`;
   };
-  const mid = range => Array.isArray(range) && range.length === 2 && range.every(Number.isFinite) ? (range[0] + range[1]) / 2 : null;
+  const mid = range => Array.isArray(range) && range.length === 2 && range.every(Number.isFinite) && range[0] <= range[1] ? range[0]/2 + range[1]/2 : null;
   const num = n => !Number.isFinite(n) ? "n/a" : Number.isInteger(n) ? String(n) : Math.abs(n) >= 100 ? String(Math.round(n)) : Math.abs(n) >= 10 ? n.toFixed(1).replace(/\.0$/, "") : n.toFixed(1);
 
   /* Prices keep two decimals, so a figure here reads the same as it does in Markets. */
@@ -140,7 +140,12 @@
     return out.sort((a, b) => b.score - a.score).slice(0, 2);
   }
 
-  const levelOf = value => String(value || "").split(/\s+[—-]\s+|\s{2,}/)[0].trim().toLowerCase();
+  function fresh(stamp, hours) {
+    const age = Date.now() - Date.parse(stamp);
+    return age >= 0 && age <= hours * 3600000;
+  }
+
+  const levelOf = value => String(value || "").split(/\s*[:—–-]\s*|\s{2,}/)[0].trim().toLowerCase();
   function pickExposure(profiles, input, theatre, text) {
     const keys = [];
     if (theatre === "hormuz") keys.push("hormuz");
@@ -148,15 +153,21 @@
     if (RE_OIL.test(text)) keys.push("oilPrice");
     const rank = {high:0, medium:1, moderate:1, low:2};
     const groups = keys.map(key => {
-      const rows = Object.entries(profiles).map(([iso, p]) => ({iso, name:p.name, level:levelOf(p.exposure?.[key]), detail:p.exposure?.[key] || ""}))
-        .filter(r => r.level && r.level !== "none");
-      const wanted = key === "oilPrice" ? rows : rows.filter(r => r.level === "high" || r.level === "medium");
+      const wanted = [];
+      for (const [iso, p] of Object.entries(profiles)) {
+        const ev = p.exposureEvidence?.[key], detail = p.exposure?.[key], level = levelOf(detail);
+        if (!fresh(ev ? ev.basisAt : p.assessedAt || p.asOf, 30 * 24) || ["withdrawn", "unavailable"].includes(ev?.status)) continue;
+        if (!(key === "oilPrice" ? ["hurt","benefits","mixed"] : ["high","medium","moderate"]).includes(level)) continue;
+        const qualifier = ev?.status === "carried" ? "carried forward" :
+          ev?.status === "cited" && Array.isArray(ev.refs) && ev.refs.some(ref => validUrl(ref?.url)) ? "" : "uncited";
+        wanted.push({iso, name:p.name, level, detail, qualifier});
+      }
       wanted.sort((a, b) => (rank[a.level] ?? 3) - (rank[b.level] ?? 3) || a.iso.localeCompare(b.iso));
       return {key, rows:wanted};
     }).filter(g => g.rows.length);
     // Countries the event itself names: collected tags when the feed has them, else the profile keywords.
-    const named = new Set((Array.isArray(input.countries) ? input.countries : []).filter(c => profiles[c]));
-    for (const [iso, p] of Object.entries(profiles)) {
+    const named = new Set((Array.isArray(input.countries) ? input.countries : []).map(c => String(c).toUpperCase()).filter(c => Object.hasOwn(profiles,c)));
+    if (!Array.isArray(input.countries)) for (const [iso, p] of Object.entries(profiles)) {
       for (const kw of (p.keywords || []).concat(p.name || [])) {
         if (kw.length < 4) continue;
         try { if (new RegExp("(?<![\\p{L}])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}])", "iu").test(text)) { named.add(iso); break; } } catch {}
@@ -165,25 +176,40 @@
     return {groups, named:[...named].slice(0, 8)};
   }
 
+  // Only a complete, current distribution can support a weighted midpoint.
+  function checkedSet(set) {
+    if (!set) return null;
+    const cases = Array.isArray(set.cases) ? set.cases : [];
+    const valid = cases.length === 3 && ["base","esc","settle"].every(id => cases.some(c => c?.id === id))
+      && cases.every(c => c.name && Number.isFinite(c.prob) && c.prob >= 0 && c.prob <= 100)
+      && Math.abs(cases.reduce((sum,c) => sum + c.prob, 0) - 100) < 1e-6;
+    const oddsOk = valid && fresh(set.assessedAt || set.asOf, 48);
+    const impactOk = oddsOk && fresh(set.textAssessedAt, 7 * 24);
+    return {...set, oddsOk, impactOk, cases:cases.filter(Boolean).map(c => ({...c,
+      prob:oddsOk ? c.prob : null, impact:impactOk ? c.impact : null}))};
+  }
+
   function pickMarkets(set, theatre, text) {
-    if (!set?.ranges?.rows) return null;
+    if (!Array.isArray(set?.ranges?.rows)) return null;
     const asset = theatre === "redsea" ? /./ : theatre === "sanctions" ? /brent|pound/i : /brent|jkm|lng|war-risk|premium/i;
     const extra = /egypt|pound/i.test(text) ? /pound/i : null;
-    let rows = set.ranges.rows.filter(r => !/gdp/i.test(r.asset) && (asset.test(r.asset) || extra?.test(r.asset)));
-    if (RE_OIL.test(text) || /\bbrent\b/i.test(text)) rows = set.ranges.rows.filter(r => /brent/i.test(r.asset)).concat(rows.filter(r => !/brent/i.test(r.asset)));
+    const ranges = set.ranges.rows.filter(r => typeof r?.asset === "string");
+    let rows = ranges.filter(r => !/gdp/i.test(r.asset) && (asset.test(r.asset) || extra?.test(r.asset)));
+    if (RE_OIL.test(text) || /\bbrent\b/i.test(text)) rows = ranges.filter(r => /brent/i.test(r.asset)).concat(rows.filter(r => !/brent/i.test(r.asset)));
     rows = [...new Map(rows.map(r => [r.asset, r])).values()].slice(0, 4);
     const cases = Array.isArray(set.cases) ? set.cases : [];
     const prob = id => cases.find(c => c.id === id)?.prob;
     const out = rows.map(r => {
-      let sum = 0, weight = 0;
+      let sum = 0;
       for (const id of ["base", "esc", "settle"]) {
         const m = mid(r[id]), p = prob(id);
-        if (m != null && Number.isFinite(p)) { sum += m * p; weight += p; }
+        if (m == null || !Number.isFinite(p)) { sum = null; break; }
+        sum += m * (p / 100);
       }
       /* Brent shows the one site-wide figure (front-month futures) once it has loaded, not the desk's own mark. */
       const ref = /^brent/i.test(r.asset) ? window.MenaBrentRef?.() : null;
-      return {asset:r.asset, unit:r.unit, now:ref ? ref.value : r.now, nowNote:ref ? ref.note : r.nowNote, esc:r.esc, escProb:prob("esc"),
-        weighted:weight ? sum / weight : null, base:r.base, settle:r.settle};
+      return {asset:r.asset, unit:r.unit, now:ref ? ref.value : r.now, nowNote:ref ? ref.note : r.nowNote, esc:set.oddsOk && mid(r.esc) != null ? r.esc : null, escProb:prob("esc"),
+        weighted:Number.isFinite(sum) ? sum : null, base:r.base, settle:r.settle};
     });
     const esc = cases.find(c => c.id === "esc");
     return out.length ? {rows:out, note:set.ranges.note, escName:esc?.name, escProb:esc?.prob, impact:esc?.impact || null} : null;
@@ -237,7 +263,7 @@
     const text = [input.title, input.text].filter(Boolean).join(" ");
     const model = {theatre, input, ok:ctx.ok, asOf:null, empty:true};
     if (!ctx.ok) return model;
-    const scn = scenarioFor(theatre, text), set = scn ? ctx.scen[scn] : null;
+    const scn = scenarioFor(theatre, text), set = scn ? checkedSet(ctx.scen[scn]) : null;
     model.scn = scn;
     model.set = set;
     model.asOf = set?.asOf || ctx.asOf;
@@ -289,6 +315,12 @@
       `<span class="impl-sign">${s.dir === "raise" ? "Would raise" : "Would lower"} <strong>${esc(s.case)}</strong>${Number.isFinite(s.prob) ? ` (${esc(s.prob)}%)` : ""}: ${esc(s.line)}</span>`));
     if (m.set) touches.push(`<span class="impl-src"><a href="${esc(scnHref(m.scn))}">${esc(voice(m.set.title || "Scenario set"))}</a>${th && m.theatre !== "sanctions" ? ` · <a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a>` : ""}</span>`);
     else if (th && !/sanctions/.test(m.theatre)) touches.push(`<span class="impl-src"><a href="#theatres/${esc(m.theatre)}">${esc(th)} theatre</a> · no scenario set covers it</span>`);
+    if (m.set) {
+      const condition = window.scenarioCondition?.(m.set) || (m.scn === "redsea" ? "Conditional on the Iran base case" : "");
+      if (condition) touches.push(esc(condition));
+      if (!m.set.oddsOk) touches.push("Outdated or unavailable forecast. Odds and projections withheld.");
+      else if (!m.set.impactOk) touches.push("Outdated or undated sector impacts withheld.");
+    }
     const touchRow = row("Touches", touches.length ? touches.map(t => `<div>${t}</div>`).join("") : '<span class="mute">No scenario indicator is linked to this event by the automated rules.</span>', "touches");
     // In the story reader an event that touches nothing says so by leaving the row out.
     if (!fold || m.indicators?.length && m.indicatorsSpecific !== false || m.signposts?.length || m.set) rows.push(touchRow);
@@ -297,11 +329,12 @@
     for (const g of m.exposure) {
       const label = g.key === "hormuz" ? "Hormuz" : g.key === "redsea" ? "Red Sea" : "Oil price";
       const shown = g.rows.slice(0, 8);
-      exp.push(`<div><strong>${label}:</strong> ${shown.map(r => `<span class="impl-cc" data-level="${esc(r.level)}" title="${esc(r.name + ": " + r.detail)}">${esc(r.iso)}${g.key === "oilPrice" ? " " + esc(r.level) : ""}</span>`).join(" ")}`
-        + `${g.key === "oilPrice" ? "" : ` <span class="mute">(${esc([...new Set(shown.map(r => r.level))].join("/"))})</span>`}${g.rows.length > shown.length ? ` <span class="mute">+${g.rows.length - shown.length} more</span>` : ""}</div>`);
+      const route = g.key === "oilPrice" ? "" : "&amp;route=" + g.key;
+      exp.push(`<div><strong>${label}:</strong> ${shown.map(r =>
+        `<a href="#exposure?country=${encodeURIComponent(r.iso)}${route}" class="impl-cc" data-level="${esc(r.level)}" title="${esc(r.name + ": " + r.detail)}">${esc(r.iso)} ${esc(r.level)}${r.qualifier ? " · " + esc(r.qualifier) : ""}</a>`).join(" ")}`
+        + `${g.rows.length > shown.length ? ` <span class="mute">+${g.rows.length - shown.length} more</span>` : ""}</div>`);
     }
-    const namedOnly = m.named.filter(n => !m.exposure.some(g => g.rows.slice(0, 8).some(r => r.iso === n.iso)));
-    if (m.named.length) exp.push(`<div><strong>Named in the report:</strong> ${m.named.map(n => `<span class="impl-cc" title="${esc(n.name)}">${esc(n.iso)}</span>`).join(" ")}${namedOnly.length === 0 ? "" : ""}</div>`);
+    if (m.named.length) exp.push(`<div><strong>Linked in coverage:</strong> ${m.named.map(n => `<a href="#exposure?country=${encodeURIComponent(n.iso)}" class="impl-cc" title="${esc(n.name)}">${esc(n.iso)}</a>`).join(" ")}</div>`);
     if (m.model?.countries?.length) exp.push(`<div class="mute">Model note also names ${m.model.countries.map(esc).join(", ")}</div>`);
     const foldRows = [];
     const addFold = r => (fold ? foldRows : rows).push(r);
@@ -310,7 +343,7 @@
     if (m.markets) {
       const body = m.markets.rows.map(r => {
         const range = Array.isArray(r.esc) ? `escalation ${num(r.esc[0])}–${num(r.esc[1])}${Number.isFinite(r.escProb) ? ` (${esc(r.escProb)}%)` : ""}` : "";
-        return `<div class="impl-mkt"><strong>${esc(r.asset)}</strong> <span class="mute">${esc(r.unit || "")}</span> ${price(r.now) ? "now " + price(r.now) : "latest reading unavailable"}${r.nowNote ? ` <span class="mute">(${esc(r.nowNote)})</span>` : ""}`
+        return `<div class="impl-mkt"><strong>${esc(r.asset)}</strong> <span class="mute">${esc(r.unit || "")}</span> ${price(r.now) ? "reference " + price(r.now) : "latest reading unavailable"}${r.nowNote ? ` <span class="mute">(${esc(r.nowNote)})</span>` : ""}`
           + `${range ? " · " + range : ""}${r.weighted != null ? ` · case-weighted midpoint ${num(r.weighted)}` : ""}</div>`;
       }).join("");
       const impact = m.markets.impact ? `<details class="impl-more"><summary>If ${esc(m.markets.escName || "escalation")}${Number.isFinite(m.markets.escProb) ? ` (${esc(m.markets.escProb)}%)` : ""}: sector impacts</summary><ul>${
