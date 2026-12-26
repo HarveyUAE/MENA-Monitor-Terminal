@@ -1,6 +1,101 @@
 {
- "generated": "2026-12-26T07:31:16Z",
+ "generated": "2026-12-26T07:46:01Z",
  "alerts": [
+  {
+   "key": "d1fc39400b",
+   "eventId": "d1fc39400b",
+   "title": "IRGC Aviation Protection Corps foiled 228 hijacking attempts",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T07:34:19Z",
+   "updated": "2026-12-26T07:39:59Z",
+   "url": "https://en.mehrnews.com/news/250354/IRGC-Aviation-Protection-Corps-foiled-228-hijacking-attempts"
+  },
+  {
+   "key": "44f9ea2933",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "US",
+    "IR",
+    "AE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 31,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 34,
+    "origins": 2,
+    "independentCount": 25,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:44:31Z",
+   "updated": "2026-12-26T07:36:00Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
+  {
+   "key": "6f22a6c1a0",
+   "eventId": "6f22a6c1a0",
+   "title": "Hezbollah supporters clash with security forces in Beirut after Christmas",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T07:23:02Z",
+   "updated": "2026-12-26T07:23:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQjRWSWhNNGZOOE9LOHd2NDZEVkpkX0xfeGVNQTVwaVlvWlpGSHdNMFh3STdfU2NQaVNCd1FiTTFaOUJ0ZWp3bHljQjRuLUNzY2NEOFJzNUhHUG42S1JTM2pZa1kzdjg3WEZ1dnp6Z1lNS1dIQzRBU1QwUFdIM2hTTzkzZXdiaG5JU3ZTQWFwVWNIMlI0V2trclprSldvd0hNZTJMYV9qdGFXNW42SnRWbXYzUlNqMU5qbC1RYWxoOFRuS0HSAcgBQVVfeXFMTUtRWWVHREh1WmdmU0pidTNXSUoybTQ2THRXOWQ2MnlXRjU3WFdEMnJ3WVRreF9Gcm9uS1k5MDZZN1F1MEpsWnJyWnZ6bUVfT3pRYXNIa0RNMk1DVGwyc0E0R1pEVHhITFVuUVdTajZBRXNsWHJ4bVh5SVRSbzRkOUxYeGxnR0kwMTZJaWVhUUtJd2I5eG9RYXRUajRMb1JydVc1ZjZDZDFkSUt1R1ZwRlczcHFYQnZuV1dwRGVNZnZrdVlLSjd6QWY?oc=5"
+  },
   {
    "key": "0419486870",
    "eventId": "0419486870",
@@ -121,42 +216,6 @@
    "first": "2026-12-26T06:26:45Z",
    "updated": "2026-12-26T06:26:45Z",
    "url": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss"
-  },
-  {
-   "key": "44f9ea2933",
-   "eventId": "0c5d323891",
-   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "US",
-    "IR",
-    "AE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 31,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 34,
-    "origins": 2,
-    "independentCount": 25,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T19:44:31Z",
-   "updated": "2026-12-26T06:20:48Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
   },
   {
    "key": "96c6904098",
@@ -869,72 +928,6 @@
    "first": "2026-12-25T11:11:00Z",
    "updated": "2026-12-25T11:11:00Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU2l3cWNaaVIwWG5fNHFKamtPSll6TWhaTlF1eWtiLTNpRHl2cHR1Qm1CRE9GTVlDaXFCVVFjS2g4d2toVndRb05qdGk5ckhDbi1IOTVZaG1DVm5QbTU1d0x0OVFTOXBYQ1p0Q0lidy1QM3VteHRuQnZsQzlUQ3RCMlQ1bGc3am93cmR3NnVXZmZNRWZUaVk3WWprRWUyYmh4dnhzQ3hZRkx6Z3hJb016aWIyZzBrNms?oc=5"
-  },
-  {
-   "key": "221f99d58e",
-   "eventId": "221f99d58e",
-   "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Arab Weekly"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T10:16:53Z",
-   "updated": "2026-12-25T10:16:53Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
-  },
-  {
-   "key": "1e949364b3",
-   "eventId": "1e949364b3",
-   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IN",
-    "OM",
-    "IR",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 10,
-    "origins": 0,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T12:39:54Z",
-   "updated": "2026-12-25T09:14:12Z",
-   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
   }
  ]
 }
