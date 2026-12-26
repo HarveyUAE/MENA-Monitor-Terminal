@@ -181,3 +181,22 @@ def test_weekly_profile_preserves_competing_export_reports_and_blocks_unqualifie
     assert not risk.supported_exposure("low: Iraq exports continue", [packet[-1]])
     assert risk.supported_exposure("high: Basra export volumes uncertain", packet[-2:])
     assert not risk.update_profile({"id": "IQ"}, {"summary": "Iraq halts oil exports", "refs": [11]}, packet, NOW, "m")
+
+
+@pytest.mark.parametrize("response", [
+    "Iraq denies halt to oil exports at Basra port",
+    "Iraq oil exports have not stopped at Basra",
+    "Iraq oil exports continue despite disruption",
+])
+def test_counterclaim_survives_shared_key_and_stops_stale_assertions(response):
+    rows = [report(1, "Iraq halts oil exports at Basra port", eventKey="terminal"),
+            report(2, response, eventKey="terminal")]
+    packet = risk.country_reports({"items": rows}, {"items": []}, NOW, set())["IQ"]
+    assert len(packet) == 2 and all(i["competingExportReports"] for i in packet)
+    prior = {"id": "IQ", "exposure": {"hormuz": "high: Iraq halts oil exports."}}
+    for claim in ("Iraq halts oil exports.", "Iraq has stopped exporting oil.", "Iraq stopped shipping crude."):
+        assert not risk.update_profile(prior, {"summary": claim, "refs": [1]}, packet, NOW, "m")
+        assert not risk.supported_exposure(claim, [packet[0]])
+    assert risk.update_profile(prior, {"summary": "Basra volumes remain uncertain.", "refs": [1]}, packet, NOW, "m")
+    assert prior["exposureEvidence"]["hormuz"]["status"] == "unavailable"
+    assert "hormuz" not in prior["exposure"]

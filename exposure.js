@@ -414,7 +414,10 @@
       const route=params.get("route"),id=params.get("country");
       ensureSel();
       if(CHOKES.some(([key])=>key===route)||route==="redsea")sel.chokes=normalize({chokes:[route]}).chokes;
-      if(/^[A-Z]{2}$/.test(id||""))sel.countries=[id];
+      if(/^[A-Z]{2}$/.test(id||"")){
+        sel.countries=[id];
+        if(!route)sel.chokes=[];
+      }
     }
     if(!desk||lastRenderedHash!==lastHash)render();
     load().then(()=>{if(!hidden())render()});

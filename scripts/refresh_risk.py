@@ -183,6 +183,21 @@ def select_score_reports(eligible, now):
                           recentSevere=sum(severe(r) for r in selected), topics=sorted(covered))
 
 
+# Counterclaims need to survive the story grouping step even if the title
+# repeats the language of the interruption being denied.
+NEGATED_FLOW = re.compile(r"\b(?:den(?:y|ies|ied|ial)|refut\w*|reject\w*|dismiss\w*|no|not|never|false|untrue|unfounded|without)\b", re.I)
+
+
+def profile_export_state(title):
+    if not EXPORT.search(title):
+        return ""
+    if NEGATED_FLOW.search(title):
+        return "counterclaim"
+    if RECOVERY.search(title) or re.search(r"\b(?:continu\w*|uninterrupted|unaffected|unchanged)\b", title, re.I):
+        return "continuation"
+    return "interruption" if CLOSURE.search(title) or re.search(r"\bdisrupt\w*", title, re.I) else ""
+
+
 def country_reports(feed, archive, now, holds, selection=None):
     if selection is not None:
         return score_reports(feed, archive, now, holds, selection)
@@ -204,7 +219,7 @@ def country_reports(feed, archive, now, holds, selection=None):
         for key in set(tag_geo(title)[0]) & COUNTRIES:
             story = row.get("eventKey") or row.get("eventId") or row.get("story") or canonical
             # A shared story can contain both a disruption report and a subsequent denial.
-            story = (story, export_state({"title": title, "topics": score_topics(title)}))
+            story = (story, profile_export_state(title))
             if story in seen[key] or canonical in seen[key]:
                 continue
             seen[key].update((story, canonical))
@@ -224,15 +239,15 @@ def select_profile_reports(rows, country):
                 break
     states = {}
     for i, row in enumerate(rows):
-        state = export_state({"title": row["title"], "topics": score_topics(row["title"])})
+        state = profile_export_state(row["title"])
         if state and DIRECT[country].search(row["title"]):
             states.setdefault(state, i)
-    if len(states) == 2:
+    if len(states) >= 2:
         reserved.update(states.values())
     rest = [i for i in range(len(rows)) if i not in reserved]
     selected = sorted(reserved.union(rest[:12-len(reserved)]))
     packet = [dict(rows[i], id=n) for n, i in enumerate(selected, 1)]
-    if len(states) == 2:
+    if len(states) >= 2:
         for item in packet:
             item["competingExportReports"] = True
     return packet
@@ -678,12 +693,12 @@ REACTION = re.compile(
 CLOSURE = re.compile(r"\b(?:clos(?:e[sd]?|ing|ures?)|halt\w*|stop\w*|shut\w*|block\w*|suspend\w*|suspension|cease[sd]?|zero)\b", re.I)
 RECOVERY = re.compile(r"\b(?:reopen\w*|resum\w*|resumption|restor\w*|restart\w*)\b", re.I)
 UNCERTAIN = re.compile(r"\b(?:no|not|never|may|might|could|would|if|risk\w*|plan\w*|avoid\w*)\b", re.I)
-EXPORT = re.compile(r"\bexports?\b", re.I)
+EXPORT = re.compile(r"\bexport(?:s|ing|ed)?\b", re.I)
 TOTAL = re.compile(r"\b(?:all|entire\w*|full\w*|total\w*|complete\w*|zero)\b", re.I)
 
 
 def direct_exposure(country, key, title):
-    if not EXPOSURE_TOPIC[key].search(title) or REACTION.search(title):
+    if not EXPOSURE_TOPIC[key].search(title) or REACTION.search(title) or profile_export_state(title) == "counterclaim":
         return False
     gaz = load_gazetteer()
     if not gaz:
@@ -710,8 +725,8 @@ def channel_source(row, country, key, now):
 
 def disputed_flow(text, rows):
     return (any(row.get("competingExportReports") for row in rows)
-            and (CLOSURE.search(text) or RECOVERY.search(text) or re.search(r"\bcontinu\w*", text, re.I))
-            and re.search(r"\b(?:exports?|shipments?|flows?|loadings?|output|sales)\b", text, re.I))
+            and (CLOSURE.search(text) or RECOVERY.search(text) or re.search(r"\b(?:continu\w*|uninterrupted|unaffected|unchanged|disrupt\w*)\b", text, re.I))
+            and re.search(r"\b(?:export\w*|shipments?|shipping|flow\w*|loading\w*|cargo\w*|output|sales|oil|crude|petroleum)\b", text, re.I))
 
 
 def supported_exposure(text, rows):
@@ -754,6 +769,8 @@ def profile_exposures(prof, opinion, refs, now):
             meta.update(status="cited", basisAt=iso(now), supportedOn=max(r["publishedAt"][:10] for r in rows),
                         refs=[dict(source(r), origin=r.get("origin") or r["publisher"]) for r in rows])
         elif status != "withdrawn" and isinstance(prior.get(key), str) and prior[key].strip():
+            if disputed_flow(prior[key], refs):
+                continue
             values[key] = prior[key]
             meta.update(status="carried", refs=old.get("refs") or [])
             basis = _parse_ts(old.get("basisAt") if old else prof.get("assessedAt") or prof.get("asOf"))
