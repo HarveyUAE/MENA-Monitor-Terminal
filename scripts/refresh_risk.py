@@ -13,7 +13,7 @@ import theatre_levels as levels
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
 from digest_quality import digest_eligible
-from fetch_feeds import (mentions_held, held_news_urls, moderation_url, news_url_allowed,
+from fetch_feeds import (load_gazetteer, mentions_held, held_news_urls, moderation_url, news_url_allowed,
                          severity_of, sports_feature, tag_geo)
 from scenario_shadow import evidence_for, resolution_rules, signpost_direction
 from theatre_merge import retire
@@ -188,20 +188,41 @@ def country_reports(feed, archive, now, holds, selection=None):
         return score_reports(feed, archive, now, holds, selection)
     groups = {key: [] for key in COUNTRIES}
     seen = {key: set() for key in COUNTRIES}
+    blocked = {key for event in feed.get("events", []) if event.get("digestEligible") is False
+               for key in (event.get("key"), event.get("eventId")) if key}
     for row in feed["items"] + archive["items"]:
-        title, url = row["title"], row["url"]
-        stamp = parse_time(row.get("publishedAt") or row["t"])
-        if not (stamp and now - timedelta(days=7) <= stamp <= now and levels.strong(row)
-                and url.startswith("https://") and news_url_allowed(row, holds) and not sports_feature(title)):
+        title, url = row.get("title"), row.get("url")
+        stamp = parse_time(row.get("publishedAt") or row.get("t"))
+        first_seen = parse_time(row.get("firstSeenAt"))
+        canonical = moderation_url(url).split("#")[0]
+        if (not title or not canonical or not row.get("source") or not stamp or not now - PROFILE_INTERVAL <= stamp <= now
+                or (first_seen and first_seen > now) or row.get("digestEligible") is False
+                or row.get("eventKey") in blocked or row.get("eventId") in blocked
+                or not levels.strong(row) or not digest_eligible(row) or not news_url_allowed(row, holds)
+                or sports_feature(title)):
             continue
         for key in set(tag_geo(title)[0]) & COUNTRIES:
-            story = row.get("eventKey") or row.get("story") or url
-            if story in seen[key] or len(groups[key]) >= 12:
+            story = row.get("eventKey") or row.get("eventId") or row.get("story") or canonical
+            if story in seen[key] or canonical in seen[key]:
                 continue
-            seen[key].add(story)
-            groups[key].append(dict(title=title, url=url, publisher=row["source"], origin=row.get("reportingOrigin") or row["source"], publishedAt=iso(stamp),
-                                    note=tidy(row.get("summary"), 400), id=len(groups[key])+1))
-    return groups
+            seen[key].update((story, canonical))
+            groups[key].append(dict(title=title, url=url, publisher=row["source"], origin=row.get("reportingOrigin") or row["source"],
+                                    grade=row["grade"], label=row.get("label"), publishedAt=iso(stamp),
+                                    note=tidy(row.get("summary"), 400)))
+    return {country: select_profile_reports(rows, country) for country, rows in groups.items()}
+
+
+def select_profile_reports(rows, country):
+    """Keep the original feed order and 12-report budget, reserving one eligible lead per channel."""
+    reserved = set()
+    for channel in EXPOSURE_WORDS:
+        for i, row in enumerate(rows):
+            if direct_exposure(country, channel, row["title"]):
+                reserved.add(i)
+                break
+    rest = [i for i in range(len(rows)) if i not in reserved]
+    selected = sorted(reserved.union(rest[:12-len(reserved)]))
+    return [dict(rows[i], id=n) for n, i in enumerate(selected, 1)]
 
 
 def country_prompt(cards, reports, anchors):
@@ -568,7 +589,11 @@ Every number you write must appear in the reports you cite. For each country ret
 - summary: two or three plain sentences, at most 480 characters, on where the country stands now and why it matters;
 - politics: one sentence, at most 200 characters;
 - exposure: hormuz and redsea each starting with high, medium, low or none; oilPrice starting with benefits, mixed
-  or hurt; then a colon and a short reason, at most 160 characters each;
+  or hurt; then a colon and a short reason, at most 160 characters each. Explain the link to this country's
+  shipping or oil receipts/import costs. Preserve attribution. An attack near a port does not establish a loss
+  of exports. A price rise need not increase receipts if volumes fall. Omit a channel without fresh support;
+- exposureRefs: for each exposure reassessed above, list only the local report IDs supporting that channel.
+  Include these IDs in refs too. Never cite a report about diplomacy alone as evidence of energy dependence;
 - watch: three or four short items, at most 110 characters each, to watch in the coming weeks;
 - actors: the stance of every prior key actor by its position in the prior list (0 first), at most 150 characters;
 - offices: only for a prior key actor whose office has changed hands or whose role has changed, by the same position, the
@@ -576,8 +601,8 @@ Every number you write must appear in the reports you cite. For each country ret
 - moves: a why for every prior "what moves it" row by its position, at most 200 characters;
 - economyNote: at most 240 characters on the economy, or empty if the reports say nothing new;
 - refs: the report ids you relied on.
-Return exactly {"profiles":{"AE":{"summary":"...","politics":"...","exposure":{"hormuz":"...","redsea":"...",
-"oilPrice":"..."},"watch":["..."],"actors":{"0":"..."},"offices":{"1":{"name":"Prime Minister ...","role":"..."}},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
+Return exactly {"profiles":{"AE":{"summary":"...","politics":"...","exposure":{"hormuz":"high: ..."},
+"exposureRefs":{"hormuz":[1]},"watch":["..."],"actors":{"0":"..."},"offices":{"1":{"name":"Prime Minister ...","role":"..."}},"moves":{"0":"..."},"economyNote":"","refs":[1]}}}
 """ + LASTING + """Profiles and evidence: """ + json.dumps(data, ensure_ascii=False)
 
 
@@ -611,11 +636,118 @@ def rename_actors(prof, offices, refs):
         row.update(name=name, role=role)
 
 
+# A topical floor for a model citation. It cannot verify the direction or size of a financial effect.
+EXPOSURE_TOPIC = {
+    "hormuz": re.compile(r"\b(?:Hormuz|Persian Gulf|Arabian Gulf|Gulf of Oman|Fujairah|Basra|Ras Laffan|Jubail)\b", re.I),
+    "redsea": re.compile(r"\b(?:Red Sea|Bab[ -](?:el[ -]|al[ -])?Mand[ae]b|Suez|Aqaba|Yanbu|Hodeidah|Ras Isa)\b", re.I),
+    "oilPrice": re.compile(r"\b(?:oil|crude|petroleum|fuel|Brent|WTI|OPEC)\b", re.I),
+}
+OIL_CHANNEL = re.compile(r"\b(?:prices?|revenues?|receipts?|exports?|imports?|bill|costs?|budget|fiscal|demand|supply)\b", re.I)
+
+
+def exposure_topic(key, text):
+    if not EXPOSURE_TOPIC[key].search(text):
+        return False
+    if key == "oilPrice":
+        return bool(OIL_CHANNEL.search(text))
+    # A canal authority meeting or local recycling of ship waste need not affect transit.
+    return bool(re.search(r"\b(?:shipping|ships?(?! waste)|tankers?|vessels?|freight|maritime|transits?|ports?|"
+                          r"blockade|traffic|cargo|carriers?|lng|crude|pipeline|exports?|imports?|rerout\w*)\b", text, re.I))
+
+
+# Country tags include groups, people and foreign reactions. Those alone do not show
+# domestic exposure. Require the country or a local asset in the same headline clause.
+REACTION = re.compile(
+    r"\b(?:condemn\w*|denounc\w*|warn\w*|express\w*|urge[sd]?|call[s]? for|welcome[sd]?|"
+    r"claims?|claimed|reportedly|alleg\w*|unverified|den(?:y|ies|ied)|says?|said|accus\w*|threat\w*)\b", re.I)
+CLOSURE = re.compile(r"\b(?:clos(?:e[sd]?|ing|ures?)|halt\w*|stop\w*|shut\w*|block\w*|suspend\w*|suspension|cease[sd]?|zero)\b", re.I)
+RECOVERY = re.compile(r"\b(?:reopen\w*|resum\w*|resumption|restor\w*|restart\w*)\b", re.I)
+UNCERTAIN = re.compile(r"\b(?:no|not|never|may|might|could|would|if|risk\w*|plan\w*|avoid\w*)\b", re.I)
+EXPORT = re.compile(r"\bexports?\b", re.I)
+TOTAL = re.compile(r"\b(?:all|entire\w*|full\w*|total\w*|complete\w*|zero)\b", re.I)
+
+
+def direct_exposure(country, key, title):
+    if not EXPOSURE_TOPIC[key].search(title) or REACTION.search(title):
+        return False
+    gaz = load_gazetteer()
+    if not gaz:
+        return False
+    for clause in re.split(r"[;|:]|,\s+|\s+(?:as|while|amid|after)\s+", title, flags=re.I):
+        if not exposure_topic(key, clause):
+            continue
+        for _, kind, name in gaz.scan(clause):
+            if kind == "c" and name == country:
+                return True
+            if kind == "e":
+                entity = gaz.entities[name]
+                if (entity["type"] in {"port", "terminal", "chokepoint", "company", "infrastructure", "vessel"}
+                        and entity.get("countries") == [country]):
+                    return True
+    return False
+
+
+def channel_source(row, country, key, now):
+    stamp = parse_time(row.get("publishedAt"))
+    return (stamp and now - PROFILE_INTERVAL <= stamp <= now and moderation_url(row.get("url"))
+            and levels.strong(row) and direct_exposure(country, key, row.get("title") or ""))
+
+
+def supported_exposure(text, rows):
+    if not levels.grounded(text, rows):
+        return False
+    # A vessel incident alone does not establish a closure or a halt to national exports.
+    # Do not assemble a change of state from unrelated sentences, denials or hypotheticals.
+    for change in (CLOSURE, RECOVERY):
+        if change.search(text) and not any(
+                change.search(r["title"]) and not UNCERTAIN.search(r["title"])
+                and (not EXPORT.search(text) or EXPORT.search(r["title"]))
+                and (not TOTAL.search(text) or TOTAL.search(r["title"])) for r in rows):
+            return False
+    return True
+
+
+def profile_exposures(prof, opinion, refs, now):
+    """Map each reason only to explicitly cited local evidence. A carry never resets its evidence clock."""
+    listed = {r["id"]: r for r in refs}
+    proposals = opinion.get("exposure") if isinstance(opinion.get("exposure"), dict) else {}
+    links = opinion.get("exposureRefs") if isinstance(opinion.get("exposureRefs"), dict) else {}
+    prior = prof.get("exposure") if isinstance(prof.get("exposure"), dict) else {}
+    evidence = prof.get("exposureEvidence") if isinstance(prof.get("exposureEvidence"), dict) else {}
+    withdrawn = (prof.get("review") or {}).get("status") == "Evidence withdrawn pending review"
+    values, provenance = {}, {}
+    for key, labels in EXPOSURE_WORDS.items():
+        old = evidence.get(key) if isinstance(evidence.get(key), dict) else {}
+        status = "withdrawn" if old.get("status") == "withdrawn" or (withdrawn and not old) else "unavailable"
+        meta = provenance[key] = {"status": status, "reviewedOn": iso(now)[:10], "refs": []}
+        text = tidy(proposals.get(key), 180)
+        valid = re.match(r"^([a-z]+)\s*[:—–-]\s*\S", text, re.I)
+        if text and not (valid and valid[1].lower() in labels):
+            continue
+        ids = links.get(key)
+        rows = levels.cited(ids, listed)
+        if (text and rows and len(rows) == len(ids)
+                and all(channel_source(r, prof.get("id"), key, now) for r in rows)
+                and supported_exposure(text, rows)):
+            values[key] = text
+            meta.update(status="cited", basisAt=iso(now), supportedOn=max(r["publishedAt"][:10] for r in rows),
+                        refs=[dict(source(r), origin=r.get("origin") or r["publisher"]) for r in rows])
+        elif status != "withdrawn" and isinstance(prior.get(key), str) and prior[key].strip():
+            values[key] = prior[key]
+            meta.update(status="carried", refs=old.get("refs") or [])
+            basis = _parse_ts(old.get("basisAt") if old else prof.get("assessedAt") or prof.get("asOf"))
+            if basis and basis <= now:
+                meta["basisAt"] = iso(basis)
+            if meta["refs"] and old.get("supportedOn"):
+                meta["supportedOn"] = old["supportedOn"]
+    prof.update(exposure=values, exposureEvidence=provenance)
+
+
 def update_profile(prof, opinion, rows, now, model):
     """Apply one country's reply to its profile in place. Returns True when the profile was reviewed.
 
     A field changes only when it is well formed and every number in it appears in the cited reports; any other
-    field is cleared, so older analysis never stands beside a new date. The profile counts as reviewed only when its summary was rewritten from cited reports.
+    field is cleared or marked as carried for exposure. Only a summary grounded in cited reports counts as reviewed.
     """
     if not isinstance(opinion, dict):
         return False
@@ -628,7 +760,7 @@ def update_profile(prof, opinion, rows, now, model):
     # Fields the review does not restate are cleared rather than left with older analysis.
     for field in ("politics", "watch"):
         prof.pop(field, None)
-    prof["exposure"] = {}
+    profile_exposures(prof, opinion, refs, now)
     for row in prof.get("keyActors") or []:
         row.pop("stance", None)
     for row in prof.get("whatMoves") or []:
@@ -638,11 +770,6 @@ def update_profile(prof, opinion, rows, now, model):
     politics = tidy(opinion.get("politics"), 220)
     if ok(politics):
         prof["politics"] = politics
-    exposure = opinion.get("exposure") if isinstance(opinion.get("exposure"), dict) else {}
-    for key, words in EXPOSURE_WORDS.items():
-        text = tidy(exposure.get(key), 180)
-        if ok(text) and text.split()[0].strip(":,;—–-").lower() in words:
-            prof.setdefault("exposure", {})[key] = text
     watch = [tidy(x, 120) for x in opinion.get("watch") or [] if isinstance(x, str)]
     watch = [x for x in watch if ok(x)][:4]
     if len(watch) >= 2:
@@ -658,7 +785,7 @@ def update_profile(prof, opinion, rows, now, model):
     note = tidy(opinion.get("economyNote"), 260)
     if ok(note):
         prof.setdefault("economy", {})["notes"] = note
-    prof["sources"] = [{"t": f"{r['publisher']}: {r['title']}", "url": r["url"]} for r in refs[:6]]
+    prof["sources"] = [{"t": f"{r['publisher']}: {r['title']}", "url": r["url"]} for r in refs]
     prof.update(asOf=f"{now.day} {now:%b %Y}", assessedAt=iso(now), method=PROFILE_METHOD,
                 review={"by": model, "date": iso(now)[:10], "status": "Automated, no human review"})
     return True
@@ -668,8 +795,9 @@ def profile_due(prof, now):
     """A week after its last review, or at once when that review followed older rules, but not within a few hours of a try
     that produced nothing usable."""
     done, tried = _parse_ts(prof.get("assessedAt")), _parse_ts(prof.get("triedAt"))
-    current = done and now - done < PROFILE_INTERVAL and prof.get("method") == PROFILE_METHOD
-    return not current and not (tried and now - tried < PROFILE_RETRY)
+    current = done and done <= now and now - done < PROFILE_INTERVAL and prof.get("method") == PROFILE_METHOD
+    withdrawn = (prof.get("review") or {}).get("status") == "Evidence withdrawn pending review"
+    return (withdrawn or not current) and not (tried and tried <= now and now - tried < PROFILE_RETRY)
 
 
 def profiles(rows, reports, models, now):
@@ -903,6 +1031,7 @@ def update_choke(point, opinion, rows, now):
         point["insurance"] = {"t": text, "url": row["url"], "stale": False}
     elif isinstance(point.get("insurance"), dict):
         point["insurance"]["stale"] = True
+    point.pop("evidenceWithdrawn", None)
     point["assessedAt"] = iso(now)
     return True
 

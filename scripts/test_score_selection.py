@@ -40,7 +40,8 @@ def test_reproducible_selection_protects_severe_official_and_omitted_channels():
     assert result[0]["severity"] == 5 and meta["official"] == 1
     assert [r["id"] for r in result] == list(range(1, 13))
     profile = risk.country_reports({"items": rows}, {"items": late}, NOW, set())
-    assert [r["url"] for r in profile["IQ"]] == [r["url"] for r in rows[:12]]
+    # The weekly profile retains feed order, reserving one shared lead for Hormuz and oil receipts.
+    assert [r["url"] for r in profile["IQ"]] == [r["url"] for r in [*rows[:11], late[2]]]
 
 
 def test_eligibility_precedes_diversification_and_duplicate_removal():

@@ -63,3 +63,14 @@ test("ambiguous scores, identity swaps and incompatible history cannot distort t
   assert.match(risk.pauseReason("score:EG:fx",valid,null,()=>"fresh",undefined,4),/threshold/);
   assert.match(risk.pauseReason("scen:base",null,{cases:[{id:"base",prob:50},{id:"base",prob:50}]},()=>"fresh"),/unavailable/);
 });
+
+test("route alerts require a current route review and a valid ordinal step",()=>{
+  const stamp=new Date().toISOString(),route={ladder:"Conditional",assessedAt:stamp};
+  const snapshot={chokepointsAssessedAt:stamp,chokepoints:{suez:route}};
+  assert.equal(risk.routeReading(snapshot,"suez",">=",2).value,2);
+  for(const value of [0,2.5,"2",5])assert.equal(risk.routeReading(snapshot,"suez",">=",value).value,null);
+  for(const bad of [null,"bad",new Date(Date.now()+3600000).toISOString(),new Date(Date.now()-49*3600000).toISOString()]){
+    route.assessedAt=bad;
+    assert.equal(risk.routeReading(snapshot,"suez").value,null);
+  }
+});

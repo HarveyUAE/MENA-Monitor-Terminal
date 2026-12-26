@@ -175,14 +175,14 @@
     return days < 1 ? "Changed in the last 24h" : `At this level for ${days} ${days === 1 ? "day" : "days"}`;
   }
 
-  function computeBreakevenRows(estimates, exporters, brentSpot) {
+  function computeBreakevenRows(estimates, exporters, brentFutures) {
     return arr(exporters).map(([id, name]) => {
       const raw = estimates?.[id];
       if (raw == null || raw === "") return null;
       const val = Number(raw);
       if (!Number.isFinite(val)) return null;
-      const diff = Number.isFinite(brentSpot) ? brentSpot - val : null;
-      return { id, name, val, diff, over: diff !== null && val > brentSpot };
+      const diff = Number.isFinite(brentFutures) ? brentFutures - val : null;
+      return { id, name, val, diff, over: diff !== null && val > brentFutures };
     }).filter(Boolean).sort((a, b) => b.val - a.val);
   }
 
@@ -799,9 +799,10 @@
     if (!box || !cfg) return;
     const fiscal = cfg.fiscalData?.();
     const brentObj = cfg.brentRef?.();
-    const brent = Number(brentObj?.value);
+    const brent = brentObj?.value;
     const rows = computeBreakevenRows(fiscal?.estimates, cfg.exportersList?.() || [], brent);
     if (!rows.length || !Number.isFinite(brent)) {
+      if (sub) sub.textContent = "";
       box.innerHTML = `<p class="mute">Fiscal breakeven data loading…</p>`;
       return;
     }
@@ -809,12 +810,12 @@
     const pos = v => ((v / mx) * 100).toFixed(1) + "%";
     const overCount = rows.filter(r => r.over).length;
     const basis = brentObj?.note || "";
-    if (sub) sub.textContent = `${fiscal.year || 2026} IMF projections · ${overCount} of ${rows.length} need oil above Brent`;
-    box.innerHTML = `<p class="be-key">Line: Brent $${brent.toFixed(2)}${basis ? `, ${esc(basis)}` : ""}. Hatched: budget needs higher oil.</p>
+    if (sub) sub.textContent = `${fiscal.year || ""} IMF projections · ${overCount} of ${rows.length} above Brent futures`;
+    box.innerHTML = `<p class="be-key">The line marks Brent at $${brent.toFixed(2)}/bbl${basis ? `, ${esc(basis)}` : ""}. Hatched bars show higher projected annual breakevens${fiscal.vintage ? ` (IMF, ${esc(fiscal.vintage)})` : ""}. Budget balances also depend on export volumes, realised prices and spending.</p>
       <div class="hub-be-bars">${rows.map(r => `<div class="be-row">
         <button type="button" class="hub-be-country" data-c="${esc(r.id)}">${esc(r.name)}</button>
         <div class="be-track"><i class="be-bar${r.over ? " over" : ""}" style="inline-size:${pos(r.val)}"></i><i class="be-brent" style="inset-inline-start:${pos(brent)}"></i></div>
-        <b class="num">$${r.val.toFixed(0)}${r.over ? " · deficit" : ""}</b>
+        <b class="num">$${r.val.toFixed(1)}${r.over ? " · above" : ""}</b>
       </div>`).join("")}</div>`;
   }
 

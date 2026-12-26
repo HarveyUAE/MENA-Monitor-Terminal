@@ -323,17 +323,42 @@ def apply_holds(doc, holds):
                                               countriesWithCitations=sum(bool(n) for n in cited), cited=sum(cited))
     for _, snap in _rows(cols.get("snapshot")):
         for point in (snap.get("chokepoints") or {}).values() if isinstance(snap.get("chokepoints"), dict) else ():
-            facts = point.get("criteria") if isinstance(point, dict) else None
+            if not isinstance(point, dict):
+                continue
+            if mentions_held(point.get("insurance"), holds):
+                point.pop("insurance")
+                removed += 1
+            history = point.get("history")
+            if isinstance(history, list) and mentions_held(history, holds):
+                point["history"] = [item for item in history if not mentions_held(item, holds)]
+                removed += len(history) - len(point["history"])
+            facts = point.get("criteria")
             if isinstance(facts, list) and mentions_held(facts, holds):
+                point["evidenceWithdrawn"] = True
                 point["criteria"] = [f for f in facts if not mentions_held(f, holds)]
                 removed += len(facts) - len(point["criteria"])
     for _, prof in _rows(cols.get("profiles")):
         sources = prof.get("sources") or []
         keep = [row for row in sources if not mentions_held(row, holds)]
-        if len(keep) != len(sources):
+        lost = len(sources) - len(keep)
+        # Carried evidence may no longer appear among this review's general sources.
+        # Before per-channel citations, an affected profile cannot isolate the linked judgments.
+        exposure = prof.get("exposure") if isinstance(prof.get("exposure"), dict) else {}
+        evidence = prof.get("exposureEvidence") if isinstance(prof.get("exposureEvidence"), dict) else {}
+        affected = False
+        for key in set(exposure) | set(evidence):
+            entry = evidence.get(key) if isinstance(evidence.get(key), dict) else {}
+            if mentions_held(entry.get("refs"), holds) or (lost and not entry and key in exposure):
+                exposure.pop(key, None)
+                evidence[key] = {"status": "withdrawn", "refs": []}
+                if entry.get("reviewedOn"):
+                    evidence[key]["reviewedOn"] = entry["reviewedOn"]
+                affected = True
+        if lost or affected:
             prof["sources"] = keep
+            prof["exposureEvidence"] = evidence
             prof["review"] = {**(prof.get("review") or {}), "status": "Evidence withdrawn pending review"}
-            removed += len(sources) - len(keep)
+            removed += lost or 1
     for _, ctx in _rows(cols.get("context")):
         for th in (ctx.get("theatres") or {}).values() if isinstance(ctx.get("theatres"), dict) else ():
             views = th.get("disagree") if isinstance(th, dict) else None

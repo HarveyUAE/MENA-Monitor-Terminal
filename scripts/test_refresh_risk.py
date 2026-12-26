@@ -222,6 +222,7 @@ def reply(**extra):
 
 def reply_base():
     return dict(summary="Tanker attacks near Fujairah put UAE export routes at risk.", politics="Leadership is stable.",
+                exposureRefs={"hormuz": [1]},
                 exposure=dict(hormuz="high — four tankers were hit nearby", redsea="moderate — wrong word",
                               oilPrice="mixed — revenue up, volumes at risk"),
                 watch=["Fujairah loadings", "Escort capacity", "Insurance premiums"],
@@ -658,3 +659,150 @@ def test_every_review_is_done_again_once_when_the_method_changes(tmp_path, monke
     risk.refresh(tmp_path, Mock(limited=""), later, set())
     assert asked == ["regional", "countries"] and odds() == 43 != before
     assert json.loads(path.read_text())["reviewMethods"] == dict.fromkeys(("regional", "countries", "scenarios"), risk.ANALYSIS_METHOD)
+
+
+@pytest.mark.parametrize("ids", [None, [], [True], ["1"], [999], [1, 1], [1, 999], [1, False], {}])
+def test_exposure_links_are_explicit_and_local(ids):
+    prof = profile(exposure={"hormuz": "medium — old"})
+    assert risk.update_profile(prof, reply(exposureRefs={"hormuz": ids}), PROFILE_ROWS, NOW, "m")
+    assert prof["exposure"] == {"hormuz": "medium — old"}
+    evidence = prof["exposureEvidence"]
+    assert evidence["hormuz"] == dict(status="carried", reviewedOn="2026-12-20", basisAt="2026-11-27T00:00:00Z", refs=[])
+    assert evidence["oilPrice"]["status"] == "unavailable"
+
+
+@pytest.mark.parametrize("edits", [
+    {"title": "Iraq tanker hit off Basra", "note": ""},
+    {"title": "UAE hosts diplomatic talks", "note": "Diplomats met in Abu Dhabi"},
+    {"grade": "C4"}, {"label": "state"}, {"url": "http://example.com/unsafe"},
+    {"publishedAt": risk.iso(NOW + timedelta(seconds=1))},
+    {"publishedAt": risk.iso(NOW - timedelta(days=8))},
+])
+def test_exposure_source_must_be_current_credible_local_and_topical(edits):
+    prof = profile()
+    risk.profile_exposures(prof, reply(), [PROFILE_ROWS[0] | edits], NOW)
+    assert prof["exposureEvidence"]["hormuz"]["status"] == "carried"
+
+
+def test_exposure_cannot_borrow_numbers_or_citations():
+    other = dict(ROW, id=2, title="UAE president meets 99 diplomats", url="https://example.com/two")
+    for links in [[1], [2], [1, 2]]:
+        prof = profile()
+        opinion = reply(refs=[1, 2], exposure={"hormuz": "high: 99 tankers hit"}, exposureRefs={"hormuz": links})
+        assert risk.update_profile(prof, opinion, PROFILE_ROWS + [other], NOW, "m")
+        assert prof["exposureEvidence"]["hormuz"]["status"] == "carried"
+    prof = profile()
+    assert risk.update_profile(prof, reply(refs=[2]), PROFILE_ROWS + [other], NOW, "m")
+    assert prof["exposureEvidence"]["hormuz"]["status"] == "carried"
+
+
+def test_profile_channel_hold_reaches_carried_citation_without_erasing_other_evidence():
+    prof = profile()
+    assert risk.update_profile(prof, reply(), PROFILE_ROWS, NOW, "m")
+    first = prof["exposureEvidence"]["hormuz"]
+    assert first["status"] == "cited" and first["supportedOn"] == "2026-12-20"
+    assert first["refs"] == [risk.source(PROFILE_ROWS[0]) | {"origin": "Reuters"}]
+    later = NOW + timedelta(days=8)
+    fresh = [dict(ROW, title="UAE oil export revenues fall", url="https://example.com/oil", publishedAt=risk.iso(later)),
+             dict(ROW, id=2, title="UAE ships divert from Red Sea", url="https://example.com/ships", publishedAt=risk.iso(later))]
+    opinion = reply(summary="UAE ships reroute.", refs=[1, 2],
+                    exposure={"oilPrice": "mixed: export revenues fall", "redsea": "high: ships diverted"},
+                    exposureRefs={"oilPrice": [1], "redsea": [2]})
+    assert risk.update_profile(prof, opinion, fresh, later, "m")
+    evidence = prof["exposureEvidence"]
+    assert evidence["hormuz"] == dict(first, status="carried", reviewedOn="2026-12-28")
+    assert evidence["oilPrice"]["status"] == evidence["redsea"]["status"] == "cited"
+    doc = {"cols": {"profiles": [["AE", prof]]}}
+    assert apply_holds(doc, {ROW["url"]})
+    assert not apply_holds(doc, {ROW["url"]})
+    assert ROW["url"] not in json.dumps(doc)
+    assert evidence["hormuz"]["status"] == "withdrawn" and evidence["hormuz"]["refs"] == []
+    assert set(prof["exposure"]) == {"oilPrice", "redsea"}
+    assert risk.profile_due(prof, later)
+    assert risk.update_profile(prof, opinion, fresh, later, "m")
+    assert prof["exposureEvidence"]["hormuz"]["status"] == "withdrawn"
+
+
+def test_legacy_profile_withdrawal_and_retry_clock():
+    prof = profile()
+    assert apply_holds({"cols": {"profiles": [["AE", prof]]}}, {"https://old.example"})
+    assert not prof["exposure"]
+    assert risk.update_profile(prof, reply(exposureRefs=None), PROFILE_ROWS, NOW, "m")
+    assert not prof["exposure"] and prof["summary"].startswith("Tanker attacks")
+    future = risk.iso(NOW + timedelta(days=1))
+    assert risk.profile_due(profile(method=risk.PROFILE_METHOD, assessedAt=future, triedAt=future), NOW)
+
+
+def test_profile_reports_exclude_blocked_events_and_syndicated_duplicates():
+    row = dict(PROFILE_ROWS[0], source="Reuters", eventKey="good")
+    bad = [dict(digestEligible=False), dict(eventKey="blocked"), dict(grade="C1"), dict(label="analysis"),
+           dict(url="https://example.com/held"), dict(firstSeenAt=risk.iso(NOW + timedelta(hours=1))),
+           dict(url="javascript:void(0)"), dict(url=ROW["url"] + "?utm_source=duplicate"),
+           dict(eventKey="good"), dict(publishedAt=risk.iso(NOW - timedelta(days=8)))]
+    archive = [dict(row, url=f"https://example.com/{i}", eventKey=f"event-{i}") | edits for i, edits in enumerate(bad)]
+    feed = dict(items=[row], events=[dict(key="blocked", digestEligible=False)])
+    rows = risk.country_reports(feed, {"items": archive}, NOW, {"https://example.com/held"})["AE"]
+    assert [r["url"] for r in rows] == [ROW["url"]]
+
+
+def test_withdrawn_route_waits_for_its_own_successful_review():
+    held = "https://old.example"
+    point = choke(history=[{"url": held}, {"url": ROW["url"]}])
+    other = choke(criteria=[], insurance={})
+    snap = dict(chokepoints=dict(babelmandeb=point, suez=other))
+    doc = {"cols": {"snapshot": [["latest", snap]]}}
+    assert apply_holds(doc, {held})
+    assert held not in json.dumps(doc)
+    assert point["evidenceWithdrawn"] and "evidenceWithdrawn" not in other
+    assert point["history"] == [{"url": ROW["url"]}]
+    assert not risk.update_choke(point, choke_reply(criteria=[]), CHOKE_ROWS, NOW)
+    assert point["evidenceWithdrawn"]
+    model = Mock()
+    model.complete.return_value = json.dumps(dict(chokepoints=dict(suez=choke_reply()))), "gemini"
+    out = risk.chokepoints(snap, dict(redsea=CHOKE_ROWS), model, NOW)
+    assert out["chokepoints"]["babelmandeb"]["evidenceWithdrawn"]
+    assert risk.update_choke(point, choke_reply(), CHOKE_ROWS, NOW)
+    assert "evidenceWithdrawn" not in point
+
+
+@pytest.mark.parametrize("title,reason", [
+    ("Egypt condemns attack on tanker near Strait of Hormuz", "high: tanker under attack"),
+    ("Egypt claims oil tankers hit near Hormuz", "high: tanker under attack"),
+    ("Egyptian delegation in London, tanker under attack near Hormuz", "high: tanker under attack"),
+    ("Egypt tanker hit in Hormuz", "high: Egypt has stopped all crude exports"),
+    ("Egypt may suspend all oil exports through Hormuz", "high: Egypt has stopped all crude exports"),
+    ("Egypt suspends fuel shipments through Hormuz", "high: Egypt has stopped all crude exports"),
+    ("Egypt tanker hit in Hormuz", "low: Egypt reopened the strait"),
+])
+def test_reaction_and_disruption_do_not_prove_export_halt(title, reason):
+    prof = profile(id="EG")
+    risk.profile_exposures(prof, reply(exposure={"hormuz": reason}), [dict(ROW, title=title, grade="B2")], NOW)
+    assert prof["exposureEvidence"]["hormuz"]["status"] == "carried"
+
+
+def test_direct_export_halt_and_legacy_basis_date_survive_new_review_dates():
+    original = risk.iso(NOW - timedelta(days=20))
+    prof = profile(id="EG", assessedAt=original)
+    rows = [dict(ROW, title="Egypt halts all oil exports through Hormuz")]
+    for offset in [0, 7]:
+        assert risk.update_profile(prof, reply(exposureRefs={}), rows, NOW + timedelta(days=offset), "m")
+        assert prof["exposureEvidence"]["hormuz"]["basisAt"] == original
+    fresh = NOW + timedelta(days=8)
+    opinion = reply(exposure={"hormuz": "high: Egypt has stopped all crude exports"})
+    assert risk.update_profile(prof, opinion, [dict(rows[0], publishedAt=risk.iso(fresh))], fresh, "m")
+    assert prof["exposureEvidence"]["hormuz"]["basisAt"] == risk.iso(fresh)
+
+
+def test_profile_budget_protects_all_channels_after_eligibility():
+    def article(n, title, **edits):
+        return dict(ROW, title=title, source="Reuters", url=f"https://example.com/{n}", eventKey=f"event-{n}") | edits
+
+    feed = {"items": [article(i, f"UAE opens diplomatic talks in district {i}") for i in range(12)]}
+    archive = {"items": [article(12, "UAE oil export revenues surge", digestEligible=False),
+                         article(13, "UAE condemns attack on tanker in Hormuz"),
+                         article(14, "UAE ships divert from Red Sea"),
+                         article(15, "UAE oil export revenues fall"),
+                         article(16, "Tanker hit off Fujairah")]}
+    rows = risk.country_reports(feed, archive, NOW, set())["AE"]
+    assert [r["id"] for r in rows] == list(range(1, 13))
+    assert [r["url"] for r in rows] == [f"https://example.com/{n}" for n in [*range(9), 14, 15, 16]]

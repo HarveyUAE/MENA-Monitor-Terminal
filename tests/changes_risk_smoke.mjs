@@ -64,6 +64,22 @@ try {
   iran[1].assessedAt = stamp;
   rules[0].value = "35";
   assert.doesNotMatch((await read()).digest,/Alert breached:/);
+  const route={ladder:"Open",assessedAt:stamp};
+  desk.cols.snapshot=[["latest",{chokepointsAssessedAt:stamp,chokepoints:{suez:route}}]];
+  rules.splice(0,rules.length,{id:"transit",metric:"choke:suez",label:"Suez restriction",op:">=",value:3});
+  await read();
+  await review();
+  route.ladder="Restricted";
+  const chokes=()=>page.evaluate(()=>MenaChanges.items().filter(i=>i.type==="choke").length);
+  for(const bad of [{assessedAt:null},{assessedAt:"2026-12-10T00:00:00Z"},{evidenceWithdrawn:true}]){
+    Object.assign(route,{assessedAt:stamp,evidenceWithdrawn:false},bad);
+    const paused=await read();
+    assert.doesNotMatch(paused.digest,/Alert breached:/);
+    assert.equal(await chokes(),0);
+  }
+  route.evidenceWithdrawn=false;
+  assert.deepEqual((await read()).changes,["Suez restriction"]);
+  assert.equal(await chokes(),1);
   assert.deepEqual(errors,[]);
   console.log("Changes and digest passed stale, withdrawn, invalid, missing Iran and resumed assessment checks");
 } finally { await browser.close(); }

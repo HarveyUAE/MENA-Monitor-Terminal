@@ -126,7 +126,8 @@
       if (level != null) cur.theatres[id] = { level, trend: t.trend || "", prev: num(t.prev), changedAt: t.changedAt || "" };
     }
     for (const [id, c] of Object.entries(obj(snap?.chokepoints))) {
-      cur.choke[id] = { ladder: String(c.ladder || "").toLowerCase(), status: String(c.status || "").toLowerCase(), since: c.since || "", figure: c.figure || "" };
+      if (!MenaCountryRisk.routeReading(snap,id).value) continue;
+      cur.choke[id] = { assessedAt: c.assessedAt, ladder: String(c.ladder || "").toLowerCase(), status: String(c.status || "").toLowerCase(), since: c.since || "", figure: c.figure || "" };
     }
     cur.regwire = arr(deskRows(desk, "regwire")).map(([id, r]) => ({ id, ...obj(r) }));
     cur.meta.regAsOf = desk?.asOf || "";
@@ -219,11 +220,13 @@
       return null;
     };
     return rules.filter(r => r?.id && r.metric).map(r => {
+      const route = String(r.metric).startsWith("choke:") ?
+        MenaCountryRisk.routeReading(deskRow(desk,"snapshot","latest"),r.metric.slice(6),r.op,r.value) : null;
       const assessment = /^(score|scen):/.test(r.metric);
-      const paused = assessment && (!window.MenaCountryRisk?.pauseReason || !window.MenaProv?.stale ||
+      const paused = !!route?.reason || assessment && (!window.MenaCountryRisk?.pauseReason || !window.MenaProv?.stale ||
         !!MenaCountryRisk.pauseReason(r.metric, sc, iran, MenaProv.stale, r.op, r.value));
       const x = paused ? null : Number(r.value), v = paused ? null : metric(r.metric, r.op, x);
-      const assessedAt = assessment ? (String(r.metric).startsWith("score:") ? sc?.asOf : iran?.assessedAt || iran?.asOf) : null;
+      const assessedAt = route ? route.stamp : assessment ? (String(r.metric).startsWith("score:") ? sc?.asOf : iran?.assessedAt || iran?.asOf) : null;
       return {
         id: String(r.id), label: r.label || r.id, metric: r.metric, v, paused, assessedAt,
         on: v != null && Number.isFinite(x) && cmp(v, r.op, x), local: r.local, meaning: r.meaning || "",
@@ -358,8 +361,8 @@
       add({
         type: "choke", key: `choke:${id}`, severity: worse === false ? 2 : ci >= 2 ? 5 : 4,
         title: `${name} status`, label: name, before: before === "earlier" ? "" : word(before), after: word(c.ladder || c.status),
-        dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#sources/chokepoints",
-        at: ts(c.since) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, choke: id, tag: name,
+        dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#exposure?route="+id,
+        at: ts(c.since) || ts(c.assessedAt), prov: { kind: "automated", asOf: c.assessedAt }, choke: id, tag: name,
       });
     }
 
