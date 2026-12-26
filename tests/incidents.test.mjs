@@ -111,7 +111,7 @@ test("a leader with nothing new for twelve hours gives the top to a serious stor
   const keys = rows => freshLead(rows, now).map(r => r.key).join("");
   assert.equal(keys([story("a", 11), story("b", 1)]), "ab");
   assert.equal(keys([story("a", 13), story("b", 14), story("c", 2), story("d", 1, { material: { gulf: true } })]), "dabc");
-  for (const weak of [{ severity: 3 }, { digestEligible: false }, { score: 7 }, { title: "Middle East latest: Saudi Arabia intercepts drones" },
+  for (const weak of [{ severity: 3 }, { digestEligible: false }, { score: 7 }, { title: "Middle East latest: Saudi Arabia intercepts drones" }, { title: "Coalition says it destroyed Houthi drone heading towards Riyadh" }, { title: "Middle East war: Trump warns Iran" },
     { evidence: { independentCount: 1 } }, { evidence: { independentCount: 2, status: "claimed" } }, { evidence: { independentCount: 2, partisanOnly: true } }])
     assert.equal(keys([story("a", 13), story("b", 1, weak)]), "ab");
   assert.equal(keys([{ key: "a", severity: 4 }, story("b", 1)]), "ab", "a feed from before the field keeps its order");

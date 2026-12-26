@@ -61,7 +61,7 @@ The repository declares one Worker with a shared NewsWire Durable Object. The th
 
 ## From publisher to downstream use
 
-**Who leads.** A story leads Today for twelve hours after its last new fact: a figure, or a kind of fact such as a claim, a denial or a reopening, that no earlier headline had (`new_fact_at` in `scripts/fetch_feeds.py`). Condemnations and repeats do not renew it. Then the first serious story with something new takes the top (`freshLead` in `events.js`). If there is none, the leader stays.
+**Who leads.** A story leads Today for twelve hours after its last new fact: a count of people, weapons or ships, another attack, or a kind of fact such as a claim, a denial or a reopening, that no earlier headline had (`new_fact_at` in `scripts/fetch_feeds.py`). Condemnations and repeats do not renew it. Then the first serious story with something new takes the top, a Gulf one before others, and the old leader stays right below it. The new leader needs two independent newsrooms and at least 80% of the old leader's ranking score. A claim, one side's account, a round-up or a drone that was stopped without harm does not take the top (`freshLead` in `events.js`).
 
 **One side only.** A country's past seven days also shows one serious event a day that at least two state or partisan outlets carried and no other outlet did, marked "State or partisan sources only".
 
