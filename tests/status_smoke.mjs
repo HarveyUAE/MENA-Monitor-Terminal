@@ -43,7 +43,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       page.on('pageerror', e => errors.push(e.message));
       await page.clock.setFixedTime(new Date(+snapshot + offset));
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
+      // After 72 hours a level gives way to a dash (old_levels_smoke.mjs).
+      await page.waitForFunction(ended => ended ? document.querySelector('#tsLights b')?.textContent.trim() === '–' : /\d/.test(document.querySelector('#tsLights b')?.textContent || ''), label === 'stale');
       await page.waitForFunction(() => document.querySelector('#scMini .wep'));
       const T = await page.evaluate(() => ({
         stripStale: document.querySelector('#riskClock')?.dataset.state==='dated',
