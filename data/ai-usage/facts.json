@@ -22,7 +22,25 @@
     "in": 2143,
     "out": 729
    }
+  },
+  "2026-12-26": {
+   "analysis|openai/gpt-6.1-terra|openai-flex": {
+    "calls": 1,
+    "in": 10583,
+    "out": 6054
+   },
+   "digest|openai/gpt-6-luna|openai": {
+    "calls": 1,
+    "in": 5893,
+    "out": 2165
+   },
+   "check|openai/gpt-6-luna|openai": {
+    "calls": 1,
+    "in": 1356,
+    "out": 155
+   }
   }
  },
- "refusedSince": "2026-12-25T06:02:27+00:00"
+ "refusedSince": "2026-12-25T06:02:27+00:00",
+ "openaiLastReply": "2026-12-26T10:31:48+00:00"
 }
