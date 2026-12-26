@@ -328,8 +328,9 @@
       rows.push([`<b>${known.length}</b> reporting ${known.length === 1 ? "family" : "families"}`,
         `Outlets after sister titles, wire copies and republished text are counted once: ${esc(known.join(", "))}. <a href="trust/${id ? "#event-" + encodeURIComponent(id) : ""}">Publisher coverage</a>`]);
     }
+    const carry = Number(ev.outlets) || 0, others = outlets.length - carry;
     if (Number.isInteger(rooms) && rooms >= 0) rows.push([one(rooms, "newsroom"),
-      `Independent newsrooms, the number on the evidence label. State, partisan and analysis publishers do not count${aside.length ? `; set aside here: ${esc(aside.join(", "))}` : ""}.${ev.status === "confirmed" && !ev.official ? " Two or more are needed for \u201cCorroborated\u201d." : ""}`]);
+      `Independent newsrooms that report the headline itself, the number on the evidence label. ${carry && others > 0 ? `${others} of the outlets only react${others === 1 ? "s" : ""} to it or cover${others === 1 ? "s" : ""} another part of the story. ` : ""}State, partisan and analysis publishers do not count${aside.length ? `; set aside here: ${esc(aside.join(", "))}` : ""}.${ev.status === "confirmed" && !ev.official ? " Two or more are needed for \u201cCorroborated\u201d." : ["claimed", "attributed"].includes(ev.status) ? " Repeating one side\u2019s account does not confirm it." : ""}`]);
     return `<section class="rd-counts" aria-labelledby="rdCountsH"><h4 id="rdCountsH">How the counts work</h4><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
   }
 

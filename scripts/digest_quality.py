@@ -192,6 +192,11 @@ ATTRIBUTED = re.compile(rf"\b{PARTY}\b[^.;]{{0,60}}\b{SAYS}\b|\b{SAYS} (?:by|to)
                         rf"|\breported (?:\w+ )?mine|:\s*(?:the )?{PARTY}\b[^:]*$|^(?:the )?{PARTY}:", re.I)
 
 
+def mine_claim(title):
+    """A headline that gives a mine as what hit a ship, whoever says so."""
+    return bool(MINES.search(title) and AT_SEA.search(title))
+
+
 def unattributed_mine(sentence):
     """True when a sentence gives a mine as what hit a ship without naming who says so."""
     return bool(MINES.search(sentence) and AT_SEA.search(sentence) and not ATTRIBUTED.search(sentence))

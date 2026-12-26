@@ -14,10 +14,11 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digest_quality import conflict as headline_conflict, digest_eligible, independent_sources, signatures, retrospective_feature
+from digest_quality import conflict as headline_conflict, digest_eligible, independent_sources, mine_claim, signatures, retrospective_feature
 from maritime_incidents import location_conflict
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
+import claims  # noqa: E402
 import news_index  # noqa: E402
 from theatre_merge import retire  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
@@ -2060,6 +2061,11 @@ ATTRIBUTION_VERB = r"(?:says?|said|claims?|claimed|alleges?|alleged|accuses?|acc
 TRAILING_SPEAKER = re.compile(r"[,:]\s*([^,;:]{2,40}?)\s+" + ATTRIBUTION_VERB + r"\s*$", re.I)
 TRAILING_SAYS = re.compile(r"[,:]\s*(?:says?|said)\s+(?:a |an |the |new )?([^,;:]{2,40}?)\s*$", re.I)
 ACCORDING_TO = re.compile(r"\baccording to (?:the )?([A-Z][^,;:.]{1,40}?)(?=\s*(?:[,;:.]|$))")
+# "4 tankers on fire in Hormuz: Iran state media" and "Coalition: Drone destroyed" credit a party without a verb. Only words that
+# name a source count: "Sudan:" and "Middle East war:" are topics.
+CREDIT = (r"((?:[\w'’.-]+ ){0,3}(?:media|army|military|navy|forces|ministry|minister|guards?|irgc|police|officials?|sources?|experts?|"
+          r"spokes(?:man|woman|person)|government|coalition|ukmto|idf|centcom|un|hospital|rights group|watchdog))")
+COLON_CREDIT = (re.compile(r":\s*" + CREDIT + r"\s*$", re.I), re.compile(r"^(?!.*\bnew government\s*:)" + CREDIT + r"\s*:\s+(?=\S+\s+\S)", re.I))
 LEADING_VERB = re.compile(r"^" + ATTRIBUTION_VERB + r"$", re.I)
 # "Gaza storm claims more lives" and "UK-led Delegation Report Urges" use the verb's letters for something else.
 NOT_ATTRIBUTION = re.compile(r"^claims?\s+(?:\S+\s+){0,2}li(?:ves|fe)\b|^Reports?\b", re.I)
@@ -2089,6 +2095,9 @@ def attributed_speaker(title):
         # A quoted tail ("..., says 'willing to work together'") is the statement, not the speaker.
         if m and not re.match(r"['\"‘’“”]", m.group(1)) and (who := _speaker(m.group(1))):
             return who
+    for pattern in COLON_CREDIT:
+        if (m := pattern.search(title)) and (who := _speaker(m.group(1))):
+            return who
     words = title.split(" ")
     for i, word in enumerate(words[1:7], start=1):
         if LEADING_VERB.match(word.strip(",:")):
@@ -2106,7 +2115,7 @@ def attributed_speaker(title):
 
 
 def evidence_of(members, lead, newsrooms):
-    """Plain-language evidence for readers: Confirmed (two or more independent newsrooms including a reliable
+    """Plain-language evidence for readers, from the reports that carry the lead's claim: Confirmed (two or more independent newsrooms including a reliable
     non-partisan one, or an official source), Attributed (the lead reports what a named party says, so only the
     statement is established), Claimed (the lead is a claim, or only partisan or state media carry it) or Reported.
     "confirmers" names who stands behind the status; "outlets" and "origins" keep the coverage counts apart: many
@@ -2123,7 +2132,9 @@ def evidence_of(members, lead, newsrooms):
 
     if not credible or CLAIM.search(lead.get("title", "")):
         status = "claimed"
-    elif re.search(r"\b(?:reportedly|purportedly|allegedly|unconfirmed|suspected|possible)\b", lead.get("title", ""), re.I):
+    elif re.search(r"\b(?:reportedly|purportedly|allegedly|unconfirmed|suspected|possible)\b", lead.get("title", ""), re.I) \
+            or (mine_claim(lead.get("title", "")) and not official and not speaker):
+        # Newsrooms repeating that a mine hit a ship repeat one side: Iran says so and shipping bodies dispute it.
         status = "reported"
     elif official or (newsrooms >= 2 and len(credible) >= 2 and reliable):
         status = "attributed" if speaker else "confirmed"
@@ -2863,26 +2874,71 @@ FRESH_LEAD_SIZE, FRESH_LEAD_HOURS = 6, 8
 def lead_report(members):
     """The report whose headline stands for the story: the event before reactions, round-ups and live pages, then the best
     grade, then an independent outlet before a state or partisan one, then one that comes with its own text (so the headline and its summary match), then the earliest.
-    A long-running story is led from its latest hours, by the headline most of that reporting agrees with."""
+    A long-running story is led from its latest hours, by the headline most of that reporting agrees with. In every story, a
+    headline whose own claim no other newsroom reports gives way to one that several do (``shared_claim``)."""
     title = lambda m: m.get("title", "")
     # 2: a round-up or live page. 1: a reaction ("Arab Parliament condemns..."). 0: the event itself.
-    plain = lambda m: 2 if ROUNDUP_TITLE.search(title(m)) or LIVE_PAGE_TITLE.search(title(m)) else int(bool(STATEMENT_ONLY.search(title(m))))
+    plain = lambda m: 2 if ROUNDUP_TITLE.search(title(m)) or LIVE_PAGE_TITLE.search(title(m)) else int(bool(STATEMENT_ONLY.search(title(m)) or claims.reacts(title(m))))
     text = lambda m: not str(m.get("summary") or m.get("snippet") or "").strip()
     rank = lambda m: (grade_rank(m)[0], m.get("label") in {"state", "partisan"}, grade_rank(m)[1:], text(m), m["_ts"])
     first = min(members, key=lambda m: (plain(m), *rank(m)))
     newest = max(m["_ts"] for m in members)
+    peers = lambda lead, rows: [m for m in rows if plain(m) <= plain(lead) and grade_rank(m)[0] == grade_rank(lead)[0]]
     if len(members) < FRESH_LEAD_SIZE or newest - first["_ts"] <= timedelta(hours=FRESH_LEAD_HOURS):
-        return first
+        return shared_claim(first, peers(first, members), members, rank)
     grade = grade_rank(first)[0]
     recent = [m for m in members if newest - m["_ts"] <= timedelta(hours=FRESH_LEAD_HOURS)]
     pool = [m for m in recent if not plain(m) and grade_rank(m)[0] == grade]
     if len(recent) < 3 or not pool:
-        return first
+        return shared_claim(first, peers(first, members), members, rank)
     pool = [m for m in pool if m.get("label") not in {"state", "partisan"}] or pool
     words = {id(m): event_tokens(title(m)) for m in recent}
     shared = lambda m: sum(len(words[id(m)] & words[id(o)]) / max(1, len(words[id(m)] | words[id(o)]))
                            for o in recent if o is not m)
-    return min(pool, key=lambda m: (-round(shared(m), 3), *rank(m)))
+    best = min(pool, key=lambda m: (-round(shared(m), 3), *rank(m)))
+    return shared_claim(best, pool, members, rank)
+
+
+SHARED_CLAIM = 3
+
+
+def newsrooms_behind(lead, members):
+    """The independent newsrooms whose headline reports the lead's own claim, the lead's included."""
+    return independent_sources([m for m in sorted(members, key=grade_rank) if independent_report(m)
+                                and (m is lead or claims.role(lead.get("title", ""), m.get("title", "")) == "carries")])
+
+
+def shared_claim(lead, peers, members, rank):
+    """The lead, unless its claim is its own alone and another report of the same standing has at least three newsrooms behind it.
+    "Houthis say they targeted Riyadh as strikes kill seven in Taiz" does not head five reports of the Taiz strike."""
+    if len(members) < SHARED_CLAIM or len(newsrooms_behind(lead, members)) > 1:
+        return lead
+    backing = {id(m): len(newsrooms_behind(m, members)) for m in peers if independent_report(m)}
+    most = max(backing.values(), default=0)
+    if most < SHARED_CLAIM:
+        return lead
+    return min((m for m in peers if backing.get(id(m), 0) >= max(SHARED_CLAIM, .6 * most)), key=rank)
+
+
+def independent_report(row):
+    """Whether a report can count towards corroboration at all."""
+    return row.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(row)
+
+
+def mark_roles(lead, members):
+    """Mark each report that does not carry the lead's claim: claimRole "reacts" or "related". Returns the ones that carry it.
+    Reports of one tracked decision (a vote, a rate) carry it whatever their wording."""
+    tracked = lead.get("development")
+    same = lambda m: tracked and (m.get("development") or {}).get("stage") == tracked["stage"]
+    carrying = []
+    for m in members:
+        m.pop("claimRole", None)
+        found = "carries" if m is lead or same(m) else claims.role(lead.get("title", ""), m.get("title", ""))
+        if found == "carries":
+            carrying.append(m)
+        else:
+            m["claimRole"] = found
+    return carrying
 
 
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
@@ -2908,6 +2964,8 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             if len(profiled) == len(members) or tracked["development"]["stage"] == "reported-result":
                 lead = tracked
             profile = lead.get("development")
+        # Every report stays in the story, but only those that carry its headline's claim can corroborate it.
+        carrying = mark_roles(lead, members)
         sources = []
         for m in sorted(members, key=grade_rank):
             s = (m.get("source") or "").replace(gn, "")
@@ -2929,11 +2987,13 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             sev = min(sev, 2)
         last = members[-1]["_ts"]
         age_h = max((now - last).total_seconds() / 3600, 0)
-        best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in members)
+        best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in carrying)
         grade_factor = {0: 1.2, 1: 1.0}.get(best, 0.85)
         # Keep all URLs for comparison. A reprint must never manufacture corroboration.
-        families = independent_sources(sorted(members, key=grade_rank))
-        diversity = len(families)
+        families = independent_sources(sorted(carrying, key=grade_rank))
+        # The ranking and the evidence label use one number: independent newsrooms that report the headline's claim.
+        independent = independent_sources([m for m in sorted(carrying, key=grade_rank) if independent_report(m)])
+        diversity = len(independent)
         weight = sev
         if profile and c["identity"]:
             origins = set(independent_sources(eligible))
@@ -2993,16 +3053,16 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
                           "title": m.get("title", ""), "url": m.get("url", "")} for m in timeline],
             "score": round(score, 3),
             "exposure": exposure,
-            "evidence": evidence_of(members, lead, diversity),
+            "evidence": evidence_of(carrying, lead, len(families)),
         }
         if off:
             event["offTheatre"] = True
-        independent = independent_sources([m for m in sorted(members, key=grade_rank)
-                                           if m.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(m)])
         evidence = event["evidence"]
         evidence["independentCount"] = len(independent)
+        if reacting := len({(m.get("source") or "").replace(gn, "") for m in members if m.get("claimRole") == "reacts"}):
+            evidence["reactions"] = reacting
         if evidence["partisanOnly"]:
-            labels = {m.get("label") for m in members}
+            labels = {m.get("label") for m in carrying}
             evidence["sourceScope"] = ("State media only" if labels == {"state"} else
                                        "Partisan media only" if labels == {"partisan"} else
                                        "Partisan or state media only" if labels <= {"partisan", "state"} else

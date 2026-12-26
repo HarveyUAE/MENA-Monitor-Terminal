@@ -133,9 +133,14 @@
   function sourcesHtml(m) {
     const n = (m.outlets || []).length;
     if (!n) return "";
-    const ind = Number(m.independent) || 0;
+    const ind = Number(m.independent) || 0, ev = m.evidence || {};
+    // The outlets that report the headline itself. The rest react to it or cover another part of the story.
+    const carry = Number(ev.outlets) || 0;
+    if (carry && carry < n)
+      return `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}. The other ${n - carry} react to this or cover another part of the story.">${esc(`${carry} of ${n} outlets`)}<span class="sc-ind"> report this</span></span>`;
     const text = n + (n === 1 ? " outlet" : " outlets");
-    const more = ind > 1 && ind < n ? `<span class="sc-ind">, ${ind} independent</span>` : "";
+    // Newsrooms repeating one side's claim are not independent confirmation of it.
+    const more = ind > 1 && ind < n && !["claimed", "attributed"].includes(ev.status) ? `<span class="sc-ind">, ${ind} independent</span>` : "";
     return `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}">${esc(text)}${more}</span>`;
   }
 

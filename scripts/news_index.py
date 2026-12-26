@@ -32,7 +32,7 @@ IRAN = re.compile(r"\b(?:iran|iranian|irgc|hormuz|tehran)\b", re.I)
 NUMBER_WORDS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
     "eighteen nineteen twenty".split())}
-NUM = r"(\d{1,6}|" + "|".join(w for w in NUMBER_WORDS if w != "zero") + r")"
+NUM = r"\b(\d{1,6}|" + "|".join(w for w in NUMBER_WORDS if w != "zero") + r")"
 COUNTS = (  # unit, pattern: the number a headline states for people killed, hurt or missing
     ("deaths", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?(?:dead|killed|deaths?|died)\b", re.I)),
     ("deaths", re.compile(r"\b(?:kills?|killing|killed|leaves?|left)\s+(?:at least\s+|more than\s+)?" + NUM + r"\b", re.I)),
@@ -324,7 +324,7 @@ EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countrie
 # and attribution for reviewed updates. Per-report filter tags, country lists and
 # severity already travel in feed.json, which is what the filters use.
 ITEM_FIELDS = ("t", "title", "source", "url", "theatre", "grade", "eventKey",
-               "reportingOrigin", "approvedUpdate")
+               "reportingOrigin", "approvedUpdate", "claimRole")
 
 
 def slim_development(event):

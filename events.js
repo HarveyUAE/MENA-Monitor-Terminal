@@ -142,17 +142,22 @@
     return [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)];
   }
 
-  /* A story leads for twelve hours after its last new fact (new_fact_at in fetch_feeds.py). Then the first serious story with something
-     new takes the top, a Gulf one before others, and the old leader stays right below it. With nothing newer it keeps its place. */
+  /* Who takes the top. A story leads for twelve hours after its last new fact (new_fact_at in fetch_feeds.py). Then the first serious
+     story with something new takes over, a Gulf one before others, and the old leader stays right below it. A story that is not
+     confirmed (one side's word, a single newsroom) gives way at any time, but only to a confirmed one of nearly the same rank. With no such story
+     the leader keeps its place. */
   const LEAD_HOURS = 12;
   const ROUND_UP = /^UKMTO #\d+|\b(?:latest|live(?: updates?)?|round-?up|briefing)\s*[:|–-]|^(?:middle east|iran|gulf|yemen)(?: \w+)? (?:war|crisis|conflict)\s*:/i;
   const STOPPED = /\b(?:intercept\w*|sh(?:ot|oots) down|down(?:s|ed)|destroy(?:s|ed))\b.{0,30}\b(?:drones?|missiles?|rockets?)\b|\b(?:drones?|missiles?|rockets?)\b.{0,30}\b(?:intercepted|shot down|downed|destroyed)\b/i;
   const HARMED = /\b(?:kill\w*|dead|die[sd]?|wound\w*|injur\w*|hit|hits|struck|fire|ablaze|alight|burn\w*|damag\w*|debris|evacuat\w*)\b/i;
   function freshLead(ranked, now = Date.now()) {
     const fresh = row => !row?.newFactAt || now - ms(row.newFactAt) <= LEAD_HOURS * 3600e3;
-    if (!ranked.length || fresh(ranked[0])) return ranked.slice();
+    const confirmed = row => row?.evidence?.status === "confirmed" && !row.evidence.partisanOnly;
+    if (!ranked.length) return [];
+    const current = fresh(ranked[0]);
+    if (current && (!ranked[0].evidence?.status || confirmed(ranked[0]))) return ranked.slice();
     // What does not take the top: a story with one independent newsroom, a claim, a round-up, a drone that was stopped, or one well below the leader in the ranking.
-    const serious = row => fresh(row) && Number(row.severity || 0) >= 4 && Number(row.evidence?.independentCount || 0) >= 2 &&
+    const serious = row => row !== ranked[0] && (!current || confirmed(row)) && fresh(row) && Number(row.severity || 0) >= 4 && Number(row.evidence?.independentCount || 0) >= 2 &&
       row.evidence.status !== "claimed" && !row.evidence.partisanOnly && row.digestEligible !== false &&
       !ROUND_UP.test(row.title || "") && !(STOPPED.test(row.title || "") && !HARMED.test(row.title || "")) && Number(row.score || 0) >= .8 * Number(ranked[0].score || 0);
     let i = ranked.findIndex(row => serious(row) && row.material?.gulf);

@@ -862,7 +862,8 @@ class WireIntelligence(unittest.TestCase):
         other = dict(said, title="Iran says two oil tankers hit naval mines", source="Bloomberg", grade="A1")
         evidence = F.evidence_of([said, other], said, 5)
         self.assertEqual((evidence["status"], evidence["speaker"]), ("attributed", "Iran"))
-        plain = dict(said, title="Two oil tankers hit naval mines in Strait of Hormuz")
+        # Not a mine: only one side says what hit a ship, so newsrooms cannot confirm that (test_claims.py).
+        plain = dict(said, title="Two oil tankers sink in Strait of Hormuz")
         evidence = F.evidence_of([plain, other], plain, 2)
         self.assertEqual(evidence["status"], "confirmed")
         self.assertEqual(evidence["confirmers"], ["Bloomberg", "Reuters"])
@@ -1626,7 +1627,8 @@ def test_repeated_headlines_and_social_leads_cannot_confirm_a_story():
     rows[2]["title"] = "Unverified local footage of tanker fire"
     rows[3]["title"] = "Video from the strait"
     event, = F.build_events([{"identity": None, "members": rows}], NOW)
-    assert event["evidence"]["outlets"] == 4
+    # The two social posts stay in the story but do not report what the headline says.
+    assert event["size"] == 4 and event["evidence"]["outlets"] == 2
     assert event["evidence"]["independentCount"] == 1
     assert event["evidence"]["status"] != "confirmed"
     assert all(entry["kind"] != "confirmation" for entry in event["timeline"])
