@@ -60,10 +60,15 @@
      0,
      1,
      20
-    ]
+    ],
+    "scenario": {
+     "set": "iran",
+     "case": "base",
+     "assessedAt": "2026-12-26T09:46:30Z"
+    }
    },
    {
-    "t": "There is a roughly even chance of a Red Sea export crisis, at 52 per cent.",
+    "t": "Assuming the Iran base case, there is a roughly even chance of a Red Sea export crisis, at 52 per cent.",
     "conf": "moderate",
     "why": "Reuters reported a vessel hit at Ras Isa without identifying the attacker, and Shafaq News reported the coalition’s account of a Houthi drone intercepted on its way towards the Riyadh region. The judgment assumes pressure could extend to export operations or commercial transit, not that either has already stopped.",
     "flip": "A sustained Saudi–Houthi halt to cross-border strikes would lower the risk.",
@@ -71,7 +76,12 @@
      14,
      15,
      23
-    ]
+    ],
+    "scenario": {
+     "set": "redsea",
+     "case": "esc",
+     "assessedAt": "2026-12-26T09:46:30Z"
+    }
    },
    {
     "t": "Gulf governments are likely to ask Baghdad for specific steps to prevent drone launches from Iraqi territory.",
