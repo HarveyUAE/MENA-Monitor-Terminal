@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T07:16:12Z",
+ "generated": "2026-12-26T07:31:16Z",
  "alerts": [
   {
    "key": "0419486870",
@@ -139,16 +139,16 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 32,
+    "newsrooms": 31,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Khaleej Times"
     ],
-    "outlets": 35,
+    "outlets": 34,
     "origins": 2,
-    "independentCount": 26,
+    "independentCount": 25,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
@@ -335,7 +335,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-26T05:25:58Z",
