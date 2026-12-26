@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-26T16:12:48Z",
+ "generated": "2026-12-26T16:16:05Z",
  "alerts": [
+  {
+   "key": "ab36ca2779",
+   "eventId": "be3aa22bf0",
+   "title": "Yemen's Houthis say they targeted two power stations in Riyadh as strikes kill seven in Taiz, Yemen",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 3,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T13:30:06Z",
+   "updated": "2026-12-26T16:10:54Z",
+   "url": "https://www.jpost.com/middle-east/article-919401"
+  },
   {
    "key": "d893bd294a",
    "eventId": "d893bd294a",
@@ -156,39 +189,6 @@
    "first": "2026-12-26T15:47:50Z",
    "updated": "2026-12-26T15:47:50Z",
    "url": "https://yemenonline.info/special-reports/15013"
-  },
-  {
-   "key": "ab36ca2779",
-   "eventId": "be3aa22bf0",
-   "title": "Yemen's Houthis say they targeted two power stations in Riyadh as strikes kill seven in Taiz, Yemen",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 3,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T13:30:06Z",
-   "updated": "2026-12-26T15:41:51Z",
-   "url": "https://www.jpost.com/middle-east/article-919401"
   },
   {
    "key": "855ffc7382",
@@ -573,36 +573,6 @@
    "url": "https://shafaq.com/en/Iraq/Iran-offers-to-mediate-amid-escalating-tensions-in-Iraq"
   },
   {
-   "key": "68006b9867",
-   "eventId": "68006b9867",
-   "title": "Former UNIFIL officer reflects on nearly 50 years of peacekeeping in Lebanon - exclusive",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T14:13:25Z",
-   "updated": "2026-12-26T14:16:43Z",
-   "url": "https://www.jpost.com/middle-east/article-919402"
-  },
-  {
    "key": "7178f61815",
    "eventId": "7178f61815",
    "title": "Coalition intercepts, destroys cruise missile targeting Riyadh",
@@ -948,6 +918,36 @@
    "first": "2026-12-26T05:25:58Z",
    "updated": "2026-12-26T05:25:58Z",
    "url": "https://english.aawsat.com/node/5356992"
+  },
+  {
+   "key": "e8f4057ffc",
+   "eventId": "e8f4057ffc",
+   "title": "Two tankers hit mines east of Hormuz, Iranian navy says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iranian navy",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T22:26:26Z",
+   "updated": "2026-12-26T05:19:08Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-hit-mines-east-hormuz-iranian-navy-says"
   }
  ]
 }
