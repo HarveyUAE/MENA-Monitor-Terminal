@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T00:31:16Z",
+ "generated": "2026-12-26T00:46:06Z",
  "alerts": [
   {
    "key": "204198afdd",
@@ -36,7 +36,7 @@
    "url": "https://www.jpost.com/middle-east/article-919365"
   },
   {
-   "key": "1711b248a8",
+   "key": "71df1594b8",
    "eventId": "edb8727c1d",
    "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
    "theatre": "iraq",
@@ -52,23 +52,23 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 17,
+    "newsrooms": 16,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Asharq Al-Awsat"
     ],
-    "outlets": 17,
+    "outlets": 16,
     "origins": 0,
     "speaker": "Kuwait",
-    "independentCount": 13,
+    "independentCount": 12,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T19:13:32Z",
+   "first": "2026-12-24T23:36:54Z",
    "updated": "2026-12-25T23:21:11Z",
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
   },
@@ -171,36 +171,6 @@
    "first": "2026-12-25T13:07:02Z",
    "updated": "2026-12-25T22:43:11Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-2-tankers-hit-mines-catch-fire-west-of-strait-of-hormuz/4171412"
-  },
-  {
-   "key": "d027fe423c",
-   "eventId": "d027fe423c",
-   "title": "Iraq arrests two Baghdad officials over corruption allegations",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T22:36:32Z",
-   "updated": "2026-12-25T22:36:32Z",
-   "url": "https://shafaq.com/en/society/Iraq-arrests-two-Baghdad-officials-over-corruption-allegations"
   },
   {
    "key": "19915d19a2",
@@ -953,6 +923,36 @@
    "first": "2026-12-24T08:57:20Z",
    "updated": "2026-12-24T08:57:20Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8"
+  },
+  {
+   "key": "ae48a73728",
+   "eventId": "ae48a73728",
+   "title": "UKMTO #263 · Advisory · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T21:22:05Z",
+   "updated": "2026-12-22T21:22:05Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f"
   }
  ]
 }
