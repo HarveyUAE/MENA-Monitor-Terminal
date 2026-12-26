@@ -21,8 +21,11 @@ const focused = {
   url:"https://example.test/projectile-report", sourceId:value(5), sourceVersion:value(6),
 };
 delete focused.approvedUpdate;
+focused.claimRole = "related";
+focused.tag = "Energy";
 const event = {
   key:"scope", eventId:"scope", title:lead.title, theatre:"hormuz", score:10, last:stamp,
+  evidence:{status:"confirmed", outlets:9, newsrooms:7, independentCount:7, label:"Corroborated by 7 newsrooms"},
   evidenceRevision:value(3), evidenceSources:[[lead.sourceId,lead.sourceVersion],[focused.sourceId,focused.sourceVersion]],
 };
 const feed = {
@@ -62,6 +65,16 @@ try {
   await page.locator(".rd-byline").first().waitFor();
   assert.doesNotMatch(await page.locator("body").textContent(),/No summary is available/);
   assert.doesNotMatch(await page.locator(".event-lead").textContent(),/mine allegation/);
+  // The count is of newsrooms that report the event's headline. It must not stand under a report of something else in the story,
+  // in the reader or on the card a filter leaves when it hides the lead.
+  assert.doesNotMatch(await page.locator("#storyReader, .rd").first().textContent(),/7 newsrooms|Corroborated/);
+  const card = page.locator("#feed .sc", {hasText:focused.title}).first();
+  await page.goto(new URL("#wires?topic=Energy&triage=all",base).href);
+  await card.waitFor();
+  assert.doesNotMatch(await card.innerHTML(),/7 newsrooms|Corroborated|outlets report this/);
+  await page.goto(new URL("#wires?topic=Shipping&triage=all",base).href);
+  await page.locator("#feed .sc", {hasText:lead.title}).first().waitFor();
+  assert.match(await page.locator("#feed .sc", {hasText:lead.title}).first().innerHTML(),/7 newsrooms/);
 
   await page.goto(new URL("#brief",base).href);
   await page.getByRole("heading",{name:"Regional wire brief",exact:true}).waitFor();

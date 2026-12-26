@@ -183,7 +183,7 @@ def independent_sources(rows):
 # What hit a ship is often known only from one side. Iran calls most Hormuz strikes mine strikes; shipping bodies and
 # AFP's count of attack reports dispute it. So a mine as the cause always needs its claimant in the same sentence.
 MINES = re.compile(r"\b(?:mine[- ](?:strikes?|blasts?|hits?|attacks?|incidents?|detonations?)"
-                   r"|(?:hit|hits|hitting|struck|strik\w+)\s(?:\w+\s){0,3}mines?|mines?\s(?:\w+\s){0,2}(?:hit|struck|damaged|sank))\b", re.I)
+                   r"|(?:hit|hits|hitting|struck|strik\w+)\s(?:\w+\s){0,3}mines?(?![- ]?(?:lay|storage|depot|stock|sweep|hunt|clear|boat|ship|vessel|warehouse|site|factor))|mines?\s(?:\w+\s){0,2}(?:hit|struck|damaged|sank))\b", re.I)
 AT_SEA = re.compile(r"\b(?:tankers?|ships?|shipping|vessels?|carriers?|maritime|naval|sea|strait|hormuz|gulf)\b", re.I)
 PARTY = r"(?:Iran\w*|Tehran|IRGC|Revolutionary Guard\w*(?: Corps)?|Houthis?|Israel\w*|IDF|Hezbollah|Hamas|army|military|navy|forces|officials?|ministry)"
 SAYS = r"(?:says?|said|claim\w*|report(?:s|ed)|alleg\w*|announc\w*|insist\w*|accus\w*|stat(?:es|ed) that)"

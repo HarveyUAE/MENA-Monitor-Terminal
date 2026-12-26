@@ -4,7 +4,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import claims as C
+import digest_quality as D
 import fetch_feeds as F
+import news_index as N
 import story_notes
 import story_summaries as S
 
@@ -34,16 +36,20 @@ def event(reports):
 
 
 def test_roles_agree_with_the_labelled_headline_pairs():
-    judged = [(C.role(lead, title) == "carries", label) for lead, title, label in BENCH["roles"]]
-    found = sum(yes for yes, label in judged if label == "yes")
-    wrong = sum(yes for yes, label in judged if label == "no")
-    assert found / sum(label == "yes" for _, label in judged) >= .83
-    assert found / (found + wrong) >= .93
+    # "reviewed" was drawn and labelled by a second reader, who had not seen what the rules say.
+    for pairs in ("roles", "reviewed"):
+        judged = [(C.role(lead, title) == "carries", label) for lead, title, label in BENCH[pairs]]
+        found = sum(yes for yes, label in judged if label == "yes")
+        wrong = sum(yes for yes, label in judged if label == "no")
+        partly = sum(yes for yes, label in judged if label == "partly")
+        assert found / sum(label == "yes" for _, label in judged) >= .83, pairs
+        assert found / (found + wrong) >= .93, pairs
+        assert found / (found + wrong + partly) >= .75, pairs
 
 
 def test_no_summary_of_another_event_passes_and_good_ones_stay():
     judged = [(C.tells(headline, text, title), label) for headline, title, text, label in BENCH["summaries"]]
-    assert sum(bool(fit) for fit, label in judged if label == "no") <= 1
+    assert not any(fit for fit, label in judged if label == "no")
     good = [fit for fit, label in judged if label == "yes"]
     assert sum(map(bool, good)) / len(good) >= .97
 
@@ -129,3 +135,52 @@ def test_credits_after_a_colon_name_the_speaker():
 def test_newsrooms_repeating_a_mine_claim_do_not_confirm_it():
     found, _ = event([("Two oil tankers hit mines near Strait of Hormuz", source, "regional", "B3") for source in ("Shafaq News", "Gulf News", "The National")])
     assert found["evidence"]["status"] == "reported"
+    assert D.mine_claim("Two tankers hit mines in Hormuz")
+    for title in ("US strikes Iranian mine-laying ships near Hormuz", "US airstrikes hit Iranian mine storage near Hormuz"):
+        assert not D.mine_claim(title), title
+
+
+def test_a_contradiction_never_counts_as_support():
+    for lead, title in (("Ships in Hormuz hit by strikes, not mines: sources, AFP analysis", "Iran’s IRGC says two more oil tankers hit mines in Hormuz"),
+                        ("Iran: 14 tankers hit naval mines near Hormuz in 72 hours", "US Says Iran Is Lying About Tankers Hitting Mines in Hormuz"),
+                        ("Iran reports fires on two oil tankers near Hormuz", "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz"),
+                        ("US strikes Houthi targets in Hodeidah", "US says it did not strike Houthi targets in Hodeidah"),
+                        ("Two tankers hit mines in Hormuz", "No evidence tankers hit mines in Hormuz, UKMTO says"),
+                        ("Hamas accepts ceasefire proposal", "Hamas rejects ceasefire proposal"),
+                        ("Oil falls 3% after Trump comments", "Oil rises 3% after Trump comments"),
+                        ("Kuwait closes airport after drone attack", "Kuwait reopens airport after drone attack")):
+        assert C.role(lead, title) == "related" == C.role(title, lead), title
+    # The same denial in other words, and an aside in the negative, still agree.
+    assert C.role("Saudi-led coalition denies Houthi claims of school evacuation", "Coalition says Houthi claims of school evacuation are baseless") == "carries"
+    assert C.role("Oil falls as Trump rules out immediate Iran action", "Oil falls 3% after Trump says no immediate plans for Iran strikes") == "carries"
+    assert C.role("Tanker hit off Oman, crew not hurt", "Tanker struck by projectile off Oman") == "carries"
+
+
+def test_a_headline_about_the_aftermath_keeps_reports_of_the_incident_it_names():
+    lead = "Qatar's Nakilat assesses damage after an LNG tanker was hit in Gulf"
+    assert C.role(lead, "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf") == "carries"
+    assert C.role(lead, "Nakilat's LNG carrier damaged in Gulf incident") == "carries"
+    assert C.role("Iraq to send delegation to Iran after oil tanker attacks off Basra", "Three oil tankers attacked off Iraq's Basra port") == "related"
+
+
+def test_small_tolls_have_to_agree():
+    assert C.other_toll("Israeli attacks kill five in Gaza", "Israeli strikes kill 3 in Gaza")
+    assert not C.other_toll("More than 40 injured in protest", "43 injured in protest")
+
+
+def test_a_condemnation_in_the_text_is_no_summary_either():
+    lead = "Iran-backed Iraqi militia says it struck U.S. base in Kuwait"
+    assert not C.tells(lead, "The Arab League on Saturday strongly condemned drone attacks on Kuwait by armed groups in Iraq.", lead)
+
+
+def test_a_clause_after_a_colon_is_no_speaker():
+    for title in ("Kuwait attack: Iraq arrests officials", "Gaza ceasefire: Israel to withdraw forces", "Israel bombs Gaza: strike hits hospital"):
+        assert not F.attributed_speaker(title), title
+    assert F.attributed_speaker("Trump meets Israel’s Eisenkot, says he has ‘no immediate plan’ on Iran") == "Trump"
+
+
+def test_only_a_report_of_the_headline_is_marked_as_the_second_newsroom():
+    found, members = event([KUWAIT[0], KUWAIT[2], KUWAIT[4], KUWAIT[1]])
+    marks = N.milestones(members)
+    assert marks[members[1]["url"]][0] == marks[members[2]["url"]][0] == "update"
+    assert marks[members[3]["url"]][0] == "confirmation"

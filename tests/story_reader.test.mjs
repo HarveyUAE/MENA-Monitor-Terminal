@@ -86,7 +86,7 @@ test("each count says what it counts and leads to the reports behind it", () => 
   assert.match(html, /href="trust\/#event-evt%201"/);
   assert.equal(SR.countsHtml({ sources: [] }, h), "");
   const mixed = SR.countsHtml({ sources, evidence: { status: "attributed", independentCount: 1, outlets: 1 } }, h);
-  assert.match(mixed, /1 of the outlets only reacts to it or covers another part of the story/);
+  assert.match(mixed, /1 of the outlets reacts to it, covers another part of the story or could not be matched to this headline/);
   assert.match(mixed, /Repeating one side\u2019s account does not confirm it/);
 });
 

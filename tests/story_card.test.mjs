@@ -113,7 +113,7 @@ test("the source count separates the outlets that report the headline from the r
   const outlets = ["A", "B", "C", "D", "E"];
   const text = (evidence, independent) => render(model({ evidence, independent, outlets }), { variant: "lead" }).replace(/<[^>]*>/g, "");
   assert.match(text({ status: "confirmed", outlets: 3, independentCount: 2 }, 2), /3 of 5 outlets report this/);
-  assert.match(render(model({ evidence: { status: "confirmed", outlets: 3, independentCount: 2 }, outlets }), { variant: "lead" }), /The other 2 react to this or cover another part of the story/);
+  assert.match(render(model({ evidence: { status: "confirmed", outlets: 3, independentCount: 2 }, outlets }), { variant: "lead" }), /The other 2 react to it, cover another part of the story or could not be matched to this headline/);
   assert.match(text({ status: "confirmed", outlets: 5, independentCount: 3 }, 3), /5 outlets, 3 independent/);
   // Five newsrooms repeating one side's claim are not five independent confirmations.
   assert.doesNotMatch(text({ status: "claimed", outlets: 5, independentCount: 4 }, 4), /4 independent/);

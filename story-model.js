@@ -79,7 +79,9 @@
       const outlets=[...new Set(c.items.map(E.outletName))];
       const coverage=window.MenaBriefings.wireHref(x.url);
       const eventKey=r?.eventId||E.cachedFeedEventId(x)||(coverage?E.canonicalWireUrl(x.url):"");
-      const raw=r?.evidence || (c.items.every(y=>["state","partisan"].includes(y.label)) ? {status:"claimed",partisanOnly:true} : null);
+      // The collector's label is about the event's own headline. Under a report that reacts to it or tells another part (a filter can
+      // hide the lead), neither that label nor the note on why the event matters applies.
+      const raw=(!x.claimRole&&r?.evidence) || (c.items.every(y=>["state","partisan"].includes(y.label)) ? {status:"claimed",partisanOnly:true} : null);
       const evidence=window.MenaStoryCard.normalizeEvidence(raw);
       const ev=evidence&&E.EVIDENCE_WORD[evidence.status]?{...evidence,tip:E.evidenceTip(evidence),independent:evidence.independentCount}:null;
       const note = !E.siteFeed?.curatedOnly && r ? window.MenaStoryReader?.supportedNote?.(r, c.items, E.safeUrl) : null;
@@ -126,7 +128,7 @@
       const others=outlets.filter(o=>o!==E.outletName(x));
       return {key:E.itemKey(x),eventId:c.splitEvent?"":E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,dispute:window.MenaNewsEvidence?.dispute?.(x,E.siteFeed?.items)||null,url:x.url,href:reader&&coverage&&eventKey&&!c.splitEvent?E.NV.storyHref(eventKey):coverage||"",
         theatre:E.TM[th]?{id:th,name:MenaTaxonomy.name(th,E.TM[th][1]),short:MenaTaxonomy.short(th,E.TM[th][1])}:null,topic:E.topicLabel(x.tag),
-        sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,why:!ev?.partisanOnly&&note?.why?E.tidyText(note.why):"",exposure:r?.exposure||"",evidence:ev,reports:c.kept?.total||c.items.length,outlets,independent:ev?.independent,
+        sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,why:!ev?.partisanOnly&&!x.claimRole&&note?.why?E.tidyText(note.why):"",exposure:r?.exposure||"",evidence:ev,reports:c.kept?.total||c.items.length,outlets,independent:ev?.independent,
         time:latest,first:earliest,updated:c.items.length>1&&Date.parse(latest)-Date.parse(earliest)>10*60e3,
         spark:spark?.buckets,sparkTitle:spark?.title,chips,also:others.slice(0,3),alsoMore:Math.max(0,others.length-3),
         read:E.isRead(x),isNew:!!E.isNew(latest),saved:E.isSaved(x),watch:!!E.kwHit(x)||watchRules.length>0,watchWhy:watchRules,mapHref:links?.map||"",lead:E.outletName(x)};

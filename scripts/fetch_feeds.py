@@ -2060,6 +2060,8 @@ def exposure_of(countries, theatre, tag_, assigned=True, title=""):
 ATTRIBUTION_VERB = r"(?:says?|said|claims?|claimed|alleges?|alleged|accuses?|accused|blames?|blamed|reports?|reported|confirms?|confirmed|denies|denied)"
 TRAILING_SPEAKER = re.compile(r"[,:]\s*([^,;:]{2,40}?)\s+" + ATTRIBUTION_VERB + r"\s*$", re.I)
 TRAILING_SAYS = re.compile(r"[,:]\s*(?:says?|said)\s+(?:a |an |the |new )?([^,;:]{2,40}?)\s*$", re.I)
+# "Trump meets Israel's Eisenkot, says he has 'no immediate plan' on Iran": the tail is what the headline's subject said.
+STATEMENT_TAIL = re.compile(r"^([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)?) (?:meets?|hosts?|visits?|unveils?|backs?|wraps?|welcomes?|receives?)\b.*,\s*says?\s", re.I)
 ACCORDING_TO = re.compile(r"\baccording to (?:the )?([A-Z][^,;:.]{1,40}?)(?=\s*(?:[,;:.]|$))")
 # "4 tankers on fire in Hormuz: Iran state media" and "Coalition: Drone destroyed" credit a party without a verb. Only words that
 # name a source count: "Sudan:" and "Middle East war:" are topics.
@@ -2072,15 +2074,24 @@ NOT_ATTRIBUTION = re.compile(r"^claims?\s+(?:\S+\s+){0,2}li(?:ves|fe)\b|^Reports
 # "Tanker sinks, multiple casualties reported" reports a toll; nobody is quoted.
 CASUALTY_WORDS = re.compile(r"\b(?:casualt\w*|deaths?|dead|killed|injur\w*|wounded|missing|victims?|crew|survivors?)\b", re.I)
 SPEAKER_JOINERS = {"of", "the", "and", "al", "el", "for"}
+NOT_A_NAME = re.compile(r"(?:he|she|it|they|we|i|his|her|its|their|there|will|no|not|all)\b", re.I)     # "says he has 'no immediate plan'"
 UNNAMED_SPEAKERS = {"sources": "Unnamed sources", "source": "An unnamed source", "officials": "Unnamed officials",
                     "diplomats": "Unnamed diplomats", "reports": "Media reports", "report": "A media report",
                     "media": "Media reports"}
 
 
+# "Kuwait attack: Iraq arrests officials" and "Gaza ceasefire: Israel to withdraw forces" end in a word for a source and name none.
+DOES_SOMETHING = {"arrest", "attack", "blast", "stopped", "killed", "wounded", "closed", "reopen", "delegation", "deal", "talks", "threat", "seize", "sanctions", "deny", "price"}
+
+
+def _names_a_source(text):
+    return not (claims.ideas(text)[0] & DOES_SOMETHING or re.search(r"\bto\b", text) or any(re.match(r"[a-z]+[^s'’]s$", w) for w in text.split()[1:-1]))
+
+
 def _speaker(text):
     text = re.sub(r"\s+", " ", (text or "").strip(" '\"‘’“”"))
     if not text or len(text) > 40 or re.search(r"\d", text) or re.search(r"\b" + ATTRIBUTION_VERB + r"\b", text, re.I) \
-            or REACTION.search(text) or CASUALTY_WORDS.search(text):
+            or REACTION.search(text) or CASUALTY_WORDS.search(text) or NOT_A_NAME.match(text):
         return ""
     return UNNAMED_SPEAKERS.get(text.casefold(), text)
 
@@ -2095,8 +2106,11 @@ def attributed_speaker(title):
         # A quoted tail ("..., says 'willing to work together'") is the statement, not the speaker.
         if m and not re.match(r"['\"‘’“”]", m.group(1)) and (who := _speaker(m.group(1))):
             return who
+    if m := STATEMENT_TAIL.match(title):
+        if who := _speaker(m.group(1)):
+            return who
     for pattern in COLON_CREDIT:
-        if (m := pattern.search(title)) and (who := _speaker(m.group(1))):
+        if (m := pattern.search(title)) and _names_a_source(m.group(1)) and (who := _speaker(m.group(1))):
             return who
     words = title.split(" ")
     for i, word in enumerate(words[1:7], start=1):

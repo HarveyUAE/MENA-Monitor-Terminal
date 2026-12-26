@@ -161,7 +161,7 @@ def milestones(members):
         changes = [f"{unit} {seen_counts[unit]} to {n}" for unit, n in counts.items() if unit in seen_counts and n > seen_counts[unit]]
         is_direct_agg = m.get("label") == "aggregator" and not str(m.get("source") or "").endswith(" (via Google News)")
         other = False
-        if (not confirmed_done and not is_direct_agg
+        if (not confirmed_done and not is_direct_agg and not m.get("claimRole")      # a reaction or another incident confirms nothing
                 and m.get("label") not in {"partisan", "state", "analysis", "osint", "social", "official"}):
             eligible.append(m)
             other = len(independent_sources(eligible)) >= 2

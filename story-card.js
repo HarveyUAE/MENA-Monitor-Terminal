@@ -134,10 +134,11 @@
     const n = (m.outlets || []).length;
     if (!n) return "";
     const ind = Number(m.independent) || 0, ev = m.evidence || {};
-    // The outlets that report the headline itself. The rest react to it or cover another part of the story.
+    // The outlets matched to the headline itself. Most others react to it or cover another part of the story, but matching reads
+    // wording and can miss one, so the page does not say what each of them did.
     const carry = Number(ev.outlets) || 0;
     if (carry && carry < n)
-      return `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}. The other ${n - carry} react to this or cover another part of the story.">${esc(`${carry} of ${n} outlets`)}<span class="sc-ind"> report this</span></span>`;
+      return `<span class="sc-src" title="${esc((m.outlets || []).join(", "))}. The other ${n - carry} react to it, cover another part of the story or could not be matched to this headline.">${esc(`${carry} of ${n} outlets`)}<span class="sc-ind"> report this</span></span>`;
     const text = n + (n === 1 ? " outlet" : " outlets");
     // Newsrooms repeating one side's claim are not independent confirmation of it.
     const more = ind > 1 && ind < n && !["claimed", "attributed"].includes(ev.status) ? `<span class="sc-ind">, ${ind} independent</span>` : "";
