@@ -135,6 +135,8 @@ def _ships(title):
 
 def _places(title):
     """"attacks on 3 power stations" -> 3."""
+    if re.search(r"\b(?:workers|staff|unions?|crews?|walkout)\b.*\bstrikes?\b", title, re.I):       # "Dock workers strike at 3 ports"
+        return 0
     return max((n for n in map(_value, PLACE_COUNT.findall(title)) if n < 100), default=0)
 
 
@@ -256,9 +258,10 @@ def developments(members, headline=""):
         title = re.sub(r"\b([2-6])(?:nd|rd|th)\b", lambda m: ORDINALS[int(m[1])], title)
         found, counts, hit, spots = dict(steps(title)), figures(title), _ships(title), _places(title)
         counts = {unit: n for unit, n in counts.items() if not of_the_war(n[0], title, tolls.get(unit, (0,))[0])}
-        if started and (claims.running(title) or tolls and claims.DAY_TOTAL.search(title)):
-            counts = {}
-        if not counts and "deaths" in figures(title):
+        total, running = bool(claims.TOTAL.search(title)), claims.running(title)
+        if started and total:
+            counts = {}       # "214 killed since August" can say that people died, never how many died here
+        if not counts and (running or not total) and "deaths" in figures(title):
             found.pop("deaths", None)     # "10,000 killed by Israel" counts a war
         blamer, blamed = accusation(title)
         side = _who(" ".join(title.split()[:2]))       # who acts: "Israel intercepts Iranian missiles" after "Iran fires missiles" is news
@@ -308,7 +311,7 @@ def developments(members, headline=""):
         sides |= side
         started = True     # the first report of this event, which a report from elsewhere can precede, is where the story starts
         known |= set(found).union(*(IMPLIES.get(kind, ()) for kind in found))
-        known |= {"deaths"} if DEADLY.search(title) and not claims.running(title) else set()
+        known |= {"deaths"} if DEADLY.search(title) and not running else set()
         known |= {"blamed"} if ATTACKER.search(title) and not HEDGED.search(title) else set()
         accusers |= blamer
         accused |= blamed
@@ -318,7 +321,7 @@ def developments(members, headline=""):
         for unit, n in counts.items():
             tolls[unit] = max(n, tolls.get(unit, (0, "", False)))
             known.add(unit)
-        if (n := named_dead(title)) > tolls.get("deaths", (0,))[0]:     # "Commander, 3 Iranians killed" names four, so a later "three killed" is no news
+        if not total and (n := named_dead(title)) > tolls.get("deaths", (0,))[0]:     # "Commander, 3 Iranians killed" names four, so a later "three killed" is no news
             tolls["deaths"] = (n, str(n), False)
     return out or [(0, "first", "First report")]
 
