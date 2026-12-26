@@ -122,14 +122,17 @@ def prune(store, now):
 
 def select_reports(event, members):
     """What a line rests on: the lead, the report its summary comes from, the newest correction and the newest official report.
-    event.items can stop at the oldest 20, so this uses the complete set matched by eventKey."""
+    event.items can stop at the oldest 20, so this uses the complete set matched by eventKey. A report that only reacts to the
+    headline, or tells another part of the story, is left out: the line must explain the event the headline names."""
     from news_index import CORRECTION
-    newest = sorted(members, key=lambda r: (r.get("t") or "", r["url"]), reverse=True)
+    lead = lambda r: r.get("title") == event.get("title")
+    newest = sorted((r for r in members if lead(r) or not r.get("claimRole")), key=lambda r: (r.get("t") or "", r["url"]), reverse=True)
+    newest = newest or sorted(members, key=lambda r: (r.get("t") or "", r["url"]), reverse=True)
     summary = event.get("summary")
     summary_url = summary.get("url") if isinstance(summary, dict) else None
     amends = lambda r: r.get("correction") or any(p.search(f"{r.get('title')} {summary_text(r.get('summary'))}") for p in (CORRECTION, AMENDS))
     picks = {}
-    for row in (next((r for r in newest if r.get("title") == event.get("title")), newest[0]),
+    for row in (next(filter(lead, newest), newest[0]),
                 next((r for r in newest if r["url"] == summary_url), None),
                 next((r for r in newest if amends(r)), None),
                 next((r for r in newest if r.get("label") == "official"), None)):

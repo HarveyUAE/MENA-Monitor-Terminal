@@ -1,7 +1,8 @@
 // One attributed summary per story, from data/news.json (the story index, via news-index.js) and otherwise from
 // data/summaries.json (both written by the headline job; scripts/story_summaries.py chooses the text).
 // The text is the publisher's own description of its report: from its feed, or from its article page.
-// A summary is shown only when the report it came from is one of the reports on screen.
+// A summary is shown only when the report it came from is one of the reports on screen. The collector marks a report that only
+// reacts to the story's headline, or tells another part of it (claimRole): its text never stands under another report's headline.
 (() => {
   "use strict";
   let pending = null, loadedAt = 0, doc = null;
@@ -67,6 +68,7 @@
       (!story.title || !row.title || headline(story.title)===headline(row.title)) &&
       aligned(row.title,story.text) && aligned(lead?.title,story.text,row.title || "") &&
       !/^follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(story.text.trim());
+    const shares = row => row.url===lead?.url || !lead?.claimRole && !row.claimRole;
     // Prefer the selected report even when another outlet supplied the event summary.
     const preferred = [...keys].map(key=>data.stories[key]);
     if (lead?.url) {
@@ -74,10 +76,11 @@
         byUrl(data,lead.url).find(story=>matches(story,lead));
       if(direct)return direct;
     }
+    // The event's own summary was checked against the event's headline, so it fits only a report that carries that headline's claim.
     const included=story=>reports.some(row=>matches(story,row));
-    const eventMatch=preferred.find(included);
+    const eventMatch=lead?.claimRole ? null : preferred.find(included);
     if(eventMatch)return eventMatch;
-    for(const row of reports){
+    for(const row of reports.filter(shares)){
       const match=byUrl(data,row.url).find(story=>matches(story,row));
       if(match)return match;
     }

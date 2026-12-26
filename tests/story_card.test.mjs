@@ -109,6 +109,16 @@ test("read, new, saved and watchlist state show on the card", () => {
   assert.match(render(model({ isNew: true }), { variant: "row" }), /<span class="sc-new"[^>]*>New<\/span>/);
 });
 
+test("the source count separates the outlets that report the headline from the rest of the story", () => {
+  const outlets = ["A", "B", "C", "D", "E"];
+  const text = (evidence, independent) => render(model({ evidence, independent, outlets }), { variant: "lead" }).replace(/<[^>]*>/g, "");
+  assert.match(text({ status: "confirmed", outlets: 3, independentCount: 2 }, 2), /3 of 5 outlets report this/);
+  assert.match(render(model({ evidence: { status: "confirmed", outlets: 3, independentCount: 2 }, outlets }), { variant: "lead" }), /The other 2 react to it, cover another part of the story or could not be matched to this headline/);
+  assert.match(text({ status: "confirmed", outlets: 5, independentCount: 3 }, 3), /5 outlets, 3 independent/);
+  // Five newsrooms repeating one side's claim are not five independent confirmations.
+  assert.doesNotMatch(text({ status: "claimed", outlets: 5, independentCount: 4 }, 4), /4 independent/);
+});
+
 test("the Wire row lists outlets inline and the compact row takes an event toggle and detail", () => {
   const wire = render(model(), { variant: "wire" });
   assert.match(wire, /gCaptain \u00b7 Maritime Executive \u00b7 Gulf News/);

@@ -8,6 +8,7 @@ import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {extname, join, normalize} from 'node:path';
 import {gzipSync} from 'node:zlib';
+import {topStories} from '../scripts/top_stories.mjs';
 
 const LOCAL = !/^https:/.test(process.argv[2] || '');
 // The public server compresses what it sends, and the test server the smokes share does not, so this test brings its own.
@@ -35,8 +36,10 @@ async function open(device, slower) {
   await session.send('Emulation.setCPUThrottlingRate', {rate: slower});
   if (LOCAL) {
     await page.route(url => url.origin !== new URL(BASE).origin, route => route.abort());
-    // A checkout's first headlines are hours old, and the page rightly passes over old ones.
-    const top = JSON.parse(readFileSync(new URL('../data/top.json', import.meta.url), 'utf8'));
+    // The data job writes the first headlines with the published code. A checkout's file is hours old and was written by the code
+    // before this change, so choose them here from the same wire, by today's rule, and call them fresh.
+    const read = name => JSON.parse(readFileSync(new URL('../data/' + name, import.meta.url), 'utf8'));
+    const top = {...read('top.json'), ...topStories(read('feed.json'))};
     await page.route('**/data/top.json*', route => route.fulfill({json: {...top, lastSuccessfulCheck: new Date().toISOString()}}));
   }
   await page.addInitScript(() => {

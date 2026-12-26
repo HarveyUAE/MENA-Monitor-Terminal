@@ -21,6 +21,9 @@ the strict publisher preview (kind "preview"). data/news.json carries it, so a c
 Every summary is attributed to its publisher and linked to the report it came from. Text is never generated or
 rewritten beyond trimming a dateline, a clipped tail or markup, and it must share at least two specific terms
 with the story's headline so a site-wide boilerplate description cannot pass as the story.
+
+A headline and the text under it must describe one event. ``claims.tells`` judges that: text that restates the headline is
+taken before text that only adds background, and text about another incident, another toll or a reaction is not taken at all.
 """
 import html
 import re
@@ -29,6 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
+from claims import tells
 from news_evidence import FURNITURE, LIVE, alignment_terms
 from maritime_incidents import summary_matches
 
@@ -159,6 +163,11 @@ def aligned(text, title, titles=(), lead=""):
     return any(len((alignment_terms(t) & body) - GENERIC) >= 2 for t in titles if t)
 
 
+def verdict(lead, text, report_title):
+    """claims.tells for a report in the story. UKMTO reissues a notice under one number, which counts as the same report."""
+    return tells(lead, text, "" if same_notice(lead, report_title) else report_title)
+
+
 def same_notice(one, other):
     from fetch_feeds import UKMTO_NOTICE
     found = [match and match.group(0).casefold() for match in map(UKMTO_NOTICE.search, (one, other))]
@@ -252,6 +261,22 @@ def stories(items, events):
     return out
 
 
+def candidates(ordered, cache, google):
+    """(report, readable text, kind) for a story's reports: what each feed says first, then the article pages read earlier."""
+    for row in ordered:
+        if row.get("contentOnly") and not row.get("snippet"):
+            continue
+        text = clean_lede(row.get("snippet") or row.get("summary"), row.get("title", ""))
+        if text:
+            yield row, text, "publisher"
+    for row in ordered:
+        cached = cache.get(resolved_url(row, google))
+        if cached and cached.get("title") == row.get("title", ""):
+            text = clean_lede(cached.get("text"), row.get("title", ""))
+            if text:
+                yield row, text, "article"
+
+
 def default_fetch(url):
     from safe_http import fetch_bytes
     return fetch_bytes(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml",
@@ -273,23 +298,17 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
     for key, (lead_title, rows) in groups.items():
         titles = {lead_title, *(row.get("title") for row in rows)}
         ordered = sorted(rows, key=lambda row: rank(row, lead_title))
-        chosen = None
-        for row in ordered:
-            if row.get("contentOnly") and not row.get("snippet"):
+        chosen = backup = None
+        for row, text, kind in candidates(ordered, cache, google):
+            if not aligned(text, row.get("title", ""), titles, lead_title):
                 continue
-            text = clean_lede(row.get("snippet") or row.get("summary"), row.get("title", ""))
-            if text and aligned(text, row.get("title", ""), titles, lead_title):
-                chosen = entry(row, text, "publisher")
+            fit = verdict(lead_title, text, row.get("title", ""))
+            if fit == "yes":
+                chosen = entry(row, text, kind)
                 break
-        if not chosen:
-            for row in ordered:
-                cached = cache.get(resolved_url(row, google))
-                if not cached or cached.get("title") != row.get("title", ""):
-                    continue
-                text = clean_lede((cached or {}).get("text"), row.get("title", "")) if cached else ""
-                if text and aligned(text, row.get("title", ""), titles, lead_title):
-                    chosen = entry(row, text, "article")
-                    break
+            if fit and not backup:
+                backup = entry(row, text, kind)
+        chosen = chosen or backup
         if chosen:
             out[key] = chosen
             continue
@@ -343,7 +362,8 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
             cache[url] = {"text": text[:1000], "at": iso(now), "title": row.get("title", "")}
             lead_title, rows = groups[key]
             cleaned = clean_lede(text, row.get("title", ""))
-            if cleaned and aligned(cleaned, row.get("title", ""), {lead_title, *(r.get("title") for r in rows)}, lead_title):
+            if (cleaned and aligned(cleaned, row.get("title", ""), {lead_title, *(r.get("title") for r in rows)}, lead_title)
+                    and verdict(lead_title, cleaned, row.get("title", ""))):
                 out[key] = entry(row, cleaned, "article")
     live = {resolved_url(row, google) for row in items}
     return {"version": VERSION, "updated": iso(now), "stories": out,
@@ -366,22 +386,34 @@ def attach(feed, doc):
     for event in feed.get("events") or ():
         members = sorted(rows.get(event.get("key"), []), key=lambda r: str(r.get("t") or ""), reverse=True)
         lead = event.get("title") or ""
-        choice = None
+        choice = backup = None
         for row in members:
             claim = row.get("approvedUpdate")
-            if isinstance(claim, dict) and claim.get("text") and summary_matches(
+            if not isinstance(claim, dict) or not claim.get("text") or not summary_matches(
                     lead, str(claim["text"]), row.get("title") or ""):
-                choice = entry(row, str(claim["text"]), "reviewed")
+                continue
+            # An editor approved a reviewed claim for this headline by name. A publisher's excerpt still has to fit it.
+            fit = "yes" if claim.get("kind") != "publisher-excerpt" else verdict(lead, str(claim["text"]), row.get("title") or "")
+            # The card's own update line shows a reviewed claim and the lead's excerpt. Another report's excerpt goes in the summary slot.
+            kind = "reviewed" if claim.get("kind") != "publisher-excerpt" or row.get("title") == lead else "publisher"
+            if fit == "yes":
+                choice = entry(row, str(claim["text"]), kind)
                 break
+            if fit and not backup:
+                backup = entry(row, str(claim["text"]), kind)
         candidate = stories.get(event.get("key"))
         if not choice and candidate and summary_matches(lead, candidate["text"], candidate.get("title") or ""):
-            choice = dict(candidate)
+            fit = verdict(lead, candidate["text"], candidate.get("title") or "")
+            if fit == "yes" or fit and not backup:
+                choice = dict(candidate)
+        choice = choice or backup
         if not choice:
             for row in members:
                 value = previews.get(row.get("sourceId"))
                 if (isinstance(value, (list, tuple)) and len(value) >= 3 and str(value[2]).strip()
                         and summary_matches(lead, str(value[2]), row.get("title") or "")
-                        and summary_matches(row.get("title") or "", str(value[2]))):
+                        and summary_matches(row.get("title") or "", str(value[2]))
+                        and verdict(lead, str(value[2]), row.get("title") or "")):
                     choice = entry(row, str(value[2]).strip(), "preview")
                     break
         if choice:

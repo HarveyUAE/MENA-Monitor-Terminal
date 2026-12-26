@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - scripts/fetch_feeds.py
+      - scripts/claims.py
       - scripts/maritime_incidents.py
       - scripts/news_evidence.py
       - scripts/story_summaries.py

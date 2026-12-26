@@ -1,0 +1,312 @@
+"""Which reports carry a headline's claim.
+
+A story groups reports that belong together. That is not the same as saying one thing: a strike, the condemnations of it
+and a second strike the same day can share a group. Two questions are answered here, from wording alone:
+
+* ``supports(headline, text)``: does this text report what the headline says?
+* ``role(lead, row)``: does a report in the group carry the lead's claim, react to it, or tell another part of the story?
+Nothing here decides whether a claim is true. Rules read headlines and publisher excerpts, so they can miss a paraphrase; a
+miss lowers a count or leaves a summary out, and never adds one.
+"""
+import re
+from functools import lru_cache
+
+from maritime_incidents import statement_speaker
+from news_evidence import alignment_terms
+from news_index import stated_counts
+
+# Words for one thing. A headline says "tanker hit", the report says "vessel struck".
+FAMILIES = (
+    ("vessel", r"(?:super)?tankers?|vessels?|ships?|freighters?|carriers?|tugs?|boats?|sailors?|seafarers?|crew|shipping"),
+    ("attack", r"attack\w*|str(?:ike|ikes|uck|iking)|airstrikes?|hit|hits|hitting|bomb\w*|raid\w*|shell(?:s|ed|ing)|assault\w*|aggression|under fire|gunfire|shots?|shoot\w*|incursion"),
+    ("aimed", r"target(?:s|ed|ing)?|launch\w*|fired|fires (?:at|on|missiles?|rockets?|drones?)"),
+    ("blast", r"explo\w+|blasts?|detonat\w*|fires?|ablaze|alight|burn\w*|blaze"),
+    ("stopped", r"intercept\w*|down(?:s|ed)|(?:forces|brings?|brought) down|destroy\w*|shot down|shoots? down|repel\w*|thwart\w*|foil\w*|neutrali[sz]\w*|respond\w* to (?:hostile )?(?:\w+ (?:and )?){0,2}(?:drones?|missiles?|threats?)"),
+    ("killed", r"kill\w*|dead|die[sd]?|dying|deaths?|deadly|slain|martyr\w*|fatal\w*|casualt\w*|murder\w*|lives"),
+    ("wounded", r"wound\w*|injur\w*|hurt"),
+    ("missing", r"missing"),
+    ("damaged", r"damag\w*"),
+    ("mine", r"(?:naval |sea )?mines?|minelaying"),
+    ("drone", r"drones?|uavs?|unmanned"),
+    ("missile", r"missiles?|rockets?|projectiles?"),
+    ("condemn", r"condemn\w*|denounc\w*|deplor\w*|slams?|slammed"),
+    ("threat", r"threat\w*|warn\w*|vow\w*|ultimatum|deadline"),
+    ("arrest", r"arrest\w*|detain\w*|detention|custody|captur\w*"),
+    ("seize", r"seiz\w*|hijack\w*|confiscat\w*|impound\w*|board(?:ed|ing)"),
+    ("protest", r"protest\w*|rall(?:y|ies|ied)|demonstrat\w*|march(?:es|ed)?|unrest|riot\w*"),
+    ("talks", r"talks?|meet(?:s|ing|ings)?|met|negotiat\w*|discuss\w*|summit|mediat\w*|dialogue|consult\w*"),
+    ("delegation", r"delegations?|envoys?|emissar\w*|visit\w*|arriv\w*|travel(?:s|led)?|heads? to|sends?|sent|dispatch\w*"),
+    ("deal", r"deals?|agree\w*|accords?|pacts?|treat(?:y|ies)|sign(?:s|ed)?|memorandum"),
+    ("truce", r"ceasefires?|cease-fires?|truces?|pause[sd]?"),
+    ("sanctions", r"sanction\w*|designat\w*|blacklist\w*|asset freeze|ofac"),
+    ("alert", r"alert|readiness|mobili[sz]\w*|deploy\w*|reinforc\w*|tighten\w* security|security tightened"),
+    ("deny", r"den(?:y|ies|ied|ial)|reject\w*|refut\w*|dismiss\w*|disput\w*"),
+    ("closed", r"clos(?:e|es|ed|ing|ure)|shut\w*|suspend\w*|halt\w*|blockad\w*|block(?:s|ed|ing)?"),
+    ("reopen", r"reopen\w*|resum\w*|restor\w*"),
+    ("price", r"prices?|falls?|fell|drops?|dropped|rises?|rose|slips?|slid|gains?|jump\w*|surg\w*|tumbl\w*"),
+    ("oil", r"oil|crude|brent|wti|petroleum"),
+    ("gas", r"gas|lng"),
+    ("daesh", r"daesh|isis|isil|islamic state"),
+    ("plot", r"plots?|plott\w*|cells?"),
+    ("peacekeepers", r"peacekeep\w*|unifil|undof"),
+    ("shutdown", r"shutdowns?"),
+    ("vote", r"votes?|voted|voting|elect\w*|ballots?|parliament\w*|knesset"),
+    ("assassinate", r"assassinat\w*"),
+    ("houthi", r"houthis?|ansar allah"),
+    ("militia", r"militias?|factions?|armed groups?|kata[’']?[iye]+b hezbollah|kata[’']?[iye]+b|iraqi hezbollah"),
+    ("coalition", r"coalition"),
+    ("rsf", r"rsf|rapid support forces"),
+    ("guards", r"irgc|revolutionary guards?(?: corps)?|quds force"),
+    ("police", r"police|security forces|troops|army|military|forces|navy|air defen[cs]es?|soldiers?"),
+)
+# Places and nationalities. A country alone says little, so it weighs less than what happened.
+COUNTRIES = (
+    ("iran", r"iran\w*|tehran"), ("iraq", r"iraq\w*|baghdad"), ("saudi", r"saudis?(?: arabian?)?|kingdom"), ("yemen", r"yemen\w*|sana[’']?a"),
+    ("uae", r"uae|emirat\w*|abu dhabi"), ("kuwait", r"kuwait\w*"), ("qatar", r"qatar\w*|doha"), ("bahrain", r"bahrain\w*|manama"),
+    ("oman", r"oman\w*|muscat"), ("israel", r"israel\w*|idf"), ("lebanon", r"leban\w*|beirut"), ("syria", r"syria\w*|damascus"),
+    ("palestine", r"palestin\w*|gazan?s?|west bank|hamas"), ("egypt", r"egypt\w*|cairo"), ("jordan", r"jordan\w*|amman"), ("sudan", r"sudan\w*|khartoum"),
+    ("ethiopia", r"ethiopia\w*|addis ababa"), ("turkey", r"t[uü]rk\w*|ankara|istanbul"), ("libya", r"liby\w*|tripoli"),
+    ("us", r"u\.?s\.?(?: military)?|american?s?|washington|trump|white house|pentagon|centcom"),
+)
+# Named places that make a report about one incident and not another in the same country.
+SITES = (
+    ("riyadh", "riyadh"), ("jeddah", "jeddah"), ("jazan", "ja[zs][ai]n|jizan"), ("yanbu", "yanbu"), ("jubail", "jubail"), ("eastern-province", "eastern (?:province|saudi arabia|region)"),
+    ("taiz", "tai[’']?zz?"), ("sanaa", "sana[’']?a"), ("hodeidah", "hodeid\\w+|hudaydah"), ("ras-isa", "ras[ -]?[ei]?i?sa"), ("aden", "aden"), ("marib", "marib"),
+    ("basra", "basrah?"), ("erbil", "erbil"), ("jurf", "jurf\\b.{0,12}\\w+"), ("sohar", "sohar"), ("shinas", "shinas"), ("fujairah", "fujairah|khor ?fakkan"),
+    ("sharjah", "sharjah"), ("dubai", "dubai"), ("ras-laffan", "ras laffan"), ("beirut", "beirut"), ("gaza", "gazan?s?"), ("west-bank", "west bank|nablus|jenin|hebron|ramallah"),
+    ("damascus", "damascus"), ("aleppo", "aleppo"), ("golan", "golan"), ("tel-aviv", "tel aviv"), ("jerusalem", "jerusalem"), ("darfur", "darfur|fasher"), ("khartoum", "khartoum"),
+    ("isfahan", "isfahan"), ("natanz", "natanz"), ("bandar-abbas", "bandar abbas"), ("kharg", "kharg"), ("tripoli", "tripoli"), ("benghazi", "benghazi"), ("sinai", "sinai"),
+    ("pakistan", "pakistan\\w*|khyber"),
+)
+# The country a named place lies in, to tell a paragraph about Gaza from one about Iraq.
+WHERE = {"saudi": "riyadh jeddah jazan yanbu jubail eastern-province", "yemen": "taiz sanaa hodeidah ras-isa aden marib", "iraq": "basra erbil jurf",
+         "oman": "sohar shinas", "uae": "fujairah sharjah dubai", "qatar": "ras-laffan", "lebanon": "beirut", "palestine": "gaza west-bank",
+         "syria": "damascus aleppo golan", "israel": "tel-aviv jerusalem golan", "sudan": "darfur khartoum", "libya": "tripoli benghazi",
+         "iran": "isfahan natanz bandar-abbas kharg", "egypt": "sinai"}
+_FAMILY = [(name, re.compile(r"\b(?:" + words + r")\b", re.I)) for name, words in FAMILIES]
+_COUNTRY = [(name, re.compile(r"\b(?:" + words + r")(?!\w)", re.I)) for name, words in COUNTRIES]
+_SITE = [(name, re.compile(r"\b(?:" + words + r")\b", re.I)) for name, words in SITES]
+FILLER = frozenset("""
+middle east gulf region regional latest live updates news report reported reports say says said saying claim claims claimed statement official officials source sources
+minister ministry prime foreign president leader government authorities spokesman spokesperson agency media state local new day days week month year today friday saturday sunday
+monday tuesday wednesday thursday december november january near off coast amid after over from with into its their near area first second third fourth another least
+one two three four five six seven eight nine ten eleven twelve dozens hundreds thousands tens people person civilians group backed aligned linked pro
+for his her out has have was were all any who not but its him she they them time make made take taken set sets still now also just get gets two use used per via
+more than most over under top high level key big major say comes come came amid video photos watch daily world ahead another several many vehicles cars says
+""".split())
+
+# A clause after these words is background or a second story, not the headline's claim.
+SECOND_CLAUSE = re.compile(r"\s*(?:,\s*)?\b(?:as|while|amid|amidst|even as|despite|after|following|days? after|hours after|ahead of|before)\s+(?=(?:\S+\s+){2,}\S).*$|;\s.*$", re.I)
+OPENING = re.compile(r"^(?:middle east (?:war|crisis|conflict|latest)|iran war|gulf crisis|breaking|update \d*|live|exclusive|report|coalition)\s*(?:update[^:]*)?:\s*", re.I)
+
+
+def main_clause(headline):
+    """The headline's own claim: "Houthis say they targeted X as strikes kill seven in Y" claims X."""
+    text = OPENING.sub("", str(headline or "")).strip()
+    main = SECOND_CLAUSE.sub("", text).strip(" ,;:-")
+    return main if len(main.split()) >= 4 else text
+
+
+@lru_cache(maxsize=16384)
+def ideas(text):
+    """(what happened and to what, named places, countries) in a text."""
+    text = str(text or "")
+    what, rest = set(), text
+    for name, pattern in _FAMILY:
+        if pattern.search(text):
+            what.add(name)
+            rest = pattern.sub(" ", rest)
+    # "Tanker targeted by drone" is an attack. "Coalition intercepts drone targeting Riyadh" is not the coalition's.
+    if "aimed" in what:
+        what = what - {"aimed"} | ({"attack"} if "stopped" not in what else set())
+    sites = {name for name, pattern in _SITE if pattern.search(text)}
+    countries = {name for name, pattern in _COUNTRY if pattern.search(text)}
+    for _, pattern in (*_SITE, *_COUNTRY):
+        rest = pattern.sub(" ", rest)
+    what |= {w for w in alignment_terms(rest) if w not in FILLER and len(w) > 2}
+    return frozenset(what), frozenset(sites), frozenset(countries)
+
+
+EXPLOSION = re.compile(r"\b(?:explo|blast|detonat)", re.I)
+
+
+def coverage(headline, text):
+    """Share of the headline's own claim that a text also reports, 0 to 1. A country counts half."""
+    return _share(ideas(main_clause(headline)), text)
+
+
+def _share(claim, text):
+    what, sites, countries = claim
+    total = len(what) + len(sites) + .5 * len(countries)
+    if not total:
+        return 0.0
+    said, places, lands = ideas(text)
+    if said & {"attack", "blast"} and (EXPLOSION.search(text) or "blast" in what):
+        said = said | {"attack", "blast"}       # one report's explosion is the next one's strike
+    return (len(what & said) + len(sites & places) + .5 * len(countries & lands)) / total
+
+
+REACTION = re.compile(r"\b(?:condemns?|condemned|condemnation|denounces?|denounced|deplores?|slams?|slammed|welcomes?|welcomed|hails?|praises?|congratulates?|"
+                      r"offers? condolences|expresses? (?:solidarity|condolences|concern|support)|reaffirms? .{0,30}solidarity|stands? with)\b", re.I)
+EARLIER = re.compile(r"\b(?:last (?:week|month|year)|(?:weeks|months|years) ago|since last)\b", re.I)
+CARRIES = .55       # a report from another outlet carries the headline's claim from this share of it
+TELLS = .5          # a text this close to the headline tells the same thing in other words
+BORROWED = .35      # text from another report must itself name this share of the claim, whatever its headline says
+SAYS = re.compile(r"\b(?:says?|said|confirms?|announces?|reports?)\b", re.I)
+
+
+def reacts(title):
+    """A statement about an event, such as a condemnation, is not a report of it."""
+    main = main_clause(title)
+    match = REACTION.search(main)
+    # "Kuwait says drones came from Iraq, condemns escalation" reports something first.
+    return bool(match) and not SAYS.search(main[:match.start()])
+
+
+def other_toll(headline, text):
+    """Both give a number of dead, hurt or missing and no number agrees. "More than 40" and 43 agree; 4 and 1,830 do not."""
+    stated, told = stated_counts(headline), stated_counts(text)
+    shared = stated.keys() & told.keys()
+    near = lambda a, b: a == b or min(a, b) > 5 and .6 * a <= b <= 1.7 * a
+    return bool(shared) and not any(near(stated[unit], told[unit]) for unit in shared)
+
+
+def elsewhere(headline, text):
+    """Both name a city, port or province, and none agrees: Riyadh is not Taiz, whoever attacked them."""
+    ours, theirs = ideas(main_clause(headline))[1], ideas(text)[1]
+    return bool(ours and theirs) and ours.isdisjoint(theirs)
+
+
+def other_country(headline, text):
+    """The text names places, all of them outside the countries the headline names: a live page's Gaza paragraph under Iraq."""
+    (_, ours, home), (_, sites, lands) = ideas(headline), ideas(text)
+    if not home or ours or not sites or home & lands:
+        return False
+    return not any(site in WHERE.get(land, "").split() for land in home for site in sites)
+
+
+def only_stopped(headline, text):
+    """The headline reports a strike and the text only an interception: the coalition striking Houthis is not the coalition
+    downing a Houthi drone."""
+    ours, theirs = ideas(main_clause(headline))[0], ideas(text)[0]
+    return "attack" in ours and "stopped" not in ours and "stopped" in theirs and not theirs & {"attack", "blast", "killed", "wounded"}
+
+
+FIRST_SENTENCE = re.compile(r"[^.!?]*")
+
+
+SPOKEN = re.compile(r"[A-Z][^:]{2,40}:\s")      # "GCC Sec-Gen: Continued Houthi Attacks Are Criminal" is itself a statement
+
+
+def tells(headline, text, report_title=""):
+    """Whether a publisher's text can stand under this headline as its summary: "yes", "background" or "".
+
+    "background" is the publisher's own text for this very report that adds context without restating the claim. Text from
+    another report must carry the claim, in its headline or its words. No text may give another toll, another place, or only an older event."""
+    if not text:
+        return ""
+    if not headline:   # nothing to disagree with
+        return "yes"
+    own = " ".join(str(report_title or "").casefold().split()) in {"", " ".join(str(headline).casefold().split())}
+    share = coverage(headline, text)
+    if other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
+            or other_country(headline, text) or reacts(FIRST_SENTENCE.match(text)[0]) and not (reacts(headline) or own and SPOKEN.match(headline)):
+        return ""
+    if own:
+        return "yes" if share >= TELLS else "background"
+    if reacts(report_title) and not reacts(headline) or other_toll(headline, report_title) or only_stopped(headline, text):
+        return ""
+    if share < BORROWED or max(share, coverage(headline, report_title)) < CARRIES:
+        return ""
+    return "yes" if share >= TELLS else "background"
+
+
+# "Hit by strikes, not mines" and "US says Iran is lying about mines" say the opposite of "tankers hit mines" in the same words. A vow
+# ("will not go unanswered", "will not surrender") denies nothing.
+NEGATED = re.compile(r"\b(?:den(?:y|ies|ied)|refutes?|refuted|disputes?|(?<!cause )disputed|debunk\w*|lying|lies about|false(?:ly)?|baseless|fabricat\w+|untrue|"
+                     r"(?:did|does|do|is|was|were|are|has|have|had)n['’]?t|never|(?<!will )(?<!would )(?<!to )not(?! (?:only|just|immediately|yet|clear|known|hurt|injured|harmed|wounded))|"
+                     r"no ['’‘\"“]?(?:[\w-]+['’\"”]? ){0,3}(?:evidence|plans?|proof|sign|intention)|lacks? (?:\w+ )?evidence|reject(?:s|ed)?|refuse[sd]?|rul(?:es?|ed) out)\b", re.I)
+_MONEY = r"\b(?:oil|crude|brent|gold|stocks?|shares|prices?|rial|lira|bourse|index)\b"
+OPPOSITES = [(re.compile(a, re.I), re.compile(b, re.I)) for a, b in (
+    (_MONEY + r".*\b(?:rises?|rose|jump(?:s|ed)?|surge[sd]?|climb(?:s|ed)?|gain(?:s|ed)?|soar(?:s|ed)?|tops?|up)\b",
+     _MONEY + r".*\b(?:falls?|fell|drop(?:s|ped)?|slid(?:es?)?|slip(?:s|ped)?|tumble[sd]?|plunge[sd]?|eases?|sinks?|retreat(?:s|ed)?|lower|down)\b"),
+    (r"\b(?:reopen\w*|resum(?:es?|ed|ing)|restor(?:es?|ed)|continues? (?:\w+ ){0,2}despite)\b", r"\b(?:close[sd]?|closure|shut\w*|halt(?:s|ed)?|suspend(?:s|ed)?|grinds? to a halt)\b"),
+    (r"\b(?:accept(?:s|ed)?|agree[sd]?|approve[sd]?)\b", r"\b(?:reject(?:s|ed)?|refuse[sd]?|veto(?:es|ed)?|collapse[sd]?)\b"))]
+
+
+# Any wording that also says no: "says it will not disarm" agrees with "refuses to disarm".
+SAYS_NO = re.compile(NEGATED.pattern + r"|\b(?:not|won['’]?t|can['’]?t|no|ruling out|turn(?:s|ed)? down|without)\b", re.I)
+CLAUSE_END = re.compile(r"[,;:]|\b(?:after|as|amid|while|despite|says?|said)\b", re.I)
+ACTORS = frozenset({"hezbollah", "houthi", "hamas", "irgc", "kataib", "kataeb", "trump", "eisenkot", "netanyahu"})     # sharing only a name is not sharing an event
+
+
+def denied(text):
+    """What a headline says did not happen: the words the denial governs, or all of it for "claims are baseless"."""
+    m = NEGATED.search(text)
+    if not m or re.search(r"\bif\b", text[:m.start()], re.I):
+        return frozenset()
+    what = ideas(CLAUSE_END.split(text[m.end():].lstrip(" ,"), maxsplit=1)[0])[0] - ACTORS
+    return what or (ideas(text)[0] - ACTORS if re.search(r"fals|baseless|fabricat|untrue|disput|debunk|lying|n['’]?t$", m[0], re.I) else what)
+
+
+def contradicts(headline, text):
+    """One says something happened and the other that it did not, or that the opposite did. A report that is silent on what the
+    other denies does not contradict it."""
+    cut = lambda t: SECOND_CLAUSE.sub("", OPENING.sub("", str(t)))
+    ours, theirs = cut(headline), cut(text)
+    denies = [bool(NEGATED.search(t)) for t in (ours, theirs)]
+    # "Trump: no immediate plan on Iran" and "Oil falls after Trump rules out strikes" agree, wherever the denial stands.
+    if denies[0] != denies[1] and not SAYS_NO.search(text if denies[0] else headline):
+        no, yes = (ours, text) if denies[0] else (theirs, headline)
+        if denied(no) & ideas(yes)[0]:
+            return True
+    return any(a.search(x) and b.search(y) and not a.search(y) and not b.search(x)
+               for a, b in OPPOSITES for x, y in ((ours, theirs), (theirs, ours)))
+
+
+ORDINAL = re.compile(r"\b(?:(second|2nd)|(third|3rd)|(fourth|4th)|(fifth|5th))\b(?! (?:day|week|month|year|time)\b)", re.I)
+AFTERMATH = re.compile(r"\b(?:after|following)\s+(?:\S+\s+){2,}\S.*$", re.I)
+LOOKING_AHEAD = re.compile(r"\s+(?:ahead of|before|amid)\s+(?:\S+\s*){1,6}$", re.I)     # "Strikes kill six in Gaza ahead of Eisenkot-Trump talks" is not about the talks
+SAME, INSIDE, WHOLE = .4, .6, .6     # shares of the claim that make another report in the same story a report of it; measured on labelled pairs
+
+
+def role(lead, title):
+    """What a report in the story does with the lead's claim: "carries" it, "reacts" to it, or tells something "related".
+
+    Only a report that carries the claim can corroborate it. The story already groups like reports, so a paraphrase needs a
+    smaller share here than a borrowed summary does. A denial, another place, another toll, another numbered attack
+    and another government's statement are never the same claim."""
+    lead, title = " ".join(str(lead or "").split()), " ".join(str(title or "").split())
+    if lead.casefold() == title.casefold():
+        return "carries"
+    statement = reacts(lead)
+    if reacts(title):
+        if not statement:
+            return "reacts"
+        ours, theirs = statement_speaker(lead), statement_speaker(title)
+        if ours and theirs and not ours & theirs:
+            return "reacts"
+    if contradicts(lead, title):
+        return "related"
+    # "2 killed after largest rally yet": reports of the rally from before anyone died do not carry it.
+    if AFTERMATH.search(lead) and stated_counts(short := SECOND_CLAUSE.sub("", lead)) and len(short.split()) < 4 and not ideas(title)[0] & {"killed", "wounded", "missing"}:
+        return "related"
+    if not any(ideas(main_clause(lead))) or not any(ideas(title)):
+        return "carries"      # nothing readable to compare, such as an Arabic headline: keep the grouping's judgement
+    title = LOOKING_AHEAD.sub("", title)
+    share = coverage(lead, title)
+    # "Nakilat assesses damage after an LNG tanker was hit": a report that Nakilat's tanker was hit tells this story too. A report of
+    # tanker attacks does not tell that "Iraq sends a delegation after tanker attacks": it has none of the headline's first half.
+    if AFTERMATH.search(lead) and ideas(main_clause(lead))[0] & ideas(title)[0] and _share(ideas(OPENING.sub("", lead)), title) >= WHOLE:
+        share = max(share, SAME)
+    if elsewhere(lead, title) or only_stopped(lead, title):
+        return "related"
+    # A toll grows, so a detailed headline matched almost in full keeps its claim. "Strike kills two in Gaza" has no such detail.
+    what, sites, _ = ideas(main_clause(lead))
+    if other_toll(lead, title) and not (share >= .8 and len(what) + len(sites) >= 5):
+        return "related"
+    counts = [{i for m in ORDINAL.finditer(text) for i, hit in enumerate(m.groups()) if hit} for text in (lead, title)]
+    if all(counts) and not counts[0] & counts[1]:
+        return "related"
+    # A short headline ("Iraq Deploys Forces Across Baghdad") can sit wholly inside a longer lead.
+    return "carries" if share >= SAME or share >= .3 and coverage(title, main_clause(lead)) >= INSIDE else "related"

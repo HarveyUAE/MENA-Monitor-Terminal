@@ -71,6 +71,20 @@ test("prefer the selected outlet and reject replaced headlines or live blog prom
   }
 });
 
+test("a report that only reacts to the headline lends it no summary", () => {
+  const lead={url:"https://lead.example/a",eventKey:"k1",title:"Militia claims drone attack on Kuwait"};
+  const row={url:doc.stories.k2.url,eventKey:"k1"};
+  const elsewhere={version:1,stories:{other:doc.stories.k2}};
+  assert.equal(forRows([lead,row],lead,elsewhere).publisher,"Reuters");
+  assert.equal(forRows([lead,{...row,claimRole:"reacts"}],lead,elsewhere),null);
+  // Opened on its own, that report keeps its own text and does not borrow the story's.
+  const own={...row,claimRole:"reacts"};
+  assert.equal(forRows([lead,own],own,elsewhere).publisher,"Reuters");
+  const story={version:1,stories:{k1:{...doc.stories.k1,url:lead.url}}};
+  assert.ok(forRows([lead,own],lead,story));
+  assert.equal(forRows([lead,own],own,story),null);
+});
+
 test("the story index is read first and reviewed claims are left to the card's update line", async () => {
   const win = {};
   const fetched = [];

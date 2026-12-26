@@ -328,8 +328,9 @@
       rows.push([`<b>${known.length}</b> reporting ${known.length === 1 ? "family" : "families"}`,
         `Outlets after sister titles, wire copies and republished text are counted once: ${esc(known.join(", "))}. <a href="trust/${id ? "#event-" + encodeURIComponent(id) : ""}">Publisher coverage</a>`]);
     }
+    const carry = Number(ev.outlets) || 0, others = outlets.length - carry;
     if (Number.isInteger(rooms) && rooms >= 0) rows.push([one(rooms, "newsroom"),
-      `Independent newsrooms, the number on the evidence label. State, partisan and analysis publishers do not count${aside.length ? `; set aside here: ${esc(aside.join(", "))}` : ""}.${ev.status === "confirmed" && !ev.official ? " Two or more are needed for \u201cCorroborated\u201d." : ""}`]);
+      `Independent newsrooms that report the headline itself, the number on the evidence label. ${carry && others > 0 ? `${others} of the outlets react${others === 1 ? "s" : ""} to it, cover${others === 1 ? "s" : ""} another part of the story or could not be matched to this headline. ` : ""}State, partisan and analysis publishers do not count${aside.length ? `; set aside here: ${esc(aside.join(", "))}` : ""}.${ev.status === "confirmed" && !ev.official ? " Two or more are needed for \u201cCorroborated\u201d." : ["claimed", "attributed"].includes(ev.status) ? " Repeating one side\u2019s account does not confirm it." : ""}`]);
     return `<section class="rd-counts" aria-labelledby="rdCountsH"><h4 id="rdCountsH">How the counts work</h4><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
   }
 
@@ -369,13 +370,14 @@
     const { esc } = h;
     const ev = model.event || {};
     const rows = Array.isArray(model.sources) ? model.sources : [];
-    const evObj = model.evidence || ev.evidence || null;
+    // null is an answer: the event's label is not about this report (briefings.js).
+    const evObj = model.evidence === null ? null : model.evidence || ev.evidence || null;
     if (!ev.severity && !evObj && !rows.length) return "";
     const sev = Math.max(0, Math.min(5, Number(ev.severity) || 0));
     const reporting = rows.filter((r) => r.kind !== "official");
     const cells = [];
     if (sev) {
-      const unconfirmed = sev >= 3 && evObj && evObj.status !== "confirmed";
+      const held = evObj || ev.evidence, unconfirmed = sev >= 3 && held && held.status !== "confirmed";
       const word = SEV_WORD[sev] + (unconfirmed ? " if confirmed" : "");
       cells.push(`<strong class="rd-sc-v rd-sev sev${sev}" title="Severity ${sev} of 5">${esc(word)}</strong>`);
     }

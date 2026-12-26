@@ -120,6 +120,19 @@ test("a leader with nothing new for twelve hours gives the top to a serious stor
   assert.equal(keys([{ key: "a", severity: 4 }, story("b", 1)]), "ab", "a feed from before the field keeps its order");
 });
 
+test("an unconfirmed story gives the top to a confirmed one of nearly the same rank, and only to that", () => {
+  const { freshLead } = window.MenaEvents, now = Date.parse("2026-12-26T10:00:00Z"), at = new Date(now - 3600e3).toISOString();
+  const story = (key, status, more = {}) => ({ key, severity: 4, newFactAt: at, score: 10, evidence: { status, independentCount: 3, ...more.evidence }, ...more.row });
+  const keys = rows => freshLead(rows, now).map(r => r.key).join("");
+  for (const status of ["claimed", "attributed", "reported"]) {
+    assert.equal(keys([story("a", status), story("b", "attributed"), story("c", "confirmed", { row: { score: 8 } })]), "cab", status);
+    assert.equal(keys([story("a", status), story("c", "confirmed", { row: { score: 7.9 } })]), "ac", "too far below " + status);
+    assert.equal(keys([story("a", status), story("b", "reported")]), "ab", "nothing confirmed to replace it");
+  }
+  assert.equal(keys([story("a", "confirmed"), story("b", "confirmed", { row: { material: { gulf: true } } })]), "ab");
+  assert.equal(freshLead([], now).length, 0);
+});
+
 test("the attack on Ras Isa port is one incident in two headlines", () => {
   const t = "2026-12-25T20:00:00Z";
   assert.ok(sameIncident({ key: "a", theatre: "redsea", last: t, title: "Vessel was struck at Yemen's Ras Isa port, military sources say" },

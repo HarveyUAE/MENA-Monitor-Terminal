@@ -175,7 +175,8 @@
         note: baseRow.note || evFromMem.note,
       } : baseRow;
       const event = mergedRow ? (window.MenaNewsIndex?.decorate?.(mergedRow) || mergedRow) : mergedRow;
-      const note = archive ? null : SR.supportedNote(event, group.items, safeUrl);
+      // The note and the evidence label are about the event's headline, not a condemnation or another incident inside the story.
+      const note = archive || lead.claimRole ? null : SR.supportedNote(event, group.items, safeUrl);
       const updates = archive ? [lead].filter(row=>window.MenaNewsEvidence.update(row))
         : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
@@ -207,7 +208,7 @@
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
         development:group.development,
-        evidence:event?.evidence, linkStory:event||null,
+        evidence:lead.claimRole ? null : event?.evidence, linkStory:event||null,
       };
     }
     function situationModel(event, archived, published, wire) {
