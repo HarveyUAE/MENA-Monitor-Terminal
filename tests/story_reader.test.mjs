@@ -226,3 +226,17 @@ test("regionalHtml renders separate original-language links and drops unsafe URL
   assert.doesNotMatch(html, /javascript:/);
 });
 
+
+test("key events preview only sourced changes, newest three first, without losing full coverage",()=>{
+  const sources=[1,2,3,4,5].map(n=>src(n,`2026-12-16T0${n}:00:00Z`));
+  const model={sources,event:{timeline:[]}};
+  assert.equal(SR.keyEventsHtml(model,h),"");
+  model.event.timeline=sources.map((row,i)=>({...row,kind:["first","development","update","number-change","correction"][i]}));
+  const html=SR.keyEventsHtml(model,h);
+  assert.match(html,/Key events/);
+  assert.match(html,/data-rd-jump="rdTlH"/);
+  assert.match(html,/Report 5[\s\S]*Report 4[\s\S]*Report 2/);
+  assert.doesNotMatch(html,/Report [13]/);
+  assert.match(html,/href="https:\/\/e.test\/5"/);
+  assert.match(SR.timelineHtml(model,h),/Report 1[\s\S]*Report 3/);
+});

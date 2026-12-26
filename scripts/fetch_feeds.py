@@ -1014,6 +1014,10 @@ def clean(s, n, ellipsis=False):
 FEED_BOILERPLATE = re.compile(r"For (?:all )?the latest (?:headlines|updates)[^.]{0,80}?(?:follow our|visit our)[^.]{0,80}\.", re.I)
 
 
+# Strip bracketed promotions before truncation, including on retained feed rows.
+LIVE_BLOG_PROMO = re.compile(
+    r"^\[?\s*(?:editor['’]s note:\s*)?follow\b[^\].!?]{0,90}\blive[ -]?blog\b[^\]]{0,180}\]\s*", re.I)
+
 # Publisher furniture that is not a summary: video timestamps, newsletter blurbs, sign-up prompts.
 JUNK_SUMMARY = re.compile(
     r"^source:\s.{0,60}\b\d{1,2}:\d{2}\s*$|\bnewsletter\b|^also in today|\bsign up\b|\bget caught up\b|\bsubscribe\b|"
@@ -1022,7 +1026,7 @@ JUNK_SUMMARY = re.compile(
 
 def usable_summary(text, title=""):
     """Return the summary only when it adds something: not junk, at least six words, and not just the headline again."""
-    s = (text or "").strip()
+    s = LIVE_BLOG_PROMO.sub("", (text or "").strip())
     if not s or JUNK_SUMMARY.search(s) or len(s.split()) < 6:
         return ""
     words, head = title_tokens(s), title_tokens(title or "")
@@ -1050,7 +1054,7 @@ def clean_summary(raw, title, n=300):
     )
     if title and s.lower().startswith(title.lower()):
         s = s[len(title) :].lstrip(" :-–—")
-    s = FEED_BOILERPLATE.sub(" ", s).strip()
+    s = LIVE_BLOG_PROMO.sub("", FEED_BOILERPLATE.sub(" ", s).strip())
     return usable_summary(clean(s, n, ellipsis=True), title)
 
 
@@ -1529,7 +1533,7 @@ def conflict(left, right):
     a, b = UKMTO_NOTICE.match(left), UKMTO_NOTICE.match(right)
     if a and b and a[1] != b[1]:   # each UKMTO number is a separate incident, however alike the wording
         return True
-    return location_conflict(left, right) or headline_conflict(left, right)
+    return location_conflict(left, right) or headline_conflict(left, right) or claims.different_targets(left, right)
 
 
 def group_stories(items, window_hours=36):

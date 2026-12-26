@@ -499,6 +499,15 @@ class DirectFirst(unittest.TestCase):
         self.assertIn("Inflation is above 80 percent", summary)
 
 
+    def test_live_blog_promo_removed_before_clipping_and_on_retained_rows(self):
+        body = "Two women were killed after shrapnel fell near Riyadh, Saudi Civil Defence said."
+        promo = "[ Editor’s Note: Follow Khaleej Times live blog for the latest regional developments] "
+        self.assertEqual(F.clean_summary(promo + body, "Debris in Riyadh", 90), body)
+        self.assertEqual(F.usable_summary(promo + body), body)
+        correction = "[Editor's Note: The earlier death toll was incorrect.] " + body
+        self.assertEqual(F.usable_summary(correction), correction)
+
+
 class Freshness(unittest.TestCase):
     def test_atom_uses_original_publication_and_article_url(self):
         [row] = F.parse(b'''<feed xmlns="http://www.w3.org/2005/Atom">

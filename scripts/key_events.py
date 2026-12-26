@@ -23,6 +23,10 @@ WEAPONS = r"(?:drones?|missiles?|rockets?|uavs?|projectiles?)"
 PLACES = r"(?:power (?:stations?|plants?)|refiner(?:y|ies)|ports?|airports?|schools?|hospitals?|bases?|camps?)"
 # (kind, what the reader sees, the wording). One step is reported once per story, whichever outlet has it first.
 STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
+    # "claims US base attack" names the target, unlike "claims US attacked".
+    ("claimed", "Claim of responsibility", r"(?<!['’]s )(?<!\bover )(?<!\bprobe )(?<!\bafter )(?<!\bon )(?<!\bdespite )"
+     r"\bclaims? (?:u\.?s\.?|american|israeli|saudi|iranian) (?:military |air |naval )?(?:base|embassy|consulate|airbase) "
+     r"(?:attack|strike)s?(?: (?:in|near|outside) (?-i:[A-Z][\w-]*(?: [A-Z][\w-]*){0,2}))?[.!]?$"),
     # "Houthis claim attack on port", not "Knesset to probe claims of Iran strike" or "Iran claims US strike killed five".
     ("claimed", "Claim of responsibility", r"(?<!['’]s )(?<!\bover )(?<!\bprobe )(?<!\bafter )(?<!\bon )(?<!\bdespite )\bclaims? (?!(?:he|she|that|of|on|over|about|from|by|it|us|u\.s\.|american|israeli?|saudi|iranian|ukrainian|coalition)\b)"
      r"(?:responsib\w+|(?:\w+ ){0,3}(?:attacks?|strikes?|hits?)\b)|\bclaimed responsib\w+|\badmits? (?:\w+ ){0,3}(?:attack|strike)\w*"
@@ -280,7 +284,7 @@ def developments(members, headline=""):
         anew = nth > again or any(p not in last_again or (at or 0) - last_again[p] > AGAIN_GAP for p in phrases)
         first_told = [unit for unit in counts if unit not in tolls]
         grown = next((unit for unit, n in counts.items() if unit in tolls and rises(unit, n, tolls[unit])), None)
-        away = bool(headline) and (claims.elsewhere(headline, title) or claims.other_country(headline, title) or another_front(headline, title))
+        away = claims.different_targets(headline or topic, title) or bool(headline) and (claims.elsewhere(headline, title) or claims.other_country(headline, title) or another_front(headline, title))
         aside, new = away or skipped({**row, "title": title}), None
         if started and not aside:
             if grown and "deaths" not in first_told:
@@ -297,7 +301,10 @@ def developments(members, headline=""):
                 fresh = [(kind, label) for kind, label in found.items() if kind not in known or (kind == "blamed" and (blamer - accusers or blamed - accused))]
                 # Another side acting, or another accuser, is news however alike the words are.
                 other_side = blamer - accusers and accusers if "blamed" in dict(fresh) else side and not side & sides
-                again_told = not other_side and retold(title, earlier)
+                # A direct threat of another attack changes an existing claim even if
+                # every named actor and target is the same.
+                renewed = "threat" in dict(fresh) and re.search(r"\bthreatens? (?:another|further|more)\b", title, re.I)
+                again_told = not (other_side or renewed) and retold(title, earlier)
                 new = next((step for step in fresh if not (again_told and step[0] in WORDED)), None)
             # "Israeli strikes kill six in Gaza ahead of Eisenkot-Trump talks" is no step in the talks.
             if new and new[0] in VIOLENT and not (claims.ideas(claims.LOOKING_AHEAD.sub("", title))[0] & claims.ideas(topic)[0]) - claims.ACTORS:

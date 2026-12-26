@@ -23,6 +23,9 @@
       const now = Date.now(), start = Date.parse(claim.reviewedAt), end = Date.parse(claim.expiresAt);
       if (!(start <= now && now < end && end - start <= 7 * 86400000)) return null;
     }
+    // Keep version-bound claims intact. Fall back to the cleaned publisher summary for promotional excerpts.
+    if (claim.kind==="publisher-excerpt" && window.MenaStorySummary?.publisherText &&
+        window.MenaStorySummary.publisherText(claim.text)!==claim.text.trim()) return null;
     return claim;
   }
 

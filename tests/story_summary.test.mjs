@@ -113,3 +113,14 @@ test("without an index the page falls back to summaries.json", async () => {
   assert.ok((await win.MenaStorySummary.load()).stories.k1);
   assert.ok(fetched.includes("data/summaries.json"));
 });
+
+test("strip a delimited live blog invitation before comparing reports without changing the source",()=>{
+  for(const prefix of ["", " [ Editor's Note: ", "[Editor’s Note: "]){
+    const raw=prefix+"Follow Khaleej Times live blog for the latest regional developments on the US-Iran war that started on February 28] "+text;
+    const row={...doc.stories.k1,text:raw};
+    const result=forRows([row],row,{version:1,stories:{k1:row}});
+    assert.equal(result.text,text);
+    assert.equal(row.text,raw);
+    assert.equal(result.url,row.url);
+  }
+});

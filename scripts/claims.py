@@ -227,6 +227,26 @@ FIRST_SENTENCE = re.compile(r"[^.!?]*")
 SPOKEN = re.compile(r"[A-Z][^:]{2,40}:\s")      # "GCC Sec-Gen: Continued Houthi Attacks Are Criminal" is itself a statement
 
 
+# A shared actor is weak evidence when reports name different targets. Restrict this
+# veto to explicit targets, so "embassy says a base was hit" is not a second incident.
+FACILITY = re.compile(r"\b(?P<diplomatic>embass(?:y|ies)|consulates?)\b|\b(?:air\s*bases?|(?:military|army|naval|air|american|us|u\.s\.?) bases?)\b", re.I)
+TARGET_ACTION = re.compile(r"\b(?:attack|strike|hit|target|bomb|shell|threaten|raid|damage|struck|fire|blast|threat)\w*\b", re.I)
+SPEAKER = re.compile(r"\s+(?:says?|said|reports?|confirms?|denies|warns?|condemns?|announces?)\b", re.I)
+
+
+@lru_cache(maxsize=8192)
+def target_types(title):
+    if not TARGET_ACTION.search(title):
+        return frozenset()
+    return frozenset("diplomatic" if m["diplomatic"] else "military"
+                     for m in FACILITY.finditer(title) if not SPEAKER.match(title, m.end()))
+
+
+def different_targets(left, right):
+    a, b = target_types(left), target_types(right)
+    return bool(a and b and a.isdisjoint(b))
+
+
 def tells(headline, text, report_title=""):
     """Whether a publisher's text can stand under this headline as its summary: "yes", "background" or "".
 
@@ -238,7 +258,7 @@ def tells(headline, text, report_title=""):
         return "yes"
     own = " ".join(str(report_title or "").casefold().split()) in {"", " ".join(str(headline).casefold().split())}
     share = coverage(headline, text)
-    if other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
+    if different_targets(headline, text) or other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
             or other_country(headline, text) or reacts(FIRST_SENTENCE.match(text)[0]) and not (reacts(headline) or own and SPOKEN.match(headline)):
         return ""
     if own:
@@ -315,7 +335,7 @@ def role(lead, title):
         ours, theirs = statement_speaker(lead), statement_speaker(title)
         if ours and theirs and not ours & theirs:
             return "reacts"
-    if contradicts(lead, title):
+    if different_targets(lead, title) or contradicts(lead, title):
         return "related"
     # "2 killed after largest rally yet": reports of the rally from before anyone died do not carry it.
     if AFTERMATH.search(lead) and stated_counts(short := SECOND_CLAUSE.sub("", lead)) and len(short.split()) < 4 and not ideas(title)[0] & {"killed", "wounded", "missing"}:

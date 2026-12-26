@@ -2,9 +2,9 @@
  * drawer. Two containers share this markup: a side panel (desktop) or full-screen sheet (phone) over the News list
  * (#wires/story/<key>), and the page host (#event/...) used by Today, Map, Following and Changes.
  *
- * Reading order, headline down: status line > what happened (attributed summary) > why it matters > reports (one list:
- * who reported, when, and what changed) > impact (theatre, markets, scenario, countries, So what) > related and
- * background > how it was assessed (folded) > actions (sticky). Each fact appears once.
+ * Reading order, headline down: status line > what happened (attributed summary) > key events > why it matters >
+ * impact (theatre, markets, scenario, countries, So what) > full reports > related and
+ * background > how it was assessed (folded) > actions (sticky).
  *
  * The pure builders below take a model from briefings.js and a helper bag `h` ({esc, time, timeTag, link, shownPublisher,
  * safeUrl, evidenceText, evidenceTip}) so they run in node. Every dynamic value passes through h.esc; links pass h.safeUrl.
@@ -220,6 +220,22 @@
     return `<div class="rd-activity" role="img" aria-label="Reports per ${esc(label)} ${range}. Counts starting ${esc(fmt(a.start))} Dubai: ${a.bins.join(", ")}">
       <span>Reports per ${esc(label)}</span><span class="rd-bars">${bars}</span>
       <span class="rd-range">${range}</span></div>`;
+  }
+
+  // Preview material changes only. A second outlet or a later filing alone adds no event.
+  function keyEventsHtml(model, h) {
+    const { esc, hl = "h3" } = h;
+    const steps = milestones(model).filter(e => e.step && e.title && Number.isFinite(e.ms) && h.safeUrl(e.url));
+    if (steps.length < 2 || !steps.some(e => !["first", "official"].includes(e.kind))) return "";
+    const rows = steps.slice(-3).reverse().map(e => {
+      const headline = h.link({url: e.url}, `<bdi>${esc(e.title)}</bdi>`);
+      const time = h.timeTag({publishedAt: e.t, precision: e.precision});
+      return `<li><strong>${esc(stepLabel(e))}</strong> · ${headline}`
+        + `<div class="event-meta">${esc(h.shownPublisher(e.publisher) || "Source")} · ${time}</div></li>`;
+    });
+    return `<section class="rd-sec rd-key-events" aria-labelledby="rdKeyH"><div class="rd-sec-head"><${hl} id="rdKeyH">Key events</${hl}>`
+      + `<button type="button" class="rd-link" data-rd-jump="rdTlH">All reports</button></div>`
+      + `<p class="rd-note">Automatic labels · Latest reports first · Times show publication</p><ol class="rd-records">${rows.join("")}</ol></section>`;
   }
 
   /* One list of reports, oldest first: outlet, headline, type and what each milestone added. */
@@ -584,5 +600,5 @@
     });
   }
 
-  return { milestones, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, keyEventsHtml, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });
