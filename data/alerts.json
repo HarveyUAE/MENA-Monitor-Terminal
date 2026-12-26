@@ -1,10 +1,134 @@
 {
- "generated": "2026-12-26T19:31:07Z",
+ "generated": "2026-12-26T19:46:12Z",
  "alerts": [
+  {
+   "key": "00bf9c490d",
+   "eventId": "00bf9c490d",
+   "title": "IDF says it struck senior Hezbollah commander in Lebanon to ‘remove imminent threat’",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Reuters"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "IDF",
+    "independentCount": 3,
+    "label": "Attributed to IDF, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T19:27:58Z",
+   "updated": "2026-12-26T19:42:58Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZUdBZzhqc25yTGFWcjBTVG1vRFN6VUkwSnIzSHhtU1hGUTExNnBqcjlBeFI0TmQ4UHZLZ3FiYlJBLWp5YUg3MlhkU1ExY2dwV2JYcjg0cDZJRWViMklYT3drV2ZXa1dMMTIwekVBNHhQaWVkcTNUMkthY2h0WlBSX3FTRGVxMDhJM3V4ek5QWVZvRFZlZEJGejB6NkUxdFBVU0YtcU55eWtMMU9JS2o1cTcwUGhoYjc2VWRQYzU1QkoxbzAyLWVB?oc=5"
+  },
+  {
+   "key": "5925b2093b",
+   "eventId": "5925b2093b",
+   "title": "Tunisia Explores Trade Corridor to Chad and Niger Via South Libya",
+   "theatre": "libya",
+   "tag": "Other",
+   "countries": [
+    "LY",
+    "TN"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Libya Review"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T19:39:53Z",
+   "updated": "2026-12-26T19:39:53Z",
+   "url": "https://libyareview.com/70608/tunisia-explores-trade-corridor-to-chad-and-niger-via-south-libya/"
+  },
+  {
+   "key": "3047a6db3c",
+   "eventId": "3047a6db3c",
+   "title": "Israeli leader warns against ‘immediate threat’ as latest anti-government protest begins",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T19:36:00Z",
+   "updated": "2026-12-26T19:36:00Z",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMjUtS3hrMmkzZVNaWWRjNUFuX3YtN0U0QUxpaTZJMzJ5Mlh3VVhXRDYwZzBEekE4RnFpN1pWZGYtN1lrNW1GQk9sVmFHTWNXbWpCS3NpV1Y3bVlrWExQaHNoTkhVRzBmSmpLVzFXY2tHUkR4a0p0RzNxRUZQQ01QeWdRNGNoT0pBSnV3UEJiajB2MjhxZnhGN2xVR01lYjMx?oc=5"
+  },
+  {
+   "key": "219d428c6e",
+   "eventId": "219d428c6e",
+   "title": "Time for Washington to revive human rights sanctions against Tehran",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T19:22:00Z",
+   "updated": "2026-12-26T19:22:00Z",
+   "url": "https://www.iranintl.com/en/202612265148"
+  },
   {
    "key": "ee54efd1b3",
    "eventId": "ee54efd1b3",
-   "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
+   "title": "Israeli strikes on Gaza kill 11, including child",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -14,24 +138,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 9,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "Asharq Al-Awsat"
+     "France 24",
+     "Gulf News"
     ],
-    "outlets": 10,
+    "outlets": 8,
     "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
+    "independentCount": 7,
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T11:09:09Z",
    "updated": "2026-12-26T19:11:31Z",
-   "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss"
+   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
    "key": "fa4ea2d70e",
@@ -64,7 +188,7 @@
    "url": "https://yemenonline.info/middle-east/15020"
   },
   {
-   "key": "855ffc7382",
+   "key": "d6809161cb",
    "eventId": "855ffc7382",
    "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
    "theatre": "redsea",
@@ -96,7 +220,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T11:32:42Z",
+   "first": "2026-12-26T03:20:44Z",
    "updated": "2026-12-26T19:04:39Z",
    "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
@@ -379,38 +503,6 @@
    "first": "2026-12-26T18:23:09Z",
    "updated": "2026-12-26T18:23:09Z",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE93RGlfM01ZV2E0d0paRHU4QlM1UnluVVJPUEV4V0d1ZzRnNnJ5UWI0OV90MUx2eTdXNHZUaTVSdGplY2h2M25NTGJkZHhfZG1fZi05RGx6VQ?oc=5"
-  },
-  {
-   "key": "0d87c2a1c2",
-   "eventId": "0d87c2a1c2",
-   "title": "Target of latest IDF strike in Gaza was head of Hamas unit focused on West Bank terror — source",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T17:39:56Z",
-   "updated": "2026-12-26T18:09:42Z",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPRFhONElPNm5fb1NSa19uOWVjMVJCRzdDWkR0WHNKVkJod0JzUDctLWNVTklqRjlrUGNOU0JJZGYxWk5OVTN0VEZUSi1mRVNweVQ4QVQ4UFRJeFpiNnRVSTJEUGFmSExlVGlZd0h6MWxhbVZKbzhzMk1DcWFVdEZYdzVheHVTSmhRbXFhZEtaNUotWkVKVUxZQTRuTC00b2c5ejJUY0F4NXpyNEVqSHJRazZ4R1VicWJaOXZpdnRxbHlYUkJCWXFzZ0hhOEFkb2duOUxvaEF3?oc=5"
   },
   {
    "key": "5955a98d7a",
@@ -762,7 +854,7 @@
    "url": "https://english.aawsat.com/node/5357073"
   },
   {
-   "key": "fc951bc82c",
+   "key": "b9c2612659",
    "eventId": "0c5d323891",
    "title": "Iran-backed Iraqi militia says it struck U.S. base in Kuwait",
    "theatre": "iraq",
@@ -778,59 +870,57 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 19,
+    "newsrooms": 18,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Reuters"
     ],
-    "outlets": 21,
+    "outlets": 20,
     "origins": 2,
     "speaker": "Iran-backed Iraqi militia",
-    "independentCount": 18,
-    "reactions": 17,
+    "independentCount": 17,
+    "reactions": 15,
     "label": "Attributed to Iran-backed Iraqi militia, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T18:48:18Z",
+   "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-26T11:28:09Z",
    "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
   },
   {
-   "key": "42ef8713b5",
+   "key": "038869574a",
    "eventId": "204198afdd",
-   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
+   "title": "Airstrike Targets Fuel Vessel at Yemen's Ras Isa Port",
    "theatre": "redsea",
-   "tag": "Shipping",
+   "tag": "Conflict",
    "countries": [
     "YE",
     "SA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
      "Yemen Online"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "speaker": "Houthis",
-    "independentCount": 2,
-    "label": "Attributed to Houthis, not independently confirmed"
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T16:32:54Z",
+   "label": "",
+   "first": "2026-12-25T20:43:34Z",
    "updated": "2026-12-26T09:44:22Z",
-   "url": "https://www.jpost.com/middle-east/article-919365"
+   "url": "https://yemenonline.info/special-reports/15005"
   },
   {
    "key": "1438ca2ee5",
@@ -861,101 +951,6 @@
    "first": "2026-12-26T08:45:06Z",
    "updated": "2026-12-26T08:45:06Z",
    "url": "https://yemenonline.info/special-reports/14998"
-  },
-  {
-   "key": "de3314afdc",
-   "eventId": "de3314afdc",
-   "title": "Middle East war: From Kuwait drone attacks to Hormuz tensions, the latest updates for UAE residents",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IQ",
-    "IR",
-    "KW",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T05:52:57Z",
-   "updated": "2026-12-26T05:52:57Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
-  },
-  {
-   "key": "567c4f1a88",
-   "eventId": "567c4f1a88",
-   "title": "Saudi Arabia: Attacks on Kuwait a Dangerous Escalation Undermining Regional Security",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T05:25:58Z",
-   "updated": "2026-12-26T05:25:58Z",
-   "url": "https://english.aawsat.com/node/5356992"
-  },
-  {
-   "key": "81862495fd",
-   "eventId": "81862495fd",
-   "title": "From nuclear power to drones and space: Emiratis test limits of AI in governance",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-26T04:22:37Z",
-   "updated": "2026-12-26T04:22:37Z",
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/26/from-nuclear-power-to-drones-and-space-emiratis-test-limits-of-ai-in-governance/"
   }
  ]
 }
