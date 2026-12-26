@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T12:30:41Z",
- "expiresAt": "2026-12-26T15:30:41Z",
+ "generatedAt": "2026-12-26T14:31:54Z",
+ "expiresAt": "2026-12-26T17:31:54Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Baghdad’s militia crackdown faces a test from continued threats",
+   "headline": "Iraq security alert and Yemen strikes raise regional escalation risks",
    "what": {
-    "text": "On 26 December, IraqiNews reported an arrest campaign targeting Kataib Hezbollah leaders; The Jerusalem Post reported the group warned people near the US embassy in Baghdad to move away.",
+    "text": "On 26 December, Reuters reported Iraq put forces on highest alert after Kataib threats; separately, Yemen’s government said a Houthi drone strike hit a school in Taiz.",
     "refs": [
      2,
-     0
+     1
     ]
    },
    "why": {
-    "text": "If the arrests continue while warnings persist, Baghdad could face greater pressure to show it can contain armed groups without provoking further threats to the US presence.",
+    "text": "If Iraq’s alert is followed by enforcement, Iran’s offer to mediate could provide a channel to contain tensions; further strikes in Yemen could complicate regional diplomacy.",
     "refs": [
      2,
      0
     ]
    },
    "watch": {
-    "text": "Further Iraqi arrest announcements or another Kataib warning near the embassy would test whether the crackdown is containing the threat; neither step is reported as scheduled.",
+    "text": "A public Iraqi decision on security measures or a follow-up to Iran’s mediation offer would test whether tensions move toward enforcement or talks.",
     "refs": [
      2,
      0
@@ -29,53 +29,60 @@
    }
   },
   "markets": {
-   "headline": "Hormuz tanker reports raise a conditional shipping-risk channel",
+   "headline": "Iraq budget delay puts focus on revenue and spending decisions",
    "what": {
-    "text": "In a 26 December report, IRNA said the IRGC Navy reported two more oil tankers on fire in the Strait of Hormuz.",
+    "text": "On 26 December, Shafaq reported Iraq’s 2027 budget vote was delayed amid a Qatari diplomatic push; Kurdistan24 said the vote was on hold as revenue issues persisted.",
     "refs": [
-     1
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If tanker incidents are confirmed and continue, operators could reassess transits and insurers could review exposure, increasing the risk of delays or higher cover costs.",
+    "text": "If the delay persists, uncertainty around budget approval and revenue could complicate sovereign spending and financing decisions.",
     "refs": [
-     1,
-     3
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Further vessel-damage confirmations or shipping advisories would test whether the reports signal a wider disruption; Asharq Al-Awsat separately reported tankers hit mines near the Strait.",
+    "text": "A public vote decision or timetable for Iraq’s 2027 budget, alongside an update on revenue constraints, would test whether the hold is easing.",
     "refs": [
-     1,
-     3
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.jpost.com/middle-east/article-919397",
-   "title": "Iraq's Kataib Hezbollah warns residents near US embassy to move away",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-26T12:06:09Z"
+   "url": "https://shafaq.com/en/Iraq/Iran-offers-to-mediate-amid-escalating-tensions-in-Iraq",
+   "title": "Iran offers to mediate amid escalating tensions in Iraq",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-26T14:21:48Z"
   },
   {
-   "url": "https://en.irna.ir/news/86359588/Two-more-violating-oil-tankers-catch-fire-in-Strait-of-Hormuz",
-   "title": "Two more violating oil tankers catch fire in Strait of Hormuz: IRGC Navy",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-26T11:58:42Z"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOTlmcDVXV2YzVHdBQmptLWxnUUl1R3hGNEpBMW9wVG5aRTlXSXVvbHh1eTRYZjRvNXk3bG5tcE5xSUpjY0QyYm9kc04yN2ZXNWlUeDI4TVZXWDdaSEhCWVN0aldyeTdCeWp4SFRxZDhlNFppM2RkX3hvaURhM0Y0dFhDZUNaYkZ2QWVDWF90MVdoaXVyM2pfS3Fnal9id3gyUk5DelpvTU4ycVg0bERPN1B3?oc=5",
+   "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-26T14:13:39Z"
   },
   {
-   "url": "https://www.iraqinews.com/iraq-war/iraq-launches-arrest-campaign-targeting-kataib-hezbollah-leaders/",
-   "title": "Iraq launches arrest campaign targeting Kataib Hezbollah leaders",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-26T11:57:05Z"
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaWg5RkZ5b0hKQnZaYUtNeE0zSHR1WTVDRElMWGltNkVscUtxaW5mYlRTTEFXcjJpOXFFTk9UNjdINUlDbENRY2ZYZFFhdEVTdUFzR3lLZVI0Zkt6UmNpWW5rd3BRdmdDSnpjYk40OE8wdzI4bk44dmZwSzhpWTlnbGZBdTVzanZJOXludU1oZTdDVFRHVHR0UXkwY3p5SEdMd2Myb0Z2Z1o4a2U3bjBzbXFjTkV6ZTV3SWs5RGE2T1BGQ1lKT2c?oc=5",
+   "title": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-26T14:06:09Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5357073",
-   "title": "Four Tankers Hit Mines near Strait of Hormuz",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-26T11:30:24Z"
+   "url": "https://shafaq.com/en/Iraq/Iraq-s-2027-budget-vote-delayed-amid-Qatari-diplomatic-push",
+   "title": "Iraq’s 2027 budget vote delayed amid Qatari diplomatic push",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-26T13:43:47Z"
+  },
+  {
+   "url": "https://www.kurdistan24.net/en/story/962893/iraq-puts-budget-vote-on-hold-as-revenue-issues-persist",
+   "title": "Iraq Puts Budget Vote On Hold As Revenue Issues Persist",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-26T11:10:59Z"
   }
  ]
 }
