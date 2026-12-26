@@ -1091,7 +1091,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=5ccc1bd8" as="script">
+<link rel="preload" href="changes.js?v=e6b52a5c" as="script">
 <link rel="preload" href="events.js?v=b2a7d66c" as="script">
 <link rel="preload" href="implications.js?v=c1066048" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
@@ -1148,7 +1148,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=5ccc1bd8" defer onerror="this.remove()"></script>
+<script src="changes.js?v=e6b52a5c" defer onerror="this.remove()"></script>
 <script src="events.js?v=b2a7d66c" defer onerror="this.remove()"></script>
 <script src="implications.js?v=c1066048" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
@@ -1614,13 +1614,15 @@ const LAD=["Open","Conditional","Restricted","Closed"],LADN={Open:1,Conditional:
 const cpSt=id=>{const c=snap?.chokepoints?.[id];if(!c)return null;if(c.ladder&&LADN[c.ladder])return [c.ladder,LADN[c.ladder]];return ST[c.status]||null};
 /* Three days after the last review a level is a record, not today's assessment, so the page stops showing it as one. */
 const LEVELS_END=72*36e5;
-function endOldLevels(data){
-  const at=data?.levelsAssessedAt||data?.updated||data?.asOf,time=Date.parse(at);
-  if(!data?.theatres||!(Date.now()-time>LEVELS_END))return data;
-  const theatres=Object.fromEntries(Object.entries(data.theatres).map(([id,t])=>{const last=Number(t?.level)||0;
+function endOldLevels(data){   // each theatre by its own date: a review can keep an older level where there was nothing new to read
+  const review=data?.levelsAssessedAt||data?.updated||data?.asOf;
+  if(!data?.theatres)return data;
+  const theatres=Object.fromEntries(Object.entries(data.theatres).map(([id,t])=>{const at=t?.assessedAt||review,last=Number(t?.level)||0;
+    if(!(Date.now()-Date.parse(at)>LEVELS_END))return [id,t];
     return [id,{name:t?.name,basis:t?.basis,level:null,ended:true,line:last?`Not currently assessed. Last level ${last} of 5, ${RN[last]}, on ${fmtD(String(at).slice(0,10))}.`:"Not currently assessed."}]}));
   return {...data,theatres};
 }
+const levelsEnded=()=>T.some(([id])=>lvl(id).ended);   // a count that leaves theatres out would read as calm
 const lvl=id=>snap?.theatres?.[id]||{};
 const lv=id=>Math.max(0,Math.min(5,Number(lvl(id).level)||0));
 const arrowT=t=>t==="up"?`<span class="up" aria-label="worsening">▲</span>`:t==="down"?`<span class="dn" aria-label="easing">▼</span>`:`<span class="mute" aria-label="no change" title="Unchanged">●</span>`;
@@ -2738,7 +2740,7 @@ function observationText(o){
   return [o.label,o.unit,o.source,o.frequency,when?"Observed "+when:"Observation date unavailable",checked,
     "Rule checked "+gulfTime(o.checkedByRuleAt),o.usable?"":"Evaluation paused"].filter(Boolean).join(" · ");
 }
-function metricVal(id){const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5")return !snap?.theatres?null:T.filter(t=>lv(t[0])>=5).length;if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
+function metricVal(id){const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5")return !snap?.theatres||levelsEnded()?null:T.filter(t=>lv(t[0])>=5).length;if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
 const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
 function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go="",goL="";
   if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>`<b>${esc(t[1])}</b>: ${esc(lvl(t[0]).line||"")}`);go="theatres";goL="Theatres"}
@@ -3635,7 +3637,7 @@ function renderIntelBoard(){
     return `<article class="intel-card" data-corridor="${group.id}">
       <a class="sea-photo" href="${route}" tabindex="-1" aria-hidden="true" title="Illustrative image"></a>
       <div class="intel-about"><h3><a href="${route}">${esc(group.name)}</a> ${lvBadge(group.theatres[0])}</h3>
-        <p class="intel-line">${esc(line||menaDeskNone("No current assessment summary."))}</p>${line?`<small class="mute">AI-drafted · ${esc(MenaProv.assessment("snapshot",lvl(lead).assessedAt||regionalStamp()))}</small>`:""}</div>
+        <p class="intel-line">${esc(line||menaDeskNone("No current assessment summary."))}</p>${line&&!lvl(lead).ended?`<small class="mute">AI-drafted · ${esc(MenaProv.assessment("snapshot",lvl(lead).assessedAt||regionalStamp()))}</small>`:""}</div>
       <ul class="intel-facts">${corridorFacts(group)}</ul>
       <div class="intel-news"><h4>Latest updates</h4>${leads?`<ul>${leads}</ul>`:'<p class="mute">No dated stories available.</p>'}</div>
     </article>`;
@@ -4293,7 +4295,7 @@ function renderTheatres(){if(later("theatres",renderTheatres))return;
     button.setAttribute("aria-pressed",String(theatreScope===scope));
     button.dataset.label ||= button.textContent;
     // Without the assessments a zero would read as calm. The full list and the reader's own watchlist are always known.
-    button.textContent=button.dataset.label+(deskUnread===false||["all","watch"].includes(scope)?" ("+T.filter(([id])=>matches[scope](id)).length+")":"");
+    button.textContent=button.dataset.label+((deskUnread===false&&!levelsEnded())||["all","watch"].includes(scope)?" ("+T.filter(([id])=>matches[scope](id)).length+")":"");
   }
   const rows=T.filter(([id])=>matches[theatreScope](id)).sort(([a],[b])=>
     (watch.includes(b)-watch.includes(a))||(lv(b)-lv(a)));
@@ -5826,7 +5828,7 @@ async function workerSample(prompt,{signal,onText,parts}={}){
     }
     if(done)break;
   }
-  return {text,truncated:finish==="length"};
+  return {text,truncated:!!finish&&finish!=="stop"};
 }
 use("sample").then(s=>{sample=s||(ASK_WORKER?workerSample:null);if(!s&&ASK_WORKER){$("astate").textContent="";return}if(!s){$("ago").textContent="Copy grounded prompt for Claude / ChatGPT";$("astate").textContent="Built-in AI sampling runs inside Claude Desktop. On the public web edition, clicking above builds and copies a full ICD-203 grounded prompt with numbered sources for Claude, ChatGPT, or Gemini."}});
 function terminalSource(route){

@@ -53,7 +53,9 @@ jobs:
             .title == env.ISSUE_TITLE)) | first // {}' "$RUNNER_TEMP/pages.json" > "$RUNNER_TEMP/issue.json"
           open=$(jq -r '.number // empty' "$RUNNER_TEMP/issue.json")
           if [ -s "$REPORT" ]; then
-            jq -r '.body // ""' "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/previous.md"
+            # When the last problem clears the issue closes, so the newest one, open or closed, says what was already sent.
+            gh api "repos/$GH_REPO/issues?state=all&sort=updated&per_page=100" | jq -r 'map(select(.pull_request == null and
+              .user.login == "github-actions[bot]" and .title == env.ISSUE_TITLE)) | first | .body // ""' > "$RUNNER_TEMP/previous.md"
             rm -f "$RUNNER_TEMP/marker.md"
             if env -u GH_TOKEN python3 scripts/check_staleness.py --alert "$REPORT" "$RUNNER_TEMP/previous.md" "$RUNNER_TEMP/marker.md"; then
               echo "::warning::The same problems are still open. See issue #$open."

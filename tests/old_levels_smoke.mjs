@@ -31,6 +31,11 @@ for (const width of [390, 1440]) {
   await page.evaluate(() => { location.hash = '#theatres/hormuz'; });
   await page.waitForFunction(() => /Not currently assessed\. Last level [1-5] of 5/.test(document.querySelector('[data-view="theatres"]')?.textContent), null, {timeout: 8000}).catch(() => {});
   check(/Not currently assessed\. Last level [1-5] of 5, [\w ]+, on \d/.test(await page.locator('[data-view="theatres"]').textContent()), `${width}: the theatre page gives the last level and its date`);
+  const filters = await page.locator('#theatreFilters').textContent();
+  check(/All \(\d+\)/.test(filters) && !/(Level 4–5|Worsening) \(/.test(filters), `${width}: the filters give no count that would read as calm`);
+  await page.evaluate(() => { location.hash = '#today'; });
+  await page.waitForTimeout(800);
+  check(!/Not currently assessed[^]*?AI-drafted/.test((await page.locator('.intel-line').allTextContents()).join('')) && !(await page.locator('.intel-line:has-text("Not currently assessed") + small').count()), `${width}: the note on an ended level is not called AI-drafted`);
   check(!errors.length, `${width}: no script errors ${errors.join(' | ')}`);
   await page.context().close();
 }

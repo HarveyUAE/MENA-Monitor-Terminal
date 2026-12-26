@@ -431,3 +431,10 @@ def test_every_bypass_route_has_a_source_and_no_undated_flow():
     assert len(routes) == 6
     assert all(r["sources"] and all(url.startswith("https://") for _, url in r["sources"]) for r in routes)
     assert all(r["asOf"] or r["now"] == "No recent figure found" for r in routes)
+
+
+def test_a_day_without_a_brief_is_flagged_even_after_a_late_rewrite(tmp_path):
+    (tmp_path / "ai-brief.json").write_text(json.dumps({"generatedAt": "2026-12-26T18:09:00Z", "brief": {"date": "2026-12-26"}}))
+    at = lambda hour: datetime(2026, 12, 27, hour, tzinfo=timezone.utc)
+    assert cs.brief_day(tmp_path, at(7)) == []
+    assert cs.brief_day(tmp_path, at(8)) == ["data/ai-brief.json: no brief for today; the newest is for 2026-12-26"]

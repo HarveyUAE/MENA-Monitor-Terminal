@@ -397,7 +397,7 @@ def main(now=None):
     if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
-    problems += fatf_checks(data, now) + bypass_checks(data, now)
+    problems += brief_day(data, now) + fatf_checks(data, now) + bypass_checks(data, now)
     if (data / "listed-ships.json").exists():
         def parts(d):   # the oldest of the four; one that has never been read is a problem too
             times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]
@@ -462,6 +462,16 @@ def main(now=None):
 
 REMIND = timedelta(hours=23, minutes=30)   # an hourly run a little early still gives one reminder a day
 MARKER = re.compile(r"<!-- alerted (\{.*?\}) -->")
+
+
+def brief_day(data, now):
+    """The day's brief is due by 08:00 in Dubai. A rewrite late last night looks fresh by its age, so go by its date."""
+    local = now.astimezone(timezone(timedelta(hours=4)))
+    try:
+        day = str(json.loads((data / "ai-brief.json").read_text(encoding="utf8"))["brief"]["date"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return []   # the age check above covers a file that cannot be read
+    return [f"data/ai-brief.json: no brief for today; the newest is for {day}"] if local.hour >= 12 and day < local.date().isoformat() else []
 
 
 def problem_key(line):

@@ -469,10 +469,14 @@ def desk_state(desk, now):
                             if isinstance(c.get("prob"), (int, float)) else {k: c.get(k) for k in ("name", "prob", "threshold")}
                             for c in body.get("cases") or [] if isinstance(c, dict)]}
                  for key, body in cols.get("scenarios") or [] if isinstance(body, dict)]
+    def current(row):   # after 72 hours a level is a record, as on the page (LEVELS_END in index.html)
+        at = drafts.parse_time(row.get("assessedAt") or snapshot.get("levelsAssessedAt") or snapshot.get("updated"))
+        return not at or now - at <= timedelta(hours=72)
+
     today = now.astimezone(DUBAI).date().isoformat()
     previous = next((b for day, b in sorted(cols.get("briefs") or [], key=lambda r: r[0], reverse=True) if day < today), {})
     return {"scenarios": scenarios,
-            "levels": {canon(k): v.get("level") for k, v in (snapshot.get("theatres") or {}).items() if canon(k) == k},
+            "levels": {canon(k): v.get("level") for k, v in (snapshot.get("theatres") or {}).items() if canon(k) == k and current(v)},
             "chokepoints": {k: v.get("ladder") for k, v in (snapshot.get("chokepoints") or {}).items()},
             "previousBrief": {"date": previous.get("date"), "bottomLine": previous.get("bottomLine"),
                               "judgments": [k.get("t") for k in previous.get("keyJudgments") or [] if isinstance(k, dict)][:5],

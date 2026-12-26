@@ -133,6 +133,14 @@ def test_brief_is_not_redrafted_while_fresh(tmp_path):
     assert status == "fresh" and models.calls == 0
 
 
+def test_yesterdays_brief_gives_way_at_eight_however_late_it_was_rewritten(tmp_path):
+    path = tmp_path / "ai-brief.json"
+    path.write_text(json.dumps({"version": 2, "groundingVersion": 1, "generatedAt": "2026-11-27T18:09:00Z", "brief": {"date": "2026-11-27"}}))
+    status = lambda at: update_brief(path, {}, {}, FakeModels([]), at, every_hours=27)[1]
+    assert status(datetime(2026, 11, 28, 3, 41, tzinfo=timezone.utc)) == "fresh"            # 07:41 in Dubai
+    assert status(datetime(2026, 11, 28, 4, 41, tzinfo=timezone.utc)) == "too few sources"  # it tried
+
+
 def answering(monkeypatch, refuse=lambda model: None):
     """A fake network: `refuse(model)` gives the error for a model, or None when it answers. Returns the payloads sent."""
     sent = []

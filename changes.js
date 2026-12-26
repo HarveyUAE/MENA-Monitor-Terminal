@@ -126,8 +126,8 @@
     }
     const snap = deskRow(desk, "snapshot", "latest");
     cur.meta.snapAsOf = snap?.asOf || snap?.updated || "";
-    const levelsEnded = Date.now() - ts(snap?.levelsAssessedAt || snap?.updated || snap?.asOf) > 72 * 3600e3;   // LEVELS_END in index.html
-    for (const [id, t] of levelsEnded ? [] : Object.entries(obj(snap?.theatres))) {
+    for (const [id, t] of Object.entries(obj(snap?.theatres))) {
+      if (Date.now() - ts(t.assessedAt || snap.levelsAssessedAt || snap.updated || snap.asOf) > 72 * 3600e3) { cur.meta.levelsEnded = true; continue; }   // LEVELS_END in index.html
       const level = num(t.level);
       if (level != null) cur.theatres[id] = { level, trend: t.trend || "", prev: num(t.prev), changedAt: t.changedAt || "" };
     }
@@ -212,7 +212,7 @@
         const v = p[2] === "overall" ? row.o : row[p[2]];
         return v == null ? null : Number(v);
       }
-      if (p[0] === "theatre" && p[1] === "count5") return Object.values(cur.theatres).filter(t => t.level >= 5).length;
+      if (p[0] === "theatre" && p[1] === "count5") return cur.meta.levelsEnded ? null : Object.values(cur.theatres).filter(t => t.level >= 5).length;
       if (p[0] === "choke") { const c = cur.choke[p[1]]; const i = LADDER.indexOf(c?.ladder); return i < 0 ? null : i + 1; }
       if (p[0] === "kw") {
         const k = p.slice(1).join(":").toLowerCase(), t0 = Date.now() - 864e5;

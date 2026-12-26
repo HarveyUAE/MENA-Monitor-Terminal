@@ -262,3 +262,9 @@ def test_the_wider_hormuz_count_stands_alone(tmp_path):
     assert not deep.mixes_hormuz_counts("The IMF cut its forecast. A tracker found 162 crossings of Hormuz.", both)
     # The overview rests on points, not reports, and the mark goes with them.
     assert deep.wider_count([{"title": "x"}, wider]) == {"wider": wider["wider"]} and deep.wider_count([portwatch]) == {}
+
+
+def test_a_level_older_than_three_days_is_not_given_to_the_model():
+    rows = {"hormuz": {"level": 4, "assessedAt": "2026-12-23T02:00:00Z"}, "nile": {"level": 2, "assessedAt": "2026-12-19T02:00:00Z"}}
+    desk = {"cols": {"snapshot": [["latest", {"theatres": rows, "levelsAssessedAt": "2026-12-23T02:00:00Z"}]]}}
+    assert deep.desk_state(desk, NOW)["levels"] == {"hormuz": 4}
