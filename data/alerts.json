@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-26T21:31:10Z",
+ "generated": "2026-12-26T21:46:07Z",
  "alerts": [
+  {
+   "key": "1e7c550003",
+   "eventId": "1e7c550003",
+   "title": "Iran appoints former IRGC commander ambassador to Iraq",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T20:36:00Z",
+   "updated": "2026-12-26T21:40:18Z",
+   "url": "https://shafaq.com/en/Iraq/Iran-appoints-former-IRGC-commander-ambassador-to-Iraq"
+  },
   {
    "key": "00bf9c490d",
    "eventId": "00bf9c490d",
@@ -10,29 +41,124 @@
    "countries": [
     "LB",
     "IL",
+    "IQ",
+    "IR",
     "QA"
    ],
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 14,
+    "newsrooms": 17,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "The Times of Israel"
+     "BBC News",
+     "The National"
     ],
-    "outlets": 16,
+    "outlets": 19,
     "origins": 2,
-    "independentCount": 12,
-    "label": "Corroborated by 12 newsrooms"
+    "independentCount": 14,
+    "label": "Corroborated by 14 newsrooms"
    },
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
    "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-26T21:18:57Z",
+   "updated": "2026-12-26T21:38:24Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
+  },
+  {
+   "key": "c2d831bd98",
+   "eventId": "c2d831bd98",
+   "title": "U.S. urges halt to Sudan border attacks, warns neighbours against backing war",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SD",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Sudan Tribune"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T21:37:20Z",
+   "updated": "2026-12-26T21:37:20Z",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ldXN1b0xFd3h3dDZhN2lWekdlTm1RR3ViTnZsRy1Wd1NfOG15dGNEd3ZiaWg5MTl0VlVocm1PbFpkdlRPQnJ5YU4tZ01MdmVy?oc=5"
+  },
+  {
+   "key": "c3f2619b37",
+   "eventId": "c3f2619b37",
+   "title": "Montenegro arrests man from Kuwait over forged Passport",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "KW"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T21:35:00Z",
+   "updated": "2026-12-26T21:35:00Z",
+   "url": "https://www.arabtimesonline.com/news/montenegro-arrests-man-from-kuwait-over-forged-article-17-travel-document/"
+  },
+  {
+   "key": "ee54efd1b3",
+   "eventId": "1545a67704",
+   "title": "Israeli strikes on Gaza kill at least 11, including child",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 11,
+    "origins": 2,
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T11:09:09Z",
+   "updated": "2026-12-26T21:19:00Z",
+   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
    "key": "bd09564e70",
@@ -320,37 +446,6 @@
    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOd2NqbnNhWkFnZTc1UkZCYmFQMW96X3lwZGNRTlFteF94czNrOThIUVBGSEZ4aWo4OEpwc0hoUWYwb2tBcy1ORDBpemctTkhyY0w4Vld0N1lzYVI4SkVZTEo0cVBWVG5nUkN6YVBzd0g3LVQxbmU2Ungyd2tIQ2p6bUFyMkRGREJPbU93Wm9pYUF4b2o1SjlFWnlqcFR1NU83aGtmZElaa3dZQ3J1X0FuWFMtQ0UzNG9jaUtOTWdaOHJRTy1VejdkNUtERHVKc2FrU1BINk92cDRzVWx6WGtsb0tVSzRZRmlxRmZ0MFVIbktpU2lQSm5KZUVGZzFvZElhOG9fM0ZmMTk?oc=5"
   },
   {
-   "key": "5925b2093b",
-   "eventId": "5925b2093b",
-   "title": "Tunisia Explores Trade Corridor to Chad and Niger Via South Libya",
-   "theatre": "libya",
-   "tag": "Other",
-   "countries": [
-    "LY",
-    "TN"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Libya Review"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T19:39:53Z",
-   "updated": "2026-12-26T19:39:53Z",
-   "url": "https://libyareview.com/70608/tunisia-explores-trade-corridor-to-chad-and-niger-via-south-libya/"
-  },
-  {
    "key": "fc951bc82c",
    "eventId": "0c5d323891",
    "title": "Iran-backed Iraqi group Kataeb Hezbollah claims responsibility for Kuwait attack",
@@ -388,36 +483,6 @@
    "url": "https://gulfnews.com/world/mena/iran-backed-iraqi-group-kataeb-hezbollah-claims-responsibility-for-kuwait-attack-1.500796297"
   },
   {
-   "key": "28991b0e06",
-   "eventId": "28991b0e06",
-   "title": "Finance Minister hails Bahrainis seconded to IMF and World Bank",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "BH"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "News of Bahrain"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T19:32:47Z",
-   "updated": "2026-12-26T19:32:47Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVEo3NE44ZldjOURHRnlZOFI3U1RJTHFFemJwRGxKX0ppUloybEN0S0o1OVEya0EzbmcyUmhucjU2RFhvcGpnd2J2aXpCNUdMTy1EaTJBV2hZY1RmcTFxanJHNEtaQk9QejVYbk13YlZUb2EwbkVFZzZ2SHdlclBfOTJsS3p4TWIzSGV3RW43bC1KNjRhX2MwOXpzMmRkUVFaMG02Vm11dw?oc=5"
-  },
-  {
    "key": "bcc6f90e18",
    "eventId": "bcc6f90e18",
    "title": "Riyadh deputy emir visits hospitals to reassure health of people injured in Houthi attack",
@@ -447,38 +512,6 @@
    "first": "2026-12-26T19:25:31Z",
    "updated": "2026-12-26T19:25:31Z",
    "url": "https://saudigazette.com.sa/article/667244/saudi-arabia/riyadh-deputy-emir-visits-hospitals-to-reassure-health-of-people-injured-in-houthi-attack"
-  },
-  {
-   "key": "ee54efd1b3",
-   "eventId": "1545a67704",
-   "title": "Israeli strikes on Gaza kill at least 11, including child",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Al Jazeera English"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T11:09:09Z",
-   "updated": "2026-12-26T19:23:37Z",
-   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
    "key": "6468179553",
@@ -676,8 +709,8 @@
    "tag": "Conflict",
    "countries": [
     "YE",
-    "IR",
-    "SA"
+    "SA",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
@@ -924,36 +957,6 @@
    "first": "2026-12-26T11:56:05Z",
    "updated": "2026-12-26T13:10:41Z",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSktqTV8xMk54VnNDUndLRUZJSlMyWEo2RFBvRWZuWGhmWnlaQjdpamFMeHlaeWZQU1NySGlqNFdxSVdzOWdGdmR4Y1JkakdlQVBmaUpudGVTQzlGaUNRSW5FX0o0QUw3aWtkUWs3eGlseUhnV0tUb25weEI5Q0NNT1FBS3ZQM0VLN0VmRWY4MFJuNU1ZMlg2SUI0NTZCcldWQUM1cHNDQndOelFxZ3ln?oc=5"
-  },
-  {
-   "key": "ddcc033ff9",
-   "eventId": "ddcc033ff9",
-   "title": "'Another political assassination': Israel braces for more anti-Arab violence as Netanyahu rallies supporters",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T13:04:52Z",
-   "updated": "2026-12-26T13:04:52Z",
-   "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
   }
  ]
 }
