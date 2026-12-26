@@ -1,6 +1,5 @@
-// Calls ChatGPT or Claude from GitHub, for .github/workflows/ai-handoff.yml. Two things start it:
-//   a comment by the owner with a line starting /chatgpt, /claude or /both
-//   a pull request opened from a chatgpt/ branch (Claude reviews it) or a claude/ branch (ChatGPT reviews it)
+// Calls ChatGPT or Claude from GitHub, for .github/workflows/ai-handoff.yml. Only a comment by the owner with a line starting /chatgpt,
+// /claude or /both starts it, and at most A_DAY answers are given in a day (UTC), because each one is paid for.
 // The repository is public, so only the owner's comments and branches in this repository count, and only text by the owner or this
 // workflow is shown to the models. Both apps post as the owner, so one AI can call the other. That cannot loop: replies are posted
 // with the workflow's own token, and GitHub starts no workflow from those.
@@ -10,9 +9,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const AIS = {
-  chatgpt: { name: "ChatGPT", reviews: "claude/", secret: "`OPENAI_API_KEY`" },
-  claude: { name: "Claude", reviews: "chatgpt/", secret: "`CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`)" },
+  chatgpt: { name: "ChatGPT", secret: "`OPENAI_API_KEY`" },
+  claude: { name: "Claude", secret: "`CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`)" },
 };
+export const A_DAY = 10;
 const BOT = "github-actions[bot]", COMMENTS = 30, PATCH = 40_000, CHANGES = 400_000, REPLY = 60_000;
 const cut = (text, most) => text.length > most ? `${text.slice(0, most)}\n[cut: ${text.length - most} more characters]` : text;
 
@@ -26,17 +26,18 @@ export function command(body) {
 }
 
 /** Who to call for this event, or null. `pull` is the pull request the comment is on, if it is on one. */
-export function decide(event, { owner, repo, pull = event.pull_request }) {
+export function decide(event, { owner, repo, pull }) {
   const here = !pull || pull.head.repo?.full_name?.toLowerCase() === repo.toLowerCase();
-  const about = { number: (event.issue ?? pull)?.number, sha: pull?.head.sha ?? "", pull: Boolean(pull) };
-  if (event.comment) {
-    const asked = event.comment.user.login === owner ? command(event.comment.body) : null;
-    if (!asked) return null;
-    return here ? { ...about, ...asked } : { ...about, who: [], ask: "", refused: "I only read branches in this repository, not forks." };
-  }
-  if (!pull || !here || pull.user.login !== owner) return null;
-  const who = Object.keys(AIS).filter(ai => pull.head.ref.startsWith(AIS[ai].reviews));
-  return who.length ? { ...about, who, ask: "" } : null;
+  const about = { number: event.issue?.number, sha: pull?.head.sha ?? "", pull: Boolean(pull) };
+  const asked = event.comment?.user.login === owner ? command(event.comment.body) : null;
+  if (!asked) return null;
+  return here ? { ...about, ...asked } : { ...about, who: [], ask: "", refused: "I only read branches in this repository, not forks." };
+}
+
+/** How many of the asked AIs may still answer today, from the comments this workflow has posted since midnight UTC. */
+export function allowed(who, comments, limit = A_DAY) {
+  const used = comments.filter(row => row.user?.login === BOT && /^\*\*From (?:ChatGPT|Claude)\*\*/.test(row.body ?? "")).length;
+  return who.slice(0, Math.max(0, limit - used));
 }
 
 /** What the owner, either AI and this workflow wrote, oldest first. Anyone can comment on a public repository; the rest is left out. */
@@ -62,7 +63,7 @@ export function prompt(ai, { ask, pull, sha, number, repo }) {
   const other = AIS[ai === "claude" ? "chatgpt" : "claude"].name;
   return `You are ${AIS[ai].name}. You and ${other} work together on the GitHub repository ${repo}. The owner decides what is merged.
 
-${ask ? `The owner, or ${other} on the owner's behalf, asks you:\n\n${ask}` : `Review pull request #${number}, which ${other} wrote.`}
+${ask ? `The owner, or ${other} on the owner's behalf, asks you:\n\n${ask}` : pull ? `Review pull request #${number}.` : `Say what you think of issue #${number}.`}
 
 Read in the folder handoff/:
 - thread.md: ${pull ? "the pull request" : "the issue"} #${number} and its discussion${pull ? "\n- changes.diff: what the pull request changes" : ""}
@@ -100,10 +101,10 @@ async function github(path, body) {
   if (!answer.ok) throw new Error(`GitHub answered ${answer.status} for ${path}`);
   return answer.json();
 }
-async function every(path) {
+async function every(path, query = "") {
   const rows = [];
   for (let page = 1; page <= 30; page++) {
-    const next = await github(`${path}?per_page=100&page=${page}`);
+    const next = await github(`${path}?${query}per_page=100&page=${page}`);
     rows.push(...next);
     if (next.length < 100) break;
   }
@@ -116,20 +117,24 @@ async function route(folder) {
   const event = JSON.parse(readFileSync(GITHUB_EVENT_PATH, "utf8"));
   // Ask GitHub about the pull request only for a comment that calls someone.
   const called = event.comment && event.comment.user.login === owner && command(event.comment.body);
-  const pull = event.pull_request ?? (called && event.issue.pull_request ? await github(`pulls/${event.issue.number}`) : undefined);
+  const pull = called && event.issue.pull_request ? await github(`pulls/${event.issue.number}`) : undefined;
   const plan = decide(event, { owner, repo, pull });
   if (!plan) return console.log("Nobody was called.");
   if (plan.refused) return void await say(plan.number, plan.refused);
 
   const has = { chatgpt: HAS_CHATGPT === "true", claude: HAS_CLAUDE === "true" };
-  const ready = plan.who.filter(ai => has[ai]), missing = plan.who.filter(ai => !has[ai]);
+  const connected = plan.who.filter(ai => has[ai]), missing = plan.who.filter(ai => !has[ai]);
   for (const ai of missing) {
     const note = `${AIS[ai].name} is not connected yet. Add the repository secret ${AIS[ai].secret} under Settings > Secrets and variables > Actions.`;
     console.log(`::notice::${note}`);
-    if (event.comment) await say(plan.number, note);   // a new pull request stays quiet
+    await say(plan.number, note);
   }
+  if (!connected.length) return;
+  const today = `${new Date().toISOString().slice(0, 10)}T00:00:00Z`;
+  const ready = allowed(connected, await every("issues/comments", `since=${today}&`));
+  if (ready.length < connected.length) await say(plan.number, `The limit of ${A_DAY} answers a day is reached. It starts again at 04:00 Dubai time.`);
   if (!ready.length) return;
-  if (event.comment) await github(`issues/comments/${event.comment.id}/reactions`, { content: "eyes" }).catch(() => {});
+  await github(`issues/comments/${event.comment.id}/reactions`, { content: "eyes" }).catch(() => {});
 
   const [comments, inline, files] = await Promise.all([
     every(`issues/${plan.number}/comments`), plan.pull ? every(`pulls/${plan.number}/comments`) : [], plan.pull ? every(`pulls/${plan.number}/files`) : []]);

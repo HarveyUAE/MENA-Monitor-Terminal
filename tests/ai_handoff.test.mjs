@@ -1,7 +1,8 @@
-// scripts/ai_handoff.mjs: who a comment or a new pull request calls, and what may be read and posted. No network.
+// scripts/ai_handoff.mjs: who a comment calls, and what may be read and posted. No network.
 import test from "node:test";
 import assert from "node:assert/strict";
-import {changes, command, comment, decide, outcome, prompt, thread} from "../scripts/ai_handoff.mjs";
+import {readFileSync} from "node:fs";
+import {allowed, changes, command, comment, decide, outcome, prompt, thread} from "../scripts/ai_handoff.mjs";
 
 const owner = "Owner", repo = "Owner/site";
 const pull = (ref, more = {}) => ({number: 7, title: "T", user: {login: owner}, head: {ref, sha: "abcdef1234", repo: {full_name: repo}}, ...more});
@@ -27,9 +28,18 @@ test("only the owner can call, and only on branches of this repository", () => {
   assert.equal(decide(said("/both"), {owner, repo, pull: pull("x", {head: {ref: "x", sha: "a", repo: null}})}).who.length, 0, "a deleted fork");
 });
 
-test("each AI reviews the other's new pull requests", () => {
-  const who = (ref, more) => decide({pull_request: pull(ref, more)}, {owner, repo})?.who;
-  assert.deepEqual([who("chatgpt/phone"), who("claude/fix"), who("feature"), who("claude/fix", {user: {login: "stranger"}})], [["claude"], ["chatgpt"], undefined, undefined]);
+test("a new pull request calls nobody", () => {
+  for (const ref of ["chatgpt/phone", "claude/fix"]) assert.equal(decide({pull_request: pull(ref)}, {owner, repo}), null);
+  const workflow = readFileSync(new URL("../.github/workflows/ai-handoff.yml", import.meta.url), "utf8");
+  assert.ok(!/^  (?:pull_request|push|schedule|workflow_dispatch)/m.test(workflow));
+});
+
+test("ten answers a day, counted from what this workflow posted", () => {
+  const by = (login, body) => ({user: {login}, body}), bot = by("github-actions[bot]", "**From ChatGPT** on `a`");
+  const others = [by(owner, "**From ChatGPT**"), by("github-actions[bot]", "ChatGPT is not connected yet.")];
+  assert.deepEqual(allowed(["chatgpt", "claude"], [...Array(8).fill(bot), ...others]), ["chatgpt", "claude"]);
+  assert.deepEqual(allowed(["chatgpt", "claude"], Array(9).fill(bot)), ["chatgpt"]);
+  assert.deepEqual(allowed(["chatgpt"], Array(12).fill(bot)), []);
 });
 
 test("text by strangers never reaches a model", () => {
@@ -50,7 +60,7 @@ test("code comes before generated data, and a huge file is cut", () => {
 
 test("the prompt carries the request, or asks for a review", () => {
   const about = {number: 7, sha: "abcdef1", pull: true, repo};
-  assert.match(prompt("claude", {...about, ask: ""}), /Review pull request #7, which ChatGPT wrote/);
+  assert.match(prompt("claude", {...about, ask: ""}), /Review pull request #7\./);
   const asked = prompt("chatgpt", {...about, pull: false, ask: "Is this right?"});
   assert.ok(asked.includes("Is this right?") && !asked.includes("changes.diff") && !asked.includes("chatgpt-reply.md"));
 });

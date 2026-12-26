@@ -1,13 +1,12 @@
 name: Call ChatGPT or Claude
 
-# A line starting /chatgpt, /claude or /both in a comment by the owner, or a new pull request from a chatgpt/ or claude/ branch, which
-# the other AI reviews. Both can only read: they get no write token, and one last job posts what they said.
+# Only a comment by the owner with a line starting /chatgpt, /claude or /both. Nothing starts it by itself, because each answer is
+# paid for and is outside the daily limit in scripts/ai_usage.py; scripts/ai_handoff.mjs allows ten a day.
+# Both AIs can only read: they get no write token, and one last job posts what they said.
 # Comments use this file from main, so a change here works for them only once merged.
 on:
   issue_comment:
     types: [created]
-  pull_request:
-    types: [opened, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -16,10 +15,8 @@ jobs:
   route:
     # The script decides; this only avoids a run for every comment.
     if: >-
-      (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner &&
-        (contains(github.event.comment.body, '/chatgpt') || contains(github.event.comment.body, '/claude') || contains(github.event.comment.body, '/both'))) ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
-        (startsWith(github.head_ref, 'chatgpt/') || startsWith(github.head_ref, 'claude/')))
+      github.event.comment.user.login == github.repository_owner &&
+      (contains(github.event.comment.body, '/chatgpt') || contains(github.event.comment.body, '/claude') || contains(github.event.comment.body, '/both'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -77,7 +74,7 @@ jobs:
         uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          model: ${{ vars.HANDOFF_CHATGPT_MODEL }}
+          model: ${{ vars.HANDOFF_CHATGPT_MODEL || 'gpt-6.1-terra' }}
           permission-profile: ":read-only"
           prompt-file: handoff/chatgpt.md
 

@@ -290,10 +290,8 @@ Evaluate the independent scoring results with `python scripts/editorial_gate.py 
 |---|---|
 | A comment has a line starting `/chatgpt` or `/claude`, then a question | That AI |
 | A comment has a line starting `/both` | ChatGPT, then Claude, who reads ChatGPT's answer first |
-| A pull request opens from a `chatgpt/` branch | Claude reviews it |
-| A pull request opens from a `claude/` branch | ChatGPT reviews it |
 
-New commits do not start another review. Ask for one with a comment, such as `/chatgpt check the two fixes`.
+Nothing else starts an answer: not a new pull request, and not a new commit. Each answer is paid for and is not part of `AI_DAILY_USD`, so at most ten are given in a day.
 
 Only the repository owner's comments count, and only branches in this repository. Comments by anyone else are never shown to the models. Both AIs can only read files: they cannot run code, push, merge or approve. An automatic reply cannot call the next AI, so there is no loop.
 
@@ -303,4 +301,4 @@ Only the repository owner's comments count, and only branches in this repository
 | `CLAUDE_CODE_OAUTH_TOKEN` | Claude, on a Claude subscription. Made with `claude setup-token` |
 | `ANTHROPIC_API_KEY` | Claude, billed per use. Used only without the token above |
 
-An AI with no secret is skipped, and a comment that calls it gets a reply saying so. The repository variable `HANDOFF_CHATGPT_MODEL` sets ChatGPT's model.
+An AI with no secret is skipped, and a comment that calls it gets a reply saying so. The repository variable `HANDOFF_CHATGPT_MODEL` sets ChatGPT's model (`gpt-6.1-terra` by default).
