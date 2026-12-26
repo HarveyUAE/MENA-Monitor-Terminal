@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-26T06:46:12Z",
+ "generated": "2026-12-26T07:01:04Z",
  "alerts": [
+  {
+   "key": "fd8ae1e7b6",
+   "eventId": "fd8ae1e7b6",
+   "title": "Weekend Digest: UAE rules for 2027, Canada immigration crackdown",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T06:28:40Z",
+   "updated": "2026-12-26T06:28:40Z",
+   "url": "https://gulfnews.com/uae/weekend-digest-uae-rules-for-2027-canada-immigration-crackdown-1.500796489"
+  },
   {
    "key": "e5304bebb6",
    "eventId": "e5304bebb6",
@@ -213,7 +243,7 @@
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-26T04:56:32Z",
@@ -283,36 +313,6 @@
    "first": "2026-12-25T13:07:02Z",
    "updated": "2026-12-26T05:19:08Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-hit-mines-east-hormuz-iranian-navy-says"
-  },
-  {
-   "key": "709ac5d279",
-   "eventId": "709ac5d279",
-   "title": "The Iranian women defying singing ban",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T05:00:29Z",
-   "updated": "2026-12-26T05:00:29Z",
-   "url": "https://www.ft.com/content/f2ab7116-36d9-4e14-b683-532a79d6292c"
   },
   {
    "key": "81862495fd",
@@ -842,36 +842,6 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
   },
   {
-   "key": "d3190e7fa5",
-   "eventId": "f089590f27",
-   "title": "Iran: 14 tankers hit naval mines near Hormuz in 72 hours",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T09:28:50Z",
-   "updated": "2026-12-25T09:28:50Z",
-   "url": "https://shafaq.com/en/World/Iran-14-tankers-hit-naval-mines-near-Hormuz-in-72-hours"
-  },
-  {
    "key": "1e949364b3",
    "eventId": "1e949364b3",
    "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
@@ -934,6 +904,37 @@
    "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://yemenonline.info/gulf-news/14987"
+  },
+  {
+   "key": "1ea8afa027",
+   "eventId": "1ea8afa027",
+   "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-24T20:40:16Z",
+   "url": "https://www.jpost.com/middle-east/article-919326"
   }
  ]
 }
