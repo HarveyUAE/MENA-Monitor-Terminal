@@ -1,6 +1,195 @@
 {
- "generated": "2026-12-26T11:46:14Z",
+ "generated": "2026-12-26T12:01:11Z",
  "alerts": [
+  {
+   "key": "d37530dd4b",
+   "eventId": "d37530dd4b",
+   "title": "Third violating tanker catches fire in Strait of Hormuz: Iranian Navy",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T10:19:54Z",
+   "updated": "2026-12-26T11:58:42Z",
+   "url": "https://en.irna.ir/news/86359430/Third-violating-tanker-catches-fire-in-Strait-of-Hormuz-Iranian"
+  },
+  {
+   "key": "0bfb86e1cc",
+   "eventId": "0bfb86e1cc",
+   "title": "Iraq launches arrest campaign targeting Kataib Hezbollah leaders",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:57:05Z",
+   "updated": "2026-12-26T11:57:05Z",
+   "url": "https://www.iraqinews.com/iraq-war/iraq-launches-arrest-campaign-targeting-kataib-hezbollah-leaders/"
+  },
+  {
+   "key": "75dfa8dfb3",
+   "eventId": "75dfa8dfb3",
+   "title": "Saudi Arabia destroys a drone launched by the Houthis toward Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online",
+     "Ynetnews"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T13:22:07Z",
+   "updated": "2026-12-26T11:56:05Z",
+   "url": "https://yemenonline.info/gulf-news/14992"
+  },
+  {
+   "key": "5bcd35aa88",
+   "eventId": "5bcd35aa88",
+   "title": "Hezbollah accuses Lebanese judiciary of selective Beirut blast prosecutions",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Hezbollah",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:51:16Z",
+   "updated": "2026-12-26T11:51:16Z",
+   "url": "https://shafaq.com/en/Middle-East/Hezbollah-accuses-Lebanese-judiciary-of-selective-Beirut-blast-prosecutions"
+  },
+  {
+   "key": "9d740f3571",
+   "eventId": "9d740f3571",
+   "title": "Iraq's Hezbollah Warns Residents to Move Away From US Embassy in Baghdad",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "US",
+    "AE",
+    "LB"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "Al Arabiya English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T11:36:00Z",
+   "updated": "2026-12-26T11:50:19Z",
+   "url": "https://www.kurdistan24.net/en/story/962906/iraqs-hezbollah-warns-residents-to-move-away-from-us-embassy-in-baghdad"
+  },
+  {
+   "key": "2fed24012f",
+   "eventId": "2fed24012f",
+   "title": "Israeli Fire Kills at Least Four People in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Associated Press"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T11:03:00Z",
+   "updated": "2026-12-26T11:45:03Z",
+   "url": "https://english.aawsat.com/node/5357070"
+  },
   {
    "key": "c39665764d",
    "eventId": "c39665764d",
@@ -94,15 +283,12 @@
    "url": "https://english.aawsat.com/node/5357074"
   },
   {
-   "key": "855ffc7382",
-   "eventId": "855ffc7382",
-   "title": "Saudi Arabia: Houthi cruise missile fired toward Riyadh area intercepted",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
+   "key": "34ae397bed",
+   "eventId": "34ae397bed",
+   "title": "Four Tankers Hit Mines near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
    "severity": 4,
    "evidence": {
     "status": "reported",
@@ -110,7 +296,7 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Ynetnews"
+     "Asharq Al-Awsat"
     ],
     "outlets": 1,
     "origins": 0,
@@ -119,40 +305,8 @@
    },
    "phase": "breaking",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T11:32:42Z",
-   "updated": "2026-12-26T11:32:42Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8yT3AyWG1vVGk3bnRNTnloTTQ5eDExcnhHTlRjY2NscXpwalF6YXhPUG9EVkFocUFwaTZFQXRBVFdNdE56UG1pLWpLenh6WWd6b1hlZw?oc=5"
-  },
-  {
-   "key": "d10fb1305e",
-   "eventId": "d10fb1305e",
-   "title": "Four Tankers Hit Mines near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "The Defense Post"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-25T13:07:02Z",
+   "first": "2026-12-26T11:30:24Z",
    "updated": "2026-12-26T11:30:24Z",
    "url": "https://english.aawsat.com/node/5357073"
   },
@@ -379,38 +533,6 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nU2N0VS1kMm9FaTN2QlRrTzFWWjVqMlNjYlJpM19YSmR3VmtqbDBwNXhpV01razMxZG1mYnQ1NkRNbTdwSWdaTUJITDR5M3lHbEJrRUFMWm1mQlNYbFV4TWZackcwcmNjSXJZVGJ3?oc=5"
   },
   {
-   "key": "2fed24012f",
-   "eventId": "2fed24012f",
-   "title": "Israeli Fire Kills at Least Four People in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T11:03:00Z",
-   "updated": "2026-12-26T11:08:59Z",
-   "url": "https://english.aawsat.com/node/5357070"
-  },
-  {
    "key": "474d1003cf",
    "eventId": "474d1003cf",
    "title": "Kurdish figures meet over Baghdad-Erbil deadlock",
@@ -573,14 +695,14 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Shafaq News",
      "Ynetnews"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "independentCount": 3,
     "label": "Reported by 3 independent newsrooms"
@@ -681,66 +803,6 @@
    "first": "2026-12-26T10:02:38Z",
    "updated": "2026-12-26T10:02:38Z",
    "url": "https://yemenonline.info/special-reports/15007"
-  },
-  {
-   "key": "aaf8735008",
-   "eventId": "aaf8735008",
-   "title": "High-level Iraqi political, security delegation in Tehran for talks on regional developments",
-   "theatre": "iraq",
-   "tag": "Negotiations",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T09:51:17Z",
-   "updated": "2026-12-26T09:51:17Z",
-   "url": "https://www.aa.com.tr/en/middle-east/high-level-iraqi-political-security-delegation-in-tehran-for-talks-on-regional-developments/4171629"
-  },
-  {
-   "key": "c72db8f20f",
-   "eventId": "c72db8f20f",
-   "title": "Omanis to vote in municipal council elections tomorrow",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "OM"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Times of Oman"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T09:50:00Z",
-   "updated": "2026-12-26T09:50:00Z",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSDIzWkNwVm5Hdm5YMjg3TjNFRFY5ZDNsM3lEU0hESWc0elZzV0RnUHphT1R1TWVGNnZyRHVYWGJ4TG9HVzZUeEMxZTRMMzFFblMyRk5mU2RtVS1NRmJKTEt3VHZjLUxYZGY2ZEFGcG5iT3I2a1ZWWGhwWkRmZXF1bUhES25RVWFTOVNQdFZHSElrTTlhdnRFdw?oc=5"
   },
   {
    "key": "19915d19a2",
@@ -870,68 +932,6 @@
    "first": "2026-12-26T05:52:57Z",
    "updated": "2026-12-26T05:52:57Z",
    "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
-  },
-  {
-   "key": "567c4f1a88",
-   "eventId": "567c4f1a88",
-   "title": "Saudi Arabia: Attacks on Kuwait a Dangerous Escalation Undermining Regional Security",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T05:25:58Z",
-   "updated": "2026-12-26T05:25:58Z",
-   "url": "https://english.aawsat.com/node/5356992"
-  },
-  {
-   "key": "99a5a3bef5",
-   "eventId": "99a5a3bef5",
-   "title": "Iran reports fires on two oil tankers near Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "Rudaw"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T14:15:24Z",
-   "updated": "2026-12-26T05:19:08Z",
-   "url": "https://shafaq.com/en/World/Iran-reports-fires-on-two-oil-tankers-near-Hormuz"
   }
  ]
 }
