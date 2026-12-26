@@ -123,6 +123,8 @@ def test_a_count_of_people_is_no_count_of_places():
     assert added(taiz, "Houthi drone strike on Taiz hits three school children, says ministry") == []
     assert added("Attack on school in Taiz", "Attacks force 40 schools to close in Taiz") == []
     assert added("Workers walk out at Yemen port", "Dock workers strike at 3 ports in Yemen") == []
+    assert added("Teachers protest over pay at Baghdad school", "Teachers go on strike in 40 schools in Baghdad") == []
+    assert added("Israeli strike hits hospital in Gaza", "Aid workers say Israeli strikes hit 3 hospitals in Gaza") == [(1, "3 sites reported hit")]
     assert added("US strikes Iran from base in Gulf", "US launches strikes on Iran from two bases in Gulf") == []
     assert added("Houthis claim attack on power station in Jazan", "Houthis claim attacks on 3 Saudi power stations in Jazan") == [(1, "3 sites reported hit")]
 
@@ -141,6 +143,7 @@ def test_a_total_for_a_period_never_gives_a_number():
     for total in (
         "Gaza's largest hospital says 214 killed since August", "First responders say 57 killed in Gaza since truce", "Israeli strikes kill 104 in Gaza in deadliest week since truce",
         "57 killed in Gaza in first week since truce", "Ahead of Christmas, 57 killed in Gaza this week", "Israeli attacks kill ten Palestinians in Gaza since dawn",
+        "Israeli attacks kill nine in Gaza in two weeks",
         "Israeli fire in Gaza kills six over past day, including a child", "Israeli strike on Gaza kills 40 in deadliest attack since truce",
     ):
         assert added(strike, total) == [], total
@@ -148,6 +151,21 @@ def test_a_total_for_a_period_never_gives_a_number():
         assert not any(char.isdigit() for _, label in added("Israeli strike hits Gaza tent", total) for char in label), total
     assert C.role("Israeli strike on Gaza tent kills 5", "Gaza death toll reaches 104 in deadliest week since truce") != "carries"
     assert added("Israeli strikes hit Gaza", "At least 57 Palestinians killed since Eisenkot took office", "Israeli strike in Gaza kills two") == [(2, "Deaths: 2")]
+
+
+def test_a_toll_that_grows_over_hours_or_a_weekend_is_this_news():
+    """Both were on the site and right: other outlets then gave the same figure for the same story."""
+    assert added("Israeli drone strikes kill three in Gaza", "Israel kills eight Palestinians in Gaza in less than 24 hours", "Israeli strikes in Gaza kill 8 Palestinians") == [(1, "deaths 3 to 8")]
+    assert added("Israeli forces kill 11 in Gaza", "Hamas slams Eisenkot after Israel kills 14 in Gaza over weekend") == [(1, "deaths 11 to 14")]
+
+
+def test_a_first_report_or_a_ship_count_can_be_a_total_too():
+    assert added("Israeli attacks kill ten in Gaza since dawn", "Israeli strike on Gaza school kills 12") == [(1, "Deaths: 12")]
+    assert added("At least 57 Palestinians killed in Gaza since truce", "Israeli strike in Gaza kills six") == [(1, "Deaths: 6")]
+    mine = "Oil tanker hit by mine in Strait of Hormuz"
+    assert added(mine, "Iran has hit 12 tankers in Strait of Hormuz since August") == []
+    assert added(mine, "Four oil tankers hit by naval mines in Strait of Hormuz since early Friday") == [(1, "4 ships affected")]
+    assert added("Houthis attack Saudi power station", "Houthis have hit 14 Saudi power stations since August") == []
 
 
 def test_a_total_can_say_that_this_attack_killed():

@@ -175,7 +175,8 @@ RISING = re.compile(r"\btoll\b.{0,40}\b(?:rises?|rose|climbs?|jumps?|soars?|surg
 
 
 # A total for a period counts many attacks: "since August", "over past week", "since dawn". Its number is never this event's toll.
-PERIOD = r"(?:this (?:year|month|week)|(?:past|last) (?:[\w-]+ )?(?:days|weeks?|months?|years?)|(?:over|in|within) a (?:week|month|year))\b"
+_N = r"(?:(?:less than |under |just |the )?(?:\d+|two|three|four|five|six|seven|eight|nine|ten|twelve))"
+PERIOD = rf"(?:this (?:year|month|week)|(?:past|last) (?:[\w-]+ )?(?:days|weeks?|months?|years?)|(?:over|in|within) (?:a|less than a|{_N}) (?:weeks?|months?|years?)|in 20\d\d)\b"
 A_DAY = r"(?:since (?:dawn|midnight|(?:this |early )?morning|last night)|(?:past|last) (?:day\b(?! (?:of|in|on|at)\b)|24 hours))\b"
 TOTAL = re.compile(rf"\bsince\b|\b{PERIOD}|\b{A_DAY}", re.I)
 # Some of them still say that this event killed: a day's total, "40 killed in deadliest attack since truce", "three killed ahead of

@@ -133,9 +133,13 @@ def _ships(title):
     return max(counts, default=1 if A_SHIP.search(title) else 0)
 
 
+SINCE_DAY = re.compile(r"\bsince (?:early |late )?\w+day\b", re.I)       # "four tankers hit since early Friday" is this news, "12 since August" is not
+ON_STRIKE = re.compile(r"\b(?:workers|staff|unions?|crews?|nurses|doctors|teachers|drivers|pilots) (?:(?:go|goes|went|are|were|to|on|begin|began|stage|launch|plan) ){0,3}strikes?\b", re.I)
+
+
 def _places(title):
     """"attacks on 3 power stations" -> 3."""
-    if re.search(r"\b(?:workers|staff|unions?|crews?|walkout)\b.*\bstrikes?\b", title, re.I):       # "Dock workers strike at 3 ports"
+    if ON_STRIKE.search(title):
         return 0
     return max((n for n in map(_value, PLACE_COUNT.findall(title)) if n < 100), default=0)
 
@@ -259,8 +263,10 @@ def developments(members, headline=""):
         found, counts, hit, spots = dict(steps(title)), figures(title), _ships(title), _places(title)
         counts = {unit: n for unit, n in counts.items() if not of_the_war(n[0], title, tolls.get(unit, (0,))[0])}
         total, running = bool(claims.TOTAL.search(title)), claims.running(title)
-        if started and total:
+        if total:
             counts = {}       # "214 killed since August" can say that people died, never how many died here
+        if running and not SINCE_DAY.search(title):
+            hit = spots = 0
         if not counts and (running or not total) and "deaths" in figures(title):
             found.pop("deaths", None)     # "10,000 killed by Israel" counts a war
         blamer, blamed = accusation(title)
