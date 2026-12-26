@@ -134,7 +134,7 @@ def _ships(title):
 
 
 SINCE_DAY = re.compile(r"\bsince (?:early |late )?\w+day\b", re.I)       # "four tankers hit since early Friday" is this news, "12 since August" is not
-ON_STRIKE = re.compile(r"\b(?:workers|staff|unions?|crews?|nurses|doctors|teachers|drivers|pilots) (?:(?:go|goes|went|are|were|to|on|begin|began|stage|launch|plan) ){0,3}strikes?\b", re.I)
+ON_STRIKE = re.compile(r"\b(?:workers|staff|unions?|crews?|nurses|doctors|teachers|drivers|pilots|walkout)\b(?:(?!\b(?:says?|said|after|as|condemn\w*|warn\w*)\b)[^;:])*\bstrike\b", re.I)       # not "aid workers say strikes hit 3 hospitals"
 
 
 def _places(title):
@@ -263,7 +263,7 @@ def developments(members, headline=""):
         found, counts, hit, spots = dict(steps(title)), figures(title), _ships(title), _places(title)
         counts = {unit: n for unit, n in counts.items() if not of_the_war(n[0], title, tolls.get(unit, (0,))[0])}
         total, running = bool(claims.TOTAL.search(title)), claims.running(title)
-        if total:
+        if total and (started or running or claims.DAY_TOTAL.search(title)):       # a first report of "40 killed in deadliest attack since truce" does give its toll
             counts = {}       # "214 killed since August" can say that people died, never how many died here
         if running and not SINCE_DAY.search(title):
             hit = spots = 0

@@ -123,6 +123,8 @@ def test_a_count_of_people_is_no_count_of_places():
     assert added(taiz, "Houthi drone strike on Taiz hits three school children, says ministry") == []
     assert added("Attack on school in Taiz", "Attacks force 40 schools to close in Taiz") == []
     assert added("Workers walk out at Yemen port", "Dock workers strike at 3 ports in Yemen") == []
+    for strike in ("Dock workers' strike at 3 ports in Yemen", "Port staff hold strike at 3 ports in Yemen", "Port workers join strike at 3 ports in Yemen", "Port workers in Yemen strike at 3 ports"):
+        assert added("Dock workers walk out at Yemen port of Aden", strike) == [], strike
     assert added("Teachers protest over pay at Baghdad school", "Teachers go on strike in 40 schools in Baghdad") == []
     assert added("Israeli strike hits hospital in Gaza", "Aid workers say Israeli strikes hit 3 hospitals in Gaza") == [(1, "3 sites reported hit")]
     assert added("US strikes Iran from base in Gulf", "US launches strikes on Iran from two bases in Gulf") == []
@@ -162,6 +164,9 @@ def test_a_toll_that_grows_over_hours_or_a_weekend_is_this_news():
 def test_a_first_report_or_a_ship_count_can_be_a_total_too():
     assert added("Israeli attacks kill ten in Gaza since dawn", "Israeli strike on Gaza school kills 12") == [(1, "Deaths: 12")]
     assert added("At least 57 Palestinians killed in Gaza since truce", "Israeli strike in Gaza kills six") == [(1, "Deaths: 6")]
+    worst = "Israeli strike on Gaza school kills 40 in deadliest attack since truce"
+    assert added(worst, "Israeli strike on Gaza school kills at least 30") == [], "the first report tells of one attack, so its toll stands"
+    assert added(worst, "Israeli strike on Gaza school kills 40", "Death toll in Israeli strike on Gaza school rises to 52") == [(2, "deaths 40 to 52")]
     mine = "Oil tanker hit by mine in Strait of Hormuz"
     assert added(mine, "Iran has hit 12 tankers in Strait of Hormuz since August") == []
     assert added(mine, "Four oil tankers hit by naval mines in Strait of Hormuz since early Friday") == [(1, "4 ships affected")]
