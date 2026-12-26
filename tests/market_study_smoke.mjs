@@ -8,6 +8,7 @@ try{
   await page.clock.setFixedTime(new Date("2026-12-22T13:30:00Z"));
   await page.route(url=>url.origin!==base.origin,route=>route.abort());
   await page.goto(new URL("#markets",base).href,{waitUntil:"domcontentloaded"});
+  await page.locator("#marketEventStudy .pf-btn").click(); // starts closed on a phone (phone-folds.js)
   const brent=page.locator("#marketStudyResults tr").filter({hasText:"Brent crude"});
   await brent.waitFor();
   assert.match(await brent.textContent(),/27 Feb 2026/);

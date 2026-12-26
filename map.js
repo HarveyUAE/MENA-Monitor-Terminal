@@ -1248,9 +1248,11 @@
       return x>margin && x<width-margin && yLabel
         ? `<text x="${x}" y="${yLabel}" text-anchor="middle">${name}</text>` : "";
     }).join("") : "";
+    // A finger cannot tell a strait's point from a counted circle over it, so there the circle wins. The strait's name stays a link.
+    const giveWay=(x,y)=>groups.some(({at:[a,b]})=>Math.hypot(a-x,b-y)<12*px+5)?' pointer-events="none"':"";
     const corridors=crossings.map(({name,theatre,x,y,left,top,w,h})=>
       `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context" class="crossing-tag">
-        <path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/>
+        <g${giveWay(x,y)}><path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/></g>
         <rect x="${left}" y="${top}" width="${w}" height="${h}" rx="4"/>
         <text x="${left+w/2}" y="${top+h/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text></a>`
     ).join("");

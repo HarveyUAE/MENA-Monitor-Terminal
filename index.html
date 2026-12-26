@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=80320673">
+<link rel="stylesheet" href="site.css?v=fcf2a222">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -540,7 +540,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
 <div class="card c12"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),28px);padding:2px 24px 2px 8px"></select><a class="more" id="countryNewsAll" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scoreKac"></ul></div>
-    <div class="card c5"><div class="ch"><h2>Confidence</h2></div><div class="pad" id="scoreConf"></div></div>
+    <div class="card c5"><div class="ch"><h2>Confidence</h2><span class="pf-summary" id="scoreLevel"></span></div><div class="pad" id="scoreConf"></div></div>
     <div class="card c12" id="scoreHistCard"><div class="ch"><h2>Overall risk over time</h2><div class="tools"><button class="ib" data-png="scoreHist" title="Download as PNG">↓ PNG</button></div></div><div id="scoreHistBox"></div></div>
   </div>
 </section>
@@ -1126,12 +1126,13 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=1d329e35" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=2a0dcc19" as="script">
+<link rel="preload" href="map.js?v=25b301bf" as="script">
 <link rel="preload" href="today-hub.js?v=b1a13765" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=31bebcad" as="script">
+<link rel="preload" href="phone-folds.js?v=a10926fa" as="script">
 <link rel="preload" href="freight.js?v=fa65b7bb" as="script">
 <!-- /preload -->
 <script>
@@ -1182,12 +1183,13 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=1d329e35"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=2a0dcc19"></script>
+<script src="map.js?v=25b301bf"></script>
 <script src="today-hub.js?v=b1a13765"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=31bebcad" defer onerror="this.remove()"></script>
+<script src="phone-folds.js?v=a10926fa" defer onerror="this.remove()"></script>
 
 <script>
 {
@@ -2891,7 +2893,7 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   // A redraw must not close what the reader opened, nor open the same place in another set of cases.
   const parts=()=>[...$("scCases").children].flatMap((card,n)=>[...card.querySelectorAll("details")].map((d,m)=>[scenSel+"|"+cs[n]?.id+"|"+m,d]));
   const opened=new Set([...$("scCases").querySelectorAll("details[open]")].map(d=>d.dataset.part));
-  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
+  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   for(const [key,d] of parts()){d.dataset.part=key;d.open=opened.has(key)}
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
@@ -3036,6 +3038,7 @@ function renderScore(){const s=score;if(!s){assessmentDate($("scoreDate"),"score
   renderRiskKey(columns,dates);
   renderRiskPlot(sorted,columns,moved);
   $("scoreKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("skac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
+  $("scoreLevel").innerHTML=confChip(s.confidence);
   $("scoreConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}</div><dl class="kv"><dt>Lowest confidence</dt><dd>${esc(cs.filter(c=>c.confidence==="low").map(c=>c.name).join(", ")||"None")}</dd><dt>Latest change</dt><dd>${esc(arr(s.changes).slice(-1)[0]?.text||"—")}</dd></dl>${reviewNoteHtml(s)}`;
   renderProfile();renderCompare();drawScoreHist();renderAnchors();renderC()}
 /* The key sits above the table so a first look already has the bands, what a change is measured from and what a click does. */
@@ -4082,7 +4085,7 @@ function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].
   return [...counts].sort((a,c)=>c[1]-a[1]||lv(c[0])-lv(a[0])).map(([id,n])=>({id,n,name:MenaTaxonomy.short(id),level:lv(id)}))}
 function briefTheatreBar(b,max=6,brief=false){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
   const col=r=>r.level?RC[r.level]:"var(--mute)";const word=r=>r.level?`level ${r.level}, ${RN[r.level]}`:"level not assessed";
-  return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· length is the share of reports; colour and L show today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" title="${esc(word(r))}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n}${brief?"":r.n===1?" report":" reports"}</span></a></li>`).join("")}</ul></div>`}
+  return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· length is the share of reports; colour and L show today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" title="${esc(word(r))}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n}${brief?"":`<span class="bt-unit">${r.n===1?" report":" reports"}</span>`}</span></a></li>`).join("")}</ul></div>`}
 function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(String(k.t).match(/\b\d{1,3}(?=\s?%)/g)||[]).map(Number)));if(!quoted.size)return "";
   for(const [id,set] of Object.entries(scenSets)){const cs=arr(set.cases).filter(c=>typeof c.prob==="number");const sum=cs.reduce((a,c)=>a+c.prob,0);
     if(cs.length<2||Math.abs(sum-100)>0.5||![...quoted].every(p=>cs.some(c=>c.prob===p)))continue;

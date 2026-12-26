@@ -82,6 +82,7 @@ async function run(width) {
   await page.locator('[data-ex-act="gcc"]').click();
   await page.locator(".ex-chip").filter({ hasText: /^Banks$/ }).click();
   assert.match(await page.locator(".ex-scope").innerText(), /Banks/);
+  if (width < 600) await page.locator('#exposureMount [data-desk="scenarios"] > .pf-btn').click();
   assert.match(await page.locator("#exposureMount").innerText(), /same whichever countries you select/);
   L("exposure states its scope");
 
