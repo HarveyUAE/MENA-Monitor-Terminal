@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T01:16:26Z",
+ "generated": "2026-12-26T01:31:05Z",
  "alerts": [
   {
    "key": "28f1ea6fbf",
@@ -107,36 +107,6 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-25T23:21:11Z",
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
-  },
-  {
-   "key": "69ec438870",
-   "eventId": "69ec438870",
-   "title": "Reports in Lebanon of renewed protests by Hezbollah supporters",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T23:19:53Z",
-   "updated": "2026-12-25T23:19:53Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBieV9GNEhWNzk1MTVMQmtob09nbWN6WUJjbzl6ZHFHRTNicUhDdnBoRzBjSnlQR25aS2RnRDBoeHM5Y1hJYUhpRFhmcGlCY0tkSTBUOQ?oc=5"
   },
   {
    "key": "d10fb1305e",
@@ -952,6 +922,37 @@
    "first": "2026-12-22T21:22:05Z",
    "updated": "2026-12-22T21:22:05Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f"
+  },
+  {
+   "key": "6209df2ff4",
+   "eventId": "6209df2ff4",
+   "title": "UKMTO #262 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T11:16:11Z",
+   "updated": "2026-12-22T11:16:11Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda"
   }
  ]
 }
