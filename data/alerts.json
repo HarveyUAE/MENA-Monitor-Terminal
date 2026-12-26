@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T23:46:01Z",
+ "generated": "2026-12-26T00:01:13Z",
  "alerts": [
   {
    "key": "71df1594b8",
@@ -69,6 +69,43 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBieV9GNEhWNzk1MTVMQmtob09nbWN6WUJjbzl6ZHFHRTNicUhDdnBoRzBjSnlQR25aS2RnRDBoeHM5Y1hJYUhpRFhmcGlCY0tkSTBUOQ?oc=5"
   },
   {
+   "key": "28f1ea6fbf",
+   "eventId": "c1630958c6",
+   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "KW",
+    "US",
+    "IR",
+    "LB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 17,
+    "origins": 2,
+    "speaker": "Iran-backed Kataib Hezbollah",
+    "independentCount": 13,
+    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:30:42Z",
+   "updated": "2026-12-25T23:19:41Z",
+   "url": "https://www.jpost.com/middle-east/article-919377"
+  },
+  {
    "key": "d10fb1305e",
    "eventId": "d10fb1305e",
    "title": "Iran says 2 tankers hit mines, catch fire west of Strait of Hormuz",
@@ -130,77 +167,6 @@
    "first": "2026-12-25T22:36:32Z",
    "updated": "2026-12-25T22:36:32Z",
    "url": "https://shafaq.com/en/society/Iraq-arrests-two-Baghdad-officials-over-corruption-allegations"
-  },
-  {
-   "key": "08b0a9835c",
-   "eventId": "b458280f0b",
-   "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR",
-    "AE",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Doha News",
-     "The National"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-23T08:08:57Z",
-   "updated": "2026-12-25T21:40:09Z",
-   "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
-  },
-  {
-   "key": "28f1ea6fbf",
-   "eventId": "c1630958c6",
-   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "KW",
-    "US",
-    "IR",
-    "LB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 16,
-    "origins": 2,
-    "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 12,
-    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:30:42Z",
-   "updated": "2026-12-25T20:46:27Z",
-   "url": "https://www.jpost.com/middle-east/article-919377"
   },
   {
    "key": "204198afdd",
@@ -854,6 +820,40 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-24T20:40:16Z",
    "url": "https://www.jpost.com/middle-east/article-919326"
+  },
+  {
+   "key": "08b0a9835c",
+   "eventId": "b458280f0b",
+   "title": "Nakilat LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "QA",
+    "IR",
+    "AE",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Doha News",
+     "The National"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-23T08:08:57Z",
+   "updated": "2026-12-24T16:48:24Z",
+   "url": "https://dohanews.co/nakilat-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf/"
   },
   {
    "key": "e2376405a8",
