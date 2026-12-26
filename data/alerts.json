@@ -1,6 +1,105 @@
 {
- "generated": "2026-12-26T15:31:06Z",
+ "generated": "2026-12-26T15:46:28Z",
  "alerts": [
+  {
+   "key": "fc21f52117",
+   "eventId": "fc21f52117",
+   "title": "Airstrikes Target Houthi Positions in Hamdan District and Qa’a Al-Munqab in Yemen’s Sanaa",
+   "theatre": "redsea",
+   "tag": "Other",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T15:47:50Z",
+   "updated": "2026-12-26T15:47:50Z",
+   "url": "https://yemenonline.info/special-reports/15013"
+  },
+  {
+   "key": "ab36ca2779",
+   "eventId": "be3aa22bf0",
+   "title": "Yemen's Houthis say they targeted two power stations in Riyadh as strikes kill seven in Taiz, Yemen",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 3,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T13:30:06Z",
+   "updated": "2026-12-26T15:41:51Z",
+   "url": "https://www.jpost.com/middle-east/article-919401"
+  },
+  {
+   "key": "855ffc7382",
+   "eventId": "855ffc7382",
+   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR",
+    "EG",
+    "SY",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 11,
+    "origins": 2,
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T11:32:42Z",
+   "updated": "2026-12-26T15:34:18Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
+  },
   {
    "key": "35dab816fc",
    "eventId": "35dab816fc",
@@ -31,42 +130,6 @@
    "first": "2026-12-26T15:27:54Z",
    "updated": "2026-12-26T15:27:54Z",
    "url": "https://en.irna.ir/news/86359742/Iran-s-power-generation-capacity-nears-110-000-MW-minister-says"
-  },
-  {
-   "key": "855ffc7382",
-   "eventId": "855ffc7382",
-   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR",
-    "EG",
-    "SY",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
-    ],
-    "outlets": 9,
-    "origins": 2,
-    "independentCount": 7,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T11:32:42Z",
-   "updated": "2026-12-26T15:10:09Z",
-   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
   {
    "key": "e5b4a25a8f",
@@ -133,35 +196,36 @@
    "url": "https://gulfnews.com/world/europe/french-rapper-maes-arrested-in-morocco-over-alleged-murder-plots-1.500796905"
   },
   {
-   "key": "80ac04069c",
+   "key": "e2eda1c10e",
    "eventId": "b36e78c4ec",
    "title": "Sudan says Ethiopia’s ‘aggression’ through RSF is a ‘declaration of war’",
    "theatre": "sudan",
    "tag": "Conflict",
    "countries": [
     "ET",
-    "SD"
+    "SD",
+    "EG"
    ],
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 6,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Arab News"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 1,
     "speaker": "Sudan",
-    "independentCount": 5,
+    "independentCount": 6,
     "label": "Attributed to Sudan, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T04:10:45Z",
+   "first": "2026-12-25T15:37:58Z",
    "updated": "2026-12-26T15:06:59Z",
    "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss"
   },
@@ -257,39 +321,6 @@
    "first": "2026-12-26T14:45:21Z",
    "updated": "2026-12-26T14:45:21Z",
    "url": "https://www.khaleejtimes.com/world/mena/iran-araghchi-calls-for-calm-iraq-kataib-hezbollah-threats"
-  },
-  {
-   "key": "ab36ca2779",
-   "eventId": "be3aa22bf0",
-   "title": "Yemen's Houthis say they targeted two power stations in Riyadh as strikes kill seven in Taiz, Yemen",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 3,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T13:30:06Z",
-   "updated": "2026-12-26T14:39:02Z",
-   "url": "https://www.jpost.com/middle-east/article-919401"
   },
   {
    "key": "abaff72225",
@@ -536,69 +567,6 @@
    "url": "https://shafaq.com/en/Syria/Syriac-Assyrians-demand-role-in-Al-Hasakah-integration-deal"
   },
   {
-   "key": "b2cd86b37c",
-   "eventId": "b2cd86b37c",
-   "title": "Iraq’s 2027 budget vote delayed amid Qatari diplomatic push",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ",
-    "QA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T13:43:47Z",
-   "updated": "2026-12-26T13:43:47Z",
-   "url": "https://shafaq.com/en/Iraq/Iraq-s-2027-budget-vote-delayed-amid-Qatari-diplomatic-push"
-  },
-  {
-   "key": "c5e75f8483",
-   "eventId": "c5e75f8483",
-   "title": "Iran risks regional escalation as Iraq moves to dismantle its Kataib Hezbollah proxy - analysis",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T13:40:11Z",
-   "updated": "2026-12-26T13:40:11Z",
-   "url": "https://www.jpost.com/middle-east/article-919400"
-  },
-  {
    "key": "7178f61815",
    "eventId": "7178f61815",
    "title": "Coalition intercepts, destroys cruise missile targeting Riyadh",
@@ -727,9 +695,9 @@
    "url": "https://shafaq.com/en/World/Iran-reports-fires-on-two-oil-tankers-near-Hormuz"
   },
   {
-   "key": "75dfa8dfb3",
+   "key": "ca9278d805",
    "eventId": "75dfa8dfb3",
-   "title": "Saudi Arabia destroys a drone launched by the Houthis toward Riyadh",
+   "title": "Coalition intercepts Houthi drone launched toward Riyadh, releases footage of airstrikes in Taiz",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -739,24 +707,23 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Yemen Online",
      "Saudi Gazette"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T13:22:07Z",
+   "first": "2026-12-25T17:43:58Z",
    "updated": "2026-12-26T11:56:05Z",
-   "url": "https://yemenonline.info/gulf-news/14992"
+   "url": "https://saudigazette.com.sa/article/667228/saudi-arabia/coalition-intercepts-houthi-drone-launched-toward-riyadh-releases-footage-of-airstrikes-in-taiz"
   },
   {
    "key": "34ae397bed",
@@ -944,6 +911,36 @@
    "first": "2026-12-26T05:25:58Z",
    "updated": "2026-12-26T05:25:58Z",
    "url": "https://english.aawsat.com/node/5356992"
+  },
+  {
+   "key": "e8f4057ffc",
+   "eventId": "e8f4057ffc",
+   "title": "Two tankers hit mines east of Hormuz, Iranian navy says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iranian navy",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T22:26:26Z",
+   "updated": "2026-12-26T05:19:08Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-hit-mines-east-hormuz-iranian-navy-says"
   }
  ]
 }
