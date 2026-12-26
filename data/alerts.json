@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-26T22:46:02Z",
+ "generated": "2026-12-26T23:01:12Z",
  "alerts": [
+  {
+   "key": "c3f6b8e14d",
+   "eventId": "c3f6b8e14d",
+   "title": "Over 100 Palestinians killed since 'Dahieh Doctrine' general Eisenkot took office",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T22:52:29Z",
+   "updated": "2026-12-26T22:52:29Z",
+   "url": "https://www.middleeasteye.net/news/over-100-palestinians-killed-dahieh-doctrine-general-eisenkot-took-office"
+  },
   {
    "key": "4e35357623",
    "eventId": "4e35357623",
@@ -192,36 +223,34 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1yVzZWV0plUDlwZmtNdzVqWUs1NTF2aV9IT2JFMkRBLW5PYWlVU2pMc1U2OWM0REFmMmRiem5fd3h4WEdHbm8xVENYUGsxYzJDV2hTQUdlbw?oc=5"
   },
   {
-   "key": "2d1dbb328d",
-   "eventId": "2d1dbb328d",
-   "title": "Foreign Minister: Iran’s nuclear policy remains intact",
+   "key": "8805d6c689",
+   "eventId": "8805d6c689",
+   "title": "Iran Designates Australian Navy As ‘Terrorist Organization’",
    "theatre": "iran",
-   "tag": "Politics",
+   "tag": "Conflict",
    "countries": [
-    "IR",
-    "IL",
-    "US"
+    "IR"
    ],
-   "severity": 2,
+   "severity": 3,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Foreign Minister",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-26T20:46:26Z",
-   "updated": "2026-12-26T22:00:56Z",
-   "url": "https://en.irna.ir/news/86359972/Foreign-Minister-Iran-s-nuclear-policy-remains-intact"
+   "first": "2026-12-26T22:00:49Z",
+   "updated": "2026-12-26T22:00:49Z",
+   "url": "https://gcaptain.com/iran-designates-australian-navy-as-terrorist-organization/"
   },
   {
    "key": "4d1638a478",
@@ -346,9 +375,9 @@
    "url": "https://www.arabtimesonline.com/news/montenegro-arrests-man-from-kuwait-over-forged-article-17-travel-document/"
   },
   {
-   "key": "ee54efd1b3",
-   "eventId": "1545a67704",
-   "title": "Israeli strikes on Gaza kill at least 11, including child",
+   "key": "7097b00c34",
+   "eventId": "7097b00c34",
+   "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -358,57 +387,27 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "Al Jazeera English"
+     "The Washington Post",
+     "Associated Press"
     ],
-    "outlets": 11,
-    "origins": 2,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T11:09:09Z",
+   "first": "2026-12-26T16:53:12Z",
    "updated": "2026-12-26T21:19:00Z",
-   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRzRFYThHeU5sbDhwNHhBOTItajRhY3VYdzBuc0x1QWd0TU93ZlBEZXBkdWMwRk9ibEx1Y2xsUXR3QW5ZNnc2Y2pPTng2dlhXZ0lKLUJULWducEJQQ0Rua1ducURScGtWRVVUYThrYWs5c0pEMEFfUTZHam5GaUpCc0tleUVacnBQbmpyTXl3eVlrUmRmUm5VakVaOENwcXJ2aDF0bEVzRnBlZFJtVG1WdnBTTlZtUnFxRVFkY1ZkVDdaYkdVU2JGQVF0UTZtSGJzRXI5bHpfdzZEYXpEemVnQy1FWmUydUk?oc=5"
   },
   {
-   "key": "6bb1a05541",
-   "eventId": "6bb1a05541",
-   "title": "What its like to land in Beirut during Hezbollah's blockade",
-   "theatre": "lebanon",
-   "tag": "Sanctions",
-   "countries": [
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T20:58:35Z",
-   "updated": "2026-12-26T20:58:35Z",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hY21BRTlTZGZkZ1B5UElfdFRGaWdfeXpPZDc2V283ZzJXMEJEa1NIeTczNEJfN3k2cWRTUHlSVEtZZkhydUV0YS04bEE1dUFVbUR2LUdjQVRjTHY3dVZPUzNFRldQWlE?oc=5"
-  },
-  {
-   "key": "855ffc7382",
+   "key": "d6809161cb",
    "eventId": "855ffc7382",
    "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
    "theatre": "redsea",
@@ -440,7 +439,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T11:32:42Z",
+   "first": "2026-12-26T03:20:44Z",
    "updated": "2026-12-26T20:43:50Z",
    "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
@@ -476,10 +475,10 @@
    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOd2NqbnNhWkFnZTc1UkZCYmFQMW96X3lwZGNRTlFteF94czNrOThIUVBGSEZ4aWo4OEpwc0hoUWYwb2tBcy1ORDBpemctTkhyY0w4Vld0N1lzYVI4SkVZTEo0cVBWVG5nUkN6YVBzd0g3LVQxbmU2Ungyd2tIQ2p6bUFyMkRGREJPbU93Wm9pYUF4b2o1SjlFWnlqcFR1NU83aGtmZElaa3dZQ3J1X0FuWFMtQ0UzNG9jaUtOTWdaOHJRTy1VejdkNUtERHVKc2FrU1BINk92cDRzVWx6WGtsb0tVSzRZRmlxRmZ0MFVIbktpU2lQSm5KZUVGZzFvZElhOG9fM0ZmMTk?oc=5"
   },
   {
-   "key": "b81a60de74",
+   "key": "b9c2612659",
    "eventId": "0c5d323891",
-   "title": "Iran-backed Iraqi group Kataeb Hezbollah claims responsibility for Kuwait attack",
-   "theatre": "gulf",
+   "title": "Iraq's Kataib Hezbollah claims responsibility for drone attack on Kuwait",
+   "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "KW",
@@ -492,25 +491,26 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 8,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Haaretz"
+     "The National",
+     "The Jerusalem Post"
     ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 8,
-    "reactions": 11,
+    "outlets": 13,
+    "origins": 1,
+    "speaker": "Iraq's Kataib Hezbollah",
+    "independentCount": 13,
+    "reactions": 12,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T21:18:02Z",
+   "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-26T19:34:25Z",
-   "url": "https://gulfnews.com/world/mena/iran-backed-iraqi-group-kataeb-hezbollah-claims-responsibility-for-kuwait-attack-1.500796297"
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
    "key": "bcc6f90e18",
@@ -542,6 +542,38 @@
    "first": "2026-12-26T19:25:31Z",
    "updated": "2026-12-26T19:25:31Z",
    "url": "https://saudigazette.com.sa/article/667244/saudi-arabia/riyadh-deputy-emir-visits-hospitals-to-reassure-health-of-people-injured-in-houthi-attack"
+  },
+  {
+   "key": "902df9e941",
+   "eventId": "1545a67704",
+   "title": "Israeli strikes on Gaza kill at least 11, including child",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T12:23:00Z",
+   "updated": "2026-12-26T19:23:37Z",
+   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
    "key": "6468179553",
@@ -608,36 +640,35 @@
    "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/"
   },
   {
-   "key": "b75b092ed9",
-   "eventId": "8003e8bee7",
-   "title": "Iraq sends top delegation to Iran over tanker attacks",
+   "key": "52a3f6eaf5",
+   "eventId": "52a3f6eaf5",
+   "title": "Following Attacks on Oil Tankers, High-Level Iraqi Delegation Arrives in Tehran",
    "theatre": "iraq",
-   "tag": "Conflict",
+   "tag": "Politics",
    "countries": [
     "IQ",
     "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Gulf News"
+     "Yemen Online"
     ],
-    "outlets": 5,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T10:54:22Z",
+   "first": "2026-12-26T15:08:42Z",
    "updated": "2026-12-26T18:45:11Z",
-   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
+   "url": "https://yemenonline.info/middle-east/15012"
   },
   {
    "key": "20f7e156cb",
@@ -925,39 +956,6 @@
    "first": "2026-12-26T14:39:02Z",
    "updated": "2026-12-26T15:06:59Z",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLU1fYWYyVWxjbXRWZUdRQzZaWUJNek9VY3k3RVBnYXRaWXhIdmZtSEVyekh0YkVLZW4wa09xNVJjbWgwdWp4ck1hVFMwaEo2NnZyRDU1SXBQVnJjalEwSGlCdzR2V2I3R0xPRy1CMzBETjg5QTVUMVo3Q0dKSjJySS1yeVZpRW9ZVzVZakJFS0VqMzVwdUVNbTFsbWd2M2JXcmZUNWduR21jalNTZm9SXzdUSTFISkRXYWl1LXdBR2d0WlBXVnBZ?oc=5"
-  },
-  {
-   "key": "403b034b9b",
-   "eventId": "403b034b9b",
-   "title": "Khalid bin Salman’s Smile in Beijing: Saudi Oil Flows to China, Missile Parts Flow to the Houthis",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "CN",
-    "FR",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T14:24:17Z",
-   "updated": "2026-12-26T14:24:17Z",
-   "url": "https://yemenonline.info/research-studies/15010"
   }
  ]
 }
