@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T20:31:06Z",
+ "generated": "2026-12-26T20:36:46Z",
  "alerts": [
   {
    "key": "d6809161cb",
@@ -46,6 +46,7 @@
    "tag": "Politics",
    "countries": [
     "LB",
+    "IL",
     "IR",
     "US"
    ],
@@ -261,6 +262,44 @@
    "url": "https://libyareview.com/70608/tunisia-explores-trade-corridor-to-chad-and-niger-via-south-libya/"
   },
   {
+   "key": "fc951bc82c",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "IR",
+    "US",
+    "AE",
+    "BH"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 13,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Gulf News"
+    ],
+    "outlets": 14,
+    "origins": 2,
+    "speaker": "Iran-backed Iraq militia",
+    "independentCount": 12,
+    "reactions": 13,
+    "label": "Attributed to Iran-backed Iraq militia, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T18:48:18Z",
+   "updated": "2026-12-26T19:34:25Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait"
+  },
+  {
    "key": "630ec0221f",
    "eventId": "630ec0221f",
    "title": "Arab Parliament Condemns Houthi Attacks",
@@ -289,44 +328,6 @@
    "first": "2026-12-26T19:33:10Z",
    "updated": "2026-12-26T19:33:10Z",
    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQN1ZXVzRRbm5ackszRi0wT2Z2ZUQ4TVFiUHhyVWdzMkJmbktEUlVDLTZFT1BmUlg1RGlORlMyZ3Q0NDVObVprZHNFNFNaVmI3RWwtajlSUE9Oak4tV1lnUFc4TVVyVVpWWkVqbzFONmdIbG1Rc0Q0eklmU2tKVVhkSk5yU2h3NU0?oc=5"
-  },
-  {
-   "key": "fc951bc82c",
-   "eventId": "0c5d323891",
-   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "IR",
-    "US",
-    "AE",
-    "BH"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 14,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 15,
-    "origins": 2,
-    "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 13,
-    "reactions": 13,
-    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T18:48:18Z",
-   "updated": "2026-12-26T19:33:08Z",
-   "url": "https://www.jpost.com/middle-east/article-919377"
   },
   {
    "key": "28991b0e06",
@@ -390,6 +391,38 @@
    "url": "https://saudigazette.com.sa/article/667244/saudi-arabia/riyadh-deputy-emir-visits-hospitals-to-reassure-health-of-people-injured-in-houthi-attack"
   },
   {
+   "key": "ee54efd1b3",
+   "eventId": "1545a67704",
+   "title": "Israeli strikes on Gaza kill at least 11, including child",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 9,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 9,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T11:09:09Z",
+   "updated": "2026-12-26T19:23:37Z",
+   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
+  },
+  {
    "key": "219d428c6e",
    "eventId": "219d428c6e",
    "title": "Time for Washington to revive human rights sanctions against Tehran",
@@ -449,38 +482,6 @@
    "first": "2026-12-26T19:14:13Z",
    "updated": "2026-12-26T19:14:13Z",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBJb3VQcHl3SGhiUFlJTHFmR0tvRmhrcXVVallWYjNwWG1WTGdPWV9vZnBOXzluZEZ5LUI2QkFSOUd2aEFpelliSmhuTXJpTmlhRlRQODFkMGNpcnFHYXNWX1A0UHI2Nld6ZVNOUFhn?oc=5"
-  },
-  {
-   "key": "ee54efd1b3",
-   "eventId": "1545a67704",
-   "title": "Israeli strikes on Gaza kill at least 11, including child",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Al Jazeera English"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T11:09:09Z",
-   "updated": "2026-12-26T19:11:31Z",
-   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
    "key": "fa4ea2d70e",
