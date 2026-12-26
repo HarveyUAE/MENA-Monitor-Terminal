@@ -1,6 +1,99 @@
 {
- "generated": "2026-12-26T16:31:05Z",
+ "generated": "2026-12-26T16:46:12Z",
  "alerts": [
+  {
+   "key": "ddd93c236a",
+   "eventId": "ddd93c236a",
+   "title": "Fears of Imminent Clash Between Iraqi Security Forces and Kataib Hezbollah",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T16:43:56Z",
+   "updated": "2026-12-26T16:43:56Z",
+   "url": "https://english.aawsat.com/node/5357160"
+  },
+  {
+   "key": "b27edc8f5d",
+   "eventId": "b27edc8f5d",
+   "title": "Iraq’s National Intelligence Service Vows Firm Action Against Outlawed Groups Threatening State Institutions",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24",
+     "IraqiNews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T14:57:41Z",
+   "updated": "2026-12-26T16:42:09Z",
+   "url": "https://www.kurdistan24.net/en/story/962967/iraqs-national-intelligence-service-vows-firm-action-against-outlawed-groups-threatening-state-institutions"
+  },
+  {
+   "key": "07192dc000",
+   "eventId": "07192dc000",
+   "title": "‘Blood libel’: Eisenkot rejects claims of abandoning Syrian Druze after Trump meeting",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "SY",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T16:35:26Z",
+   "updated": "2026-12-26T16:35:26Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ncnhXTlZDOS1ieXZkZmRnLWVLcTRDVVJUb3hEeVpjajNRbkVwZVJMZXVLRkZwRmppa1c1Ml9UVTJreUx4S2o4TlZPa2dmQnZBS1BYaFRB?oc=5"
+  },
   {
    "key": "5e5ea609d4",
    "eventId": "5e5ea609d4",
@@ -68,6 +161,38 @@
    "url": "https://www.jpost.com/middle-east/article-919401"
   },
   {
+   "key": "51be1d97c2",
+   "eventId": "51be1d97c2",
+   "title": "Coalition: Action Taken Against 4 Vessels Smuggling Vital Resources to Ras Isa Port for Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T15:01:05Z",
+   "updated": "2026-12-26T16:21:44Z",
+   "url": "https://english.aawsat.com/node/5357154"
+  },
+  {
    "key": "855ffc7382",
    "eventId": "855ffc7382",
    "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
@@ -84,17 +209,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 12,
+    "newsrooms": 13,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Gulf News"
     ],
-    "outlets": 12,
+    "outlets": 13,
     "origins": 2,
-    "independentCount": 9,
-    "label": "Corroborated by 9 newsrooms"
+    "independentCount": 10,
+    "label": "Corroborated by 10 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -419,97 +544,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbXZCekNFN1F3T2NUWDQwREZEVWR2VGxkMDd6dDFzcEFXYmxVTlhRbkRXeHpKZVNuRjlldU56MkQ5aFktbWZhU2trUzFwbExKcWEtXzF1MEZtam9QNTd0R0JUeXVkVFJySjZMX0VJSzdZXzliWnFicDNpdGhtN1FPdE5pNUozYUJhc3lnNjctallNR1BfT0ZqdmRnQzQxN0JfNTUzZUYwd3lMcGJxOTJ5RDZZTUZ2S1doVnVF?oc=5"
   },
   {
-   "key": "859b4a535a",
-   "eventId": "859b4a535a",
-   "title": "Iran foreign minister calls for calm in Iraq after Kataib Hezbollah threats",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T14:45:21Z",
-   "updated": "2026-12-26T14:45:21Z",
-   "url": "https://www.khaleejtimes.com/world/mena/iran-araghchi-calls-for-calm-iraq-kataib-hezbollah-threats"
-  },
-  {
-   "key": "abaff72225",
-   "eventId": "abaff72225",
-   "title": "Iraqi cabinet delays 2027 budget vote for third time amid disputes with Erbil",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T14:35:38Z",
-   "updated": "2026-12-26T14:35:38Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPS3hCSzN0dE5odjZGS3VValFWR1FkQXFXSmt0ZndWMjhXV19QWEJoX01rVkZWSjF6R0lzME9yZjdtUHM2RklOSmZQbHJrNnlyemdFcl9GSmFhWWVqei01cTBhQWxrZk90a0NaUnlEMDRWR0oxUUlvU21INW0xNmFJRlQtaDUzVlZCNWZZU1dEbVItZVB4eHd2a3hrTGxXNG5IZkRYa3VDOEk5NkdtVmhieFdBWENTYkItdGNBQVBkbmViVGpFUXlLMXJ0UQ?oc=5"
-  },
-  {
-   "key": "2d5db676c5",
-   "eventId": "2d5db676c5",
-   "title": "Fierce Clashes Erupt in Yemen’s Taiz as Airstrikes Intensify Across Several Provinces",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T14:32:57Z",
-   "updated": "2026-12-26T14:32:57Z",
-   "url": "https://yemenonline.info/special-reports/15011"
-  },
-  {
    "key": "403b034b9b",
    "eventId": "403b034b9b",
    "title": "Khalid bin Salman’s Smile in Beijing: Saudi Oil Flows to China, Missile Parts Flow to the Houthis",
@@ -543,8 +577,8 @@
    "url": "https://yemenonline.info/research-studies/15010"
   },
   {
-   "key": "7178f61815",
-   "eventId": "7178f61815",
+   "key": "4e1595edf4",
+   "eventId": "4e1595edf4",
    "title": "Coalition intercepts, destroys cruise missile targeting Riyadh",
    "theatre": "gulf",
    "tag": "Conflict",
@@ -554,21 +588,21 @@
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 1,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Peninsula"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 1,
-    "label": "Single source"
+    "label": "Reported by 2 outlets, one origin"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T13:10:41Z",
+   "label": "GCC security",
+   "first": "2026-12-26T11:56:05Z",
    "updated": "2026-12-26T13:10:41Z",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSktqTV8xMk54VnNDUndLRUZJSlMyWEo2RFBvRWZuWGhmWnlaQjdpamFMeHlaeWZQU1NySGlqNFdxSVdzOWdGdmR4Y1JkakdlQVBmaUpudGVTQzlGaUNRSW5FX0o0QUw3aWtkUWs3eGlseUhnV0tUb25weEI5Q0NNT1FBS3ZQM0VLN0VmRWY4MFJuNU1ZMlg2SUI0NTZCcldWQUM1cHNDQndOelFxZ3ln?oc=5"
   },
@@ -638,37 +672,6 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-26T12:45:03Z",
    "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
-  },
-  {
-   "key": "ca9278d805",
-   "eventId": "75dfa8dfb3",
-   "title": "Coalition intercepts Houthi drone launched toward Riyadh, releases footage of airstrikes in Taiz",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T17:43:58Z",
-   "updated": "2026-12-26T11:56:05Z",
-   "url": "https://saudigazette.com.sa/article/667228/saudi-arabia/coalition-intercepts-houthi-drone-launched-toward-riyadh-releases-footage-of-airstrikes-in-taiz"
   },
   {
    "key": "34ae397bed",
@@ -920,36 +923,35 @@
    "url": "https://www.iranintl.com/en/202612262809"
   },
   {
-   "key": "28783212cd",
-   "eventId": "6d39916c6b",
-   "title": "UKMTO: Tanker hit off Saudi Arabia’s Jubail",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "ca9278d805",
+   "eventId": "75dfa8dfb3",
+   "title": "Coalition intercepts Houthi drone launched toward Riyadh, releases footage of airstrikes in Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
-    "GB",
-    "SA"
+    "SA",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News",
-     "Investing.com"
+     "Saudi Gazette"
     ],
-    "outlets": 3,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T15:20:36Z",
-   "updated": "2026-12-25T16:39:57Z",
-   "url": "https://shafaq.com/en/World/UKMTO-Tanker-hit-off-Saudi-Arabia-s-Jubail"
+   "label": "",
+   "first": "2026-12-25T17:43:58Z",
+   "updated": "2026-12-25T17:43:58Z",
+   "url": "https://saudigazette.com.sa/article/667228/saudi-arabia/coalition-intercepts-houthi-drone-launched-toward-riyadh-releases-footage-of-airstrikes-in-taiz"
   }
  ]
 }
