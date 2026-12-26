@@ -1983,6 +1983,7 @@ GCC_RANK_FACTOR = 1.15
 # The terminal's readers follow what moves Gulf and MENA risk and markets: deal teams, risk analysts, energy and
 # shipping desks. An event is "material" for them when it is one of the kinds below and is well sourced. Material
 # events rank higher on Today and are listed in "What changed". Like the GCC nudge, this never admits an item.
+STALE_STEP = 12    # hours: the most a story loses, on top of its age, for reports that add nothing (build_events)
 MATERIAL_RANK_FACTOR = 1.3
 # Rate decisions that move Gulf funding costs: GCC banks, the Fed (the anchor for the pegs) and the larger regional banks.
 RATE_SUBJECTS = GCC_STATES | {"US", "EG", "JO", "TR", "IL", "MA"}
@@ -2308,9 +2309,13 @@ STATEMENT_ONLY = re.compile(r"\b(?:condemns?|condemned|denounces?|deplores?|welc
 ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
 
 
+def last_step(members, headline=""):
+    """The report that last moved the event on (key_events.py). `members` is in time order. The first report always counts."""
+    return members[key_events.developments(members, headline)[-1][0]]
+
+
 def new_fact_at(members, headline=""):
-    """When a report last moved the event on (key_events.py). `members` is in time order. The first report always counts."""
-    return members[key_events.developments(members, headline)[-1][0]]["t"]
+    return last_step(members, headline)["t"]
 
 
 # Spelled-out tolls ("Thirteen people die", "dozens killed") count like figures.
@@ -2968,9 +2973,11 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
                 floor = 4 if profile["stage"] == "reported-result" else 3.5
                 weight = max(weight, floor if profile["type"] != "rate-decision" else floor - 1)
         # Freshness is halfway between the newest report and the last thing that happened. By the newest report alone, a story that
-        # outlets only repeat stays on top; by the last event alone, any lone new article passes a story everyone is covering.
-        fact_at = new_fact_at(members, lead.get("title", ""))
-        fact_h = max((now - datetime.fromisoformat(fact_at.replace("Z", "+00:00"))).total_seconds() / 3600, age_h)
+        # outlets only repeat stays on top; by the last event alone, any lone new article passes a story everyone is covering. The
+        # gap counts for at most STALE_STEP hours, because the detector misses some steps. An article with no news in it gets it all.
+        step = last_step(members, lead.get("title", ""))
+        gap_h = (last - step["_ts"]).total_seconds() / 3600 if not all(map(key_events.skipped, members)) else STALE_STEP
+        fact_h = age_h + min(max(gap_h, 0), STALE_STEP)
         score = weight * (1 + 0.5 * math.log2(min(5, diversity or 1))) * (0.5 ** ((age_h + fact_h) / 48)) * grade_factor
         if not eligible_leads:
             score *= 0.35
@@ -3013,7 +3020,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "severity": sev,
             "first": members[0]["t"],
             "last": members[-1]["t"],
-            "newFactAt": fact_at,
+            "newFactAt": step["t"],
             "size": len(members),
             "grades": mix,
             "gradeMix": " · ".join(f"{n}×{g}" for g, n in mix.items()),

@@ -47,15 +47,18 @@ for (const scheme of ["dark", "light"]) {
     // ---- Stories ----
     // On phones the bottom tab bar is fixed, so the story row that happens to sit at the screen's lower edge is partly
     // under it; that row is reachable by scrolling. Measure with the page at the top and leave out only that row.
-    await page.evaluate(() => {
-      scrollTo(0, 0);
-      const bar = document.querySelector("#mobileNav:not([hidden]), .mobile-nav");
-      const edge = bar && getComputedStyle(bar).position === "fixed" ? bar.getBoundingClientRect().top : innerHeight;
-      for (const row of document.querySelectorAll("#feed > li"))
-        if (row.getBoundingClientRect().bottom > edge) row.setAttribute("data-under-nav", "");
-    });
-    await axe(page, L("Stories"));
-    await page.evaluate(() => document.querySelectorAll("[data-under-nav]").forEach(el => el.removeAttribute("data-under-nav")));
+    const axeFromTop = async label => {
+      await page.evaluate(() => {
+        scrollTo(0, 0);
+        const bar = document.querySelector("#mobileNav:not([hidden]), .mobile-nav");
+        const edge = bar && getComputedStyle(bar).position === "fixed" ? bar.getBoundingClientRect().top : innerHeight;
+        for (const row of document.querySelectorAll("#feed > li"))
+          if (row.getBoundingClientRect().bottom > edge) row.setAttribute("data-under-nav", "");
+      });
+      await axe(page, label);
+      await page.evaluate(() => document.querySelectorAll("[data-under-nav]").forEach(el => el.removeAttribute("data-under-nav")));
+    };
+    await axeFromTop(L("Stories"));
     assert.equal(await page.locator('[data-view="wires"]:not([hidden]) h1').count(), 1, "one h1");
     assert.equal(await page.getAttribute("#feed", "role"), "feed");
     const badge = page.locator('[data-nav-badge="news"]');
@@ -120,7 +123,7 @@ for (const scheme of ["dark", "light"]) {
     // ---- Wire ----
     await page.goto(new URL("#wires/wire", base).href);
     await page.waitForSelector("#feed > .sc");
-    await axe(page, L("Wire"));
+    await axeFromTop(L("Wire"));     // the same bar covers a row here
 
     // ---- Today ----
     await page.goto(new URL("#overview", base).href);

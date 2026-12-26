@@ -32,14 +32,24 @@ IRAN = re.compile(r"\b(?:iran|iranian|irgc|hormuz|tehran)\b", re.I)
 NUMBER_WORDS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
     "eighteen nineteen twenty".split())}
-NUM = r"\b(\d{1,6}|" + "|".join(w for w in NUMBER_WORDS if w != "zero") + r")"
-COUNTS = (  # unit, pattern: the number a headline states for people killed, hurt or missing
-    ("deaths", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?(?:dead|killed|deaths?|died)\b", re.I)),
-    ("deaths", re.compile(r"\b(?:kills?|killing|killed|leaves?|left)\s+(?:at least\s+|more than\s+)?" + NUM + r"\b", re.I)),
-    ("injured", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?(?:injured|wounded|hurt)\b", re.I)),
-    ("missing", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?missing\b", re.I)),
-    ("casualties", re.compile(NUM + r"\s+(?:[\w-]+\s+)?casualties\b", re.I)),
-)
+TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+_WORDS = re.compile(r"\b(?:(" + "|".join(TENS) + r")(?:[- ](one|two|three|four|five|six|seven|eight|nine))?|(" + "|".join(w for w in NUMBER_WORDS if w != "zero") + r"))\b", re.I)
+# Numbers that count no casualties: ages, dates, durations, money, shares, ordinals. "No one" is not one.
+_NOT_A_COUNT = re.compile(
+    r"\bno[- ]one\b|\bnone\b|\b1 of (?:the )?\d+\b|\bone[- ](?!\w*(?:killed|dead|injured|wounded|missing))(?:sided|state|time|day|year)\b|\b(?:aged?|day) \d+\b"
+    r"|\b\d+[- ](?:year|month|week|day|hour|minute)s?[- ]?old\b|(?<=[a-z]), \d{1,3},|(?<=[a-z]) \(\d{1,3}\)"
+    r"|\b\d+(?:st|nd|rd|th)\b|\b\d+[- ](?:year|month|week|day|hour|minute|mile|km|kilomet\w+|point)s?\b|[$€£]\s?\d[\d.,]*\w*|\b\d[\d.,]*\s?(?:%|percent|per cent|million|billion|[mb]n\b)"
+    r"|\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b(?:19|20)\d\d\b(?! (?:people|killed|dead|injured))", re.I)
+_ABOUT = r"(?:at least|more than|as many as|nearly|almost|about|around|over|some|up to|another|a further)"
+_N = r"(?<![\w.,-])(\d{1,6})(?![\w,.]*\d)"
+_MANY = {"dozens": 24, "scores": 40, "hundreds": 200}
+_BETWEEN = r"(?:[ -](?!(?:after|as|by|in|on|at|over|since|when|from|and|or|for|to|of the|hours?|days?|weeks?|months?|years?|strikes?|attacks?|drones?|missiles?|rockets?|mines?|tankers?|ships?|vessels?|cars?|among)\b)[a-z'’-]+){0,3}?[ -](?:(?:were|was|are|is|have|has|been|reported|feared|confirmed|said|reportedly) ){0,2}"
+_HARMED = (("deaths", r"(?:killed|dead|die[sd]?|deaths?|slain|martyred)", r"kill(?:s|ed|ing)?|claim(?:s|ed) the lives of"),
+           ("injured", r"(?:injured|wounded|hurt|injuries)", r"(?:injur|wound)(?:e?s|e?d|ing)"), ("missing", r"missing", None), ("casualties", r"casualties", None))
+_COUNTED = [(unit, re.compile(rf"(?:\b({_ABOUT}) )?(?:{_N}|\b(dozens|scores|hundreds)(?: of)?)({_BETWEEN}){after}\b", re.I),
+             before and re.compile(rf"\b(?:{before}) (?:({_ABOUT}) )?(?:{_N}(?! (?:hours?|days?|weeks?|months?|years?|drones?|missiles?|rockets?|tankers?|ships?|times)\b)|(dozens|scores|hundreds)\b)", re.I))
+            for unit, after, before in _HARMED]
+_TOLL = re.compile(rf"\btoll\b[^\d.;:]{{0,45}}?{_N}", re.I)
 KIND_ORDER = ("first", "official", "correction", "number-change", "development", "confirmation", "update")
 _CACHE = {}
 
@@ -130,21 +140,41 @@ def evidence_label(evidence):
 
 # ---- milestones -------------------------------------------------------------------------------------------------
 
+def casualty_figures(title):
+    """{unit: (number, words, rough)} for the people a headline counts as dead, hurt or missing: "more than 40 injured" is
+    {"injured": (40, "40", True)}. An age, a date, a sum of money or "no one" is not a count. When in doubt, no figure."""
+    def digits(m):
+        return str(TENS[m[1].lower()] + NUMBER_WORDS[(m[2] or "zero").lower()] if m[1] else NUMBER_WORDS[m[3].lower()])
+    text = re.sub(r"\bno[- ]one\b", " ", str(title or ""), flags=re.I)
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", _WORDS.sub(digits, text))
+    text = _NOT_A_COUNT.sub(" , ", text)
+    found = {}
+    def add(unit, about, number, many, between=""):
+        n = int(number) if number else _MANY[many.lower()]
+        # "Three Iranians killed" counts the Iranians; a fourth victim may be someone else's.
+        rough = bool(about or many or re.search(r"\b[A-Z][a-z]+(?:ns?|is?|se)\b", between))
+        if n and n > found.get(unit, (0,))[0]:
+            found[unit] = (n, number or many.lower(), rough)
+    for unit, after, before in _COUNTED:
+        for m in after.finditer(text):
+            add(unit, m[1], m[2], m[3], m[4])
+        for m in before.finditer(text) if before else ():
+            add(unit, m[1], m[2], m[3])
+    for m in _TOLL.finditer(text):
+        if not (found.get("deaths") and int(m[1]) > 1000):    # "kills six more as toll reaches 74,968": six died here
+            add("deaths", "", m[1], "")
+    return found
+
+
 def stated_counts(title):
     """{unit: number} for the casualty figures a headline states ("four crew missing" -> missing 4)."""
-    found = {}
-    for unit, pattern in COUNTS:
-        match = pattern.search(title or "")
-        if match and unit not in found:
-            word = match.group(1).lower()
-            found[unit] = int(word) if word.isdigit() else NUMBER_WORDS[word]
-    return found
+    return {unit: n for unit, (n, words, _) in casualty_figures(title).items() if words.isdigit()}
 
 
 def milestones(members, headline=""):
     """{url: (kind, delta)} for the reports that mark a step in the story.
 
-    first: the earliest report. official: the first primary record. correction: a report that says it corrects or
+    first: the earliest report of this event (an earlier one can be about something else). official: the first primary record. correction: a report that says it corrects or
     retracts. number-change: a stated figure above every earlier one (delta says which). development: another step in the
     story, named in delta (key_events.py). confirmation: the second independent reporting origin. Every other report is an update.
     """
@@ -154,7 +184,9 @@ def milestones(members, headline=""):
     if not ordered:
         return marks
     eligible = []
-    steps = {i: (kind, label) for i, kind, label in developments(ordered, headline) if i and kind != "first"}
+    found = developments(ordered, headline)
+    start = next((i for i, kind, _ in found if kind == "first"), 0)
+    steps = {i: (kind, label) for i, kind, label in found if kind != "first"}
     official_done, confirmed_done = False, False
     for i, m in enumerate(ordered):
         kind, delta = "update", ""
@@ -165,12 +197,12 @@ def milestones(members, headline=""):
                 and m.get("label") not in {"partisan", "state", "analysis", "osint", "social", "official"}):
             eligible.append(m)
             other = len(independent_sources(eligible)) >= 2
-        if i == 0:
+        if i == start:
             kind = "first"
         elif m.get("label") == "official" and not official_done:
             kind, delta = "official", label
         elif CORRECTION.search(m.get("title") or ""):
-            kind = "correction"
+            kind, delta = "correction", label
         elif step == "number-change":
             kind, delta = step, label
         elif other and not confirmed_done:
@@ -200,6 +232,10 @@ def milestone_timeline(event, members):
         musts = {url for url in keep if marks.get(url, ("update",))[0] != "update"}
         last = max(keep, key=lambda u: str(rows.get(u, {}).get("t") or have.get(u, {}).get("t") or ""))
         musts.add(last)
+        if len(musts) > MAX_TIMELINE:      # keep how it began and what is newest
+            when = lambda u: str(rows.get(u, {}).get("t") or have.get(u, {}).get("t") or "")
+            begun = [u for u in musts if marks.get(u, ("",))[0] == "first"][:1]
+            musts = {*begun, *sorted(musts - set(begun), key=when)[len(begun) - MAX_TIMELINE:]}
         fill = [u for u in keep if u not in musts]
         keep = [u for u in keep if u in musts or u in fill[:max(0, MAX_TIMELINE - len(musts))]]
     out = []

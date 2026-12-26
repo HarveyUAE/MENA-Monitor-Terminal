@@ -61,9 +61,10 @@
     }
     all.sort((a, b) => (Number.isNaN(a.ms) - Number.isNaN(b.ms)) || (a.ms - b.ms) || (a.order - b.order));
     if (all.length) {
-      // Exactly one "first": the oldest report. Any later report the collector also marked first is a plain update.
-      all.forEach((e, i) => { if (e.kind === "first" && i) e.kind = "update"; });
-      if (all[0].kind === "update") all[0].kind = "first";
+      // Exactly one "first": the report the collector says began this event (one before it is about something else), or the oldest.
+      const start = Math.max(0, all.findIndex((e) => e.kind === "first"));
+      all.forEach((e, i) => { if (e.kind === "first" && i !== start) e.kind = "update"; });
+      if (all[start].kind === "update") all[start].kind = "first";
     }
     // A step is a report that moved the story on: a higher toll, a denial, an envoy sent. A second newsroom alone moves nothing.
     const moved = (e) => ["development", "number-change", "correction"].includes(e.kind) || (e.kind === "confirmation" && !!e.delta);
@@ -257,7 +258,7 @@
       ? `<div class="rd-toggle" role="group" aria-label="Report list"><button type="button" data-rd-tl="milestones" aria-pressed="true">${steps ? "Key events" : "Key reports"} (${ms})</button>`
         + `<button type="button" data-rd-tl="all" aria-pressed="false">All (${all.length})</button></div>` : "";
     return `<section class="rd-sec rd-timeline rd-coverage" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">${single ? "Report" : "Reports"}</h3>${toggle}</div>`
-      + `${steps ? `<p class="rd-tl-note">Each label says what that headline added to the story. It is not a confirmation.</p>` : ""}`
+      + `${steps ? `<p class="rd-tl-note">Each label says what that headline added to the story. The labels are automatic and can be wrong. They confirm nothing.</p>` : ""}`
       + `${all.length > 7 ? activityHtml(model, h) : ""}<ol class="rd-tl" data-mode="${folded ? "milestones" : "all"}">${items}</ol></section>`;
   }
 
