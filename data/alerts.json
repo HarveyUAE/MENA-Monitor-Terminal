@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-26T16:01:07Z",
+ "generated": "2026-12-26T16:12:48Z",
  "alerts": [
+  {
+   "key": "d893bd294a",
+   "eventId": "d893bd294a",
+   "title": "Russia Strikes Kyiv Post-Truce, Houthis Ramp Up Saudi Attacks",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "SA",
+    "UA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T16:06:41Z",
+   "updated": "2026-12-26T16:06:41Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-26/russia-strikes-kyiv-post-truce-houthis-ramp-up-saudi-attacks"
+  },
+  {
+   "key": "1ce64a4100",
+   "eventId": "1ce64a4100",
+   "title": "Eisenkot: Druze issue in Syria not raised during my U.S. visit, we are committed to the community",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IL",
+    "SY",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T16:06:39Z",
+   "updated": "2026-12-26T16:06:39Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5pSG84NmpmeVlUWmJ1dkR5dWhwdFRJUDZZSVRVYUlTaUpMZnd2NFNCVjBEZGJZMUU5cHd0dmduUFZUZkkzM0dzeVhzbmE3TmRHQnJfbA?oc=5"
+  },
   {
    "key": "19f0ba1530",
    "eventId": "19f0ba1530",
@@ -31,6 +96,36 @@
    "first": "2026-12-26T15:59:51Z",
    "updated": "2026-12-26T15:59:51Z",
    "url": "https://yemenonline.info/middle-east/15014"
+  },
+  {
+   "key": "92db2d12bd",
+   "eventId": "92db2d12bd",
+   "title": "Designing a place to heal: Israeli woman transforming rooms for wounded soldiers",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T15:56:44Z",
+   "updated": "2026-12-26T15:56:44Z",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9sQXdFc0dONkdyYkE4WVFNY09LeXZERlNBS3ByTmJoYzh5YS00Q2ozOGZZYkg5aVVRazJhT1BoMkxERW9SWkdDcGE5b0hoTTVqYXhQNTlBenFNRk1Yd0h4U0M5TGVYZw?oc=5"
   },
   {
    "key": "fc21f52117",
@@ -128,7 +223,7 @@
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-26T11:32:42Z",
-   "updated": "2026-12-26T15:34:18Z",
+   "updated": "2026-12-26T15:40:59Z",
    "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
   {
@@ -508,66 +603,6 @@
    "url": "https://www.jpost.com/middle-east/article-919402"
   },
   {
-   "key": "df001807cb",
-   "eventId": "df001807cb",
-   "title": "Turkey Launches Pair of Kamikaze Drones From Frigate in Coordinated Strike",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T14:06:02Z",
-   "updated": "2026-12-26T14:06:02Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYUNUZ096VGYxQUo3Vks5aUxuUzlnUjJDOHFYWmU5dXJCU3pQV3pabm9MQzd5TkNDZnpRLW5CekNqeDI5S1g5bG1GZEY1R3E2MWFKMHZhdHNzYkRtN2pSZ2lyMVZ0YWNvOTFRS193MnBKNjJnSWxKc3l6SDJhLXJ6MlIwNVNTaDZ0dC15b2R3c2tES3NTanNwbmVlbmI4TXJvWjhIOW5MbUVQS1lRcEJDUGVXcw?oc=5"
-  },
-  {
-   "key": "03d9b05b4a",
-   "eventId": "03d9b05b4a",
-   "title": "Jordan Ranks Sixth Arab and 71st Globally in Aircraft Parts Exports",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "JO"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T14:02:02Z",
-   "updated": "2026-12-26T14:02:02Z",
-   "url": "https://www.jordannews.jo/Section-113/All/Jordan-Ranks-Sixth-Arab-and-71st-Globally-in-Aircraft-Parts-Exports-60489"
-  },
-  {
    "key": "7178f61815",
    "eventId": "7178f61815",
    "title": "Coalition intercepts, destroys cruise missile targeting Riyadh",
@@ -786,36 +821,37 @@
    "url": "https://shafaq.com/en/World/Third-oil-tanker-hit-by-mine-east-of-Hormuz"
   },
   {
-   "key": "1868225598",
-   "eventId": "1868225598",
-   "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+   "key": "204198afdd",
+   "eventId": "204198afdd",
+   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
    "theatre": "redsea",
-   "tag": "Shipping",
+   "tag": "Conflict",
    "countries": [
-    "YE"
+    "YE",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "Yemen Online"
+     "The Jerusalem Post",
+     "Shafaq News"
     ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Yemeni government military sources",
-    "independentCount": 2,
-    "label": "Attributed to Yemeni government military sources, not independently confirmed"
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Houthis",
+    "independentCount": 3,
+    "label": "Attributed to Houthis, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T20:18:51Z",
+   "label": "GCC security",
+   "first": "2026-12-25T15:13:31Z",
    "updated": "2026-12-26T09:44:22Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
+   "url": "https://www.jpost.com/middle-east/article-919365"
   },
   {
    "key": "1438ca2ee5",
@@ -912,36 +948,6 @@
    "first": "2026-12-26T05:25:58Z",
    "updated": "2026-12-26T05:25:58Z",
    "url": "https://english.aawsat.com/node/5356992"
-  },
-  {
-   "key": "e8f4057ffc",
-   "eventId": "e8f4057ffc",
-   "title": "Two tankers hit mines east of Hormuz, Iranian navy says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iranian navy",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T22:26:26Z",
-   "updated": "2026-12-26T05:19:08Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-hit-mines-east-hormuz-iranian-navy-says"
   }
  ]
 }
