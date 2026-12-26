@@ -73,3 +73,51 @@
   html.term.theatre-open #mainc#mainc #todayScen .today-section-head .more { display: none; }
   html.term.theatre-open #mainc#mainc #todayScen .sc-sets { inset-inline-end: 8px; }
 }
+
+/* Phones: folds and short lists (phone-folds.js), then rows that waste a line */
+.pf-btn, .pf-summary { display: none; }
+.pf-more[hidden], html:not([data-density="compact"]) .pf-more { display: none !important; }
+@media print, (min-width: 600px) {
+  .pf-more { display: none !important; }
+}
+@media screen and (max-width: 599px) {
+  html.term[data-density="compact"] #mainc#mainc [data-pf] { position: relative; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > :not([data-pf-head], .pf-btn, .case-estimate) { display: none !important; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] > .ch > :not(:has(h2, #rngNote), h2, .pf-summary),
+  html.term[data-density="compact"] #mainc [data-pf="closed"] [data-png="ranges"] { display: none; }
+  html.term[data-density="compact"] #mainc [data-pf="closed"] .pf-summary { display: inline-flex; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="closed"] { min-block-size: 0; }
+  html.term[data-density="compact"] #mainc#mainc#mainc#mainc#mainc [data-pf] > [data-pf-head] { min-block-size: 44px; margin: 0; padding-inline-end: 48px; display: flex; align-items: center; cursor: pointer; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf] > [data-pf-head].ch { flex-wrap: wrap; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf].bsec { padding-block: 0; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="open"].bsec { padding-block-end: 12px; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf].card.pad { padding-block: 0; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf="open"].card.pad { padding-block-end: 12px; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf].ex-sec { padding-block: 0; }
+  html.term[data-density="compact"] #mainc#mainc#mainc [data-pf].case { padding-block: 0 12px; }
+  html.term[data-density="compact"] .pf-btn { position: absolute; inset: 0 0 auto auto; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; background: none; color: var(--data); cursor: pointer; }
+  html.term[data-density="compact"] .pf-btn::after { content: "\25BE"; font-size: 20px; }
+  html.term[data-density="compact"] .pf-btn[aria-expanded="true"]::after { content: "\25B4"; }
+  html.term[data-density="compact"] #mainc#mainc #osRows[data-pf-list="short"] > :nth-child(n+13),
+  html.term[data-density="compact"] #mainc#mainc #mapList[data-pf-list="short"] > :nth-child(n+9),
+  html.term[data-density="compact"] #mainc#mainc #sitList[data-pf-list="short"] > :nth-child(n+15) { display: none; }
+  html.term[data-density="compact"] .pf-more:not([hidden]) { display: flex; justify-content: center; inline-size: calc(100% - 16px); min-block-size: 44px; margin: 8px; }
+
+  /* Daily brief: the theatre key in two columns */
+  html.term[data-density="compact"] #mainc#mainc #bBody .bt-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+  html.term[data-density="compact"] #mainc#mainc #bBody .bt-key a { white-space: nowrap; }
+  html.term[data-density="compact"] #mainc#mainc #bBody .bt-key .bt-unit { display: none; }
+
+  /* News: the impact line was cut to a few words here; the reader shows it in full */
+  html.term[data-density="compact"] #mainc#mainc #feed .sc-why { display: none; }
+
+  /* Exposure: each filter is one row that scrolls sideways */
+  html.term[data-density="compact"] #mainc#mainc .ex-pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html.term[data-density="compact"] #mainc#mainc .ex-pick > * { flex: none; }
+
+  /* Theatres: type and links share a line; "More" and the channels share a line */
+  html.term[data-density="compact"] #mainc#mainc .thtab .theatre-name { display: block; }
+  html.term[data-density="compact"] #mainc#mainc .thtab tbody th > .mute { display: inline-block; margin-inline-end: 12px; }
+  html.term[data-density="compact"] #mainc#mainc .thtab .theatre-paths { display: inline-flex; margin: 0; }
+  html.term[data-density="compact"] #mainc#mainc#mainc .thtab tr[data-th] > td:last-child { margin-block-start: -40px; margin-inline-start: 64px; min-block-size: 36px; display: flex; align-items: center; justify-content: end; pointer-events: none; }
+}

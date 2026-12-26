@@ -1,112 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T20:21:58Z",
- "expiresAt": "2026-12-24T23:21:58Z",
- "model": "google/gemini-helium",
+ "generatedAt": "2026-12-26T10:31:50Z",
+ "expiresAt": "2026-12-26T13:31:50Z",
+ "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "S-400 move, Tripoli airport reopening and transport pacts test regional ties",
+   "headline": "Regional tensions keep diplomacy and domestic security in focus",
    "what": {
-    "text": "Enab Baladi reported Turkey began giving up its Russian S-400 system to lift US sanctions, while Reuters (via Al-Monitor) reported Libyan authorities reopened Tripoli International Airport after 12 years.",
+    "text": "The Jerusalem Post reported clashes in Beirut on 25 December; Yemen Online reported Araghchi said no serious ceasefire negotiations with the US are under way.",
     "refs": [
      2,
-     3
+     0
     ]
    },
    "why": {
-    "text": "Along with a Turkey-Iraq transport pact reported by Arab News and IraqiNews reporting Syrian Airlines plans Baghdad and Erbil flights, these steps could widen trade and travel links if sustained.",
+    "text": "If tensions persist, Lebanese authorities could face pressure to contain unrest, while the absence of US ceasefire talks could complicate regional de-escalation.",
     "refs": [
-     1,
-     7
+     2,
+     0
     ]
    },
    "watch": {
-    "text": "Watch for any US decision on lifting sanctions linked to Turkey giving up its S-400 system, and whether Libyan authorities sustain reopened operations at Tripoli International Airport.",
+    "text": "A readout from the Iraqi delegation’s Tehran talks, and any Lebanese official response to the Beirut clashes, would test whether diplomacy or security measures follow.",
     "refs": [
-     2,
-     3
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Gulf tanker attacks and Qatar condemnation spotlight oil and LNG transit risks",
+   "headline": "Hormuz shipping risk and LNG disruption expose energy-trade channels",
    "what": {
-    "text": "UKMTO #269 logged a tanker incident 19NM northeast of Khasab, Oman; separately, Gulf Daily News (Bahrain) reported Qatar condemned what it called Iran's targeting of LNG carrier Al Shamal.",
+    "text": "In reports published on 26 December, Anadolu said Iran reported a tanker fire after a mine strike near Hormuz; Arab Times reported Qatar turning to US gas amid LNG export disruption.",
     "refs": [
-     0,
-     8
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If threats persist, after IraqiNews reported a fourth oil tanker attacked off Basra and Shafaq News cited Iran claiming 12 vessels hit mines near Hormuz in 2 days, shippers could curb Gulf oil and LNG transit.",
+    "text": "If tanker incidents persist, shipping disruption could complicate regional energy flows; continued LNG export disruption could reinforce Qatar’s reported turn to US gas.",
     "refs": [
-     4,
-     5
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Watch for follow-up UKMTO notices on incident #269 off Oman and independent verification of Iranian claims, reported by Anadolu Agency, that a tanker caught fire after striking a mine in the Strait of Hormuz.",
+    "text": "Further reports on tanker incidents near Hormuz and any update on Qatar’s US gas sourcing would show whether shipping disruption and the reported supply shift continue.",
     "refs": [
-     6,
-     8
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAyN3YyR0VOMGNEZVNwdVlxR2ZvcEhZYkdDSXhHRmtXcnQ0QzliM1RhWm5wVUQ4ckI2a3RCNVRmWVp2UTZEZ3pwWXZEbjZWbDBYVEd3?oc=5",
-   "title": "Qatar strongly condemns Iran's targeting of Qatari LNG carrier Al Shamal",
-   "publisher": "Gulf Daily News (Bahrain) (via Google News)",
-   "publishedAt": "2026-12-24T20:14:08Z"
+   "url": "https://yemenonline.info/middle-east/15006",
+   "title": "Araghchi: No Serious Ceasefire Negotiations Underway with US",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-26T09:54:55Z"
   },
   {
-   "url": "https://www.iraqinews.com/iraq/syrian-airlines-to-launch-baghdad-and-erbil-flights/",
-   "title": "Syrian Airlines to launch Baghdad and Erbil flights",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-24T20:06:08Z"
-  },
-  {
-   "url": "https://www.al-monitor.com/originals/2026/12/libyan-authorities-reopen-tripoli-international-airport-after-12-years-closure",
-   "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-24T19:46:32Z"
-  },
-  {
-   "url": "https://english.enabbaladi.net/archives/2026/12/turkey-begins-giving-up-russian-s-400-system-to-lift-us-sanctions/",
-   "title": "Turkey Begins Giving Up Russian S-400 System to Lift US Sanctions",
-   "publisher": "Enab Baladi",
-   "publishedAt": "2026-12-24T19:32:08Z"
-  },
-  {
-   "url": "https://shafaq.com/en/World/Iran-12-vessels-hit-mines-near-Hormuz-in-2-days",
-   "title": "Iran: 12 vessels hit mines near Hormuz in 2 days",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-24T19:05:12Z"
-  },
-  {
-   "url": "https://www.iraqinews.com/iraq/fourth-oil-tanker-attacked-off-iraqs-basra-coast/",
-   "title": "Fourth oil tanker attacked off Iraq’s Basra coast",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-24T18:48:46Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-tanker-catches-fire-after-striking-mine-in-strait-of-hormuz/4170361",
-   "title": "Iran says tanker catches fire after striking mine in Strait of Hormuz",
+   "url": "https://www.aa.com.tr/en/middle-east/high-level-iraqi-political-security-delegation-in-tehran-for-talks-on-regional-developments/4171629",
+   "title": "High-level Iraqi political, security delegation in Tehran for talks on regional developments",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-24T18:27:10Z"
+   "publishedAt": "2026-12-26T09:51:17Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZGVoWnFieV9aT0taMU9PRHdnUl96TkZpcEFCaUNCTDlObHJ2TFpva3dIeVBXdFZJYWZCV2NWMWVWcS0zWWdWWG5qYl9Vc3RvNWhOMnpvNFBXUGItbU1tbjM5cEVVZXU0SVl2Qnl3RW9iOFFBR2pUaWhld0VucEt5WUx6cW9aQURmZGxfS2JDNW5LSWZQRC1YS2hmOHFIN2NrZFN0T0xlZk5KNG5rYzZITA?oc=5",
-   "title": "Turkiye and Iraq sign agreement on transport project, ministry says",
-   "publisher": "Arab News (via Google News)",
-   "publishedAt": "2026-12-24T17:38:09Z"
+   "url": "https://www.jpost.com/middle-east/article-919393",
+   "title": "Hezbollah supporters clash with security forces in Beirut following Christmas pause - report",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-26T09:33:29Z"
   },
   {
-   "url": "https://www.ukmto.org/recent-incidents#196978a0-18e1-4505-b734-d237d7ac3cb2",
-   "title": "UKMTO #269 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-24T17:37:29Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-another-oil-tanker-catches-fire-after-striking-mine-near-strait-of-hormuz/4171603",
+   "title": "Iran says another oil tanker catches fire after striking mine near Strait of Hormuz",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-26T09:07:54Z"
+  },
+  {
+   "url": "https://www.arabtimesonline.com/news/qatar-turns-to-us-gas-as-iran-conflict-disrupts-lng-exports/",
+   "title": "Qatar turns to US gas as Iran conflict disrupts LNG exports",
+   "publisher": "Arab Times",
+   "publishedAt": "2026-12-26T06:32:00Z"
   }
  ]
 }

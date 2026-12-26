@@ -111,6 +111,8 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible
     await page.goto(BASE + '#scenarios'); 
+    // On a phone the card starts closed (phone-folds.js).
+    if (mobile) await page.locator('#scHistCard .pf-btn').click();
     await page.locator('#scHistBox svg').first().waitFor();
     const H = await page.evaluate(() => { const c = document.getElementById('scHistCard'); const s = c.querySelector('svg'); return { shown: c.offsetParent !== null, w: s.getBoundingClientRect().width, paths: s.querySelectorAll('path').length }; });
     check(H.shown && H.w > 200 && H.paths >= 2, `${name}: probability-over-time card shown and drawn (${Math.round(H.w)}px, ${H.paths} lines)`);
@@ -182,6 +184,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     if (brentGap !== null) check(brentGap >= 2, `${name}: Brent's quote time is spaced from the price move (${brentGap}px)`);
     check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
+    if (mobile) await page.locator('.card:has(> #ranges) .pf-btn').click();
     await page.locator('#ranges .row').first().waitFor();
     await page.waitForFunction(v => [...document.querySelectorAll('#ranges .row')].some(r => /Brent/.test(r.textContent) && r.textContent.includes(v)), obsValue.toFixed(2));
     check(true, `${name}: scenario ranges Brent "now" is the same figure`);
