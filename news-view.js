@@ -218,7 +218,8 @@
       const feedData = env.getFeed();
       const rows = window.MenaStoryModel.distinct(events, 5).map(c => {
         const x = c.lead;
-        const preview = env.publisherPreview(x) ? feedData.publisherPreviews[x.sourceId][2] : "";
+        const raw = env.publisherPreview(x) ? feedData.publisherPreviews[x.sourceId][2] : "";
+        const preview = window.MenaStorySummary?.publisherText(raw) ?? raw;
         const update = env.reportUpdate(x) && env.approvedNews(x);
         return { key: c.ranked?.eventId || x.url, title: x.title, source: x.source, url: x.url, t: x.t, version: x.sourceVersion,
           text: update?.text || preview || "", kind: update?.kind === "reviewed-claim" ? "Reviewed update" : update ? "Publisher excerpt" : preview ? "Publisher preview" : "Headline" };

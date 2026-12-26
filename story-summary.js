@@ -40,6 +40,21 @@
       .catch(() => doc);
     return pending;
   }
+  // Some feeds remove an opening bracket and leave the live-blog invitation attached
+  // to otherwise useful reporting. Only cut at an explicit closing delimiter.
+  function publisherText(value) {
+    if (typeof value !== "string") return "";
+    const text=value.trim();
+    if (!/^(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(text)) return text;
+    const end=text.indexOf("]");
+    const body=end>=0 && end<220 ? text.slice(end+1).trim() : "";
+    return body.length>=40 ? body : "";
+  }
+  function cleanStory(story) {
+    if (!story || story.kind==="reviewed") return story;
+    const text=publisherText(story.text);
+    return !text ? null : text===story.text ? story : {...story,text};
+  }
   const usable = story => story && typeof story.text==="string" && story.text.trim().length>=40 &&
     story.text.length<=600 && https(story.url) && typeof story.publisher==="string";
   // Each refresh replaces the snapshot. Index it once for all visible cards.
@@ -66,14 +81,13 @@
       window.MenaWireClusters?.summaryMatches(title, text, reportTitle) ?? true;
     const matches = (story,row) => story?.url===row.url && usable(story) &&
       (!story.title || !row.title || headline(story.title)===headline(row.title)) &&
-      aligned(row.title,story.text) && aligned(lead?.title,story.text,row.title || "") &&
-      !/^follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(story.text.trim());
+      aligned(row.title,story.text) && aligned(lead?.title,story.text,row.title || "");
     const shares = row => row.url===lead?.url || !lead?.claimRole && !row.claimRole;
     // Prefer the selected report even when another outlet supplied the event summary.
-    const preferred = [...keys].map(key=>data.stories[key]);
+    const preferred = [...keys].map(key=>cleanStory(data.stories[key]));
     if (lead?.url) {
       const direct=preferred.find(story=>matches(story,lead)) ||
-        byUrl(data,lead.url).find(story=>matches(story,lead));
+        byUrl(data,lead.url).map(cleanStory).find(story=>matches(story,lead));
       if(direct)return direct;
     }
     // The event's own summary was checked against the event's headline, so it fits only a report that carries that headline's claim.
@@ -81,13 +95,13 @@
     const eventMatch=lead?.claimRole ? null : preferred.find(included);
     if(eventMatch)return eventMatch;
     for(const row of reports.filter(shares)){
-      const match=byUrl(data,row.url).find(story=>matches(story,row));
+      const match=byUrl(data,row.url).map(cleanStory).find(story=>matches(story,row));
       if(match)return match;
     }
     return null;
   }
   const peek = () => doc;
-  window.MenaStorySummary = {load, forRows, peek};
+  window.MenaStorySummary = {load, forRows, peek, publisherText, cleanStory};
   // A refreshed wire may bring new summaries; the first feed update at start-up reuses the load already under way.
   document.addEventListener("mena:feed-updated", () => load(Date.now()-loadedAt > 60e3));
   // Start early so the news cards have their summaries when the News view first draws.

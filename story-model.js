@@ -69,8 +69,9 @@
     function previewText(row){
       if(!row?.sourceId||row.approvedUpdate||!E.safeUrl(row.url))return "";
       const preview=E.siteFeed?.publisherPreviews?.[row.sourceId];
+      const text=window.MenaStorySummary?.publisherText(preview?.[2]) ?? preview?.[2];
       return preview&&preview[0]===row.sourceVersion&&preview[1]===row.title&&typeof preview[2]==="string"&&
-        (window.MenaWireClusters?.summaryMatches(row.title,preview[2])??true)?E.tidyText(preview[2]):"";
+        (window.MenaWireClusters?.summaryMatches(row.title,text)??true)?E.tidyText(text):"";
     }
     function storyModel(c,{summary=true,reader=false}={}){
       const x=c.lead,r=c.ranked,th=r?.theatre&&E.TM[r.theatre]?r.theatre:x.theatre;
@@ -96,9 +97,10 @@
         else{
           const story=!E.siteFeed?.curatedOnly?window.MenaStorySummary?.forRows(c.items,x):null;
           const preview=story?"":previewText(x);
+          const kept=window.MenaStorySummary?.cleanStory(c.kept?.summary);
           if(story)text={text:E.tidyText(story.text),by:story.publisher+(story.note?` (${story.note})`:""),kind:"publisher"};
           else if(preview)text={text:preview,by:E.outletName(x),kind:"preview"};
-          else if(c.kept?.summary)text={text:E.tidyText(c.kept.summary.text),by:c.kept.summary.publisher,kind:"publisher"};
+          else if(kept)text={text:E.tidyText(kept.text),by:kept.publisher,kind:"publisher"};
         }
       }
       const countries=(r?.impact?.countries||r?.countries||[...new Set(c.items.flatMap(E.wireCountries))]).filter(id=>E.CNAME[id]);

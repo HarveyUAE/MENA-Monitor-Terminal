@@ -204,7 +204,7 @@
         sourceName:lead.source,
         // One AI-drafted line on why the story matters (scripts/story_notes.py), labelled.
         note, significance: note?.why || "",
-        summary: window.MenaStorySummary?.forRows(group.items, lead) || group.kept?.summary || null, kept: group.kept,
+        summary: window.MenaStorySummary?.forRows(group.items, lead) || window.MenaStorySummary?.cleanStory(group.kept?.summary) || null, kept: group.kept,
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
         development:group.development,
@@ -395,6 +395,7 @@
       const box=document.createElement("textarea");
       let text=String(raw ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ");
       box.innerHTML=text; text=box.value.replace(/\s+/g," ").trim();
+      text=window.MenaStorySummary?.publisherText(text) ?? text;
       const seen=new Set(), parts=[];
       for (const sentence of text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'\u201c])/)) {
         const key=sentence.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
@@ -499,8 +500,8 @@
         stamped?`<time datetime="${esc(stamped)}" title="${esc(time(stamped,lead?.precision))}">${esc(lead?.precision==="day"?time(stamped,"day"):relative(stamped))}</time>`:(model.clocks||""),
         latest?`<span>Updated <time datetime="${esc(last)}" title="${esc(time(last,"minute"))}">${esc(relative(last))}</time></span>`:"",
         openUrl?"":'<span class="event-nolink">No source link</span>',model.kept?'<span>Saved copy, no longer updated</span>':model.archived?"<span>Archived</span>":""].filter(Boolean).join("");
-      const sections=[["rdBrief","Brief"],...(model.sources.length?[["rdTlH",model.sources.length>1?`Reports (${model.sources.length})`:"Report"]]:[]),
-        ["rdWhyH","Impact"],["rdRelH","Related"]];
+      const sections=[["rdBrief","Brief"],["rdWhyH","Impact"],...(model.sources.length?[["rdTlH",model.sources.length>1?`Reports (${model.sources.length})`:"Report"]]:[]),
+        ["rdRelH","Related"]];
       const jumps=sections.map(([id,text])=>`<button type="button" data-rd-jump="${id}"${panel&&id==="rdBrief"?' aria-current="location"':""}>${text}</button>`).join("");
       host.body.innerHTML=`<article class="rd story-view${panel?"":" card event-paper"}" data-reader="${panel?"panel":"page"}">
         <nav class="rd-jumps" aria-label="Story sections">${jumps}</nav>
@@ -515,11 +516,9 @@
           ${changes}
           ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
+        ${SR.keyEventsHtml(model,h)}
         ${significance}
         ${inputs}
-        ${window.MenaStoryReader.timelineHtml(model,h)}
-        ${renderIncidents(model.incidents)}
-        ${SR.regionalHtml ? SR.regionalHtml(model,h) : ""}
         <section class="rd-sec rd-why" aria-labelledby="rdWhyH"><div class="rd-sec-head"><${hl} id="rdWhyH">Impact</${hl}></div>
           ${window.MenaStoryReader.impactHtml(model,h,names)}
           ${consequences}
@@ -527,6 +526,9 @@
           <div id="eventScenarioFallback" class="event-scn" hidden>${model.context || ""}</div>
           <div id="eventMarket" class="event-market"></div>
         </section>
+        ${window.MenaStoryReader.timelineHtml(model,h)}
+        ${renderIncidents(model.incidents)}
+        ${SR.regionalHtml ? SR.regionalHtml(model,h) : ""}
         <section class="rd-sec rd-related" aria-labelledby="rdRelH"><div class="rd-sec-head"><${hl} id="rdRelH">Related</${hl}></div>
           ${model.background||""}
           <div id="eventRelated">${renderRelated(model)}</div>
@@ -819,6 +821,7 @@
         if (!target || !jump.closest(".rd")?.contains(target)) return;
         const details=target.closest(".rd-more-detail, .rd-evidence");
         if (details) details.open=true;
+        if (target.id==="rdTlH") target.closest(".rd-coverage")?.querySelector('[data-rd-tl="all"]')?.click();
         target.tabIndex=-1;
         target.focus({preventScroll:true});
         target.scrollIntoView({block:"start"});

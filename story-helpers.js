@@ -11,7 +11,9 @@
       if(!row?.sourceId||row.approvedUpdate||!E.safeUrl(row.url))return "";
       const preview=E.siteFeed?.publisherPreviews?.[row.sourceId];
       if(!preview||preview[0]!==row.sourceVersion||preview[1]!==row.title||typeof preview[2]!=="string")return "";
-      return `<p class="s publisher-preview"><strong>Publisher preview</strong> · ${E.esc(E.tidyText(preview[2]))}</p>`;
+      const text=window.MenaStorySummary?.publisherText(preview[2]) ?? preview[2];
+      if(!text)return "";
+      return `<p class="s publisher-preview"><strong>Publisher preview</strong> · ${E.esc(E.tidyText(text))}</p>`;
     }
     function newsUpdate(item,withSource=true,fallback="Headline only"){
       const update=E.approvedNews(item);

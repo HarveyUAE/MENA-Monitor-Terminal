@@ -47,9 +47,10 @@ try {
       items:[...items, ...publisherRows], curatedOnly:false, checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(),
     }}));
     // One publisher summary for the wheat story, attached to its lead report (data/summaries.json).
+    await page.route("**/data/news.json", route=>route.fulfill({status:404,body:""}));
     const summaryText = "Morocco signed an agreement with Jordan on Tuesday to import wheat under a new trade framework.";
     await page.route("**/data/summaries.json", route=>route.fulfill({json:{version:1, updated:now.toISOString(), pages:{},
-      stories:{wheat:{text:summaryText, kind:"publisher", publisher:"BBC News", url:"https://example.test/report-0", title:titles[0]}}}}));
+      stories:{wheat:{text:" [ Editor’s Note: Follow Khaleej Times live blog for updates] "+summaryText, kind:"publisher", publisher:"BBC News", url:"https://example.test/report-0", title:titles[0]}}}}));
     await page.goto(new URL("#wires",base).href);
     const warning=page.locator('[data-view="wires"] [data-wire-state]');
     await warning.filter({hasText:"Updated"}).waitFor({timeout:5000});
@@ -112,15 +113,16 @@ try {
     await page.keyboard.press("Escape");
     assert.equal(await reader.locator("details.event-more").evaluate(el=>el.open),false);
     assert(await reader.isVisible());
-    // Reading order, headline down: what happened, who reported it, what it affects, related stories; the method is folded last.
+    // Reading order, headline down: what happened, what it affects, who reported it, related stories; the method is folded last.
     const order = await reader.locator(".rd-sec-head > :is(h2, h3)").allTextContents();
-    assert.deepEqual(order,["Reports","Impact","Related"]);
+    assert.deepEqual(order,["Impact","Reports","Related"]);
     assert.equal(await reader.locator("details.rd-evidence").evaluate(el=>el.open),false);
     // The summary is on the first screen, on a phone too.
     await reader.locator('.rd-jumps [data-rd-jump="rdBrief"]').click();
     const first=await reader.locator(".rd-what .story-summary").boundingBox();
     assert(first.y+first.height<850*.75,`summary ends at ${first.y+first.height} of 850`);
     await reader.locator(".rd-what .story-summary").filter({hasText:summaryText}).waitFor();
+    assert.doesNotMatch(await reader.locator(".rd-what").innerText(), /live blog/i);
     assert.match(await reader.locator(".rd-what .story-attribution").textContent(),/Summary by BBC News/);
     assert.equal(await reader.getByText("Headline only",{exact:true}).count(),0);
     assert.equal(await page.locator("#drawer[open]").count(),0, "no drawer");

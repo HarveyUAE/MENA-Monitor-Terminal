@@ -288,3 +288,26 @@ def test_an_odd_date_does_not_stop_the_run():
         row = {"title": "Oil tanker attacked off Basra", "t": t, "_ts": now - timedelta(hours=9), "url": "https://e.test/1", "source": "Paper", "label": "wire", "grade": "A1", "severity": 4,
                "theatre": "gulf", "tag": "Security", "eventKey": "x", "countries": ["IQ"]}
         assert F.build_events([{"members": [row], "identity": None}], now)
+
+
+def test_distinct_targets_do_not_refresh_or_corroborate_a_claim():
+    lead = "Iran-backed Iraqi militia says it struck U.S. base in Kuwait"
+    first = "Kataib Hezbollah claims US base attack in Kuwait"
+    repeat = "Kataib Hezbollah Claims Attack On US Base In Kuwait"
+    threat = "Iraqi pro-Iran militia Kataeb Hezbollah threatens US embassy, Washington-backed prime minister"
+    reports = rows(first, repeat, threat)
+    assert added(first, repeat, threat, headline=lead) == []
+    assert F.new_fact_at(reports, lead) == reports[0]["t"]
+    assert C.role(lead, threat) == "related"
+    assert not C.tells(lead, threat, threat)
+    for report in reports:
+        report.update(story="shared", countries=["IQ"], theatre="iraq", entities=["Kataib Hezbollah"])
+    F.cluster_events(reports)
+    assert reports[0]["eventKey"] == reports[1]["eventKey"] != reports[2]["eventKey"]
+    assert added(first, "Kataib Hezbollah threatens another strike on US base in Kuwait", headline=lead) == [(1, "Warning or threat")]
+    assert not F.conflict(first, "US embassy says attack hit American base in Kuwait")
+    assert not K.steps("Iran claims US attacked base in Kuwait").get("claimed")
+    assert "claimed" not in K.steps("Police probe claims US base attack was staged")
+    assert "claimed" not in K.steps("Iran claims US base attack killed 2 people")
+    assert "claimed" not in K.steps("Police probe claims US base attack in Kuwait")
+    assert "claimed" in K.steps(first)
