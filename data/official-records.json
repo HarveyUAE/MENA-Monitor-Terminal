@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T13:49:26Z",
+ "generatedAt": "2026-12-26T22:29:38Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-26T13:49:26Z",
+    "checkedAt": "2026-12-26T22:29:38Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-26T13:49:26Z",
+    "checkedAt": "2026-12-26T22:29:38Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-26T13:49:26Z",
+    "checkedAt": "2026-12-26T22:29:38Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-23T00:00:00Z"
@@ -39,7 +39,7 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-26T13:49:26Z",
+    "checkedAt": "2026-12-26T22:29:38Z",
     "total": 1008,
     "regional": 442,
     "publishedAt": "2026-12-26T00:00:05Z"
@@ -49,19 +49,9 @@
     "name": "EU sanctions laws (Official Journal)",
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
-    "ok": false,
-    "checkedAt": "2026-12-26T13:49:26Z",
-    "laws": 21,
-    "unread": [
-     {
-      "celex": "32026R2836",
-      "title": "Council Implementing Regulation (EU) 2026/2836 of 18 December 2026 implementing Regulation (EU) 2024/287 concerning restrictive measures in view of the situation in Guatemala"
-     },
-     {
-      "celex": "32026R2841",
-      "title": "Council Implementing Regulation (EU) 2026/2841 of 18 December 2026 implementing Regulation (EU) 2024/2642 concerning restrictive measures in view of Russia’s destabilising activities"
-     }
-    ]
+    "ok": true,
+    "checkedAt": "2026-12-26T22:29:38Z",
+    "laws": 19
    }
   },
   "groups": [
@@ -1082,9 +1072,9 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-26T13:49:26Z",
-  "asOf": "2026-12-25T15:35:00Z",
-  "read": 407,
+  "checkedAt": "2026-12-26T22:29:38Z",
+  "asOf": "2026-12-26T15:15:00Z",
+  "read": 404,
   "items": [
    {
     "id": "HYDROPAC 3837/2026",
@@ -1182,19 +1172,6 @@
      38.914
     ],
     "text": "RED SEA.\nSAUDI ARABIA.\nHAZARDOUS OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE IN AREA BOUND BY\n21-31.95N 038-54.85E, 21-29.50N 038-47.80E,\n21-19.60N 038-51.70E, 21-21.60N 038-57.50E,\n21-23.45N 038-58.20E."
-   },
-   {
-    "id": "HYDROLANT 2579/2026",
-    "area": "maghreb",
-    "areaName": "North African coast",
-    "kind": "hazard",
-    "issuedAt": "2026-12-23T21:53:00Z",
-    "until": "2026-12-26T21:53:00Z",
-    "at": [
-     33.758,
-     -7.553
-    ],
-    "text": "NORTH ATLANTIC.\nMOROCCO.\n1. DERELICT VESSEL PARTIALLY SUBMERGED AND\n   ADRIFT IN 33-45.47N 007-33.17W AT 231500Z DEC.\n   REPORTS TO NAVAREA II,\n   EMAIL: COORD.NAVAREA2@SHOM.FR.\n2. CANCEL THIS MSG 262153Z DEC 26."
    },
    {
     "id": "HYDROPAC 3821/2026",
