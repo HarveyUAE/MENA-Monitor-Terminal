@@ -7271,6 +7271,7 @@ html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
 .tp-head { flex: none; padding: 8px 12px 0; border-bottom: 1px solid var(--line); background: var(--panel2); }
 .tp-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 html.term .theatre-panel h2 { margin: 0; font: 600 20px/1.2 var(--font-reading); color: var(--ink); }
+.tp-badge { flex: none; }
 .tp-actions { display: flex; flex: none; gap: 2px; }
 .tp-actions :is(a, button) { display: grid; place-items: center; inline-size: 30px; block-size: 30px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); font-size: 16px; text-decoration: none; cursor: pointer; }
 .tp-actions :is(a, button):hover { background: color-mix(in srgb, var(--data) 14%, transparent); color: var(--data); }
