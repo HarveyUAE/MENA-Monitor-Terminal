@@ -34,12 +34,14 @@ test("a new pull request calls nobody", () => {
   assert.ok(!/^  (?:pull_request|push|schedule|workflow_dispatch)/m.test(workflow));
 });
 
-test("ten answers a day, counted from what this workflow posted", () => {
-  const by = (login, body) => ({user: {login}, body}), bot = by("github-actions[bot]", "**From ChatGPT** on `a`");
-  const others = [by(owner, "**From ChatGPT**"), by("github-actions[bot]", "ChatGPT is not connected yet.")];
-  assert.deepEqual(allowed(["chatgpt", "claude"], [...Array(8).fill(bot), ...others]), ["chatgpt", "claude"]);
-  assert.deepEqual(allowed(["chatgpt", "claude"], Array(9).fill(bot)), ["chatgpt"]);
-  assert.deepEqual(allowed(["chatgpt"], Array(12).fill(bot)), []);
+test("ten answers a day, counted from what the owner asked for before this comment", () => {
+  const asks = (n, body = "/chatgpt look", login = owner) => Array.from({length: n}, (_, i) => ({id: i + 1, user: {login}, body}));
+  const who = ["chatgpt", "claude"];
+  assert.deepEqual(allowed(who, 50, [...asks(8), ...asks(5, "no command"), ...asks(5, "/both", "stranger")], owner), who);
+  assert.deepEqual(allowed(who, 50, asks(9), owner), ["chatgpt"]);
+  assert.deepEqual(allowed(["chatgpt"], 50, asks(5, "/both"), owner), []);
+  const burst = asks(20, "/both");   // all sent before the first answer appears
+  assert.equal(burst.reduce((sum, row) => sum + allowed(who, row.id, burst, owner).length, 0), 10);
 });
 
 test("text by strangers never reaches a model", () => {

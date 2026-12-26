@@ -34,10 +34,11 @@ export function decide(event, { owner, repo, pull }) {
   return here ? { ...about, ...asked } : { ...about, who: [], ask: "", refused: "I only read branches in this repository, not forks." };
 }
 
-/** How many of the asked AIs may still answer today, from the comments this workflow has posted since midnight UTC. */
-export function allowed(who, comments, limit = A_DAY) {
-  const used = comments.filter(row => row.user?.login === BOT && /^\*\*From (?:ChatGPT|Claude)\*\*/.test(row.body ?? "")).length;
-  return who.slice(0, Math.max(0, limit - used));
+/** Which of the asked AIs may still answer today. It counts what the owner asked for in earlier comments (a lower id), not what was
+ *  answered, so commands sent together cannot all see an empty count, and an answer that was paid for but never posted still counts. */
+export function allowed(who, id, comments, owner, limit = A_DAY) {
+  const asked = comments.filter(row => row.user?.login === owner && row.id < id).reduce((sum, row) => sum + (command(row.body)?.who.length ?? 0), 0);
+  return who.slice(0, Math.max(0, limit - asked));
 }
 
 /** What the owner, either AI and this workflow wrote, oldest first. Anyone can comment on a public repository; the rest is left out. */
@@ -131,7 +132,7 @@ async function route(folder) {
   }
   if (!connected.length) return;
   const today = `${new Date().toISOString().slice(0, 10)}T00:00:00Z`;
-  const ready = allowed(connected, await every("issues/comments", `since=${today}&`));
+  const ready = allowed(connected, event.comment.id, (await every("issues/comments", `since=${today}&`)).filter(row => row.created_at >= today), owner);
   if (ready.length < connected.length) await say(plan.number, `The limit of ${A_DAY} answers a day is reached. It starts again at 04:00 Dubai time.`);
   if (!ready.length) return;
   await github(`issues/comments/${event.comment.id}/reactions`, { content: "eyes" }).catch(() => {});
