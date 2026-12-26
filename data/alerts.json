@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T23:16:01Z",
+ "generated": "2026-12-26T23:31:03Z",
  "alerts": [
   {
    "key": "244e2b89fe",
@@ -226,6 +226,42 @@
    "url": "https://www.naharnet.com/stories/en/324669-israeli-officer-says-dohet-al-hoss-strike-not-linked-to-lebanese-politics"
   },
   {
+   "key": "601d1e50f2",
+   "eventId": "601d1e50f2",
+   "title": "Iraq's Kataib Hezbollah warns residents near US embassy to move away",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "US",
+    "IR",
+    "AE",
+    "EG",
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Haaretz"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T07:36:41Z",
+   "updated": "2026-12-26T22:42:13Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-move-away"
+  },
+  {
    "key": "1e88df3ee8",
    "eventId": "1e88df3ee8",
    "title": "Report: US knew of Lebanon strike in advance, did not object",
@@ -380,36 +416,6 @@
    "url": "https://gcaptain.com/iran-designates-australian-navy-as-terrorist-organization/"
   },
   {
-   "key": "4d1638a478",
-   "eventId": "4d1638a478",
-   "title": "Thousands rally in Tel Aviv against Israel's new govt",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al-Monitor"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T21:30:27Z",
-   "updated": "2026-12-26T21:54:34Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/thousands-rally-tel-aviv-against-israels-new-govt"
-  },
-  {
    "key": "c2d831bd98",
    "eventId": "c2d831bd98",
    "title": "U.S. urges halt to Sudan border attacks, warns neighbours against backing war",
@@ -534,7 +540,7 @@
    "url": "https://www.france24.com/en/middle-east/20261226-hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-protests"
   },
   {
-   "key": "d6809161cb",
+   "key": "855ffc7382",
    "eventId": "855ffc7382",
    "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
    "theatre": "redsea",
@@ -566,7 +572,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T03:20:44Z",
+   "first": "2026-12-26T11:32:42Z",
    "updated": "2026-12-26T20:43:50Z",
    "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
@@ -602,41 +608,42 @@
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-26/ty-article/.premium/idf-targets-hezbollahs-military-chief-deep-inside-lebanon/000001a2-b3ef-dcd0-adbf-bffff49c0000"
   },
   {
-   "key": "aca594ab42",
+   "key": "b81a60de74",
    "eventId": "0c5d323891",
-   "title": "Iran-backed Iraqi group Kataeb Hezbollah claims responsibility for Kuwait attack",
-   "theatre": "iraq",
+   "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "KW",
     "IQ",
     "IR",
-    "US",
     "AE",
-    "BH"
+    "BH",
+    "US"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 10,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Haaretz"
+     "IraqiNews",
+     "Yemen Online"
     ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 10,
-    "reactions": 10,
+    "outlets": 6,
+    "origins": 0,
+    "speaker": "Iran-backed Kataib Hezbollah",
+    "independentCount": 6,
+    "reactions": 11,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
-   "reason": "severity",
+   "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-25T22:36:22Z",
+   "first": "2026-12-25T21:18:02Z",
    "updated": "2026-12-26T19:34:25Z",
-   "url": "https://gulfnews.com/world/mena/iran-backed-iraqi-group-kataeb-hezbollah-claims-responsibility-for-kuwait-attack-1.500796297"
+   "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
   },
   {
    "key": "bcc6f90e18",
