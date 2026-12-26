@@ -133,7 +133,7 @@
         }).join("");
         return `<li><div class="ex-case"><span class="ex-bar" style="--w:${Math.max(0, Math.min(100, c.prob || 0))}%"></span><b>${esc(c.name)}</b> <span class="n">${esc(c.prob)}%</span> ${dTxt}</div>${cells}</li>`;
       }).join("");
-      return `<div class="ex-set"><h4>${esc(set.title || set.id)} <span class="mute">${esc(set.horizon || "")}</span> ${prov(set.asOf, "scenarios")}</h4><ol class="ex-cases">${rows}</ol></div>`;
+      return `<div class="ex-set"><h4>${esc(set.title || set.id)} <span class="mute">${esc([set.horizon, window.scenarioCondition?.(set)].filter(Boolean).join(" · "))}</span> ${prov(set.asOf, "scenarios")}</h4><ol class="ex-cases">${rows}</ol></div>`;
     }).join("");
     return `<section class="ex-sec" data-desk="scenarios" data-prov="automated"><h3>Scenario impacts, region-wide</h3>
       <p class="ex-note">Written for the region, so the text is the same whichever countries you select. Passages that mention a selected country are marked. Showing ${sel.sectors.length ? esc(sel.sectors.join(", ")) : "all sectors"}. These describe what each case would do. They are not forecasts.</p>${html}</section>`;

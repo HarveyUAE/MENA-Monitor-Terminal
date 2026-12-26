@@ -170,7 +170,59 @@
     }
     return {deskDb, editorialKeep, isLiveBlogReport, retainNews, publicReviewStatus, readPublishedWire, preferPublishedNews, canonicalWireUrl, wireClaims, withWireBrief,withTopBrief, withAiBrief, publisherTag};
   }
-  const api={create};
+  // Older editions have no case IDs. Bind odds to a named case in the same clause.
+  // A figure for physical throughput elsewhere in the paragraph is not a forecast.
+  const redSeaCases=["Red Sea export crisis","Saudi–Houthi truce","Contained attrition"];
+  function quotesCase(text,name){
+    if(typeof text!=="string"||typeof name!=="string"||!name.trim())return false;
+    const normal=s=>s.toLowerCase().replace(/[–—-]/g," ").replace(/\s+/g," ");
+    const key=normal(name).trim();
+    return normal(text).split(/[;!?]|\.(?=\s|$)/).some(clause=>{
+      const i=clause.indexOf(key);
+      if(i<0 || /\w/.test(clause.charAt(i-1)) || /\w/.test(clause.charAt(i+key.length)))return false;
+      const before=clause.slice(0,i), after=clause.slice(i+key.length);
+      if(/\b(?:100|\d{1,2})(?:\.\d+)?\s*(?:%|per\s*cent\b)\s+(?:chance|probability|likelihood|odds) (?:of|that) (?:a |an |the )?$/.test(before))return true;
+      const odds=after.match(/\b(?:100|\d{1,2})(?:\.\d+)?\s*(?:%|per\s*cent\b)/);
+      if(!odds)return false;
+      const link=after.slice(0,odds.index).trim();
+      if(/^(?:scenario )?(?:,? ?at(?: a)?|is|remains at|stands at|rises to|falls to|moves to|:|\()?$/.test(link))return true;
+      return link.length<100 && /(?:\(|\bat(?: a)?)$/.test(link) &&
+        /\b(?:chance|odds|likely|unlikely|probable|probability|likeliest|persists)\b/.test(link);
+    });
+  }
+  // Legacy (s: [...]) annotations refer to intermediate points, not published source IDs.
+  function prepareBrief(b){
+    const clean=t=>String(t||"").replace(/\(\s*s\s*:\s*\[[^\]]*\]\s*\)/gi,"").trim();
+    const qualify=t=>{
+      if(typeof t!=="string" || /\bIran(?:['’]s)? (?:base case|(?:armed )?stalemate)\b/i.test(t))return t;
+      return t.split(/(?<=[.!?])(?=\s)/).map(line=>{
+        if(!redSeaCases.some(name=>quotesCase(line,name)))return line;
+        return line.replace(/^(\s*)(There|An?|Under|The)?\b/,(_,space,first)=>space+"Assuming the Iran base case, "+(first||"").toLowerCase());
+      }).join("");
+    };
+    const copy={...b};
+    for(const key of ["watch","questions"])if(Array.isArray(b[key]))copy[key]=b[key].map(clean);
+    for(const key of ["title","bottomLine","onePara","change"])if(b[key])copy[key]=qualify(b[key]);
+    if(Array.isArray(b.keyJudgments))copy.keyJudgments=b.keyJudgments.map(j=>({...j,t:qualify(j.t)}));
+    return copy;
+  }
+  // Short-lived reading queue only. Never change country grades or fire a rule notification.
+  function pendingReports(events,now=Date.now()){
+    const seen=new Set(), out=[];
+    for(const e of Array.isArray(events)?events:[]){
+      const at=Date.parse(e?.newFactAt||e?.first), proof=e?.evidence;
+      if(!Number.isFinite(at)||at>now||now-at>=6*3600000||!e.title||!e.eventId||
+         e.digestEligible!==true||!(e.severity>=4)||!proof||proof.official||proof.partisanOnly||
+         !["claimed","attributed","single","unconfirmed"].includes(proof.status))continue;
+      const key=e.incidentKey||e.eventId;
+      if(seen.has(key))continue;
+      seen.add(key);
+      out.push({event:e,expires:at+6*3600000});
+      if(out.length===3)break;
+    }
+    return out;
+  }
+  const api={create,prepareBrief,quotesCase,pendingReports};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaSiteData=api;
 })(typeof window!=="undefined"?window:null);

@@ -27,7 +27,7 @@ SENTENCE = re.compile(r"[^.!?]*(?:[.!?]+|$)")
 # The site's scale (index.html WEP): the first band whose floor the probability reaches.
 BANDS = [(95, "almost certain"), (80, "very likely"), (55, "likely"), (45, "roughly even chance"),
          (20, "unlikely"), (5, "very unlikely"), (1, "almost no chance")]
-SKIP_KEYS = {"sources", "url", "urls", "src", "refs", "s", "leadRefs", "aiModel", "generatedAt", "date", "automatedNote"}
+SKIP_KEYS = {"evidence", "scenario", "sources", "url", "urls", "src", "refs", "s", "leadRefs", "aiModel", "generatedAt", "date", "automatedNote"}
 PORTWATCH_AGE = timedelta(days=21)
 
 
@@ -47,7 +47,8 @@ def cases(scenario_rows):
         for case in body.get("cases") or []:
             if isinstance(case, dict) and case.get("name") and isinstance(case.get("prob"), (int, float)):
                 past = {p.get(case.get("id")) for p in history} - {None}
-                out.append({"name": case["name"], "prob": case["prob"], "past": past | {case["prob"]},
+                out.append({"set": row[0], "case": case.get("id"), "assessedAt": body.get("assessedAt"),
+                            "name": case["name"], "prob": case["prob"], "past": past | {case["prob"]},
                             "pattern": re.compile(r"\b" + re.escape(case["name"]).replace(r"\ ", r"[\s-]+")
                                                   .replace(r"\-", r"[\s-]") + r"\b", re.I)})
     return out
@@ -60,6 +61,9 @@ def _tied(sentence, known):
         return []
     pairs = []
     for m in PERCENT.finditer(sentence):
+        # An operational movement can equal a historic forecast by coincidence.
+        if re.search(r"\b(?:by|fell to|cut to|rose to|down|up)\s*$", sentence[:m.start()], re.I):
+            continue
         _, case = min(named, key=lambda n: abs(n[0] - m.start()))
         if float(m.group(1)) in case["past"]:
             pairs.append((case, m))
@@ -199,6 +203,20 @@ def sync_odds(edition, scenario_rows):
     if moved and isinstance(synced.get("change"), str):
         # "The baseline scenario remains unchanged" was true of the odds the brief was drafted with, not of these.
         synced["change"] = "".join(s for s in SENTENCE.findall(synced["change"]) if not UNCHANGED.search(s)).strip()
+    # Carry case identity and vintage alongside the quote. Never infer it from a number alone.
+    for judgment in synced.get("keyJudgments") or []:
+        if not isinstance(judgment, dict):
+            continue
+        text = judgment.get("t") or ""
+        matched = [c for sentence in SENTENCE.findall(text) for c, _ in _tied(sentence, known)]
+        if len(matched) == 1 and matched[0]["case"] and matched[0]["assessedAt"]:
+            ref = {key: matched[0][key] for key in ("set", "case", "assessedAt")}
+            if judgment.get("scenario") != ref:
+                judgment["scenario"] = ref
+                total += 1
+            if ref["set"] == "redsea" and not re.search(r"Iran(?:[’']s)? (?:base case|(?:armed )?stalemate)", text, re.I):
+                judgment["t"] = "Assuming the Iran base case, " + re.sub("^There ", "there ", text)
+                total += 1
     if total:
         edition.clear()
         edition.update(synced)

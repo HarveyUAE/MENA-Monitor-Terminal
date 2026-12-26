@@ -136,3 +136,16 @@ def test_an_unchanged_scenario_line_goes_when_the_odds_move():
     small = {**edition(), "change": line}
     B.sync_odds(small, scenarios(base=47, esc=37))
     assert small["change"] == line
+
+
+def test_conditional_odds_keep_identity_across_sync_and_ignore_operational_numbers():
+    rows = [["redsea", {"assessedAt": "2026-12-26T09:46Z", "history": [{"p": {"esc": 52}}],
+                        "cases": [{"id": "esc", "name": "Red Sea export crisis", "prob": 55}]}]]
+    impact = "A Red Sea export crisis could cut traffic by 52%."
+    brief = {"keyJudgments": [{"t": "There is a Red Sea export crisis chance at 52 per cent."}, {"t": impact}]}
+    B.sync_odds(brief, rows)
+    forecast, other = brief["keyJudgments"]
+    assert forecast["scenario"] == {"set": "redsea", "case": "esc", "assessedAt": rows[0][1]["assessedAt"]}
+    assert "Iran base case" in forecast["t"] and "55 per cent" in forecast["t"]
+    assert other == {"t": impact}
+    assert B.sync_odds(brief, rows) == 0

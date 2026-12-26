@@ -17,7 +17,9 @@ A set that breaks a rule is shown as not reviewed this run, with the reason.
 """
 import argparse
 import json
+import re
 import sys
+from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
 
@@ -39,6 +41,20 @@ SET_THEATRES = {
     "redsea": ("redsea", "gulf"),
 }
 DEFAULT_THEATRES = ("gulf", "hormuz", "redsea")
+
+
+def resolution_rules(scenario):
+    """Freeze the rules that govern the question, excluding adjudication and its evidence."""
+    resolution = scenario.get("resolution") or {}
+    rules = {k: resolution[k] for k in ("date", "criteria", "precedence", "condition") if k in resolution}
+    if "condition" not in rules and re.search(r"\bconditional on the Iran set.s current base case", scenario.get("method") or "", re.I):
+        rules["condition"] = {"set": "iran", "outcome": "base"}
+    return deepcopy(rules)
+
+
+def signpost_direction(post):
+    direction = post.get("direction")
+    return direction if direction in ("supports", "weakens") else "unclear"
 
 
 def published_sets(desk):
@@ -66,7 +82,7 @@ def signposts_of(scenario):
     for case in scenario["cases"]:
         for n, post in enumerate(case.get("signposts") or [], 1):
             out.append({"case": case["id"], "n": n, "text": tidy(post.get("text"), 240),
-                        "published": post.get("status")})
+                        "published": post.get("status"), "direction": signpost_direction(post)})
     return out
 
 
@@ -75,7 +91,7 @@ def review(scenario, proposal, rows_by_id):
     proposal = proposal if isinstance(proposal, dict) else {}
     published = {case["id"]: case.get("prob") for case in scenario["cases"]}
     raw = proposal.get("cases") if isinstance(proposal.get("cases"), dict) else {}
-    result = {"published": published, "proposed": None, "reasons": [], "cases": {}, "signposts": []}
+    result = {"rules": resolution_rules(scenario), "published": published, "proposed": None, "reasons": [], "cases": {}, "signposts": []}
 
     probs, reasons = {}, []
     for cid, before in published.items():
@@ -91,12 +107,13 @@ def review(scenario, proposal, rows_by_id):
             reasons.append(f"{cid} moved {prob - before:+d} points, more than {MAX_STEP} in one review")
         elif type(before) is int and abs(prob - before) >= MATERIAL and not evidence_ok(rows):
             reasons.append(f"{cid} moved {prob - before:+d} points without reports that pass the evidence rule")
-        elif type(before) is int and prob != before and all(is_estimate(r) for r in rows) and (rows or any(map(is_estimate, rows_by_id.values()))):
+        elif (type(before) is int and prob != before and all(is_estimate(r) for r in rows)
+              and (scenario.get("resolution") or rows or any(map(is_estimate, rows_by_id.values())))):
             # Small steps add up, so the odds do not move at all on a tracker's figure alone, or with nothing cited when one was shown.
             reasons.append(f"{cid} moved {prob - before:+d} points without a report")
         result["cases"][cid] = {"prob": prob, "note": note if note and rows and grounded(note, rows) else "",
                                 "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt", "grade")}
-                                         for r in rows[:3]]}
+                                         for r in rows]}
     if not reasons and sum(probs.values()) != 100:
         reasons.append(f"probabilities add up to {sum(probs.values())}, not 100")
     if reasons:
@@ -116,8 +133,9 @@ def review(scenario, proposal, rows_by_id):
     for post in signposts_of(scenario):
         answer = answers.get((post["case"], post["n"]), {})
         status, rows = answer.get("status"), cited(answer.get("refs"), rows_by_id)
-        if status in STATUSES and status != post["published"] and evidence_ok(rows):
-            result["signposts"].append({**post, "proposed": status,
+        if status in STATUSES and (status != post["published"] or (answer.get("direction") in ("supports", "weakens", "unclear")
+                                       and signpost_direction(answer) != post["direction"])) and evidence_ok(rows):
+            result["signposts"].append({**post, "proposed": status, "direction": signpost_direction(answer),
                                         "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt")}
                                                  for r in rows[:3]]})
     return result
@@ -126,11 +144,14 @@ def review(scenario, proposal, rows_by_id):
 def build_prompt(key, scenario, rows):
     cases = [{"id": c["id"], "name": c.get("name"), "threshold": tidy(c.get("threshold"), 300),
               "published": c.get("prob")} for c in scenario["cases"]]
-    posts = [{k: p[k] for k in ("case", "n", "text", "published")} for p in signposts_of(scenario)]
+    posts = [{k: p[k] for k in ("case", "n", "text", "published", "direction")} for p in signposts_of(scenario)]
     reports = [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")} for r in rows]
     return (
         f"Review the scenario set '{tidy(scenario.get('title'), 160)}'.\n"
         f"Question: {tidy(scenario.get('question'), 300)}\n"
+        f"Frozen resolution rules: {json.dumps(resolution_rules(scenario), ensure_ascii=False)}\n"
+        "Apply the exact criteria, date and precedence over any shorthand. When a condition is specified, "
+        "assume that outcome for its parent set. Do not blend in other parent outcomes.\n"
         f"Cases with their published probabilities: {json.dumps(cases, ensure_ascii=False)}\n"
         f"Signposts with their published status (seen, watch or absent): {json.dumps(posts, ensure_ascii=False)}\n"
         f"Reports from the last seven days: {json.dumps(reports, ensure_ascii=False)}\n\n"
@@ -140,10 +161,10 @@ def build_prompt(key, scenario, rows):
         f"alone do not count. {ESTIMATE_RULE} No case may move more than {MAX_STEP} points. Any change must cite at least one report that is not an estimate. If the reports change nothing, "
         "keep the published figures. For each case give refs (report ids) and a note of at most 240 "
         "characters on what moved it, with no numbers that are not in the cited reports. List only the "
-        "signposts whose status the reports change, with refs. Also give state: one or two plain sentences, at "
+        "signposts whose status or direction the reports change, with refs and direction (supports, weakens or unclear for this case). Also give state: one or two plain sentences, at "
         "most 400 characters, on where things stand now, with refs, and no numbers that are not in those reports.\n"
         'Reply as {"cases":{"<id>":{"prob":50,"refs":[1],"note":"..."}},'
-        '"signposts":[{"case":"<id>","n":1,"status":"seen","refs":[1]}],'
+        '"signposts":[{"case":"<id>","n":1,"status":"seen","direction":"supports","refs":[1]}],'
         '"state":{"text":"...","refs":[1]}}'
     )
 

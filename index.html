@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=c5a5e312">
+<link rel="stylesheet" href="site.css?v=75dd4a9f">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -485,6 +485,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="workspace-title"><p class="section-label">My monitor</p><h1 class="sr-only" tabindex="-1">Alerts</h1></div><div class="acts workspace-actions"><button class="btn" id="alDigest">Copy digest</button><span id="notifyBox"></span></div>
   </header>
   <div class="grid">
+    <div class="card c12" id="pendingReports" hidden><div class="ch"><h2>Awaiting verification</h2></div>
+    <div class="pad"><p class="mute">Serious claims from the past six hours. These do not trigger notifications or change scores here.</p><ul class="list"></ul></div></div>
     <div class="card c7" data-desk="alerts"><div class="ch"><h2>Rules</h2><p id="alertCount" role="status"></p><select class="btn sm" id="alertFilter" aria-label="Filter rules"><option value="all">All rules</option><option value="on">Breached</option><option value="local">My rules</option><option value="missing">Paused / no data</option></select></div><ul class="list" id="alertList"></ul></div>
     <div class="card c5"><div class="ch"><h2>Keyword watchlist</h2><span class="mute">Stories · 24h</span></div><ul class="list" id="kwList"></ul><form class="pad" id="kwForm" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input id="kwIn" type="text" placeholder="Add a term, e.g. OFAC" aria-label="Keyword" style="flex:1"><button class="btn" type="submit">Add</button></form></div>
     <div class="card c7"><div class="ch"><h2>Add a rule</h2></div><form class="pad" id="alertForm" style="display:grid;gap:8px"><label>Metric<br><select id="afMetric" style="width:100%"></select></label><div id="afCur" class="mute"></div><div class="af-row"><label>When<br><select id="afOp"><option value=">">above</option><option value=">=">at or above</option><option value="<">below</option><option value="<=">at or below</option></select></label><label>Value<br><input id="afVal" type="number" step="any" required style="width:100%"></label></div><button class="btn pri" type="submit">Add rule</button><p class="note" id="afNote">Only editors can change shared rules.</p></form></div>
@@ -540,7 +542,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
 <div class="card c12"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),28px);padding:2px 24px 2px 8px"></select><a class="more" id="countryNewsAll" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
     <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scoreKac"></ul></div>
-    <div class="card c5"><div class="ch"><h2>Confidence</h2><span class="pf-summary" id="scoreLevel"></span></div><div class="pad" id="scoreConf"></div></div>
+    <div class="card c5"><div class="ch"><h2>Evidence coverage</h2><span class="pf-summary" id="scoreLevel"></span></div><div class="pad" id="scoreConf"></div></div>
     <div class="card c12" id="scoreHistCard"><div class="ch"><h2>Overall risk over time</h2><div class="tools"><button class="ib" data-png="scoreHist" title="Download as PNG">↓ PNG</button></div></div><div id="scoreHistBox"></div></div>
   </div>
 </section>
@@ -1095,7 +1097,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="events.js?v=7974fef1" as="script">
 <link rel="preload" href="implications.js?v=c1066048" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
-<link rel="preload" href="exposure.js?v=a934385b" as="script">
+<link rel="preload" href="exposure.js?v=5645eed0" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
 <link rel="preload" href="news-evidence.js?v=02c6ad5d" as="script">
@@ -1103,7 +1105,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="story-summary.js?v=29ae84b1" as="script">
 <link rel="preload" href="wire-clusters.js?v=76e1e017" as="script">
 <link rel="preload" href="story-model.js?v=09b78892" as="script">
-<link rel="preload" href="site-data.js?v=15f66111" as="script">
+<link rel="preload" href="site-data.js?v=81de5432" as="script">
 <link rel="preload" href="story-helpers.js?v=ca628a0d" as="script">
 <link rel="preload" href="story-card.js?v=5d75b1f7" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
@@ -1117,7 +1119,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="theatre-guides.js?v=e951b8ee" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
-<link rel="preload" href="forecast-audit.js?v=ec243ad7" as="script">
+<link rel="preload" href="forecast-audit.js?v=c05f37d1" as="script">
 <link rel="preload" href="following.js?v=9790a232" as="script">
 <link rel="preload" href="market-chart.js?v=efce7945" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
@@ -1152,7 +1154,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="events.js?v=7974fef1" defer onerror="this.remove()"></script>
 <script src="implications.js?v=c1066048" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
-<script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
+<script src="exposure.js?v=5645eed0" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=ec3bfab5"></script>
 <script src="news-evidence.js?v=02c6ad5d"></script>
@@ -1160,7 +1162,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="story-summary.js?v=29ae84b1"></script>
 <script src="wire-clusters.js?v=76e1e017"></script>
 <script src="story-model.js?v=09b78892"></script>
-<script src="site-data.js?v=15f66111"></script>
+<script src="site-data.js?v=81de5432"></script>
 <script src="story-helpers.js?v=ca628a0d"></script>
 <script src="story-card.js?v=5d75b1f7"></script>
 <script src="story-links.js?v=932f4e4d"></script>
@@ -1174,7 +1176,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="theatre-guides.js?v=e951b8ee"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
-<script src="forecast-audit.js?v=ec243ad7"></script>
+<script src="forecast-audit.js?v=c05f37d1"></script>
 <script src="following.js?v=9790a232"></script>
 <script src="market-chart.js?v=efce7945"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
@@ -2708,7 +2710,7 @@ function renderLayers(){if(!$("layers"))return;$("layers").innerHTML=[["theatres
 $("layers")?.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;layers[b.dataset.ly]=!layers[b.dataset.ly];store.set("menaLayers",layers);renderLayers();drawMap()});
 
 /* ---------- alerts ---------- */
-const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures, delayed quote (USD/bbl)"]);arr(scen?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
+const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures, delayed quote (USD/bbl)"]);arr(scenSets.iran?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
 const numOf=s=>{if(s==null)return null;const raw=String(s).trim().replace(/[\u2212\u2014]/g,"-").replace(/,/g,"");if(!raw)return null;const parts=raw.split(/(?<=\d)[–-]/);const tail=parts[parts.length-1];const m=tail.match(/-?\d+(?:\.\d+)?\s*(bn|b|m|k)?/i);if(!m)return null;let x=parseFloat(m[0]);if(!isFinite(x))return null;const suf=(m[1]||"").toLowerCase();if(suf==="bn"||suf==="b")x*=1e9;else if(suf==="m")x*=1e6;else if(suf==="k")x*=1e3;return x};
 function marketObservation(id,now=Date.now()){
   if(id==="brent-futures")return MenaObservations.evaluate(MenaObservations.futures(latestMarketQuotes.BZ),now);
@@ -2747,13 +2749,20 @@ function observationText(o){
     "Rule checked "+gulfTime(o.checkedByRuleAt),o.usable?"":"Evaluation paused"].filter(Boolean).join(" · ");
 }
 /* With some levels ended the level 5 count is only a minimum: enough to say a "more than" rule is met, never that it is not. */
-function metricVal(id,op="",x=NaN){const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5"){if(!snap?.theatres)return null;const n=T.filter(t=>lv(t[0])>=5).length;return levelsEnded()&&!(op[0]===">"&&cmp(n,op,x))?null:n}if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
+function pausedAssessment(metric){
+  const kind=String(metric).split(":")[0];
+  if(kind!=="scen"&&kind!=="score")return "";
+  const stamp=kind==="scen"?(scenSets.iran?.assessedAt||scenSets.iran?.asOf):score?.asOf;
+  const state=MenaProv.stale(kind==="scen"?"scenarios":"scores",stamp);
+  return state==="dated"?"Paused · outdated assessment":state==="unknown"?"Paused · unknown assessment date":"";
+}
+function metricVal(id,op="",x=NaN){if(pausedAssessment(id))return null;const p=String(id).split(":");if(p[0]==="kpi"){const o=marketObservation(p[1]);return o.usable?o.value:null}if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);return c?.prob!=null?Number(c.prob):null}if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(!c)return null;return p[2]==="overall"?+overall(c).toFixed(1):c[p[2]]==null?null:Number(c[p[2]])}if(p[0]==="theatre"&&p[1]==="count5"){if(!snap?.theatres)return null;const n=T.filter(t=>lv(t[0])>=5).length;return levelsEnded()&&!(op[0]===">"&&cmp(n,op,x))?null:n}if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];return c?.ladder&&LAD.includes(c.ladder)?LAD.indexOf(c.ladder)+1:null}if(p[0]==="storykw")return keywordStories(p.slice(1).join(":"))?.length??null;if(p[0]==="kw")return keywordReports(p.slice(1).join(":"))?.length??null;return null}
 const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
 function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go="",goL="";
-  if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>`<b>${esc(t[1])}</b>: ${esc(lvl(t[0]).line||"")}`);go="theatres";goL="Theatres"}
+  if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>`${arr(lvl(t[0]).reasons).some(r=>/^held at/i.test(r))?"Held":"Current"} · <b>${esc(t[1])}</b>: ${esc(lvl(t[0]).line||"")}`);go="theatres";goL="Theatres"}
   else if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);if(k)drivers=[`${esc(k.label)} ${esc(k.value)} ${esc(k.unit)} — ${esc(k.delta)} (${esc(k.source)})`];go="markets";goL="Market indicators"}
-  else if(p[0]==="scen"){const c=arr(scen?.cases).find(c=>c.id===p[1]);if(c)drivers=[esc(c.narrative)].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>"Seen: "+esc(s.text)));go="scenarios";goL="Scenarios"}
-  else if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(c)drivers=[esc(p[2]==="overall"?c.note:(c.why?.[p[2]]||c.note))];go="scorecards";goL="Scorecard"}
+  else if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);if(c)drivers=[esc(c.narrative)].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>"Seen: "+esc(s.text)));go="scenarios?set=iran";goL="Scenarios"}
+  else if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(c)drivers=[esc(p[2]==="overall"?c.note:(c.why?.[p[2]]||c.note))];go="scorecards/"+encodeURIComponent(p[1]);goL="Scorecard"}
   else if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];if(c)drivers=arr(c.criteria).map(x=>esc(x.t));go="markets/chokepoints";goL="Chokepoints"}
   else if(p[0]==="kw"||p[0]==="storykw"){
     const term=p.slice(1).join(":"),stories=keywordStories(term)||[];
@@ -2766,12 +2775,12 @@ function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go=
   }
   const mean=a.meaning||"This threshold has been crossed; review the drivers below.";
   if(!full)return `<div class="actx"><b>What it means:</b> ${esc(mean)} <a href="#alerts">More →</a></div>`;
-  const linked=storiesWhere(r=>window.MenaStoryModel.alertMatch(r,a.metric==="kpi:brent-futures"?"kpi:brent":String(a.metric),scenSel),2,24);
+  const linked=storiesWhere(r=>window.MenaStoryModel.alertMatch(r,a.metric==="kpi:brent-futures"?"kpi:brent":String(a.metric),"iran"),2,24);
   const coverage=linked.length?`<div class="alert-news"><b>Related reporting · 24h</b><ul>${linked.map(c=>{
     const x=c.lead,href=window.MenaBriefings.wireHref(x.url);
     return `<li>${href?`<a href="${esc(href)}">${esc(x.title)}</a>`:esc(x.title)} <small>${esc(x.source)} · ${esc(fmtAgo(x.t))}</small></li>`;
   }).join("")}</ul></div>`:"";
-  return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${coverage}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${esc(go)}">Open ${goL} →</a></div>`:""}</div>`}
+  return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,p[0]==="theatre"?drivers.length:5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${coverage}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${esc(go)}">Open ${goL} →</a></div>`:""}</div>`}
 let userAlerts=store.get("menaUserAlerts",[]),latestBreachedAlerts=[],latestMarketQuotes={};
 const webNotifyOk=()=>typeof Notification!=="undefined"&&Notification.permission==="granted";
 function evalAlerts(){
@@ -2782,7 +2791,7 @@ function evalAlerts(){
     const raw=observation?observation.value:metricVal(r.metric,r.op,Number(r.value));
     // Keep the last reading for inspection. A paused rule is neither a breach nor a recovery.
     const v=Number.isFinite(raw)&&(!observation||observation.usable)?raw:null;
-    return {...r,v,observation,basis:observation?observationText(observation):"",on:v!=null&&cmp(v,r.op,Number(r.value))};
+    return {...r,v,observation,basis:observation?observationText(observation):pausedAssessment(r.metric),on:v!=null&&cmp(v,r.op,Number(r.value))};
   });
 }
 function syncAfCur(){
@@ -2800,7 +2809,7 @@ function syncAfCur(){
 const STANDING_MS=14*864e5;
 function alertSince(A){const was=store.get("menaAlertSince",{}),now=new Date().toISOString(),next={};for(const a of A)if(a.on)next[a.id]=was[a.id]||now;else if(a.v==null&&was[a.id])next[a.id]=was[a.id];
   if(JSON.stringify(next)!==JSON.stringify(was))store.set("menaAlertSince",next);return next}
-const alertState=a=>a.v==null?(a.observation?.status||"No data"):a.on?(a.standing?"Standing":"Breached"):"OK";
+const alertState=a=>a.v==null?(a.observation?.status||(a.basis?"Paused":"No data")):a.on?(a.standing?"Standing":"Breached"):"OK";
 function alertValText(a){
   if(a.observation){
     const v=a.observation.value;
@@ -2811,9 +2820,18 @@ function alertValText(a){
   return String(a.metric||"").startsWith("scen:")||/%/.test(a.label||"")?esc(a.v)+"%":esc(a.v);
 }
 $("alertFilter").addEventListener("change",renderAlerts);
-function renderAlerts(){const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a.since=since[a.id];a.standing=!!a.on&&!!a.since&&Date.now()-Date.parse(a.since)>=STANDING_MS});
+function renderPendingReports(){
+  const panel=$("pendingReports");
+  const rows=MenaSiteData.pendingReports(siteFeed?.events).filter(({event})=>MenaStoryLinks.storyHref(event.eventId));
+  panel.hidden=!rows.length;
+  panel.querySelector("ul").innerHTML=rows.map(({event,expires})=>
+    '<li><a href="'+MenaStoryLinks.storyHref(event.eventId)+'">'+esc(event.title)+'</a> <span class="mute">Unverified · expires '+esc(MenaProv.fmtFull(expires))+'</span></li>').join("");
+}
+document.addEventListener("mena:feed-updated",renderPendingReports);
+setInterval(()=>{if(!document.hidden&&curView()==="alerts")renderPendingReports()},60000);
+function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertSince(A);A.forEach(a=>{a.since=since[a.id];a.standing=!!a.on&&!!a.since&&Date.now()-Date.parse(a.since)>=STANDING_MS});
   window.MenaChanges?.syncMarketAlerts?.(A);
-  const paused=A.filter(a=>a.observation&&!a.observation.usable).length;
+  const paused=A.filter(a=>a.observation?!a.observation.usable:!!a.basis).length;
   const on=A.filter(a=>a.on),fresh=on.filter(a=>!a.standing);latestBreachedAlerts=fresh;badges.alerts=fresh.length;renderNav();window.MenaTodayHub?.renderSoon?.();
   const expanded=new Set([...$("alertList").querySelectorAll("details[open]")].map(el=>el.dataset.rule));
   const row=(a,mgr)=>`<li data-alert-id="${esc(a.id)}" class="alrt ${a.on?"on":""}${a.standing?" standing":""}">
@@ -2890,8 +2908,20 @@ $("scJump").addEventListener("click",event=>{
   card?.focus({preventScroll:true});
   card?.scrollIntoView({block:"start"});
 });
+function evidenceLinks(urls){
+  return [...new Set(arr(urls).filter(u=>safeUrl(u)))].map(u=>
+    '<a class="fn" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(new URL(u,location.href).hostname.replace(/^www\./,""))+' ↗</a>').join(" ");
+}
+function caseEvidence(s,c){
+  const latest=arr(s.changes).at(-1);
+  const move=arr(latest?.moves).find(m=>m.id===c.id);
+  const when=MenaProv.fmtFull(s.textAssessedAt);
+  const line=move?.note||latest?.text;
+  return (line?'<details><summary>Latest review · '+esc(fmtD(latest.d))+'</summary><p>'+esc(line)+'</p>'+evidenceLinks(move?.note?move.src:latest.src)+'</details>':"")+
+    (when?'<div class="mute">Background · '+esc(when)+'</div>':"");
+}
 function scenarioCondition(set){
-  return /conditional on the Iran set.s current base case/i.test(set?.method||"")
+  return (set?.resolution?.condition?.set==="iran"&&set.resolution.condition.outcome==="base") || /\bconditional on the Iran set.s current base case/i.test(set?.method||"")
     ?"Assumes the Iran base case.":"";
 }
 function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="mute">${menaDeskNone("No scenario set yet.")}</p>`;$("scChange").textContent=menaDeskNone("No scenario set yet.");return}
@@ -2911,18 +2941,18 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   // A redraw must not close what the reader opened, nor open the same place in another set of cases.
   const parts=()=>[...$("scCases").children].flatMap((card,n)=>[...card.querySelectorAll("details")].map((d,m)=>[scenSel+"|"+cs[n]?.id+"|"+m,d]));
   const opened=new Set([...$("scCases").querySelectorAll("details[open]")].map(d=>d.dataset.part));
-  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts),seen=sp.filter(x=>x.status==="seen").length;return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(c.threshold)}</p>`:""}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<div><div class="mute" style="display:flex;justify-content:space-between;margin-bottom:4px"><span>Signposts observed</span><b>${seen} of ${sp.length}</b></div><div class="meter">${sp.map(x=>`<i style="${x.status==="seen"?`background:${caseC(c)}`:x.status==="watch"?`background:color-mix(in srgb,${caseC(c)} 35%,transparent)`:""}"></i>`).join("")}</div></div>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?"Seen":x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
+  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts);return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(s.resolution?.criteria?.[c.id]||c.threshold)}</p>`:""}${caseEvidence(s,c)}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<b>Evidence and watch points</b>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?(x.direction==="supports"?"Supports":x.direction==="weakens"?"Weakens":"Observed"):x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   for(const [key,d] of parts()){d.dataset.part=key;d.open=opened.has(key)}
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
   $("impact").innerHTML=imp.length?`<thead><tr><th>Exposure</th>${imp.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${imp.map(c=>`<td data-label="${esc(c.name)}">${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No impact notes yet.</td></tr></tbody>`;
-  $("scKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("kac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
+  $("scKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("kac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)} ${evidenceLinks([a.url])}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
   $("scChal").innerHTML=chalBtn("scen:conf","Scenario confidence").replace("hov","");
   $("scConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}</div><dl class="kv"><dt>Why this confidence</dt><dd>${esc(s.confidenceWhy||"—")}</dd></dl>${reviewNoteHtml(s)}`;
   $("scWild").innerHTML=arr(s.wildcards).map(w=>`<li class="alrt"><span class="pill absent">${esc(w.prob)}</span><span>${esc(w.text)}</span><span></span></li>`).join("")||`<li class="empty">None listed.</li>`;
-  $("scLog").innerHTML=arr(s.changes).slice().reverse().map(x=>`<li><time>${esc(fmtD(x.d))}</time><span>${esc(x.text)}</span></li>`).join("")||`<li class="empty">No changes logged yet.</li>`;
+  $("scLog").innerHTML=arr(s.changes).slice().reverse().map(x=>`<li><time>${esc(fmtD(x.d))}</time><span>${esc(x.text)} ${evidenceLinks(x.src)}</span></li>`).join("")||`<li class="empty">No changes logged yet.</li>`;
   renderScExtra(s);renderLedger(s);
-  const audit=forecastAudit(s), summary=document.createElement("p");
+  const audit=forecastAudit(s,undefined,scenSets.iran), summary=document.createElement("p");
   if(valid && audit.rows.length>1){
     const recent=audit.rows.slice(-7);
     for(const [index,c] of cs.entries()){
@@ -2941,8 +2971,13 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   }
   summary.className="note pad";
   summary.textContent=audit.rows.length+" dated forecasts · "+(audit.score===null?
-    "Brier score pending a sourced outcome. Historical calibration has not been established.":
+    audit.conditionStatus==="unmet"?"Unscored. The Iran base case did not occur.":audit.conditionStatus==="pending"?"Conditional forecast. Scoring awaits a sourced Iran base-case outcome.":"Brier score pending a sourced outcome. Historical calibration has not been established.":
     "Mean multiclass Brier score "+audit.score.toFixed(3)+" (0–2, lower is better). Outcome: "+s.resolution.outcome);
+  if(audit.score!==null){
+    summary.textContent+=" · First retained estimate "+audit.firstScore.toFixed(3);
+    for(const point of audit.checkpoints)summary.textContent+=" · "+point.lead+" days before resolution ("+point.asOf+") "+point.score.toFixed(3);
+    summary.textContent+=". These estimates concern one question.";
+  }
   if(audit.score!==null && safeUrl(s.resolution.evidenceUrl)){
     const link=document.createElement("a");link.href=s.resolution.evidenceUrl;
     link.textContent=" · Resolution evidence";summary.append(link);
@@ -3056,8 +3091,10 @@ function renderScore(){const s=score;if(!s){assessmentDate($("scoreDate"),"score
   renderRiskKey(columns,dates);
   renderRiskPlot(sorted,columns,moved);
   $("scoreKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("skac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
-  $("scoreLevel").innerHTML=confChip(s.confidence);
-  $("scoreConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}</div><dl class="kv"><dt>Lowest confidence</dt><dd>${esc(cs.filter(c=>c.confidence==="low").map(c=>c.name).join(", ")||"None")}</dd><dt>Latest change</dt><dd>${esc(arr(s.changes).slice(-1)[0]?.text||"—")}</dd></dl>${reviewNoteHtml(s)}`;
+  const sourceCount=cs.reduce((sum,c)=>sum+dims().filter(k=>safeUrl(c.src?.[k])).length,0);
+  $("scoreLevel").textContent=sourceCount+" / "+cs.length*dims().length+" linked";
+  $("scoreConf").innerHTML='<p>'+sourceCount+' of '+cs.length*dims().length+' dimensions link to a source. Coverage measures traceability, not confidence.</p>'+
+    '<dl class="kv"><dt>No direct links</dt><dd>'+esc(cs.filter(c=>!dims().some(k=>safeUrl(c.src?.[k]))).map(c=>c.name).join(", ")||"None")+'</dd><dt>Latest change</dt><dd>'+esc(arr(s.changes).at(-1)?.text||"—")+'</dd></dl>'+reviewNoteHtml(s);
   renderProfile();renderCompare();drawScoreHist();renderAnchors();renderC()}
 /* The key sits above the table so a first look already has the bands, what a change is measured from and what a click does. */
 function renderRiskKey(columns,dates){
@@ -3193,8 +3230,17 @@ function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id=
   $("profT").textContent=c.name;
   $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span>${confChip(c.confidence)}</div>${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?`<p class="note">${esc(score.method)} · ${esc(score.review?.by)}</p>${reviewLinks(c.reviewSources)}`:""}<div data-fatf="${esc(c.id)}"></div><div data-travel-advice="${esc(c.id)}"></div>`;fillTravelAdvice(c.id);
   $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
-  const why=c.why||{},src=c.src||{};$("dimt").innerHTML=`<thead><tr><th>Dimension</th><th class="sc">Score</th><th>Rationale</th></tr></thead><tbody>${D.map(k=>`<tr><td>${DN[k]||k}</td><td class="sc"><span style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k])}</span></td><td>${c.basisDates?.[k]?`<div class="mute">${arr(c.revisedDimensions).includes(k)?"Changed":arr(c.restatedDimensions).includes(k)?"Held":"Retained"} · Basis ${esc(c.basisDates[k])}</div>`:""}${esc(why[k]||"—")}${safeUrl(src[k])?` <button class="fn" data-url="${esc(src[k])}" data-title="${esc(c.name+": "+(DN[k]||k))}" aria-label="Source for ${esc(c.name)} · ${esc(DN[k]||k)}">Source ↗</button>`:' <span class="mute">(judgment)</span>'}</td></tr>`).join("")}</tbody>`;
-  $("detSide").innerHTML=`<h3 style="margin-bottom:6px">What would change the score</h3><h4 class="mute" style="margin:8px 0 4px">Would raise risk</h4><ul class="tl">${arr(c.up).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4 class="mute" style="margin:12px 0 4px">Would lower risk</h4><ul class="tl">${arr(c.down).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><p class="note">Confidence ${esc(c.confidence||"—")}${scoreHist()?" · "+({up:"Risk up",down:"Risk down"}[c.trend]||"No change")+" since the previous review":""}</p>`;
+  const why=c.why||{},src=c.src||{};
+  const dimensionBasis=k=>{
+    const evidence=c.dimensionEvidence?.[k];
+    if(!evidence)return c.basisDates?.[k]&&safeUrl(src[k])?'<div class="mute">'+(arr(c.revisedDimensions).includes(k)?"Changed":arr(c.restatedDimensions).includes(k)?"Held":"Retained")+' · Basis '+esc(c.basisDates[k])+'</div>':"";
+    const status=({cited:"Cited this review",carried:"Carried forward",uncited:"No new citation",withdrawn:"Source withdrawn"})[evidence.status]||"Coverage unknown";
+    const last=evidence.supportedOn?' · Last supported '+esc(evidence.supportedOn):"";
+    const prior=evidence.status==="uncited"&&safeUrl(evidence.lastSource?.url)?' · Previous evidence '+evidenceLinks([evidence.lastSource.url]):"";
+    return '<div class="mute">'+status+last+prior+'</div>';
+  };
+  $("dimt").innerHTML=`<caption style="text-align:left;padding:8px 0">Direct sources for ${D.filter(k=>safeUrl(src[k])).length} of ${D.length} dimensions · Reviewed ${esc(MenaProv.fmtFull(score.asOf))}</caption><thead><tr><th>Dimension</th><th class="sc">Score</th><th>Rationale</th></tr></thead><tbody>${D.map(k=>`<tr><td>${DN[k]||k}</td><td class="sc"><span style="background:${heatBg(c[k])};color:${heatInk(c[k])}">${esc(c[k])}</span></td><td>${dimensionBasis(k)}${esc(why[k]||"—")}${safeUrl(src[k])?` <button class="fn" data-url="${esc(src[k])}" data-title="${esc(c.name+": "+(DN[k]||k))}" aria-label="Source for ${esc(c.name)} · ${esc(DN[k]||k)}">Source ↗</button>`:' <span class="mute">(judgment · no direct source)</span>'}</td></tr>`).join("")}</tbody>`;
+  $("detSide").innerHTML=`<h3 style="margin-bottom:6px">What would change the score</h3><h4 class="mute" style="margin:8px 0 4px">Would raise risk</h4><ul class="tl">${arr(c.up).map(x=>`<li class="u4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><h4 class="mute" style="margin:12px 0 4px">Would lower risk</h4><ul class="tl">${arr(c.down).map(x=>`<li class="d4">${esc(x)}</li>`).join("")||"<li>—</li>"}</ul><p class="note">${c.evidenceCoverage?esc(c.evidenceCoverage.cited)+" of 6 dimensions cited this review":c.confidence?"Confidence "+esc(c.confidence):"Evidence coverage unavailable"}${scoreHist()?" · "+({up:"Risk up",down:"Risk down"}[c.trend]||"No change")+" since the previous review":""}</p>`;
   drawRadar($("radar"),[{c,col:RC[sev(overall(c))],w:2.5,fill:true}],avg)}
 function drawRadar(el,series,avg){if(offscreen(el))return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const D=dims();const cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-46;const ang=i=>-Math.PI/2+i*2*Math.PI/D.length;const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/10,cy+Math.sin(ang(i))*R*v/10];let s="";[2,4,6,8,10].forEach(v=>{s+=`<polygon points="${D.map((_,i)=>pt(i,v).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`});
   D.forEach((k,i)=>{const e=pt(i,10),l=pt(i,11.9);s+=`<line x1="${cx}" y1="${cy}" x2="${e[0]}" y2="${e[1]}" stroke="var(--line)"/><text x="${l[0]}" y="${l[1]+4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">${DN[k]||k}</text>`});
@@ -4087,7 +4133,7 @@ function loadBriefArchive(){
   if(briefArchiveRequest)return briefArchiveRequest;
   briefArchiveRequest=getSiteJson("data/briefs-archive.json").then(d=>{
     const rows=arr(d?.briefs).filter(r=>Array.isArray(r)&&r[1]&&typeof r[1]==="object").map(([date,b])=>({...b,date:b.date||date})).filter(x=>x.date);
-    if(rows.length)briefArchive=rows;
+    if(rows.length)briefArchive=rows.map(MenaSiteData.prepareBrief);
   }).catch(()=>{}).finally(()=>{briefArchiveDone=true;renderBrief()});
   return briefArchiveRequest;
 }
@@ -4104,11 +4150,24 @@ function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].
 function briefTheatreBar(b,max=6,brief=false){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
   const col=r=>r.level?RC[r.level]:"var(--mute)";const word=r=>r.level?`level ${r.level}, ${RN[r.level]}`:"level not assessed";
   return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· length is the share of reports; colour and L show today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" title="${esc(word(r))}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n}${brief?"":`<span class="bt-unit">${r.n===1?" report":" reports"}</span>`}</span></a></li>`).join("")}</ul></div>`}
-function briefOdds(b){const quoted=new Set(arr(b.keyJudgments).flatMap(k=>(String(k.t).match(/\b\d{1,3}(?=\s?%)/g)||[]).map(Number)));if(!quoted.size)return "";
-  for(const [id,set] of Object.entries(scenSets)){const cs=arr(set.cases).filter(c=>typeof c.prob==="number");const sum=cs.reduce((a,c)=>a+c.prob,0);
-    if(cs.length<2||Math.abs(sum-100)>0.5||![...quoted].every(p=>cs.some(c=>c.prob===p)))continue;
-    return `<div class="b-odds"><p class="bt-h">${esc(SCSHORT[id]||set.title||"Scenarios")} scenarios <span class="mute">· ${esc(MenaProv.assessment("scenarios",set.asOf))}</span> <a href="#scenarios" data-scs="${esc(id)}">Scenarios →</a></p><div class="bt-bar" role="img" aria-label="${esc(cs.map(c=>`${c.name} ${c.prob}%`).join("; "))}">${cs.map(c=>`<i style="flex:${c.prob};background:${caseC(c)}" title="${esc(c.name)} ${c.prob}%"></i>`).join("")}</div><ul class="bt-key">${cs.map(c=>`<li><i style="background:${caseC(c)}"></i>${esc(c.name)} <b>${c.prob}%</b></li>`).join("")}</ul></div>`}
-  return ""}
+function judgmentBasis(k,fns){
+  const refs=arr(k.evidence);
+  const asOf=k.scenario?.assessedAt;
+  const stamp=asOf?'<p class="mute">Forecast · '+esc(MenaProv.fmtFull(asOf))+'</p>':"";
+  if(!refs.length)return stamp+(arr(k.s).length?'<small class="mute">Related reporting · individual claims not mapped</small>':"");
+  return stamp+'<details><summary>Supporting reports</summary><ul>'+refs.map(r=>'<li>'+esc(r.point)+' '+fns(r.s)+'</li>').join("")+'</ul></details>';
+}
+function briefOdds(b){
+  // Match the named case, never an unrelated number equal to a current forecast.
+  const links=[];
+  for(const [id,set] of Object.entries(scenSets)){
+    const quoted=arr(b.keyJudgments).some(j=>j.scenario?.set?j.scenario.set===id:
+      arr(set.cases).some(c=>MenaSiteData.quotesCase(j.t,c.name)));
+    if(!quoted)continue;
+    links.push('<p><a href="#scenarios?set='+encodeURIComponent(id)+'">View current '+esc(SCSHORT[id]||set.title||"scenario")+' outlook →</a> '+esc(scenarioCondition(set))+' <span class="mute">'+esc(MenaProv.assessment("scenarios",set.assessedAt||set.asOf))+'</span></p>');
+  }
+  return links.length?'<div class="b-odds">'+links.join("")+'</div>':"";
+}
 /* Statements in a brief that later reports have overtaken or that are disputed (scripts/facts.py). The box says what is known
    now; the mark sits on the statement itself, which stays as it was written. */
 const BRIEF_UPD={reversed:"Overtaken",detail:"Corrected",disputed:"Disputed",earlier:"Earlier reports differ"};
@@ -4154,9 +4213,9 @@ function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selD
   $("briefSources").textContent="Sources ("+sources.length+")";
   $("briefSources").disabled=!sources.length;
   const fns=s=>arr(s).filter(i=>Number.isInteger(i)&&sources[i]&&safeUrl(sources[i].url)).map(i=>`<button class="fn" data-src="${+i}" title="${esc(sources[i].t)}" aria-label="Source ${i+1}, ${esc(sources[i].t)}">[${+i+1}]</button>`).join("");
-  $("bBody").innerHTML=`${briefUpdHtml(b)}<p class="bl">${esc(b.bottomLine)}${updMark(b,"bottomLine")}</p>${b.change?`<p class="b-change"><b>Since the last brief</b> ${esc(b.change)}${updMark(b,"change")}</p>`:""}${briefTheatreBar(b)}${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyJudgments).length?`<section class="bsec"><h3><span>Key judgments</span></h3><ul class="kj">${b.keyJudgments.map((k,i)=>`<li>${confChip(k.conf)}<div><span>${esc(k.t)}${updMark(b,"keyJudgments."+i)}${fns(k.s)}</span>${k.why?`<p class="b-why"><b>Basis</b> ${esc(k.why)}</p>`:""}${k.flip?`<p class="b-why"><b>Would change it</b> ${esc(k.flip)}</p>`:""}</div></li>`).join("")}</ul>${briefOdds(b)}</section>`:""}${soWhat(b)}`+(arr(b.gulf).length?`<section class="bsec"><h3><span>What it means for the Gulf</span></h3><ul>${b.gulf.map((p,i)=>`<li><b>${esc(String(p.channel||"").replace(/^./,c=>c.toUpperCase()))}:</b> ${esc(p.t)}${updMark(b,"gulf."+i)}${fns(p.s)}</li>`).join("")}</ul></section>`:"")+arr(b.sections).map((s,i)=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map((p,n)=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${updMark(b,`sections.${i}.${n}`)}${fns(p.s)}${p.why?`<p class="b-why"><b>Why it matters</b> ${esc(p.why)}</p>`:""}</li>`).join("")}</ul></section>`).join("")+briefTail(b);
+  $("bBody").innerHTML=`${briefUpdHtml(b)}<p class="bl">${esc(b.bottomLine)}${updMark(b,"bottomLine")}</p>${b.change?`<p class="b-change"><b>Since the last brief</b> ${esc(b.change)}${updMark(b,"change")}</p>`:""}${briefTheatreBar(b)}${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyJudgments).length?`<section class="bsec"><h3><span>Key judgments</span></h3><ul class="kj">${b.keyJudgments.map((k,i)=>`<li>${confChip(k.conf)}<div><span>${esc(k.t)}${updMark(b,"keyJudgments."+i)}${(arr(k.evidence).length?"":fns(k.s))}</span>${judgmentBasis(k,fns)}${k.why?`<p class="b-why"><b>Basis</b> ${esc(k.why)}</p>`:""}${k.flip?`<p class="b-why"><b>Would change it</b> ${esc(k.flip)}</p>`:""}</div></li>`).join("")}</ul>${briefOdds(b)}</section>`:""}${soWhat(b)}`+(arr(b.gulf).length?`<section class="bsec"><h3><span>What it means for the Gulf</span></h3><ul>${b.gulf.map((p,i)=>`<li><b>${esc(String(p.channel||"").replace(/^./,c=>c.toUpperCase()))}:</b> ${esc(p.t)}${updMark(b,"gulf."+i)}${fns(p.s)}</li>`).join("")}</ul></section>`:"")+arr(b.sections).map((s,i)=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map((p,n)=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${updMark(b,`sections.${i}.${n}`)}${fns(p.s)}${p.why?`<p class="b-why"><b>Why it matters</b> ${esc(p.why)}</p>`:""}</li>`).join("")}</ul></section>`).join("")+briefTail(b,fns);
   const watchRows=arr(b.watch),watchCard=$("bWatch")?.closest(".card");if(watchCard)watchCard.hidden=!watchRows.length;
-  $("bWatch").innerHTML=watchRows.map((x,i)=>`<li>${esc(x)}${updMark(b,"watch."+i)}</li>`).join("");{const srcRow=(x,i)=>{const m=news.find(n=>n.url===x.url)||research.find(n=>n.url===x.url);return `<li><button class="fn srclink" data-src="${i}">${esc(x.t)}</button> ${primaryEvidence(x.url)} ${m?`<span class="mute">${esc(m.t?fmtT(m.t):fmtD(m.date))}</span>`:""}</li>`};const SRC=arr(b.sources),CAP=8,srcCard=$("bSrcCard");if(srcCard)srcCard.hidden=!SRC.length;$("bSrc").innerHTML=SRC.slice(0,CAP).map(srcRow).join("")+(SRC.length>CAP?`<li class="src-more"><details><summary>All ${SRC.length} sources</summary><ol start="${CAP+1}">${SRC.slice(CAP).map((x,i)=>srcRow(x,i+CAP)).join("")}</ol></details></li>`:"")}
+  $("bWatch").innerHTML=watchRows.map((x,i)=>`<li>${esc(x)}${fns(b.watchRefs?.[i])}${updMark(b,"watch."+i)}</li>`).join("");{const srcRow=(x,i)=>{const m=news.find(n=>n.url===x.url)||research.find(n=>n.url===x.url);return `<li><button class="fn srclink" data-src="${i}">${esc(x.t)}</button> ${primaryEvidence(x.url)} ${m?`<span class="mute">${esc(m.t?fmtT(m.t):fmtD(m.date))}</span>`:""}</li>`};const SRC=arr(b.sources),CAP=8,srcCard=$("bSrcCard");if(srcCard)srcCard.hidden=!SRC.length;$("bSrc").innerHTML=SRC.slice(0,CAP).map(srcRow).join("")+(SRC.length>CAP?`<li class="src-more"><details><summary>All ${SRC.length} sources</summary><ol start="${CAP+1}">${SRC.slice(CAP).map((x,i)=>srcRow(x,i+CAP)).join("")}</ol></details></li>`:"")}
   renderRH(b);$("bArchCard").hidden=list.length<2;$("bArch").innerHTML=list.map(x=>`<a class="btn sm" href="#brief/${esc(x.date)}" ${x.date===b.date?'aria-current="page"':""}>${esc(fmtD(x.date))}</a>`).join("");
   const sections=document.querySelectorAll("#bBody h3,.brief .side .card:not([hidden]) > h3");
   $("briefJump").replaceChildren(new Option("Jump to section",""),...Array.from(sections,(h,i)=>new Option(h.textContent.trim(),i)));
@@ -4503,7 +4562,7 @@ async function buildPptx(){await loadJs("https://cdn.jsdelivr.net/npm/pptxgenjs@
   let s=p.addSlide();s.background={color:NAVY};s.addText("MENA Monitor weekly pack",{x:0.7,y:2.2,w:12,h:1,fontFace:F,fontSize:40,bold:true,color:"FFFFFF"});s.addText(d.b.title||"",{x:0.7,y:3.2,w:12,h:0.8,fontFace:F,fontSize:20,color:"4FC3CF"});s.addText("Geopolitics and geoeconomics of the Middle East and North Africa · "+d.asOf,{x:0.7,y:4.1,w:12,h:0.5,fontFace:F,fontSize:14,color:"CFDBE7"});
   s=p.addSlide();head(s,"Bottom line and key judgments");s.addText(d.b.bottomLine||"",{x:0.5,y:1.1,w:12.3,h:1.5,fontFace:F,fontSize:17,color:NAVY,valign:"top"});s.addText(briefUpdates(d.b).slice(0,2).map(u=>({text:updText(u),options:{bullet:true,breakLine:true,bold:true}})).concat(arr(d.b.keyJudgments).map(k=>({text:`${k.t} (${k.conf} confidence)`,options:{bullet:true,breakLine:true}}))).concat(arr(snap?.signals).map(x=>({text:x.text,options:{bullet:true,breakLine:true,color:"566475"}}))),{x:0.5,y:2.7,w:7.6,h:4.3,fontFace:F,fontSize:13.5,color:"333333",valign:"top"});s.addText([{text:"Watch next 72 hours",options:{bold:true,breakLine:true,color:TEAL}}].concat(arr(d.b.watch).map(x=>({text:x,options:{bullet:true,breakLine:true}}))),{x:8.5,y:2.7,w:4.3,h:4.3,fontFace:F,fontSize:13,color:"333333",valign:"top",fill:{color:"F3F6F9"}});
   s=p.addSlide();head(s,"Market tape");s.addTable([["Indicator","Value","Context","Source"].map(t=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:TEAL}}}))].concat(d.k.map(x=>[x.label,(x.value||"")+" "+(x.unit||""),x.delta||"",x.source||""])),{x:0.5,y:1.15,w:12.3,colW:[2.6,1.7,5.7,2.3],fontFace:F,fontSize:12,border:{type:"solid",pt:0.5,color:"DDE3EA"},rowH:0.5});
-  if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;s=p.addSlide();head(s,d.sc.title||"Scenarios",d.sc.currentState||d.sc.horizon);let x=0.5;cs.forEach(c=>{const w=12.3*(Number(c.prob)||0)/sum;const col=caseC(c).replace("#","");s.addShape(p.ShapeType.rect,{x,y:1.65,w,h:0.5,fill:{color:col}});s.addText(c.prob+"% "+wep(c.prob),{x,y:1.65,w,h:0.5,fontFace:F,fontSize:12,bold:true,color:caseI(c).replace("#",""),align:"center"});x+=w});
+  if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;s=p.addSlide();head(s,d.sc.title||"Scenarios",[scenarioCondition(d.sc),d.sc.currentState||d.sc.horizon].filter(Boolean).join(" "));let x=0.5;cs.forEach(c=>{const w=12.3*(Number(c.prob)||0)/sum;const col=caseC(c).replace("#","");s.addShape(p.ShapeType.rect,{x,y:1.65,w,h:0.5,fill:{color:col}});s.addText(c.prob+"% "+wep(c.prob),{x,y:1.65,w,h:0.5,fontFace:F,fontSize:12,bold:true,color:caseI(c).replace("#",""),align:"center"});x+=w});
     cs.forEach((c,i)=>{const xx=0.5+i*4.15;const col=caseC(c).replace("#","");s.addShape(p.ShapeType.rect,{x:xx,y:2.35,w:4,h:0.07,fill:{color:col}});s.addText([{text:c.name+"  "+c.prob+"%",options:{bold:true,fontSize:15,color:"0E1B29",breakLine:true}},{text:"Threshold: "+(c.threshold||"-"),options:{fontSize:10.5,italic:true,color:"566475",breakLine:true}},{text:c.narrative,options:{fontSize:11.5,color:"333333",breakLine:true}},{text:"Markets: "+c.markets,options:{fontSize:11,color:"566475",breakLine:true}},{text:"Signposts seen: "+arr(c.signposts).filter(z=>z.status==="seen").length+" of "+arr(c.signposts).length,options:{fontSize:11,color:TEAL}}],{x:xx,y:2.5,w:4,h:4.5,fontFace:F,valign:"top"})});
     const R=d.sc.ranges;if(R){s=p.addSlide();head(s,"Market ranges and book impact",R.note);s.addTable([[{text:"Asset",options:{bold:true,color:"FFFFFF",fill:{color:NAVY}}},{text:"Now",options:{bold:true,color:"FFFFFF",fill:{color:NAVY}}}].concat(cs.map(c=>({text:c.name,options:{bold:true,color:caseI(c).replace("#",""),fill:{color:caseC(c).replace("#","")}}})))].concat(arr(R.rows).map(r=>[r.asset+" ("+r.unit+")",String(r.now)].concat(cs.map(c=>arr(r[c.id]).join("–"))))),{x:0.5,y:1.55,w:12.3,fontFace:F,fontSize:12,rowH:0.42,border:{type:"solid",pt:0.5,color:"DDE3EA"}});const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact||{})))];if(keys.length)s.addTable([[{text:"Exposure",options:{bold:true,fill:{color:"F3F6F9"}}}].concat(cs.map(c=>({text:c.name,options:{bold:true,fill:{color:"F3F6F9"}}})))].concat(keys.map(k=>[k].concat(cs.map(c=>c.impact?.[k]||"")))),{x:0.5,y:4.1,w:12.3,fontFace:F,fontSize:10.5,border:{type:"solid",pt:0.5,color:"DDE3EA"}})}}
   if(d.cs.length){s=p.addSlide();head(s,"Country risk scorecards","1 = low risk, 10 = critical · weighted overall · risk assessment");const hdr=["Country","Overall"].concat(D.map(k=>DN[k]||k)).map(t=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:NAVY},align:"center"}}));const cell=v=>({text:String(Number.isInteger(v)?v:Number(v).toFixed(1)),options:{fill:{color:solidHeat(v).replace("#","")},color:[2,3,4].includes(sev(v))?"0E1B29":"FFFFFF",bold:true,align:"center"}});s.addTable([hdr].concat(d.cs.map(c=>[{text:c.name,options:{bold:true}},cell(c.overall)].concat(D.map(k=>cell(Number(c[k])))))),{x:0.5,y:1.5,w:12.3,fontFace:F,fontSize:12,rowH:0.38,border:{type:"solid",pt:1,color:"FFFFFF"}})}
@@ -4515,8 +4574,8 @@ function pdfKit(doc){const W=595,M=48;let y=0;const st={get y(){return y},set y(
 async function buildPdf(){await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");const d=packData();const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});const K=pdfKit(doc);const {W,M,need,text,h2}=K;const D=dims();
   K.cover("MENA Monitor weekly pack","Geopolitics and geoeconomics of the Middle East and North Africa - "+d.asOf);text(d.b.title||"",16,{bold:true});text(d.b.bottomLine||"",11.5,{after:8});briefUpdates(d.b).forEach(u=>text("- "+updText(u),10.5));arr(d.b.keyJudgments).forEach(k=>text(`- ${k.t} (${k.conf} confidence)`,10.5));
   h2("Signals");arr(snap?.signals).forEach(x=>text("- "+x.text,10.5));h2("Market tape");d.k.forEach(x=>text(`${x.label}: ${x.value} ${x.unit||""}  (${x.delta||""})  [${x.source||""}]`,10));
-  if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;h2(d.sc.title||"Scenarios");text(d.sc.currentState||"",10,{color:[86,100,117]});need(30);let x=M;cs.forEach(c=>{const w=(W-2*M)*(Number(c.prob)||0)/sum;doc.setFillColor(...hex(caseC(c)));doc.rect(x,K.st.y,w,18,"F");doc.setTextColor(...hex(caseI(c)));doc.setFontSize(9);doc.setFont("helvetica","bold");if(w>30)doc.text(c.prob+"%",x+w/2,K.st.y+12,{align:"center"});x+=w});K.st.y+=30;
-    cs.forEach(c=>{text(`${c.name} - ${c.prob}% (${wep(c.prob)})`,11.5,{bold:true});text("Threshold: "+(c.threshold||"-"),9.5,{color:[86,100,117]});text(c.narrative,10);text("Markets: "+c.markets,9.5,{color:[86,100,117]});arr(c.signposts).forEach(sp=>text(`[${sp.status==="seen"?"Seen":sp.status==="watch"?"Watch":"Not yet"}] ${sp.text}`,9.5,{indent:10,after:1}));K.st.y+=4});
+  if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;h2(d.sc.title||"Scenarios");text([scenarioCondition(d.sc),d.sc.currentState].filter(Boolean).join(" "),10,{color:[86,100,117]});need(30);let x=M;cs.forEach(c=>{const w=(W-2*M)*(Number(c.prob)||0)/sum;doc.setFillColor(...hex(caseC(c)));doc.rect(x,K.st.y,w,18,"F");doc.setTextColor(...hex(caseI(c)));doc.setFontSize(9);doc.setFont("helvetica","bold");if(w>30)doc.text(c.prob+"%",x+w/2,K.st.y+12,{align:"center"});x+=w});K.st.y+=30;
+    cs.forEach(c=>{text(`${c.name} - ${c.prob}% (${wep(c.prob)})`,11.5,{bold:true});text("Threshold: "+(d.sc.resolution?.criteria?.[c.id]||c.threshold||"-"),9.5,{color:[86,100,117]});text(c.narrative,10);text("Markets: "+c.markets,9.5,{color:[86,100,117]});arr(c.signposts).forEach(sp=>text(`[${sp.status==="seen"?"Seen":sp.status==="watch"?"Watch":"Not yet"}] ${sp.text}`,9.5,{indent:10,after:1}));K.st.y+=4});
     if(d.sc.ranges){h2("Market ranges (scenario estimate, end-Feb 2027)");arr(d.sc.ranges.rows).forEach(r=>text(`${r.asset} (${r.unit}), now ${r.now}: `+cs.map(c=>`${c.name} ${arr(r[c.id]).join("-")}`).join("; "),9.5))}}
   if(d.cs.length){h2("Country risk scorecards (1 low - 10 critical, weighted)");const cols=["Country","Overall"].concat(D.map(k=>DN[k]||k)),cw=[100].concat(cols.slice(1).map(()=>(W-2*M-100)/(cols.length-1)));need(24);let x=M;doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(86,100,117);cols.forEach((c,i)=>{doc.text(c,x+(i?cw[i]/2:0),K.st.y,{align:i?"center":"left"});x+=cw[i]});K.st.y+=8;
     d.cs.forEach(c=>{need(20);x=M;[c.name,c.overall].concat(D.map(k=>c[k])).forEach((v,i)=>{if(i){doc.setFillColor(...hex(solidHeat(v)));doc.roundedRect(x+2,K.st.y,cw[i]-4,16,2,2,"F");doc.setTextColor(...([2,3,4].includes(sev(v))?[14,27,41]:[255,255,255]));doc.setFont("helvetica","bold");doc.text(String(i===1?Number(v).toFixed(1):v),x+cw[i]/2,K.st.y+11.5,{align:"center"})}else{doc.setTextColor(20,30,42);doc.setFont("helvetica","bold");doc.text(plain(v),x,K.st.y+11.5)}x+=cw[i]});K.st.y+=19})}
@@ -4531,7 +4590,7 @@ $("onePager").addEventListener("click",async()=>{const c=arr(score?.countries).f
   const y0=K.st.y;if(img){const w=200,hh=w*img.h/img.w;const cv=document.createElement("canvas");const im=new Image();await new Promise(r=>{im.onload=r;im.src=img.data});cv.width=img.w*1.5;cv.height=img.h*1.5;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);doc.addImage(cv.toDataURL("image/jpeg",.82),"JPEG",W-M-w,y0,w,hh)}
   h2("Scores and rationale");D.forEach(k=>text(`${DN[k]||k}: ${c[k]}/10 - ${c.why?.[k]||""}${c.src?.[k]?ref(c.src[k]):" (analytical judgment)"}`,9.5,{after:3,indent:0}));if(img)K.st.y=Math.max(K.st.y,y0+230);
   h2("What would change the score");arr(c.up).forEach(x=>text("Raises risk: "+x,9.5,{after:2}));arr(c.down).forEach(x=>text("Lowers risk: "+x,9.5,{after:2}));
-  if(scen){h2("Scenario lens: "+(scen.title||""));arr(scen.cases).forEach(cc=>text(`${cc.name}: ${cc.prob}% (${wep(cc.prob)})`,10,{bold:true,after:1}));const rows=arr(scen.ranges?.rows).filter(r=>/Brent|LNG/.test(r.asset)&&EXPORTERS.has(c.id)||/Egyptian/.test(r.asset)&&c.id==="EG"||/GCC real GDP/.test(r.asset)&&["AE","SA","QA","KW","OM","BH"].includes(c.id)||/war-risk/.test(r.asset)&&["KW","QA","IQ","BH","AE"].includes(c.id));rows.forEach(r=>text(`${r.asset} (${r.unit}), now ${r.now}${r.nowNote?" ("+r.nowNote+")":""}: `+arr(scen.cases).map(cc=>`${cc.name} ${arr(r[cc.id]).join("-")}`).join("; "),9.5,{after:2}));if(!rows.length)text("No country-specific market range is tracked yet; see the scenario pages for regional ranges.",9.5,{color:[86,100,117]})}
+  if(scen){h2("Scenario lens: "+(scen.title||"")+" "+scenarioCondition(scen));arr(scen.cases).forEach(cc=>text(`${cc.name}: ${cc.prob}% (${wep(cc.prob)})`,10,{bold:true,after:1}));const rows=arr(scen.ranges?.rows).filter(r=>/Brent|LNG/.test(r.asset)&&EXPORTERS.has(c.id)||/Egyptian/.test(r.asset)&&c.id==="EG"||/GCC real GDP/.test(r.asset)&&["AE","SA","QA","KW","OM","BH"].includes(c.id)||/war-risk/.test(r.asset)&&["KW","QA","IQ","BH","AE"].includes(c.id));rows.forEach(r=>text(`${r.asset} (${r.unit}), now ${r.now}${r.nowNote?" ("+r.nowNote+")":""}: `+arr(scen.cases).map(cc=>`${cc.name} ${arr(r[cc.id]).join("-")}`).join("; "),9.5,{after:2}));if(!rows.length)text("No country-specific market range is tracked yet; see the scenario pages for regional ranges.",9.5,{color:[86,100,117]})}
   const cp=snap?.chokepoints||{};const cpTxt=["hormuz","babelmandeb","suez"].filter(k=>cp[k]).map(k=>`${{hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez"}[k]}: ${cp[k].ladder||cp[k].status}`).join(" - ");if(cpTxt){h2("Chokepoints");text(cpTxt,9.5)}
   h2("Key assumptions");arr(score.keyAssumptions).forEach(a=>text(`${a.text} - ${a.status==="strain"?"under strain":a.status}. ${a.note}`,9.5,{after:2}));
   h2("Sources");refs.forEach((u,i)=>text(`[${i+1}] ${u}`,8.5,{color:[10,111,122],after:1}));text("Method: six dimensions scored 1-10 from cited public sources; overall is a weighted mean (see Methodology). These figures reflect analytical judgments.",8.5,{color:[120,130,140]});K.foot();
@@ -5254,7 +5313,7 @@ use("db").then(async db=>{
   if(!db){window.menaNoDatabase=true;renderFresh("nodb");["tape","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
   db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?endOldLevels({...s.data(),kpis:shownKpis(kpisRead=s.data().kpis)}):null;renderSnap();renderTheatrePanel()},()=>{clearTimeout(timer);renderFresh("slow")});
-  db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
+  db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date).map(MenaSiteData.prepareBrief);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
     news=q.docs.flatMap(d=>retainNews(d.data()));
     syncSaved();
@@ -5269,7 +5328,7 @@ use("db").then(async db=>{
   },()=>{});
   db.collection("reports").orderBy("date","desc").limit(20).onSnapshot(q=>{stampSoon();reports=q.docs.map(d=>d.data()).filter(x=>x&&x.title&&freshWithin(x.date,30));renderReports();document.dispatchEvent(new Event("mena:reports"))},()=>{});
   db.collection("research").orderBy("date","desc").limit(40).onSnapshot(q=>{research=q.docs.flatMap(d=>retainNews(d.data()));renderResearch();renderTheatrePanel();renderSince();renderFreshBar()},()=>{});
-  db.collection("scenarios").onSnapshot(q=>{stampSoon();scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";reconcileRanges();renderScenarios();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
+  db.collection("scenarios").onSnapshot(q=>{stampSoon();scenSets={};q.docs.forEach(d=>{const x=d.data();if(x&&arr(x.cases).length)scenSets[d.id||x.id||"iran"]=x});scen=scenSets.iran||Object.values(scenSets)[0]||null;if(!scenSets[scenSel])scenSel="iran";reconcileRanges();renderScenarios();if(briefs.length)renderBrief();renderEvents();renderOvExtras();renderAlerts();renderSince();renderBreakevens()},()=>{});
   db.collection("profiles").onSnapshot(q=>{stampSoon();profiles={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)profiles[x.id]=x});renderBreakevens();renderC()},()=>{});
   db.doc("scorecards/latest").onSnapshot(s=>{stampSoon();score=s.exists?s.data():null;renderScore();renderAlerts();renderBreakevens();if(pendingCountry&&score){const pc=pendingCountry;pendingCountry=null;selC=pc;renderScore();setTimeout(()=>openCountry(pc),0)}},()=>{});
   db.doc("context/theatres").onSnapshot(s=>{stampSoon();ctx=s.exists?s.data():null;renderOvExtras();renderTheatrePanel()},()=>{});
@@ -5629,8 +5688,9 @@ function renderScExtra(s){const ind=arr(s.indicators).map(i=>ISCALE[i.status]?{.
   ${kd.length?`<h3 class="sub">Key dates</h3><div class="kdates">${kd.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(k=>{const dd=Math.round((new Date(k.date+"T12:00:00")-now)/864e5);return `<div><b>${esc(fmtD(k.date))}</b><span>${esc(k.label)}</span><div class="mute" style="margin-top:2px">${isFinite(dd)?(dd===1?"tomorrow":dd===-1?"yesterday":dd>0?"in "+dd+" days":dd===0?"today":Math.abs(dd)+" days ago"):""}</div></div>`}).join("")}</div>`:""}
   ${(arr(dec.policy).length||arr(dec.investors).length)?`<div class="grid" style="margin-top:12px"><section class="c6"><h3 class="sub">For policy and research</h3><ul class="tl">${arr(dec.policy).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section><section class="c6"><h3 class="sub">For market and risk analysis</h3><ul class="tl">${arr(dec.investors).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section></div>`:""}`}
 function soWhat(b){const im=b.implications||{};if(!arr(im.policy).length&&!arr(im.investors).length)return "";const H=t=>`<h4>${t}</h4>`;const P=`<div class="c6">${H("For policy and research")}<ul>${arr(im.policy).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.policy."+i)}</li>`).join("")}</ul></div>`,I=`<div class="c6">${H("For market and risk analysis")}<ul>${arr(im.investors).map((x,i)=>`<li>${esc(x)}${updMark(b,"implications.investors."+i)}</li>`).join("")}</ul></div>`;return `<section class="bsec"><h3><span>So what</span></h3><div class="grid">${preset==="bank"?I+P:P+I}</div></section>`}
-function briefTail(b){let o="";
-  if(arr(b.questions).length)o+=`<section class="bsec"><h3><span>Open questions</span></h3><ol class="kf">${b.questions.map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol></section>`;
+function briefTail(b,fns=()=>""){let o="";
+  if(arr(b.questions).length)o+=`<section class="bsec"><h3><span>Open questions</span></h3><ol class="kf">${b.questions.map((x,i)=>`<li><span>${esc(x)}${fns(b.questionsRefs?.[i])}</span></li>`).join("")}</ol></section>`;
+  if(b.verification)o+='<p class="mute">Automated second reading · Reports '+esc(b.verification.points)+' · Judgments '+esc(b.verification.overview)+'</p>';
   o+=reviewNoteHtml(b);
   // The paragraph restates the brief for pasting into email, so it is folded away rather than read twice.
   if(b.onePara)o+=`<details class="opara"><summary><span>Summary paragraph to copy</span></summary><p>${esc(b.onePara)}</p><button class="btn sm" id="bPara">Copy paragraph</button></details>`;
@@ -5860,11 +5920,11 @@ function buildRefs(question){
   const markets=marketRecords();
   const scenarios=Object.entries(scenSets).flatMap(([id,set])=>arr(set.cases).map(c=>({
     ...assessed,k:"Terminal forecast",t:set.title+" · "+c.name+" · "+c.prob+"%",at:set.asOf,
-    u:terminalSource("scenarios?set="+encodeURIComponent(id)),probability:c.prob,horizon:set.horizon,
+    u:terminalSource("scenarios?set="+encodeURIComponent(id)),probability:c.prob,horizon:set.horizon,condition:scenarioCondition(set),
     confidence:c.confidence||set.confidence,method:analysisLanguage(set.method||"Automated scenario judgment"),
-    detail:[wep(c.prob),set.horizon,(c.confidence||set.confidence||"Unknown")+" confidence",
+    detail:[wep(c.prob),set.horizon,scenarioCondition(set)||"Regional forecast",(c.confidence||set.confidence||"Unknown")+" confidence",
       "Automated judgment based on assumptions and signposts, no human review"].join(" · "),
-    contextOnly:{threshold:c.threshold,signposts:arr(c.signposts).map(x=>[x.text,x.status]),markets:c.markets}
+    contextOnly:{threshold:set.resolution?.criteria?.[c.id]||c.threshold,signposts:arr(c.signposts).map(x=>[x.text,x.status,x.direction||"unclear"]),markets:c.markets}
   })));
   const countries=arr(score?.countries).map(c=>({...assessed,k:"Country assessment",at:score.asOf,
     t:c.name+" · "+overall(c).toFixed(1)+"/10",u:terminalSource("scorecards/"+encodeURIComponent(c.id)),

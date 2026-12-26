@@ -221,11 +221,28 @@ def apply_holds(doc, holds):
             if mentions_held(card.get("reviewSources"), holds):
                 card.update(reviewSources=[], note="Evidence withdrawn pending review.", confidence="low")
                 removed += 1
+            withdrawn = set()
             for dim, url in list((card.get("src") or {}).items()):
                 if mentions_held({"url": url}, holds):
+                    withdrawn.add(dim)
                     del card["src"][dim]
                     card.setdefault("why", {})[dim] = "Source withdrawn pending review."
                     removed += 1
+            evidence = card.get("dimensionEvidence") or {}
+            for dim, entry in evidence.items():
+                if mentions_held(entry.get("lastSource"), holds):
+                    if dim in withdrawn or entry.get("status") == "cited":
+                        card.setdefault("why", {})[dim] = "Source withdrawn pending review."
+                        entry["status"] = "withdrawn"
+                    # Historical support for an uncited judgment can also be withdrawn.
+                    entry.pop("lastSource", None)
+                    entry.pop("supportedOn", None)
+                    card.get("basisDates", {}).pop(dim, None)
+                    if dim not in withdrawn:
+                        removed += 1
+            if evidence:
+                card["evidenceCoverage"] = {"cited": sum(e["status"] == "cited" for e in evidence.values()),
+                                            "total": len(evidence)}
     for _, snap in _rows(cols.get("snapshot")):
         for point in (snap.get("chokepoints") or {}).values() if isinstance(snap.get("chokepoints"), dict) else ():
             facts = point.get("criteria") if isinstance(point, dict) else None
@@ -249,11 +266,12 @@ def apply_holds(doc, holds):
                 removed += len(views) - len(th["disagree"])
     for _, scen in _rows(cols.get("scenarios")):
         for change in scen.get("changes") or []:
-            urls = change.get("src") or []
-            keep = [u for u in urls if not mentions_held({"url": u}, holds)]
-            if len(keep) != len(urls):
-                change["src"] = keep
-                removed += len(urls) - len(keep)
+            for entry in [change, *(change.get("moves") or [])]:
+                urls = entry.get("src") or []
+                keep = [u for u in urls if not mentions_held({"url": u}, holds)]
+                if len(keep) != len(urls):
+                    entry["src"] = keep
+                    removed += len(urls) - len(keep)
         if mentions_held(scen.get("stateRefs"), holds):
             scen["stateRefs"] = [r for r in scen["stateRefs"] if not mentions_held(r, holds)]
             removed += 1
