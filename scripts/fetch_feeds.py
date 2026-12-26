@@ -2296,19 +2296,38 @@ FACT_WORDS = (
 )
 
 
+ANOTHER_ATTACK = re.compile(r"\b(second|third|fourth|another|fresh|new|renewed)\s+(?:\w+\s+){0,2}(?:attacks?|strikes?|airstrikes?|waves?|barrages?|drones?|missiles?|raids?)\b", re.I)
+# A figure is news when it counts one of these. "Two identical letters" and "a two-day visit" count neither people, weapons nor ships.
+COUNTED = (("toll", r"killed|dead|die[sd]?|dying|deaths?|slain|martyred"), ("wounded", r"wounded|injured|hurt|injuries"), ("missing", r"missing"),
+           ("weapon", r"drones?|missiles?|rockets?|mines?"), ("ship", r"tankers?|ships?|vessels?|freighters?|carriers?"))
+
+
+def counted(title):
+    """The figures in a headline with what they count: {"toll:5", "weapon:12"}."""
+    # A date is not a figure: "24 December drone attack".
+    plain = re.sub(r"\b\d{1,2}(?:st|nd|rd|th)?[ -](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b[Dd]ay \d+", " ", title)
+    found = {f"toll:{int(n.replace(',', ''))}" for m in CASUALTY_COUNT.finditer(plain) for n in m.groups() if n}
+    found |= {f"toll:{int(n.replace(',', ''))}" for n in re.findall(r"\btoll\b\D{0,60}?(\d[\d,]*)", plain, re.I)}
+    number = r"(?<![\w.])(\d[\d,]*|" + "|".join(WORD_NUMBERS) + r")(?![\w.]*\d)"
+    for m in re.finditer(number + r"((?:[ -][a-z'-]+){1,4})", plain.lower()):
+        value = WORD_NUMBERS.get(m[1]) or int(m[1].replace(",", ""))
+        for word in m[2].split():   # the first thing counted after the figure
+            kind = next((name for name, words in COUNTED if re.fullmatch(words, word)), None)
+            if kind:
+                found.add(f"{kind}:{value}")
+                break
+    return found
+
+
 def new_fact_at(members):
-    """When a report last added something to the event: a figure, or a kind of fact, that no earlier headline had. `members` is in time
-    order. The first report always counts."""
+    """When a report last added something to the event: a count of people, weapons or ships, another attack, or a kind of fact that no
+    earlier headline had. `members` is in time order. The first report always counts."""
     known, at = set(), members[0]["t"]
     for m in members:
         title = m.get("title", "")
         if STATEMENT_ONLY.search(title):
             continue
-        facts = {name for name, rule in FACT_WORDS if rule.search(title)}
-        # Dates, times and ages of a war are not news about the event.
-        plain = re.sub(r"\b\d{1,2}(?:st|nd|rd|th)?[ -](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b20\d\d\b|\b[Dd]ay \d+", " ", title)
-        facts |= {f"n{int(n.replace(',', ''))}" for n in re.findall(r"(?<![\w#.])\d[\d,]*(?![\w.]*\d)", plain) if n.replace(",", "").isdigit()}
-        facts |= {f"n{WORD_NUMBERS[w]}" for w in re.findall(r"[a-z]+", plain.lower()) if w in WORD_NUMBERS and w != "one"}
+        facts = counted(title) | {name for name, rule in FACT_WORDS if rule.search(title)} | {f"again:{a[1].lower()}" for a in ANOTHER_ATTACK.finditer(title)}
         if facts - known:
             known |= facts
             at = max(at, m["t"])

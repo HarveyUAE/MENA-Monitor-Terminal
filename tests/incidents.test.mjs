@@ -107,11 +107,12 @@ test("group a conversation across feed keys and spelling variants without changi
 
 test("a leader with nothing new for twelve hours gives the top to a serious story that has something new", () => {
   const { freshLead } = window.MenaEvents, now = Date.parse("2026-12-26T10:00:00Z"), ago = h => new Date(now - h * 3600e3).toISOString();
-  const story = (key, hours, more = {}) => ({ key, severity: 4, size: 5, newFactAt: ago(hours), evidence: {}, ...more });
+  const story = (key, hours, more = {}) => ({ key, severity: 4, size: 5, newFactAt: ago(hours), score: 10, evidence: { independentCount: 2 }, ...more });
   const keys = rows => freshLead(rows, now).map(r => r.key).join("");
   assert.equal(keys([story("a", 11), story("b", 1)]), "ab");
   assert.equal(keys([story("a", 13), story("b", 14), story("c", 2), story("d", 1, { material: { gulf: true } })]), "dabc");
-  for (const weak of [{ size: 1 }, { severity: 3 }, { digestEligible: false }, { evidence: { partisanOnly: true } }])
+  for (const weak of [{ severity: 3 }, { digestEligible: false }, { score: 7 }, { title: "Middle East latest: Saudi Arabia intercepts drones" },
+    { evidence: { independentCount: 1 } }, { evidence: { independentCount: 2, status: "claimed" } }, { evidence: { independentCount: 2, partisanOnly: true } }])
     assert.equal(keys([story("a", 13), story("b", 1, weak)]), "ab");
   assert.equal(keys([{ key: "a", severity: 4 }, story("b", 1)]), "ab", "a feed from before the field keeps its order");
 });

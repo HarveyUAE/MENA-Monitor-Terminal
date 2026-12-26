@@ -148,8 +148,10 @@
   function freshLead(ranked, now = Date.now()) {
     const fresh = row => !row?.newFactAt || now - ms(row.newFactAt) <= LEAD_HOURS * 3600e3;
     if (!ranked.length || fresh(ranked[0])) return ranked.slice();
-    // A single report, a round-up or one side's account does not take the top.
-    const serious = row => fresh(row) && Number(row.severity || 0) >= 4 && Number(row.size || 0) >= 2 && row.digestEligible !== false && !row.evidence?.partisanOnly;
+    // What does not take the top: a story with one independent newsroom, a claim, a round-up, or one well below the leader in the ranking.
+    const serious = row => fresh(row) && Number(row.severity || 0) >= 4 && Number(row.evidence?.independentCount || 0) >= 2 &&
+      row.evidence.status !== "claimed" && !row.evidence.partisanOnly && row.digestEligible !== false &&
+      !/\b(?:latest|live(?: updates?)?|round-?up|briefing)\s*[:|–-]/i.test(row.title || "") && Number(row.score || 0) >= .8 * Number(ranked[0].score || 0);
     let i = ranked.findIndex(row => serious(row) && row.material?.gulf);
     if (i < 0) i = ranked.findIndex(serious);
     return i < 0 ? ranked.slice() : [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)];

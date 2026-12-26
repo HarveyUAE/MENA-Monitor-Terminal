@@ -1092,7 +1092,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=50a68e2f" as="script">
-<link rel="preload" href="events.js?v=c8f3d67c" as="script">
+<link rel="preload" href="events.js?v=2ac3cc49" as="script">
 <link rel="preload" href="implications.js?v=c1066048" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
 <link rel="preload" href="exposure.js?v=a934385b" as="script">
@@ -1149,7 +1149,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=50a68e2f" defer onerror="this.remove()"></script>
-<script src="events.js?v=c8f3d67c" defer onerror="this.remove()"></script>
+<script src="events.js?v=2ac3cc49" defer onerror="this.remove()"></script>
 <script src="implications.js?v=c1066048" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=a934385b" defer onerror="this.remove()"></script>
@@ -1710,6 +1710,9 @@ function liveKpi(x){
     retained:o.retained,checkedAt:o.checkedAt,frequency:"Daily settlement",spark:o.points.slice(-20).map(p=>[p[0],p[1]])};
 }
 const withBrent=kpis=>arr(kpis).map(x=>x?.id==="brent"?brentKpi(x):x?liveKpi(x):x);
+let kpisRead=[];   // as published: a daily feed that arrives later can still bring an old row up to date
+const hormuzUnit=kpis=>arr(kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k).unit}:k);
+const shownKpis=kpis=>withBrent(kpis).filter(k=>!oldFigure(k));
 /* Scenario ranges carry the desk's own typed-in "now"; once the daily feeds load, show the same figure as everywhere else. */
 function reconcileRanges(){
   const feed=id=>{const o=liveKpis[id];return o?.point?{value:o.point[1],note:o.sourceLabel+", "+fmtD(o.point[0])+(o.retained?" · Retained":"")}:null};
@@ -1717,7 +1720,7 @@ function reconcileRanges(){
     for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(asset.test(row.asset)){row.now=r.value.toFixed(2);row.nowNote=r.note}
 }
 function applyBrent(){
-  if(snap)snap={...snap,kpis:withBrent(snap.kpis)};
+  if(snap)snap={...snap,kpis:hormuzUnit(shownKpis(kpisRead))};
   reconcileRanges();
   renderTape();renderTodayMarkets();renderTodayStrip();renderAlerts();
   if(scen)withScen(renderRanges);
@@ -4582,7 +4585,7 @@ function renderOverviewChanges({notify=true}={}){
 }
 
 function renderFresh(state){const f=$("fresh"),bar=$("freshBar");const put=h=>{f.innerHTML=h;if(bar)bar.hidden=!h};if(state==="nodb"){put(`<span class="dot"></span>Analysis is unavailable in this view`);return}if(state==="slow"&&!snap){put(`<span class="dot stale"></span>Analysis is temporarily unavailable`);return}put("");if(!snap){renderOverviewChanges();return}renderOverviewChanges()}
-function renderSnap(){if(snap)snap={...snap,kpis:arr(snap.kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k).unit}:k)};renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderIntelBoard();renderTheatrePanel();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
+function renderSnap(){if(snap)snap={...snap,kpis:hormuzUnit(snap.kpis)};renderFreshBar();renderTodayStrip();renderChoke();renderSignals();renderTodayMarkets();renderLadder();renderIntelBoard();renderTheatrePanel();renderTape();drawMap();renderTheatres();renderFresh();renderNews();renderAlerts();renderBreakevens();renderC();if(scen)withScen(renderRanges)}
 /* ---------- provenance, Today, command line (package A) ---------- */
 const PIPE_DESK="automated analysis";
 function provInfo(section){
@@ -5250,7 +5253,7 @@ use("db").then(async db=>{
   dbRef=snapMode?null:db;
   if(!db){window.menaNoDatabase=true;renderFresh("nodb");["tape","countryNews","feed","bBody"].forEach(id=>$(id).innerHTML=`<p class="empty">Data is temporarily unavailable. Reload the page to try again.</p>`);return}
   const timer=setTimeout(()=>renderFresh("slow"),10000);
-  db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?endOldLevels({...s.data(),kpis:withBrent(s.data().kpis).filter(k=>!oldFigure(k))}):null;renderSnap();renderTheatrePanel()},()=>{clearTimeout(timer);renderFresh("slow")});
+  db.doc("snapshot/latest").onSnapshot(s=>{if(!s.metadata?.fromCache)clearTimeout(timer);snap=s.exists?endOldLevels({...s.data(),kpis:shownKpis(kpisRead=s.data().kpis)}):null;renderSnap();renderTheatrePanel()},()=>{clearTimeout(timer);renderFresh("slow")});
   db.collection("briefs").orderBy("date","desc").limit(30).onSnapshot(q=>{stampSoon();briefs=q.docs.map(d=>d.data()).filter(x=>x&&x.date);renderBrief();renderSince();if($("dataUpdates").open)renderDataUpdates()},()=>{});
   db.collection("news").orderBy("t","desc").limit(80).onSnapshot(q=>{
     news=q.docs.flatMap(d=>retainNews(d.data()));
