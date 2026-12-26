@@ -1,10 +1,41 @@
 {
- "generated": "2026-12-26T15:16:16Z",
+ "generated": "2026-12-26T15:31:06Z",
  "alerts": [
   {
-   "key": "75dfa8dfb3",
-   "eventId": "75dfa8dfb3",
-   "title": "Two women killed by shrapnel from intercepted Houthi missile in Riyadh region, Saudi authorities say",
+   "key": "35dab816fc",
+   "eventId": "35dab816fc",
+   "title": "Iran’s power generation capacity nears 110,000 MW, minister says",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "minister",
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T15:27:54Z",
+   "updated": "2026-12-26T15:27:54Z",
+   "url": "https://en.irna.ir/news/86359742/Iran-s-power-generation-capacity-nears-110-000-MW-minister-says"
+  },
+  {
+   "key": "855ffc7382",
+   "eventId": "855ffc7382",
+   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -12,30 +43,30 @@
     "YE",
     "IR",
     "EG",
-    "SY"
+    "SY",
+    "AE"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 10,
+    "status": "confirmed",
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
-     "Reuters"
+     "Gulf News"
     ],
-    "outlets": 10,
+    "outlets": 9,
     "origins": 2,
-    "speaker": "Saudi authorities",
     "independentCount": 7,
-    "label": "Attributed to Saudi authorities, not independently confirmed"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T13:22:07Z",
-   "updated": "2026-12-26T15:14:01Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYXJwSWxxSFVQNFc0SjVCa3k4WFNaWlFidGtreXdDYzNyQTlOTS11a1lOUkNESy10T1YySG1PRVNPUXZQa2dPZFFLM0RKdXFIWnhFc0JoR2loMDg5c1RFbkJYeU0xUjZQYkd5bWtrN2NmRUZlSUdTUC1zbU41TDVrd1FQeHp3cHFSNGdSVWkwcHhxeXc4OFFmU2FoZks2RV81RlcxclJrNnJPV2VuVmNLRmpiaGp4bFJueGRxdjdXLURha21lUjJuZA?oc=5"
+   "first": "2026-12-26T11:32:42Z",
+   "updated": "2026-12-26T15:10:09Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
   {
    "key": "e5b4a25a8f",
@@ -71,7 +102,38 @@
    "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
   },
   {
-   "key": "d1b3f2b019",
+   "key": "cf2885467f",
+   "eventId": "cf2885467f",
+   "title": "French rapper Maes arrested in Morocco over alleged murder plots",
+   "theatre": "libya",
+   "tag": "Other",
+   "countries": [
+    "FR",
+    "MA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T15:07:29Z",
+   "updated": "2026-12-26T15:07:29Z",
+   "url": "https://gulfnews.com/world/europe/french-rapper-maes-arrested-in-morocco-over-alleged-murder-plots-1.500796905"
+  },
+  {
+   "key": "80ac04069c",
    "eventId": "b36e78c4ec",
    "title": "Sudan says Ethiopia’s ‘aggression’ through RSF is a ‘declaration of war’",
    "theatre": "sudan",
@@ -83,23 +145,23 @@
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al-Monitor",
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "Arab News"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 1,
     "speaker": "Sudan",
-    "independentCount": 6,
+    "independentCount": 5,
     "label": "Attributed to Sudan, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-25T18:30:22Z",
+   "first": "2026-12-26T04:10:45Z",
    "updated": "2026-12-26T15:06:59Z",
    "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss"
   },
@@ -166,6 +228,37 @@
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOU0JSb3VRSUp2cnRTSmhYWHZHOVFRLWV3MmgzdkFtdmcxNXJtRkY1N0JnVzYzVWt6RmZCUkd5Ukt2dzllQXNkZHk3WlI5bmtPN09PSUo0UGJIS1BJUGFtM2YydjBwNlFETWJ6UlV6THp0Ylp3UlVSYmpPZE1WY2NiV0dqTE5LSmxPSm12cVA5X1hrWjlFMEs4NWVxYlBIQ1RXcVlpYThMc2I0RUhkQ3BBdTlydkFIQmh6eEE?oc=5"
   },
   {
+   "key": "859b4a535a",
+   "eventId": "859b4a535a",
+   "title": "Iran foreign minister calls for calm in Iraq after Kataib Hezbollah threats",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T14:45:21Z",
+   "updated": "2026-12-26T14:45:21Z",
+   "url": "https://www.khaleejtimes.com/world/mena/iran-araghchi-calls-for-calm-iraq-kataib-hezbollah-threats"
+  },
+  {
    "key": "ab36ca2779",
    "eventId": "be3aa22bf0",
    "title": "Yemen's Houthis say they targeted two power stations in Riyadh as strikes kill seven in Taiz, Yemen",
@@ -191,7 +284,7 @@
     "independentCount": 3,
     "label": "Attributed to Yemen's Houthis, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-26T13:30:06Z",
@@ -506,6 +599,36 @@
    "url": "https://www.jpost.com/middle-east/article-919400"
   },
   {
+   "key": "7178f61815",
+   "eventId": "7178f61815",
+   "title": "Coalition intercepts, destroys cruise missile targeting Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T13:10:41Z",
+   "updated": "2026-12-26T13:10:41Z",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSktqTV8xMk54VnNDUndLRUZJSlMyWEo2RFBvRWZuWGhmWnlaQjdpamFMeHlaeWZQU1NySGlqNFdxSVdzOWdGdmR4Y1JkakdlQVBmaUpudGVTQzlGaUNRSW5FX0o0QUw3aWtkUWs3eGlseUhnV0tUb25weEI5Q0NNT1FBS3ZQM0VLN0VmRWY4MFJuNU1ZMlg2SUI0NTZCcldWQUM1cHNDQndOelFxZ3ln?oc=5"
+  },
+  {
    "key": "ddcc033ff9",
    "eventId": "ddcc033ff9",
    "title": "'Another political assassination': Israel braces for more anti-Arab violence as Netanyahu rallies supporters",
@@ -571,6 +694,69 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-26T12:45:03Z",
    "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
+  },
+  {
+   "key": "e32f7a7c06",
+   "eventId": "e32f7a7c06",
+   "title": "Iran reports fires on two oil tankers near Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T21:50:49Z",
+   "updated": "2026-12-26T11:58:42Z",
+   "url": "https://shafaq.com/en/World/Iran-reports-fires-on-two-oil-tankers-near-Hormuz"
+  },
+  {
+   "key": "75dfa8dfb3",
+   "eventId": "75dfa8dfb3",
+   "title": "Saudi Arabia destroys a drone launched by the Houthis toward Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online",
+     "Saudi Gazette"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T13:22:07Z",
+   "updated": "2026-12-26T11:56:05Z",
+   "url": "https://yemenonline.info/gulf-news/14992"
   },
   {
    "key": "34ae397bed",
@@ -700,12 +886,12 @@
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "IQ",
     "IR",
     "KW",
-    "AE",
     "SA",
-    "US"
+    "AE",
+    "EG",
+    "IQ"
    ],
    "severity": 4,
    "evidence": {
@@ -758,191 +944,6 @@
    "first": "2026-12-26T05:25:58Z",
    "updated": "2026-12-26T05:25:58Z",
    "url": "https://english.aawsat.com/node/5356992"
-  },
-  {
-   "key": "e8f4057ffc",
-   "eventId": "e8f4057ffc",
-   "title": "Two tankers hit mines east of Hormuz, Iranian navy says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iranian navy",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T22:26:26Z",
-   "updated": "2026-12-26T05:19:08Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-hit-mines-east-hormuz-iranian-navy-says"
-  },
-  {
-   "key": "81862495fd",
-   "eventId": "81862495fd",
-   "title": "From nuclear power to drones and space: Emiratis test limits of AI in governance",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-26T04:22:37Z",
-   "updated": "2026-12-26T04:22:37Z",
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/26/from-nuclear-power-to-drones-and-space-emiratis-test-limits-of-ai-in-governance/"
-  },
-  {
-   "key": "7f6f320811",
-   "eventId": "7f6f320811",
-   "title": "Turkey holds a key to Trump’s economic blockade of Iran",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "TR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T02:55:56Z",
-   "updated": "2026-12-26T02:55:56Z",
-   "url": "https://www.iranintl.com/en/202612262809"
-  },
-  {
-   "key": "e32f7a7c06",
-   "eventId": "e32f7a7c06",
-   "title": "Iran reports fires on two oil tankers near Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T21:50:49Z",
-   "updated": "2026-12-25T22:43:11Z",
-   "url": "https://shafaq.com/en/World/Iran-reports-fires-on-two-oil-tankers-near-Hormuz"
-  },
-  {
-   "key": "204198afdd",
-   "eventId": "204198afdd",
-   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Houthis",
-    "independentCount": 2,
-    "label": "Attributed to Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T15:13:31Z",
-   "updated": "2026-12-25T20:43:34Z",
-   "url": "https://www.jpost.com/middle-east/article-919365"
-  },
-  {
-   "key": "667012e4b3",
-   "eventId": "667012e4b3",
-   "title": "Iraqi PM Al-Zaidi reveals assassination threats amid reform campaign",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T19:05:13Z",
-   "updated": "2026-12-25T19:05:13Z",
-   "url": "https://www.iraqinews.com/iraq-war/iraqi-pm-al-zaidi-reveals-assassination-threats-amid-reform-campaign/"
   }
  ]
 }
