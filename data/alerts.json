@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-26T18:31:04Z",
+ "generated": "2026-12-26T18:38:05Z",
  "alerts": [
   {
-   "key": "4d45c87e12",
-   "eventId": "0b071b0979",
+   "key": "ee54efd1b3",
+   "eventId": "ee54efd1b3",
    "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
    "theatre": "levant",
    "tag": "Conflict",
@@ -29,9 +29,75 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T11:08:59Z",
+   "first": "2026-12-26T11:09:09Z",
    "updated": "2026-12-26T18:30:20Z",
    "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss"
+  },
+  {
+   "key": "37511660fb",
+   "eventId": "37511660fb",
+   "title": "IDF says it struck senior Hamas commander in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "IDF",
+    "independentCount": 2,
+    "label": "Attributed to IDF, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T17:23:56Z",
+   "updated": "2026-12-26T18:30:03Z",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPS3BRQVNrUUVva2pDcTYzSExEam1KQWhKSnQ5R01MY2tsdllNSWJOeXVqVzNHdkFKclNTSWxFbC1nSllqSnoyQXFWS3JnN2tnVGhTUU9oZk03UEtQWFQxTTFRY1JNTUJudzF0QzlyQ2l3R3JxcHNvM1hhYXlnb0xrM3VKS2luRDRyeWpwcS1iYlNJbDhMVW4xeDdZYw?oc=5"
+  },
+  {
+   "key": "da48a7f046",
+   "eventId": "da48a7f046",
+   "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 15,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 19,
+    "origins": 2,
+    "independentCount": 14,
+    "label": "Corroborated by 14 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T07:22:36Z",
+   "updated": "2026-12-26T18:27:47Z",
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "d6809161cb",
@@ -194,39 +260,6 @@
    "first": "2026-12-26T10:36:34Z",
    "updated": "2026-12-26T18:00:03Z",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZTFITHJKSGdJVmRzYnJxZlJLUl9uSnpOWmJfUkUzNVBfOXpfaExzMGtqR2tOX0RYUm5fTzBQMk5PQmppZFROYW8wMy1YV0cwQmdINmhUd0JnUndmNWhucmEzaGR4ZmtKMEFuSkJPdGZxS05QX3pYTjRxb2F5ZmFsc0tNakYxYThZN3dvc1dTajZTNVVmYnVVS0h6cl9KVUdEQ19FNEx3U05RU2RjSk1hc2xYWjZNMVRXWEFBaUVaUGlkLUlFMGc?oc=5"
-  },
-  {
-   "key": "37511660fb",
-   "eventId": "37511660fb",
-   "title": "IDF says it struck senior Hamas commander in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "IDF",
-    "independentCount": 2,
-    "label": "Attributed to IDF, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T17:23:56Z",
-   "updated": "2026-12-26T17:37:30Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPS3BRQVNrUUVva2pDcTYzSExEam1KQWhKSnQ5R01MY2tsdllNSWJOeXVqVzNHdkFKclNTSWxFbC1nSllqSnoyQXFWS3JnN2tnVGhTUU9oZk03UEtQWFQxTTFRY1JNTUJudzF0QzlyQ2l3R3JxcHNvM1hhYXlnb0xrM3VKS2luRDRyeWpwcS1iYlNJbDhMVW4xeDdZYw?oc=5"
   },
   {
    "key": "ab36ca2779",
@@ -509,68 +542,6 @@
    "url": "https://english.aawsat.com/node/5357160"
   },
   {
-   "key": "07192dc000",
-   "eventId": "07192dc000",
-   "title": "‘Blood libel’: Eisenkot rejects claims of abandoning Syrian Druze after Trump meeting",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "SY",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T16:35:26Z",
-   "updated": "2026-12-26T16:35:26Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9ncnhXTlZDOS1ieXZkZmRnLWVLcTRDVVJUb3hEeVpjajNRbkVwZVJMZXVLRkZwRmppa1c1Ml9UVTJreUx4S2o4TlZPa2dmQnZBS1BYaFRB?oc=5"
-  },
-  {
-   "key": "f5d16b05b3",
-   "eventId": "f5d16b05b3",
-   "title": "Beirut airport road blocked by Hezbollah protesters as airline cancels flight",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T16:31:41Z",
-   "updated": "2026-12-26T16:31:41Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/beirut-airport-road-blocked-by-hezbollah-protesters-as-airline-cancels-flight/"
-  },
-  {
    "key": "d893bd294a",
    "eventId": "d893bd294a",
    "title": "Russia Strikes Kyiv Post-Truce, Houthis Ramp Up Saudi Attacks",
@@ -778,17 +749,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 22,
+    "newsrooms": 21,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "The Jerusalem Post"
     ],
-    "outlets": 24,
+    "outlets": 23,
     "origins": 2,
     "speaker": "Iran-backed Iraqi militia",
-    "independentCount": 21,
+    "independentCount": 20,
     "reactions": 17,
     "label": "Attributed to Iran-backed Iraqi militia, not independently confirmed"
    },
@@ -955,6 +926,36 @@
    "first": "2026-12-26T05:25:58Z",
    "updated": "2026-12-26T05:25:58Z",
    "url": "https://english.aawsat.com/node/5356992"
+  },
+  {
+   "key": "81862495fd",
+   "eventId": "81862495fd",
+   "title": "From nuclear power to drones and space: Emiratis test limits of AI in governance",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-26T04:22:37Z",
+   "updated": "2026-12-26T04:22:37Z",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/26/from-nuclear-power-to-drones-and-space-emiratis-test-limits-of-ai-in-governance/"
   }
  ]
 }
