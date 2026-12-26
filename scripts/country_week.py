@@ -84,6 +84,19 @@ def weigh(lead, found):
     return dict(lead, outlets=outlets, level=min(lead["level"], levels[1]), louder=lead["level"] > levels[1]) if outlets >= OUTLETS and len(levels) > 1 else None
 
 
+HAPPENED = re.compile(r"\b(?:hits?|struck|kill(?:s|ed)|wounds?|wounded|injured|explod\w+|explosions?|intercept(?:s|ed)|downed|shot down|seiz(?:es|ed)|sank|sunk|ablaze|bombed|shelled)\b", re.I)
+
+
+def one_sided(lead, found):
+    """A serious event that only state or partisan outlets carried, at least two of them, or None. The page says so beside it."""
+    backers = [r for r in found if r is lead or supports(r, lead)]
+    if lead["level"] < 4 or not HAPPENED.search(lead["title"]) or any(neutral(r) for r in backers):
+        return None
+    outlets = len(independent_sources([dict(r["row"], source=r["source"]) for r in backers]))
+    levels = sorted((r["level"] for r in backers), reverse=True)
+    return dict(lead, outlets=outlets, louder=False, oneSided=True) if outlets >= OUTLETS and levels[1] >= 4 else None
+
+
 def build(archive, now, holds=frozenset()):
     """A story stands once, on the Dubai day of the report whose headline is shown, in each country that headline names."""
     by_country = defaultdict(list)
@@ -101,11 +114,17 @@ def build(archive, now, holds=frozenset()):
                 shown.append(story)
         if sum(s["level"] >= 4 for s in shown) >= QUIET:
             shown = [s for s in shown if s["level"] >= 4]
+        # After the others, so one side's account never takes their place: one a day, and not of an event already told.
+        sided = [story for r in found if r["event"] and not neutral(r) and dubai_day(r["at"]) in days and (story := one_sided(r, found))]
+        for story in sorted(sided, key=lambda s: (-s["level"], -s["outlets"], s["at"])):
+            if not any(len(story["words"] & s["words"]) >= 3 and abs(story["at"] - s["at"]) < timedelta(days=2)
+                       or s.get("oneSided") and dubai_day(s["at"]) == dubai_day(story["at"]) for s in shown):
+                shown.append(story)
         week = {}
         for story in shown:
             day = week.setdefault(dubai_day(story["at"]), [])
             if len(day) < A_DAY:
-                day.append({key: story[key] for key in ("level", "outlets", "title", "url")})
+                day.append({key: story[key] for key in ("level", "outlets", "title", "url", "oneSided") if key in story})
         if week:
             countries[country] = week
     return dict(updated=now.strftime("%Y-%m-%dT%H:%M:%SZ"), days=days, countries=countries)

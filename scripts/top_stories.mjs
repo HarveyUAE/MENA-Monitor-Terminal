@@ -40,7 +40,7 @@ export function topStories(feed, site = modules(), now = Date.now()) {
   const { MenaEvents: events, MenaStoryCard: card } = site;
   const recent = events.gulfFirst(events.rowsFrom(feed).rows)
     .filter(row => now - Date.parse(row.last) < WINDOW && Number(row.severity || 0) >= MIN_SEVERITY);
-  const rows = events.distinctRows(recent, LIMIT, { incidents: true }).map(row => ({
+  const rows = events.distinctRows(events.freshLead(recent, now), LIMIT, { incidents: true }).map(row => ({
     id: String(row.eventId || row.key), title: row.title, href: events.coverageHref(row) || "#wires",
     theatre: row.origin || row.theatre || "", first: row.first || row.last, last: row.last,
     confirmed: card.normalizeEvidence(row.evidence)?.status === "confirmed",

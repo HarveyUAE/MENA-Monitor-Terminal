@@ -99,3 +99,17 @@ def test_a_partisan_outlet_does_not_supply_the_headline():
     rows = [row("Yemen strikes three power plants in southern Saudi Arabia", t, "Mehr News Agency", label="state"),
             row("Houthis claim strikes on three power plants in southern Saudi Arabia", t)]
     assert titles(rows, "SA") == {"2026-12-19": ["Houthis claim strikes on three power plants in southern Saudi Arabia"]}
+
+
+def test_a_serious_event_only_state_or_partisan_outlets_carried_is_shown_and_marked():
+    t = "2026-12-21T10:00:00Z"
+    title = "Tanker hit by unidentified projectile off Oman, crew safe"
+    side = [row(title, t, "Mehr News Agency", label="state"), row(title + ", UKMTO says", t, "Press TV", label="partisan")]
+    shown = lambda rows: week.build(dict(items=rows), NOW)["countries"].get("OM", {})
+    (story,), = shown(side).values()
+    assert story["oneSided"] is True and story["outlets"] == 2
+    assert not shown(side[:1])                                  # one agency alone is not enough
+    another = [dict(r, title=r["title"].replace("Tanker", "Drone boat").replace("projectile", "missile"), url=r["url"] + "b") for r in side]
+    assert sum(map(len, shown(side + another).values())) == 1   # one a day
+    told = shown([*side, row(title, t, "Reuters")])
+    assert told and "oneSided" not in [*told.values()][0][0]    # a neutral outlet tells it, so no mark
