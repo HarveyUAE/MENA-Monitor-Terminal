@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-26T11:31:18Z",
+ "generated": "2026-12-26T11:35:20Z",
  "alerts": [
+  {
+   "key": "2d243a6f9c",
+   "eventId": "2d243a6f9c",
+   "title": "Iran Says No Serious Talks with US to End War",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:34:16Z",
+   "updated": "2026-12-26T11:34:16Z",
+   "url": "https://english.aawsat.com/node/5357074"
+  },
   {
    "key": "d10fb1305e",
    "eventId": "d10fb1305e",
@@ -32,6 +64,67 @@
    "first": "2026-12-25T13:07:02Z",
    "updated": "2026-12-26T11:30:24Z",
    "url": "https://english.aawsat.com/node/5357073"
+  },
+  {
+   "key": "bed924f66e",
+   "eventId": "bed924f66e",
+   "title": "Prime Minister Barzani Joins Iraqi Leaders On Erbil-Baghdad Disputes",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:28:42Z",
+   "updated": "2026-12-26T11:28:42Z",
+   "url": "https://www.kurdistan24.net/en/story/962899/prime-minister-barzani-joins-iraqi-leaders-on-erbil-baghdad-disputes"
+  },
+  {
+   "key": "7b2207ec1f",
+   "eventId": "7b2207ec1f",
+   "title": "'Come en masse': Former Israeli PM Netanyahu calls for fresh anti-govt protest",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T11:04:57Z",
+   "updated": "2026-12-26T11:18:01Z",
+   "url": "https://www.khaleejtimes.com/world/mena/israel-former-pm-benjamin-netanyahu-fresh-protests"
   },
   {
    "key": "1e5f381ebc",
@@ -155,36 +248,6 @@
    "first": "2026-12-26T11:03:00Z",
    "updated": "2026-12-26T11:08:59Z",
    "url": "https://english.aawsat.com/node/5357070"
-  },
-  {
-   "key": "7b2207ec1f",
-   "eventId": "7b2207ec1f",
-   "title": "Netanyahu Calls Fresh Anti-Govt Protest One Week After Violent Clashes",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T11:04:57Z",
-   "updated": "2026-12-26T11:04:57Z",
-   "url": "https://english.aawsat.com/node/5357069"
   },
   {
    "key": "474d1003cf",
@@ -350,7 +413,7 @@
   {
    "key": "a7b20a3663",
    "eventId": "a7b20a3663",
-   "title": "Yet two violating tankers explode in w Hormuz after mines hit",
+   "title": "Third oil tanker hit by mine east of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -376,7 +439,7 @@
    "label": "Shipping and energy",
    "first": "2026-12-26T04:56:32Z",
    "updated": "2026-12-26T10:31:44Z",
-   "url": "https://en.mehrnews.com/news/250295/2-violating-tankers-catch-fire-in-west-Hormuz-after-mines-hit"
+   "url": "https://shafaq.com/en/World/Third-oil-tanker-hit-by-mine-east-of-Hormuz"
   },
   {
    "key": "1b0b419d20",
@@ -591,36 +654,6 @@
    "first": "2026-12-26T09:39:26Z",
    "updated": "2026-12-26T09:39:26Z",
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdVU3M3M5eFZWMmV1eHd4b0huUnRsbDhjU3lkUk1OdTFjY2xJTHA2cUtJV1J0dE1rU0JVVjN6RkgzTVgtcnVOQ2tyUW9yWXlLcTM3VjhrSXVoalplODJHQkYyeTBoMkk3QUdrM05ZenNGYzB3bFVyUUNzTEVKVHZTMHRJbXlscnVQcU5CbjhIMjRkRnB4RThKU3hnLXRHZ2c2UkFucVBRTDNmTERGTktGT0phOE5oZUNlNUZJcjRqOA?oc=5"
-  },
-  {
-   "key": "73fcf9d927",
-   "eventId": "73fcf9d927",
-   "title": "Oman to Hold ‘Smart’ Municipal Elections on Sunday",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "OM"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T09:31:17Z",
-   "updated": "2026-12-26T09:31:17Z",
-   "url": "https://english.aawsat.com/node/5357049"
   },
   {
    "key": "9c660aaf0e",
@@ -903,37 +936,6 @@
    "first": "2026-12-25T15:13:31Z",
    "updated": "2026-12-25T20:43:34Z",
    "url": "https://www.jpost.com/middle-east/article-919365"
-  },
-  {
-   "key": "b792f6c0b3",
-   "eventId": "b792f6c0b3",
-   "title": "Iraq’s Al-Zaidi Reveals Assassination Threats Amid Jurf al-Sakhar Tensions",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "IraqiNews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T13:36:58Z",
-   "updated": "2026-12-25T19:05:13Z",
-   "url": "https://english.aawsat.com/node/5356808"
   }
  ]
 }
