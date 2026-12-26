@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-26T18:01:05Z",
+ "generated": "2026-12-26T18:16:07Z",
  "alerts": [
+  {
+   "key": "afd62449c1",
+   "eventId": "afd62449c1",
+   "title": "Algeria Condemns Terrorist Attack Targeting Chadian Armed Forces",
+   "theatre": "libya",
+   "tag": "Conflict",
+   "countries": [
+    "DZ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Echorouk"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T18:09:49Z",
+   "updated": "2026-12-26T18:09:49Z",
+   "url": "https://www.echoroukonline.com/algeria-condemns-terrorist-attack-targeting-chadian-armed-forces"
+  },
   {
    "key": "0d87c2a1c2",
    "eventId": "0d87c2a1c2",
@@ -30,8 +60,41 @@
    "reason": "developing",
    "label": "",
    "first": "2026-12-26T17:39:56Z",
-   "updated": "2026-12-26T17:57:36Z",
+   "updated": "2026-12-26T18:09:42Z",
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPRFhONElPNm5fb1NSa19uOWVjMVJCRzdDWkR0WHNKVkJod0JzUDctLWNVTklqRjlrUGNOU0JJZGYxWk5OVTN0VEZUSi1mRVNweVQ4QVQ4UFRJeFpiNnRVSTJEUGFmSExlVGlZd0h6MWxhbVZKbzhzMk1DcWFVdEZYdzVheHVTSmhRbXFhZEtaNUotWkVKVUxZQTRuTC00b2c5ejJUY0F4NXpyNEVqSHJRazZ4R1VicWJaOXZpdnRxbHlYUkJCWXFzZ0hhOEFkb2duOUxvaEF3?oc=5"
+  },
+  {
+   "key": "5955a98d7a",
+   "eventId": "5955a98d7a",
+   "title": "IDF says it killed two terror operatives who crossed Yellow Line in northern Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "The Jerusalem Post"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "IDF",
+    "independentCount": 3,
+    "label": "Attributed to IDF, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T10:36:34Z",
+   "updated": "2026-12-26T18:00:03Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZTFITHJKSGdJVmRzYnJxZlJLUl9uSnpOWmJfUkUzNVBfOXpfaExzMGtqR2tOX0RYUm5fTzBQMk5PQmppZFROYW8wMy1YV0cwQmdINmhUd0JnUndmNWhucmEzaGR4ZmtKMEFuSkJPdGZxS05QX3pYTjRxb2F5ZmFsc0tNakYxYThZN3dvc1dTajZTNVVmYnVVS0h6cl9KVUdEQ19FNEx3U05RU2RjSk1hc2xYWjZNMVRXWEFBaUVaUGlkLUlFMGc?oc=5"
   },
   {
    "key": "855ffc7382",
@@ -50,23 +113,23 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 13,
+    "newsrooms": 14,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Gulf News"
     ],
-    "outlets": 14,
+    "outlets": 15,
     "origins": 2,
-    "independentCount": 11,
-    "label": "Corroborated by 11 newsrooms"
+    "independentCount": 12,
+    "label": "Corroborated by 12 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-26T11:32:42Z",
-   "updated": "2026-12-26T17:46:30Z",
+   "updated": "2026-12-26T17:54:47Z",
    "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
   },
   {
@@ -501,7 +564,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-26T16:06:41Z",
@@ -509,96 +572,35 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-26/russia-strikes-kyiv-post-truce-houthis-ramp-up-saudi-attacks"
   },
   {
-   "key": "1ce64a4100",
-   "eventId": "1ce64a4100",
-   "title": "Eisenkot: Druze issue in Syria not raised during my U.S. visit, we are committed to the community",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "SY",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T16:06:39Z",
-   "updated": "2026-12-26T16:06:39Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5pSG84NmpmeVlUWmJ1dkR5dWhwdFRJUDZZSVRVYUlTaUpMZnd2NFNCVjBEZGJZMUU5cHd0dmduUFZUZkkzM0dzeVhzbmE3TmRHQnJfbA?oc=5"
-  },
-  {
-   "key": "ea4bb938b5",
-   "eventId": "ea4bb938b5",
-   "title": "Pro-Netanyahu rallies: Police double forces as Tel Aviv braces for unrest",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T16:01:54Z",
-   "updated": "2026-12-26T16:01:54Z",
-   "url": "https://www.haaretz.com/israel-news/2026-12-26/ty-article/.premium/thousands-expected-at-pro-netanyahu-rallies-as-police-ramp-up-security-measures/000001a2-b2c6-df37-aff6-bbf6d1f10000"
-  },
-  {
-   "key": "70d3dd12df",
+   "key": "e5b4a25a8f",
    "eventId": "e5b4a25a8f",
    "title": "Iraq sends top delegation to Iran over tanker attacks",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "IQ",
-    "IR"
+    "IR",
+    "KW"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Gulf News"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T07:11:22Z",
+   "label": "GCC security",
+   "first": "2026-12-26T05:18:24Z",
    "updated": "2026-12-26T15:08:42Z",
    "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
   },
@@ -868,8 +870,8 @@
     "KW",
     "SA",
     "AE",
-    "IQ",
-    "YE"
+    "EG",
+    "IQ"
    ],
    "severity": 4,
    "evidence": {
