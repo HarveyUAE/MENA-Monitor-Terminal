@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26T05:45:43+00:00",
+  "checked": "2026-12-26T06:45:45+00:00",
   "ok": true,
   "crossings": {
     "source": "hormuz.data-tracking.net",
@@ -7,12 +7,12 @@
     "through": "2026-12-25",
     "prior": 198,
     "current": 172,
-    "checked": "2026-12-26T05:45:43+00:00",
+    "checked": "2026-12-26T06:45:45+00:00",
     "day": {
       "total": 33,
       "inbound": 16,
       "outbound": 17,
-      "to": "2026-12-26T05:31:23+00:00"
+      "to": "2026-12-26T06:31:21+00:00"
     }
   },
   "oilOut": {
@@ -38,6 +38,13 @@
     "prior": 3084365,
     "priorLoadings": 13,
     "ships": [
+      {
+        "name": "KARACHI",
+        "flag": "PK",
+        "barrels": 765915,
+        "left": "2026-12-26",
+        "to": "KARACHI PAKISTAN"
+      },
       {
         "name": "SESTREA",
         "flag": "LR",
@@ -86,13 +93,6 @@
         "barrels": 2141778,
         "left": "2026-12-18",
         "to": "JIE YANG"
-      },
-      {
-        "name": "COMPASS",
-        "flag": "IN",
-        "barrels": 1100129,
-        "left": "2026-12-18",
-        "to": "MUMBAI"
       }
     ],
     "usual": 1200000,
