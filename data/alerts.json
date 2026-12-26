@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-26T09:46:18Z",
+ "generated": "2026-12-26T10:01:14Z",
  "alerts": [
+  {
+   "key": "fbce59c28e",
+   "eventId": "fbce59c28e",
+   "title": "UN: Yemen's 2026 Humanitarian Response Plan Records Lowest Funding Level in 11 Years",
+   "theatre": "redsea",
+   "tag": "Markets",
+   "countries": [
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T10:02:38Z",
+   "updated": "2026-12-26T10:02:38Z",
+   "url": "https://yemenonline.info/special-reports/15007"
+  },
+  {
+   "key": "aaf8735008",
+   "eventId": "aaf8735008",
+   "title": "High-level Iraqi political, security delegation in Tehran for talks on regional developments",
+   "theatre": "iraq",
+   "tag": "Negotiations",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T09:51:17Z",
+   "updated": "2026-12-26T09:51:17Z",
+   "url": "https://www.aa.com.tr/en/middle-east/high-level-iraqi-political-security-delegation-in-tehran-for-talks-on-regional-developments/4171629"
+  },
   {
    "key": "19915d19a2",
    "eventId": "1868225598",
@@ -51,14 +111,14 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 32,
+    "newsrooms": 31,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Khaleej Times"
     ],
-    "outlets": 35,
+    "outlets": 34,
     "origins": 2,
     "independentCount": 26,
     "label": "Claim, not confirmed"
@@ -129,6 +189,37 @@
    "first": "2026-12-26T09:31:17Z",
    "updated": "2026-12-26T09:31:17Z",
    "url": "https://english.aawsat.com/node/5357049"
+  },
+  {
+   "key": "8c6a1deb4a",
+   "eventId": "8c6a1deb4a",
+   "title": "Qatar Steps In To Mediate Erbil-Baghdad Budget Standoff",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ",
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T09:24:21Z",
+   "updated": "2026-12-26T09:24:21Z",
+   "url": "https://www.kurdistan24.net/en/story/962868/qatar-steps-in-to-mediate-erbil-baghdad-budget-standoff"
   },
   {
    "key": "ea4ffe9fa0",
@@ -249,36 +340,6 @@
    "first": "2026-12-26T08:55:20Z",
    "updated": "2026-12-26T08:55:20Z",
    "url": "https://english.aawsat.com/node/5357040"
-  },
-  {
-   "key": "1545a67704",
-   "eventId": "1545a67704",
-   "title": "2 Palestinians killed in Israeli shelling in northern Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan or state media only",
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T07:46:23Z",
-   "updated": "2026-12-26T08:48:52Z",
-   "url": "https://www.aa.com.tr/en/middle-east/2-palestinians-killed-in-israeli-shelling-in-northern-gaza/4171587"
   },
   {
    "key": "972bd1c1e1",
@@ -467,68 +528,6 @@
    "url": "https://www.jordannews.jo/Section-20/Middle%20East/Qatar-Warns-UN-Security-Council-Over-Attack-on-LNG-Carrier-60462"
   },
   {
-   "key": "bb98c1f07c",
-   "eventId": "bb98c1f07c",
-   "title": "Ethiopia calls Sudan border conflict alarming, denies attacks came from its territory",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T07:59:09Z",
-   "updated": "2026-12-26T07:59:09Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLU1fYWYyVWxjbXRWZUdRQzZaWUJNek9VY3k3RVBnYXRaWXhIdmZtSEVyekh0YkVLZW4wa09xNVJjbWgwdWp4ck1hVFMwaEo2NnZyRDU1SXBQVnJjalEwSGlCdzR2V2I3R0xPRy1CMzBETjg5QTVUMVo3Q0dKSjJySS1yeVZpRW9ZVzVZakJFS0VqMzVwdUVNbTFsbWd2M2JXcmZUNWduR21jalNTZm9SXzdUSTFISkRXYWl1LXdBR2d0WlBXVnBZ?oc=5"
-  },
-  {
-   "key": "5c6b220905",
-   "eventId": "5c6b220905",
-   "title": "Türkiye eyes bigger role in global trade with Iraq corridor",
-   "theatre": "iraq",
-   "tag": "Energy",
-   "countries": [
-    "IQ",
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Hurriyet Daily News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T07:55:29Z",
-   "updated": "2026-12-26T07:55:29Z",
-   "url": "https://www.hurriyetdailynews.com/turkiye-eyes-bigger-role-in-global-trade-with-iraq-corridor-231038"
-  },
-  {
    "key": "ab9045104a",
    "eventId": "ab9045104a",
    "title": "Sudan's military and rival RSF battle near Ethiopian border",
@@ -559,127 +558,6 @@
    "first": "2026-12-25T21:20:09Z",
    "updated": "2026-12-26T07:55:15Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkdqZXA5em1tX04wYzV5QlVsYk15Z1RIYlg1S2JlbTRQSkRCMjk5WTl3Zmc0aUlRX2ZhS1RFMGJIeEphYXpDVGtVNWRTVUMzXzBNUnJ1dlJyQ2Y2UXJ5aHZEX3hidU5ScEFPbWh0b1pZNkk4ZGhGTWt1MVBUdFdhMlZ4ZF8xRTBIWHNGUXpqanI4NG1FVmVGZWtvUlVXZWItMUx4OHcwYk9KZFliWHJGUEVrbEk0Umc?oc=5"
-  },
-  {
-   "key": "779464c928",
-   "eventId": "779464c928",
-   "title": "Israel weighs Mount Hermon withdrawal in potential security agreement with Syria",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T07:51:31Z",
-   "updated": "2026-12-26T07:51:31Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBJb3VQcHl3SGhiUFlJTHFmR0tvRmhrcXVVallWYjNwWG1WTGdPWV9vZnBOXzluZEZ5LUI2QkFSOUd2aEFpelliSmhuTXJpTmlhRlRQODFkMGNpcnFHYXNWX1A0UHI2Nld6ZVNOUFhn?oc=5"
-  },
-  {
-   "key": "127c93290a",
-   "eventId": "127c93290a",
-   "title": "Basra tanker attacks: Baghdad turns to Tehran without naming a culprit",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T07:51:03Z",
-   "updated": "2026-12-26T07:51:03Z",
-   "url": "https://shafaq.com/en/Report/Basra-tanker-attacks-Baghdad-turns-to-Tehran-without-naming-a-culprit"
-  },
-  {
-   "key": "374c3eca80",
-   "eventId": "374c3eca80",
-   "title": "Iran to defeat enemy at all stages: IRGC chief cmdr.",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T07:48:14Z",
-   "updated": "2026-12-26T07:49:55Z",
-   "url": "https://en.mehrnews.com/news/250355/Iran-to-defeat-enemy-at-all-stages-IRGC-chief-cmdr"
-  },
-  {
-   "key": "88fab613e0",
-   "eventId": "88fab613e0",
-   "title": "From desert skies to Gulf buyers, Libya's falcons offer lifeline to hard-up workers",
-   "theatre": "libya",
-   "tag": "Other",
-   "countries": [
-    "LY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T07:46:24Z",
-   "updated": "2026-12-26T07:46:27Z",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQjVBdTU3OVZtT25seW9ReFEzRnA5OTFwb1RFVklPc05oUC1RekRkZXhiY2thUkg1VHc4SlpScXNsOWJsZ3Rja1Z6R0pHVnY2UUNtMlZyalppNDd3N2E3LUE1NEhrcnFIS1ZHakJhUFRSZ3dVZ2IyWEowTDlUdGFaS19YUWV1a0plaVRnMnBjWHlNNGN6S280c24tYTZmbS1pZTBmN3VTRFh4R2tNODlGV01fZVR2eE93TXk4d1B5Z3N4Zw?oc=5"
   },
   {
    "key": "23c09063ae",
@@ -931,6 +809,129 @@
    "first": "2026-12-25T15:13:31Z",
    "updated": "2026-12-25T20:43:34Z",
    "url": "https://www.jpost.com/middle-east/article-919365"
+  },
+  {
+   "key": "b792f6c0b3",
+   "eventId": "b792f6c0b3",
+   "title": "Iraq’s Al-Zaidi Reveals Assassination Threats Amid Jurf al-Sakhar Tensions",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "IraqiNews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T13:36:58Z",
+   "updated": "2026-12-25T19:05:13Z",
+   "url": "https://english.aawsat.com/node/5356808"
+  },
+  {
+   "key": "bfabfa44e1",
+   "eventId": "bfabfa44e1",
+   "title": "Iran executed 1,303 people in 2026, 41 over January protests – rights group",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T18:44:00Z",
+   "updated": "2026-12-25T18:44:00Z",
+   "url": "https://www.iranintl.com/en/202612251706"
+  },
+  {
+   "key": "9b23b41a22",
+   "eventId": "9b23b41a22",
+   "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T17:51:58Z",
+   "updated": "2026-12-25T17:51:58Z",
+   "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss"
+  },
+  {
+   "key": "198a6452c8",
+   "eventId": "198a6452c8",
+   "title": "Saudi Arabia intercepts Houthi drone as fighting intensifies in Yemen",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Yemen Online"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Reported by 6 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T07:57:54Z",
+   "updated": "2026-12-25T17:43:58Z",
+   "url": "https://shafaq.com/en/Middle-East/Saudi-Arabia-intercepts-Houthi-drone-as-fighting-intensifies-in-Yemen"
   }
  ]
 }
