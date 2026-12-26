@@ -1,51 +1,52 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T18:30:38Z",
- "expiresAt": "2026-12-26T21:30:38Z",
+ "generatedAt": "2026-12-26T20:15:40Z",
+ "expiresAt": "2026-12-26T23:15:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Yemen and Riyadh incidents keep regional security in focus",
+   "headline": "Regional tensions could test Iraq’s protection posture",
    "what": {
-    "text": "Asharq reports Yemen’s government said a Houthi drone strike on a school in Taiz killed seven and wounded 60; Gulf News reports the UAE condemned a Houthi attack on Riyadh that killed two.",
-    "refs": [
-     1,
-     0
-    ]
-   },
-   "why": {
-    "text": "If the incidents prompt further cross-border retaliation or tighter security measures, civilian risk and regional disruption could rise; neither report establishes a link between them.",
-    "refs": [
-     1,
-     0
-    ]
-   },
-   "watch": {
-    "text": "Further Saudi or Yemeni official attribution, or an announced security response, would test whether either incident prompts wider measures.",
+    "text": "Ynetnews reported a strike targeting Hezbollah’s chief of staff in Lebanon on 26 December; separately, the Financial Times reported a Shia militia threat against the US embassy and the Iraqi prime minister’s business in Baghdad.",
     "refs": [
      0,
      1
     ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz tanker claim puts shipping exposure in focus",
-   "what": {
-    "text": "Al Jazeera reports Iran’s navy said a tanker caught fire after hitting a mine in the Strait of Hormuz.",
-    "refs": [
-     3
-    ]
    },
    "why": {
-    "text": "If the claim is confirmed and prompts precautionary rerouting, shipping and energy flows could face disruption; Mehr separately reports a fire at Iraq’s Baiji oil refinery, with no operational impact specified.",
+    "text": "If the reported Baghdad threat coincides with wider regional tensions, authorities may face pressure to protect diplomatic sites; Iran’s call for restraint signals concern, not proof it controls the militia.",
     "refs": [
-     3,
+     1,
      2
     ]
    },
    "watch": {
-    "text": "A further Iranian navy update or an official vessel-status or route notice would test the tanker claim and whether shipping is affected.",
+    "text": "Whether Iraq’s intelligence service reports concrete protection steps for foreigners and state institutions would test the authorities’ response; it has vowed to protect them, IraqiNews reported.",
     "refs": [
+     5
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz tanker claim spotlights shipping exposure",
+   "what": {
+    "text": "On 26 December, Al Jazeera reported Iran’s navy claimed a tanker caught fire after hitting a mine in the Strait of Hormuz; separately that day, Libya Review said Libya’s oil sector benefits from a Hormuz closure.",
+    "refs": [
+     4,
+     3
+    ]
+   },
+   "why": {
+    "text": "If vessel traffic is disrupted, the Hormuz claim could raise concern about shipping continuity, while Libya Review’s report points to a possible alternative-supply channel, not confirmed extra Libyan output.",
+    "refs": [
+     4,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Further shipping-safety notices or confirmation of vessel status, alongside a Libyan oil-sector production or export update, would test whether disruption is affecting shipping or alternative supply.",
+    "refs": [
+     4,
      3
     ]
    }
@@ -53,28 +54,40 @@
  },
  "sources": [
   {
-   "url": "https://gulfnews.com/uae/uae-strongly-condemns-houthi-attack-on-riyadh-that-killed-two-1.500796994",
-   "title": "UAE strongly condemns Houthi attack on Riyadh that killed two",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-26T17:58:37Z"
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5pLUw3WUFGUlJTa1BmSWpQUGlNeU9CRHM0aUxzcWZ3Sm1wWnFDNTdpVlpyMGoxUkdTSjJ4d2E2OTU2ZEkyQ1NYQVZtYW1sREp0c1NkcQ?oc=5",
+   "title": "Target of Strike in Lebanon: Hezbollah Chief of Staff",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-26T19:56:31Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5357172",
-   "title": "Seven Killed, 60 Wounded in Houthi Drone Strike on School in Yemen’s Taiz, Govt Says",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-26T17:35:09Z"
+   "url": "https://www.ft.com/content/7112a3c2-2f12-4a49-8ab3-18fa58577363?syn-25a6b1a6=1",
+   "title": "Shia militia threatens US embassy in Baghdad and Iraqi PM’s business empire",
+   "publisher": "Financial Times",
+   "publishedAt": "2026-12-26T19:48:09Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250371/Big-fire-breaks-out-at-Baiji-oil-refinery-in-northern-Iraq",
-   "title": "Big fire breaks out at Baiji oil refinery in northern Iraq",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-26T17:33:12Z"
+   "url": "https://shafaq.com/en/Iraq/Iran-voices-concern-over-developments-in-Iraq-calls-for-restraint",
+   "title": "Iran voices concern over developments in Iraq, calls for restraint",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-26T19:39:06Z"
+  },
+  {
+   "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/",
+   "title": "Libya’s Oil Sector Benefits from Hormuz Closure",
+   "publisher": "Libya Review",
+   "publishedAt": "2026-12-26T18:51:32Z"
   },
   {
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
    "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
    "publisher": "Al Jazeera English",
    "publishedAt": "2026-12-26T16:55:29Z"
+  },
+  {
+   "url": "https://www.iraqinews.com/iraq/iraq-intelligence-service-vows-protect-foreigners-activates-alert-level-c-december-26-2026/",
+   "title": "Iraqi Intelligence Service vows to protect foreigners and state institutions",
+   "publisher": "IraqiNews",
+   "publishedAt": "2026-12-26T16:42:09Z"
   }
  ]
 }
