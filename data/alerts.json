@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T21:16:11Z",
+ "generated": "2026-12-26T21:31:10Z",
  "alerts": [
   {
    "key": "00bf9c490d",
@@ -15,7 +15,7 @@
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 13,
+    "newsrooms": 14,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
@@ -24,15 +24,48 @@
     ],
     "outlets": 16,
     "origins": 2,
-    "independentCount": 11,
-    "label": "Corroborated by 11 newsrooms"
+    "independentCount": 12,
+    "label": "Corroborated by 12 newsrooms"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "sustained",
+   "reason": "material",
    "label": "GCC security",
    "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-26T20:59:51Z",
+   "updated": "2026-12-26T21:18:57Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
+  },
+  {
+   "key": "bd09564e70",
+   "eventId": "da48a7f046",
+   "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 16,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "France 24"
+    ],
+    "outlets": 20,
+    "origins": 2,
+    "independentCount": 15,
+    "label": "Corroborated by 15 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T12:25:03Z",
+   "updated": "2026-12-26T21:05:45Z",
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "6bb1a05541",
@@ -162,39 +195,6 @@
    "first": "2026-12-26T03:20:44Z",
    "updated": "2026-12-26T20:43:50Z",
    "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
-  },
-  {
-   "key": "e3f9ba440d",
-   "eventId": "da48a7f046",
-   "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 17,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "France 24"
-    ],
-    "outlets": 21,
-    "origins": 2,
-    "independentCount": 16,
-    "label": "Corroborated by 16 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T09:33:29Z",
-   "updated": "2026-12-26T20:30:23Z",
-   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "700b1758fa",
@@ -441,7 +441,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T19:25:31Z",
@@ -481,36 +481,6 @@
    "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
-   "key": "219d428c6e",
-   "eventId": "219d428c6e",
-   "title": "Time for Washington to revive human rights sanctions against Tehran",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T19:22:00Z",
-   "updated": "2026-12-26T19:22:00Z",
-   "url": "https://www.iranintl.com/en/202612265148"
-  },
-  {
    "key": "6468179553",
    "eventId": "6468179553",
    "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
@@ -543,36 +513,35 @@
    "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
   },
   {
-   "key": "8b841dd017",
-   "eventId": "e5b4a25a8f",
-   "title": "Iraq sends top delegation to Iran over tanker attacks",
+   "key": "52a3f6eaf5",
+   "eventId": "52a3f6eaf5",
+   "title": "Following Attacks on Oil Tankers, High-Level Iraqi Delegation Arrives in Tehran",
    "theatre": "iraq",
-   "tag": "Conflict",
+   "tag": "Politics",
    "countries": [
     "IQ",
     "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Gulf News"
+     "Yemen Online"
     ],
-    "outlets": 7,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T09:33:22Z",
+   "first": "2026-12-26T15:08:42Z",
    "updated": "2026-12-26T18:55:29Z",
-   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
+   "url": "https://yemenonline.info/middle-east/15012"
   },
   {
    "key": "6d59623f29",
@@ -955,6 +924,36 @@
    "first": "2026-12-26T11:56:05Z",
    "updated": "2026-12-26T13:10:41Z",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSktqTV8xMk54VnNDUndLRUZJSlMyWEo2RFBvRWZuWGhmWnlaQjdpamFMeHlaeWZQU1NySGlqNFdxSVdzOWdGdmR4Y1JkakdlQVBmaUpudGVTQzlGaUNRSW5FX0o0QUw3aWtkUWs3eGlseUhnV0tUb25weEI5Q0NNT1FBS3ZQM0VLN0VmRWY4MFJuNU1ZMlg2SUI0NTZCcldWQUM1cHNDQndOelFxZ3ln?oc=5"
+  },
+  {
+   "key": "ddcc033ff9",
+   "eventId": "ddcc033ff9",
+   "title": "'Another political assassination': Israel braces for more anti-Arab violence as Netanyahu rallies supporters",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T13:04:52Z",
+   "updated": "2026-12-26T13:04:52Z",
+   "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
   }
  ]
 }
