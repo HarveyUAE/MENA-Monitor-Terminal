@@ -1,88 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T10:31:50Z",
- "expiresAt": "2026-12-26T13:31:50Z",
+ "generatedAt": "2026-12-26T12:30:41Z",
+ "expiresAt": "2026-12-26T15:30:41Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Regional tensions keep diplomacy and domestic security in focus",
+   "headline": "Baghdad’s militia crackdown faces a test from continued threats",
    "what": {
-    "text": "The Jerusalem Post reported clashes in Beirut on 25 December; Yemen Online reported Araghchi said no serious ceasefire negotiations with the US are under way.",
+    "text": "On 26 December, IraqiNews reported an arrest campaign targeting Kataib Hezbollah leaders; The Jerusalem Post reported the group warned people near the US embassy in Baghdad to move away.",
     "refs": [
      2,
      0
     ]
    },
    "why": {
-    "text": "If tensions persist, Lebanese authorities could face pressure to contain unrest, while the absence of US ceasefire talks could complicate regional de-escalation.",
+    "text": "If the arrests continue while warnings persist, Baghdad could face greater pressure to show it can contain armed groups without provoking further threats to the US presence.",
     "refs": [
      2,
      0
     ]
    },
    "watch": {
-    "text": "A readout from the Iraqi delegation’s Tehran talks, and any Lebanese official response to the Beirut clashes, would test whether diplomacy or security measures follow.",
+    "text": "Further Iraqi arrest announcements or another Kataib warning near the embassy would test whether the crackdown is containing the threat; neither step is reported as scheduled.",
     "refs": [
-     1,
-     2
+     2,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz shipping risk and LNG disruption expose energy-trade channels",
+   "headline": "Hormuz tanker reports raise a conditional shipping-risk channel",
    "what": {
-    "text": "In reports published on 26 December, Anadolu said Iran reported a tanker fire after a mine strike near Hormuz; Arab Times reported Qatar turning to US gas amid LNG export disruption.",
+    "text": "In a 26 December report, IRNA said the IRGC Navy reported two more oil tankers on fire in the Strait of Hormuz.",
     "refs": [
-     3,
-     4
+     1
     ]
    },
    "why": {
-    "text": "If tanker incidents persist, shipping disruption could complicate regional energy flows; continued LNG export disruption could reinforce Qatar’s reported turn to US gas.",
+    "text": "If tanker incidents are confirmed and continue, operators could reassess transits and insurers could review exposure, increasing the risk of delays or higher cover costs.",
     "refs": [
-     3,
-     4
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Further reports on tanker incidents near Hormuz and any update on Qatar’s US gas sourcing would show whether shipping disruption and the reported supply shift continue.",
+    "text": "Further vessel-damage confirmations or shipping advisories would test whether the reports signal a wider disruption; Asharq Al-Awsat separately reported tankers hit mines near the Strait.",
     "refs": [
-     3,
-     4
+     1,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://yemenonline.info/middle-east/15006",
-   "title": "Araghchi: No Serious Ceasefire Negotiations Underway with US",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-26T09:54:55Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/high-level-iraqi-political-security-delegation-in-tehran-for-talks-on-regional-developments/4171629",
-   "title": "High-level Iraqi political, security delegation in Tehran for talks on regional developments",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-26T09:51:17Z"
-  },
-  {
-   "url": "https://www.jpost.com/middle-east/article-919393",
-   "title": "Hezbollah supporters clash with security forces in Beirut following Christmas pause - report",
+   "url": "https://www.jpost.com/middle-east/article-919397",
+   "title": "Iraq's Kataib Hezbollah warns residents near US embassy to move away",
    "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-26T09:33:29Z"
+   "publishedAt": "2026-12-26T12:06:09Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-says-another-oil-tanker-catches-fire-after-striking-mine-near-strait-of-hormuz/4171603",
-   "title": "Iran says another oil tanker catches fire after striking mine near Strait of Hormuz",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-26T09:07:54Z"
+   "url": "https://en.irna.ir/news/86359588/Two-more-violating-oil-tankers-catch-fire-in-Strait-of-Hormuz",
+   "title": "Two more violating oil tankers catch fire in Strait of Hormuz: IRGC Navy",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-26T11:58:42Z"
   },
   {
-   "url": "https://www.arabtimesonline.com/news/qatar-turns-to-us-gas-as-iran-conflict-disrupts-lng-exports/",
-   "title": "Qatar turns to US gas as Iran conflict disrupts LNG exports",
-   "publisher": "Arab Times",
-   "publishedAt": "2026-12-26T06:32:00Z"
+   "url": "https://www.iraqinews.com/iraq-war/iraq-launches-arrest-campaign-targeting-kataib-hezbollah-leaders/",
+   "title": "Iraq launches arrest campaign targeting Kataib Hezbollah leaders",
+   "publisher": "IraqiNews",
+   "publishedAt": "2026-12-26T11:57:05Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5357073",
+   "title": "Four Tankers Hit Mines near Strait of Hormuz",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-26T11:30:24Z"
   }
  ]
 }
