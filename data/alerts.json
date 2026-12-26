@@ -1,6 +1,102 @@
 {
- "generated": "2026-12-26T14:31:20Z",
+ "generated": "2026-12-26T14:46:04Z",
  "alerts": [
+  {
+   "key": "d1b3f2b019",
+   "eventId": "b36e78c4ec",
+   "title": "Sudan says Ethiopia ‘aggression’ through RSF is a ‘declaration of war’",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al-Monitor",
+     "Al Jazeera English"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "speaker": "Sudan",
+    "independentCount": 5,
+    "label": "Attributed to Sudan, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T18:30:22Z",
+   "updated": "2026-12-26T14:39:02Z",
+   "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss"
+  },
+  {
+   "key": "be3aa22bf0",
+   "eventId": "be3aa22bf0",
+   "title": "Yemen's Houthis say they targeted two power stations in Riyadh as strikes kill seven in Taiz, Yemen",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 3,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T18:21:04Z",
+   "updated": "2026-12-26T14:39:02Z",
+   "url": "https://www.jpost.com/middle-east/article-919401"
+  },
+  {
+   "key": "abaff72225",
+   "eventId": "abaff72225",
+   "title": "Iraqi cabinet delays 2027 budget vote for third time amid disputes with Erbil",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T14:35:38Z",
+   "updated": "2026-12-26T14:35:38Z",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPS3hCSzN0dE5odjZGS3VValFWR1FkQXFXSmt0ZndWMjhXV19QWEJoX01rVkZWSjF6R0lzME9yZjdtUHM2RklOSmZQbHJrNnlyemdFcl9GSmFhWWVqei01cTBhQWxrZk90a0NaUnlEMDRWR0oxUUlvU21INW0xNmFJRlQtaDUzVlZCNWZZU1dEbVItZVB4eHd2a3hrTGxXNG5IZkRYa3VDOEk5NkdtVmhieFdBWENTYkItdGNBQVBkbmViVGpFUXlLMXJ0UQ?oc=5"
+  },
   {
    "key": "2d5db676c5",
    "eventId": "2d5db676c5",
@@ -30,6 +126,38 @@
    "first": "2026-12-26T14:32:57Z",
    "updated": "2026-12-26T14:32:57Z",
    "url": "https://yemenonline.info/special-reports/15011"
+  },
+  {
+   "key": "d6809161cb",
+   "eventId": "d6809161cb",
+   "title": "2 women killed, 24 injured in Saudi Arabia after Houthi missile debris falls in Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T03:20:44Z",
+   "updated": "2026-12-26T14:30:00Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
   },
   {
    "key": "403b034b9b",
@@ -129,37 +257,35 @@
    "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
   },
   {
-   "key": "be3aa22bf0",
-   "eventId": "be3aa22bf0",
-   "title": "Yemen's Houthis say they targeted two power stations in Riyadh as strikes kill seven in Taiz, Yemen",
-   "theatre": "redsea",
-   "tag": "Conflict",
+   "key": "541c4492bc",
+   "eventId": "541c4492bc",
+   "title": "Iraq vows ‘iron fist’ response after Iranian militia Kataib Hezbollah threats",
+   "theatre": "iraq",
+   "tag": "Politics",
    "countries": [
-    "YE",
-    "SA"
+    "IQ",
+    "IR"
    ],
-   "severity": 4,
+   "severity": 1,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
+    "status": "reported",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "The Jerusalem Post"
+     "Arab Times"
     ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 3,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T18:21:04Z",
-   "updated": "2026-12-26T14:13:39Z",
-   "url": "https://www.jpost.com/middle-east/article-919401"
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T14:00:01Z",
+   "updated": "2026-12-26T14:12:00Z",
+   "url": "https://www.arabtimesonline.com/news/iraq-vows-iron-fist-response-after-iranian-militia-kataib-hezbollah-threats/"
   },
   {
    "key": "df001807cb",
@@ -600,97 +726,6 @@
    "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
   },
   {
-   "key": "ff6d012bb8",
-   "eventId": "ff6d012bb8",
-   "title": "Egypt condemns terrorist attack in Lake Chad region - Foreign Affairs - Egypt",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "EG"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T12:43:01Z",
-   "updated": "2026-12-26T12:43:01Z",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ2RjS0pneTRnT1l0NXVfU0Zyb0JES3kwa3pTMmNpelBBNlVCbGlrbkM1eGRfME9tWTBSRVIycXp1NEJEQmRoVWtsekFzWTA2N0l5eDg3YzhmM19nYXhzVmE0TTNYcmZqREVteW0yZkZEMDhfbE4xdmQzN1B6TlZraFdMeUJaWDlqNGItOU1LdlpVYWhrUm82bEpCOFJyM2pOcExiYkZTRm1XQ3hvRkg3Y1N3?oc=5"
-  },
-  {
-   "key": "6d41e03105",
-   "eventId": "6d41e03105",
-   "title": "Britain’s opposition to the UAE’s UN bid exposes a broken diplomatic system",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T12:39:34Z",
-   "updated": "2026-12-26T12:39:34Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA3ME9ObFl1QmVQLUxIay10RXdRYmFFakx5TTNPbjZTdDBDTDFrUGdrZ3BhTncyWEhzQTRtQllCLUwxLU54dzhyU3o2czNidzdialhRT0lvRnBNZGt3ODFjUXU3eTVoOUFwZkpsSjVn?oc=5"
-  },
-  {
-   "key": "87bdf21f3c",
-   "eventId": "87bdf21f3c",
-   "title": "Oman’s stock market gains on positive 2027 outlook",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "OM"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Times of Oman"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T12:39:00Z",
-   "updated": "2026-12-26T12:39:00Z",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPT3pNdUduXzExRVZBMmZLMU9BOFRFYUhFNVUzZk5CQlNGZzY0MGlUV3FPTzVtWmJLYmExSGJnU3RXTXZGNkVWbDdYaTJZWXU2d09pMmVMZE5aSEY3VTNpRXNjY2ExLUlmdDJFQ2dSYkFNdVQyNkN5ZER4dmZQMm44UlRLT0tyTDZNU0xxU24tbzRTQQ?oc=5"
-  },
-  {
    "key": "34ae397bed",
    "eventId": "34ae397bed",
    "title": "Four Tankers Hit Mines near Strait of Hormuz",
@@ -810,38 +845,6 @@
    "first": "2026-12-26T08:45:06Z",
    "updated": "2026-12-26T08:45:06Z",
    "url": "https://yemenonline.info/special-reports/14998"
-  },
-  {
-   "key": "ab9045104a",
-   "eventId": "ab9045104a",
-   "title": "Sudan's military and rival RSF battle near Ethiopian border",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Al Jazeera English"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T21:20:09Z",
-   "updated": "2026-12-26T07:55:15Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkdqZXA5em1tX04wYzV5QlVsYk15Z1RIYlg1S2JlbTRQSkRCMjk5WTl3Zmc0aUlRX2ZhS1RFMGJIeEphYXpDVGtVNWRTVUMzXzBNUnJ1dlJyQ2Y2UXJ5aHZEX3hidU5ScEFPbWh0b1pZNkk4ZGhGTWt1MVBUdFdhMlZ4ZF8xRTBIWHNGUXpqanI4NG1FVmVGZWtvUlVXZWItMUx4OHcwYk9KZFliWHJGUEVrbEk0Umc?oc=5"
   },
   {
    "key": "399a49b33a",
