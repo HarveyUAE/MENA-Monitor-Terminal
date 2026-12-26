@@ -31,8 +31,10 @@ jobs:
       - name: Reserve a slot before sending any requests
         id: budget
         env:
+          HAS_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
+          if [ "$HAS_KEY" != true ]; then echo "::warning::Missing provider key. Trial skipped."; exit 0; fi
           python scripts/news_shadow.py reserve
           if git diff --quiet -- data/ai-usage/news_shadow.json; then exit 0; fi
           git config user.name "github-actions[bot]"
