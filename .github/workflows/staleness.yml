@@ -5,8 +5,8 @@ name: Data staleness check
 # snapshot 8 hours, daily brief 36 hours after its day, newest Gemini story note 12 hours, country scores 7 days,
 # and the collectors a few missed runs.
 # Each collected source is also held to its own limit, so one failing source is reported while others still answer.
-# Fail on new incidents. Only repeated overdue editorial assessments and single failed sources already in the open
-# bot issue become warnings. Keep updating that issue until every check passes.
+# A failed run sends an email, so a run fails only when something new breaks and once a day while anything stays broken.
+# The open bot issue is updated every hour until every check passes.
 on:
   schedule:
     - cron: "23 * * * *"
@@ -53,13 +53,17 @@ jobs:
             .title == env.ISSUE_TITLE)) | first // {}' "$RUNNER_TEMP/pages.json" > "$RUNNER_TEMP/issue.json"
           open=$(jq -r '.number // empty' "$RUNNER_TEMP/issue.json")
           if [ -s "$REPORT" ]; then
-            if [ -n "$open" ]; then
-              jq -r '.body' "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/previous.md"
-              if env -u GH_TOKEN python3 scripts/check_staleness.py --repeat-review "$REPORT" "$RUNNER_TEMP/previous.md"; then
-                echo "::warning::The same reviews or sources are still overdue. See issue #$open."
-                status=0
-              fi
+            # When the last problem clears the issue closes, so the newest one, open or closed, says what was already sent.
+            gh api "repos/$GH_REPO/issues?state=all&sort=updated&per_page=100" | jq 'map(select(.pull_request == null and
+              .user.login == "github-actions[bot]" and .title == env.ISSUE_TITLE)) | first // {}' > "$RUNNER_TEMP/last.json"
+            jq -r '.body // ""' "$RUNNER_TEMP/last.json" > "$RUNNER_TEMP/previous.md"
+            rm -f "$RUNNER_TEMP/marker.md"
+            if env -u GH_TOKEN python3 scripts/check_staleness.py --alert "$REPORT" "$RUNNER_TEMP/previous.md" "$RUNNER_TEMP/marker.md"; then
+              open=${open:-$(jq -r .number "$RUNNER_TEMP/last.json")}   # a problem that came back reopens its issue
+              echo "::warning::The same problems are still open. See issue #$open."
+              status=0
             fi
+            test -s "$RUNNER_TEMP/marker.md"
             {
               echo "The hourly check found data on the site that has stopped refreshing."
               echo
@@ -69,9 +73,10 @@ jobs:
               echo "Checked $(date -u '+%d %b %Y %H:%M UTC'). [Run log]($RUN_URL)."
               echo
               echo "This issue updates itself every hour and closes when everything is fresh again."
+              cat "$RUNNER_TEMP/marker.md"
             } > "$RUNNER_TEMP/body.md"
             if [ -n "$open" ]; then
-              gh api --method PATCH "repos/$GH_REPO/issues/$open" -F "body=@$RUNNER_TEMP/body.md" --silent
+              gh api --method PATCH "repos/$GH_REPO/issues/$open" -f state=open -F "body=@$RUNNER_TEMP/body.md" --silent
             else
               gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/body.md"
             fi

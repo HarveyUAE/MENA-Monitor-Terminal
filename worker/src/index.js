@@ -10,15 +10,15 @@ import {takeQuestion,questionsToday,takeSearch,addSearchRows} from "./quota.js";
 //   /firms                        NASA FIRMS VIIRS fire detections over MENA, last 24 h, GeoJSON, cached 30 min
 //   /outages                      Cloudflare Radar internet outages in MENA, last 7 days, cached 15 min
 //   /wire                         live MENA headlines from 39 fast feeds, refreshed at most every 2.5 min
-//   POST /ask                     Ask the desk: structured input from the page, answered by Gemini under a server-side prompt, streamed
+//   POST /ask                     Ask the desk: structured input from the page, answered by OpenAI or Gemini under a server-side prompt, streamed
 // Cron: dispatches the repository's refresh workflows, because GitHub's own scheduler skips many runs.
 //
-// Secrets: GEMINI_API_KEY, GITHUB_TOKEN (fine-grained, Actions read/write on the repo),
+// Secrets: OPENAI_API_KEY and GEMINI_API_KEY (either is enough), GITHUB_TOKEN (fine-grained, Actions read/write on the repo),
 //          FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional, Cloudflare API token with Radar read),
 //          TURNSTILE_SECRET (optional, off when unset), MENA_HELD_NEWS_URLS (optional JSON array of held URLs).
 // NEWS_WIRE holds two objects: the shared news and aircraft copy, and the Ask AI question counts (quota.js).
 // Bindings (all optional): ASK_LIMIT (rate-limit binding), ASK_KV (KV namespace for a shared daily cap).
-// Vars:    ALLOWED_ORIGIN, GITHUB_REPO, GEMINI_MODEL, REFRESH_WORKFLOWS, ASK_DAILY_CAP.
+// Vars:    ALLOWED_ORIGIN, GITHUB_REPO, OPENAI_MODEL, GEMINI_MODEL, REFRESH_WORKFLOWS, ASK_DAILY_CAP.
 
 const MENA = ["AE","SA","QA","KW","OM","BH","EG","IQ","JO","IR","IL","PS","TR","LB","SD","YE","SY","LY","TN","DZ","MA"];
 const FIRMS_BOX = "-18,12,63,42"; // west,south,east,north
@@ -85,9 +85,9 @@ export default {
         const news = env.NEWS_WIRE && await newsHealth(env).catch(() => ({status: "unavailable"}));
         const {dispatch, ...newsStatus} = news || {};
         // Today's question count against the cap, so a drained allowance is visible before readers report it.
-        const asked = env.GEMINI_API_KEY && env.NEWS_WIRE &&
+        const asked = askProviders(env).length && env.NEWS_WIRE &&
           await quotaObject(env).fetch("https://wire.internal/ask-quota").then(r => r.ok ? r.json() : null).catch(() => null);
-        return json({ok: true, ask: !!env.GEMINI_API_KEY, ...(Number.isFinite(asked?.used) && {askToday: {used: asked.used, cap: Number(env.ASK_DAILY_CAP) || ASK_GLOBAL_PER_DAY}}), firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
+        return json({ok: true, ask: askProviders(env).length > 0, ...(Number.isFinite(asked?.used) && {askToday: {used: asked.used, cap: Number(env.ASK_DAILY_CAP) || ASK_GLOBAL_PER_DAY}}), firms: !!env.FIRMS_MAP_KEY, outages: !!env.RADAR_TOKEN,
           adsb: true, adsbLastGoodAgeS: await adsbLastGoodAgeS(), refresh: !!env.GITHUB_TOKEN, lastDispatch: dispatch || await cacheGet("last-dispatch").catch(() => null), wire: true, ...(news && {wireMode:"shared", news:newsStatus}), ...(env.BUILD_REVISION && {revision: env.BUILD_REVISION})}, cors, 0);
       }
       if (path === "/wire/search" && request.method === "GET" && env.NEWS_WIRE) {
@@ -451,8 +451,23 @@ async function askBody(request) {
   return JSON.parse(await new Blob(chunks).text());
 }
 
+/** Who answers a question, in order: OpenAI, then Gemini. One without a key is left out. */
+export function askProviders(env) {
+  const list = [];
+  if (env.OPENAI_API_KEY) list.push({url: "https://api.openai.com/v1/chat/completions", key: env.OPENAI_API_KEY, model: env.OPENAI_MODEL || "gpt-6-luna",
+    // GPT-6 counts its reasoning in the limit, and refuses max_tokens and a temperature.
+    options: input => ({max_completion_tokens: input.maxTokens + (input.panel ? 1000 : 4000), reasoning_effort: input.panel ? "low" : "medium"})});
+  if (env.GEMINI_API_KEY) {
+    const model = env.GEMINI_MODEL || "gemini-flash-latest";
+    list.push({url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env.GEMINI_API_KEY, model,
+      options: input => ({temperature: input.panel ? 0 : 0.3, max_tokens: input.maxTokens, ...(model === "gemini-helium" ? {reasoning_effort: "medium"} : {})})});
+  }
+  return list;
+}
+
 async function ask(request, env, cors, origin) {
-  if (!env.GEMINI_API_KEY) return json({error: "not configured"}, cors, 0, 501);
+  const providers = askProviders(env);
+  if (!providers.length) return json({error: "not configured"}, cors, 0, 501);
   // Browsers send Origin; this keeps casual use from other sites out (it is not a security boundary).
   if (request.headers.get("Origin") !== origin) return json({error: "forbidden"}, cors, 0, 403);
   let body;
@@ -471,18 +486,32 @@ async function ask(request, env, cors, origin) {
     return json({error: "rate_limited", limit: refused}, cors, 0, 429);
   }
   const started = Date.now();
-  const model = env.GEMINI_MODEL || "gemini-flash-latest";
-  const firstByte = new AbortController();
-  const timer = setTimeout(() => firstByte.abort(new DOMException("No answer in time", "TimeoutError")), input.panel ? 10000 : ASK_FIRST_BYTE_MS);
-  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
-    method: "POST",
-    headers: {"Content-Type": "application/json", Authorization: `Bearer ${env.GEMINI_API_KEY}`},
-    signal: AbortSignal.any([firstByte.signal, AbortSignal.timeout(input.panel ? 10000 : ASK_TOTAL_MS)]),
-    body: JSON.stringify({model, stream: true, temperature: input.panel ? 0 : 0.3, max_tokens: input.maxTokens, ...(model === "gemini-helium" ? {reasoning_effort: "medium"} : {}),
-      messages: [{role: "system", content: input.system}, {role: "user", content: input.user}]}),
-  }).finally(() => clearTimeout(timer));
-  log("ask", {mode: input.panel ? "panel" : "ask", status: r.status, firstByteMs: Date.now() - started, contextChars: input.user.length});
-  if (!r.ok || !r.body) return json({error: "model unavailable", status: r.status}, cors, 0, 502);
+  const total = AbortSignal.timeout(input.panel ? 10000 : ASK_TOTAL_MS);
+  let r, model;
+  for (const provider of providers) {
+    model = provider.model;
+    const firstByte = new AbortController(), asked = Date.now();
+    // The first of two leaves the second some of the time that the page waits.
+    const wait = (input.panel ? 10000 : ASK_FIRST_BYTE_MS) - (asked - started);
+    const share = provider === providers.at(-1) ? wait : wait * 0.6;
+    const timer = setTimeout(() => firstByte.abort(new DOMException("No answer in time", "TimeoutError")), Math.max(share, 1000));
+    try {
+      r = await fetch(provider.url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", Authorization: `Bearer ${provider.key}`},
+        signal: AbortSignal.any([firstByte.signal, total]),
+        body: JSON.stringify({model, stream: true, ...provider.options(input),
+          messages: [{role: "system", content: input.system}, {role: "user", content: input.user}]}),
+      });
+    } catch (error) {
+      if (provider === providers.at(-1)) throw error;
+      r = null;
+    } finally { clearTimeout(timer); }
+    log("ask", {mode: input.panel ? "panel" : "ask", model, status: r?.status ?? 0, firstByteMs: Date.now() - asked, contextChars: input.user.length});
+    if (r?.ok && r.body) break;
+    if (provider !== providers.at(-1)) await r?.body?.cancel();
+  }
+  if (!r?.ok || !r.body) return json({error: "model unavailable", status: r?.status ?? 0}, cors, 0, 502);
   // Pass the model's server-sent events straight through to the page.
   return new Response(r.body, {headers: {...cors, "Content-Type": "text/event-stream; charset=utf-8",
     "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Model": model}});

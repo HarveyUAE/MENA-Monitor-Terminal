@@ -390,14 +390,14 @@ def main(now=None):
         check("data/calendar.json", data / "calendar.json", ("checkedAt",), timedelta(hours=24), now),
         check("data/commodities.json", data / "commodities.json", (series,), timedelta(hours=36), now),
         check("data/theatre-levels.json", data / "theatre-levels.json", ("generatedAt",), timedelta(hours=36), now),
-        check("data/ai-brief.json", data / "ai-brief.json", ("generatedAt",), timedelta(hours=24), now),
+        check("data/ai-brief.json", data / "ai-brief.json", ("generatedAt",), timedelta(hours=30), now),
     ) if p]
     # The story index is written with feed.json by the headline job. Until the first run publishes it the page reads
     # feed.json instead, so a missing file is not stale; once it exists it must be as fresh as the wire.
     if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
-    problems += fatf_checks(data, now) + bypass_checks(data, now)
+    problems += ([] if any(p.startswith("data/ai-brief.json:") for p in problems) else brief_day(data, now)) + fatf_checks(data, now) + bypass_checks(data, now)
     if (data / "listed-ships.json").exists():
         def parts(d):   # the oldest of the four; one that has never been read is a problem too
             times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]
@@ -460,27 +460,46 @@ def main(now=None):
     return 1 if problems else 0
 
 
-def repeat_review(report, previous):
-    """Only identical overdue scenario assessments, single failed sources and an AI account still out of credit may share an
-    existing incident."""
-    pattern = re.compile(
-        r"- (data/desk\.json scenarios\.[\w-]+|source .+? \(data/[\w-]+\.json\)): last updated ([\dT:+.-]+) "
-        r"\(\d+ minutes ago, limit (\d+)\)"
-        r"|- AI writing(?: has stopped| runs on the backup)?: .+?first (?:refused )?([\dT:+.-]+)\).*"
-    )
+REMIND = timedelta(hours=23, minutes=30)   # an hourly run a little early still gives one reminder a day
+MARKER = re.compile(r"<!-- alerted (\{.*?\}) -->")
 
-    def identities(body):
-        rows = [pattern.fullmatch(line) for line in body.splitlines() if line.startswith("- ")]
-        if not rows or not all(rows):
-            return None
-        return sorted((row.groups() for row in rows), key=str)
 
-    current = identities(report)
-    return bool(current and current == identities(previous))
+def brief_day(data, now):
+    """The day's brief is due by 08:00 in Dubai. A rewrite late last night looks fresh by its age, so go by its date."""
+    local = now.astimezone(timezone(timedelta(hours=4)))
+    try:
+        day = str(json.loads((data / "ai-brief.json").read_text(encoding="utf8"))["brief"]["date"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return []   # the age check above covers a file that cannot be read
+    return [f"data/ai-brief.json: no brief for today; the newest is for {day}"] if local.hour >= 12 and day < local.date().isoformat() else []
+
+
+def problem_key(line):
+    """What is wrong, without what changes from one hour to the next: dates, ages, counts and limits."""
+    line = line.removeprefix("- ")
+    stale = re.match(r"(.+?): last updated ", line)
+    return re.sub(r"\s+", " ", re.sub(r"\d[\dT:+.,-]*", "#", stale[1] if stale else line)).replace("--", "-").strip()[:160]
+
+
+def alert(report, previous, now):
+    """(whether to fail the run, the marker for the issue). GitHub sends an email for each failed run, so a run fails when something
+    new breaks, and once a day while anything stays broken. The issue itself is updated every hour. A problem that comes and goes
+    keeps its place in the marker for a day, so it does not send an email each time."""
+    try:
+        stamps = {key: at for key, at in json.loads(MARKER.search(previous)[1]).items() if parse_time(at) and now - REMIND < parse_time(at) <= now}
+    except (TypeError, ValueError, AttributeError):
+        stamps = {}
+    keys = {problem_key(line) for line in report.splitlines() if line.startswith("- ")}
+    due = bool(keys - stamps.keys())
+    if due:   # one email covers everything now open
+        stamps.update(dict.fromkeys(keys, now.isoformat(timespec="seconds")))
+    return due, f"<!-- alerted {json.dumps(stamps, sort_keys=True)} -->\n"
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--repeat-review"]:
-        _, _, report, previous = sys.argv
-        sys.exit(0 if repeat_review(Path(report).read_text(), Path(previous).read_text()) else 1)
+    if sys.argv[1:2] == ["--alert"]:   # exit 1 when this run should fail
+        _, _, report, previous, marker = sys.argv
+        fail, text = alert(Path(report).read_text(encoding="utf8"), Path(previous).read_text(encoding="utf8"), datetime.now(timezone.utc))
+        Path(marker).write_text(text, encoding="utf8")
+        sys.exit(1 if fail else 0)
     sys.exit(main())

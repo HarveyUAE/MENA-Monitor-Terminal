@@ -183,28 +183,37 @@ def test_report_file_lists_problems_or_is_empty(tmp_path, monkeypatch):
     assert cs.main(NOW) == 1 and report.read_text().startswith("- data/feed.json")
 
 
-def test_only_repeated_overdue_reviews_are_deduplicated(tmp_path, monkeypatch):
-    monkeypatch.setattr(cs, "ROOT", tmp_path)
-    report = tmp_path / "report.md"
-    monkeypatch.setenv("STALENESS_REPORT", str(report))
-    desk = write_all(tmp_path)["desk"]
-    for _, body in desk["cols"]["scenarios"]:
-        body["asOf"] = stamp(timedelta(days=3))
-    write_all(tmp_path, desk=desk)
-    assert cs.main(NOW) == 1
-    current = report.read_text()
-    previous = "Alert\n\n" + current.replace("4320 minutes", "4260 minutes") + "\nChecked earlier."
-    assert cs.repeat_review(current, previous)
-    assert not cs.repeat_review(current, "")
-    assert not cs.repeat_review("", previous)
-    assert not cs.repeat_review(current, previous.replace("iran", "another"))
-    assert not cs.repeat_review(current, previous.replace("2880", "1440"))
-    assert not cs.repeat_review(current, previous.replace("2026-12-03", "2026-12-02"))
-    for problem in ("data/feed.json: last updated 2026-12-01T00:00:00+00:00 (999 minutes ago, limit 90)",
-                    "data/desk.json scenarios.iran: no valid timestamp for this check",
-                    "data/desk.json scenarios.iran: timestamp 2027 is in the future"):
-        mixed = current + "- " + problem + "\n"
-        assert not cs.repeat_review(mixed, mixed)
+LINE = "- data/feed.json: last updated 2026-12-01T00:00:00+00:00 ({} minutes ago, limit 90)\n"
+
+
+def test_an_alert_is_sent_for_something_new_and_then_once_a_day():
+    fail, marker = cs.alert(LINE.format(999), "", NOW)
+    assert fail
+    body = lambda text: "The hourly check found\n\n" + LINE.format(999) + "\nupdates itself\n" + text
+    sent = 0
+    for hour in range(1, 48):   # the same problem, an hour older each time
+        fail, marker = cs.alert(LINE.format(999 + 60 * hour), body(marker), NOW + timedelta(hours=hour))
+        sent += fail
+    assert sent == 1
+    # A second problem is news, and restarts the day for both.
+    both = LINE.format(5) + "- Worker refresh is late: 3 of 5 jobs\n"
+    later = NOW + timedelta(hours=49)
+    fail, marker = cs.alert(both, body(marker), later)
+    assert fail and not cs.alert(both.replace("3 of 5", "4 of 5"), body(marker), later + timedelta(hours=20))[0]
+
+
+def test_a_problem_that_comes_and_goes_does_not_alert_each_time():
+    other = "- source maize (data/commodities.json): last updated 2026-12-01T00:00:00+00:00 (9 minutes ago, limit 5)\n"
+    _, marker = cs.alert(LINE.format(1) + other, "", NOW)
+    fail, marker = cs.alert(LINE.format(1), marker, NOW + timedelta(hours=1))
+    assert not fail and not cs.alert(LINE.format(1) + other, marker, NOW + timedelta(hours=2))[0]
+
+
+def test_an_unreadable_marker_alerts_and_different_reviews_are_told_apart():
+    for broken in ("<!-- alerted {nope} -->", '<!-- alerted {"a": 3} -->', '<!-- alerted {"data/feed.json": "2999-01-01T00:00:00+00:00"} -->'):
+        assert cs.alert(LINE.format(1), broken, NOW)[0]
+    keys = {cs.problem_key(f"- data/desk.json scenarios.{name}: last updated 2026-12-01 (1 minutes ago, limit 2)") for name in ("iran", "redsea")}
+    assert len(keys) == 2
 
 
 def test_brief_odds_that_disagree_with_the_scenarios_fail(tmp_path, monkeypatch):
@@ -245,7 +254,8 @@ def test_one_failed_source_is_reported_while_the_others_answer(tmp_path, monkeyp
         assert report.read_text().count("- source ") == 1
     # The same source failing again shares the open alert; another one is news.
     current = report.read_text()
-    assert cs.repeat_review(current, current) and not cs.repeat_review(current, current.replace("maize", "wheat"))
+    marker = cs.alert(current, "", NOW)[1]
+    assert not cs.alert(current, marker, NOW)[0] and cs.alert(current.replace("maize", "wheat"), marker, NOW)[0]
 
 
 def test_quotes_freight_and_gps_are_checked_once_they_exist(tmp_path, monkeypatch, capsys):
@@ -339,7 +349,7 @@ def test_what_a_source_says_has_its_own_age_limit_with_an_early_warning(tmp_path
     assert [n.split(" (")[0] for n in notices] == ["source rice", "source Hormuz oil, newest day", "source RUSI, newest publication"]
     # A repeat of the same silence stays in the open incident instead of raising a new one.
     report = "- " + problems[0]
-    assert cs.repeat_review(report, report)
+    assert not cs.alert(report, cs.alert(report, "", NOW)[1], NOW)[0]
 
 
 def test_an_early_warning_is_no_failure(tmp_path):
@@ -379,9 +389,9 @@ def test_an_old_credit_note_does_not_hide_or_date_a_second_outage(tmp_path):
     found = cs.credit_checks(tmp_path)
     assert stamp(timedelta(hours=3))[:16] in found[0]
     same = "- " + found[0]
-    assert cs.repeat_review(same, same)
+    marker = cs.alert(same, "", NOW)[1]
     write(usage / "facts.json", {"lastReply": stamp(timedelta(days=2)), "refusedSince": stamp(timedelta(hours=1))})
-    assert not cs.repeat_review("- " + cs.credit_checks(tmp_path)[0], same)
+    assert not cs.alert("- " + cs.credit_checks(tmp_path)[0], marker, NOW)[0]   # the same account, still refusing
 
 
 def test_a_listed_source_without_a_date_is_a_notice(tmp_path):
@@ -421,3 +431,10 @@ def test_every_bypass_route_has_a_source_and_no_undated_flow():
     assert len(routes) == 6
     assert all(r["sources"] and all(url.startswith("https://") for _, url in r["sources"]) for r in routes)
     assert all(r["asOf"] or r["now"] == "No recent figure found" for r in routes)
+
+
+def test_a_day_without_a_brief_is_flagged_even_after_a_late_rewrite(tmp_path):
+    (tmp_path / "ai-brief.json").write_text(json.dumps({"generatedAt": "2026-12-26T18:09:00Z", "brief": {"date": "2026-12-26"}}))
+    at = lambda hour: datetime(2026, 12, 27, hour, tzinfo=timezone.utc)
+    assert cs.brief_day(tmp_path, at(7)) == []
+    assert cs.brief_day(tmp_path, at(8)) == ["data/ai-brief.json: no brief for today; the newest is for 2026-12-26"]

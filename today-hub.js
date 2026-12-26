@@ -218,6 +218,7 @@
   function assembleDossier({ id, name, levelObj, guide, context, shadow, stories, research, reports, nowMs }) {
     const chapters = {};
     for (const ch of arr(guide?.chapters)) chapters[ch.id] = ch;
+    if (levelObj?.ended) shadow = null;   // the comparison review must not stand in for a level that has run out
     const lvlNum = Number(levelObj?.level) || Number(shadow?.published) || Number(shadow?.level) || 0;
     return {
       id,
@@ -696,7 +697,7 @@
     </div>`;
 
     const panels = { overview: overviewPanel, actors: actorsPanel, disagree: disagreePanel, timeline: timelinePanel, research: researchPanel };
-    const lvLabel = d.level ? `${d.level}/5 · ${esc(cfg.levelWord(d.level))}` : "Level unavailable";
+    const lvLabel = d.level ? `${d.level}/5 · ${esc(cfg.levelWord(d.level))}` : "Not currently assessed";
     const guideBase = `#reports/theatre/${encodeURIComponent(d.id)}`;
     const html = `<div class="dd-stage">
       <div class="dd-stage-head">

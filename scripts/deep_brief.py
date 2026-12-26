@@ -36,7 +36,6 @@ from theatre_merge import canon
 ROOT = Path(__file__).resolve().parents[1]
 MORNING = 5            # Dubai hour from which the day's edition is due
 EVENING = 18           # after this Dubai hour only a reversal is a reason to write the day's brief again
-REFRESH = timedelta(hours=9)
 RETRY = timedelta(hours=1)
 KEY_NUMBERS = 7
 WINDOW = timedelta(hours=24)
@@ -470,10 +469,14 @@ def desk_state(desk, now):
                             if isinstance(c.get("prob"), (int, float)) else {k: c.get(k) for k in ("name", "prob", "threshold")}
                             for c in body.get("cases") or [] if isinstance(c, dict)]}
                  for key, body in cols.get("scenarios") or [] if isinstance(body, dict)]
+    def current(row):   # after 72 hours a level is a record, as on the page (LEVELS_END in index.html)
+        at = drafts.parse_time(row.get("assessedAt") or snapshot.get("levelsAssessedAt") or snapshot.get("updated"))
+        return not at or now - at <= timedelta(hours=72)
+
     today = now.astimezone(DUBAI).date().isoformat()
     previous = next((b for day, b in sorted(cols.get("briefs") or [], key=lambda r: r[0], reverse=True) if day < today), {})
     return {"scenarios": scenarios,
-            "levels": {canon(k): v.get("level") for k, v in (snapshot.get("theatres") or {}).items() if canon(k) == k},
+            "levels": {canon(k): v.get("level") for k, v in (snapshot.get("theatres") or {}).items() if canon(k) == k and current(v)},
             "chokepoints": {k: v.get("ladder") for k, v in (snapshot.get("chokepoints") or {}).items()},
             "previousBrief": {"date": previous.get("date"), "bottomLine": previous.get("bottomLine"),
                               "judgments": [k.get("t") for k in previous.get("keyJudgments") or [] if isinstance(k, dict)][:5],
@@ -715,7 +718,7 @@ def due(current, now, force, bands=None, scenario_rows=None, reversed_=False):
     # A likelihood word that brief_odds.py could not reword without breaking the sentence is written again too.
     if scenario_rows and mismatches(brief, scenario_rows):
         return True
-    return now - made >= REFRESH
+    return False   # one edition a day: facts.py marks what the news has overtaken, and a reversal is handled above
 
 
 @contextmanager

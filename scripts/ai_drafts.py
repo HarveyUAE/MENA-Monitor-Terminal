@@ -1586,7 +1586,10 @@ def update_brief(path, feed, situation, models, now, every_hours, force=False, d
     current = load_json(path, {})
     made = parse_time(current.get("generatedAt"))
     reusable = (not current.get("brief") or current.get("groundingVersion") == 1) and not mentions_held(current, holds)
-    if not force and reusable and current.get("version") == 2 and made and timedelta(0) <= now - made < timedelta(hours=every_hours):
+    # Yesterday's brief gives way at 08:00, however late in the evening it was rewritten.
+    local = now.astimezone(DUBAI)
+    missed = local.hour >= 8 and "" < (current.get("brief") or {}).get("date", "") < local.date().isoformat()
+    if not force and reusable and not missed and current.get("version") == 2 and made and timedelta(0) <= now - made < timedelta(hours=every_hours):
         return current, "fresh"
     sources = brief_sources(feed, situation, now, holds)
     if len(sources) < 5:
