@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-26T05:31:07Z",
+ "generated": "2026-12-26T05:46:07Z",
  "alerts": [
+  {
+   "key": "44f9ea2933",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "KW",
+    "US",
+    "IR",
+    "AE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 31,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 33,
+    "origins": 2,
+    "independentCount": 25,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:44:31Z",
+   "updated": "2026-12-26T05:35:26Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
+  {
+   "key": "18b6b9b8f4",
+   "eventId": "18b6b9b8f4",
+   "title": "Four oil tankers hit by naval mines in Strait of Hormuz since early Friday",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T05:32:55Z",
+   "updated": "2026-12-26T05:32:55Z",
+   "url": "https://en.irna.ir/news/86359071/Four-oil-tankers-hit-by-naval-mines-in-Strait-of-Hormuz-since"
+  },
   {
    "key": "567c4f1a88",
    "eventId": "567c4f1a88",
@@ -63,79 +128,6 @@
    "first": "2026-12-25T13:07:02Z",
    "updated": "2026-12-26T05:19:08Z",
    "url": "https://en.mehrnews.com/news/250295/2-violating-tankers-catch-fire-in-west-Hormuz-after-mines-hit"
-  },
-  {
-   "key": "28f1ea6fbf",
-   "eventId": "c1630958c6",
-   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "KW",
-    "US",
-    "IR",
-    "LB",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 22,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 23,
-    "origins": 2,
-    "independentCount": 18,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:30:42Z",
-   "updated": "2026-12-26T04:57:00Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
-  },
-  {
-   "key": "44f9ea2933",
-   "eventId": "0c5d323891",
-   "title": "Kuwait accuses armed groups in Iraq of launching drone attack on Thursday",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "AE",
-    "SA",
-    "JO",
-    "BH"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 19,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 20,
-    "origins": 0,
-    "speaker": "Kuwait",
-    "independentCount": 15,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T19:44:31Z",
-   "updated": "2026-12-26T04:54:08Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
   },
   {
    "key": "97a064dad8",
