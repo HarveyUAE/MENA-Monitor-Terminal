@@ -1,6 +1,72 @@
 {
- "generated": "2026-12-26T09:16:09Z",
+ "generated": "2026-12-26T09:31:11Z",
  "alerts": [
+  {
+   "key": "b9c2612659",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "US",
+    "IR",
+    "AE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 32,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Khaleej Times"
+    ],
+    "outlets": 35,
+    "origins": 2,
+    "independentCount": 26,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-26T09:26:51Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
+  {
+   "key": "ea4ffe9fa0",
+   "eventId": "ea4ffe9fa0",
+   "title": "Iranian Military: Tanker That Entered Restricted Area East of Hormuz Hit Mine and Caught Fire",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T09:24:18Z",
+   "updated": "2026-12-26T09:24:18Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xTVo1NG1kUmRXakxnRkhjMGlNc3VKaWJoTkdlckNsdERvX01fYU96ckdGd3VVazRaTDFqZXlsbksxUzY3cHlWei1NM3cxbl9TdDZoWQ?oc=5"
+  },
   {
    "key": "dde5063bd4",
    "eventId": "dde5063bd4",
@@ -30,42 +96,6 @@
    "first": "2026-12-26T09:14:21Z",
    "updated": "2026-12-26T09:14:21Z",
    "url": "https://yemenonline.info/special-reports/15001"
-  },
-  {
-   "key": "b9c2612659",
-   "eventId": "0c5d323891",
-   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "US",
-    "IR",
-    "AE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 30,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
-    ],
-    "outlets": 34,
-    "origins": 2,
-    "independentCount": 24,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:40:16Z",
-   "updated": "2026-12-26T09:07:55Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
   },
   {
    "key": "208200c789",
@@ -406,9 +436,9 @@
    "url": "https://www.hurriyetdailynews.com/turkiye-eyes-bigger-role-in-global-trade-with-iraq-corridor-231038"
   },
   {
-   "key": "18b80cc2df",
-   "eventId": "b36e78c4ec",
-   "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
+   "key": "ab9045104a",
+   "eventId": "ab9045104a",
+   "title": "Sudan's military and rival RSF battle near Ethiopian border",
    "theatre": "sudan",
    "tag": "Conflict",
    "countries": [
@@ -417,26 +447,25 @@
    ],
    "severity": 5,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 8,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "Al-Monitor"
+     "Reuters",
+     "Al Jazeera English"
     ],
-    "outlets": 8,
+    "outlets": 3,
     "origins": 1,
-    "speaker": "Sudan",
-    "independentCount": 7,
-    "label": "Attributed to Sudan, not independently confirmed"
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-25T12:05:27Z",
+   "first": "2026-12-25T21:20:09Z",
    "updated": "2026-12-26T07:55:15Z",
-   "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss"
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkdqZXA5em1tX04wYzV5QlVsYk15Z1RIYlg1S2JlbTRQSkRCMjk5WTl3Zmc0aUlRX2ZhS1RFMGJIeEphYXpDVGtVNWRTVUMzXzBNUnJ1dlJyQ2Y2UXJ5aHZEX3hidU5ScEFPbWh0b1pZNkk4ZGhGTWt1MVBUdFdhMlZ4ZF8xRTBIWHNGUXpqanI4NG1FVmVGZWtvUlVXZWItMUx4OHcwYk9KZFliWHJGUEVrbEk0Umc?oc=5"
   },
   {
    "key": "779464c928",
@@ -649,36 +678,6 @@
    "first": "2026-12-26T07:33:13Z",
    "updated": "2026-12-26T07:33:13Z",
    "url": "https://www.hurriyetdailynews.com/turkish-production-of-the-glass-menagerie-prepares-for-debut-231028"
-  },
-  {
-   "key": "da48a7f046",
-   "eventId": "da48a7f046",
-   "title": "Hezbollah supporters clash with security forces in Beirut after Christmas",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T07:22:36Z",
-   "updated": "2026-12-26T07:22:36Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-clash-with-security-forces-in-beirut-after-christmas?traffic_source=rss"
   },
   {
    "key": "23c09063ae",
