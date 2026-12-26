@@ -13,7 +13,7 @@ import theatre_levels as levels
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
 from fetch_feeds import mentions_held, held_news_urls, news_url_allowed, sports_feature, tag_geo
-from scenario_shadow import evidence_for
+from scenario_shadow import evidence_for, resolution_rules, signpost_direction
 from theatre_merge import retire
 from sync_desk import _parse_ts, record_level_history, stamp_level_changes
 
@@ -96,6 +96,32 @@ country codes:
 Anchors and evidence: """ + json.dumps([anchors, data], ensure_ascii=False)
 
 
+def dimension_evidence(card):
+    """Carry the last linked report forward. A review date alone never dates an observation."""
+    prior = card.get("dimensionEvidence") or {}
+    sources = {r["url"]: r for r in card.get("reviewSources") or [] if r.get("url")}
+    evidence = {}
+    for dim in DIMS:
+        old = prior.get(dim) or {}
+        entry = {"status": "withdrawn" if old.get("status") == "withdrawn" else "carried"}
+        if old.get("reviewedOn"):
+            entry["reviewedOn"] = old["reviewedOn"]
+        url = (card.get("src") or {}).get(dim)
+        report = old.get("lastSource") or {}
+        if url and report.get("url") != url:
+            # Older cards had a URL and a mixed-use basis date. Recover publication time
+            # only from a matching report. Never infer it from the previous assessment.
+            report = sources.get(url) or {"url": url}
+        if report.get("url"):
+            entry["lastSource"] = report
+            if report.get("publishedAt"):
+                entry["supportedOn"] = report["publishedAt"][:10]
+            elif old.get("supportedOn") and report == old.get("lastSource"):
+                entry["supportedOn"] = old["supportedOn"]
+        evidence[dim] = entry
+    return evidence
+
+
 def update_country(card, opinion, rows, prior_date, review_day=None):
     if not isinstance(opinion, dict) or not isinstance(opinion.get("changes"), dict):
         raise DraftError("Incomplete country response")
@@ -104,7 +130,27 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
     note = tidy(opinion.get("note"), 400)
     if not note:
         raise DraftError("Missing country assessment")
+    evidence = dimension_evidence(card)
     card.setdefault("basisDates", {d: prior_date for d in DIMS})
+
+    def record(dim, row):
+        entry = evidence[dim]
+        entry["status"] = "cited" if row else "uncited"
+        if review_day:
+            entry["reviewedOn"] = review_day
+        else:
+            entry.pop("reviewedOn", None)
+        if row:
+            entry.update(lastSource=source(row), supportedOn=row["publishedAt"][:10])
+            card.setdefault("src", {})[dim] = row["url"]
+            if row not in refs:
+                refs.append(row)
+        else:
+            card.setdefault("src", {}).pop(dim, None)
+        # Older readers use basisDates for both a report and an uncited judgment.
+        if entry.get("supportedOn") or review_day:
+            card["basisDates"][dim] = entry.get("supportedOn") or review_day
+
     changed = []
     for dim, proposal in opinion["changes"].items():
         if dim not in DIMS or not isinstance(proposal, dict):
@@ -117,10 +163,7 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
             continue
         card[dim] = value
         card["why"][dim] = reason
-        card.setdefault("src", {})[dim] = row["url"]
-        card["basisDates"][dim] = row["publishedAt"][:10]
-        if row not in refs:
-            refs.append(row)
+        record(dim, row)
         changed.append(dim)
     # Every dimension the review held gets this review's reason, so no older analysis stays on the card. A reason
     # backed by a report takes that report's link and date; one without is an automated judgment dated today.
@@ -135,19 +178,16 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
         if not (reason and levels.grounded(reason, [row] if row else [])):
             continue
         card["why"][dim] = reason
-        if row:
-            card.setdefault("src", {})[dim] = row["url"]
-            card["basisDates"][dim] = row["publishedAt"][:10]
-            if row not in refs:
-                refs.append(row)
-        else:
-            card.setdefault("src", {}).pop(dim, None)
-            if review_day:
-                card["basisDates"][dim] = review_day
+        record(dim, row)
         restated.append(dim)
     card["restatedDimensions"] = restated
     card["reviewSources"] = [source(r) for r in refs]
-    card["confidence"] = "moderate" if len({r["origin"].casefold() for r in refs}) >= 2 else "low"
+    card["dimensionEvidence"] = evidence
+    card["evidenceCoverage"] = {"cited": sum(e["status"] == "cited" for e in evidence.values()), "total": len(DIMS)}
+    # Keep the legacy warning for no evidence. Source count cannot establish confidence.
+    card.pop("confidence", None)
+    if not refs:
+        card["confidence"] = "low"
     card["note"] = (note if refs and levels.grounded(note, refs) else
                     "Limited new evidence. See the dated basis for each dimension.")
     card["revisedDimensions"] = changed
@@ -163,6 +203,10 @@ def countries(old, reports, models, now, kept=None):
     if len(cards) != 20 or {c["id"] for c in cards} != COUNTRIES:
         raise DraftError("Incomplete scorecard baseline")
     done, used = kept["cards"], kept["used"]
+    # Do not mix batches generated before and after dimension-level attribution.
+    if any("dimensionEvidence" not in item["card"] for item in done.values()):
+        done.clear()
+        used.clear()
     for start in range(0, len(cards), 5):
         batch = cards[start:start+5]
         if all(c["id"] in done for c in batch):
@@ -187,8 +231,9 @@ def countries(old, reports, models, now, kept=None):
     if supported < 15:
         raise DraftError("Insufficient country evidence")
     day = iso(now)[:10]
-    out.update(asOf=iso(now), confidence="moderate" if supported == 20 else "low",
-               method="Automated review every five days of six weighted dimensions. Each move requires a dated source and is limited to one point. Every reason is restated at each review, with its source where one exists.",
+    out.pop("confidence", None)
+    out.update(asOf=iso(now),
+               method="Automated review every five days of six weighted dimensions. Each move requires a dated source and is limited to one point. Coverage counts dimensions cited in this review. Earlier sources are historical context.",
                review={"by": ", ".join(dict.fromkeys(used)), "date": day, "status": "Automated, no human review"})
     out["history"] = [*old.get("history", [])[-51:], {"d": day, "o": totals}]
     moves = sum(len(c["revisedDimensions"]) for c in cards)
@@ -667,21 +712,22 @@ def chokepoints(snapshot, buckets, models, now):
     return out
 
 
-def scenario_text_prompt(scen, rows):
+def scenario_text_prompt(scen, rows, sets=None):
     cases = [{"id": c["id"], "name": c.get("name"), "threshold": c.get("threshold"), "prob": c.get("prob"),
               "priorNarrative": c.get("narrative"), "priorMarkets": c.get("markets"), "impactKeys": list(c.get("impact") or {})}
              for c in scen["cases"]]
-    frame = {"question": scen.get("question"), "horizon": scen.get("horizon"), "cases": cases,
+    frame = {"resolution": resolution_rules(scen, sets), "question": scen.get("question"), "horizon": scen.get("horizon"), "cases": cases,
              "assumptions": [{"id": a.get("id"), "text": a.get("text")} for a in scen.get("keyAssumptions") or []],
              "indicators": [{"name": i.get("name"), "threshold": i.get("threshold")} for i in scen.get("indicators") or []],
              "reports": [{k: r[k] for k in ("id", "publisher", "publishedAt", "grade", "title", "note")} for r in rows]}
     return """Rewrite the analysis for this scenario set from the past week's reports, for investors, risk analysts and
-shipping or energy desks. The question, cases, thresholds, assumptions and indicators are fixed; write everything else
+shipping or energy desks. Follow the frozen resolution criteria and precedence. If a condition is present, assume
+the specified parent outcome throughout. The question, cases, thresholds, assumptions and indicators are fixed; write everything else
 fresh in your own words. Every number you write must appear in the reports you cite or in that case's prior text.
 Return:
 - cases: for each case id: narrative (at most 300 characters, what this case looks like from today), markets (at most
   160 characters), impact (one line of at most 160 characters for each impact key), signposts (three to six things
-  to watch, each {"text": at most 180 characters, "status": seen, watch or absent, "ref": one report id});
+  to watch, each {"text": at most 180 characters, "status": seen, watch or absent, "direction": supports, weakens or unclear for this case, "ref": one report id});
 - assumptions: for each assumption id: status (holding, strained or broken) and note (at most 200 characters) with ref;
 - indicators: for each indicator by position (0 first): current (at most 160 characters) and status (seen, watch or
   absent) with ref;
@@ -759,7 +805,8 @@ def update_scenario_text(scen, reply, rows, now, model):
             row = lookup.get(ref_id(post.get("ref"))) if isinstance(post, dict) else None
             text = tidy(post.get("text"), 200) if row else ""
             if text and post.get("status") in SIGN_STATUS and levels.grounded(text, [row, prior]):
-                posts.append({"text": text, "status": post["status"], "url": row["url"]})
+                posts.append({"text": text, "status": post["status"], "direction": signpost_direction(post),
+                              "url": row["url"]})
         if not (narrative and levels.grounded(narrative, basis) and len(posts) >= 2):
             print(f"::notice::{case['id']}: narrative {'ok' if narrative and levels.grounded(narrative, basis) else 'missing or ungrounded'}, "
                   f"{len(posts)} usable signposts of {len(new.get('signposts') or [])}")
@@ -830,7 +877,12 @@ def scenario_text(rows, buckets, models, now):
         evidence = [dict(r, id=i) for i, r in enumerate(evidence_for(key, buckets), 1)]
         if not evidence:
             continue
-        text, model = models.complete(scenario_text_prompt(scen, evidence), max_tokens=16000, task="analysis")
+        try:
+            prompt = scenario_text_prompt(scen, evidence, dict(rows))
+        except DraftError as exc:
+            print(f"::notice::{key}: {exc}")
+            continue
+        text, model = models.complete(prompt, max_tokens=16000, task="analysis")
         try:
             passed = update_scenario_text(scen, extract_json(text), evidence, now, model)
         except DraftError as error:
@@ -879,6 +931,18 @@ def scenarios(rows, review, now):
         if result.get("published") != before or set(after) != set(before) or sum(after.values()) != 100:
             continue
         notes = result.get("cases") or {}
+        try:
+            rules = resolution_rules(scen, dict(rows))
+        except DraftError:
+            continue
+        if scen.get("resolution"):
+            # Older unbound reviews must not change a dated contract, even with matching prior odds.
+            if result.get("rules") != rules or day >= (rules.get("date") or "") or scen["resolution"].get("outcome"):
+                continue
+            if any(after[cid] != before[cid] and not (notes.get(cid) or {}).get("refs") for cid in before):
+                continue
+            if "condition" in rules:
+                scen["resolution"]["condition"] = rules["condition"]
         for case in cases:
             new, old = after[case["id"]], before[case["id"]]
             case["trend"] = "up" if new > old else "down" if new < old else "flat"
@@ -886,19 +950,29 @@ def scenarios(rows, review, now):
             note = (notes.get(case["id"]) or {}).get("note")
             if note:
                 case["lastNote"] = note
+            else:
+                case.pop("lastNote", None)
         for post in result.get("signposts") or []:
             case = next((c for c in cases if c["id"] == post.get("case")), None)
             signs = (case or {}).get("signposts") or []
             if type(post.get("n")) is int and 1 <= post["n"] <= len(signs) and post.get("proposed"):
-                signs[post["n"]-1]["status"] = post["proposed"]
+                sign = signs[post["n"]-1]
+                if post.get("text") and post["text"] != tidy(sign.get("text"), 240):
+                    continue  # a narrative refresh replaced the signpost at this position
+                sign["status"] = post["proposed"]
+                sign["direction"] = signpost_direction(post)
                 if post.get("refs"):
-                    signs[post["n"]-1]["url"] = post["refs"][0]["url"]
+                    sign["url"] = post["refs"][0]["url"]
         order = sorted(cases, key=lambda c: (after[c["id"]] == before[c["id"]], -abs(after[c["id"]]-before[c["id"]])))
         reasons = [notes[c["id"]]["note"] for c in order if (notes.get(c["id"]) or {}).get("note")][:2]
         refs = [r["url"] for c in order for r in (notes.get(c["id"]) or {}).get("refs") or []]
+        moves = [{"id": cid, "before": before[cid], "after": after[cid],
+                  "note": (notes.get(cid) or {}).get("note") or "",
+                  "src": list(dict.fromkeys(r["url"] for r in (notes.get(cid) or {}).get("refs") or []))}
+                 for cid in before if before[cid] != after[cid]]
         text = " ".join([scenario_moves(cases, before, after), *reasons])
         scen["changes"] = [*[c for c in scen.get("changes") or [] if c.get("d") != day][-59:],
-                           {"d": day, "text": text, "src": list(dict.fromkeys(refs))[:4]}]
+                           {"d": day, "text": text, "src": list(dict.fromkeys(refs)), "moves": moves}]
         scen["history"] = [*[h for h in scen.get("history") or [] if h.get("d") != day][-119:],
                            {"d": day, "p": dict(after)}]
         state = result.get("state") or {}

@@ -428,12 +428,15 @@ def verify_prompt(items, reports, store, theatres):
     )
 
 
-def verify(models, items, reports, store, theatres=None):
+def verify(models, items, reports, store, theatres=None, *, status=None):
     """Second reading of lines before they go up. `items` holds (key, text, report numbers from 1).
 
     Returns {key: (problem, fix)}. A reading that fails returns nothing, because the lines have already passed the code
-    checks and an outage must not stop publication.
+    checks and an outage must not stop publication. Callers displaying review state can pass a dict for
+    status. Only an explicit empty list of faults counts as a passed check.
     """
+    if status is not None:
+        status["state"] = "unavailable" if items else "skipped"
     if not items:
         return {}
     try:
@@ -443,9 +446,21 @@ def verify(models, items, reports, store, theatres=None):
     except DraftError as error:
         print(f"::notice::Second reading skipped: {str(error)[:160]}")
         return {}
+    if not isinstance(raw, list):
+        return {}
     known = {key for key, _, _ in items}
-    return {f["key"]: (tidy(f.get("problem"), 200) or "failed the second reading", tidy(f.get("fix"), 900))
-            for f in raw if isinstance(f, dict) and f.get("key") in known} if isinstance(raw, list) else {}
+    faults = {}
+    for f in raw:
+        if not isinstance(f, dict) or not isinstance(f.get("key"), str) or f["key"] not in known:
+            continue
+        fix = tidy(f.get("fix"), 900) if isinstance(f.get("fix"), str) else ""
+        faults[f["key"]] = (tidy(f.get("problem"), 200) or "failed the second reading", fix)
+    if status is not None:
+        if faults:
+            status["state"] = "issues"
+        elif not raw:
+            status["state"] = "passed"
+    return faults
 
 
 # ---------- the hourly run ----------

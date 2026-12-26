@@ -27,7 +27,7 @@ SENTENCE = re.compile(r"[^.!?]*(?:[.!?]+|$)")
 # The site's scale (index.html WEP): the first band whose floor the probability reaches.
 BANDS = [(95, "almost certain"), (80, "very likely"), (55, "likely"), (45, "roughly even chance"),
          (20, "unlikely"), (5, "very unlikely"), (1, "almost no chance")]
-SKIP_KEYS = {"sources", "url", "urls", "src", "refs", "s", "leadRefs", "aiModel", "generatedAt", "date", "automatedNote"}
+SKIP_KEYS = {"evidence", "scenario", "sources", "url", "urls", "src", "refs", "s", "leadRefs", "aiModel", "generatedAt", "date", "automatedNote"}
 PORTWATCH_AGE = timedelta(days=21)
 
 
@@ -47,22 +47,47 @@ def cases(scenario_rows):
         for case in body.get("cases") or []:
             if isinstance(case, dict) and case.get("name") and isinstance(case.get("prob"), (int, float)):
                 past = {p.get(case.get("id")) for p in history} - {None}
-                out.append({"name": case["name"], "prob": case["prob"], "past": past | {case["prob"]},
+                out.append({"set": row[0], "case": case.get("id"), "assessedAt": body.get("assessedAt"),
+                            "name": case["name"], "prob": case["prob"], "past": past | {case["prob"]},
                             "pattern": re.compile(r"\b" + re.escape(case["name"]).replace(r"\ ", r"[\s-]+")
                                                   .replace(r"\-", r"[\s-]") + r"\b", re.I)})
     return out
 
 
+# Only bridge a name and figure with language describing the forecast itself.
+# A historic probability can also be a perfectly valid price or transit change.
+ODDS_BEFORE = re.compile(r"\s*(?:chance|probability|likelihood|odds)\s+(?:of|that)\s+(?:(?:a|an|the)\s+)?", re.I)
+ODDS_AFTER = re.compile(
+    r"(?:between (?:the US and Iran|Iran and the US) )?"
+    r"(?:scenario )?"
+    r"(?:(?:probability|odds|chance|likelihood) )?"
+    r"(?:(?:is|are|has|have|stands|holds|remains|stays|persists|sits|rose to|fell to|moved to|"
+    r"rises to|falls to|moves to) )?"
+    r"(?:(?:at )?(?:a )?(?:almost certain(?:ly)?|(?:very )?(?:un)?likely|roughly even (?:chance|odds)(?: bet)?|"
+    r"almost no chance|chance|probability|odds|likelihood) )?"
+    r"(?:(?:to (?:persist|emerge)|of (?:persisting|emerging)) )?"
+    r"(?:at (?:a )?|[:(] ?)?", re.I)
+
+
 def _tied(sentence, known):
-    """(case, percentage match) pairs: each percentage goes to the nearest case named in the same sentence."""
-    named = [(m.start(), c) for c in known for m in c["pattern"].finditer(sentence)]
-    if not named:
-        return []
+    """Associate only explicit forecast phrases. Skip ambiguous and cross-clause numbers."""
+    named = [(match, c) for c in known for match in c["pattern"].finditer(sentence)]
     pairs = []
     for m in PERCENT.finditer(sentence):
-        _, case = min(named, key=lambda n: abs(n[0] - m.start()))
-        if float(m.group(1)) in case["past"]:
-            pairs.append((case, m))
+        matches = []
+        for name, case in named:
+            if name.end() <= m.start():
+                bridge = sentence[name.end():m.start()]
+                # Allow the common parenthetical wording "crisis, at 52 per cent".
+                bridge = re.sub(r",\s+(?=at\s)", " ", bridge, flags=re.I)
+                bridge = " ".join(bridge.split())
+                if not ODDS_AFTER.fullmatch(bridge + " " if bridge else ""):
+                    continue
+            elif not ODDS_BEFORE.fullmatch(sentence[m.end():name.start()]):
+                continue
+            matches.append(case)
+        if len(matches) == 1 and float(m.group(1)) in matches[0]["past"]:
+            pairs.append((matches[0], m))
     return pairs
 
 
@@ -199,6 +224,20 @@ def sync_odds(edition, scenario_rows):
     if moved and isinstance(synced.get("change"), str):
         # "The baseline scenario remains unchanged" was true of the odds the brief was drafted with, not of these.
         synced["change"] = "".join(s for s in SENTENCE.findall(synced["change"]) if not UNCHANGED.search(s)).strip()
+    # Carry case identity and vintage alongside the quote. Never infer it from a number alone.
+    for judgment in synced.get("keyJudgments") or []:
+        if not isinstance(judgment, dict):
+            continue
+        text = judgment.get("t") or ""
+        matched = [c for sentence in SENTENCE.findall(text) for c, _ in _tied(sentence, known)]
+        if len(matched) == 1 and matched[0]["case"] and matched[0]["assessedAt"]:
+            ref = {key: matched[0][key] for key in ("set", "case", "assessedAt")}
+            if judgment.get("scenario") != ref:
+                judgment["scenario"] = ref
+                total += 1
+            if ref["set"] == "redsea" and not re.search(r"Iran(?:[’']s)? (?:base case|(?:armed )?stalemate)", text, re.I):
+                judgment["t"] = "Assuming the Iran base case, " + re.sub("^There ", "there ", text)
+                total += 1
     if total:
         edition.clear()
         edition.update(synced)

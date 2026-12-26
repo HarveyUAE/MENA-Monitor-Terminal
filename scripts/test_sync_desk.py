@@ -214,6 +214,49 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class ScenarioHolds(unittest.TestCase):
+    def test_withdrawal_preserves_question_and_history_but_blocks_adjudication(self):
+        held = "https://example.org/held"
+        clean = "https://example.org/clean"
+        resolution = {"outcome": "esc", "date": "2027-02-28", "knownOn": "2027-02-01",
+                      "evidenceUrl": held + "#outcome", "criteria": {"esc": "Escalation"}}
+        case = {"id": "esc", "prob": 40, "signposts": [
+            {"text": "Held assertion", "status": "seen", "url": held},
+            {"text": "Other observation", "status": "seen", "url": clean}]}
+        assumption = {"text": "No closure", "note": "Held assertion", "status": "strained", "url": held}
+        indicator = {"threshold": ">20", "current": "Held assertion", "status": "red", "source": held}
+        scen = {"resolution": resolution, "cases": [case], "keyAssumptions": [assumption],
+                "indicators": [indicator], "stateRefs": [{"url": held}, {"url": clean}],
+                "currentState": "Held assertion", "asWritten": {"text": "Held assertion"}}
+        desk = {"cols": {"scenarios": [["iran", scen]]}}
+        self.assertEqual(sync_desk.apply_holds(desk, {held}), 5)
+        self.assertNotIn(held, json.dumps(desk))
+        self.assertNotIn("Held assertion", json.dumps(desk))
+        self.assertEqual(resolution["outcome"], "esc")
+        self.assertEqual(resolution["criteria"], {"esc": "Escalation"})
+        self.assertEqual(case["prob"], 40)
+        self.assertEqual(case["signposts"], [{"text": "Other observation", "status": "seen", "url": clean}])
+        self.assertEqual(scen["stateRefs"], [{"url": clean}])
+        self.assertEqual(assumption["status"], "withdrawn")
+        self.assertEqual(indicator["status"], "withdrawn")
+        self.assertEqual(indicator["threshold"], ">20")
+        self.assertEqual(assumption["text"], "No closure")
+
+    def test_latest_change_does_not_repeat_a_withdrawn_note(self):
+        held, clean = "https://example.org/held", "https://example.org/clean"
+        moves = [{"id": "a", "note": "Held assertion", "src": [held, clean]},
+                 {"id": "b", "note": "Other assessment", "src": [clean]}]
+        change = {"text": "Held assertion in combined assessment", "src": [clean], "moves": moves}
+        cases = [{"id": m["id"], "lastNote": m["note"]} for m in moves]
+        desk = {"cols": {"scenarios": [["iran", {"changes": [change], "cases": cases}]]}}
+        self.assertEqual(sync_desk.apply_holds(desk, {held}), 1)
+        self.assertNotIn("Held assertion", json.dumps(desk))
+        self.assertIn("withdrawn", change["text"])
+        self.assertEqual(moves[0]["src"], [clean])
+        self.assertEqual(sync_desk.apply_holds(desk, {held}), 0)
+        self.assertEqual(cases[1]["lastNote"], "Other assessment")
+
+
 class BriefArchive(unittest.TestCase):
     NOW = sync_desk.datetime(2026, 12, 19, tzinfo=sync_desk.timezone.utc)
 

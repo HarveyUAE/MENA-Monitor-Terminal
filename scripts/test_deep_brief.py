@@ -268,3 +268,21 @@ def test_a_level_older_than_three_days_is_not_given_to_the_model():
     rows = {"hormuz": {"level": 4, "assessedAt": "2026-12-23T02:00:00Z"}, "nile": {"level": 2, "assessedAt": "2026-12-19T02:00:00Z"}}
     desk = {"cols": {"snapshot": [["latest", {"theatres": rows, "levelsAssessedAt": "2026-12-23T02:00:00Z"}]]}}
     assert deep.desk_state(desk, NOW)["levels"] == {"hormuz": 4}
+
+
+def test_judgment_and_watch_references_follow_all_points_after_deduplication():
+    sources = [{"title": f"Report {n}", "url": f"https://example.org/{n}", "publisher": "P"} for n in range(6)]
+    points = [{"section": deep.SECTIONS[0][0], "t": f"Item {i}", "sources": rows}
+              for i, rows in enumerate([sources[:4], sources[3:]])]
+    overview = {k: ("", []) for k in ("title", "bottomLine", "onePara", "change")}
+    overview.update(keyJudgments=[dict(t="View", why="Reason", conf="low", flip="Reversal", refs=[0, 1])],
+                    gulf=[], investors=[], policy=[], overrated=[], underrated=[], watch=["Watch"], questions=["Why?"],
+                    watchRefs=[[1]], questionsRefs=[[0]], investorsRefs=[[1]])
+    overview["investors"] = ["Investors could delay pricing until the announcement."]
+    brief = deep.assemble(points, overview, [], "2026-12-26")
+    k = brief["keyJudgments"][0]
+    assert len(k["s"]) == 6 and len(k["evidence"]) == 2
+    assert brief["watchRefs"][0] == k["evidence"][1]["s"]
+    assert brief["questionsRefs"][0] == k["evidence"][0]["s"]
+    assert brief["leadRefs"] == k["s"]
+    assert brief["implicationRefs"]["investors"] == [k["evidence"][1]["s"]]

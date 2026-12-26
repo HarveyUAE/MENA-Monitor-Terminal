@@ -400,7 +400,7 @@ def synthesis_prompt(points, context):
         "- onePara: five or six sentences for email covering the day across regions, in different words from bottomLine.\n"
         "- keyJudgments: 4 to 6. Each has t (one sentence using ICD 203 words: almost certainly, very likely, likely, roughly even chance, "
         "unlikely, very unlikely), conf (low, moderate or high), why (one or two sentences: the evidence and the main assumption) and flip "
-        "(one short sentence: what would change this judgment). Quote a scenario percentage only with its own case, and never from two "
+        "(one short sentence: what would change this judgment). Quote odds only with the exact case name and its condition, never from two "
         "scenario sets in one judgment. When a judgment gives a scenario case's likelihood, use that case's band word from the desk "
         "scenarios exactly (51 per cent is a roughly even chance, not likely). Rest judgments on the larger pattern, not on one incident.\n"
         "- gulf: 3 to 5 points on what this means for Gulf states, each with channel (energy, shipping, capital or security), t (two "
@@ -409,11 +409,11 @@ def synthesis_prompt(points, context):
         "- overrated: up to 2 {risk, why, s}: a risk getting more attention than the evidence supports.\n"
         "- underrated: up to 2 {risk, why, s}: a risk getting less attention than it deserves.\n"
         "- watch: 5 to 7 lines for the next 72 hours, each a specific event, date, threshold or decision and what it would tell us.\n"
-        "- questions: 3 open questions the brief could not answer.\n"
+        "- questions: 3 open questions the brief could not answer. For watch and questions return objects with t and s (point IDs), never inline source markers.\n"
         'Reply as {"title":"...","titleS":[1],"bottomLine":"...","bottomS":[1,2],"change":"...","changeS":[1],"onePara":"...","oneS":[1],'
         '"keyJudgments":[{"t":"...","conf":"moderate","why":"...","flip":"...","s":[1]}],"gulf":[{"channel":"energy","t":"...","s":[1]}],'
         '"investors":[{"t":"...","s":[1]}],"policy":[{"t":"...","s":[1]}],"overrated":[{"risk":"...","why":"...","s":[1]}],'
-        '"underrated":[{"risk":"...","why":"...","s":[1]}],"watch":["..."],"questions":["..."]}'
+        '"underrated":[{"risk":"...","why":"...","s":[1]}],"watch":[{"t":"...","s":[1]}],"questions":[{"t":"...","s":[1]}]}'
     )
 
 
@@ -464,7 +464,7 @@ def desk_state(desk, now):
     """What the desk already holds: scenario odds, levels, chokepoints, the last brief and dated events ahead."""
     cols = desk.get("cols") or {}
     snapshot = dict(cols.get("snapshot") or []).get("latest") or {}
-    scenarios = [{"set": key, "state": tidy(facts.as_written(body, "currentState"), 500),
+    scenarios = [{"set": key, "condition": (body.get("resolution") or {}).get("condition") or ("Assumes the Iran base case" if key == "redsea" else None), "state": tidy(facts.as_written(body, "currentState"), 500),
                   "cases": [dict({k: c.get(k) for k in ("name", "prob", "threshold")}, band=band(c["prob"]))
                             if isinstance(c.get("prob"), (int, float)) else {k: c.get(k) for k in ("name", "prob", "threshold")}
                             for c in body.get("cases") or [] if isinstance(c, dict)]}
@@ -556,8 +556,10 @@ def synthesise(models, points, context, numbers):
         result["keyJudgments"] = judgments[:6]
         result["gulf"] = [{"channel": item["channel"], "t": t, "refs": refs} for item, t, refs in many("gulf", 5, 520)
                           if item.get("channel") in GULF_CHANNELS]
-        result["investors"] = [t for _, t, _ in many("investors", 3, 420)]
-        result["policy"] = [t for _, t, _ in many("policy", 3, 420)]
+        for key in ("investors", "policy"):
+            lines = many(key, 3, 420)
+            result[key] = [t for _, t, _ in lines]
+            result[key + "Refs"] = [refs for _, _, refs in lines]
         for key in ("overrated", "underrated"):
             pairs = []
             for i, (item, risk, refs) in enumerate(many(key, 2, 160, False, "risk")):
@@ -568,12 +570,21 @@ def synthesise(models, points, context, numbers):
         every = [r for r in range(len(points))]
         known = " ".join([odds] + [f"{e['date']} {e['title']}" for e in context["upcoming"]] + [str(n) for n in (24, 48, 72)])
         for key, limit in (("watch", 7), ("questions", 3)):
-            lines = [tidy(x, 320) for x in raw.get(key) or [] if isinstance(x, str)]
+            lines = []
+            for item in raw.get(key) or []:
+                value = item.get("t") if isinstance(item, dict) else item
+                if isinstance(value, str):
+                    text = tidy(re.sub(r"\(\s*s\s*:\s*\[[^\]]*\]\s*\)", "", value, flags=re.I), 320)
+                    refs = int_refs(item.get("s"), len(points)) if isinstance(item, dict) else []
+                    lines.append((text, [r - 1 for r in refs]))
             upcoming_rows = rows + [{"title": e["title"] + " " + e["date"], "note": "", "publisher": "", "state": False} for e in context["upcoming"]]
             span = every + list(range(len(rows), len(upcoming_rows)))
             months = WORLD | {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                               "November", "December", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Whether"}
-            result[key] = [x for x in lines if x and not problems(x, span, upcoming_rows, months, known + " " + " ".join(map(str, range(1, 32))))][:limit]
+            accepted = [(x, refs) for x, refs in lines if x and not problems(
+                x, refs or span, upcoming_rows, months, known + " " + " ".join(map(str, range(1, 32))))][:limit]
+            result[key] = [x for x, _ in accepted]
+            result[key + "Refs"] = [refs for _, refs in accepted]
         score = sum(bool(result[k][0]) for k in ("title", "bottomLine", "onePara", "change")) * 3 + len(result["keyJudgments"]) + len(result["gulf"])
         if best is None or score > best[0]:
             best = (score, result, model)
@@ -589,7 +600,7 @@ def synthesise(models, points, context, numbers):
     return best[1], best[2]
 
 
-def second_reading(models, points, store):
+def second_reading(models, points, store, status=None):
     """Have every point read again beside its reports. A faulty one is corrected if the correction passes the same checks,
     and otherwise dropped."""
     reports, place, items = [], {}, []
@@ -599,7 +610,7 @@ def second_reading(models, points, store):
                 reports.append(source)
                 place[source["url"] + source["title"]] = len(reports)
         items.append((f"P{i + 1}", point["t"], [place[s["url"] + s["title"]] for s in point["sources"]]))
-    faults, out = facts.verify(models, items, reports, store), []
+    faults, out = facts.verify(models, items, reports, store, status=status), []
     for (key, _, refs), point in zip(items, points):
         if key in faults:
             problem, fix = faults[key]
@@ -612,22 +623,22 @@ def second_reading(models, points, store):
     return out
 
 
-def check_overview(models, overview, points, context, store):
+def check_overview(models, overview, points, context, store, status=None):
     """The same reading for the overview, against the points it cites. Edits `overview` in place."""
     reports = [{"publisher": p["section"], "title": p["t"], "note": "; ".join(f"{s['publisher']}: {s['title']}" for s in p["sources"][:4]),
                 **wider_count(p["sources"])} for p in points]
     odds = " ".join(f"{c['prob']}%" for s in context["scenarios"] for c in s["cases"] if isinstance(c.get("prob"), (int, float)))
     earlier = json.dumps(context["previousBrief"], ensure_ascii=False)
     items = [(key, overview[key][0], [r + 1 for r in overview[key][1]]) for key in ("title", "bottomLine", "change", "onePara") if overview[key][0]]
-    items += [(f"keyJudgments.{i}", j["t"], [r + 1 for r in j["refs"]]) for i, j in enumerate(overview["keyJudgments"])]
+    items += [(f"keyJudgments.{i}", " ".join(filter(None, (j["t"], j.get("why"), j.get("flip")))), [r + 1 for r in j["refs"]]) for i, j in enumerate(overview["keyJudgments"])]
     items += [(f"gulf.{i}", g["t"], [r + 1 for r in g["refs"]]) for i, g in enumerate(overview["gulf"])]
-    items += [(f"{name}.{i}", t, []) for name in ("investors", "policy", "questions") for i, t in enumerate(overview[name])]
+    items += [(f"{name}.{i}", t, [r + 1 for r in overview.get(name + "Refs", [[]] * len(overview[name]))[i]]) for name in ("investors", "policy", "questions") for i, t in enumerate(overview[name])]
     sets = [{c["prob"] for c in s["cases"] if isinstance(c.get("prob"), (int, float))} for s in context["scenarios"]]
     items += [(f"{name}.{i}", f"A risk that gets too {'much' if name == 'overrated' else 'little'} attention: {r['risk']} {r['why']}", [r_ + 1 for r_ in r["refs"]])
               for name in ("overrated", "underrated") for i, r in enumerate(overview[name])]
-    items += [(f"watch.{i}", f"Still to come: {w}", []) for i, w in enumerate(overview["watch"])]
+    items += [(f"watch.{i}", f"Still to come: {w}", [r + 1 for r in overview.get("watchRefs", [[]] * len(overview["watch"]))[i]]) for i, w in enumerate(overview["watch"])]
     refs_of, gone = {key: refs for key, _, refs in items}, {}
-    for key, (problem, fix) in facts.verify(models, items, reports, store).items():
+    for key, (problem, fix) in facts.verify(models, items, reports, store, status=status).items():
         name, _, i = key.partition(".")
         known = earlier if name == "change" else odds
         good = (name in ("title", "bottomLine", "change", "onePara", "keyJudgments", "gulf") and fix and not mixes_scenario_sets(fix, sets)
@@ -641,6 +652,8 @@ def check_overview(models, overview, points, context, store):
         else:
             gone.setdefault(name, set()).add(int(i))
     for name, drop in gone.items():
+        if name + "Refs" in overview:
+            overview[name + "Refs"] = [row for i, row in enumerate(overview[name + "Refs"]) if i not in drop]
         overview[name] = [row for i, row in enumerate(overview[name]) if i not in drop]
 
 
@@ -659,8 +672,14 @@ def assemble(points, overview, numbers, day):
                 out.append(index[link])
         return out[:limit]
 
-    pooled = lambda refs, limit=4: cite([s for r in refs for s in points[r]["sources"][:2]][:limit], limit)
-    lead = pooled(overview["bottomLine"][1]) if overview["bottomLine"][0] else cite(points[0]["sources"])
+    def pooled(refs):
+        rows = [source for r in refs for source in points[r]["sources"]]
+        return cite(rows, len(rows))
+
+    def judgment(j):
+        groups = [{"point": points[r]["t"], "s": pooled([r])} for r in j["refs"]]
+        return {k: j[k] for k in ("t", "conf", "why", "flip") if j[k]} | {"s": pooled(j["refs"]), "evidence": groups}
+    lead = pooled(overview["bottomLine"][1]) if overview["bottomLine"][0] else pooled([0, 1])
     sections = []
     for name, *_ in SECTIONS:
         rows = [{"t": p["t"], **({"why": p["why"]} if p.get("why") else {}), "s": cite(p["sources"], 5)} for p in points if p["section"] == name]
@@ -668,18 +687,26 @@ def assemble(points, overview, numbers, day):
             sections.append({"h": name, "points": rows})
     sections = drop_repeats(sections)
     said = [j["t"] for j in overview["keyJudgments"]] + [g["t"] for g in overview["gulf"]]
-    fresh = lambda rows: [t for i, t in enumerate(rows) if not any(same_fact(t, old) for old in said + rows[:i])]
+    implications, implication_refs = {}, {}
+    for key in ("investors", "policy"):
+        rows = overview[key]
+        refs = overview.get(key + "Refs", [])
+        kept = [i for i, t in enumerate(rows) if not any(same_fact(t, old) for old in said + rows[:i])]
+        implications[key] = [rows[i] for i in kept]
+        implication_refs[key] = [pooled(refs[i]) if i < len(refs) else [] for i in kept]
     title = overview["title"][0] or next((s["title"] for p in points for s in p["sources"] if not s["title"].startswith("UKMTO #") and not unattributed_mine(s["title"])), "")
     bottom = overview["bottomLine"][0] or " ".join(sentences(points[0]["t"])[:2] + sentences(points[1]["t"])[:1])
     risks = lambda rows: [{"risk": r["risk"], "why": r["why"], "url": points[r["refs"][0]]["sources"][0]["url"]} for r in rows]
     return {
         "date": day, "depth": "deep", "title": tidy(title, 140) or "Daily brief", "bottomLine": bottom, "leadRefs": lead,
         "change": overview["change"][0], "keyNumbers": [{k: v for k, v in n.items() if k != "compare"} for n in numbers[:KEY_NUMBERS]], "onePara": unique_sentences(overview["onePara"][0]),
-        "keyJudgments": [{k: j[k] for k in ("t", "conf", "why", "flip") if j[k]} | {"s": pooled(j["refs"], 3)} for j in overview["keyJudgments"]],
+        "keyJudgments": [judgment(j) for j in overview["keyJudgments"]],
         "sections": sections,
-        "gulf": [{"channel": g["channel"], "t": g["t"], "s": pooled(g["refs"], 3)} for g in overview["gulf"]],
-        "implications": {"investors": fresh(overview["investors"]), "policy": fresh(overview["policy"])},
+        "gulf": [{"channel": g["channel"], "t": g["t"], "s": pooled(g["refs"])} for g in overview["gulf"]],
+        "implications": implications, "implicationRefs": implication_refs,
         "redHerrings": risks(overview["overrated"]), "underRadar": risks(overview["underrated"]),
+        "watchRefs": [pooled(refs) for refs in overview.get("watchRefs", [])],
+        "questionsRefs": [pooled(refs) for refs in overview.get("questionsRefs", [])],
         "watch": overview["watch"], "questions": overview["questions"], "sources": sources}
 
 
@@ -767,17 +794,19 @@ def write_brief(data_dir, models, now, holds, force=False):
     if len(points) < 8:
         raise (NoReply if failures and silent else DraftError)(f"Only {len(points)} checked points; failed sections: {', '.join(failures) or 'none'}")
     with reserved(models, OVERVIEW_SECONDS + CHECK_SECONDS):
-        points = second_reading(models, points, store)
+        first, final = {}, {}
+        points = second_reading(models, points, store, first)
     if len(points) < 6:
         raise DraftError(f"Only {len(points)} points passed the second reading")
     with reserved(models, CHECK_SECONDS):
         told = [n for n in numbers if not n.get("compare")]
         overview, model = synthesise(models, points, {**context, "keyNumbers": told, "upcoming": upcoming(data_dir, now)}, told)
     used.append(model)
-    check_overview(models, overview, points, context, store)
+    check_overview(models, overview, points, context, store, final)
     if not overview["keyJudgments"]:
         raise DraftError("The overview failed its checks")
     brief = assemble(points, overview, numbers, now.astimezone(DUBAI).date().isoformat())
+    brief["verification"] = {"points": first["state"], "overview": final["state"]}
     # The scenario odds and their likelihood words come from the desk, the same scale Scenario outlook shows.
     sync_odds(brief, (desk.get("cols") or {}).get("scenarios"))
     model = ", ".join(m for m in dict.fromkeys(used) if m != "no reports")

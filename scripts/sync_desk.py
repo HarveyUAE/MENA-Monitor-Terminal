@@ -201,6 +201,63 @@ ITEM_COLLECTIONS = ("news", "research", "regwire")
 DOCUMENT_COLLECTIONS = ("briefs", "reports")
 
 
+def _hold_scenario(scen, holds):
+    """Withdraw the affected evidence and its display text, retaining the forecast and its rules."""
+    def held(url):
+        return mentions_held({"url": url}, holds)
+
+    removed = 0
+    notice = "Evidence withdrawn pending review."
+    resolution = scen.get("resolution") or {}
+    if held(resolution.get("evidenceUrl")):
+        # An outcome must not count for scoring (including as a parent) without a public citation.
+        del resolution["evidenceUrl"]
+        removed += 1
+    if mentions_held(scen.get("stateRefs"), holds):
+        scen["stateRefs"] = [r for r in scen["stateRefs"] if not mentions_held(r, holds)]
+        scen["currentState"] = notice
+        scen.pop("asWritten", None)  # never restore a held state when a correction expires
+        removed += 1
+    for key, field in (("keyAssumptions", "note"), ("indicators", "current")):
+        for row in scen.get(key) or []:
+            if held(row.get("url")) or held(row.get("source")):
+                row.pop("url", None)
+                row.pop("source", None)
+                row[field] = notice
+                row["status"] = "withdrawn"
+                removed += 1
+    cases = scen.get("cases") or []
+    for case in cases:
+        posts = case.get("signposts") or []
+        keep = [post for post in posts if not mentions_held(post, holds)]
+        if len(keep) != len(posts):
+            case["signposts"] = keep
+            removed += len(posts) - len(keep)
+    changes = scen.get("changes") or []
+    for change in changes:
+        # A summary can repeat any move's note, including one absent from a legacy source list.
+        prior = removed
+        affected = set()
+        for entry in [change, *(change.get("moves") or [])]:
+            urls = entry.get("src") or []
+            keep = [u for u in urls if not held(u)]
+            if len(keep) == len(urls):
+                continue
+            entry["src"] = keep
+            removed += len(urls) - len(keep)
+            if entry is not change:
+                affected.add(entry.get("id"))
+                entry["note"] = notice
+        if removed == prior:
+            continue
+        change["text"] = notice
+        if change is changes[-1]:
+            for case in cases:
+                if not affected or case.get("id") in affected:
+                    case.pop("lastNote", None)
+    return removed
+
+
 def apply_holds(doc, holds):
     """Remove rows that cite a held URL from the desk before it is published.
 
@@ -221,11 +278,28 @@ def apply_holds(doc, holds):
             if mentions_held(card.get("reviewSources"), holds):
                 card.update(reviewSources=[], note="Evidence withdrawn pending review.", confidence="low")
                 removed += 1
+            withdrawn = set()
             for dim, url in list((card.get("src") or {}).items()):
                 if mentions_held({"url": url}, holds):
+                    withdrawn.add(dim)
                     del card["src"][dim]
                     card.setdefault("why", {})[dim] = "Source withdrawn pending review."
                     removed += 1
+            evidence = card.get("dimensionEvidence") or {}
+            for dim, entry in evidence.items():
+                if mentions_held(entry.get("lastSource"), holds):
+                    if dim in withdrawn or entry.get("status") == "cited":
+                        card.setdefault("why", {})[dim] = "Source withdrawn pending review."
+                        entry["status"] = "withdrawn"
+                    # Historical support for an uncited judgment can also be withdrawn.
+                    entry.pop("lastSource", None)
+                    entry.pop("supportedOn", None)
+                    card.get("basisDates", {}).pop(dim, None)
+                    if dim not in withdrawn:
+                        removed += 1
+            if evidence:
+                card["evidenceCoverage"] = {"cited": sum(e["status"] == "cited" for e in evidence.values()),
+                                            "total": len(evidence)}
     for _, snap in _rows(cols.get("snapshot")):
         for point in (snap.get("chokepoints") or {}).values() if isinstance(snap.get("chokepoints"), dict) else ():
             facts = point.get("criteria") if isinstance(point, dict) else None
@@ -248,15 +322,7 @@ def apply_holds(doc, holds):
                     th.pop("question", None)
                 removed += len(views) - len(th["disagree"])
     for _, scen in _rows(cols.get("scenarios")):
-        for change in scen.get("changes") or []:
-            urls = change.get("src") or []
-            keep = [u for u in urls if not mentions_held({"url": u}, holds)]
-            if len(keep) != len(urls):
-                change["src"] = keep
-                removed += len(urls) - len(keep)
-        if mentions_held(scen.get("stateRefs"), holds):
-            scen["stateRefs"] = [r for r in scen["stateRefs"] if not mentions_held(r, holds)]
-            removed += 1
+        removed += _hold_scenario(scen, holds)
     for key in (*ITEM_COLLECTIONS, *DOCUMENT_COLLECTIONS):
         rows = cols.get(key)
         if not isinstance(rows, list):
