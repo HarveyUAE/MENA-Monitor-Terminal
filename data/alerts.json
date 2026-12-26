@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-26T20:36:46Z",
+ "generated": "2026-12-26T20:45:17Z",
  "alerts": [
+  {
+   "key": "4b3b6bb702",
+   "eventId": "4b3b6bb702",
+   "title": "Pro-Netanyahu protesters clash with Israeli police, set fires",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T20:39:43Z",
+   "updated": "2026-12-26T20:39:43Z",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdHdOZEZwMmJBODVsQk9XalpSd2dWa0pfOVRQM1ZueS1hT3NpU25mQzhQdGEzUDlwbTE2TXlEMDdBRVFkNThmdm55ZkF1MkhOTFZsUk9CNVpjemxsdWFRUGJhSVlCZGZobTRsXzBkX3NsYVZvcmU5MUtYQUlzSXAzYktXcVZkOUczMEtNcDN2dHEzZC1YelFYZnE0dDByejY3dXFxTzJfcHducTNILUt6emtxbWY?oc=5"
+  },
+  {
+   "key": "00bf9c490d",
+   "eventId": "00bf9c490d",
+   "title": "Israel targets Hezbollah military commander in air strike south of Beirut",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "QA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "The Times of Israel"
+    ],
+    "outlets": 14,
+    "origins": 2,
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "GCC security",
+   "first": "2026-12-26T19:27:58Z",
+   "updated": "2026-12-26T20:38:00Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
+  },
   {
    "key": "d6809161cb",
    "eventId": "855ffc7382",
@@ -46,7 +109,6 @@
    "tag": "Politics",
    "countries": [
     "LB",
-    "IL",
     "IR",
     "US"
    ],
@@ -71,38 +133,6 @@
    "first": "2026-12-26T09:33:29Z",
    "updated": "2026-12-26T20:30:23Z",
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "b4fba18ac0",
-   "eventId": "b4fba18ac0",
-   "title": "Israel targets Hezbollah military commander in air strike south of Beirut",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "L'Orient Today"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T19:39:52Z",
-   "updated": "2026-12-26T20:18:58Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
   },
   {
    "key": "700b1758fa",
@@ -134,40 +164,6 @@
    "first": "2026-12-26T20:16:51Z",
    "updated": "2026-12-26T20:16:51Z",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5keWVMSWdaZTBPc0hmWERlejNMNGJQNDU3Q1Y4S2xXdnhDTmlsb3dsTVNvTk1DZ0Y4OC1IWkYteDVzNkFRSTVHZ1E5VE9UbFBDSGlWUU81RQ?oc=5"
-  },
-  {
-   "key": "00bf9c490d",
-   "eventId": "00bf9c490d",
-   "title": "Israeli military says it struck senior Hezbollah member",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "QA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The Times of Israel"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "Israeli military",
-    "independentCount": 3,
-    "label": "Attributed to Israeli military, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "GCC security",
-   "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-26T20:15:03Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-says-it-struck-senior-hezbollah-member"
   },
   {
    "key": "d6d88f290f",
@@ -229,6 +225,37 @@
    "first": "2026-12-26T20:10:00Z",
    "updated": "2026-12-26T20:10:00Z",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMjUtS3hrMmkzZVNaWWRjNUFuX3YtN0U0QUxpaTZJMzJ5Mlh3VVhXRDYwZzBEekE4RnFpN1pWZGYtN1lrNW1GQk9sVmFHTWNXbWpCS3NpV1Y3bVlrWExQaHNoTkhVRzBmSmpLVzFXY2tHUkR4a0p0RzNxRUZQQ01QeWdRNGNoT0pBSnV3UEJiajB2MjhxZnhGN2xVR01lYjMx?oc=5"
+  },
+  {
+   "key": "8b1332292c",
+   "eventId": "8b1332292c",
+   "title": "Israel Attempts to Assassinate Hezbollah's Military Chief Deep Inside Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T20:05:00Z",
+   "updated": "2026-12-26T20:05:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOd2NqbnNhWkFnZTc1UkZCYmFQMW96X3lwZGNRTlFteF94czNrOThIUVBGSEZ4aWo4OEpwc0hoUWYwb2tBcy1ORDBpemctTkhyY0w4Vld0N1lzYVI4SkVZTEo0cVBWVG5nUkN6YVBzd0g3LVQxbmU2Ungyd2tIQ2p6bUFyMkRGREJPbU93Wm9pYUF4b2o1SjlFWnlqcFR1NU83aGtmZElaa3dZQ3J1X0FuWFMtQ0UzNG9jaUtOTWdaOHJRTy1VejdkNUtERHVKc2FrU1BINk92cDRzVWx6WGtsb0tVSzRZRmlxRmZ0MFVIbktpU2lQSm5KZUVGZzFvZElhOG9fM0ZmMTk?oc=5"
   },
   {
    "key": "5925b2093b",
@@ -662,42 +689,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T18:43:45Z",
    "updated": "2026-12-26T18:43:45Z",
    "url": "https://dailynewsegypt.com/2026/12/26/cairo-condemns-lake-chad-attack-that-killed-56-chadian-soldiers/"
-  },
-  {
-   "key": "e16c7c53fa",
-   "eventId": "e16c7c53fa",
-   "title": "Warnings , Threats: Kata'ib Hezbollah Escalates Against the Al-Zaidi Gov’t",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T18:37:30Z",
-   "updated": "2026-12-26T18:37:30Z",
-   "url": "https://yemenonline.info/middle-east/15019"
   },
   {
    "key": "88a98ec595",
@@ -770,8 +767,8 @@
    "tag": "Conflict",
    "countries": [
     "YE",
-    "IR",
-    "SA"
+    "SA",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
