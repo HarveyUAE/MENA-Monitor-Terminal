@@ -1,0 +1,55 @@
+name: News intelligence trial
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/news-shadow.yml', 'scripts/news_shadow.py']
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: news-intelligence-trial
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/main' && vars.NEWS_SHADOW_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '3' }}
+      NEWS_SHADOW_DAILY_USD: ${{ vars.NEWS_SHADOW_DAILY_USD || '0.36' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reserve a slot before sending any requests
+        id: budget
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: |
+          python scripts/news_shadow.py reserve
+          if git diff --quiet -- data/ai-usage/news_shadow.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai-usage/news_shadow.json
+          git commit -m "Reserve news trial budget"
+          bash scripts/publish_snapshot.sh
+          echo "reserved=true" >> "$GITHUB_OUTPUT"
+      - name: Compare with the published feed
+        if: steps.budget.outputs.reserved == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/news_shadow.py run
+      - name: Record comparison and settle usage
+        if: steps.budget.outputs.reserved == 'true'
+        run: |
+          git add data/ai-usage/news_shadow.json data/news-shadow.json
+          git commit -m "Record news trial comparison"
+          bash scripts/publish_snapshot.sh
