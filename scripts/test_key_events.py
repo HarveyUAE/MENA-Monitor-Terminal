@@ -117,6 +117,21 @@ def test_a_running_total_or_the_wounded_are_not_this_toll():
     assert added("US accuses Iran of tanker attack", "Iran accused of attacking tanker") == [], "no second accuser is named"
 
 
+def test_a_count_of_people_is_no_count_of_places():
+    taiz = "Seven killed in Houthi drone strike on school in Yemen's Taiz"
+    assert added(taiz, "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz") == []
+    assert added(taiz, "Houthi drone strike on Taiz hits three school children, says ministry") == []
+    assert added("Houthis claim attack on power station in Jazan", "Houthis claim attacks on 3 Saudi power stations in Jazan") == [(1, "3 sites reported hit")]
+
+
+def test_a_total_for_a_week_is_not_this_toll():
+    line = "IDF says it killed two terror operatives who crossed Yellow Line in northern Gaza"
+    week = "IDF says it killed some 30 terror operatives in Gaza over past week, hit arms depots, tunnels"
+    assert added(line, week) == []
+    assert added(line, week, "IDF kills five terror operatives who crossed Yellow Line in northern Gaza") == [(2, "deaths 2 to 5")], "the week's total hides no rise"
+    assert added("Israeli fire in Gaza kills four", "Israeli fire in Gaza kills six over past day, including a child") == [(1, "deaths 4 to 6")], "a day's toll is this news"
+
+
 def test_only_what_is_denied_is_no_step():
     for first, then, label in (
         ("Gaza ceasefire plan announced", "Gaza ceasefire plan rejected by Hamas", "Rejection"), ("Officials meet in Baghdad", "Assassination attempt foiled in Baghdad", "Plot foiled"),
