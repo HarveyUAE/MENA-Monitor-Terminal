@@ -131,7 +131,8 @@ async function route(folder) {
     await say(plan.number, note);
   }
   if (!connected.length) return;
-  const today = `${new Date().toISOString().slice(0, 10)}T00:00:00Z`;
+  // The day the command was sent, not the day this runs: a burst just before midnight must not see an empty new day.
+  const today = `${event.comment.created_at.slice(0, 10)}T00:00:00Z`;
   const ready = allowed(connected, event.comment.id, (await every("issues/comments", `since=${today}&`)).filter(row => row.created_at >= today), owner);
   if (ready.length < connected.length) await say(plan.number, `The limit of ${A_DAY} answers a day is reached. It starts again at 04:00 Dubai time.`);
   if (!ready.length) return;
