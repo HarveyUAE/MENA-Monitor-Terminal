@@ -133,7 +133,8 @@ def test_due_times():
     assert deep.due(deep_doc(morning - timedelta(hours=11), "2026-12-22"), morning, False)
     assert not deep.due(deep_doc(morning - timedelta(hours=9), "2026-12-22"), morning - timedelta(hours=1), False)
     assert not deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=8), False)
-    assert deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=9), False)
+    assert not deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=12), False)   # no rewrite by the clock
+    assert deep.due(deep_doc(morning, "2026-12-23"), morning + timedelta(hours=9), False, reversed_=True)
     assert deep.due({"generatedAt": iso(morning - timedelta(hours=2)), "brief": {"date": "2026-12-23"}}, morning, False)
     # A scenario that moves into another likelihood band redoes today's brief, after the hour's retry wait.
     written = dict(deep_doc(morning, "2026-12-23"), scenarioBands={"iran:base": "roughly even chance"})

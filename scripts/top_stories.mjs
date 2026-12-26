@@ -22,16 +22,17 @@ export function modules(read = name => readFileSync(new URL("../" + name, import
 }
 
 /** The two other texts at the top of Today: the newest briefing's title and each featured theatre's current line. */
-export function topTexts(desk, aiBrief, taxonomy) {
+export function topTexts(desk, aiBrief, taxonomy, now = Date.now()) {
   // Each collection is a list of [id, record].
   const rows = name => (desk?.cols?.[name] || []).map(([, record]) => record);
   const snap = rows("snapshot")[0] || {};
+  const ended = now - Date.parse(snap.levelsAssessedAt || snap.updated || snap.asOf) > 72 * 3600e3;   // LEVELS_END in index.html
   const brief = [aiBrief?.brief, ...rows("briefs")].filter(row => row?.date && row.title)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   return {
     brief: brief && !brief.wire ? { date: brief.date, title: brief.title } : null,
     corridors: (taxonomy.coverageGroups || []).map(({ id, name, theatres }) => ({ id, name,
-      line: theatres.map(key => snap.theatres?.[key]?.line).find(Boolean) || "" })).filter(row => row.line),
+      line: ended ? "" : theatres.map(key => snap.theatres?.[key]?.line).find(Boolean) || "" })).filter(row => row.line),
   };
 }
 

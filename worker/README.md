@@ -9,7 +9,7 @@ Worker routes
 | Job | Route | Needs |
 |---|---|---|
 | Runs the headline and situation refreshes every 15 minutes, because GitHub's own scheduler skips many runs | cron | `GITHUB_TOKEN` |
-| Live **Ask the desk** on the public site, answered by Gemini and streamed | `POST /ask` | `GEMINI_API_KEY` |
+| Live **Ask the desk** on the public site, answered by OpenAI, then Gemini, and streamed | `POST /ask` | `OPENAI_API_KEY` or `GEMINI_API_KEY` |
 | Live headlines between the 15-minute full checks: 39 fast feeds, filtered like the main wire, shared across regions; failing feeds rest 5 to 60 minutes | `/wire` | NEWS_WIRE in production |
 | Flight data for the map without the public relay | `/adsb/...` | nothing |
 | Satellite fire detections layer | `/firms` | `FIRMS_MAP_KEY` (optional) |
@@ -33,6 +33,7 @@ Add two repository secrets on GitHub (**Settings → Secrets and variables → A
 2. The Worker is several files (`src/`), so its code cannot be pasted into the dashboard editor. Run `cd worker && npx wrangler deploy`, or let the repository workflow deploy it.
 3. Open the Worker's **Settings → Variables and Secrets**:
    - Add a **Text** variable `ALLOWED_ORIGIN` = `https://harveyuae.github.io`.
+   - Add **Secret** `OPENAI_API_KEY`: an OpenAI key created **for this worker only**, in a project with its own monthly limit. It is asked first; Gemini answers when it fails.
    - Add **Secret** `GEMINI_API_KEY`: a Google AI Studio key created **for this worker only**. Do not reuse the key in the GitHub Actions secrets: `/ask` is public, and abuse of it would otherwise use up the quota that the scheduled drafts depend on. Set a hard daily quota or budget cap on the worker's key in Google AI Studio or Cloud Console.
    - Add **Secret** `GITHUB_TOKEN`: on GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Choose **Only select repositories → MENA-Monitor-Terminal**, then under **Repository permissions** set **Actions** to **Read and write**. Nothing else is needed.
    - Optional **Secret** `TURNSTILE_SECRET`: turns on a Cloudflare Turnstile check for `/ask`. It is off when unset, and `/ask` then behaves exactly as before. See "Turn on Turnstile" below for the order of the steps.

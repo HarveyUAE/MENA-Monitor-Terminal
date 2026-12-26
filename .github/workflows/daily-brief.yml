@@ -1,8 +1,8 @@
 name: Deep daily brief
 
-# A model writes the day's brief section by section (scripts/deep_brief.py), first due at 05:00 Dubai and refreshed
-# nine hours later. A run that is not due ends in seconds. brief_fallback.py, in refresh-headlines.yml, publishes it.
-# If this fails for 14 hours, ai-drafts.yml writes the short brief instead. No Claude task feeds the site.
+# A model writes the day's brief section by section (scripts/deep_brief.py), due at 05:00 Dubai. It is written
+# again only when the news overturns it. A run that is not due ends in seconds. brief_fallback.py, in refresh-headlines.yml, publishes it.
+# If there is none by about 08:00, ai-drafts.yml writes the short brief instead. No Claude task feeds the site.
 on:
   schedule:
     - cron: "9 1-19 * * *"
@@ -22,7 +22,7 @@ concurrency:
 
 env:
   AI_USAGE_DIR: data/ai-usage
-  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '5' }}  # US dollars a day for all AI work
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '3' }}  # US dollars a day for all AI work
 
 jobs:
   brief:

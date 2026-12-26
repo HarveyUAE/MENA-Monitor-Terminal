@@ -36,7 +36,6 @@ from theatre_merge import canon
 ROOT = Path(__file__).resolve().parents[1]
 MORNING = 5            # Dubai hour from which the day's edition is due
 EVENING = 18           # after this Dubai hour only a reversal is a reason to write the day's brief again
-REFRESH = timedelta(hours=9)
 RETRY = timedelta(hours=1)
 KEY_NUMBERS = 7
 WINDOW = timedelta(hours=24)
@@ -715,7 +714,7 @@ def due(current, now, force, bands=None, scenario_rows=None, reversed_=False):
     # A likelihood word that brief_odds.py could not reword without breaking the sentence is written again too.
     if scenario_rows and mismatches(brief, scenario_rows):
         return True
-    return now - made >= REFRESH
+    return False   # one edition a day: facts.py marks what the news has overtaken, and a reversal is handled above
 
 
 @contextmanager

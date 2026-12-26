@@ -18,6 +18,7 @@ new_sqlite_classes = ["NewsWire"]
 [vars]
 ALLOWED_ORIGIN = "https://harveyuae.github.io"
 GITHUB_REPO = "HarveyUAE/MENA-Monitor-Terminal"
+OPENAI_MODEL = "gpt-6-luna"   # asked first when OPENAI_API_KEY is set. /ask is public, so keep this one cheap
 GEMINI_MODEL = "gemini-helium"
 REFRESH_WORKFLOWS = "refresh-headlines.yml"
 # Site-wide cap on POST /ask per UTC day, counted in the NEWS_WIRE class (object "ask-quota-v1") for every data centre.
@@ -51,7 +52,7 @@ head_sampling_rate = 0.1
 #   period = 60
 
 # Secrets are set with `wrangler secret put NAME` or in the dashboard, never in this file:
-#   GEMINI_API_KEY (a key used ONLY by this worker, never the GitHub Actions key), GITHUB_TOKEN,
+#   OPENAI_API_KEY and GEMINI_API_KEY (either is enough; keys used ONLY by this worker, never the GitHub Actions keys), GITHUB_TOKEN,
 #   FIRMS_MAP_KEY (optional), RADAR_TOKEN (optional),
 #   TURNSTILE_SECRET (optional, off when unset; when set /ask also needs a "turnstile" token from the page),
 #   MENA_HELD_NEWS_URLS (optional, same JSON array as the GitHub secret, hides held URLs from /wire)

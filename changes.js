@@ -126,7 +126,8 @@
     }
     const snap = deskRow(desk, "snapshot", "latest");
     cur.meta.snapAsOf = snap?.asOf || snap?.updated || "";
-    for (const [id, t] of Object.entries(obj(snap?.theatres))) {
+    const levelsEnded = Date.now() - ts(snap?.levelsAssessedAt || snap?.updated || snap?.asOf) > 72 * 3600e3;   // LEVELS_END in index.html
+    for (const [id, t] of levelsEnded ? [] : Object.entries(obj(snap?.theatres))) {
       const level = num(t.level);
       if (level != null) cur.theatres[id] = { level, trend: t.trend || "", prev: num(t.prev), changedAt: t.changedAt || "" };
     }
