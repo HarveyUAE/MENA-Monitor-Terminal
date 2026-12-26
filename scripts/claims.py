@@ -174,15 +174,28 @@ def other_toll(headline, text):
 RISING = re.compile(r"\btoll\b.{0,40}\b(?:rises?|rose|climbs?|jumps?|soars?|surges?|tops|passes|reaches|hits|exceeds)\b", re.I)
 
 
-# A running total, not this event: "since August", "over past week". The last day's toll is this news.
-RUNNING = re.compile(r"\bsince\b|\bthis (?:year|month|week)\b|\b(?:over|in|during|within) (?:the )?(?:past|last) (?:[\w-]+ )?(?:days|weeks?|months?|years?)\b", re.I)
+# A total for a period counts many attacks: "since August", "over past week", "since dawn". Its number is never this event's toll.
+PERIOD = r"(?:this (?:year|month|week)|(?:past|last) (?:[\w-]+ )?(?:days|weeks?|months?|years?)|(?:over|in|within) a (?:week|month|year))\b"
+A_DAY = r"(?:since (?:dawn|midnight|(?:this |early )?morning|last night)|(?:past|last) (?:day\b(?! (?:of|in|on|at)\b)|24 hours))\b"
+TOTAL = re.compile(rf"\bsince\b|\b{PERIOD}|\b{A_DAY}", re.I)
+# Some of them still say that this event killed: a day's total, "40 killed in deadliest attack since truce", "three killed ahead of
+# talks this week". The words must name one attack or meeting and hold no count, unlike "largest hospital says 214 killed since August".
+_PLAIN = r"(?:(?!\b(?:kill|dead|die|toll|wound|injur|say|said)|\d)[^,;:])"
+ONE_EVENT = re.compile(rf"\b{A_DAY}|\b(?:deadliest|bloodiest|worst|biggest|largest|heaviest|first|second|third|fourth|fifth) {_PLAIN}{{0,30}}?"
+                       rf"\b(?:attack|strike|airstrike|raid|bombing|blast|explosion|shooting|assault|massacre)\b{_PLAIN}{{0,40}}?\b(?:since\b|{PERIOD})"
+                       rf"|\b(?:ahead of|before) {_PLAIN}{{0,30}}?\b(?:talks?|visit|summit|meeting|vote|elections?|trip) this (?:week|month|year)\b", re.I)
+
+
+def running(title):
+    """Whether a total for a period is all the headline gives, so that it tells nothing of this event."""
+    return bool(TOTAL.search(ONE_EVENT.sub(" ", title)))
 
 
 def toll_grew(headline, title):
     """"Death toll rises to 40" confirms a headline that says 20 died. A plain "40 killed" can be another strike, and a toll a
     hundred times higher counts a war."""
     stated, told = stated_counts(headline), stated_counts(title)
-    return bool(RISING.search(title)) and not RUNNING.search(title) and 0 < stated.get("deaths", 0) <= told.get("deaths", 0) < 100 * stated.get("deaths", 0)
+    return bool(RISING.search(title)) and not TOTAL.search(title) and 0 < stated.get("deaths", 0) <= told.get("deaths", 0) < 100 * stated.get("deaths", 0)
 
 
 def elsewhere(headline, text):
