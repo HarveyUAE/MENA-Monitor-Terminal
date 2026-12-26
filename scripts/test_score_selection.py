@@ -40,8 +40,8 @@ def test_reproducible_selection_protects_severe_official_and_omitted_channels():
     assert result[0]["severity"] == 5 and meta["official"] == 1
     assert [r["id"] for r in result] == list(range(1, 13))
     profile = risk.country_reports({"items": rows}, {"items": late}, NOW, set())
-    # The weekly profile retains feed order, reserving one shared lead for Hormuz and oil receipts.
-    assert [r["url"] for r in profile["IQ"]] == [r["url"] for r in [*rows[:11], late[2]]]
+    # The weekly profile retains feed order, reserving both conflicting accounts of the export disruption.
+    assert [r["url"] for r in profile["IQ"]] == [r["url"] for r in [*rows[:10], late[2], late[3]]]
 
 
 def test_eligibility_precedes_diversification_and_duplicate_removal():
@@ -169,3 +169,15 @@ def test_one_event_preserves_both_sides_of_export_disruption():
     chosen, meta = choose([report(i) for i in range(12, 29)] + rows)
     assert {r["title"] for r in rows} <= {r["title"] for r in chosen}
     assert meta["eligible"] == 19
+
+
+def test_weekly_profile_preserves_competing_export_reports_and_blocks_unqualified_conclusion():
+    rows = [report(i) for i in range(1, 16)] + [
+        report(18, "Iraq halts oil exports at Basra port", eventKey="basra"),
+        report(17, "Iraq oil exports continue despite disruption", eventKey="basra")]
+    packet = risk.country_reports({"items": rows}, {"items": []}, NOW, set())["IQ"]
+    assert len(packet) == 12 and [r["title"] for r in packet[-2:]] == [r["title"] for r in rows[-2:]]
+    assert not risk.supported_exposure("high: Iraq halts oil exports", [packet[-2]])
+    assert not risk.supported_exposure("low: Iraq exports continue", [packet[-1]])
+    assert risk.supported_exposure("high: Basra export volumes uncertain", packet[-2:])
+    assert not risk.update_profile({"id": "IQ"}, {"summary": "Iraq halts oil exports", "refs": [11]}, packet, NOW, "m")

@@ -203,6 +203,8 @@ def country_reports(feed, archive, now, holds, selection=None):
             continue
         for key in set(tag_geo(title)[0]) & COUNTRIES:
             story = row.get("eventKey") or row.get("eventId") or row.get("story") or canonical
+            # A shared story can contain both a disruption report and a subsequent denial.
+            story = (story, export_state({"title": title, "topics": score_topics(title)}))
             if story in seen[key] or canonical in seen[key]:
                 continue
             seen[key].update((story, canonical))
@@ -220,9 +222,20 @@ def select_profile_reports(rows, country):
             if direct_exposure(country, channel, row["title"]):
                 reserved.add(i)
                 break
+    states = {}
+    for i, row in enumerate(rows):
+        state = export_state({"title": row["title"], "topics": score_topics(row["title"])})
+        if state and DIRECT[country].search(row["title"]):
+            states.setdefault(state, i)
+    if len(states) == 2:
+        reserved.update(states.values())
     rest = [i for i in range(len(rows)) if i not in reserved]
     selected = sorted(reserved.union(rest[:12-len(reserved)]))
-    return [dict(rows[i], id=n) for n, i in enumerate(selected, 1)]
+    packet = [dict(rows[i], id=n) for n, i in enumerate(selected, 1)]
+    if len(states) == 2:
+        for item in packet:
+            item["competingExportReports"] = True
+    return packet
 
 
 def country_prompt(cards, reports, anchors):
@@ -585,6 +598,8 @@ def profile_prompt(profiles, reports):
                      "reports": [{k: v for k, v in r.items() if k != "url"} for r in reports.get(key, [])]}
     return """Update each country profile from the past week's reports. Write for investors, risk analysts and
 shipping or energy desks. Use only the reports given; keep a prior judgment when the reports do not change it.
+Where competingExportReports is set, separate dates and terminals and flag uncertain volumes.
+Do not conclude that national exports have halted, resumed or continued unchanged.
 Every number you write must appear in the reports you cite. For each country return:
 - summary: two or three plain sentences, at most 480 characters, on where the country stands now and why it matters;
 - politics: one sentence, at most 200 characters;
@@ -693,8 +708,14 @@ def channel_source(row, country, key, now):
             and levels.strong(row) and direct_exposure(country, key, row.get("title") or ""))
 
 
+def disputed_flow(text, rows):
+    return (any(row.get("competingExportReports") for row in rows)
+            and (CLOSURE.search(text) or RECOVERY.search(text) or re.search(r"\bcontinu\w*", text, re.I))
+            and re.search(r"\b(?:exports?|shipments?|flows?|loadings?|output|sales)\b", text, re.I))
+
+
 def supported_exposure(text, rows):
-    if not levels.grounded(text, rows):
+    if disputed_flow(text, rows) or not levels.grounded(text, rows):
         return False
     # A vessel incident alone does not establish a closure or a halt to national exports.
     # Do not assemble a change of state from unrelated sentences, denials or hypotheticals.
@@ -752,7 +773,7 @@ def update_profile(prof, opinion, rows, now, model):
     if not isinstance(opinion, dict):
         return False
     refs = levels.cited(opinion.get("refs"), {r["id"]: r for r in rows})
-    ok = lambda text: bool(text) and levels.grounded(text, refs)
+    ok = lambda text: bool(text) and not disputed_flow(text, rows) and levels.grounded(text, refs)
     summary = tidy(opinion.get("summary"), 520)
     if not (refs and ok(summary)):
         return False
