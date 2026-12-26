@@ -200,7 +200,7 @@
     local = arr(local).map(r => ({ ...r, local: true }));
     const rules = [...arr(cfg?.rules).map(r => ({ ...r, local: false })), ...local];
     const cmp = (v, op, x) => (op === ">" ? v > x : op === ">=" ? v >= x : op === "<" ? v < x : v <= x);
-    const metric = id => {
+    const metric = (id, op = "", x = NaN) => {
       const p = String(id).split(":");
       if (p[0] === "scen") {
         for (const setId of ["iran", ...Object.keys(cur.scen)]) { if (cur.scen[setId]?.[p[1]] != null) return cur.scen[setId][p[1]]; }
@@ -212,7 +212,10 @@
         const v = p[2] === "overall" ? row.o : row[p[2]];
         return v == null ? null : Number(v);
       }
-      if (p[0] === "theatre" && p[1] === "count5") return cur.meta.levelsEnded ? null : Object.values(cur.theatres).filter(t => t.level >= 5).length;
+      if (p[0] === "theatre" && p[1] === "count5") {   // with some levels ended, only a minimum (metricVal in index.html)
+        const n = Object.values(cur.theatres).filter(t => t.level >= 5).length;
+        return cur.meta.levelsEnded && !(String(op)[0] === ">" && cmp(n, op, x)) ? null : n;
+      }
       if (p[0] === "choke") { const c = cur.choke[p[1]]; const i = LADDER.indexOf(c?.ladder); return i < 0 ? null : i + 1; }
       if (p[0] === "kw") {
         const k = p.slice(1).join(":").toLowerCase(), t0 = Date.now() - 864e5;
@@ -221,7 +224,7 @@
       return null;
     };
     return rules.filter(r => r?.id && r.metric).map(r => {
-      const v = metric(r.metric), x = Number(r.value);
+      const x = Number(r.value), v = metric(r.metric, r.op, x);
       return { id: String(r.id), label: r.label || r.id, metric: r.metric, v, on: v != null && Number.isFinite(x) && cmp(v, r.op, x), local: r.local, meaning: r.meaning || "" };
     });
   }

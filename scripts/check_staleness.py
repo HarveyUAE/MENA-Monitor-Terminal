@@ -397,7 +397,7 @@ def main(now=None):
     if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
-    problems += brief_day(data, now) + fatf_checks(data, now) + bypass_checks(data, now)
+    problems += ([] if any(p.startswith("data/ai-brief.json:") for p in problems) else brief_day(data, now)) + fatf_checks(data, now) + bypass_checks(data, now)
     if (data / "listed-ships.json").exists():
         def parts(d):   # the oldest of the four; one that has never been read is a problem too
             times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]
