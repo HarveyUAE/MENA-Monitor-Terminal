@@ -174,7 +174,8 @@ def other_toll(headline, text):
 RISING = re.compile(r"\btoll\b.{0,40}\b(?:rises?|rose|climbs?|jumps?|soars?|surges?|tops|passes|reaches|hits|exceeds)\b", re.I)
 
 
-RUNNING = re.compile(r"\bsince\b|\bthis (?:year|month)\b", re.I)      # a running total, not this event
+# A running total, not this event: "since August", "over past week". The last day's toll is this news.
+RUNNING = re.compile(r"\bsince\b|\bthis (?:year|month|week)\b|\b(?:over|in|during|within) (?:the )?(?:past|last) (?:[\w-]+ )?(?:days|weeks?|months?|years?)\b", re.I)
 
 
 def toll_grew(headline, title):

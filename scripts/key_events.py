@@ -73,7 +73,7 @@ ORDINALS = ("", "", "second", "third", "fourth", "fifth", "sixth")
 AGAIN = re.compile(r"\b(second|third|fourth|fifth|sixth|another|fresh|new|renewed|(?:two|three|four|\d+) more)\s+(?:[\w'’-]+\s+){0,2}(?:attacks?|strikes?|airstrikes?|waves?|barrages?|raids?|" + SHIPS + "|" + WEAPONS + "|" + PLACES + r")\b", re.I)
 AGAIN_GAP = 6 * 3600     # "two more tankers" in two papers minutes apart is one report, not two
 ATTACK_SAID = re.compile(r"\b(?:attack\w*|strikes?|airstrikes?|struck|raids?|barrages?|shelling|bomb(?:s|ed|ing)|(?:hit|targeted) (?:by|with) (?!mines?)|" + WEAPONS + r")\b", re.I)
-PLACE_COUNT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*)\b(?: \w+){0,2} " + _NUM + r" (?:\w+ ){0,2}?" + PLACES + r"\b", re.I)
+PLACE_COUNT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*)\b(?: (?!kill|wound|injur)\w+){0,2} " + _NUM + r" (?:(?!(?:at|in|near|on|by|from|outside|inside|killed|dead|wounded|injured|people)\b)\w+ ){0,2}?" + PLACES + r"(?<=s)\b", re.I)
 SHIP_COUNT = re.compile(r"(?<![\w$€£.,])" + _NUM + r"\s+(?:(?!more\b|as\b|and\b|after\b|in\b|on\b|off\b|by\b|of\b|for\b|to\b|when\b|killed\b|dead\b)[\w'’-]+\s+){0,2}?" + SHIPS + r"\b", re.I)
 A_SHIP = re.compile(r"\b" + SHIPS + r"\b", re.I)
 HIT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*|ablaze|fires?|explod\w*|mines?|seized|sinks?|sank)\b", re.I)
@@ -256,6 +256,8 @@ def developments(members, headline=""):
         title = re.sub(r"\b([2-6])(?:nd|rd|th)\b", lambda m: ORDINALS[int(m[1])], title)
         found, counts, hit, spots = dict(steps(title)), figures(title), _ships(title), _places(title)
         counts = {unit: n for unit, n in counts.items() if not of_the_war(n[0], title, tolls.get(unit, (0,))[0])}
+        if started and claims.RUNNING.search(title):
+            counts = {}
         if not counts and "deaths" in figures(title):
             found.pop("deaths", None)     # "10,000 killed by Israel" counts a war
         blamer, blamed = accusation(title)
@@ -268,7 +270,7 @@ def developments(members, headline=""):
         phrases = {_again(m) for m in more if m[1].lower() not in ORDINALS}
         anew = nth > again or any(p not in last_again or (at or 0) - last_again[p] > AGAIN_GAP for p in phrases)
         first_told = [unit for unit in counts if unit not in tolls]
-        grown = next((unit for unit, n in counts.items() if unit in tolls and rises(unit, n, tolls[unit]) and not claims.RUNNING.search(title)), None)
+        grown = next((unit for unit, n in counts.items() if unit in tolls and rises(unit, n, tolls[unit])), None)
         away = bool(headline) and (claims.elsewhere(headline, title) or claims.other_country(headline, title) or another_front(headline, title))
         aside, new = away or skipped({**row, "title": title}), None
         if started and not aside:
