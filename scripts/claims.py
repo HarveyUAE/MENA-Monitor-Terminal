@@ -174,11 +174,14 @@ def other_toll(headline, text):
 RISING = re.compile(r"\btoll\b.{0,40}\b(?:rises?|rose|climbs?|jumps?|soars?|surges?|tops|passes|reaches|hits|exceeds)\b", re.I)
 
 
+RUNNING = re.compile(r"\bsince\b|\bthis (?:year|month)\b", re.I)      # a running total, not this event
+
+
 def toll_grew(headline, title):
     """"Death toll rises to 40" confirms a headline that says 20 died. A plain "40 killed" can be another strike, and a toll a
     hundred times higher counts a war."""
     stated, told = stated_counts(headline), stated_counts(title)
-    return bool(RISING.search(title)) and 0 < stated.get("deaths", 0) <= told.get("deaths", 0) < 100 * stated.get("deaths", 0)
+    return bool(RISING.search(title)) and not RUNNING.search(title) and 0 < stated.get("deaths", 0) <= told.get("deaths", 0) < 100 * stated.get("deaths", 0)
 
 
 def elsewhere(headline, text):

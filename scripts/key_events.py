@@ -107,7 +107,7 @@ DISASTER = re.compile(r"\b(?:earthquakes?|quakes?|floods?|flooding|cyclone|storm
 def of_the_war(n, title, before=0):
     """A figure in the thousands counts a war or a year, not this event: nine killed today, 74,956 since the war began. A disaster
     can kill thousands, and a toll can climb there, though not to a hundred times what it was."""
-    return n >= 1000 and before < 100 and not DISASTER.search(title) and not (before and claims.RISING.search(title) and n < 100 * before)
+    return n >= 1000 and (before < 100 or n >= 100 * before) and not DISASTER.search(title) and not (before and claims.RISING.search(title) and n < 100 * before)
 
 
 def rises(unit, new, old):
@@ -191,6 +191,8 @@ def retold(title, earlier):
 def accusation(title):
     """Who blames whom: "Kataib Hezbollah accuses US of killing four" -> ({militia}, {us}). A new accuser or accused is a new step."""
     m = re.search(r"\b(?:blames?|blamed|accuses?|accused|holds?)\b", title, re.I)
+    if m and m[0].lower() in {"accused", "blamed"} and re.match(r" (?:of|for)\b", title[m.end():]):
+        return frozenset(), _who(title[:m.start()])       # "Iran accused of ..." names no accuser
     if m:
         return _who(title[:m.start()]), _who(re.split(r"\b(?:of|for|over|responsible)\b", title[m.end():])[0])
     if (m := re.search(r", ([^,]{3,40}) (?:says?|said)$", title, re.I)) and ATTACKER.search(title, 0, m.start()):      # "Iran attacks carrier, Qatar says"
@@ -266,7 +268,7 @@ def developments(members, headline=""):
         phrases = {_again(m) for m in more if m[1].lower() not in ORDINALS}
         anew = nth > again or any(p not in last_again or (at or 0) - last_again[p] > AGAIN_GAP for p in phrases)
         first_told = [unit for unit in counts if unit not in tolls]
-        grown = next((unit for unit, n in counts.items() if unit in tolls and rises(unit, n, tolls[unit])), None)
+        grown = next((unit for unit, n in counts.items() if unit in tolls and rises(unit, n, tolls[unit]) and not claims.RUNNING.search(title)), None)
         away = bool(headline) and (claims.elsewhere(headline, title) or claims.other_country(headline, title) or another_front(headline, title))
         aside, new = away or skipped({**row, "title": title}), None
         if started and not aside:

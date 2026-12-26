@@ -46,7 +46,7 @@ _N = r"(?<![\w.,-])(\d{1,6})(?![\w,.]*\d)"
 _MANY = {"dozens": 24, "scores": 40, "hundreds": 200}
 # "Commander, 3 Iranians killed" and "three Iranians and a commander killed" count four people between them, not three.
 _VICTIM = r"(?:commanders?|chiefs?|leaders?|generals?|officers?|officials?|scientists?|advisers?|members?|fighters?|soldiers?|civilians?|wom[ae]n|m[ae]n|child(?:ren)?|girl|boy|nurses?|workers?|Iraqis?|Iranians?)"
-_SHARED = re.compile(rf"\b{_VICTIM}(?:,| and|, and) \d+ (?!others? (?:injured|wounded|hurt))|(?<![\w.,-])\d+ (?:[\w-]+ ){{1,3}}and (?:(?:an?|the) )?(?:(?!(?:wound|injur|hurt|includ|leav|left)\w*)[a-zA-Z][\w-]* ){{0,3}}?{_VICTIM}\b(?! (?:\w+ )?(?:injured|wounded|hurt))", re.I)
+_SHARED = re.compile(rf"\b{_VICTIM}(?:,| and|, and) \d+ (?!(?:others? |more |people )?(?:injured|wounded|hurt|missing|arrested|detained))|(?<![\w.,-])(?<!including )\d+ (?:(?!(?:wound|injur|hurt|includ)\w*)[\w-]+ ){{1,3}}and (?:(?:an?|the) )?(?:(?!(?:wound|injur|hurt|includ|leav|left)\w*)[a-zA-Z][\w-]* ){{0,3}}?{_VICTIM}\b(?! (?:\w+ )?(?:injured|wounded|hurt))", re.I)
 _BETWEEN = r"(?:[ -](?!(?:after|as|by|in|on|at|over|since|when|from|and|or|for|to|of the|hours?|days?|weeks?|months?|years?|strikes?|attacks?|drones?|missiles?|rockets?|mines?|tankers?|ships?|vessels?|cars?|among)\b)[a-z'’-]+){0,3}?[ -](?:(?:were|was|are|is|have|has|been|reported|feared|confirmed|said|reportedly) ){0,2}"
 _HARMED = (("deaths", r"(?:killed|dead|die[sd]?|deaths?|slain|martyred)", r"kill(?:s|ed|ing)?|claim(?:s|ed) the lives of"),
            ("injured", r"(?:injured|wounded|hurt|injuries)", r"(?:injur|wound)(?:e?s|e?d|ing)"), ("missing", r"missing", None), ("casualties", r"casualties", None))

@@ -106,6 +106,17 @@ def test_a_toll_that_jumps_is_news():
     assert added("Strike hits Taiz", "Strike kills 3 people and wounds 5 children in Taiz") == [(1, "Deaths: 3")]
 
 
+def test_a_running_total_or_the_wounded_are_not_this_toll():
+    taiz = "Children among 21 civilians killed in Houthi attacks on Yemen's Taiz"
+    assert added(taiz, "Houthi attacks kill 214 civilians in Yemen's Taiz since August") == []
+    assert added("Israeli strikes kill 104 in Gaza", "Gaza Death Toll Rises to 74,956 Since Start of Israeli Offensive") == []
+    assert C.role("Strike on Taiz kills 21", "Taiz death toll rises to 214 this year") != "carries"
+    assert added("Strike on Gaza tent kills child, 22 wounded", "Gaza tent strike kills 9") == [(1, "Deaths: 9")]
+    assert N.named_dead("Blast kills officer, 3 injured") == 0
+    assert N.stated_counts("Strikes kill 11 including three children and a woman") == {"deaths": 11}
+    assert added("US accuses Iran of tanker attack", "Iran accused of attacking tanker") == [], "no second accuser is named"
+
+
 def test_only_what_is_denied_is_no_step():
     for first, then, label in (
         ("Gaza ceasefire plan announced", "Gaza ceasefire plan rejected by Hamas", "Rejection"), ("Officials meet in Baghdad", "Assassination attempt foiled in Baghdad", "Plot foiled"),
