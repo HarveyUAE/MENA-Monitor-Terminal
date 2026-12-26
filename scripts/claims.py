@@ -171,6 +171,16 @@ def other_toll(headline, text):
     return bool(shared) and not any(near(stated[unit], told[unit]) for unit in shared)
 
 
+RISING = re.compile(r"\btoll\b.{0,40}\b(?:rises?|rose|climbs?|jumps?|soars?|surges?|tops|passes|reaches|hits|exceeds)\b", re.I)
+
+
+def toll_grew(headline, title):
+    """"Death toll rises to 40" confirms a headline that says 20 died. A plain "40 killed" can be another strike, and a toll a
+    hundred times higher counts a war."""
+    stated, told = stated_counts(headline), stated_counts(title)
+    return bool(RISING.search(title)) and 0 < stated.get("deaths", 0) <= told.get("deaths", 0) < 100 * stated.get("deaths", 0)
+
+
 def elsewhere(headline, text):
     """Both name a city, port or province, and none agrees: Riyadh is not Taiz, whoever attacked them."""
     ours, theirs = ideas(main_clause(headline))[1], ideas(text)[1]
@@ -303,7 +313,7 @@ def role(lead, title):
         return "related"
     # A toll grows, so a detailed headline matched almost in full keeps its claim. "Strike kills two in Gaza" has no such detail.
     what, sites, _ = ideas(main_clause(lead))
-    if other_toll(lead, title) and not (share >= .8 and len(what) + len(sites) >= 5):
+    if other_toll(lead, title) and not toll_grew(lead, title) and not (share >= .8 and len(what) + len(sites) >= 5):
         return "related"
     counts = [{i for m in ORDINAL.finditer(text) for i, hit in enumerate(m.groups()) if hit} for text in (lead, title)]
     if all(counts) and not counts[0] & counts[1]:

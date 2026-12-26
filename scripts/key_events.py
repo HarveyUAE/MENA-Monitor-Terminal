@@ -14,7 +14,7 @@ from functools import lru_cache
 
 import claims
 from digest_quality import digest_eligible
-from news_index import NUMBER_WORDS, casualty_figures
+from news_index import NUMBER_WORDS, casualty_figures, named_dead
 
 INTERCEPT = r"\b(?:(?:forces|defen[cs]es) down|intercepts?|intercepted|intercepting|shoots? down|shot down|downs|downed|destroys?|destroyed) "
 _NUM = r"(\d{1,3}(?:,\d{3})+|\d+|" + "|".join(w for w in NUMBER_WORDS if w != "zero") + r")"
@@ -28,7 +28,7 @@ STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
      r"(?:responsib\w+|(?:\w+ ){0,3}(?:attacks?|strikes?|hits?)\b)|\bclaimed responsib\w+|\badmits? (?:\w+ ){0,3}(?:attack|strike)\w*"
      r"|\b(?:say|says|said) (?:it|they|its \w+|their \w+) (?:has |have |had )?(?:struck|hit|attacked|targeted|fired|launched|carried out)\b"),
     ("charged", "Charges", r"\b(?:indicts?|indicted|charged with|accused of (?:murder|treason|spying|espionage|corruption))\b"),
-    ("blamed", "Blame assigned", r"\b(?:blames?|blamed|accuses?|accused(?! of\b)|holds? .{3,30} responsible)\b|\blaunched from\b|\b(?:behind|responsible for) (?:the |\w+ )?(?:attacks?|strikes?)\b"),
+    ("blamed", "Blame assigned", r"\b(?:blames?|blamed|accuses?|accused(?! of (?!attacking|launching|striking|firing|killing|targeting|bombing|shelling|planting))|holds? .{3,30} responsible)\b|\blaunched from\b|\b(?:behind|responsible for) (?:the |\w+ )?(?:attacks?|strikes?)\b"),
     ("legal", "Legal action", r"\b(?:begins?|starts?|takes?|launch(?:es|ed)|files?|filed) (?:\w+ ){0,2}(?:legal action|charges|lawsuit|case)\b|\bcharges (?:\d+|\w+ people|former|ex)\b|\barrest warrants? issued\b|\bissues? arrest warrants?\b"),
     ("denied", "Denial", r"\b(?:den(?:y|ies|ied)|refutes?|retract\w*|debunk\w*|baseless)\b|\b(?:dismiss(?:es|ed)|rejects?|rejected) (?:[\w'’-]+ ){0,3}(?:claims?|allegations?|accusations?|reports?)\b"),
     ("disputed", "Account disputed", r"\bnot (?:naval |sea )?mines\b|\bnot (?:traced|launched|linked) (?:to|from)\b|\black(?:s|ing)? evidence\b|\b(?:is|are) lying\b|\b(?:contradicts?|disputes?|disputed|(?:challenges?|challenged)(?!(?: [\w'’-]+){1,3} to\b)|casts? doubt)\b"),
@@ -61,7 +61,7 @@ STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
     ("intercepted-drone", "Drones intercepted", INTERCEPT + r"(?:[^\s;:]+ ){0,6}(?:drones?|uavs?)\b|\bdrones?\b.{0,60}\bintercepted\b"),
     ("withdrew", "Withdrawal", r"\b(?:withdraws?|withdrew|pulls? out|pulled out)\b"),
     ("clashes", "Clashes", r"\bclash(?:es|ed|ing)?\b|\b(?:battles?|battling|fighting)\b|\bgunfire (?:erupts?|breaks? out|exchanged?)\b|\bexchange of (?:gun)?fire\b"),
-    ("inquiry", "Investigation", r"\bto (?:probe|investigate)\b|\binvestigates\b|\b(?:launch(?:es|ed)|opens?|opened|orders?|ordered|forms?|formed)\b.{0,25}\b(?:probe|investigation|inquiry|committees?)\b|\b(?:probe|investigation|inquiry) (?:finds?|found|concludes?|concluded)\b"),
+    ("inquiry", "Investigation", r"(?<!demands )(?<!demand )(?<!calls )(?<!urged )(?<!asked )\bto (?:probe|investigate)\b|\binvestigates\b|\b(?:launch(?:es|ed)|opens?|opened|orders?|ordered|forms?|formed)\b.{0,25}\b(?:probe|investigation|inquiry|committees?)\b|\b(?:probe|investigation|inquiry) (?:finds?|found|concludes?|concluded)\b"),
     ("inquiry-sought", "Investigation sought", r"\b(?:seeks?|calls? for|demands?|urges?)\b.{0,30}\b(?:probe|investigation|inquiry)\b"),
     ("figure-killed", "Senior figure killed", r"\b(?:kill(?:s|ed)?|assassinat(?:es|ed)|slain)\b(?:(?!\bas\b|\bafter\b).){0,70}\b(?:commanders?|chiefs?|leaders?|generals?|scientists?)\b|\b(?:commanders?|chiefs?|leaders?|generals?|scientists?)\b(?:(?!\bsays?\b|\bsaid\b|\bafter\b|\bas\b).){0,60}\b(?:killed|assassinated|slain)\b"),
     ("deaths", "Deaths reported", r"\b(?:kills?|killed|dead|fatalities|dies|died|slain|assassinat(?:es|ed))\b"),
@@ -80,7 +80,7 @@ HIT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*|ablaze|fires?|ex
 SKIP = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:|\b(?:latest|live) updates\b|^(?:middle east|iran|gulf|yemen)(?: \w+)? (?:war|crisis|conflict)\b[^:]*:|\bkey takeaways\b|\bwhat to know\b|\bat a glance\b"
                   r"|^(?:opinion|analysis|explainer|why|how|what|will|can|should|is|are|inside)\b|^the (?:\d+ )?(?:hours?|days?|story|making|rise|fall)\b|\bin (?:pictures|photos|maps)\b|\?\s*$", re.I)
 # Reported as a possibility, not a step: "Macron expected to visit", "Iran could close Hormuz".
-NOT = re.compile(r"\b(?:(?:did|does|do|is|was|were|are|has|have|had|wo|ca)n['’]?t|not|no|never|without)\b(?:\s+[\w'’-]+){0,3}\s*$|\b(?:that|which|who)\s+(?:is|was|are|were|has|have|had)\s*$|\b(?:bids?|plans?|efforts?|attempts?|moves?|calls?|demands?|pressure|urged|asked|refus\w+|fail\w*)(?:\s+to)?\s*$", re.I)     # what stands before a step that did not happen
+NOT = re.compile(r"\b(?:(?:did|does|do|is|was|were|are|has|have|had|wo|ca)n['’]?t|not|no|never|without)\b(?:\s+(?!(?:as|after|while)\b)[\w'’-]+){0,3}\s*$|\b(?:that|which|who)\s+(?:is|was|are|were|has|have|had)\s*$|\b(?:bids?|plans?|efforts?|attempts?|moves?|calls?|demands?|pressure|urged|asked|refus\w+|fail\w*)\s+to\s*$", re.I)     # what stands before a step that did not happen
 MAYBE = re.compile(r"\b(?:could|may|might|would|if|expected to|set to|seeks? to|urges?|calls? (?:for|on)|wants?|considers?|mulls?|ahead of|fears? of)\b", re.I)
 # What a story already knows from a headline that says it in passing: that people died, and who struck.
 DEADLY = re.compile(r"\b(?:kill\w*|dead(?:ly)?|deaths?|died|slain|fatal\w*)\b", re.I)
@@ -101,12 +101,17 @@ def figures(title):
     return casualty_figures(title)
 
 
+DISASTER = re.compile(r"\b(?:earthquakes?|quakes?|floods?|flooding|cyclone|storm|tsunami|landslides?|dam collapse)\b", re.I)
+
+
+def of_the_war(n, title, before=0):
+    """A figure in the thousands counts a war or a year, not this event: nine killed today, 74,956 since the war began. A disaster
+    can kill thousands, and a toll can climb there, though not to a hundred times what it was."""
+    return n >= 1000 and before < 100 and not DISASTER.search(title) and not (before and claims.RISING.search(title) and n < 100 * before)
+
+
 def rises(unit, new, old):
     """A figure above the last one. "More than 40", then "43", is the same count told more exactly."""
-    if new[0] >= 1000 and old[0] < 100:       # nine killed today, 74,956 since the war began
-        return False
-    if old[0] >= 10 and new[0] >= 5 * old[0]:       # 13 killed at a football field and 133 in a city are two events
-        return False
     if not old[1].isdigit():
         return new[0] > UP_TO[old[1]]
     return new[0] > old[0] * (1.35 if old[2] or not new[1].isdigit() else 1)
@@ -161,7 +166,7 @@ def steps(title):
 
 def _who(text):
     ideas = claims.ideas(text)
-    return frozenset(ideas[2]) | (frozenset(ideas[0]) & claims.ACTORS)
+    return frozenset(ideas[2]) | (frozenset(ideas[0]) & (claims.ACTORS | {"militia"}))
 
 
 def _again(m):
@@ -188,6 +193,8 @@ def accusation(title):
     m = re.search(r"\b(?:blames?|blamed|accuses?|accused|holds?)\b", title, re.I)
     if m:
         return _who(title[:m.start()]), _who(re.split(r"\b(?:of|for|over|responsible)\b", title[m.end():])[0])
+    if (m := re.search(r", ([^,]{3,40}) (?:says?|said)$", title, re.I)) and ATTACKER.search(title, 0, m.start()):      # "Iran attacks carrier, Qatar says"
+        return _who(m[1]), frozenset()
     m = re.search(r"\b(?:says?|said)\b", title, re.I)
     return (_who(title[:m.start()]), frozenset()) if m and ATTACKER.search(title, m.end()) else (frozenset(), frozenset())
 
@@ -240,15 +247,17 @@ def developments(members, headline=""):
     """[(index, kind, label)] for the reports, in time order, that moved the story on. The first report of the event is "first"; a figure
     above every earlier one is a "number-change"; the rest are named after their step. With the story's headline, a report about
     another place (a Gaza strike grouped with one in Lebanon) is not a step in it."""
-    out, known, tolls, ships, places, again, last_again, earlier, accusers, accused, started = [], set(), {}, 0, 0, 1, {}, [], set(), set(), False
+    out, known, tolls, ships, places, again, last_again, earlier, accusers, accused, sides, started = [], set(), {}, 0, 0, 1, {}, [], set(), set(), set(), False
     topic = headline or (str(members[0].get("title") or "") if members else "")
     for i, row in enumerate(members):
         title = first_clause(" ".join(str(row.get("title") or "").split()))
         title = re.sub(r"\b([2-6])(?:nd|rd|th)\b", lambda m: ORDINALS[int(m[1])], title)
         found, counts, hit, spots = dict(steps(title)), figures(title), _ships(title), _places(title)
-        if counts.get("deaths", (0,))[0] >= 1000 and "deaths" not in tolls:
+        counts = {unit: n for unit, n in counts.items() if not of_the_war(n[0], title, tolls.get(unit, (0,))[0])}
+        if not counts and "deaths" in figures(title):
             found.pop("deaths", None)     # "10,000 killed by Israel" counts a war
         blamer, blamed = accusation(title)
+        side = _who(" ".join(title.split()[:2]))       # who acts: "Israel intercepts Iranian missiles" after "Iran fires missiles" is news
         said = title[:min((m.start() for m in (MAYBE.search(title), BACKDROP.search(title)) if m), default=None)]     # "No immediate plan for new strikes" is no new strike
         more = [m for m in AGAIN.finditer(said) if A_SHIP.search(topic if started else f"{topic} {title}") or not A_SHIP.search(m[0])] if not {"threat", "ruled-out"} & found.keys() else []
         nth = max((ORDINALS.index(m[1].lower()) for m in more if m[1].lower() in ORDINALS), default=0)
@@ -256,8 +265,7 @@ def developments(members, headline=""):
         # "Another", "new" and "two more" name no number, so the same phrase soon after is the same news.
         phrases = {_again(m) for m in more if m[1].lower() not in ORDINALS}
         anew = nth > again or any(p not in last_again or (at or 0) - last_again[p] > AGAIN_GAP for p in phrases)
-        # A figure in the thousands counts a war or a year, not this event, unless it grew to that.
-        first_told = [unit for unit, n in counts.items() if unit not in tolls and n[0] < 1000]
+        first_told = [unit for unit in counts if unit not in tolls]
         grown = next((unit for unit, n in counts.items() if unit in tolls and rises(unit, n, tolls[unit])), None)
         away = bool(headline) and (claims.elsewhere(headline, title) or claims.other_country(headline, title) or another_front(headline, title))
         aside, new = away or skipped({**row, "title": title}), None
@@ -269,12 +277,14 @@ def developments(members, headline=""):
             elif anew:
                 new = ("another", "Another interception" if re.search(INTERCEPT, said, re.I) else "Another attack" if ATTACK_SAID.search(said) else "Another incident")
             elif ships and hit > ships:
-                new = ("ships", f"{hit} ships reported hit")
+                new = ("ships", f"{hit} ships affected")
             elif places and spots > places:
                 new = ("places", f"{spots} sites reported hit")
             else:
                 fresh = [(kind, label) for kind, label in found.items() if kind not in known or (kind == "blamed" and (blamer - accusers or blamed - accused))]
-                again_told = retold(title, earlier)
+                # Another side acting, or another accuser, is news however alike the words are.
+                other_side = blamer - accusers and accusers if "blamed" in dict(fresh) else side and not side & sides
+                again_told = not other_side and retold(title, earlier)
                 new = next((step for step in fresh if not (again_told and step[0] in WORDED)), None)
             # "Israeli strikes kill six in Gaza ahead of Eisenkot-Trump talks" is no step in the talks.
             if new and new[0] in VIOLENT and not (claims.ideas(claims.LOOKING_AHEAD.sub("", title))[0] & claims.ideas(topic)[0]) - claims.ACTORS:
@@ -291,6 +301,7 @@ def developments(members, headline=""):
             topic += " " + title
             out.append((i, "first", "First report"))
         earlier.append(_said(title))
+        sides |= side
         started = True     # the first report of this event, which a report from elsewhere can precede, is where the story starts
         known |= set(found).union(*(IMPLIES.get(kind, ()) for kind in found))
         known |= {"deaths"} if DEADLY.search(title) else set()
@@ -301,10 +312,10 @@ def developments(members, headline=""):
         last_again.update(dict.fromkeys(phrases, at or 0))
         ships, places = max(ships, hit), max(places, spots, 1 if re.search(PLACES, title, re.I) else 0)
         for unit, n in counts.items():
-            if n[0] >= 1000 and tolls.get(unit, (1000,))[0] < 100:
-                continue
             tolls[unit] = max(n, tolls.get(unit, (0, "", False)))
             known.add(unit)
+        if (n := named_dead(title)) > tolls.get("deaths", (0,))[0]:     # "Commander, 3 Iranians killed" names four, so a later "three killed" is no news
+            tolls["deaths"] = (n, str(n), False)
     return out or [(0, "first", "First report")]
 
 

@@ -39,13 +39,14 @@ _NOT_A_COUNT = re.compile(
     r"\bno[- ]one\b|\bnone\b|\b1 of (?:the )?\d+\b|\bone[- ](?!\w*(?:killed|dead|injured|wounded|missing))(?:sided|state|time|day|year)\b|\b(?:aged?|day) \d+\b"
     r"|\b\d+[- ](?:year|month|week|day|hour|minute)s?[- ]?old\b|(?<=[a-z]), \d{1,3},|(?<=[a-z]) \(\d{1,3}\)"
     r"|\b\d+(?:st|nd|rd|th)\b|\b\d+[- ](?:year|month|week|day|hour|minute|mile|km|kilomet\w+|point)s?\b|[$€£]\s?\d[\d.,]*\w*|\b\d[\d.,]*\s?(?:%|percent|per cent|million|billion|[mb]n\b)"
-    r"|\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b(?:19|20)\d\d\b(?! (?:people|killed|dead|injured))", re.I)
+    r"|\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b", re.I)
+_YEAR = re.compile(r"\b(?:19|20)\d\d\b(?! (?:people|killed|dead|injured))", re.I)      # "2,000" is a count, 2020 a year
 _ABOUT = r"(?:at least|more than|as many as|nearly|almost|about|around|over|some|up to|another|a further)"
 _N = r"(?<![\w.,-])(\d{1,6})(?![\w,.]*\d)"
 _MANY = {"dozens": 24, "scores": 40, "hundreds": 200}
 # "Commander, 3 Iranians killed" and "three Iranians and a commander killed" count four people between them, not three.
 _VICTIM = r"(?:commanders?|chiefs?|leaders?|generals?|officers?|officials?|scientists?|advisers?|members?|fighters?|soldiers?|civilians?|wom[ae]n|m[ae]n|child(?:ren)?|girl|boy|nurses?|workers?|Iraqis?|Iranians?)"
-_SHARED = re.compile(rf"\b{_VICTIM}(?:,| and|, and) \d+ (?!others? (?:injured|wounded|hurt))|(?<![\w.,-])\d+ (?:[\w-]+ ){{1,3}}and (?:(?:an?|the) )?(?:[\w-]+ ){{0,3}}?{_VICTIM}\b(?! (?:\w+ )?(?:injured|wounded|hurt))", re.I)
+_SHARED = re.compile(rf"\b{_VICTIM}(?:,| and|, and) \d+ (?!others? (?:injured|wounded|hurt))|(?<![\w.,-])\d+ (?:[\w-]+ ){{1,3}}and (?:(?:an?|the) )?(?:(?!(?:wound|injur|hurt|includ|leav|left)\w*)[a-zA-Z][\w-]* ){{0,3}}?{_VICTIM}\b(?! (?:\w+ )?(?:injured|wounded|hurt))", re.I)
 _BETWEEN = r"(?:[ -](?!(?:after|as|by|in|on|at|over|since|when|from|and|or|for|to|of the|hours?|days?|weeks?|months?|years?|strikes?|attacks?|drones?|missiles?|rockets?|mines?|tankers?|ships?|vessels?|cars?|among)\b)[a-z'’-]+){0,3}?[ -](?:(?:were|was|are|is|have|has|been|reported|feared|confirmed|said|reportedly) ){0,2}"
 _HARMED = (("deaths", r"(?:killed|dead|die[sd]?|deaths?|slain|martyred)", r"kill(?:s|ed|ing)?|claim(?:s|ed) the lives of"),
            ("injured", r"(?:injured|wounded|hurt|injuries)", r"(?:injur|wound)(?:e?s|e?d|ing)"), ("missing", r"missing", None), ("casualties", r"casualties", None))
@@ -143,15 +144,27 @@ def evidence_label(evidence):
 
 # ---- milestones -------------------------------------------------------------------------------------------------
 
+def _plain(title):
+    """The headline with every count as digits, and without the numbers that count no people."""
+    def digits(m):
+        return str(TENS[m[1].lower()] + NUMBER_WORDS[(m[2] or "zero").lower()] if m[1] else NUMBER_WORDS[m[3].lower()])
+    text = _YEAR.sub(" , ", re.sub(r"\bno[- ]one\b", " ", str(title or ""), flags=re.I))
+    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", _WORDS.sub(digits, text))
+    text = re.sub(r"\b(\d{1,3}) (hundred|thousand)\b", lambda m: str(int(m[1]) * (100 if m[2].lower() == "hundred" else 1000)), text, flags=re.I)
+    return _NOT_A_COUNT.sub(" , ", text)
+
+
+def named_dead(title):
+    """How many dead a headline names when its number leaves someone out: "commander, 3 Iranians killed" names four. Else 0."""
+    text = _plain(title)
+    match = _SHARED.search(text) if re.search(r"\b(?:kill|dead|die[sd]?|slain)", text, re.I) else None
+    return sum(map(int, re.findall(r"\d+", match[0]))) + (len(re.findall(r"\d+", match[0])) == 1) if match else 0
+
+
 def casualty_figures(title):
     """{unit: (number, words, rough)} for the people a headline counts as dead, hurt or missing: "more than 40 injured" is
     {"injured": (40, "40", True)}. An age, a date, a sum of money or "no one" is not a count. When in doubt, no figure."""
-    def digits(m):
-        return str(TENS[m[1].lower()] + NUMBER_WORDS[(m[2] or "zero").lower()] if m[1] else NUMBER_WORDS[m[3].lower()])
-    text = re.sub(r"\bno[- ]one\b", " ", str(title or ""), flags=re.I)
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", _WORDS.sub(digits, text))
-    text = re.sub(r"\b(\d{1,3}) (hundred|thousand)\b", lambda m: str(int(m[1]) * (100 if m[2].lower() == "hundred" else 1000)), text, flags=re.I)
-    text = _NOT_A_COUNT.sub(" , ", text)
+    text = _plain(title)
     found = {}
     def add(unit, about, number, many, between=""):
         n = int(number) if number else _MANY[many.lower()]

@@ -3,6 +3,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import claims as C
 import fetch_feeds as F
 import key_events as K
 import news_index as N
@@ -94,6 +95,26 @@ def test_a_figure_is_people_not_an_age_a_date_or_no_one():
     assert added("Nine killed in Gaza strike", "Gaza death toll rises to 74,956") == []
 
 
+def test_a_toll_that_jumps_is_news():
+    quake = "Earthquake kills 20 in western Iran"
+    assert added(quake, "Iran earthquake kills at least 20", "Iran earthquake death toll rises to 300") == [(2, "deaths 20 to 300")]
+    assert added("Quake kills 90 in Iran", "Iran quake death toll climbs to 2,000") == [(1, "deaths 90 to 2000")]
+    assert added("Earthquake hits Iran", "Iran earthquake kills 2,000") == [(1, "Deaths: 2000")]
+    assert C.role(quake, "Iran earthquake death toll rises to 40") == "carries", "a higher toll confirms the lower one"
+    assert C.role(quake, "Strike kills 40 in Yemen") != "carries"
+    assert added("Strike in Iraq kills three Iranians and militia commander", "Three Iranians killed in drone strike in Iraq") == [], "four were named already"
+    assert added("Strike hits Taiz", "Strike kills 3 people and wounds 5 children in Taiz") == [(1, "Deaths: 3")]
+
+
+def test_only_what_is_denied_is_no_step():
+    for first, then, label in (
+        ("Gaza ceasefire plan announced", "Gaza ceasefire plan rejected by Hamas", "Rejection"), ("Officials meet in Baghdad", "Assassination attempt foiled in Baghdad", "Plot foiled"),
+        ("OPEC weighs output plan", "OPEC output plan approved", "Decision or vote"), ("Sirens in Kuwait", "No casualties as Kuwait intercepts drones", "Drones intercepted"),
+        ("Tanker hit off Oman", "Iran accused of attacking tanker off Oman", "Blame assigned"),
+    ):
+        assert added(first, then) == [(1, label)], then
+
+
 def test_a_label_says_no_more_than_the_headline():
     def labels(title, first="Tension in the Gulf region", **row):
         return [label for _, label in added(first, title)]
@@ -134,6 +155,8 @@ def test_a_new_accuser_is_a_step_and_a_suspected_attacker_is_not_yet_blame():
 def test_the_same_news_in_other_words_is_no_step():
     assert added("Saudi forces down missile as Houthis claim hits on energy sites", "Saudi-led coalition intercepts Houthi missile as group claims attacks on energy sites") == []
     assert added("Iran attacks Qatari LNG carrier, Qatar says", "Qatar accuses Iran of attack on LNG carrier") == []
+    assert added("Iran fires missiles at Israel", "Israel intercepts Iranian missiles") == [(1, "Missile intercepted")], "another side acts"
+    assert added("Kataib Hezbollah blames US for Iraq strike", "Iran blames US for Iraq strike") == [(1, "Blame assigned")], "another side accuses"
     assert added("Jordan sentences nine over church attack", "Jordan executes nine over church attack") == [(1, "Execution")], "an act counts, however short the headline"
 
 
