@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-26T11:35:20Z",
+ "generated": "2026-12-26T11:46:14Z",
  "alerts": [
+  {
+   "key": "c39665764d",
+   "eventId": "c39665764d",
+   "title": "Araghchi meets Azerbaijani president’s aide",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "AZ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:44:19Z",
+   "updated": "2026-12-26T11:44:19Z",
+   "url": "https://en.irna.ir/news/86359567/Araghchi-meets-Azerbaijani-president-s-aide"
+  },
+  {
+   "key": "f40868384b",
+   "eventId": "f40868384b",
+   "title": "Lebanese daily links Iran’s Revolutionary Guards to Hezbollah protests in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T11:35:36Z",
+   "updated": "2026-12-26T11:35:36Z",
+   "url": "https://www.iranintl.com/en/202612268435"
+  },
   {
    "key": "2d243a6f9c",
    "eventId": "2d243a6f9c",
@@ -32,6 +92,37 @@
    "first": "2026-12-26T11:34:16Z",
    "updated": "2026-12-26T11:34:16Z",
    "url": "https://english.aawsat.com/node/5357074"
+  },
+  {
+   "key": "855ffc7382",
+   "eventId": "855ffc7382",
+   "title": "Saudi Arabia: Houthi cruise missile fired toward Riyadh area intercepted",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T11:32:42Z",
+   "updated": "2026-12-26T11:32:42Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8yT3AyWG1vVGk3bnRNTnloTTQ5eDExcnhHTlRjY2NscXpwalF6YXhPUG9EVkFocUFwaTZFQXRBVFdNdE56UG1pLWpLenh6WWd6b1hlZw?oc=5"
   },
   {
    "key": "d10fb1305e",
@@ -96,33 +187,103 @@
    "url": "https://www.kurdistan24.net/en/story/962899/prime-minister-barzani-joins-iraqi-leaders-on-erbil-baghdad-disputes"
   },
   {
-   "key": "7b2207ec1f",
-   "eventId": "7b2207ec1f",
-   "title": "'Come en masse': Former Israeli PM Netanyahu calls for fresh anti-govt protest",
-   "theatre": "levant",
+   "key": "e5b4a25a8f",
+   "eventId": "e5b4a25a8f",
+   "title": "Iraq sends top delegation to Iran over tanker attacks",
+   "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
-    "IL"
+    "IQ",
+    "IR",
+    "KW"
    ],
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Gulf News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-26T05:18:24Z",
+   "updated": "2026-12-26T11:27:02Z",
+   "url": "https://gulfnews.com/world/mena/iraq-sends-top-delegation-to-iran-over-tanker-attacks-1.500796710"
+  },
+  {
+   "key": "b9c2612659",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed Iraqi militia says it struck U.S. base in Kuwait",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "US",
+    "IR",
+    "AE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 30,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Khaleej Times"
     ],
-    "outlets": 2,
+    "outlets": 34,
+    "origins": 2,
+    "speaker": "Iran-backed Iraqi militia",
+    "independentCount": 27,
+    "label": "Attributed to Iran-backed Iraqi militia, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-26T11:24:07Z",
+   "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
+  },
+  {
+   "key": "ac4eb83567",
+   "eventId": "7b2207ec1f",
+   "title": "'Come en masse': Former Israeli PM Netanyahu calls for fresh anti-govt protest",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Khaleej Times"
+    ],
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-26T11:04:57Z",
+   "first": "2026-12-26T10:34:00Z",
    "updated": "2026-12-26T11:18:01Z",
    "url": "https://www.khaleejtimes.com/world/mena/israel-former-pm-benjamin-netanyahu-fresh-protests"
   },
@@ -280,41 +441,31 @@
    "url": "https://shafaq.com/en/Kurdistan/Kurdish-figures-meet-over-Baghdad-Erbil-deadlock"
   },
   {
-   "key": "b9c2612659",
-   "eventId": "0c5d323891",
-   "title": "Iran-backed Iraqi militia says it struck U.S. base in Kuwait",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "US",
-    "IR",
-    "AE",
-    "SA"
-   ],
-   "severity": 4,
+   "key": "c51cf052d5",
+   "eventId": "c51cf052d5",
+   "title": "Brent crude expected to average $82 per barrel in 2027",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [],
+   "severity": 2,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 30,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
-    ],
-    "outlets": 34,
-    "origins": 2,
-    "speaker": "Iran-backed Iraqi militia",
-    "independentCount": 27,
-    "label": "Attributed to Iran-backed Iraqi militia, not independently confirmed"
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:40:16Z",
-   "updated": "2026-12-26T10:51:49Z",
-   "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T10:56:48Z",
+   "updated": "2026-12-26T10:56:48Z",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQY0dKM0hxUE4tcU1ja3MxRkdIcG5ab2U1MURZcS1lNEN4Z2FyUEVHTXEyajNsTE1tSTI2RzZOcG4xQThwRTVYWlFZeTZyOXBYSXRIMnFuMGZrWDhCdkUtU0d3RGxCeTJDZlNiM1M2VHozaWNLVkNJbkczYjQ0ZDYya2VxRG56azRkaWVGSU5Ya2dVWFRqMVJGNENMQdIBowFBVV95cUxPTEFfTk1qcktXeFdpaWx1ODNheDVOd3lsR1pONnR5eW5teEJ6Q2tFMHh4X2MyWTh2NUJlQzlDRVJCWUhCOGwxZW1NbEl3R2JKTjBLbUNqd1hVSGVmZnFFWkJROG93TDlaY0wzcHhjSHp5bjd1UFkwelRoRnp0Y1hiNk1OdXg4SDhJMVY3WW1RYUdIbGVkbDB1cnVEMkttbzdGMFhn?oc=5"
   },
   {
    "key": "5707ccd207",
@@ -411,7 +562,7 @@
    "url": "https://www.jordannews.jo/Section-109/News/Arab-League-Rejects-Justification-of-Israeli-Crimes-Against-Palestinians-60467"
   },
   {
-   "key": "a7b20a3663",
+   "key": "24b2a89677",
    "eventId": "a7b20a3663",
    "title": "Third oil tanker hit by mine east of Hormuz",
    "theatre": "hormuz",
@@ -437,7 +588,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-26T04:56:32Z",
+   "first": "2026-12-26T05:52:13Z",
    "updated": "2026-12-26T10:31:44Z",
    "url": "https://shafaq.com/en/World/Third-oil-tanker-hit-by-mine-east-of-Hormuz"
   },
@@ -625,37 +776,6 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
   },
   {
-   "key": "5863238065",
-   "eventId": "5863238065",
-   "title": "Iranian consul general ‘strongly denies’ being behind Erbil attacks",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T09:39:26Z",
-   "updated": "2026-12-26T09:39:26Z",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdVU3M3M5eFZWMmV1eHd4b0huUnRsbDhjU3lkUk1OdTFjY2xJTHA2cUtJV1J0dE1rU0JVVjN6RkgzTVgtcnVOQ2tyUW9yWXlLcTM3VjhrSXVoalplODJHQkYyeTBoMkk3QUdrM05ZenNGYzB3bFVyUUNzTEVKVHZTMHRJbXlscnVQcU5CbjhIMjRkRnB4RThKU3hnLXRHZ2c2UkFucVBRTDNmTERGTktGT0phOE5oZUNlNUZJcjRqOA?oc=5"
-  },
-  {
    "key": "9c660aaf0e",
    "eventId": "9c660aaf0e",
    "title": "Measles Kills 111 Children in Yemen as Infections Surge to Over 19,000 Amid Worsening Health Crisis",
@@ -716,36 +836,6 @@
    "first": "2026-12-25T21:20:09Z",
    "updated": "2026-12-26T07:55:15Z",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkdqZXA5em1tX04wYzV5QlVsYk15Z1RIYlg1S2JlbTRQSkRCMjk5WTl3Zmc0aUlRX2ZhS1RFMGJIeEphYXpDVGtVNWRTVUMzXzBNUnJ1dlJyQ2Y2UXJ5aHZEX3hidU5ScEFPbWh0b1pZNkk4ZGhGTWt1MVBUdFdhMlZ4ZF8xRTBIWHNGUXpqanI4NG1FVmVGZWtvUlVXZWItMUx4OHcwYk9KZFliWHJGUEVrbEk0Umc?oc=5"
-  },
-  {
-   "key": "23c09063ae",
-   "eventId": "23c09063ae",
-   "title": "Houthis report airstrikes on 2 Red Sea ports in western Yemen",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T06:12:10Z",
-   "updated": "2026-12-26T06:12:10Z",
-   "url": "https://www.aa.com.tr/en/middle-east/houthis-report-airstrikes-on-2-red-sea-ports-in-western-yemen/4171477"
   },
   {
    "key": "de3314afdc",
@@ -842,100 +932,6 @@
    "first": "2026-12-25T14:15:24Z",
    "updated": "2026-12-26T05:19:08Z",
    "url": "https://shafaq.com/en/World/Iran-reports-fires-on-two-oil-tankers-near-Hormuz"
-  },
-  {
-   "key": "81862495fd",
-   "eventId": "81862495fd",
-   "title": "From nuclear power to drones and space: Emiratis test limits of AI in governance",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-26T04:22:37Z",
-   "updated": "2026-12-26T04:22:37Z",
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/26/from-nuclear-power-to-drones-and-space-emiratis-test-limits-of-ai-in-governance/"
-  },
-  {
-   "key": "7f6f320811",
-   "eventId": "7f6f320811",
-   "title": "Turkey holds a key to Trump’s economic blockade of Iran",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "TR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T02:55:56Z",
-   "updated": "2026-12-26T02:55:56Z",
-   "url": "https://www.iranintl.com/en/202612262809"
-  },
-  {
-   "key": "204198afdd",
-   "eventId": "204198afdd",
-   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Shafaq News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Houthis",
-    "independentCount": 2,
-    "label": "Attributed to Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T15:13:31Z",
-   "updated": "2026-12-25T20:43:34Z",
-   "url": "https://www.jpost.com/middle-east/article-919365"
   }
  ]
 }
