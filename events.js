@@ -142,6 +142,19 @@
     return [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)];
   }
 
+  /* A story leads for twelve hours after its last new fact (new_fact_at in fetch_feeds.py). Then the first serious story with something
+     new takes the top, a Gulf one before others, and the old leader stays right below it. With nothing newer it keeps its place. */
+  const LEAD_HOURS = 12;
+  function freshLead(ranked, now = Date.now()) {
+    const fresh = row => !row?.newFactAt || now - ms(row.newFactAt) <= LEAD_HOURS * 3600e3;
+    if (!ranked.length || fresh(ranked[0])) return ranked.slice();
+    // A single report, a round-up or one side's account does not take the top.
+    const serious = row => fresh(row) && Number(row.severity || 0) >= 4 && Number(row.size || 0) >= 2 && row.digestEligible !== false && !row.evidence?.partisanOnly;
+    let i = ranked.findIndex(row => serious(row) && row.material?.gulf);
+    if (i < 0) i = ranked.findIndex(serious);
+    return i < 0 ? ranked.slice() : [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)];
+  }
+
   /* One incident, several headlines: "UAE condemns drone attack on Kuwait", "IRGC claims Kuwait strike" and "Kuwait's
      air defences repel drones" are the same event to a reader. Two rows are one incident when they share a theatre,
      fall within 24 hours of each other, and their headlines name the same specific place and the same kind of
@@ -149,7 +162,7 @@
      story in a theatre. Saudi and UAE are left out too, because headlines use them for the actor ("Saudi-backed",
      "UAE condemns") as often as for the place; their cities stay in. */
   const INCIDENT_PLACES = new Set(("kuwait qatar bahrain oman riyadh jeddah dhahran dubai dhabi fujairah " +
-    "ruwai tanura hormuz mandeb hodeidah taiz aden sanaa marib khartoum darfur fasher beirut gaza rafah baghdad erbil basra " +
+    "ruwai tanura jubail yanbu rasisa hormuz mandeb hodeidah taiz aden sanaa marib khartoum darfur fasher beirut gaza rafah baghdad erbil basra " +
     "tehran isfahan natanz bandar haifa eilat suez sinai tripoli benghazi damascu aleppo golan").split(" "));
   const INCIDENT_KINDS = { drone: "drone", missile: "missile", rocket: "missile", mine: "mine", tanker: "ship",
     ship: "ship", vessel: "ship", freighter: "ship", seafarer: "ship", strike: "strike", airstrike: "strike",
@@ -163,7 +176,7 @@
   const headline = title => String(title || "").trim().replace(/\s+/g, " ").toLowerCase();
   function incidentMarks(title) {
     // LNG carriers are vessels. A bare "carrier" can also mean an airline.
-    const words = headlineWords(String(title).replace(/\b(?:lng|gas|oil) carriers?\b/gi, "tanker"));
+    const words = headlineWords(String(title).replace(/\b(?:lng|gas|oil) carriers?\b/gi, "tanker").replace(/\bras[ -]?isa\b/gi, "rasisa"));
     return { places: new Set([...words].filter(word => INCIDENT_PLACES.has(word))),
       kinds: new Set([...words].map(word => INCIDENT_KINDS[word]).filter(Boolean)) };
   }
@@ -473,7 +486,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, relatedGroups, gulfFirst, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

@@ -2282,6 +2282,39 @@ STATEMENT_ONLY = re.compile(r"\b(?:condemns?|condemned|denounces?|deplores?|welc
 ANALYSIS_TITLE = re.compile(r"^(?:opinion|analysis|explainer|editorial|commentary|podcast|review|why|how|what|will|can|should|is|are|the (?:case|real|future|myth))\b|\?\s*$", re.I)
 
 
+# What can be new in a headline about a known event. A condemnation, or the same claim from another outlet, adds none of these.
+FACT_WORDS = (
+    ("toll", re.compile(r"\b(?:kill\w*|dead|deaths?|dies|died)\b", re.I)), ("wounded", re.compile(r"\b(?:wound\w*|injur\w*)\b", re.I)),
+    ("missing", re.compile(r"\bmissing\b", re.I)), ("sunk", re.compile(r"\b(?:sinks?|sank|sunk|capsiz\w*)\b", re.I)),
+    ("claimed", re.compile(r"\b(?:claims?|claimed|admits?) (?:\w+ ){0,3}(?:attacks?|strikes?|responsib\w*|drones?)\b|\bconfirms? it\b", re.I)),
+    ("blamed", re.compile(r"\b(?:blames?|blamed|accuses?|accused|launched (?:from|by))\b", re.I)),
+    ("denied", re.compile(r"\b(?:den(?:y|ies|ied)|retract\w*|correct(?:s|ed|ion))\b", re.I)),
+    ("answered", re.compile(r"\b(?:retaliat\w*|respond(?:s|ed) with|strikes back|launches (?:strikes|raids))\b", re.I)),
+    ("closed", re.compile(r"\b(?:clos(?:es|ed|ure)|shut(?:s|down)?|suspend\w*|halt(?:s|ed)?|evacuat\w*)\b", re.I)),
+    ("reopened", re.compile(r"\b(?:reopen\w*|resum\w+|restor\w+)\b", re.I)),
+    ("truce", re.compile(r"\b(?:ceasefire|truce|agreement|deal)\b", re.I)), ("arrested", re.compile(r"\b(?:arrest\w*|detain\w*|seiz\w*)\b", re.I)),
+)
+
+
+def new_fact_at(members):
+    """When a report last added something to the event: a figure, or a kind of fact, that no earlier headline had. `members` is in time
+    order. The first report always counts."""
+    known, at = set(), members[0]["t"]
+    for m in members:
+        title = m.get("title", "")
+        if STATEMENT_ONLY.search(title):
+            continue
+        facts = {name for name, rule in FACT_WORDS if rule.search(title)}
+        # Dates, times and ages of a war are not news about the event.
+        plain = re.sub(r"\b\d{1,2}(?:st|nd|rd|th)?[ -](?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{1,2}\b|\b20\d\d\b|\b[Dd]ay \d+", " ", title)
+        facts |= {f"n{int(n.replace(',', ''))}" for n in re.findall(r"(?<![\w#.])\d[\d,]*(?![\w.]*\d)", plain) if n.replace(",", "").isdigit()}
+        facts |= {f"n{WORD_NUMBERS[w]}" for w in re.findall(r"[a-z]+", plain.lower()) if w in WORD_NUMBERS and w != "one"}
+        if facts - known:
+            known |= facts
+            at = max(at, m["t"])
+    return at
+
+
 # Spelled-out tolls ("Thirteen people die", "dozens killed") count like figures.
 WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
                 "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
@@ -2927,6 +2960,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "severity": sev,
             "first": members[0]["t"],
             "last": members[-1]["t"],
+            "newFactAt": new_fact_at(members),
             "size": len(members),
             "grades": mix,
             "gradeMix": " · ".join(f"{n}×{g}" for g, n in mix.items()),

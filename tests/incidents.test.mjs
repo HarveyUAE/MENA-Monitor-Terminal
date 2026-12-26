@@ -104,3 +104,20 @@ test("group a conversation across feed keys and spelling variants without changi
   assert.equal(one.eventKey,"one");
   assert.equal(two.eventKey,"two");
 });
+
+test("a leader with nothing new for twelve hours gives the top to a serious story that has something new", () => {
+  const { freshLead } = window.MenaEvents, now = Date.parse("2026-12-26T10:00:00Z"), ago = h => new Date(now - h * 3600e3).toISOString();
+  const story = (key, hours, more = {}) => ({ key, severity: 4, size: 5, newFactAt: ago(hours), evidence: {}, ...more });
+  const keys = rows => freshLead(rows, now).map(r => r.key).join("");
+  assert.equal(keys([story("a", 11), story("b", 1)]), "ab");
+  assert.equal(keys([story("a", 13), story("b", 14), story("c", 2), story("d", 1, { material: { gulf: true } })]), "dabc");
+  for (const weak of [{ size: 1 }, { severity: 3 }, { digestEligible: false }, { evidence: { partisanOnly: true } }])
+    assert.equal(keys([story("a", 13), story("b", 1, weak)]), "ab");
+  assert.equal(keys([{ key: "a", severity: 4 }, story("b", 1)]), "ab", "a feed from before the field keeps its order");
+});
+
+test("the attack on Ras Isa port is one incident in two headlines", () => {
+  const t = "2026-12-25T20:00:00Z";
+  assert.ok(sameIncident({ key: "a", theatre: "redsea", last: t, title: "Vessel was struck at Yemen's Ras Isa port, military sources say" },
+    { key: "b", theatre: "redsea", last: t, title: "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia" }));
+});
