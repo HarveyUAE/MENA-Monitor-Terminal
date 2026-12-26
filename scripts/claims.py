@@ -174,15 +174,25 @@ def other_toll(headline, text):
 RISING = re.compile(r"\btoll\b.{0,40}\b(?:rises?|rose|climbs?|jumps?|soars?|surges?|tops|passes|reaches|hits|exceeds)\b", re.I)
 
 
-# A running total, not this event: "since August", "over past week". The last day's toll is this news.
-RUNNING = re.compile(r"\bsince\b|\bthis (?:year|month|week)\b|\b(?:over|in|during|within) (?:the )?(?:past|last) (?:[\w-]+ )?(?:days|weeks?|months?|years?)\b", re.I)
+# A running total, not this event: "since August", "over past week".
+PERIOD = r"(?:this (?:year|month|week)|(?:past|last) (?:[\w-]+ )?(?:days|weeks?|months?|years?)|(?:over|in|within) a (?:week|month|year))\b"
+RUNNING = re.compile(r"\bsince\b(?! (?:dawn|midnight|(?:this |early )?morning|last night)\b)|\b" + PERIOD, re.I)
+# A day's total is this news, but it adds up many attacks, so it is no rise on the toll of one.
+DAY_TOTAL = re.compile(r"\bsince (?:dawn|midnight|(?:this |early )?morning|last night)\b|\b(?:past|last) (?:day|24 hours)\b", re.I)
+# "40 killed in deadliest attack since truce" and "three killed ahead of talks this week" count one event, not a period.
+ONE_EVENT = re.compile(r"\b(?:deadliest|bloodiest|worst|biggest|largest|heaviest|first|second|third|fourth|fifth)\b[^,;]{0,60}?\b(?:since\b|" + PERIOD
+                       + r")|\b(?:ahead of|before)\b.*\bthis (?:week|month|year)\b", re.I)
+
+
+def running(title):
+    return bool(RUNNING.search(ONE_EVENT.sub(" ", title)))
 
 
 def toll_grew(headline, title):
     """"Death toll rises to 40" confirms a headline that says 20 died. A plain "40 killed" can be another strike, and a toll a
     hundred times higher counts a war."""
     stated, told = stated_counts(headline), stated_counts(title)
-    return bool(RISING.search(title)) and not RUNNING.search(title) and 0 < stated.get("deaths", 0) <= told.get("deaths", 0) < 100 * stated.get("deaths", 0)
+    return bool(RISING.search(title)) and not running(title) and 0 < stated.get("deaths", 0) <= told.get("deaths", 0) < 100 * stated.get("deaths", 0)
 
 
 def elsewhere(headline, text):

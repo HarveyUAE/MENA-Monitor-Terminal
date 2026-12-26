@@ -73,7 +73,7 @@ ORDINALS = ("", "", "second", "third", "fourth", "fifth", "sixth")
 AGAIN = re.compile(r"\b(second|third|fourth|fifth|sixth|another|fresh|new|renewed|(?:two|three|four|\d+) more)\s+(?:[\w'’-]+\s+){0,2}(?:attacks?|strikes?|airstrikes?|waves?|barrages?|raids?|" + SHIPS + "|" + WEAPONS + "|" + PLACES + r")\b", re.I)
 AGAIN_GAP = 6 * 3600     # "two more tankers" in two papers minutes apart is one report, not two
 ATTACK_SAID = re.compile(r"\b(?:attack\w*|strikes?|airstrikes?|struck|raids?|barrages?|shelling|bomb(?:s|ed|ing)|(?:hit|targeted) (?:by|with) (?!mines?)|" + WEAPONS + r")\b", re.I)
-PLACE_COUNT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*)\b(?: (?!kill|wound|injur)\w+){0,2} " + _NUM + r" (?:(?!(?:at|in|near|on|by|from|outside|inside|killed|dead|wounded|injured|people)\b)\w+ ){0,2}?" + PLACES + r"(?<=s)\b", re.I)
+PLACE_COUNT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*)\b(?: (?:on|at|against|in|also|least|about|some|over|more|than|nearly)){0,3} " + _NUM + r" (?:(?!(?:at|in|near|on|by|from|outside|inside|killed|dead|wounded|injured|people)\b)\w+ ){0,2}?" + PLACES + r"(?<=s)\b", re.I)
 SHIP_COUNT = re.compile(r"(?<![\w$€£.,])" + _NUM + r"\s+(?:(?!more\b|as\b|and\b|after\b|in\b|on\b|off\b|by\b|of\b|for\b|to\b|when\b|killed\b|dead\b)[\w'’-]+\s+){0,2}?" + SHIPS + r"\b", re.I)
 A_SHIP = re.compile(r"\b" + SHIPS + r"\b", re.I)
 HIT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*|ablaze|fires?|explod\w*|mines?|seized|sinks?|sank)\b", re.I)
@@ -86,7 +86,7 @@ MAYBE = re.compile(r"\b(?:could|may|might|would|if|expected to|set to|seeks? to|
 DEADLY = re.compile(r"\b(?:kill\w*|dead(?:ly)?|deaths?|died|slain|fatal\w*)\b", re.I)
 ATTACKER = re.compile(r"\b(?:israeli?|idf|us|u\.s\.|american|saudi(?:-led)?|iran(?:ian)?|irgc|houthis?|hezbollah|hamas|turkish|russian|syrian|iraqi)(?: coalition)?(?: [\w-]+)?"
                       r" (?:strikes?|airstrikes?|attacks?|raids?|fire|shelling|bombing|missiles?|drones?)\b", re.I)
-BACKGROUND_TOLL = re.compile(r"\b(?:that|which|who) (?:ha[sd] |have |also )?(?:kill|wound|injur|left|claim)\w*|\bsince\b|\bthis (?:year|month)\b|\bso far\b|\bbod(?:y|ies) of\b|\bbrings? home\b", re.I)
+BACKGROUND_TOLL = re.compile(r"\b(?:that|which|who) (?:ha[sd] |have |also )?(?:kill|wound|injur|left|claim)\w*|\bso far\b|\bbod(?:y|ies) of\b|\bbrings? home\b", re.I)
 VIOLENT = {"toll", "another", "ships", "places", "deaths", "figure-killed", "missing", "number-change"}
 UNIT_LABEL = {"deaths": "Deaths", "injured": "Injured", "missing": "Missing", "casualties": "Casualties"}
 # What stands behind the news in a headline: "Oil steadies after ...", "... amid protests". It adds nothing by itself.
@@ -256,7 +256,7 @@ def developments(members, headline=""):
         title = re.sub(r"\b([2-6])(?:nd|rd|th)\b", lambda m: ORDINALS[int(m[1])], title)
         found, counts, hit, spots = dict(steps(title)), figures(title), _ships(title), _places(title)
         counts = {unit: n for unit, n in counts.items() if not of_the_war(n[0], title, tolls.get(unit, (0,))[0])}
-        if started and claims.RUNNING.search(title):
+        if started and (claims.running(title) or tolls and claims.DAY_TOTAL.search(title)):
             counts = {}
         if not counts and "deaths" in figures(title):
             found.pop("deaths", None)     # "10,000 killed by Israel" counts a war
@@ -308,7 +308,7 @@ def developments(members, headline=""):
         sides |= side
         started = True     # the first report of this event, which a report from elsewhere can precede, is where the story starts
         known |= set(found).union(*(IMPLIES.get(kind, ()) for kind in found))
-        known |= {"deaths"} if DEADLY.search(title) else set()
+        known |= {"deaths"} if DEADLY.search(title) and not claims.running(title) else set()
         known |= {"blamed"} if ATTACKER.search(title) and not HEDGED.search(title) else set()
         accusers |= blamer
         accused |= blamed

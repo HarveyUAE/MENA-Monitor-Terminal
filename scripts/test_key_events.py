@@ -121,6 +121,8 @@ def test_a_count_of_people_is_no_count_of_places():
     taiz = "Seven killed in Houthi drone strike on school in Yemen's Taiz"
     assert added(taiz, "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz") == []
     assert added(taiz, "Houthi drone strike on Taiz hits three school children, says ministry") == []
+    assert added("Attack on school in Taiz", "Attacks force 40 schools to close in Taiz") == []
+    assert added("US strikes Iran from base in Gulf", "US launches strikes on Iran from two bases in Gulf") == []
     assert added("Houthis claim attack on power station in Jazan", "Houthis claim attacks on 3 Saudi power stations in Jazan") == [(1, "3 sites reported hit")]
 
 
@@ -129,7 +131,21 @@ def test_a_total_for_a_week_is_not_this_toll():
     week = "IDF says it killed some 30 terror operatives in Gaza over past week, hit arms depots, tunnels"
     assert added(line, week) == []
     assert added(line, week, "IDF kills five terror operatives who crossed Yellow Line in northern Gaza") == [(2, "deaths 2 to 5")], "the week's total hides no rise"
-    assert added("Israeli fire in Gaza kills four", "Israeli fire in Gaza kills six over past day, including a child") == [(1, "deaths 4 to 6")], "a day's toll is this news"
+    for total in ("over a week", "last week", "in a week", "in the past ten days"):
+        assert added(line, f"IDF says it killed 30 terror operatives in Gaza {total}") == [], total
+
+
+def test_a_toll_for_the_day_is_news_only_where_none_is_known():
+    for total in ("since dawn", "over past day"):
+        assert added("Israeli strike on Gaza kills two", f"Israeli attacks kill ten Palestinians in Gaza {total}") == [], total
+        assert added("Israeli attacks reported across Gaza", f"Israeli attacks kill ten Palestinians in Gaza {total}") == [(1, "Deaths: 10")], total
+
+
+def test_one_attack_with_since_or_this_week_keeps_its_toll():
+    assert added("Israeli strike hits Gaza school", "Israeli strike on Gaza school kills 40 in deadliest attack since truce") == [(1, "Deaths: 40")]
+    assert added("Drone attack hits Kuwait port", "Drone attack on Kuwait port kills three ahead of Doha talks this week") == [(1, "Deaths: 3")]
+    assert added("Drone attack hits Kuwait port", "Second attack in a week on Kuwait port kills three")[0][1] in {"Deaths: 3", "Another attack"}
+    assert added("Israeli strikes hit Gaza", "At least 57 Palestinians killed since Eisenkot took office", "Israeli strike in Gaza kills two") == [(2, "Deaths: 2")], "a total hides no first toll"
 
 
 def test_only_what_is_denied_is_no_step():
