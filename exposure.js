@@ -43,14 +43,17 @@
   function load() {
     if (loading) return loading;
     loading = Promise.allSettled([siteJson("data/desk.json", 60000), siteJson("data/feed.json", 60000)]).then(([d, f]) => {
-      desk = d.status === "fulfilled" ? d.value : desk;
+      desk = d.status === "fulfilled" ? d.value : null;
       feed = f.status === "fulfilled" ? f.value : feed;
       loadError = !desk?.cols;
     }).finally(() => { loading = null; });
     return loading;
   }
   const col = (name) => desk?.cols?.[name] || [];
-  const scorecard = () => col("scorecards")[0]?.[1] || null;
+  function scorecard() {
+    const cards = col("scorecards");
+    return MenaCountryRisk.validRelease(Array.isArray(cards) && cards.find(row => row?.[0] === "latest")?.[1]);
+  }
   const profiles = () => Object.fromEntries(col("profiles").map(([id, p]) => [id, p]));
   const scenarioSets = () => col("scenarios").map(([id, s]) => ({id, ...s}));
 
@@ -95,7 +98,6 @@
   }
   function countryTable(cs, sc, profs) {
     const hasHistory=cs.some(c=>MenaCountryRisk.change(sc,c));
-    const trendWord={up:"Risk rising",down:"Risk easing",flat:"No change"};
     const rows = cs.map(c => {
       const p = profs[c.id], now = MenaCountryRisk.score(sc,c), d = MenaCountryRisk.change(sc,c);
       const dTxt = d == null ? `<span class="mute" title="Needs at least two dated observations">n/a</span>`
@@ -106,11 +108,11 @@
       const dimTxt = MenaCountryRisk.dimensions(sc).map(k => num(c[k]) == null ? "" : `<span class="ex-dim" title="${MenaCountryRisk.label(c[k])}">${esc(MenaCountryRisk.names[k]||k)} <b>${esc(c[k])}</b></span>`).join("");
       return `<tr><th scope="row"><a href="#scorecards/${esc(c.id)}">${esc(c.name)}</a></th>
         <td class="n" title="${MenaCountryRisk.label(now)}">${now == null ? "n/a" : now.toFixed(1)}</td>${hasHistory?`<td class="ex-change">${dTxt}</td>`:""}
-        ${hasHistory ? "" : `<td class="ex-trend">${esc(trendWord[c.trend] || "Not assessed")}</td>`}<td class="dims"><div class="ex-dims">${dimTxt}</div></td>
+        <td class="dims"><div class="ex-dims">${dimTxt}</div></td>
         <td class="ex-detail">${expTxt.map(([k, v]) => `<div><b>${esc((CHOKES.find(x => x[0] === k) || EXPOSURE_OTHER.find(x => x[0] === k) || [k, k])[1])}</b> ${v ? esc(v) : '<span class="mute">Not covered in the profile</span>'}</div>`).join("")}</td></tr>`;
     }).join("");
     return `<section class="ex-sec" data-desk="scores" data-prov="automated"><h3>Selected countries: scores and exposure ${prov(sc?.asOf, "scores")}</h3>
-      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score / 10</th>${hasHistory?"<th>Change</th>":"<th>Trend</th>"}<th>Dimensions, each / 10</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+      <div class="ex-scroll"><table class="ex-table"><thead><tr><th>Country</th><th class="n">Score / 10</th>${hasHistory?"<th>Change</th>":""}<th>Dimensions, each / 10</th><th>Exposure</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
   }
   function caseDelta(set, c) {
     const base=previous(set,row=>row.p?.[c.id]);
@@ -196,8 +198,9 @@
     if (!sc?.countries?.length) { mount.innerHTML = `<div class="ex" data-ex-root><p class="mute">${loadError ? "Risk data unavailable, so exposure cannot be computed." : "No country scorecard available."}</p></div>`; return; }
     const profs = profiles();
     const all = sc.countries;
-    sel.countries = sel.countries.filter(id => all.some(c => c.id === id));
-    const chosen = sel.countries.map(id => all.find(c => c.id === id));
+    // Keep missing selections so they return after the next complete assessment.
+    const chosen = sel.countries.map(id => all.find(c => c.id === id)).filter(Boolean);
+    const missing = sel.countries.filter(id => !all.some(c => c.id === id));
     const w = watchlist(), wc = (w.countries || []).map(c => String(c).toUpperCase()).filter(id => all.some(c => c.id === id));
     const body = chosen.length ? countryTable(chosen, sc, profs) + scenarioSection(chosen, profs) + eventSection(chosen, profs) + triggerSection(chosen, profs)
       : `<p class="mute ex-empty">Select one or more countries${wc.length ? ", or use your watchlist," : ""} to see exposure.</p>`;
@@ -205,11 +208,12 @@
       <div class="ex-filters"><div class="ex-head"><h2 class="watch-sr">Selection</h2><p class="ex-scope" role="status"><b>Showing</b> ${chosen.length ? esc(chosen.map(c => c.name).join(", ")) : "no countries"} · ${sel.sectors.length ? esc(sel.sectors.join(", ")) : "all sectors"} · ${sel.chokes.length ? esc(CHOKES.filter(c => sel.chokes.includes(c[0])).map(c => c[1]).join(" and ")) + " exposure" : "no chokepoint selected"}</p>
         <button type="button" class="ex-chip" data-ex-act="gcc">GCC</button>
         <button type="button" class="ex-chip" data-ex-act="watch"${wc.length ? "" : " disabled"} title="${wc.length ? "Replace the selection with your watchlist countries" : "Your watchlist has no countries"}">Use my watchlist</button>
-        <button type="button" class="ex-chip" data-ex-act="clear"${chosen.length ? "" : " disabled"}>Clear</button></div>
+        <button type="button" class="ex-chip" data-ex-act="clear"${sel.countries.length ? "" : " disabled"}>Clear</button></div>
       ${chips("Countries", "countries", all.map(c => [c.id, c.name]), sel.countries)}
       ${chips("Sectors", "sectors", SECTORS.map(s => [s, s]), sel.sectors)}
       ${chips("Chokepoints", "chokes", CHOKES, sel.chokes)}
       <p class="ex-note">Countries set the score table, the wire and the dated triggers. Sectors set which scenario impacts are listed. Chokepoints add that route to the exposure column.</p></div>
+      ${missing.length ? `<p class="ex-note" role="status">Risk scores unavailable for ${esc(missing.join(", "))}.</p>` : ""}
       ${body}</div>`;
   }
   function onClick(e) {

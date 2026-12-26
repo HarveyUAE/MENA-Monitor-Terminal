@@ -289,8 +289,10 @@
   function riskScores(release) {
     const out = {};
     for (const c of release.countries) {
-      const score = window.menaRiskScore(release,c);
-      out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score, band:MenaCountryRisk.band(score), id:c.id, trend:c.trend, note:c.note, name:c.name, grade:c.evidenceGrade,
+      const score = MenaCountryRisk.score(release,c);
+      const move = MenaCountryRisk.change(release,c);
+      const trend = move ? (move.delta > 0 ? "+" : "") + move.delta.toFixed(1) + " since " + move.since : "No prior assessment";
+      out[c.name === "UAE" ? "United Arab Emirates" : c.name] = {score, band:MenaCountryRisk.band(score), id:c.id, trend, note:c.note, name:c.name, grade:c.evidenceGrade,
         ...Object.fromEntries(MenaCountryRisk.dimensions(release).map(k=>[k,c[k]])), asOf:release.asOf || ""};
     }
     return out;
@@ -464,7 +466,7 @@
   async function loadCore() {
     const [feed, situation, desk, geo, cables] = await Promise.allSettled([
       siteJson("data/feed.json"), siteJson("data/situation.json"), siteJson("data/desk.json"),
-      data.risk ? null : siteJson("mena-geo.json"), data.cables ? null : siteJson("data/layers/cables.geojson"),
+      data.geo ? null : siteJson("mena-geo.json"), data.cables ? null : siteJson("data/layers/cables.geojson"),
     ]);
     if (feed.status === "fulfilled" && Array.isArray(feed.value?.items)) {
       const previous = new Set(data.wire.map(i => i.id));
@@ -497,14 +499,18 @@
       });
       data.loaded.maritime = situation.value.checkedAt;
     } else data.errors.maritime = true;
-    const scorecards = desk.status === "fulfilled" && desk.value?.cols?.scorecards;
-    const scorecard = Array.isArray(scorecards) && scorecards.find(([id]) => id === "latest")?.[1];
-    const assessedAt = Date.parse(scorecard?.asOf);
-    if (Array.isArray(scorecard?.countries) && scorecard.countries.length) {
-      if (!data.scoresAsOf || assessedAt >= Date.parse(data.scoresAsOf)) {
-        data.scores = riskScores(scorecard);
-        data.scoresAsOf = scorecard.asOf;
-      }
+    // A successful refresh replaces the entire layer, even when no usable scores remain.
+    // A failed request may retain the previously dated snapshot with a warning.
+    if (desk.status === "fulfilled" && desk.value != null) {
+      const cards = desk.value?.cols?.scorecards;
+      const latest = Array.isArray(cards) && cards.find(row => row?.[0] === "latest")?.[1];
+      const release = MenaCountryRisk.validRelease(latest);
+      const next = release ? riskScores(release) : null;
+      if (popup?.getElement()?.querySelector(".mp-score") && JSON.stringify(next) !== JSON.stringify(data.scores)) popup.remove();
+      data.scores = next;
+      data.scoresAsOf = release?.asOf || "";
+      if (!release) data.errors.risk = true;
+      data.risk = {type:"FeatureCollection", features:[]};
     } else data.errors.risk = true;
     if (geo.status === "fulfilled" && geo.value) data.geo = geo.value;
     if (cables.status === "fulfilled" && cables.value) data.cables = cables.value;

@@ -41,14 +41,24 @@ test("a wire edition keeps the latest available desk assessment and its own date
   assert.equal(model.updates[0].text,title);
   assert.deepEqual(model.implication,{text:"Possible policy response",date:yesterday,href:"#brief/"+yesterday});
 });
-test("risk moves compare the last two distinct releases and exclude missing observations",()=>{
+test("risk moves use the current weighted card, comparing displayed tenths to valid earlier assessments",()=>{
   const {riskMoves}=globalThis.MenaTodayHub.pure;
-  const s={countries:["A","B","C"].map(id=>({id,name:id})),history:[
-    {d:"2026-02-10",o:{A:4.1,B:6,C:null}},{d:"2026-02-01",o:{A:4,B:6.5,C:5}}
-  ]};
-  assert.deepEqual(riskMoves(s).moves.map(m=>[m.id,m.delta]),[["B",-.5],["A",.1]]);
+  const weights={political:.2,security:.2,macro:.15,fx:.15,energy:.1,credit:.2};
+  const dims=Object.keys(weights);
+  const card=(id,point)=>({id,name:id,...Object.fromEntries(dims.map(k=>[k,point]))});
+  const s={asOf:"2026-02-10T09:00:00Z",dims,weights,
+    countries:[{...card("AE",4),fx:5},card("BH",6),{...card("EG",5),credit:null}],history:[
+      {d:"2026-02-10",o:{AE:4.15,BH:6,EG:8}},{d:"2026-02-01",o:{AE:4.14,BH:6.5,EG:5}},
+      {d:"2026-02-12",o:{AE:10,BH:9}}
+    ]};
+  const result=riskMoves(s);
+  assert.deepEqual(result.moves.map(m=>[m.id,m.delta]),[["BH",-.5],["AE",.1]]);
+  assert.equal(result.from,"2026-02-01");
   assert.equal(riskMoves(null),null);
   assert.equal(riskMoves({...s,history:s.history.slice(0,1)}),null);
+  const mixed=riskMoves({...s,history:[...s.history,{d:"2026-02-05",o:{BH:6.9}}]});
+  assert.equal(mixed.from,null);
+  assert.deepEqual(mixed.moves.map(m=>m.since),["2026-02-05","2026-02-01"]);
 });
 test("briefing separates publisher from the status of the underlying claim",()=>{
   const row={type:"wire",severity:4,title:"Reported incident",publisher:"Local desk"};

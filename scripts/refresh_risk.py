@@ -12,13 +12,15 @@ import facts
 import theatre_levels as levels
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
-from fetch_feeds import mentions_held, held_news_urls, news_url_allowed, sports_feature, tag_geo
+from digest_quality import digest_eligible
+from fetch_feeds import (mentions_held, held_news_urls, moderation_url, news_url_allowed,
+                         severity_of, sports_feature, tag_geo)
 from scenario_shadow import evidence_for, resolution_rules, signpost_direction
 from theatre_merge import retire
-from sync_desk import _parse_ts, record_level_history, stamp_level_changes
+from sync_desk import PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _parse_ts, record_level_history, stamp_level_changes
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-COUNTRIES = set("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".split())
+COUNTRIES = SCORE_COUNTRIES
 DIMS = ("political", "security", "macro", "fx", "energy", "credit")
 PROFILE_INTERVAL = timedelta(days=7)
 PROFILE_RETRY = timedelta(hours=6)
@@ -57,7 +59,133 @@ def source(row):
     return {k: row[k] for k in ("title", "url", "publisher", "publishedAt")}
 
 
-def country_reports(feed, archive, now, holds):
+SCORE_SELECTION = "country-diverse-v1"
+SCORE_LIMIT = 12
+DRAFT_AGE = timedelta(hours=6)
+# These terms are retrieval hints and a conservative topic check for moves.
+# They do not establish the truth of a claim or the direction of a score.
+SCORE_TERMS = {key: re.compile(r"\b(?:" + pattern + r")\b", re.I) for key, pattern in {
+    "credit": r"debt|defaults?|sovereign|bonds?|[et]-bonds?|treasur(?:y|ies)|t-bills?|yields?|credit|borrowing|refinanc\w*|fiscal|financing|repay\w*|ratings?|moody.s|fitch",
+    "fx": r"fx|forex|foreign (?:exchange|reserves)|exchange rates?|currenc\w*|devalu\w*|peg\w*|capital controls?|dollar shortage|reserves of foreign currency",
+    "macro": r"gdp|(?:dis)?inflation\w*|interest rates?|rate (?:hike|rise|cut)s?|central bank|economic\w*|economy|budget|recession|growth|unemployment|trade deficit|exports?|imports?|imf",
+    "energy": r"energy|crude|oil|gas|lng|fuel|refiner\w*|pipeline\w*|opec\w*|power (?:plant|station|grid)s?|electricity|petroleum|tankers?|blackouts?",
+    "security": r"secur\w*|attacks?|strikes?|struck|missiles?|drones?|kill\w*|killed|violence|clashes|bomb\w*|war|milit\w*|airstrikes?|fighting|ceasefire|intercept\w*|escalat\w*|terror\w*|insurg\w*|hostilities",
+    "political": r"politic\w*|regime|government|coalition|cabinet|parliament\w*|presiden\w*|election\w*|protests?|leadership|minister|coup|governance|resign\w*|dissolv\w*",
+    "policyRate": r"interest rate (?:rise|cut|hike|decision)|central bank|policy rate",
+    "shipping": r"shipping|tankers?|vessels?|freight|maritime|transits?|ports?|blockade|strait|canal",
+    "sanctions": r"sanctions?|embargo\w*|blacklist\w*",
+}.items()}
+
+
+def score_topics(text):
+    return [key for key, pattern in SCORE_TERMS.items() if pattern.search(text)]
+
+
+def export_state(row):
+    title = row["title"].lower()
+    if "energy" not in row["topics"] or "export" not in title:
+        return ""
+    if re.search(r"resume|continu|restart|restor|recover", title):
+        return "resumption"
+    return "interruption" if re.search(r"halt|stop|suspend|disrupt|shut", title) else ""
+
+
+def score_reports(feed, archive, now, holds, selection):
+    """Choose score inputs separately from profile coverage, independent of feed ordering."""
+    blocked = {key for e in feed.get("events", []) if e.get("digestEligible") is False
+               for key in (e.get("key"), e.get("eventId")) if key}
+    pools = {key: [] for key in COUNTRIES}
+    for row in feed["items"] + archive["items"]:
+        title, url = row.get("title") or "", row.get("url") or ""
+        stamp = parse_time(row.get("publishedAt") or row.get("t"))
+        seen = parse_time(row.get("firstSeenAt"))
+        if (not stamp or not now - timedelta(days=7) <= stamp <= now or (seen and seen > now)
+                or row.get("digestEligible") is False or row.get("eventKey") in blocked or row.get("eventId") in blocked
+                or not levels.strong(row) or not digest_eligible(row) or not url.startswith("https://")
+                or not news_url_allowed(row, holds) or sports_feature(title) or not row.get("source")):
+            continue
+        countries = [k for k in tag_geo(title)[0] if k in COUNTRIES]
+        if not countries:
+            continue
+        canonical = moderation_url(url).split("#")[0]
+        if not canonical:
+            continue
+        topics = score_topics(title)
+        if row.get("tag") in ("Shipping", "Sanctions", "Energy") and row["tag"].lower() not in topics:
+            topics.append(row["tag"].lower())
+        severity = row.get("severity")
+        if type(severity) is not int or not 1 <= severity <= 5:
+            severity = severity_of(title, row.get("summary") or "", label=row.get("label") or "", gr=row.get("grade"))
+        item = dict(title=title, url=url, publisher=row["source"], origin=row.get("reportingOrigin") or row["source"],
+                    publishedAt=iso(stamp), note=tidy(row.get("summary"), 400), topics=topics, severity=severity,
+                    official=row.get("label") == "official", grade=row["grade"])
+        # Prefer a dated direct report over a recycled wire copy of the same event.
+        event = row.get("eventKey") or row.get("eventId") or row.get("story") or canonical
+        order = (not item["official"], row.get("label") == "aggregator", row["grade"], not item["note"],
+                 -stamp.timestamp(), canonical, title, url)
+        for country in countries:
+            pools[country].append((order, event, canonical, item))
+
+    groups = {}
+    for country, pool in pools.items():
+        eligible, seen = [], set()
+        for _, event, url, item in sorted(pool, key=lambda r: (r[0], r[1], r[3]["publisher"])):
+            keys = {("event", event, export_state(item)), ("url", url), ("title", " ".join(item["title"].casefold().split()))}
+            if seen.isdisjoint(keys):
+                eligible.append(item)
+                seen.update(keys)
+        groups[country], selection[country] = select_score_reports(eligible, now)
+    return groups
+
+
+def select_score_reports(eligible, now):
+    """Protect up to three recent severe events, then direct records and distinct risk channels."""
+    selected, covered, origins = [], set(), {}
+    recent = iso(now - timedelta(hours=48))
+    remaining = list(eligible)
+
+    def severe(r):
+        return r["publishedAt"] >= recent and r["severity"] >= 4
+
+    def take(candidates):
+        if not candidates or len(selected) >= SCORE_LIMIT:
+            return
+        # Within each pass prefer new origins, concrete risks, direct records and newer reports.
+        def rank(row):
+            return (-origins.get(row["origin"].casefold(), 0), bool(row["topics"]), row["official"],
+                    row["publishedAt"] >= recent, row["severity"], row["publishedAt"])
+        best = max(candidates, key=rank)
+        selected.append(dict(best, id=len(selected) + 1))
+        remaining.remove(best)
+        covered.update(best["topics"])
+        origin = best["origin"].casefold()
+        origins[origin] = origins.get(origin, 0) + 1
+
+    for row in sorted((r for r in eligible if severe(r)), key=lambda r: (r["severity"], r["publishedAt"]), reverse=True)[:3]:
+        take([row])
+    for _ in range(2):
+        take([r for r in remaining if r["official"]])
+    # Preserve an export interruption and a continuation/restoration report together.
+    # They can cover different terminals or times, so keep both as separate claims.
+    for state in ("interruption", "resumption"):
+        exports = [r for r in eligible if export_state(r) == state]
+        if exports:
+            latest = max(exports, key=lambda r: r["publishedAt"])
+            if latest in remaining:
+                take([latest])
+    for topic in ("credit", "fx", "policyRate", "macro", "shipping", "energy", "sanctions", "security", "political"):
+        if topic not in covered:
+            take([r for r in remaining if topic in r["topics"]])
+    while remaining and len(selected) < SCORE_LIMIT:
+        take(remaining)
+    return selected, dict(method=SCORE_SELECTION, asOf=iso(now), eligible=len(eligible), selected=len(selected),
+                          omitted=len(remaining), origins=len(origins), official=sum(r["official"] for r in selected),
+                          recentSevere=sum(severe(r) for r in selected), topics=sorted(covered))
+
+
+def country_reports(feed, archive, now, holds, selection=None):
+    if selection is not None:
+        return score_reports(feed, archive, now, holds, selection)
     groups = {key: [] for key in COUNTRIES}
     seen = {key: set() for key in COUNTRIES}
     for row in feed["items"] + archive["items"]:
@@ -86,7 +214,10 @@ Keep prior structural values unless new evidence directly supports a change. Men
 foreign incidents or lack of reporting do not justify a change. Changes are limited to one point per
 dimension per review. Use integer scores from 1 to 10. Explain the main risk or why to hold in one
 short sentence, without numbers. Cite relevant local report IDs even for holds when available.
-Use changes only for changed dimensions, with a short, specific reason and the local report ID.
+Use changes only for changed dimensions. State the country-specific consequence and the risk channel in
+one short sentence, supported by the single cited local report ID. Topic tags are retrieval hints only.
+Do not score claims of attacks as confirmed outcomes. Distinguish a country speaking about a foreign event
+from a domestic impact. Never cite an unrelated report to justify a hold.
 For no changes use an empty object. Under holds, give every dimension you did not change one short sentence of
 at most 200 characters, in your own words, on why its score stands now, with the report ID that supports it
 (leave ref out when no report does, and then write no numbers). Return exactly this shape for all supplied
@@ -122,6 +253,31 @@ def dimension_evidence(card):
     return evidence
 
 
+# Wire tags include transnational entities and geographic associations such as
+# the Nile. Require a separate explicit country, demonym or domestic place.
+DIRECT = {code: re.compile(r"\b(?:" + terms + r")\b", re.I) for code, terms in {
+    "AE": "UAE|United Arab Emirates|Emirati|Abu Dhabi|Dubai|Sharjah", "SA": "Saudi|Saudi Arabia|Riyadh|Jeddah",
+    "QA": "Qatar|Qatari|Doha", "KW": "Kuwait|Kuwaiti", "OM": "Oman|Omani|Muscat", "BH": "Bahrain|Bahraini|Manama",
+    "EG": "Egypt|Egyptian|Cairo|Suez Canal", "IQ": "Iraq|Iraqi|Baghdad|Basra|Erbil",
+    "JO": "Jordan|Jordanian|Amman", "IR": "Iran|Iranian|Tehran", "IL": "Israel|Israeli|Tel Aviv",
+    "TR": "Turkey|Türkiye|Turkish|Ankara|Istanbul", "LB": "Lebanon|Lebanese|Beirut",
+    "SD": "Sudan|Sudanese|Khartoum|Darfur", "YE": "Yemen|Yemeni|Sana.a|Aden", "SY": "Syria|Syrian|Damascus",
+    "LY": "Libya|Libyan|Benghazi", "TN": "Tunisia|Tunisian|Tunis", "DZ": "Algeria|Algerian|Algiers",
+    "MA": "Morocco|Moroccan|Rabat|Casablanca",
+}.items()}
+
+
+def dimension_match(dim, row, reason, country):
+    """Necessary topic overlap, not semantic verification. Retain the prior score when uncertain."""
+    text = row["title"] + " " + row.get("note", "")
+    if country and (country not in DIRECT or not DIRECT[country].search(row["title"])):
+        return False
+    if re.search(r"\b(?:condemn[sed]*|denounces?|expresses solidarity|claims?|alleges?)\b", row["title"], re.I):
+        return False
+    terms = SCORE_TERMS[dim]
+    return bool(terms.search(text) and terms.search(reason))
+
+
 def update_country(card, opinion, rows, prior_date, review_day=None):
     if not isinstance(opinion, dict) or not isinstance(opinion.get("changes"), dict):
         raise DraftError("Incomplete country response")
@@ -131,11 +287,14 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
     if not note:
         raise DraftError("Missing country assessment")
     evidence = dimension_evidence(card)
+    for dim, entry in evidence.items():
+        entry["before"] = entry["after"] = card.get(dim)
     card.setdefault("basisDates", {d: prior_date for d in DIMS})
 
     def record(dim, row):
         entry = evidence[dim]
         entry["status"] = "cited" if row else "uncited"
+        entry["after"] = card[dim]
         if review_day:
             entry["reviewedOn"] = review_day
         else:
@@ -159,7 +318,8 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
         row = available.get(ref) if type(ref) is int else None
         reason = tidy(proposal.get("why"), 300)
         if not (row and reason and type(value) is int and 1 <= value <= 10
-                and abs(value-card[dim]) == 1 and levels.grounded(reason, [row])):
+                and abs(value-card[dim]) == 1 and levels.grounded(reason, [row])
+                and (not card.get("id") or dimension_match(dim, row, reason, card["id"]))):
             continue
         card[dim] = value
         card["why"][dim] = reason
@@ -175,6 +335,8 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
             continue
         row = available.get(ref_id(hold.get("ref")))
         reason = tidy(hold.get("why"), 220)
+        if row and card.get("id") and not dimension_match(dim, row, reason, card["id"]):
+            continue
         if not (reason and levels.grounded(reason, [row] if row else [])):
             continue
         card["why"][dim] = reason
@@ -194,19 +356,62 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
     return bool(refs)
 
 
-def countries(old, reports, models, now, kept=None):
+def score_baseline(cards):
+    return {c["id"]: {dim: c[dim] for dim in DIMS} for c in cards}
+
+
+def country_draft_valid(kept, schema, reports, now):
+    """A resumed batch must still have all its cited sources in the same country's live selection."""
+    if (not isinstance(kept, dict) or kept.get("schema") != schema
+            or not isinstance(kept.get("cards"), dict) or not isinstance(kept.get("used"), list)):
+        return False
+    stamp = parse_time(kept.get("startedAt"))
+    if not stamp or not timedelta(0) <= now - stamp <= DRAFT_AGE:
+        return False
+    for key, item in kept["cards"].items():
+        if not isinstance(item, dict) or not isinstance(item.get("card"), dict):
+            return False
+        card = item["card"]
+        if (key not in COUNTRIES or card.get("id") != key or not isinstance(card.get("dimensionEvidence"), dict)
+                or set(card["dimensionEvidence"]) != set(DIMS)):
+            return False
+        available = [source(r) for r in reports[key]]
+        if not isinstance(card.get("reviewSources"), list) or any(ref not in available for ref in card["reviewSources"]):
+            return False
+        count = 0
+        for dim in DIMS:
+            prior = schema["prior"][key][dim]
+            entry = card["dimensionEvidence"][dim]
+            if (not isinstance(entry, dict) or type(card.get(dim)) is not int or not 1 <= card[dim] <= 10 or abs(prior - card[dim]) > 1
+                    or entry.get("before") != prior or entry.get("after") != card[dim]
+                    or (prior != card[dim] and entry.get("status") != "cited")
+                    or (entry.get("status") == "cited" and entry.get("lastSource") not in card["reviewSources"])):
+                return False
+            count += entry.get("status") == "cited"
+        if card.get("evidenceCoverage") != {"cited": count, "total": len(DIMS)}:
+            return False
+    return True
+
+
+def countries(old, reports, models, now, kept=None, selection=None):
     """Review all 20 countries, five to a call. They are published together, so when the model stops answering, the
     batches already reviewed go into ``NoReply.kept`` and come back as ``kept`` on the next run."""
     out = deepcopy(old)
-    kept = deepcopy(kept) if (kept or {}).get("asOf") == old["asOf"] else {"asOf": old["asOf"], "cards": {}, "used": []}
     cards = out["countries"]
     if len(cards) != 20 or {c["id"] for c in cards} != COUNTRIES:
         raise DraftError("Incomplete scorecard baseline")
+    weights = out["weights"]
+    if (set(weights) != set(DIMS) or len(out.get("dims", DIMS)) != len(DIMS) or set(out.get("dims", DIMS)) != set(DIMS)
+            or ("dims" in out and weights != PUBLISHED_WEIGHTS)
+            or any(type(w) not in (float, int) or not 0 < w <= 1 for w in weights.values())
+            or abs(sum(weights.values()) - 1) > 1e-9
+            or any(type(c.get(d)) is not int or not 1 <= c[d] <= 10 for c in cards for d in DIMS)):
+        raise DraftError("Invalid country score schema")
+    schema = dict(method=SCORE_SELECTION, asOf=old["asOf"], weights=weights, prior=score_baseline(cards),
+                  anchors=out["anchors"])
+    kept = deepcopy(kept) if country_draft_valid(kept, schema, reports, now) else {
+        "schema": schema, "asOf": old["asOf"], "startedAt": iso(now), "cards": {}, "used": []}
     done, used = kept["cards"], kept["used"]
-    # Do not mix batches generated before and after dimension-level attribution.
-    if any("dimensionEvidence" not in item["card"] for item in done.values()):
-        done.clear()
-        used.clear()
     for start in range(0, len(cards), 5):
         batch = cards[start:start+5]
         if all(c["id"] in done for c in batch):
@@ -219,26 +424,33 @@ def countries(old, reports, models, now, kept=None):
         opinions = extract_json(text)["countries"]
         reviewed = {}
         for c in batch:
-            before = sum(c[d]*out["weights"][d] for d in DIMS)
-            cited = update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
-            after = sum(c[d]*out["weights"][d] for d in DIMS)
+            before = round(sum(c[d]*out["weights"][d] for d in DIMS), 8)
+            update_country(c, opinions.get(c["id"]), reports[c["id"]], old["asOf"], iso(now)[:10])
+            if selection:
+                c["selection"] = selection[c["id"]]
+            after = round(sum(c[d]*out["weights"][d] for d in DIMS), 8)
             c["trend"] = "up" if after > before else "down" if after < before else "flat"
-            reviewed[c["id"]] = {"card": deepcopy(c), "cited": cited, "total": round(after, 2)}
+            reviewed[c["id"]] = {"card": deepcopy(c)}
         done.update(reviewed)
         used.append(model)
     cards[:] = [done[c["id"]]["card"] for c in cards]
-    supported, totals = sum(row["cited"] for row in done.values()), {key: row["total"] for key, row in done.items()}
-    if supported < 15:
+    supported = sum(bool(c["reviewSources"]) for c in cards)
+    totals = {c["id"]: round(sum(c[d] * weights[d] for d in DIMS), 2) for c in cards}
+    directly_cited = sum(c["evidenceCoverage"]["cited"] > 0 for c in cards)
+    if supported < 15 or (selection and directly_cited < 15):
         raise DraftError("Insufficient country evidence")
     day = iso(now)[:10]
     out.pop("confidence", None)
+    out["evidenceCoverage"] = dict(countriesWithReports=supported, countriesWithCitations=directly_cited,
+                                   cited=sum(c["evidenceCoverage"]["cited"] for c in cards), total=len(cards)*len(DIMS))
     out.update(asOf=iso(now),
                method="Automated review every five days of six weighted dimensions. Each move requires a dated source and is limited to one point. Coverage counts dimensions cited in this review. Earlier sources are historical context.",
                review={"by": ", ".join(dict.fromkeys(used)), "date": day, "status": "Automated, no human review"})
-    out["history"] = [*old.get("history", [])[-51:], {"d": day, "o": totals}]
+    out["history"] = [*[h for h in old.get("history", []) if h.get("d") != day][-51:],
+                      {"d": day, "o": totals, "dimensions": score_baseline(cards), "weights": dict(weights)}]
     moves = sum(len(c["revisedDimensions"]) for c in cards)
     out["changes"] = [*old.get("changes", [])[-51:], {"d": day, "text":
-        f"Reviewed 20 economies. {supported} with cited reports. {moves} dimension changes."}]
+        f"At publication, reviewed 20 economies. {supported} with reports, {directly_cited} with dimension citations. {moves} dimension changes."}]
     return out
 
 
@@ -1070,6 +1282,8 @@ def refresh(data, models, now, holds):
     drafts = doc.get("reviewDrafts") if isinstance(doc.get("reviewDrafts"), dict) else {}
     if mentions_held(drafts, holds):
         drafts = {}
+        doc.pop("reviewDrafts", None)
+        write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
 
     def set_aside(kind, kept=None):
         """Let the other reviews run for the next hour, and save what this one finished."""
@@ -1115,7 +1329,9 @@ def refresh(data, models, now, holds):
                 with strongest(models):
                     new = regional(snap, evidence, models, now, store)
             elif kind == "countries":
-                new = countries(score, country_reports(feed, archive, now, holds), models, now, drafts.get(kind))
+                selection = {}
+                reports = country_reports(feed, archive, now, holds, selection)
+                new = countries(score, reports, models, now, drafts.get(kind), selection)
             elif kind == "profiles":
                 new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
             elif kind == "scenario_text":
@@ -1163,6 +1379,8 @@ def refresh(data, models, now, holds):
             write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
             print(f"Published {kind} review at {iso(now)}")
             continue
+        if kind == "countries":
+            baseline.pop("confidence", None)
         baseline.update(new)
         if kind == "regional":
             if levels.snapshot_of(prior).get("levelsMethod") == levels.METHOD:

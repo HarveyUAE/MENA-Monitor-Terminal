@@ -62,7 +62,7 @@ def _merge_rows(old_rows, new_rows, envelope_newer, accept=None, *, clock=_newer
     merged = dict(old_rows)
     for key, row in new_rows:
         old = merged.get(key)
-        if old is None or (clock(old, row, envelope_newer) and (accept is None or accept(old, row))):
+        if (old is None or clock(old, row, envelope_newer)) and (accept is None or accept(old or {}, row)):
             merged[key] = row
     return [[key, row] for key, row in merged.items()]
 
@@ -78,15 +78,28 @@ def _brief_newer(current, incoming, envelope_newer):
     return bool(new and not old) or (old == new and envelope_newer)
 
 
+PUBLISHED_WEIGHTS = dict(political=.20, security=.20, macro=.15, fx=.15, energy=.10, credit=.20)
+SCORE_COUNTRIES = frozenset("AE SA QA KW OM BH EG IQ JO IR IL TR LB SD YE SY LY TN DZ MA".split())
+
+
 def _complete_scorecard(old, new):
-    """Preserve a comparable release when a refresh submits only some countries."""
-    old_ids = {row["id"] for row in old.get("countries", [])}
-    new_ids = {row["id"] for row in new.get("countries", [])}
-    missing = old_ids - new_ids
-    if missing:
-        print(f"::warning::Incomplete scorecard for {new.get('asOf')}. Keeping {old.get('asOf')}. "
-              f"Missing {len(missing)} countries: {', '.join(sorted(missing))}")
-    return not missing
+    """Protect published scores against partial, duplicate and incompatible releases."""
+    cards = new.get("countries")
+    if not isinstance(cards, list) or not cards:
+        return False
+    ids = {c["id"] for c in cards if isinstance(c, dict) and isinstance(c.get("id"), str) and c["id"].strip()}
+    if len(ids) != len(cards):
+        return False
+    # Old country directories carried IDs only. Never let that fallback replace a score model.
+    if any(k in row for row in (old, new) for k in ("dims", "weights")):
+        dims = new.get("dims")
+        if (not isinstance(dims, list) or len(dims) != len(PUBLISHED_WEIGHTS)
+                or not all(isinstance(k, str) for k in dims) or set(dims) != PUBLISHED_WEIGHTS.keys()
+                or new.get("weights") != PUBLISHED_WEIGHTS or ids != SCORE_COUNTRIES):
+            return False
+        return all(type(c.get(k)) is int and 1 <= c[k] <= 10 for c in cards for k in dims)
+    old_ids = {row["id"] for row in old.get("countries", []) if isinstance(row, dict) and isinstance(row.get("id"), str)}
+    return old_ids <= ids and all(set(c) == {"id"} for c in cards)
 
 
 def _merge_context(old, new, envelope_newer):
@@ -268,6 +281,9 @@ def apply_holds(doc, holds):
     cols = _cols(doc)
     if not holds:
         return removed
+    if mentions_held(doc.get("reviewDrafts"), holds):
+        doc.pop("reviewDrafts")
+        removed += 1
     for _, snap in _rows(cols.get("snapshot")):
         for row in (snap.get("theatres") or {}).values():
             if mentions_held(row.get("refs"), holds):
@@ -300,6 +316,11 @@ def apply_holds(doc, holds):
             if evidence:
                 card["evidenceCoverage"] = {"cited": sum(e["status"] == "cited" for e in evidence.values()),
                                             "total": len(evidence)}
+        if scores.get("evidenceCoverage"):
+            cards = scores.get("countries", [])
+            cited = [c.get("evidenceCoverage", {}).get("cited", 0) for c in cards]
+            scores["evidenceCoverage"].update(countriesWithReports=sum(bool(c.get("reviewSources")) for c in cards),
+                                              countriesWithCitations=sum(bool(n) for n in cited), cited=sum(cited))
     for _, snap in _rows(cols.get("snapshot")):
         for point in (snap.get("chokepoints") or {}).values() if isinstance(snap.get("chokepoints"), dict) else ():
             facts = point.get("criteria") if isinstance(point, dict) else None
@@ -486,6 +507,7 @@ def main():
         enforce_holds_on_main(holds)
         return 0
     if not os.path.exists(MAIN_PATH):
+        cand = merge_desk({}, cand)
         apply_holds(retire(cand), holds)
         archive_old_briefs(cand, holds)
         write_json(MAIN_PATH, cand, separators=(",", ":"), newline=False)

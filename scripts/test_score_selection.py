@@ -1,0 +1,170 @@
+"""Score review, as distinct from the profile reader's chronological source pool."""
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import refresh_risk as risk
+
+NOW = datetime(2026, 12, 26, 12, tzinfo=timezone.utc)
+
+
+def report(i, title=None, **extra):
+    return dict(title=title or f"Iraq government meets minister from delegation {i}",
+                publishedAt=risk.iso(NOW - timedelta(minutes=i)), url=f"https://example.org/news/{i}",
+                source="Wire", label="regional", severity=1, grade="B2", eventKey=f"k{i}") | extra
+
+
+def choose(rows, archive=(), holds=(), events=()):
+    meta = {}
+    pool = risk.country_reports(dict(items=rows, events=events), dict(items=list(archive)), NOW, set(holds), meta)
+    return pool["IQ"], meta["IQ"]
+
+
+def test_reproducible_selection_protects_severe_official_and_omitted_channels():
+    rows = [report(i) for i in range(14)]
+    late = [report(15, "Iraq drone attack reported", severity=5),
+            report(16, "Iraq issues new economic forecast", label="official", source="IMF"),
+            report(17, "Iraq halts oil exports at Basra port", source="A"),
+            report(18, "Iraq oil exports continue after disruption", source="B"),
+            report(19, "Iraq currency depreciates", source="C"),
+            report(20, "Iraq debt rating cut", source="D")]
+    result, meta = choose(rows, late)
+    assert (result, meta) == choose(late[::-1], rows[::-1])
+    assert (meta["eligible"], meta["selected"], meta["omitted"]) == (20, 12, 8)
+    assert {r["url"] for r in late} <= {r["url"] for r in result}
+    assert result[0]["severity"] == 5 and meta["official"] == 1
+    assert [r["id"] for r in result] == list(range(1, 13))
+    profile = risk.country_reports({"items": rows}, {"items": late}, NOW, set())
+    assert [r["url"] for r in profile["IQ"]] == [r["url"] for r in rows[:12]]
+
+
+def test_eligibility_precedes_diversification_and_duplicate_removal():
+    rows = [report(1), report(2, eventKey="k1"), report(3, url=report(1)["url"]),
+            report(4, grade="C1"), report(5, label="partisan"), report(6, digestEligible=False),
+            report(7), report(8, firstSeenAt=risk.iso(NOW + timedelta(hours=1))),
+            report(9), report(10, label="analysis"), report(11, publishedAt="2026-12-10T12:00:00Z"),
+            report(12, publishedAt="2026-12-26T13:00:00Z"), report(13, title="Egypt issues new bonds")]
+    result, meta = choose(rows, holds=[report(7)["url"]], events=[dict(key="k9", digestEligible=False)])
+    assert meta["eligible"] == 1
+    assert result[0]["url"] == report(1)["url"]
+
+
+def test_direct_change_must_match_country_and_dimension():
+    for title, allowed in [("Egypt condemns a foreign attack", False), ("Iraq debt default", False),
+                           ("Egypt sovereign debt rating downgraded", True)]:
+        c = dict(id="EG", credit=4, why={})
+        proposed = dict(changes=dict(credit=dict(value=5, ref=1, why="Debt stress has intensified.")), note="News")
+        risk.update_country(c, proposed, [dict(report(1, title), id=1, publisher="Wire", note="")],
+                            "2026-12-20", "2026-12-26")
+        e = c["dimensionEvidence"]["credit"]
+        assert e["before"] == 4 and e["after"] == c["credit"] == (5 if allowed else 4)
+
+
+COUNTRY_NAMES = {"AE": "UAE", "SA": "Saudi Arabia", "QA": "Qatar", "KW": "Kuwait", "OM": "Oman", "BH": "Bahrain", "EG": "Egypt", "IQ": "Iraq", "JO": "Jordan", "IR": "Iran", "IL": "Israel", "TR": "Turkey", "LB": "Lebanon", "SD": "Sudan", "YE": "Yemen", "SY": "Syria", "LY": "Libya", "TN": "Tunisia", "DZ": "Algeria", "MA": "Morocco"}
+
+
+def batch():
+    cards = [dict(id=k, name=k, why={}, **dict.fromkeys(risk.DIMS, 4)) for k in sorted(risk.COUNTRIES)]
+    base = dict(countries=cards, weights=dict.fromkeys(risk.DIMS, 1/6), anchors={}, asOf="2026-12-15")
+    reports = {k: [dict(report(1, COUNTRY_NAMES[k]+" currency crisis"), publisher="Wire", id=1, note="")] for k in risk.COUNTRIES}
+    selection = {k: {"method": risk.SCORE_SELECTION} for k in risk.COUNTRIES}
+    reply = {"countries": {k: dict(note="Hold", refs=[1], changes={}, holds=dict(fx=dict(why="Currency stable.", ref=1)))
+                           for k in risk.COUNTRIES}}
+    return base, reports, selection, reply
+
+
+def test_general_references_cannot_replace_dimension_support():
+    base, reports, selection, reply = batch()
+    model = Mock()
+    model.complete.return_value = json.dumps(reply), "model"
+    out = risk.countries(base, reports, model, NOW, selection=selection)
+    assert out["history"][-1]["dimensions"]["AE"]["fx"] == 4
+    assert out["history"][-1]["weights"] == base["weights"]
+    assert out["evidenceCoverage"] == dict(countriesWithReports=20, countriesWithCitations=20, cited=20, total=120)
+    for k in sorted(risk.COUNTRIES)[:6]:
+        reply["countries"][k]["holds"] = {}
+    model.complete.return_value = json.dumps(reply), "model"
+    with pytest.raises(risk.DraftError, match="Insufficient country evidence"):
+        risk.countries(base, reports, model, NOW, selection=selection)
+
+
+def test_partial_batch_expires_and_rechecks_current_sources_and_scores():
+    base, reports, selection, reply = batch()
+    model = Mock()
+    model.complete.side_effect = [(json.dumps(reply), "model"), risk.NoReply("stopped")]
+    with pytest.raises(risk.NoReply) as stopped:
+        risk.countries(base, reports, model, NOW, selection=selection)
+    kept = stopped.value.kept
+    valid = lambda when: risk.country_draft_valid(kept, kept["schema"], reports, when)
+    assert valid(NOW) and not valid(NOW + timedelta(hours=7)) and not valid(NOW - timedelta(hours=1))
+    assert not risk.country_draft_valid(kept, {**kept["schema"], "method": "old"}, reports, NOW)
+    reports["AE"] = []
+    assert not valid(NOW)
+    base["weights"]["credit"] = 0.8
+    with pytest.raises(risk.DraftError, match="schema"):
+        risk.countries(base, reports, model, NOW, kept, selection)
+
+
+def test_published_score_cannot_silently_change_weight_shares():
+    base, reports, selection, _ = batch()
+    base["dims"] = list(risk.DIMS)
+    base["weights"] = {**risk.PUBLISHED_WEIGHTS, "credit": .10, "energy": .20}
+    with pytest.raises(risk.DraftError, match="schema"):
+        risk.countries(base, reports, Mock(), NOW, selection=selection)
+
+
+def test_merge_rejects_duplicate_wrong_model_and_invalid_first_release():
+    from copy import deepcopy
+    from sync_desk import merge_desk
+    release, *_ = batch()
+    release.update(dims=list(risk.DIMS), weights=dict(risk.PUBLISHED_WEIGHTS))
+    candidate = deepcopy(release)
+    candidate["asOf"] = "2026-12-25"
+    desk = lambda row: {"cols": {"scorecards": [["latest", row]]}}
+    prior = desk(release)
+    assert merge_desk(prior, desk(candidate))["cols"]["scorecards"][0][1] == candidate
+    for corrupt in (lambda c: c["countries"].append(c["countries"][0]),
+                    lambda c: c["countries"][0].update(energy=0),
+                    lambda c: c["countries"][0].update(credit=True),
+                    lambda c: c["countries"][0].update(security=5.5),
+                    lambda c: c["countries"][0].update(id="XX"),
+                    lambda c: c["dims"].append("credit"),
+                    lambda c: c["weights"].update(credit=.10, energy=.20),
+                    lambda c: c.pop("weights")):
+        bad = deepcopy(candidate)
+        corrupt(bad)
+        assert merge_desk(prior, desk(bad))["cols"]["scorecards"][0][1] == release
+        assert merge_desk({"cols": {}}, desk(bad))["cols"]["scorecards"] == []
+
+def test_association_cannot_move_or_substantiate_country_risk():
+    row = dict(report(1, "Sudan war: Drone strikes damage Blue Nile youth centre and historic sports club"),
+               id=1, publisher="Wire", note="")
+    for action in ("holds", "changes"):
+        card = dict(id="EG", security=5, why={})
+        proposal = {"note": "Sudan", "changes": {}, action: {"security": dict(
+            value=6, ref=1, why="Drone strikes threaten Egyptian security.")}}
+        risk.update_country(card, proposal, [row], "2026-12-20", "2026-12-26")
+        assert card["security"] == 5 and not card["evidenceCoverage"]["cited"]
+
+
+def test_hold_scrubs_draft_and_recounts_global_coverage():
+    from sync_desk import apply_holds
+    ref = {"url": "https://example.org/report"}
+    card = dict(reviewSources=[ref], dimensionEvidence={"fx": dict(status="cited", lastSource=ref)})
+    scores = dict(countries=[card], evidenceCoverage={"cited": 1})
+    doc = dict(cols={"scorecards": [["latest", scores]]}, reviewDrafts={"countries": [ref]})
+    assert apply_holds(doc, {ref["url"]}) > 0
+    assert "reviewDrafts" not in doc and scores["evidenceCoverage"]["cited"] == 0
+
+
+def test_one_event_preserves_both_sides_of_export_disruption():
+    rows = [report(71, "Iraq halts oil exports at Basra port", eventKey="oil"),
+            report(11, "Iraq oil exports continue after disruption", eventKey="oil")]
+    chosen, meta = choose([report(i) for i in range(12, 29)] + rows)
+    assert {r["title"] for r in rows} <= {r["title"] for r in chosen}
+    assert meta["eligible"] == 19

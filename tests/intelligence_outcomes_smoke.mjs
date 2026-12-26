@@ -133,9 +133,9 @@ try{
     await page.goto(new URL("#alerts",base).href);
     if(!(await row("fx").locator("details[open]").count())) await row("fx").locator("summary").click();
     await row("fx").locator('a[href="#scorecards/EG"]').click();
-    await page.locator("#drawer[open] #drX").click();
+    await page.locator('#drawer[open] [data-gosc="EG"]').click();
     await page.locator("#detT").filter({hasText:"Egypt"}).waitFor();
-    if(width<760) await page.locator('.card:has(> .ch #detT) > .pf-btn[aria-expanded=false]').click();
+    await page.locator("#dimt").waitFor();
     const table=page.locator("#dimt");
     assert.match(await table.locator("caption").innerText(),/2\s*(?:of|\/)\s*6/i);
     const credit=table.locator("tbody tr").filter({hasText:/^Credit/});
@@ -146,6 +146,11 @@ try{
     assert.match(await energy.innerText(),/No new citation.*Last supported 2026-12-11/);
     assert.equal(await energy.locator('a[href="https://example.org/old"]').count(),1);
     await verifySource(table,countrySource);
+    const rules=await page.locator("#alertList [data-alert-id]").count();
+    await credit.locator("[data-risk-alert]").click();
+    await page.waitForFunction(()=>location.hash==="#alerts"&&document.querySelector("#afMetric").value==="score:EG:credit");
+    assert.equal(await page.locator("#alertList [data-alert-id]").count(),rules);
+    assert.ok(Number(await page.locator("#afVal").inputValue())>=1);
     await fits();
     assert.deepEqual(errors,[]);
     console.log(width+"px passed risk alerts, theatre context, scenario evidence and country sources");
