@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=fcf2a222">
+<link rel="stylesheet" href="site.css?v=c5a5e312">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -945,7 +945,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline.</p></div>
     <div class="card"><div class="ch"><h2>Updates and sources</h2></div><table class="mtable"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
-      <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs recency, severity and distinct reporting sources. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
+      <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs severity, distinct reporting sources and freshness, counted from both the newest report and the last thing that happened. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
       <tr><td><b>Assessments</b></td><td>Briefs, scenario probabilities and country scores carry their own assessment dates. AI-assisted analysis links to its supporting reports.</td></tr>
       <tr><td><b>Trends</b></td><td>Arrows compare with the previous available assessment.</td></tr>
       <tr><td><b>Calibration</b></td><td>Probability history is kept so outcomes can be scored later (Brier score) once scenarios resolve.</td></tr>
@@ -1112,7 +1112,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-state.js?v=decab5e1" as="script">
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
 <link rel="preload" href="news-view.js?v=69b62a1a" as="script">
-<link rel="preload" href="story-reader.js?v=7fe7b76b" as="script">
+<link rel="preload" href="story-reader.js?v=d6cd6478" as="script">
 <link rel="preload" href="briefings.js?v=b0867dbc" as="script">
 <link rel="preload" href="theatre-guides.js?v=e951b8ee" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
@@ -1169,7 +1169,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-state.js?v=decab5e1"></script>
 <script src="news-coverage.js?v=d2054310"></script>
 <script src="news-view.js?v=69b62a1a"></script>
-<script src="story-reader.js?v=7fe7b76b"></script>
+<script src="story-reader.js?v=d6cd6478"></script>
 <script src="briefings.js?v=b0867dbc"></script>
 <script src="theatre-guides.js?v=e951b8ee"></script>
 <script src="research-citations.js?v=0d0d427d"></script>

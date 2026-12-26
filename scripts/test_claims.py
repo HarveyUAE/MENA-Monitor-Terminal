@@ -182,6 +182,7 @@ def test_silence_and_agreement_are_no_contradiction():
                         ("Israel gives Hamas three months to disarm", "If Hamas not disarmed in 3 months, Israel will act")):
         assert not C.contradicts(lead, other) and not C.contradicts(other, lead), (lead, other)
     assert C.contradicts("Trump orders strike on Iran", "Trump says he has 'no immediate plan' to strike Iran")
+    assert C.contradicts("US strikes Iraq militia, no casualties", "US denies striking Iraq militia"), "no casualties is no denial"
     assert C.contradicts("Oil price climbs on tanker attacks", "Oil price retreats after tanker attacks")
 
 

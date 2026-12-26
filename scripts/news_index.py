@@ -40,7 +40,7 @@ COUNTS = (  # unit, pattern: the number a headline states for people killed, hur
     ("missing", re.compile(NUM + r"\s+(?:[\w-]+\s+){0,2}?missing\b", re.I)),
     ("casualties", re.compile(NUM + r"\s+(?:[\w-]+\s+)?casualties\b", re.I)),
 )
-KIND_ORDER = ("first", "official", "correction", "number-change", "confirmation", "update")
+KIND_ORDER = ("first", "official", "correction", "number-change", "development", "confirmation", "update")
 _CACHE = {}
 
 
@@ -141,24 +141,24 @@ def stated_counts(title):
     return found
 
 
-def milestones(members):
+def milestones(members, headline=""):
     """{url: (kind, delta)} for the reports that mark a step in the story.
 
     first: the earliest report. official: the first primary record. correction: a report that says it corrects or
-    retracts. number-change: a stated figure that differs from the last stated one (delta says which). confirmation:
-    the second independent reporting origin. Every other report is an update.
+    retracts. number-change: a stated figure above every earlier one (delta says which). development: another step in the
+    story, named in delta (key_events.py). confirmation: the second independent reporting origin. Every other report is an update.
     """
+    from key_events import developments    # it reads this module's figures, so it loads later
     ordered = sorted((m for m in members if m.get("url")), key=lambda m: str(m.get("t") or ""))
     marks = {}
     if not ordered:
         return marks
     eligible = []
-    seen_counts, official_done, confirmed_done = {}, False, False
+    steps = {i: (kind, label) for i, kind, label in developments(ordered, headline) if i and kind != "first"}
+    official_done, confirmed_done = False, False
     for i, m in enumerate(ordered):
         kind, delta = "update", ""
-        counts = stated_counts(m.get("title"))
-        # Outlets quote different tolls at the same time, so only a figure above every earlier one is a change.
-        changes = [f"{unit} {seen_counts[unit]} to {n}" for unit, n in counts.items() if unit in seen_counts and n > seen_counts[unit]]
+        step, label = steps.get(i, ("", ""))
         is_direct_agg = m.get("label") == "aggregator" and not str(m.get("source") or "").endswith(" (via Google News)")
         other = False
         if (not confirmed_done and not is_direct_agg and not m.get("claimRole")      # a reaction or another incident confirms nothing
@@ -168,27 +168,28 @@ def milestones(members):
         if i == 0:
             kind = "first"
         elif m.get("label") == "official" and not official_done:
-            kind = "official"
+            kind, delta = "official", label
         elif CORRECTION.search(m.get("title") or ""):
             kind = "correction"
-        elif changes:
-            kind, delta = "number-change", "; ".join(changes)
+        elif step == "number-change":
+            kind, delta = step, label
         elif other and not confirmed_done:
-            kind = "confirmation"
+            kind, delta = "confirmation", label
+        elif step:
+            kind, delta = "development", label
         official_done = official_done or m.get("label") == "official"
         confirmed_done = confirmed_done or other
-        seen_counts.update({unit: max(n, seen_counts.get(unit, 0)) for unit, n in counts.items()})
         marks[m["url"]] = (kind, delta)
     return marks
 
 
 def milestone_timeline(event, members):
     """Event timeline, oldest first, with each entry's kind (and delta). Milestone reports are always kept."""
-    marks = milestones(members)
+    marks = milestones(members, event.get("title") or "")
     evidence = event.get("evidence") or {}
     if (evidence.get("status") != "confirmed" or evidence.get("partisanOnly")
             or (evidence.get("independentCount", evidence.get("newsrooms")) or 0) < 2):
-        marks = {url: ("update", "") if mark[0] == "confirmation" else mark for url, mark in marks.items()}
+        marks = {url: ("development" if mark[1] else "update", mark[1]) if mark[0] == "confirmation" else mark for url, mark in marks.items()}
     rows = {m["url"]: m for m in members if m.get("url")}
     have = {row.get("url"): row for row in event.get("timeline") or ()}
     keep = list(have)

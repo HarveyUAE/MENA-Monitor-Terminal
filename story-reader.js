@@ -20,7 +20,7 @@
 
   const KIND_LABEL = {
     first: "First report", confirmation: "Second newsroom", official: "Official record",
-    correction: "Correction", "number-change": "Figure changed", update: "Report", latest: "Latest report",
+    correction: "Correction", "number-change": "Figure changed", development: "Development", update: "Report", latest: "Latest report",
   };
   const TYPE_LABEL = {
     wire: "Wire agency", global: "Global outlet", regional: "Regional outlet", business: "Business press",
@@ -65,15 +65,33 @@
       all.forEach((e, i) => { if (e.kind === "first" && i) e.kind = "update"; });
       if (all[0].kind === "update") all[0].kind = "first";
     }
+    // A step is a report that moved the story on: a higher toll, a denial, an envoy sent. A second newsroom alone moves nothing.
+    const moved = (e) => ["development", "number-change", "correction"].includes(e.kind) || (e.kind === "confirmation" && !!e.delta);
+    if (all.some(moved)) {
+      for (const e of all) e.step = e.milestone = e.kind === "first" || e.kind === "official" || moved(e);
+      countAfter(all);
+      return all;
+    }
     const lastIndex = all.length - 1;
     all.forEach((e, i) => { e.milestone = e.kind !== "update" || (i === lastIndex && lastIndex > 0); if (i === lastIndex && lastIndex > 0 && e.kind === "update") e.kind = "latest"; });
-    // reports that follow each milestone, up to the next one (shown as "N more reports")
+    countAfter(all);
+    return all;
+  }
+
+  // reports that follow each milestone, up to the next one (shown as "N more reports")
+  function countAfter(all) {
     let open = null;
     for (const e of all) {
       if (e.milestone) { open = e; e.after = 0; } else if (open) open.after += 1;
     }
-    return all;
   }
+
+  // What a step added, in the collector's words: "Deaths 3 to 5", "Envoys sent".
+  const stepLabel = (e) => {
+    const said = e.delta ? e.delta[0].toUpperCase() + e.delta.slice(1) : "";
+    return ["development", "number-change", "confirmation"].includes(e.kind) ? said || KIND_LABEL[e.kind]
+      : [KIND_LABEL[e.kind], said].filter(Boolean).join(" \u00b7 ");
+  };
 
   function typeMix(rows) {
     const counts = new Map();
@@ -210,6 +228,7 @@
     const { esc } = h;
     const ms = all.filter((e) => e.milestone).length;
     const single = all.length === 1;
+    const steps = all.some((e) => e.step);
     // A short list is shown whole; the milestone view only earns its place on long ones.
     const folded = all.length > 5 && all.length > ms;
     let lastDay = "", lastMilestoneDay = "";
@@ -225,18 +244,20 @@
       } else if (e.t) when = h.timeTag({ publishedAt: e.t, precision: e.precision });
       const lang = e.language === "ar" ? ' lang="ar" dir="rtl"' : "";
       const title = `<span${lang}>${esc(e.title)}</span>`;
-      const kind = !single && e.kind !== "update" ? KIND_LABEL[e.kind] || "" : "";
+      const step = e.step ? `<p class="rd-tl-step">${esc(stepLabel(e))}</p>` : "";
+      const kind = !single && e.kind !== "update" && (!e.step || e.kind === "confirmation") ? KIND_LABEL[e.kind] || "" : "";
       const meta = [esc(sourceKind(e)), kind ? `<span class="rd-tl-kind">${esc(kind)}</span>` : "",
-        e.delta ? `<span class="rd-delta">${esc(e.delta)}</span>` : ""].filter(Boolean).join(" \u00b7 ");
+        e.delta && !e.step ? `<span class="rd-delta">${esc(e.delta)}</span>` : ""].filter(Boolean).join(" \u00b7 ");
       const more = folded && e.milestone && e.after > 0 ? `<p class="rd-tl-more">${e.after} more ${e.after === 1 ? "report follows" : "reports follow"}</p>` : "";
       return `<li class="rd-tl-item" data-kind="${esc(e.kind)}" data-ms="${e.milestone ? 1 : 0}"><span class="rd-tl-dot" aria-hidden="true"></span>`
-        + `<div class="rd-tl-when">${when}</div><div class="rd-tl-what"><p class="rd-tl-src"><strong>${esc(e.publisher ? h.shownPublisher(e.publisher) : "Unnamed source")}</strong>${meta ? ` <span class="rd-tl-meta">${meta}</span>` : ""}</p>`
+        + `<div class="rd-tl-when">${when}</div><div class="rd-tl-what">${step}<p class="rd-tl-src"><strong>${esc(e.publisher ? h.shownPublisher(e.publisher) : "Unnamed source")}</strong>${meta ? ` <span class="rd-tl-meta">${meta}</span>` : ""}</p>`
         + `<p class="rd-tl-title">${h.link({ url: e.url }, title)}</p>${more}</div></li>`;
     }).join("");
     const toggle = folded
-      ? `<div class="rd-toggle" role="group" aria-label="Report list"><button type="button" data-rd-tl="milestones" aria-pressed="true">Key reports (${ms})</button>`
+      ? `<div class="rd-toggle" role="group" aria-label="Report list"><button type="button" data-rd-tl="milestones" aria-pressed="true">${steps ? "Key events" : "Key reports"} (${ms})</button>`
         + `<button type="button" data-rd-tl="all" aria-pressed="false">All (${all.length})</button></div>` : "";
     return `<section class="rd-sec rd-timeline rd-coverage" aria-labelledby="rdTlH"><div class="rd-sec-head"><h3 id="rdTlH">${single ? "Report" : "Reports"}</h3>${toggle}</div>`
+      + `${steps ? `<p class="rd-tl-note">Each label says what that headline added to the story. It is not a confirmation.</p>` : ""}`
       + `${all.length > 7 ? activityHtml(model, h) : ""}<ol class="rd-tl" data-mode="${folded ? "milestones" : "all"}">${items}</ol></section>`;
   }
 

@@ -235,7 +235,7 @@ OPPOSITES = [(re.compile(a, re.I), re.compile(b, re.I)) for a, b in (
 
 
 # Any wording that also says no: "says it will not disarm" agrees with "refuses to disarm".
-SAYS_NO = re.compile(NEGATED.pattern + r"|\b(?:not|won['’]?t|can['’]?t|no|ruling out|turn(?:s|ed)? down|without)\b", re.I)
+SAYS_NO = re.compile(NEGATED.pattern + r"|\b(?:not|won['’]?t|can['’]?t|(?:no|without)(?! (?:\w+ )?(?:casualt|injur|damage|warning|death|one ))|ruling out|turn(?:s|ed)? down)\b", re.I)
 CLAUSE_END = re.compile(r"[,;:]|\b(?:after|as|amid|while|despite|says?|said)\b", re.I)
 ACTORS = frozenset({"hezbollah", "houthi", "hamas", "irgc", "kataib", "kataeb", "trump", "eisenkot", "netanyahu"})     # sharing only a name is not sharing an event
 
