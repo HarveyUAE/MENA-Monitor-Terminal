@@ -1,6 +1,67 @@
 {
- "generated": "2026-12-26T07:01:04Z",
+ "generated": "2026-12-26T07:16:12Z",
  "alerts": [
+  {
+   "key": "0419486870",
+   "eventId": "0419486870",
+   "title": "British doctor suspended over 'not enough' Palestinian baby killing remarks",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T07:13:04Z",
+   "updated": "2026-12-26T07:13:04Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/british-doctor-suspended-over-not-enough-palestinian-baby-killing"
+  },
+  {
+   "key": "70d3dd12df",
+   "eventId": "70d3dd12df",
+   "title": "Iraqi delegation arrives in Tehran over tanker attacks",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T07:11:22Z",
+   "updated": "2026-12-26T07:11:22Z",
+   "url": "https://shafaq.com/en/Iraq/Iraqi-delegation-arrives-in-Tehran-over-tanker-attacks"
+  },
   {
    "key": "fd8ae1e7b6",
    "eventId": "fd8ae1e7b6",
@@ -78,16 +139,16 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 31,
+    "newsrooms": 32,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "Khaleej Times"
     ],
-    "outlets": 34,
+    "outlets": 35,
     "origins": 2,
-    "independentCount": 25,
+    "independentCount": 26,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
@@ -874,67 +935,6 @@
    "first": "2026-12-24T12:39:54Z",
    "updated": "2026-12-25T09:14:12Z",
    "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
-  },
-  {
-   "key": "c904328fd1",
-   "eventId": "c904328fd1",
-   "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T21:20:18Z",
-   "updated": "2026-12-24T21:20:18Z",
-   "url": "https://yemenonline.info/gulf-news/14987"
-  },
-  {
-   "key": "1ea8afa027",
-   "eventId": "1ea8afa027",
-   "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:40:16Z",
-   "updated": "2026-12-24T20:40:16Z",
-   "url": "https://www.jpost.com/middle-east/article-919326"
   }
  ]
 }
