@@ -315,6 +315,13 @@ class CardQuality(unittest.TestCase):
         rows.append(self.report(4, "Kuwait says air defences responding to missile and drone attack", 4))
         self.assertIs(F.lead_report(rows), rows[3], "the event leads over reactions to it")
 
+    def test_an_independent_headline_leads_over_a_state_agency_and_an_updates_page(self):
+        rows = [dict(self.report(1, "Two violating tankers explode in west Hormuz after mines hit", 1, "Text"), label="state"),
+                self.report(2, "Middle East war: from Kuwait to Hormuz, the latest updates for residents", 2, "Text"),
+                self.report(3, "Third oil tanker hit by mine east of Hormuz", 3)]
+        self.assertIs(F.lead_report(rows), rows[2])
+        self.assertIs(F.lead_report(rows[:1]), rows[0], "with nobody else, the agency still leads")
+
     def test_an_arms_sale_is_not_an_attack(self):
         self.assertLessEqual(F.severity_of("US approves $12bn Saudi missile warning system sale"), 3)
 
