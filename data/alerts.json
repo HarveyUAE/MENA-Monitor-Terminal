@@ -1,34 +1,36 @@
 {
- "generated": "2026-12-26T12:16:08Z",
+ "generated": "2026-12-26T12:31:01Z",
  "alerts": [
   {
-   "key": "d37530dd4b",
-   "eventId": "d37530dd4b",
-   "title": "Third violating tanker catches fire in Strait of Hormuz: Iranian Navy",
-   "theatre": "hormuz",
-   "tag": "Shipping",
+   "key": "4fe8e3f7af",
+   "eventId": "4fe8e3f7af",
+   "title": "Kataib Hezbollah official threatens retaliation in Baghdad",
+   "theatre": "iraq",
+   "tag": "Politics",
    "countries": [
-    "IR"
+    "IQ",
+    "US"
    ],
-   "severity": 1,
+   "severity": 2,
    "evidence": {
-    "status": "claimed",
+    "status": "reported",
     "newsrooms": 1,
-    "partisanOnly": true,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
+    "confirmers": [
+     "Shafaq News"
+    ],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
+    "independentCount": 1,
+    "label": "Single source"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-26T10:19:54Z",
-   "updated": "2026-12-26T11:58:42Z",
-   "url": "https://en.irna.ir/news/86359430/Third-violating-tanker-catches-fire-in-Strait-of-Hormuz-Iranian"
+   "first": "2026-12-26T12:12:56Z",
+   "updated": "2026-12-26T12:12:56Z",
+   "url": "https://shafaq.com/en/Security/Kataib-Hezbollah-official-threatens-retaliation-in-Baghdad"
   },
   {
    "key": "0bfb86e1cc",
@@ -649,36 +651,6 @@
    "url": "https://shafaq.com/en/World/Third-oil-tanker-hit-by-mine-east-of-Hormuz"
   },
   {
-   "key": "1b0b419d20",
-   "eventId": "1b0b419d20",
-   "title": "Ghalibaf courts China as Iran's oil exports to its biggest buyer dry up",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "CN",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T10:21:57Z",
-   "updated": "2026-12-26T10:21:57Z",
-   "url": "https://www.iranintl.com/en/202612263736"
-  },
-  {
    "key": "19915d19a2",
    "eventId": "1868225598",
    "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
@@ -929,6 +901,39 @@
    "first": "2026-12-26T02:55:56Z",
    "updated": "2026-12-26T02:55:56Z",
    "url": "https://www.iranintl.com/en/202612262809"
+  },
+  {
+   "key": "204198afdd",
+   "eventId": "204198afdd",
+   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Shafaq News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Houthis",
+    "independentCount": 2,
+    "label": "Attributed to Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T15:13:31Z",
+   "updated": "2026-12-25T20:43:34Z",
+   "url": "https://www.jpost.com/middle-east/article-919365"
   }
  ]
 }
