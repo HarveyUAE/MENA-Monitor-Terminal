@@ -43,6 +43,9 @@ _NOT_A_COUNT = re.compile(
 _ABOUT = r"(?:at least|more than|as many as|nearly|almost|about|around|over|some|up to|another|a further)"
 _N = r"(?<![\w.,-])(\d{1,6})(?![\w,.]*\d)"
 _MANY = {"dozens": 24, "scores": 40, "hundreds": 200}
+# "Commander, 3 Iranians killed" and "three Iranians and a commander killed" count four people between them, not three.
+_VICTIM = r"(?:commanders?|chiefs?|leaders?|generals?|officers?|officials?|scientists?|advisers?|members?|fighters?|soldiers?|civilians?|wom[ae]n|m[ae]n|child(?:ren)?|girl|boy|nurses?|workers?|Iraqis?|Iranians?)"
+_SHARED = re.compile(rf"\b{_VICTIM}(?:,| and|, and) \d+ (?!others? (?:injured|wounded|hurt))|(?<![\w.,-])\d+ (?:[\w-]+ ){{1,3}}and (?:(?:an?|the) )?(?:[\w-]+ ){{0,3}}?{_VICTIM}\b(?! (?:\w+ )?(?:injured|wounded|hurt))", re.I)
 _BETWEEN = r"(?:[ -](?!(?:after|as|by|in|on|at|over|since|when|from|and|or|for|to|of the|hours?|days?|weeks?|months?|years?|strikes?|attacks?|drones?|missiles?|rockets?|mines?|tankers?|ships?|vessels?|cars?|among)\b)[a-z'’-]+){0,3}?[ -](?:(?:were|was|are|is|have|has|been|reported|feared|confirmed|said|reportedly) ){0,2}"
 _HARMED = (("deaths", r"(?:killed|dead|die[sd]?|deaths?|slain|martyred)", r"kill(?:s|ed|ing)?|claim(?:s|ed) the lives of"),
            ("injured", r"(?:injured|wounded|hurt|injuries)", r"(?:injur|wound)(?:e?s|e?d|ing)"), ("missing", r"missing", None), ("casualties", r"casualties", None))
@@ -147,12 +150,15 @@ def casualty_figures(title):
         return str(TENS[m[1].lower()] + NUMBER_WORDS[(m[2] or "zero").lower()] if m[1] else NUMBER_WORDS[m[3].lower()])
     text = re.sub(r"\bno[- ]one\b", " ", str(title or ""), flags=re.I)
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", _WORDS.sub(digits, text))
+    text = re.sub(r"\b(\d{1,3}) (hundred|thousand)\b", lambda m: str(int(m[1]) * (100 if m[2].lower() == "hundred" else 1000)), text, flags=re.I)
     text = _NOT_A_COUNT.sub(" , ", text)
     found = {}
     def add(unit, about, number, many, between=""):
         n = int(number) if number else _MANY[many.lower()]
         # "Three Iranians killed" counts the Iranians; a fourth victim may be someone else's.
         rough = bool(about or many or re.search(r"\b[A-Z][a-z]+(?:ns?|is?|se)\b", between))
+        if unit == "deaths" and _SHARED.search(text):
+            return
         if n and n > found.get(unit, (0,))[0]:
             found[unit] = (n, number or many.lower(), rough)
     for unit, after, before in _COUNTED:
@@ -216,7 +222,7 @@ def milestones(members, headline=""):
 
 
 def milestone_timeline(event, members):
-    """Event timeline, oldest first, with each entry's kind (and delta). Milestone reports are always kept."""
+    """Event timeline, oldest first, with each entry's kind (and delta). Milestone reports are kept first, up to MAX_TIMELINE."""
     marks = milestones(members, event.get("title") or "")
     evidence = event.get("evidence") or {}
     if (evidence.get("status") != "confirmed" or evidence.get("partisanOnly")

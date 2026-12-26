@@ -16,7 +16,7 @@ import claims
 from digest_quality import digest_eligible
 from news_index import NUMBER_WORDS, casualty_figures
 
-INTERCEPT = r"\b(?:air defen[cs]es? (?:\w+ ){0,2}(?:respond\w*|confront\w*|engag\w+|deal\w*)(?: (?:to|with))?|intercepts?|intercepted|intercepting|shoots? down|shot down|downs|downed|destroys?|destroyed) "
+INTERCEPT = r"\b(?:(?:forces|defen[cs]es) down|intercepts?|intercepted|intercepting|shoots? down|shot down|downs|downed|destroys?|destroyed) "
 _NUM = r"(\d{1,3}(?:,\d{3})+|\d+|" + "|".join(w for w in NUMBER_WORDS if w != "zero") + r")"
 SHIPS = r"(?:tankers?|vessels?|ships?|carriers?|freighters?)"
 WEAPONS = r"(?:drones?|missiles?|rockets?|uavs?|projectiles?)"
@@ -28,10 +28,10 @@ STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
      r"(?:responsib\w+|(?:\w+ ){0,3}(?:attacks?|strikes?|hits?)\b)|\bclaimed responsib\w+|\badmits? (?:\w+ ){0,3}(?:attack|strike)\w*"
      r"|\b(?:say|says|said) (?:it|they|its \w+|their \w+) (?:has |have |had )?(?:struck|hit|attacked|targeted|fired|launched|carried out)\b"),
     ("charged", "Charges", r"\b(?:indicts?|indicted|charged with|accused of (?:murder|treason|spying|espionage|corruption))\b"),
-    ("blamed", "Blame assigned", r"\b(?:blames?|blamed|accuses?|accused(?! of (?:murder|treason|spying|espionage|corruption))|holds? .{3,30} responsible)\b|\blaunched from\b|\b(?:behind|responsible for) (?:the |\w+ )?(?:attacks?|strikes?)\b"),
+    ("blamed", "Blame assigned", r"\b(?:blames?|blamed|accuses?|accused(?! of\b)|holds? .{3,30} responsible)\b|\blaunched from\b|\b(?:behind|responsible for) (?:the |\w+ )?(?:attacks?|strikes?)\b"),
     ("legal", "Legal action", r"\b(?:begins?|starts?|takes?|launch(?:es|ed)|files?|filed) (?:\w+ ){0,2}(?:legal action|charges|lawsuit|case)\b|\bcharges (?:\d+|\w+ people|former|ex)\b|\barrest warrants? issued\b|\bissues? arrest warrants?\b"),
     ("denied", "Denial", r"\b(?:den(?:y|ies|ied)|refutes?|retract\w*|debunk\w*|baseless)\b|\b(?:dismiss(?:es|ed)|rejects?|rejected) (?:[\w'’-]+ ){0,3}(?:claims?|allegations?|accusations?|reports?)\b"),
-    ("disputed", "Account disputed", r"\bnot (?:naval |sea )?mines\b|\bnot (?:traced|launched|linked) (?:to|from)\b|\black(?:s|ing)? evidence\b|\b(?:is|are) lying\b|\b(?:contradicts?|disputes?|disputed|challenges?|challenged|casts? doubt)\b"),
+    ("disputed", "Account disputed", r"\bnot (?:naval |sea )?mines\b|\bnot (?:traced|launched|linked) (?:to|from)\b|\black(?:s|ing)? evidence\b|\b(?:is|are) lying\b|\b(?:contradicts?|disputes?|disputed|(?:challenges?|challenged)(?!(?: [\w'’-]+){1,3} to\b)|casts? doubt)\b"),
     ("answered", "Response", r"\b(?:retaliat(?:es|ed)|strikes? back|hits? back|launch(?:es|ed) (?:retaliatory|counter)\w*|responds? with)\b"),
     ("threat", "Warning or threat", r"\b(?:threatens?|threatened|(?<!experts )(?<!analysts )(?<!agencies )(?:warns?|warned)|vow(?:s|ed)?(?! to (?:restore|support|continue|rebuild|work|protect|prevent|boost|improve|help|keep|stand|end|pursue)\b)|ultimatum)\b|\bwill (?:meet|face|draw) (?:\w+ ){0,3}respon[sd]e?\b|\btells? .{3,45} (?:to|not to) (?:stay|leave|keep|stop|halt|withdraw|evacuate|move)\b"),
     ("sent", "Envoys sent", r"\b(?:sends?|to send|sending|dispatch(?:es|ed)?|orders?|will send)\b.{0,45}\b" + r"(?:delegations?|envoys?|emissar(?:y|ies)|politicians?|negotiators?|mediators?|ministers?)\b|\bto send [A-Z]\w+(?:[ -][A-Z]\w+)+ to\b"),
@@ -44,10 +44,10 @@ STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
     ("alert", "Forces moved or on alert", r"\b(?:highest level|high alert|combat readiness|on alert|state of emergency|mobili[sz]\w+(?! (?:supporters|protest\w*|crowds)))\b|\b(?:deploys?|redeploys?|(?:has|have|had|are|were|is|was) (?:been )?deployed)\b|\btighten\w* security\b|\breinforce(?:s|d|ments)\b"),
     ("evacuation", "Evacuation call", r"\bevacuation (?:orders?|warnings?|calls?)\b|\b(?:urges?|orders?|calls? for|warns?)\b.{0,40}\bevacuat\w+"),
     ("offensive", "Operation launched", r"\b(?:launch(?:es|ed)|begins?|began|starts?|started|mounts?)\b.{0,30}\b(?:operations?|offensives?|invasion|incursion|assault|campaign)\b|\bground (?:troops|forces|invasion)\b.{0,20}\b(?:enter\w*|begins?|cross\w*)\b"),
-    ("closed", "Closure or disruption", r"\b(?:clos(?:es|ed)(?! (?:in|lower|higher|up|down|at|flat|with|above|below)\b)|closure|shuts?|shut down|shutdown|halts?|halted|suspend(?:s|ed) (?:\w+ ){0,3}(?:exports?|flights?|operations?|shipping|traffic|transit|production)|grinds? to a halt)\b|\bblocks? (?:\w+ ){0,3}(?:roads?|port|strait|border|airport)\b|\bevacuat(?:es|ed|ing)\b|\b(?:disrupts?|disrupted|paraly[sz]es?|cripples?) (?:[\w'’-]+ ){0,3}(?:airport|port|traffic|shipping|roads?|flights?|exports?)\b"),
+    ("closed", "Closure or disruption", r"\b(?:clos(?:es|ed)(?! (?:\w+ )?(?:in|lower|higher|up|down|at|flat|with|above|below)\b)|closure|shuts?|shut down|shutdown|halts?|halted|suspend(?:s|ed) (?:\w+ ){0,3}(?:exports?|flights?|operations?|shipping|traffic|transit|production)|grinds? to a halt)\b|\bblocks? (?:\w+ ){0,3}(?:roads?|port|strait|border|airport)\b|\bevacuat(?:es|ed|ing)\b|\b(?:disrupts?|disrupted|paraly[sz]es?|cripples?) (?:[\w'’-]+ ){0,3}(?:airport|port|traffic|shipping|roads?|flights?|exports?)\b"),
     ("continues", "Continues despite it", r"\bcontinues? (?:\w+ ){0,2}(?:despite|after)\b"),
     ("reopened", "Reopening", r"\b(?:reopen\w*|resum(?:es|ed) (?!talks)\w+|restor(?:es|ed))\b"),
-    ("sanctions", "Sanctions", r"\b(?:sanctions?|sanctioned|blacklists?|(?<!-)designat(?:es|ed))\b (?!relief|waiver)(?=\w)"),
+    ("sanctions", "Sanctions", r"\b(?:sanctions?|(?<!-)sanctioned|blacklists?|(?<!-)designat(?:es|ed))\b (?!relief|waiver)(?=\w)"),
     ("decided", "Decision or vote", r"\b(?:approves?|approved|pass(?:es|ed) (?:\w+ ){0,3}(?:law|bill|resolution|budget|motion|vote)|(?:raises?|cuts?|hikes?) (?:\w+ ){0,2}(?:output|production|rates?)|votes? (?:to|for|against|in)|voted|ratif(?:y|ies|ied)|sworn in|elects?|elected|appoints?|appointed|names? new)\b"),
     ("resigned", "Resignation or removal", r"\b(?:resigns?|resigned|resignation|steps? down|sacks?|sacked|dismiss(?:es|ed) (?:\w+ )?(?:minister|chief|commander|head)|ousts|(?:is|was|been|are|were) ousted|ousted (?:as|by|from))\b"),
     ("arrested", "Arrests or seizure", r"(?<!blast )(?<!the )\barrests?\b(?! (?:are|is|were|warrants?|of|over (?!\d)|in)\b)|\b(?:arrested|detains?|detained|seiz(?:es|ed)|captur(?:es|ed))\b"),
@@ -55,11 +55,13 @@ STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
     ("executed", "Execution", r"\b(?:executes|executed|hangs|hanged)\b(?! (?:plan|strike|attack|operation|order)s?\b)"),
     ("expelled", "Expulsion", r"\b(?:expels?|expelled|recalls? (?:its |\w+ )?(?:ambassador|envoy)|cuts? (?:diplomatic )?ties|severs? (?:diplomatic )?(?:ties|relations))\b"),
     ("foiled", "Plot foiled", r"\b(?:foils?|foiled|thwarts?|thwarted)\b"),
+    ("air-defence", "Air defences respond", r"\bair defen[cs]es? (?:\w+ ){0,2}(?:respond\w*|confront\w*|engag\w+|deal\w*)\b"),
+    ("acknowledged", "Acknowledgement", r"\b(?:confirms?|confirmed|acknowledges?|acknowledged)\b(?! (?:dead|killed|kill|case))"),
     ("intercepted-missile", "Missile intercepted", INTERCEPT + r"(?:[^\s,;:]+,? ){0,6}(?:missiles?|rockets?)\b|\bmissiles?\b.{0,60}\bintercepted\b"),
     ("intercepted-drone", "Drones intercepted", INTERCEPT + r"(?:[^\s;:]+ ){0,6}(?:drones?|uavs?)\b|\bdrones?\b.{0,60}\bintercepted\b"),
     ("withdrew", "Withdrawal", r"\b(?:withdraws?|withdrew|pulls? out|pulled out)\b"),
-    ("clashes", "Clashes", r"\bclash(?:es|ed|ing)?\b|\b(?:battles?|battling|fighting)\b|\bgunfire\b"),
-    ("inquiry", "Investigation", r"\bto (?:probe|investigate)\b|\b(?:launch(?:es|ed)|opens?|opened|orders?|ordered|forms?|formed)\b.{0,25}\b(?:probe|investigation|inquiry|committees?)\b|\b(?:probe|investigation|inquiry) (?:finds?|found|concludes?|concluded)\b"),
+    ("clashes", "Clashes", r"\bclash(?:es|ed|ing)?\b|\b(?:battles?|battling|fighting)\b|\bgunfire (?:erupts?|breaks? out|exchanged?)\b|\bexchange of (?:gun)?fire\b"),
+    ("inquiry", "Investigation", r"\bto (?:probe|investigate)\b|\binvestigates\b|\b(?:launch(?:es|ed)|opens?|opened|orders?|ordered|forms?|formed)\b.{0,25}\b(?:probe|investigation|inquiry|committees?)\b|\b(?:probe|investigation|inquiry) (?:finds?|found|concludes?|concluded)\b"),
     ("inquiry-sought", "Investigation sought", r"\b(?:seeks?|calls? for|demands?|urges?)\b.{0,30}\b(?:probe|investigation|inquiry)\b"),
     ("figure-killed", "Senior figure killed", r"\b(?:kill(?:s|ed)?|assassinat(?:es|ed)|slain)\b(?:(?!\bas\b|\bafter\b).){0,70}\b(?:commanders?|chiefs?|leaders?|generals?|scientists?)\b|\b(?:commanders?|chiefs?|leaders?|generals?|scientists?)\b(?:(?!\bsays?\b|\bsaid\b|\bafter\b|\bas\b).){0,60}\b(?:killed|assassinated|slain)\b"),
     ("deaths", "Deaths reported", r"\b(?:kills?|killed|dead|fatalities|dies|died|slain|assassinat(?:es|ed))\b"),
@@ -74,21 +76,22 @@ ATTACK_SAID = re.compile(r"\b(?:attack\w*|strikes?|airstrikes?|struck|raids?|bar
 PLACE_COUNT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*)\b(?: \w+){0,2} " + _NUM + r" (?:\w+ ){0,2}?" + PLACES + r"\b", re.I)
 SHIP_COUNT = re.compile(r"(?<![\w$€£.,])" + _NUM + r"\s+(?:(?!more\b|as\b|and\b|after\b|in\b|on\b|off\b|by\b|of\b|for\b|to\b|when\b|killed\b|dead\b)[\w'’-]+\s+){0,2}?" + SHIPS + r"\b", re.I)
 A_SHIP = re.compile(r"\b" + SHIPS + r"\b", re.I)
-HIT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*|ablaze|fire|explod\w*|mines?|seized|sinks?|sank)\b", re.I)
+HIT = re.compile(r"\b(?:hit|struck|strikes?|attack\w*|target\w*|ablaze|fires?|explod\w*|mines?|seized|sinks?|sank)\b", re.I)
 SKIP = re.compile(r"^[^:]{3,40}\b(?:latest|live)\s*:|\b(?:latest|live) updates\b|^(?:middle east|iran|gulf|yemen)(?: \w+)? (?:war|crisis|conflict)\b[^:]*:|\bkey takeaways\b|\bwhat to know\b|\bat a glance\b"
                   r"|^(?:opinion|analysis|explainer|why|how|what|will|can|should|is|are|inside)\b|^the (?:\d+ )?(?:hours?|days?|story|making|rise|fall)\b|\bin (?:pictures|photos|maps)\b|\?\s*$", re.I)
 # Reported as a possibility, not a step: "Macron expected to visit", "Iran could close Hormuz".
-NOT = re.compile(r"\b(?:(?:did|does|do|is|was|were|are|has|have|had|wo|ca)n['’]?t|not|never|without)\b(?:\s+[\w'’-]+){0,3}\s*$", re.I)     # what stands before a step that did not happen
+NOT = re.compile(r"\b(?:(?:did|does|do|is|was|were|are|has|have|had|wo|ca)n['’]?t|not|no|never|without)\b(?:\s+[\w'’-]+){0,3}\s*$|\b(?:that|which|who)\s+(?:is|was|are|were|has|have|had)\s*$|\b(?:bids?|plans?|efforts?|attempts?|moves?|calls?|demands?|pressure|urged|asked|refus\w+|fail\w*)(?:\s+to)?\s*$", re.I)     # what stands before a step that did not happen
 MAYBE = re.compile(r"\b(?:could|may|might|would|if|expected to|set to|seeks? to|urges?|calls? (?:for|on)|wants?|considers?|mulls?|ahead of|fears? of)\b", re.I)
 # What a story already knows from a headline that says it in passing: that people died, and who struck.
 DEADLY = re.compile(r"\b(?:kill\w*|dead(?:ly)?|deaths?|died|slain|fatal\w*)\b", re.I)
 ATTACKER = re.compile(r"\b(?:israeli?|idf|us|u\.s\.|american|saudi(?:-led)?|iran(?:ian)?|irgc|houthis?|hezbollah|hamas|turkish|russian|syrian|iraqi)(?: coalition)?(?: [\w-]+)?"
                       r" (?:strikes?|airstrikes?|attacks?|raids?|fire|shelling|bombing|missiles?|drones?)\b", re.I)
-BACKGROUND_TOLL = re.compile(r"\b(?:that|which|who) (?:ha[sd] |have |also )?(?:kill|wound|injur|left|claim)\w*|\bsince\b|\bbod(?:y|ies) of\b|\bbrings? home\b", re.I)
+BACKGROUND_TOLL = re.compile(r"\b(?:that|which|who) (?:ha[sd] |have |also )?(?:kill|wound|injur|left|claim)\w*|\bsince\b|\bthis (?:year|month)\b|\bso far\b|\bbod(?:y|ies) of\b|\bbrings? home\b", re.I)
 VIOLENT = {"toll", "another", "ships", "places", "deaths", "figure-killed", "missing", "number-change"}
 UNIT_LABEL = {"deaths": "Deaths", "injured": "Injured", "missing": "Missing", "casualties": "Casualties"}
 # What stands behind the news in a headline: "Oil steadies after ...", "... amid protests". It adds nothing by itself.
 BACKDROP = re.compile(r",? \b(?:after|amid|following|since|in wake of|in the wake of|days after|hours after|ahead of|before|despite)\b", re.I)
+UP_TO = {"dozens": 99, "scores": 199, "hundreds": 999}      # 40 injured is no rise on "dozens"
 WHOLE = {"denied", "disputed", "ruled-out", "blamed", "continues", "evacuation", "inquiry-sought"}    # these read the whole headline
 HEDGED = re.compile(r"\b(?:suspected|reported|reportedly|alleged|allegedly|apparent|possible|claims?|says?)\b", re.I)
 
@@ -102,6 +105,10 @@ def rises(unit, new, old):
     """A figure above the last one. "More than 40", then "43", is the same count told more exactly."""
     if new[0] >= 1000 and old[0] < 100:       # nine killed today, 74,956 since the war began
         return False
+    if old[0] >= 10 and new[0] >= 5 * old[0]:       # 13 killed at a football field and 133 in a city are two events
+        return False
+    if not old[1].isdigit():
+        return new[0] > UP_TO[old[1]]
     return new[0] > old[0] * (1.35 if old[2] or not new[1].isdigit() else 1)
 
 
@@ -116,7 +123,8 @@ def first_clause(title):
 def _ships(title):
     if not HIT.search(title):
         return 0
-    counts = [n for n in map(_value, SHIP_COUNT.findall(title)) if n < 100]
+    counts = [n for m in SHIP_COUNT.finditer(title) if (n := _value(m[1])) < 100
+              and (HIT.search(" ".join(title[m.end():].split()[:6])) or HIT.search(" ".join(title[:m.start()].split()[-4:])))]
     return max(counts, default=1 if A_SHIP.search(title) else 0)
 
 
@@ -139,7 +147,7 @@ def steps(title):
     found = {}
     for kind, label, rule in STEPS:
         where = title if kind in {"evacuation", "inquiry-sought"} else said if kind in WHOLE else text
-        if (m := rule.search(where)) and (kind in WHOLE or not NOT.search(where[:m.start()])):
+        if (m := rule.search(where)) and (kind in WHOLE - {"blamed", "continues"} or not NOT.search(where[:m.start()])):
             if kind == "clashes" and re.search(r"\bas\b", where[:m.start()]):    # "... as fighting intensifies in Yemen"
                 continue
             if kind == "arrived" and re.search(WEAPONS, where[:m.start()], re.I):   # a missile that lands is no arrival
@@ -154,6 +162,25 @@ def steps(title):
 def _who(text):
     ideas = claims.ideas(text)
     return frozenset(ideas[2]) | (frozenset(ideas[0]) & claims.ACTORS)
+
+
+def _again(m):
+    """"Two more tankers" and "2 more oil tankers" are one phrase, "three more tankers" and "another attack" are others."""
+    count = NUMBER_WORDS.get((word := m[1].lower().split()[0]), word)
+    what = next((name for name, rule in (("ship", SHIPS), ("place", PLACES), ("weapon", WEAPONS)) if re.search(rf"\b{rule}\b", m[0], re.I)), "attack")
+    return ("new" if count in {"another", "fresh", "new", "renewed"} else str(count), what)
+
+
+@lru_cache(maxsize=8192)
+def _said(title):
+    return frozenset().union(*claims.ideas(title))
+
+
+def retold(title, earlier):
+    """The same news in other words: "Coalition intercepts missile" after "Saudi forces down missile". A new step brings something that
+    no earlier headline had; a retelling shares three quarters of its ideas with one of them and adds at most two."""
+    mine = _said(title)
+    return bool(mine and earlier) and max(len(mine & other) for other in earlier) >= .75 * len(mine) and len(mine - frozenset().union(*earlier)) <= 2
 
 
 def accusation(title):
@@ -194,9 +221,11 @@ def skipped(row):
     return bool(SKIP.search(title)) or bundles(title) or roundup_list(title) or row.get("label") in {"analysis"} or not digest_eligible(row) or claims.reacts(title)
 
 
+# Steps that papers word in many ways, so a new word alone is not news. An act such as an arrest or an arrival always counts.
+WORDED = {"blamed", "threat", "alert", "clashes", "figure-killed", "inquiry-sought", "evacuation", "intercepted-missile", "intercepted-drone", "air-defence", "acknowledged"}
 STRIKERS = {"israel", "us"}
 # A step that shows an earlier one has happened: a report of the arrival that comes in after the talks were held is late, not new.
-IMPLIES = {"toll": {"deaths"}, "arrested": {"legal"}, "charged": {"legal"}, "executed": {"deaths"}, "evacuation": {"threat"}, "arrived": {"sent"}, "met": {"sent", "arrived"}, "agreed": {"sent", "arrived", "met"}, "ruled-out": {"denied"}, "denied": {"ruled-out"}}
+IMPLIES = {"air-defence": {"intercepted-missile", "intercepted-drone"}, "intercepted-missile": {"air-defence"}, "intercepted-drone": {"air-defence"}, "toll": {"deaths"}, "arrested": {"legal"}, "charged": {"legal"}, "executed": {"deaths"}, "evacuation": {"threat"}, "arrived": {"sent"}, "met": {"sent", "arrived"}, "agreed": {"sent", "arrived", "met"}, "ruled-out": {"denied"}, "denied": {"ruled-out"}}
 
 
 def another_front(headline, title):
@@ -211,10 +240,11 @@ def developments(members, headline=""):
     """[(index, kind, label)] for the reports, in time order, that moved the story on. The first report of the event is "first"; a figure
     above every earlier one is a "number-change"; the rest are named after their step. With the story's headline, a report about
     another place (a Gaza strike grouped with one in Lebanon) is not a step in it."""
-    out, known, tolls, ships, places, again, last_again, accusers, accused, started = [], set(), {}, 0, 0, 1, None, set(), set(), False
+    out, known, tolls, ships, places, again, last_again, earlier, accusers, accused, started = [], set(), {}, 0, 0, 1, {}, [], set(), set(), False
     topic = headline or (str(members[0].get("title") or "") if members else "")
     for i, row in enumerate(members):
         title = first_clause(" ".join(str(row.get("title") or "").split()))
+        title = re.sub(r"\b([2-6])(?:nd|rd|th)\b", lambda m: ORDINALS[int(m[1])], title)
         found, counts, hit, spots = dict(steps(title)), figures(title), _ships(title), _places(title)
         if counts.get("deaths", (0,))[0] >= 1000 and "deaths" not in tolls:
             found.pop("deaths", None)     # "10,000 killed by Israel" counts a war
@@ -223,27 +253,29 @@ def developments(members, headline=""):
         more = [m for m in AGAIN.finditer(said) if A_SHIP.search(topic if started else f"{topic} {title}") or not A_SHIP.search(m[0])] if not {"threat", "ruled-out"} & found.keys() else []
         nth = max((ORDINALS.index(m[1].lower()) for m in more if m[1].lower() in ORDINALS), default=0)
         at = _seconds(row.get("t"))
-        # "Another", "new" and "two more" name no number, so the same words soon after are the same news.
-        anew = nth > again or (bool(more) and not nth and (last_again is None or at is None or at - last_again > AGAIN_GAP))
+        # "Another", "new" and "two more" name no number, so the same phrase soon after is the same news.
+        phrases = {_again(m) for m in more if m[1].lower() not in ORDINALS}
+        anew = nth > again or any(p not in last_again or (at or 0) - last_again[p] > AGAIN_GAP for p in phrases)
         # A figure in the thousands counts a war or a year, not this event, unless it grew to that.
         first_told = [unit for unit, n in counts.items() if unit not in tolls and n[0] < 1000]
         grown = next((unit for unit, n in counts.items() if unit in tolls and rises(unit, n, tolls[unit])), None)
         away = bool(headline) and (claims.elsewhere(headline, title) or claims.other_country(headline, title) or another_front(headline, title))
         aside, new = away or skipped({**row, "title": title}), None
         if started and not aside:
-            if grown:
+            if grown and "deaths" not in first_told:
                 new = ("number-change", f"{grown} {tolls[grown][1]} to {counts[grown][1]}")
             elif first_told and (first_told[0] not in known or counts[first_told[0]][0] >= 3) and not BACKGROUND_TOLL.search(title):
                 new = ("toll", f"{UNIT_LABEL[first_told[0]]}: {counts[first_told[0]][1]}")
             elif anew:
-                new = ("another", "Another attack" if ATTACK_SAID.search(said) else "Another incident")
+                new = ("another", "Another interception" if re.search(INTERCEPT, said, re.I) else "Another attack" if ATTACK_SAID.search(said) else "Another incident")
             elif ships and hit > ships:
                 new = ("ships", f"{hit} ships reported hit")
             elif places and spots > places:
                 new = ("places", f"{spots} sites reported hit")
             else:
                 fresh = [(kind, label) for kind, label in found.items() if kind not in known or (kind == "blamed" and (blamer - accusers or blamed - accused))]
-                new = fresh[0] if fresh else None
+                again_told = retold(title, earlier)
+                new = next((step for step in fresh if not (again_told and step[0] in WORDED)), None)
             # "Israeli strikes kill six in Gaza ahead of Eisenkot-Trump talks" is no step in the talks.
             if new and new[0] in VIOLENT and not (claims.ideas(claims.LOOKING_AHEAD.sub("", title))[0] & claims.ideas(topic)[0]) - claims.ACTORS:
                 new = None
@@ -258,6 +290,7 @@ def developments(members, headline=""):
         if not started:
             topic += " " + title
             out.append((i, "first", "First report"))
+        earlier.append(_said(title))
         started = True     # the first report of this event, which a report from elsewhere can precede, is where the story starts
         known |= set(found).union(*(IMPLIES.get(kind, ()) for kind in found))
         known |= {"deaths"} if DEADLY.search(title) else set()
@@ -265,7 +298,7 @@ def developments(members, headline=""):
         accusers |= blamer
         accused |= blamed
         again = max(again, nth, hit)
-        last_again = at if more else last_again
+        last_again.update(dict.fromkeys(phrases, at or 0))
         ships, places = max(ships, hit), max(places, spots, 1 if re.search(PLACES, title, re.I) else 0)
         for unit, n in counts.items():
             if n[0] >= 1000 and tolls.get(unit, (1000,))[0] < 100:
