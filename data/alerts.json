@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-26T03:01:16Z",
+ "generated": "2026-12-26T03:16:13Z",
  "alerts": [
+  {
+   "key": "7f6f320811",
+   "eventId": "7f6f320811",
+   "title": "Turkey holds a key to Trump’s economic blockade of Iran",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "TR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T02:55:56Z",
+   "updated": "2026-12-26T02:55:56Z",
+   "url": "https://www.iranintl.com/en/202612262809"
+  },
   {
    "key": "28f1ea6fbf",
    "eventId": "c1630958c6",
@@ -921,37 +952,6 @@
    "first": "2026-12-24T08:27:00Z",
    "updated": "2026-12-24T11:34:50Z",
    "url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-off-omans-shinas-coast/"
-  },
-  {
-   "key": "be5f1f6861",
-   "eventId": "be5f1f6861",
-   "title": "UKMTO #268 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T08:57:20Z",
-   "updated": "2026-12-24T08:57:20Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8"
   }
  ]
 }
