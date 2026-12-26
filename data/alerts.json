@@ -1,6 +1,36 @@
 {
- "generated": "2026-12-26T06:31:03Z",
+ "generated": "2026-12-26T06:46:12Z",
  "alerts": [
+  {
+   "key": "e5304bebb6",
+   "eventId": "e5304bebb6",
+   "title": "War and inflation define uncertain future prospects for Iranians",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T06:26:45Z",
+   "updated": "2026-12-26T06:26:45Z",
+   "url": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss"
+  },
   {
    "key": "44f9ea2933",
    "eventId": "0c5d323891",
@@ -8,8 +38,8 @@
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
-    "IQ",
     "KW",
+    "IQ",
     "US",
     "IR",
     "AE",
@@ -18,7 +48,7 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 32,
+    "newsrooms": 31,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
@@ -27,7 +57,7 @@
     ],
     "outlets": 34,
     "origins": 2,
-    "independentCount": 26,
+    "independentCount": 25,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
@@ -904,37 +934,6 @@
    "first": "2026-12-24T21:20:18Z",
    "updated": "2026-12-24T21:20:18Z",
    "url": "https://yemenonline.info/gulf-news/14987"
-  },
-  {
-   "key": "1ea8afa027",
-   "eventId": "1ea8afa027",
-   "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T20:40:16Z",
-   "updated": "2026-12-24T20:40:16Z",
-   "url": "https://www.jpost.com/middle-east/article-919326"
   }
  ]
 }
