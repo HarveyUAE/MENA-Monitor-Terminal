@@ -1,35 +1,35 @@
 {
- "generated": "2026-12-26T08:46:20Z",
+ "generated": "2026-12-26T09:01:04Z",
  "alerts": [
   {
-   "key": "9c660aaf0e",
-   "eventId": "9c660aaf0e",
-   "title": "Measles Kills 111 Children in Yemen as Infections Surge to Over 19,000 Amid Worsening Health Crisis",
+   "key": "1d02461278",
+   "eventId": "1d02461278",
+   "title": "Houthis Abduct Civilians in Hodeida Over Removal of Portraits, Slogans",
    "theatre": "redsea",
-   "tag": "Conflict",
+   "tag": "Other",
    "countries": [
     "YE"
    ],
-   "severity": 5,
+   "severity": 3,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Yemen Online"
+     "Asharq Al-Awsat"
     ],
     "outlets": 1,
     "origins": 0,
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "sustained",
-   "reason": "severity",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-25T14:24:38Z",
-   "updated": "2026-12-26T08:45:06Z",
-   "url": "https://yemenonline.info/special-reports/14996"
+   "first": "2026-12-26T08:55:20Z",
+   "updated": "2026-12-26T08:55:20Z",
+   "url": "https://english.aawsat.com/node/5357040"
   },
   {
    "key": "b9c2612659",
@@ -64,8 +64,130 @@
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-24T20:40:16Z",
-   "updated": "2026-12-26T08:35:50Z",
+   "updated": "2026-12-26T08:54:27Z",
    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
+  {
+   "key": "1545a67704",
+   "eventId": "1545a67704",
+   "title": "2 Palestinians killed in Israeli shelling in northern Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan or state media only",
+    "label": "Unverified claim · Partisan or state media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T07:46:23Z",
+   "updated": "2026-12-26T08:48:52Z",
+   "url": "https://www.aa.com.tr/en/middle-east/2-palestinians-killed-in-israeli-shelling-in-northern-gaza/4171587"
+  },
+  {
+   "key": "972bd1c1e1",
+   "eventId": "972bd1c1e1",
+   "title": "Giant balloons from Egypt intercepted in attempted Gaza smuggling operation",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T08:45:38Z",
+   "updated": "2026-12-26T08:45:38Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB5N1M4QzRWQXJuRlFUeDZoUThBMERnSXUtNjAwV09EQkI2NXBmM095ektUdFlMSkk0bElQSVlveVpyRWRHOUR6MGNHN1FkcHA4WWsya3VCMA?oc=5"
+  },
+  {
+   "key": "9c660aaf0e",
+   "eventId": "9c660aaf0e",
+   "title": "Measles Kills 111 Children in Yemen as Infections Surge to Over 19,000 Amid Worsening Health Crisis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-25T14:24:38Z",
+   "updated": "2026-12-26T08:45:06Z",
+   "url": "https://yemenonline.info/special-reports/14996"
+  },
+  {
+   "key": "8161c83964",
+   "eventId": "8161c83964",
+   "title": "Iraq sends pro-Iran politician to Tehran talks after ship attacks cause $700m in damage",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T08:31:41Z",
+   "updated": "2026-12-26T08:31:41Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/iraq-sends-pro-iran-politician-to-tehran-over-oil-tanker-drone-attacks-that-caused-700-million-in-damage/"
   },
   {
    "key": "a5799a1530",
@@ -255,7 +377,7 @@
    "url": "https://www.hurriyetdailynews.com/turkiye-eyes-bigger-role-in-global-trade-with-iraq-corridor-231038"
   },
   {
-   "key": "106bf976e8",
+   "key": "18b80cc2df",
    "eventId": "b36e78c4ec",
    "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
    "theatre": "sudan",
@@ -264,29 +386,28 @@
     "ET",
     "SD",
     "AE",
-    "EG",
     "RU"
    ],
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 10,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Al Jazeera English",
      "Al-Monitor"
     ],
-    "outlets": 10,
+    "outlets": 8,
     "origins": 1,
     "speaker": "Sudan",
-    "independentCount": 9,
+    "independentCount": 7,
     "label": "Attributed to Sudan, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-25T11:25:21Z",
+   "first": "2026-12-25T12:05:27Z",
    "updated": "2026-12-26T07:55:15Z",
    "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss"
   },
@@ -381,36 +502,6 @@
    "first": "2026-12-26T07:46:24Z",
    "updated": "2026-12-26T07:46:27Z",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQjVBdTU3OVZtT25seW9ReFEzRnA5OTFwb1RFVklPc05oUC1RekRkZXhiY2thUkg1VHc4SlpScXNsOWJsZ3Rja1Z6R0pHVnY2UUNtMlZyalppNDd3N2E3LUE1NEhrcnFIS1ZHakJhUFRSZ3dVZ2IyWEowTDlUdGFaS19YUWV1a0plaVRnMnBjWHlNNGN6S280c24tYTZmbS1pZTBmN3VTRFh4R2tNODlGV01fZVR2eE93TXk4d1B5Z3N4Zw?oc=5"
-  },
-  {
-   "key": "1545a67704",
-   "eventId": "1545a67704",
-   "title": "Israeli artillery attack kills two Palestinians in northern Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T07:46:23Z",
-   "updated": "2026-12-26T07:46:23Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-artillery-attack-kills-two-palestinians-northern-gaza"
   },
   {
    "key": "d4a13ba855",
@@ -844,100 +935,6 @@
    "first": "2026-12-25T15:13:31Z",
    "updated": "2026-12-25T20:43:34Z",
    "url": "https://www.jpost.com/middle-east/article-919365"
-  },
-  {
-   "key": "19915d19a2",
-   "eventId": "1868225598",
-   "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Yemeni government military sources",
-    "independentCount": 2,
-    "label": "Attributed to Yemeni government military sources, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T14:52:38Z",
-   "updated": "2026-12-25T20:18:51Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
-  },
-  {
-   "key": "b792f6c0b3",
-   "eventId": "b792f6c0b3",
-   "title": "Iraq’s Al-Zaidi Reveals Assassination Threats Amid Jurf al-Sakhar Tensions",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "IraqiNews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T13:36:58Z",
-   "updated": "2026-12-25T19:05:13Z",
-   "url": "https://english.aawsat.com/node/5356808"
-  },
-  {
-   "key": "bfabfa44e1",
-   "eventId": "bfabfa44e1",
-   "title": "Iran executed 1,303 people in 2026, 41 over January protests – rights group",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T18:44:00Z",
-   "updated": "2026-12-25T18:44:00Z",
-   "url": "https://www.iranintl.com/en/202612251706"
   }
  ]
 }
