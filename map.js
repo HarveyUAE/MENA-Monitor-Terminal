@@ -147,9 +147,17 @@
     return {name, pt:[lon, lat], country:index >= firstCountry,
       test: (text, low) => plain.some(a => low.includes(a)) && ((re && re.test(text)) || arabic.some(a => text.includes(a)))};
   });
+  const placed = new Map();   // the same headlines come back with every refresh
+  const placeIn = text => {
+    if (!placed.has(text)) {
+      if (placed.size > 6000) placed.clear();
+      const low = text.toLowerCase();
+      placed.set(text, matchers.find(m => m.test(text, low)));
+    }
+    return placed.get(text);
+  };
   const locate = (text, theatre) => {
-    const low = String(text).toLowerCase();
-    const hit = matchers.find(m => m.test(text, low));
+    const hit = placeIn(String(text));
     if (hit) return {pt:hit.pt, where:hit.name, approx:hit.country};
     const t = D.theatres[theatre];
     return t ? {pt:t, where:"Theatre: " + theatre, approx:true} : null;

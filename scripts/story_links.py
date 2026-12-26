@@ -12,16 +12,22 @@ def key(title):
     return sha256(title.encode()).hexdigest()
 
 
-def batch(events, post, now):
+def batch(events, post, now, openai=True):
     titles = list(dict.fromkeys(e["title"] for e in events if e.get("digestEligible", True)))[:60]
     if len(titles) < 2:
         return {}
-    token = os.getenv("OPENROUTER_API_KEY")
+    direct = os.getenv("OPENAI_API_KEY") if openai else None
+    token = direct or os.getenv("OPENROUTER_API_KEY")
     if token:
         model = "openai/text-embedding-3-small"
-        data = post("https://openrouter.ai/api/v1/embeddings",
-                    {"model": model, "dimensions": 512, "input": titles},
-                    {"Authorization": "Bearer " + token}, timeout=15)
+        try:
+            data = post("https://api.openai.com/v1/embeddings" if direct else "https://openrouter.ai/api/v1/embeddings",
+                        {"model": model.removeprefix("openai/") if direct else model, "dimensions": 512, "input": titles},
+                        {"Authorization": "Bearer " + token}, timeout=15)
+        except Exception:
+            if direct and (os.getenv("OPENROUTER_API_KEY") or os.getenv("GEMINI_API_KEY")):
+                return batch(events, post, now, openai=False)   # out of credit or down: ask the next provider
+            raise
         ordered = sorted(data["data"], key=lambda x: x["index"])
         if [x["index"] for x in ordered] != list(range(len(titles))):
             raise ValueError("Incomplete embedding batch")

@@ -10,6 +10,7 @@
 .sit-news{min-height:9rem}
 .sit-row{display:block;width:100%;padding:.75rem 1rem;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:start;cursor:pointer}
 .sit-row:last-child{border-bottom:0}
+.sit-same{padding-inline-start:32px}
 .sit-row:hover,.sit-row[aria-current="true"]{background:var(--panel2)}
 .sit-row[aria-current="true"]{box-shadow:inset 3px 0 0 var(--data)}
 .sit-row-title{display:block;font-size:var(--fs-md,14px);font-weight:var(--fw-medium,500);line-height:var(--lh-snug,1.35)}

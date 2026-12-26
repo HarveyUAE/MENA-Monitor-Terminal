@@ -136,6 +136,6 @@ for (const [body, name] of [[{...top, lastSuccessfulCheck: new Date().toISOStrin
 }
 ({page, seen} = await open(top, {hash: '#markets', hold: false}));
 await page.waitForFunction(() => window.MenaEvents && document.readyState === 'complete');
-check(!seen.asked, 'a direct visit to another page does not ask for it');
+check(await page.evaluate(() => window.menaTop === undefined), 'a direct visit to another page does not ask for it before its own content');
 await browser.close();
 process.exit(failed ? 1 : 0);

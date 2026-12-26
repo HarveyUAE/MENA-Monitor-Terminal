@@ -989,7 +989,7 @@ def refresh(data, models, now, holds):
     made = _parse_ts(shadow.get("generatedAt"))
     if methods.get("scenarios") != ANALYSIS_METHOD and made and scen_stamp and made > max(scen_stamps):
         scen_stamp = None
-    failed, model_runs = [], 0
+    failed, model_runs, broken = [], 0, False   # broken: something other than an account failed
     waiting = {kind: at for kind, at in (doc.get("failedReviews") if isinstance(doc.get("failedReviews"), dict) else {}).items()
                if _parse_ts(at) and now - FAILED_RETRY < _parse_ts(at) <= now}
     # Finished parts of a review that ran out of time. A report withheld since then may be in them, so they are dropped.
@@ -1065,6 +1065,7 @@ def refresh(data, models, now, holds):
                 print(f"::notice::Scenario odds kept: {error}.")
                 continue
             set_aside(kind, getattr(error, "kept", None))
+            broken |= not isinstance(error, NoReply)
             if isinstance(error, NoReply) and not getattr(models, "answered", 1):
                 print("::warning::No model answered in this run. Every review waits an hour.")
                 waiting.update(dict.fromkeys(MODEL_REVIEWS, iso(now)))
@@ -1073,6 +1074,7 @@ def refresh(data, models, now, holds):
             continue
         except (KeyError, TypeError, ValueError, AttributeError) as error:
             set_aside(kind)
+            broken = True
             print(f"::warning::{kind} review rejected ({type(error).__name__}). Keeping prior release.")
             continue
         prior = deepcopy(doc)
@@ -1096,6 +1098,8 @@ def refresh(data, models, now, holds):
         print(f"Published {kind} review at {iso(now)}")
     if failed and models.limited:   # a pause until midnight UTC, not a failure
         print("Reviews wait: the daily AI limit is reached: " + ", ".join(failed))
+    elif failed and not broken and models.no_account():
+        print("::warning::Reviews wait: every AI account refused this run: " + ", ".join(failed))
     elif failed:
         raise DraftError("Review failed: " + ", ".join(failed))
 

@@ -1,43 +1,50 @@
 {
-  "checked": "2026-12-25T16:45:38+00:00",
+  "checked": "2026-12-26T09:45:40+00:00",
   "ok": true,
   "crossings": {
     "source": "hormuz.data-tracking.net",
     "url": "https://hormuz.data-tracking.net/",
-    "through": "2026-12-24",
-    "prior": 204,
-    "current": 160,
-    "checked": "2026-12-25T16:45:38+00:00",
+    "through": "2026-12-25",
+    "prior": 198,
+    "current": 174,
+    "checked": "2026-12-26T09:45:40+00:00",
     "day": {
-      "total": 41,
-      "inbound": 23,
-      "outbound": 18,
-      "to": "2026-12-25T16:31:22+00:00"
+      "total": 33,
+      "inbound": 16,
+      "outbound": 17,
+      "to": "2026-12-26T09:31:26+00:00"
     }
   },
   "oilOut": {
-    "through": "2026-12-24",
-    "current": 1128837,
+    "through": "2026-12-25",
+    "current": 1266722,
     "tankers": 11
   },
   "gasOut": {
-    "through": "2026-12-24",
+    "through": "2026-12-25",
     "current": 51972,
     "ships": 1
   },
   "dryCargo": {
-    "through": "2026-12-24",
-    "current": 85,
-    "tonsIn": 1006556,
-    "tonsOut": 1265844
+    "through": "2026-12-25",
+    "current": 94,
+    "tonsIn": 1071519,
+    "tonsOut": 1363187
   },
   "fujairah": {
-    "through": "2026-12-24",
-    "current": 1404475,
-    "loadings": 7,
-    "prior": 2909254,
-    "priorLoadings": 12,
+    "through": "2026-12-25",
+    "current": 935183,
+    "loadings": 5,
+    "prior": 3084365,
+    "priorLoadings": 13,
     "ships": [
+      {
+        "name": "KARACHI",
+        "flag": "PK",
+        "barrels": 765915,
+        "left": "2026-12-26",
+        "to": "KARACHI PAKISTAN"
+      },
       {
         "name": "SESTREA",
         "flag": "LR",
@@ -86,24 +93,17 @@
         "barrels": 2141778,
         "left": "2026-12-18",
         "to": "JIE YANG"
-      },
-      {
-        "name": "COMPASS",
-        "flag": "IN",
-        "barrels": 1100129,
-        "left": "2026-12-18",
-        "to": "MUMBAI"
       }
     ],
     "usual": 1200000,
     "atSea": {
-      "current": 912704,
+      "current": 658576,
       "transfers": 3
     }
   },
   "babCrossings": {
-    "through": "2026-12-24",
-    "current": 360
+    "through": "2026-12-25",
+    "current": 338
   },
   "ports": {
     "through": "2026-12-18",

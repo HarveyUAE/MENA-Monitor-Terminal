@@ -407,3 +407,17 @@ def test_the_fatf_file_names_only_countries_on_the_page():
     datetime.strptime(fatf["nextPlenary"], "%Y-%m")
     assert all(row["list"] in {*fatf["sources"], "neither"} for row in fatf["countries"].values())
     assert all(url.startswith("https://www.fatf-gafi.org/") for url in fatf["sources"].values())
+
+
+def test_the_bypass_routes_ask_to_be_checked_again(tmp_path):
+    assert cs.bypass_checks(tmp_path, NOW) == []
+    write(tmp_path / "bypass-routes.json", {"checkedOn": "2026-12-25"})
+    assert cs.bypass_checks(tmp_path, datetime(2027, 2, 1, tzinfo=timezone.utc)) == []
+    assert "25 December 2026" in cs.bypass_checks(tmp_path, datetime(2027, 3, 1, tzinfo=timezone.utc))[0]
+
+
+def test_every_bypass_route_has_a_source_and_no_undated_flow():
+    routes = [r for g in json.loads((Path(__file__).resolve().parent.parent / "data/bypass-routes.json").read_text(encoding="utf8"))["groups"] for r in g["routes"]]
+    assert len(routes) == 6
+    assert all(r["sources"] and all(url.startswith("https://") for _, url in r["sources"]) for r in routes)
+    assert all(r["asOf"] or r["now"] == "No recent figure found" for r in routes)
