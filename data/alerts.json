@@ -1,6 +1,42 @@
 {
- "generated": "2026-12-26T06:16:29Z",
+ "generated": "2026-12-26T06:31:03Z",
  "alerts": [
+  {
+   "key": "44f9ea2933",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "KW",
+    "US",
+    "IR",
+    "AE",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 32,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Khaleej Times"
+    ],
+    "outlets": 34,
+    "origins": 2,
+    "independentCount": 26,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-24T19:44:31Z",
+   "updated": "2026-12-26T06:20:48Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
   {
    "key": "96c6904098",
    "eventId": "96c6904098",
@@ -30,6 +66,36 @@
    "first": "2026-12-26T06:13:39Z",
    "updated": "2026-12-26T06:13:39Z",
    "url": "https://www.thenationalnews.com/news/uae/2026/12/26/uae-calls-on-government-and-private-sectors-to-immediately-report-cyber-attacks/"
+  },
+  {
+   "key": "23c09063ae",
+   "eventId": "23c09063ae",
+   "title": "Houthis report airstrikes on 2 Red Sea ports in western Yemen",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T06:12:10Z",
+   "updated": "2026-12-26T06:12:10Z",
+   "url": "https://www.aa.com.tr/en/middle-east/houthis-report-airstrikes-on-2-red-sea-ports-in-western-yemen/4171477"
   },
   {
    "key": "5c7c40de16",
@@ -123,42 +189,6 @@
    "first": "2026-12-26T04:56:32Z",
    "updated": "2026-12-26T05:52:13Z",
    "url": "https://en.mehrnews.com/news/250295/2-violating-tankers-catch-fire-in-west-Hormuz-after-mines-hit"
-  },
-  {
-   "key": "44f9ea2933",
-   "eventId": "0c5d323891",
-   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "KW",
-    "US",
-    "IR",
-    "AE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 31,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 33,
-    "origins": 2,
-    "independentCount": 25,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-24T19:44:31Z",
-   "updated": "2026-12-26T05:35:26Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
   },
   {
    "key": "567c4f1a88",
@@ -277,7 +307,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-26T04:22:37Z",
@@ -905,39 +935,6 @@
    "first": "2026-12-24T20:40:16Z",
    "updated": "2026-12-24T20:40:16Z",
    "url": "https://www.jpost.com/middle-east/article-919326"
-  },
-  {
-   "key": "e2376405a8",
-   "eventId": "e2376405a8",
-   "title": "UAE residents' update: Middle East tensions, Oman tanker strikes and latest Saudi travel updates",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "OM",
-    "QA",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T15:33:01Z",
-   "updated": "2026-12-24T15:33:01Z",
-   "url": "https://gulfnews.com/world/mena/uae-residents-update-middle-east-tensions-oman-tanker-strikes-and-latest-saudi-travel-updates-1.500795435"
   }
  ]
 }
