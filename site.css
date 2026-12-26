@@ -12,6 +12,7 @@
 .sit-news{min-height:9rem}
 .sit-row{display:block;width:100%;padding:.75rem 1rem;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:start;cursor:pointer}
 .sit-row:last-child{border-bottom:0}
+.sit-same{padding-inline-start:32px}
 .sit-row:hover,.sit-row[aria-current="true"]{background:var(--panel2)}
 .sit-row[aria-current="true"]{box-shadow:inset 3px 0 0 var(--data)}
 .sit-row-title{display:block;font-size:var(--fs-md,14px);font-weight:var(--fw-medium,500);line-height:var(--lh-snug,1.35)}
@@ -769,6 +770,15 @@ html.term .prox .num{font-size:var(--fs-md,14px);font-weight:var(--fw-bold,600)}
 .opara h4{font-size:var(--fs-xs,11px);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
 .idot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);vertical-align:-1px;margin-right:6px}
 .kdates{display:flex;gap:8px;flex-wrap:wrap}.kdates>div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:150px}.kdates b{display:block;font-size:var(--fs-md,14px)}.kdates span{font-size:var(--fs-sm,12px);color:var(--mute)}
+.cw{margin:8px 0}
+.cw>div{display:grid;grid-template-columns:56px minmax(0,1fr);padding:4px 0;border-top:1px solid var(--line)}
+.cw dt{color:var(--mute);font-size:var(--fs-sm,12px);padding-top:4px}
+.cw dd{margin:0}
+.cw ul{list-style:none;margin:0;padding:0}
+.cw li{position:relative;padding:4px 0 4px 32px}
+.cw .mute{font-size:var(--fs-sm,12px);white-space:nowrap}
+.cw-level{position:absolute;inset-inline-start:0;top:4px;width:20px;line-height:20px;text-align:center;border-radius:4px;font-size:var(--fs-sm,12px);font-weight:600;border:1px solid var(--amber);color:var(--amber)}
+.cw-level:is([data-level="4"],[data-level="5"]){background:var(--bad);border-color:var(--bad);color:var(--panel)}
 @media(max-width:599px){.cp-tiles{grid-template-columns:1fr}.prox{grid-template-columns:1fr 60px}.prox .rel{grid-column:1/-1;margin-bottom:6px}}
 .lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .lens .card{padding:16px}
@@ -3071,6 +3081,8 @@ html.term .view .tv-lead a:not(.btn):not(.more):hover, html.term .view .tv-hl a:
 html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
 .tv-wall-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--desk-inset, 8px) 6px; align-items: center; }
 .tv-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--desk-inset, 8px); }
+.tv-camera { display: grid; gap: 4px; padding: 0 var(--desk-inset, 8px) var(--desk-inset, 8px); }
+.tv-camera .tv-stage { max-inline-size: 720px; }
 .tv-slot { display: grid; gap: 4px; min-width: 0; align-content: start; }
 .tv-slot-head select { max-width: 100%; }
 .tv-slot-foot { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: flex-start; align-content: flex-start; min-block-size: 2.6em; }
@@ -4002,6 +4014,12 @@ html.term .portwatch th:first-child{text-align:left}
 html.term .portwatch thead th {color:var(--mute)}
 html.term .portwatch :is(table:not(.pw-ports) td:nth-last-child(2),.pw-ports td:last-child){color:var(--data);font-weight:600}
 html.term .portwatch .pw-ports th[colspan]{color:var(--mute)}
+.pw-bypass dl{display:grid;gap:4px;margin:0}
+.pw-bypass dt{font-weight:600;margin-block-start:8px}
+.pw-bypass dt span{display:block;font-weight:400}
+.pw-bypass dd{margin:0}
+.pw-bypass dd p{margin:0 0 4px}
+.pw-bypass h3{margin:12px 0 0;font-size:var(--fs-md)}
 @media(max-width:839px){
  .portwatch{padding:8px}
 }

@@ -58,6 +58,7 @@
     cardName: null, cardPlaying: false, cardStop: null,
     wallPlaying: [false, false, false, false], wallStops: [null, null, null, null], wallNotes: ["", "", "", ""],
     loadedAt: 0,
+    camera: "", cameraStop: null,
   };
 
   /* ---------- state ---------- */
@@ -473,6 +474,11 @@
         <div class="tv-wall-bar" id="tvWallBar"></div>
         <div class="tv-wall" id="tvWallGrid"></div>
       </section>
+      <section class="card" id="tvCameras" aria-labelledby="tvCamerasTitle" hidden>
+        <div class="ch"><h2 id="tvCamerasTitle">City cameras</h2></div>
+        <div class="tv-wall-bar" id="tvCameraPick" role="group" aria-label="City"></div>
+        <div class="tv-camera"><div class="tv-stage" id="tvCameraStage" hidden></div><p class="tv-persp" id="tvCameraNote"></p></div>
+      </section>
       <section class="card tv-news-card" aria-labelledby="tvNewsTitle">
         <div class="ch"><h2 id="tvNewsTitle">Regional wire</h2><a class="more" id="tvNewsAll" href="#wires">Full wire</a></div>
         <p class="desk-caption">Wire reports follow the selected topic, independently of the channels playing.</p>
@@ -496,6 +502,26 @@
     const b = $("tvWallBar");
     if (!b) return;
     b.innerHTML = `${modeToggle()}<button class="btn sm" type="button" id="tvPlayAll">Play all</button><button class="btn sm" type="button" id="tvStopAll">Stop all</button><button class="btn sm" type="button" id="tvResetSlots">Reset</button>`;
+  }
+  /* A camera whose stream is not confirmed is left out, so a button always has a picture behind it. One plays at a time. */
+  const cameras = () => Object.entries(st.tv?.cameras || {}).filter(([, c]) => c.video && c.embeddable === true);
+  function stopCamera() { st.cameraStop?.(); st.cameraStop = null; st.camera = ""; }
+  function renderCameras() {
+    const card = $("tvCameras"), list = cameras();
+    if (!card) return;
+    if (st.camera && !list.some(([name]) => name === st.camera)) stopCamera();
+    card.hidden = !list.length;
+    const playing = list.find(([name]) => name === st.camera)?.[1];
+    $("tvCameraPick").innerHTML = list.map(([name]) => `<button class="btn sm" type="button" data-tv-camera="${esc(name)}" aria-pressed="${name === st.camera}">${esc(name)}</button>`).join("");
+    $("tvCameraStage").hidden = !playing;
+    $("tvCameraNote").textContent = playing ? `${playing.view}. Camera and broadcast: ${playing.funding}, on YouTube.${playing.liveTitle ? ` Stream title: ${playing.liveTitle}` : ""}` : "Select a city to start its camera, muted. Select it again to stop.";
+  }
+  function pickCamera(name) {
+    const same = name === st.camera, info = st.tv?.cameras?.[name];
+    stopCamera();
+    if (!same && info) { st.camera = name; st.cameraStop = mountYouTube($("tvCameraStage"), `${name} camera`, info); }
+    renderCameras();
+    document.querySelector(`[data-tv-camera="${CSS.escape(name)}"]`)?.focus({ preventScroll: true });
   }
   function renderSlotStage(i) {
     const box = document.querySelector(`[data-tv-slotstage="${i}"]`);
@@ -597,6 +623,7 @@
     }
     const wall = $("tvWallMount");
     if (wall?.dataset.tvReady && !shown(wall) && st.wallPlaying.some(Boolean)) { st.slots.forEach((_, i) => { if (st.wallPlaying[i]) renderSlotStage(i); }); }
+    if (st.camera && !shown(wall)) { stopCamera(); renderCameras(); }
     if (shown(card) || shown(wall)) {
       if (Date.now() - st.loadedAt > 6e5) refresh();
     }
@@ -616,7 +643,7 @@
   }
   function renderWallWhenOpen() {
     if (window.menaLater?.("tv", renderWallWhenOpen)) return;
-    if (ensureWall()) { if(st.wallPlaying.some(Boolean)) renderDirectory(); else renderWall(); renderWallHeads(); }
+    if (ensureWall()) { if(st.wallPlaying.some(Boolean)) renderDirectory(); else renderWall(); renderWallHeads(); renderCameras(); }
   }
 
   function onClick(e) {
@@ -631,6 +658,8 @@
     if (sp) { playSlot(+sp.dataset.tvSlotplay); return; }
     const pick = t.closest("[data-tv-pick]");
     if (pick) { setCardChannel(pick.dataset.tvPick, { manual: true }); return; }
+    const camera = t.closest("[data-tv-camera]");
+    if (camera) { pickCamera(camera.dataset.tvCamera); return; }
     const mode = t.closest("[data-tv-mode]");
     if (mode) {
       st.mode = mode.dataset.tvMode; savePrefs();
@@ -640,7 +669,7 @@
     }
     if (t.closest("#tvBrowse, #tvClear")) { findChannel(""); return; }
     if (t.closest("#tvPlayAll")) { st.slots.forEach((_, i) => playSlot(i)); return; }
-    if (t.closest("#tvStopAll")) { st.slots.forEach((_, i) => renderSlotStage(i)); return; }
+    if (t.closest("#tvStopAll")) { stopCamera(); renderCameras(); st.slots.forEach((_, i) => renderSlotStage(i)); return; }
     if (t.closest("#tvResetSlots")) { st.slots = DEFAULT_SLOTS.slice(); savePrefs(); renderWall(); return; }
     const wp = t.closest("[data-tv-wallpick]");
     if (wp) {
@@ -705,7 +734,7 @@
     document.addEventListener("mena:desk-updated", () => { loadSide().then(() => renderCardLead()); });
     window.addEventListener("pageshow", (e) => { if (e.persisted) sync(); });
     window.addEventListener("online", () => { if (shown($("tvCardStage")) && !st.cardPlaying) refresh(); });
-    window.addEventListener("pagehide", () => { stopCard(); stopWall(); });
+    window.addEventListener("pagehide", () => { stopCard(); stopWall(); stopCamera(); });
     scopeFromHash();
     refresh();
   }
@@ -717,7 +746,7 @@
     setScope: (s) => applyScope(s, { force: true }),
     select: (n) => setCardChannel(n, { manual: true }),
     channels: () => JSON.parse(JSON.stringify(channels())),
-    stopAll: () => { stopCard(); stopWall(); },
+    stopAll: () => { stopCard(); stopWall(); stopCamera(); },
     refresh,
   };
 

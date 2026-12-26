@@ -38,6 +38,8 @@ html.term .view .tv-lead a:not(.btn):not(.more):hover, html.term .view .tv-hl a:
 html.tv-modern #siteTV, html.tv-modern #tvTiles { display: none !important; }
 .tv-wall-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--desk-inset, 8px) 6px; align-items: center; }
 .tv-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--desk-inset, 8px); }
+.tv-camera { display: grid; gap: 4px; padding: 0 var(--desk-inset, 8px) var(--desk-inset, 8px); }
+.tv-camera .tv-stage { max-inline-size: 720px; }
 .tv-slot { display: grid; gap: 4px; min-width: 0; align-content: start; }
 .tv-slot-head select { max-width: 100%; }
 .tv-slot-foot { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: flex-start; align-content: flex-start; min-block-size: 2.6em; }

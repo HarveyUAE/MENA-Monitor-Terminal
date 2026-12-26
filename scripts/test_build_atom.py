@@ -75,3 +75,10 @@ def test_high_severity_alert_keeps_the_claim_status():
     claim["evidence"] = {"status": "claimed", "independentCount": 0}
     alert = A.build_alerts({"events": [claim]})["alerts"][0]
     assert alert["evidence"] == claim["evidence"]
+
+
+def test_a_list_made_without_a_model_is_not_a_daily_brief_entry():
+    feed = {"newsEvidenceSchema": 2, "updated": "2026-12-25T12:00:00Z", "items": [], "events": []}
+    brief = {"generatedAt": "2026-12-25T12:00:00Z", "model": "", "brief": {"date": "2026-12-25", "title": "Regional wire brief", "bottomLine": "A list."}}
+    assert "<entry>" not in A.build(feed, brief)
+    assert "Regional wire brief" in A.build(feed, {**brief, "model": "gemini"})

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the deep daily brief with Gemini: one call per section, then one call to pull the day together.
+"""Write the deep daily brief: one call per section, then one call to pull the day together.
 
 A single prompt over headlines gives a thin brief, because the model spends one answer on every region and the
 checks then drop much of it. Here each section gets its own reports, with their text and the desk's market figures,
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import ai_drafts as drafts
 import facts
-from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, loose_figures, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models,
+from ai_drafts import (CONFIDENCE, DUBAI, GULF_CHANNELS, loose_figures, without_dates, NUMBERS, REGION_WORDS, STARTERS, DraftError, Models, NoReply,
                        drop_repeats, extract_json, fact_words, iso, leaks_ids, load_json,
                        mixes_scenario_sets, now_utc, parse_time, same_fact, sentences, tidy, unique_sentences,
                        unknown_percentages, wire_note, write_json)
@@ -745,7 +745,7 @@ def write_brief(data_dir, models, now, holds, force=False):
         numbers.insert(1, count)
     chosen, context = assign(events_of(feed, now, holds), now), desk_state(desk, now)
     state = json.dumps({"scenarios": context["scenarios"], "chokepoints": context["chokepoints"]}, ensure_ascii=False)
-    points, used, failures = [], [], []
+    points, used, failures, silent = [], [], [], True   # silent: every failed section got no reply at all
     for name, _, _, about in SECTIONS:
         extra = market_reports if name.startswith("Energy") else []
         if not chosen[name]:
@@ -759,9 +759,10 @@ def write_brief(data_dir, models, now, holds, force=False):
             used.append(model)
         except (DraftError, ValueError, KeyError, TypeError) as error:
             failures.append(name)
+            silent &= isinstance(error, NoReply)
             print(f"  {name}: failed ({type(error).__name__}: {str(error)[:200]})")
     if len(points) < 8:
-        raise DraftError(f"Only {len(points)} checked points; failed sections: {', '.join(failures) or 'none'}")
+        raise (NoReply if failures and silent else DraftError)(f"Only {len(points)} checked points; failed sections: {', '.join(failures) or 'none'}")
     with reserved(models, OVERVIEW_SECONDS + CHECK_SECONDS):
         points = second_reading(models, points, store)
     if len(points) < 6:
@@ -803,7 +804,7 @@ def main():
         print(f"Deep brief: {write_brief(Path(args.data), models, now_utc(), held_news_urls(), args.force)}")
     except DraftError as error:
         print(f"::warning::Deep brief not written: {str(error)[:300]}")
-        return 0 if models.limited else 1
+        return 0 if models.limited or isinstance(error, NoReply) and models.no_account() else 1
     print(f"Model calls: {models.calls}")
     return 0
 

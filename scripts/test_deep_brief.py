@@ -34,7 +34,7 @@ class Model:
     def time_left(self):
         return float("inf")
 
-    def complete(self, prompt, max_tokens, task):
+    def complete(self, prompt, max_tokens, task, unlike=""):
         self.calls += 1
         place = next((p for p in PLACES.values() if f"hits {p}" in prompt), "Tehran")
         if "failed a check" in prompt:
@@ -80,7 +80,7 @@ def test_sections_cannot_use_the_time_kept_for_the_overview(tmp_path):
     class Timed(Model):
         deadline, seen = 1980.0, []
 
-        def complete(self, prompt, max_tokens, task):
+        def complete(self, prompt, max_tokens, task, unlike=""):
             self.seen.append(("overview" if "You are the editor" in prompt else "section", self.deadline))
             return super().complete(prompt, max_tokens, task)
 
@@ -89,6 +89,19 @@ def test_sections_cannot_use_the_time_kept_for_the_overview(tmp_path):
     held = 1980.0 - deep.OVERVIEW_SECONDS - 2 * deep.CHECK_SECONDS
     assert model.seen[0] == ("section", 1980.0) and ("section", held) in model.seen
     assert {limit for kind, limit in model.seen if kind == "overview"} == {1980.0 - deep.CHECK_SECONDS}
+
+
+def test_only_a_brief_that_got_no_reply_at_all_says_so(tmp_path):
+    store(tmp_path)
+    for later, expected in ((deep.NoReply("HTTP 402"), True), (deep.DraftError("bad reply"), False), (KeyError("x"), False)):
+        model, errors = Model(), [deep.NoReply("HTTP 402")]
+
+        def complete(*args, **kwargs):
+            raise errors.pop() if errors else later
+        model.complete = complete
+        with pytest.raises(deep.DraftError) as raised:
+            deep.write_brief(tmp_path, model, NOW, set())
+        assert isinstance(raised.value, deep.NoReply) is expected
 
 
 def test_a_weak_overview_keeps_the_previous_brief(tmp_path):
@@ -171,7 +184,7 @@ def test_a_failed_second_try_keeps_the_first_overview():
     answers = iter([(json.dumps(reply), "m"), deep.DraftError("no time left"), ("not json", "m"), (json.dumps(reply), "m")])
 
     class Editor:
-        def complete(self, prompt, max_tokens, task):
+        def complete(self, prompt, max_tokens, task, unlike=""):
             answer = next(answers)
             if isinstance(answer, Exception):
                 raise answer
@@ -187,7 +200,7 @@ def test_the_overview_is_held_to_the_same_rule():
              "change": "Nothing else changed.", "changeS": [1], "onePara": "Iran says two tankers struck naval mines in the strait.", "oneS": [1]}
 
     class Editor:
-        def complete(self, prompt, max_tokens, task):
+        def complete(self, prompt, max_tokens, task, unlike=""):
             return json.dumps(reply), "m"
     result, _ = deep.synthesise(Editor(), points, {"scenarios": [], "previousBrief": {}, "upcoming": []}, [])
     assert result["title"][0] == "" and result["bottomLine"][0] == ""

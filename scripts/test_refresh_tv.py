@@ -60,6 +60,21 @@ class Build(unittest.TestCase):
         self.assertEqual(e["checkedAt"], "2026-12-02T16:00:00Z")
         self.assertEqual(e["funding"], "Qatar-funded")
 
+    def test_cameras_stand_apart_from_the_channels(self):
+        built = self.build()
+        self.assertEqual(set(built["cameras"]), set(r.CAMERAS))
+        self.assertFalse(set(built["cameras"]) & set(built["channels"]))
+        # The fixture is Al Jazeera's page, so a camera whose name leads there is refused.
+        for name, e in built["cameras"].items():
+            self.assertTrue(e["view"] and e["funding"] and not e["video"], name)
+        html = fixture().replace("UCNye-wNBqNL5ZzHSJj3l8Bg", r.CAMERAS["Mecca"]["channel"]).encode()
+        built = self.build(fetch=lambda url, timeout=20: (200, html))
+        self.assertTrue(built["cameras"]["Mecca"]["video"])
+        self.assertFalse(built["cameras"]["Medina"]["video"])
+        changed = json.loads(json.dumps(built))
+        changed["cameras"]["Mecca"].pop("video")
+        self.assertNotEqual(r.material(built), r.material(changed))
+
     def test_every_channel_has_funding_and_slot(self):
         for n, e in self.build()["channels"].items():
             self.assertTrue(e.get("funding"), n)

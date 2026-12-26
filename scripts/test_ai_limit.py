@@ -114,8 +114,9 @@ def test_a_long_job_finishes_and_a_small_one_stops(usage, monkeypatch):
                 models.complete("p", 10, "analysis")
 
 
-def test_reaching_the_limit_is_not_a_failed_run():
+def test_reaching_the_limit_is_not_a_failed_run(monkeypatch):
     assert exit_code(3, 0) == 1
+    assert exit_code(3, 0, no_account=True) == 0   # reported once, by the staleness check
     assert exit_code(3, 0, limited="daily AI limit reached") == 0
 
 
@@ -136,8 +137,30 @@ def test_the_alert_says_which_account_refuses_and_whether_the_other_answers(tmp_
     assert check_staleness.credit_checks(tmp_path)[0].startswith("AI writing has stopped")
     put(refusedSince="2026-12-25T01:00:00+00:00", openrouterLastReply="2026-12-25T02:00:00+00:00")
     assert check_staleness.credit_checks(tmp_path)[0].startswith("AI writing runs on the backup")
+    put(refusedSince="2026-12-25T01:00:00+00:00", openaiLastReply="2026-12-25T02:00:00+00:00")
+    notices = []
+    assert check_staleness.credit_checks(tmp_path, notices) == [] and "backup for AI writing is out of credit" in notices[0]
+    put(refusedSince="2026-12-25T01:00:00+00:00", openaiLastReply="2026-12-25T02:00:00+00:00", openaiRefusedSince="2026-12-25T03:00:00+00:00")
+    assert [p.split(":")[0] for p in check_staleness.credit_checks(tmp_path)] == ["AI writing has stopped", "AI writing"]
     put(lastReply="2026-12-25T01:00:00+00:00", openrouterRefusedSince="2026-12-25T02:00:00+00:00")
     (found,) = check_staleness.credit_checks(tmp_path)
     assert "OpenRouter refuses calls" in found
     same = "- " + found + "\n"
     assert check_staleness.repeat_review(same, same)
+
+
+
+def test_no_account_goes_by_this_run_only():
+    models = Models.__new__(Models)
+    models.openai_key, models.no_openai, models.order = "", "", []
+    models.gemini_key, models.openrouter_key, models.no_credit, models.no_openrouter, models.calls, models.answered = "k", "", "402", "", 1, 0
+    assert models.no_account()
+    for change in ({"answered": 1}, {"calls": 0}, {"no_credit": ""}, {"openrouter_key": "k"}):
+        kept = dict(models.__dict__)
+        models.__dict__.update(change)
+        assert not models.no_account(), change
+        models.__dict__ = kept
+    models.openai_key = "k"                      # it has not refused
+    assert not models.no_account()
+    models.order = ["gemini", "openrouter"]      # but AI_PROVIDERS leaves it out
+    assert models.no_account()

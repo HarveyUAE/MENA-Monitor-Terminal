@@ -87,6 +87,12 @@ html.term .portwatch th:first-child{text-align:left}
 html.term .portwatch thead th {color:var(--mute)}
 html.term .portwatch :is(table:not(.pw-ports) td:nth-last-child(2),.pw-ports td:last-child){color:var(--data);font-weight:600}
 html.term .portwatch .pw-ports th[colspan]{color:var(--mute)}
+.pw-bypass dl{display:grid;gap:4px;margin:0}
+.pw-bypass dt{font-weight:600;margin-block-start:8px}
+.pw-bypass dt span{display:block;font-weight:400}
+.pw-bypass dd{margin:0}
+.pw-bypass dd p{margin:0 0 4px}
+.pw-bypass h3{margin:12px 0 0;font-size:var(--fs-md)}
 @media(max-width:839px){
  .portwatch{padding:8px}
 }

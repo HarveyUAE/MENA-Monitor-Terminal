@@ -43,6 +43,16 @@ def test_provider_order_dimension_and_no_text_persisted(monkeypatch):
     assert "one" not in str(result)
     with pytest.raises(ValueError):
         links.batch(events,lambda *a,**kw:{"data":[]},NOW)
+    asked=[]
+    monkeypatch.setenv("OPENAI_API_KEY","direct")
+    direct=links.batch(events,lambda url,payload,*a,**kw:asked.append((url,payload["model"])) or post(),NOW)
+    assert asked==[("https://api.openai.com/v1/embeddings","text-embedding-3-small")]
+    assert direct["model"]==result["model"]   # the saved name, which other scripts read, stays the same
+    def refused(url,payload,*a,**kw):
+        if "api.openai.com" in url: raise OSError("HTTP 429")
+        return post()
+    assert links.batch(events,refused,NOW)["edges"]==result["edges"]   # OpenRouter answers instead
+    monkeypatch.delenv("OPENAI_API_KEY")
     monkeypatch.delenv("OPENROUTER_API_KEY")
     monkeypatch.setenv("GEMINI_API_KEY","test")
     with pytest.raises(ValueError):

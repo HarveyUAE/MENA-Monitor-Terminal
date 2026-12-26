@@ -2,130 +2,130 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-24T12:26:14Z",
- "model": "google/gemini-helium",
+ "generatedAt": "2026-12-26T09:40:19Z",
+ "model": "openai/gpt-6.2-sol",
  "summary": {
-  "agree": 0,
-  "differ": 2,
+  "agree": 2,
+  "differ": 0,
   "unreviewed": 0
  },
  "sets": {
   "iran": {
    "published": {
-    "base": 51,
-    "esc": 33,
-    "settle": 16
-   },
-   "proposed": {
     "base": 49,
     "esc": 38,
     "settle": 13
    },
+   "proposed": {
+    "base": 50,
+    "esc": 41,
+    "settle": 9
+   },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 49,
-     "note": "UKMTO #267 confirmed a tug, not the tanker, was hit in the Gulf of Oman; UKMTO #268 cited local authorities on Sohar tanker casualties, echoed by The National. Reuters reported a coalition Houthi-missile intercept. Odds ease.",
+     "prob": 50,
+     "note": "IMF PortWatch estimates point to sustained Hormuz disruption. On 25 December, UKMTO relayed a third-party report of a tanker hit northeast of Al Jubail. No multi-day US strike campaign is reported.",
      "refs": [
       {
-       "title": "UKMTO #267 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-24T09:56:38Z",
-       "grade": "A1"
+       "title": "Strait of Hormuz: 26 vessel transits in the week to 20 Dec, against 26 the week before and an average of 599 a week in 2025. That is 4% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+       "url": "https://portwatch.imf.org/",
+       "publisher": "IMF PortWatch",
+       "publishedAt": "2026-12-20T23:59:59+00:00",
+       "grade": ""
       },
       {
-       "title": "UKMTO #268 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
+       "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709",
        "publisher": "UKMTO",
-       "publishedAt": "2026-12-24T08:57:20Z",
+       "publishedAt": "2026-12-25T15:02:24Z",
        "grade": "A1"
-      },
-      {
-       "title": "Middle East latest: Tanker struck off Oman reports multiple casualties",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-riyadh-drones-and-houthis-missile/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-24T03:42:22Z",
-       "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 38,
-     "note": "The National sees broader-confrontation risk from shipping attacks. UKMTO #268 cites Sohar casualties. Reuters, Asharq Al-Awsat: Houthi missile toward eastern Saudi Arabia intercepted. Gulf News: UAE condemned a Qatari LNG tanker attack.",
+     "prob": 41,
+     "note": "Reuters, via Al-Monitor, reported that an Iraqi militia claimed it attacked a US base in Kuwait on 24 December. That raises the risk of regional escalation but does not establish a direct Iranian strike.",
      "refs": [
       {
-       "title": "Iran steps up attacks on shipping in and around Gulf as year draws to close",
-       "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-steps-up-attacks-on-shipping-in-and-around-gulf-as-year-draws-to-close/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-24T10:18:49Z",
-       "grade": "B3"
-      },
-      {
-       "title": "UKMTO #268 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-24T08:57:20Z",
-       "grade": "A1"
-      },
-      {
-       "title": "Middle East latest: Tanker struck off Oman reports multiple casualties",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-riyadh-drones-and-houthis-missile/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-24T03:42:22Z",
+       "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
+       "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-25T20:46:27Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
-     "prob": 13,
-     "note": "No US-Iran deal seen. Wall Street Journal: Iranian bank's U.K. branch seeks administration after sanctions. UKMTO #268's reported Oman strike, UN crackdown warning (The National) and Iran's Iraq-strike claim (The Jerusalem Post) dim odds.",
+     "prob": 9,
+     "note": "On 26 December, Al Jazeera English reported that Tehran saw no serious US move on ceasefire talks. The National reported separate Iraqi talks in Tehran that day over tanker attacks, not a deal to reopen Hormuz.",
      "refs": [
       {
-       "title": "U.K. Branch of Iranian Bank Seeks Administration After Sanctions",
-       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOc0lBZGUzX0kzNGFpWjJtYnFkZnNSbE5GNV81TTRuYWdlY1RfM3huNzFVX1ZpZlcySmZ2VmpacFNoUEJPWmJGU29LaDROZFlId2pIVjhvaDFoN3pWVHpzTGFTYXJ5MmN2ZVNLZENqMmRtSWxCS1NVRGZfaFduMFZaMmhzekNxS1k3VWp1VFdCalU0Q1czWlczbnpBUUtLSDJfN3c?oc=5",
-       "publisher": "The Wall Street Journal (via Google News)",
-       "publishedAt": "2026-12-24T11:09:00Z",
+       "title": "Iran war live: Tehran sees no serious US moves on ceasefire talks",
+       "url": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-26T00:00:00Z",
        "grade": "B3"
       },
       {
-       "title": "UKMTO #268 · Attack · Gulf of Oman",
-       "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-24T08:57:20Z",
-       "grade": "A1"
-      },
-      {
-       "title": "Iran using war as pretext to intensify crackdown, UN fact-finding mission says",
-       "url": "https://www.thenationalnews.com/news/gulf/2026/12/24/iran-using-war-as-pretext-to-intensify-crackdown-un-fact-finding-mission-says/",
+       "title": "Iraq sends pro-Iran politician to Tehran talks after ship attacks cause $700m in damage",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/26/iraq-sends-pro-iran-politician-to-tehran-over-oil-tanker-drone-attacks-that-caused-700-million-in-damage/",
        "publisher": "The National",
-       "publishedAt": "2026-12-24T05:58:22Z",
+       "publishedAt": "2026-12-26T08:31:41Z",
        "grade": "B3"
       }
      ]
     }
    },
-   "signposts": [],
+   "signposts": [
+    {
+     "case": "base",
+     "n": 4,
+     "text": "Sustained maritime disruption without a multi-day US campaign or signed diplomatic framework.",
+     "published": "watch",
+     "proposed": "seen",
+     "refs": [
+      {
+       "title": "Strait of Hormuz: 26 vessel transits in the week to 20 Dec, against 26 the week before and an average of 599 a week in 2025. That is 4% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+       "url": "https://portwatch.imf.org/",
+       "publisher": "IMF PortWatch",
+       "publishedAt": "2026-12-20T23:59:59+00:00"
+      },
+      {
+       "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
+       "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709",
+       "publisher": "UKMTO",
+       "publishedAt": "2026-12-25T15:02:24Z"
+      },
+      {
+       "title": "Iran war live: Tehran sees no serious US moves on ceasefire talks",
+       "url": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-26T00:00:00Z"
+      }
+     ]
+    }
+   ],
    "state": {
-    "text": "With no deal in sight on 24 December, UKMTO #268 cited local authorities on a tanker hit north of Sohar, Oman, with multiple casualties; UKMTO #267 confirmed a separate Gulf of Oman impact hit a tug, not the tanker. Reuters and Asharq Al-Awsat reported the Saudi-led coalition intercepted a Houthi missile toward eastern Saudi Arabia; Gulf News noted the UAE condemned a Qatari LNG tanker attack.",
+    "text": "IMF PortWatch estimated Hormuz transits in the week to 20 December at 4% of its 2025 weekly average, excluding ships with transponders off. Asharq Al-Awsat reported that Kuwait’s foreign ministry said the 24 December drone attacks on Kuwait were launched from Iraq.",
     "refs": [
      {
-      "title": "UKMTO #268 · Attack · Gulf of Oman",
-      "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-24T08:57:20Z"
+      "title": "Strait of Hormuz: 26 vessel transits in the week to 20 Dec, against 26 the week before and an average of 599 a week in 2025. That is 4% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+      "url": "https://portwatch.imf.org/",
+      "publisher": "IMF PortWatch",
+      "publishedAt": "2026-12-20T23:59:59+00:00"
      },
      {
-      "title": "Middle East latest: Tanker struck off Oman reports multiple casualties",
-      "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-riyadh-drones-and-houthis-missile/",
-      "publisher": "The National",
-      "publishedAt": "2026-12-24T03:42:22Z"
+      "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
+      "url": "https://english.aawsat.com/node/5356912",
+      "publisher": "Asharq Al-Awsat",
+      "publishedAt": "2026-12-25T17:29:21Z"
      },
      {
-      "title": "UKMTO #267 · Attack · Gulf of Oman",
-      "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-24T09:56:38Z"
+      "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
+      "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait",
+      "publisher": "Al-Monitor",
+      "publishedAt": "2026-12-25T20:46:27Z"
      }
     ]
    },
@@ -139,93 +139,65 @@
   "redsea": {
    "published": {
     "base": 41,
-    "esc": 47,
-    "settle": 12
-   },
-   "proposed": {
-    "base": 41,
     "esc": 52,
     "settle": 7
+   },
+   "proposed": {
+    "base": 43,
+    "esc": 52,
+    "settle": 5
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 41,
-     "note": "Unchanged: Asharq Al-Awsat and The National cited western Saudi intercepts (23 Dec); on 24 Dec, Asharq Al-Awsat cited an eastern Saudi missile intercept, while Reuters and Al Jazeera cited downed threats. No outage reported.",
+     "prob": 43,
+     "note": "Asharq Al-Awsat reported on 25 Dec that the coalition said it intercepted a Houthi drone aimed at the Riyadh region. The reported intercept fits continued attrition rather than an export crisis.",
      "refs": [
       {
-       "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5355874",
+       "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
+       "url": "https://english.aawsat.com/node/5356756",
        "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-23T06:03:08Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi-led coalition intercepts Houthi missile as group claims attacks on kingdom",
-       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPRXJqVjlmTUJzWjZXOHBjeDZjLVB1SF9aTkk5R2sySmF1cEdfZU5pRmxnWmxhSHJQVDYwNWRxRjJyVkpWN2UxWGV5S0IwVDJoQnVyV1p1NmsyUVpqZFBxckt5MWFsV1hFMldhOU9paEdwazJOSUFVUE93d2lYSHJqbUNyUEFkNFZmUERlUHI2SktKdy1jMXlsVUdsZ0xEelBIbVZPMHM1b0lYV3lPbjh4S2k5ZTJKYjVxeE52a01iSHBuU0hKU2NF?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-24T07:14:38Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5356305",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-24T05:18:02Z",
+       "publishedAt": "2026-12-25T09:08:35Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
      "prob": 52,
-     "note": "Raised (24 Dec reports): Asharq Al-Awsat cited eastern Saudi missile intercept and a Saudi warning; Al Jazeera cited Houthi claims on 3 energy sites; Maritime Executive cited two injured at Jizan; The National noted intensifying attacks.",
+     "note": "Al Jazeera English reported a 25 Dec air strike at Yemen’s Ras Isa fuel port, not a Saudi export outage. The shipping estimates do not establish a sustained drop in daily commercial transits.",
      "refs": [
       {
-       "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5356305",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-24T05:18:02Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-       "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
+       "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
+       "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
        "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-24T04:36:40Z",
+       "publishedAt": "2026-12-25T17:51:58Z",
        "grade": "B3"
       },
       {
-       "title": "Saudi Arabia Warns Houthi Escalation Threatens Regional Security",
-       "url": "https://english.aawsat.com/node/5356313",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-24T06:07:24Z",
-       "grade": "B3"
+       "title": "Bab el-Mandeb Strait: 200 vessel transits in the week to 20 Dec, against 184 the week before and an average of 518 a week in 2023. That is 39% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+       "url": "https://portwatch.imf.org/",
+       "publisher": "IMF PortWatch",
+       "publishedAt": "2026-12-20T23:59:59+00:00",
+       "grade": ""
+      },
+      {
+       "title": "Bab el-Mandeb, by a second tracker: 338 crossings in the week to 25 Dec",
+       "url": "https://hormuz.data-tracking.net/",
+       "publisher": "hormuz.data-tracking.net",
+       "publishedAt": "2026-12-25T23:59:59+00:00",
+       "grade": ""
       }
      ]
     },
     "settle": {
-     "prob": 7,
-     "note": "Lowered: no truce. On 24 Dec, Al Jazeera noted strikes in Sanaa, al-Jawf, Taiz, Saada, Ibb, Dhale, Lahj; Asharq Al-Awsat cited an eastern Saudi missile intercept and 23 Dec Yemen budget support; The National cited China defence diplomacy.",
+     "prob": 5,
+     "note": "The coalition’s account of the 25 Dec intercept in the Riyadh region, reported by Asharq Al-Awsat, points to continued cross-border attacks. No public truce is reported.",
      "refs": [
       {
-       "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
-       "url": "https://english.aawsat.com/node/5356305",
+       "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
+       "url": "https://english.aawsat.com/node/5356756",
        "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-24T05:18:02Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-       "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-24T04:36:40Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Saudi Defence Minister visits China as Houthi attacks intensify",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/24/saudi-defence-minister-visits-china-as-houthi-attacks-intensify/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-24T05:38:37Z",
+       "publishedAt": "2026-12-25T09:08:35Z",
        "grade": "B3"
       }
      ]
@@ -233,25 +205,19 @@
    },
    "signposts": [],
    "state": {
-    "text": "On 23 Dec, Asharq Al-Awsat and The National cited western Saudi intercepts; on 24 Dec, Asharq Al-Awsat cited an eastern Saudi missile intercept, and Al Jazeera reported downed threats plus Houthi claims on 3 energy sites after strikes hit Sanaa, Taiz and other areas. On 24 Dec, Maritime Executive reported two seafarers injured in a Jizan port strike; no truce or export halt is reported.",
+    "text": "On 25 Dec, Asharq Al-Awsat reported that the coalition said it intercepted a Houthi drone aimed at the Riyadh region. IMF PortWatch estimates 200 Bab el-Mandeb vessel transits in the week to 20 Dec, up from 184 the previous week but below its 2023 average; it misses ships with transponders off.",
     "refs": [
      {
-      "title": "Coalition Intercepts and Destroys Cruise Missile, UAV Launched Toward Western Saudi Arabia",
-      "url": "https://english.aawsat.com/node/5355874",
+      "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
+      "url": "https://english.aawsat.com/node/5356756",
       "publisher": "Asharq Al-Awsat",
-      "publishedAt": "2026-12-23T06:03:08Z"
+      "publishedAt": "2026-12-25T09:08:35Z"
      },
      {
-      "title": "Coalition Intercepts Houthi-Launched Ballistic Missile Targeting Eastern Saudi Arabia",
-      "url": "https://english.aawsat.com/node/5356305",
-      "publisher": "Asharq Al-Awsat",
-      "publishedAt": "2026-12-24T05:18:02Z"
-     },
-     {
-      "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-      "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
-      "publisher": "Al Jazeera English",
-      "publishedAt": "2026-12-24T04:36:40Z"
+      "title": "Bab el-Mandeb Strait: 200 vessel transits in the week to 20 Dec, against 184 the week before and an average of 518 a week in 2023. That is 39% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
+      "url": "https://portwatch.imf.org/",
+      "publisher": "IMF PortWatch",
+      "publishedAt": "2026-12-20T23:59:59+00:00"
      }
     ]
    },

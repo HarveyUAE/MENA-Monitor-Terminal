@@ -1,7 +1,7 @@
 name: Open-model drafts
 
 # Drafts dashboard insights, Situation assessments and a short brief after data refresh.
-# Uses the GEMINI_API_KEY secret with optional OPENROUTER_API_KEY fallback.
+# Uses the GEMINI_API_KEY secret with optional OPENAI_API_KEY and OPENROUTER_API_KEY.
 # Assessments may carry an optional `implications` block, checked against data/desk.json (read only).
 on:
   push:
@@ -36,7 +36,7 @@ concurrency:
 
 env:
   AI_USAGE_DIR: data/ai-usage
-  AI_DAILY_USD: ${{ vars.AI_DAILY_USD }}  # optional; scripts/ai_usage.py has the default
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '5' }}  # US dollars a day for all AI work
 
 jobs:
   drafts:
@@ -55,6 +55,10 @@ jobs:
         timeout-minutes: 9
         env:
           AI_BUDGET_SECONDS: "480"  # below the time limit: a stopped step loses unsaved work
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
+          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
@@ -80,6 +84,10 @@ jobs:
       - name: Draft insights, event assessments and brief
         env:
           AI_BUDGET_SECONDS: "960"  # below the time limit: a stopped step loses unsaved work
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
+          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}

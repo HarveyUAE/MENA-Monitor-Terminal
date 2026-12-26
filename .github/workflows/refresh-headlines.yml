@@ -15,6 +15,7 @@ on:
       - scripts/brief_fallback.py
       - scripts/news_index.py
       - scripts/top_stories.mjs
+      - scripts/country_week.py
       - english-coverage.js
       - story-card.js
       - briefings.js
@@ -46,7 +47,7 @@ concurrency:
 
 env:
   AI_USAGE_DIR: data/ai-usage
-  AI_DAILY_USD: ${{ vars.AI_DAILY_USD }}  # optional; scripts/ai_usage.py has the default
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '5' }}  # US dollars a day for all AI work
 
 jobs:
   headlines:
@@ -101,6 +102,10 @@ jobs:
         env:
           AI_BUDGET_SECONDS: "190"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
+          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
           AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}
@@ -132,6 +137,10 @@ jobs:
         continue-on-error: true
         env:
           AI_BUDGET_SECONDS: "640"  # below the time limit: a stopped step loses unsaved work
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
+          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
@@ -164,6 +173,8 @@ jobs:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/ai_modes.py
       - name: Publish headlines and desk data
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -171,6 +182,8 @@ jobs:
           # The first headlines on Today. Without a new file the old one goes: it could hold a story withdrawn since.
           node scripts/top_stories.mjs || rm -f data/top.json
           git add -A -- data/top.json 2>/dev/null || true
+          python scripts/country_week.py || { echo "::warning::The past week by country was not written."; rm -f data/country-week.json; }   # for the same reason
+          git add -A -- data/country-week.json 2>/dev/null || true
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
           git add data/situation.json data/situation-archive.json data/layers/gps.json

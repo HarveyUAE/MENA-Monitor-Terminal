@@ -1,172 +1,205 @@
 {
- "generated": "2026-12-25T16:46:19Z",
+ "generated": "2026-12-26T09:46:18Z",
  "alerts": [
   {
-   "key": "2488c3953b",
-   "eventId": "2488c3953b",
-   "title": "In Syria’s Idlib, a Christmas mass signals a village’s comeback after years of dispossession",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "SY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-25T16:26:00Z",
-   "updated": "2026-12-25T16:42:09Z",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZ09idXJwemc0WEYtc29Jc2RPZGN5M1JjSWdoZThpd0hobWtHdEUzZzZtTHZNZ0V2OHpXcVhkMG44b0JFTi1Qcld0c21oSEhNWWM0a0U4OXU3ODhLWDdEbUtXaWNqVUw2T2hqT05TMUp6SmtaLVVBckEtb3dMVUJORmwydzYyc0ZMZlBoMlI2bnJoVGZBX19COGdEWXZibFFGQzVZc0UtWlZxNlhfSjIw?oc=5"
-  },
-  {
-   "key": "6d39916c6b",
-   "eventId": "6d39916c6b",
-   "title": "Tanker struck by unknown projectile off Saudi Arabia: UKMTO",
-   "theatre": "hormuz",
+   "key": "19915d19a2",
+   "eventId": "1868225598",
+   "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+   "theatre": "redsea",
    "tag": "Shipping",
    "countries": [
-    "GB",
+    "YE",
     "SA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
+    "status": "attributed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Shafaq News",
-     "Investing.com"
+     "Reuters",
+     "The New Arab"
     ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "Yemeni government military sources",
+    "independentCount": 3,
+    "label": "Attributed to Yemeni government military sources, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-25T15:20:31Z",
-   "updated": "2026-12-25T16:35:41Z",
-   "url": "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-off-saudi-arabia-ukmto/4171179"
+   "first": "2026-12-25T14:52:38Z",
+   "updated": "2026-12-26T09:44:22Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
   },
   {
-   "key": "532d04451c",
-   "eventId": "532d04451c",
-   "title": "Qatari emir condemns Damascus blast in call with Syrian president",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "QA",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T16:33:37Z",
-   "updated": "2026-12-25T16:33:37Z",
-   "url": "https://www.aa.com.tr/en/middle-east/qatari-emir-condemns-damascus-blast-in-call-with-syrian-president/4171230"
-  },
-  {
-   "key": "204198afdd",
-   "eventId": "204198afdd",
-   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
-   "theatre": "redsea",
+   "key": "b9c2612659",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed group in Iraq Kataeb Hezbollah claims attack in Kuwait",
+   "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
-    "SA",
-    "YE"
+    "KW",
+    "IQ",
+    "US",
+    "IR",
+    "AE",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
+    "status": "claimed",
+    "newsrooms": 32,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Shafaq News"
+     "Asharq Al-Awsat",
+     "Khaleej Times"
     ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Houthis",
-    "independentCount": 2,
-    "label": "Attributed to Houthis, not independently confirmed"
+    "outlets": 35,
+    "origins": 2,
+    "independentCount": 26,
+    "label": "Claim, not confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T15:13:31Z",
-   "updated": "2026-12-25T16:32:54Z",
-   "url": "https://www.jpost.com/middle-east/article-919365"
+   "first": "2026-12-24T20:40:16Z",
+   "updated": "2026-12-26T09:40:04Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
   },
   {
-   "key": "e8af9adfe2",
-   "eventId": "e8af9adfe2",
-   "title": "Syria arrests former Assad regime officer Talal Tlass, his son",
+   "key": "08cae6a656",
+   "eventId": "08cae6a656",
+   "title": "Clashes erupt in Beirut as Hezbollah protests Lebanon weapons truck ruling",
    "theatre": "lebanon",
-   "tag": "Conflict",
+   "tag": "Politics",
    "countries": [
-    "SY"
+    "LB"
    ],
    "severity": 3,
    "evidence": {
     "status": "reported",
-    "newsrooms": 2,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Rudaw"
+     "The Jerusalem Post"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
     "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
+    "label": "Single source"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "breaking",
+   "reason": "breaking",
    "label": "",
-   "first": "2026-12-25T15:42:21Z",
-   "updated": "2026-12-25T16:16:00Z",
-   "url": "https://www.aa.com.tr/en/middle-east/syria-arrests-former-assad-regime-officer-talal-tlass-his-son/4171191"
+   "first": "2026-12-26T09:33:29Z",
+   "updated": "2026-12-26T09:33:29Z",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9lSGk4dnF6bkRjbWt2ZDdKWnd0cUZySnJpTWF4M0hXRVBNZEpSVm53ZlNXSVBtckxDem9KSGpZbkJzTlRSa251N0kzQjlqNFBjUTdSeTVKWlRRN1pU?oc=5"
   },
   {
-   "key": "dd407b0186",
-   "eventId": "dd407b0186",
-   "title": "Israeli forces abduct 3 people in southern Syria, state media report",
-   "theatre": "lebanon",
-   "tag": "Other",
+   "key": "73fcf9d927",
+   "eventId": "73fcf9d927",
+   "title": "Oman to Hold ‘Smart’ Municipal Elections on Sunday",
+   "theatre": "gulf",
+   "tag": "Politics",
    "countries": [
-    "IL",
-    "SY"
+    "OM"
    ],
-   "severity": 3,
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T09:31:17Z",
+   "updated": "2026-12-26T09:31:17Z",
+   "url": "https://english.aawsat.com/node/5357049"
+  },
+  {
+   "key": "ea4ffe9fa0",
+   "eventId": "ea4ffe9fa0",
+   "title": "Iranian Military: Tanker That Entered Restricted Area East of Hormuz Hit Mine and Caught Fire",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T09:24:18Z",
+   "updated": "2026-12-26T09:24:18Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xTVo1NG1kUmRXakxnRkhjMGlNc3VKaWJoTkdlckNsdERvX01fYU96ckdGd3VVazRaTDFqZXlsbksxUzY3cHlWei1NM3cxbl9TdDZoWQ?oc=5"
+  },
+  {
+   "key": "dde5063bd4",
+   "eventId": "dde5063bd4",
+   "title": "UN Warns 900,000 People in Yemen's Taiz Face Severe Drinking Water Shortages",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T09:14:21Z",
+   "updated": "2026-12-26T09:14:21Z",
+   "url": "https://yemenonline.info/special-reports/15001"
+  },
+  {
+   "key": "208200c789",
+   "eventId": "208200c789",
+   "title": "Iran says another oil tanker catches fire after striking mine near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
    "evidence": {
     "status": "claimed",
     "newsrooms": 1,
@@ -175,24 +208,24 @@
     "confirmers": [],
     "outlets": 1,
     "origins": 0,
-    "speaker": "state media",
+    "speaker": "Iran",
     "independentCount": 0,
     "sourceScope": "State media only",
     "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
-   "reason": "breaking",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-25T16:15:09Z",
-   "updated": "2026-12-25T16:15:09Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-forces-abduct-3-people-in-southern-syria-state-media-report/4171218"
+   "first": "2026-12-26T09:07:54Z",
+   "updated": "2026-12-26T09:07:54Z",
+   "url": "https://www.aa.com.tr/en/middle-east/iran-says-another-oil-tanker-catches-fire-after-striking-mine-near-strait-of-hormuz/4171603"
   },
   {
-   "key": "971bc081cd",
-   "eventId": "971bc081cd",
-   "title": "Taiz Faces Major Houthi Offensive as Battle for Mount Sabr Swings Back and Forth",
+   "key": "1d02461278",
+   "eventId": "1d02461278",
+   "title": "Houthis Abduct Civilians in Hodeida Over Removal of Portraits, Slogans",
    "theatre": "redsea",
-   "tag": "Conflict",
+   "tag": "Other",
    "countries": [
     "YE"
    ],
@@ -213,109 +246,51 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-25T15:58:22Z",
-   "updated": "2026-12-25T15:58:22Z",
-   "url": "https://english.aawsat.com/node/5356865"
+   "first": "2026-12-26T08:55:20Z",
+   "updated": "2026-12-26T08:55:20Z",
+   "url": "https://english.aawsat.com/node/5357040"
   },
   {
-   "key": "a2c42cf821",
-   "eventId": "a2c42cf821",
-   "title": "Iran threatens to target US AI facilities in region if attacked again",
-   "theatre": "iran",
+   "key": "1545a67704",
+   "eventId": "1545a67704",
+   "title": "2 Palestinians killed in Israeli shelling in northern Gaza",
+   "theatre": "levant",
    "tag": "Conflict",
    "countries": [
-    "IR",
-    "US"
+    "IL",
+    "PS"
    ],
-   "severity": 2,
+   "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 1,
+    "newsrooms": 2,
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
+    "sourceScope": "Partisan or state media only",
+    "label": "Unverified claim · Partisan or state media only"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2026-12-25T15:57:42Z",
-   "updated": "2026-12-25T15:57:42Z",
-   "url": "https://www.aa.com.tr/en/middle-east/iran-threatens-to-target-us-ai-facilities-in-region-if-attacked-again/4171199"
+   "first": "2026-12-26T07:46:23Z",
+   "updated": "2026-12-26T08:48:52Z",
+   "url": "https://www.aa.com.tr/en/middle-east/2-palestinians-killed-in-israeli-shelling-in-northern-gaza/4171587"
   },
   {
-   "key": "53a6737b75",
-   "eventId": "53a6737b75",
-   "title": "Christmas in Gaza: Wishes of peace and justice for all",
+   "key": "972bd1c1e1",
+   "eventId": "972bd1c1e1",
+   "title": "Giant balloons from Egypt intercepted in attempted Gaza smuggling operation",
    "theatre": "levant",
-   "tag": "Other",
+   "tag": "Conflict",
    "countries": [
+    "EG",
     "PS"
    ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UN News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:50:12Z",
-   "updated": "2026-12-25T15:50:12Z",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE0wLVFNTmdCZk5lVHB1RDNjc2w2c2xZY2lsLTBVdi1FT2VPWWx6VnFlOEJjNHFyTjZjdVRaXzVydlNhQ3piblZvNnNFc2I4LWFwODV4Q3hDcw?oc=5"
-  },
-  {
-   "key": "68401883e3",
-   "eventId": "68401883e3",
-   "title": "Iraqi PM says ‘some parties’ considering assassinating him",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iraqi PM",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T15:44:37Z",
-   "updated": "2026-12-25T15:44:37Z",
-   "url": "https://www.newarab.com/news/iraqi-pm-says-some-parties-considering-assassinating-him"
-  },
-  {
-   "key": "0bc27f8ead",
-   "eventId": "0bc27f8ead",
-   "title": "Report: Tanker hit by projectile in Persian Gulf",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -330,199 +305,11 @@
     "label": "Single source"
    },
    "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T15:23:38Z",
-   "updated": "2026-12-25T15:23:38Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MdVl3RlBZdDVGWWM2WXlBYkpSLTd4WE9fRFVfYnJsTlF1aUsyUDQ5dG4xMWNISzV5UG0yak53NG5FOVN1VlhWWnBrVFFzV2prUXhscA?oc=5"
-  },
-  {
-   "key": "7a31f60ca0",
-   "eventId": "7a31f60ca0",
-   "title": "Israeli forces wound five-year-old Palestinian child during raid near Jerusalem",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-25T15:19:22Z",
-   "updated": "2026-12-25T15:19:22Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-forces-wound-five-year-old-palestinian-child-during-raid-near"
-  },
-  {
-   "key": "ce695fcc86",
-   "eventId": "ce695fcc86",
-   "title": "Sudanese military says it pushed back major RSF offensive in eastern region",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Sudanese military",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:13:41Z",
-   "updated": "2026-12-25T15:13:41Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/25/sudanese-military-says-it-pushed-back-major-rsf-offensive-in-eastern-region/"
-  },
-  {
-   "key": "3d77aac145",
-   "eventId": "3d77aac145",
-   "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "GCC security",
-   "first": "2026-12-25T15:02:24Z",
-   "updated": "2026-12-25T15:02:24Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709"
-  },
-  {
-   "key": "70e4559514",
-   "eventId": "70e4559514",
-   "title": "Iraqi army says seized 74 ISIS rockets in Salahaddin province",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "IQ",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iraqi army",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-25T15:00:16Z",
-   "updated": "2026-12-25T15:00:16Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5PX005MVFPUXVwRnd0UTNGVHJ3X3pBZERrWWFDQm5DR2IwVmJzNFFGY2hsVk1DQVB0eEV1bVZ1dGMyQXVhZXpOY3ROemFKYUp5SkFYbjlHc1F6S1dra0pkNlFGdw?oc=5"
-  },
-  {
-   "key": "1868225598",
-   "eventId": "1868225598",
-   "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
-   "theatre": "redsea",
-   "tag": "Shipping",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "military sources",
-    "independentCount": 2,
-    "label": "Attributed to military sources, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T13:15:12Z",
-   "updated": "2026-12-25T14:52:38Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRUhIMTRiSnZ1OW9yWFpsVWhCQTBqU3NJRHRMVnc2U0c2RVVVWVdySHViQVhDek53Mi1kRHkzX1QxTGV0cXp1cFB3cG1PcTJCVzdfUjRsQUM3dFNDM0RRbTIzRkd5aEtmR01tMHFMc2NVMlhUQ0ZBb3JNM0VzdnAxcUU3Yl9JMVZDeWxYV2otSFFNMW9QZDIwMjVyX3hYLU5DdDlORWNuSXR3MjNN?oc=5"
-  },
-  {
-   "key": "52a2952cdf",
-   "eventId": "52a2952cdf",
-   "title": "Yemeni government forces say nearly 1,000 Houthis killed in latest operations",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Yemeni government forces",
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T14:44:14Z",
-   "updated": "2026-12-25T14:44:14Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemeni-forces-say-nearly-1000-houthis-killed-latest-operations"
+   "first": "2026-12-26T08:45:38Z",
+   "updated": "2026-12-26T08:45:38Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB5N1M4QzRWQXJuRlFUeDZoUThBMERnSXUtNjAwV09EQkI2NXBmM095ektUdFlMSkk0bElQSVlveVpyRWRHOUR6MGNHN1FkcHA4WWsya3VCMA?oc=5"
   },
   {
    "key": "9c660aaf0e",
@@ -551,51 +338,453 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-25T14:24:38Z",
-   "updated": "2026-12-25T14:24:38Z",
+   "updated": "2026-12-26T08:45:06Z",
    "url": "https://yemenonline.info/special-reports/14996"
   },
   {
-   "key": "329cb54b9e",
-   "eventId": "4eefd19ae9",
-   "title": "Iraqis to protest outside Iran embassy over attacks on tankers",
-   "theatre": "iraq",
-   "tag": "Politics",
+   "key": "a5799a1530",
+   "eventId": "a5799a1530",
+   "title": "KSA Business: Saudi PIF unit in deal to develop residential assets in Downtown Madinah",
+   "theatre": "gulf",
+   "tag": "Markets",
    "countries": [
-    "IQ",
-    "IR"
+    "SA"
    ],
-   "severity": 4,
+   "severity": 2,
    "evidence": {
     "status": "reported",
-    "newsrooms": 3,
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The New Arab",
-     "Arab Times"
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T08:25:21Z",
+   "updated": "2026-12-26T08:25:21Z",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5DWXFGejlkcHhyZy1vUDlXd054Z1JqbHRRYXVOYmthY0FYSE5iMTRXcFhxc3h2SlBWUVJObXg1aEp2RG9leE9DaFdLNnVhREJQMmdF?oc=5"
+  },
+  {
+   "key": "c1da7a6c0b",
+   "eventId": "5b491f68ee",
+   "title": "IDF says it thwarted attempt to smuggle contraband from Egypt to Gaza with balloons",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "IL",
+    "PS"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "IDF",
+    "independentCount": 2,
+    "label": "Attributed to IDF, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T08:05:03Z",
+   "updated": "2026-12-26T08:16:58Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQanpuc2JJRGhFYUg2aUgzRF9yM29TcmFqVllRc2hVZVVkQVdKUkhfam1XZzliX1FZMDdyYWNlRmRMVG5oelRXNW9LVTZ3QTdsTEI1MV9pUExTQ3ZDa0VsSE1XOHBYZlB3VV8zdi1zVmJFV0dkbzlpUEJMbEYwb3ZEd2ZPeHFlSEhsd2hSUHVzSFBfNXJmT21sRTdidFdEdjJnN19OdERHbGlLSU1wMEVwSm4yLWczUS1IbzNwa0p6UnhWNWpReUM4aQ?oc=5"
+  },
+  {
+   "key": "042bc44264",
+   "eventId": "042bc44264",
+   "title": "Eisenkot, Netanyahu meet amid continued street clashes",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T08:15:55Z",
+   "updated": "2026-12-26T08:15:55Z",
+   "url": "https://www.newarab.com/news/eisenkot-netanyahu-meet-amid-continued-street-clashes"
+  },
+  {
+   "key": "8cf121882b",
+   "eventId": "8cf121882b",
+   "title": "Qatar Warns UN Security Council Over Attack on LNG Carrier",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "QA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T08:14:11Z",
+   "updated": "2026-12-26T08:14:11Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Qatar-Warns-UN-Security-Council-Over-Attack-on-LNG-Carrier-60462"
+  },
+  {
+   "key": "bb98c1f07c",
+   "eventId": "bb98c1f07c",
+   "title": "Ethiopia calls Sudan border conflict alarming, denies attacks came from its territory",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T07:59:09Z",
+   "updated": "2026-12-26T07:59:09Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLU1fYWYyVWxjbXRWZUdRQzZaWUJNek9VY3k3RVBnYXRaWXhIdmZtSEVyekh0YkVLZW4wa09xNVJjbWgwdWp4ck1hVFMwaEo2NnZyRDU1SXBQVnJjalEwSGlCdzR2V2I3R0xPRy1CMzBETjg5QTVUMVo3Q0dKSjJySS1yeVZpRW9ZVzVZakJFS0VqMzVwdUVNbTFsbWd2M2JXcmZUNWduR21jalNTZm9SXzdUSTFISkRXYWl1LXdBR2d0WlBXVnBZ?oc=5"
+  },
+  {
+   "key": "5c6b220905",
+   "eventId": "5c6b220905",
+   "title": "Türkiye eyes bigger role in global trade with Iraq corridor",
+   "theatre": "iraq",
+   "tag": "Energy",
+   "countries": [
+    "IQ",
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T07:55:29Z",
+   "updated": "2026-12-26T07:55:29Z",
+   "url": "https://www.hurriyetdailynews.com/turkiye-eyes-bigger-role-in-global-trade-with-iraq-corridor-231038"
+  },
+  {
+   "key": "ab9045104a",
+   "eventId": "ab9045104a",
+   "title": "Sudan's military and rival RSF battle near Ethiopian border",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Al Jazeera English"
     ],
     "outlets": 3,
-    "origins": 0,
+    "origins": 1,
     "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-25T11:55:20Z",
-   "updated": "2026-12-25T13:43:00Z",
-   "url": "https://www.newarab.com/news/iraqis-protest-outside-iran-embassy-over-attacks-tankers"
+   "first": "2026-12-25T21:20:09Z",
+   "updated": "2026-12-26T07:55:15Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWkdqZXA5em1tX04wYzV5QlVsYk15Z1RIYlg1S2JlbTRQSkRCMjk5WTl3Zmc0aUlRX2ZhS1RFMGJIeEphYXpDVGtVNWRTVUMzXzBNUnJ1dlJyQ2Y2UXJ5aHZEX3hidU5ScEFPbWh0b1pZNkk4ZGhGTWt1MVBUdFdhMlZ4ZF8xRTBIWHNGUXpqanI4NG1FVmVGZWtvUlVXZWItMUx4OHcwYk9KZFliWHJGUEVrbEk0Umc?oc=5"
   },
   {
-   "key": "b792f6c0b3",
-   "eventId": "b792f6c0b3",
-   "title": "Iraq’s Al-Zaidi Reveals Assassination Threats Amid Jurf al-Sakhar Tensions",
-   "theatre": "iraq",
+   "key": "779464c928",
+   "eventId": "779464c928",
+   "title": "Israel weighs Mount Hermon withdrawal in potential security agreement with Syria",
+   "theatre": "lebanon",
    "tag": "Other",
    "countries": [
-    "IQ"
+    "IL",
+    "SY"
    ],
-   "severity": 5,
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T07:51:31Z",
+   "updated": "2026-12-26T07:51:31Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBJb3VQcHl3SGhiUFlJTHFmR0tvRmhrcXVVallWYjNwWG1WTGdPWV9vZnBOXzluZEZ5LUI2QkFSOUd2aEFpelliSmhuTXJpTmlhRlRQODFkMGNpcnFHYXNWX1A0UHI2Nld6ZVNOUFhn?oc=5"
+  },
+  {
+   "key": "127c93290a",
+   "eventId": "127c93290a",
+   "title": "Basra tanker attacks: Baghdad turns to Tehran without naming a culprit",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-26T07:51:03Z",
+   "updated": "2026-12-26T07:51:03Z",
+   "url": "https://shafaq.com/en/Report/Basra-tanker-attacks-Baghdad-turns-to-Tehran-without-naming-a-culprit"
+  },
+  {
+   "key": "374c3eca80",
+   "eventId": "374c3eca80",
+   "title": "Iran to defeat enemy at all stages: IRGC chief cmdr.",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T07:48:14Z",
+   "updated": "2026-12-26T07:49:55Z",
+   "url": "https://en.mehrnews.com/news/250355/Iran-to-defeat-enemy-at-all-stages-IRGC-chief-cmdr"
+  },
+  {
+   "key": "88fab613e0",
+   "eventId": "88fab613e0",
+   "title": "From desert skies to Gulf buyers, Libya's falcons offer lifeline to hard-up workers",
+   "theatre": "libya",
+   "tag": "Other",
+   "countries": [
+    "LY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-26T07:46:24Z",
+   "updated": "2026-12-26T07:46:27Z",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQjVBdTU3OVZtT25seW9ReFEzRnA5OTFwb1RFVklPc05oUC1RekRkZXhiY2thUkg1VHc4SlpScXNsOWJsZ3Rja1Z6R0pHVnY2UUNtMlZyalppNDd3N2E3LUE1NEhrcnFIS1ZHakJhUFRSZ3dVZ2IyWEowTDlUdGFaS19YUWV1a0plaVRnMnBjWHlNNGN6S280c24tYTZmbS1pZTBmN3VTRFh4R2tNODlGV01fZVR2eE93TXk4d1B5Z3N4Zw?oc=5"
+  },
+  {
+   "key": "23c09063ae",
+   "eventId": "23c09063ae",
+   "title": "Houthis report airstrikes on 2 Red Sea ports in western Yemen",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T06:12:10Z",
+   "updated": "2026-12-26T06:12:10Z",
+   "url": "https://www.aa.com.tr/en/middle-east/houthis-report-airstrikes-on-2-red-sea-ports-in-western-yemen/4171477"
+  },
+  {
+   "key": "de3314afdc",
+   "eventId": "de3314afdc",
+   "title": "Middle East war: From Kuwait drone attacks to Hormuz tensions, the latest updates for UAE residents",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IQ",
+    "IR",
+    "KW",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T05:52:57Z",
+   "updated": "2026-12-26T05:52:57Z",
+   "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
+  },
+  {
+   "key": "a7b20a3663",
+   "eventId": "a7b20a3663",
+   "title": "Yet two violating tankers explode in w Hormuz after mines hit",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-26T04:56:32Z",
+   "updated": "2026-12-26T05:52:13Z",
+   "url": "https://en.mehrnews.com/news/250295/2-violating-tankers-catch-fire-in-west-Hormuz-after-mines-hit"
+  },
+  {
+   "key": "567c4f1a88",
+   "eventId": "567c4f1a88",
+   "title": "Saudi Arabia: Attacks on Kuwait a Dangerous Escalation Undermining Regional Security",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "SA"
+   ],
+   "severity": 4,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
@@ -611,15 +800,109 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T13:36:58Z",
-   "updated": "2026-12-25T13:36:58Z",
-   "url": "https://english.aawsat.com/node/5356808"
+   "label": "GCC security",
+   "first": "2026-12-26T05:25:58Z",
+   "updated": "2026-12-26T05:25:58Z",
+   "url": "https://english.aawsat.com/node/5356992"
   },
   {
-   "key": "198a6452c8",
-   "eventId": "198a6452c8",
-   "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
+   "key": "d10fb1305e",
+   "eventId": "d10fb1305e",
+   "title": "Two tankers hit mines east of Hormuz, Iranian navy says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "The Defense Post"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "speaker": "Iranian navy",
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-25T13:07:02Z",
+   "updated": "2026-12-26T05:19:08Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-tankers-hit-mines-east-hormuz-iranian-navy-says"
+  },
+  {
+   "key": "81862495fd",
+   "eventId": "81862495fd",
+   "title": "From nuclear power to drones and space: Emiratis test limits of AI in governance",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-26T04:22:37Z",
+   "updated": "2026-12-26T04:22:37Z",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/26/from-nuclear-power-to-drones-and-space-emiratis-test-limits-of-ai-in-governance/"
+  },
+  {
+   "key": "7f6f320811",
+   "eventId": "7f6f320811",
+   "title": "Turkey holds a key to Trump’s economic blockade of Iran",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "TR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T02:55:56Z",
+   "updated": "2026-12-26T02:55:56Z",
+   "url": "https://www.iranintl.com/en/202612262809"
+  },
+  {
+   "key": "204198afdd",
+   "eventId": "204198afdd",
+   "title": "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -628,316 +911,26 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Shafaq News"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T07:57:54Z",
-   "updated": "2026-12-25T13:22:07Z",
-   "url": "https://english.aawsat.com/node/5356756"
-  },
-  {
-   "key": "1d2dc7e95b",
-   "eventId": "c1630958c6",
-   "title": "Five Killed in Iraq Kataib Hezbollah Incident, Cause Disputed",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "LB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 14,
+    "status": "attributed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
-     "The National"
-    ],
-    "outlets": 15,
-    "origins": 1,
-    "independentCount": 12,
-    "label": "Corroborated by 12 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T19:51:46Z",
-   "updated": "2026-12-25T13:10:22Z",
-   "url": "https://english.aawsat.com/node/5356683"
-  },
-  {
-   "key": "f089590f27",
-   "eventId": "f089590f27",
-   "title": "Iran: 14 tankers hit naval mines near Hormuz in 72 hours",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
      "Shafaq News"
     ],
     "outlets": 3,
     "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-25T00:00:00Z",
-   "updated": "2026-12-25T13:07:02Z",
-   "url": "https://shafaq.com/en/World/Iran-14-tankers-hit-naval-mines-near-Hormuz-in-72-hours"
-  },
-  {
-   "key": "221f99d58e",
-   "eventId": "221f99d58e",
-   "title": "Amid US-Iran stalemate, attacks on tankers in Gulf and in Iraqi waters escalate",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Arab Weekly"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-25T10:16:53Z",
-   "updated": "2026-12-25T10:16:53Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOODNUMmZwc1pRMXkzcFJnTzRzc0ZXNEEtN2NfUGxxN3UzeWN0dHhUb2VqNUc3N3dzbWdWSGE5TlZfMVg3enVCZFllMDlpMF9STUNFVlY5czJ2aTlUN0VXWEYwcVpYajhkTHl2UHdLNG9yV1dDck9lYmVqOXVwdkhBOUk2MEZtUHpGR3V4YWdkV0YyTDh3OVdGSWZnRQ?oc=5"
-  },
-  {
-   "key": "1e949364b3",
-   "eventId": "1e949364b3",
-   "title": "Two Indian crew missing, three injured after projectile strikes oil tanker off Oman",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "IN",
-    "IR",
-    "AE",
-    "IQ",
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 10,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 11,
-    "origins": 0,
-    "independentCount": 10,
-    "label": "Corroborated by 10 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T12:39:54Z",
-   "updated": "2026-12-25T09:14:12Z",
-   "url": "https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222"
-  },
-  {
-   "key": "0c5d323891",
-   "eventId": "0c5d323891",
-   "title": "UAE strongly condemns bombing in Syria that killed 3 people",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
-    ],
-    "outlets": 3,
-    "origins": 0,
+    "speaker": "Houthis",
     "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Attributed to Houthis, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-24T19:24:33Z",
-   "updated": "2026-12-24T23:32:01Z",
-   "url": "https://www.khaleejtimes.com/uae/uae-condemns-car-bombing-syria-deaths-injuries"
-  },
-  {
-   "key": "a9570c7429",
-   "eventId": "a9570c7429",
-   "title": "Israel plans to aid US blockade of Iran, PM says after Mossad visit – report",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T21:41:01Z",
-   "updated": "2026-12-24T21:41:01Z",
-   "url": "https://www.iranintl.com/en/202612244290"
-  },
-  {
-   "key": "c904328fd1",
-   "eventId": "c904328fd1",
-   "title": "Kuwaiti Defenses Counter Attacks by Hostile Drones",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T21:20:18Z",
-   "updated": "2026-12-24T21:20:18Z",
-   "url": "https://yemenonline.info/gulf-news/14987"
-  },
-  {
-   "key": "ceda602fd5",
-   "eventId": "ceda602fd5",
-   "title": "Israel attacks industrial facility and residential building in Gaza City",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-24T20:47:44Z",
-   "updated": "2026-12-24T20:47:44Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-attacks-target-industrial-facility-and-residential-building-gaza"
-  },
-  {
-   "key": "5298cf639b",
-   "eventId": "b458280f0b",
-   "title": "Qatar LNG carrier Al Shamal hit by unidentified object in Arabian Gulf",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "QA",
-    "IR",
-    "AE",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Doha News"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-22T19:37:33Z",
-   "updated": "2026-12-24T20:14:08Z",
-   "url": "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
+   "first": "2026-12-25T15:13:31Z",
+   "updated": "2026-12-25T20:43:34Z",
+   "url": "https://www.jpost.com/middle-east/article-919365"
   }
  ]
 }

@@ -1,6 +1,6 @@
 name: Deep daily brief
 
-# Gemini writes the day's brief section by section (scripts/deep_brief.py), first due at 05:00 Dubai and refreshed
+# A model writes the day's brief section by section (scripts/deep_brief.py), first due at 05:00 Dubai and refreshed
 # nine hours later. A run that is not due ends in seconds. brief_fallback.py, in refresh-headlines.yml, publishes it.
 # If this fails for 14 hours, ai-drafts.yml writes the short brief instead. No Claude task feeds the site.
 on:
@@ -22,7 +22,7 @@ concurrency:
 
 env:
   AI_USAGE_DIR: data/ai-usage
-  AI_DAILY_USD: ${{ vars.AI_DAILY_USD }}  # optional; scripts/ai_usage.py has the default
+  AI_DAILY_USD: ${{ vars.AI_DAILY_USD || '5' }}  # US dollars a day for all AI work
 
 jobs:
   brief:
@@ -40,6 +40,10 @@ jobs:
         env:
           AI_BUDGET_SECONDS: "1980"  # below the time limit: a stopped step loses unsaved work
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_ROUTINE_MODELS: ${{ vars.OPENAI_ROUTINE_MODELS }}
+          OPENAI_ANALYSIS_MODELS: ${{ vars.OPENAI_ANALYSIS_MODELS }}
+          OPENAI_JUDGMENT_MODELS: ${{ vars.OPENAI_JUDGMENT_MODELS }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AI_ROUTINE_MODELS: ${{ vars.AI_ROUTINE_MODELS }}
           AI_STRONG_MODELS: ${{ vars.AI_STRONG_MODELS }}

@@ -92,6 +92,10 @@ try {
     const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
     assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port 2025 average prior latest","inside hormuz","jebel ali 177 28 39","red sea","<b>yanbu</b> 25 0 0"]);
     assert.equal(await page.locator('.os-side table[aria-label="Estimated weekly ship calls at ports"]').count(),0);
+    const ways=page.locator("#marketChokepoints .pw-bypass"); await ways.locator("dt").first().waitFor();
+    assert.equal(await ways.locator("dt").count(),6);
+    assert.match(await ways.innerText(),/must pass Hormuz first/);
+    assert.equal(await ways.locator("dd").filter({hasNot:page.locator("a[href^='https://']")}).count(),0,"each route has a source");
     await fits();
     await page.goto(new URL('#overview',base).href);
     await page.waitForSelector('#g60List h3 a');

@@ -91,9 +91,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await ctx.route(new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), r => {
       let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
       if (p.endsWith('/data/desk.json')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(stale) });
-      // Neither source may supply a newer edition in the stale case.
+      // No source may supply a newer edition in the stale case.
       if (p.endsWith('/data/feed.json')) return r.fulfill({ json: { ...feed, briefClaimIds: [] } });
       if (p.endsWith('/data/ai-brief.json')) return r.fulfill({ status: 404, body: '' });
+      if (p.endsWith('/data/top.json')) return r.fulfill({ status: 404, body: '' });
       const f = ROOT + p;
       if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
       r.fulfill({ status: 200, contentType: TYPES[f.split('.').pop()] || 'application/octet-stream', body: fs.readFileSync(f) });

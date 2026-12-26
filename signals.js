@@ -221,6 +221,37 @@
     mount.append(table);
     line("Ships seen calling by satellite and shore receivers. One with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: almost no calls have been counted there since August, when tankers were reported hiding theirs.");
   }
+  // Ways around the straits: data/bypass-routes.json, checked by hand against the sources it names (check_staleness.py asks after 60 days).
+  // The list began as World Monitor's, which sends Gulf cargo round the Cape; a ship inside the Gulf cannot get there.
+  function bypass(mount, data, calls) {
+    if (data?.version !== 1 || !Array.isArray(data.groups)) return;
+    const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+    const day = value => dayOf.format(Date.parse(value + "T00:00:00Z"));
+    const head = el("div", "", "pw-head"), box = el("div", "", "pw-bypass");
+    head.append(el("strong", "Ways around the straits"));
+    const map = el("a", "Pipelines on the map"); map.href = "#map/24h/pipelines/26,46,4"; head.append(map);
+    box.append(head, el("p", "mb/d is million barrels a day. Each figure has its own date. Checked " + day(data.checkedOn) + "."));
+    for (const group of data.groups) {
+      box.append(el("h3", group.around));
+      const list = el("dl");
+      for (const r of group.routes) {
+        const term = el("dt", r.name), port = r.port && calls?.rows?.find(x => x.name === r.port);
+        term.append(el("span", r.path, "mute"));
+        const text = el("dd");
+        const row = (label, value) => { const p = el("p"); p.append(el("b", label + " "), value); text.append(p); return p; };
+        row("Carries", r.carries + ". Capacity: " + r.capacity + ".");
+        row(r.asOf ? day(r.asOf) : "Now", r.now + ".");
+        if (port) row("Ship calls at " + port.name, `${port.current} in the week to ${day(calls.through)}, against ${port.usual} in an average week of ${calls.year}.`);
+        const last = row("Limit", r.limit + " ");
+        r.sources.forEach(([name, url], i) => { if (!/^https:\/\//.test(url)) return; const a = el("a", name); a.href = url; a.target = "_blank"; a.rel = "noopener"; last.append(i ? ", " : "", a); });
+        list.append(term, text);
+      }
+      box.append(list);
+      if (group.none) box.append(el("p", group.none));
+    }
+    mount.append(box);
+  }
+  const dayOf = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
   function paint(mount, data) {
     const end = Date.parse(data?.through);
     mount.innerHTML = '<div class="pw-head"><strong>All tracked vessel transits / week</strong><a target="_blank" rel="noopener" href="https://portwatch.imf.org/">IMF PortWatch</a></div>';
@@ -271,6 +302,8 @@
     try {
       const data = await window.menaSiteJson("data/portwatch.json");
       for(const mount of mounts)paint(mount,data);
+      const inMarkets=[...mounts].find(m=>markets.contains(m));
+      if(inMarkets)bypass(inMarkets,await window.menaSiteJson("data/bypass-routes.json").catch(()=>null),data?.ports);
       if(data)last=Date.now();
     }finally{loading=false}
   }

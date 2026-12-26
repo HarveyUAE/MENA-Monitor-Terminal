@@ -193,7 +193,7 @@ def source_checks(data, now, notices=None):
     return problems
 
 
-def credit_checks(data):
+def credit_checks(data, notices=None):
     """An AI account that refuses calls. Said first, because it can be why the briefs, facts and reviews below grow old."""
     from ai_usage import STATE
     since, replied = {}, {}
@@ -214,12 +214,20 @@ def credit_checks(data):
     problems = []
     if "gemini" in since:
         covered = replied["openrouter"] and replied["openrouter"] > since["gemini"] and "openrouter" not in since
-        problems.append(("AI writing runs on the backup" if covered else "AI writing has stopped") + ": the Gemini account is out of prepaid "
-                        f"credits (first refused {since['gemini'].isoformat()}). Add credits at https://aistudio.google.com/projects. "
-                        "Briefs, facts and theatre reviews resume by themselves")
+        main = replied["openai"] and replied["openai"] > since["gemini"] and "openai" not in since
+        if main:   # OpenAI does the work, and Gemini is asked too seldom for its next reply to clear this
+            if notices is not None:
+                notices.append(f"The backup for AI writing is out of credit: Gemini refused a call on {since['gemini'].isoformat()} and has not answered since")
+        else:
+            problems.append(("AI writing runs on the backup" if covered else "AI writing has stopped") + ": the Gemini account is out of prepaid "
+                            f"credits (first refused {since['gemini'].isoformat()}). Add credits at https://aistudio.google.com/projects. "
+                            "Briefs, facts and theatre reviews resume by themselves")
+    if "openai" in since:
+        problems.append(f"AI writing: OpenAI refuses calls (first {since['openai'].isoformat()}): its credit is used up or the key "
+                        "is no longer valid. Check https://platform.openai.com/settings/organization/billing. The other providers do its work meanwhile, if they have credit")
     if "openrouter" in since:
         problems.append(f"AI writing: OpenRouter refuses calls (first {since['openrouter'].isoformat()}): its credits are used up or the key "
-                        "is no longer valid. Check https://openrouter.ai/settings/credits. Gemini does its work meanwhile, if it has credit")
+                        "is no longer valid. Check https://openrouter.ai/settings/credits. The other providers do its work meanwhile, if they have credit")
     return problems
 
 
@@ -320,6 +328,18 @@ def worker_checks(base, now):
     return problems, notices
 
 
+def bypass_checks(data, now):
+    """The routes around the straits are checked by hand, and a war changes them."""
+    path = data / "bypass-routes.json"
+    if not path.exists():
+        return []
+    try:
+        checked = datetime.strptime(json.loads(path.read_text(encoding="utf8"))["checkedOn"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except (OSError, ValueError, KeyError, TypeError):
+        return ["data/bypass-routes.json: cannot read when it was checked"]
+    return [f"Routes around the straits were last checked on {checked:%d %B %Y}. Check capacity and flow against the sources in data/bypass-routes.json"] if now - checked > timedelta(days=60) else []
+
+
 def fatf_checks(data, now):
     """FATF's lists are entered by hand after each plenary (February, June, October): its site refuses automatic readers."""
     try:
@@ -377,7 +397,7 @@ def main(now=None):
     if (data / "facts.json").exists():   # hourly; the writers go without it after five hours
         problem = check("data/facts.json", data / "facts.json", ("generatedAt",), timedelta(hours=8), now)
         problems += [problem] if problem else []
-    problems += fatf_checks(data, now)
+    problems += fatf_checks(data, now) + bypass_checks(data, now)
     if (data / "listed-ships.json").exists():
         def parts(d):   # the oldest of the four; one that has never been read is a problem too
             times = [(d.get(p) or {}).get("checkedAt") for p in ("crossings", "transfers", "loadings", "area")]
@@ -400,6 +420,7 @@ def main(now=None):
             problem = check(f"data/{file}", data / file, keys, limit, now)
             problems += [problem] if problem else []
     early = limit_checks(data, now)
+    credit_checks(data, early)
     problems += source_checks(data, now, early)
     for notice in early:
         print(f"::warning title=Close to its limit, or quiet::{notice}")
