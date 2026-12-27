@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-27T20:01:11Z",
+ "generated": "2026-12-27T20:16:20Z",
  "alerts": [
+  {
+   "key": "3284594bce",
+   "eventId": "3284594bce",
+   "title": "Vance and Bessent propose direct talks with Iran",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T19:29:28Z",
+   "updated": "2026-12-27T20:05:41Z",
+   "url": "https://shafaq.com/en/World/Vance-and-Bessent-propose-direct-talks-with-Iran"
+  },
   {
    "key": "4883cd0582",
    "eventId": "4883cd0582",
@@ -65,108 +99,7 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-27/mideast-tensions-flare-schmitt-pushes-cuban-sanctions-over-war-my68x7p6"
   },
   {
-   "key": "3284594bce",
-   "eventId": "3284594bce",
-   "title": "Report: Vance Reached Out to Iran, Proposed Direct Talks 'to Prevent Escalation'",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T19:29:28Z",
-   "updated": "2026-12-27T19:30:17Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwaWd5NFF1TG5qWVZ6dDRPYzVYWDdEcTFIaURrVEl3c25INkI2UXZkbkhIZ3FmNUFfcXFONTdJemh0VGNOVEMzVElxdVRpeVVfZEdTdg?oc=5"
-  },
-  {
-   "key": "97d3ff6d7d",
-   "eventId": "97d3ff6d7d",
-   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T09:41:08Z",
-   "updated": "2026-12-27T19:28:51Z",
-   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss"
-  },
-  {
-   "key": "aae83256ff",
-   "eventId": "aae83256ff",
-   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Gulf News"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T08:02:17Z",
-   "updated": "2026-12-27T19:28:36Z",
-   "url": "https://english.aawsat.com/node/5357415"
-  },
-  {
-   "key": "6e5da898ee",
+   "key": "bc8bf07a59",
    "eventId": "4e1595edf4",
    "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
    "theatre": "redsea",
@@ -179,16 +112,16 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 2,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "gCaptain",
-     "The Peninsula"
+     "The National",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 3,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
@@ -196,9 +129,43 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T03:26:50Z",
-   "updated": "2026-12-27T19:25:02Z",
+   "first": "2026-12-27T05:19:00Z",
+   "updated": "2026-12-27T19:28:36Z",
    "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
+  },
+  {
+   "key": "2b9299f26f",
+   "eventId": "2b9299f26f",
+   "title": "Houthis claim responsibility for attack on Saudi power station",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Houthis",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "GCC security",
+   "first": "2026-12-27T19:25:02Z",
+   "updated": "2026-12-27T19:25:02Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
   },
   {
    "key": "e1a2960384",
@@ -527,39 +494,6 @@
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZWJiTTUyUkx2U2NBQ3luaVlHR0Rndk9sSHZ1REFCX3hvZndWVE9uenlQZkNoVGhmRl9nSUJOekZtWnB6QTFNZ0FPZFI1cTRzZ3h4dE5yamduU1J6NFNqZU5BT1ZEcXl4R2R6Z0RDMjZJcTNDUHRQamp0Zlh3TVRkZ0s1UkhScWtXN1FKTklnNDRreUk1dHpaQnNXRXhBLVU1WUMwSFNEbzVLcTN2bmhJRDg0MUpiYk5uMERXSXlB?oc=5"
   },
   {
-   "key": "33c7c68157",
-   "eventId": "33c7c68157",
-   "title": "Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T18:04:36Z",
-   "updated": "2026-12-27T18:04:36Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss"
-  },
-  {
    "key": "8ff0db353b",
    "eventId": "8ff0db353b",
    "title": "Report: Israeli strikes kill 11 Palestinians over past 24 hours in Gaza Strip",
@@ -813,9 +747,9 @@
     "SA",
     "YE",
     "AE",
-    "EG",
     "BH",
-    "SY"
+    "EG",
+    "JO"
    ],
    "severity": 4,
    "evidence": {
@@ -831,7 +765,7 @@
     "origins": 0,
     "independentCount": 4,
     "provenance": true,
-    "reactions": 6,
+    "reactions": 8,
     "contestChecked": true,
     "label": "Corroborated by 4 newsrooms"
    },
@@ -1007,6 +941,72 @@
    "first": "2026-12-27T12:08:39Z",
    "updated": "2026-12-27T12:08:39Z",
    "url": "https://www.newarab.com/news/israels-eisenkot-resumes-assassinations-and-strikes-lebanon"
+  },
+  {
+   "key": "353c259d0e",
+   "eventId": "353c259d0e",
+   "title": "At least 103 killed in Gaza since Eisenkot assumed premiership",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T12:07:26Z",
+   "updated": "2026-12-27T12:07:26Z",
+   "url": "https://www.newarab.com/news/least-103-killed-gaza-eisenkot-assumed-premiership"
+  },
+  {
+   "key": "1e4491edde",
+   "eventId": "1e4491edde",
+   "title": "Another blood-soaked weekend in Gaza sees Israel kill 14 people | Daily Sabah",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T10:13:00Z",
+   "updated": "2026-12-27T10:13:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
   }
  ]
 }
