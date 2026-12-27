@@ -35,9 +35,12 @@ function fixture(age){
   const esc=iran.cases.find(c=>c.id==="esc");
   iran.cases.find(c=>c.id==="base").prob+=esc.prob-41;
   esc.prob=41;
+  const p=Object.fromEntries(iran.cases.map(c=>[c.id,c.prob]));
+  iran.history=[{d:"2026-12-25",p:{...p,base:p.base+3,esc:38}},{d:"2026-12-26",p}];
   iran.changes=[{
     d:"2026-12-26",text:"Whole-set review",src:["https://example.org/set-review"],
-    moves:[{id:"esc",before:38,after:41,note:"Additional route closure",src:["https://example.org/move"]}]
+    moves:[{id:"base",before:p.base+3,after:p.base,note:"Reduced outlook",src:["https://example.org/base"]},
+      {id:"esc",before:38,after:41,note:"Additional route closure",src:["https://example.org/move"]}]
   }];
   iran.textAssessedAt=ago(72);
   esc.signposts=[
@@ -103,19 +106,19 @@ try{
     assert.equal(regions.filter(s=>/^Current/i.test(s)).length,5);
     await fits();
     await row("war").locator("summary").click();
-    await row("war").locator('a[href="#scenarios?set=iran"]').click();
+    await row("war").locator('a[href="#scenarios?set=iran&case=esc"]').click();
     const card=page.locator('#scCases [data-case-key="iran|esc"]');
     await card.waitFor();
     if(width<760) await card.locator(".pf-btn[aria-expanded=false]").click();
-    await card.locator(".sp-more summary").click();
+    assert.equal(await card.locator(".sp-more").evaluate(el=>el.open),true);
     assert.equal(await card.locator(".meter").count(),0);
     assert.deepEqual((await card.locator(".sp li .pill").allTextContents()).map(t=>t.trim()),["Observed","Weakens","Watch","Supports"]);
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await card.locator(".sp li .pill").evaluateAll(items=>items.every(badge=>
       badge.getBoundingClientRect().right<=badge.nextElementSibling.getBoundingClientRect().left)),
       "status badge overlaps the signpost");
-    const review=card.locator("details").filter({hasText:"Latest review"});
-    await review.locator("summary").click();
+    const review=card.locator(".case-review");
+    assert.match(await review.innerText(),/Latest review.*38% to 41%/);
     assert.match(await review.innerText(),/Additional route closure/);
     assert.deepEqual(await review.locator("a").evaluateAll(links=>links.map(a=>a.href)),["https://example.org/move"]);
     assert.match(await card.innerText(),/Background.*23 Dec/i);

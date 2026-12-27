@@ -30,7 +30,7 @@
   };
   const lsGet = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const lsSet = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
-  /* ICD 203 words of estimative probability, the same bands as index.html. A scenario moving within a band is not a material change. */
+  /* ICD 203 words of estimative probability, the same bands as index.html. A change of leader can occur within a band. */
   const WEP = [[95, "Almost certain"], [80, "Very likely"], [55, "Likely"], [45, "Roughly even chance"], [20, "Unlikely"], [5, "Very unlikely"], [1, "Almost no chance"]];
   const bandIdx = p => { const n = Math.max(1, Math.min(99, Number(p) || 0)); const i = WEP.findIndex(w => n >= w[0]); return i < 0 ? WEP.length - 1 : i; };
   const GRADE_R = { A: "completely reliable", B: "usually reliable", C: "fairly reliable", D: "not usually reliable", E: "unreliable", F: "reliability cannot be judged" };
@@ -100,12 +100,19 @@
       const cases = {};
       const names = {};
       for (const c of arr(set?.cases)) {
-        if (!Number.isFinite(c?.prob) || c.prob < 0 || c.prob > 100) continue;
+        if (typeof c?.id !== "string" || !c.id.trim() || !Number.isFinite(c.prob) || c.prob < 0 || c.prob > 100) continue;
         cases[c.id] = c.prob;
         names[c.id] = c.name || c.id;
       }
       cur.scen[id] = cases;
-      cur.meta["scen:" + id] = { title: set?.title || id, asOf: set?.asOf || "", names, history: arr(set?.history), grade: gradeOf(set?.evidenceGrade) };
+      const condition = typeof window.scenarioCondition === "function" ? window.scenarioCondition(set) :
+        set?.resolution?.condition?.set === "iran" && set.resolution.condition.outcome === "base" ? "Assumes the Iran base case." : "";
+      cur.meta["scen:" + id] = {
+        title: set?.title || id, asOf: set?.assessedAt ?? set?.asOf ?? "", names, condition,
+        resolved: !!set?.resolution?.outcome, end: set?.resolution?.date,
+        complete: Object.keys(cases).length === arr(set?.cases).length,
+        history: arr(set?.history), grade: gradeOf(set?.evidenceGrade)
+      };
     }
     const sc = window.MenaCountryRisk?.validRelease?.(deskRow(desk, "scorecards", "latest"));
     if (sc) {
@@ -237,7 +244,10 @@
   /* ---------- baseline snapshot ---------- */
   function snapshotOf(cur, at) {
     const scen = {};
-    for (const [id, cases] of Object.entries(cur.scen)) scen[id] = { ...cases };
+    for (const [id, cases] of Object.entries(cur.scen)) {
+      // Dropped or duplicate cases must not become a seemingly complete baseline after review.
+      if (cur.meta["scen:" + id]?.complete) scen[id] = { ...cases };
+    }
     return {
       at,
       scen,
@@ -266,6 +276,31 @@
   const SCOPE_THEATRE = { hormuz: "hormuz", redsea: "redsea", sanctions: "iran" };
   const SCOPE_CHOKE = { hormuz: "hormuz", redsea: "babelmandeb" };
 
+  function activeForecast(meta, now) {
+    const stamp = meta.asOf, at = ts(stamp);
+    if (meta.resolved || !at || at > now || (meta.end != null && !(ts(meta.end) > now))) return false;
+    if (window.MenaProv?.stale) return ["fresh", "aging"].includes(window.MenaProv.stale("scenarios", stamp, now));
+    return now - at <= 48 * 3600e3;
+  }
+
+  // A change of leader requires comparable forecasts and an outright lead on both dates.
+  function leadChange(base, cases, meta) {
+    const ids = Object.keys(cases);
+    if (!meta.complete || ids.length < 2 || Object.keys(base).length !== ids.length) return null;
+    const ranked = values => {
+      if (!ids.every(id => Object.hasOwn(values, id) && Number.isFinite(values[id]) && values[id] >= 0 && values[id] <= 100) ||
+          Math.abs(ids.reduce((sum, id) => sum + values[id], 0) - 100) > 1e-6) return null;
+      const [first, second] = [...ids].sort((a, b) => values[b] - values[a]);
+      return values[first] > values[second] ? { first, second } : null;
+    };
+    const previous = ranked(base), current = ranked(cases);
+    if (!previous || !current || previous.first === current.first) return null;
+    const { first, second } = current;
+    const gap = Number((cases[first] - cases[second]).toFixed(6));
+    if (!gap) return null;
+    return { id: first, text: `Now leads ${meta.names[second]} by ${gap} percentage point${gap === 1 ? "" : "s"} (${cases[first]}% vs ${cases[second]}%).` };
+  }
+
   function diff(cur, seen) {
     const items = [];
     const nowMs = Date.now();
@@ -281,20 +316,27 @@
     for (const [setId, cases] of Object.entries(cur.scen)) {
       const meta = cur.meta["scen:" + setId] || {};
       const base = seen ? obj(obj(seen.scen)[setId]) : obj(priorSnapshot(meta.history)?.p);
+      const lead = activeForecast(meta, nowMs) ? leadChange(base, cases, meta) : null;
       for (const [id, now] of Object.entries(cases)) {
-        const before = num(base[id]);
-        if (before == null || before === now) continue;
+        const before = base[id];
+        if (!Number.isFinite(before) || before < 0 || before > 100) continue;
         const delta = now - before, abs = Math.abs(delta);
         const moved = bandIdx(now) !== bandIdx(before);
-        if (!moved && abs < 5) continue;
-        const worse = /^esc/.test(id) ? delta > 0 : /^settle/.test(id) ? delta < 0 : null;
+        if (!moved && abs < 5 && lead?.id !== id) continue;
+        const worse = !delta ? null : /^esc/.test(id) ? delta > 0 : /^settle/.test(id) ? delta < 0 : null;
         const setName = (meta.title || setId).replace(/:.*$/, "");
+        const context = [lead?.id === id ? lead.text : "", meta.condition].filter(Boolean).join(" ");
+        const href = /^[a-z][a-z0-9-]{1,30}$/.test(setId)
+          ? "#scenarios?set=" + setId + (/^[a-z][a-z0-9_-]{0,60}$/.test(id) ? "&case=" + id : "")
+          : "#scenarios";
         add({
           type: "scen", key: `scen:${setId}:${id}`, severity: abs >= 5 ? 4 : moved ? 3 : 2,
-          title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})`, label: meta.names?.[id] || id,
-          before: moved ? WEP[bandIdx(before)][1] : String(before), after: moved ? WEP[bandIdx(now)][1] : now + "%", detail: `${before}% to ${now}%`,
+          title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})${context ? " · " + context : ""}`, label: meta.names?.[id] || id,
+          before: moved ? WEP[bandIdx(before)][1] : delta ? before + "%" : "",
+          after: moved ? WEP[bandIdx(now)][1] : delta ? now + "%" : "Unchanged at " + now + "%",
+          detail: delta ? `${before}% to ${now}%` : "",
           tag: setName, grade: meta.grade,
-          dir: worse == null ? "neutral" : worse ? "worse" : "better", href: /^[a-z][a-z0-9-]{1,30}$/.test(setId) ? "#scenarios?set=" + setId : "#scenarios", at: ts(meta.asOf) || cur.meta.deskAsOf,
+          dir: worse == null ? "neutral" : worse ? "worse" : "better", href, at: ts(meta.asOf) || cur.meta.deskAsOf,
           prov: { kind: "automated", asOf: meta.asOf }, scenario: setId,
         });
       }
@@ -760,12 +802,15 @@
   /* ---------- digest ---------- */
   const siteUrl = href => (/^https?:/.test(href) ? href : location.href.split("#")[0] + (href.startsWith("#") ? href : "#" + href));
 
+  const digestProv = item => item.type === "scen" && /T\d{2}:/.test(item.prov?.asOf) && ts(item.prov.asOf)
+    ? "Automated · " + clockText(item.prov.asOf) : plainProv("automated", item.prov?.asOf);
+
   function digestModel() {
     const d = S.diff, cur = S.cur;
     const now = Date.now();
     const lines = { changes: [], events: [], next: [], watch: [] };
     for (const i of d.items) {
-      const tag = i.prov?.kind === "official" ? " (Official record)" : i.prov?.kind === "local" ? "" : ` (${plainProv("automated", i.prov?.asOf)})`;
+      const tag = i.prov?.kind === "official" ? " (Official record)" : i.prov?.kind === "local" ? "" : ` (${digestProv(i)})`;
       const vals = i.before !== "" || i.after !== "" ? ` ${i.before !== "" ? i.before + "→" : ""}${i.after}` : "";
       lines.changes.push({ text: `[S${i.severity}] ${i.title}${vals}${tag}`, url: siteUrl(i.url || i.href) });
     }
@@ -784,7 +829,7 @@
       lines.next.push({ text: `${dayText(c.date)}: ${c.title} (${plainProv("automated", cur.meta.calAsOf)})`, url: safeExt(c.url) });
     }
     const hits = watchlistHits();
-    for (const i of hits.moves) lines.watch.push({ text: `${i.title}${i.before !== "" || i.after !== "" ? " " + (i.before !== "" ? i.before + "→" : "") + i.after : ""} (${plainProv("automated", i.prov?.asOf)})`, url: siteUrl(i.href) });
+    for (const i of hits.moves) lines.watch.push({ text: `${i.title}${i.before !== "" || i.after !== "" ? " " + (i.before !== "" ? i.before + "→" : "") + i.after : ""} (${digestProv(i)})`, url: siteUrl(i.href) });
     for (const { r } of hits.reg) lines.watch.push({ text: `${r.regulator}: ${r.title} (${plainProv("automated", cur.meta.regAsOf)})`, url: safeExt(r.url) });
     for (const { x } of hits.wire.slice(0, 8)) lines.watch.push({ text: `${x.title} (${x.source || "source"})`, url: safeExt(x.url) });
     for (const a of hits.alerts) lines.watch.push({ text: `Alert breached: ${a.label}${a.basis ? " (" + a.v + ") · " + a.basis : a.v != null ? " (now " + fmtN(round1(a.v)) + ")" : ""}`, url: siteUrl("#alerts") });

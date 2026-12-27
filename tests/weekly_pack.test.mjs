@@ -1,3 +1,4 @@
+import "../scenario-review.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../weekly-pack.js";
@@ -38,5 +39,30 @@ test("an invalid, expired or resolved assessment never produces normalized odds"
     const result=build({...scenario,...patch}).scenarios;
     assert.equal(result.length,1);
     assert.doesNotMatch(JSON.stringify(result),/95%|5%|Current path/);
+  }
+});
+
+test("case reviews require a complete dated transition and stay separate from background",()=>{
+  const set={...scenario,textAssessedAt:"2026-12-24",
+    currentState:"Reported events",stateRefs:[sign.statusEvidence.refs[0]],
+    history:[{d:"2026-12-23",p:{base:94,change:6}},{d:"2026-12-26",p:{base:95,change:5}}],
+    changes:[{d:"2026-12-26",text:"Unrelated assessment",moves:[
+      {id:"base",before:94,after:95,note:"Verified move",src:[sign.url,sign.url]},
+      {id:"change",before:6,after:5,note:"Second move",src:["https://example.org/other"]}]}]};
+  const result=build(set).scenarios;
+  assert.match(result[0].rows.at(-1).detail,/Route closes.*2026-12-25/);
+  assert.equal(result[1].rows[0].detail,"Verified move");
+  assert.match(result[1].rows[0].title,/94% to 95%/);
+  assert.equal(result[1].rows[1].url,sign.url);
+  assert.match(result[1].rows[2].title,/Background.*2026-12-24/);
+  for(const mutate of [
+    s=>s.changes[0].moves.pop(),s=>s.changes[0].moves[0].src.push("javascript:bad"),
+    s=>s.changes[0].moves[0].before=91,s=>s.changes[0].moves[0].id="change",
+    s=>s.changes[0].d="2026-12-25",s=>s.history[0].p.base=null,
+    s=>s.history[1].p.change=7,s=>s.history[0].d=s.history[1].d,
+    s=>s.assessedAt=null,s=>s.resolution.outcome="base",s=>s.history.pop()
+  ]){
+    const draft=structuredClone(set);mutate(draft);
+    assert.doesNotMatch(JSON.stringify(build(draft).scenarios),/Verified move|Second move|Unrelated assessment/);
   }
 });

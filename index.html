@@ -503,12 +503,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <details class="how-to" id="scHow"><summary>How to read probability, confidence and dates</summary><dl class="kv">
         <dt>Probability</dt><dd>Our estimate that a case is the one that holds over the period in the question above. The words follow fixed bands: <span id="scBands"></span></dd>
         <dt>Confidence</dt><dd>How good the evidence behind the estimate is. It does not make a case more or less likely: a 50% case can carry high confidence.</dd>
-        <dt>Change</dt><dd>Percentage points (pp) since the previous forecast. A case is reported as moved only when it crosses into another band.</dd>
+        <dt>Change</dt><dd>Percentage points (pp) since the previous forecast. Band labels highlight changes in the probability category. The latest review shows the exact move when supported by the history and source links.</dd>
         <dt>Dates</dt><dd>The assessment date is when the probabilities were set. Coverage and prices on this page can be newer than that.</dd>
       </dl><p class="note"><a href="#method">Full method and probability table →</a></p></details></div>
     <details id="scBasis" class="card c12 dcard"><summary class="ch"><h2>Assumptions and confidence behind these estimates</h2></summary><div class="grid">
-    <div class="card c7"><div class="ch"><h2>Key assumptions check</h2></div><ul class="kac" id="scKac"></ul></div>
-    <div class="card c5"><div class="ch"><h2>Confidence</h2><div class="tools" id="scChal"></div></div><div class="pad" id="scConf"></div></div>
+    <div class="card c7"><div class="ch"><h2>Key assumptions check</h2><small data-scenario-background></small></div><ul class="kac" id="scKac"></ul></div>
+    <div class="card c5"><div class="ch"><h2>Confidence</h2><small data-scenario-background></small><div class="tools" id="scChal"></div></div><div class="pad" id="scConf"></div></div>
     </div></details>
     <section class="card c12" id="scNews" aria-labelledby="scNewsTitle" hidden>
       <div class="ch"><h2 id="scNewsTitle">Latest coverage touching this scenario</h2><a class="more" id="scNewsAll" href="#wires">All stories</a></div>
@@ -518,7 +518,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <section class="card c12 pad" id="scShipping" aria-label="Oil and ships now" hidden></section>
     <details class="card c12 dcard" id="scExtraCard" hidden><summary class="ch"><h2>Indicators and decision dates</h2><span id="scExtraCount" class="mute"></span></summary><div class="pad" id="scExtra"></div></details>
     <div class="card c12"><div class="ch"><h2>Market ranges by scenario</h2><a class="more" href="#markets">Current prices →</a><div class="tools"><p id="rngNote" style="margin-right:8px"></p><button class="ib" data-png="ranges" title="Download as PNG">↓ PNG</button></div></div><div class="rng" id="ranges"></div></div>
-    <div class="card c12" id="impactCard"><div class="ch"><h2>Exposure by scenario</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact table"><table class="impact" id="impact"></table></div></div>
+    <div class="card c12" id="impactCard"><div class="ch"><h2>Exposure by scenario</h2><small data-scenario-background></small></div><div class="scroll" tabindex="0" role="region" aria-label="Book impact table"><table class="impact" id="impact"></table></div></div>
 
     <details class="card c12 dcard"><summary class="ch"><h2>Forecast ledger and resolution criteria</h2><p id="ledgerNote"></p></summary><div class="grid" style="gap:0"><div class="c6 pad" id="resCrit" style="border-right:1px solid var(--line)"></div><div class="c6 scroll" id="ledger" tabindex="0" role="region" aria-label="Forecast ledger"></div></div></details>
     <div class="card c12" id="scHistCard"><div class="ch"><h2>Probability over time</h2><div class="tools"><button class="ib" data-png="scHist" title="Download as PNG">↓ PNG</button></div></div><div id="scHistBox"></div></div>
@@ -1094,7 +1094,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=84882120" as="script">
+<link rel="preload" href="changes.js?v=986c702a" as="script">
 <link rel="preload" href="events.js?v=7974fef1" as="script">
 <link rel="preload" href="implications.js?v=a1378725" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
@@ -1124,7 +1124,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="following.js?v=9790a232" as="script">
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
-<link rel="preload" href="weekly-pack.js?v=e4cd15cc" as="script">
+<link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
+<link rel="preload" href="weekly-pack.js?v=0d4f49a7" as="script">
 <link rel="preload" href="market-observations.js?v=a9885ed3" as="script">
 <link rel="preload" href="commodities.js?v=97e30dfb" as="script">
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
@@ -1152,7 +1153,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=84882120" defer onerror="this.remove()"></script>
+<script src="changes.js?v=986c702a" defer onerror="this.remove()"></script>
 <script src="events.js?v=7974fef1" defer onerror="this.remove()"></script>
 <script src="implications.js?v=a1378725" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
@@ -1182,7 +1183,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="following.js?v=9790a232"></script>
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
-<script src="weekly-pack.js?v=e4cd15cc"></script>
+<script src="scenario-review.js?v=23ba4f29"></script>
+<script src="weekly-pack.js?v=0d4f49a7"></script>
 <script src="market-observations.js?v=a9885ed3"></script>
 <script src="commodities.js?v=97e30dfb"></script>
 <script src="data-health.js?v=d7bd664c"></script>
@@ -2796,7 +2798,7 @@ const cmp=(v,op,x)=>op===">"?v>x:op===">="?v>=x:op==="<"?v<x:v<=x;
 function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go="",goL="";
   if(p[0]==="theatre"){drivers=T.filter(t=>lv(t[0])>=5).map(t=>`${arr(lvl(t[0]).reasons).some(r=>/^held at/i.test(r))?"Held":"Current"} · <b>${esc(t[1])}</b>: ${esc(lvl(t[0]).line||"")}`);go="theatres";goL="Theatres"}
   else if(p[0]==="kpi"){const k=arr(snap?.kpis).find(k=>k.id===p[1]);if(k)drivers=[`${esc(k.label)} ${esc(k.value)} ${esc(k.unit)} — ${esc(k.delta)} (${esc(k.source)})`];go="markets";goL="Market indicators"}
-  else if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);if(c)drivers=[esc(c.narrative)].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>"Seen: "+esc(s.text)));go="scenarios?set=iran";goL="Scenarios"}
+  else if(p[0]==="scen"){const c=arr(scenSets.iran?.cases).find(c=>c.id===p[1]);if(c)drivers=[esc(caseTakeaway(scenSets.iran,c))].concat(arr(c.signposts).filter(s=>s.status==="seen").slice(0,3).map(s=>"Seen: "+esc(s.text)));go="scenarios?set=iran&case="+encodeURIComponent(p[1]);goL="Scenarios"}
   else if(p[0]==="score"){const c=arr(score?.countries).find(c=>c.id===p[1]);if(c)drivers=[esc(p[2]==="overall"?c.note:(c.why?.[p[2]]||c.note))];go="scorecards/"+encodeURIComponent(p[1]);goL="Scorecard"}
   else if(p[0]==="choke"){const c=snap?.chokepoints?.[p[1]];if(c)drivers=arr(c.criteria).map(x=>esc(x.t));go="markets/chokepoints";goL="Chokepoints"}
   else if(p[0]==="kw"||p[0]==="storykw"){
@@ -2977,13 +2979,22 @@ function signpostRow(x){
   return `<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${label}</span>
     <span>${original}${review}</span></li>`;
 }
+function latestCaseReview(set,c){
+  return MenaScenarioReview.moves(set,safeUrl).find(row=>row.id===c.id);
+}
+function caseTakeaway(set,c){
+  const move=latestCaseReview(set,c);
+  return move?move.label+" · "+move.note:MenaScenarioReview.background(set,MenaProv.fmtFull)+" · "+(c.narrative||"No narrative available");
+}
 function caseEvidence(s,c){
-  const latest=arr(s.changes).at(-1);
-  const move=arr(latest?.moves).find(m=>m.id===c.id);
-  const when=MenaProv.fmtFull(s.textAssessedAt);
-  const line=move?.note||latest?.text;
-  return (line?'<details><summary>Latest review · '+esc(fmtD(latest.d))+'</summary><p>'+esc(line)+'</p>'+evidenceLinks(move?.note?move.src:latest.src)+'</details>':"")+
-    (when?'<div class="mute">Background · '+esc(when)+'</div>':"");
+  const move=latestCaseReview(s,c);
+  return (move?'<div class="case-review"><b>Latest review · '+esc(move.label)+'</b><p>'+esc(move.note)+'</p>'+evidenceLinks(move.src)+'</div>':"")+
+    '<div class="mute">'+esc(MenaScenarioReview.background(s,MenaProv.fmtFull))+'</div>';
+}
+function stateSourcesHtml(s){
+  const refs=MenaScenarioReview.stateSources(s,safeUrl);
+  return refs.length?'<details><summary>Situation sources ('+refs.length+')</summary>'+
+    refs.map(r=>`<p><a target="_blank" rel="noopener noreferrer" href="${esc(r.url)}">${esc(r.title)}</a><br>${esc(r.publisher)} · Published ${esc(MenaProv.fmtFull(r.publishedAt))}</p>`).join("")+'</details>':"";
 }
 function scenarioCondition(set){
   return (set?.resolution?.condition?.set==="iran"&&set.resolution.condition.outcome==="base") || /\bconditional on the Iran set.s current base case/i.test(set?.method||"")
@@ -2993,8 +3004,8 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("scMini").innerHTML=scMiniAll();
   if(later("scenarios",renderScenarios))return;
   withScen(()=>{const s=scen;const {cs,valid}=normCases();renderScPick();$("scTitle").textContent=s.title||"Scenarios";const guide=$("scGuide");if(guide){guide.hidden=!theatreGuideHref(scenSel,"outlook");guide.href=theatreGuideHref(scenSel,"outlook")||"#reports"}$("scQ").textContent=(s.question||"")+(s.horizon?" Horizon: "+s.horizon+".":"")+" "+scenarioCondition(s);$("scChange").textContent=scenarioChange(s);
-  $("scDate").textContent=MenaProv.assessment("scenarios",s.asOf);
-  $("scDate").classList.toggle("stale-flag",["dated","unknown"].includes(MenaProv.stale("scenarios",s.asOf)));
+  $("scDate").textContent=MenaProv.assessment("scenarios",s.assessedAt||s.asOf);
+  $("scDate").classList.toggle("stale-flag",["dated","unknown"].includes(MenaProv.stale("scenarios",s.assessedAt||s.asOf)));
   $("scJump").innerHTML=cs.map((c,i)=>`<button type="button" data-case-index="${i}">${esc(c.name)} <b>${esc(c.prob)}%</b></button>`).join("");
   $("scMethod").textContent=valid
     ? "Automated judgments from the assumptions and signposts below, without human review. The cases total 100%. A difference of a few points may not be meaningful."
@@ -3002,7 +3013,7 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("scJump").hidden=!valid;
   $("scBands").textContent=probabilityBands.map(([word,range])=>word.toLowerCase()+" "+range).join(", ")+".";
   $("scMethod").classList.toggle("stale-flag",!valid);
-  $("scState").innerHTML=s.currentState?stateHtml(s.currentState):"";$("scState").hidden=!s.currentState;renderScShipping();
+  $("scState").innerHTML=s.currentState?stateHtml(s.currentState)+stateSourcesHtml(s):"";$("scState").hidden=!s.currentState;renderScShipping();
   // A redraw must not close what the reader opened, nor open the same place in another set of cases.
   const parts=()=>[...$("scCases").children].flatMap((card,n)=>[...card.querySelectorAll("details")].map((d,m)=>[scenSel+"|"+cs[n]?.id+"|"+m,d]));
   const opened=new Set([...$("scCases").querySelectorAll("details[open]")].map(d=>d.dataset.part));
@@ -3013,6 +3024,7 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("impact").innerHTML=imp.length?`<thead><tr><th>Exposure</th>${imp.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${imp.map(c=>`<td data-label="${esc(c.name)}">${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No impact notes yet.</td></tr></tbody>`;
   $("scKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("kac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)} ${evidenceLinks([a.url])}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
   $("scChal").innerHTML=chalBtn("scen:conf","Scenario confidence").replace("hov","");
+  document.querySelectorAll("[data-scenario-background]").forEach(el=>el.textContent=MenaScenarioReview.background(s,MenaProv.fmtFull));
   $("scConf").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${confChip(s.confidence)}</div><dl class="kv"><dt>Why this confidence</dt><dd>${esc(s.confidenceWhy||"—")}</dd></dl>${reviewNoteHtml(s)}`;
   $("scWild").innerHTML=arr(s.wildcards).map(w=>`<li class="alrt"><span class="pill absent">${esc(w.prob)}</span><span>${esc(w.text)}</span><span></span></li>`).join("")||`<li class="empty">None listed.</li>`;
   $("scLog").innerHTML=arr(s.changes).slice().reverse().map(x=>`<li><time>${esc(fmtD(x.d))}</time><span>${esc(x.text)} ${evidenceLinks(x.src)}</span></li>`).join("")||`<li class="empty">No changes logged yet.</li>`;
@@ -4038,7 +4050,7 @@ function cmdIndex(){
       I.push({g:"Theatre guides",t:g.title+" · "+c.title,s:g.question,run:()=>location.hash=theatreGuideHref(g.id,c.id)}));
   });
   reports.forEach(r=>{I.push({g:"Deep dives",t:r.title,s:r.summary,run:()=>location.hash="reports/"+r.id});arr(r.sections).forEach(s=>I.push({g:"Deep dives",t:s.h,s:r.title+" · "+s.body,run:()=>location.hash="reports/"+r.id}))});
-  arr(scen?.cases).forEach(c=>I.push({g:"Scenarios",t:c.name+" · "+c.prob+"%",s:c.narrative,run:()=>location.hash="scenarios"}));
+  arr(scen?.cases).forEach(c=>I.push({g:"Scenarios",t:c.name+" · "+c.prob+"%",s:caseTakeaway(scen,c),run:()=>location.hash="scenarios?set="+encodeURIComponent(scen.id||"iran")+"&case="+encodeURIComponent(c.id)}));
   Object.entries(CNAME).forEach(([id,n])=>I.push({g:"Countries",t:n+" · profile",s:String(profiles[id]?.summary||"Country profile").slice(0,120),run:()=>openCountry(id)}));
   for(const [name,c] of Object.entries(window.MenaTV?.channels()||siteTV?.channels||{})){
     I.push({g:"Live TV",t:name,s:[c.lang,c.funding].filter(Boolean).join(" · "),run:()=>{location.hash="tv";window.MenaTV?.findChannel(name)}});
@@ -5521,8 +5533,8 @@ function scMiniAll(){
     const {cs,valid}=normCases();if(!valid)return "<p>Scenario estimates unavailable</p>";
     return `<table class="sc-table"><caption class="watch-sr">${esc(SCSHORT[shown]||s.title)}: model estimates</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Probability</th><th scope="col">Key takeaways</th></tr></thead><tbody>${cs.map(c=>
       `<tr><th scope="row"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style="color:${tone(c)}"><path d="M1 8h3v5H1zM5.5 5h3v8h-3zM10 1h3v12h-3z" fill="currentColor"/></svg><span>${esc(c.name)}</span>${bandChip(bandMove(s.history,c.id,c.prob))}</th>
-      <td><span class="sc-prob" style="--c:${tone(c)}" title="${esc(wep(c.prob))}">${esc(c.prob)}%</span><span class="watch-sr wep"> ${esc(wep(c.prob))}</span></td><td><p title="${esc(c.narrative||"")}">${esc(c.narrative||"")}</p></td></tr>`).join("")}</tbody></table>
-      <p class="assessment-date">Automated judgment · ${esc(MenaProv.assessment("scenarios",s.asOf))} · ${esc(s.horizon||"")}${scenarioCondition(s)?" · "+scenarioCondition(s):""}</p>`;
+      <td><span class="sc-prob" style="--c:${tone(c)}" title="${esc(wep(c.prob))}">${esc(c.prob)}%</span><span class="watch-sr wep"> ${esc(wep(c.prob))}</span></td><td><p title="${esc(caseTakeaway(s,c))}">${esc(caseTakeaway(s,c))}</p></td></tr>`).join("")}</tbody></table>
+      <p class="assessment-date">Automated judgment · ${esc(MenaProv.assessment("scenarios",s.assessedAt||s.asOf))} · ${esc(s.horizon||"")}${scenarioCondition(s)?" · "+scenarioCondition(s):""}</p>`;
   });
   scenSel=S0;
   return `<div class="sc-sets" role="group" aria-label="Scenario set">${ids.map(id=>`<button type="button" data-sc-mini="${esc(id)}" aria-pressed="${id===shown}">${esc(SCSHORT[id]||id)}</button>`).join("")}</div>${table}`;
@@ -6103,12 +6115,12 @@ function buildRefs(question){
   const b=briefs[0],r=reports[0];
   const markets=marketRecords();
   const scenarios=Object.entries(scenSets).flatMap(([id,set])=>arr(set.cases).map(c=>({
-    ...assessed,k:"Terminal forecast",t:set.title+" · "+c.name+" · "+c.prob+"%",at:set.asOf,
+    ...assessed,k:"Terminal forecast",t:set.title+" · "+c.name+" · "+c.prob+"%",at:set.assessedAt||set.asOf,
     u:terminalSource("scenarios?set="+encodeURIComponent(id)+"&case="+encodeURIComponent(c.id)),probability:c.prob,horizon:set.horizon,condition:scenarioCondition(set),
     confidence:c.confidence||set.confidence,method:analysisLanguage(set.method||"Automated scenario judgment"),
     detail:[wep(c.prob),set.horizon,scenarioCondition(set)||"Regional forecast",(c.confidence||set.confidence||"Unknown")+" confidence",
       "Automated judgment based on assumptions and signposts, no human review"].join(" · "),
-    contextOnly:{threshold:set.resolution?.criteria?.[c.id]||c.threshold,signposts:arr(c.signposts).map(x=>[x.text,x.status,x.direction||"unclear"]),markets:c.markets}
+    contextOnly:{latestReview:latestCaseReview(set,c),background:MenaScenarioReview.background(set,MenaProv.fmtFull),threshold:set.resolution?.criteria?.[c.id]||c.threshold,signposts:arr(c.signposts).map(x=>[x.text,x.status,x.direction||"unclear"]),markets:c.markets}
   })));
   const countries=arr(score?.countries).map(c=>({...assessed,k:"Country assessment",at:score.asOf,
     t:c.name+" · "+overall(c).toFixed(1)+"/10",u:terminalSource("scorecards/"+encodeURIComponent(c.id)),
