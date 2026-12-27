@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-27T17:46:17Z",
+ "generated": "2026-12-27T18:01:18Z",
  "alerts": [
+  {
+   "key": "ee82c83d07",
+   "eventId": "ee82c83d07",
+   "title": "Sudan Declares Ethiopia 'Aggressor State'",
+   "theatre": "sudan",
+   "tag": "Other",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Radio Tamazuj"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T16:58:57Z",
+   "updated": "2026-12-27T18:00:54Z",
+   "url": "https://english.aawsat.com/node/5357472"
+  },
   {
    "key": "f3d995f6b1",
    "eventId": "f3d995f6b1",
@@ -33,39 +67,6 @@
    "first": "2026-12-27T17:39:59Z",
    "updated": "2026-12-27T17:39:59Z",
    "url": "https://shafaq.com/en/Kurdistan/Drone-targets-Iranian-Kurdish-opposition-site-near-Erbil"
-  },
-  {
-   "key": "ee82c83d07",
-   "eventId": "ee82c83d07",
-   "title": "Sudan declares Ethiopia an aggressor state",
-   "theatre": "sudan",
-   "tag": "Other",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Radio Tamazuj"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T16:58:57Z",
-   "updated": "2026-12-27T17:39:54Z",
-   "url": "https://www.radiotamazuj.org/en/news/article/sudan-declares-ethiopia-an-aggressor-state"
   },
   {
    "key": "1a5841d649",
@@ -133,9 +134,9 @@
    "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
   },
   {
-   "key": "74aa43ebbb",
+   "key": "44b3f0c3b4",
    "eventId": "74aa43ebbb",
-   "title": "Trump seeks to ban Somalis from sending money from US to Somalia",
+   "title": "Trump Plans Ban on Transfer of ‘Looted’ Welfare Money to Somalia",
    "theatre": "nile",
    "tag": "Other",
    "countries": [
@@ -144,26 +145,28 @@
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "Bloomberg",
      "Reuters"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 1,
-    "independentCount": 1,
+    "speaker": "President Trump",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to President Trump, not independently confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2026-12-27T17:26:21Z",
+   "first": "2026-12-27T17:11:06Z",
    "updated": "2026-12-27T17:26:21Z",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORy04X1FzeGQ2cGNlNllDM195ejBrbHZPV09rd0FyckFFOHI3WG44Nl9wVldaeGt5UWpIaGVlY25DNkM1VnBPcHJmNGZOLVlEaXZTS0U5RjlZT3Z6VHpNRXViSi01bGhPSVZsOUpRempjcTJOaXVlMlo0NGhuYWhQdWxCejQ3TUt3dy1CWENtS2pmZXI2QzR1MThsd084ejh6YTkw?oc=5"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/trump-plans-ban-on-transfer-of-looted-welfare-money-to-somalia"
   },
   {
    "key": "526daf9f89",
@@ -571,6 +574,40 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeWl1UVFXZXVNZDlvbWlaMjZ1NmZwdExpMnlhRTF0ajFNdzdWQ0RDall5dGRiZm5CRGJDcFJiU2NzbDBZb2cxMmJyNnJxM1dGakExRU1iR2pIOVZ3ZkFqQVp4dlpMNG9MVUladGZzeGpwRHhkTGZhTkNHRTJwdWV2ZC13NlY3eTlKZFltR3lGVTU4bktnTG1YQW5rblI5SnJzUUN1d1dOTVNOVmFkOWww?oc=5"
   },
   {
+   "key": "2275569f25",
+   "eventId": "2275569f25",
+   "title": "Israel says it targets Hezbollah official in the first strike near the Lebanese capital in months",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Israel",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T16:29:10Z",
+   "updated": "2026-12-27T16:29:10Z",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRTB5bnEwSXBpRGFBSy1fVkFqZ2Z1QnB3N0NSNnFHVGJITlBiTlk3T0w2OFdyY2lQWEdkdVhyQ1kzb1pSNC1ZNGdZTXpJX3dLQnFMN2diZmFTVUFGZXRUX1pMQ1V0M2NfLTJLS3MwaDZRWjZhdXNaQzVnSy1XY3IySk1Rb29XX3RrRG1V?oc=5"
+  },
+  {
    "key": "c79bee1149",
    "eventId": "c79bee1149",
    "title": "Iran’s top commander says assassinations will not weaken resistance",
@@ -637,38 +674,6 @@
    "url": "https://www.newarab.com/news/israeli-offensive-leaves-only-19-functioning-hospitals-gaza"
   },
   {
-   "key": "c582d62bcc",
-   "eventId": "c582d62bcc",
-   "title": "Iraq tells Iran its sovereignty is non-negotiable in tense talks – report",
-   "theatre": "iraq",
-   "tag": "Negotiations",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T15:57:00Z",
-   "updated": "2026-12-27T15:57:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9Qc0JpdU9qSml1V2N4ejdQVVJDVERwNmpvMmRFak02bUtyMDR1WUZBZ3dhd25ZT2Mwdlc3VWhGYnFSRk1jRi0xU2pkeWE?oc=5"
-  },
-  {
    "key": "c663c5419a",
    "eventId": "c663c5419a",
    "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
@@ -703,11 +708,11 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
-   "key": "2eb3e60b02",
+   "key": "70520b8d16",
    "eventId": "dd7fb4c313",
    "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
    "theatre": "lebanon",
-   "tag": "Politics",
+   "tag": "Conflict",
    "countries": [
     "LB",
     "IL"
@@ -715,25 +720,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "The Jerusalem Post"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 7,
+    "independentCount": 6,
     "provenance": true,
     "reactions": 2,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T06:55:51Z",
+   "first": "2026-12-27T07:55:05Z",
    "updated": "2026-12-27T15:34:05Z",
    "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
   },
@@ -778,10 +783,10 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
-   "key": "2041859d3d",
+   "key": "c330e3e690",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
-   "theatre": "redsea",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "SA",
@@ -801,7 +806,7 @@
      "Bloomberg",
      "Reuters"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 5,
     "provenance": true,
@@ -812,7 +817,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:46:30Z",
+   "first": "2026-12-26T17:44:44Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
