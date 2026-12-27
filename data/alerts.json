@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-27T02:46:22Z",
+ "generated": "2026-12-27T03:01:14Z",
  "alerts": [
+  {
+   "key": "cf11122996",
+   "eventId": "cf11122996",
+   "title": "Houthis say Saudi-led coalition carried out 197 air raids in Sanaa, 11 governorates",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Houthis",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T02:51:15Z",
+   "updated": "2026-12-27T02:51:15Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-say-saudi-led-coalition-carried-out-197-air-raids-sanaa-11"
+  },
   {
    "key": "8c07657711",
    "eventId": "8c07657711",
@@ -197,7 +228,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9yU3h5UVFFTEQ4WTA4NkVoS2JFcDgxTUxwemF6RWlFSS1PQVpVWHZ5WkJDM3RfcFZaWjcxUTVJVHpwalRkZzJGSHNwSEZjZ0MyLVRnbg?oc=5"
   },
   {
-   "key": "902df9e941",
+   "key": "8893567b16",
    "eventId": "1545a67704",
    "title": "Israeli strikes on Gaza kill at least 11, including child",
    "theatre": "levant",
@@ -224,7 +255,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T12:23:00Z",
+   "first": "2026-12-26T13:13:59Z",
    "updated": "2026-12-26T23:19:11Z",
    "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
@@ -355,42 +386,42 @@
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-26/ty-article/.premium/idf-targets-hezbollahs-military-chief-deep-inside-lebanon/000001a2-b3ef-dcd0-adbf-bffff49c0000"
   },
   {
-   "key": "b81a60de74",
+   "key": "716a246761",
    "eventId": "0c5d323891",
-   "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
-   "theatre": "gulf",
+   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
+   "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
     "KW",
     "IQ",
     "IR",
+    "US",
     "AE",
-    "BH",
-    "JO"
+    "BH"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
+    "status": "attributed",
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "IraqiNews",
-     "Yemen Online"
+     "The Jerusalem Post",
+     "Reuters"
     ],
-    "outlets": 5,
-    "origins": 0,
+    "outlets": 9,
+    "origins": 1,
     "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 5,
+    "independentCount": 9,
     "reactions": 9,
-    "label": "Claim, not confirmed"
+    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
    },
    "phase": "sustained",
-   "reason": "material",
+   "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T21:18:02Z",
+   "first": "2026-12-25T20:28:00Z",
    "updated": "2026-12-26T19:34:25Z",
-   "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
+   "url": "https://www.jpost.com/middle-east/article-919377"
   },
   {
    "key": "bcc6f90e18",
@@ -898,40 +929,6 @@
    "first": "2026-12-26T13:04:52Z",
    "updated": "2026-12-26T13:04:52Z",
    "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
-  },
-  {
-   "key": "601d1e50f2",
-   "eventId": "601d1e50f2",
-   "title": "Iran-backed Iraqi militia says it struck U.S. base in Kuwait",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "KW",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran-backed Iraqi militia",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T07:36:41Z",
-   "updated": "2026-12-26T07:36:41Z",
-   "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
   },
   {
    "key": "de3314afdc",
