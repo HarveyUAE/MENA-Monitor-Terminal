@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-27T18:31:15Z",
+ "generated": "2026-12-27T18:46:17Z",
  "alerts": [
+  {
+   "key": "20de8ab69e",
+   "eventId": "20de8ab69e",
+   "title": "Iraq arrests Speicher massacre suspect returned from Egypt",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "EG",
+    "IQ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T18:30:10Z",
+   "updated": "2026-12-27T18:30:10Z",
+   "url": "https://shafaq.com/en/Security/Iraq-arrests-Speicher-massacre-suspect-returned-from-Egypt"
+  },
   {
    "key": "97aad52957",
    "eventId": "97aad52957",
@@ -95,6 +128,41 @@
    "first": "2026-12-27T18:22:59Z",
    "updated": "2026-12-27T18:22:59Z",
    "url": "https://www.theguardian.com/world/video/2026/dec/27/demonstrators-clash-with-police-in-violent-israel-protests-video"
+  },
+  {
+   "key": "70520b8d16",
+   "eventId": "dd7fb4c313",
+   "title": "Hezbollah lifts Beirut airport blockade for slain military chief Bilal Abu Issa's funeral",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The Jerusalem Post"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 6,
+    "provenance": true,
+    "reactions": 2,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T07:55:05Z",
+   "updated": "2026-12-27T18:21:55Z",
+   "url": "https://www.jpost.com/middle-east/article-919497"
   },
   {
    "key": "d2a11d8dc7",
@@ -230,6 +298,40 @@
    "first": "2026-12-27T16:58:57Z",
    "updated": "2026-12-27T18:00:54Z",
    "url": "https://english.aawsat.com/node/5357472"
+  },
+  {
+   "key": "b953fa8927",
+   "eventId": "b953fa8927",
+   "title": "Syria renews proposal to send troops into Lebanon to fight Hezbollah, sources tell 'Post'",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "SY",
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T17:57:52Z",
+   "updated": "2026-12-27T17:57:52Z",
+   "url": "https://www.jpost.com/middle-east/article-919519"
   },
   {
    "key": "44b3f0c3b4",
@@ -566,39 +668,6 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
   {
-   "key": "87ef3b10ec",
-   "eventId": "87ef3b10ec",
-   "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T16:40:24Z",
-   "updated": "2026-12-27T16:40:24Z",
-   "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss"
-  },
-  {
    "key": "bc8bf07a59",
    "eventId": "4e1595edf4",
    "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
@@ -633,38 +702,6 @@
    "first": "2026-12-27T05:19:00Z",
    "updated": "2026-12-27T16:39:35Z",
    "url": "https://english.aawsat.com/node/5357415"
-  },
-  {
-   "key": "1ad5534433",
-   "eventId": "1ad5534433",
-   "title": "Sudan's Kasala region declares general mobilisation as fears grow of RSF advances",
-   "theatre": "sudan",
-   "tag": "Other",
-   "countries": [
-    "SD"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T16:35:24Z",
-   "updated": "2026-12-27T16:35:24Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/sudans-kasala-region-declares-general-mobilisation-as-fears-grow-of-rsf-advances/"
   },
   {
    "key": "a8809e0e5e",
@@ -767,41 +804,6 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
-   "key": "70520b8d16",
-   "eventId": "dd7fb4c313",
-   "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "The Jerusalem Post"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "reactions": 2,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T07:55:05Z",
-   "updated": "2026-12-27T15:34:05Z",
-   "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
-  },
-  {
    "key": "22454344cf",
    "eventId": "716a246761",
    "title": "Iraq's Kataib Hezbollah claims responsibility for drone attack on Kuwait",
@@ -818,17 +820,17 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
-     "The Jerusalem Post"
+     "Reuters"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 1,
     "speaker": "Iraq's Kataib Hezbollah",
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "reactions": 4,
     "contestChecked": true,
@@ -842,10 +844,10 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
-   "key": "c330e3e690",
+   "key": "16d6183511",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
-   "theatre": "gulf",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
@@ -858,25 +860,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "EnterpriseAM"
+     "Reuters"
     ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 6,
     "provenance": true,
-    "reactions": 9,
+    "reactions": 8,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:44:44Z",
+   "first": "2026-12-26T17:16:46Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
