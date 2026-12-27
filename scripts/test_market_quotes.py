@@ -232,3 +232,50 @@ def test_fred_limits_download_to_today_and_rejects_future_rates(monkeypatch):
 
     rows[-1] = "2026-12-27,9.99"
     assert commodities.collect("iorb", current, now)["status"] == "retained"
+
+
+@pytest.mark.parametrize("currency", ["EGP", "TRY", "ILS"])
+def test_usd_fx_aliases_preserve_orientation_and_canonical_symbol(monkeypatch, currency):
+    canonical = f"{currency}=X"
+    alias = f"USD{currency}=X"
+    payload = chart(alias, currency=currency, shortName=f"USD/{currency}", exchangeName="CCY",
+                    instrumentType="CURRENCY", exchangeTimezoneName="Europe/London")
+    row = payload["chart"]["result"][0]
+    row["timestamp"] = [1_782_860_400]  # midnight in London, still 30 June UTC
+    meta = row["meta"]
+    meta["regularMarketTime"] = row["timestamp"][0]
+    now = meta["regularMarketTime"] + 60
+    monkeypatch.setattr(market_quotes, "fetch_chart", lambda *_: payload)
+
+    def history():
+        return market_quotes.daily_history(canonical, currency, 1, date(2026, 7, 8))
+
+    for symbol in (canonical, alias):
+        meta["symbol"] = symbol
+        assert parse(payload, currency, now)["symbol"] == canonical
+        assert history() == [("2026-07-01", 90)]
+        for field, wrong in (("symbol", f"{currency}USD=X"), ("symbol", "USDEUR=X"),
+                             ("shortName", f"{currency}/USD"), ("shortName", "USD/EUR"),
+                             ("exchangeName", "NYM"), ("instrumentType", "FUTURE"),
+                             ("currency", "USD"), ("currency", None)):
+            value = meta[field]
+            meta[field] = wrong
+            with pytest.raises(ValueError):
+                parse(payload, currency, now)
+            with pytest.raises(ValueError):
+                history()
+            meta[field] = value
+
+    for key in ("shortName", "exchangeName", "instrumentType", "currency", "symbol"):
+        value = meta.pop(key)
+        with pytest.raises(ValueError):
+            parse(payload, currency, now)
+        with pytest.raises(ValueError):
+            history()
+        meta[key] = value
+    with pytest.raises(ValueError):
+        parse(payload, currency, now, alias)
+    with pytest.raises(ValueError):
+        market_quotes.daily_history(alias, currency, 1, date(2026, 7, 8))
+    with pytest.raises(ValueError):
+        parse(chart("USDBZ=F"), "BZ", 101)
