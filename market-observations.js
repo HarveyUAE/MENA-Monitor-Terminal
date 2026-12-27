@@ -20,15 +20,34 @@
     return (dateOnly?Math.floor(now/day)*day:now)-ms>limit*day?"Stale":"";
   }
 
-  function quote(last,next,now=Date.now()){
-    if(Number.isFinite(next?.price)&&next.price>0&&Number.isFinite(next.at)&&next.at>0&&
-       next.at*1000<=now&&(!last||next.at>=last.at))return next;
+  function matchesSymbol(key,q){
+    if(q?.symbol===key+(["EGP","ILS","TRY"].includes(key)?"=X":"=F"))return true;
+    const named=/^(BZ|NG)([FGHJKMNQUVXZ])(\d\d)\.NYM$/.exec(q?.symbol);
+    if(!named||named[1]!==key)return false;
+    const month="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")["FGHJKMNQUVXZ".indexOf(named[2])];
+    return q.contract===month+" 20"+named[3];
+  }
+  function contractLabel(q){
+    const inferred=q.contractBasis==="price-match"||(!q.contractBasis&&/^(HG|SI|KC|CC)=F$/.test(q.symbol));
+    return q.contract?String(q.contract)+(inferred?" (inferred)":""):"";
+  }
+  function quote(last,next,now=Date.now(),key){
+    const valid=q=>(!key||matchesSymbol(key,q))&&Number.isFinite(q?.price)&&q.price>0&&
+      Number.isFinite(q.at)&&q.at>0&&q.at*1000<=now;
+    if(!valid(last))last=null;
+    if(valid(next)&&(!last||next.at>=last.at))return next;
     return last?{...last,retained:true}:null;
+  }
+  function quoteStatus(q,now=Date.now()){
+    if(!q)return "No data";
+    // Thin trading in Dutch gas allows six hours between quotes.
+    if(q.symbol==="TTF=F"&&!q.retained&&now>=q.at*1000&&now-q.at*1000<6*hour)return "";
+    return freshness(futures(q),now);
   }
   function futures(q){
     return {label:"Brent futures",unit:"USD/bbl",source:"Yahoo Finance",
       value:q?.price,observedAt:q?.at?new Date(q.at*1000).toISOString():"",
-      frequency:"Delayed futures",retained:!!q?.retained,checkedAt:q?.checkedAt};
+      frequency:"Delayed futures",contract:q&&contractLabel(q),retained:!!q?.retained,checkedAt:q?.checkedAt};
   }
   /* Quotes, charts and price tables all give the time in Dubai, so one reading never shows two clock times. */
   const dubaiDay=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
@@ -39,8 +58,16 @@
     return (day===dubaiDay.format(now)?"":day+", ")+dubaiClock.format(ms)+" Dubai";
   }
   /* A figure stored as text ("20.93") is still a figure. Anything else is not a price. */
+  function exactValue(value){
+    if(typeof value!=="string")return price(value);
+    const m=/^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(bn|b|m|k)?$/i.exec(value.trim().replace("−","-"));
+    return m?price(Number(m[1].replaceAll(",",""))*({bn:1e9,b:1e9,m:1e6,k:1e3}[m[2]?.toLowerCase()]||1)):null;
+  }
+  function validRule(rule){
+    return [">",">=","<","<="].includes(rule?.op)&&price(rule.value)!=null;
+  }
   function price(value){
-    const number=typeof value==="string"&&value.trim()?Number(value):value;
+    const number=typeof value==="string"&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim())?Number(value):value;
     return Number.isFinite(number)?number:null;
   }
   function evaluate(observation,now=Date.now()){
@@ -110,8 +137,8 @@
   const eventWindows=[0,1,7];
   function eventStudy(row,date,today=new Date().toISOString().slice(0,10)){
     const anchor=dateStamp(date), asOf=dateStamp(today);
-    if(row.monthly||!Number.isFinite(anchor)||anchor>asOf)return null;
-    const points=row.points.filter(([d,v])=>Number.isFinite(v)&&dateStamp(d)<=asOf&&!row.labels?.[d]);
+    if(row.monthly||!Number.isFinite(asOf)||!Number.isFinite(anchor)||anchor>asOf)return null;
+    const points=row.points.filter(([d,v])=>Number.isFinite(v)&&(row.rate||v>0)&&dateStamp(d)<=asOf&&!row.labels?.[d]).sort(([a],[b])=>a.localeCompare(b));
     const base=points.findLast(([d,v])=>d<date&&dateStamp(d)>=anchor-4*day&&(row.rate||v>0));
     const results=eventWindows.map(offset=>{
       const target=anchor+offset*day;
@@ -119,9 +146,10 @@
       // Keep day zero distinct from day one. Later horizons may roll forward for closures.
       const end=target+(offset===0?0:3*day);
       const point=points.find(([d])=>dateStamp(d)>=target&&dateStamp(d)<=end);
-      return point?{point,change:move(base,point,row.rate)}:null;
+      const change=point&&move(base,point,row.rate);
+      return Number.isFinite(change)?{point,change}:null;
     });
     return {base,results};
   }
-  root.MenaObservations={freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
+  root.MenaObservations={exactValue,validRule,contractLabel,quoteStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
 })(globalThis);

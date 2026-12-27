@@ -171,7 +171,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     // With a futures quote from the last four days the strip leads with it and keeps the last settlement beside it.
     const bz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
     const liveQuote = Number.isFinite(bz?.price) && Date.now() - bz.at * 1000 < 4 * 864e5;
-    check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /Settled/.test(ST.brent) : /Settled|Yahoo/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
+    check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /Close/.test(ST.brent) : /Close|Yahoo/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
     check(ST.brentInTape, `${name}: Brent leads Today's top strip of indicators`);
     const brentGap = await page.evaluate(() => {
       const button = document.querySelector('#tsBrent [data-kpi="brent"]');
@@ -182,7 +182,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       return Math.max(time.top - quote.bottom, time.left - quote.right);
     });
     if (brentGap !== null) check(brentGap >= 2, `${name}: Brent's quote time is spaced from the price move (${brentGap}px)`);
-    check(ST.brentCount === 1 && ST.tape?.includes(obsValue.toFixed(2)), `${name}: Today shows one Brent indicator and Markets uses the same value`);
+    check(ST.brentCount === 1 && ST.tape?.includes(settled.toFixed(2)), `${name}: Markets snapshots show the daily close alongside Today's delayed quote`);
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     if (mobile) await page.locator('.card:has(> #ranges) .pf-btn').click();
     await page.locator('#ranges .row').first().waitFor();

@@ -223,7 +223,7 @@
       const route = String(r.metric).startsWith("choke:") ?
         MenaCountryRisk.routeReading(deskRow(desk,"snapshot","latest"),r.metric.slice(6),r.op,r.value) : null;
       const assessment = /^(score|scen):/.test(r.metric);
-      const paused = !!route?.reason || assessment && (!window.MenaCountryRisk?.pauseReason || !window.MenaProv?.stale ||
+      const paused = !MenaObservations.validRule(r) || !!route?.reason || assessment && (!window.MenaCountryRisk?.pauseReason || !window.MenaProv?.stale ||
         !!MenaCountryRisk.pauseReason(r.metric, sc, iran, MenaProv.stale, r.op, r.value));
       const x = paused ? null : Number(r.value), v = paused ? null : metric(r.metric, r.op, x);
       const assessedAt = route ? route.stamp : assessment ? (String(r.metric).startsWith("score:") ? sc?.asOf : iran?.assessedAt || iran?.asOf) : null;

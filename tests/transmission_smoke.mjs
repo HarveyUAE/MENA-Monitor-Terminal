@@ -74,7 +74,7 @@ try {
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:deskFixture(mode)}));
     await page.route("**/data/feed.json*",r=>r.fulfill({json:feed}));
-    await page.route("**/data/market-quotes.json*",r=>r.fulfill({json:{BZ:{at:Date.parse(ago(3))/1000,price:74.25}}}));
+    await page.route("**/data/market-quotes.json*",r=>r.fulfill({json:{BZ:{symbol:"BZ=F",at:Date.parse(ago(3))/1000,price:74.25}}}));
     const root=page.locator("#exposureMount");
     const route=id=>root.locator('.ex-route[data-route="'+id+'"]');
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),

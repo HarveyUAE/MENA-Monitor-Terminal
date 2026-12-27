@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish daily settlement histories, EIA spot oil, U.S. dollar rates and the monthly benchmarks no free daily feed covers."""
+"""Publish daily close histories, EIA spot oil, U.S. dollar rates and the monthly benchmarks no free daily feed covers."""
 import csv
 import io
 import math
@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from event_monitor import ROOT, load_json, write_json
 from fetch_feeds import fetch, iso
-from market_quotes import LIVE, NAMES, contract_symbol, daily_history, splice
+from market_quotes import CHART_ERRORS, LIVE, NAMES, contract_symbol, daily_history, quote_url, splice, valid_quote
 from pink_sheet import BENCHMARKS as PINK, LINK as PINK_LINK, PAGE as PINK_PAGE, monthly_prices
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
@@ -22,7 +22,7 @@ BENCHMARKS = {
     "iorb": ("Interest on reserve balances", "IORB", "https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm"),
     "sofr": ("SOFR", "SOFR", "https://www.newyorkfed.org/markets/reference-rates/sofr"),
 }
-# id: (title, unit, live quote key or None, daily history symbol). A row without a live quote shows its last settlement.
+# id: (title, unit, live quote key or None, daily history symbol). A row without a live quote shows its last close.
 DAILY = {
     "brent": ("Brent crude", "USD/bbl", "BZ", None),
     "wti": ("WTI crude", "USD/bbl", "CL", None),
@@ -93,7 +93,7 @@ def collect(key, previous, now):
         "source": source, "sourceLabel": label, "sourceUrl": source_url,
         "seriesUrl": f"https://fred.stlouisfed.org/series/{series}", "checkedAt": iso(now),
     }
-    prior = previous.get("observations", [])
+    prior = previous.get("observations", []) if previous.get("unit", info["unit"]) == info["unit"] and previous.get("frequency", "Daily") == "Daily" else []
     try:
         received = parse_prices(fetch(download, timeout=20), series, start, today)
         if prior and received[-1][0] < prior[-1][0]:
@@ -104,7 +104,7 @@ def collect(key, previous, now):
     except (OSError, RuntimeError, ValueError) as error:
         print(f"{key}: {type(error).__name__}: {error}")
         return {**info, "status": "retained" if prior else "unavailable",
-                "lastSuccessAt": previous.get("lastSuccessAt"), "observations": prior}
+                "lastSuccessAt": previous.get("lastSuccessAt") if prior else None, "observations": prior}
 
 
 def collect_daily(key, previous, now, quotes):
@@ -112,32 +112,48 @@ def collect_daily(key, previous, now, quotes):
     symbol, currency, factor = LIVE[quote] if quote else (symbol, "USD", 1)
     info = {
         "id": key, "title": title, "type": "Exchange rate" if symbol.endswith("=X") else "Futures", "frequency": "Daily",
-        "unit": unit, "source": "Yahoo Finance, daily settlement", "sourceLabel": "Yahoo Finance",
+        "unit": unit, "source": "Yahoo Finance, daily close", "sourceLabel": "Yahoo Finance",
         "sourceUrl": f"https://finance.yahoo.com/quote/{symbol}/", "checkedAt": iso(now), **({"quote": quote} if quote else {}),
     }
     prior = previous.get("observations", []) if previous.get("unit") == unit and previous.get("frequency") == "Daily" else []
+    cutoff = (now.date() - timedelta(days=HISTORY_DAYS)).isoformat()
+    named_info = {}
     try:
         try:
             history = daily_history(symbol, currency, factor, now.date())
-        except (KeyError, ValueError):   # Yahoo keeps no continuous history for cocoa; its named contract has one
+        except CHART_ERRORS:
             if quote not in SUFFIX:
                 raise
-            history = []
-        contract = (quotes.get(quote) or {}).get("contract", "") if quote in SUFFIX else ""
-        if contract:
+            history = []   # Yahoo keeps no continuous history for cocoa.
+        tick = quotes.get(quote) if quote in SUFFIX and isinstance(quotes, dict) else None
+        if (tick and valid_quote(quote, tick, now.timestamp()) and tick.get("contract")
+                and not tick.get("retained") and now.timestamp() - tick["at"] <= 4 * 86400):
+            contract = tick["contract"]
             month, year = contract.split()
             named = contract_symbol(quote, SUFFIX[quote], int(year), NAMES.index(month) + 1)
             try:
-                history = splice(history, daily_history(named, currency, factor, now.date()))
-            except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+                current = daily_history(named, currency, factor, now.date())
+                days = 10
+                merged = splice(history, current, days)
+                if merged is not history:
+                    used = current if merged is current else current[-days:]
+                    first = next((day for day, _ in used if day >= cutoff), None)
+                    if not first:
+                        raise ValueError("Stale named history")
+                    named_info["namedHistory"] = {"symbol": named, "contract": contract, "from": first,
+                                                  "through": current[-1][0], "sourceUrl": quote_url(named)}
+                    history = merged
+            except CHART_ERRORS as error:
                 print(f"{named}: {type(error).__name__}: {error}")
-        history = [row for row in history if row[0] >= (now.date() - timedelta(days=HISTORY_DAYS)).isoformat()]
+        history = [row for row in history if row[0] >= cutoff]
         if len(history) < 200:
             raise ValueError("Historical response is incomplete")
         if prior and history[-1][0] < prior[-1][0]:
             raise ValueError("Latest observation moved backwards")
-        return {**info, "status": "ok", "lastSuccessAt": iso(now), "observations": history}
-    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        return {**info, **named_info, "status": "ok", "lastSuccessAt": iso(now), "observations": history}
+    except CHART_ERRORS as error:
+        if prior and previous.get("namedHistory"):
+            info["namedHistory"] = previous["namedHistory"]
         print(f"{key}: {type(error).__name__}: {error}")
         return {**info, "status": "retained" if prior else "unavailable",
                 "lastSuccessAt": previous.get("lastSuccessAt") if prior else None, "observations": prior}

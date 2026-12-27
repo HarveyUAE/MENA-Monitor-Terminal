@@ -101,7 +101,7 @@ async function run(width) {
 
   await open("#markets/commodities", '#commodityRows [data-commodity-chart="brent"]');
   const bases = new Set(await page.locator("#commodityRows .basis").evaluateAll(list => list.map(e => e.firstChild.textContent)));
-  for (const word of ["Futures settlement", "Spot", "Monthly average"]) assert.ok(bases.has(word), `${word} in ${[...bases]}`);
+  for (const word of ["Futures daily close", "Spot", "Monthly average"]) assert.ok(bases.has(word), `${word} in ${[...bases]}`);
   assert.equal(await page.locator("#commodityRows .basis").count(), await page.locator("#commodityRows tr:has(.market-name)").count());
   L("every price says what kind of price it is");
 

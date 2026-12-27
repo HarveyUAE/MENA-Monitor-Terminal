@@ -286,3 +286,31 @@ def test_judgment_and_watch_references_follow_all_points_after_deduplication():
     assert brief["questionsRefs"][0] == k["evidence"][0]["s"]
     assert brief["leadRefs"] == k["s"]
     assert brief["implicationRefs"]["investors"] == [k["evidence"][1]["s"]]
+
+
+def test_market_reports_use_the_actual_tick_and_instrument(tmp_path):
+    observed = NOW - timedelta(minutes=21)
+    quote = {"at": observed.timestamp(), "price": 90.1, "symbol": "BZG27.NYM", "contract": "Feb 2027"}
+    path = tmp_path / "market-quotes.json"
+    path.write_text(json.dumps({"BZ": quote}))
+    numbers, reports = deep.figures(tmp_path, NOW)
+    assert reports[0]["time"] == iso(observed)
+    assert reports[0]["url"] == numbers[0]["url"] == "https://finance.yahoo.com/quote/BZG27.NYM/"
+    assert "Feb 2027" in reports[0]["title"]
+    assert "change unavailable" in numbers[0]["change"] and "07:39 Dubai" in numbers[0]["change"]
+    for bad in ({"at": NOW.timestamp() + 1}, {"at": NOW.timestamp() - 3601}, {"retained": True},
+                {"price": True}, {"symbol": "GC=F"}, {"contract": "Mar 2027"}):
+        path.write_text(json.dumps({"BZ": {**quote, **bad}}))
+        assert deep.figures(tmp_path, NOW) == ([], [])
+
+
+def test_market_reports_exclude_future_retained_and_invalid_index_closes(tmp_path):
+    good = {"id": "tasi", "date": "2026-12-22", "name": "TASI", "url": "https://example.com",
+            "chg1d": 2.3, "spark": [["2026-12-22", 9876]]}
+    bad = [{"date": "2026-12-24", "spark": [["2026-12-24", 9876]]}, {"retained": True},
+           {"status": "unavailable"}, {"chg1d": None}, {"spark": [["2026-12-22", -10]]}]
+    gulf = {"indices": [good, *[{**good, **item} for item in bad]]}
+    (tmp_path / "desk.json").write_text(json.dumps({"cols": {"markets": [["gulf", gulf]]}}))
+    numbers, reports = deep.figures(tmp_path, NOW)
+    assert len(numbers) == len(reports) == 1
+    assert numbers[0]["value"] == "9,876"

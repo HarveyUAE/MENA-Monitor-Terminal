@@ -13,7 +13,7 @@ try {
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route('**/data/market-quotes.json*',r=>r.fulfill({json:{
-      BZ:{at:Math.floor(Date.now()/1000)-120,price:80,change:null,retained:true}
+      BZ:{symbol:"BZ=F",at:Math.floor(Date.now()/1000)-120,price:80,change:null,retained:true}
     }}));
     await page.goto(new URL('#markets',base).href);
     await page.locator('#mkIdx [data-equity-chart]').first().waitFor();
@@ -25,7 +25,7 @@ try {
     assert.equal(await page.locator('.move-context a[href^="#wires?q="]').count(),2);
     await page.locator('#mkIdx tbody tr:first-child small a').first().waitFor();
     await page.locator('#commodityRows button[data-commodity-chart=brent]').waitFor();
-    assert.match(await page.locator('#commodityRows').textContent(),/Brent crude[\s\S]*USD\/bbl[\s\S]*Yahoo Finance[\s\S]*settlement/);
+    assert.match(await page.locator('#commodityRows').textContent(),/Brent crude[\s\S]*USD\/bbl[\s\S]*Yahoo Finance[\s\S]*daily close/);
     for(const order of ['gain','loss']){
       await page.selectOption('#indexOrder',order);
       const numbers=(await page.locator('#mkIdx tbody td:last-child > span').allTextContents()).map(x=>parseFloat(x)).filter(Number.isFinite);
@@ -54,7 +54,7 @@ try {
         assert.equal(await page.locator('#commodityRows tr').count(),3);
         for(const id of ['coffee','cocoa','sugar']){
           const row=page.locator(`#commodityRows tr:has([data-commodity-chart="${id}"])`);
-          assert.match(await row.textContent(),/USD\/kg[\s\S]*Yahoo Finance[\s\S]*settlement/);
+          assert.match(await row.textContent(),/USD\/kg[\s\S]*Yahoo Finance[\s\S]*daily close/);
           assert.match(await row.locator('small a').getAttribute('href'),/^https:\/\//);
         }
         await page.selectOption('#commodityFilter','all');

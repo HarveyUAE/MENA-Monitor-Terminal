@@ -1,4 +1,4 @@
-"""Live prices for the Markets board: one delayed quote per contract, plus the daily settlement history behind each chart.
+"""Live prices for the Markets board: one delayed quote per contract, plus the daily close history behind each chart.
 
 Every price comes from the exchange contract as Yahoo Finance republishes it. Yahoo's continuous symbols (BZ=F) can move
 to the next delivery month days before the current contract expires, which made Brent read about $2 low, so contracts that
@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 from atomic_io import write_json
 
 OUTPUT = Path(__file__).resolve().parents[1] / "data" / "market-quotes.json"
+CHART_ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError)
 MONTHS = "FGHJKMNQUVXZ"
 NAMES = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 BUSHEL_WHEAT, BUSHEL_MAIZE, POUND = 36.7437, 39.3683, 2204.62  # bushels or pounds in a metric ton
@@ -38,8 +39,15 @@ NAMED = {"BZ": ("NYM", 2), "NG": ("NYM", 1)}
 MATCHED = {"HG": ("CMX", "HKNUZ"), "SI": ("CMX", "HKNUZ"), "KC": ("NYB", "HKNUZ"), "CC": ("NYB", "HKNUZ")}
 
 
+def finite(value):
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def positive(value):
-    return type(value) in (int, float) and math.isfinite(value) and value > 0
+    return finite(value) and value > 0
 
 
 def tidy(value):
@@ -48,6 +56,27 @@ def tidy(value):
 
 def contract_symbol(root, suffix, year, month):
     return f"{root}{MONTHS[month - 1]}{year % 100:02d}.{suffix}"
+
+
+def valid_quote(key, row, now, *, legacy=False):
+    """Verify instrument, observation time and price before carrying a quote into another product."""
+    if (not isinstance(row, dict) or not positive(row.get("price"))
+            or not positive(row.get("at")) or row["at"] > now):
+        return False
+    symbol = row.get("symbol", LIVE[key][0] if legacy else None)
+    month = row.get("contract", "")
+    if not isinstance(month, str) or month_of(month) != month:
+        return False
+    if symbol == LIVE[key][0]:
+        return True
+    if not month or key not in NAMED:
+        return False
+    name, year = month.split()
+    return symbol == contract_symbol(key, NAMED[key][0], int(year), NAMES.index(name) + 1)
+
+
+def quote_url(symbol):
+    return f"https://finance.yahoo.com/quote/{escape(symbol, safe='')}/"
 
 
 def candidates(key, today):
@@ -62,8 +91,8 @@ def candidates(key, today):
     return out
 
 
-def traded_month(key, quote, today, now):
-    """The delivery month whose own last price is the quoted one, or "" when none is within 0.2%."""
+def traded_month(key, quote, today):
+    """The delivery month whose own last price is the quoted one, only if unique within 0.2%."""
     suffix, letters = MATCHED[key]
     rows = []
     for index in range(today.year * 12 + today.month - 1, today.year * 12 + today.month + 8):
@@ -72,13 +101,13 @@ def traded_month(key, quote, today, now):
         try:
             symbol = contract_symbol(key, suffix, index // 12, index % 12 + 1)
             payload = fetch_chart(symbol, "range=5d&interval=15m")
-            row = parse(payload, key, now, symbol, "named") if payload else None
-        except (ValueError, KeyError, TypeError, IndexError):
+            row = parse(payload, key, time.time(), symbol) if payload else None
+        except CHART_ERRORS:
             continue
         if row and abs(row["at"] - quote["at"]) <= 6 * 3600:
             rows.append((abs(row["price"] / quote["price"] - 1), f"{NAMES[index % 12]} {index // 12}"))
-    gap, name = min(rows, default=(1, ""))
-    return name if gap <= 0.002 else ""
+    matches = [name for gap, name in rows if gap <= 0.002]
+    return matches[0] if len(matches) == 1 else ""
 
 
 def month_of(name):
@@ -98,25 +127,53 @@ def fetch_chart(symbol, span):
     return None
 
 
+def chart_result(payload):
+    if not isinstance(payload, dict) or not isinstance(payload.get("chart"), dict) or payload["chart"].get("error"):
+        raise ValueError("No valid chart")
+    return payload["chart"]["result"][0]
+
+
+def converted(price, factor):
+    if not positive(price) or not positive(value := tidy(price * factor)):
+        raise ValueError("Invalid price")
+    return value
+
+
+def bars(chart):
+    stamps = chart.get("timestamp") or []
+    closes = chart["indicators"]["quote"][0].get("close") or []
+    if not isinstance(stamps, list) or not isinstance(closes, list) or len(stamps) != len(closes):
+        raise ValueError("Misaligned price history")
+    previous = 0
+    for stamp, close in zip(stamps, closes):
+        if not positive(stamp) or stamp <= previous:
+            raise ValueError("Invalid bar time")
+        previous = stamp
+        if close is not None:
+            yield stamp, close
+
+
 def parse(payload, key, now, symbol=None, contract=""):
     expected, currency, factor = LIVE[key]
     symbol = symbol or expected
-    chart = payload["chart"]["result"][0]
+    chart = chart_result(payload)
     meta = chart["meta"]
     price, stamp = meta["regularMarketPrice"], meta["regularMarketTime"]
     if (meta["symbol"] != symbol or meta["currency"] != currency
-            or not positive(price) or not positive(stamp) or stamp > now + 120):
+            or not positive(stamp) or stamp > now):
         raise ValueError("Invalid quote")
     change = meta.get("regularMarketChangePercent")
-    if type(change) not in (int, float) or not math.isfinite(change):
+    if not finite(change):
         change = None
-    closes = chart["indicators"]["quote"][0].get("close") or []
-    trend = [tidy(v * factor) for t, v in zip(chart.get("timestamp") or [], closes)
-             if positive(v) and stamp - 86400 < t <= stamp]
-    row = dict(price=tidy(price * factor), at=stamp, change=change, trend=trend[-96:], symbol=symbol,
+    try:
+        trend = [converted(v, factor) for t, v in bars(chart) if stamp - 86400 < t <= stamp]
+    except CHART_ERRORS:
+        trend = []   # A broken sparkline need not hide a valid tick.
+    row = dict(price=converted(price, factor), at=stamp, change=change, trend=trend[-96:], symbol=symbol,
                checkedAt=datetime.fromtimestamp(now, timezone.utc).isoformat())
+    basis = "named" if contract else "provider"
     contract = contract or month_of(meta.get("shortName"))
-    return {**row, "contract": contract} if contract else row
+    return {**row, "contract": contract, "contractBasis": basis} if contract else row
 
 
 def collect(key):
@@ -126,8 +183,8 @@ def collect(key):
     for symbol, contract in [*candidates(key, today), (LIVE[key][0], "")]:
         try:
             payload = fetch_chart(symbol, "range=5d&interval=15m")
-            row = parse(payload, key, now, symbol, contract) if payload else None
-        except (ValueError, KeyError, TypeError, IndexError) as error:
+            row = parse(payload, key, time.time(), symbol, contract) if payload else None
+        except CHART_ERRORS as error:
             print(symbol, type(error).__name__)
             continue
         if row:
@@ -139,25 +196,29 @@ def collect(key):
     chosen = next(row for row in found if row["at"] >= newest - 6 * 3600)
     if key in MATCHED:
         chosen.pop("contract", None)
-        month = traded_month(key, chosen, today, now)
+        chosen.pop("contractBasis", None)
+        month = traded_month(key, chosen, today)
         if month:
-            chosen["contract"] = month
+            chosen.update(contract=month, contractBasis="price-match")
     return chosen
 
 
 def daily_history(symbol, currency, factor, today):
-    """Completed daily settlements. Today's bar is still moving, so it is left out."""
+    """Completed daily closes. Today's bar is still moving, so it is left out."""
     payload = fetch_chart(symbol, "range=3y&interval=1d")
-    chart = payload["chart"]["result"][0]
-    if chart["meta"]["symbol"] != symbol or chart["meta"].get("currency") not in (currency, None):
+    chart = chart_result(payload)
+    if chart["meta"]["symbol"] != symbol or chart["meta"].get("currency") != currency:
         raise ValueError("Unexpected instrument")
     # A currency bar starts at midnight in London, which is the evening before in UTC during British Summer Time.
     zone = ZoneInfo(chart["meta"].get("exchangeTimezoneName") or "UTC") if symbol.endswith("=X") else timezone.utc
     out = {}
-    for stamp, close in zip(chart.get("timestamp") or [], chart["indicators"]["quote"][0].get("close") or []):
+    for stamp, close in bars(chart):
         day = datetime.fromtimestamp(stamp, zone).date()
-        if positive(close) and day < today:
-            out[day.isoformat()] = tidy(close * factor)
+        if day < today:
+            price = converted(close, factor)
+            if day.isoformat() in out:
+                raise ValueError("Invalid daily close")
+            out[day.isoformat()] = price
     if not out:
         raise ValueError("Empty history")
     return sorted(out.items())
@@ -168,20 +229,28 @@ def splice(continuous, current, days=10):
     the last shared day, the current contract supplies the recent bars."""
     if not current:
         return continuous
+    if continuous and current[-1][0] < continuous[-1][0]:
+        return continuous
     if len(continuous) < 200:
         return current
     last = dict(current).get(continuous[-1][0])
     if last is None or abs(continuous[-1][1] / last - 1) <= 0.003:
         return continuous
     recent = current[-days:]
+    recent_days = dict(recent)
+    if any(day >= recent[0][0] and day not in recent_days for day, _ in continuous):
+        return continuous
     return [row for row in continuous if row[0] < recent[0][0]] + recent
 
 
 def merge_quotes(previous, updates):
-    result = dict(previous)
+    now = time.time()
+    result = dict(previous) if isinstance(previous, dict) else {}
     for symbol, quote in updates.items():
-        last = previous.get(symbol)
-        if quote and (not last or quote["at"] >= last["at"]):
+        last = result.pop(symbol, None)
+        if not valid_quote(symbol, last, now, legacy=True):
+            last = None
+        if valid_quote(symbol, quote, now, legacy=True) and (not last or quote["at"] >= last["at"]):
             result[symbol] = quote
         elif last:
             result[symbol] = {**last, "retained": True}

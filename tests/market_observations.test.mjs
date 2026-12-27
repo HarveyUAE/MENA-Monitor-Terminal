@@ -115,3 +115,27 @@ test("actual monthly benchmarks use the preceding monthly average and skip estim
   const lng=series.find(row=>row.id==="japan-lng").observations;
   assert.equal(comparison({monthly:true,points:lng,labels:{[lng.at(-1)[0]]:"estimate"}},"30"),null);
 });
+
+test("quote identities, corrections and retained state are checked independently of price",()=>{
+  const good={...q,symbol:"BZG27.NYM",contract:"Feb 2027"};
+  for(const next of [q,{...good,symbol:"CL=F"},{...good,contract:"Jan 2027"}])
+    assert.equal(quote(null,next,now,"BZ"),null);
+  const kept=quote(good,null,now,"BZ");
+  assert.equal(kept.retained,true);
+  assert.equal(quote(kept,good,now,"BZ"),good);
+  assert.equal(quote({...good,at:now/1000+1},good,now,"BZ"),good);
+});
+test("only exact values and complete comparisons can fire",()=>{
+  const {exactValue,validRule}=MenaObservations;
+  for(const v of ["7.5–10","56+","≈10","10-12","1,23","$9?",false,null," "])assert.equal(exactValue(v),null);
+  assert.equal(exactValue("−4.8"),-4.8);
+  assert.equal(exactValue("2.86m"),2860000);
+  for(const value of [" ",null,false,Infinity,"0x1"])assert.equal(validRule({value,op:">"}),false);
+  assert.equal(validRule({op:"unknown",value:1}),false);
+  assert.equal(validRule({op:"<=",value:0}),true);
+});
+test("non-rate event studies cannot turn missing prices into a total loss",()=>{
+  const row={points:[["2026-12-21",0],["2026-12-20",100],["2026-12-19",99]]};
+  assert.equal(eventStudy(row,"2026-12-21","2026-12-21").results[0],null);
+  assert.equal(eventStudy({...row,rate:true},"2026-12-21","2026-12-21").results[0].change,-10000);
+});

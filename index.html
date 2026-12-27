@@ -1093,7 +1093,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=a4d3c49f" as="script">
+<link rel="preload" href="changes.js?v=84882120" as="script">
 <link rel="preload" href="events.js?v=7974fef1" as="script">
 <link rel="preload" href="implications.js?v=a1378725" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
@@ -1121,10 +1121,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
 <link rel="preload" href="forecast-audit.js?v=1a1caeee" as="script">
 <link rel="preload" href="following.js?v=9790a232" as="script">
-<link rel="preload" href="market-chart.js?v=efce7945" as="script">
+<link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
-<link rel="preload" href="market-observations.js?v=068e8952" as="script">
-<link rel="preload" href="commodities.js?v=5ded02f2" as="script">
+<link rel="preload" href="market-observations.js?v=14627c94" as="script">
+<link rel="preload" href="commodities.js?v=b4fc5308" as="script">
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=1d329e35" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
@@ -1150,7 +1150,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=a4d3c49f" defer onerror="this.remove()"></script>
+<script src="changes.js?v=84882120" defer onerror="this.remove()"></script>
 <script src="events.js?v=7974fef1" defer onerror="this.remove()"></script>
 <script src="implications.js?v=a1378725" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
@@ -1178,10 +1178,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="issue-dossiers.js?v=d40e3850"></script>
 <script src="forecast-audit.js?v=1a1caeee"></script>
 <script src="following.js?v=9790a232"></script>
-<script src="market-chart.js?v=efce7945"></script>
+<script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
-<script src="market-observations.js?v=068e8952"></script>
-<script src="commodities.js?v=5ded02f2"></script>
+<script src="market-observations.js?v=14627c94"></script>
+<script src="commodities.js?v=b4fc5308"></script>
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=1d329e35"></script>
 <script src="map-data.js?v=fc071ce5"></script>
@@ -1664,15 +1664,17 @@ const mkShortSource=s=>{let t=String(s||"").split(/[;(]/)[0].trim();if(t.length>
 const transitAverage=x=>x?.id==="hormuz"&&/7[- ]day (?:avg|average)/i.test(x.delta||"");
 const hormuzFacts=x=>MenaObservations.hormuzTransit(x,arr(snap?.transits?.sources));
 function mkFacts(x,refreshAt){
-  const pts=arr(x?.spark).map(p=>Array.isArray(p)?[p[0],Number(p[1])]:[p?.date,Number(p?.v)]).filter(p=>typeof p[0]==="string"&&isFinite(p[1])).sort((a,b)=>String(a[0]).localeCompare(b[0]));
+  const pts=arr(x?.spark).map(p=>Array.isArray(p)?[p[0],MenaObservations.price(p[1])]:[p?.date,MenaObservations.price(p?.v)]).filter(p=>typeof p[0]==="string"&&Number.isFinite(p[1])).sort((a,b)=>String(a[0]).localeCompare(b[0]));
   const declared=x?.observedAt||x?.quoteDate||x?.asOf||x?.date;
   const obs=String(declared||pts.at(-1)?.[0]||"").slice(0,10);
   const monthly=/^\d{4}-\d{2}$/.test(obs);
   const period=x?.id==="strikes"&&x.label?.match(/\((\d+[–-]\d+ [A-Za-z]+)\)/)?.[1];
   const observed=period||(obs?(monthly?fmtP(obs):ptDate(obs)):"");
+  const daily=x?.frequency?.endsWith("daily close")||x?.frequency==="Daily close";
+  const dated=daily?[observed,x.frequency,MenaObservations.freshness({...x,value:x.exact})].filter(Boolean).join(" · "):observed;
   const transit=x?.id==="hormuz"?hormuzFacts(x):null;
   const obsText=transit?.period?[transit.period+(obs?" "+obs.slice(0,4):""),transitAverage(x)?"7-day avg":""].filter(Boolean).join(" · "):
-    observed&&transitAverage(x)?observed+" · 7-day avg":observed;
+    observed&&transitAverage(x)?observed+" · 7-day avg":dated;
   const prev=pts.length>=2?pts.at(-2):null;
   const refreshed=refreshAt||snap?.updated;
   const obsEnd=window.MenaProv?MenaProv.toMs(obs):Date.parse(obs.length===10?obs+"T23:59:59Z":obs);
@@ -1684,32 +1686,36 @@ function mkFacts(x,refreshAt){
   return {pts,obs,obsText,monthly,prev,source:mkShortSource(x?.source),fullSource:x?.source||"",behind,lag,lagShort:x?.retained?"Retained":behind?"latest available":"",
     baseline:prev?`vs ${ptDate(prev[0])} reading`:"no earlier reading"};
 }
-/* The front-month contract is the one Brent figure on the site: the delayed quote, or the last settlement. */
+/* The front-month contract is the one Brent figure on the site: the delayed quote, or the last daily close. */
 const liveKpis={};
 let brentFailed=false;
 const brentRef=()=>{
   const o=fiscalBrent;if(!o?.point||!Number.isFinite(o.point[1]))return null;
   const [date,value]=o.point,label=o.sourceLabel||"Yahoo Finance";
-  return {date,value,label,retained:o.retained,checkedAt:o.checkedAt,text:"$"+value.toFixed(2),note:brentBasis(o)+", "+label,url:o.url};
+  return {date,value,label,retained:o.retained,checkedAt:o.checkedAt,text:"$"+value.toFixed(2),note:brentBasis(o)+", "+label,url:o.live?window.menaFuturesUrl("BZ",o.live):o.url};
 };
 /* What the one Brent figure is: a delayed futures quote with its contract and time, or a settlement with its date. */
 function brentBasis(o=fiscalBrent){
   if(!o?.point)return "";
-  const kept=o.retained||o.live?.retained?" · retained":"";
-  return o.live?`${o.live.contract||"front-month"} futures, delayed quote ${MenaObservations.quoteTime(o.live.at*1000)}${kept}`
-    :`futures, settled ${fmtD(o.point[0])}${kept}`;
+  const status=o.live?MenaObservations.quoteStatus(o.live):MenaObservations.freshness({observedAt:o.point[0],value:o.point[1],retained:o.retained});
+  const kept=status?" · "+status:"";
+  return o.live?`${MenaObservations.contractLabel(o.live)||"front-month"} futures, delayed quote ${MenaObservations.quoteTime(o.live.at*1000)}${kept}`
+    :`futures, daily close ${fmtD(o.point[0])}${kept}`;
 }
 window.MenaBrentRef=()=>{const r=brentRef();return r?{value:r.value,note:r.note,basis:brentBasis()}:null};
 function brentKpi(x){
-  const r=brentRef(),base={...x,id:"brent",label:"Brent futures",unit:"$/bbl",source:"Yahoo Finance",url:r?.url,delta:"",note:"",tone:"neutral",observedAt:"",quoteDate:"",asOf:"",date:""};
-  if(!r)return {...base,value:"–",spark:[]};
-  return {...base,source:r.label,value:r.value.toFixed(2),observedAt:r.date,retained:r.retained,checkedAt:r.checkedAt,frequency:"Daily settlement",spark:fiscalBrent.points.slice(-20).map(p=>[p[0],p[1]])};
+  const base={...x,id:"brent",label:"Brent futures",unit:"$/bbl",delta:"",note:"",tone:"neutral",observedAt:"",quoteDate:"",asOf:"",date:""};
+  return fiscalBrent?.settled?dailyKpi(base,fiscalBrent):{...base,value:"–",spark:[]};
 }
-/* Asian LNG and the Egyptian pound now have daily feeds, so the desk's typed-in reading is only a fallback. */
+function dailyKpi(x,o){
+  const [observedAt,value]=o.settled;
+  const frequency=x.id==="brent"||o.type==="Futures"?"Futures daily close":"Daily close";
+  return {...x,value:value.toFixed(2),exact:value,source:o.closeSource?.source||o.sourceLabel,url:o.closeSource?.url||o.url,delta:"",note:"",observedAt,quoteDate:"",asOf:"",date:"",
+    retained:o.retained,checkedAt:o.checkedAt,frequency,spark:o.history.slice(-20).map(p=>[p[0],p[1]])};
+}
 function liveKpi(x){
-  const o=liveKpis[x.id];if(!o?.point)return x;
-  return {...x,label:o.title,value:o.point[1].toFixed(2),source:o.sourceLabel,url:o.url,delta:"",note:"",observedAt:o.point[0],quoteDate:"",asOf:"",date:"",
-    retained:o.retained,checkedAt:o.checkedAt,frequency:"Daily settlement",spark:o.points.slice(-20).map(p=>[p[0],p[1]])};
+  const o=liveKpis[x.id];
+  return o?.settled?dailyKpi({...x,label:o.title},o):x;
 }
 const withBrent=kpis=>arr(kpis).map(x=>x?.id==="brent"?brentKpi(x):x?liveKpi(x):x);
 let kpisRead=[];   // as published: a daily feed that arrives later can still bring an old row up to date
@@ -1717,7 +1723,11 @@ const hormuzUnit=kpis=>arr(kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k
 const shownKpis=kpis=>withBrent(kpis).filter(k=>!oldFigure(k));
 /* Scenario ranges carry the desk's own typed-in "now"; once the daily feeds load, show the same figure as everywhere else. */
 function reconcileRanges(){
-  const feed=id=>{const o=liveKpis[id];return o?.point?{value:o.point[1],note:o.sourceLabel+", "+fmtD(o.point[0])+(o.retained?" · Retained":"")}:null};
+  const feed=id=>{
+    const o=liveKpis[id];if(!o?.settled)return null;
+    const k=dailyKpi({id},o);
+    return {value:k.exact,note:[k.source,k.frequency,fmtD(k.observedAt),MenaObservations.freshness({...k,value:k.exact})].filter(Boolean).join(" · ")};
+  };
   for(const [asset,r] of [[/^brent/i,brentRef()],[/\(JKM\)/,feed("jkm")],[/^egyptian pound/i,feed("egp")]])if(r)
     for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(asset.test(row.asset)){row.now=r.value.toFixed(2);row.nowNote=r.note}
 }
@@ -1803,7 +1813,7 @@ const agoT=iso=>{const h=(Date.now()-Date.parse(iso))/36e5;if(!isFinite(h)||h<0)
 const lazyViz=(el,fn)=>{if(!el)return;if(!("IntersectionObserver" in window)){fn(el);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(el)}},{rootMargin:"300px"});io.observe(el)};
 const MK_IDS=["jkm","hormuz","strikes","egp","irr"];
 /* An older date on a slow series is its normal publishing rhythm, not a fault; say which. */
-const MK_CADENCE={jkm:"last settlement",egp:"latest published",irr:"latest published"};
+const MK_CADENCE={jkm:"last daily close",egp:"latest published",irr:"latest published"};
 const MK_LAB=KSHORT;
 const ptDate=d=>{d=String(d||"");if(/^\d{4}-\d{2}-\d{2}$/.test(d))return new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});if(/^\d{4}-\d{2}$/.test(d))return new Date(d+"-15T12:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});return ""};
 let mkArmed=false,mkVisible=false;
@@ -2479,7 +2489,7 @@ function drawBreakevens(){
   if(later("markets",drawBreakevens))return;
   const table=$("mkBreakeven"),brent=fiscalBrent?.point?.[1];
   const vintage=fiscalData?fmtP(fiscalData.vintage):"";
-  const spot=Number.isFinite(brent)?`Brent $${brent.toFixed(2)}/bbl · ${brentBasis()}${fiscalBrent.status==="Latest published observation"||fiscalBrent.retained?"":" · "+fiscalBrent.status}`:"Brent price unavailable";
+  const spot=Number.isFinite(brent)?`Brent $${brent.toFixed(2)}/bbl · ${brentBasis()}`:"Brent price unavailable";
   $("mkBeSub").textContent=(fiscalData?`${fiscalData.year} IMF projections · ${vintage} vintage · `:"")+spot;
   table.innerHTML=`<thead><tr><th scope="col">Exporter</th><th scope="col">Projected fiscal breakeven</th>
     <th scope="col">Brent futures vs. annual projection</th><th scope="col">Source</th></tr></thead><tbody>`+EXPORTERS_LIST.map(([id,name])=>{
@@ -2713,19 +2723,23 @@ function renderLayers(){if(!$("layers"))return;$("layers").innerHTML=[["theatres
 $("layers")?.addEventListener("click",e=>{const b=e.target.closest("[data-ly]");if(!b)return;layers[b.dataset.ly]=!layers[b.dataset.ly];store.set("menaLayers",layers);renderLayers();drawMap()});
 
 /* ---------- alerts ---------- */
-const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures, delayed quote (USD/bbl)"]);arr(scenSets.iran?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
-const numOf=s=>{if(s==null)return null;const raw=String(s).trim().replace(/[\u2212\u2014]/g,"-").replace(/,/g,"");if(!raw)return null;const parts=raw.split(/(?<=\d)[–-]/);const tail=parts[parts.length-1];const m=tail.match(/-?\d+(?:\.\d+)?\s*(bn|b|m|k)?/i);if(!m)return null;let x=parseFloat(m[0]);if(!isFinite(x))return null;const suf=(m[1]||"").toLowerCase();if(suf==="bn"||suf==="b")x*=1e9;else if(suf==="m")x*=1e6;else if(suf==="k")x*=1e3;return x};
+const METRICS=()=>{const m=[];arr(snap?.kpis).forEach(k=>m.push(["kpi:"+k.id,"Market · "+k.label+(k.frequency?", "+k.frequency:"")+" ("+(k.unit||"")+")"]));m.push(["kpi:brent-futures","Market · Brent futures, delayed quote (USD/bbl)"]);arr(scenSets.iran?.cases).forEach(c=>m.push(["scen:"+c.id,"Scenario · "+c.name+" (%)"]));arr(score?.countries).forEach(c=>{m.push(["score:"+c.id+":overall","Score · "+c.name+" overall"]);(score.dims||[]).forEach(d=>m.push(["score:"+c.id+":"+d,"Score · "+c.name+" "+d]))});m.push(["theatre:count5","Theatres · Theatres at level 5 (count)"]);[["hormuz","Strait of Hormuz"],["babelmandeb","Bab el-Mandeb"],["suez","Suez Canal"]].forEach(([id,n])=>m.push(["choke:"+id,"Chokepoints · "+n+" status (1 Open … 4 Closed)"]));kw.forEach(k=>m.push(["storykw:"+k,"Keywords · Distinct stories matching "+k+" in 24h"],["kw:"+k,"Keywords · Wire items matching \""+k+"\" in 24h"]));return m.map(([v,n])=>[v,n.replace(/^Score · (.+) overall$/,"Country overall · $1").replace(/^Score · /,"Country dimension · ").replace(/^Scenario · /,"Scenario · ").replace(/^Market · /,"Market · ")])};
 function marketObservation(id,now=Date.now()){
   if(id==="brent-futures")return MenaObservations.evaluate(MenaObservations.futures(latestMarketQuotes.BZ),now);
   const k=arr(snap?.kpis).find(x=>x.id===id);
-  const obs=k?.observedAt||k?.quoteDate||k?.asOf||k?.date||mkFacts(k).obs;
+  const value=k?.exact??MenaObservations.exactValue(k?.value);
+  const last=mkFacts(k).pts.at(-1);
+  const obs=k?.observedAt||k?.quoteDate||k?.asOf||k?.date||(last&&last[1]===value?last[0]:"");
   const observation=MenaObservations.evaluate({
-    label:k?.label||(id==="brent"?"Brent futures":id),value:numOf(k?.value),unit:k?.unit||"",
+    label:k?.label||(id==="brent"?"Brent futures":id),value,display:k?.value,unit:k?.unit||"",
     source:k?.source||"Source unavailable",observedAt:String(obs||""),checkedAt:k?.checkedAt,
     retained:k?.retained||k?.status==="retained",
     frequency:k?.frequency||(id==="hormuz"&&transitAverage(k)?"7-day average":"Published snapshot")
   },now);
-  return id==="hormuz"&&k&&hormuzFacts(k).qualified?{...observation,status:"Estimate or bound",usable:false}:observation;
+  if(value==null&&k?.value!=null&&/[0-9]/.test(k.value))return {...observation,status:"Estimate or bound",usable:false};
+  if(id==="strikes"&&value!=null&&!/^tanker strikes\/month$/i.test(k.unit||""))
+    return {...observation,status:"Incompatible period or unit",usable:false};
+  return observation;
 }
 // Preserve the original bounds and estimates in market context. The rule comparator
 // uses a numeric value, but an observation such as "26+" is not an exact measurement.
@@ -2733,12 +2747,12 @@ function marketRecords(){
   const rows=[...arr(snap?.kpis),{id:"brent-futures"}].map(k=>{
     const o=marketObservation(k.id);
     const value=k.value??o.value;
-    if(value==null||!Number.isFinite(o.value))return null;
-    const url=k.id==="brent-futures"?window.menaFuturesUrl("BZ"):k.url;
+    if(value==null||o.status==="No data")return null;
+    const url=k.id==="brent-futures"?window.menaFuturesUrl("BZ",latestMarketQuotes.BZ):k.url;
     const transit=k.id==="hormuz"?hormuzFacts(k):null;
     return {k:"Market observation",t:o.label+" · "+value+" "+o.unit,s:o.source,at:o.observedAt,
       dateRole:"Observed",u:safeUrl(url)||terminalSource("markets"),
-      detail:[transit?.period,transit?.method||o.frequency,transit?.baseline,o.status||"Latest observation"].filter(Boolean).join(" · "),
+      detail:[transit?.period,transit?.method||o.frequency,o.contract,transit?.baseline,o.status||"Latest observation"].filter(Boolean).join(" · "),
       instrument:o.label,value,unit:o.unit,status:o.status||"Latest observation"};
   });
   return rows.filter(Boolean);
@@ -2748,7 +2762,7 @@ function observationText(o){
   const when=!stamp||o.status==="Undated"?"":stamp.includes("T")?gulfTime(stamp):
     stamp.length===7?fmtP(stamp):fmtD(stamp);
   const checked=o.checkedAt&&Number.isFinite(Date.parse(o.checkedAt))?"Source checked "+gulfTime(o.checkedAt):"";
-  return [o.label,o.unit,o.source,o.frequency,when?"Observed "+when:"Observation date unavailable",checked,
+  return [o.label,o.unit,o.source,o.frequency,o.contract,when?"Observed "+when:"Observation date unavailable",checked,
     "Rule checked "+gulfTime(o.checkedByRuleAt),o.usable?"":"Evaluation paused"].filter(Boolean).join(" · ");
 }
 /* With some levels ended the level 5 count is only a minimum: enough to say a "more than" rule is met, never that it is not. */
@@ -2791,13 +2805,15 @@ function alertCtx(a,full){const p=String(a.metric).split(":");let drivers=[],go=
     return `<li>${href?`<a href="${esc(href)}">${esc(x.title)}</a>`:esc(x.title)} <small>${esc(x.source)} · ${esc(fmtAgo(x.t))}</small></li>`;
   }).join("")}</ul></div>`:"";
   return `<div class="actx"><b>What it means:</b> ${esc(mean)}${drivers.length?`<ul>${drivers.slice(0,p[0]==="theatre"?drivers.length:5).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}${coverage}${a.watch?`<div style="margin-top:4px"><b>Watch next:</b> ${esc(a.watch)}</div>`:""}${go?`<div style="margin-top:6px"><a class="btn sm" href="#${esc(go)}">Open ${goL} →</a></div>`:""}</div>`}
-let userAlerts=store.get("menaUserAlerts",[]),latestBreachedAlerts=[],latestMarketQuotes={};
+let userAlerts=arr(store.get("menaUserAlerts",[])).filter(r=>r?.id&&typeof r.metric==="string"),latestBreachedAlerts=[],latestMarketQuotes={};
 const webNotifyOk=()=>typeof Notification!=="undefined"&&Notification.permission==="granted";
 function evalAlerts(){
   const all=[...arr(alertsCfg?.rules),...arr(userAlerts).map(r=>({...r,local:true}))];
   const now=Date.now();
   return all.map(r=>{
     const observation=String(r.metric).startsWith("kpi:")?marketObservation(r.metric.slice(4),now):null;
+    if(!MenaObservations.validRule(r))return {...r,v:null,on:false,basis:"Invalid threshold or comparison · Evaluation paused",
+      observation:observation?{...observation,usable:false,status:"Invalid rule"}:null};
     const paused=pausedAssessment(r.metric,r.op,r.value);
     const raw=paused?null:observation?observation.value:metricVal(r.metric,r.op,Number(r.value));
     // Keep the last reading for inspection. A paused rule is neither a breach nor a recovery.
@@ -2810,7 +2826,7 @@ function syncAfCur(){
   const m=$("afMetric")?.value;if(!m){el.textContent="";return}
   if(m.startsWith("kpi:")){
     const o=marketObservation(m.slice(4));
-    el.textContent=[o.status||"Observed value",o.value??"—",observationText(o)].join(" · ");
+    el.textContent=[o.status||"Observed value",o.display??o.value??"—",observationText(o)].join(" · ");
     return;
   }
   const v=metricVal(m);
@@ -2829,7 +2845,7 @@ const alertState=a=>a.v==null?(a.observation?.status||(a.basis?"Paused":"No data
 function alertValText(a){
   if(a.observation){
     const v=a.observation.value;
-    if(!Number.isFinite(v))return "—";
+    if(!Number.isFinite(v))return esc(a.observation.display??"—");
     return ["kpi:brent","kpi:brent-futures"].includes(a.metric)?"$"+v.toFixed(2):esc(v);
   }
   if(a.v==null)return "—";
@@ -2852,7 +2868,7 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
   const expanded=new Set([...$("alertList").querySelectorAll("details[open]")].map(el=>el.dataset.rule));
   const row=(a,mgr)=>`<li data-alert-id="${esc(a.id)}" class="alrt ${a.on?"on":""}${a.standing?" standing":""}">
     <span class="pill ${a.v==null?(a.observation?.value!=null?"warn":""):a.on?(a.standing?"warn":"on"):"ok"}">${alertState(a)}</span>
-    <span>${esc(a.label)}${a.local?' <span class="label">local</span>':""}</span>
+    <span>${esc(a.label)}${a.metric==="kpi:brent"?" · Daily close":a.metric==="kpi:brent-futures"?" · Delayed quote":""}${a.local?' <span class="label">local</span>':""}</span>
     <span class="rule-value"><span class="v">${alertValText(a)}</span>${mgr&&(canEdit||a.local)?`<button class="ib" data-delal="${esc(a.id)}" aria-label="Delete rule ${esc(a.label)}">✕</button>`:""}</span>
     ${a.basis?`<small class="rule-basis">${esc(a.basis)}</small>`:""}
     ${!a.on?"":mgr?`<details data-rule="${esc(a.id)}" ${expanded.has(a.id)?"open":""}><summary>Details · since ${esc(gulfTime(a.since))}</summary>${alertCtx(a,true)}</details>`:alertCtx(a,false)}
@@ -2871,7 +2887,7 @@ function renderAlerts(){renderPendingReports();const A=evalAlerts(),since=alertS
   /* One desktop notification per breach episode: the key is the rule id only, never the changing value. Cleared once the rule recovers. */
   if(isNotifOn&&alertsCfg!=null){const was=store.get("menaAlerted",[]),seen=was.filter(id=>{const a=A.find(x=>x.id===id);return a&&(a.v==null||a.on)});const fresh=on.filter(a=>!seen.includes(a.id));fresh.forEach(a=>{const msg=`MENA Monitor alert: ${a.label} (${a.v})${a.basis?" · "+a.basis:""}`;if(desktop?.notification?.show)desktop.notification.show({body:msg}).catch(()=>{});else if(webNotifyOk())try{new Notification("MENA Monitor",{body:msg})}catch(e){}});const next=[...seen,...fresh.map(a=>a.id)].slice(-200);if(next.length!==was.length||next.some((id,i)=>id!==was[i]))store.set("menaAlerted",next)}}
 document.addEventListener("click",e=>{if(e.target.closest("#notifyOn")){if(desktop?.notification?.show){desktop.notification.show({body:"MENA Monitor: desktop alerts are on"}).then(()=>{notifyOk=true;renderAlerts()}).catch(()=>toast("Notifications were not allowed"))}else if(typeof Notification!=="undefined"){Notification.requestPermission().then(p=>{if(p==="granted"){notifyOk=true;try{new Notification("MENA Monitor",{body:"MENA Monitor: desktop alerts are on"})}catch(e){}renderAlerts()}else toast("Notifications were not allowed")}).catch(()=>toast("Notifications were not allowed"))}}});
-document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Monitor alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${alertState(a)} — ${a.label}: ${a.observation?.value??a.v??"n/a"}${a.basis?" · "+a.basis:""}`).join("\n"))}});
+document.addEventListener("click",e=>{if(e.target.closest("#alDigest")){const A=evalAlerts();copyText(`MENA Monitor alert digest, ${new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"})} Gulf\n`+A.map(a=>`${alertState(a)} — ${a.label}: ${a.observation?.display??a.observation?.value??a.v??"n/a"}${a.basis?" · "+a.basis:""}`).join("\n"))}});
 function syncWatchlistV1(group,value,add){try{const cur=store.get("menaWatchlist.v1",{countries:[],theatres:[],chokepoints:[],keywords:[],sectors:[],searches:[]});const list=Array.isArray(cur[group])?[...cur[group]]:[];const low=String(value||"").toLowerCase();const has=list.some(x=>String(x).toLowerCase()===low);const nextList=add?(has?list:[...list,value]):list.filter(x=>String(x).toLowerCase()!==low);const next={...cur,[group]:nextList};store.set("menaWatchlist.v1",next);document.dispatchEvent(new CustomEvent("mena:watchlist",{detail:next}))}catch{}}
 $("kwForm").addEventListener("submit",e=>{e.preventDefault();const v=$("kwIn").value.trim();if(!v)return;if(kw.some(k=>k.toLowerCase()===v.toLowerCase()))return toast("Already watching this term");if(kw.length>=20)return toast("Remove a term before adding another");kw=[...kw,v];store.set("menaKw",kw);syncWatchlistV1("keywords",v,true);$("kwIn").value="";renderKw();renderAlerts();renderNews()});
 $("kwList").addEventListener("click",e=>{const b=e.target.closest("[data-delkw]");if(!b)return;const [removed]=kw.splice(+b.dataset.delkw,1);store.set("menaKw",kw);if(removed)syncWatchlistV1("keywords",removed,false);renderKw();renderAlerts();renderNews()});
@@ -5014,14 +5030,15 @@ function renderTodayStrip(){
   }).join(""));
   selectDive(divePick.value);
   if(focused)lights.querySelector(`[data-dive="${focused}"]`)?.focus({preventScroll:true});
-  const r=brentRef(),fut=liveBrentNow();
-  /* The live futures quote, with the last settlement beside it, which opens the chart. */
+  const fut=liveBrentNow(),r=fut?brentRef():fiscalBrent?.settled?{date:fiscalBrent.settled[0],value:fiscalBrent.settled[1],
+    text:"$"+fiscalBrent.settled[1].toFixed(2),label:"Yahoo Finance · Daily close",retained:fiscalBrent.retained}:null;
+  /* The live futures quote, with the last daily close beside it, which opens the chart. */
   const spotStatus=r?MenaObservations.freshness({value:r.value,observedAt:r.date,retained:r.retained}):"";
   const brentStale=fut?fut.late:!!spotStatus;
   const settled=fiscalBrent?.settled;
-  const spot=settled?`<button type="button" class="ts-spot" data-kpi="brent">Settled $${settled[1].toFixed(2)} · ${esc(ptDate(settled[0]))}<span class="sr-only"> per barrel. Open Brent chart.</span></button>`:"";
+  const spot=settled?`<button type="button" class="ts-spot" data-kpi="brent">Close $${settled[1].toFixed(2)} · ${esc(ptDate(settled[0]))} ${esc(MenaObservations.freshness({value:settled[1],observedAt:settled[0],retained:fiscalBrent.retained}))}<span class="sr-only"> per barrel. Open Brent chart.</span></button>`:"";
   const stale=brentStale?(liveBrent?.retained?"Retained":"Stale"):"Delayed";
-  set(brent,fut?`<a class="ts-future" href="${esc(window.menaFuturesUrl("BZ"))}" target="_blank" rel="noopener" title="${esc("Yahoo Finance · "+(liveBrent.contract?liveBrent.contract+" contract · ":"")+fut.stamp)}">
+  set(brent,fut?`<a class="ts-future" href="${esc(window.menaFuturesUrl("BZ",liveBrent))}" target="_blank" rel="noopener" title="${esc("Yahoo Finance · "+(liveBrent.contract?liveBrent.contract+" contract · ":"")+fut.stamp)}">
     <span class="ts-k">Brent futures · $/bbl</span><b>$${fut.value.toFixed(2)}</b>${fut.move?`<span class="ts-move" data-move="${fut.dir}">${esc(fut.move)}</span>`:""}
     <small>${esc(fut.clock)} · ${stale}</small><span class="sr-only"> Yahoo Finance, session change.</span></a>${spot}`
     :`<button type="button" class="ts-btn" data-kpi="brent" ${r?"":"disabled"}><span class="ts-k">Brent futures · $/bbl</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small><span class="sr-only"> Open Brent chart.</span></button>${brentStale?` <span class="ts-stale" role="status">${spotStatus}</span>`:""}`);
@@ -6185,25 +6202,28 @@ const refreshFiscalBrent=()=>window.MenaPricesReady=Promise.all(["brent","jkm","
 });
 refreshFiscalBrent();
 /* Today's live Brent: the delayed front-month futures quote the Markets board shows (data/market-quotes.json, refreshed by the
-   headlines job). Without a quote from the last four days the strip falls back to the last settlement. */
+   headlines job). Without a quote from the last four days the strip falls back to the last daily close. */
 var liveBrent=null;
 function liveBrentNow(){
   const q=liveBrent;if(!q)return null;
-  const age=Date.now()-q.at;if(!(age>=0)||age>4*864e5)return null;
+  const age=Date.now()-q.at;if(!(age>=0)||age>4*864e5||fiscalBrent?.settled&&new Date(q.at).toISOString().slice(0,10)<fiscalBrent.settled[0])return null;
   const stamp=new Date(q.at),ch=q.retained||age>3600e3?null:q.change;
   const move=Number.isFinite(ch)?(ch>0?"+":ch<0?"\u2212":"")+Math.abs(ch).toFixed(2)+"%":"";
   return {value:q.price,move,dir:Number.isFinite(ch)?Math.sign(ch):0,moveWords:Number.isFinite(ch)?(ch>0?"up ":ch<0?"down ":"flat ")+Math.abs(ch).toFixed(2)+"%":"change unavailable",
     stamp:gulfTime(+stamp),late:q.retained||age>3600e3,clock:MenaObservations.quoteTime(+stamp)};
 }
+let quoteRequest=0;
 async function refreshLiveBrent(){
   if(document.hidden)return;
+  const request=++quoteRequest;
   const d=await window.menaSiteJson("data/market-quotes.json",{maxAgeMs:60000}).catch(()=>null);
-  for(const symbol of ["BZ","CL","GC"]){
-    latestMarketQuotes[symbol]=MenaObservations.quote(latestMarketQuotes[symbol],d?.[symbol]);
+  if(request!==quoteRequest)return;
+  for(const symbol of ["BZ","CL","GC","TTF","NG","KE","ZC","ZS","KC","CC","SB","SI","HG","ALI","EGP","TRY","ILS"]){
+    latestMarketQuotes[symbol]=MenaObservations.quote(latestMarketQuotes[symbol],d?.[symbol],Date.now(),symbol);
   }
   const q=latestMarketQuotes.BZ;
   liveBrent=q?{...q,at:q.at*1000}:null;
-  if(commodities.applyQuotes(d))refreshFiscalBrent();
+  if(commodities.applyQuotes(latestMarketQuotes))await refreshFiscalBrent();
   renderTodayStrip();
   renderAlerts();
 }
