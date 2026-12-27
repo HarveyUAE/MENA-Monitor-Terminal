@@ -1,80 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T14:30:41Z",
- "expiresAt": "2026-12-27T17:30:41Z",
+ "generatedAt": "2026-12-27T16:30:39Z",
+ "expiresAt": "2026-12-27T19:30:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Gulf security signals could raise uncertainty for commercial passage",
+   "headline": "Iran-linked tensions test Iraq’s ability to contain militia risks",
    "what": {
-    "text": "On 27 Dec, Mehr News reported an Iranian naval warning against unauthorized passage in Hormuz; IraqiNews reported new Iraqi naval and air-defence commanders amid a heightened security alert.",
+    "text": "The Washington Post reports Israel killed Hezbollah’s top military commander near Beirut; IRNA says Iran’s top commander argues assassinations will not weaken resistance.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "why": {
-    "text": "If the warnings and appointments reflect a more cautious Gulf security posture, commercial operators could face greater uncertainty around passage and incident response; neither report says traffic has been disrupted.",
+    "text": "If the rhetoric hardens Tehran-aligned pressure, Iraq’s new command appointments could face a tougher task containing militia tensions, Reuters reports.",
     "refs": [
      0,
-     1
-    ]
-   },
-   "watch": {
-    "text": "Watch for a further Hormuz passage notice or an Iraqi naval or air-defence update; either would show whether the reported posture is being reinforced.",
-    "refs": [
-     0,
-     1
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Reported Suez surcharge increase could add to crude-shipping costs",
-   "what": {
-    "text": "Ahram Online reports that Egypt will raise crude oil tanker surcharges on the Suez Canal by 10% from March 2027.",
-    "refs": [
      3
     ]
    },
-   "why": {
-    "text": "If operators reassess routes after the IRGC Navy's reported tanker explosions near Hormuz, the reported Suez increase could add to crude-shipping costs; IRNA attributes the account to the navy.",
+   "watch": {
+    "text": "Watch for an Iraqi government or military statement clarifying the new commanders’ role in handling militia tensions; Iraq-Iran talks were also reported.",
     "refs": [
      3,
      2
     ]
+   }
+  },
+  "markets": {
+   "headline": "Jeddah grid and Hormuz shipping risks bear watching",
+   "what": {
+    "text": "Middle East Eye reports a Houthi hit on a Jeddah power station; Al Jazeera reports sailors killed and oil spills as conflict engulfs Hormuz.",
+    "refs": [
+     4,
+     5
+    ]
+   },
+   "why": {
+    "text": "If damage disrupts transmission or Hormuz incidents persist, electricity reliability and vessel operations could face added strain and costs.",
+    "refs": [
+     4,
+     5
+    ]
    },
    "watch": {
-    "text": "Watch for a published Suez surcharge schedule clarifying scope and effective terms; that would test whether the reported increase applies as described.",
+    "text": "Watch for a notice on Jeddah power-station damage or service status and for further Hormuz shipping incident reports.",
     "refs": [
-     3
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.mehrnews.com/news/250404/Admiral-Bemani-warns-against-unauthorized-passage-in-Hormuz",
-   "title": "Admiral Bemani warns against unauthorized passage in Hormuz",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-27T14:21:58Z"
-  },
-  {
-   "url": "https://www.iraqinews.com/iraq-war/iraq-appoints-new-naval-and-air-defense-commanders-amid-heightened-security-alert/",
-   "title": "Iraq appoints new naval and air defense commanders amid heightened security alert",
-   "publisher": "IraqiNews",
-   "publishedAt": "2026-12-27T14:21:28Z"
-  },
-  {
-   "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait",
-   "title": "IRGC Navy reports explosions aboard two oil tankers near Strait of Hormuz",
+   "url": "https://en.irna.ir/news/86360829/Iran-s-top-commander-says-assassinations-will-not-weaken-resistance",
+   "title": "Iran’s top commander says assassinations will not weaken resistance",
    "publisher": "IRNA",
-   "publishedAt": "2026-12-27T13:32:08Z"
+   "publishedAt": "2026-12-27T16:20:20Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORE1zb2g2WmV2ZEl0Z2FaUjRXeTdLM3NyaGh1TDFVdzc1bGxXMTNnV0lqYzFXZkE2Zl9yRjRhdkFFTTFDZHdkdWJEOWY2NGZPcHFvZldDVzlwenBlcHU0WDJDUWdIZUxFYy1CRWhtUkZyeUJMN2JNbmVlNUlvOU1XaGEtQmZwRVpUT3NPZmJUVUJqdGRhTVozMzhKdGc1dXlSLVBKYkZwYXByVGQzbFZrRVd3?oc=5",
-   "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-27T11:15:00Z"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlEwQkZmWlRsYl9hYWVKSWZHbGdsbDNOOHNsbHZzeU9DUmlDLXZpb0NnZkJzMWNoVnZiQmhScHBjUUlTdWFkSUd0MU8xMF9yRHVwckZwMW9SbUh6TTJva3FCckc3MmdsMVV4YjYzRzNYTWpNWkJ3STNPOWdDV0dyRk9UWXF4UmZpcG9FQkpCbGlpcGlaN1dFZW5BMnRReXpYZlhFSGFZcEhMVURQd25xcEtIYllvQQ?oc=5",
+   "title": "Top Hezbollah military commander killed in Israeli strike near Beirut",
+   "publisher": "The Washington Post (via Google News)",
+   "publishedAt": "2026-12-27T16:02:54Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9Qc0JpdU9qSml1V2N4ejdQVVJDVERwNmpvMmRFak02bUtyMDR1WUZBZ3dhd25ZT2Mwdlc3VWhGYnFSRk1jRi0xU2pkeWE?oc=5",
+   "title": "Iraq tells Iran its sovereignty is non-negotiable in tense talks – report",
+   "publisher": "Iran International (via Google News)",
+   "publishedAt": "2026-12-27T15:57:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZmI5a3N5N0tnNWFRUFBBNDc2YTJ0M0pwQ2R5emZZZ196ZkZhVHM1QUwzME5qWUthWjJvMzA5c3Q0ekpERzdUY3psRzAzTzdIck9fdllOcnpEQk9fRFJ4VzhHY0hXRGhxRGRKaC12UXlnekxyNUFKSUswY19CRUxETzlqTEd4UURDSG8yOWpJN3hDOXJhRVpGdUdRckdSejF5akxMa3h4MWw0RGE1cGwxdW9XYnpOSkZPU0JpTUJpVmtrdUhBa3M2bTN3?oc=5",
+   "title": "Iraq appoints new military commanders amid rising tensions with Iran-backed militia",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-27T15:41:07Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-hit-power-station-jeddah-saudi-arabia",
+   "title": "Houthis hit power station in Jeddah, Saudi Arabia",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-27T15:12:21Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
+   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-27T15:06:02Z"
   }
  ]
 }
