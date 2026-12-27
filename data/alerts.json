@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-27T20:16:20Z",
+ "generated": "2026-12-27T20:31:12Z",
  "alerts": [
+  {
+   "key": "4095add339",
+   "eventId": "4095add339",
+   "title": "US asked Iran for direct talks, says senior Iranian official",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "senior Iranian official",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T20:25:41Z",
+   "updated": "2026-12-27T20:25:41Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FQlhaUmZFWW81U2JSeHNTMktqT0VzTGlmSG9HMVVMOThVSndUT0ZvbVFLSVd6REQ4SjFwRHQ1UkU3QTBxNHpTM2FCUER4RjRiQ2JxQXVZSFpKb3ZhT2FJU2RjMkliOWZfOEpGdGVB?oc=5"
+  },
+  {
+   "key": "9d23a01417",
+   "eventId": "9d23a01417",
+   "title": "Vance's message to Iran: Direct talks needed ‘within days’ to avoid escalation",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T19:30:17Z",
+   "updated": "2026-12-27T20:14:23Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41b05Rek1hZDZNWmFDdGFuLWNwdHlna2xQYm11WHVraGw3OG5RU01HdWlZcVExa1dsVkF2a3hGQ2JVajE0ZEtvNk1SWkRTMXVFMnZ0M0dn?oc=5"
+  },
   {
    "key": "3284594bce",
    "eventId": "3284594bce",
@@ -99,9 +166,9 @@
    "url": "https://www.bloomberg.com/news/audio/2026-12-27/mideast-tensions-flare-schmitt-pushes-cuban-sanctions-over-war-my68x7p6"
   },
   {
-   "key": "bc8bf07a59",
-   "eventId": "4e1595edf4",
-   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+   "key": "73ff2a8068",
+   "eventId": "73ff2a8068",
+   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -111,27 +178,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
+    "status": "attributed",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
-     "Asharq Al-Awsat"
+     "Gulf News"
     ],
-    "outlets": 6,
+    "outlets": 9,
     "origins": 0,
-    "independentCount": 5,
+    "speaker": "Coalition",
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "Claim, not confirmed"
+    "label": "Attributed to Coalition, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T05:19:00Z",
+   "label": "GCC security",
+   "first": "2026-12-27T08:02:17Z",
    "updated": "2026-12-27T19:28:36Z",
-   "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
+   "url": "https://english.aawsat.com/node/5357415"
   },
   {
    "key": "2b9299f26f",
@@ -290,107 +358,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-27T18:30:10Z",
    "updated": "2026-12-27T18:30:10Z",
    "url": "https://shafaq.com/en/Security/Iraq-arrests-Speicher-massacre-suspect-returned-from-Egypt"
-  },
-  {
-   "key": "97aad52957",
-   "eventId": "97aad52957",
-   "title": "Boulos to Asharq Al-Awsat: Agreement to Unify Libya’s Institutions ‘Within Reach’",
-   "theatre": "libya",
-   "tag": "Other",
-   "countries": [
-    "LY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T18:27:58Z",
-   "updated": "2026-12-27T18:27:58Z",
-   "url": "https://english.aawsat.com/node/5357475"
-  },
-  {
-   "key": "9ccf0054e5",
-   "eventId": "9ccf0054e5",
-   "title": "US tells Iran it will no longer negotiate through mediators, seeks direct talks - report",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T18:27:09Z",
-   "updated": "2026-12-27T18:27:09Z",
-   "url": "https://www.jpost.com/middle-east/article-919520"
-  },
-  {
-   "key": "b8226264c2",
-   "eventId": "b8226264c2",
-   "title": "Demonstrators clash with police in violent Israel protests – video",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T18:22:59Z",
-   "updated": "2026-12-27T18:22:59Z",
-   "url": "https://www.theguardian.com/world/video/2026/dec/27/demonstrators-clash-with-police-in-violent-israel-protests-video"
   },
   {
    "key": "70520b8d16",
@@ -426,72 +399,6 @@
    "first": "2026-12-27T07:55:05Z",
    "updated": "2026-12-27T18:21:55Z",
    "url": "https://www.jpost.com/middle-east/article-919497"
-  },
-  {
-   "key": "d2a11d8dc7",
-   "eventId": "d2a11d8dc7",
-   "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Unnamed officials",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T18:18:58Z",
-   "updated": "2026-12-27T18:18:58Z",
-   "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah"
-  },
-  {
-   "key": "4b1bd985f4",
-   "eventId": "4b1bd985f4",
-   "title": "Egypt targets lower fuel consumption at power plants, improve electricity supply: Minister - Society - Egypt",
-   "theatre": "nile",
-   "tag": "Energy",
-   "countries": [
-    "EG"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T18:18:04Z",
-   "updated": "2026-12-27T18:18:04Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZWJiTTUyUkx2U2NBQ3luaVlHR0Rndk9sSHZ1REFCX3hvZndWVE9uenlQZkNoVGhmRl9nSUJOekZtWnB6QTFNZ0FPZFI1cTRzZ3h4dE5yamduU1J6NFNqZU5BT1ZEcXl4R2R6Z0RDMjZJcTNDUHRQamp0Zlh3TVRkZ0s1UkhScWtXN1FKTklnNDRreUk1dHpaQnNXRXhBLVU1WUMwSFNEbzVLcTN2bmhJRDg0MUpiYk5uMERXSXlB?oc=5"
   },
   {
    "key": "8ff0db353b",
@@ -747,27 +654,27 @@
     "SA",
     "YE",
     "AE",
-    "BH",
     "EG",
-    "JO"
+    "BH",
+    "SY"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "EnterpriseAM"
+     "Saudi Gazette"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
-    "reactions": 8,
+    "reactions": 6,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -1007,6 +914,109 @@
    "first": "2026-12-27T10:13:00Z",
    "updated": "2026-12-27T10:13:00Z",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
+  },
+  {
+   "key": "985c217861",
+   "eventId": "985c217861",
+   "title": "Turkey reportedly moves Hamas leader to secure site over assassination fears",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "PS",
+    "TR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T10:06:33Z",
+   "updated": "2026-12-27T10:06:33Z",
+   "url": "https://www.haaretz.com/middle-east-news/2026-12-27/ty-article/turkey-reportedly-moves-hamas-leader-to-secure-site-over-assassination-fears/000001a2-b631-df19-ade3-f63d52790000"
+  },
+  {
+   "key": "2864ac8ede",
+   "eventId": "2864ac8ede",
+   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
+   "theatre": "redsea",
+   "tag": "Energy",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran-backed Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran-backed Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T04:02:00Z",
+   "updated": "2026-12-27T09:53:38Z",
+   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
+  },
+  {
+   "key": "a2ec984253",
+   "eventId": "2ddcb82ba5",
+   "title": "Tanker struck by unknown projectile off Saudi Arabia",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T08:51:00Z",
+   "updated": "2026-12-27T09:32:40Z",
+   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
   }
  ]
 }
