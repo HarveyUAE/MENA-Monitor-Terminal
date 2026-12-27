@@ -1,6 +1,98 @@
 {
- "generated": "2026-12-27T11:31:05Z",
+ "generated": "2026-12-27T11:46:11Z",
  "alerts": [
+  {
+   "key": "218cbdb44a",
+   "eventId": "da48a7f046",
+   "title": "Beirut flights to resume after street protests stopped air travel",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Al-Monitor"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 7,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T20:30:23Z",
+   "updated": "2026-12-27T11:47:46Z",
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "73a4763761",
+   "eventId": "73a4763761",
+   "title": "Israel faces nationwide public transport shutdown as attacks on Arab bus drivers escalate",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T11:41:58Z",
+   "updated": "2026-12-27T11:41:58Z",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBVZmFiSE13Q01Wc09UbnlKMFE1QzF2ZzJOZ2lQbUZwVEZZTlVXdmJwRW56Y3dxSlVYVVJuOTBWS3g0Sy0yOXF5SWJYcXpBaEVsMXdzUTNNU2o?oc=5"
+  },
+  {
+   "key": "f84adcb22a",
+   "eventId": "f84adcb22a",
+   "title": "Iranian MP Warns Zaidi: Heed Saddam's Fate, Stop Arrests",
+   "theatre": "iran",
+   "tag": "Other",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T11:32:17Z",
+   "updated": "2026-12-27T11:32:17Z",
+   "url": "https://www.kurdistan24.net/en/story/963148/iranian-mp-warns-zaidi-heed-saddams-fate-stop-arrests"
+  },
   {
    "key": "b76f39a363",
    "eventId": "0d54ae3788",
@@ -16,25 +108,25 @@
    "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 22,
+    "newsrooms": 17,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "Gulf News"
     ],
-    "outlets": 26,
-    "origins": 2,
-    "independentCount": 20,
-    "reactions": 6,
-    "label": "Corroborated by 20 newsrooms"
+    "outlets": 20,
+    "origins": 1,
+    "independentCount": 15,
+    "reactions": 5,
+    "label": "Corroborated by 15 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T19:35:39Z",
    "updated": "2026-12-27T11:30:22Z",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOY0FpNDk3SXpDNG1qX2Yxb1ZtalhEV0otU3JaMHRkRW5NZGNmTC04LVpwU3MyTENmSC1CZXlqTDkzdjJyRU0tRmZKQ1pOZHltSFBZMUs5M3hRSnhMUFdWTHRfZk5Md3UzVWh3QnE2Uk40UFpoWkRCWHVLMDVmeUVfejRBNlBUX25uMXBqVmx4X0VMQm9Xa2lYWnJPQTB3VHo0bWY0ZXdsdlNRR3ZfRFRrSGo5OVZSVzk4WWg4?oc=5"
+   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "df8bfa5f21",
@@ -126,6 +218,35 @@
    "first": "2026-12-27T11:15:00Z",
    "updated": "2026-12-27T11:15:00Z",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORE1zb2g2WmV2ZEl0Z2FaUjRXeTdLM3NyaGh1TDFVdzc1bGxXMTNnV0lqYzFXZkE2Zl9yRjRhdkFFTTFDZHdkdWJEOWY2NGZPcHFvZldDVzlwenBlcHU0WDJDUWdIZUxFYy1CRWhtUkZyeUJMN2JNbmVlNUlvOU1XaGEtQmZwRVpUT3NPZmJUVUJqdGRhTVozMzhKdGc1dXlSLVBKYkZwYXByVGQzbFZrRVd3?oc=5"
+  },
+  {
+   "key": "9252f22d04",
+   "eventId": "9252f22d04",
+   "title": "Iran puts military expansion at heart of budget as economy falters",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T11:10:46Z",
+   "updated": "2026-12-27T11:10:46Z",
+   "url": "https://www.iranintl.com/en/202612275000"
   },
   {
    "key": "b136b805fd",
@@ -254,38 +375,6 @@
    "url": "https://www.kurdistan24.net/en/story/963075/saudi-led-coalition-downs-two-houthi-drones-in-the-west"
   },
   {
-   "key": "5072e930db",
-   "eventId": "5072e930db",
-   "title": "Syria: Israel Kills Man in Airstrike, Shelling Damages Water Pumping Station",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 5,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T09:42:19Z",
-   "updated": "2026-12-27T10:48:00Z",
-   "url": "https://english.aawsat.com/node/5357307"
-  },
-  {
    "key": "69e7ae0076",
    "eventId": "69e7ae0076",
    "title": "Parliament approves Iran-Oman preferential trade agreement bill",
@@ -343,37 +432,6 @@
    "first": "2026-12-27T06:52:27Z",
    "updated": "2026-12-27T10:33:06Z",
    "url": "https://en.mehrnews.com/news/250390/Iran-Army-reports-more-tanker-blasts-in-Strait-of-Hormuz"
-  },
-  {
-   "key": "218cbdb44a",
-   "eventId": "da48a7f046",
-   "title": "Beirut flights to resume after street protests stopped air travel",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "Al-Monitor"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T20:30:23Z",
-   "updated": "2026-12-27T10:31:50Z",
-   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "9182ce3414",
@@ -565,36 +623,36 @@
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
   },
   {
-   "key": "09781ebd3e",
-   "eventId": "09781ebd3e",
-   "title": "Israel: Gadi Eisenkot holds emergency meeting",
-   "theatre": "levant",
-   "tag": "Politics",
+   "key": "8aa394220a",
+   "eventId": "8aa394220a",
+   "title": "IDF reportedly strikes deep inside Lebanon following assassination of Hezbollah military chief",
+   "theatre": "lebanon",
+   "tag": "Conflict",
    "countries": [
     "IL",
-    "SY"
+    "LB"
    ],
-   "severity": 3,
+   "severity": 5,
    "evidence": {
-    "status": "confirmed",
+    "status": "reported",
     "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "The Guardian"
+     "Haaretz",
+     "Ynetnews"
     ],
     "outlets": 2,
     "origins": 0,
     "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Reported by 2 independent newsrooms"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-27T09:45:53Z",
-   "updated": "2026-12-27T09:52:58Z",
-   "url": "https://www.france24.com/en/israel-gadi-eisenkot-holds-emergency-meeting"
+   "first": "2026-12-27T06:52:42Z",
+   "updated": "2026-12-27T09:47:26Z",
+   "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-27/ty-article/.premium/idf-strikes-deep-inside-lebanon-day-after-targeting-hezbollah-military-chief/000001a2-b6c3-da91-afeb-fedff04f0000"
   },
   {
    "key": "ade04bc335",
@@ -627,66 +685,6 @@
    "url": "https://www.khaleejtimes.com/business/uae-telecom-sector-sees-regulatory-investment-shifts-in-2026"
   },
   {
-   "key": "1235ef0a9b",
-   "eventId": "1235ef0a9b",
-   "title": "Military helicopter crash in South Sudan kills 15",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "SS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T09:42:03Z",
-   "updated": "2026-12-27T09:42:03Z",
-   "url": "https://www.newarab.com/news/military-helicopter-crash-south-sudan-kills-15"
-  },
-  {
-   "key": "32b8d14535",
-   "eventId": "32b8d14535",
-   "title": "1 killed, 1 injured in train collision in Egypt's Dakahlia",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "EG"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T09:41:58Z",
-   "updated": "2026-12-27T09:41:58Z",
-   "url": "https://yemenonline.info/middle-east/15027"
-  },
-  {
    "key": "4fe1915883",
    "eventId": "4fe1915883",
    "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
@@ -710,72 +708,12 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "material",
    "label": "GCC security",
    "first": "2026-12-27T09:41:08Z",
    "updated": "2026-12-27T09:41:08Z",
    "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss"
-  },
-  {
-   "key": "8518024277",
-   "eventId": "8518024277",
-   "title": "Arabian Gulf Oil Company announces resumption of operations at Al-Hamada Field after end of enforced closure",
-   "theatre": "gulf",
-   "tag": "Energy",
-   "countries": [
-    "LY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Libya Herald"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T09:39:00Z",
-   "updated": "2026-12-27T09:39:00Z",
-   "url": "https://libyaherald.com/2026/12/arabian-gulf-oil-company-announces-resumption-of-operations-at-al-hamada-field-after-end-of-enforced-closure/"
-  },
-  {
-   "key": "0ea766f059",
-   "eventId": "0ea766f059",
-   "title": "Oman interior minister reviews municipal election voting progress and technical readiness",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "OM"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Times of Oman"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T09:39:00Z",
-   "updated": "2026-12-27T09:39:00Z",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbmhhUjN5VmM5cVJqcDJYaGgxYmFMR3FEdV9xc0JYaEVaeDFmNUZFV1I0RjJ5M0x1TFZJeXZyTUFaa0xyeGpRUjJGd19ueF9iQnRBMk16a0NJNWh3Y1h2TWtvR0tXV19pUVZkenhVX3hvNVQ5NUtfNVZTZHhVR1UzZ2wwVU5tUU5yUkdCYkthRC1xcmZwR085MkJTdXBqV2NyaEEwb29HbXE1bHR1eGxuREppUUpuUVNmaVNjeXVCcnJidFA3NUFN?oc=5"
   },
   {
    "key": "2ddcb82ba5",
@@ -790,24 +728,56 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "The New Arab"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-27T08:02:17Z",
-   "updated": "2026-12-27T08:51:00Z",
+   "updated": "2026-12-27T09:32:40Z",
    "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
+  },
+  {
+   "key": "4f4283002b",
+   "eventId": "be3aa22bf0",
+   "title": "Seven killed, 60 wounded in Houthi drone strike on school in Taiz, KSA strikes Sanaa",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-26T16:54:08Z",
+   "updated": "2026-12-27T09:15:43Z",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOOXBKTEQxeGYzUWF6NmY0TGwzWFdvMmR6MHFETmlIaGdKVlRtd3drTE9NUU5lZUQ3UDNLZVBzOEZSUDBxZDBUZmw2WExoblVtbG5jX1JXanNQVzloeFR2Z1R3dWE4aU13N2ZmMDE4LTBHRXhFZWFtXzB2TTNueWhYVExqTkVIMi1BUVFiRVVNMFlmaXNEUXpudDE2YUJmcV9uSDFHR3VBSmF6SWNsMWo1MHhCcFRKdzN6cmVKU2c3dE5KZE5EX2hrUUhpZTh5QQ?oc=5"
   },
   {
    "key": "d35a34308b",
@@ -841,7 +811,7 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   },
   {
-   "key": "ef6cf7c1b6",
+   "key": "98ca32e280",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -852,28 +822,28 @@
     "AE",
     "BH",
     "EG",
-    "IR"
+    "JO"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Asharq Al-Awsat"
+     "Reuters"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 1,
-    "independentCount": 7,
+    "independentCount": 6,
     "reactions": 11,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T16:15:58Z",
+   "first": "2026-12-26T17:11:21Z",
    "updated": "2026-12-27T07:13:49Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
@@ -940,6 +910,34 @@
    "first": "2026-12-27T05:28:06Z",
    "updated": "2026-12-27T05:28:06Z",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
+  },
+  {
+   "key": "e31e3a1c61",
+   "eventId": "e31e3a1c61",
+   "title": "Hormuz attacks cause ‘catastrophic’ oil spills",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T05:00:11Z",
+   "updated": "2026-12-27T05:00:11Z",
+   "url": "https://www.ft.com/content/ffeec70b-fe7a-4521-8ae0-766c4924646f"
   }
  ]
 }
