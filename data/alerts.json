@@ -1,10 +1,137 @@
 {
- "generated": "2026-12-27T09:46:07Z",
+ "generated": "2026-12-27T10:01:03Z",
  "alerts": [
+  {
+   "key": "5072e930db",
+   "eventId": "5072e930db",
+   "title": "Syria: Israel Kills Man in Airstrike, Shelling Damages Water Pumping Station",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Reuters"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T09:42:19Z",
+   "updated": "2026-12-27T10:00:31Z",
+   "url": "https://english.aawsat.com/node/5357307"
+  },
+  {
+   "key": "af4915e9fe",
+   "eventId": "af4915e9fe",
+   "title": "Eisenkot vows a ‘firm hand’ after violent anti-government protests, and other Mideast news",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T09:55:00Z",
+   "updated": "2026-12-27T09:55:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOXZYTnVzS1NWVGRXQ0dvNWdEWDl0VjBDNm1qeDNoN2NpajI4amVWMEk2RFJaZHRwajlNd00tS1RDSWZaSGpFaVhjM1NKcVlRVEVSbDEtMUVzU1BaZE03LTJRSm9WVXkta3QwV2JMUGRVSTVUNE9OWnVaOWp5YUVTcnJQZVV3RTZTeHM5WTA1MS15U1FZQ3l2YlA5MGhUazhmU2ZzS25WYVZfSWM0aXluVVhVVQ?oc=5"
+  },
+  {
+   "key": "7c923fe3e6",
+   "eventId": "7c923fe3e6",
+   "title": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T09:50:00Z",
+   "updated": "2026-12-27T09:53:40Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5"
+  },
+  {
+   "key": "2864ac8ede",
+   "eventId": "2864ac8ede",
+   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
+   "theatre": "redsea",
+   "tag": "Energy",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran-backed Houthis",
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T04:02:00Z",
+   "updated": "2026-12-27T09:53:38Z",
+   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
+  },
   {
    "key": "09781ebd3e",
    "eventId": "09781ebd3e",
-   "title": "Israeli minister to hold emergency meeting with PM after latest night of violent protests",
+   "title": "Israel: Gadi Eisenkot holds emergency meeting",
    "theatre": "levant",
    "tag": "Politics",
    "countries": [
@@ -13,29 +140,97 @@
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "France 24",
      "The Guardian"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2026-12-27T09:43:53Z",
-   "updated": "2026-12-27T09:43:53Z",
-   "url": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+   "first": "2026-12-27T09:45:53Z",
+   "updated": "2026-12-27T09:52:58Z",
+   "url": "https://www.france24.com/en/israel-gadi-eisenkot-holds-emergency-meeting"
+  },
+  {
+   "key": "71e3108061",
+   "eventId": "9c70322fbc",
+   "title": "Hezbollah's top military commander killed in Israeli air strike",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 23,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Haaretz"
+    ],
+    "outlets": 27,
+    "origins": 1,
+    "independentCount": 21,
+    "label": "Corroborated by 21 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:42:31Z",
+   "updated": "2026-12-27T09:50:46Z",
+   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "22ad9a6e55",
+   "eventId": "0d54ae3788",
+   "title": "Hezbollah says it will suspend Beirut airport road blockade today",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 14,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al-Monitor"
+    ],
+    "outlets": 14,
+    "origins": 1,
+    "speaker": "Hezbollah",
+    "independentCount": 12,
+    "reactions": 1,
+    "label": "Attributed to Hezbollah, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T18:48:52Z",
+   "updated": "2026-12-27T09:46:03Z",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeUw1SUY1UkJfSlBFQUhzMDVIQVFDSVVVeUJOYlkxVVpFWXFjZktFTmU0LThJWldQOHBqMERWQVd5ejhwN2lYZ2phUWZxelJDdUdzM19iNzZ1RVJUdGs2SjJiM09UcE92WUJNZ3c1ak5JNWZBcHdsckhYR2tHVnNoWHVndWk1SHJMdS1SeE16V2VsZl9ET2M5SlR6eUxQTGJSeGlGbk9aOTIxeW1iai05Ug?oc=5"
   },
   {
    "key": "410552e8c0",
    "eventId": "410552e8c0",
-   "title": "Iran to continue nuclear activities 'stronger than before', nuclear chief says",
+   "title": "Iran to continue nuclear activities 'stronger than before', nuclear chief says - report",
    "theatre": "iran",
    "tag": "Energy",
    "countries": [
@@ -43,7 +238,7 @@
    ],
    "severity": 1,
    "evidence": {
-    "status": "attributed",
+    "status": "confirmed",
     "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
@@ -53,9 +248,8 @@
     ],
     "outlets": 3,
     "origins": 0,
-    "speaker": "nuclear chief",
     "independentCount": 2,
-    "label": "Attributed to nuclear chief, not independently confirmed"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
@@ -63,6 +257,36 @@
    "first": "2026-12-27T09:15:40Z",
    "updated": "2026-12-27T09:42:53Z",
    "url": "https://www.jpost.com/middle-east/iran-news/article-919469"
+  },
+  {
+   "key": "1235ef0a9b",
+   "eventId": "1235ef0a9b",
+   "title": "Military helicopter crash in South Sudan kills 15",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T09:42:03Z",
+   "updated": "2026-12-27T09:42:03Z",
+   "url": "https://www.newarab.com/news/military-helicopter-crash-south-sudan-kills-15"
   },
   {
    "key": "32b8d14535",
@@ -156,6 +380,36 @@
    "url": "https://www.kurdistan24.net/en/story/963114/kurdistan24-exclusive-iraq-delays-2027-budget-to-open-path-for-erbil-deal"
   },
   {
+   "key": "8518024277",
+   "eventId": "8518024277",
+   "title": "Arabian Gulf Oil Company announces resumption of operations at Al-Hamada Field after end of enforced closure",
+   "theatre": "gulf",
+   "tag": "Energy",
+   "countries": [
+    "LY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Libya Herald"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T09:39:00Z",
+   "updated": "2026-12-27T09:39:00Z",
+   "url": "https://libyaherald.com/2026/12/arabian-gulf-oil-company-announces-resumption-of-operations-at-al-hamada-field-after-end-of-enforced-closure/"
+  },
+  {
    "key": "0ea766f059",
    "eventId": "0ea766f059",
    "title": "Oman interior minister reviews municipal election voting progress and technical readiness",
@@ -186,104 +440,36 @@
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbmhhUjN5VmM5cVJqcDJYaGgxYmFMR3FEdV9xc0JYaEVaeDFmNUZFV1I0RjJ5M0x1TFZJeXZyTUFaa0xyeGpRUjJGd19ueF9iQnRBMk16a0NJNWh3Y1h2TWtvR0tXV19pUVZkenhVX3hvNVQ5NUtfNVZTZHhVR1UzZ2wwVU5tUU5yUkdCYkthRC1xcmZwR085MkJTdXBqV2NyaEEwb29HbXE1bHR1eGxuREppUUpuUVNmaVNjeXVCcnJidFA3NUFN?oc=5"
   },
   {
-   "key": "71e3108061",
-   "eventId": "9c70322fbc",
-   "title": "Hezbollah's top military commander killed in Israeli air strike",
+   "key": "b01ca057d8",
+   "eventId": "acc2ebfb86",
+   "title": "Israeli airstrikes hit Lebanon’s eastern Bekaa Valley",
    "theatre": "lebanon",
    "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 22,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "Haaretz"
-    ],
-    "outlets": 26,
-    "origins": 1,
-    "independentCount": 20,
-    "label": "Corroborated by 20 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T19:42:31Z",
-   "updated": "2026-12-27T09:33:45Z",
-   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "acc2ebfb86",
-   "eventId": "acc2ebfb86",
-   "title": "Israeli airstrikes hit Lebanon's eastern Bekaa Valley, security sources say",
-   "theatre": "lebanon",
-   "tag": "Other",
    "countries": [
     "IL",
     "LB"
    ],
    "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
-     "The Jerusalem Post"
+     "The Jerusalem Post",
+     "Al Arabiya English"
     ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "security sources",
-    "independentCount": 3,
-    "label": "Attributed to security sources, not independently confirmed"
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-27T09:04:38Z",
+   "first": "2026-12-27T09:07:00Z",
    "updated": "2026-12-27T09:27:22Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5"
-  },
-  {
-   "key": "2641948ed7",
-   "eventId": "0d54ae3788",
-   "title": "Hezbollah says it will suspend Beirut airport road blockade today",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 15,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Reuters"
-    ],
-    "outlets": 15,
-    "origins": 1,
-    "speaker": "Hezbollah",
-    "independentCount": 13,
-    "label": "Attributed to Hezbollah, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T17:46:30Z",
-   "updated": "2026-12-27T09:27:03Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeUw1SUY1UkJfSlBFQUhzMDVIQVFDSVVVeUJOYlkxVVpFWXFjZktFTmU0LThJWldQOHBqMERWQVd5ejhwN2lYZ2phUWZxelJDdUdzM19iNzZ1RVJUdGs2SjJiM09UcE92WUJNZ3c1ak5JNWZBcHdsckhYR2tHVnNoWHVndWk1SHJMdS1SeE16V2VsZl9ET2M5SlR6eUxQTGJSeGlGbk9aOTIxeW1iai05Ug?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbm9jN0JWWktEZmVEWkY4cmgyRnZxVU9QdjBlYVkzcllCVThJMTMtaEJjSC1iQktmRHYtNzZheXc3Wmg3cUpMYk5rNlRSdklBMnEwWmk3N2V0VTZQYVVKd0ZjcWRVa0VnVlU3M0hBZFZuWHRUczJCdHVSemNTWmRyZmUtTTM4bkRlWHNGdUp1QjBzdUx0RkxOeG9CMVZyTmdwUEJSVEh4SGJiUWhFWmZ2aNIBtgFBVV95cUxPWHRjakJmcmZVcVFVQlkxSmtxOXY3YlZiQ0NIQUZSZjYzMDdFT3lJMW1CWnZUTENvRHh2U2FnaDd6ekNzcWxXWXVlTGRyQ2FIZFFJMkt2NUJaakJmVWswR004RUZ5d1BkREJONzBUTzlMVkJFLUhMdmpSSE5RSjlLTlNZbzNMbW5tRTB0aFRRZElQM2owWGNjd1Q1TGQ4ajlaOHFFeXFRQTlfMGNtUklLWDh1ZXkwUQ?oc=5"
   },
   {
    "key": "fadad682be",
@@ -335,7 +521,7 @@
      "BBC News",
      "Al-Monitor"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
     "independentCount": 6,
     "label": "Corroborated by 6 newsrooms"
@@ -699,7 +885,7 @@
    "url": "https://www.aa.com.tr/en/middle-east/-israeli-fire-kills-3-more-palestinian-in-gaza-amid-renewed-ceasefire-violations/4172283"
   },
   {
-   "key": "5086e2dca5",
+   "key": "6a0434c020",
    "eventId": "855ffc7382",
    "title": "Houthi Missile Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -715,23 +901,23 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 20,
+    "newsrooms": 19,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Khaleej Times"
     ],
-    "outlets": 20,
+    "outlets": 19,
     "origins": 2,
-    "independentCount": 19,
+    "independentCount": 18,
     "reactions": 12,
-    "label": "Corroborated by 19 newsrooms"
+    "label": "Corroborated by 18 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T14:35:12Z",
+   "first": "2026-12-26T14:39:44Z",
    "updated": "2026-12-27T08:39:44Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
@@ -764,191 +950,6 @@
    "first": "2026-12-27T08:38:39Z",
    "updated": "2026-12-27T08:38:39Z",
    "url": "https://www.hurriyetdailynews.com/turkiyes-crop-production-hits-record-high-as-fruit-output-surges-231051"
-  },
-  {
-   "key": "e4126a5a28",
-   "eventId": "e4126a5a28",
-   "title": "Reports in Lebanon: IDF continues strikes in eastern part of country | Footage",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:35:43Z",
-   "updated": "2026-12-27T08:35:43Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1mZ0lacXNBWWRXZVJOamNEUEVmeEhWNjRPMExsZUhqdEdxZ3BCdkZWSHFkU0NhTkk3VllKVTVhazI0b1ZHQ0JWVW4wOUVyeGN6b3RRRg?oc=5"
-  },
-  {
-   "key": "21805b56ad",
-   "eventId": "21805b56ad",
-   "title": "Hezbollah faces two fronts as Israel strikes its military, Lebanon challenges its role - analysis",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:26:56Z",
-   "updated": "2026-12-27T08:26:56Z",
-   "url": "https://www.jpost.com/middle-east/article-919453"
-  },
-  {
-   "key": "71a4e320eb",
-   "eventId": "71a4e320eb",
-   "title": "Peze­shkian: Iran’s next year’s budget bill drafted realistically, responsibly",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:25:46Z",
-   "updated": "2026-12-27T08:25:46Z",
-   "url": "https://en.irna.ir/news/86360296/Peze-shkian-Iran-s-next-year-s-budget-bill-drafted-realistically"
-  },
-  {
-   "key": "f870c00b2b",
-   "eventId": "f870c00b2b",
-   "title": "IDF says it killed gunman who opened fire on troops in southern Syria",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "IDF",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:23:58Z",
-   "updated": "2026-12-27T08:23:58Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbjczbWRYcjVYLVdVazM1YTd1YXpOTGMzZ0U2WXJ1UUVtRjlSYm9kVi1VaFJ2c09qNFdaWU1ud0pVWmNaZ3dDam42V3pDQVU0VUVaUm8xaFVNUFVDMUpKRGQwbjI0LWduQzFzUkhvQ2VSY1RtUGJyV2pFWnNhOUFCLVl4SkxjWlFuQzFjbmhSUXJsYklCQnZDdXBzZkItLTJRclHSAacBQVVfeXFMUEs2NDI5MS1VTnVMZ3NaNHNMOWRLVGFCY2ZBSE9tdXFLT0FJVHBkQk5Ba3pURDVCanlXeWl3RFVqdzVWNGxLaGdNWGxNc0d1Y0F4anI0TEhybnpBYTF2WEh5bGJ5V3hFLUhLUXFZU0ZWclY2Z2pEdURxcS1RWmVzTll1U0FGQVc2SFJvLVU0YnhacUE0NWxta0xUcERvaWdNM0R1YzhrVU0?oc=5"
-  },
-  {
-   "key": "15ae5d2f99",
-   "eventId": "b36e78c4ec",
-   "title": "Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
-   "theatre": "sudan",
-   "tag": "Conflict",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T14:39:02Z",
-   "updated": "2026-12-27T08:23:42Z",
-   "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border?traffic_source=rss"
-  },
-  {
-   "key": "b55246c6b4",
-   "eventId": "b55246c6b4",
-   "title": "Iran And Iraq Set Their Sights On $20 Billion In Trade",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:08:31Z",
-   "updated": "2026-12-27T08:08:31Z",
-   "url": "https://www.kurdistan24.net/en/story/963083/iran-and-iraq-set-their-sights-on-20-billion-in-trade"
   }
  ]
 }
