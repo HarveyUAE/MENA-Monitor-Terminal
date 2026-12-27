@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T21:46:11Z",
+ "generated": "2026-12-27T22:01:06Z",
  "alerts": [
   {
    "key": "8fc58ece92",
@@ -20,7 +20,7 @@
     "confirmers": [
      "Reuters"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 1,
     "speaker": "UKMTO",
     "independentCount": 1,
@@ -28,12 +28,44 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "developing",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-27T21:39:10Z",
-   "updated": "2026-12-27T21:39:10Z",
+   "updated": "2026-12-27T21:52:12Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+  },
+  {
+   "key": "46df358ba1",
+   "eventId": "46df358ba1",
+   "title": "Israeli attacks killed 4,397 killed in Lebanon since last March, report says",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T21:49:35Z",
+   "updated": "2026-12-27T21:49:35Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
   },
   {
    "key": "357740a93c",
@@ -104,41 +136,6 @@
    "first": "2026-12-27T21:25:04Z",
    "updated": "2026-12-27T21:25:04Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=db8bfd33-0ac8-49c9-aa79-8c712a743596"
-  },
-  {
-   "key": "6a4baa2055",
-   "eventId": "788fd8cdf8",
-   "title": "Sudan says it recalled ambassador in Ethiopia's Addis Ababa after border conflict",
-   "theatre": "nile",
-   "tag": "Politics",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Radio Tamazuj"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "Sudan",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Sudan, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T19:51:16Z",
-   "updated": "2026-12-27T21:25:03Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPWTg1Yy1QRENOYTBPYzduMEJ1YWZ1S2NSbEV2bFBvX0RLbkxMeWwxT1RSTm1vODg1cF9mNUNfQmNnVGNNOHNMZkVaV0hSNWI3Z01PRFZMTm9QaUFYTUdGbmxvZnJBbFVuajBCY3RXdzdla01yOERaWnFudEI5dTFvNWsxZ1REejZvenp6UzhnVV9vdndQdXdWenZKTUxRTDZxaVBmZ1hleXZfSWluaWM5NURhYmNCU0RxN0N0WWgwNm03TzFw?oc=5"
   },
   {
    "key": "1a03656270",
@@ -311,6 +308,40 @@
    "first": "2026-12-27T08:51:00Z",
    "updated": "2026-12-27T20:56:14Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
+  },
+  {
+   "key": "abb4c21a80",
+   "eventId": "abb4c21a80",
+   "title": "Iran ignored US proposal for direct talks to avoid escalation: IRGC media",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "IRGC media",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T20:56:04Z",
+   "updated": "2026-12-27T20:56:04Z",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMkQ2WVI5R3hMb2ZEQzNESVBWdllZbVp6Y2ljQmppRG5oRkpBTDVMYzd2cTdqRDhoZnNBUXZhTk5ZSmNQT3UxVzlpSTFyc0dIUS10OWx2TVhsbzV5TlUxSEd4VnREMEVoM2NCbDlhUHdfaE8yLTliRmNveE5yQXNRTkx0Qkk2cERFZXlRUmk4bHpLZkluOWZaQi1DYW1XNzFiUXpka2FlZXdCaFJZNW1BRFlDVDc3eU55YUNvaFEtcWZnOUdR?oc=5"
   },
   {
    "key": "6fb1982aca",
@@ -508,37 +539,6 @@
    "first": "2026-12-27T20:35:00Z",
    "updated": "2026-12-27T20:35:00Z",
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
-  },
-  {
-   "key": "408252cfd9",
-   "eventId": "408252cfd9",
-   "title": "US tells Iran it will no longer negotiate through mediators, seeks direct talks - report",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T19:50:43Z",
-   "updated": "2026-12-27T19:50:43Z",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAxc01qTjBKM2xRNkkwVExvX2hEakdkeWt1WnJxZXBWUnRBZkVzUkZOejJNRWJRRFRiUlNTczBwLTNkMVpXLWVnRDB3MTZRb0gzbWpydElVVDJtZmhj?oc=5"
   },
   {
    "key": "73ff2a8068",
@@ -849,41 +849,41 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
-   "key": "286f049776",
+   "key": "2041859d3d",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
-   "theatre": "gulf",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
     "YE",
-    "AE",
     "EG",
+    "AE",
     "SY",
     "BH"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "EnterpriseAM"
+     "Reuters"
     ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 5,
     "provenance": true,
     "reactions": 6,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:58:37Z",
+   "first": "2026-12-26T17:46:30Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
