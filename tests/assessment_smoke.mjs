@@ -70,7 +70,9 @@ try {
     const pct=await page.locator("#scCases .pp-pct").allTextContents();
     assert.equal(pct.reduce((a,x)=>a+parseFloat(x),0),bad?0:100);
     const trigger=page.locator(".case-triggers summary").first();
-    await trigger.press("Enter");
+    await trigger.evaluate(el=>{el.focus();renderScenarios()});
+    assert.ok(await trigger.evaluate(el=>el===document.activeElement),"scenario redraw lost keyboard focus");
+    await page.keyboard.press("Enter");
     assert.match(await page.locator(".case-triggers").first().innerText(),/More likely[\s\S]*Less likely/i);
     await page.locator("#scBasis summary").first().press("Space");
     assert.ok(await page.locator("#scKac li").count());
