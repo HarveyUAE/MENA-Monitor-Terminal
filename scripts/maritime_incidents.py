@@ -75,6 +75,14 @@ def named_outcome(text):
     halted = re.search(r"\b(?:suspend\w*|suspensions?|halt\w*|cancel\w*|grounded|delays?|delayed)\b", lead)
     if (flights or airport and re.search(r"\b(?:operations|reopen\w*)\b", lead)) and (resumed or halted):
         return "flights", "" if resumed and halted else "resumed" if resumed else "disrupted"
+    # A later offensive can mention a commander's death as background.
+    # An attack on the commander in the main clause takes precedence above.
+    wave = re.search(r"\b(?:(?:wave|series|barrage) of|fresh|renewed) (?:air[ -]?)?(?:strikes|attacks|raids)\b", lead)
+    strike = re.search(r"\b(?:(?:air[ -]?)?strikes?|struck|pounds?|pounded|bombs|bombed|hits|attacks)\b", lead)
+    if wave or strike and (re.search(r"\b(?:air[ -]?)?strikes on (?:\w+ ){0,3}targets\b", lead)
+                           or re.search(r"\b(?:after|following)\b[^.!?]{0,100}\b(?:kill\w*|death|assassinat\w*)\b[^.!?]{0,80}\b(?:commander|military chief)\b", intro)):
+        planned = re.search(r"\b(?:(?:will|could|may|plans? to|prepares? to|set to|vows? to) (?:soon |also )?(?:launch|carry out|conduct|strike|hit|attack|pound|bomb|begin|start|target)|threatens?|warns? of)\b", lead[:(wave or strike).end()])
+        return "offensive", "planned" if planned else "reported"
     return "", ""
 
 
