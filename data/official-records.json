@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T22:29:38Z",
+ "generatedAt": "2026-12-27T06:40:43Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-26T22:29:38Z",
+    "checkedAt": "2026-12-27T06:40:43Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-26T22:29:38Z",
+    "checkedAt": "2026-12-27T06:40:43Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-26T22:29:38Z",
+    "checkedAt": "2026-12-27T06:40:43Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-23T00:00:00Z"
@@ -39,10 +39,10 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-26T22:29:38Z",
+    "checkedAt": "2026-12-27T06:40:43Z",
     "total": 1008,
     "regional": 442,
-    "publishedAt": "2026-12-26T00:00:05Z"
+    "publishedAt": "2026-12-27T00:00:07Z"
    },
    "eu-oj": {
     "by": "EU",
@@ -50,7 +50,7 @@
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
     "ok": true,
-    "checkedAt": "2026-12-26T22:29:38Z",
+    "checkedAt": "2026-12-27T06:40:43Z",
     "laws": 19
    }
   },
@@ -1019,52 +1019,6 @@
       "type": "entity"
      }
     ]
-   },
-   {
-    "list": "uk-fcdo",
-    "date": "2026-11-12",
-    "op": "listed",
-    "subject": "Russia",
-    "count": 3,
-    "types": {
-     "entity": 3
-    },
-    "countries": {
-     "AE": 3
-    },
-    "names": [
-     {
-      "name": "FORTEZA TRADING DMCC",
-      "type": "entity"
-     },
-     {
-      "name": "PATERA FZCO",
-      "type": "entity"
-     },
-     {
-      "name": "NOVUS ENERGY DMCC",
-      "type": "entity"
-     }
-    ]
-   },
-   {
-    "list": "uk-fcdo",
-    "date": "2026-11-12",
-    "op": "edited",
-    "subject": "Russia",
-    "count": 1,
-    "types": {
-     "entity": 1
-    },
-    "countries": {
-     "AE": 1
-    },
-    "names": [
-     {
-      "name": "ALTRUM GROUP FZCO",
-      "type": "entity"
-     }
-    ]
    }
   ]
  },
@@ -1072,7 +1026,7 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-26T22:29:38Z",
+  "checkedAt": "2026-12-27T06:40:43Z",
   "asOf": "2026-12-26T15:15:00Z",
   "read": 404,
   "items": [
@@ -1172,19 +1126,6 @@
      38.914
     ],
     "text": "RED SEA.\nSAUDI ARABIA.\nHAZARDOUS OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE IN AREA BOUND BY\n21-31.95N 038-54.85E, 21-29.50N 038-47.80E,\n21-19.60N 038-51.70E, 21-21.60N 038-57.50E,\n21-23.45N 038-58.20E."
-   },
-   {
-    "id": "HYDROPAC 3821/2026",
-    "area": "hormuz",
-    "areaName": "Gulf and Hormuz",
-    "kind": "hazard",
-    "issuedAt": "2026-12-23T15:33:00Z",
-    "until": "2026-12-27T00:01:00Z",
-    "at": [
-     25.131,
-     56.364
-    ],
-    "text": "GULF OF OMAN.\nU.A.E.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 26 DEC\n   BY BARGE GHAGHA 2 IN AREA BOUND BY\n   25-07.84N 056-21.85E, 25-07.56N 056-22.25E,\n   25-07.48N 056-23.00E, 25-08.62N 056-22.82E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 270001Z DEC 26."
    },
    {
     "id": "HYDROPAC 3749/2026",
