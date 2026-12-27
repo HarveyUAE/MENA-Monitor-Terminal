@@ -300,7 +300,7 @@ def _assign_keys(by_event, events, revisions, inherited, previous_items):
 
 
 
-def prepare(items, events, previous_items=(), previous_events=(), checked_at="", reviews=None, blocked=()):
+def prepare(items, events, previous_items=(), previous_events=(), checked_at="", reviews=None, blocked=(), *, filtered_summaries=()):
     import story_changes
     # Stale fallback can pass the same dictionaries for both editions.
     previous_items = [dict(r) for r in previous_items if r.get("sourceVersion")]
@@ -336,10 +336,15 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         row["sourceVersion"] = version
         row["sourceId"] = source_id
         row.pop("approvedUpdate", None)
-        if previous and (any(lead_identity(previous.get(field)) != lead_identity(row.get(field))
-                             for field in ("title", "summary"))
-                         or (previous.get("approvedUpdate") and review_anchor_version(previous) != content_version
-                             and previous["approvedUpdate"].get("kind") == "reviewed-claim")):
+        # A display filter can remove an unchanged excerpt. Keep the new
+        # version and revoke superseded approvals, without inventing an edit.
+        filtered = (previous and url in filtered_summaries and not row.get("summary")
+                    and previous.get("title") == row.get("title") and previous.get("source") == row.get("source")
+                    and all(previous.get(k) == row.get(k) for k in HASH_FIELDS if k != "summary"))
+        if previous and not filtered and (
+                any(lead_identity(previous.get(field)) != lead_identity(row.get(field)) for field in ("title", "summary"))
+                or (previous.get("approvedUpdate") and review_anchor_version(previous) != content_version
+                    and previous["approvedUpdate"].get("kind") == "reviewed-claim")):
             row["correction"] = {"previousVersion": previous["sourceVersion"], "at": checked_at}
         elif previous and previous.get("correction"):
             row["correction"] = previous["correction"]

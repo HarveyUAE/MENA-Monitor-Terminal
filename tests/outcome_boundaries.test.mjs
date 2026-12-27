@@ -116,3 +116,9 @@ test("split a stale published event and guard similarity grouping on live rows",
   const live=["suspends","resumes"].map(verb=>({title:"Tripoli airport "+verb+" all international flights",t:"2026-01-01T12:00Z"}));
   assert.equal(clusterNews(live).length,2);
 });
+
+test("a passive death report must refer to the named leader",()=>{
+  for(const [text,aligned] of JSON.parse(readFileSync(new URL("./leader_outcomes.json",import.meta.url),"utf8"))){
+    assert.equal(clusters.summaryMatches("Eisenkot Confirms Killing of Hamas West Bank Chief",text),aligned,text);
+  }
+});

@@ -155,6 +155,8 @@
       const prefix=intro.slice(0,match.index), tail=intro.slice(match.index+match[0].length);
       if(/^(?: was| is| has| remains)? (?:survives?|survived|escapes?|escaped|unharmed|alive|not killed)\b/.test(tail))return "survived";
       if(/^(?: was| is| has been)? (?:(?:targeted|struck|hit) and )?(?:killed|dead|slain|eliminated|assassinated|dies|died)\b/.test(tail))return "dead";
+      if(prefix.endsWith(", ")&&/^(?:head|chief|commander) of /.test(match[0])&&
+         /^['’]s (?:headquarters|operations|military wing)(?: in (?:the west bank|gaza|lebanon))?, (?:was|has been|had been) (?:killed|slain|assassinated)\b/.test(tail))return "dead";
       if(/^ (?:kills?|killed) him\b/.test(tail))return "dead";
       if(/\b(?:kills?|killed|killing|assassinated|eliminated|(?:killing|death|assassination|elimination) of|funeral for) (?:an? |the )?(?:senior |top )?$/.test(prefix)||
          /\b(?:(?:killing|death|assassination) of|funeral for) /.test(match[0])||

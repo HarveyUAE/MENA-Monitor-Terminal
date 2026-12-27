@@ -140,6 +140,12 @@ def _leader_outcome(text):
             return "survived"
         if re.match(r"(?: was| is| has been)? (?:(?:targeted|struck|hit) and )?(?:killed|dead|slain|eliminated|assassinated|dies|died)\b", tail):
             return "dead"
+        # "Name, head of X's headquarters in the West Bank, had been killed."
+        # Keep the complement bounded so a subordinate casualty cannot supply the verb.
+        if (prefix.endswith(", ") and match[0].startswith(("head of ", "chief of ", "commander of "))
+                and re.match(r"['’]s (?:headquarters|operations|military wing)(?: in (?:the west bank|gaza|lebanon))?, "
+                             r"(?:was|has been|had been) (?:killed|slain|assassinated)\b", tail)):
+            return "dead"
         if re.match(r" (?:kills?|killed) him\b", tail):
             return "dead"
         if (re.search(r"\b(?:kills?|killed|killing|assassinated|eliminated|(?:killing|death|assassination|elimination) of|funeral for) (?:an? |the )?(?:senior |top )?$", prefix)
