@@ -1,6 +1,134 @@
 {
- "generated": "2026-12-27T19:01:18Z",
+ "generated": "2026-12-27T19:16:11Z",
  "alerts": [
+  {
+   "key": "e1a2960384",
+   "eventId": "e1a2960384",
+   "title": "Travel chaos grips Beirut as Hezbollah renews blockades",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T19:11:12Z",
+   "updated": "2026-12-27T19:11:12Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/"
+  },
+  {
+   "key": "c748383203",
+   "eventId": "c748383203",
+   "title": "Yemeni Army Shells Houthi Positions in Southern , Western Marib, Targets Movements on Northern Front",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T19:06:11Z",
+   "updated": "2026-12-27T19:06:11Z",
+   "url": "https://yemenonline.info/special-reports/15043"
+  },
+  {
+   "key": "006b48e5b3",
+   "eventId": "006b48e5b3",
+   "title": "Houthis launch 14 ballistic missiles, drones towards Taiz city, report says",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T19:04:09Z",
+   "updated": "2026-12-27T19:04:09Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-launch-14-ballistic-missiles-drones-towards-taiz-city-report"
+  },
+  {
+   "key": "4883cd0582",
+   "eventId": "4883cd0582",
+   "title": "Houthis say 18 killed in strike on Taiz, Yemen govt denies blame",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Houthis",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T18:48:59Z",
+   "updated": "2026-12-27T18:48:59Z",
+   "url": "https://www.newarab.com/news/houthis-say-18-killed-strike-taiz-yemen-govt-denies-blame"
+  },
   {
    "key": "5dbac26e69",
    "eventId": "5dbac26e69",
@@ -400,40 +528,6 @@
    "url": "https://www.jpost.com/middle-east/article-919519"
   },
   {
-   "key": "44b3f0c3b4",
-   "eventId": "74aa43ebbb",
-   "title": "Trump Plans Ban on Transfer of ‘Looted’ Welfare Money to Somalia",
-   "theatre": "nile",
-   "tag": "Other",
-   "countries": [
-    "SO",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "President Trump",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T17:11:06Z",
-   "updated": "2026-12-27T17:55:02Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-27/trump-plans-ban-on-transfer-of-looted-welfare-money-to-somalia"
-  },
-  {
    "key": "213c9ae9c0",
    "eventId": "213c9ae9c0",
    "title": "Wartime budget leaves Iranian workers facing runaway inflation",
@@ -562,72 +656,6 @@
    "first": "2026-12-27T13:29:20Z",
    "updated": "2026-12-27T17:28:16Z",
    "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
-  },
-  {
-   "key": "c01eafe5ec",
-   "eventId": "c01eafe5ec",
-   "title": "Syria announces arrests of 874 suspected ISIS members in 2026",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "IQ",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T17:15:57Z",
-   "updated": "2026-12-27T17:15:57Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORGUtSDZlN3RkM3BRTkhuUGlDLS1JWUpEVU5qazBEbjYtZU56NjFpQ0FCWllkVlRJWW1Td2lzVjFiWHJpay03a3NxeU55bFF0aGFBQXpUV0N3SzlERnJUM21aWlZGUUhlWHRodGhPX1ZQb2lPX0hDQkR2NUszU2hFZV8yVThzMUdPT0R3aFlsdDRZaFBEUlNJVHhRU0JxcWN4eXdSU0dkcS1fek9wcUF1ZHFrd0s2Nm8?oc=5"
-  },
-  {
-   "key": "934249cca7",
-   "eventId": "934249cca7",
-   "title": "Arab Parliament Reaffirms Support for Yemen’s Unity, Council, Calls for Lifting Taiz Siege",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "EG",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T17:13:48Z",
-   "updated": "2026-12-27T17:13:48Z",
-   "url": "https://yemenonline.info/special-reports/15040"
   },
   {
    "key": "d959fa6a12",
@@ -844,15 +872,15 @@
    "key": "286f049776",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
-   "theatre": "redsea",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "SA",
     "YE",
     "AE",
     "EG",
-    "SY",
-    "BH"
+    "BH",
+    "JO"
    ],
    "severity": 4,
    "evidence": {
@@ -973,43 +1001,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T12:53:49Z",
-   "updated": "2026-12-27T12:53:49Z",
+   "first": "2026-12-27T13:00:49Z",
+   "updated": "2026-12-27T13:00:49Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTW0xay1WeFZsdUZ6cWNqRzhERWRROEp4RVhvRU9OV1JwZFBtQU5uOEwya28xdl9rSWs3QjBDdU5LNW1kOG9uSVBucnp1VWw1dzVVRlNON3VJMWtBRzM4SFdRaVNvVUh6TmlUeXlYSXFxRDU3bE94dVQ3ZWZyU1BLZ1MwUEJIUGpZeWF1VXZBSTNVTExCQlZ5MjBNbkk2WHBnXzlQTnM3V2g3WTQyREFDbEpoQVc5NEhxek1rUE96a1VaZTg?oc=5"
-  },
-  {
-   "key": "73e941337a",
-   "eventId": "cbf5a97dde",
-   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Africanews",
-     "The Peninsula"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T10:42:39Z",
-   "updated": "2026-12-27T12:33:45Z",
-   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
   }
  ]
 }
