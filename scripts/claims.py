@@ -326,6 +326,12 @@ def tells(headline, text, report_title=""):
         return "yes"
     own = " ".join(str(report_title or "").casefold().split()) in {"", " ".join(str(headline).casefold().split())}
     share = coverage(headline, text)
+    # The UKMTO incident heading stays fixed when the issuer amends its own notice.
+    amendment = own and re.match(r"^UKMTO #\d+\b", headline) and re.match(r"^UPDATE \d+:", text)
+    if (not amendment and contradicts(headline, text)) or (not own and contradicts(headline, report_title)):
+        return ""
+    if unverified(headline) != unverified(text) or (not own and unverified(report_title) != unverified(headline)):
+        return ""
     if incompatible_claims(headline, text) or different_targets(headline, text) or other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
             or other_country(headline, text) or reacts(FIRST_SENTENCE.match(text)[0]) and not (reacts(headline) or own and SPOKEN.match(headline)):
         return ""
@@ -344,7 +350,7 @@ def tells(headline, text, report_title=""):
 # ("will not go unanswered", "will not surrender") denies nothing.
 NEGATED = re.compile(r"\b(?:den(?:y|ies|ied)|refutes?|refuted|disputes?|(?<!cause )disputed|debunk\w*|lying|lies about|false(?:ly)?|baseless|fabricat\w+|untrue|"
                      r"(?:did|does|do|is|was|were|are|has|have|had)n['’]?t|never|(?<!will )(?<!would )(?<!to )not(?! (?:only|just|immediately|yet|clear|known|hurt|injured|harmed|wounded))|"
-                     r"no ['’‘\"“]?(?:[\w-]+['’\"”]? ){0,3}(?:evidence|plans?|proof|sign|intention)|lacks? (?:\w+ )?evidence|reject(?:s|ed)?|refuse[sd]?|rul(?:es?|ed) out)\b", re.I)
+                     r"little basis in fact|no ['’‘\"“]?(?:[\w-]+['’\"”]? ){0,3}(?:evidence|plans?|proof|sign|intention)|lacks? (?:\w+ )?evidence|reject(?:s|ed)?|refuse[sd]?|rul(?:es?|ed) out)\b", re.I)
 _MONEY = r"\b(?:oil|crude|brent|gold|stocks?|shares|prices?|rial|lira|bourse|index)\b"
 OPPOSITES = [(re.compile(a, re.I), re.compile(b, re.I)) for a, b in (
     (_MONEY + r".*\b(?:rises?|rose|jump(?:s|ed)?|surge[sd]?|climb(?:s|ed)?|gain(?:s|ed)?|soar(?:s|ed)?|tops?|up)\b",
@@ -368,11 +374,42 @@ def denied(text):
     return what or (ideas(text)[0] - ACTORS if re.search(r"fals|baseless|fabricat|untrue|disput|debunk|lying|n['’]?t$", m[0], re.I) else what)
 
 
+# Silence or inability to verify is different from denying an event.
+# Mirror these narrow summary guards in wire-clusters.js.
+UNVERIFIED = re.compile(
+    r"\b(?:(?:cannot|can not|could not|did not|unable to|(?:can|could|did)n['’]t) "
+    r"(?:immediately |independently )?(?:confirm|verify)|"
+    r"(?:cannot|could not|couldn['’]t) be (?:independently )?(?:confirmed|verified))\b", re.I)
+NO_CASUALTIES = re.compile(r"\b(?:no casualties|no (?:one|people) (?:was |were )?(?:killed or injured|hurt))\b", re.I)
+CASUALTIES = re.compile(r"\b(?:kills?|killed|dead|wounded|injured|injures?|fatalities)\b", re.I)
+MISSED = re.compile(r"\b(?:(?:failed|unable) to (?:intercept|shoot down)|(?:was|were) not (?:intercepted|shot down))\b", re.I)
+
+
+def unverified(text):
+    return bool(UNVERIFIED.search(text or ""))
+
+
+def opposite_outcome(left, right):
+    for no, yes in ((left, right), (right, left)):
+        if (NO_CASUALTIES.search(no) and CASUALTIES.search(yes)
+                and not (NO_CASUALTIES.search(yes) or SAYS_NO.search(yes))):
+            return True
+        if (MISSED.search(no) and INTERCEPT.search(yes) and not MISSED.search(yes)
+                and not NEGATED.search(no) and not SAYS_NO.search(yes)
+                and ideas(no)[0] & ideas(yes)[0] & {"drone", "missile"}):
+            return True
+    return False
+
+
 def contradicts(headline, text):
     """One says something happened and the other that it did not, or that the opposite did. A report that is silent on what the
     other denies does not contradict it."""
     cut = lambda t: SECOND_CLAUSE.sub("", OPENING.sub("", str(t)))
     ours, theirs = cut(headline), cut(text)
+    if unverified(ours) or unverified(theirs):
+        return False
+    if opposite_outcome(ours, theirs):
+        return True
     denies = [bool(NEGATED.search(t)) for t in (ours, theirs)]
     # "Trump: no immediate plan on Iran" and "Oil falls after Trump rules out strikes" agree, wherever the denial stands.
     if denies[0] != denies[1] and not SAYS_NO.search(text if denies[0] else headline):
@@ -405,6 +442,8 @@ def role(lead, title):
         ours, theirs = statement_speaker(lead), statement_speaker(title)
         if ours and theirs and not ours & theirs:
             return "reacts"
+    if unverified(lead) != unverified(title):
+        return "related"
     if incompatible_claims(lead, title) or different_targets(lead, title) or contradicts(lead, title):
         return "related"
     # "2 killed after largest rally yet": reports of the rally from before anyone died do not carry it.

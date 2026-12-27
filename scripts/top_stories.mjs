@@ -39,8 +39,10 @@ export function topStories(feed, site = modules(), now = Date.now()) {
     id: String(row.eventId || row.key), title: row.title, href: events.coverageHref(row) || "#wires",
     theatre: row.origin || row.theatre || "", first: row.first || row.last, last: row.newFactAt || row.last,
     confirmed: card.normalizeEvidence(row.evidence)?.status === "confirmed",
+    ...(row.evidence?.withheld ? {caution:"Unconfirmed"} : {}),
+    ...(row.evidence?.status === "disputed" ? {caution: row.evidence.contest?.state === "unresolved" ? "Unresolved" : "Disputed"} : {}),
   }));
-  return { version: 1, lastSuccessfulCheck: feed.lastSuccessfulCheck || "", rows };
+  return { version: 1, contestChecked: Boolean(feed.events?.length && feed.events.every(e => e.evidence?.contestChecked)), lastSuccessfulCheck: feed.lastSuccessfulCheck || "", rows };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

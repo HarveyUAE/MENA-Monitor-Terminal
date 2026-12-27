@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=d490fc52">
+<link rel="stylesheet" href="site.css?v=b438b3e1">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -182,7 +182,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
           var link=add("a","g60-t",row.title,add("h3","g60-head","",li));link.setAttribute("href",row.href);
           var age=add("time","g60-age",ago(row.last),li);
           age.dateTime=row.last;age.setAttribute("aria-hidden","true");
-          if(!row.confirmed)add("span","g60-ev","Unconfirmed",li).title="Details load with the full wire.";
+          if(!row.confirmed)add("span","g60-ev",row.caution||"Unconfirmed",li).title="Details load with the full wire.";
         });
         if(rows.childNodes.length){list.replaceChildren(rows);list.setAttribute("aria-busy","false")}
       }).catch(function(){})</script>
@@ -1097,7 +1097,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=953fc9aa" as="script">
-<link rel="preload" href="events.js?v=f6c4a8da" as="script">
+<link rel="preload" href="events.js?v=22f11bb8" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
 <link rel="preload" href="exposure.js?v=155121c4" as="script">
@@ -1106,19 +1106,19 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-evidence.js?v=02c6ad5d" as="script">
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=527fee7f" as="script">
-<link rel="preload" href="wire-clusters.js?v=2de6f581" as="script">
-<link rel="preload" href="story-model.js?v=665e5c99" as="script">
-<link rel="preload" href="site-data.js?v=0ad8f313" as="script">
+<link rel="preload" href="wire-clusters.js?v=8bd6cfa7" as="script">
+<link rel="preload" href="story-model.js?v=01df8c82" as="script">
+<link rel="preload" href="site-data.js?v=8fed1c13" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=e28bd819" as="script">
+<link rel="preload" href="story-card.js?v=841a4ce2" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
-<link rel="preload" href="news-state.js?v=5b7ace93" as="script">
+<link rel="preload" href="news-state.js?v=c238e36e" as="script">
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
 <link rel="preload" href="news-view.js?v=5d945b3f" as="script">
-<link rel="preload" href="story-reader.js?v=0f1643ef" as="script">
-<link rel="preload" href="briefings.js?v=7ddd7097" as="script">
+<link rel="preload" href="story-reader.js?v=01990284" as="script">
+<link rel="preload" href="briefings.js?v=5a62209a" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1134,7 +1134,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="situation.js?v=1d329e35" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=2ebfca37" as="script">
-<link rel="preload" href="today-hub.js?v=35694af2" as="script">
+<link rel="preload" href="today-hub.js?v=d8f97464" as="script">
 <link rel="preload" href="start-view.js?v=fd0e4404" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
@@ -1157,7 +1157,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
-<script src="events.js?v=f6c4a8da" defer onerror="this.remove()"></script>
+<script src="events.js?v=22f11bb8" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=155121c4" defer onerror="this.remove()"></script>
@@ -1166,19 +1166,19 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-evidence.js?v=02c6ad5d"></script>
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=527fee7f"></script>
-<script src="wire-clusters.js?v=2de6f581"></script>
-<script src="story-model.js?v=665e5c99"></script>
-<script src="site-data.js?v=0ad8f313"></script>
+<script src="wire-clusters.js?v=8bd6cfa7"></script>
+<script src="story-model.js?v=01df8c82"></script>
+<script src="site-data.js?v=8fed1c13"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=e28bd819"></script>
+<script src="story-card.js?v=841a4ce2"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
-<script src="news-state.js?v=5b7ace93"></script>
+<script src="news-state.js?v=c238e36e"></script>
 <script src="news-coverage.js?v=d2054310"></script>
 <script src="news-view.js?v=5d945b3f"></script>
-<script src="story-reader.js?v=0f1643ef"></script>
-<script src="briefings.js?v=7ddd7097"></script>
+<script src="story-reader.js?v=01990284"></script>
+<script src="briefings.js?v=5a62209a"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1194,7 +1194,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="situation.js?v=1d329e35"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=2ebfca37"></script>
-<script src="today-hub.js?v=35694af2"></script>
+<script src="today-hub.js?v=d8f97464"></script>
 <script src="start-view.js?v=fd0e4404" defer onerror="this.remove()"></script>
 <script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
@@ -3439,11 +3439,11 @@ function renderAnchors(){if(later("method",renderAnchors))return;const a=score?.
 /* Stored topic names stay stable for the collector and the worker; readers see the plain labels. "Diplomacy" is the old default and reads as Politics. */
 const TOPIC_LABEL={Conflict:"Security",Shipping:"Maritime",Markets:"Macro and markets",Energy:"Energy",Sanctions:"Sanctions",Negotiations:"Negotiations",Politics:"Politics",Humanitarian:"Humanitarian",Other:"Other",Diplomacy:"Politics"};
 /* Evidence in plain words, saying who stands behind it and what is established: Confirmed (with whom), a named party's account (the statement is established, the incident is not), Reported or Claimed. Coverage counts stay in the tooltip and the evidence drawer; the A-F grades stay in the methodology. */
-const EVIDENCE_WORD={confirmed:"Confirmed",attributed:"Attributed",reported:"Reported",claimed:"Claimed"};
+const EVIDENCE_WORD={disputed:"Disputed",confirmed:"Confirmed",attributed:"Attributed",reported:"Reported",claimed:"Claimed"};
 const joinNames=a=>a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 const possessiveName=s=>{s=String(s||"").trim();if(!s)return "";if(/['’]s?$/i.test(s))return s;return /s$/i.test(s)?s+"'":s+"'s"};
 function evidenceText(ev){ev=MenaStoryCard.normalizeEvidence(ev);
-  if(ev.partisanOnly)return MenaStoryCard.evidenceShort(ev).text;
+  if(ev.partisanOnly||ev.status==="disputed"||ev.amendment)return MenaStoryCard.evidenceShort(ev).text;
   const who=(Array.isArray(ev.confirmers)?ev.confirmers:[]).filter(Boolean).slice(0,2);
   if(ev.status==="attributed")return (ev.speaker?possessiveName(ev.speaker)+" account":"A party's account")+" · independent confirmation pending";
   if(ev.status==="confirmed"){if(ev.official)return "Confirmed · official record";const word=who.length?"corroborated":"confirmed",what=ev.claim==="result"?"Result "+word:word[0].toUpperCase()+word.slice(1);return who.length?what+" by "+joinNames(who):what}
@@ -3453,7 +3453,9 @@ function evidenceText(ev){ev=MenaStoryCard.normalizeEvidence(ev);
 function evidenceTip(ev){
   ev=MenaStoryCard.normalizeEvidence(ev);
   const nr=ev.independentCount,out=Number(ev.outlets)||0;
-  const what=ev.status==="attributed"?"Coverage establishes what "+(ev.speaker||"one party")+" said. The incident remains unverified."
+  const what=ev.status==="disputed"?"The accounts differ. Newsroom counts cannot settle the disputed point."
+    :ev.amendment?"The issuing authority corrected its notice."
+    :ev.status==="attributed"?"Coverage establishes what "+(ev.speaker||"one party")+" said. The incident remains unverified."
     :ev.status==="confirmed"?(ev.official?"Official record.":"Independent newsrooms confirm the reported "+(ev.claim==="result"?"result.":"event."))
     :"The incident remains unverified.";
   if(ev.provenance)return what+(out?" "+out+" publisher"+(out===1?" covers":"s cover")+" the headline.":"")+
@@ -5282,9 +5284,9 @@ function renderGulf60(){
     const eventRisk=eventLabel?`<span class="event-severity" title="Potential consequences if accurate. Evidence is assessed separately.">Severity ${n} · ${eventLabel}</span>`:"";
     const theatreRisk=place&&theatreLevel?`<a class="g60-theatre" href="#theatres/${esc(theatre)}" title="${esc(place[1])}">Theatre ${theatreLevel} · ${RN[theatreLevel]}</a>`:"";
     const event=feedEvent(eventId),items=wireEvents().find(group=>group.lead.eventKey===event?.key)?.items||[];
-    const update=event?window.MenaNewsEvidence.eventUpdates(items,event,{title:row.title})[0]:null;
+    const update=event&&!ev?.contest?window.MenaNewsEvidence.eventUpdates(items,event,{title:row.title})[0]:null;
     const implication=update&&approvedNews(update)?newsUpdate(update,true):"";
-    const note=idx===0&&event?window.MenaStoryReader?.supportedNote?.(event,items,safeUrl):null;
+    const note=idx===0&&event&&!ev?.contest?window.MenaStoryReader?.supportedNote?.(event,items,safeUrl):null;
     const clipS=window.MenaTodayHub?.pure?.clipSentence||clip;
     const whyLine=note?.why?`<p class="g60-why"><span>AI impact</span> ${esc(clipS(note.why,160))}</p>`:"";
     const related=candidates.filter(other=>other.key!==row.key && source.coverageHref(other) && source.sameIncident(row,other));
@@ -5292,11 +5294,11 @@ function renderGulf60(){
       const outlet=source.leadReport(other)?.source||other.sources?.[0]||"Source unavailable";
       return `<div><a href="${esc(source.coverageHref(other))}">${esc(other.title)}</a><small>${esc(outlet)} · ${esc(fmtAgo(other.last))} · ${esc(other.evidence?.label||"Verification unavailable")}</small></div>`;
     }).join("")}</details>`:"";
-    const denied=window.MenaNewsEvidence.dispute({title:row.title,at:row.last||row.first},siteFeed?.items);
+    const denied=!ev?.contestChecked&&!siteFeed?.coverage?.servedStale&&window.MenaNewsEvidence.dispute({title:row.title,at:row.last||row.first},siteFeed?.items);
     return `<li class="g60-dev${idx?" is-compact":""}${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(theatre||"")}">
       <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.newFactAt||row.last)}</div>
       <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
-      <time class="g60-age" datetime="${esc(row.newFactAt||row.last||row.first||"")}" aria-hidden="true">${esc(fmtT(row.newFactAt||row.last||row.first))}</time>${denied?`<a class="g60-ev" href="${esc(denied.url)}" target="_blank" rel="noopener" title="Another report disputes this: ${esc(denied.title)} (${esc(denied.source)})">Disputed</a>`:MenaStoryCard.normalizeEvidence(row.evidence)?.status==="confirmed"?"":`<span class="g60-ev" title="${esc(row.evidence?evidenceTip(row.evidence):"No independent confirmation is recorded.")}">Unconfirmed</span>`}
+      <time class="g60-age" datetime="${esc(row.newFactAt||row.last||row.first||"")}" aria-hidden="true">${esc(fmtT(row.newFactAt||row.last||row.first))}</time>${denied?`<a class="g60-ev" href="${esc(denied.url)}" target="_blank" rel="noopener" title="Another report disputes this: ${esc(denied.title)} (${esc(denied.source)})">Disputed</a>`:MenaStoryCard.normalizeEvidence(row.evidence)?.status==="confirmed"?"":`<span class="g60-ev" title="${esc(row.evidence?evidenceTip(row.evidence):"No independent confirmation is recorded.")}">${ev?.status==="disputed"?(ev.contest?.state==="unresolved"?"Unresolved":"Disputed"):"Unconfirmed"}</span>`}
       ${whyLine}
       <div class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):esc(source.leadReport(row)?.source||"Source unavailable")}</div>
       <div class="g60-risk">${eventRisk}${theatreRisk}</div>

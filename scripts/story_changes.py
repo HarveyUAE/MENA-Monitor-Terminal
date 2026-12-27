@@ -52,6 +52,8 @@ def still_supported(change, old, row, point, confirmed):
                 and bool(reviewed(row)) == (kind == "review"))
     if old.get("title") != row.get("title"):
         return False
+    if kind == "dispute":
+        return True  # active scope and lead checked in collect
     if kind == "correction":
         return (change.get("delta") == point.get("delta")
                 and (point.get("kind") == kind or AMENDMENT.match(row["title"])))
@@ -87,11 +89,16 @@ def collect(event, rows, prior, old_sources, checked):
     had_official = any(r.get("sourceId") in old_ids and direct_official(r) and not r.get("claimRole")
                        for r in old_sources.values())
     confirmed = corroborated(event)
+    contest = (event.get("evidence") or {}).get("contest") or {}
+    active = contest.get("state") == "active"
     history = list(prior.get("changeHistory", ()))
     changes = []
     for change in prior.get("changeLog", []):
         row = current.get(change["sourceId"])
         if not row:
+            continue
+        if change["kind"] == "dispute" and (not active or change.get("delta") != contest["scope"]
+                                             or row.get("title") != event.get("title")):
             continue
         old = old_sources.get(row["url"])
         point = steps.get(row["url"], {})
@@ -141,6 +148,14 @@ def collect(event, rows, prior, old_sources, checked):
             if signature not in history:
                 history.append(signature)
             changes.append(entry)
+    if active:
+        signature = digest(["dispute", contest["scope"]])[:20]
+        anchor = next((r for r in ordered if r.get("title") == event.get("title")
+                       and r.get("contestScope") == contest["scope"]), None)
+        if anchor and signature not in history:
+            history.append(signature)
+            changes.append({"at": checked, "kind": "dispute", "sourceId": anchor["sourceId"],
+                            "delta": contest["scope"]})
     if history:
         event["changeHistory"] = history[-24:]
     return changes[-LIMIT:]

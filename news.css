@@ -119,7 +119,7 @@ html.term .view .sc time.sc-time { font-size: 14px; }
 .sc-ev, .sc .ev-chip { font-size: 14px; line-height: 1.35; white-space: nowrap; text-align: end; color: var(--mute); }
 .sc-side .sc-ev { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); white-space: nowrap; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
 .sc-side .sc-ev.ev-confirmed { border-color: color-mix(in srgb, var(--good, #2f6b45) 45%, var(--line)); background: color-mix(in srgb, var(--good, #2f6b45) 8%, var(--panel2)); color: var(--ink); }
-.sc-side .sc-ev.ev-attributed, .sc-side .sc-ev.ev-claimed { border-color: color-mix(in srgb, var(--amber, #8a5a00) 45%, var(--line)); background: color-mix(in srgb, var(--amber, #8a5a00) 8%, var(--panel2)); }
+.sc-side .sc-ev.ev-attributed, .sc-side .sc-ev.ev-claimed, .sc-side .sc-ev.ev-disputed { border-color: color-mix(in srgb, var(--amber, #8a5a00) 45%, var(--line)); background: color-mix(in srgb, var(--amber, #8a5a00) 8%, var(--panel2)); }
 .sc .ev-chip.ev-confirmed { color: var(--ink); }
 .sc-src { color: var(--mute); font: 14px/1.35 var(--font-reading); }
 .sc-src-row { display: inline-flex; align-items: center; gap: 8px; }

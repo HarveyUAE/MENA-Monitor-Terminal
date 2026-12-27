@@ -37,7 +37,7 @@
 
   /* The evidence chip is the collector's computed status in few words. Never a grade, never invented. */
   function normalizeEvidence(ev) {
-    if (!ev || ev.official) return ev;
+    if (!ev || ev.official || ev.status === "disputed") return ev;
     if (ev.partisanOnly) return { ...ev, status:"claimed", independentCount:0, confirmers:[] };
     if (ev.status === "confirmed" && !(Number(ev.independentCount ?? ev.newsrooms) >= 2))
       return { ...ev, status:"reported", confirmers:[], tip:"Insufficient independent reporting for confirmation." };
@@ -51,6 +51,11 @@
     const k = Number(n) || 1;
     if (!ev || !ev.status) return { text: k > 1 ? k + " reports" : "1 report", status: "" };
     const rooms = Number(ev.independentCount ?? ev.newsrooms) || 0;
+    if (ev.status === "disputed") {
+      const label = ev.contest?.state === "unresolved" ? "Unresolved" : "Disputed";
+      return { text: label + (ev.contest?.scope ? " · " + ev.contest.scope : ""), status:"disputed" };
+    }
+    if (ev.amendment) return {text:"Corrected notice · " + ev.amendment.label, status:ev.status};
     switch (ev.status) {
       case "confirmed":
         if (ev.official) return { text: "Official record", status: "confirmed" };

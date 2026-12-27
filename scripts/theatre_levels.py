@@ -25,7 +25,7 @@ from ai_drafts import (DraftError, Models, extract_json, iso, load_json, now_utc
 from digest_quality import independent_sources, secondary_report
 from refresh_portwatch import estimates
 from theatre_merge import canon
-from fetch_feeds import (SHIP_HIT_AT_SEA, THEATRES, UKMTO_NOTICE, classify_theatre, event_tokens, held_news_urls, mentions_held, moderation_url,
+from fetch_feeds import (contested_urls, SHIP_HIT_AT_SEA, THEATRES, UKMTO_NOTICE, classify_theatre, event_tokens, held_news_urls, mentions_held, moderation_url,
                          news_url_allowed, off_theatre, severity_of, sports_feature, theatre_matched)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -216,8 +216,11 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None):
             })
 
     buckets, seen, notices = {key: [] for key in THEATRE_IDS}, set(), set()
+    disputed = contested_urls(feed, archive)
     for row in candidates:
         link = moderation_url(row["url"])
+        if link in disputed:
+            continue
         published = parse_time(row["publishedAt"])
         publisher = re.sub(r"\s+", " ", str(row["publisher"] or "")).strip()
         title = re.sub(r"\s+", " ", str(row["title"] or "")).strip()[:300]

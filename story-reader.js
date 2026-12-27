@@ -371,7 +371,9 @@
       const cited = (r, label) => h.link(r, esc(label));
       const names = counted.map(r => cited(r, r.evidenceFamily === name(r)
         ? name(r) : r.evidenceFamily + " via " + name(r)));
-      const limit = ev.unverifiedFigures?.length
+      const limit = ev.status === "disputed"
+        ? " The number of reports cannot resolve the disputed detail."
+        : ev.unverifiedFigures?.length
         ? " Fewer than two eligible newsrooms give the same " + esc(ev.unverifiedFigures.map(k=>({injured:"injury count",deaths:"death toll",missing:"missing person count"})[k] || "figure").join(" and ")) + " in their headlines."
         : ev.status === "attributed" ? " Coverage of an account does not independently establish the incident." : "";
       rows.push([one(rooms, "eligible newsroom"), "One report per eligible reporting family covering the headline." + limit +
@@ -395,6 +397,59 @@
 
   function countsSection(rows) {
     return `<section class="rd-counts" aria-labelledby="rdCountsH"><h4 id="rdCountsH">How the counts work</h4><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
+  }
+
+  // Resolve both citations from the same published edition. The counter-report
+  // can have a different event key and must stay outside this story's counts.
+  function currentAssessment(feed, event, lead, {safeUrl, retainNews, directOfficial}) {
+    const proof = event?.evidence;
+    if ((!proof?.contest && !proof?.amendment) || !feed?.events?.includes(event) ||
+        feed.curatedOnly || feed.coverage?.servedStale || !Array.isArray(feed.items) ||
+        !lead?.eventId || lead.eventId !== event.eventId || lead.eventKey !== event.key ||
+        !event.evidenceRevision || lead.evidenceRevision !== event.evidenceRevision ||
+        !event.evidenceSources?.some(([id, version]) => id === lead.sourceId && version === lead.sourceVersion)) return null;
+    const resolve = id => {
+      if (!id) return null;
+      const hits = feed.items.filter(row => row.sourceId === id);
+      const row = hits.length === 1 && hits[0];
+      return row?.title && row.source && safeUrl(row.url) && Number.isFinite(stamp(row.t))
+        ? retainNews(row)[0] : null;
+    };
+    const anchor = resolve(lead.sourceId);
+    if (!anchor || anchor.sourceVersion !== lead.sourceVersion || anchor.url !== lead.url || anchor.title !== lead.title) return null;
+    const contest = proof.contest;
+    if (proof.status === "disputed" && contest?.scope) {
+      if (contest.state === "unresolved" && !lead.claimRole) return {scope:contest.scope};
+      if (contest.state !== "active") return null;
+      const claim = resolve(contest.claim), challenge = resolve(contest.challenge);
+      if (!claim || !challenge || claim.url === challenge.url ||
+          !contest.claimVersion || !contest.challengeVersion || claim.sourceVersion !== contest.claimVersion ||
+          challenge.sourceVersion !== contest.challengeVersion ||
+          (![claim.sourceId, challenge.sourceId].includes(lead.sourceId) &&
+           (lead.claimRole || lead.contestScope !== contest.scope))) return null;
+      return {scope:contest.scope, claim, challenge};
+    }
+    const update = proof.amendment, number = /^UPDATE\s+(\d{1,3})\s*:/i.exec(anchor.summary || "");
+    if (number && update?.label === "UKMTO update " + number[1] && update.sourceId === anchor.sourceId &&
+        directOfficial?.(anchor) && anchor.source === "UKMTO" &&
+        event.timeline?.some(step => step.kind === "correction" && step.url === anchor.url && step.delta === update.label))
+      return {amendment:anchor, label:update.label};
+    return null;
+  }
+
+  function assessmentHtml(assessment, h) {
+    if (!assessment) return "";
+    const {esc, link, timeTag, shownPublisher} = h;
+    const {scope, claim, challenge, amendment, label} = assessment;
+    const cite = row => `<div class="rd-note">${link(row, esc(shownPublisher(row.source)))} · ${timeTag({publishedAt:row.t})}</div>`;
+    if (amendment) return `<section class="rd-why-callout rd-amendment" aria-label="Official correction">
+      <strong>Official correction · ${esc(label)}</strong>
+      <div dir="auto">${esc(amendment.summary.replace(/^UPDATE\s+\d{1,3}\s*:\s*/i,""))}</div>${cite(amendment)}</section>`;
+    const side = (name, row) => `<li><strong>${name}</strong> · <span dir="auto">${esc(row.title)}</span>${cite(row)}</li>`;
+    return `<section class="rd-why-callout rd-contest" aria-label="Competing accounts">
+      <strong>${esc(scope)} · ${claim && challenge ? "Disputed" : "Unresolved"}</strong>
+      ${claim && challenge ? `<ul class="rd-records">${side("Claim", claim)}${side("Challenge", challenge)}</ul>`
+        : '<p class="rd-note">An earlier report challenged this detail. Only one account remains available in this edition.</p>'}</section>`;
   }
 
   function evidenceHtml(model, h) {
@@ -449,7 +504,7 @@
     const short = evObj?.status && root?.MenaStoryCard?.evidenceShort ? root.MenaStoryCard.evidenceShort(evObj, reporting.length || rows.length)
       : evObj?.label ? { text: evObj.label, status: evObj.status || labelStatus(evObj.label) }
         : evObj?.status ? { text: evObj.status, status: evObj.status } : null;
-    if (short) cells.push(`<span class="ev-chip${short.status ? " ev-" + esc(short.status) : ""}">${esc(short.text)}</span>`);
+    if (short && !model.assessment) cells.push(`<span class="ev-chip${short.status ? " ev-" + esc(short.status) : ""}">${esc(short.text)}</span>`);
     if (short && reporting.length > 1) cells.push('<button type="button" class="rd-sc-how" data-rd-jump="rdEvH">How counted</button>');
     if (rows.length > 1) {
       const times = rows.map((r) => stamp(r.publishedAt)).filter(Number.isFinite);
@@ -627,5 +682,5 @@
     });
   }
 
-  return { milestones, keyEventsHtml, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
+  return { milestones, keyEventsHtml, incidentStories, relatedStories, supportedNote, activity, activityHtml, scorecardHtml, currentAssessment, assessmentHtml, regionalHtml, timelineHtml, impactHtml, evidenceHtml, countsHtml, typeMix, panel: panelApi, KIND_LABEL, TYPE_LABEL };
 });

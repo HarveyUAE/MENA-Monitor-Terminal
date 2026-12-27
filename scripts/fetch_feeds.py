@@ -1701,6 +1701,14 @@ def moderation_revision(holds):
     return hashlib.sha256(json.dumps(sorted(holds), separators=(",", ":")).encode()).hexdigest() if holds else ""
 
 
+def contested_urls(feed, archive=None):
+    """Keep a disputed wire account out of automated assessments, including duplicate inputs."""
+    keys = {e["key"] for e in feed.get("events", []) if e.get("key")
+            and (e.get("evidence") or {}).get("status") == "disputed"}
+    return {moderation_url(row["url"]) for source in (feed, archive or {}) for row in source.get("items", [])
+            if row.get("url") and (row.get("contested") or row.get("eventKey") in keys)}
+
+
 def news_url_allowed(item, holds):
     key = moderation_url(item.get("url"))
     if key in holds or key.split("#", 1)[0] in holds:
@@ -3021,11 +3029,75 @@ def mark_roles(lead, members):
     return carrying
 
 
-def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
+def claim_contests(rows, previous_items):
+    """Bind both sides to current reports. A disappearing source cannot settle a claim."""
+    import competing_claims
+    from news_evidence import digest
+
+    # Keep a pending question only while the same report still makes that claim.
+    # Capture this before clearing annotations: stale editions can share rows.
+    pending = {}
+    paraphrases = set()
+    for old in previous_items:
+        if old.get("contestedCarrier"):
+            paraphrases.add((old.get("url"), old.get("title")))
+        if old.get("contestScope") and (identity := competing_claims.identity(old)):
+            stamp = to_utc(old.get("contestSince") or old.get("t"))
+            if stamp:
+                pending.setdefault(identity, set()).add(stamp)
+    pairs = competing_claims.pairs(rows)
+    # A later retelling may lead the event. Show the chronologically
+    # valid pair already found for that claim, never a premature denial.
+    repeats = {}
+    for row in sorted((r for r in rows if r.get("url") in pairs), key=lambda r: (r["_ts"], r["url"])):
+        identity = competing_claims.identity(row)
+        if not identity[1]:
+            repeats.setdefault(identity, (row["_ts"], pairs[row["url"]]))
+    contests = {}
+    for row in rows:
+        row.pop("contestScope", None)
+        row.pop("contested", None)
+        row.pop("contestSince", None)
+        row.pop("contestedCarrier", None)
+        if (row.get("url"), row.get("title")) in paraphrases:
+            row["contestedCarrier"] = True
+            row["contested"] = True
+        if not pending and not pairs:
+            continue
+        url = row.get("url")
+        if not (identity := competing_claims.identity(row)):
+            continue
+        pair = pairs.get(url)
+        if not pair and identity in repeats and row["_ts"] >= repeats[identity][0]:
+            pair = repeats[identity][1]
+        if pair:
+            contest = {"state": "active", "scope": pair["scope"],
+                       "claim": digest(pair["claim"]), "challenge": digest(pair["challenge"])}
+        elif identity in pending:
+            # Keep the original time fixed so repeated reprints cannot roll
+            # the warning forward to an unrelated later incident.
+            window = timedelta(hours=competing_claims.classify(row["title"])[2])
+            stamps = [s for s in pending[identity] if abs(row["_ts"] - s) <= window]
+            if not stamps:
+                continue
+            row["contestSince"] = iso(min(stamps))
+            contest = {"state": "unresolved", "scope": identity[2]}
+        else:
+            continue
+        row.pop("contestedCarrier", None)
+        row["contestScope"] = contest["scope"]
+        row["contested"] = True
+        contests[url] = contest
+    return contests
+
+
+def build_events(clusters, now, limit=MAX_EVENTS, candidates=(), previous_items=()):
     """Top clusters by rank = severity x source diversity x freshness of last development x best grade."""
     gn = " (via Google News)"
     events = []
     clusters_by_key = {}
+    clusters = list(clusters)
+    contests = claim_contests([r for c in clusters for r in c["members"]], previous_items)
     for c in clusters:
         members = sorted(c["members"], key=lambda m: m["_ts"])
         eligible_leads = [m for m in members if digest_eligible(m)]
@@ -3046,6 +3118,30 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             profile = lead.get("development")
         # Every report stays in the story, but only those that carry its headline's claim can corroborate it.
         carrying = mark_roles(lead, members)
+        contest = contests.get(lead.get("url"))
+        # A paraphrase outside the templates may win the lead. Do not
+        # use a known disputed report to certify that new headline.
+        # Bind unclassified carriers only to their own URL and headline.
+        # Never use them to extend a warning to a new generation of reports.
+        if any(m.get("contestScope") for m in carrying):
+            for row in carrying:
+                if not row.get("contestScope"):
+                    row["contestedCarrier"] = True
+        disputed_carrier = not contest and any(m.get("contestScope") or m.get("contestedCarrier") for m in carrying)
+        if disputed_carrier:
+            for row in carrying:
+                if row is not lead and (row.get("contestScope") or row.get("contestedCarrier")):
+                    row["claimRole"] = "related"
+            carrying = [m for m in carrying if not m.get("claimRole")]
+        if contest:
+            import competing_claims
+            incident, side, _ = competing_claims.identity(lead)
+            for row in members:
+                row["contested"] = True
+                identity = competing_claims.identity(row)
+                if identity and identity[:2] == (incident, not side):
+                    row["claimRole"] = "related"
+            carrying = [m for m in carrying if not m.get("claimRole")]
         sources = []
         for m in sorted(members, key=grade_rank):
             s = (m.get("source") or "").replace(gn, "")
@@ -3077,6 +3173,12 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         # Publishers repeating an attributed account do not earn the
         # corroboration boost reserved for independently reported incidents.
         diversity = min(1, len(independent)) if evidence.get("speaker") else len(independent)
+        uncertain = disputed_carrier or claims.unverified(lead.get("title"))
+        if uncertain:
+            for row in members:
+                row["contested"] = True
+        if contest or uncertain:
+            diversity = min(1, diversity)
         weight = sev
         # Reports can add corroboration without moving the event clock. A correction,
         # denial or new consequence advances it through the same detector as the timeline.
@@ -3086,7 +3188,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             fact_h += NO_STEP_HOURS
         if profile and c["identity"]:
             origins = set(independent_sources([m for m in eligible if independent_report(m) and not m.get("claimRole")]))
-            if not evidence.get("speaker"):
+            if not evidence.get("speaker") and not (contest or uncertain):
                 diversity = max(min(4, len(origins - {""})), diversity if len(members) > len(profiled) else 0)
             if diversity >= 2 and fact_h < 18:
                 floor = 4 if profile["stage"] == "reported-result" else 3.5
@@ -3178,6 +3280,11 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             if evidence["status"] == "confirmed" and (len(independent) < 2 or not eligible_leads
                     or lead.get("label") in {"state", "partisan", "analysis"}):
                 evidence["status"] = "reported"
+        evidence["contestChecked"] = True
+        if contest:
+            evidence.update(status="disputed", contest=contest, confirmers=[])
+        elif uncertain:
+            evidence.update(status="reported", confirmers=[], withheld=True)
         # Multiple accounts of the same assertion do not establish the outcome.
         # Keep early reports competitive and leave the evidence label untouched.
         event["score"] = round(score * (1 if evidence["status"] == "confirmed" else 0.85), 3)
@@ -3204,7 +3311,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
     return events
 
 
-def enrich(items, now, gaz=None):
+def enrich(items, now, gaz=None, previous_items=()):
     """Add countries, entities, severity, sourceType and eventKey to every item, and return the top events[].
     Every field is optional for readers, and nothing already on an item is removed."""
     gaz = gaz or load_gazetteer()
@@ -3227,7 +3334,7 @@ def enrich(items, now, gaz=None):
         else:
             x.pop("development", None)
     clusters = cluster_events(items)
-    events = build_events(clusters, now, candidates=items)
+    events = build_events(clusters, now, candidates=items, previous_items=previous_items)
     for x in items:
         x.pop("_toks", None)
         x.pop("_ts", None)
@@ -3403,7 +3510,7 @@ def refresh_headlines():
     candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews, blocked))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
-        events = enrich(items, now)
+        events = enrich(items, now, previous_items=previous.get("items", []))
     except Exception as e:
         print("enrich failed:", repr(e)[:120], file=sys.stderr)
         items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health, failed=True)

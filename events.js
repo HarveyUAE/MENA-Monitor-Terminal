@@ -169,7 +169,7 @@
     for (let i = chosen.length - 1; i >= 2 && reserve.length; i--) {
       const current = event(chosen[i]), ev = current.evidence;
       if (!current.theatre || count(current.theatre) <= 2 || !(current.score > 0) ||
-          current.severity >= 5 || !ev?.status || ev.status === "confirmed" || ev.official || age(current) < 2) continue;
+          current.severity >= 5 || !ev?.status || ev.status === "confirmed" || (ev.official && ev.status !== "disputed") || age(current) < 2) continue;
       const j = reserve.findIndex(item => {
         const row = event(item), proof = row.evidence;
         return row.theatre && count(row.theatre) < 2 && row.digestEligible !== false &&
@@ -206,7 +206,7 @@
     if (current && (!ranked[0].evidence?.status || confirmed(ranked[0]))) return ranked.slice();
     // What does not take the top: a story with one independent newsroom, a claim, a round-up, a drone that was stopped, or one well below the leader in the ranking.
     const serious = row => row !== ranked[0] && (!current || confirmed(row)) && fresh(row) && Number(row.severity || 0) >= 4 && Number(row.evidence?.independentCount || 0) >= 2 &&
-      row.evidence.status !== "claimed" && !row.evidence.partisanOnly && row.digestEligible !== false &&
+      !["claimed", "disputed"].includes(row.evidence.status) && !row.evidence.withheld && !row.evidence.partisanOnly && row.digestEligible !== false &&
       !ROUND_UP.test(row.title || "") && !(STOPPED.test(row.title || "") && !HARMED.test(row.title || "")) && Number(row.score || 0) >= .8 * Number(ranked[0].score || 0);
     let i = ranked.findIndex(row => serious(row) && row.material?.gulf);
     if (i < 0) i = ranked.findIndex(serious);

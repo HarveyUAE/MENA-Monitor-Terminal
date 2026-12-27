@@ -16,7 +16,7 @@ import theatre_levels as levels
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
 from digest_quality import digest_eligible
-from fetch_feeds import (load_gazetteer, mentions_held, held_news_urls, moderation_url, news_url_allowed,
+from fetch_feeds import (contested_urls, load_gazetteer, mentions_held, held_news_urls, moderation_url, news_url_allowed,
                          severity_of, sports_feature, tag_geo)
 from scenario_shadow import MATERIAL, MAX_STEP, evidence_for, resolution_rules, review_ref, signpost_direction
 from theatre_merge import retire
@@ -115,7 +115,10 @@ def score_reports(feed, archive, now, holds, selection, *, assessed_at=None):
     blocked = {key for e in feed.get("events", []) if e.get("digestEligible") is False
                for key in (e.get("key"), e.get("eventId")) if key}
     pools = {key: [] for key in COUNTRIES}
+    disputed = contested_urls(feed, archive)
     for row in feed["items"] + archive["items"]:
+        if moderation_url(row.get("url")) in disputed:
+            continue
         title, url = row.get("title") or "", row.get("url") or ""
         stamp = parse_time(row.get("publishedAt") or row.get("t"))
         seen = parse_time(row.get("firstSeenAt"))
@@ -234,7 +237,10 @@ def country_reports(feed, archive, now, holds, selection=None, *, assessed_at=No
     seen = {key: set() for key in COUNTRIES}
     blocked = {key for event in feed.get("events", []) if event.get("digestEligible") is False
                for key in (event.get("key"), event.get("eventId")) if key}
+    disputed = contested_urls(feed, archive)
     for row in feed["items"] + archive["items"]:
+        if moderation_url(row.get("url")) in disputed:
+            continue
         title, url = row.get("title"), row.get("url")
         stamp = parse_time(row.get("publishedAt") or row.get("t"))
         first_seen = parse_time(row.get("firstSeenAt"))

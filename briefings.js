@@ -188,8 +188,11 @@
         note: baseRow.note || evFromMem.note,
       } : baseRow;
       const event = mergedRow ? (window.MenaNewsIndex?.decorate?.(mergedRow) || mergedRow) : mergedRow;
+      const assessment = archive || group.kept ? null : SR.currentAssessment(feed, evFromFeed, lead, {
+        safeUrl, retainNews, directOfficial:window.MenaWireClusters?.directOfficial
+      });
       // The note and the evidence label are about the event's headline, not a condemnation or another incident inside the story.
-      const note = archive || lead.claimRole ? null : SR.supportedNote(event, group.items, safeUrl);
+      const note = archive || lead.claimRole || event?.evidence?.contest ? null : SR.supportedNote(event, group.items, safeUrl);
       const updates = archive ? [lead].filter(row=>window.MenaNewsEvidence.update(row))
         : window.MenaNewsEvidence.eventUpdates(group.items, event, lead);
       if (!archive && !updates.length && window.MenaNewsEvidence.update(lead) && !event) updates.push(lead);
@@ -203,7 +206,7 @@
         lead.title,window.MenaNewsEvidence.update(row).text,row.title)??true);
       return {
         history: archive ? "" : coverageHistory(feed,event),
-        event, updates:alignedUpdates,
+        event, assessment, updates:alignedUpdates,
         edition:Date.parse(feed?.lastSuccessfulCheck||feed?.checkedAt),
         changeEvent:evFromFeed,
         changeSources:!archive && !group.kept && !mixed && !feed?.coverage?.servedStale && !feed?.curatedOnly && evFromFeed
@@ -402,11 +405,12 @@
         ["correction","Correction or clarification"], ["withdrawal","Reviewed update removed"],
         ["review","Reviewed assessment changed"], ["number-change","Revised figure"],
         ["official","First official record"], ["confirmation","Independent corroboration"],
-        ["development","Reported development"]
+        ["development","Reported development"], ["dispute","Competing account reported"]
       ]);
       const reports = new Map();
       for (const change of changesFor(model.changeEvent).slice().reverse()) {
-        const row = model.changeSources.find(r=>r.sourceId===change.sourceId);
+        const row = change.kind==="dispute" ? model.assessment?.challenge :
+          model.changeSources.find(r=>r.sourceId===change.sourceId);
         if (!row || !safeUrl(row.url) || !labels.has(change.kind)) continue;
         if (!reports.has(row)) reports.set(row, {at:change.at, reasons:[]});
         const label=labels.get(change.kind);
@@ -515,7 +519,7 @@
       // Show how far the reporting is confirmed only when it has been assessed, plus a caution on high-impact
       // stories. A placeholder ("not assessed") told readers nothing, and the correction link lives in More.
       // A confirmed story needs no second line: the status row above the summary already says so.
-      const evidenceLine=!model.evidence || model.evidence.status==="confirmed" ? "" :
+      const evidenceLine=!model.evidence || model.assessment || model.evidence.status==="confirmed" ? "" :
         [model.evidence.label||evShort?.text||"",sev>=4?"Check the source before acting.":""].filter(Boolean).join(" · ");
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
       const saveRow=model.kept?.localKey ? savedCopy(model.kept.localKey)?.lead : lead&&(liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url)) || model.kept && savedCopy(lead.url)?.lead);
@@ -542,8 +546,9 @@
         <nav class="rd-jumps" aria-label="Story sections">${jumps}</nav>
         <div id="rdBrief" class="event-clocks story-meta story-byline rd-byline">${meta}</div>
         ${SR.scorecardHtml ? SR.scorecardHtml(model,h) : ""}
+        ${SR.assessmentHtml(model.assessment,h)}
         <section class="rd-sec rd-what story-lead event-lead" aria-label="Summary">
-          ${model.analysis&&model.summary?.url!==lead?.url?"":summaryBlock(model, lead)}
+          ${model.assessment?.amendment||model.analysis&&model.summary?.url!==lead?.url?"":summaryBlock(model, lead)}
           ${model.analysis||""}
           ${model.updates?.length?`<p class="story-attribution">Reviewed update with its supporting sources. Each link opens the report it rests on.</p>`:""}
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
