@@ -24,6 +24,10 @@ Open **Compare headlines** on the wire, **Compare incident coverage** in the rea
 
 The scheduled snapshot stores these reports in a separate `regional` section of `feed.json`. The section is absent during editorial holds, a failed review check or a stale edition. Original headlines do not feed automatic event matching, evidence counts, alerts or AI prompts. Any translated claim for the English wire still requires the existing review process.
 
+### Distinct attack sites
+
+Reports of attacks in different named cities stay separate even when the rest of the headlines match. For example, a drone strike in Khartoum and one in Omdurman get separate source counts and timelines. Khartoum North and Bahri are treated as the same city. The check uses a limited list of places and looks for an explicit incident location. When a report names multiple sites or only a wider region, the location check makes no decision. Other grouping rules still apply.
+
 ## When a publisher fails
 
 The scheduled collector checks direct feeds first. A request failure, an empty feed, unusable dates, expired reports or a feed with no valid current article links can activate a backup in the same check. The backup continues during publisher backoff and returns to standby when the direct feed works again. An editorial filter alone never triggers it.

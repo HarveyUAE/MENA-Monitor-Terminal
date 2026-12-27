@@ -2,6 +2,8 @@
 import re
 from functools import lru_cache
 
+from incident_sites import site_conflict
+
 
 VESSEL = re.compile(r"\b(?:tankers?|vessels?|ships?|freighters?|bulk carriers?)\b", re.I)
 INCIDENT = re.compile(r"\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fires?|explosions?|explod(?:e[ds]?|ing))\b", re.I)
@@ -95,6 +97,8 @@ def outcome_conflict(left, right):
 def summary_matches(headline, text, report_title=""):
     """Reject excerpts about another incident, even within the same article."""
     if re.match(r"^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b", text, re.I):
+        return False
+    if site_conflict(headline, text) or site_conflict(headline, report_title) or site_conflict(report_title, text):
         return False
     if outcome_conflict(headline, text) or outcome_conflict(headline, report_title):
         return False
