@@ -11,7 +11,7 @@
   const outlet = text => plain(text).replace(/\s*\(via google news\)$/, "").trim();
   // Keep these incident-location aliases in sync with scripts/maritime_incidents.py.
   const vessel = /\b(?:tankers?|vessels?|ships?|freighters?|bulk carriers?)\b/i;
-  const incident = /\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fire|explosion)\b/i;
+  const incident = /\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fires?|explosions?|explod(?:e[ds]?|ing))\b/i;
   const locations = [
     /\b(?:(?:off|near|in|at|of|ne|nw|se|sw)\s+(?:the\s+)?iraq\b|iraqi coast|(?:al[- ]?)?faw\b|(?:umm qasr|basra)\b)/i,
     /\b(?:(?:off|near|in|at|of)\s+(?:the\s+)?(?:uae|united arab emirates)\b|(?:uae|emirati) coast|(?:khor\s*fakkan|fujairah|jebel ali)\b)/i,
@@ -19,7 +19,7 @@
     /\b(?:(?:off|near|in|at)\s+oman\b|omani coast|(?:duqm|sohar|salalah)\b)/i,
     /\b(?:(?:off|near|in|at)\s+iran\b|iranian coast|(?:bandar abbas|kharg island)\b)/i,
     /\b(?:(?:off|near|in|at)\s+yemen\b|yemeni coast|(?:hodeidah|mukalla)\b)/i,
-    /\b(?:(?:transit(?:s|ing|ed)?|cross(?:es|ing|ed)?|through|in|near|off|at|within|inside|transit of)\s+(?:the\s+)?(?:strait of )?hormuz|(?:strait of hormuz|hormuz strait)(?=:))\b/i,
+    /\b(?:(?:transit(?:s|ing|ed)?|cross(?:es|ing|ed)?|through|in|near|off|at|within|inside|transit of|(?:east|west) of)\s+(?:the\s+)?(?:strait of )?hormuz|(?:strait of hormuz|hormuz strait)(?=:))\b/i,
   ];
   // Strait-only wording can also refer to the UAE, Omani or Iranian coast.
   const strait = 1 << 6, distant = (1 << 0) | (1 << 2) | (1 << 5); // Iraq, Saudi Arabia, Yemen
@@ -50,7 +50,8 @@
     if (!places) return true;
     if (!(places & incidentLocations(reportTitle)) || (locationMask(text) & ~places)) return false;
     // A round-up can mention a tanker in passing while leading on a different event.
-    const intro = String(text || "").split(/[.!?](?:\s|$)|\b(?:following|after|amid|in the wake of)\b/i, 1)[0];
+    const bodyText = String(text || "").replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.(?=\s+\d{1,2}\b)/gi, "$1");
+    const intro = bodyText.split(/[.!?](?:\s|$)|\b(?:following|after|amid|in the wake of)\b/i, 1)[0];
     return vessel.test(intro) || /\b(?:crews?|seafarers?|sailors?|ukmto|maritime|shipping)\b/i.test(intro) ||
       Boolean(locationMask(intro) & places);
   }

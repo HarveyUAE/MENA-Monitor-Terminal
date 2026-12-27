@@ -56,3 +56,12 @@ def test_visiting_casualties_is_not_another_attack():
                   "President visits hospital, 10 injured in bombing outside"):
         assert not feed.casualty_visit(title)
     assert not location_conflict(SAUDI, "Tanker bound for the Strait of Hormuz struck by projectile")
+
+
+def test_explosion_dateline_does_not_hide_the_lead():
+    title = "Four tankers explode in east and west of Strait of Hormuz"
+    text = "TEHRAN, Dec. 16 (MNA) – The IRGC Navy reported fires aboard four oil tankers."
+    lead = "Four oil tankers on fire in Strait of Hormuz"
+    assert summary_matches(lead, text, title)
+    assert location_conflict(title, SAUDI)
+    assert not summary_matches(lead, "TEHRAN, Dec. 16 – Talks resumed. " + text, title)

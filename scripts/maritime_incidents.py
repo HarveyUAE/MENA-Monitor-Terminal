@@ -4,7 +4,7 @@ from functools import lru_cache
 
 
 VESSEL = re.compile(r"\b(?:tankers?|vessels?|ships?|freighters?|bulk carriers?)\b", re.I)
-INCIDENT = re.compile(r"\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fire|explosion)\b", re.I)
+INCIDENT = re.compile(r"\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fires?|explosions?|explod(?:e[ds]?|ing))\b", re.I)
 # Country tags include publishers, officials and flag states. Use incident
 # locations in the wording instead, and keep aliases for the same coast together.
 PLACES = {
@@ -13,7 +13,7 @@ PLACES = {
     "saudi": r"(?:(?:off|near|in|at|of)\s+saudi arabia\b|saudi coast|\b(?:(?:al[- ]?)?jub(?:ai|ay)l|jaz[ai]n|yanbu|ras tanura)\b)",
     "oman": r"(?:(?:off|near|in|at)\s+oman\b|omani coast|\b(?:duqm|sohar|salalah)\b)",
     "iran": r"(?:(?:off|near|in|at)\s+iran\b|iranian coast|\b(?:bandar abbas|kharg island)\b)",
-    "hormuz": r"(?:(?:transit(?:s|ing|ed)?|cross(?:es|ing|ed)?|through|in|near|off|at|within|inside|transit of)\s+(?:the\s+)?(?:strait of )?hormuz|(?:strait of hormuz|hormuz strait)(?=:))\b",
+    "hormuz": r"(?:(?:transit(?:s|ing|ed)?|cross(?:es|ing|ed)?|through|in|near|off|at|within|inside|transit of|(?:east|west) of)\s+(?:the\s+)?(?:strait of )?hormuz|(?:strait of hormuz|hormuz strait)(?=:))\b",
     "yemen": r"(?:(?:off|near|in|at)\s+yemen\b|yemeni coast|\b(?:hodeidah|mukalla)\b)",
 }
 PLACE_PATTERNS = {name: re.compile(r"\b" + pattern, re.I) for name, pattern in PLACES.items()}
@@ -66,7 +66,8 @@ def summary_matches(headline, text, report_title=""):
         return True
     reported = incident_locations(report_title) if report_title else places
     # A conflict roundup can mention the ship only in passing, after an unrelated lead.
-    intro = re.split(r"[.!?](?:\s|$)|\b(?:following|after|amid|in the wake of)\b", text, 1, re.I)[0]
+    body_text = re.sub(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.(?=\s+\d{1,2}\b)", r"\1", text, flags=re.I)
+    intro = re.split(r"[.!?](?:\s|$)|\b(?:following|after|amid|in the wake of)\b", body_text, 1, re.I)[0]
     if not (VESSEL.search(intro) or re.search(r"\b(?:crews?|seafarers?|sailors?|ukmto|maritime|shipping)\b", intro, re.I)
             or locations(intro) & places):
         return False
