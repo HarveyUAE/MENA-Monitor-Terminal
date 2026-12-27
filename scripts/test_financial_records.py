@@ -168,3 +168,17 @@ def test_retry_after_and_transient_schedule_never_relabel_an_outage():
         assert retry_time(error, NOW) == NOW + timedelta(hours=hours)
         assert failure_code(error) == f"HTTP {code}"
     assert retry_time(URLError(SSLError("test")), NOW) == NOW + timedelta(hours=6)
+
+
+def test_certificate_error_without_verify_code_cannot_block_other_sources():
+    from ssl import SSLCertVerificationError
+    from urllib.error import URLError
+
+    def certificate_error(url):
+        if url == BH_FEED:
+            raise URLError(SSLCertVerificationError("missing trust"))
+        return fetch(url)
+
+    doc = collect({}, NOW, set(), certificate_error)
+    assert source(doc, "bh")["status"] == "unavailable"
+    assert source(doc, "ae-news")["status"] == "ok"

@@ -122,7 +122,8 @@ def failure_code(error):
         return f"HTTP {error.code}"
     reason = getattr(error, "reason", error)
     if isinstance(reason, ssl.SSLCertVerificationError):
-        return f"certificate validation {reason.verify_code}"
+        code = getattr(reason, "verify_code", None)
+        return f"certificate validation {code}" if type(code) is int else "certificate validation"
     return type(reason).__name__
 
 
