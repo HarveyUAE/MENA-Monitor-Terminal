@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T01:46:10Z",
+ "generated": "2026-12-27T02:01:08Z",
  "alerts": [
   {
-   "key": "3047a6db3c",
-   "eventId": "3047a6db3c",
-   "title": "Israeli protest against new government turns violent as Eisenkot warns against incitement",
+   "key": "7ee653da6f",
+   "eventId": "7ee653da6f",
+   "title": "Clashes erupt at anti-government protests in Israel",
    "theatre": "levant",
    "tag": "Politics",
    "countries": [
@@ -12,24 +12,25 @@
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press"
+     "Al Jazeera English",
+     "The Guardian"
     ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Single source"
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-27T00:00:00Z",
-   "updated": "2026-12-27T01:35:00Z",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMjUtS3hrMmkzZVNaWWRjNUFuX3YtN0U0QUxpaTZJMzJ5Mlh3VVhXRDYwZzBEekE4RnFpN1pWZGYtN1lrNW1GQk9sVmFHTWNXbWpCS3NpV1Y3bVlrWExQaHNoTkhVRzBmSmpLVzFXY2tHUkR4a0p0RzNxRUZQQ01QeWdRNGNoT0pBSnV3UEJiajB2MjhxZnhGN2xVR01lYjMx?oc=5"
+   "first": "2026-12-27T01:37:04Z",
+   "updated": "2026-12-27T01:52:53Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/clashes-erupt-at-anti-government-protests-in-israel?traffic_source=rss"
   },
   {
    "key": "00bf9c490d",
@@ -225,38 +226,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9yU3h5UVFFTEQ4WTA4NkVoS2JFcDgxTUxwemF6RWlFSS1PQVpVWHZ5WkJDM3RfcFZaWjcxUTVJVHpwalRkZzJGSHNwSEZjZ0MyLVRnbg?oc=5"
   },
   {
-   "key": "b2a73b21b7",
-   "eventId": "b2a73b21b7",
-   "title": "Live - Iraq on alert over Iran-backed militia threats, Israel targets Hezbollah military chief",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "LB"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-26T23:53:13Z",
-   "updated": "2026-12-27T00:00:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA2Rzg2Y2dnOU14UjhTVjNPWFpxcHlsNjRsaVJMdVI3OWJWMnQ2VnVSRlg1WGh3R0FVR1BNTVdZRGtVWUFRVUUwcUVZRG8wNUlTTXlMUTZXaVhvY2R0ZGc?oc=5"
-  },
-  {
    "key": "902df9e941",
    "eventId": "1545a67704",
    "title": "Israeli strikes on Gaza kill at least 11, including child",
@@ -424,24 +393,24 @@
     "KW",
     "IQ",
     "IR",
-    "US",
     "AE",
-    "BH"
+    "BH",
+    "JO"
    ],
    "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "IraqiNews",
      "Yemen Online"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 6,
+    "independentCount": 5,
     "reactions": 9,
     "label": "Claim, not confirmed"
    },
@@ -958,6 +927,34 @@
    "first": "2026-12-26T13:04:52Z",
    "updated": "2026-12-26T13:04:52Z",
    "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
+  },
+  {
+   "key": "497429ddad",
+   "eventId": "497429ddad",
+   "title": "Four Tankers Hit Mines near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-26T12:27:03Z",
+   "updated": "2026-12-26T12:27:03Z",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPR3JmWW9NVXZyeXY5RWtxbjhvQkZBNC1FRkxIVWdPbk4tNjNFVmtxeWN1eld2MFRfNmlIZ0dWb3hHR0N1ekdERzBTRDhtUk9zT01SUDIyV21xYWZWZ2ZfalFvZlpaNUs2RVQ1WTNDUm9sV3NQdktIbUR5QVBpbXJHVFBuLTFIeHRybGc?oc=5"
   }
  ]
 }
