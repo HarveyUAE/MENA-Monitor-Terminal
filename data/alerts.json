@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-27T06:46:20Z",
+ "generated": "2026-12-27T06:59:25Z",
  "alerts": [
+  {
+   "key": "9c70322fbc",
+   "eventId": "9c70322fbc",
+   "title": "Hezbollah suspends longest sit-in after Beirut airport halts flights",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The National"
+    ],
+    "outlets": 12,
+    "origins": 1,
+    "independentCount": 9,
+    "label": "Corroborated by 9 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T14:03:01Z",
+   "updated": "2026-12-27T06:55:51Z",
+   "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet?traffic_source=rss"
+  },
   {
    "key": "d982395e97",
    "eventId": "d982395e97",
@@ -14,24 +46,87 @@
    "severity": 3,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Times of Israel",
-     "Ynetnews"
+     "Arab News"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
    "first": "2026-12-27T06:40:05Z",
-   "updated": "2026-12-27T06:41:59Z",
+   "updated": "2026-12-27T06:52:42Z",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRi0xbW9BMS1makJTMUx3SEpmX1R0Ym1jcGw2OU1iSDFfUVpoc01ycXRUZFJOV1Rvd29zOThxQlF3VzlGZ3cwRU10akNLNmVRNWpYajBhd2M0ZG1PSUlzZnZWd0VaOXIxLTNLWmtiQ1gwaGhEWkZWR1ZqYkFHQzBsbTZocWNiWXlBQVFSQURWV0dDM1VpRVQ5ZXhUUWFmamJEVUpTWHB5SjZfcmM?oc=5"
+  },
+  {
+   "key": "a172b9a644",
+   "eventId": "a172b9a644",
+   "title": "Iran Army reports more tanker blasts in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T06:52:27Z",
+   "updated": "2026-12-27T06:52:27Z",
+   "url": "https://en.mehrnews.com/news/250390/Iran-Army-reports-more-tanker-blasts-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "00bf9c490d",
+   "eventId": "00bf9c490d",
+   "title": "Hezbollah's top military commander killed in Israeli air strike",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "IR",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 27,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "BBC News"
+    ],
+    "outlets": 31,
+    "origins": 2,
+    "independentCount": 23,
+    "label": "Corroborated by 23 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:27:58Z",
+   "updated": "2026-12-27T06:48:17Z",
+   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "899402147e",
@@ -64,40 +159,6 @@
    "first": "2026-12-27T06:40:33Z",
    "updated": "2026-12-27T06:40:33Z",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeHBDTEJmQXpxNGxQUkdDTmdHaDUzeVdXeVNqT3hrb0plTlRURUNWbnRwREI2dDRCN3h0a011NmI4alZlSmpnV2FoZEdVaW1nZEd5Vm52bEdiUGlLdEt6eFFZNGh2c19pdW8zSWNST0tYd1pfVERrWEU3Vjhuc1k4UjBXY0FZV2U2ejhMNG03LXdoMWNwTktid3JEeXpOYXoteGxYNjF2WWJSY3lheTNSeU5Dal90cHF4eHFHTXUtX0VLaU9xekl1T3V4dXRpUQ?oc=5"
-  },
-  {
-   "key": "00bf9c490d",
-   "eventId": "00bf9c490d",
-   "title": "Hezbollah's top military commander killed in Israeli air strike",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "IR",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 27,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "France 24"
-    ],
-    "outlets": 30,
-    "origins": 2,
-    "independentCount": 23,
-    "label": "Corroborated by 23 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-27T06:30:12Z",
-   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "1c13b51bea",
@@ -187,69 +248,6 @@
    "first": "2026-12-27T05:59:56Z",
    "updated": "2026-12-27T05:59:56Z",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbVBZREpGOXAzNUF5ZGs5MUpSdG1fS294ekYyVUNBejduazR0MFAzZTB6VTdFd0tLb2ZOTnQxVjBGREw1THBPLUpkZXUyYVFGSi1LOUhnM19QSTdMV3VITjN4SUdxVUFGTkJ3MFNBMlZaN0UxT2x1SVhIenBoVjV4OW9RaEhjM201S2lWcjVKVlYyM0NK0gGUAUFVX3lxTE1MUDkwNEk5RXA5LTA1ai1KOWNHR2U2QVVNRnlNSldKWGhNaWJndk1zOUNER3EzYnhweFVOSVltUmhjZG5xSVZLamlXY1lQV1R6S1pUbDZEck9rNzVILXl6U0lsOUV1QWVweUFjV3FrMkVESzY4Uml4SUY1ZW5TUGNhaDBaVHlza05uV2hZMHN3dWhPZ3M?oc=5"
-  },
-  {
-   "key": "f5d16b05b3",
-   "eventId": "f5d16b05b3",
-   "title": "Hezbollah says it will suspend Beirut airport road blockade today",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 10,
-    "origins": 1,
-    "speaker": "Hezbollah",
-    "independentCount": 8,
-    "label": "Attributed to Hezbollah, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T16:31:41Z",
-   "updated": "2026-12-27T05:57:42Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeUw1SUY1UkJfSlBFQUhzMDVIQVFDSVVVeUJOYlkxVVpFWXFjZktFTmU0LThJWldQOHBqMERWQVd5ejhwN2lYZ2phUWZxelJDdUdzM19iNzZ1RVJUdGs2SjJiM09UcE92WUJNZ3c1ak5JNWZBcHdsckhYR2tHVnNoWHVndWk1SHJMdS1SeE16V2VsZl9ET2M5SlR6eUxQTGJSeGlGbk9aOTIxeW1iai05Ug?oc=5"
-  },
-  {
-   "key": "c35c26ead4",
-   "eventId": "c35c26ead4",
-   "title": "Dozens of police wounded as Netanyahu-backed protests turn violent in Israel",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T05:55:47Z",
-   "updated": "2026-12-27T05:55:47Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/31-police-injured-as-netanyahu-backed-protests-turn-violent-in-israel/"
   },
   {
    "key": "f02dcfb0b6",
@@ -344,6 +342,36 @@
    "first": "2026-12-27T05:28:06Z",
    "updated": "2026-12-27T05:28:06Z",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
+  },
+  {
+   "key": "3f86b1742f",
+   "eventId": "3f86b1742f",
+   "title": "Beirut airport protests: At least 53 flights cancelled amid six-hour shutdown",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T05:19:42Z",
+   "updated": "2026-12-27T05:19:42Z",
+   "url": "https://www.thenationalnews.com/travel/2026/12/27/beirut-airport-protests-at-least-53-flights-cancelled-amid-six-hour-shutdown/"
   },
   {
    "key": "5086e2dca5",
@@ -924,37 +952,6 @@
    "first": "2026-12-26T13:30:06Z",
    "updated": "2026-12-26T17:35:09Z",
    "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
-  },
-  {
-   "key": "d36d626fbc",
-   "eventId": "d36d626fbc",
-   "title": "Attacks in Yemen and Saudi Arabia kill 10, injure 48",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T17:12:42Z",
-   "updated": "2026-12-26T17:12:42Z",
-   "url": "https://shafaq.com/en/Middle-East/Attacks-in-Yemen-and-Saudi-Arabia-kill-10-injure-48"
   }
  ]
 }
