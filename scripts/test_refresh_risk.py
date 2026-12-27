@@ -916,3 +916,78 @@ def test_no_uncited_small_move_on_undated_set():
     review["sets"]["iran"].update(cases={}, signposts=[], state={})
     with pytest.raises(risk.DraftError):
         risk.scenarios([["iran", scenario_set()]], review, NOW, {})
+
+
+def test_general_profile_hold_quarantines_shared_analysis_and_recovers():
+    held = "https://held.example/article"
+    safe = dict(title="Tankers off Fujairah", url="https://example.com/distinct")
+    prof = profile(sources=[dict(url=held), safe], triedAt=risk.iso(NOW), assessedAt=risk.iso(NOW),
+                   exposureEvidence={"hormuz": dict(status="cited", refs=[safe]),
+                                     "redsea": dict(status="carried", refs=[]),
+                                     "oilPrice": dict(status="cited", refs=[safe, dict(url=held)])})
+    doc = {"cols": {"profiles": [["AE", prof]]}}
+    assert apply_holds(doc, {held}) == 1
+    assert prof["review"]["withdrawalScope"] == "general"
+    assert prof["sources"] == [safe] and held not in json.dumps(doc)
+    assert not {"summary", "politics", "watch"}.intersection(prof)
+    assert prof["keyActors"] == [dict(name="MBZ", role="President")]
+    assert prof["whatMoves"] == [dict(driver="Fujairah", channel="oil", sensitivity="high")]
+    assert prof["economy"] == {"gdp2026": "n/a"}
+    assert prof["exposure"] == {"hormuz": "medium — old"}
+    assert prof["exposureEvidence"]["redsea"]["status"] == "withdrawn"
+    assert prof["exposureEvidence"]["oilPrice"]["status"] == "withdrawn"
+    assert risk.profile_due(prof, NOW)
+    assert not risk.update_profile(prof, reply(refs=[]), PROFILE_ROWS, NOW, "model")
+    assert not apply_holds(doc, {held}) and not apply_holds(doc, set())
+    assert "summary" not in prof
+    assert risk.update_profile(prof, reply(), PROFILE_ROWS, NOW, "model")
+    assert "withdrawalScope" not in prof["review"] and not risk.profile_due(prof, NOW)
+    assert prof["summary"].startswith("Tanker attacks")
+    assert "redsea" not in prof["exposure"] and "oilPrice" not in prof["exposure"]
+
+
+def test_profile_scope_survives_multiple_holds_and_legacy_profiles_fail_closed():
+    held = "https://held.example/article"
+    prof = profile(exposureEvidence={"redsea": dict(status="carried", refs=[dict(url=held)])})
+    doc = {"cols": {"profiles": [["AE", prof]]}}
+    assert apply_holds(doc, {held})
+    assert prof["review"]["withdrawalScope"] == "channels"
+    assert prof["summary"] == "Old desk text." and "redsea" not in prof["exposure"]
+    assert not apply_holds(doc, set())
+    assert apply_holds(doc, {"https://old.example"})
+    assert prof["review"]["withdrawalScope"] == "general" and "summary" not in prof
+    legacy = profile(review={"status": "Evidence withdrawn pending review"}, sources=[])
+    doc["cols"]["profiles"] = [["AE", legacy]]
+    assert apply_holds(doc, set())
+    assert legacy["review"]["withdrawalScope"] == "general"
+    assert "summary" not in legacy and not legacy["exposure"]
+    assert not apply_holds(doc, set())
+
+
+def test_refresh_never_passes_withdrawn_profile_analysis_to_model(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    path = tmp_path / "desk.json"
+    doc = json.loads(path.read_text())
+    doc["cols"]["profiles"] = [["AE", profile()]]
+    doc["cols"]["snapshot"][0][1]["levelsAssessedAt"] = risk.iso(NOW)
+    doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
+    doc["reviewMethods"] = dict.fromkeys(("regional", "countries"), risk.ANALYSIS_METHOD)
+    path.write_text(json.dumps(doc))
+    monkeypatch.setattr(risk, "country_reports", lambda *args: dict(AE=PROFILE_ROWS))
+    model = Mock(limited="")
+    model.complete.return_value = json.dumps(dict(profiles=dict(AE=reply()))), "gemini"
+    risk.refresh(tmp_path, model, NOW, {"https://old.example"})
+    prompt = model.complete.call_args.args[0]
+    assert not any(value in prompt for value in ("Old desk text", "Old politics", "Old why", "Old stance", "Old note"))
+    refreshed = dict(json.loads(path.read_text())["cols"]["profiles"])["AE"]
+    assert refreshed["summary"].startswith("Tanker attacks") and "withdrawalScope" not in refreshed["review"]
+
+
+def test_channel_hold_does_not_withdraw_unrelated_legacy_channel_on_recovery():
+    held = "https://held.example/channel"
+    prof = profile(assessedAt=risk.iso(NOW), exposureEvidence={"redsea": dict(status="carried", refs=[dict(url=held)])})
+    assert apply_holds({"cols": {"profiles": [["AE", prof]]}}, {held})
+    assert risk.update_profile(prof, reply(exposure={}), PROFILE_ROWS, NOW, "model")
+    assert prof["exposureEvidence"]["redsea"]["status"] == "withdrawn"
+    assert prof["exposureEvidence"]["hormuz"]["status"] == "carried"
+    assert prof["exposure"]["hormuz"] == "medium — old"

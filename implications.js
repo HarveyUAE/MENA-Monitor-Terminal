@@ -64,7 +64,10 @@
       // The live page may already hold a fresher scenario set than the file.
       const scen = {...pairs("scenarios"), ...(window.menaScenarioSnapshot?.() || {})};
       const calendar = [...(Array.isArray(cal?.items) ? cal.items : []), ...(Array.isArray(regional) ? regional : regional?.items || [])];
-      return {ok:Boolean(desk) || Object.keys(scen).length > 0, scen, profiles:pairs("profiles"), calendar, asOf:desk?.asOf};
+      const profiles = window.MenaCountryRisk?.profileViews?.(cols.profiles) ??
+        Object.fromEntries(Object.entries(pairs("profiles")).filter(([,p]) =>
+          p.review?.status !== "Evidence withdrawn pending review" && fresh(p.assessedAt ?? p.asOf, 30 * 24)));
+      return {ok:Boolean(desk) || Object.keys(scen).length > 0, scen, profiles, calendar, asOf:desk?.asOf};
     })();
     return deskPromise;
   };

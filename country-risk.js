@@ -142,7 +142,71 @@
     return {stamp,value:reason?null:value,reason:reason?"Paused · "+reason:""};
   }
 
-  const api={routeReading,validRelease,pauseReason,developments,dimensions,names,ceilings,band,label,round,score,change};
+  // Apply the same publication and evidence boundaries to every consumer of profile text.
+  function profileViews(rows,now=Date.now()){
+    const profiles={},seen=new Set();
+    const time=value=>{
+      if(typeof value!=="string")return NaN;
+      // Date-only profile labels refer to UTC days. Reject calendar rollover and unzoned times.
+      const label=/^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(value);
+      if(label){
+        const stamp=Date.parse(value+" UTC");
+        return new Date(stamp).getUTCDate()===Number(label[1])?stamp:NaN;
+      }
+      const iso=/^(\d{4}-\d\d-\d\d)(?:T\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d))?$/.exec(value);
+      if(!iso)return NaN;
+      const day=Date.parse(iso[1]);
+      return Number.isFinite(day)&&new Date(day).toISOString().slice(0,10)===iso[1]?Date.parse(value):NaN;
+    };
+    const recent=stamp=>stamp<=now&&now-stamp<30*864e5;
+    const trusted=ref=>{
+      try{
+        const u=new URL(ref.url);
+        return u.protocol==="https:"&&!u.username&&!u.password&&(!ref.publishedAt||time(ref.publishedAt)<=now);
+      }catch{return false}
+    };
+    for(const row of Array.isArray(rows)?rows:[]){
+      if(!Array.isArray(row))continue;
+      const [id,p]=row;
+      if(typeof id!=="string"||!/^[A-Z]{2}$/.test(id))continue;
+      if(seen.has(id)){delete profiles[id];continue}
+      seen.add(id);
+      if(!p||p.id!==id)continue;
+      const at=time(p.assessedAt??p.asOf);
+      const asOf=Number.isFinite(at)&&at<=now?new Date(at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):null;
+      const fixed={id,name:p.name,capital:p.capital,keywords:p.keywords,asOf};
+      if(!recent(at)){
+        const expired=at<=now;
+        profiles[id]={...fixed,profileNotice:expired?
+          "Profile analysis is at least 30 days old and has been withheld.":"Profile analysis unavailable because its assessment date is invalid or in the future."};
+        continue;
+      }
+      const withdrawn=p.review?.status==="Evidence withdrawn pending review";
+      const general=withdrawn&&p.review.withdrawalScope!=="channels";
+      const view=general?{...fixed,review:p.review,assessedAt:p.assessedAt,
+        profileNotice:"Profile analysis withdrawn pending review. Independently sourced exposure may still be shown."}:{...p,asOf};
+      if(withdrawn&&!general)view.profileNotice="Some exposure evidence was withdrawn. The rest of the profile remains available.";
+      if(p.exposure||p.exposureEvidence){
+        view.exposure={};view.exposureEvidence={};
+        for(const key of ["hormuz","redsea","oilPrice"]){
+          const ev=p.exposureEvidence?.[key];
+          const refs=Array.isArray(ev?.refs)&&ev.refs.every(trusted)?ev.refs:[];
+          const linked=["cited","carried"].includes(ev?.status)&&refs.length;
+          if(ev?.status==="withdrawn"||(general&&!linked)){
+            view.exposureEvidence[key]={status:"withdrawn",refs:[]};
+          }else if(ev&&(!recent(time(ev.basisAt))||!(ev.status==="carried"||linked))){
+            view.exposureEvidence[key]={status:"unavailable",refs:[]};
+          }else{
+            if(ev)view.exposureEvidence[key]={...ev,refs};
+            if(typeof p.exposure?.[key]==="string")view.exposure[key]=p.exposure[key];
+          }
+        }
+      }
+      profiles[id]=view;
+    }
+    return profiles;
+  }
+  const api={profileViews,routeReading,validRelease,pauseReason,developments,dimensions,names,ceilings,band,label,round,score,change};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else root.MenaCountryRisk=api;
 })(typeof window!=="undefined"?window:null);

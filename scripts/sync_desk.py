@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atomic_io import write_json  # noqa: E402
-from fetch_feeds import held_news_urls, mentions_held, news_url_allowed  # noqa: E402
+from fetch_feeds import held_news_urls, mentions_held, moderation_url, news_url_allowed  # noqa: E402
 from theatre_merge import retire  # noqa: E402
 
 MAIN_PATH = "data/desk.json"
@@ -271,13 +271,67 @@ def _hold_scenario(scen, holds):
     return removed
 
 
+PROFILE_WITHDRAWN = "Evidence withdrawn pending review"
+
+
+def clear_profile_analysis(prof):
+    """Clear the fields generated together from the review's shared evidence."""
+    for field in ("summary", "politics", "watch"):
+        prof.pop(field, None)
+    for field, detail in (("keyActors", "stance"), ("whatMoves", "why")):
+        for row in prof.get(field) or []:
+            if isinstance(row, dict):
+                row.pop(detail, None)
+    if isinstance(prof.get("economy"), dict):
+        prof["economy"].pop("notes", None)
+
+
+def apply_profile_holds(doc, holds):
+    """A shared citation can support any narrative field. Exposure has its own per-channel evidence."""
+    removed = 0
+    for _, prof in _rows(_cols(doc).get("profiles")):
+        review = prof.get("review") if isinstance(prof.get("review"), dict) else {}
+        # Older withdrawals did not identify which part of the profile lost support.
+        general = review.get("status") == PROFILE_WITHDRAWN and review.get("withdrawalScope") != "channels"
+        sources = prof.get("sources") or []
+        keep = [row for row in sources if not mentions_held(row, holds)]
+        lost = len(sources) - len(keep)
+        general = general or bool(lost)
+        exposure = prof.get("exposure") if isinstance(prof.get("exposure"), dict) else {}
+        evidence = prof.get("exposureEvidence") if isinstance(prof.get("exposureEvidence"), dict) else {}
+        changed = False
+        for key in sorted(set(exposure) | set(evidence)):
+            entry = evidence.get(key) if isinstance(evidence.get(key), dict) else {}
+            refs = entry.get("refs")
+            independent = (entry.get("status") in ("cited", "carried") and isinstance(refs, list) and refs
+                           and all(isinstance(r, dict) and moderation_url(r.get("url")) for r in refs))
+            if mentions_held(refs, holds) or (general and key in exposure and not independent):
+                exposure.pop(key, None)
+                evidence[key] = {"status": "withdrawn", "refs": []}
+                if entry.get("reviewedOn"):
+                    evidence[key]["reviewedOn"] = entry["reviewedOn"]
+                changed = True
+        if general:
+            before = deepcopy(prof)
+            clear_profile_analysis(prof)
+            changed |= before != prof or review.get("withdrawalScope") != "general"
+        if lost or changed:
+            prof["sources"] = keep
+            prof["exposureEvidence"] = evidence
+            prof["review"] = {**review, "status": PROFILE_WITHDRAWN,
+                              "withdrawalScope": "general" if general else "channels"}
+            prof.pop("triedAt", None)  # the previous attempt predated the withdrawal
+            removed += lost or 1
+    return removed
+
+
 def apply_holds(doc, holds):
     """Remove rows that cite a held URL from the desk before it is published.
 
     News, research and regulatory-wire rows are dropped one by one. A brief or deep dive that cites a held
     URL anywhere is withheld whole, because its text may be built on the held story. Returns the rows removed.
     """
-    removed = 0
+    removed = apply_profile_holds(doc, holds)
     cols = _cols(doc)
     if not holds:
         return removed
@@ -337,28 +391,6 @@ def apply_holds(doc, holds):
                 point["evidenceWithdrawn"] = True
                 point["criteria"] = [f for f in facts if not mentions_held(f, holds)]
                 removed += len(facts) - len(point["criteria"])
-    for _, prof in _rows(cols.get("profiles")):
-        sources = prof.get("sources") or []
-        keep = [row for row in sources if not mentions_held(row, holds)]
-        lost = len(sources) - len(keep)
-        # Carried evidence may no longer appear among this review's general sources.
-        # Before per-channel citations, an affected profile cannot isolate the linked judgments.
-        exposure = prof.get("exposure") if isinstance(prof.get("exposure"), dict) else {}
-        evidence = prof.get("exposureEvidence") if isinstance(prof.get("exposureEvidence"), dict) else {}
-        affected = False
-        for key in set(exposure) | set(evidence):
-            entry = evidence.get(key) if isinstance(evidence.get(key), dict) else {}
-            if mentions_held(entry.get("refs"), holds) or (lost and not entry and key in exposure):
-                exposure.pop(key, None)
-                evidence[key] = {"status": "withdrawn", "refs": []}
-                if entry.get("reviewedOn"):
-                    evidence[key]["reviewedOn"] = entry["reviewedOn"]
-                affected = True
-        if lost or affected:
-            prof["sources"] = keep
-            prof["exposureEvidence"] = evidence
-            prof["review"] = {**(prof.get("review") or {}), "status": "Evidence withdrawn pending review"}
-            removed += lost or 1
     for _, ctx in _rows(cols.get("context")):
         for th in (ctx.get("theatres") or {}).values() if isinstance(ctx.get("theatres"), dict) else ():
             views = th.get("disagree") if isinstance(th, dict) else None
@@ -498,7 +530,7 @@ def enforce_holds_on_main(holds):
         cur = json.load(source)
     if not isinstance(cur, dict):
         return 0
-    removed = apply_holds(cur, holds) if holds else 0
+    removed = apply_holds(cur, holds)
     moved = archive_old_briefs(cur, holds)
     if removed or moved:
         write_json(MAIN_PATH, cur, separators=(",", ":"), newline=False)

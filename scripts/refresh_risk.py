@@ -18,7 +18,8 @@ from fetch_feeds import (load_gazetteer, mentions_held, held_news_urls, moderati
                          severity_of, sports_feature, tag_geo)
 from scenario_shadow import MATERIAL, MAX_STEP, evidence_for, resolution_rules, review_ref, signpost_direction
 from theatre_merge import retire
-from sync_desk import PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _parse_ts, record_level_history, stamp_level_changes
+from sync_desk import (PROFILE_WITHDRAWN, PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _parse_ts,
+                       apply_profile_holds, clear_profile_analysis, record_level_history, stamp_level_changes)
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 COUNTRIES = SCORE_COUNTRIES
@@ -328,6 +329,9 @@ def dimension_match(dim, row, reason, country):
     return bool(terms.search(text) and terms.search(reason))
 
 
+LIMITED_COUNTRY_NOTE = "Limited new evidence. See the dated basis for each dimension."
+
+
 def update_country(card, opinion, rows, prior_date, review_day=None):
     if not isinstance(opinion, dict) or not isinstance(opinion.get("changes"), dict):
         raise DraftError("Incomplete country response")
@@ -401,7 +405,7 @@ def update_country(card, opinion, rows, prior_date, review_day=None):
     if not refs:
         card["confidence"] = "low"
     card["note"] = (note if refs and levels.grounded(note, refs) else
-                    "Limited new evidence. See the dated basis for each dimension.")
+                    LIMITED_COUNTRY_NOTE)
     card["revisedDimensions"] = changed
     return bool(refs)
 
@@ -411,9 +415,10 @@ def score_baseline(cards):
 
 
 def country_draft_valid(kept, schema, reports, now):
-    """A resumed batch must still have all its cited sources in the same country's live selection."""
+    """Recheck a partial review against both the live selection and published historical evidence."""
     if (not isinstance(kept, dict) or kept.get("schema") != schema
-            or not isinstance(kept.get("cards"), dict) or not isinstance(kept.get("used"), list)):
+            or not isinstance(kept.get("cards"), dict) or not isinstance(kept.get("used"), list)
+            or any(not isinstance(model, str) or not model.strip() for model in kept["used"])):
         return False
     stamp = parse_time(kept.get("startedAt"))
     if not stamp or not timedelta(0) <= now - stamp <= DRAFT_AGE:
@@ -422,23 +427,67 @@ def country_draft_valid(kept, schema, reports, now):
         if not isinstance(item, dict) or not isinstance(item.get("card"), dict):
             return False
         card = item["card"]
-        if (key not in COUNTRIES or card.get("id") != key or not isinstance(card.get("dimensionEvidence"), dict)
-                or set(card["dimensionEvidence"]) != set(DIMS)):
+        baseline = schema.get("carry", {}).get(key)
+        if (key not in COUNTRIES or not baseline or card.get("id") != key
+                or any(not isinstance(card.get(field, {}), dict) for field in ("src", "why", "basisDates", "dimensionEvidence"))
+                or set(card.get("dimensionEvidence", {})) != set(DIMS)):
             return False
-        available = [source(r) for r in reports[key]]
-        if not isinstance(card.get("reviewSources"), list) or any(ref not in available for ref in card["reviewSources"]):
+        available = [(source(r), r) for r in reports.get(key, [])]
+        refs = card.get("reviewSources")
+        if not isinstance(refs, list) or any(not any(ref == src for src, _ in available) for ref in refs):
+            return False
+        note = card.get("note")
+        selected = [row for src, row in available if src in refs]
+        if (not isinstance(note, str) or not note.strip() or len(note) > 400
+                or (note != LIMITED_COUNTRY_NOTE and (not selected or not levels.grounded(note, selected)))
+                or any(card.get(field) != value for field, value in baseline["fixed"].items())):
             return False
         count = 0
+        revised, restated = set(), set()
         for dim in DIMS:
             prior = schema["prior"][key][dim]
             entry = card["dimensionEvidence"][dim]
-            if (not isinstance(entry, dict) or type(card.get(dim)) is not int or not 1 <= card[dim] <= 10 or abs(prior - card[dim]) > 1
-                    or entry.get("before") != prior or entry.get("after") != card[dim]
-                    or (prior != card[dim] and entry.get("status") != "cited")
-                    or (entry.get("status") == "cited" and entry.get("lastSource") not in card["reviewSources"])):
+            if (not isinstance(entry, dict) or type(card.get(dim)) is not int or not 1 <= card[dim] <= 10
+                    or abs(prior - card[dim]) > 1 or type(entry.get("before")) is not int
+                    or type(entry.get("after")) is not int or entry["before"] != prior or entry["after"] != card[dim]):
                 return False
-            count += entry.get("status") == "cited"
-        if card.get("evidenceCoverage") != {"cited": count, "total": len(DIMS)}:
+            historical = dict(baseline["evidence"][dim], before=prior, after=prior)
+            status = entry.get("status")
+            reason = card.get("why", {}).get(dim)
+            url = card.get("src", {}).get(dim)
+            basis = card.get("basisDates", {}).get(dim)
+            if status in ("carried", "withdrawn"):
+                if (entry != historical or reason != baseline["why"].get(dim)
+                        or url != baseline["src"].get(dim) or basis != baseline["basis"].get(dim)
+                        or (status == "withdrawn" and (url or entry.get("lastSource") or entry.get("supportedOn")))):
+                    return False
+                continue
+            reviewed = parse_time(entry.get("reviewedOn"))
+            if (not reviewed or entry["reviewedOn"] != iso(reviewed)[:10]
+                    or not iso(stamp)[:10] <= entry["reviewedOn"] <= iso(now)[:10]
+                    or not isinstance(reason, str) or not reason.strip()):
+                return False
+            if status == "uncited":
+                historical.update(status="uncited", reviewedOn=entry["reviewedOn"])
+                if (entry != historical or url or basis != (entry.get("supportedOn") or entry["reviewedOn"])
+                        or not levels.grounded(reason, [])):
+                    return False
+            elif status == "cited":
+                ref = entry.get("lastSource")
+                row = next((r for src, r in available if src == ref), None)
+                if (not row or ref not in refs or not url or url != row["url"]
+                        or entry.get("supportedOn") != row["publishedAt"][:10] or basis != entry["supportedOn"]
+                        or entry["supportedOn"] > entry["reviewedOn"]
+                        or not dimension_match(dim, row, reason, key) or not levels.grounded(reason, [row])):
+                    return False
+                count += 1
+            else:
+                return False
+            (revised if card[dim] != prior else restated).add(dim)
+        if (card.get("evidenceCoverage") != {"cited": count, "total": len(DIMS)}
+                or any(not isinstance(card.get(field), list) or len(card[field]) != len(expected)
+                       or any(dim not in card[field] for dim in expected)
+                       for field, expected in (("revisedDimensions", revised), ("restatedDimensions", restated)))):
             return False
     return True
 
@@ -458,7 +507,12 @@ def countries(old, reports, models, now, kept=None, selection=None):
             or any(type(c.get(d)) is not int or not 1 <= c[d] <= 10 for c in cards for d in DIMS)):
         raise DraftError("Invalid country score schema")
     schema = dict(method=SCORE_SELECTION, asOf=old["asOf"], weights=weights, prior=score_baseline(cards),
-                  anchors=out["anchors"])
+                  anchors=out["anchors"],
+                  carry={c["id"]: dict(fixed={field: deepcopy(c.get(field)) for field in ("name", "up", "down", "evidenceGrade")},
+                                       evidence=dimension_evidence(c), why=deepcopy(c.get("why") or {}),
+                                       src=deepcopy(c.get("src") or {}),
+                                       basis=deepcopy(c.get("basisDates", dict.fromkeys(DIMS, old["asOf"]))))
+                         for c in cards})
     kept = deepcopy(kept) if country_draft_valid(kept, schema, reports, now) else {
         "schema": schema, "asOf": old["asOf"], "startedAt": iso(now), "cards": {}, "used": []}
     done, used = kept["cards"], kept["used"]
@@ -751,7 +805,8 @@ def profile_exposures(prof, opinion, refs, now):
     links = opinion.get("exposureRefs") if isinstance(opinion.get("exposureRefs"), dict) else {}
     prior = prof.get("exposure") if isinstance(prof.get("exposure"), dict) else {}
     evidence = prof.get("exposureEvidence") if isinstance(prof.get("exposureEvidence"), dict) else {}
-    withdrawn = (prof.get("review") or {}).get("status") == "Evidence withdrawn pending review"
+    review = prof.get("review") or {}
+    withdrawn = review.get("status") == PROFILE_WITHDRAWN and review.get("withdrawalScope") != "channels"
     values, provenance = {}, {}
     for key, labels in EXPOSURE_WORDS.items():
         old = evidence.get(key) if isinstance(evidence.get(key), dict) else {}
@@ -795,17 +850,9 @@ def update_profile(prof, opinion, rows, now, model):
     summary = tidy(opinion.get("summary"), 520)
     if not (refs and ok(summary)):
         return False
+    clear_profile_analysis(prof)
     prof["summary"] = summary
-    # Fields the review does not restate are cleared rather than left with older analysis.
-    for field in ("politics", "watch"):
-        prof.pop(field, None)
     profile_exposures(prof, opinion, refs, now)
-    for row in prof.get("keyActors") or []:
-        row.pop("stance", None)
-    for row in prof.get("whatMoves") or []:
-        row.pop("why", None)
-    if isinstance(prof.get("economy"), dict):
-        prof["economy"].pop("notes", None)
     politics = tidy(opinion.get("politics"), 220)
     if ok(politics):
         prof["politics"] = politics
@@ -835,7 +882,7 @@ def profile_due(prof, now):
     that produced nothing usable."""
     done, tried = _parse_ts(prof.get("assessedAt")), _parse_ts(prof.get("triedAt"))
     current = done and done <= now and now - done < PROFILE_INTERVAL and prof.get("method") == PROFILE_METHOD
-    withdrawn = (prof.get("review") or {}).get("status") == "Evidence withdrawn pending review"
+    withdrawn = (prof.get("review") or {}).get("status") == PROFILE_WITHDRAWN
     return (withdrawn or not current) and not (tried and tried <= now and now - tried < PROFILE_RETRY)
 
 
@@ -1490,6 +1537,9 @@ def refresh(data, models, now, holds):
         return json.loads((data / (name + ".json")).read_text())
 
     doc, feed = retire(read("desk")), read("feed")
+    # Never let a model carry withdrawn prose forward as prior analysis.
+    if apply_profile_holds(doc, holds):
+        write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
     checked = parse_time(feed.get("lastSuccessfulCheck"))
     if feed.get("curatedOnly") or not checked or not now-timedelta(minutes=90) <= checked <= now:
         raise DraftError("Held or stale evidence. Keeping prior release.")
