@@ -1992,7 +1992,9 @@ GCC_RANK_FACTOR = 1.15
 # The terminal's readers follow what moves Gulf and MENA risk and markets: deal teams, risk analysts, energy and
 # shipping desks. An event is "material" for them when it is one of the kinds below and is well sourced. Material
 # events rank higher on Today and are listed in "What changed". Like the GCC nudge, this never admits an item.
-STALE_STEP = 12    # hours: the most a story loses, on top of its age, for reports that add nothing (build_events)
+NO_STEP_HOURS = 12
+# Most credit goes to the second independent origin. Five or more cannot double a story’s weight.
+ORIGIN_FACTORS = (1.0, 1.0, 1.25, 1.33, 1.37, 1.40)
 MATERIAL_RANK_FACTOR = 1.3
 # Rate decisions that move Gulf funding costs: GCC banks, the Fed (the anchor for the pegs) and the larger regional banks.
 RATE_SUBJECTS = GCC_STATES | {"US", "EG", "JO", "TR", "IL", "MA"}
@@ -2938,7 +2940,7 @@ def mark_roles(lead, members):
 
 
 def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
-    """Top clusters by rank = severity x source diversity x freshness (newest report and last development) x best grade."""
+    """Top clusters by rank = severity x source diversity x freshness of last development x best grade."""
     gn = " (via Google News)"
     events = []
     clusters_by_key = {}
@@ -2968,7 +2970,7 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             if s and s not in sources:
                 sources.append(s)
         # Severity comes from credible reporting: a partisan, state, commentary or secondary aggregator headline cannot set it alone.
-        credible = [m for m in members if m.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(m)] or members
+        credible = [m for m in carrying if independent_report(m)] or carrying
         sev = max(int(m.get("severity") or 1) for m in credible)
         non_attack_accident = (
             not any(ATTACK_CONTEXT.search(m.get("title", "")) for m in members)
@@ -2991,19 +2993,20 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         independent = independent_sources([m for m in sorted(carrying, key=grade_rank) if independent_report(m)])
         diversity = len(independent)
         weight = sev
+        # Reports can add corroboration without moving the event clock. A correction,
+        # denial or new consequence advances it through the same detector as the timeline.
+        step = last_step(members, lead.get("title", ""))
+        fact_h = max(0, (now - step["_ts"]).total_seconds() / 3600)
+        if all(map(key_events.skipped, members)):
+            fact_h += NO_STEP_HOURS
         if profile and c["identity"]:
             origins = set(independent_sources(eligible))
             diversity = max(min(4, len(origins - {""})), diversity if len(members) > len(profiled) else 0)
-            if diversity >= 2 and age_h < 18:
+            if diversity >= 2 and fact_h < 18:
                 floor = 4 if profile["stage"] == "reported-result" else 3.5
                 weight = max(weight, floor if profile["type"] != "rate-decision" else floor - 1)
-        # Freshness is halfway between the newest report and the last thing that happened. By the newest report alone, a story that
-        # outlets only repeat stays on top; by the last event alone, any lone new article passes a story everyone is covering. The
-        # gap counts for at most STALE_STEP hours, because the detector misses some steps. An article with no news in it gets it all.
-        step = last_step(members, lead.get("title", ""))
-        gap_h = (last - step["_ts"]).total_seconds() / 3600 if not all(map(key_events.skipped, members)) else STALE_STEP
-        fact_h = age_h + min(max(gap_h, 0), STALE_STEP)
-        score = weight * (1 + 0.5 * math.log2(min(5, diversity or 1))) * (0.5 ** ((age_h + fact_h) / 48)) * grade_factor
+        support = ORIGIN_FACTORS[min(diversity, len(ORIGIN_FACTORS) - 1)]
+        score = weight * support * (0.5 ** (fact_h / 24)) * grade_factor
         if not eligible_leads:
             score *= 0.35
         tally = lambda f: [k for k, _ in sorted(
@@ -3014,9 +3017,17 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         entities = tally("entities")[:MAX_ENTITIES]
         theatre = (tally("theatre") or [lead.get("theatre") or "gulf"])[0]
         tag_ = "Humanitarian" if non_attack_accident else (tally("tag") or [lead.get("tag") or ""])[0]
-        material = material_kind(members, countries, theatre, tag_, sev, profile, lead=lead)
+        # Keep every country for discovery. A secondary mention in a single
+        # roundup must not turn an attack elsewhere into direct Gulf exposure.
+        ranked_countries = countries
+        if tag_ == "Conflict" and theatre not in {"gulf", "hormuz"}:
+            ranked_countries = [code for code in countries if code not in GCC_STATES
+                                or code in (lead.get("countries") or [])
+                                or len(independent_sources([m for m in carrying if independent_report(m)
+                                                            and code in (m.get("countries") or [])])) >= 2]
+        material = material_kind(carrying, ranked_countries, theatre, tag_, sev, profile, lead=lead)
         assigned = any(m.get("theatreAssigned", True) for m in members)
-        exposure = exposure_of(countries, theatre, tag_, assigned, lead.get("title", ""))
+        exposure = exposure_of(ranked_countries, theatre, tag_, assigned, lead.get("title", ""))
         # Rate decisions are official and checkable, so a C grade local report is enough for them.
         if material and not (best <= (2 if material == "rate-decision" else 1) or diversity >= 2):
             material = None
@@ -3053,7 +3064,6 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "items": [m["url"] for m in members][:20],
             "timeline": [{"t": m["t"], "source": m.get("source", "").replace(gn, ""), "grade": m.get("grade") or "C3",
                           "title": m.get("title", ""), "url": m.get("url", "")} for m in timeline],
-            "score": round(score, 3),
             "exposure": exposure,
             "evidence": evidence_of(carrying, lead, len(families)),
         }
@@ -3074,13 +3084,16 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             if evidence["status"] == "confirmed" and (len(independent) < 2 or not eligible_leads
                     or lead.get("label") in {"state", "partisan", "analysis"}):
                 evidence["status"] = "reported"
+        # Multiple accounts of the same assertion do not establish the outcome.
+        # Keep early reports competitive and leave the evidence label untouched.
+        event["score"] = round(score * (1 if evidence["status"] == "confirmed" else 0.85), 3)
         if profile and profile.get("stage") == "reported-result" and event["evidence"]["status"] == "confirmed":
             # The tracked development is what the reports establish: the vote or decision result itself.
             event["evidence"]["claim"] = "result"
         if material:
             event["material"] = {"kind": material, "label": MATERIAL_KINDS[material],
-                                 "gulf": touches_gulf(material, countries, theatre, profile) and (assigned or bool(
-                                     GCC_STATES.intersection(countries)) or material == "rate-decision")}
+                                 "gulf": touches_gulf(material, ranked_countries, theatre, profile) and (assigned or bool(
+                                     GCC_STATES.intersection(ranked_countries)) or material == "rate-decision")}
         if profile:
             event["development"] = {**profile, "title": TITLES[profile["type"]]}
             clusters_by_key[event["key"]] = members

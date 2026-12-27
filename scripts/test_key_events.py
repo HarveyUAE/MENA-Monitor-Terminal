@@ -276,7 +276,9 @@ def test_a_story_that_is_only_repeated_sinks():
     day = story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra"], [20, 2], "gulf", "c")
     older = story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra"], [60, 2], "gulf", "d")
     a, b = (F.build_events([c], now)[0] for c in (day, older))
-    assert a["score"] == b["score"], "the penalty stops at twelve hours, because a step can be missed"
+    assert a["score"] > 2 * b["score"], "a two-day-old event cannot regain its rank from a repeat"
+    later = story(["Oil tanker attacked off Basra", "Tanker attacked off Iraq's Basra"], [20, 1], "gulf", "j")
+    assert F.build_events([later], now)[0]["score"] == a["score"]
     feature, report = (F.build_events([story([t], [5], "gulf", k)], now)[0] for t, k in (("The 12 hours of terror on a tanker off Basra", "e"), ("Oil tanker attacked off Basra", "f")))
     assert feature["score"] < report["score"], "an article with no news in it is not fresh news"
 
@@ -311,3 +313,32 @@ def test_distinct_targets_do_not_refresh_or_corroborate_a_claim():
     assert "claimed" not in K.steps("Iran claims US base attack killed 2 people")
     assert "claimed" not in K.steps("Police probe claims US base attack in Kuwait")
     assert "claimed" in K.steps(first)
+
+
+def test_early_consequences_can_outrank_volume_and_secondary_mentions():
+    now = datetime(2026, 12, 21, tzinfo=timezone.utc)
+
+    def ranked(count, severity, gulf=()):
+        accounts = ["Residents describe the evacuation", "Officials report building damage",
+                    "Classes cancelled", "Rescue teams arrive", "Local authorities close roads",
+                    "Families take shelter", "Hospital treats survivors", "Debris blocks access"]
+        members = [{"title": "Drone strike hits Taiz school", "summary": accounts[i], "_ts": now, "t": now.isoformat(),
+                    "url": f"https://report{i}.example/story", "source": f"Publisher {i}", "label": "wire",
+                    "grade": "B2", "severity": severity, "theatre": "redsea", "tag": "Conflict",
+                    "eventKey": "school", "countries": ["YE", "SA"] if i in gulf else ["YE"]}
+                   for i in range(count)]
+        return F.build_events([{"members": members, "identity": None}], now)[0]
+
+    early, covered = ranked(1, 5), ranked(5, 3)
+    assert early["evidence"]["status"] == "reported"
+    assert covered["evidence"]["independentCount"] == 5
+    assert early["score"] > covered["score"] == ranked(8, 3)["score"]
+    incidental = ranked(5, 3, (4,))
+    assert "SA" in incidental["countries"] and incidental["score"] == covered["score"]
+    assert ranked(5, 3, (3, 4))["material"]["kind"] == "gcc-security"
+
+
+def test_slim_news_preserves_the_event_clock():
+    at = "2026-12-21T00:00:00Z"
+    doc = N.compact_index({"events": [{"key": "a", "newFactAt": at}], "items": ["x" * N.INDEX_BUDGET]})
+    assert doc["details"] == "feed.json" and doc["events"][0]["newFactAt"] == at

@@ -8,9 +8,6 @@ import vm from "node:vm";
 
 const MODULES = ["english-coverage.js", "wire-clusters.js", "story-card.js", "story-model.js", "briefings.js", "events.js"];
 export const LIMIT = 8;          // G60_LIMIT in index.html
-const WINDOW = 36 * 3600e3;      // the same 36 hours and severity 3 as g60Rows() in index.html
-const MIN_SEVERITY = 3;
-
 /** The browser modules in a sandbox that has no page, network or file access. */
 export function modules(read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8")) {
   const window = {};
@@ -38,11 +35,9 @@ export function topTexts(desk, aiBrief, taxonomy, now = Date.now()) {
 
 export function topStories(feed, site = modules(), now = Date.now()) {
   const { MenaEvents: events, MenaStoryCard: card } = site;
-  const recent = events.gulfFirst(events.rowsFrom(feed).rows)
-    .filter(row => now - Date.parse(row.last) < WINDOW && Number(row.severity || 0) >= MIN_SEVERITY);
-  const rows = events.distinctRows(events.freshLead(recent, now), LIMIT, { incidents: true }).map(row => ({
+  const rows = events.todayRows(feed, LIMIT, now).map(row => ({
     id: String(row.eventId || row.key), title: row.title, href: events.coverageHref(row) || "#wires",
-    theatre: row.origin || row.theatre || "", first: row.first || row.last, last: row.last,
+    theatre: row.origin || row.theatre || "", first: row.first || row.last, last: row.newFactAt || row.last,
     confirmed: card.normalizeEvidence(row.evidence)?.status === "confirmed",
   }));
   return { version: 1, lastSuccessfulCheck: feed.lastSuccessfulCheck || "", rows };

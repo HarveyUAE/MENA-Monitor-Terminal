@@ -97,6 +97,8 @@ try {
     const titles=['Election results in Morocco','Cairo budget talks','Reconstruction begins in Sudan',
       'Trial over 2020 Beirut port blast','Container freight costs rise on Asia routes'];
     const events=titles.map((title,i)=>({key:'fixture'+i,items:['https://example.org/story-'+i],title,theatre:'gulf',last:now,tag:i>2?'Shipping':'Politics',severity:1}));
+    events.splice(4,0,{...events[4],key:"repeated",title:"Freight prices in Asia repeated",
+      newFactAt:new Date(Date.now()-48*36e5).toISOString()});
     const original=MenaEvents.latest;
     MenaEvents.latest=()=>events;
     try{

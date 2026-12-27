@@ -177,7 +177,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         list.dataset.checked=top.lastSuccessfulCheck;
         top.rows.forEach(function(row,i){
           var min=(now-Date.parse(row.last))/6e4;
-          if(!row.title||!/^#(event\/|wires)/.test(row.href||"")||!(min<2160))return;
+          if(min<0||!row.title||!/^#(event\/|wires)/.test(row.href||"")||!(min<2160))return;
           var li=add("li","g60-dev is-early"+(i?" is-compact":""),"",rows);li.dataset.eventId=row.id; // focus stays on the story when the full row replaces it
           var link=add("a","g60-t",row.title,add("h3","g60-head","",li));link.setAttribute("href",row.href);
           var age=add("time","g60-age",ago(row.last),li);
@@ -1097,7 +1097,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=953fc9aa" as="script">
-<link rel="preload" href="events.js?v=087c8e09" as="script">
+<link rel="preload" href="events.js?v=56a83ea5" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
 <link rel="preload" href="exposure.js?v=155121c4" as="script">
@@ -1114,9 +1114,9 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c36622bf" as="script">
-<link rel="preload" href="news-state.js?v=decab5e1" as="script">
+<link rel="preload" href="news-state.js?v=5b7ace93" as="script">
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
-<link rel="preload" href="news-view.js?v=c71e4f8d" as="script">
+<link rel="preload" href="news-view.js?v=62677543" as="script">
 <link rel="preload" href="story-reader.js?v=22c25742" as="script">
 <link rel="preload" href="briefings.js?v=83f41a61" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
@@ -1157,7 +1157,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
-<script src="events.js?v=087c8e09" defer onerror="this.remove()"></script>
+<script src="events.js?v=56a83ea5" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=155121c4" defer onerror="this.remove()"></script>
@@ -1174,9 +1174,9 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c36622bf"></script>
-<script src="news-state.js?v=decab5e1"></script>
+<script src="news-state.js?v=5b7ace93"></script>
 <script src="news-coverage.js?v=d2054310"></script>
-<script src="news-view.js?v=c71e4f8d"></script>
+<script src="news-view.js?v=62677543"></script>
 <script src="story-reader.js?v=22c25742"></script>
 <script src="briefings.js?v=83f41a61"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
@@ -3038,9 +3038,13 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   $("scState").innerHTML=s.currentState?stateHtml(s.currentState)+stateSourcesHtml(s):"";$("scState").hidden=!s.currentState;renderScShipping();
   // A redraw must not close what the reader opened, nor open the same place in another set of cases.
   const parts=()=>[...$("scCases").children].flatMap((card,n)=>[...card.querySelectorAll("details")].map((d,m)=>[scenSel+"|"+cs[n]?.id+"|"+m,d]));
+  const focusedCase=document.activeElement?.closest("#scCases .case-triggers > summary")?.closest("[data-case-key]")?.dataset.caseKey;
   const opened=new Set([...$("scCases").querySelectorAll("details[open]")].map(d=>d.dataset.part));
   $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts);return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(scenarioHistory(s),c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(String(s.resolution?.criteria?.[c.id]||c.threshold).replace(/^Neither of the above, and /,"If neither escalation nor settlement applies, "))}</p>`:""}${caseEvidence(s,c)}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<b>Evidence and watch points</b>${(()=>{const row=signpostRow;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   for(const [key,d] of parts()){d.dataset.part=key;d.open=opened.has(key)}
+  // A feed refresh between focus and Enter must leave the same case in control.
+  if(focusedCase) [...$("scCases").children].find(card=>card.dataset.caseKey===focusedCase)
+    ?.querySelector(".case-triggers > summary")?.focus({preventScroll:true});
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
   $("impact").innerHTML=imp.length?`<thead><tr><th>Exposure</th>${imp.map(c=>`<th class="cs" style="--c:${caseC(c)}">${esc(c.name)} · ${wep(c.prob)}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td><b>${esc(k)}</b></td>${imp.map(c=>`<td data-label="${esc(c.name)}">${esc(c.impact[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No impact notes yet.</td></tr></tbody>`;
@@ -4987,7 +4991,9 @@ function renderTodayLead(){
   if(!source?.ready()&&!news.length)return;
   const cutoff=reviewedAt||now.getTime()-DAY_MS;
   $("roundupScope").textContent="Ranked stories beyond the briefing and change log · "+(reviewedAt?"Updated since "+gulfTime(cutoff):"Updated in the last 24h");
-  const fresh=source?.latest().filter(row=>Date.parse(row.last)>=cutoff&&Date.parse(row.last)<=+now&&source.coverageHref(row))||[];
+  // Use the same step clock for the secondary roundup and the shipping story.
+  const updatedAt=row=>"newFactAt" in row?row.newFactAt:row.last;
+  const fresh=source?.latest().filter(row=>row.digestEligible!==false&&Date.parse(updatedAt(row))>=cutoff&&Date.parse(updatedAt(row))<=+now&&source.coverageHref(row))||[];
   const candidates=source?.gulfFirst?source.gulfFirst(fresh):fresh;
 
   const fallback=(!source||source.failed())&&news.length?overviewEvents(wireEvents(),+now).map(({lead,items})=>({
@@ -5007,13 +5013,13 @@ function renderTodayLead(){
   // shipping report only when it adds coverage beyond the other Today lists.
   // A port mention alone can describe an unrelated court or political story.
   const transit=/\b(?:freight|shipping|container(?:s|ship|ships)?|cargo|vessels?|tankers?|ships?|bulk carriers?|blockade|port closures?|suez canal|transit fees?)\b/i;
-  const shipping=remaining.find(row=>row.tag==="Shipping" && transit.test(row.title) && Date.parse(row.last)>=+now-DAY_MS &&
+  const shipping=remaining.find(row=>row.tag==="Shipping" && transit.test(row.title) && Date.parse(updatedAt(row))>=+now-DAY_MS &&
     !leadRows.some(lead=>source?.sameIncident?source.sameIncident(lead,row):lead.key===row.key));
   const freight=$("freightStory");
   freight.hidden=!shipping;
   if(shipping){
     const report=shipping.report||source?.leadReport(shipping);
-    const html=`<span>Shipping news · ${esc(report?.source||shipping.sources?.[0]||"Source unavailable")} · ${esc(fmtAgo(shipping.last))}</span>
+    const html=`<span>Shipping news · ${esc(report?.source||shipping.sources?.[0]||"Source unavailable")} · ${esc(fmtAgo(updatedAt(shipping)))}</span>
       <a href="${esc(shipping.href||source.coverageHref(shipping))}">${esc(shipping.title)}</a>`;
     if(freight.dataset.html!==html){freight.innerHTML=html;freight.dataset.html=html}
   }
@@ -5031,7 +5037,7 @@ function renderTodayLead(){
     const published=report?.t||row.last;
     const n=Number(row.size)||1;
     const topic=fact?.scope||(row.tag==="Sanctions"&&row.theatre==="gulf"?"sanctions":row.theatre);
-    const time=row.first?whenTag(row.first,row.last):`<time datetime="${esc(published)}" title="${esc("First reported "+gulfTime(Date.parse(published)))}">First reported ${esc(fmtAgo(published))}</time>`;
+    const time=row.first?whenTag(row.first,updatedAt(row)):`<time datetime="${esc(published)}" title="${esc("First reported "+gulfTime(Date.parse(published)))}">First reported ${esc(fmtAgo(published))}</time>`;
     const clipS=window.MenaTodayHub?.pure?.clipSentence||clip;
     const footHtml=[lead&&topic?following.topicButton?.(topic)||"":"",lead?theatreGuideLink(row.theatre):""].filter(Boolean).join(" ");
     return `<li class="today-story${lead?" today-story-lead":""}" data-news-key="${esc(row.key)}">
@@ -5180,10 +5186,7 @@ function renderTodayStrip(){
 const G60_LIMIT=8;
 function g60Rows(){
   const source=window.MenaEvents;if(!source?.ready())return [];
-  const ranked=source.gulfFirst?source.gulfFirst(source.latest()):source.latest();
-  const recent=ranked.filter(r=>Date.now()-Date.parse(r.last)<36*36e5&&Number(r.severity||0)>=3);
-  const led=source.freshLead?source.freshLead(recent):recent;
-  return source.distinctRows?source.distinctRows(led,G60_LIMIT,{incidents:true}):led.slice(0,G60_LIMIT);
+  return source.today(G60_LIMIT);
 }
 /* Selecting a development highlights its geography on the compact map beside the brief. */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g60-theatre]");if(!b)return;
@@ -5279,9 +5282,9 @@ function renderGulf60(){
     }).join("")}</details>`:"";
     const denied=window.MenaNewsEvidence.dispute({title:row.title,at:row.last||row.first},siteFeed?.items);
     return `<li class="g60-dev${idx?" is-compact":""}${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(theatre||"")}">
-      <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.last)}</div>
+      <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.newFactAt||row.last)}</div>
       <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
-      <time class="g60-age" datetime="${esc(row.last||row.first||"")}" aria-hidden="true">${esc(fmtT(row.last||row.first))}</time>${denied?`<a class="g60-ev" href="${esc(denied.url)}" target="_blank" rel="noopener" title="Another report disputes this: ${esc(denied.title)} (${esc(denied.source)})">Disputed</a>`:MenaStoryCard.normalizeEvidence(row.evidence)?.status==="confirmed"?"":`<span class="g60-ev" title="${esc(row.evidence?evidenceTip(row.evidence):"No independent confirmation is recorded.")}">Unconfirmed</span>`}
+      <time class="g60-age" datetime="${esc(row.newFactAt||row.last||row.first||"")}" aria-hidden="true">${esc(fmtT(row.newFactAt||row.last||row.first))}</time>${denied?`<a class="g60-ev" href="${esc(denied.url)}" target="_blank" rel="noopener" title="Another report disputes this: ${esc(denied.title)} (${esc(denied.source)})">Disputed</a>`:MenaStoryCard.normalizeEvidence(row.evidence)?.status==="confirmed"?"":`<span class="g60-ev" title="${esc(row.evidence?evidenceTip(row.evidence):"No independent confirmation is recorded.")}">Unconfirmed</span>`}
       ${whyLine}
       <div class="g60-m">${row.evidence?evidenceChip(row.evidence,row.size):esc(source.leadReport(row)?.source||"Source unavailable")}</div>
       <div class="g60-risk">${eventRisk}${theatreRisk}</div>

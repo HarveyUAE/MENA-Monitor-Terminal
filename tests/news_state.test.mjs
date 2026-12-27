@@ -275,3 +275,15 @@ test("top slots compare secondary locations without hiding accounts from storyli
   assert.equal(model.groups.flatMap(g => g.events).length, 2);
   assert.equal(a.incidentTitles, undefined);
 });
+
+test("the News lead window leaves older developments accessible in groups and Wire", async () => {
+  const {modules} = await import("../scripts/top_stories.mjs");
+  const {currentDevelopment,balanceLeads} = modules().MenaEvents;
+  const news = [rep("Port shuts after blast"),rep("Freight traffic resumes")];
+  const d = deps({now,currentDevelopment,balanceLeads,events:rows=>rows.map(x=>({...wrap([x]),
+    ranked:{theatre:x.theatre,severity:4,last:x.t,newFactAt:iso(x===news[0]?38:1),score:x===news[0]?10:5}}))});
+  const result = build(news,{triage:"signal"},{deps:d});
+  assert.deepEqual(result.leadRows.map(c=>c.lead), [news[1]]);
+  assert.equal(result.groups.flatMap(g=>g.events).length,2);
+  assert.equal(build(news,{triage:"signal"},{deps:d,live:true}).cl.length,2);
+});

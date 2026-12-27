@@ -415,11 +415,12 @@ def compact_index(doc):
     rows = []
     for event in doc["events"]:
         row = {k: event[k] for k in ("key", "eventId", "title", "theatre", "tag", "severity", "phase",
-                                     "exposure", "score", "last", "summary", "impact",
+                                     "exposure", "score", "last", "newFactAt", "digestEligible", "summary", "impact",
                                      "primaryRecords", "arabicCount", "regionalLinks") if event.get(k) not in (None, "", [])}
-        label = (event.get("evidence") or {}).get("label")
-        if label:
-            row["evidence"] = {"label": label}
+        proof = event.get("evidence") or {}
+        if proof:
+            row["evidence"] = {k: proof[k] for k in ("label", "status", "independentCount", "official", "partisanOnly")
+                               if k in proof}
         rows.append(row)
     slim = {**doc, "events": rows, "items": [], "details": "feed.json"}
     # Unusually large source records can exhaust the budget before timelines.

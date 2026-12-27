@@ -45,3 +45,35 @@ test("the newest briefing's title and each featured theatre's line come with the
   assert.equal(topTexts(desk, { brief: { date: "2026-12-14", title: "New", wire: true } }, taxonomy).brief, null);
   assert.deepEqual(topTexts(null, null, {}), { brief: null, corridors: [] });
 });
+
+test("a repeat cannot renew Today or crowd out a fresh story below the table limit", () => {
+  const at = hours => new Date(now - hours * hour).toISOString();
+  const expired = Array.from({length:32}, (_,i) => event("old"+i, "Old bulletin "+i, 1, {newFactAt:at(36+i)}));
+  const rows = pick([...expired,
+    event("bad", "Invalid", 1, {newFactAt:"bad"}),
+    event("future","Not yet",1,{newFactAt:at(-1)}),
+    event("held","Excluded",1,{digestEligible:false}),
+    event("new","Aden port reopens",1,{newFactAt:at(4)})]);
+  assert.equal(rows.map(r=>r.id).join(), "new");
+  assert.equal(rows[0].last, at(4));
+});
+
+test("lead balance requires a close, confirmed outcome and protects urgent first reports", () => {
+  const {balanceLeads} = site.MenaEvents;
+  const base = event("c", "Another incident", 4, {score:10});
+  const other = event("d", "Airport reopens", 1, {theatre:"lebanon",score:8.5,evidence:{status:"confirmed",independentCount:2}});
+  const pickLast = (changes={},alt={}) => balanceLeads([{...base,key:"a"},{...base,key:"b"},{...base,...changes},{...other,...alt}],3,now)[2].key;
+  assert.equal(pickLast(),"d");
+  for(const edits of [{severity:5},{evidence:{status:"confirmed"}},{evidence:{status:"reported",official:true}},{newFactAt:other.last}])
+    assert.equal(pickLast(edits),"c");
+  for(const edits of [{score:8.49},{theatre:"iran"},{severity:3},{evidence:{status:"confirmed",independentCount:1}},
+    {newFactAt:new Date(now-13*hour).toISOString()},{title:"Drone shot down over Beirut"}])
+    assert.equal(pickLast({},edits),"c");
+});
+
+test("fallback reports use the supplied clock and respect individual exclusions", () => {
+  const report = (title, hours, more={}) => ({title,url:"https://example.org/"+title,severity:5,
+    t:new Date(now-hours*hour).toISOString(), ...more});
+  const items = [report("Excluded",1,{digestEligible:false}),report("Future",-1),report("Old",36),report("Eligible",2)];
+  assert.equal(topStories({items},site,now).rows.map(r=>r.title).join(), "Eligible");
+});

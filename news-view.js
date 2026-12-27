@@ -283,7 +283,7 @@
         approvedNews: env.approvedNews, inCtry: env.inCtry, topicOf: env.topicOf, eventPrimaryRecords: env.eventPrimaryRecords,
         broadEvents: new Set((feedData?.events || []).filter(e => e.publisherCoverage?.label === "Multiple families").map(e => e.eventId).filter(Boolean)),
         events, storylines: window.MenaStorylines, visibleEventUpdate: env.visibleEventUpdate,
-        relatedGroups: window.MenaEvents?.relatedGroups, sameIncident: window.MenaEvents?.sameIncident, eventTheatre: env.eventTheatre,
+        balanceLeads: window.MenaEvents?.balanceLeads, currentDevelopment: window.MenaEvents?.currentDevelopment, relatedGroups: window.MenaEvents?.relatedGroups, sameIncident: window.MenaEvents?.sameIncident, eventTheatre: env.eventTheatre,
       };
     }
     /* Repaints the News list and its controls. It never touches the Today panels: index.html does that when data changes. */
