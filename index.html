@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=3f46244e">
+<link rel="stylesheet" href="site.css?v=660c5e96">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -193,7 +193,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     </div>
     <section class="today-map" aria-label="Explore the regional map">
       <div class="watch-map" id="overviewMapMount"></div>
-      <p class="tl-maplabel" aria-hidden="true">Country risk <span></span><span></span><span></span><span></span><span></span> <em>low to critical</em></p>
+      <ul class="tl-maplabel" aria-label="Map key"><li><i class="k-story">1</i>Today's stories</li><li><i class="k-risk"></i>Critical country risk</li><li><i class="k-more"></i>Other reports</li></ul>
       <details class="glance-menu" id="mapMenu"><summary>Map options</summary>
       <div class="today-map-filter">
         <span id="todayMapFocus" class="watch-sr">Map and developments</span>
@@ -210,6 +210,9 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <select class="btn sm" id="watchWindow"><option value="24h">24h</option><option value="72h">72h</option><option value="7d">7d</option></select>
       </div>
       </details>
+      <!-- Live TV, on request: the card moves here from "More on today" while it is open (tv.js). -->
+      <button class="tl-live" type="button" id="mapTvOpen" aria-expanded="false" aria-controls="mapTv"><i aria-hidden="true"></i>Watch live TV</button>
+      <div class="tl-tv" id="mapTv" hidden><button class="btn sm" type="button" id="mapTvClose">Close TV</button></div>
     </section>
   </div>
 
@@ -1117,7 +1120,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="changes.js?v=953fc9aa" as="script">
 <link rel="preload" href="events.js?v=51a1d5e7" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
-<link rel="preload" href="tv.js?v=cfd48931" as="script">
+<link rel="preload" href="tv.js?v=235506a2" as="script">
 <link rel="preload" href="exposure.js?v=155121c4" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
@@ -1151,7 +1154,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=a37909f3" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=f2ba2241" as="script">
+<link rel="preload" href="map.js?v=9bd665a8" as="script">
 <link rel="preload" href="today-hub.js?v=0c48530f" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
@@ -1177,7 +1180,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
 <script src="events.js?v=51a1d5e7" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
-<script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
+<script src="tv.js?v=235506a2" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=155121c4" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=ec3bfab5"></script>
@@ -1211,7 +1214,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=a37909f3"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=f2ba2241"></script>
+<script src="map.js?v=9bd665a8"></script>
 <script src="today-hub.js?v=0c48530f"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="signals.js?v=67cf2fce" defer></script>
@@ -5205,6 +5208,9 @@ function renderLead(){
     $("leadText").textContent=$("leadBy").textContent="";$("leadText").hidden=true;$("leadLink").href="#brief";$("leadLink").textContent="Read the latest brief";
   }
   // Ships a week against a normal week, oil, and the largest Gulf exchange. A missing reading says so.
+  const shares=Object.fromEntries((corridorTransits?.rows||[]).filter(row=>row.usual>0&&Number.isFinite(row.current)).map(row=>{
+    const share=Math.round(row.current/row.usual*100);return [row.name.replace("Mandeb Strait","Mandeb"),{text:`${share}% of usual ships`,low:share<25}]}));
+  if(JSON.stringify(shares)!==JSON.stringify(window.menaShipShares)){window.menaShipShares=shares;document.dispatchEvent(new CustomEvent("mena:today-map"))}
   const missing=(href,label,note)=>`<a class="tl-measure" href="${href}"><span>${label}</span><b>–</b><small>${note}</small></a>`;
   const ships=[["Strait of Hormuz","Hormuz"],["Bab el-Mandeb Strait","Bab el-Mandeb"],["Suez Canal","Suez Canal"]].map(([name,label])=>{
     const row=corridorTransits?.rows.find(r=>r.name===name),share=row?.usual>0&&Number.isFinite(row.current)?Math.round(row.current/row.usual*100):null;
@@ -5300,6 +5306,9 @@ function renderGulf60(){
     return;
   }
   const rows=g60Rows();
+  // The map numbers the same stories in the same order.
+  const pins=rows.map(row=>({id:row.eventId||row.key,title:row.title,theatre:row.origin||row.theatre||"",href:source.coverageHref(row)||"#wires"}));
+  if(JSON.stringify(pins)!==JSON.stringify(window.menaTodayStories)){window.menaTodayStories=pins;document.dispatchEvent(new CustomEvent("mena:today-map"))}
   $("gulfCount").textContent=rows.length?rows.length+(rows.length===1?" story":" stories")+" · ":"";
   // Keep alternate reporting accessible where the incident was first shown.
   const candidates=source?.latest?.().filter(r=>Date.parse(r.last)<=Date.now() && Date.now()-Date.parse(r.last)<36*36e5) || [];

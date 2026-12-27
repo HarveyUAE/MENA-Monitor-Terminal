@@ -48,7 +48,7 @@ try {
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const compact=await page.evaluate(()=>document.body.scrollHeight);
-    await page.locator('.today-map a[aria-label="Strait of Hormuz context"]:visible').first().waitFor();
+    await page.locator('.today-map a[aria-label^="Strait of Hormuz context"]:visible').first().waitFor();
     await page.goto(base.href+"#theatres/hormuz");
     await page.waitForSelector(".tp-analysis");
     await page.click('.tp-tabs a:has-text("News timeline")');

@@ -70,6 +70,23 @@ try {
     await page.locator("#jumpChanges").click(); await page.locator("#todayMore[open]").waitFor();
     await page.locator("#todayMore > summary").click();
     await page.evaluate(() => scrollTo(0, 0));
+    // The map numbers the stories it can place, with the number the list shows, and carries each strait's ship count when wide.
+    const pins = await page.locator("#overviewMapMount [data-story]").evaluateAll(els => els.map(el => [el.dataset.story, el.textContent.trim(), el.getAttribute("href")]));
+    const listed = await page.locator("#g60List .g60-dev").evaluateAll(els => els.map((el, i) => [el.dataset.eventId, String(i + 1), el.querySelector("a.g60-t").getAttribute("href"), el.classList.contains("has-pin")]));
+    for (const row of listed) assert.deepEqual(pins.find(pin => pin[0] === row[0]), row[3] ? row.slice(0, 3) : undefined, name + ": story and pin agree " + row);
+    assert.equal(await page.locator(".tl-maplabel li").count(), 3);
+    if (!mobile) assert.match(await page.locator('#overviewMapMount [aria-label^="Strait of Hormuz context"]').first().getAttribute("aria-label"), /ships at \d+% of usual ships/);
+    // Live TV: nothing streams until asked for; it opens on the map, closes back into its card, and is remembered on a wide screen only.
+    const players = () => page.locator("#watchBroadcastCard :is(iframe, video)").count();
+    assert.equal(await players(), 0, name + ": no stream on arrival");
+    await page.locator("#mapTvOpen").click();
+    await page.locator("#mapTv #watchBroadcastCard").waitFor();
+    await page.waitForFunction(() => document.querySelectorAll("#mapTv :is(iframe, video)").length === 1);
+    assert.ok(await page.locator("#mapTvClose").evaluate(el => el === document.activeElement), name + ": focus follows into the player");
+    await page.locator("#mapTvClose").click();
+    assert.equal(await players(), 0, name + ": closing stops the stream");
+    assert.equal(await page.locator("#todayMore #watchBroadcastCard").count(), 1, name + ": the card goes back");
+    assert.ok(await page.locator("#mapTvOpen").evaluate(el => el === document.activeElement));
     await page.screenshot({path: OUT + "today-lead-" + name + ".png", fullPage: true});
     await openRest(page);
     await page.locator("#tsLights button[data-dive]").first().waitFor();

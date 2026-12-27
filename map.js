@@ -730,9 +730,64 @@
     type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
   // Aircraft are current positions, so the time window does not apply to them.
   const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft, ...data.outages];
+  const COUNTRY_THEATRE = {Iran:"iran", Iraq:"iraq", Israel:"levant", Palestine:"levant", Lebanon:"lebanon", Syria:"levant", Yemen:"redsea", Sudan:"sudan",
+    Libya:"libya", Egypt:"nile", Turkey:"turkey", "Saudi Arabia":"gulf", UAE:"gulf", Qatar:"gulf", Kuwait:"gulf", Bahrain:"gulf", Oman:"gulf"};
+  /** Today's headlines that have a place, in the order and with the numbers of the list beside the map. */
+  function storyPins() {
+    return (window.menaTodayStories || []).flatMap((story, i) => {
+      const item = data.wire.find(entry => entry.eventIds?.has(story.id));
+      // A headline that only names a country is pinned there only when the story belongs to that country's theatre: "Gulf
+      // markets fall on Iran risks" is not an event in Iran. A named town, port or site, or an official position, is enough.
+      const home = item?.approx ? COUNTRY_THEATRE[item.where] === story.theatre : true;
+      return item?.pt && home ? [{...story, n:i + 1, item, pt:item.pt}] : [];
+    });
+  }
+  /** Pins in the same place stand side by side. Returns each with its point on the drawing. */
+  function spreadPins(project, gap) {
+    const placed = [];
+    for (const pin of storyPins()) {
+      const [x, y] = project(pin.pt);
+      let shift = 0;
+      while (placed.some(p => Math.abs(p.x + p.shift - x - shift) < gap && Math.abs(p.y - y) < gap)) shift += gap;
+      placed.push({...pin, x, y, shift});
+    }
+    return placed;
+  }
+  const storyMarkers = new Map();
+  function syncStories() {
+    const pins = mapReady && compact() ? spreadPins(pt => { const {x, y} = map.project(pt); return [x, y]; }, 30) : [];
+    for (const [id, marker] of storyMarkers) if (!pins.some(pin => pin.id === id)) { marker.remove(); storyMarkers.delete(id); }
+    for (const pin of pins) {
+      let marker = storyMarkers.get(pin.id);
+      if (!marker) {
+        const tag = document.createElement("a");
+        tag.className = "map-story";
+        tag.tabIndex = -1;   // the headline beside the map is the same link
+        tag.addEventListener("click", event => event.stopPropagation());
+        marker = new maplibregl.Marker({element:tag}).setLngLat(pin.pt).addTo(map);
+        tag.removeAttribute("role");   // MapLibre calls every marker a button; this one is a link
+        storyMarkers.set(pin.id, marker);
+      }
+      const tag = marker.getElement();
+      tag.textContent = pin.n; tag.href = pin.href; tag.dataset.story = pin.id;
+      tag.title = `${pin.title} · ${pin.item.where || "approximate location"}`;
+      tag.setAttribute("aria-label", `Story ${pin.n}: ${pin.title}`);
+      marker.setLngLat(pin.pt).setOffset([pin.shift, 0]);
+    }
+    // A headline carries its number only when the map shows it.
+    const shown = new Set((mapReady ? pins : storyPins()).map(pin => pin.id));
+    if (compact()) document.querySelectorAll("#g60List .g60-dev").forEach(row => row.classList.toggle("has-pin", shown.has(row.dataset.eventId)));
+  }
+  document.addEventListener("mena:today-map", () => { if (compact()) render(); });
+  for (const type of ["mouseover", "focusin", "mouseout", "focusout"]) document.addEventListener(type, e => {
+    const id = e.target.closest?.("#g60List .g60-dev")?.dataset.eventId;
+    if (id) document.querySelectorAll(`#overviewMapMount [data-story="${CSS.escape(id)}"]`).forEach(pin => pin.classList.toggle("is-on", type === "mouseover" || type === "focusin"));
+  });
   function visibleWire() {
     // The small Today map shows severity 3 and up, so it carries consequences rather than every headline.
     const eligible = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i) && (!compact() || !i.severity || i.severity >= 3));
+    // A story with a numbered pin is not counted again among the other reports.
+    if (compact()) { const pinned = new Set(storyPins().map(pin => pin.item)); return eligible.filter(i => !pinned.has(i)); }
     if (state.preset !== "default") return eligible;
     const picked = [], byTheatre = new Map();
     for (const item of eligible.filter(i => i.materialAt && inWindow({time:i.materialAt})).sort((a, b) => b.materialAt - a.materialAt)) {
@@ -807,6 +862,8 @@
     return loadingLib;
   }
 
+  const CLUSTER_RADIUS = ["step", ["get", "point_count"], 13, 10, 17, 30, 22, 80, 28];
+  let clusterColor;
   function addLayers() {
     const add = (id, src, layer) => { if (!map.getSource(id)) map.addSource(id, src); };
     add("risk", {type:"geojson", data:data.risk || {type:"FeatureCollection", features:[]}});
@@ -816,6 +873,7 @@
       "fill-color":["match", ["get", "band"], ...bandColors().flatMap((color,i)=>[i+1,color]), "#808080"],
       "fill-opacity":0.62}}, names);
     map.addLayer({id:"risk-line", type:"line", source:"risk", paint:{"line-color":"#ffffff", "line-opacity":0.18, "line-width":0.6}});
+    map.addLayer({id:"risk-top", type:"line", source:"risk", filter:["==", ["get", "band"], 5], paint:{"line-color":bandColors()[4], "line-width":1.8, "line-dasharray":[3, 2], "line-opacity":0.95}});
     map.addLayer({id:"risk-watch", type:"line", source:"risk", filter:["==", ["get", "watch"], 1], paint:{"line-color":"#ffb000", "line-opacity":0.95, "line-width":2.4}});
     map.addLayer({id:"country-new", type:"line", source:"risk", filter:[">", ["coalesce", ["get", "highlights"], 0], 0],
       paint:{"line-color":HIGHLIGHT_COLOR, "line-width":1.6, "line-opacity":0.8}});
@@ -849,11 +907,11 @@
     // Clusters count each tag so the bubble can take the colour of its dominant tag.
     const wireTags = Object.keys(TAG_COLORS).filter(t => t !== "Regulation" && t !== "Diplomacy");
     const clusterProperties = Object.fromEntries(wireTags.map(t => ["n_" + t, ["+", ["case", ["==", ["get", "tag"], t], 1, 0]]]));
-    const dominant = wireTags.reduce((expr, t) => [...expr, ["all", ...wireTags.filter(o => o !== t).map(o => [">=", ["get", "n_" + t], ["get", "n_" + o]])], TAG_COLORS[t]], ["case"]).concat([TAG_COLORS.Conflict]);
+    const dominant = clusterColor = wireTags.reduce((expr, t) => [...expr, ["all", ...wireTags.filter(o => o !== t).map(o => [">=", ["get", "n_" + t], ["get", "n_" + o]])], TAG_COLORS[t]], ["case"]).concat([TAG_COLORS.Conflict]);
     add("wire", {type:"geojson", data:{type:"FeatureCollection", features:[]}, cluster:true, clusterRadius:38, clusterMaxZoom:7, clusterProperties});
     map.addLayer({id:"wire-clusters", type:"circle", source:"wire", filter:["has", "point_count"], paint:{
       "circle-color":dominant, "circle-opacity":0.55, "circle-stroke-color":dominant, "circle-stroke-width":1.5,
-      "circle-radius":["step", ["get", "point_count"], 13, 10, 17, 30, 22, 80, 28]}});
+      "circle-radius":CLUSTER_RADIUS}});
     map.addLayer({id:"wire-count", type:"symbol", source:"wire", filter:["has", "point_count"], layout:{
       "text-field":["get", "point_count_abbreviated"], "text-font":["Open Sans Bold"], "text-size":12, "text-allow-overlap":true},
       paint:{"text-color":"#ffffff", "text-halo-color":"rgba(0,0,0,0.65)", "text-halo-width":1.2}});
@@ -1114,6 +1172,8 @@
   });
 
   // Label only visible crossings. Reserve space around other crossing points and labels.
+  // On a wide screen each strait on Today carries its ship count against its usual level.
+  const shipShare=name=>compact()&&wideToday()?window.menaShipShares?.[name]:null;
   function crossingLabels(project,width,height,size,clusters=[]){
     const points=D.chokepoints.map(([name,lon,lat,,theatre])=>{
       const [x,y]=project([lon,lat]);
@@ -1122,16 +1182,18 @@
     const placed=[];
     for(const point of points){
       const {name,x,y}=point;
-      const w=size*(name.length*.54+1.3),h=size*1.8;
+      const ships=shipShare(name);
+      const w=size*(Math.max(name.length,ships?ships.text.length:0)*.54+1.3),h=size*(ships?3.15:1.8);
       const options=[];
       for(const top of [y+size,y-size-h]){
-        if(top<3||top+h>height-3)continue;
+        if(top<3||top+h>height-(compact()&&wideToday()?52:3))continue;   // the map key has the bottom edge there
         for(const anchor of [.5,.12,.88]){
           const left=Math.max(4,Math.min(width-w-4,x-w*anchor));
           if(placed.some(r=>left<r.left+r.w+4&&left+w+4>r.left&&top<r.top+r.h+4&&top+h+4>r.top))continue;
           if(points.some(p=>p.x>left-6&&p.x<left+w+6&&p.y>top-6&&p.y<top+h+6))continue;
+          if(compact()&&wideToday()&&left<136&&top<60)continue;   // nor under the Map options button
           const hits=clusters.filter(c=>c.x>left-c.radius&&c.x<left+w+c.radius&&c.y>top-c.radius&&c.y<top+h+c.radius).length;
-          options.push({...point,left,top,w,h,hits});
+          options.push({...point,ships,left,top,w,h,hits});
         }
       }
       const best=options.sort((a,b)=>a.hits-b.hits)[0];
@@ -1149,6 +1211,7 @@
         const n=f.properties.point_count;
         return {x,y,radius:n>=80?28:n>=30?22:n>=10?17:13};
       }):[];
+    if(active&&compact())clusters.push(...spreadPins(pt=>{const {x,y}=map.project(pt);return [x,y]},30).map(p=>({x:p.x+p.shift,y:p.y,radius:16})));
     const labels=active ?
       crossingLabels(pt=>{const {x,y}=map.project(pt);return [x,y]},canvas.clientWidth,canvas.clientHeight,12,clusters):[];
     for(const [name,marker] of crossingMarkers){
@@ -1157,19 +1220,22 @@
         crossingMarkers.delete(name);
       }
     }
-    for(const {name,lon,lat,theatre,x,y,left,top,w,h} of labels){
+    for(const {name,lon,lat,theatre,ships,x,y,left,top,w,h} of labels){
       let marker=crossingMarkers.get(name);
       if(!marker){
         const tag=document.createElement("a");
         tag.className="map-crossing";
-        tag.textContent=name;
         tag.href="#theatres/"+theatre;
-        tag.setAttribute("aria-label",name+" context");
         tag.addEventListener("click",event=>event.stopPropagation());
         marker=new maplibregl.Marker({element:tag}).setLngLat([lon,lat]).addTo(map);
         crossingMarkers.set(name,marker);
       }
-      const tag=marker.getElement();
+      const tag=marker.getElement(),text=name+(ships?"|"+ships.text:"");
+      if(tag.dataset.text!==text){
+        tag.dataset.text=text;tag.textContent=name;
+        if(ships)tag.append(Object.assign(document.createElement("small"),{textContent:ships.text,className:ships.low?"is-low":""}));
+        tag.setAttribute("aria-label",name+" context"+(ships?", ships at "+ships.text:""));
+      }
       tag.classList.toggle("above",top<y);
       tag.style.setProperty("--pin",x-left-w/2+"px");
       const offset=[left+w/2-x,top+h/2-y];
@@ -1235,10 +1301,11 @@
       const at = project(item.pt), spot = spots.find(s=>Math.hypot(s.at[0]-at[0], s.at[1]-at[1]) < 24*px);
       if (spot) spot.n++; else spots.push({item, at, n:1});
     }
+    const pins = compact() ? spreadPins(project, 28*px).filter(pin=>inside([pin.x, pin.y])) : [];
     const groups = spots.filter(spot=>spot.n>1);
     const recent = phone() ? spots.filter(spot=>spot.n===1).map(spot=>spot.item) : mapped.slice(0,45);
     const size=compact()||fallback.clientWidth<600 ? 21 : 15;
-    const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size,groups.map(({at:[x,y]})=>({x,y,radius:12*px}))):[];
+    const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size,[...groups.map(({at:[x,y]})=>({x,y,radius:12*px})),...pins.map(p=>({x:p.x+p.shift,y:p.y,radius:14*px}))]):[];
     // A circle a strait label still covers moves just clear of it, when there is room.
     for (const spot of groups) {
       const r = 12*px, [x, y] = spot.at;
@@ -1250,7 +1317,7 @@
         .sort((a,b)=>Math.hypot(a[0]-x, a[1]-y)-Math.hypot(b[0]-x, b[1]-y))[0];
       if (free && Math.hypot(free[0]-x, free[1]-y) < 4*r) spot.at = free;
     }
-    const markers = [...recent.map(item=>[...project(item.pt), 0]), ...groups.map(spot=>[...spot.at, 8*px])];
+    const markers = [...recent.map(item=>[...project(item.pt), 0]), ...groups.map(spot=>[...spot.at, 8*px]), ...pins.map(pin=>[pin.x + pin.shift, pin.y, 10*px])];
     const names = [["Egypt",28,26],["Saudi Arabia",44,23],["Iran",54,32],["Iraq",43,33],
       ["Türkiye",35,39],["Oman",56,20],["Yemen",47,15],["Sudan",29,16],["Libya",17,27]];
     const labels = compact() ? names.map(([name,lon,lat])=>{
@@ -1264,11 +1331,11 @@
     }).join("") : "";
     // A finger cannot tell a strait's point from a counted circle over it, so there the circle wins. The strait's name stays a link.
     const giveWay=(x,y)=>groups.some(({at:[a,b]})=>Math.hypot(a-x,b-y)<12*px+5)?' pointer-events="none"':"";
-    const corridors=crossings.map(({name,theatre,x,y,left,top,w,h})=>
-      `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context" class="crossing-tag">
+    const corridors=crossings.map(({name,theatre,ships,x,y,left,top,w,h})=>
+      `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context${ships?", ships at "+esc(ships.text):""}" class="crossing-tag">
         <g${giveWay(x,y)}><path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/></g>
         <rect x="${left}" y="${top}" width="${w}" height="${h}" rx="4"/>
-        <text x="${left+w/2}" y="${top+h/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text></a>`
+        <text x="${left+w/2}" y="${top+h*(ships?.3:.5)}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text>${ships?`<text class="${ships.low?"is-low":""}" x="${left+w/2}" y="${top+h*.72}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(ships.text)}</text>`:""}</a>`
     ).join("");
     const lineRows = [
       ["pipelines",D.pipelines.map(([name,,coords])=>({name,lines:[coords]}))],
@@ -1304,11 +1371,13 @@
     }).join("");
     const counts = groups.map(({item, at:[x,y], n})=>`<g class="fallback-group" data-map-group="${item.pt.join()}">
         <circle cx="${x}" cy="${y}" r="${12*px}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${11*px}px">${n}</text></g>`).join("");
+    const stories = pins.map(({id, n, href, title, x, y, shift})=>`<a href="${esc(href)}" class="fallback-story" data-story="${esc(id)}"${skip} aria-label="Story ${n}: ${esc(title)}">
+        <circle cx="${x+shift}" cy="${y}" r="${12*px}"/><text x="${x+shift}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${13*px}px">${n}</text></a>`).join("");
     const note = !phone() ? "Approximate locations" : initializingMap ? "Loading the map…" :
       mapUnavailable ? "The map could not be loaded. Tap to try again." : groups.length ? "Tap a number to zoom in" : "Approximate locations";
     // A refresh redraws the map: a keyboard reader on one of its links stays there.
     const focused = fallback.contains(document.activeElement) && document.activeElement.getAttribute("href");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}<g${compact() ? ' aria-hidden="true"' : ""}>${counts}${marks}</g>${corridors}</svg><p class="fallback-map-note"${/^Tap a number/.test(note) ? ' aria-hidden="true"' : ""}>${note}</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}<g${compact() ? ' aria-hidden="true"' : ""}>${counts}${marks}</g>${corridors}${stories}</svg><p class="fallback-map-note"${/^Tap a number/.test(note) ? ' aria-hidden="true"' : ""}>${note}</p>`;
     if (focused) fallback.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
     $("mapHome").hidden = false;
   }
@@ -1352,6 +1421,7 @@
     renderControls();
     if (!compact()) renderList();
     if (!mapReady) fallbackMap();
+    syncStories();
     syncCrossings();
     if (!map || !map.getSource("wire")) { if (mapUnavailable) focusStory(); return; }
     const s = sources();
@@ -1363,7 +1433,29 @@
     const vis = (ids, on) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
     vis(["risk-fill", "risk-line"], state.layers.has("risk"));
     for (const id of ["chokepoints", "energy", "bases", "nuclear", "pipelines", "cables"]) vis([id], state.layers.has(id));
+    tone();
     focusStory();
+  }
+  /* Today's map says one thing: the day's stories, over plain land with only critical country risk shaded. Other reports step
+     back to small grey circles. The full map keeps every colour. */
+  function tone() {
+    if (!map?.getLayer("risk-top")) return;
+    const quiet = compact(), paint = (id, name, value) => map.setPaintProperty(id, name, value);
+    const dark = isDark();
+    if (tone.quiet !== quiet || tone.map !== map || tone.style !== map.getLayer("risk-top")) {
+      paint("risk-fill", "fill-opacity", quiet ? ["match", ["get", "band"], 5, 0.38, 0] : 0.62);
+      paint("wire-clusters", "circle-color", quiet ? "#8fa3b0" : clusterColor);
+      paint("wire-clusters", "circle-stroke-color", quiet ? "#8fa3b0" : clusterColor);
+      paint("wire-clusters", "circle-opacity", quiet ? 0.25 : 0.55);
+      paint("wire-clusters", "circle-stroke-width", quiet ? 1 : 1.5);
+      paint("wire-clusters", "circle-radius", quiet ? ["step", ["get", "point_count"], 11, 10, 13, 30, 16] : CLUSTER_RADIUS);
+      paint("wire", "circle-color", quiet ? "#8fa3b0" : ["get", "color"]);
+      paint("wire", "circle-radius", quiet ? 4 : 5);
+      paint("wire-count", "text-color", quiet && !dark ? "#12242e" : "#ffffff");
+      paint("wire-count", "text-halo-color", quiet && !dark ? "rgba(255,255,255,0.8)" : "rgba(0,0,0,0.65)");
+      Object.assign(tone, {quiet, map, style:map.getLayer("risk-top")});
+    }
+    map.setLayoutProperty("risk-top", "visibility", quiet && state.layers.has("risk") ? "visible" : "none");
   }
   // A map opened from a story (?event=<id>) keeps the view the link set and opens that story's pin once the wire has loaded.
   function focusStory() {

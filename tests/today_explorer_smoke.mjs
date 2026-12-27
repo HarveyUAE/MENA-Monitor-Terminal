@@ -36,6 +36,8 @@ try {
   await p.waitForSelector('#mapCanvas.map-ready');
   await p.locator('#mapCanvas').evaluate(e=>e.scrollIntoView({block:'center'}));
   await p.waitForFunction(()=>window.testCluster);
+  // The made-up circles sit mid-map, where a numbered story may be today: take the stories off first.
+  await p.evaluate(()=>{window.menaTodayStories=[];document.dispatchEvent(new CustomEvent('mena:today-map'))});
   for(const count of [3,6,15]){
    await p.evaluate(n=>window.testCluster(n),count);
    await p.locator('#mapCanvas canvas.maplibregl-canvas').click();

@@ -51,12 +51,45 @@ html.term #mainc#mainc#mainc #mapMenu > .today-map-filter { inset: calc(100% + 4
 
 html.term #mainc#mainc#mainc #mapMenu #mapKeyToggle { display: inline-flex; }
 
-.tl-maplabel { position: absolute; z-index: 5; inset: auto auto 12px 12px; display: flex; align-items: center; gap: 2px; margin: 0; padding: 4px 8px; border-radius: 4px; background: var(--panel); color: var(--ink); font-size: var(--fs-sm); pointer-events: none; }
-.tl-maplabel em { font-style: normal; }
-.tl-maplabel span { inline-size: 12px; block-size: 12px; background: var(--lv1); }
-.tl-maplabel span:first-of-type { margin-inline-start: 6px; } .tl-maplabel span:last-of-type { margin-inline-end: 6px; }
-.tl-maplabel span:nth-of-type(2) { background: var(--lv2); } .tl-maplabel span:nth-of-type(3) { background: var(--lv3); }
-.tl-maplabel span:nth-of-type(4) { background: var(--lv4); } .tl-maplabel span:nth-of-type(5) { background: var(--lv5); }
+.tl-maplabel { position: absolute; z-index: 5; inset: auto auto 12px 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 6px 12px; border-radius: 4px; background: var(--panel); color: var(--ink); font-size: var(--fs-sm); line-height: 20px; list-style: none; pointer-events: none; }
+.tl-maplabel li { display: flex; align-items: center; gap: 6px; }
+.tl-maplabel i { display: grid; place-items: center; inline-size: 16px; block-size: 16px; font: 700 11px/1 var(--font-reading); }
+.tl-maplabel .k-story { border-radius: 99px; background: var(--ink); color: var(--panel); }
+.tl-maplabel .k-risk { block-size: 12px; border: 1px dashed var(--lv5); background: color-mix(in srgb, var(--lv5) 38%, transparent); }
+.tl-maplabel .k-more { inline-size: 12px; block-size: 12px; border: 1px solid #8fa3b0; border-radius: 99px; background: rgb(143 163 176 / 25%); }
+
+/* The day's stories carry the same number in the list and on the map. */
+.map-story { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border: 2px solid #0a1520; border-radius: 99px; background: #ffffff; color: #0a1520; font: 700 14px/1 var(--font-reading); text-decoration: none; box-shadow: 0 0 0 4px rgb(255 255 255 / 25%); z-index: 3; }
+.map-story:is(:hover, .is-on) { background: #ffce76; box-shadow: 0 0 0 8px rgb(255 206 118 / 35%); z-index: 4; }
+#mapFallback .fallback-story circle { fill: #ffffff; stroke: #0a1520; stroke-width: 2; }
+#mapFallback .fallback-story text { fill: #0a1520; stroke: none; font-weight: 700; }
+#mapFallback .fallback-story:is(:hover, .is-on) circle { fill: #ffce76; }
+html.term #mainc#mainc#mainc #g60List { counter-reset: story; }
+html.term #mainc#mainc#mainc #g60List .g60-dev { counter-increment: story; }
+html.term #mainc#mainc#mainc #g60List .has-pin a.g60-t::before { content: counter(story); display: inline-grid; place-items: center; inline-size: 20px; block-size: 20px; margin-inline-end: 8px; border-radius: 99px; background: var(--ink); color: var(--bg); font: 700 var(--fs-sm)/1 var(--font-reading); }
+.map-crossing small { display: block; color: #d9e6ee; font: 400 12px/1.35 var(--font-reading); text-align: center; }
+.map-crossing small.is-low { color: #ff9d8f; }
+#mapFallback .crossing-tag text + text { fill: #d9e6ee; font-weight: 400; } #mapFallback .crossing-tag text + text.is-low { fill: #ff9d8f; }
+/* Plain land on Today; only critical risk is shaded. */
+#overviewMapMount #mapFallback .fallback-land:is(.risk-0, .risk-1, .risk-2, .risk-3) { fill: light-dark(#f5f3e9, #233a40); }
+#overviewMapMount #mapFallback .fallback-land.risk-4 { fill: color-mix(in srgb, var(--lv5) 38%, light-dark(#f5f3e9, #233a40)); stroke: var(--lv5); stroke-width: 1.5; stroke-dasharray: 5 3; }
+#overviewMapMount #mapFallback .fallback-group circle { fill: #4d626e; stroke: #a9bac5; stroke-width: 1; }
+
+/* Live TV: a button on the map that opens a small player in the same corner. Nothing streams until it is pressed. */
+.tl-live { position: absolute; z-index: 6; inset: auto 12px 36px auto; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 600 var(--fs-md)/1.2 var(--font-reading); cursor: pointer; }
+.tl-live i { inline-size: 8px; block-size: 8px; border-radius: 99px; background: #ff5449; }
+.tl-live:hover { border-color: var(--data); }
+.tl-live[hidden], .tl-tv[hidden] { display: none; }
+.tl-tv { position: absolute; z-index: 6; inset: auto 12px 36px auto; inline-size: 376px; }
+html.term #mainc#mainc#mainc .tl-tv > .card { display: block; inline-size: auto; block-size: auto; margin: 0; padding: 0 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
+html.term #mainc#mainc#mainc .tl-tv .ch { display: flex; align-items: center; min-block-size: 44px; padding: 0 88px 0 12px; border: 0; background: none; }
+html.term #mainc#mainc#mainc .tl-tv .ch h2 { overflow: hidden; font: 600 var(--fs-md)/1.2 var(--font-reading); text-overflow: ellipsis; white-space: nowrap; }
+html.term #mainc#mainc#mainc .tl-tv :is(.tv-scope, .ch .more, .tv-lead, .tv-heads, .tv-persp, .tv-controls, .tv-credit) { display: none; }
+html.term #mainc#mainc#mainc .tl-tv .tv-stage { border: 0; border-radius: 0; }
+html.term #mainc#mainc#mainc .tl-tv .tv-body { display: grid; gap: 8px; padding: 0; }
+html.term #mainc#mainc#mainc .tl-tv .tv-quick { display: flex; gap: 4px; padding: 0 8px; }
+html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { flex: 1; min-inline-size: 0; min-block-size: 32px; padding: 0 4px; }
+#mapTvClose { position: absolute; z-index: 1; inset: 6px 8px auto auto; min-block-size: 32px; }
 
 /* Measures */
 html.term #mainc#mainc .tl-measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; margin: 24px 0 0; padding: 0; min-block-size: 116px; border-block: 1px solid var(--line); }
@@ -133,11 +166,17 @@ html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: blo
 }
 @media (max-width: 839px) {
   html.term #mainc#mainc#mainc #leadTitle { font-size: var(--fs-2xl) !important; margin-block: 8px; }
-  html.term #mainc#mainc#mainc .today-map { margin-inline: -8px; block-size: 300px; }
+  html.term #mainc#mainc#mainc .today-map { margin-inline: -8px; block-size: auto; }
+  html.term #mainc#mainc#mainc #overviewMapMount { flex: none; block-size: 300px; }
+  /* A phone has no spare corner: the key, the button and the player follow the map. */
+  .tl-maplabel { position: static; margin: 0 8px; padding: 8px 0; background: none; color: var(--mute); }
+  .tl-live, .tl-tv { position: relative; inset: auto; margin-inline: 8px; }
+  .tl-live { justify-content: center; } .tl-tv { inline-size: auto; }
+  #mapTvClose { min-block-size: 40px; inset-block-start: 2px; }
+  html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { min-block-size: 44px; }
   html.term #mainc#mainc#mainc #mapMenu > summary { min-block-size: 44px; }
   html.term #mainc#mainc #riskTop a { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 12px; }
   #riskTop .tl-line { grid-column: 2 / -1; grid-row: 2; }
-  .tl-maplabel em { display: none; }
   .tl-rest > summary { grid-template-columns: minmax(0, 1fr) auto; }
   .tl-rest > summary > span { grid-area: 2 / 1; } .tl-rest > summary::after { grid-area: 1 / 2 / span 2; }
   html.term #mainc#mainc .tl-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
