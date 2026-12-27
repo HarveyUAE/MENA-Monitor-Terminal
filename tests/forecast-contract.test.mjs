@@ -77,3 +77,45 @@ test("same-day and post-event forecasts remain visible but never improve escalat
   assert.equal(noPrior.firstScore, null);
   assert.deepEqual(noPrior.checkpoints, []);
 });
+
+test("history gives one vote per unambiguous day regardless of record order",()=>{
+  const cases=[{id:"a"},{id:"b"}];
+  const resolution={date:"2027-02-28",outcome:"a",evidenceUrl:"https://example.org/decision"};
+  const row=(d,a,b)=>({d:"2027-01-"+d,p:{a,b}});
+  const history=[row(10,100,0),row(10,0,100),row(10,100,0),row(11,75,25),row(11,75,25),
+    {d:"2027-01-12",p:{a:80,b:20,extra:20}},null];
+  for(const rows of [history,[...history].reverse()]){
+    const result=audit({cases,history:rows,resolution},"2027-03-01");
+    assert.equal(result.score,.125);
+    assert.equal(result.scoredDays,1);
+    assert.equal(result.invalidRows,1);
+    assert.deepEqual(result.conflicts,["2027-01-10"]);
+  }
+  assert.equal(audit({cases:[{id:"a"},{id:"a"}],resolution,history:[row(10,50,50)]},"2027-03-01").score,null);
+});
+
+test("explicit Other is never counted twice and implicit Other remains a zero-probability forecast",()=>{
+  const resolution={date:"2027-02-28",outcome:"other",evidenceUrl:"https://example.org/decision"};
+  const score=p=>audit({cases:Object.keys(p).map(id=>({id})),resolution,history:[{d:"2027-01-10",p}]},"2027-03-01").score;
+  assert.equal(score({a:100,other:0}),2);
+  assert.equal(score({a:0,other:100}),0);
+  assert.ok(Math.abs(score({base:53,esc:42,settle:5})-1.4598)<1e-10);
+});
+
+test("the February Red Sea question cannot lose or change its prerequisite",()=>{
+  const cases=[{id:"base"},{id:"esc"}];
+  const resolution={date:"2027-02-28",outcome:"base",evidenceUrl:"https://example.org/decision"};
+  const s={id:"redsea",cases,resolution,history:[{d:"2027-01-12",p:{base:51,esc:49}}]};
+  const parent={id:"iran",cases,resolution:{...resolution}};
+  const check=()=>audit(s,"2027-03-01",parent);
+  assert.equal(check().conditionStatus,"pending");
+  resolution.condition={set:"iran",outcome:"esc"};
+  parent.resolution.outcome="esc";
+  assert.equal(check().score,null);
+  resolution.condition.outcome="base";
+  parent.resolution.outcome="base";
+  parent.resolution.condition={set:"redsea",outcome:"base"};
+  assert.equal(check().score,null);
+  delete parent.resolution.condition;
+  assert.equal(check().scoredDays,1);
+});
