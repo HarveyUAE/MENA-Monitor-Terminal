@@ -1,6 +1,132 @@
 {
- "generated": "2026-12-27T11:16:27Z",
+ "generated": "2026-12-27T11:31:05Z",
  "alerts": [
+  {
+   "key": "b76f39a363",
+   "eventId": "0d54ae3788",
+   "title": "Hezbollah's top military commander killed in Israeli air strike",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 22,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Gulf News"
+    ],
+    "outlets": 26,
+    "origins": 2,
+    "independentCount": 20,
+    "reactions": 6,
+    "label": "Corroborated by 20 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:35:39Z",
+   "updated": "2026-12-27T11:30:22Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOY0FpNDk3SXpDNG1qX2Yxb1ZtalhEV0otU3JaMHRkRW5NZGNmTC04LVpwU3MyTENmSC1CZXlqTDkzdjJyRU0tRmZKQ1pOZHltSFBZMUs5M3hRSnhMUFdWTHRfZk5Md3UzVWh3QnE2Uk40UFpoWkRCWHVLMDVmeUVfejRBNlBUX25uMXBqVmx4X0VMQm9Xa2lYWnJPQTB3VHo0bWY0ZXdsdlNRR3ZfRFRrSGo5OVZSVzk4WWg4?oc=5"
+  },
+  {
+   "key": "df8bfa5f21",
+   "eventId": "df8bfa5f21",
+   "title": "Trump Officials Ramp Up Rhetoric on Cuba, Israeli Protests, More",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T11:23:24Z",
+   "updated": "2026-12-27T11:23:24Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-27/trump-officials-ramp-up-rhetoric-on-cuba-israeli-protests-more"
+  },
+  {
+   "key": "f9a3544532",
+   "eventId": "f9a3544532",
+   "title": "Parl. approves PTA bill btw Iran, Oman to ease mutual trade",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T11:18:58Z",
+   "updated": "2026-12-27T11:18:58Z",
+   "url": "https://en.mehrnews.com/news/250397/Parl-approves-PTA-bill-btw-Iran-Oman-to-ease-mutual-trade"
+  },
+  {
+   "key": "aea4872fbd",
+   "eventId": "aea4872fbd",
+   "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "EG"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T11:15:00Z",
+   "updated": "2026-12-27T11:15:00Z",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORE1zb2g2WmV2ZEl0Z2FaUjRXeTdLM3NyaGh1TDFVdzc1bGxXMTNnV0lqYzFXZkE2Zl9yRjRhdkFFTTFDZHdkdWJEOWY2NGZPcHFvZldDVzlwenBlcHU0WDJDUWdIZUxFYy1CRWhtUkZyeUJMN2JNbmVlNUlvOU1XaGEtQmZwRVpUT3NPZmJUVUJqdGRhTVozMzhKdGc1dXlSLVBKYkZwYXByVGQzbFZrRVd3?oc=5"
+  },
   {
    "key": "b136b805fd",
    "eventId": "b136b805fd",
@@ -128,34 +254,36 @@
    "url": "https://www.kurdistan24.net/en/story/963075/saudi-led-coalition-downs-two-houthi-drones-in-the-west"
   },
   {
-   "key": "3ce085a7d8",
-   "eventId": "3ce085a7d8",
-   "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
-   "theatre": "redsea",
-   "tag": "Shipping",
+   "key": "5072e930db",
+   "eventId": "5072e930db",
+   "title": "Syria: Israel Kills Man in Airstrike, Shelling Damages Water Pumping Station",
+   "theatre": "lebanon",
+   "tag": "Conflict",
    "countries": [
-    "EG"
+    "IL",
+    "SY"
    ],
-   "severity": 2,
+   "severity": 3,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Ahram Online"
+     "Asharq Al-Awsat",
+     "Khaleej Times"
     ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
-   "first": "2026-12-27T10:38:26Z",
-   "updated": "2026-12-27T10:38:26Z",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZmZTYlNBNDhuRWhpMlIxT045NVhxNl9LdmlVZHFlWUJuS1llT3pMV2Jhal9KM1JVUEM2WVNiWmdHZkJWMndUSG11WUxHc0R0SUk4bGRpM014RkFXWWY3d29QRmtiUmlIamtuTlUwbTdPWkpoczVMLTRybWlPQTYwdkx6ZFd2a3A5ZE53LWdSLU01YVVmMTBGekxtelZtbVNSR3pOU2RhR2YtQmRiR3NvQUlsVVNzNzJ6Q3ZnM3I4SnV2N1dhUnoxQUxibFdyQQ?oc=5"
+   "first": "2026-12-27T09:42:19Z",
+   "updated": "2026-12-27T10:48:00Z",
+   "url": "https://english.aawsat.com/node/5357307"
   },
   {
    "key": "69e7ae0076",
@@ -248,40 +376,6 @@
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
   {
-   "key": "b76f39a363",
-   "eventId": "0d54ae3788",
-   "title": "Hezbollah's top military commander killed in Israeli air strike",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 22,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "Haaretz"
-    ],
-    "outlets": 26,
-    "origins": 2,
-    "independentCount": 20,
-    "reactions": 2,
-    "label": "Corroborated by 20 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T19:35:39Z",
-   "updated": "2026-12-27T10:31:40Z",
-   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
-  },
-  {
    "key": "9182ce3414",
    "eventId": "9182ce3414",
    "title": "Israeli strike injures two rescue workers in Lebanon",
@@ -310,38 +404,6 @@
    "first": "2026-12-27T10:30:44Z",
    "updated": "2026-12-27T10:30:44Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-strike-injures-two-rescue-workers-lebanon"
-  },
-  {
-   "key": "5072e930db",
-   "eventId": "5072e930db",
-   "title": "Syria: Israel Kills Man in Airstrike, Shelling Damages Water Pumping Station",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T09:42:19Z",
-   "updated": "2026-12-27T10:21:29Z",
-   "url": "https://english.aawsat.com/node/5357307"
   },
   {
    "key": "cf15bf12fd",
@@ -373,6 +435,37 @@
    "first": "2026-12-27T10:18:44Z",
    "updated": "2026-12-27T10:18:44Z",
    "url": "https://www.hurriyetdailynews.com/pentagon-faces-budget-strains-amid-recruitment-surge-iran-war-report-231057"
+  },
+  {
+   "key": "1e4491edde",
+   "eventId": "1e4491edde",
+   "title": "Another blood-soaked weekend in Gaza sees Israel kill 14 people | Daily Sabah",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T10:13:00Z",
+   "updated": "2026-12-27T10:13:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
   },
   {
    "key": "79868576c2",
@@ -436,37 +529,6 @@
    "first": "2026-12-27T09:55:00Z",
    "updated": "2026-12-27T09:55:00Z",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOXZYTnVzS1NWVGRXQ0dvNWdEWDl0VjBDNm1qeDNoN2NpajI4amVWMEk2RFJaZHRwajlNd00tS1RDSWZaSGpFaVhjM1NKcVlRVEVSbDEtMUVzU1BaZE03LTJRSm9WVXkta3QwV2JMUGRVSTVUNE9OWnVaOWp5YUVTcnJQZVV3RTZTeHM5WTA1MS15U1FZQ3l2YlA5MGhUazhmU2ZzS25WYVZfSWM0aXluVVhVVQ?oc=5"
-  },
-  {
-   "key": "7c923fe3e6",
-   "eventId": "7c923fe3e6",
-   "title": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T09:50:00Z",
-   "updated": "2026-12-27T09:53:40Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5"
   },
   {
    "key": "2864ac8ede",
@@ -533,38 +595,6 @@
    "first": "2026-12-27T09:45:53Z",
    "updated": "2026-12-27T09:52:58Z",
    "url": "https://www.france24.com/en/israel-gadi-eisenkot-holds-emergency-meeting"
-  },
-  {
-   "key": "8aa394220a",
-   "eventId": "8aa394220a",
-   "title": "IDF reportedly strikes deep inside Lebanon following assassination of Hezbollah military chief",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T06:52:42Z",
-   "updated": "2026-12-27T09:47:26Z",
-   "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-27/ty-article/.premium/idf-strikes-deep-inside-lebanon-day-after-targeting-hezbollah-military-chief/000001a2-b6c3-da91-afeb-fedff04f0000"
   },
   {
    "key": "ade04bc335",
@@ -748,98 +778,6 @@
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbmhhUjN5VmM5cVJqcDJYaGgxYmFMR3FEdV9xc0JYaEVaeDFmNUZFV1I0RjJ5M0x1TFZJeXZyTUFaa0xyeGpRUjJGd19ueF9iQnRBMk16a0NJNWh3Y1h2TWtvR0tXV19pUVZkenhVX3hvNVQ5NUtfNVZTZHhVR1UzZ2wwVU5tUU5yUkdCYkthRC1xcmZwR085MkJTdXBqV2NyaEEwb29HbXE1bHR1eGxuREppUUpuUVNmaVNjeXVCcnJidFA3NUFN?oc=5"
   },
   {
-   "key": "9a75d513a8",
-   "eventId": "9a75d513a8",
-   "title": "Eisenkot vows crackdown on pro-Netanyahu rioters after night of clashes",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T09:23:42Z",
-   "updated": "2026-12-27T09:23:42Z",
-   "url": "https://www.haaretz.com/israel-news/2026-12-27/ty-article/.premium/eisenkot-vows-crackdown-on-right-wing-protester-violence-after-night-of-clashes/000001a2-b68c-dba8-a5f6-bfde5bd70000"
-  },
-  {
-   "key": "fadad682be",
-   "eventId": "fadad682be",
-   "title": "NATO’s all air defense sys. used to intercept Iran missiles",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T09:20:00Z",
-   "updated": "2026-12-27T09:20:00Z",
-   "url": "https://en.mehrnews.com/news/250394/NATO-s-all-air-defense-sys-used-to-intercept-Iran-missiles"
-  },
-  {
-   "key": "fd7e2d798f",
-   "eventId": "fd7e2d798f",
-   "title": "Israel stages series of airstrikes on Lebanon's eastern heights",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Naharnet"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T09:16:21Z",
-   "updated": "2026-12-27T09:16:21Z",
-   "url": "https://www.naharnet.com/stories/en/324675-israel-stages-series-of-airstrikes-on-lebanon-s-eastern-heights"
-  },
-  {
    "key": "2ddcb82ba5",
    "eventId": "2ddcb82ba5",
    "title": "Tanker struck by unknown projectile off Saudi Arabia",
@@ -903,7 +841,7 @@
    "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   },
   {
-   "key": "159e882fa1",
+   "key": "ef6cf7c1b6",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -912,32 +850,96 @@
     "SA",
     "YE",
     "AE",
-    "EG",
     "BH",
+    "EG",
     "IR"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 11,
+    "newsrooms": 8,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
      "Asharq Al-Awsat"
     ],
-    "outlets": 12,
+    "outlets": 9,
     "origins": 1,
-    "independentCount": 10,
+    "independentCount": 7,
     "reactions": 11,
-    "label": "Corroborated by 10 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T14:43:00Z",
+   "first": "2026-12-26T16:15:58Z",
    "updated": "2026-12-27T07:13:49Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
+  },
+  {
+   "key": "6468179553",
+   "eventId": "6468179553",
+   "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "TR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:03:59Z",
+   "updated": "2026-12-27T07:04:20Z",
+   "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "17f66283e2",
+   "eventId": "17f66283e2",
+   "title": "‘Iran wants me dead’: Netanyahu says assassination threats keep him away from anti-government protests",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T05:28:06Z",
+   "updated": "2026-12-27T05:28:06Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
   }
  ]
 }
