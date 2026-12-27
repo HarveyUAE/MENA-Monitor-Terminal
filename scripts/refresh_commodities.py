@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from event_monitor import ROOT, load_json, write_json
 from fetch_feeds import fetch, iso
-from market_quotes import CHART_ERRORS, LIVE, NAMES, contract_symbol, daily_history, quote_url, splice, valid_quote
+from market_quotes import CHART_ERRORS, LIVE, NAMES, contract_symbol, daily_history, positive, quote_url, splice, valid_quote
 from pink_sheet import BENCHMARKS as PINK, LINK as PINK_LINK, PAGE as PINK_PAGE, monthly_prices
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
@@ -76,6 +76,8 @@ def parse_prices(body, series, start, today):
         if not math.isfinite(value) or day > today:
             raise ValueError("Invalid observation")
         if day >= start:
+            if observations.get(day.isoformat(), value) != value:
+                raise ValueError("Conflicting FRED observations")
             observations[day.isoformat()] = value
     if not observations:
         raise ValueError("Empty series")
@@ -86,7 +88,7 @@ def collect(key, previous, now):
     title, series, source_url = BENCHMARKS[key]
     today = now.date()
     start = today - timedelta(days=3 * 366)
-    download = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
+    download = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}&coed={today}"
     source, label, kind = RATE_SOURCES.get(key, ("U.S. Energy Information Administration via FRED", "EIA via FRED", "Spot"))
     info = {
         "id": key, "title": title, "type": kind, "frequency": "Daily", "unit": "%" if key in RATE_SOURCES else "USD/bbl",
@@ -107,6 +109,23 @@ def collect(key, previous, now):
                 "lastSuccessAt": previous.get("lastSuccessAt") if prior else None, "observations": prior}
 
 
+def inferred_usd(anchor):
+    source = "Yahoo Finance · USD inferred from prior closes"
+    return {"currencyBasis": "inferred", "currencyAnchor": anchor, "sourceLabel": source, "source": source}
+
+
+def verify_usd_overlap(published, received):
+    """Require agreement at the latest date and on at least three distinct recent dates."""
+    if not isinstance(published, list) or not 3 <= len(published) <= 5:
+        raise ValueError("Missing USD reference closes")
+    dates = [day for day, price in published if positive(price) and date.fromisoformat(day).isoformat() == day]
+    if len(dates) != len(published) or dates != sorted(set(dates)):
+        raise ValueError("Invalid USD reference closes")
+    matches = [day for day, price in published if received.get(day) == price]
+    if len(matches) < 3 or matches[-1] != dates[-1]:
+        raise ValueError("Insufficient overlap with published USD closes")
+
+
 def collect_daily(key, previous, now, quotes):
     title, unit, quote, symbol = DAILY[key]
     symbol, currency, factor = LIVE[quote] if quote else (symbol, "USD", 1)
@@ -115,12 +134,30 @@ def collect_daily(key, previous, now, quotes):
         "unit": unit, "source": "Yahoo Finance, daily close", "sourceLabel": "Yahoo Finance",
         "sourceUrl": f"https://finance.yahoo.com/quote/{symbol}/", "checkedAt": iso(now), **({"quote": quote} if quote else {}),
     }
-    prior = previous.get("observations", []) if previous.get("unit") == unit and previous.get("frequency") == "Daily" else []
+    prior = previous.get("observations", []) if (previous.get("unit") == unit and previous.get("frequency") == "Daily"
+                                               and previous.get("id") == key and previous.get("sourceUrl") == info["sourceUrl"]) else []
+    inferred = previous.get("currencyBasis") == "inferred"
+    currency_info = {}
+
+    def verify_usd(received):
+        recent = prior[-5:]
+        verify_usd_overlap(recent, received)
+        # Do not let successive inferred releases replace their original reference.
+        anchor = previous.get("currencyAnchor") if inferred else recent
+        verify_usd_overlap(anchor, received)
+        latest, last = recent[-1]
+        for day, price in sorted(received.items()):
+            if day > latest:
+                if abs(price / last - 1) > 0.5:
+                    raise ValueError("Possible change in USD price scale")
+                last = price
+        currency_info.update(inferred_usd(anchor))
+
     cutoff = (now.date() - timedelta(days=HISTORY_DAYS)).isoformat()
     named_info = {}
     try:
         try:
-            history = daily_history(symbol, currency, factor, now.date())
+            history = daily_history(symbol, currency, factor, now.date(), verify_usd)
         except CHART_ERRORS:
             if quote not in SUFFIX:
                 raise
@@ -150,8 +187,10 @@ def collect_daily(key, previous, now, quotes):
             raise ValueError("Historical response is incomplete")
         if prior and history[-1][0] < prior[-1][0]:
             raise ValueError("Latest observation moved backwards")
-        return {**info, **named_info, "status": "ok", "lastSuccessAt": iso(now), "observations": history}
+        return {**info, **named_info, **currency_info, "status": "ok", "lastSuccessAt": iso(now), "observations": history}
     except CHART_ERRORS as error:
+        if prior and inferred:
+            info.update(inferred_usd(previous.get("currencyAnchor")))
         if prior and previous.get("namedHistory"):
             info["namedHistory"] = previous["namedHistory"]
         print(f"{key}: {type(error).__name__}: {error}")

@@ -203,11 +203,18 @@ def collect(key):
     return chosen
 
 
-def daily_history(symbol, currency, factor, today):
+def daily_history(symbol, currency, factor, today, verify_usd=None):
     """Completed daily closes. Today's bar is still moving, so it is left out."""
     payload = fetch_chart(symbol, "range=3y&interval=1d")
     chart = chart_result(payload)
-    if chart["meta"]["symbol"] != symbol or chart["meta"].get("currency") != currency:
+    meta = chart["meta"]
+    # Yahoo omits the currency on two NYMEX daily series. Require the exact listing
+    # and continuity with independently stored USD history before accepting a null.
+    alt_usd = (symbol in ("DCB=F", "JKM=F") and currency == "USD" and factor == 1
+               and "currency" in meta and meta["currency"] is None and meta.get("exchangeName") == "NYM"
+               and meta.get("instrumentType") == "ALTSYMBOL" and meta.get("isCMEFuture") is True
+               and verify_usd is not None)
+    if meta["symbol"] != symbol or not currency or (meta.get("currency") != currency and not alt_usd):
         raise ValueError("Unexpected instrument")
     # A currency bar starts at midnight in London, which is the evening before in UTC during British Summer Time.
     zone = ZoneInfo(chart["meta"].get("exchangeTimezoneName") or "UTC") if symbol.endswith("=X") else timezone.utc
@@ -221,6 +228,8 @@ def daily_history(symbol, currency, factor, today):
             out[day.isoformat()] = price
     if not out:
         raise ValueError("Empty history")
+    if alt_usd:
+        verify_usd(out)
     return sorted(out.items())
 
 

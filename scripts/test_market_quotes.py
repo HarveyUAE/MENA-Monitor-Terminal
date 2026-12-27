@@ -152,3 +152,83 @@ def test_named_history_requires_recent_observation_and_retains_provenance(monkey
     kept = commodities.collect_daily("brent", result, now, {})
     assert kept["status"] == "retained" and kept["namedHistory"] == result["namedHistory"]
     assert kept["observations"] == result["observations"]
+
+
+@pytest.mark.parametrize("key,symbol", [("dubai-crude", "DCB=F"), ("jkm", "JKM=F")])
+def test_nymex_null_currency_requires_exact_listing_and_matching_usd_history(monkeypatch, key, symbol):
+    from datetime import datetime, timedelta, timezone
+    import refresh_commodities as commodities
+
+    now = datetime(2026, 12, 27, tzinfo=timezone.utc)
+    data = chart(symbol, currency=None, isCMEFuture=True, exchangeName="NYM", instrumentType="ALTSYMBOL")
+    result = data["chart"]["result"][0]
+    dates = [now - timedelta(days=i) for i in range(240, 0, -1)]
+    closes = [80.0 + i/100 for i in range(len(dates))]
+    result["timestamp"] = [day.timestamp() for day in dates]
+    result["indicators"]["quote"][0]["close"] = closes
+    monkeypatch.setattr(market_quotes, "fetch_chart", lambda *_: data)
+    prior = [[day.date().isoformat(), close] for day, close in zip(dates[:-1], closes[:-1])]
+    previous = {"id": key, "sourceUrl": f"https://finance.yahoo.com/quote/{symbol}/",
+                "unit": commodities.DAILY[key][1], "frequency": "Daily", "observations": prior}
+    assert commodities.collect_daily(key, {}, now, {})["status"] == "unavailable"
+    assert commodities.collect_daily(key, dict(previous, unit="EUR"), now, {})["status"] == "unavailable"
+    fresh = commodities.collect_daily(key, previous, now, {})
+    assert fresh["status"] == "ok" and fresh["observations"][-1] == ("2026-12-26", closes[-1])
+    assert fresh["currencyAnchor"] == prior[-5:] and fresh["currencyBasis"] == "inferred"
+    assert "USD inferred" in fresh["source"] and "USD inferred" in fresh["sourceLabel"]
+    for bad in ({"frequency": "Weekly"}, {"id": "wti"}, {"sourceUrl": "https://finance.yahoo.com/quote/CL=F/"}):
+        assert commodities.collect_daily(key, {**previous, **bad}, now, {})["status"] == "unavailable"
+    for bad in ({"observations": [prior[-1]] * 5}, {"observations": [*prior[:-1], [prior[-1][0], 55]]},
+                {"observations": prior[:2]}):
+        assert commodities.collect_daily(key, {**previous, **bad}, now, {})["status"] == "retained"
+    saved = result["meta"].copy()
+    for bad in ({"currency": "EUR"}, {"currency": ""}, {"symbol": "CL=F"}, {"isCMEFuture": 1},
+                {"exchangeName": "CMX"}, {"instrumentType": "FUTURE"}):
+        result["meta"] = {**saved, **bad}
+        row = commodities.collect_daily(key, previous, now, {})
+        assert row["status"] == "retained" and row["observations"] == prior
+    retained = commodities.collect_daily(key, fresh, now, {})
+    assert retained["status"] == "retained" and retained["currencyAnchor"] == prior[-5:]
+    assert retained["sourceLabel"] == fresh["sourceLabel"] and retained["currencyBasis"] == "inferred"
+    result["meta"] = saved
+    assert commodities.collect_daily(key, fresh, now, {})["currencyAnchor"] == prior[-5:]
+    for index in (-1, -2):
+        original = closes[index]
+        closes[index] *= 100
+        assert commodities.collect_daily(key, previous, now, {})["status"] == "retained"
+        assert commodities.collect_daily(key, fresh, now, {})["status"] == "retained"
+        closes[index] = original
+    original = closes[-4:-1]
+    closes[-4:-1] = [30, 31, 32]
+    assert commodities.collect_daily(key, previous, now, {})["status"] == "retained"
+    closes[-4:-1] = original
+    del saved["currency"]
+    assert commodities.collect_daily(key, previous, now, {})["status"] == "retained"
+    saved["currency"] = "USD"
+    explicit = commodities.collect_daily(key, fresh, now, {})
+    assert explicit["status"] == "ok" and "currencyBasis" not in explicit and "currencyAnchor" not in explicit
+    assert explicit["sourceLabel"] == "Yahoo Finance"
+
+
+def test_fred_limits_download_to_today_and_rejects_future_rates(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from urllib.parse import parse_qs, urlsplit
+    import refresh_commodities as commodities
+
+    now = datetime(2026, 12, 27, tzinfo=timezone.utc)
+    rows = ["observation_date,IORB"] + [f"{now.date() - timedelta(days=i)},4.15" for i in range(239, -1, -1)]
+
+    def serve(url, timeout):
+        query = parse_qs(urlsplit(url).query)
+        assert query == {"id": ["IORB"], "cosd": ["2023-12-25"], "coed": ["2026-12-27"]}
+        return "\n".join(rows).encode()
+
+    monkeypatch.setattr(commodities, "fetch", serve)
+    current = commodities.collect("iorb", {}, now)
+    assert current["status"] == "ok" and current["observations"][-1] == ("2026-12-27", 4.15)
+    rows.append("2026-12-28,4.15")
+    retained = commodities.collect("iorb", current, now)
+    assert retained["status"] == "retained" and retained["observations"] == current["observations"]
+
+    rows[-1] = "2026-12-27,9.99"
+    assert commodities.collect("iorb", current, now)["status"] == "retained"
