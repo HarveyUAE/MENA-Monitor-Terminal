@@ -187,7 +187,7 @@
     const included = new Set(pool);
     const isConfirmed = c => {
       const ev = c.ranked?.evidence;
-      if (!ev || ev.partisanOnly) return false;
+      if (!ev || ev.partisanOnly || ev.status === "disputed" || (ev.contestChecked && ev.status !== "confirmed")) return false;
       return Boolean(ev.official || (ev.status === "confirmed" && Number(ev.independentCount ?? ev.newsrooms) >= 2));
     };
     let cl = rows.filter(c => {

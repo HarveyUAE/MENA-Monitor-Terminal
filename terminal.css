@@ -855,7 +855,7 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ev-chip::before { content: ""; inline-size: 7px; block-size: 7px; flex-shrink: 0; border-radius: 50%; background: currentColor; opacity: .55; }
 .ev-chip.ev-confirmed { color: var(--ink); }
 .ev-chip.ev-confirmed::before { background: var(--good, #2f6b45); opacity: 1; }
-.ev-chip.ev-claimed { color: var(--amber, #8a5a00); }
+.ev-chip.ev-claimed, .ev-chip.ev-disputed { color: var(--amber, #8a5a00); }
 .ev-chip.ev-attributed { color: var(--amber, #8a5a00); }
 .ev-chip.ev-attributed::before { background: transparent; border: 1.5px solid currentColor; opacity: 1; }
 .age-badge { display: inline-block; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: light-dark(#6f4700, var(--amber)); font-weight: 600; font-size: var(--fs-xs,11px); }

@@ -164,7 +164,7 @@ def topic_of(title):
 def usable(event):
     """An official record, two independent newsrooms, or one outlet graded B or better. State media alone is a claim."""
     evidence = event.get("evidence") or {}
-    if evidence.get("partisanOnly"):
+    if evidence.get("partisanOnly") or evidence.get("status") == "disputed" or evidence.get("withheld"):
         return False
     return bool(evidence.get("official") or (evidence.get("independentCount") or 0) >= 2
                 or any(grade[:1] in "AB" for grade in event.get("grades") or {}))

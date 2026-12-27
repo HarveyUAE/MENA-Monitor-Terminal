@@ -122,6 +122,12 @@ def evidence_label(evidence):
     evidence = evidence or {}
     status = evidence.get("status")
     count = evidence.get("independentCount", evidence.get("newsrooms")) or 0
+    if status == "disputed":
+        contest = evidence.get("contest") or {}
+        return ("Unresolved" if contest.get("state") == "unresolved" else "Disputed") + (
+            " · " + contest["scope"] if contest.get("scope") else "")
+    if evidence.get("amendment"):
+        return "Corrected notice · " + evidence["amendment"]["label"]
     if evidence.get("official") and status in {"confirmed", "attributed"}:
         return "Official record"
     if evidence.get("partisanOnly"):
@@ -321,6 +327,11 @@ def impact(event, members):
     direction = "lower" if lower and lower.search(event.get("title", "")) else "raise"
     out["scenarios"] = [{"set": r["set"], "indicator": r["label"], "direction": direction}
                         for r in rule["indicators"] if scenario and r["set"] == scenario and r["_text"].search(text)]
+    # A keyword in an account under challenge or a correction (e.g.
+    # "tanker was not struck") cannot establish a directional signal.
+    proof = event.get("evidence") or {}
+    if proof.get("status") == "disputed" or proof.get("amendment") or proof.get("withheld"):
+        out["scenarios"] = []
     return out
 
 
@@ -380,7 +391,17 @@ def annotate_event(event, members):
     members = [m for m in members if isinstance(m, dict)]
     event["timeline"] = milestone_timeline(event, members)
     if isinstance(event.get("evidence"), dict):
-        event["evidence"]["label"] = evidence_label(event["evidence"])
+        from news_evidence import digest
+        proof = event["evidence"]
+        proof.pop("amendment", None)
+        corrected = {step["url"]: step["delta"] for step in event["timeline"]
+                     if step.get("kind") == "correction" and step.get("delta", "").startswith("UKMTO update ")}
+        for row in members:
+            if (row.get("url") in corrected and row.get("title") == event.get("title")
+                    and row.get("source") == "UKMTO" and direct_official(row)):
+                proof["amendment"] = {"sourceId": digest(row["url"]), "label": corrected[row["url"]]}
+                break
+        proof["label"] = evidence_label(proof)
     event["impact"] = impact(event, members)
     event["primaryRecords"] = primary_records(members)
     arabic = sum(1 for m in members if ARABIC.search(m.get("title") or ""))
@@ -441,7 +462,8 @@ def compact_index(doc):
                                      "primaryRecords", "arabicCount", "regionalLinks") if event.get(k) not in (None, "", [])}
         proof = event.get("evidence") or {}
         if proof:
-            row["evidence"] = {k: proof[k] for k in ("label", "status", "independentCount", "official", "partisanOnly", "provenance", "unverifiedFigures", "speaker")
+            row["evidence"] = {k: proof[k] for k in ("label", "status", "independentCount", "official", "partisanOnly", "provenance", "unverifiedFigures", "speaker",
+                                                      "contestChecked", "contest", "amendment", "withheld")
                                if k in proof}
         rows.append(row)
     slim = {**doc, "events": rows, "items": [], "details": "feed.json"}
@@ -451,7 +473,8 @@ def compact_index(doc):
         if size(slim) < INDEX_BUDGET:
             break
         for row in rows:
-            row.pop(field, None)
+            if field != "evidence" or not (row.get(field) or {}).get("contest"):
+                row.pop(field, None)
     used = size(slim)
 
     def fit_notes(pairs):

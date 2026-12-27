@@ -31,7 +31,7 @@ from pathlib import Path
 import ai_usage
 from digest_quality import digest_eligible, family
 from safe_http import open_url, read_capped
-from fetch_feeds import held_news_urls, mentions_held, moderation_url, news_url_allowed
+from fetch_feeds import contested_urls, held_news_urls, mentions_held, moderation_url, news_url_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 # OpenRouter models, tried in order, each from another company so that one outage or price change does not stop the desk.
@@ -842,8 +842,9 @@ def wire_note(row, holds, now):
 def insight_sources(feed, situation, now, holds):
     """Take recent material from several topics and reporting origins."""
     candidates = []
+    disputed = contested_urls(feed)
     for row in feed.get("items", []):
-        if not news_url_allowed(row, holds) or not digest_eligible(row):
+        if moderation_url(row.get("url")) in disputed or not news_url_allowed(row, holds) or not digest_eligible(row):
             continue
         candidates.append({
             "title": row.get("title"), "url": row.get("url"), "publisher": row.get("source"),
@@ -854,7 +855,7 @@ def insight_sources(feed, situation, now, holds):
     for event in situation.get("events", []):
         reports = event.get("reports", [])
         # Withhold a cluster if any of its reports is under review.
-        if any(not news_url_allowed(row, holds) for row in reports):
+        if any(moderation_url(row.get("url")) in disputed or not news_url_allowed(row, holds) for row in reports):
             continue
         for row in reports:
             candidates.append({
@@ -1042,8 +1043,9 @@ def brief_headline(title, source):
 def brief_sources(feed, situation, now, holds=frozenset()):
     cutoff = now - timedelta(hours=24)
     items = []
+    disputed = contested_urls(feed)
     for row in situation.get("events", []):
-        if any(not news_url_allowed(r, holds) for r in row.get("reports", [])):
+        if any(moderation_url(r.get("url")) in disputed or not news_url_allowed(r, holds) for r in row.get("reports", [])):
             continue
         lead = next((r for r in row["reports"] if r["id"] == row["leadId"]), row["reports"][0])
         if cutoff < (parse_time(lead.get("publishedAt") or row["latestReportAt"]) or cutoff) <= now and digest_eligible(row):
@@ -1063,7 +1065,7 @@ def brief_sources(feed, situation, now, holds=frozenset()):
         when = parse_time(row.get("publishedAt") or row.get("t"))
         key = row.get("eventKey") or row.get("story") or row.get("url")
         event = events.get(key, {})
-        if (not when or not cutoff < when <= now or not row.get("url") or key in blocked
+        if (not when or not cutoff < when <= now or not row.get("url") or key in blocked or moderation_url(row["url"]) in disputed
                 or not news_url_allowed(row, holds) or not digest_eligible(row)
                 or event.get("digestEligible") is False or row.get("label") in {"state", "partisan"}
                 or (row.get("label") == "aggregator" and not str(row.get("source") or "").endswith(" (via Google News)"))):

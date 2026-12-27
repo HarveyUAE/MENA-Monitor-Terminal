@@ -77,7 +77,35 @@
     const [a,phase]=read(left),[b,other]=read(right);
     return Boolean(a&&b&&(a!==b||phase&&other&&phase!==other));
   }
+  // Summary veto only. Keep denials accessible in the same story.
+  const unverified=/\b(?:(?:cannot|can not|could not|did not|unable to|(?:can|could|did)n['’]t) (?:immediately |independently )?(?:confirm|verify)|(?:cannot|could not|couldn['’]t) be (?:independently )?(?:confirmed|verified))\b/i;
+  const noCasualties=/\b(?:no casualties|no (?:one|people) (?:was |were )?(?:killed or injured|hurt))\b/i;
+  const missed=/\b(?:(?:failed|unable) to (?:intercept|shoot down)|(?:was|were) not (?:intercepted|shot down))\b/i;
+  const denied=/\b(?:den(?:y|ied|ies)|refutes?|did not|does not|never|no evidence|rul(?:es?|ed) out)\b/i;
+  const rejectedMine=/\bnot (?:an? )?(?:(?:naval|sea) )?mines?\b/i;
+  const mineHit=/\b(?:hit|hitting|struck|striking) (?:by )?(?:an? )?(?:(?:naval|sea) )?mines?\b/i;
+  const actions=[/\b(?:halt\w*|suspend\w*|clos(?:e[sd]?|ing|ure)|shut\w*)\b/i,
+    /\b(?:attack\w*|(?:air[- ]?)?strik\w*|struck|hit|bomb\w*)\b/i,/\b(?:intercept\w*|shot down|shoots? down|downed|downs)\b/i];
+  function opposingSummary(a,b){
+    if(!a||!b)return false;
+    if(unverified.test(a)||unverified.test(b))return unverified.test(a)!==unverified.test(b);
+    for(const [no,yes] of [[a,b],[b,a]]){
+      if(denied.test(yes))continue;
+      if(rejectedMine.test(no)&&mineHit.test(yes)&&!rejectedMine.test(yes))return true;
+      if(noCasualties.test(no)&&!noCasualties.test(yes)&&/\b(?:kills?|killed|dead|wounded|injured|injures?|fatalities)\b/i.test(yes)
+        &&!/\b(?:no|not|without)\b/i.test(yes))return true;
+      if(missed.test(no)&&!denied.test(no)&&!missed.test(yes)&&actions[2].test(yes)
+        &&[/\b(?:drones?|uavs?)\b/i,/\b(?:missiles?|rockets?)\b/i].some(x=>x.test(no)&&x.test(yes)))return true;
+      const credit=denied.exec(no);
+      if(credit){
+        const scope=no.slice(credit.index+credit[0].length).split(/[,;]|\b(?:after|amid|following|while|despite)\b/i)[0];
+        if(actions.some(x=>x.test(scope)&&x.test(yes)))return true;
+      }
+    }
+    return false;
+  }
   function summaryMatches(headline, text, reportTitle=headline) {
+    if(opposingSummary(headline,text)||opposingSummary(headline,reportTitle))return false;
     if(noticeConflict(headline,reportTitle)||outcomeConflict(headline,text)||outcomeConflict(headline,reportTitle))return false;
     if (/^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(text)) return false;
     const speaker = statementSpeaker(headline);

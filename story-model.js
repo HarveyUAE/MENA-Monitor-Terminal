@@ -85,7 +85,7 @@
       const raw=(!x.claimRole&&r?.evidence) || (c.items.every(y=>["state","partisan"].includes(y.label)) ? {status:"claimed",partisanOnly:true} : null);
       const evidence=window.MenaStoryCard.normalizeEvidence(raw);
       const ev=evidence&&E.EVIDENCE_WORD[evidence.status]?{...evidence,tip:E.evidenceTip(evidence),independent:evidence.independentCount}:null;
-      const note = !E.siteFeed?.curatedOnly && r ? window.MenaStoryReader?.supportedNote?.(r, c.items, E.safeUrl) : null;
+      const note = !E.siteFeed?.curatedOnly && r && !r.evidence?.contest ? window.MenaStoryReader?.supportedNote?.(r, c.items, E.safeUrl) : null;
       let text=null;
       if(summary&&!ev?.partisanOnly){
         const matches=row=>{const claim=E.approvedNews(row);
@@ -129,7 +129,7 @@
       const spark=storySpark(c.items);
       const watchRules=window.MenaWatchlist&&!window.MenaWatchlist.isEmpty()?[...new Set(window.MenaWatchlist.match(c.items.map(i=>i.title).join(". "),{theatre:th,countries,topic:E.topicOf(x.tag),label:x.label}).map(h=>h.label))]:[];
       const others=outlets.filter(o=>o!==E.outletName(x));
-      return {key:c.kept?.localKey||E.itemKey(x),localKey:c.kept?.localKey,eventId:c.splitEvent?"":E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,dispute:window.MenaNewsEvidence?.dispute?.(x,E.siteFeed?.items)||null,url:x.url,href:reader&&coverage&&eventKey&&!c.splitEvent?E.NV.storyHref(eventKey):coverage||"",
+      return {key:c.kept?.localKey||E.itemKey(x),localKey:c.kept?.localKey,eventId:c.splitEvent?"":E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,dispute:r?.evidence?.contestChecked||x.contested||c.kept||E.siteFeed?.coverage?.servedStale?null:window.MenaNewsEvidence?.dispute?.(x,E.siteFeed?.items)||null,url:x.url,href:reader&&coverage&&eventKey&&!c.splitEvent?E.NV.storyHref(eventKey):coverage||"",
         theatre:E.TM[th]?{id:th,name:MenaTaxonomy.name(th,E.TM[th][1]),short:MenaTaxonomy.short(th,E.TM[th][1])}:null,topic:E.topicLabel(x.tag),
         sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,why:!ev?.partisanOnly&&!x.claimRole&&note?.why?E.tidyText(note.why):"",exposure:r?.exposure||"",evidence:ev,reports:c.kept?.total||c.items.length,outlets,independent:ev?.independent,
         time:latest,first:earliest,updated:c.items.length>1&&Date.parse(latest)-Date.parse(earliest)>10*60e3,

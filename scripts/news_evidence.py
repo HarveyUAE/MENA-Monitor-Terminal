@@ -373,6 +373,20 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         if row.get("eventKey"):
             by_event.setdefault(row["eventKey"], []).append(row)
 
+    versions = {r["sourceId"]: r["sourceVersion"] for r in items if r.get("sourceId") and r.get("sourceVersion")}
+    for event in events:
+        proof = event.get("evidence") or {}
+        contest = proof.get("contest") or {}
+        if contest.get("state") == "active":
+            # Never rebind an old pair to new text at the same URL on fallback.
+            bound = {side + "Version": versions.get(contest[side]) for side in ("claim", "challenge")}
+            if not all(bound.values()) or any(contest.get(k, v) != v for k, v in bound.items()):
+                import news_index
+                proof["contest"] = {"state": "unresolved", "scope": contest["scope"]}
+                proof["label"] = news_index.evidence_label(proof)
+            else:
+                proof["contest"] = {**contest, **bound}
+
     inherited = _continuity(by_event, revisions, previous_items)
     by_event, inherited = _assign_keys(by_event, events, revisions, inherited, previous_items)
     live_keys = set(by_event) | {e["key"] for e in events}
@@ -398,9 +412,13 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
             event["peakScore"] = max(event["score"], (prior or {}).get("peakScore", 0))
             event["peakReports"] = max(len(sources), (prior or {}).get("peakReports", 0))
         stage = (event.get("development") or {}).get("stage", "")
-        event["evidenceRevision"] = digest([SCHEMA, event_id, stage, event.get("origin"), sources])
+        contest = (event.get("evidence") or {}).get("contest")
+        event["evidenceRevision"] = digest([SCHEMA, event_id, stage, event.get("origin"), sources,
+                                            *([contest] if contest else [])])
         # Retain a bounded cursor so loss of an older rolling article is not a new development.
         current_markers = set()
+        if contest and contest["state"] == "active":
+            current_markers.add(digest(["dispute", contest["scope"]]))
         for row in rows:
             claim = row.get("approvedUpdate")
             if claim or row.get("correction"):
@@ -444,11 +462,11 @@ def scoped_updates(items, events, cutoff, limit=8, tags=None):
     """Select one attributable update per event and drop exact repeated statements."""
     by_key = {}
     for row in items:
-        if row.get("approvedUpdate") and row.get("t", "") >= cutoff and (tags is None or row.get("tag") in tags):
+        if not row.get("contested") and row.get("approvedUpdate") and row.get("t", "") >= cutoff and (tags is None or row.get("tag") in tags):
             by_key.setdefault(row.get("eventKey"), []).append(row)
     selected, statements = [], set()
     for event in events:
-        if event.get("digestEligible") is False:
+        if event.get("digestEligible") is False or (event.get("evidence") or {}).get("status") == "disputed":
             continue
         for row in sorted(by_key.get(event.get("key"), []), key=lambda item: (item["approvedUpdate"]["kind"] == "reviewed-claim", item["t"]), reverse=True):
             claim = row["approvedUpdate"]

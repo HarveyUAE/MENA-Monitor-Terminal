@@ -5,7 +5,7 @@
 .story-view .rd-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-sm); color: var(--mute); margin: 0; }
 .story-panel .story-byline time, .story-view .story-byline time { font-family: var(--font-reading); }
 .story-view .rd-byline .ev-chip { color: var(--ink); }
-.story-view .rd-byline .ev-attributed, .story-view .rd-byline .ev-claimed { color: var(--amber); }
+.story-view .rd-byline .ev-attributed, .story-view .rd-byline .ev-claimed, .story-view .rd-byline .ev-disputed { color: var(--amber); }
 .rd-sev { font-weight: 600; color: var(--ink); }
 .rd-sev.sev3 { color: var(--amber); }
 .rd-sev.sev4, .rd-sev.sev5 { color: var(--bad); }
@@ -51,7 +51,7 @@ a.rd-pill:is(:hover, :focus-visible), .rd-pill:has(a:is(:hover, :focus-visible))
 .rd-market, .rd-scn { white-space: normal; }
 .rd-ev-line { margin: 0 0 2px; font-size: var(--fs-md); }
 .rd-ev-line .ev-chip { font-size: var(--fs-md); font-weight: 600; color: var(--ink); white-space: normal; }
-.rd-ev-line .ev-attributed, .rd-ev-line .ev-claimed { color: var(--amber); }
+.rd-ev-line .ev-attributed, .rd-ev-line .ev-claimed, .rd-ev-line .ev-disputed { color: var(--amber); }
 .rd-mix { display: flex; flex: 1 1 100%; block-size: 8px; border-radius: 4px; overflow: hidden; background: var(--line); gap: 2px; }
 .rd-seg { min-inline-size: 4px; }
 .rd-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; list-style: none; margin: 4px 0 0; padding: 0; font-size: var(--fs-sm); color: var(--mute); }

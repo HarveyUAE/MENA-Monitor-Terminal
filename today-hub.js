@@ -244,7 +244,8 @@
 
   function wireContext({publisher,evidence}) {
     const status = evidence?.status;
-    const label = status==="claimed" ? "Unverified claim" :
+    const label = status==="disputed" ? (evidence.contest?.state==="unresolved"?"Unresolved":"Disputed") :
+      evidence?.amendment ? "Corrected notice" : status==="claimed" ? "Unverified claim" :
       status==="attributed" ? "Attributed claim" :
       evidence?.partisanOnly ? "Unverified" :
       status==="confirmed" && evidence?.official ? "Official source" :

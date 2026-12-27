@@ -77,3 +77,13 @@ test("fallback reports use the supplied clock and respect individual exclusions"
   const items = [report("Excluded",1,{digestEligible:false}),report("Future",-1),report("Old",36),report("Eligible",2)];
   assert.equal(topStories({items},site,now).rows.map(r=>r.title).join(), "Eligible");
 });
+
+test("first paint and story cards retain the dispute even with several reporters or an official source", () => {
+  for (const [state, caution] of [["active", "Disputed"], ["unresolved", "Unresolved"]]) {
+    const evidence = {status:"disputed", independentCount:3, official:true, contestChecked:true, contest:{state,scope:"Closure"}};
+    const [row] = pick([event("x", "Iran closes Strait of Hormuz", 1, {evidence})]);
+    assert.equal(row.confirmed, false);
+    assert.equal(row.caution, caution);
+    assert.equal(site.MenaStoryCard.evidenceShort(evidence).text, caution + " · Closure");
+  }
+});

@@ -199,7 +199,7 @@ def prepare(feed, store):
     for event in (feed.get("events") or ())[:TOP_STORIES]:   # the feed lists stories by rank
         key = event.get("key")
         rows = members.get(key)
-        if not rows:
+        if not rows or (event.get("evidence") or {}).get("status") == "disputed" or (event.get("evidence") or {}).get("withheld"):
             continue
         reports = select_reports(event, rows)
         revision = input_revision(event, reports)

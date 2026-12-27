@@ -97,11 +97,11 @@
       for(const row of E.arr(top.rows)){
         let url="";
         try{url=decodeURIComponent(String(row.href||"").split("#event/wire/")[1]||"")}catch{}
-        if(!row.title||!E.safeUrl(url)||!(now-Date.parse(row.last)<24*E.HOUR))continue;
+        if(row.caution||byUrl.get(url)?.contested||!row.title||!E.safeUrl(url)||!(now-Date.parse(row.last)<24*E.HOUR))continue;
         const host=new URL(url).hostname.replace(/^www\./,"");
         // A Google News address does not name the outlet.
         const name=byUrl.get(url)?.source||(host==="news.google.com"?"":host),s=[cite(name||"Report",row.title,url)];
-        const denial=window.MenaNewsEvidence?.dispute?.({title:row.title,at:row.last},items);
+        const denial=!top.contestChecked&&window.MenaNewsEvidence?.dispute?.({title:row.title,at:row.last},items);
         if(denial){s.push(cite(denial.source,denial.title,denial.url));sources.at(-1).denial=true}   // not a further report
         points.push({t:(name?name+": ":"")+String(row.title).trim().replace(/([^.?!…])$/,"$1.")+(denial?" Another report disputes this.":""),s});
       }

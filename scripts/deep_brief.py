@@ -102,7 +102,7 @@ def deck(row, holds, now):
 
 
 def usable(row, holds):
-    return bool(row.get("url") and row.get("title") and news_url_allowed(row, holds) and digest_eligible(row)
+    return bool(row.get("url") and row.get("title") and news_url_allowed(row, holds) and digest_eligible(row) and not row.get("contested")
                 and not (row.get("label") == "aggregator" and not str(row.get("source") or "").endswith(" (via Google News)")))
 
 
@@ -118,7 +118,7 @@ def events_of(feed, now, holds):
     out = []
     for key, rows in groups.items():
         event = ranked.get(key, {})
-        if key in blocked or event.get("digestEligible") is False:
+        if key in blocked or event.get("digestEligible") is False or (event.get("evidence") or {}).get("status") == "disputed" or (event.get("evidence") or {}).get("withheld"):
             continue
         weak = lambda r: r.get("label") in {"state", "partisan"}
         if all(weak(r) for _, r in rows):

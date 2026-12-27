@@ -265,3 +265,65 @@ test("the reader links the counted family and distinguishes shared, secondary an
   assert.doesNotMatch(html,/<Other>/);
   assert.equal((html.match(/href="https:\/\/e.test/g)||[]).length,5);
 });
+
+function edition() {
+  const lead = {sourceId:"a", eventId:"a1", eventKey:"a", sourceVersion:"v1", evidenceRevision:"r1",
+    title:"Airstrike at <site>", source:"Report & Co.", t:"2026-12-24T20:00:00Z", url:"https://a.test/a"};
+  const challenge = {sourceId:"b", eventId:"b1", eventKey:"b", sourceVersion:"v2", evidenceRevision:"r2",
+    title:"No evidence of airstrike", source:"Other outlet", t:"2026-12-25T09:00:00Z", url:"https://b.test/b"};
+  const event = {key:"a", eventId:"a1", evidenceRevision:"r1", evidenceSources:[["a","v1"]],
+    evidence:{status:"disputed", contest:{scope:"Cause of explosion", state:"active", claim:"a", challenge:"b", claimVersion:"v1", challengeVersion:"v2"}}};
+  return {lead, challenge, event, feed:{items:[lead, challenge], events:[event]}};
+}
+const resolve = (feed, event, lead) => SR.currentAssessment(feed,event,lead,{
+  ...h, retainNews:row=>row.held ? [] : [row], directOfficial:createRequire(import.meta.url)("../wire-clusters.js").directOfficial
+});
+
+test("disputes show scoped, credited, timed accounts across story keys without changing either count", () => {
+  const {feed,event,lead,challenge} = edition();
+  const html = SR.assessmentHtml(resolve(feed,event,lead), h);
+  assert.match(html, /Cause of explosion · Disputed/);
+  assert.match(html, /Claim<.*Airstrike at &lt;site&gt;/);
+  assert.match(html, /Challenge<.*No evidence of airstrike/);
+  assert.match(html, /Report &amp; Co\./);
+  for (const row of [lead,challenge]) {
+    assert.ok(html.includes(row.url));
+    assert.ok(html.includes(row.t));
+  }
+  assert.deepEqual(event.evidenceSources, [["a","v1"]]);
+  event.evidence.contest = {scope:"Cause of explosion", state:"unresolved"};
+  const unresolved = SR.assessmentHtml(resolve(feed,event,lead), h);
+  assert.match(unresolved, /earlier report challenged/);
+  assert.doesNotMatch(unresolved, /href|No evidence of airstrike/);
+});
+
+test("no partial pair, unsafe URL, held report, different lead or mismatched edition can supply a dispute", () => {
+  const {feed,event,lead,challenge} = edition();
+  for (const patch of [{items:[lead]}, {items:[lead,challenge,challenge]}, {curatedOnly:true},
+    {coverage:{servedStale:true}}, {events:[{...event}]}]) assert.equal(resolve({...feed,...patch},event,lead),null);
+  for (const patch of [{url:"javascript:x"}, {held:true}, {t:"?"}, {url:lead.url}, {sourceId:"c"},
+      {sourceVersion:"v3",title:"Iraq confirms the airstrike"}])
+    assert.equal(resolve({...feed,items:[lead,{...challenge,...patch}]},event,lead),null);
+  for (const patch of [{sourceVersion:"old"}, {eventId:"wrong"}, {evidenceRevision:"old"}, {title:"changed"}])
+    assert.equal(resolve(feed,event,{...lead,...patch}),null);
+});
+
+test("official correction requires the actual numbered notice and its own current correction milestone", () => {
+  const {feed,event,lead} = edition();
+  Object.assign(lead,{source:"UKMTO", label:"official", url:"https://www.ukmto.org/recent-incidents?incident=abc",
+    title:"UKMTO #267 · Attack · Gulf of Oman", summary:"UPDATE 001: The tanker was not struck. The impact was sustained by a tug."});
+  event.evidence = {amendment:{sourceId:"a", label:"UKMTO update 001"}};
+  event.timeline = [{kind:"correction", delta:"UKMTO update 001", url:lead.url}];
+  const html = SR.assessmentHtml(resolve(feed,event,lead),h);
+  assert.match(html,/Official correction · UKMTO update 001/);
+  assert.match(html,/The tanker was not struck. The impact was sustained by a tug./);
+  assert.ok(html.includes(lead.url) && html.includes(lead.t));
+  lead.summary = "UPDATE 002: A later amendment.";
+  assert.equal(resolve(feed,event,lead),null);
+  lead.summary = "UPDATE 001: The tanker was not struck.";
+  event.timeline[0].kind = "development";
+  assert.equal(resolve(feed,event,lead),null);
+  event.timeline[0].kind = "correction";
+  lead.url = event.timeline[0].url = "https://www.ukmto.org.example.com/fake";
+  assert.equal(resolve(feed,event,lead),null);
+});
