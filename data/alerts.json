@@ -1,6 +1,163 @@
 {
- "generated": "2026-12-27T13:46:08Z",
+ "generated": "2026-12-27T14:01:10Z",
  "alerts": [
+  {
+   "key": "7ffc5d6e08",
+   "eventId": "7ffc5d6e08",
+   "title": "Iran to allocate nearly 13% of public budget to military as war with US strains economy",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The National"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T13:45:45Z",
+   "updated": "2026-12-27T13:57:37Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919498"
+  },
+  {
+   "key": "ae51aeeecb",
+   "eventId": "ae51aeeecb",
+   "title": "US says Cuban regime ‘losing its footing’; Havana acquires Iranian drones, vows not to surrender",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "US",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T13:52:08Z",
+   "updated": "2026-12-27T13:52:08Z",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ONWFPX2xpaUQ3c25rbXd5MHdTWGItb3pVOTFuY1Y2MG1wUkdkUEZIYUlVWDlzck9OTVpxWHA3Zl9RQjRJVDhtRUl2NHhOemdHaTBTVGNaVjA?oc=5"
+  },
+  {
+   "key": "b44a67958b",
+   "eventId": "b44a67958b",
+   "title": "Israel's central bank governor Amir Yaron announces his resignation",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T13:06:00Z",
+   "updated": "2026-12-27T13:46:27Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/israels-central-bank-governor-amir-yaron-announces-his-resignation"
+  },
+  {
+   "key": "c5faee2dfb",
+   "eventId": "dd7fb4c313",
+   "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Khaleej Times"
+    ],
+    "outlets": 10,
+    "origins": 0,
+    "independentCount": 8,
+    "reactions": 1,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T05:18:53Z",
+   "updated": "2026-12-27T13:44:16Z",
+   "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
+  },
+  {
+   "key": "c2c8627add",
+   "eventId": "c2c8627add",
+   "title": "Israel’s Eisenkot Vows Crackdown After Protests Leave 120 Injured",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T13:41:42Z",
+   "updated": "2026-12-27T13:41:42Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/israel-s-eisenkot-vows-crackdown-after-protests-leave-120-injured"
+  },
   {
    "key": "cbf5a97dde",
    "eventId": "cbf5a97dde",
@@ -31,6 +188,37 @@
    "first": "2026-12-27T07:21:11Z",
    "updated": "2026-12-27T13:32:08Z",
    "url": "https://shafaq.com/en/World/Iranian-Navy-reports-two-tanker-fires-near-Strait-of-Hormuz"
+  },
+  {
+   "key": "95c4d72ffb",
+   "eventId": "95c4d72ffb",
+   "title": "Report: Israeli Strikes Kill 11 Palestinians Over Past 24 Hours in Gaza Strip",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T13:29:00Z",
+   "updated": "2026-12-27T13:29:00Z",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOdmtTcFhVejBmNTVKWTRhWTBickpqRzFtZ3ZxSEVtM1R3QkU5QzllUDR1M1ZwQW5Da21oV3BkSDdUclAtN3VSMDNMOVdnaEt4cWNDTTJWT2g1QU5ydDYwMDF5SFJaX1VtY0VIRHdZSVQ0cmc2Z1hjNG83M2Uzb05MUTFpYmtZYlZVa010a2s2a1RDWmxZNWdmN0FLZDhKYU51TzQ1b2xRclF1VTNBWUoxR2dTRVFwYkVBazBKc2FZTzJERFYyV1NmYUpzbFA2cXh2ZVp5V2VkYnpMeTNRSWI4UFFvU05aWGtIUEttSWRObnlmdW90d0pPVWJzaVdrcG9fc2dz?oc=5"
   },
   {
    "key": "af4915e9fe",
@@ -216,40 +404,6 @@
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOREVOd1pQSV9KekQtdVlLYkFFYlVmREcyd2hpY0h4d3Jnek1UZmthYTVfY28yajg1WVo3TXR0U1djSXZyRWxrRWpLaFFWWmhudlRhZ3dndVpQYlRIa1djVlo4U1NZSjQtUVpsSng5X1ZvY3FVb2pfc1NwRnBsSTd1Y19TNjdxT3hybDNBSEg5SXlrQ0lJVG5qakg0QlNxZ3VXUG50TDhJbURNdnhYc19MVWV3UV9YY1ByYmFWSjdNNUdlM0xzOWc?oc=5"
   },
   {
-   "key": "17f6001125",
-   "eventId": "17f6001125",
-   "title": "Israel Kills Hezbollah Military Chief as Mideast Tensions Flare",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "LB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T12:58:05Z",
-   "updated": "2026-12-27T12:58:05Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-27/israel-kills-hezbollah-military-chief-as-mideast-tensions-flare"
-  },
-  {
    "key": "2b95958616",
    "eventId": "2b95958616",
    "title": "Iran deplores Israeli attack on Beirut",
@@ -341,39 +495,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTW0xay1WeFZsdUZ6cWNqRzhERWRROEp4RVhvRU9OV1JwZFBtQU5uOEwya28xdl9rSWs3QjBDdU5LNW1kOG9uSVBucnp1VWw1dzVVRlNON3VJMWtBRzM4SFdRaVNvVUh6TmlUeXlYSXFxRDU3bE94dVQ3ZWZyU1BLZ1MwUEJIUGpZeWF1VXZBSTNVTExCQlZ5MjBNbkk2WHBnXzlQTnM3V2g3WTQyREFDbEpoQVc5NEhxek1rUE96a1VaZTg?oc=5"
   },
   {
-   "key": "f5cd5381ec",
-   "eventId": "f5cd5381ec",
-   "title": "Iran prioritises military spending as war squeezes finances",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "AE",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T11:50:09Z",
-   "updated": "2026-12-27T12:46:33Z",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTkxWY0NoRERBWTNEMUtzVVRWZjZJTXVQMUJaZDdyR1psYWZLdGJobUV4T1o0NURUelk1Q3Q0dkYwTFo3SXZYMWU4UFV3NDE5SXptLVRrWFA2TkNWZHBXZnhyT2FIZVh3QXR1Rk1hWUtnU29DTFlKNjM4Vml4SUVGcVRIUGp5cGpBV3dydGdvWlpSdW9NM0pXUjdxWXZ1cGZjRHhtdTZRV19CQUtZWGQ4?oc=5"
-  },
-  {
    "key": "12db3643db",
    "eventId": "12db3643db",
    "title": "Iraq appoints new navy and air defence commanders amid heightened security alert",
@@ -435,39 +556,6 @@
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMDRETzJfZUcyS2pWQkJ1NEU5Vl90NlNzZkpDdHBmTzQyclFIeXVfOHJmalFqTmR4bE9Ham5NSnF0N0FJLUo3T1NaUl9FWkxZT1haQVR0d0hvVldpUkYwcGFtLWlzY0twN0JXLUdqeGtDazF2eEtMLWdTNEpSVEJqbENuVUM2RkhHdGZIYWxNU1QxajlpaWJ5cg?oc=5"
   },
   {
-   "key": "8e9a57f10e",
-   "eventId": "8e9a57f10e",
-   "title": "Iran condemns Israel’s killing of Hezbollah commander as ‘terrorist act’",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "IR",
-    "LB"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Naharnet"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T12:00:03Z",
-   "updated": "2026-12-27T12:43:37Z",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlRqS0xnUWRxeklvNlNhNmxHNjREQlpOODRMNi1Fb2JZTU5PdDhYWEQ3UU1yTGktSGpXT2JjSmxOVVhsVVV6T29nTy1kLTRYZWN4S25qNjJYOWViTlVZU3ZHcVZqNmdWMXZMU1AwazhPYV94ZnJFWFNTbmpod3pORVVJczFaWEhEa2ZfZFF3Nmk1NHpTME5UdmkzVkRHS3VteGRmOEszWGxIQ21wcVMwSzNqRFIyZw?oc=5"
-  },
-  {
    "key": "44d357611d",
    "eventId": "44d357611d",
    "title": "IDF: We struck a site in Lebanon previously used for missile production and an ammunition warehouse",
@@ -498,6 +586,36 @@
    "first": "2026-12-27T12:32:46Z",
    "updated": "2026-12-27T12:32:46Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5nT1g0aGFYd0J5b1JaM05nTGZfUm0wT2s2WjREek95LUNaS2p4dHVpSFFqWFFoYTM3cVlvWXpjZEZwejNsZzVneTFPSUhpcjVTek4zdg?oc=5"
+  },
+  {
+   "key": "da216a6e90",
+   "eventId": "50b2576ce9",
+   "title": "Waltz Slams Cuba as 'Shaky' as Pressure Grows, Israel Protests",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T12:31:01Z",
+   "updated": "2026-12-27T12:31:01Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-27/waltz-slams-cuba-as-shaky-as-pressure-grows-israel-protests"
   },
   {
    "key": "21979d4be0",
@@ -618,7 +736,7 @@
     "outlets": 9,
     "origins": 1,
     "independentCount": 8,
-    "reactions": 10,
+    "reactions": 9,
     "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
@@ -754,39 +872,6 @@
    "url": "https://www.newarab.com/news/least-103-killed-gaza-eisenkot-assumed-premiership"
   },
   {
-   "key": "c5faee2dfb",
-   "eventId": "dd7fb4c313",
-   "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
-    ],
-    "outlets": 9,
-    "origins": 0,
-    "independentCount": 7,
-    "reactions": 1,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T05:18:53Z",
-   "updated": "2026-12-27T11:47:46Z",
-   "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
-  },
-  {
    "key": "cf11122996",
    "eventId": "4e1595edf4",
    "title": "Saudi-Led Coalition Downs Two Houthi Drones In The West",
@@ -799,18 +884,18 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 6,
+    "status": "confirmed",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arabian Business",
-     "Kurdistan24"
+     "The National",
+     "Arabian Business"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 4,
-    "label": "Reported by 4 independent newsrooms"
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -849,104 +934,6 @@
    "first": "2026-12-27T03:28:20Z",
    "updated": "2026-12-27T10:31:50Z",
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "1e4491edde",
-   "eventId": "1e4491edde",
-   "title": "Another blood-soaked weekend in Gaza sees Israel kill 14 people | Daily Sabah",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily Sabah"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T10:13:00Z",
-   "updated": "2026-12-27T10:13:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
-  },
-  {
-   "key": "6f31c0b8c4",
-   "eventId": "6468179553",
-   "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "TR",
-    "IL"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "The Jerusalem Post"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T19:03:59Z",
-   "updated": "2026-12-27T10:06:33Z",
-   "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "2864ac8ede",
-   "eventId": "2864ac8ede",
-   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
-   "theatre": "redsea",
-   "tag": "Energy",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran-backed Houthis",
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T04:02:00Z",
-   "updated": "2026-12-27T09:53:38Z",
-   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
   }
  ]
 }
