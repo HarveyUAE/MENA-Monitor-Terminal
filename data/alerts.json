@@ -1,41 +1,6 @@
 {
- "generated": "2026-12-27T23:39:47Z",
+ "generated": "2026-12-27T23:46:20Z",
  "alerts": [
-  {
-   "key": "4801ce877f",
-   "eventId": "7e68726cd6",
-   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T07:47:22Z",
-   "updated": "2026-12-27T23:12:51Z",
-   "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
-  },
   {
    "key": "73d91c0abc",
    "eventId": "73d91c0abc",
@@ -300,6 +265,42 @@
    "first": "2026-12-27T20:35:00Z",
    "updated": "2026-12-27T20:35:00Z",
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
+  },
+  {
+   "key": "3349e74498",
+   "eventId": "3349e74498",
+   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "speaker": "Coalition",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T13:50:29Z",
+   "updated": "2026-12-27T19:28:36Z",
+   "url": "https://english.aawsat.com/node/5357415"
   },
   {
    "key": "e1a2960384",
