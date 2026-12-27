@@ -28,7 +28,7 @@ def fixture(tmp_path, monkeypatch, method=risk.levels.METHOD):
                       ('wire-archive', {}), ('situation', {})]:
         (tmp_path / (name+'.json')).write_text(json.dumps(obj))
     monkeypatch.setattr(risk.levels, 'gather_evidence', lambda *args: dict.fromkeys(snap["theatres"], [ROW, ROW_BEFORE]))
-    monkeypatch.setattr(risk, 'country_reports', lambda *args: dict.fromkeys(risk.COUNTRIES, [ROW]))
+    monkeypatch.setattr(risk, 'country_reports', lambda *args, assessed_at=None: dict.fromkeys(risk.COUNTRIES, [ROW]))
     reply = dict(theatres=dict.fromkeys(snap["theatres"], dict(level=4, criterion="Attack", refs=[1, 2])),
                  countries=dict.fromkeys(risk.COUNTRIES, dict(note="Hold", refs=[1], changes={})))
     return reply
@@ -265,7 +265,7 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)                  # countries not due
     doc["reviewMethods"] = dict.fromkeys(("regional", "countries"), risk.ANALYSIS_METHOD)
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
-    monkeypatch.setattr(risk, 'country_reports', lambda *args: dict(AE=PROFILE_ROWS, SA=PROFILE_ROWS))
+    monkeypatch.setattr(risk, 'country_reports', lambda *args, assessed_at=None: dict(AE=PROFILE_ROWS, SA=PROFILE_ROWS))
     model = Mock(limited="")
     model.complete.return_value = json.dumps(dict(profiles=dict(AE=reply(), SA=reply()))), "gemini"
     risk.refresh(tmp_path, model, NOW, set())
@@ -973,7 +973,7 @@ def test_refresh_never_passes_withdrawn_profile_analysis_to_model(tmp_path, monk
     doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
     doc["reviewMethods"] = dict.fromkeys(("regional", "countries"), risk.ANALYSIS_METHOD)
     path.write_text(json.dumps(doc))
-    monkeypatch.setattr(risk, "country_reports", lambda *args: dict(AE=PROFILE_ROWS))
+    monkeypatch.setattr(risk, "country_reports", lambda *args, assessed_at=None: dict(AE=PROFILE_ROWS))
     model = Mock(limited="")
     model.complete.return_value = json.dumps(dict(profiles=dict(AE=reply()))), "gemini"
     risk.refresh(tmp_path, model, NOW, {"https://old.example"})

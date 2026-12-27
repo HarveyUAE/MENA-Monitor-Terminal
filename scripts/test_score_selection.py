@@ -281,3 +281,53 @@ def test_resumption_checks_summary_and_frozen_fields(field, value):
     result = risk.countries(base, reports, model, NOW, kept, selection)
     assert model.complete.call_count == 4
     assert next(c for c in result["countries"] if c["id"] == "AE").get(field) != value
+
+def recent_selection(rows, cutoff="2026-12-26T10:05:00Z"):
+    meta = {}
+    packet = risk.country_reports({"items": rows, "events": []}, {"items": []}, NOW, set(), meta,
+                                  assessed_at=cutoff)
+    return packet["IQ"], meta["IQ"]
+
+
+def test_recent_direct_title_can_displace_an_older_same_topic_without_expanding_packet():
+    rows = [report(i, "Iraq treasury bond sale " + str(i), severity=3, source="Wire")
+            for i in range(120, 132)]
+    rows.append(report(110, "Iraq central bank to auction new treasury bills", severity=1))
+    # Ensure policy-rate diversity does not itself force the candidate into the first sample.
+    for r in rows[:-1]:
+        r["title"] = "Iraq central bank " + r["title"]
+    initial, old = recent_selection(rows, None)
+    packet, meta = recent_selection(rows)
+    assert rows[-1]["url"] not in {r["url"] for r in initial}
+    assert rows[-1]["url"] in {r["url"] for r in packet}
+    assert [r["id"] for r in packet] == list(range(1, 13))
+    assert (packet, meta) == recent_selection(rows[::-1], "2026-12-26T14:05:00+04:00")
+    assert old["origins"] <= meta["origins"] and set(old["topics"]) <= set(meta["topics"])
+    assert meta["omitted"] == 1
+    for invalid in ["invalid", "2026-12-26", "2099-01-01T00:00:00Z", "2026-12-26T10:10:00Z"]:
+        assert recent_selection(rows, invalid)[0] == initial
+
+
+@pytest.mark.parametrize("mode", ["official", "severe", "origins", "ceremonial", "withdrawn"])
+def test_recent_pass_preserves_protected_evidence(mode):
+    rows = [report(i, "Iraq government statement " + str(i), severity=3) for i in range(120, 132)]
+    new = report(110, "Iraq cabinet reshuffle announced")
+    if mode == "official":
+        for r in rows:
+            r["label"] = "official"
+    if mode == "severe":
+        for r in rows:
+            r["severity"] = 4
+    if mode == "origins":
+        for i,r in enumerate(rows):
+            r["source"] = "Wire" + str(i)
+        # A swap must remove the only representative of a distinct topic or lose an origin.
+        rows[0]["title"] += " on sanctions"
+        new["source"] = "Wire0"
+    if mode == "ceremonial":
+        new["title"] = "Iraq president sends Christmas greetings"
+    if mode == "withdrawn":
+        new["digestEligible"] = False
+    prior, _ = recent_selection(rows+[new], None)
+    assert new["url"] not in {r["url"] for r in prior}
+    assert recent_selection(rows+[new])[0] == prior
