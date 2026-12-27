@@ -1,6 +1,142 @@
 {
- "generated": "2026-12-27T15:16:06Z",
+ "generated": "2026-12-27T15:31:14Z",
  "alerts": [
+  {
+   "key": "f8760b85f2",
+   "eventId": "f8760b85f2",
+   "title": "Iraq detains 21K+ for violating residency laws in 2026",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T15:26:45Z",
+   "updated": "2026-12-27T15:26:45Z",
+   "url": "https://shafaq.com/en/society/Iraq-detains-21K-for-violating-residency-laws-in-2026"
+  },
+  {
+   "key": "05b52750fe",
+   "eventId": "05b52750fe",
+   "title": "Iran's Revolutionary Guards recruited Pakistanis to attack Jews in India, report says",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IN",
+    "IR",
+    "PK"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T15:19:25Z",
+   "updated": "2026-12-27T15:19:25Z",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fT1BweWQ5Y09xU3l0Ykg1ZHNnYUJuY1FWUmVnT3Y0dmotWC1EQ0dzNXpDM1J5aDRRMm1KcUY1UjlnSi03ekVlenB0Qms4cHhFME9oelJR?oc=5"
+  },
+  {
+   "key": "a3895efeaa",
+   "eventId": "a3895efeaa",
+   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Houthi-run TV",
+    "independentCount": 2,
+    "provenance": true,
+    "label": "Attributed to Houthi-run TV, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:10:14Z",
+   "updated": "2026-12-27T15:13:22Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5"
+  },
+  {
+   "key": "286f049776",
+   "eventId": "855ffc7382",
+   "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "EG",
+    "SY",
+    "BH"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg",
+     "EnterpriseAM"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "reactions": 9,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T17:58:37Z",
+   "updated": "2026-12-27T15:13:20Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
+  },
   {
    "key": "cf11122996",
    "eventId": "4e1595edf4",
@@ -66,6 +202,70 @@
    "first": "2026-12-27T15:10:55Z",
    "updated": "2026-12-27T15:10:55Z",
    "url": "https://yemenonline.info/special-reports/15036"
+  },
+  {
+   "key": "89d465f948",
+   "eventId": "89d465f948",
+   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T15:06:02Z",
+   "updated": "2026-12-27T15:06:02Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss"
+  },
+  {
+   "key": "01c9332982",
+   "eventId": "01c9332982",
+   "title": "Jerusalem Daily: Israel kills a Hezbollah leader as protests in Tel Aviv in",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "LB",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T15:00:43Z",
+   "updated": "2026-12-27T15:00:43Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/jerusalem-daily-israel-kills-a-hezbollah-leader-as-protests-in-tel-aviv-in?traffic_source=rss"
   },
   {
    "key": "d5f43d353a",
@@ -324,44 +524,6 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/israel-s-eisenkot-vows-crackdown-after-protests-leave-120-injured"
   },
   {
-   "key": "286f049776",
-   "eventId": "855ffc7382",
-   "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "EG",
-    "SY",
-    "BH"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "EnterpriseAM"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
-    "provenance": true,
-    "reactions": 9,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T17:58:37Z",
-   "updated": "2026-12-27T13:37:12Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
-  },
-  {
    "key": "95c4d72ffb",
    "eventId": "95c4d72ffb",
    "title": "Report: Israeli Strikes Kill 11 Palestinians Over Past 24 Hours in Gaza Strip",
@@ -386,43 +548,12 @@
     "provenance": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-27T13:29:00Z",
    "updated": "2026-12-27T13:29:00Z",
    "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOdmtTcFhVejBmNTVKWTRhWTBickpqRzFtZ3ZxSEVtM1R3QkU5QzllUDR1M1ZwQW5Da21oV3BkSDdUclAtN3VSMDNMOVdnaEt4cWNDTTJWT2g1QU5ydDYwMDF5SFJaX1VtY0VIRHdZSVQ0cmc2Z1hjNG83M2Uzb05MUTFpYmtZYlZVa010a2s2a1RDWmxZNWdmN0FLZDhKYU51TzQ1b2xRclF1VTNBWUoxR2dTRVFwYkVBazBKc2FZTzJERFYyV1NmYUpzbFA2cXh2ZVp5V2VkYnpMeTNRSWI4UFFvU05aWGtIUEttSWRObnlmdW90d0pPVWJzaVdrcG9fc2dz?oc=5"
-  },
-  {
-   "key": "af4915e9fe",
-   "eventId": "af4915e9fe",
-   "title": "Eisenkot vows a ‘firm hand’ after violent anti-government protests, and other Mideast news",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T13:18:00Z",
-   "updated": "2026-12-27T13:18:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOXZYTnVzS1NWVGRXQ0dvNWdEWDl0VjBDNm1qeDNoN2NpajI4amVWMEk2RFJaZHRwajlNd00tS1RDSWZaSGpFaVhjM1NKcVlRVEVSbDEtMUVzU1BaZE03LTJRSm9WVXkta3QwV2JMUGRVSTVUNE9OWnVaOWp5YUVTcnJQZVV3RTZTeHM5WTA1MS15U1FZQ3l2YlA5MGhUazhmU2ZzS25WYVZfSWM0aXluVVhVVQ?oc=5"
   },
   {
    "key": "eaa6a074f8",
@@ -846,131 +977,6 @@
    "first": "2026-12-27T07:34:29Z",
    "updated": "2026-12-27T07:34:29Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
-  },
-  {
-   "key": "17f66283e2",
-   "eventId": "17f66283e2",
-   "title": "‘Iran wants me dead’: Netanyahu says assassination threats keep him away from anti-government protests",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T05:28:06Z",
-   "updated": "2026-12-27T05:28:06Z",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
-  },
-  {
-   "key": "e31e3a1c61",
-   "eventId": "e31e3a1c61",
-   "title": "Hormuz attacks cause ‘catastrophic’ oil spills",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T05:00:11Z",
-   "updated": "2026-12-27T05:00:11Z",
-   "url": "https://www.ft.com/content/ffeec70b-fe7a-4521-8ae0-766c4924646f"
-  },
-  {
-   "key": "474a3ee791",
-   "eventId": "1545a67704",
-   "title": "Israeli attacks on Gaza kill at least 11 Palestinians, including child",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T04:27:56Z",
-   "updated": "2026-12-27T04:54:53Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMjFkVkwzNGRrdW5RaEc2NG9IbEpEcjdBTzhRVE11dkpoRGZ0ZlpsdTdWRnRFZmtiR01TM1FkTHVubTRfWGlfQ1IzNUVxRnFCUWowSlc0MldzaEt2Zmszd2NBSC16WloxMW9GLXpUYWxWTm1uLVpPekRJdFJDb3lCSUNvSVd4eVlzbVhJUS03OEJ1LURHSkR3TWJJNzZYV092aFNGVVluNzlJOEJr0gGyAUFVX3lxTE1ELURpRGJQZjFRLVNwQTF6NVE2LTluNGxrWXNZQVFPXzRFa1Z5Y3VyQndpU0drNlhhdHRaVENhZ25sX1lwY0c2ZUZpVmhNUGstaElneUhiYW03WmM0ZnpmRUFWQWR5ZmpGWXkyOGc5ZjlTSlF5TnJ0UUk3OFBFRkFIXzYwTl9BNTJBWmpNc1hVN3dRR0IzTFBkVHdmUmY3YmhXN1BMZEZpMEZZTTFLd3A3alE?oc=5"
-  },
-  {
-   "key": "fd04f2ca8e",
-   "eventId": "fd04f2ca8e",
-   "title": "10 Palestinians Martyred in Gaza as Israel Threatens Renewed War",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T04:43:06Z",
-   "updated": "2026-12-27T04:43:06Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/10-Palestinians-Martyred-in-Gaza-as-Israel-Threatens-Renewed-War-60497"
   }
  ]
 }
