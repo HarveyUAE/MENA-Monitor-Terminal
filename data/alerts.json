@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-27T16:01:16Z",
+ "generated": "2026-12-27T16:16:17Z",
  "alerts": [
+  {
+   "key": "245b7602e8",
+   "eventId": "245b7602e8",
+   "title": "Bank of Palestine to acquire 28% stake in Ooredoo Palestine in strategic investment deal",
+   "theatre": "levant",
+   "tag": "Markets",
+   "countries": [
+    "PS"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Palestine News Network"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T16:12:00Z",
+   "updated": "2026-12-27T16:12:00Z",
+   "url": "https://english.pnn.ps/news/48433"
+  },
+  {
+   "key": "a3895efeaa",
+   "eventId": "a3895efeaa",
+   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "Houthi-run TV",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Houthi-run TV, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:10:14Z",
+   "updated": "2026-12-27T16:09:40Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5"
+  },
   {
    "key": "64c886f1d0",
    "eventId": "64c886f1d0",
@@ -66,6 +133,38 @@
    "first": "2026-12-27T15:36:55Z",
    "updated": "2026-12-27T15:36:55Z",
    "url": "https://www.jpost.com/middle-east/article-919508"
+  },
+  {
+   "key": "af4915e9fe",
+   "eventId": "af4915e9fe",
+   "title": "Eisenkot vows a ‘firm hand’ after violent anti-government protests, and other Mideast news",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T15:30:00Z",
+   "updated": "2026-12-27T15:30:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOXZYTnVzS1NWVGRXQ0dvNWdEWDl0VjBDNm1qeDNoN2NpajI4amVWMEk2RFJaZHRwajlNd00tS1RDSWZaSGpFaVhjM1NKcVlRVEVSbDEtMUVzU1BaZE03LTJRSm9WVXkta3QwV2JMUGRVSTVUNE9OWnVaOWp5YUVTcnJQZVV3RTZTeHM5WTA1MS15U1FZQ3l2YlA5MGhUazhmU2ZzS25WYVZfSWM0aXluVVhVVQ?oc=5"
   },
   {
    "key": "f8760b85f2",
@@ -134,41 +233,6 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fT1BweWQ5Y09xU3l0Ykg1ZHNnYUJuY1FWUmVnT3Y0dmotWC1EQ0dzNXpDM1J5aDRRMm1KcUY1UjlnSi03ekVlenB0Qms4cHhFME9oelJR?oc=5"
   },
   {
-   "key": "a3895efeaa",
-   "eventId": "a3895efeaa",
-   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Houthi-run TV",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Houthi-run TV, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:10:14Z",
-   "updated": "2026-12-27T15:13:22Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5"
-  },
-  {
    "key": "286f049776",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
@@ -221,17 +285,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "Gulf News"
     ],
-    "outlets": 6,
+    "outlets": 7,
     "origins": 0,
     "speaker": "Coalition",
-    "independentCount": 4,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Coalition, not independently confirmed"
@@ -405,38 +469,6 @@
    "first": "2026-12-27T14:21:29Z",
    "updated": "2026-12-27T14:21:29Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA1T3JOMnQ3aEptaU15ckFwN0NJQjlFaDVIUGFYMDd1MzVXelVtSmNXYy1JZWhwUERzaXJhRzJQc3NLY1ZSM3JuZkRnR0dIaHIwRnE3TlJB?oc=5"
-  },
-  {
-   "key": "f6438d30b1",
-   "eventId": "f6438d30b1",
-   "title": "Saudi Arabia’s Alrashed chosen chair of IMF Evaluation Committee",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T14:11:16Z",
-   "updated": "2026-12-27T14:11:16Z",
-   "url": "https://saudigazette.com.sa/article/667249/saudi-arabia/saudi-arabias-alrashed-chosen-chair-of-imf-evaluation-committee"
   },
   {
    "key": "c5faee2dfb",
@@ -807,40 +839,6 @@
    "first": "2026-12-27T04:02:00Z",
    "updated": "2026-12-27T09:53:38Z",
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
-  },
-  {
-   "key": "8aa394220a",
-   "eventId": "8aa394220a",
-   "title": "IDF reportedly strikes deep inside Lebanon following assassination of Hezbollah military chief",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T06:52:42Z",
-   "updated": "2026-12-27T09:47:26Z",
-   "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-27/ty-article/.premium/idf-strikes-deep-inside-lebanon-day-after-targeting-hezbollah-military-chief/000001a2-b6c3-da91-afeb-fedff04f0000"
   },
   {
    "key": "4fe1915883",
