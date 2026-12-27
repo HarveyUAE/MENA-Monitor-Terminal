@@ -1046,7 +1046,7 @@ def usable_summary(text, title=""):
     return s
 
 
-def clean_summary(raw, title, n=300):
+def summary_candidate(raw, title, n=300):
     s = clean(raw, 1200)
     if not s:
         return ""
@@ -1066,7 +1066,15 @@ def clean_summary(raw, title, n=300):
     if title and s.lower().startswith(title.lower()):
         s = s[len(title) :].lstrip(" :-–—")
     s = LIVE_BLOG_PROMO.sub("", FEED_BOILERPLATE.sub(" ", s).strip())
-    return usable_summary(clean(s, n, ellipsis=True), title)
+    return clean(s, n, ellipsis=True)
+
+
+def clean_summary(raw, title, n=300):
+    return usable_summary(summary_candidate(raw, title, n), title)
+
+
+def summary_fingerprint(text):
+    return hashlib.sha256(text.encode()).hexdigest() if text else None
 
 
 LIVE_COVERAGE_PATH = re.compile(r"/live(?:/|$)|(?:^|[/_-])live[-_]?(?:blogs?|updates?)(?=[/_-]|$)", re.I)
@@ -1587,6 +1595,10 @@ def collect(now, health, background=None):
                     "tag": tg,
                     "weight": 2 if (tg == "Conflict" and gr and gr[0] in "AB") else 1,
                     "summary": desc,
+                    # Only compare the exact cleaned candidate before editorial
+                    # filtering. Never use this transient digest as evidence.
+                    **({"_filteredSummary": summary_fingerprint(summary_candidate(it["desc"], title))}
+                       if name != "GN" and it.get("desc") and not desc else {}),
                     **({"snippet": it["snippet"]} if name != "GN" and it.get("snippet")
                        and not LIVE_COVERAGE_PATH.search(urlsplit(it.get("link", "")).path) else {}),
                     "grade": gr or "C3",
@@ -2023,7 +2035,7 @@ def archive_arrivals(archive, now, holds):
     return arrivals
 
 
-def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
+def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None, filtered_summaries=None):
     byurl = {}
     old = [row for row in old if valid_source_route(row)]
     seen_urls = {canonical_url(row.get("url")): row for row in old}
@@ -2058,6 +2070,7 @@ def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
             lab = "state" if src_base in STATE else "partisan" if src_base in PARTISAN else (raw.get("label") or "regional")
             src = src_base
         x = dict(raw)
+        filtered_input = x.pop("_filteredSummary", None)
         # An amended article can keep its URL. Only story_notes may restore
         # model-derived text after checking the current report and cluster.
         if x.get("auto", True) and x.get("whyBy") in (None, "ai"):
@@ -2088,6 +2101,15 @@ def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
             "weight": 2 if (tg == "Conflict" and gr and gr[0] in "AB") else 1,
             "alsoReportedBy": _sanitize_also(raw.get("alsoReportedBy"), src_base),
         })
+        if filtered_summaries is not None:
+            # Only the winning URL version can establish local removal. Never
+            # infer unchanged input from a snippet or an empty new description.
+            filtered_summaries.discard(url)
+            if (previous and not desc and not is_gn and previous.get("summary")
+                    and previous.get("title") == title and previous.get("source") == src
+                    and (previous["summary"] == raw.get("summary")
+                         or filtered_input and filtered_input == summary_fingerprint(previous["summary"]))):
+                filtered_summaries.add(url)
         byurl[url] = x
     # A newly specific headline can split an old story. Rebuild credits
     # and arrival times using the reports that remain on each side.
@@ -3727,8 +3749,9 @@ def refresh_headlines():
         print(f"Wire archive unavailable: {type(error).__name__}", file=sys.stderr)
         archive = {}
     arrivals = archive_arrivals(archive, now, holds) if reachable and not previous.get("curatedOnly") else {}
+    filtered_summaries = set()
     candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews, blocked,
-                                                   arrivals=arrivals))) if reachable else []
+                                                   arrivals=arrivals, filtered_summaries=filtered_summaries))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
         events = enrich(items, now, previous_items=previous.get("items", []))
@@ -3748,7 +3771,8 @@ def refresh_headlines():
     try:
         if reviews is None:
             raise ValueError("review registry unavailable")
-        prepare(items, events, old, previous.get("events", []), checked, reviews, blocked)
+        prepare(items, events, old, previous.get("events", []), checked, reviews, blocked,
+                filtered_summaries=filtered_summaries)
         cutoff = iso(now - timedelta(hours=24))
         brief_claims = scoped_updates(items, events, cutoff, limit=8)
         market_claims = scoped_updates(items, events, cutoff, limit=4, tags={"Energy", "Markets", "Shipping"})

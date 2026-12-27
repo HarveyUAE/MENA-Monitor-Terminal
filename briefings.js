@@ -559,7 +559,7 @@
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
           ${evidenceLine?`<p class="report-basis" data-status="${esc(model.evidence?.status||"")}">${esc(evidenceLine)}</p>`:""}
           ${changes}
-          ${corrections.map(row=>`<p class="event-meta">${row.updateRemovedAt?"Previous update no longer shown":"Source revision detected"} ${esc(time(row.updateRemovedAt||row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
+          ${corrections.map(row=>`<p class="event-meta">${row.updateRemovedAt?"Previous update no longer shown":"Report text changed in the terminal"} ${esc(time(row.updateRemovedAt||row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
         ${SR.keyEventsHtml(model,h)}
         ${significance}
