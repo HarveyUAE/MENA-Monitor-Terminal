@@ -135,7 +135,9 @@
     if(/\b(?:assassination (?:fears?|threats?|plots?)|fears? of (?:an? )?(?:israeli )?assassination)\b/.test(lead))return "";
     let group="";
     for(const match of lead.matchAll(leaderPerson)){
-      if(/^(?: (?:says?|said|confirms?|announces?|condemns?|reports?|warns?|denies|claims?)\b|:)/.test(lead.slice(match.index+match[0].length)))continue;
+      const end=match.index+match[0].length;
+      if(/^ (?:says?|said|confirms?|announces?|condemns?|reports?|warns?|denies|claims?)\b/.test(lead.slice(end)))continue;
+      if(lead[end]===":"&&!targeting.test(lead.slice(0,end)))continue;
       const org=match[1]||match[2];
       const name=org==="hamas"?"hamas":org.startsWith("kata")?"kataib":"hezbollah";
       if(group&&group!==name)return "";
@@ -165,6 +167,11 @@
     if(!leaderGroup(headline))return false;
     const claim=leaderOutcome(headline), report=leaderOutcome(text);
     return Boolean(claim&&report&&claim!==report&&(claim==="dead"||report==="dead"));
+  }
+  // A legacy event can contain both named targets and unrelated reactions.
+  // Unassigned reports must not inflate either named story in the list or reader.
+  function mixedLeaders(items,read=leaderGroup){
+    return items.length>1 && new Set(items.map(row=>read(row.title)).filter(Boolean)).size>1;
   }
   function leaderConflict(left,right,read=leaderGroup){
     const a=read(left), b=read(right);
@@ -319,8 +326,10 @@
       for(const [key,items] of published){
         const event=ranked.get(key);
         const groups=[];
+        const separate=mixedLeaders(items,leader);
         for(const row of items){
-          const group=groups.find(rows=>rows.every(member=>!eventConflict(row.title,member.title)));
+          const group=groups.find(rows=>(!separate||leader(row.title)===leader(rows[0].title)) &&
+            rows.every(member=>!eventConflict(row.title,member.title)));
           if(group)group.push(row);
           else groups.push([row]);
         }
@@ -382,7 +391,7 @@
     const host=officialHosts.get(row?.source);
     return Boolean(host&&row.label==="official"&&String(row.url||"").startsWith("https://"+host+"/"));
   }
-  const api={create,headlineKey,sameHeadline,incidentSite,leaderGroup,locationConflict,reportConflict,summaryMatches,directOfficial};
+  const api={create,headlineKey,sameHeadline,incidentSite,leaderGroup,mixedLeaders,locationConflict,reportConflict,summaryMatches,directOfficial};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

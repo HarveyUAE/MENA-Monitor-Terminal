@@ -154,8 +154,13 @@
       // locations. Keep the requested source alone if it cannot disambiguate.
       const selected = new Set();
       for(const lead of leads){
-        const peers=items.filter(row=>row.eventKey===lead.eventKey &&
-          !window.MenaWireClusters?.reportConflict(lead.title,row.title));
+        const wire=window.MenaWireClusters;
+        const members=items.filter(row=>row.eventKey===lead.eventKey);
+        const separate=wire?.mixedLeaders?.(members);
+        const target=separate && wire.leaderGroup(lead.title);
+        if(separate && !target){selected.add(lead);continue}
+        const peers=members.filter(row=>(!separate || wire.leaderGroup(row.title)===target) &&
+          !wire?.reportConflict(lead.title,row.title));
         if(conflictingReports(peers))selected.add(lead);
         else for(const row of peers)selected.add(row);
       }

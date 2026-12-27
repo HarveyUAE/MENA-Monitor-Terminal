@@ -39,9 +39,9 @@ test("a nondescript commander cannot join rival affiliations through a shared he
       for(const order of [[a,generic,b],[b,generic,a],[generic,a,b],[generic,b,a]]){
         const rows=order.map(title=>({title,eventKey,t:"2026-12-26T09:00Z"}));
         const result=clusterNews(rows);
-        assert.equal(result.length,2);
+        assert.equal(result.length,eventKey?3:2);
         assert.equal(result.flatMap(g=>g.items).length,3);
-        assert.ok(result.every(g=>!g.ranked && g.items.filter(r=>r.title!==generic).length===1));
+        assert.ok(result.every(g=>!g.ranked && g.items.filter(r=>r.title!==generic).length<=1));
       }
     }
   }

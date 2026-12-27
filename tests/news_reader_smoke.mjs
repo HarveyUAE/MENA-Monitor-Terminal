@@ -282,6 +282,25 @@ try {
     await comparison.locator("a").click();
     await linked.locator("summary").waitFor();
     assert.equal(await linked.locator('[data-match="matched"]').count(),1);
+    // Older editions grouped two killings and unrelated reactions under one event.
+    // Open the actual card so a reader cannot retrieve the entire group by its old key.
+    const mixed=[
+      "Eisenkot Confirms Killing of Hamas West Bank Chief",
+      "Israel Says It Killed Hamas’s West Bank Operations Chief in Gaza City Strike",
+      "Eisenkot hails killing of Hezbollah military chief: Judge us by our actions",
+      "Lebanese president condemns Israeli strikes in Beirut"
+    ].map((title,i)=>({...items[i],title,summary:"",url:"https://example.test/mixed-"+i,eventKey:"mixed"}));
+    await page.route("**/data/feed.json", route=>route.fulfill({json:{
+      checkedAt:now.toISOString(), lastSuccessfulCheck:now.toISOString(), items:mixed, coverage:{state:"fresh"},
+      events:[{key:"mixed",title:mixed[2].title,items:mixed.map(row=>row.url)}]
+    }}));
+    await page.goto(new URL("#wires/wire?triage=all&q=Hamas",base).href);
+    await page.reload();
+    await page.locator("#feed .sc-title").filter({hasText:"Hamas"}).first().click();
+    const timeline=page.locator(".rd.story-view:visible .rd-tl-item");
+    await timeline.first().waitFor();
+    assert.equal(await timeline.count(),2);
+    assert.doesNotMatch((await timeline.allTextContents()).join(" "),/Hezbollah|Lebanese president/);
     assert.deepEqual(errors,[]);
     console.log(`${width}px: reader, publisher fallback, saved navigation, and country profile passed.`);
     await page.close();

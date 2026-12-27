@@ -115,8 +115,9 @@ def leader_group(text):
         return ""
     groups = set()
     for match in PERSON.finditer(lead):
-        if re.match(r" (?:says?|said|confirms?|announces?|condemns?|reports?|warns?|denies|claims?)\b|:",
-                    lead[match.end():]):
+        if re.match(r" (?:says?|said|confirms?|announces?|condemns?|reports?|warns?|denies|claims?)\b", lead[match.end():]):
+            continue
+        if lead[match.end():].startswith(":") and not TARGETING.search(lead[:match.end()]):
             continue
         group = match[1] or match[2]
         groups.add("hamas" if group == "hamas" else "kataib" if group.startswith("kata") else "hezbollah")
