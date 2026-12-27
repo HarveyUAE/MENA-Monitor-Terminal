@@ -1,51 +1,49 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T20:30:41Z",
- "expiresAt": "2026-12-27T23:30:41Z",
+ "generatedAt": "2026-12-27T22:30:40Z",
+ "expiresAt": "2026-12-28T01:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Saudi and Lebanon security pressures remain active",
+   "headline": "Lebanon killing and reported US-Iran outreach test diplomacy",
    "what": {
-    "text": "Reuters says the Houthis claimed an attack on a Saudi power station; The National reports Hezbollah supporters renewed Beirut airport-road blockades.",
+    "text": "Semafor reported Israel killed a senior Hezbollah leader in Lebanon on 26 Dec. Separately, Middle East Eye cited an Iranian official saying the US asked Iran for direct talks.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If either development prompts further action, Gulf security risks and disruption to access in Beirut could deepen, complicating regional de-escalation.",
+    "text": "If US-Iran outreach proceeds while tensions in Lebanon rise, it could complicate efforts to sustain diplomacy; the reports do not establish a direct link.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "A Saudi response to the claimed attack and whether Beirut airport-road access remains blocked would test whether pressure is escalating or easing.",
+    "text": "A public confirmation, denial or further account of the direct-talk request would test whether the reported outreach is advancing; no meeting is reported as agreed.",
     "refs": [
-     0,
      1
     ]
    }
   },
   "markets": {
-   "headline": "Shipping risks meet Egypt’s fuel-saving goal",
+   "headline": "Oman tanker strike puts shipping exposure in focus",
    "what": {
-    "text": "gCaptain reports two seafarers dead and three injured aboard a tanker off Oman amid holiday attacks; Ahram Online says Egypt targets lower power-plant fuel use.",
+    "text": "In a 27 Dec report, Middle East Eye said UKMTO reported a tanker struck by an unknown projectile off Khasab, Oman.",
     "refs": [
-     3,
      2
     ]
    },
    "why": {
-    "text": "If shipping attacks persist, trade and energy transport costs could come under pressure; if implemented, Egypt’s fuel-saving goal could limit power-plant fuel use.",
+    "text": "If further incidents emerge around the Gulf of Oman and Hormuz, operators could face higher insurance or rerouting costs; the reports do not establish disruption.",
     "refs": [
-     3,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Further shipping incident reports and details on Egypt’s power-plant fuel measures would test whether route risks persist as the fuel-saving goal advances.",
+    "text": "Further UKMTO attack notices for the Strait of Hormuz or nearby waters would test whether the Khasab incident is isolated.",
     "refs": [
      3,
      2
@@ -55,28 +53,28 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5",
-   "title": "Houthis claim responsibility for attack on Saudi power station",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-27T19:25:02Z"
+   "url": "https://www.semafor.com/article/12/27/2026/israel-kills-senior-hezbollah-leader",
+   "title": "Israel kills senior Hezbollah leader",
+   "publisher": "Semafor",
+   "publishedAt": "2026-12-27T22:14:35Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/",
-   "title": "Travel chaos grips Beirut as Hezbollah renews blockades",
-   "publisher": "The National",
-   "publishedAt": "2026-12-27T19:11:12Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-asked-iran-direct-talks-says-senior-iranian-official",
+   "title": "US asked Iran for direct talks, says senior Iranian official",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-27T22:13:22Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZWJiTTUyUkx2U2NBQ3luaVlHR0Rndk9sSHZ1REFCX3hvZndWVE9uenlQZkNoVGhmRl9nSUJOekZtWnB6QTFNZ0FPZFI1cTRzZ3h4dE5yamduU1J6NFNqZU5BT1ZEcXl4R2R6Z0RDMjZJcTNDUHRQamp0Zlh3TVRkZ0s1UkhScWtXN1FKTklnNDRreUk1dHpaQnNXRXhBLVU1WUMwSFNEbzVLcTN2bmhJRDg0MUpiYk5uMERXSXlB?oc=5",
-   "title": "Egypt targets lower fuel consumption at power plants, improve electricity supply: Minister - Society - Egypt",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-27T18:18:04Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-struck-unknown-projectile-omans-khasab-ukmto-says",
+   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-27T22:10:02Z"
   },
   {
-   "url": "https://gcaptain.com/deadly-christmas-attacks-on-shipping-push-gulf-maritime-crisis-past-250-incidents/",
-   "title": "Deadly Christmas Attacks on Shipping Push Gulf Maritime Crisis Past 250 Incidents",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-27T18:17:16Z"
+   "url": "https://www.ukmto.org/recent-incidents?incident=db8bfd33-0ac8-49c9-aa79-8c712a743596",
+   "title": "UKMTO #273 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-27T21:25:04Z"
   }
  ]
 }
