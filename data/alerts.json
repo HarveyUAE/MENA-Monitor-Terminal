@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-27T02:01:08Z",
+ "generated": "2026-12-27T02:16:03Z",
  "alerts": [
+  {
+   "key": "9c70322fbc",
+   "eventId": "f5d16b05b3",
+   "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh protests",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The National"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T14:03:01Z",
+   "updated": "2026-12-27T01:53:44Z",
+   "url": "https://www.france24.com/en/middle-east/20261226-hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-protests"
+  },
   {
    "key": "7ee653da6f",
    "eventId": "7ee653da6f",
@@ -164,37 +196,6 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbVBZREpGOXAzNUF5ZGs5MUpSdG1fS294ekYyVUNBejduazR0MFAzZTB6VTdFd0tLb2ZOTnQxVjBGREw1THBPLUpkZXUyYVFGSi1LOUhnM19QSTdMV3VITjN4SUdxVUFGTkJ3MFNBMlZaN0UxT2x1SVhIenBoVjV4OW9RaEhjM201S2lWcjVKVlYyM0NK0gGUAUFVX3lxTE1MUDkwNEk5RXA5LTA1ai1KOWNHR2U2QVVNRnlNSldKWGhNaWJndk1zOUNER3EzYnhweFVOSVltUmhjZG5xSVZLamlXY1lQV1R6S1pUbDZEck9rNzVILXl6U0lsOUV1QWVweUFjV3FrMkVESzY4Uml4SUY1ZW5TUGNhaDBaVHlza05uV2hZMHN3dWhPZ3M?oc=5"
   },
   {
-   "key": "9c70322fbc",
-   "eventId": "f5d16b05b3",
-   "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh protests",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T14:03:01Z",
-   "updated": "2026-12-27T00:10:51Z",
-   "url": "https://www.france24.com/en/middle-east/20261226-hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-protests"
-  },
-  {
    "key": "923dd4f8b1",
    "eventId": "923dd4f8b1",
    "title": "Gaza: '11 killed by IDF fire in the last day'",
@@ -218,7 +219,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-27T00:09:31Z",
@@ -226,7 +227,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9yU3h5UVFFTEQ4WTA4NkVoS2JFcDgxTUxwemF6RWlFSS1PQVpVWHZ5WkJDM3RfcFZaWjcxUTVJVHpwalRkZzJGSHNwSEZjZ0MyLVRnbg?oc=5"
   },
   {
-   "key": "902df9e941",
+   "key": "8893567b16",
    "eventId": "1545a67704",
    "title": "Israeli strikes on Gaza kill at least 11, including child",
    "theatre": "levant",
@@ -253,7 +254,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T12:23:00Z",
+   "first": "2026-12-26T13:13:59Z",
    "updated": "2026-12-26T23:19:11Z",
    "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
@@ -393,24 +394,24 @@
     "KW",
     "IQ",
     "IR",
+    "US",
     "AE",
-    "BH",
-    "JO"
+    "BH"
    ],
    "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "IraqiNews",
      "Yemen Online"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
     "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 5,
+    "independentCount": 6,
     "reactions": 9,
     "label": "Claim, not confirmed"
    },
@@ -929,32 +930,39 @@
    "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
   },
   {
-   "key": "497429ddad",
-   "eventId": "497429ddad",
-   "title": "Four Tankers Hit Mines near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
+   "key": "18fe63ae71",
+   "eventId": "bad5d82664",
+   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "KW",
+    "US"
+   ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat"
+     "The Jerusalem Post",
+     "Reuters"
     ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "Iran-backed Kataib Hezbollah",
+    "independentCount": 3,
+    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-26T12:27:03Z",
-   "updated": "2026-12-26T12:27:03Z",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPR3JmWW9NVXZyeXY5RWtxbjhvQkZBNC1FRkxIVWdPbk4tNjNFVmtxeWN1eld2MFRfNmlIZ0dWb3hHR0N1ekdERzBTRDhtUk9zT01SUDIyV21xYWZWZ2ZfalFvZlpaNUs2RVQ1WTNDUm9sV3NQdktIbUR5QVBpbXJHVFBuLTFIeHRybGc?oc=5"
+   "label": "GCC security",
+   "first": "2026-12-25T20:38:34Z",
+   "updated": "2026-12-26T07:36:41Z",
+   "url": "https://www.jpost.com/middle-east/article-919377"
   }
  ]
 }
