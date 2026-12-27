@@ -1,6 +1,76 @@
 {
- "generated": "2026-12-27T09:01:15Z",
+ "generated": "2026-12-27T09:06:41Z",
  "alerts": [
+  {
+   "key": "0d54ae3788",
+   "eventId": "0d54ae3788",
+   "title": "Hezbollah says it will suspend Beirut airport road blockade today",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IL",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 11,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Reuters"
+    ],
+    "outlets": 12,
+    "origins": 1,
+    "speaker": "Hezbollah",
+    "independentCount": 9,
+    "label": "Attributed to Hezbollah, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T17:00:03Z",
+   "updated": "2026-12-27T09:05:00Z",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeUw1SUY1UkJfSlBFQUhzMDVIQVFDSVVVeUJOYlkxVVpFWXFjZktFTmU0LThJWldQOHBqMERWQVd5ejhwN2lYZ2phUWZxelJDdUdzM19iNzZ1RVJUdGs2SjJiM09UcE92WUJNZ3c1ak5JNWZBcHdsckhYR2tHVnNoWHVndWk1SHJMdS1SeE16V2VsZl9ET2M5SlR6eUxQTGJSeGlGbk9aOTIxeW1iai05Ug?oc=5"
+  },
+  {
+   "key": "b4fba18ac0",
+   "eventId": "9c70322fbc",
+   "title": "Hezbollah's top military commander killed in Israeli air strike",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "IR",
+    "PS",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 29,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "BBC News"
+    ],
+    "outlets": 33,
+    "origins": 2,
+    "independentCount": 26,
+    "reactions": 3,
+    "label": "Corroborated by 26 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:39:52Z",
+   "updated": "2026-12-27T09:00:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBHT2oxelRwOTNBTTdkUVVvSGFTdEJNT3loVUppZXhINUJKTUMzbWRJejNvekI5aGhMajRSanBZa2dtWXhLRlI2d01vM2VydzFKblJyYg?oc=5"
+  },
   {
    "key": "2986c62d14",
    "eventId": "2986c62d14",
@@ -33,41 +103,39 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/27/kataib-hezbollah-orders-fighters-to-stand-down-as-mediation-efforts-under-way-after-us-embassy-threat/"
   },
   {
-   "key": "9c70322fbc",
-   "eventId": "9c70322fbc",
-   "title": "Hezbollah confirms death of military chief in Israeli strike",
-   "theatre": "lebanon",
-   "tag": "Conflict",
+   "key": "6e5da898ee",
+   "eventId": "6e5da898ee",
+   "title": "Tanker struck by unknown projectile while transiting Hormuz: UKMTO",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "LB",
+    "SA",
+    "GB",
     "IL",
-    "IR",
-    "PS",
-    "US"
+    "LB"
    ],
-   "severity": 5,
+   "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 31,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "BBC News"
+     "Khaleej Times",
+     "The National"
     ],
-    "outlets": 35,
-    "origins": 2,
-    "speaker": "Hezbollah",
-    "independentCount": 28,
-    "reactions": 2,
-    "label": "Attributed to Hezbollah, not independently confirmed"
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 3,
+    "label": "Attributed to UKMTO, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T14:03:01Z",
-   "updated": "2026-12-27T08:54:13Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBHT2oxelRwOTNBTTdkUVVvSGFTdEJNT3loVUppZXhINUJKTUMzbWRJejNvekI5aGhMajRSanBZa2dtWXhLRlI2d01vM2VydzFKblJyYg?oc=5"
+   "label": "Shipping and energy",
+   "first": "2026-12-27T03:26:50Z",
+   "updated": "2026-12-27T08:51:00Z",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-27-2026"
   },
   {
    "key": "6a17b9cd87",
@@ -99,39 +167,6 @@
    "first": "2026-12-27T08:31:09Z",
    "updated": "2026-12-27T08:50:10Z",
    "url": "https://shafaq.com/en/Iraq/EXCLUSIVE-Al-Amiri-brokers-deal-to-ease-Baghdad-Kataib-Hezbollah-tensions-6"
-  },
-  {
-   "key": "12c18d32c4",
-   "eventId": "12c18d32c4",
-   "title": "Lebanon’s President Aoun condemns Israeli strikes that targeted Hezbollah",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News",
-     "The Times of Israel"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T08:37:30Z",
-   "updated": "2026-12-27T08:50:03Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHlBQVNsd3pnU19LeXl6UTRZa2t2Y3pwNldVWUlUMnB1dnZGWTF6b0NJOFEyQUswNC1pVGY1OWprckRnRnZ0N1Q4YlhLVVZOY3FnQnFYdFZSYTMzNll3TWM4OGd2dUtCS3VzaWVYTjlJa3RqamFOaTNhNjJ5ZmdaQjJXTXpyZHc1X1A5RUFOdWZOQ19BNnlhRUR4cTNOeGZnWUluVDE0VXh1dWdla3hpMzFOeWlCeEZI?oc=5"
   },
   {
    "key": "2f41a75f4c",
@@ -261,37 +296,6 @@
    "first": "2026-12-27T08:38:39Z",
    "updated": "2026-12-27T08:38:39Z",
    "url": "https://www.hurriyetdailynews.com/turkiyes-crop-production-hits-record-high-as-fruit-output-surges-231051"
-  },
-  {
-   "key": "2ddcb82ba5",
-   "eventId": "2ddcb82ba5",
-   "title": "Tanker catches fire after projectile strike off Saudi Arabia: UK maritime agency",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T08:02:17Z",
-   "updated": "2026-12-27T08:29:47Z",
-   "url": "https://www.aa.com.tr/en/middle-east/tanker-catches-fire-after-projectile-strike-off-saudi-arabia-uk-maritime-agency/4172272"
   },
   {
    "key": "21805b56ad",
