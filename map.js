@@ -776,6 +776,7 @@
     const shown = new Set((mapReady ? pins.filter(seen) : storyPins()).map(pin => pin.id));
     if (compact()) document.querySelectorAll("#g60List .g60-dev").forEach(row => row.classList.toggle("has-pin", shown.has(row.dataset.eventId)));
   }
+  window.menaNumberStories = syncStories;
   document.addEventListener("mena:today-map", () => { if (compact()) render(); });
   for (const type of ["mouseover", "focusin", "mouseout", "focusout"]) document.addEventListener(type, e => {
     const id = e.target.closest?.("#g60List .g60-dev")?.dataset.eventId;

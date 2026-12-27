@@ -158,10 +158,15 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <p class="tl-text" id="leadText" dir="auto"></p>
         <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="btn pri" id="leadLink" href="#brief">Read the latest brief</a><a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></span></p>
       </header>
-      <script>/* The brief's title and opening while the full page loads. Text only, and only today's. */
+      <script>/* The brief's title and opening while the full page loads. Text only; today's, or yesterday's and labelled so. */
       (window.menaTop||Promise.resolve()).then(function(top){
-        var title=document.getElementById("leadTitle"),today=new Date(Date.now()+144e5).toISOString().slice(0,10); // Dubai is UTC+4
-        if(title&&!title.dataset.date&&top&&top.version===1&&top.brief&&typeof top.brief.title==="string"&&top.brief.title&&top.brief.date===today){title.textContent=top.brief.title;document.getElementById("leadBy").textContent="Written by AI from public reporting";document.getElementById("leadLink").textContent="Read today's brief";if(typeof top.brief.text==="string")document.getElementById("leadText").textContent=top.brief.text}
+        var el=function(id){return document.getElementById(id)},title=el("leadTitle"),day=function(back){return new Date(Date.now()+144e5-back*864e5).toISOString().slice(0,10)}; // Dubai is UTC+4
+        var brief=top&&top.version===1&&top.brief,old=brief&&brief.date===day(1);
+        if(!title||title.dataset.date||!brief||typeof brief.title!=="string"||!brief.title||!(old||brief.date===day(0)))return;
+        title.textContent=brief.title;
+        el("leadBy").textContent=(old?"Yesterday's brief, written":"Written")+" by AI from public reporting";
+        el("leadLink").textContent=old?"Read yesterday's brief":"Read today's brief";
+        if(typeof brief.text==="string")el("leadText").textContent=brief.text;
       }).catch(function(){})</script>
     <section class="today-g60" id="gulf60" aria-labelledby="g60Title">
       <div class="today-section-head"><h2 id="g60Title">Latest that matters</h2><span class="g60-asof" id="g60AsOf"></span></div>
@@ -1154,7 +1159,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=a37909f3" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=4d42c2fa" as="script">
+<link rel="preload" href="map.js?v=4dbaffd9" as="script">
 <link rel="preload" href="today-hub.js?v=0c48530f" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
@@ -1214,7 +1219,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=a37909f3"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=4d42c2fa"></script>
+<script src="map.js?v=4dbaffd9"></script>
 <script src="today-hub.js?v=0c48530f"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="signals.js?v=67cf2fce" defer></script>
@@ -5355,6 +5360,7 @@ function renderGulf60(){
     const selector=[".g60-pin",".g60-theatre",".g60-t",".briefing-link a",".gulf-update summary",".gulf-update a",".related-reports summary",".related-reports a"]
       .find(sel=>focused?.matches(sel));
     list.innerHTML=html;list.dataset.h=html;
+    window.menaNumberStories?.();   // the new rows get the map's numbers back
     for(const row of list.querySelectorAll(".g60-dev")){
       const id=row.dataset.eventId;
       for(const detail of row.querySelectorAll("details"))if(expanded.has(id+"|"+detail.className))detail.open=true;

@@ -86,7 +86,8 @@ await page.close();
 
 ({page, seen, release} = await open({...top, brief: {...top.brief, date: new Date(now + 4 * 36e5 - 864e5).toISOString().slice(0, 10)}}));
 await page.waitForSelector('#intelBoard .is-early', {state: 'attached'});
-check(!await page.locator('#todayEditorial .is-early').count() && !/briefing/.test(await page.locator('#leadTitle').textContent()), "yesterday's briefing title is not shown as today's");
+check(!await page.locator('#todayEditorial .is-early').count() && /briefing/.test(await page.locator('#leadTitle').textContent())
+  && /^Yesterday's brief/.test(await page.locator('#leadBy').textContent()) && /yesterday/.test(await page.locator('#leadLink').textContent()), "yesterday's briefing leads only when it says it is yesterday's");
 await page.close();
 
 for (const [name, body] of [['a copy more than two hours old', {...top, lastSuccessfulCheck: new Date(now - 3 * 36e5).toISOString()}], ['a missing file', null]]) {
