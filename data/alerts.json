@@ -1,6 +1,68 @@
 {
- "generated": "2026-12-27T19:31:14Z",
+ "generated": "2026-12-27T19:34:58Z",
  "alerts": [
+  {
+   "key": "98e00d542f",
+   "eventId": "98e00d542f",
+   "title": "Mideast Tensions Flare, Schmitt Pushes Cuban Sanctions Over War",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T19:33:12Z",
+   "updated": "2026-12-27T19:33:12Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-27/mideast-tensions-flare-schmitt-pushes-cuban-sanctions-over-war-my68x7p6"
+  },
+  {
+   "key": "3284594bce",
+   "eventId": "3284594bce",
+   "title": "Report: Vance Reached Out to Iran, Proposed Direct Talks 'to Prevent Escalation'",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T19:29:28Z",
+   "updated": "2026-12-27T19:30:17Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwaWd5NFF1TG5qWVZ6dDRPYzVYWDdEcTFIaURrVEl3c25INkI2UXZkbkhIZ3FmNUFfcXFONTdJemh0VGNOVEMzVElxdVRpeVVfZEdTdg?oc=5"
+  },
   {
    "key": "97d3ff6d7d",
    "eventId": "97d3ff6d7d",
@@ -70,34 +132,38 @@
    "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
   },
   {
-   "key": "33ae5e64d4",
-   "eventId": "33ae5e64d4",
-   "title": "Mideast Tensions Flare, Schmitt Pushes Cuban Sanctions Over War",
-   "theatre": "gulf",
+   "key": "2b9299f26f",
+   "eventId": "2b9299f26f",
+   "title": "Houthis claim responsibility for attack on Saudi power station",
+   "theatre": "redsea",
    "tag": "Conflict",
-   "countries": [],
+   "countries": [
+    "SA",
+    "YE"
+   ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
+    "status": "claimed",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg"
+     "Reuters"
     ],
     "outlets": 1,
-    "origins": 0,
+    "origins": 1,
+    "speaker": "Houthis",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Claim, not confirmed"
    },
    "phase": "breaking",
    "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T19:26:35Z",
-   "updated": "2026-12-27T19:26:35Z",
-   "url": "https://www.bloomberg.com/news/audio/2026-12-27/mideast-tensions-flare-schmitt-pushes-cuban-sanctions-over-war"
+   "label": "GCC security",
+   "first": "2026-12-27T19:25:02Z",
+   "updated": "2026-12-27T19:25:02Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
   },
   {
    "key": "e1a2960384",
@@ -894,7 +960,7 @@
     "origins": 0,
     "independentCount": 4,
     "provenance": true,
-    "reactions": 6,
+    "reactions": 7,
     "contestChecked": true,
     "label": "Corroborated by 4 newsrooms"
    },
@@ -936,72 +1002,6 @@
    "first": "2026-12-27T13:32:08Z",
    "updated": "2026-12-27T13:32:08Z",
    "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait"
-  },
-  {
-   "key": "eaa6a074f8",
-   "eventId": "eaa6a074f8",
-   "title": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T13:11:22Z",
-   "updated": "2026-12-27T13:11:22Z",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOThPeGxocHB4a3l6czRudTgxNW9UN1NpTXJBWW9HREQ2MkxuTUwyRTJ0cURoRTdEY044Z2ktQWRteEwxd1poUGQ2M05FUW9yTWJEM3pKR0dYWHBvaEV2QkJmdVM2Z0pLbGtVaGI4MUtOVlhqOUZ2d2kxX21rMlJnNXhQOFF3SHZDTnl6Q0RwNDFLaWtjOWRYLXVVMWV6cG5XQWdsN1Znd3BDM2lSMVE3cmNzWFpDNWZYRE1qYnhVQnM3a0ozUEV1NExIYmhHZw?oc=5"
-  },
-  {
-   "key": "e2f1990f80",
-   "eventId": "e2f1990f80",
-   "title": "Iraqi authorities arrest over 15 in raid on North Oil Company in Kirkuk",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T13:00:49Z",
-   "updated": "2026-12-27T13:00:49Z",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTW0xay1WeFZsdUZ6cWNqRzhERWRROEp4RVhvRU9OV1JwZFBtQU5uOEwya28xdl9rSWs3QjBDdU5LNW1kOG9uSVBucnp1VWw1dzVVRlNON3VJMWtBRzM4SFdRaVNvVUh6TmlUeXlYSXFxRDU3bE94dVQ3ZWZyU1BLZ1MwUEJIUGpZeWF1VXZBSTNVTExCQlZ5MjBNbkk2WHBnXzlQTnM3V2g3WTQyREFDbEpoQVc5NEhxek1rUE96a1VaZTg?oc=5"
   }
  ]
 }
