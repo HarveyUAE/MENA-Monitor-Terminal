@@ -1,40 +1,41 @@
 {
- "generated": "2026-12-27T16:16:17Z",
+ "generated": "2026-12-27T16:21:34Z",
  "alerts": [
   {
-   "key": "245b7602e8",
-   "eventId": "245b7602e8",
-   "title": "Bank of Palestine to acquire 28% stake in Ooredoo Palestine in strategic investment deal",
-   "theatre": "levant",
-   "tag": "Markets",
+   "key": "c79bee1149",
+   "eventId": "c79bee1149",
+   "title": "Iran’s top commander says assassinations will not weaken resistance",
+   "theatre": "iran",
+   "tag": "Conflict",
    "countries": [
-    "PS"
+    "IR",
+    "LB"
    ],
-   "severity": 2,
+   "severity": 5,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Palestine News Network"
-    ],
+    "confirmers": [],
     "outlets": 1,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Iran’s top commander",
+    "independentCount": 0,
     "provenance": true,
+    "sourceScope": "State media only",
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Unverified claim · State media only"
    },
    "phase": "breaking",
-   "reason": "breaking",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-27T16:12:00Z",
-   "updated": "2026-12-27T16:12:00Z",
-   "url": "https://english.pnn.ps/news/48433"
+   "first": "2026-12-27T16:20:20Z",
+   "updated": "2026-12-27T16:20:20Z",
+   "url": "https://en.irna.ir/news/86360829/Iran-s-top-commander-says-assassinations-will-not-weaken-resistance"
   },
   {
-   "key": "a3895efeaa",
+   "key": "3fbc856cd5",
    "eventId": "a3895efeaa",
    "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
    "theatre": "redsea",
@@ -64,9 +65,74 @@
    "phase": "developing",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T15:10:14Z",
+   "first": "2026-12-27T15:13:22Z",
    "updated": "2026-12-27T16:09:40Z",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5"
+  },
+  {
+   "key": "732e5e553d",
+   "eventId": "732e5e553d",
+   "title": "Israeli offensive leaves only 19 functioning hospitals in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T16:02:09Z",
+   "updated": "2026-12-27T16:02:09Z",
+   "url": "https://www.newarab.com/news/israeli-offensive-leaves-only-19-functioning-hospitals-gaza"
+  },
+  {
+   "key": "c582d62bcc",
+   "eventId": "c582d62bcc",
+   "title": "Iraq tells Iran its sovereignty is non-negotiable in tense talks – report",
+   "theatre": "iraq",
+   "tag": "Negotiations",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T15:57:00Z",
+   "updated": "2026-12-27T15:57:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9Qc0JpdU9qSml1V2N4ejdQVVJDVERwNmpvMmRFak02bUtyMDR1WUZBZ3dhd25ZT2Mwdlc3VWhGYnFSRk1jRi0xU2pkeWE?oc=5"
   },
   {
    "key": "64c886f1d0",
@@ -233,7 +299,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fT1BweWQ5Y09xU3l0Ykg1ZHNnYUJuY1FWUmVnT3Y0dmotWC1EQ0dzNXpDM1J5aDRRMm1KcUY1UjlnSi03ekVlenB0Qms4cHhFME9oelJR?oc=5"
   },
   {
-   "key": "286f049776",
+   "key": "2041859d3d",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -249,25 +315,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "EnterpriseAM"
+     "Reuters"
     ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 6,
     "provenance": true,
     "reactions": 9,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:58:37Z",
+   "first": "2026-12-26T17:46:30Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
@@ -406,6 +472,40 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/jerusalem-daily-israel-kills-a-hezbollah-leader-as-protests-in-tel-aviv-in?traffic_source=rss"
   },
   {
+   "key": "b06867ec69",
+   "eventId": "b06867ec69",
+   "title": "Israel strikes Lebanon, Serbian elections, US data centers",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T14:39:00Z",
+   "updated": "2026-12-27T14:39:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd2dMUU90V3JTTzdORTF2QUJibHhKNnFOMEFDNVJVWENtMVZiNXI2UUNMejZ6UnQyRkN0cG9mclVLZ1hKbDRKa0xUaWVjWkpZSVZpWjZmdFZLYW5rZUFPZ0lpLVhVWTZSWl9aekJWUFN6VzhYU3d4Qlc0aUJYZTg5ajN4TkJBX3V2THdv?oc=5"
+  },
+  {
    "key": "d5f43d353a",
    "eventId": "9034f1d523",
    "title": "Yemeni Forces Prepare for Ground Offensive to Break Houthi Siege of Taiz",
@@ -471,7 +571,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA1T3JOMnQ3aEptaU15ckFwN0NJQjlFaDVIUGFYMDd1MzVXelVtSmNXYy1JZWhwUERzaXJhRzJQc3NLY1ZSM3JuZkRnR0dIaHIwRnE3TlJB?oc=5"
   },
   {
-   "key": "c5faee2dfb",
+   "key": "82273bc249",
    "eventId": "dd7fb4c313",
    "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
    "theatre": "lebanon",
@@ -490,7 +590,7 @@
      "Asharq Al-Awsat",
      "Khaleej Times"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 0,
     "independentCount": 9,
     "provenance": true,
@@ -501,7 +601,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T05:18:53Z",
+   "first": "2026-12-27T05:20:03Z",
    "updated": "2026-12-27T13:44:16Z",
    "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
   },
@@ -705,7 +805,7 @@
    "url": "https://www.newarab.com/news/least-103-killed-gaza-eisenkot-assumed-premiership"
   },
   {
-   "key": "ce13152c6f",
+   "key": "38e9fdbc7a",
    "eventId": "da48a7f046",
    "title": "Beirut flights to resume after street protests stopped air travel",
    "theatre": "lebanon",
@@ -716,24 +816,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
-     "The National"
+     "The Times of Israel"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T05:19:42Z",
+   "first": "2026-12-27T08:10:57Z",
    "updated": "2026-12-27T10:31:50Z",
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
@@ -906,102 +1006,6 @@
    "first": "2026-12-27T08:51:00Z",
    "updated": "2026-12-27T09:32:40Z",
    "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
-  },
-  {
-   "key": "d35a34308b",
-   "eventId": "d35a34308b",
-   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T07:34:29Z",
-   "updated": "2026-12-27T07:34:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
-  },
-  {
-   "key": "17f66283e2",
-   "eventId": "17f66283e2",
-   "title": "‘Iran wants me dead’: Netanyahu says assassination threats keep him away from anti-government protests",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T05:28:06Z",
-   "updated": "2026-12-27T05:28:06Z",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
-  },
-  {
-   "key": "e31e3a1c61",
-   "eventId": "e31e3a1c61",
-   "title": "Hormuz attacks cause ‘catastrophic’ oil spills",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Financial Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T05:00:11Z",
-   "updated": "2026-12-27T05:00:11Z",
-   "url": "https://www.ft.com/content/ffeec70b-fe7a-4521-8ae0-766c4924646f"
   }
  ]
 }
