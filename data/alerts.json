@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T12:16:07Z",
+ "generated": "2026-12-27T12:18:07Z",
  "alerts": [
   {
    "key": "57e323197b",
@@ -132,38 +132,6 @@
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbVZWeFdoU1FjNVpJRGVpalVxSm1Rd2xIdE4xODg4VGJrQnRLNDBNTHl0Vm5hZDlwRHNQOU0tRVVoaThCZzktZjZrdF9vd1RIU2dvZ1RwY2ludXRMUy00ZXVLWFRkTzR5dXhtRWhualc0OHdUZjRvTWI5RHpFV3poWGhOdUliWDBRT3FudEpWZ2JSUVJ5bnNhaDlVaXFtSThwWk9xR1Nn?oc=5"
   },
   {
-   "key": "1538ca13cd",
-   "eventId": "1538ca13cd",
-   "title": "Emirates cancels some flights to Beirut amid blockade, suspension of operations",
-   "theatre": "lebanon",
-   "tag": "Sanctions",
-   "countries": [
-    "AE",
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Khaleej Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T03:28:20Z",
-   "updated": "2026-12-27T12:08:09Z",
-   "url": "https://www.khaleejtimes.com/business/aviation/emirates-flights-beirut-suspended-blockade-december-27-28"
-  },
-  {
    "key": "f5cd5381ec",
    "eventId": "f5cd5381ec",
    "title": "Iran Prioritizes Military Spending as War Squeezes Finances",
@@ -195,7 +163,7 @@
    "url": "https://english.aawsat.com/node/5357348"
   },
   {
-   "key": "b76f39a363",
+   "key": "662fd959a5",
    "eventId": "0d54ae3788",
    "title": "Hezbollah's top military commander killed in Israeli air strike",
    "theatre": "lebanon",
@@ -209,14 +177,14 @@
    "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 19,
+    "newsrooms": 18,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "Gulf News"
     ],
-    "outlets": 22,
+    "outlets": 21,
     "origins": 1,
     "independentCount": 17,
     "reactions": 5,
@@ -225,40 +193,43 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T19:35:39Z",
+   "first": "2026-12-26T21:52:00Z",
    "updated": "2026-12-27T12:00:03Z",
    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
   },
   {
-   "key": "45bf3902e2",
-   "eventId": "da48a7f046",
-   "title": "Beirut flights to resume after street protests stopped air travel",
+   "key": "dd7fb4c313",
+   "eventId": "dd7fb4c313",
+   "title": "Hezbollah says it will suspend Beirut airport road blockade today",
    "theatre": "lebanon",
    "tag": "Politics",
    "countries": [
-    "LB"
+    "LB",
+    "IL"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
+    "status": "attributed",
+    "newsrooms": 12,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "BBC News",
-     "Gulf News"
+     "France 24",
+     "Al Jazeera English"
     ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "label": "Corroborated by 6 newsrooms"
+    "outlets": 12,
+    "origins": 1,
+    "speaker": "Hezbollah",
+    "independentCount": 10,
+    "reactions": 1,
+    "label": "Attributed to Hezbollah, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T03:28:20Z",
+   "first": "2026-12-26T19:35:39Z",
    "updated": "2026-12-27T11:47:46Z",
-   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeUw1SUY1UkJfSlBFQUhzMDVIQVFDSVVVeUJOYlkxVVpFWXFjZktFTmU0LThJWldQOHBqMERWQVd5ejhwN2lYZ2phUWZxelJDdUdzM19iNzZ1RVJUdGs2SjJiM09UcE92WUJNZ3c1ak5JNWZBcHdsckhYR2tHVnNoWHVndWk1SHJMdS1SeE16V2VsZl9ET2M5SlR6eUxQTGJSeGlGbk9aOTIxeW1iai05Ug?oc=5"
   },
   {
    "key": "73a4763761",
@@ -655,6 +626,37 @@
    "first": "2026-12-27T07:21:11Z",
    "updated": "2026-12-27T10:33:06Z",
    "url": "https://en.mehrnews.com/news/250396/Two-violating-oil-tanker-explode-in-Hormuz-after-hitting-mine"
+  },
+  {
+   "key": "45bf3902e2",
+   "eventId": "da48a7f046",
+   "title": "Beirut flights to resume after street protests stopped air travel",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Gulf News"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 5,
+    "label": "Corroborated by 5 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T03:28:20Z",
+   "updated": "2026-12-27T10:31:50Z",
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
   {
    "key": "9182ce3414",
