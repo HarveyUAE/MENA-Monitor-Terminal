@@ -342,3 +342,31 @@ def test_slim_news_preserves_the_event_clock():
     at = "2026-12-21T00:00:00Z"
     doc = N.compact_index({"events": [{"key": "a", "newFactAt": at}], "items": ["x" * N.INDEX_BUDGET]})
     assert doc["details"] == "feed.json" and doc["events"][0]["newFactAt"] == at
+
+
+def test_context_does_not_advance_a_story_or_hide_a_real_step():
+    lead = "Israel strikes Lebanon"
+    for title in (
+        "Israeli strike targeting Hezbollah commander threatens “fragile” truce",
+        "Airstrike threatens a fragile ceasefire",
+        "Eisenkot at Cabinet Meeting: 'Judge Us by Actions – Not Words. We Thwart Threats'",
+        "Report in Lebanon: IDF struck area evacuated in Nabi Sheet village",
+        "Israel hit a village previously evacuated in Lebanon",
+        "Israel strikes area evacuated earlier in Lebanon",
+        "Israel hit an evacuated village in Lebanon",
+        "Israel struck a previously evacuated village in Lebanon",
+        "Egypt thwarted a threat to its people",
+    ):
+        assert not K.steps(title), title
+        assert F.new_fact_at(rows(lead, title), lead) == rows(lead)[0]["t"], title
+
+    for title, step in (
+        ("Israel threatens to end truce", "threat"),
+        ("Strike threatens truce, Israel threatens retaliation", "threat"),
+        ("Police thwarted a bomb plot in Beirut", "foiled"),
+        ("IDF evacuated area in Lebanon", "closed"),
+        ("Beirut neighbourhood evacuated following strike", "closed"),
+        ("Strike-hit area evacuated by emergency teams", "closed"),
+        ("IDF hit an area evacuated earlier, airport shuts", "closed"),
+    ):
+        assert step in K.steps(title), title

@@ -133,7 +133,7 @@
         sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,why:!ev?.partisanOnly&&!x.claimRole&&note?.why?E.tidyText(note.why):"",exposure:r?.exposure||"",evidence:ev,reports:c.kept?.total||c.items.length,outlets,independent:ev?.independent,
         time:latest,first:earliest,updated:c.items.length>1&&Date.parse(latest)-Date.parse(earliest)>10*60e3,
         spark:spark?.buckets,sparkTitle:spark?.title,chips,also:others.slice(0,3),alsoMore:Math.max(0,others.length-3),
-        read:E.isRead(x),isNew:!!E.isNew(latest),saved:E.isSaved(x),watch:!!E.kwHit(x)||watchRules.length>0,watchWhy:watchRules,mapHref:links?.map||"",lead:E.outletName(x)};
+        read:E.isRead(x),changed:!c.kept&&!c.splitEvent&&!!E.changesFor?.(x)?.length,isNew:!!E.isNew(latest),saved:E.isSaved(x),watch:!!E.kwHit(x)||watchRules.length>0,watchWhy:watchRules,mapHref:links?.map||"",lead:E.outletName(x)};
     }
     /* Stories whose collector-computed impact touches something (an instrument, a scenario set): every tab lists them with the same
        compact card, and each opens the same reader. The tail names what the story touches, as links back into that tab. */

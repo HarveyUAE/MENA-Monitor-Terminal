@@ -190,6 +190,13 @@ def stated_counts(title):
     return {unit: n for unit, (n, words, _) in casualty_figures(title).items() if words.isdigit()}
 
 
+def confirmation_eligible(row):
+    # A named publisher distributed through Google News can carry the claim.
+    aggregator = row.get("label") == "aggregator" and not str(row.get("source") or "").endswith(GN)
+    return (not aggregator and not row.get("claimRole")
+            and row.get("label") not in {"partisan", "state", "analysis", "osint", "social", "official"})
+
+
 def milestones(members, headline=""):
     """{url: (kind, delta)} for the reports that mark a step in the story.
 
@@ -210,10 +217,8 @@ def milestones(members, headline=""):
     for i, m in enumerate(ordered):
         kind, delta = "update", ""
         step, label = steps.get(i, ("", ""))
-        is_direct_agg = m.get("label") == "aggregator" and not str(m.get("source") or "").endswith(" (via Google News)")
         other = False
-        if (not confirmed_done and not is_direct_agg and not m.get("claimRole")      # a reaction or another incident confirms nothing
-                and m.get("label") not in {"partisan", "state", "analysis", "osint", "social", "official"}):
+        if not confirmed_done and confirmation_eligible(m):
             eligible.append(m)
             other = len(independent_sources(eligible)) >= 2
         # Amended notices may be the only publication. Preserve their publication time.
@@ -392,7 +397,7 @@ def annotate_feed(feed):
 
 # ---- slim news.json ---------------------------------------------------------------------------------------------
 
-EVENT_FIELDS = ("key", "eventId", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
+EVENT_FIELDS = ("key", "eventId", "changeLog", "title", "theatre", "origin", "tag", "countries", "entities", "severity", "first", "last",
                 "newFactAt", "size", "phase", "score", "exposure", "sources", "evidence", "impact", "summary",
                 "primaryRecords", "arabicCount", "regionalLinks", "material", "digestEligible", "note")
 # The reader resolves milestones from these reports. Keep theatre for brief_fallback
@@ -420,7 +425,7 @@ def compact_index(doc):
         return doc
     rows = []
     for event in doc["events"]:
-        row = {k: event[k] for k in ("key", "eventId", "title", "theatre", "tag", "severity", "phase",
+        row = {k: event[k] for k in ("key", "eventId", "changeLog", "title", "theatre", "tag", "severity", "phase",
                                      "exposure", "score", "last", "newFactAt", "digestEligible", "summary", "impact",
                                      "primaryRecords", "arabicCount", "regionalLinks") if event.get(k) not in (None, "", [])}
         proof = event.get("evidence") or {}

@@ -301,6 +301,7 @@ def _assign_keys(by_event, events, revisions, inherited, previous_items):
 
 
 def prepare(items, events, previous_items=(), previous_events=(), checked_at="", reviews=None, blocked=()):
+    import story_changes
     # Stale fallback can pass the same dictionaries for both editions.
     previous_items = [dict(r) for r in previous_items if r.get("sourceVersion")]
     old_sources = {r.get("url"): r for r in previous_items}
@@ -387,6 +388,10 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         aliases = {a for a in (prior or {}).get("aliases", []) if alias_counts[a] == 1}
         event["aliases"] = sorted(({key} | (aliases - live_keys - reserved)) - {event_id})
         event["evidenceSources"] = sources
+        changes = story_changes.collect(event, rows, prior, old_sources, checked_at)
+        event.pop("changeLog", None)
+        if changes:
+            event["changeLog"] = changes
         if event.get("firstSeenAt") and prior and prior.get("firstSeenAt"):
             event["firstSeenAt"] = min(event["firstSeenAt"], prior["firstSeenAt"])
         if "score" in event:
@@ -408,7 +413,8 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         def steps(record):
             return {digest(["step", lead_identity(point.get("title")), point.get("delta", "")])
                     for point in record.get("timeline", [])
-                    if point.get("kind") in {"development", "number-change", "correction"}}
+                    if point.get("kind") in {"development", "number-change", "correction"}
+                    or point.get("kind") in {"confirmation", "official"} and point.get("delta")}
         current_markers.update(steps(event))
         previous_markers = list((prior or {}).get("materialMarkers", ()))
         # Backfill already published steps without notifying readers again.

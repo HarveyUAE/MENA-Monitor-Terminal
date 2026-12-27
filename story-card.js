@@ -182,7 +182,7 @@
     const attrs = `data-news-key="${esc(m.key)}"${m.eventId ? ` data-event-id="${esc(m.eventId)}"` : ""} data-sev="${sev}"${o.attrs ? " " + o.attrs : ""}`;
     const gulfBadge = m.exposure === "gulf-direct" && sev >= 3 ? `<span class="sc-chip sc-gulf" title="Direct Gulf state or maritime chokepoint exposure">Gulf direct</span>` : "";
     const chips = gulfBadge + (m.chips || []).map(chipHtml).join("");
-    const newDot = m.isNew && !m.read ? `<span class="sc-new" title="Reported since your last visit">New</span>` : "";
+    const newDot = m.changed && !m.read ? '<span class="sc-new sc-changed" title="New evidence since you read this story">Updated</span>' : m.isNew && !m.read ? `<span class="sc-new" title="Reported since your last visit">New</span>` : "";
     const why = Array.isArray(m.watchWhy) ? m.watchWhy.filter(Boolean) : [];
     const watchText = "Watchlist" + (why.length ? ": " + why.slice(0, 2).join(", ") + (why.length > 2 ? " +" + (why.length - 2) : "") : "");
     const watch = m.watch ? `<a class="sc-chip sc-watch" href="#following" title="${esc(why.length ? "Matches your watchlist rule: " + why.join(", ") : "Matches your watchlist")}">${esc(watchText)}</a>` : "";

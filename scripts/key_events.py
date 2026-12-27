@@ -21,6 +21,16 @@ _NUM = r"(\d{1,3}(?:,\d{3})+|\d+|" + "|".join(w for w in NUMBER_WORDS if w != "z
 SHIPS = r"(?:tankers?|vessels?|ships?|carriers?|freighters?)"
 WEAPONS = r"(?:drones?|missiles?|rockets?|uavs?|projectiles?)"
 PLACES = r"(?:power (?:stations?|plants?)|refiner(?:y|ies)|ports?|airports?|schools?|hospitals?|bases?|camps?)"
+# A strike can jeopardize a truce without anyone issuing a threat.
+AT_RISK = r"""(?!(?: (?:the|a|an))? ["'“‘]?(?:(?:fragile|shaky|tenuous|uneasy|delicate)["'”’]? )?(?:truce|cease[ -]?fire|peace talks|peace deal|stability)\b)"""
+# "Struck an evacuated village" and "struck a village evacuated earlier"
+# describe the target of the strike. Neither reports a fresh evacuation.
+STRIKE_ACTION = r"(?<!-)\b(?:struck|hits?|bombed|shelled|targeted|attacked|strikes|(?:air)?strikes? on) "
+TARGET_PLACE = r"(?:areas?|zones?|villages?|districts?|towns?|buildings?|neighbou?rhoods?)\b"
+STRIKE_TARGET = re.compile(STRIKE_ACTION + r"(?:[\w’-]+ ){0,3}" + TARGET_PLACE + r" (?:already |previously )?$", re.I)
+STRIKE_BEFORE = re.compile(STRIKE_ACTION + r"(?:(?:a|an|the) )?(?:(?:previously|already|recently) )?$", re.I)
+TARGET_AFTER = re.compile(r" " + TARGET_PLACE, re.I)
+
 # (kind, what the reader sees, the wording). One step is reported once per story, whichever outlet has it first.
 STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
     # "claims US base attack" names the target, unlike "claims US attacked".
@@ -37,7 +47,7 @@ STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
     ("denied", "Denial", r"\b(?:den(?:y|ies|ied)|refutes?|retract\w*|debunk\w*|baseless)\b|\b(?:dismiss(?:es|ed)|rejects?|rejected) (?:[\w'’-]+ ){0,3}(?:claims?|allegations?|accusations?|reports?)\b"),
     ("disputed", "Account disputed", r"\bnot (?:naval |sea )?mines\b|\bnot (?:traced|launched|linked) (?:to|from)\b|\black(?:s|ing)? evidence\b|\b(?:is|are) lying\b|\b(?:contradicts?|disputes?|disputed|(?:challenges?|challenged)(?!(?: [\w'’-]+){1,3} to\b)|casts? doubt)\b"),
     ("answered", "Response", r"\b(?:retaliat(?:es|ed)|strikes? back|hits? back|launch(?:es|ed) (?:retaliatory|counter)\w*|responds? with)\b"),
-    ("threat", "Warning or threat", r"\b(?:threatens?|threatened|(?<!experts )(?<!analysts )(?<!agencies )(?:warns?|warned)|vow(?:s|ed)?(?! to (?:restore|support|continue|rebuild|work|protect|prevent|boost|improve|help|keep|stand|end|pursue)\b)|ultimatum)\b|\bwill (?:meet|face|draw) (?:\w+ ){0,3}respon[sd]e?\b|\btells? .{3,45} (?:to|not to) (?:stay|leave|keep|stop|halt|withdraw|evacuate|move)\b"),
+    ("threat", "Warning or threat", r"\b(?:threaten(?:s|ed)?" + AT_RISK + r"|(?<!experts )(?<!analysts )(?<!agencies )(?:warns?|warned)|vow(?:s|ed)?(?! to (?:restore|support|continue|rebuild|work|protect|prevent|boost|improve|help|keep|stand|end|pursue)\b)|ultimatum)\b|\bwill (?:meet|face|draw) (?:\w+ ){0,3}respon[sd]e?\b|\btells? .{3,45} (?:to|not to) (?:stay|leave|keep|stop|halt|withdraw|evacuate|move)\b"),
     ("sent", "Envoys sent", r"\b(?:sends?|to send|sending|dispatch(?:es|ed)?|orders?|will send)\b.{0,45}\b" + r"(?:delegations?|envoys?|emissar(?:y|ies)|politicians?|negotiators?|mediators?|ministers?)\b|\bto send [A-Z]\w+(?:[ -][A-Z]\w+)+ to\b"),
     ("arrived", "Arrival", r"\b(?:arrives?|arrived|lands?|landed|touch(?:es|ed) down)\b(?! (?:in|as) time| near\b)|\breceives? (?:the )?(?:bod(?:y|ies)|remains)\b|\bdelegation (?:is )?in [A-Z]\w+"),
     ("met", "Talks held", r"\b(?:meets|met|(?<!to )(?<!set )meet(?! in focus)|(?<!to )holds? (?:\w+ )?(?:talks|meeting)|begins? talks|(?<!for )(?<!ahead of )talks with|(?<!to )(?:hosts|hosted|welcomes|welcomed)(?= [A-Z])|talks (?:begin|began|start|started|resume|resumed|open|opened))\b(?! (?:demand|target|need)s?)"),
@@ -58,7 +68,7 @@ STEPS = tuple((kind, label, re.compile(rule, re.I)) for kind, label, rule in (
     ("freed", "Release or rescue", r"\b(?:frees|freed|releases? (?:\w+ ){0,2}(?:hostages?|prisoners?|detainees?|crew|sailors?)|rescue[sd]?|evacuated safely)\b"),
     ("executed", "Execution", r"\b(?:executes|executed|hangs|hanged)\b(?! (?:plan|strike|attack|operation|order)s?\b)"),
     ("expelled", "Expulsion", r"\b(?:expels?|expelled|recalls? (?:its |\w+ )?(?:ambassador|envoy)|cuts? (?:diplomatic )?ties|severs? (?:diplomatic )?(?:ties|relations))\b"),
-    ("foiled", "Plot foiled", r"\b(?:foils?|foiled|thwarts?|thwarted)\b"),
+    ("foiled", "Plot foiled", r"\b(?:foil(?:s|ed)?|thwart(?:s|ed)?)(?! (?:all |any |the |a )?threats?\b)\b"),
     ("air-defence", "Air defences respond", r"\bair defen[cs]es? (?:\w+ ){0,2}(?:respond\w*|confront\w*|engag\w+|deal\w*)\b"),
     ("acknowledged", "Acknowledgement", r"\b(?:confirms?|confirmed|acknowledges?|acknowledged)\b(?! (?:dead|killed|kill|case))"),
     ("intercepted-missile", "Missile intercepted", INTERCEPT + r"(?:[^\s,;:]+,? ){0,6}(?:missiles?|rockets?)\b|\bmissiles?\b.{0,60}\bintercepted\b"),
@@ -162,7 +172,13 @@ def steps(title):
     found = {}
     for kind, label, rule in STEPS:
         where = title if kind in {"evacuation", "inquiry-sought"} else said if kind in WHOLE else text
-        if (m := rule.search(where)) and (kind in WHOLE - {"blamed", "continues"} or not NOT.search(where[:m.start()])):
+        m = rule.search(where)
+        while kind == "closed" and m and m[0].lower() == "evacuated":
+            before = where[:m.start()]
+            if not (STRIKE_TARGET.search(before) or STRIKE_BEFORE.search(before) and TARGET_AFTER.match(where, m.end())):
+                break
+            m = rule.search(where, m.end())
+        if m and (kind in WHOLE - {"blamed", "continues"} or not NOT.search(where[:m.start()])):
             if kind == "clashes" and re.search(r"\bas\b", where[:m.start()]):    # "... as fighting intensifies in Yemen"
                 continue
             if kind == "arrived" and re.search(WEAPONS, where[:m.start()], re.I):   # a missile that lands is no arrival
