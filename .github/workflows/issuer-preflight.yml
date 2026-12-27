@@ -1,0 +1,39 @@
+name: Check issuer availability
+on:
+  pull_request:
+    paths:
+      - scripts/financial_records.py
+      - scripts/*_releases.py
+      - scripts/*_detail.py
+      - .github/workflows/issuer-preflight.yml
+
+permissions:
+  contents: read
+
+jobs:
+  listings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Exercise live listings without publishing data
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import financial_records as f
+          result = f.collect({}, datetime.now(timezone.utc), set())
+          assert {s["id"] for s in result["sources"]} == set(f.SOURCES)
+          for source in result["sources"]:
+              if source["status"] != "ok":
+                  print(f"::warning::Listing unavailable for {source['id']}")
+              count = sum(row["sourceId"] == source["id"] for row in result["records"])
+              print(source["id"], source["status"], count)
+          assert any(s["status"] == "ok" for s in result["sources"]), "No issuer listing could be checked"
+          PY

@@ -2,6 +2,8 @@
 import html
 import json
 import re
+import ssl
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -114,12 +116,49 @@ def normalize(key, title, url, date, summary, now):
                 summary=" ".join(summary.split())[:400], kind=spec.kind)
 
 
+def failure_code(error):
+    # Report the type only. Never put source content or URLs in workflow logs.
+    if isinstance(error, urllib.error.HTTPError):
+        return f"HTTP {error.code}"
+    reason = getattr(error, "reason", error)
+    if isinstance(reason, ssl.SSLCertVerificationError):
+        code = getattr(reason, "verify_code", None)
+        return f"certificate validation {code}" if type(code) is int else "certificate validation"
+    return type(reason).__name__
+
+
+def retry_time(error, now):
+    """Try transient failures on a later run. Do not repeat a denied request in the same job."""
+    usual = now + timedelta(hours=6)
+    early = now + timedelta(hours=1)
+    if isinstance(error, urllib.error.HTTPError):
+        delay = (error.headers or {}).get("Retry-After")
+        due = early if error.code in {502, 503, 504, 408} else usual
+        if delay:
+            try:
+                requested = now + timedelta(seconds=int(delay)) if delay.isdigit() else parsedate_to_datetime(delay)
+                return max(due, requested)
+            except (ValueError, TypeError, OverflowError):
+                return usual
+        return due
+    reason = getattr(error, "reason", error)
+    return early if isinstance(reason, (TimeoutError, ConnectionError)) else usual
+
+
+def pending(state, now):
+    checked = parse_time(state.get("checkedAt"))
+    if not checked or checked > now:
+        return False
+    retry = parse_time(state.get("retryAt")) if state.get("status") in ("unavailable", "retained") else None
+    return now < (retry or checked + timedelta(hours=6))
+
+
 def fetch_listing(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; MENA Monitor Terminal)"})
     with safe_http.open_url(request, timeout=10) as response:
         if response.geturl() != url or response.status != 200:
             raise ValueError("Unexpected listing")
-        body = safe_http.read_capped(response, 3_000_000)
+        body = safe_http.read_capped(response, 3_000_000, seconds=10)
         return safe_http.bounded_decompress(body, response.headers.get("Content-Encoding", "").lower(), 4_000_000)
 
 
@@ -154,7 +193,7 @@ def enrich(key, rows, fetch, holds):
             if key == "tr-data" and tcmb_detail.series(title, date)[0]:
                 row["summary"] = tcmb_detail.extract(title, date, fetch(row["url"]), fetch)
         except Exception as error:
-            print(f"{key} detail unavailable ({type(error).__name__})")
+            print(f"{key} detail unavailable ({failure_code(error)})")
 
 
 def cached(doc, key, now):
@@ -182,11 +221,12 @@ def collect(previous, now, holds, fetch=fetch_listing):
         checked = parse_time(old.get("checkedAt"))
         rows = unique(cached(previous, key, now))
         status = "retained" if success else "unavailable"
-        if checked and now - timedelta(hours=6) < checked <= now:
+        retry = parse_time(old.get("retryAt"))
+        if pending(old, now):
             if success == checked and old.get("status") == "ok":
                 status = "ok"
         else:
-            checked = now
+            checked, retry = now, None
             try:
                 body = fetch(spec.url)
                 raw = PARSERS[key](body) if key in PARSERS else xml_rows(key, body)
@@ -196,9 +236,12 @@ def collect(previous, now, holds, fetch=fetch_listing):
                 rows, success, status = unique(fresh), now, "ok"
                 enrich(key, rows, fetch, holds)
             except Exception as error:  # an individual publisher must never block the wire
-                print(f"{key} listing unavailable ({type(error).__name__})")
+                retry = retry_time(error, now)
+                print(f"{key} listing unavailable ({failure_code(error)})")
         meta = dict(id=key, country=spec.country, publisher=spec.publisher, checkedAt=iso(checked),
                     lastSuccessAt=iso(success) if success else None, status=status)
+        if retry and status != "ok":
+            meta["retryAt"] = iso(retry)
         valid = [r for r in rows if r and success and parse_time(r["publishedAt"]) <= success
                  and r["publishedAt"] >= (iso(now - timedelta(days=45))[:10] if len(r["publishedAt"]) == 10
                                           else iso(now - timedelta(days=45)))
@@ -273,8 +316,7 @@ def reports(doc, now, holds):
 
 
 def needs_pdf(now):
-    checks = [parse_time(s.get("checkedAt")) for s in read(PATH).get("sources", []) if s.get("id") == "tr-data"]
-    return not any(t and now - timedelta(hours=6) < t <= now for t in checks)
+    return not any(s.get("id") == "tr-data" and pending(s, now) for s in read(PATH).get("sources", []))
 
 
 if __name__ == "__main__":
