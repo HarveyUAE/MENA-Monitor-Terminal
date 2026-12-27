@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T17:31:16Z",
+ "generated": "2026-12-27T17:32:32Z",
  "alerts": [
   {
    "key": "8ff0db353b",
@@ -33,6 +33,39 @@
    "first": "2026-12-27T13:29:20Z",
    "updated": "2026-12-27T17:28:16Z",
    "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
+  },
+  {
+   "key": "c01eafe5ec",
+   "eventId": "c01eafe5ec",
+   "title": "Syria announces arrests of 874 suspected ISIS members in 2026",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "IQ",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T17:15:57Z",
+   "updated": "2026-12-27T17:15:57Z",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxORGUtSDZlN3RkM3BRTkhuUGlDLS1JWUpEVU5qazBEbjYtZU56NjFpQ0FCWllkVlRJWW1Td2lzVjFiWHJpay03a3NxeU55bFF0aGFBQXpUV0N3SzlERnJUM21aWlZGUUhlWHRodGhPX1ZQb2lPX0hDQkR2NUszU2hFZV8yVThzMUdPT0R3aFlsdDRZaFBEUlNJVHhRU0JxcWN4eXdSU0dkcS1fek9wcUF1ZHFrd0s2Nm8?oc=5"
   },
   {
    "key": "934249cca7",
@@ -537,6 +570,41 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
+   "key": "2eb3e60b02",
+   "eventId": "dd7fb4c313",
+   "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "The Jerusalem Post"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 7,
+    "provenance": true,
+    "reactions": 2,
+    "contestChecked": true,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T06:55:51Z",
+   "updated": "2026-12-27T15:34:05Z",
+   "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
+  },
+  {
    "key": "22454344cf",
    "eventId": "716a246761",
    "title": "Iraq's Kataib Hezbollah claims responsibility for drone attack on Kuwait",
@@ -577,7 +645,7 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
-   "key": "7c0bd0338b",
+   "key": "d027826dea",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -593,62 +661,27 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Asharq Al-Awsat"
+     "Reuters"
     ],
-    "outlets": 7,
+    "outlets": 5,
     "origins": 1,
-    "independentCount": 7,
+    "independentCount": 5,
     "provenance": true,
     "reactions": 9,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T15:10:09Z",
+   "first": "2026-12-26T17:32:20Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
-  },
-  {
-   "key": "2eb3e60b02",
-   "eventId": "dd7fb4c313",
-   "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "The Jerusalem Post"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 7,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T06:55:51Z",
-   "updated": "2026-12-27T13:44:16Z",
-   "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
   },
   {
    "key": "73e941337a",
@@ -984,40 +1017,6 @@
    "first": "2026-12-27T09:41:08Z",
    "updated": "2026-12-27T09:41:08Z",
    "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss"
-  },
-  {
-   "key": "a2ec984253",
-   "eventId": "2ddcb82ba5",
-   "title": "Tanker struck by unknown projectile off Saudi Arabia",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "Gulf Daily News (Bahrain)"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T08:51:00Z",
-   "updated": "2026-12-27T09:32:40Z",
-   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
   }
  ]
 }
