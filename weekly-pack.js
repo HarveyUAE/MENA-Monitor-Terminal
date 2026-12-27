@@ -20,14 +20,25 @@
     if(unavailable)return [section(title,summary,[item(unavailable)])];
     const route="scenarios?set="+encodeURIComponent(id);
     const sections=[section(title,summary,[
-      item("Automated judgment",set.currentState||"No current assessment text.",terminalSource(route)),
+      item("Situation summary",set.currentState||"No current assessment text.",terminalSource(route)),
       ...cases.map(c=>item(join(c.name,c.prob+"%",probability(c.prob)),join((c.confidence||set.confidence||"Unknown")+" confidence",
         set.resolution?.criteria?.[c.id]||c.threshold),terminalSource(route+"&case="+encodeURIComponent(c.id))))
     ])];
+    const moves=root.MenaScenarioReview.moves(set,safeUrl,now);
+    const background=root.MenaScenarioReview.background(set,format,now);
+    for(const ref of root.MenaScenarioReview.stateSources(set,safeUrl,now)){
+      sections[0].rows.push(item("Situation source · "+ref.publisher,join(ref.title,"Published "+format(ref.publishedAt)),ref.url));
+    }
     for(const c of cases){
       const context=join(title,condition(set),when);
-      const rows=[item("Assessment",c.narrative),item("Markets",c.markets)];
-      for(const [key,text] of Object.entries(c.impact||{}))rows.push(item(key,text));
+      const move=moves.find(row=>row.id===c.id);
+      const rows=[];
+      if(move){
+        rows.push(item("Latest review · "+move.label,move.note));
+        move.src.forEach((url,i)=>rows.push(item(c.name+" · Review source "+(i+1)+" · "+new URL(url).hostname,"",url)));
+      }
+      rows.push(item(background,c.narrative),item("Markets · "+background,c.markets));
+      for(const [key,text] of Object.entries(c.impact||{}))rows.push(item(join(key,background),text));
       sections.push(section(join(c.name,c.prob+"%"),context,rows));
       const signs=[];
       for(const [index,sign] of list(c.signposts).entries()){

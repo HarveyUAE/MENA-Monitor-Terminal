@@ -27,6 +27,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       const fixture = structuredClone(desk);
       const assessed = new Date(+snapshot - (label === 'review-due' ? 3 * 864e5 : 0));
       for (const [, scenario] of fixture.cols.scenarios) {
+        scenario.assessedAt = assessed.toISOString();
         scenario.asOf = assessed.toISOString().slice(0, 10);
       }
       const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });

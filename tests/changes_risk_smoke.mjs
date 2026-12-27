@@ -1,5 +1,5 @@
 // Country and scenario alerts in Changes must agree with the terminal's assessment rules.
-// Only the alert inputs change here. No external data or running server is needed.
+// No external data or running server is needed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -80,6 +80,53 @@ try {
   route.evidenceWithdrawn=false;
   assert.deepEqual((await read()).changes,["Suez restriction"]);
   assert.equal(await chokes(),1);
+  // Reproduce the Red Sea lead reversal, including the conditional outlook and case route.
+  const sea = (base,esc,settle) => ({
+    title:"Red Sea",assessedAt:"2026-12-26T05:46:40Z",asOf:"26 Dec 2026",
+    resolution:{condition:{set:"iran",outcome:"base"}},
+    cases:[{id:"base",name:"Contained attrition",prob:base},{id:"esc",name:"Red Sea export crisis",prob:esc},{id:"settle",name:"Truce",prob:settle}]
+  });
+  const seaChange = async (before,after) => {
+    desk.cols.scenarios = [["redsea",before]];
+    await read();
+    await review();
+    desk.cols.scenarios = [["redsea",after]];
+    return (await read()).digest;
+  };
+  const current = sea(49,48,3);
+  const digest = await seaChange(sea(43,52,5), current);
+  assert.match(digest,/Now leads Red Sea export crisis by 1 percentage point \(49% vs 48%\)\. Assumes the Iran base case\./);
+  assert.match(digest,/26 Dec, 09:46 Dubai/);
+  assert.match(digest,/#scenarios\?set=redsea&case=base/);
+  const narrow = await seaChange(sea(48,49,3),current);
+  assert.equal(narrow.match(/Now leads/g)?.length,1);
+  assert.match(narrow,/Now leads Red Sea export crisis by 1 percentage point \(49% vs 48%\).*48%→49%/);
+  assert.match(narrow,/#scenarios\?set=redsea&case=base/);
+  for (const [before,after,leader] of [[sea(48,49,3),sea(48,47,5),"base"],[current,sea(47,48,5),"esc"]]) {
+    const flat = await seaChange(before,after);
+    assert.equal(flat.match(/Now leads/g)?.length,1);
+    assert.match(flat,/Now leads .*\(48% vs 47%\).*Unchanged at 48%/);
+    assert.ok(flat.includes("#scenarios?set=redsea&case="+leader));
+    const item = await page.evaluate(() => MenaChanges.items().find(i => i.title.includes("Now leads")));
+    assert.equal(item.before,"");
+    assert.equal(item.after,"Unchanged at 48%");
+  }
+  assert.doesNotMatch(await seaChange(sea(50,47,3),current),/#scenarios\?set=redsea/);
+  for (const prior of [sea(45,45,10),sea(39,52,3),sea(39,61,null),sea(41,39,20)])
+    assert.doesNotMatch(await seaChange(prior,current),/Now leads/);
+  assert.doesNotMatch(await seaChange(sea(43,52,5),sea(49,49,2)),/Now leads/);
+  const duplicate = sea(43,52,5);
+  duplicate.cases.push(duplicate.cases[0]);
+  assert.doesNotMatch(await seaChange(duplicate,current),/Now leads/);
+  for (const bad of [
+    {resolution:{outcome:"base"}}, {resolution:{date:"2026-12-26"}}, {resolution:{date:"invalid"}},
+    {assessedAt:"2026-12-26T20:01:00Z"}, {assessedAt:"2026-12-24T19:59:00Z"}, {assessedAt:"invalid"},
+    {cases:[...current.cases,current.cases[0]]}, {cases:[...current.cases,{id:"extra",prob:-1}]}
+  ]) {
+    assert.doesNotMatch(await seaChange(sea(43,52,5),{...current,...bad}),/Now leads/);
+  }
+  await page.evaluate(() => {window.scenarioCondition = () => "Custom assumption.";});
+  assert.match(await seaChange(sea(43,52,5),current),/Custom assumption/);
   assert.deepEqual(errors,[]);
   console.log("Changes and digest passed stale, withdrawn, invalid, missing Iran and resumed assessment checks");
 } finally { await browser.close(); }
