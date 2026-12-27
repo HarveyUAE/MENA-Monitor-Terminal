@@ -1,6 +1,70 @@
 {
- "generated": "2026-12-27T06:31:15Z",
+ "generated": "2026-12-27T06:46:20Z",
  "alerts": [
+  {
+   "key": "d982395e97",
+   "eventId": "d982395e97",
+   "title": "IDF issues evacuation warning for building in eastern Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Ynetnews"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T06:40:05Z",
+   "updated": "2026-12-27T06:41:59Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRi0xbW9BMS1makJTMUx3SEpmX1R0Ym1jcGw2OU1iSDFfUVpoc01ycXRUZFJOV1Rvd29zOThxQlF3VzlGZ3cwRU10akNLNmVRNWpYajBhd2M0ZG1PSUlzZnZWd0VaOXIxLTNLWmtiQ1gwaGhEWkZWR1ZqYkFHQzBsbTZocWNiWXlBQVFSQURWV0dDM1VpRVQ5ZXhUUWFmamJEVUpTWHB5SjZfcmM?oc=5"
+  },
+  {
+   "key": "899402147e",
+   "eventId": "899402147e",
+   "title": "Israel says killed ‘terrorist’ in southern Syria, local authorities dispute claim",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Rudaw"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "local authorities dispute",
+    "independentCount": 1,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T06:40:33Z",
+   "updated": "2026-12-27T06:40:33Z",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeHBDTEJmQXpxNGxQUkdDTmdHaDUzeVdXeVNqT3hrb0plTlRURUNWbnRwREI2dDRCN3h0a011NmI4alZlSmpnV2FoZEdVaW1nZEd5Vm52bEdiUGlLdEt6eFFZNGh2c19pdW8zSWNST0tYd1pfVERrWEU3Vjhuc1k4UjBXY0FZV2U2ejhMNG03LXdoMWNwTktid3JEeXpOYXoteGxYNjF2WWJSY3lheTNSeU5Dal90cHF4eHFHTXUtX0VLaU9xekl1T3V4dXRpUQ?oc=5"
+  },
   {
    "key": "00bf9c490d",
    "eventId": "00bf9c490d",
@@ -10,19 +74,20 @@
    "countries": [
     "IL",
     "LB",
-    "IR"
+    "IR",
+    "PS"
    ],
    "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 26,
+    "newsrooms": 27,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "France 24"
     ],
-    "outlets": 29,
+    "outlets": 30,
     "origins": 2,
     "independentCount": 23,
     "label": "Corroborated by 23 newsrooms"
@@ -31,7 +96,7 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-27T06:22:17Z",
+   "updated": "2026-12-27T06:30:12Z",
    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
   },
   {
@@ -94,6 +159,36 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/assassinations-wont-break-will-palestinians-hamas-condemns-top-fighters"
   },
   {
+   "key": "040b5b5102",
+   "eventId": "040b5b5102",
+   "title": "Hezbollah protesters burn tyres and dump rubble on airport road as Lebanon's disarmament standoff deepens",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "DW"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T05:59:56Z",
+   "updated": "2026-12-27T05:59:56Z",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbVBZREpGOXAzNUF5ZGs5MUpSdG1fS294ekYyVUNBejduazR0MFAzZTB6VTdFd0tLb2ZOTnQxVjBGREw1THBPLUpkZXUyYVFGSi1LOUhnM19QSTdMV3VITjN4SUdxVUFGTkJ3MFNBMlZaN0UxT2x1SVhIenBoVjV4OW9RaEhjM201S2lWcjVKVlYyM0NK0gGUAUFVX3lxTE1MUDkwNEk5RXA5LTA1ai1KOWNHR2U2QVVNRnlNSldKWGhNaWJndk1zOUNER3EzYnhweFVOSVltUmhjZG5xSVZLamlXY1lQV1R6S1pUbDZEck9rNzVILXl6U0lsOUV1QWVweUFjV3FrMkVESzY4Uml4SUY1ZW5TUGNhaDBaVHlza05uV2hZMHN3dWhPZ3M?oc=5"
+  },
+  {
    "key": "f5d16b05b3",
    "eventId": "f5d16b05b3",
    "title": "Hezbollah says it will suspend Beirut airport road blockade today",
@@ -106,17 +201,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 11,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
-     "BBC News"
+     "The National"
     ],
-    "outlets": 13,
+    "outlets": 10,
     "origins": 1,
     "speaker": "Hezbollah",
-    "independentCount": 9,
+    "independentCount": 8,
     "label": "Attributed to Hezbollah, not independently confirmed"
    },
    "phase": "sustained",
@@ -125,6 +220,67 @@
    "first": "2026-12-26T16:31:41Z",
    "updated": "2026-12-27T05:57:42Z",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeUw1SUY1UkJfSlBFQUhzMDVIQVFDSVVVeUJOYlkxVVpFWXFjZktFTmU0LThJWldQOHBqMERWQVd5ejhwN2lYZ2phUWZxelJDdUdzM19iNzZ1RVJUdGs2SjJiM09UcE92WUJNZ3c1ak5JNWZBcHdsckhYR2tHVnNoWHVndWk1SHJMdS1SeE16V2VsZl9ET2M5SlR6eUxQTGJSeGlGbk9aOTIxeW1iai05Ug?oc=5"
+  },
+  {
+   "key": "c35c26ead4",
+   "eventId": "c35c26ead4",
+   "title": "Dozens of police wounded as Netanyahu-backed protests turn violent in Israel",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T05:55:47Z",
+   "updated": "2026-12-27T05:55:47Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/31-police-injured-as-netanyahu-backed-protests-turn-violent-in-israel/"
+  },
+  {
+   "key": "f02dcfb0b6",
+   "eventId": "f02dcfb0b6",
+   "title": "New prime minister, old policy? How the world views Eisenkot's strike on Hezbollah's chief of staff",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T05:39:53Z",
+   "updated": "2026-12-27T05:39:53Z",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA5Qk5ta3l6ZzVPbXJWR3FBUHFidTh3QlpyZWpzMjBwcjh2eGtGaU8ydmlONXVhOEYzc29RMjFRdDZ5bEtsREJjcnBrcHVDVm1CM1cxLU9hLVBmVlM5RndBUGNiVEVBeDQ5Xzk0TEd4ZFF3QXRIUFlVYXVmNA?oc=5"
   },
   {
    "key": "43480fd59a",
@@ -188,36 +344,6 @@
    "first": "2026-12-27T05:28:06Z",
    "updated": "2026-12-27T05:28:06Z",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
-  },
-  {
-   "key": "3f86b1742f",
-   "eventId": "3f86b1742f",
-   "title": "Beirut airport protests: At least 53 flights cancelled amid six-hour shutdown",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T05:19:42Z",
-   "updated": "2026-12-27T05:19:42Z",
-   "url": "https://www.thenationalnews.com/travel/2026/12/27/beirut-airport-protests-at-least-53-flights-cancelled-amid-six-hour-shutdown/"
   },
   {
    "key": "5086e2dca5",
@@ -340,7 +466,7 @@
     "independentCount": 1,
     "label": "Single source"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-27T04:43:06Z",
@@ -414,7 +540,7 @@
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
   },
   {
-   "key": "b81a60de74",
+   "key": "2a6b6895bb",
    "eventId": "0c5d323891",
    "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
    "theatre": "gulf",
@@ -423,31 +549,31 @@
     "KW",
     "IQ",
     "IR",
-    "SA",
     "AE",
-    "BH"
+    "BH",
+    "OM"
    ],
    "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 5,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "IraqiNews",
      "Yemen Online"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 0,
     "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 4,
-    "reactions": 8,
+    "independentCount": 3,
+    "reactions": 7,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-25T21:18:02Z",
+   "first": "2026-12-26T05:35:26Z",
    "updated": "2026-12-27T03:32:00Z",
    "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
   },
@@ -481,37 +607,6 @@
    "first": "2026-12-27T02:51:15Z",
    "updated": "2026-12-27T02:51:15Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-say-saudi-led-coalition-carried-out-197-air-raids-sanaa-11"
-  },
-  {
-   "key": "244e2b89fe",
-   "eventId": "244e2b89fe",
-   "title": "Over 100 Palestinians killed since 'Dahieh Doctrine' general Eisenkot took office",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T23:09:53Z",
-   "updated": "2026-12-26T23:09:53Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/over-100-palestinians-killed-dahieh-doctrine-general-eisenkot-took"
   },
   {
    "key": "79868576c2",
@@ -641,6 +736,38 @@
    "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
   },
   {
+   "key": "52a3f6eaf5",
+   "eventId": "52a3f6eaf5",
+   "title": "Iraqi Delegation Returns From Tehran After 'In-Depth' Talks",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online",
+     "Kurdistan24"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Reported by 3 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T15:08:42Z",
+   "updated": "2026-12-26T18:55:29Z",
+   "url": "https://www.kurdistan24.net/en/story/963001/iraqi-delegation-returns-from-tehran-after-in-depth-talks"
+  },
+  {
    "key": "6d59623f29",
    "eventId": "6d59623f29",
    "title": "Libya’s Oil Sector Benefits from Hormuz Closure",
@@ -671,37 +798,6 @@
    "first": "2026-12-26T18:51:32Z",
    "updated": "2026-12-26T18:51:32Z",
    "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/"
-  },
-  {
-   "key": "52a3f6eaf5",
-   "eventId": "52a3f6eaf5",
-   "title": "Following Attacks on Oil Tankers, High-Level Iraqi Delegation Arrives in Tehran",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T15:08:42Z",
-   "updated": "2026-12-26T18:45:11Z",
-   "url": "https://yemenonline.info/middle-east/15012"
   },
   {
    "key": "20f7e156cb",
@@ -859,104 +955,6 @@
    "first": "2026-12-26T17:12:42Z",
    "updated": "2026-12-26T17:12:42Z",
    "url": "https://shafaq.com/en/Middle-East/Attacks-in-Yemen-and-Saudi-Arabia-kill-10-injure-48"
-  },
-  {
-   "key": "947760b1b6",
-   "eventId": "a7b20a3663",
-   "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Investing.com"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-26T10:31:44Z",
-   "updated": "2026-12-26T16:55:29Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss"
-  },
-  {
-   "key": "7a408973db",
-   "eventId": "7a408973db",
-   "title": "Houthi attacks cause deaths and injuries in Saudi Arabia and Yemen",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "SA",
-    "SY",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T16:50:20Z",
-   "updated": "2026-12-26T16:50:20Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/two-women-killed-by-debris-of-houthi-cruise-missile-in-riyadh/"
-  },
-  {
-   "key": "d893bd294a",
-   "eventId": "d893bd294a",
-   "title": "Russia Strikes Kyiv Post-Truce, Houthis Ramp Up Saudi Attacks",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "RU",
-    "SA",
-    "UA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T16:06:41Z",
-   "updated": "2026-12-26T16:06:41Z",
-   "url": "https://www.bloomberg.com/news/audio/2026-12-26/russia-strikes-kyiv-post-truce-houthis-ramp-up-saudi-attacks"
   }
  ]
 }
