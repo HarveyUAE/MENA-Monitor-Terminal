@@ -21,9 +21,10 @@ from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 import claims  # noqa: E402
 import key_events  # noqa: E402
 import news_index  # noqa: E402
+import source_recovery as recovery  # noqa: E402
 from theatre_merge import retire  # noqa: E402
 from safe_http import (MAX_BODY_BYTES, MAX_DECOMPRESSED_BYTES, FetchError, SafeRedirect, UnsafeURL,  # noqa: E402,F401
-                       _public_host, bounded_decompress, fetch_bytes, open_url, read_capped)
+                       _public_host, bounded_decompress, build_opener, fetch_bytes, open_url, read_capped)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED_OUT = os.path.join(ROOT, "data", "feed.json")
@@ -207,6 +208,12 @@ FALLBACK_HOSTS = {
 GN_FALLBACK = {G + f"site:{host}+when:2d": name for name, host in FALLBACK_HOSTS.items()}
 FEEDS.extend(("GN", url, "analysis" if name == "+972 Magazine" else "aggregator", None)
              for url, name in GN_FALLBACK.items())
+# Guard every publisher whose apparent success could suppress a backup.
+TRIGGER_NAMES = set().union(*recovery.TRIGGERS.values())
+DIRECT_HOSTS = {f[0]: urlsplit(f[1]).hostname.removeprefix("www.") for f in FEEDS
+                if recovery.trigger_name(f) in TRIGGER_NAMES}
+DIRECT_HOSTS.update(FALLBACK_HOSTS)
+FEEDS.extend(recovery.FEEDS)
 # Open Google News searches (no site: filter) return outlets from anywhere. Their results are kept only
 # from outlets on this list, so a Ghanaian or US local station cannot slip into a MENA wire.
 TRUSTED_OUTLETS = {
@@ -1093,6 +1100,9 @@ def feed_key(f):
     return hashlib.sha1(f[1].encode()).hexdigest()[:12]
 
 
+RECOVERY_FEEDS = {feed_key(f): f for f in FEEDS if f[1] in recovery.ROUTES or f[1] in GN_FALLBACK}
+
+
 def due(f, health, now):
     """A feed that keeps failing is rested with exponential backoff (15 min, 30, 60 ... up to 6 h),
     so one dead source cannot slow every run. It is retried automatically when its rest ends."""
@@ -1104,7 +1114,7 @@ def due(f, health, now):
 def note_health(f, health, now, ok, error=""):
     k = feed_key(f)
     h = health.get(k) or {}
-    h["name"] = f[0] if f[0] != "GN" else "Google News: " + re.sub(r"%[0-9A-F]{2}|\+", " ", f[1].split("q=", 1)[-1])[:70].strip()
+    h["name"] = recovery.trigger_name(f) if f[0] != "GN" else "Google News: " + re.sub(r"%[0-9A-F]{2}|\+", " ", f[1].split("q=", 1)[-1])[:70].strip()
     if ok:
         h.update({"fails": 0, "lastOk": iso(now), "next": None, "error": ""})
     else:
@@ -1153,6 +1163,35 @@ ASHARQ_BEACON = re.compile(
 )
 
 
+def verified_publisher_url(publisher, url):
+    """Match the configured HTTPS publisher, including its www spelling only."""
+    host = DIRECT_HOSTS.get(publisher)
+    if not host or not isinstance(url, str) or re.search(r"[\x00-\x20\\\x7f]", url):
+        return False
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return False
+    return parts.scheme == "https" and parts.netloc.lower() in {
+        host, "www." + host, host + ":443", "www." + host + ":443"}
+
+
+class PublisherGuard(urllib.request.BaseHandler):
+    """Check the initial request and every redirect before opening a connection."""
+    def __init__(self, feed):
+        self.publisher, self.url = feed[:2]
+
+    def https_request(self, request):
+        if self.url in recovery.ROUTES:
+            if request.full_url != self.url:
+                raise UnsafeURL("Unexpected recovery feed redirect")
+        elif not verified_publisher_url(self.publisher, request.full_url):
+            raise UnsafeURL("Unexpected publisher URL")
+        return request
+
+    http_request = https_request
+
+
 def get(f, cache=None, *, retry_truncated=True):
     """Use a short-lived publisher validator. On 304 merge() rechecks the retained rows."""
     cache = cache if cache is not None else {}
@@ -1165,7 +1204,13 @@ def get(f, cache=None, *, retry_truncated=True):
             headers["If-None-Match" if header == "ETag" else "If-Modified-Since"] = value
     try:
         try:
-            response = open_url(urllib.request.Request(f[1], headers=headers), timeout=15)
+            request = urllib.request.Request(f[1], headers=headers)
+            if f[0] in DIRECT_HOSTS or f[1] in recovery.ROUTES:
+                opener = build_opener()
+                opener.add_handler(PublisherGuard(f))
+                response = opener.open(request, timeout=15)
+            else:
+                response = open_url(request, timeout=15)
         except urllib.error.HTTPError as exc:
             exc.close()
             if exc.code == 304 and ("If-None-Match" in headers or "If-Modified-Since" in headers):
@@ -1207,11 +1252,14 @@ def gn_label(src_base):
             else "partisan" if src_base in PARTISAN else "aggregator")
 
 
+UNUSABLE_FEED_STATUSES = {"empty", "all-undated", "expired", "invalid-links"}
+
+
 def direct_healthy(name, health):
     """True when every direct feed of this outlet worked on its last attempt."""
-    rows = [health.get(feed_key(f)) or {} for f in FEEDS if f[0] == name]
+    rows = [health.get(feed_key(f)) or {} for f in FEEDS if f[0] == name and f[1] not in recovery.ROUTES]
     return bool(rows) and all(h.get("lastOk") and not h.get("fails")
-                              and h.get("status") not in {"empty", "all-undated", "expired"} for h in rows)
+                              and h.get("status") not in UNUSABLE_FEED_STATUSES for h in rows)
 
 
 def wanted(f, health, now):
@@ -1292,6 +1340,31 @@ def verified_mirror(entry, publisher):
             and entry.get("link", "").startswith("https://news.google.com/rss/articles/"))
 
 
+def valid_source_route(row):
+    """Recheck retained links and route identity, including on a stale rebuild."""
+    source, url = row.get("source", ""), row.get("url", "")
+    if source in DIRECT_HOSTS and not verified_publisher_url(source, url):
+        return False
+    if source == "Sudan Tribune" and not publisher_entry(source, {"link": url})["link"]:
+        return False
+    if "recoveryFeed" not in row:
+        return "recoveryArea" not in row and source not in {"Radio Tamazuj", "Africanews"}
+    key = row["recoveryFeed"]
+    feed = RECOVERY_FEEDS.get(key) if isinstance(key, str) else None
+    if not feed or not isinstance(url, str):
+        return False
+    name, route, label, grade = feed
+    if route in GN_FALLBACK:
+        return (source == GN_FALLBACK[route] + " (via Google News)" and "recoveryArea" not in row
+                and url.startswith("https://news.google.com/rss/articles/"))
+    area = row.get("recoveryArea")
+    if route == recovery.KHALEEJ and area == "Business":
+        label = "business"
+    return (source == name and row.get("label") == label and row.get("grade") == grade
+            and area in recovery.ROUTES[route][3] and url and recovery.article(route, url) == url
+            and recovery.scope(route, url, row["title"], [area]) == area)
+
+
 def fallback_health(health):
     """Show recovery attempts on the original row without clearing its failure or rest."""
     by_name = {f[0]: health[feed_key(f)] for f in FEEDS
@@ -1310,6 +1383,45 @@ def fallback_health(health):
                                   "entries": row.get("entries", 0), "candidates": row.get("candidates", 0)}
             if row.get("error"):
                 direct["fallback"]["error"] = row["error"]
+
+
+def area_backups(health, now):
+    """Activate once per route, using direct results including publishers in backoff."""
+    failed = set()
+    for feed in FEEDS:
+        if feed[0] == "GN" or feed[1] in recovery.ROUTES:
+            continue
+        row = health.get(feed_key(feed), {})
+        if row.get("fails") or row.get("status") in UNUSABLE_FEED_STATUSES:
+            failed.add(recovery.trigger_name(feed))
+            if feed[0] == "Khaleej Times":
+                row["name"] = recovery.trigger_name(feed)
+    for feed in FEEDS:
+        if feed[1] not in recovery.ROUTES:
+            continue
+        route = recovery.activation(feed[1], failed)
+        row = health.setdefault(feed_key(feed), {"name": feed[0]})
+        row.pop("recovery", None)
+        row.pop("validator", None)
+        row["standby"] = not route
+        if route:
+            row["recovery"] = route
+            if due(feed, health, now):
+                yield feed
+
+
+def recovery_results(health, items, now, publish):
+    """Credit only surviving route reports, separating retained rows from arrivals."""
+    for key, row in health.items():
+        route = row.get("recovery") or row.get("fallback")
+        if not route:
+            continue
+        if not publish:
+            route.update(wire=None, added=None)
+            continue
+        selected = [x for x in items if x.get("recoveryFeed") == route.get("feed", key)
+                    and ("areas" not in route or x.get("recoveryArea") in route["areas"])]
+        route.update(wire=len(selected), added=sum(x.get("firstSeenAt") == iso(now) for x in selected))
 
 
 def fetch_batch(active, caches, direct, aggregator):
@@ -1337,8 +1449,7 @@ def fetch_batch(active, caches, direct, aggregator):
 def collect(now, health, background=None):
     """Read every feed. Explainers that leave the wire are added to `background` when a list is given."""
     items, reachable = [], 0
-    direct_ok = set()
-    active = [f for f in FEEDS if f[1] not in GN_FALLBACK and due(f, health, now)]
+    active = [f for f in FEEDS if f[1] not in GN_FALLBACK and f[1] not in recovery.ROUTES and due(f, health, now)]
     deferred = 0
     with ThreadPoolExecutor(14) as direct, ThreadPoolExecutor(2) as aggregator:
         caches = {}
@@ -1352,12 +1463,13 @@ def collect(now, health, background=None):
             # provider outage must not cause another round of mirror requests.
             unavailable = yield from fetch_batch(active, caches, direct, aggregator)
             mirrors = [f for f in FEEDS if f[1] in GN_FALLBACK and wanted(f, health, now)]
-            active.extend(mirrors)
+            backups = list(area_backups(health, now))
+            active.extend(backups + mirrors)
+            scheduled = backups if unavailable else backups + mirrors
+            caches.update((f, {}) for f in scheduled)
+            yield from fetch_batch(scheduled, caches, direct, aggregator)
             if unavailable:
                 yield from ((f, None, "provider-deferred") for f in mirrors)
-            else:
-                caches.update((f, {}) for f in mirrors)
-                yield from fetch_batch(mirrors, caches, direct, aggregator)
 
         for f, entries, error in results():
             if error == "provider-deferred":
@@ -1374,7 +1486,7 @@ def collect(now, health, background=None):
             stats = health[feed_key(f)]
             cache = caches[f]
             stats["unchanged"] = cache.pop("unchanged", False)
-            if cache:
+            if cache and url not in recovery.ROUTES:
                 cache.setdefault("at", iso(now))
                 stats["validator"] = cache
             else:
@@ -1386,8 +1498,6 @@ def collect(now, health, background=None):
                 stats.update(status="failed", candidates=0, invalidDates=0)
                 continue
             reachable += 1
-            if name != "GN":
-                direct_ok.add(name)
             open_query = name == "GN" and "site:" not in url
             keep = keep or (ANALYSIS_HOURS if label in ("analysis", "official") else KEEP_HOURS)
             cut = now - timedelta(hours=keep)
@@ -1411,13 +1521,27 @@ def collect(now, health, background=None):
                 if d < cut:
                     excluded["expired"] += 1
                     continue
-                if not canonical_url(it.get("link")):
+                if url in recovery.ROUTES:
+                    it = dict(it, link=recovery.article(url, it.get("link") or ""))
+                if (not canonical_url(it.get("link"))
+                        or name in DIRECT_HOSTS and not verified_publisher_url(name, it.get("link"))):
                     excluded["invalidLink"] += 1
                     continue
                 title = clean(it.get("title"), 300)
                 desc = report_summary(it.get("desc"), title, it.get("link", ""))
                 src, lab, gr = name, label, grade
+                route = {}
+                if url in recovery.ROUTES:
+                    area = recovery.scope(url, it["link"], title, stats["recovery"]["areas"])
+                    if not area:
+                        excluded["outsideGap"] += 1
+                        continue
+                    route = {"recoveryFeed": feed_key(f), "recoveryArea": area}
+                    if url == recovery.KHALEEJ and area == "Business":
+                        lab = "business"
                 if name == "GN":
+                    if url in GN_FALLBACK:
+                        route = {"recoveryFeed": feed_key(f)}
                     raw_src = it.get("src") or (title.rsplit(" - ", 1)[-1] if " - " in title else "Google News")
                     if title.endswith(" - " + raw_src):
                         title = title[: -len(raw_src) - 3]
@@ -1467,6 +1591,7 @@ def collect(now, health, background=None):
                     "grade": gr or "C3",
                     "alsoReportedBy": [],
                     "reportingOrigin": reporting_origin(src, it.get("desc") or ""),
+                    **route,
                     "auto": True,
                     **({"contentOnly": True} if it.get("contentOnly") else {}),
                     **({"gnSite": True} if name == "GN" and not open_query else {}),
@@ -1476,13 +1601,20 @@ def collect(now, health, background=None):
             stats["invalidDates"] = invalid
             stats["latestPublishedAt"] = iso(latest) if latest else None
             stats["excluded"] = dict(excluded)
+            bad_links = (name in DIRECT_HOSTS or url in recovery.ROUTES) and excluded.get("invalidLink", 0)
             stats["status"] = ("empty" if not entries else "all-undated" if invalid == len(entries)
                                else "expired" if latest and latest < cut
+                               else "invalid-links" if bad_links and bad_links == len(entries) - invalid - excluded.get("expired", 0)
                                else "partial-undated" if invalid else "filtered" if not stats["candidates"] else "ok")
-            if stats["status"] in {"all-undated", "partial-undated"}:
+            # A more recent invalid link must not keep an older valid report
+            # current on a subsequent 304. Reparse mixed documents as well.
+            if invalid or bad_links:
                 stats.pop("validator", None)
     fallback_health(health)
-    return prefer_direct(items, direct_ok), reachable, len(active) - deferred
+    # A general search or ordinary publisher section already delivered this URL.
+    ordinary = {canonical_url(x["url"]) for x in items if "recoveryFeed" not in x}
+    items = [x for x in items if "recoveryFeed" not in x or canonical_url(x["url"]) not in ordinary]
+    return items, reachable, len(active) - deferred
 
 
 STOP = set("""a an the and or of to in on for with by at from as is are was were be been has have had will would
@@ -1887,8 +2019,9 @@ def archive_arrivals(archive, now, holds):
 
 def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
     byurl = {}
+    old = [row for row in old if valid_source_route(row)]
     seen_urls = {canonical_url(row.get("url")): row for row in old}
-    for raw in old + new:
+    for raw in old + [row for row in new if valid_source_route(row)]:
         url = canonical_url(raw.get("url", ""))
         d = to_utc(raw.get("publishedAt") or raw.get("t"))
         hours = ANALYSIS_HOURS if raw.get("label") in ("analysis", "official") else KEEP_HOURS
@@ -1925,6 +2058,10 @@ def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
             for key in ("why", "whyBy", "tagBy", "theatreBy", "aiOverrides"):
                 x.pop(key, None)
         previous = seen_urls.get(url)
+        # Re-reading a retained ordinary article through a backup is not a rescue.
+        if previous and not previous.get("recoveryFeed") and previous.get("source") == src:
+            x.pop("recoveryFeed", None)
+            x.pop("recoveryArea", None)
         x["firstSeenAt"] = (previous or {}).get("firstSeenAt") or raw.get("firstSeenAt") or iso(now)
         # Continuing URLs keep their original clock across edits. After a gap
         # require the same publisher and headline as well, since URLs get reused.
@@ -1949,8 +2086,11 @@ def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
     # Keep each article intact. The event view can group reports without
     # overwriting publication dates or discarding the original URLs.
     # Reconcile retained aggregator copies with newly arrived originals as well.
-    originals = {x["source"] for x in byurl.values() if not x["source"].endswith(" (via Google News)")}
-    out = group_stories(prefer_direct(list(byurl.values()), originals))
+    # Limit alternatives first. A rejected original cannot supersede a Google copy.
+    current = {canonical_url(x["url"]) for x in new if x.get("recoveryArea")}
+    reports = recovery.limit(byurl, current)
+    originals = {x["source"] for x in reports if not x["source"].endswith(" (via Google News)")}
+    out = group_stories(prefer_direct(reports, originals))
     if reviews is not None:
         out = prefer_context(out, context_priority(out, set(blocked) | set(reviews)))
     if reviews:
@@ -3450,7 +3590,7 @@ def protect_digest(previous, items, healthy, checked, holds, health, failed=Fals
     # Never restore a withdrawn item or an old version of a corrected report.
     versions = {r["url"]: (r.get("title"), r.get("summary")) for r in items}
     safe = (old and not holds and not previous.get("curatedOnly")
-            and all(news_url_allowed(r, holds) and reader_safe_title(r["title"])
+            and all(valid_source_route(r) and news_url_allowed(r, holds) and reader_safe_title(r["title"])
                     and editorial_keep(r["title"], r.get("source", ""))
                     and not wire_noise(r["title"], r.get("label", ""))
                     and relevance_keep(r["title"], norm_src(r.get("source", "").removesuffix(" (via Google News)")),
@@ -3486,7 +3626,7 @@ def protect_digest(previous, items, healthy, checked, holds, health, failed=Fals
 
 def invalidate_missing_publishers(health, old):
     """A 304 cannot restore a publisher whose entire selection was evicted."""
-    retained = {row.get("source") for row in old}
+    retained = {row.get("source") for row in old if not row.get("recoveryArea")}
     for feed in FEEDS:
         name, _, label = feed[:3]
         if name == "GN" or label != "regional" or norm_src(name) in retained:
@@ -3544,10 +3684,12 @@ def refresh_headlines():
     allowed_old = [item for item in old if news_url_allowed(item, holds)]
     allowed_new = [item for item in new if news_url_allowed(item, holds)]
     # A failed or heavily degraded pass should not reset the wire's freshness clock.
-    unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in {"empty", "all-undated", "expired"}
+    unusable = sum(h.get("lastOk") == iso(now) and h.get("status") in UNUSABLE_FEED_STATUSES
                    for h in health.values())
     usable = max(0, reachable - unusable)
-    healthy = attempted and usable * 2 >= attempted and usable * 4 >= len(FEEDS)
+    standby = sum(bool(h.get("standby")) for h in health.values())
+    expected = len(FEEDS) - standby
+    healthy = attempted and usable * 2 >= attempted and usable * 4 >= expected
     checked = iso(datetime.now(timezone.utc))
     from reviewed_evidence import load_reviews, select_reviews
     try:
@@ -3574,8 +3716,6 @@ def refresh_headlines():
     deferred = sum(h.get("deferredAt") == iso(now) and h.get("status") == "deferred" for h in health.values())
     # Freshness and provider availability are independent. Report both and
     # keep the last successful collection clock for a usable partial build.
-    standby = sum(bool(h.get("standby")) for h in health.values())
-    expected = len(FEEDS) - standby
     coverage_status["partialSources"] = usable < expected
     coverage_status["providerDegraded"] = bool(deferred or usable * 5 < expected * 4)
     if healthy and coverage_status["providerDegraded"]:
@@ -3601,7 +3741,9 @@ def refresh_headlines():
     except (OSError, ValueError, TypeError, AttributeError):
         # A missing withdrawal map causes the reader to suppress derived guide text under an active hold.
         guide_withdrawals = None
-    resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items() if h.get("next"))
+    recovery_results(health, items, now, coverage_status["state"] == "fresh" and not holds)
+    resting = sorted((h.get("name", k), h.get("next")) for k, h in health.items()
+                     if h.get("next") and not h.get("standby"))
     unchanged = sum(h.get("unchanged", False) and h.get("lastOk") == iso(now) for h in health.values())
     feed = {
         "coverage": coverage_status,

@@ -378,7 +378,7 @@ class FeedConfig(unittest.TestCase):
         excluded_from_open_search = {"IRNA", "Mehr News", "Syria Direct", "The Syrian Observer", "Jordan News",
                        "Palestine News Network", "Yemen Online", "Sana'a Center", "+972 Magazine", "The Public Source",
                        "The Spectator Index", "News of Bahrain", "IraqiNews", "Echorouk", "UN Press",
-                       "African Manager", "The North Africa Post"}
+                       "African Manager", "The North Africa Post", "Radio Tamazuj", "Africanews"}
         self.assertFalse(excluded_from_open_search & F.TRUSTED_OUTLETS)
         for f in F.FEEDS:
             if f[0] != "GN":
@@ -1515,14 +1515,16 @@ def test_khaleej_retries_truncated_xml_once_without_reusing_validators(monkeypat
     complete = b"<rss><channel><item><title>Full article</title><link>https://www.khaleejtimes.com/uae/story</link></item></channel></rss>"
     requests, responses = [], [truncated, complete, truncated, truncated]
 
-    def fetch(request, timeout):
+    import safe_http
+    from urllib.response import addinfourl
+
+    def fetch(handler, request):
         requests.append(dict(request.header_items()))
-        response = BytesIO(responses.pop(0))
-        response.geturl = lambda: feed[1]
-        response.headers = {"ETag": "current"}
+        response = addinfourl(BytesIO(responses.pop(0)), {"ETag": "current"}, request.full_url, 200)
+        response.msg = "OK"
         return response
 
-    monkeypatch.setattr(F, "open_url", fetch)
+    monkeypatch.setattr(safe_http._HttpsHandler, "https_open", fetch)
     cache = {"ETag": "old"}
     _, rows, error = F.get(feed, cache)
     assert not error and [x["title"] for x in rows] == ["Full article"]

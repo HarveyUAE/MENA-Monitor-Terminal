@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - scripts/fetch_feeds.py
+      - scripts/source_recovery.py
       - scripts/claims.py
       - scripts/competing_claims.py
       - scripts/digest_quality.py

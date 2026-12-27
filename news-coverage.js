@@ -40,7 +40,40 @@
     const code = /^<?HTTPError (\d{3})/.exec(row.error || "");
     if (code) return "HTTP " + code[1];
     if (/^ParseError/.test(row.error)) return "Invalid XML";
-    return ({ok:"Usable", failed:"Failed", filtered:"Filtered", "partial-undated":"Missing dates"})[row.status] || row.status || "Unknown";
+    return ({ok:"Usable", failed:"Failed", filtered:"Filtered", "partial-undated":"Missing dates",
+      "invalid-links":"No valid links"})[row.status] || row.status || "Unknown";
+  }
+
+  // Candidates are pre-selection. Only the collector can attribute wire placements to a route.
+  function backupLabel(row, feed) {
+    const {recovery, fallback} = row;
+    const route = recovery || fallback;
+    if (!route) return "";
+    const parts = [];
+    if (recovery) {
+      const names = list => Array.isArray(list) ? list.filter(Boolean).join(", ") : "";
+      parts.push("Area backup", names(recovery.areas));
+      const triggers = names(recovery.triggers);
+      if (triggers) parts.push("Triggered by " + triggers);
+    } else {
+      parts.push("Google News backup");
+      const n = fallback.candidates;
+      parts.push(fallback.status === "ok" && Number.isInteger(n) && n >= 0
+        ? n + (n === 1 ? " candidate" : " candidates") : statusLabel(fallback));
+    }
+    const current = !feed.curatedOnly && !feed.coverage?.servedStale &&
+      (!feed.coverage?.state || feed.coverage.state === "fresh");
+    const {wire, added} = route;
+    if (current && Number.isInteger(wire) && Number.isInteger(added) && wire >= added && added >= 0) {
+      parts.push(wire + " on wire, " + added + " new this check");
+    } else if (current && !recovery && !("wire" in route) && !("added" in route) && Array.isArray(feed.items)) {
+      // Older editions only identify the publisher, which can appear in several searches.
+      const via = feed.items.filter(item=>item.source === row.name + " (via Google News)").length;
+      parts.push(via + " on wire across all Google News searches");
+    } else {
+      parts.push("Wire count unavailable");
+    }
+    return parts.filter(Boolean).join(" · ");
   }
 
   function create(env, openWire) {
@@ -56,6 +89,7 @@
       const feed = getFeed(), events = getClusters(), minute = Math.floor(Date.now()/60000);
       if (memo && memo.feed === feed && memo.events === events && memo.minute === minute && memo.activeTag === activeTag) return;
       if (dialog.open && tab === "languages" && memo?.feed !== feed) originals();
+      if (dialog.open && tab === "sources" && memo?.feed !== feed) sources();
       memo = {feed, events, minute, activeTag};
       const {total, outlets, topics, bins} = data(24, Date.now());
       const peak = Math.max(1, ...bins.map(b => b.n)), counts = feed?.sources;
@@ -102,15 +136,8 @@
       const feed = getFeed(), s = feed?.sources, edge = env.getEdge();
       const rows = Object.values(feed?.health || {}).filter(x=>x && x.name && !x.standby);
       const match = query.value.trim().toLowerCase();
-      const backup = x => {
-        if (!x.fallback) return "";
-        const via = (feed.items || []).filter(item=>item.source === x.name+" (via Google News)").length;
-        const n = Number(x.fallback.candidates)||0;
-        const status = x.fallback.status === "ok"
-          ? n+(n === 1 ? " candidate" : " candidates") : statusLabel(x.fallback);
-        return "Backup · "+status+" · "+via+" on wire via Google News";
-      };
-      const hits = rows.filter(x=>[x.name,x.status,statusLabel(x),x.error,backup(x)].join(" ").toLowerCase().includes(match));
+      const backups = new Map(rows.map(x=>[x,backupLabel(x,feed)]));
+      const hits = rows.filter(x=>[x.name,x.status,statusLabel(x),x.error,backups.get(x)].join(" ").toLowerCase().includes(match));
       const ok = x => ["ok", "filtered", "partial-undated"].includes(x.status);
       const excluded = x => Object.entries(x.excluded || {}).filter(([,n])=>n>0)
         .map(([reason,n]) => String(n)+" "+reason.replace(/([A-Z])/g," $1").toLowerCase()).join(", ") || "–";
@@ -120,9 +147,10 @@
         ${fast?.attempted ? `<p>Fast feed · ${esc(fast.reachable)} of ${esc(fast.attempted)} reached · ${stamp(edge.checked)} GST${Number.isInteger(fast.contributingFeeds) ? ` · ${fast.contributingFeeds} contributing · ${Number(fast.omitted)||0} omitted by the display limit` : ""}</p>
           ${(fast.failures||[]).map(x=>`<p>${esc(x.displayName||x.source)} · ${esc(x.reason)}</p>`).join("")}` : ""}
         ${s?.standby ? `<p>Backup feeds on standby · ${Number(s.standby)}. The total excludes standby feeds.</p>` : ""}
+        ${hits.some(x=>x.recovery) ? "<p>Area backups cover the same region. They may report different stories and do not establish corroboration.</p>" : ""}
         <p>${rows.filter(x=>x.candidates>0 && ok(x)).length} feeds had candidates before final selection. Filtered feeds had no qualifying items. A publisher can supply several feeds. Exclusions appear where recorded.</p>
         ${!hits.length ? "<p>No matching feed records.</p>" : `<div class="cov-table cov-feeds"><table><thead><tr><th>Feed</th><th>Status</th><th>Candidates</th><th>Excluded entries</th><th>Last success · GST</th></tr></thead>
-        <tbody>${hits.sort((a,b)=>Number(ok(a))-Number(ok(b))||a.name.localeCompare(b.name)).map(x=>`<tr><th scope="row">${esc(x.name)}${x.fallback ? `<div class="cov-backup">${esc(backup(x))}</div>` : ""}</th>
+        <tbody>${hits.sort((a,b)=>Number(ok(a))-Number(ok(b))||a.name.localeCompare(b.name)).map(x=>`<tr><th scope="row">${esc(x.name)}${backups.get(x) ? `<div class="cov-backup">${esc(backups.get(x))}</div>` : ""}</th>
           <td class="${ok(x)?"":"cov-warning"}">${x.error ? `<details><summary>${esc(statusLabel(x))}</summary>${esc(x.error)}</details>` : esc(statusLabel(x))}</td>
           <td data-label="Candidates">${ok(x)?esc(x.candidates ?? "–"):"–"}</td><td data-label="Excluded entries">${esc(excluded(x))}</td><td data-label="Last success · GST">${stamp(Date.parse(x.lastOk))}</td></tr>`).join("")}</tbody></table></div>`}`;
     }
@@ -197,5 +225,5 @@
     });
     return { refresh };
   }
-  return { measure, range, statusLabel, create };
+  return { measure, range, statusLabel, backupLabel, create };
 });
