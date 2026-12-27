@@ -16,7 +16,10 @@ try {
       .map(([lang,title])=>({lang,title,source:"Publisher "+lang,place:"Iran",t:NEWS_FIXTURE_NOW.toISOString(),url:"https://example.com/"+lang}));
     feed.sources = {...feed.sources,standby:1};
     feed.health = {...feed.health, standby:{name:"Idle backup",standby:true}, blocked:{name:"Test publisher", status:"failed", error:"HTTPError 403",
-      fallback:{status:"ok",candidates:5}}};
+      fallback:{status:"ok",candidates:5,wire:1,added:0}},
+      missing:{name:"Test local desk",status:"invalid-links"},
+      supplemental:{name:"Regional publisher",status:"ok",candidates:3,
+        recovery:{areas:["Sudan"],triggers:["Test local desk"],wire:2,added:1}}};
     feed.regional = {
       items:[...items, {...items[0],url:"javascript:alert(1)"}, {...items[0],t:"2020-01-01"}, {...items[0],t:"2030-01-01"}],
       health:[...items.map(({lang,source})=>({lang,source,status:"ok",count:1})),{lang:"ar",source:"Example feed",status:"failed"}]
@@ -52,8 +55,16 @@ try {
     await page.fill("#coverageQuery","backup");
     assert.match(await page.innerText("#coverageBody"),/Backup feeds on standby · 1/);
     assert.doesNotMatch(await page.innerText("#coverageBody"),/Idle backup/);
-    assert.match(await page.innerText("#coverageBody"),/Backup · 5 candidates · 0 on wire via Google News/);
+    assert.match(await page.innerText("#coverageBody"),/Google News backup · 5 candidates · 1 on wire, 0 new this check/);
     assert.match(await page.innerText("#coverageBody"),/HTTP 403/);
+    await page.fill("#coverageQuery","test local desk");
+    const sources = page.locator("#coverageBody tbody tr");
+    assert.equal(await sources.count(),2);
+    assert.match(await sources.first().innerText(),/No valid links/);
+    assert.match(await sources.last().innerText(),/Regional publisher/);
+    assert.match(await sources.last().innerText(),/Area backup · Sudan · Triggered by Test local desk · 2 on wire, 1 new this check/);
+    assert.match(await page.innerText("#coverageBody"),/do not establish corroboration/);
+    await checkDialog();
     await page.fill("#coverageQuery","absent publisher 101");
     assert.match(await page.innerText("#coverageBody"),/No matching/);
     await page.keyboard.press("Escape");
@@ -97,6 +108,10 @@ try {
       await page.click('[data-coverage="languages"]');
       assert.match(await page.innerText("#coverageBody"),/unavailable/);
       assert.equal(await page.locator(".original-title").count(),0);
+      await page.click('[data-coverage="sources"]');
+      await page.fill("#coverageQuery","backup");
+      assert.match(await page.innerText("#coverageBody"),/Wire count unavailable/);
+      assert.doesNotMatch(await page.innerText("#coverageBody"),/new this check/);
       await page.keyboard.press("Escape");
       assert.deepEqual(archive,[]);
       await page.click("#newsArchive");

@@ -26,9 +26,22 @@ The scheduled snapshot stores these reports in a separate `regional` section of 
 
 ## When a publisher fails
 
-The scheduled collector checks direct feeds first. A failed or unusable feed can activate a publisher-specific Google News search in the same cycle. The nine supported outlets are Arab News, Arabian Business, Morocco World News, The North Africa Post, Enab Baladi, +972 Magazine, News of Bahrain, Offshore Energy and The New Arab. Each match requires the publisher name, its declared HTTPS domain and a Google News article URL. Publisher backoff and the shared provider circuit breaker still apply.
+The scheduled collector checks direct feeds first. A request failure, an empty feed, unusable dates, expired reports or a feed with no valid current article links can activate a backup in the same check. The backup continues during publisher backoff and returns to standby when the direct feed works again. An editorial filter alone never triggers it.
 
-Feed health keeps the direct error visible. Search for **backup** to compare available candidates with how many reports from the outlet reached the wire through Google News, including open search. A healthy direct feed returns its backup to standby. Khaleej Times gets one fresh request after a truncated XML response. If that fails, the feed stays marked as failed.
+**Publisher searches.** Sudan Tribune, Arab News, Arabian Business, Morocco World News, The North Africa Post, Enab Baladi, +972 Magazine, News of Bahrain, Offshore Energy and The New Arab have dedicated Google News searches. Each match requires the publisher name, its declared HTTPS domain and a Google News article URL.
+
+**Additional direct feeds.** These four publisher feeds work even during a Google News outage. Each has its own retry schedule.
+
+| When coverage fails | Additional reporting |
+| --- | --- |
+| Sudan Tribune or Radio Dabanga | Radio Tamazuj, Anadolu Agency’s Africa desk and Africanews for Sudan |
+| Morocco World News, Echorouk, African Manager or Libya Herald | Africanews for the affected country. A North Africa Post outage activates all four countries. |
+| Splash247, Seatrade Maritime News or Offshore Energy | Africanews for shipping at regional waterways |
+| Khaleej Times UAE, business or world section | Only the failed sections from the publisher’s general feed, after the usual retry for truncated XML |
+
+Each direct backup can contribute up to four reports to an edition. The collector gives priority to the newest qualifying report for each active area, then fills remaining slots by publication time. Normal holds, publisher limits, duplicate checks and story selection still apply. Reports retain their publisher and rating. A related report may cover a different event and does not by itself confirm a missing account.
+
+In **News → Coverage & languages → Feed health**, search for **backup**, an affected publisher or an area. The original failure stays visible. Candidates passed the initial filters. **On wire** counts reports from that route in the published edition, including retained reports. **New this check** counts first arrivals among them. A dedicated search gets no credit for the same URL supplied by a general search. Older editions without route tracking show combined Google News counts. Partial, stale and curated editions withhold placement counts.
 
 ## Findings and measurements
 
