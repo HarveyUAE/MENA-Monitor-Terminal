@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-27T20:31:12Z",
+ "generated": "2026-12-27T20:46:12Z",
  "alerts": [
+  {
+   "key": "c1cd9ad3a1",
+   "eventId": "c1cd9ad3a1",
+   "title": "IRGC Navy reports explosions aboard two oil tankers near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "IRGC Navy",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T13:32:08Z",
+   "updated": "2026-12-27T20:40:33Z",
+   "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait"
+  },
+  {
+   "key": "788fd8cdf8",
+   "eventId": "788fd8cdf8",
+   "title": "Sudan recalls ambassador to Ethiopia, accuses Ethiopian aircraft of attacking its territory",
+   "theatre": "nile",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T20:38:03Z",
+   "updated": "2026-12-27T20:38:03Z",
+   "url": "https://www.aa.com.tr/en/world/sudan-recalls-ambassador-to-ethiopia-accuses-ethiopian-aircraft-of-attacking-its-territory/4172762"
+  },
   {
    "key": "4095add339",
    "eventId": "4095add339",
@@ -169,7 +234,7 @@
    "key": "73ff2a8068",
    "eventId": "73ff2a8068",
    "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-   "theatre": "redsea",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "SA",
@@ -179,17 +244,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 7,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
      "Gulf News"
     ],
-    "outlets": 9,
+    "outlets": 7,
     "origins": 0,
     "speaker": "Coalition",
-    "independentCount": 7,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Coalition, not independently confirmed"
@@ -202,8 +267,8 @@
    "url": "https://english.aawsat.com/node/5357415"
   },
   {
-   "key": "2b9299f26f",
-   "eventId": "2b9299f26f",
+   "key": "67b2d46d37",
+   "eventId": "67b2d46d37",
    "title": "Houthis claim responsibility for attack on Saudi power station",
    "theatre": "redsea",
    "tag": "Conflict",
@@ -211,27 +276,28 @@
     "SA",
     "YE"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 1,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "Reuters",
+     "Saudi Gazette"
     ],
-    "outlets": 1,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Houthis",
-    "independentCount": 1,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T19:25:02Z",
+   "first": "2026-12-27T14:28:38Z",
    "updated": "2026-12-27T19:25:02Z",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
   },
@@ -298,39 +364,6 @@
    "first": "2026-12-27T19:06:11Z",
    "updated": "2026-12-27T19:06:11Z",
    "url": "https://yemenonline.info/special-reports/15043"
-  },
-  {
-   "key": "5dbac26e69",
-   "eventId": "5dbac26e69",
-   "title": "Drone strikes Iraqi Kurdistan as tensions mount between Baghdad, Iranian-backed militias - analysis",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T18:45:15Z",
-   "updated": "2026-12-27T18:45:15Z",
-   "url": "https://www.jpost.com/middle-east/article-919523"
   },
   {
    "key": "20de8ab69e",
@@ -468,7 +501,7 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
   },
   {
-   "key": "682517e4d7",
+   "key": "144fb989af",
    "eventId": "a3895efeaa",
    "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
    "theatre": "redsea",
@@ -682,38 +715,6 @@
    "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
-  },
-  {
-   "key": "c1cd9ad3a1",
-   "eventId": "c1cd9ad3a1",
-   "title": "IRGC Navy reports explosions aboard two oil tankers near Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "IRGC Navy",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T13:32:08Z",
-   "updated": "2026-12-27T13:32:08Z",
-   "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait"
   },
   {
    "key": "eaa6a074f8",
