@@ -1,6 +1,44 @@
 {
- "generated": "2026-12-27T03:33:09Z",
+ "generated": "2026-12-27T03:38:47Z",
  "alerts": [
+  {
+   "key": "b81a60de74",
+   "eventId": "0c5d323891",
+   "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "IQ",
+    "IR",
+    "SA",
+    "AE",
+    "BH"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews",
+     "Yemen Online"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Iran-backed Kataib Hezbollah",
+    "independentCount": 4,
+    "reactions": 10,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-25T21:18:02Z",
+   "updated": "2026-12-27T03:32:00Z",
+   "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
+  },
   {
    "key": "9c70322fbc",
    "eventId": "f5d16b05b3",
@@ -14,17 +52,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 9,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
-     "The National"
+     "BBC News"
     ],
-    "outlets": 10,
+    "outlets": 12,
     "origins": 0,
-    "independentCount": 7,
-    "label": "Corroborated by 7 newsrooms"
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -34,8 +72,8 @@
    "url": "https://www.france24.com/en/middle-east/20261226-hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-protests"
   },
   {
-   "key": "1aca4d2535",
-   "eventId": "1aca4d2535",
+   "key": "2e3de16adc",
+   "eventId": "2e3de16adc",
    "title": "Israeli strike targeting Hezbollah commander threatens “fragile” truce",
    "theatre": "lebanon",
    "tag": "Conflict",
@@ -60,9 +98,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-27T03:22:03Z",
-   "updated": "2026-12-27T03:22:03Z",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOX2N0Y1dSMEV4OV9HcWR6eWpNLTE5NlpZTlNIUkhLQVZQdjB3UnNWTmkwb0cxZ3RRdTQzX3dXVENGeTlGWEY1LVA5VUtzOXZlUC1yX2VyN3ptQkIydlFNU0NZa2ZvMkZDY3BnaXdpa2JLMk81bkJQM2FJRlp6N3BtV2NEZHFkMWo2Qzg5VUZic2dIRld3MzBTOEljMFNGQXNRWXdpcGZtczZ3cExYYkQtVVUySzNSSWtEc3dsb3dia9IBxAFBVV95cUxPR0pWVTB4OHJsY2R3cUtXaVlfSi00MXZUT3ZaZUFFYW5qZUJhTllaT2pFdG52Qml1cmt1YkJvNzVSOWhhMW8ta3ZIOS1JWU5CRWRkLUVIX3BGeXV1MnhEUVdTcGQyMVlXb2Q1bkpjY0U0bmhQVGJEbTk4Yk9CaWF2SkVHUnBTRVRnOWRHYlowMV9mcUtwM3VPWUZrSlo1aElfaTRzNTEwemNDQks3VjdfZVMtd09yYWhmOGhJYVpiWXRWdUNI?oc=5"
+   "first": "2026-12-27T03:21:40Z",
+   "updated": "2026-12-27T03:21:40Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss"
   },
   {
    "key": "a712c5c6c2",
@@ -216,37 +254,6 @@
    "first": "2026-12-27T02:17:05Z",
    "updated": "2026-12-27T02:17:05Z",
    "url": "https://gulfnews.com/world/gulf/oman/oman-arrests-asian-expat-over-murder-of-woman-in-muscat-1.500797060"
-  },
-  {
-   "key": "7ee653da6f",
-   "eventId": "7ee653da6f",
-   "title": "Clashes erupt at anti-government protests in Israel",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The Guardian"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T01:37:04Z",
-   "updated": "2026-12-27T01:52:53Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/clashes-erupt-at-anti-government-protests-in-israel?traffic_source=rss"
   },
   {
    "key": "855ffc7382",
@@ -473,44 +480,6 @@
    "first": "2026-12-26T20:05:33Z",
    "updated": "2026-12-26T20:05:33Z",
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-26/ty-article/.premium/idf-targets-hezbollahs-military-chief-deep-inside-lebanon/000001a2-b3ef-dcd0-adbf-bffff49c0000"
-  },
-  {
-   "key": "b81a60de74",
-   "eventId": "0c5d323891",
-   "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "IQ",
-    "IR",
-    "AE",
-    "BH",
-    "JO"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "IraqiNews",
-     "Yemen Online"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 5,
-    "reactions": 9,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-25T21:18:02Z",
-   "updated": "2026-12-26T19:34:25Z",
-   "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
   },
   {
    "key": "bcc6f90e18",
@@ -958,6 +927,36 @@
    "first": "2026-12-26T14:24:17Z",
    "updated": "2026-12-26T14:24:17Z",
    "url": "https://yemenonline.info/research-studies/15010"
+  },
+  {
+   "key": "4e1595edf4",
+   "eventId": "4e1595edf4",
+   "title": "Coalition intercepts, destroys cruise missile targeting Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Reported by 2 outlets, one origin"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T11:56:05Z",
+   "updated": "2026-12-26T13:10:41Z",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSktqTV8xMk54VnNDUndLRUZJSlMyWEo2RFBvRWZuWGhmWnlaQjdpamFMeHlaeWZQU1NySGlqNFdxSVdzOWdGdmR4Y1JkakdlQVBmaUpudGVTQzlGaUNRSW5FX0o0QUw3aWtkUWs3eGlseUhnV0tUb25weEI5Q0NNT1FBS3ZQM0VLN0VmRWY4MFJuNU1ZMlg2SUI0NTZCcldWQUM1cHNDQndOelFxZ3ln?oc=5"
   }
  ]
 }
