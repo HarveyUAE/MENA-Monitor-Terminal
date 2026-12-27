@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-27T16:31:06Z",
+ "generated": "2026-12-27T16:43:53Z",
  "alerts": [
+  {
+   "key": "cf11122996",
+   "eventId": "4e1595edf4",
+   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Gulf News"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "speaker": "Coalition",
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T02:51:15Z",
+   "updated": "2026-12-27T16:39:35Z",
+   "url": "https://english.aawsat.com/node/5357415"
+  },
+  {
+   "key": "1ad5534433",
+   "eventId": "1ad5534433",
+   "title": "Sudan's Kasala region declares general mobilisation as fears grow of RSF advances",
+   "theatre": "sudan",
+   "tag": "Other",
+   "countries": [
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T16:35:24Z",
+   "updated": "2026-12-27T16:35:24Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/sudans-kasala-region-declares-general-mobilisation-as-fears-grow-of-rsf-advances/"
+  },
   {
    "key": "38e9fdbc7a",
    "eventId": "da48a7f046",
@@ -35,40 +103,38 @@
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
   {
-   "key": "cf11122996",
-   "eventId": "4e1595edf4",
-   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-   "theatre": "redsea",
+   "key": "619eaf4926",
+   "eventId": "619eaf4926",
+   "title": "Lebanon army says Israeli strikes in east targeted civilian homes",
+   "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
-    "SA",
-    "YE",
-    "IR"
+    "IL",
+    "LB"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Gulf News"
+     "Arab News"
     ],
-    "outlets": 8,
+    "outlets": 1,
     "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 5,
+    "speaker": "Lebanon army",
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Coalition, not independently confirmed"
+    "label": "One eligible newsroom"
    },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T02:51:15Z",
-   "updated": "2026-12-27T16:23:16Z",
-   "url": "https://english.aawsat.com/node/5357415"
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T16:30:37Z",
+   "updated": "2026-12-27T16:30:37Z",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeWl1UVFXZXVNZDlvbWlaMjZ1NmZwdExpMnlhRTF0ajFNdzdWQ0RDall5dGRiZm5CRGJDcFJiU2NzbDBZb2cxMmJyNnJxM1dGakExRU1iR2pIOVZ3ZkFqQVp4dlpMNG9MVUladGZzeGpwRHhkTGZhTkNHRTJwdWV2ZC13NlY3eTlKZFltR3lGVTU4bktnTG1YQW5rblI5SnJzUUN1d1dOTVNOVmFkOWww?oc=5"
   },
   {
    "key": "c79bee1149",
@@ -400,7 +466,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fT1BweWQ5Y09xU3l0Ykg1ZHNnYUJuY1FWUmVnT3Y0dmotWC1EQ0dzNXpDM1J5aDRRMm1KcUY1UjlnSi03ekVlenB0Qms4cHhFME9oelJR?oc=5"
   },
   {
-   "key": "d027826dea",
+   "key": "286f049776",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -416,25 +482,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Reuters"
+     "EnterpriseAM"
     ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 6,
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 5,
     "provenance": true,
     "reactions": 9,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:32:20Z",
+   "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
@@ -537,41 +603,7 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/jerusalem-daily-israel-kills-a-hezbollah-leader-as-protests-in-tel-aviv-in?traffic_source=rss"
   },
   {
-   "key": "b06867ec69",
-   "eventId": "b06867ec69",
-   "title": "Israel strikes Lebanon, Serbian elections, US data centers",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T14:39:00Z",
-   "updated": "2026-12-27T14:39:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd2dMUU90V3JTTzdORTF2QUJibHhKNnFOMEFDNVJVWENtMVZiNXI2UUNMejZ6UnQyRkN0cG9mclVLZ1hKbDRKa0xUaWVjWkpZSVZpWjZmdFZLYW5rZUFPZ0lpLVhVWTZSWl9aekJWUFN6VzhYU3d4Qlc0aUJYZTg5ajN4TkJBX3V2THdv?oc=5"
-  },
-  {
-   "key": "33bacdfc90",
+   "key": "2eb3e60b02",
    "eventId": "dd7fb4c313",
    "title": "Hezbollah supporters suspend airport blockade after Israel kills commander",
    "theatre": "lebanon",
@@ -583,27 +615,61 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Asharq Al-Awsat",
-     "Khaleej Times"
+     "Khaleej Times",
+     "The Jerusalem Post"
     ],
-    "outlets": 9,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 8,
+    "independentCount": 7,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 8 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T05:57:42Z",
+   "first": "2026-12-27T06:55:51Z",
    "updated": "2026-12-27T13:44:16Z",
    "url": "https://www.khaleejtimes.com/world/mena/hezbollah-supporters-suspend-airport-blockade-israel-kills-commander"
+  },
+  {
+   "key": "73e941337a",
+   "eventId": "cbf5a97dde",
+   "title": "Iran says 4 'violating' oil tankers explode after hitting mines in Hormuz Strait",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Africanews",
+     "The Peninsula"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T10:42:39Z",
+   "updated": "2026-12-27T13:32:08Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSnRPc202YnlGVEIwRVVxanRTM1hFakk0YzZQWnI1MTZRMFZUN21OcVJSNjhuNXEtV0R2cXVmaVdiaEh0YWlzR2RBa2NpRVJIRVdERlk0Vm1rdkFSaVFYUkJzY1BHcWkxY3JiTjdxbG1pTmd5VWFsMXppSmhuTkU2X2hIX25yOWNqWFZaNGwxcnk5WjNxODh0S256S0Z5Tjd5UzVmUmd6ekZtcXlNaDlxY01oMl9lZWNncXZHeVRLTXJQSDBYZ2c?oc=5"
   },
   {
    "key": "95c4d72ffb",
@@ -939,73 +1005,6 @@
    "first": "2026-12-27T09:41:08Z",
    "updated": "2026-12-27T09:41:08Z",
    "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss"
-  },
-  {
-   "key": "a2ec984253",
-   "eventId": "2ddcb82ba5",
-   "title": "Tanker struck by unknown projectile off Saudi Arabia",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab",
-     "Gulf Daily News (Bahrain)"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T08:51:00Z",
-   "updated": "2026-12-27T09:32:40Z",
-   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
-  },
-  {
-   "key": "d35a34308b",
-   "eventId": "d35a34308b",
-   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T07:34:29Z",
-   "updated": "2026-12-27T07:34:29Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   }
  ]
 }
