@@ -1,6 +1,169 @@
 {
- "generated": "2026-12-27T07:01:29Z",
+ "generated": "2026-12-27T07:16:19Z",
  "alerts": [
+  {
+   "key": "5086e2dca5",
+   "eventId": "855ffc7382",
+   "title": "2 women killed, 24 injured after debris from Houthi missile falls in Saudi Arabia's Riyadh",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "EG",
+    "IR",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 18,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 19,
+    "origins": 2,
+    "independentCount": 16,
+    "reactions": 11,
+    "label": "Corroborated by 16 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T14:35:12Z",
+   "updated": "2026-12-27T07:13:49Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/saudi-arabia-riyadh-houthi-missile-debris-dead-injured"
+  },
+  {
+   "key": "130876631c",
+   "eventId": "130876631c",
+   "title": "Iraq vows no group above the law as Iran-backed militia tensions escalate",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "IraqiNews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T07:11:21Z",
+   "updated": "2026-12-27T07:11:21Z",
+   "url": "https://www.iraqinews.com/iraq-war/iraq-vows-no-group-above-the-law-as-iran-backed-militia-tensions-escalate/"
+  },
+  {
+   "key": "d982395e97",
+   "eventId": "d982395e97",
+   "title": "IDF issues evacuation warning for building in eastern Lebanon",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel",
+     "Arab News"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T06:40:05Z",
+   "updated": "2026-12-27T07:07:23Z",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRi0xbW9BMS1makJTMUx3SEpmX1R0Ym1jcGw2OU1iSDFfUVpoc01ycXRUZFJOV1Rvd29zOThxQlF3VzlGZ3cwRU10akNLNmVRNWpYajBhd2M0ZG1PSUlzZnZWd0VaOXIxLTNLWmtiQ1gwaGhEWkZWR1ZqYkFHQzBsbTZocWNiWXlBQVFSQURWV0dDM1VpRVQ5ZXhUUWFmamJEVUpTWHB5SjZfcmM?oc=5"
+  },
+  {
+   "key": "6468179553",
+   "eventId": "6468179553",
+   "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "TR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:03:59Z",
+   "updated": "2026-12-27T07:04:20Z",
+   "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "43424a1832",
+   "eventId": "43424a1832",
+   "title": "Palestinian died from wounds sustained in Israeli strike on Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T07:04:05Z",
+   "updated": "2026-12-27T07:04:05Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-died-wounds-sustained-israeli-strike-gaza"
+  },
   {
    "key": "9c70322fbc",
    "eventId": "9c70322fbc",
@@ -32,38 +195,6 @@
    "first": "2026-12-26T14:03:01Z",
    "updated": "2026-12-27T06:55:51Z",
    "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet?traffic_source=rss"
-  },
-  {
-   "key": "d982395e97",
-   "eventId": "d982395e97",
-   "title": "IDF issues evacuation warning for building in eastern Lebanon",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Arab News"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T06:40:05Z",
-   "updated": "2026-12-27T06:52:42Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRi0xbW9BMS1makJTMUx3SEpmX1R0Ym1jcGw2OU1iSDFfUVpoc01ycXRUZFJOV1Rvd29zOThxQlF3VzlGZ3cwRU10akNLNmVRNWpYajBhd2M0ZG1PSUlzZnZWd0VaOXIxLTNLWmtiQ1gwaGhEWkZWR1ZqYkFHQzBsbTZocWNiWXlBQVFSQURWV0dDM1VpRVQ5ZXhUUWFmamJEVUpTWHB5SjZfcmM?oc=5"
   },
   {
    "key": "a172b9a644",
@@ -109,17 +240,17 @@
    "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 27,
+    "newsrooms": 28,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "BBC News"
     ],
-    "outlets": 31,
+    "outlets": 32,
     "origins": 2,
-    "independentCount": 23,
-    "label": "Corroborated by 23 newsrooms"
+    "independentCount": 24,
+    "label": "Corroborated by 24 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -281,38 +412,6 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA5Qk5ta3l6ZzVPbXJWR3FBUHFidTh3QlpyZWpzMjBwcjh2eGtGaU8ydmlONXVhOEYzc29RMjFRdDZ5bEtsREJjcnBrcHVDVm1CM1cxLU9hLVBmVlM5RndBUGNiVEVBeDQ5Xzk0TEd4ZFF3QXRIUFlVYXVmNA?oc=5"
   },
   {
-   "key": "43480fd59a",
-   "eventId": "43480fd59a",
-   "title": "Kataib Hezbollah tells fighters to hold off, stay ready",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "Rudaw"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T05:04:45Z",
-   "updated": "2026-12-27T05:36:55Z",
-   "url": "https://shafaq.com/en/Iraq/Kataib-Hezbollah-tells-fighters-to-hold-off-stay-ready"
-  },
-  {
    "key": "17f66283e2",
    "eventId": "17f66283e2",
    "title": "‘Iran wants me dead’: Netanyahu says assassination threats keep him away from anti-government protests",
@@ -374,43 +473,6 @@
    "url": "https://www.thenationalnews.com/travel/2026/12/27/beirut-airport-protests-at-least-53-flights-cancelled-amid-six-hour-shutdown/"
   },
   {
-   "key": "5086e2dca5",
-   "eventId": "855ffc7382",
-   "title": "Houthi missile debris kills 2 in Saudi capital",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "EG",
-    "AE",
-    "IR",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 20,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
-    ],
-    "outlets": 20,
-    "origins": 2,
-    "independentCount": 18,
-    "reactions": 10,
-    "label": "Corroborated by 18 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T14:35:12Z",
-   "updated": "2026-12-27T05:19:00Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital"
-  },
-  {
    "key": "e31e3a1c61",
    "eventId": "e31e3a1c61",
    "title": "Hormuz attacks cause ‘catastrophic’ oil spills",
@@ -451,17 +513,17 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 10,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
-     "Reuters"
+     "Gulf News"
     ],
-    "outlets": 10,
+    "outlets": 7,
     "origins": 1,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -732,38 +794,6 @@
    "url": "https://saudigazette.com.sa/article/667244/saudi-arabia/riyadh-deputy-emir-visits-hospitals-to-reassure-health-of-people-injured-in-houthi-attack"
   },
   {
-   "key": "6468179553",
-   "eventId": "6468179553",
-   "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS",
-    "TR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T19:03:59Z",
-   "updated": "2026-12-26T19:03:59Z",
-   "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
    "key": "52a3f6eaf5",
    "eventId": "52a3f6eaf5",
    "title": "Iraqi Delegation Returns From Tehran After 'In-Depth' Talks",
@@ -889,14 +919,14 @@
    "url": "https://dailynewsegypt.com/2026/12/26/abdelatty-orders-consular-support-for-family-of-egyptian-killed-in-riyadh-attack/"
   },
   {
-   "key": "91a861328a",
-   "eventId": "91a861328a",
-   "title": "IDF says it killed some 30 terror operatives in Gaza over past week, hit arms depots, tunnels",
-   "theatre": "levant",
+   "key": "70c2cbec2b",
+   "eventId": "70c2cbec2b",
+   "title": "Egypt follows up on death of citizen killed in Riyadh missile attack - Foreign Affairs - Egypt",
+   "theatre": "nile",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "PS"
+    "EG",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
@@ -905,53 +935,19 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Times of Israel"
+     "Ahram Online"
     ],
     "outlets": 1,
     "origins": 0,
-    "speaker": "IDF",
     "independentCount": 1,
     "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T18:00:03Z",
-   "updated": "2026-12-26T18:00:03Z",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc2pjVW1md2ZPSmxJUWdENllPR296YmpZcFZYNzFxUTlpcFhjVUo0TU9NenZId2RoSFUzYmJya1I0LU8ycXdEN25wS2gyVEFGRlFteXVjb3FqUEI4R2MxS0hvUElRd2xaVVdXZUN6UjJPa2Q2YW0tb2xvU3JlVFpHNFRCb1NEYmdEQVJJTGp5eGVtMGo0U0dwTlhVTVQ0bGZld05YdFhCeHFYTV9iLUloQWMzclBkTC1QRXBtaFlUZkEtbFpZMmM4cUw3Rjd2LUt6UHJR?oc=5"
-  },
-  {
-   "key": "ab36ca2779",
-   "eventId": "be3aa22bf0",
-   "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "The Guardian"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "independentCount": 6,
-    "label": "Reported by 6 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T13:30:06Z",
-   "updated": "2026-12-26T17:35:09Z",
-   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
+   "first": "2026-12-26T18:16:50Z",
+   "updated": "2026-12-26T18:16:50Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNUXZFanhPVTRQVnpEcG04czVldlJkMzlLYWFrY3BOQmNqdXFUU2NaRTB5MGxLNmlhbXpwa0toYjZ5Y1ZMbVc2N2ZjQldhbjhQWjFKMDFaZ3dseWlWUTZIdlVNei1lUXJuREJ4WjRkNkdQNlBLRVRLYXJNLTU2ZEZsdDVwM0JVS2ZSOWs2bF8zWFdqWWZ4cTF5QTFvc09XVC1QUUpxZ00zZWNndGhWcUN1YlFzcnhBd3FUV3FvMzR0LVRpV3ZnaDloTXNrQ3k?oc=5"
   }
  ]
 }
