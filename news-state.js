@@ -222,15 +222,20 @@
     const hasUpdate = c => Number(!!deps.visibleEventUpdate(c));
     const rankedLeads = groups ? [...cl].sort((a, b) => score(b) - score(a) || hasUpdate(b) - hasUpdate(a) || Date.parse(b.lead.t) - Date.parse(a.lead.t)) : [];
     // Diversify only the lead slots. Other coverage stays in its storyline.
-    const leadRows = [], incidents = [];
+    const candidates = [], incidents = [];
     for (const candidate of rankedLeads) {
+      // Only the lead slots expire. Full stories, search and wire keep the older reporting.
+      const row = candidate.ranked || candidate.lead;
+      if (row.digestEligible === false || (deps.currentDevelopment &&
+          !deps.currentDevelopment({...row, last:row.last ?? candidate.lead.t}, deps.now))) continue;
       // A secondary headline may identify the location omitted by the lead.
       const incident = { ...candidate.lead, theatre: eventTheatre(candidate), incidentTitles: candidate.items.map(x => x.title) };
       if (incidents.some(other => deps.sameIncident?.(incident, other))) continue;
       incidents.push(incident);
-      leadRows.push(candidate);
-      if (leadRows.length === 5) break;
+      candidates.push(candidate);
+      if (candidates.length === 10) break;
     }
+    const leadRows = deps.balanceLeads?.(candidates, 5, deps.now) || candidates.slice(0, 5);
     const q = state.q.trim();
     const unfiltered = state.theatre === "all" && state.tag === "All" && state.label === "all" && state.country === "all" &&
       !q && !state.hours && !state.multi && !state.hideAgg && !state.primaryOnly &&

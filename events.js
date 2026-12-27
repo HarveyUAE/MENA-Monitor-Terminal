@@ -65,7 +65,7 @@
   }
 
   /* Rows from events[]; or, for a feed without events[], one row per story from the latest graded items. */
-  function rowsFrom(feed) {
+  function rowsFrom(feed, eligible = () => true, now = Date.now()) {
     const relevant = row => !window.MenaEnglish?.sportsFeature?.(row.title);
     const items = Array.isArray(feed?.items) ? feed.items.filter(relevant) : [];
     if (Array.isArray(feed?.events) && feed.events.length) {
@@ -77,7 +77,7 @@
         if (!titles.has(item.eventKey)) titles.set(item.eventKey, []);
         titles.get(item.eventKey).push(item.title);
       }
-      const ranked = feed.events.filter(relevant);
+      const ranked = feed.events.filter(row => relevant(row) && eligible(row));
       const selected = window.MenaStoryModel?.distinct(ranked,MAX_ROWS) || ranked.slice(0,MAX_ROWS);
       const rows = selected.map(ev => ({
         ...ev,
@@ -88,8 +88,8 @@
       return { rows, degraded: false };
     }
     const rank = (x) => ("ABCDEF".indexOf((x.grade || "C")[0]) + 1 || 9);
-    const cutoff = Date.now() - 36 * 3600 * 1000;
-    const fresh = items.filter((x) => ms(x.t) >= cutoff && x.url && x.title);
+    const cutoff = now - 36 * 3600 * 1000;
+    const fresh = items.filter((x) => ms(x.t) > cutoff && ms(x.t) <= now && x.digestEligible !== false && x.url && x.title);
     const byStory = new Map();
     for (const x of [...fresh].sort((a, b) => rank(a) - rank(b) || ms(b.t) - ms(a.t))) {
       const k = x.eventKey || x.story || x.url;
@@ -98,7 +98,6 @@
     }
     const rows = [...byStory.values()]
       .sort((a, b) => ((b.lead.severity || 0) - (a.lead.severity || 0)) || b.members.length - a.members.length || ms(b.lead.t) - ms(a.lead.t))
-      .slice(0, MAX_ROWS)
       .map(({ lead, members }) => {
         const grades = {};
         for (const m of members) grades[m.grade || "C3"] = (grades[m.grade || "C3"] || 0) + 1;
@@ -112,7 +111,7 @@
           items: members.map((m) => m.url),
           timeline: sorted.slice(0, 6).map((m) => ({ t: m.t, source: String(m.source || "").replace(" (via Google News)", ""), grade: m.grade || "C3", title: m.title, url: m.url }))
         };
-      });
+      }).filter(eligible).slice(0, MAX_ROWS);
     return { rows, degraded: true };
   }
 
@@ -148,6 +147,45 @@
     return [ranked[i], ...ranked.slice(0, i), ...ranked.slice(i + 1)];
   }
 
+  // Only legacy feeds without a fact clock may fall back to publication time.
+  function currentDevelopment(row, now = Date.now()) {
+    const at = Date.parse("newFactAt" in row ? row.newFactAt : row.last);
+    return at <= now && now - at < 36 * 3600e3;
+  }
+  function todayRows(feed, limit, now = Date.now()) {
+    const eligible = row => row.digestEligible !== false && Number(row.severity) >= 3 && currentDevelopment(row, now);
+    const recent = rowsFrom(feed, eligible, now).rows;
+    const distinct = distinctRows(freshLead(gulfFirst(recent), now), limit * 2, { incidents: true });
+    return balanceLeads(distinct, limit, now);
+  }
+
+  // Consider the next page only when a third story from one theatre crowds
+  // out a comparably serious, recently corroborated outcome elsewhere.
+  function balanceLeads(rows, limit, now = Date.now()) {
+    const chosen = rows.slice(0, limit), reserve = rows.slice(limit, limit * 2);
+    const event = row => row.ranked || row;
+    const count = theatre => chosen.filter(row => event(row).theatre === theatre).length;
+    const age = row => (now - Date.parse("newFactAt" in row ? row.newFactAt : row.last)) / 36e5;
+    for (let i = chosen.length - 1; i >= 2 && reserve.length; i--) {
+      const current = event(chosen[i]), ev = current.evidence;
+      if (!current.theatre || count(current.theatre) <= 2 || !(current.score > 0) ||
+          current.severity >= 5 || !ev?.status || ev.status === "confirmed" || ev.official || age(current) < 2) continue;
+      const j = reserve.findIndex(item => {
+        const row = event(item), proof = row.evidence;
+        return row.theatre && count(row.theatre) < 2 && row.digestEligible !== false &&
+          row.score >= .85 * current.score && row.severity >= Math.max(4, current.severity) &&
+          age(row) >= 0 && age(row) <= LEAD_HOURS && proof?.status === "confirmed" &&
+          !proof.partisanOnly && proof.independentCount >= 2 && !ROUND_UP.test(row.title || "") &&
+          !(STOPPED.test(row.title || "") && !HARMED.test(row.title || ""));
+      });
+      if (j >= 0) {
+        chosen.splice(i, 1);
+        chosen.push(reserve.splice(j, 1)[0]);
+      }
+    }
+    return chosen;
+  }
+
   /* Who takes the top. A story leads for twelve hours after its last new fact (new_fact_at in fetch_feeds.py). Then the first serious
      story with something new takes over, a Gulf one before others, and the old leader stays right below it. A story that is not
      confirmed (one side's word, a single newsroom) gives way at any time, but only to a confirmed one of nearly the same rank. With no such story
@@ -157,7 +195,11 @@
   const STOPPED = /\b(?:intercept\w*|sh(?:ot|oots) down|down(?:s|ed)|destroy(?:s|ed))\b.{0,30}\b(?:drones?|missiles?|rockets?)\b|\b(?:drones?|missiles?|rockets?)\b.{0,30}\b(?:intercepted|shot down|downed|destroyed)\b/i;
   const HARMED = /\b(?:kill\w*|dead|die[sd]?|wound\w*|injur\w*|hit|hits|struck|fire|ablaze|alight|burn\w*|damag\w*|debris|evacuat\w*)\b/i;
   function freshLead(ranked, now = Date.now()) {
-    const fresh = row => !row?.newFactAt || now - ms(row.newFactAt) <= LEAD_HOURS * 3600e3;
+    const fresh = row => {
+      if (!("newFactAt" in row) && !row.last) return true;
+      const at = Date.parse("newFactAt" in row ? row.newFactAt : row.last);
+      return at <= now && now - at <= LEAD_HOURS * 3600e3;
+    };
     const confirmed = row => row?.evidence?.status === "confirmed" && !row.evidence.partisanOnly;
     if (!ranked.length) return [];
     const current = fresh(ranked[0]);
@@ -536,7 +578,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
