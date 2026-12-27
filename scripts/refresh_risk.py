@@ -7,6 +7,7 @@ import re
 from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import facts
 import theatre_levels as levels
@@ -15,7 +16,7 @@ from atomic_io import write_json
 from digest_quality import digest_eligible
 from fetch_feeds import (load_gazetteer, mentions_held, held_news_urls, moderation_url, news_url_allowed,
                          severity_of, sports_feature, tag_geo)
-from scenario_shadow import evidence_for, resolution_rules, signpost_direction
+from scenario_shadow import MATERIAL, MAX_STEP, evidence_for, resolution_rules, review_ref, signpost_direction
 from theatre_merge import retire
 from sync_desk import PUBLISHED_WEIGHTS, SCORE_COUNTRIES, _parse_ts, record_level_history, stamp_level_changes
 
@@ -1288,14 +1289,73 @@ def scenario_moves(cases, before, after):
     return "; ".join(moved + kept) + "."
 
 
-def scenarios(rows, review, now):
-    """Publish the Gemini scenario review (data/scenario-shadow.json) onto the scenario sets.
+def scenario_refs(refs, made, pool):
+    """Validate citations at publication. Older reviews omit the tracker label and reporting origin."""
+    if not isinstance(refs, list):
+        return None
+    checked, seen = [], set()
+    for ref in refs:
+        if not isinstance(ref, dict) or not all(isinstance(ref.get(k), str) and ref[k].strip()
+                                                for k in ("title", "publisher", "publishedAt", "url")):
+            return None
+        link = moderation_url(ref["url"])
+        if not link or not all(isinstance(ref.get(k, ""), str) for k in ("label", "grade", "origin")):
+            return None
+        if pool is not None:
+            found = next((r for r in pool if all(ref[k] == r[k] for k in ("title", "url", "publisher", "publishedAt"))), None)
+            if not found or any(ref[k] != found.get(k) for k in ("grade", "label", "origin") if k in ref):
+                return None
+            ref = found
+        when = parse_time(ref["publishedAt"])
+        tracker = (ref.get("label") == "estimate" or ref["publisher"] in ("IMF PortWatch", "hormuz.data-tracking.net")
+                   or urlsplit(ref["url"]).hostname in ("portwatch.imf.org", "hormuz.data-tracking.net"))
+        if not when or when > made or made - when > (timedelta(days=14) if tracker else levels.EVIDENCE_WINDOW):
+            return None
+        # A tracker can publish several distinct readings on a common page.
+        if link in seen and not tracker:
+            return None
+        seen.add(link)
+        checked.append({**ref, "note": ref.get("note", "") if pool is not None else "",
+                        "origin": ref.get("origin") or ref["publisher"].split(" (via ", 1)[0],
+                        "label": "estimate" if tracker else ref.get("label", "")})
+    return checked
+
+
+def valid_scenario_changes(before, result, made, pool):
+    """Recheck the review's probability and evidence rules before mutating the published set."""
+    after, notes = result["proposed"], result.get("cases")
+    if (result.get("reasons") or result.get("published") != before or set(after) != set(before)
+            or not isinstance(notes, dict) or not set(notes).issubset(before) or not before
+            or any(type(p) is not int or not 0 <= p <= 100 for p in [*before.values(), *after.values()])
+            or any(type(p) is not int for p in result["published"].values())
+            or sum(after.values()) != 100):
+        return False
+    for cid, old in before.items():
+        case = notes.get(cid, {})
+        if not isinstance(case, dict) or not isinstance(case.get("note", ""), str):
+            return False
+        if "prob" in case and (type(case["prob"]) is not int or case["prob"] != after[cid]):
+            return False
+        delta = abs(after[cid] - old)
+        refs = scenario_refs(case.get("refs", []), made, pool)
+        if refs is None or delta > MAX_STEP or (case.get("note") and (not refs or not levels.grounded(case["note"], refs))):
+            return False
+        if delta >= MATERIAL and not levels.evidence_ok(refs):
+            return False
+        if delta and not any(not levels.is_estimate(r) for r in refs):
+            return False
+    return True
+
+
+def scenarios(rows, review, now, buckets=None):
+    """Publish the automated scenario review (data/scenario-shadow.json) onto the scenario sets.
 
     Pure: returns a new list of [id, set] rows. A set is updated only when the review is fresh, passed its
     rules and was made against the figures published now; any other set keeps its prior release.
     """
     made = parse_time(review.get("generatedAt")) if isinstance(review, dict) else None
-    if review.get("method") != 1 or not made or not timedelta(0) <= now - made <= SCENARIO_REVIEW_AGE:
+    if (not made or type(review.get("method")) is not int or review.get("method") != 1
+            or not timedelta(0) <= now - made <= SCENARIO_REVIEW_AGE):
         raise DraftError("No fresh scenario review")
     out, done, day = deepcopy(rows), 0, iso(now)[:10]
     results = review.get("sets") if isinstance(review.get("sets"), dict) else {}
@@ -1307,7 +1367,11 @@ def scenarios(rows, review, now):
         cases = scen.get("cases") or []
         before = {c["id"]: c.get("prob") for c in cases}
         after = result["proposed"]
-        if result.get("published") != before or set(after) != set(before) or sum(after.values()) != 100:
+        pool = evidence_for(key, buckets) if buckets is not None else None
+        assessed = parse_time(scen.get("assessedAt"))
+        if assessed and made <= assessed:
+            continue
+        if len(cases) != len(before) or not valid_scenario_changes(before, result, made, pool):
             continue
         notes = result.get("cases") or {}
         try:
@@ -1317,8 +1381,6 @@ def scenarios(rows, review, now):
         if scen.get("resolution"):
             # Older unbound reviews must not change a dated contract, even with matching prior odds.
             if result.get("rules") != rules or day >= (rules.get("date") or "") or scen["resolution"].get("outcome"):
-                continue
-            if any(after[cid] != before[cid] and not (notes.get(cid) or {}).get("refs") for cid in before):
                 continue
             if "condition" in rules:
                 scen["resolution"]["condition"] = rules["condition"]
@@ -1331,17 +1393,41 @@ def scenarios(rows, review, now):
                 case["lastNote"] = note
             else:
                 case.pop("lastNote", None)
-        for post in result.get("signposts") or []:
+        posts = result.get("signposts")
+        posts = [post for post in posts if isinstance(post, dict)] if isinstance(posts, list) else []
+        positions = [(post.get("case"), post.get("n")) for post in posts if type(post.get("n")) is int]
+        for post in posts:
+            if (post.get("proposed") not in SIGN_STATUS or post.get("direction") not in ("supports", "weakens", "unclear")
+                    or positions.count((post.get("case"), post.get("n"))) != 1):
+                continue
             case = next((c for c in cases if c["id"] == post.get("case")), None)
             signs = (case or {}).get("signposts") or []
-            if type(post.get("n")) is int and 1 <= post["n"] <= len(signs) and post.get("proposed"):
-                sign = signs[post["n"]-1]
-                if post.get("text") and post["text"] != tidy(sign.get("text"), 240):
-                    continue  # a narrative refresh replaced the signpost at this position
-                sign["status"] = post["proposed"]
-                sign["direction"] = signpost_direction(post)
-                if post.get("refs"):
-                    sign["url"] = post["refs"][0]["url"]
+            if not isinstance(signs, list) or type(post.get("n")) is not int or not 1 <= post["n"] <= len(signs):
+                continue
+            sign = signs[post["n"]-1]
+            if not isinstance(sign, dict) or not sign.get("text") or sign.get("status") not in SIGN_STATUS:
+                continue
+            if post.get("text") != tidy(sign.get("text"), 240) or post.get("published") != sign.get("status"):
+                continue  # A narrative refresh replaced this sign or a newer review changed it.
+            # A legacy review cannot overwrite a direction it never recorded.
+            if post.get("priorDirection", "unclear") != signpost_direction(sign):
+                continue
+            if post["proposed"] == sign["status"] and post["direction"] == signpost_direction(sign):
+                continue
+            if "statusEvidence" in sign and not isinstance(sign["statusEvidence"], dict):
+                continue
+            last = parse_time((sign.get("statusEvidence") or {}).get("reviewedAt"))
+            if last and last >= made:
+                continue
+            refs = scenario_refs(post.get("refs"), made, pool)
+            if not refs or len(refs) > 3 or not levels.evidence_ok(refs):
+                continue
+            # The sign's original link supports its wording. A later assessment can cite other reports.
+            sign["status"] = post["proposed"]
+            sign["direction"] = signpost_direction(post)
+            sign["statusEvidence"] = {"reviewedAt": iso(made), "refs": [
+                {k: ref[k] for k in ("title", "publisher", "url", "publishedAt", "grade") if k in ref}
+                for ref in refs[:3]]}
         order = sorted(cases, key=lambda c: (after[c["id"]] == before[c["id"]], -abs(after[c["id"]]-before[c["id"]])))
         reasons = [notes[c["id"]]["note"] for c in order if (notes.get(c["id"]) or {}).get("note")][:2]
         refs = [r["url"] for c in order for r in (notes.get(c["id"]) or {}).get("refs") or []]
@@ -1354,10 +1440,12 @@ def scenarios(rows, review, now):
                            {"d": day, "text": text, "src": list(dict.fromkeys(refs)), "moves": moves}]
         scen["history"] = [*[h for h in scen.get("history") or [] if h.get("d") != day][-119:],
                            {"d": day, "p": dict(after)}]
-        state = result.get("state") or {}
-        if state.get("text"):
+        state = result.get("state") if isinstance(result.get("state"), dict) else {}
+        state_refs = scenario_refs(state.get("refs"), made, pool)
+        if (isinstance(state.get("text"), str) and state["text"] and state_refs and len(state_refs) <= 3
+                and levels.evidence_ok(state_refs) and levels.grounded(state["text"], state_refs)):
             scen["currentState"] = state["text"]
-            scen["stateRefs"] = state.get("refs") or []
+            scen["stateRefs"] = [review_ref(ref) for ref in state_refs]
         rest = [part for part in re.split(r"(?<=\.)\s+", scen.get("method") or "")
                 if part and "Claude" not in part and not part.startswith("Automated daily review")]
         scen["method"] = " ".join([SCENARIO_METHOD, *rest])
@@ -1515,7 +1603,8 @@ def refresh(data, models, now, holds):
                                         for k, rows in evidence.items()}, models, now, drafts.get(kind),
                               ctx_due if methods.get(kind) == ANALYSIS_METHOD else None)
             else:
-                new = scenarios(doc["cols"].get("scenarios") or [], shadow, now)
+                buckets = levels.gather_evidence(feed, archive, read("situation"), holds, made, shipping) if made else {}
+                new = scenarios(doc["cols"].get("scenarios") or [], shadow, now, buckets)
         except DraftError as error:
             if kind == "scenarios":
                 # The review runs every six hours; until a usable one exists the prior odds stand.

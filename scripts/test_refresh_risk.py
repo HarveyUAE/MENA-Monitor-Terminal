@@ -144,11 +144,11 @@ def scenario_base():
 
 
 def scenario_review(made=NOW - timedelta(hours=1), published=None, proposed=None, **extra):
-    ref = dict(title="Report", url="https://example.com/r", publisher="Reuters", publishedAt=risk.iso(NOW))
+    ref = dict(title="Report", url="https://example.com/r", publisher="Reuters", publishedAt=risk.iso(made), grade="B2")
     return dict(method=1, generatedAt=risk.iso(made), model="google/gemini-flash-latest", sets=dict(iran=dict(
         published=published or dict(base=46, esc=38, settle=16), proposed=proposed or dict(base=43, esc=41, settle=16),
-        cases=dict(esc=dict(note="Reuters reports strikes spread.", refs=[ref])),
-        signposts=[dict(case="base", n=1, proposed="seen", refs=[ref])],
+        cases=dict(base=dict(refs=[ref]), esc=dict(note="Reuters reports strikes spread.", refs=[ref])),
+        signposts=[dict(case="base", n=1, text="Talks", published="watch", proposed="seen", direction="supports", refs=[ref])],
         state=dict(text="Strikes spread to Basra.", refs=[ref]), **extra)))
 
 
@@ -166,8 +166,8 @@ def test_scenario_review_publishes_gemini_odds():
     assert "Claude" not in scen["method"] and "conditional on the Iran set" in scen["method"]
     assert scen["review"]["by"].startswith("google/") and scen["asOf"] == "20 Dec 2026"
     assert rows[0][1]["cases"][0]["prob"] == 46                      # pure: input untouched
-    again = risk.scenarios(out, scenario_review(published=dict(base=43, esc=41, settle=16),
-                                               proposed=dict(base=43, esc=41, settle=16)), NOW)
+    again = risk.scenarios(out, scenario_review(made=NOW + timedelta(minutes=1), published=dict(base=43, esc=41, settle=16),
+                                               proposed=dict(base=43, esc=41, settle=16)), NOW + timedelta(minutes=2))
     assert len(again[0][1]["history"]) == 2 and again[0][1]["changes"][-1]["text"].startswith("No change (43/41/16)")
 
 
@@ -181,18 +181,26 @@ def test_scenario_review_needs_a_fresh_matching_result():
         risk.scenarios(rows, scenario_review(proposed=None) | dict(sets=dict(iran=dict(proposed=None))), NOW)
 
 
+def review_from_fixture(**kwargs):
+    review = scenario_review(**kwargs)
+    result = review["sets"]["iran"]
+    for claim in [result["cases"]["base"], result["cases"]["esc"], result["state"], result["signposts"][0]]:
+        claim["refs"] = [ROW_BEFORE]
+    return review
+
+
 def test_refresh_publishes_scenarios_daily(tmp_path, monkeypatch):
     reply = fixture(tmp_path, monkeypatch)
     doc = json.loads((tmp_path / 'desk.json').read_text())
     doc["cols"]["scenarios"] = [["iran", scenario_set()]]
     (tmp_path / 'desk.json').write_text(json.dumps(doc))
-    (tmp_path / 'scenario-shadow.json').write_text(json.dumps(scenario_review()))
+    (tmp_path / 'scenario-shadow.json').write_text(json.dumps(review_from_fixture()))
     model = Mock(limited="")
     model.complete.return_value = json.dumps(reply), "test"
     risk.refresh(tmp_path, model, NOW, set())
     read = lambda: json.loads((tmp_path / 'desk.json').read_text())['cols']['scenarios'][0][1]
     assert read()["cases"][0]["prob"] == 43 and read()["assessedAt"] == risk.iso(NOW)
-    (tmp_path / 'scenario-shadow.json').write_text(json.dumps(scenario_review(
+    (tmp_path / 'scenario-shadow.json').write_text(json.dumps(review_from_fixture(
         made=NOW + timedelta(hours=5), published=dict(base=43, esc=41, settle=16), proposed=dict(base=40, esc=44, settle=16))))
     fresh = lambda at: (tmp_path / 'feed.json').write_text(json.dumps(dict(lastSuccessfulCheck=risk.iso(at))))
     fresh(NOW + timedelta(hours=6))
@@ -647,7 +655,7 @@ def test_every_review_is_done_again_once_when_the_method_changes(tmp_path, monke
     doc["cols"]["scenarios"] = [["iran", {**scenario_set(), "assessedAt": risk.iso(NOW), "stateRefs": [], "textAssessedAt": risk.iso(NOW),
                                           "textMethod": risk.ANALYSIS_METHOD}]]
     path.write_text(json.dumps(doc))
-    shadow = lambda made: (tmp_path / 'scenario-shadow.json').write_text(json.dumps(scenario_review(made=made)))
+    shadow = lambda made: (tmp_path / 'scenario-shadow.json').write_text(json.dumps(review_from_fixture(made=made)))
     odds = lambda: dict(json.loads(path.read_text())["cols"]["scenarios"])["iran"]["cases"][0]["prob"]
     before = odds()
     shadow(NOW - timedelta(hours=1))                                   # made before the odds on show
@@ -806,3 +814,105 @@ def test_profile_budget_protects_all_channels_after_eligibility():
     rows = risk.country_reports(feed, archive, NOW, set())["AE"]
     assert [r["id"] for r in rows] == list(range(1, 13))
     assert [r["url"] for r in rows] == [f"https://example.com/{n}" for n in [*range(9), 14, 15, 16]]
+
+
+def test_signpost_direction_update_keeps_original_source_and_dated_review():
+    scenario = scenario_set()
+    sign = scenario["cases"][0]["signposts"][0]
+    sign.update(url="https://example.org/original", status="seen", direction="weakens")
+    review = scenario_review()
+    post = review["sets"]["iran"]["signposts"][0]
+    post.update(published="seen", priorDirection="weakens")
+    out = risk.scenarios([["iran", scenario]], review, NOW)
+    changed = out[0][1]["cases"][0]["signposts"][0]
+    assert changed["direction"] == "supports" and changed["url"] == sign["url"]
+    assert changed["statusEvidence"] == {"reviewedAt": review["generatedAt"], "refs": post["refs"]}
+    apply_holds({"cols": {"scenarios": out}}, {post["refs"][0]["url"]})
+    assert out[0][1]["cases"][0]["signposts"] == []
+
+
+@pytest.mark.parametrize("bad", [{"case": "other"}, {"n": True}, {"text": "New statement"}, {"published": "seen"},
+                                 {"priorDirection": "weakens"}, {"direction": "unsupported"}, {"proposed": "false"},
+                                 {"refs": []}, {"refs": [{"url": "javascript:alert(1)"}]}])
+def test_invalid_or_reordered_sign_does_not_change_the_original(bad):
+    review = scenario_review()
+    review["sets"]["iran"]["signposts"][0].update(bad)
+    out = risk.scenarios([["iran", scenario_set()]], review, NOW)
+    assert out[0][1]["cases"][0]["signposts"][0] == {"text": "Talks", "status": "watch"}
+
+
+def test_duplicate_or_replayed_sign_updates_are_ignored():
+    review = scenario_review()
+    posts = review["sets"]["iran"]["signposts"]
+    posts.append(dict(posts[0], proposed="absent"))
+    for ordered in (posts[:], posts[::-1]):
+        review["sets"]["iran"]["signposts"] = ordered
+        out = risk.scenarios([["iran", scenario_set()]], review, NOW)
+        assert out[0][1]["cases"][0]["signposts"][0]["status"] == "watch"
+    existing = scenario_set()
+    sign = existing["cases"][0]["signposts"][0]
+    sign["statusEvidence"] = {"reviewedAt": risk.iso(NOW), "refs": []}
+    review["sets"]["iran"]["signposts"] = posts[:1]
+    out = risk.scenarios([["iran", existing]], review, NOW)
+    assert out[0][1]["cases"][0]["signposts"][0] == sign
+
+
+@pytest.mark.parametrize("prob", [(30, 54, 16), (47, 52, True), (48, 36.0, 16),
+                                  (48, "36", 16), (48, 36, 15), (61, 40, -1)])
+def test_adoption_rechecks_probability_limits(prob):
+    review = scenario_review(proposed=dict(zip(("base", "esc", "settle"), prob)))
+    with pytest.raises(risk.DraftError):
+        risk.scenarios([["iran", scenario_set()]], review, NOW)
+
+
+def test_publication_rechecks_the_actual_pool_and_case_support():
+    scenario = scenario_set(method="", resolution={"date": "2027-02-28"})
+    review = scenario_review()
+    result = review["sets"]["iran"]
+    result["rules"] = scenario["resolution"]
+    result["cases"]["base"] = dict(result["cases"]["esc"])
+    ref = result["cases"]["base"]["refs"][0]
+    report = dict(ref, id=1, label="", origin="Reuters", note="Strikes spread to Basra.")
+    rows = [["iran", scenario]]
+    assert risk.scenarios(rows, review, NOW, {"iran": [report]})[0][1]["cases"][0]["prob"] == 43
+    for forged in ({"title": "Other"}, {"grade": "A1"}, {"url": "https://example.com/new"}, {"publisher": "AP"}):
+        with pytest.raises(risk.DraftError):
+            risk.scenarios(rows, review, NOW, {"iran": [{**report, **forged}]})
+    result["cases"]["base"]["note"] = "Strikes killed 984 people."
+    with pytest.raises(risk.DraftError):
+        risk.scenarios(rows, review, NOW, {"iran": [report]})
+
+
+@pytest.mark.parametrize("bad", [{"label": "state"}, {"grade": "C3"}, {"label": "estimate"},
+                                 {"publisher": "IMF PortWatch"}, {"url": "http://example.com"},
+                                 {"publishedAt": risk.iso(NOW)}])
+def test_publication_rejects_unverified_material_moves(bad):
+    review = scenario_review(proposed={"base": 40, "esc": 44, "settle": 16})
+    cases = review["sets"]["iran"]["cases"]
+    cases["base"] = dict(cases["esc"])
+    cases["base"]["refs"][0].update(bad)
+    with pytest.raises(risk.DraftError):
+        risk.scenarios([["iran", scenario_set()]], review, NOW)
+
+def test_undated_scenarios_cannot_bypass_report_pool_or_replay_a_review():
+    review = scenario_review()
+    with pytest.raises(risk.DraftError):
+        risk.scenarios([["iran", scenario_set()]], review, NOW, {})
+    with pytest.raises(risk.DraftError):
+        risk.scenarios([["iran", scenario_set(assessedAt=review["generatedAt"])]], review, NOW)
+    with pytest.raises(risk.DraftError):
+        risk.scenarios([["iran", scenario_set()]], dict(review, method=True), NOW)
+
+
+def test_review_missing_prior_direction_cannot_replace_a_known_direction():
+    scenario = scenario_set()
+    sign = scenario["cases"][0]["signposts"][0]
+    sign["direction"] = "weakens"
+    result = risk.scenarios([["iran", scenario]], scenario_review(), NOW)
+    assert result[0][1]["cases"][0]["signposts"][0] == sign
+
+def test_no_uncited_small_move_on_undated_set():
+    review = scenario_review(proposed={"base": 45, "esc": 39, "settle": 16})
+    review["sets"]["iran"].update(cases={}, signposts=[], state={})
+    with pytest.raises(risk.DraftError):
+        risk.scenarios([["iran", scenario_set()]], review, NOW, {})
