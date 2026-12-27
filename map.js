@@ -730,16 +730,13 @@
     type:"Feature", geometry:{type:"Point", coordinates:[lon, lat]}, properties:{id:layer + name, title:name, note, link:link || "", layer, color}}))});
   // Aircraft are current positions, so the time window does not apply to them.
   const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft, ...data.outages];
-  const COUNTRY_THEATRE = {Iran:"iran", Iraq:"iraq", Israel:"levant", Palestine:"levant", Lebanon:"lebanon", Syria:"levant", Yemen:"redsea", Sudan:"sudan",
-    Libya:"libya", Egypt:"nile", Turkey:"turkey", "Saudi Arabia":"gulf", UAE:"gulf", Qatar:"gulf", Kuwait:"gulf", Bahrain:"gulf", Oman:"gulf"};
   /** Today's headlines that have a place, in the order and with the numbers of the list beside the map. */
   function storyPins() {
     return (window.menaTodayStories || []).flatMap((story, i) => {
       const item = data.wire.find(entry => entry.eventIds?.has(story.id));
-      // A headline that only names a country is pinned there only when the story belongs to that country's theatre: "Gulf
-      // markets fall on Iran risks" is not an event in Iran. A named town, port or site, or an official position, is enough.
-      const home = item?.approx ? COUNTRY_THEATRE[item.where] === story.theatre : true;
-      return item?.pt && home ? [{...story, n:i + 1, item, pt:item.pt}] : [];
+      // Only a named town, port or site, or an official position, earns a pin. A headline that just names a country
+      // ("Gulf markets fall on Iran risks") does not say where anything happened.
+      return item?.pt && !item.approx ? [{...story, n:i + 1, item, pt:item.pt}] : [];
     });
   }
   /** Pins in the same place stand side by side. Returns each with its point on the drawing. */
@@ -748,7 +745,7 @@
     for (const pin of storyPins()) {
       const [x, y] = project(pin.pt);
       let shift = 0;
-      while (placed.some(p => Math.abs(p.x + p.shift - x - shift) < gap && Math.abs(p.y - y) < gap)) shift += gap;
+      for (let hit; (hit = placed.find(p => Math.abs(p.x + p.shift - x - shift) < gap - .5 && Math.abs(p.y - y) < gap));) shift = hit.x + hit.shift + gap - x;   // just clear, no further
       placed.push({...pin, x, y, shift});
     }
     return placed;
@@ -775,7 +772,8 @@
       marker.setLngLat(pin.pt).setOffset([pin.shift, 0]);
     }
     // A headline carries its number only when the map shows it.
-    const shown = new Set((mapReady ? pins : storyPins()).map(pin => pin.id));
+    const box = $("mapCanvas"), seen = pin => !mapReady || pin.x >= 0 && pin.y >= 0 && pin.x <= box.clientWidth && pin.y <= box.clientHeight;
+    const shown = new Set((mapReady ? pins.filter(seen) : storyPins()).map(pin => pin.id));
     if (compact()) document.querySelectorAll("#g60List .g60-dev").forEach(row => row.classList.toggle("has-pin", shown.has(row.dataset.eventId)));
   }
   document.addEventListener("mena:today-map", () => { if (compact()) render(); });
@@ -783,6 +781,8 @@
     const id = e.target.closest?.("#g60List .g60-dev")?.dataset.eventId;
     if (id) document.querySelectorAll(`#overviewMapMount [data-story="${CSS.escape(id)}"]`).forEach(pin => pin.classList.toggle("is-on", type === "mouseover" || type === "focusin"));
   });
+  // Today keeps the critical shading in every view, as its key says; the full map follows its own layer list.
+  const riskOn = () => compact() || state.layers.has("risk");
   function visibleWire() {
     // The small Today map shows severity 3 and up, so it carries consequences rather than every headline.
     const eligible = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i) && (!compact() || !i.severity || i.severity >= 3));
@@ -1124,6 +1124,9 @@
     popupOpener = opener || (focus ? document.activeElement : null);
     const p = popup = new maplibregl.Popup({maxWidth:"320px", className:"mp-popup" + (cluster ? " mp-cluster" : ""), focusAfterOpen:focus}).setLngLat(lngLat).setHTML(html).addTo(map);
     const el = p.getElement();
+    // The TV player sits over the corner of Today's map: slide the map so the pop-up is clear of it.
+    const player = compact() && !$("mapTv").hidden && wideToday() ? $("mapTv").getBoundingClientRect() : null, at = el?.getBoundingClientRect();
+    if (player && at && at.right > player.left && at.bottom > player.top) map.panBy([at.right - player.left + 12, 0], {duration:durationFor(300)});
     el?.setAttribute("role", "dialog");
     el?.setAttribute("aria-label", label || "Map details");
     if (cluster) {
@@ -1180,6 +1183,10 @@
       return {name,lon,lat,theatre,x,y};
     }).filter(p=>p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height);
     const placed=[];
+    // The open TV player, in the units of this drawing (the drawn map scales to its frame; the live one does not).
+    const tv=compact()&&$("mapTv"),frame=$("overviewMapMount").getBoundingClientRect(),r=tv&&!tv.hidden&&wideToday()?tv.getBoundingClientRect():null;
+    const k=r?Math.min(frame.width/width,frame.height/height)||1:1,ox=r?(frame.width-width*k)/2:0,oy=r?(frame.height-height*k)/2:0;
+    const player=r?{left:(r.left-frame.left-ox)/k,top:(r.top-frame.top-oy)/k}:null;
     for(const point of points){
       const {name,x,y}=point;
       const ships=shipShare(name);
@@ -1191,6 +1198,7 @@
           const left=Math.max(4,Math.min(width-w-4,x-w*anchor));
           if(placed.some(r=>left<r.left+r.w+4&&left+w+4>r.left&&top<r.top+r.h+4&&top+h+4>r.top))continue;
           if(points.some(p=>p.x>left-6&&p.x<left+w+6&&p.y>top-6&&p.y<top+h+6))continue;
+          if(player&&left+w>player.left-4&&top+h>player.top-4)continue;
           if(compact()&&wideToday()&&left<136&&top<60)continue;   // nor under the Map options button
           const hits=clusters.filter(c=>c.x>left-c.radius&&c.x<left+w+c.radius&&c.y>top-c.radius&&c.y<top+h+c.radius).length;
           options.push({...point,ships,left,top,w,h,hits});
@@ -1233,8 +1241,9 @@
       const tag=marker.getElement(),text=name+(ships?"|"+ships.text:"");
       if(tag.dataset.text!==text){
         tag.dataset.text=text;tag.textContent=name;
-        if(ships)tag.append(Object.assign(document.createElement("small"),{textContent:ships.text,className:ships.low?"is-low":""}));
-        tag.setAttribute("aria-label",name+" context"+(ships?", ships at "+ships.text:""));
+        if(ships)tag.append(" ",Object.assign(document.createElement("small"),{textContent:ships.text,className:ships.low?"is-low":""}));
+        tag.setAttribute("aria-label",name+(ships?" "+ships.text+", "+ships.basis+", ":" ")+"context");
+        tag.title=ships?ships.text+" · "+ships.basis:"";
       }
       tag.classList.toggle("above",top<y);
       tag.style.setProperty("--pin",x-left-w/2+"px");
@@ -1273,7 +1282,7 @@
     const skip = compact() ? ' tabindex="-1"' : "";
     const countries = data.geo.map(country=>{
       const score = data.scores?.[country.n];
-      const risk = score && state.layers.has("risk") ? score.band-1 : -1;
+      const risk = score && riskOn() ? score.band-1 : -1;
       if (!outlines.paths.has(country)) outlines.paths.set(country, {
         path:country.p.flatMap(poly=>poly.filter(ring=>ring.length>2).map(ring=>"M"+points(ring)+"Z")).join(""),
         seen:country.p.some(poly=>poly.some(ring=>ring.some(pt=>inside(project(pt)))))});
@@ -1332,10 +1341,10 @@
     // A finger cannot tell a strait's point from a counted circle over it, so there the circle wins. The strait's name stays a link.
     const giveWay=(x,y)=>groups.some(({at:[a,b]})=>Math.hypot(a-x,b-y)<12*px+5)?' pointer-events="none"':"";
     const corridors=crossings.map(({name,theatre,ships,x,y,left,top,w,h})=>
-      `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context${ships?", ships at "+esc(ships.text):""}" class="crossing-tag">
+      `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name+(ships?" "+ships.text+", "+ships.basis+", ":" ")+"context")}" class="crossing-tag">
         <g${giveWay(x,y)}><path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/></g>
         <rect x="${left}" y="${top}" width="${w}" height="${h}" rx="4"/>
-        <text x="${left+w/2}" y="${top+h*(ships?.3:.5)}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text>${ships?`<text class="${ships.low?"is-low":""}" x="${left+w/2}" y="${top+h*.72}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(ships.text)}</text>`:""}</a>`
+        <text x="${left+w/2}" y="${top+h*(ships?.3:.5)}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text>${ships?` <text class="${ships.low?"is-low":""}" x="${left+w/2}" y="${top+h*.72}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(ships.text)}</text>`:""}</a>`
     ).join("");
     const lineRows = [
       ["pipelines",D.pipelines.map(([name,,coords])=>({name,lines:[coords]}))],
@@ -1366,7 +1375,7 @@
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
       const reach = phone() ? `<circle class="map-reach" cx="${x}" cy="${y}" style="r:${12*px}px;stroke:none;fill:transparent"/>` : "";
-      const marker = `${ring}${reach}<circle cx="${x}" cy="${y}" r="${phone() ? 4*px : item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
+      const marker = `${ring}${reach}<circle cx="${x}" cy="${y}" r="${phone() ? 4*px : item.event?5:2.8}" fill="${compact() && item.layer.startsWith("w-") ? "#8fa3b0" : color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
       return url ? `<a href="${esc(url)}"${skip}${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
     const counts = groups.map(({item, at:[x,y], n})=>`<g class="fallback-group" data-map-group="${item.pt.join()}">
@@ -1431,7 +1440,7 @@
     }))});
     if (data.cables) map.getSource("cables")?.setData(data.cables);
     const vis = (ids, on) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
-    vis(["risk-fill", "risk-line"], state.layers.has("risk"));
+    vis(["risk-fill", "risk-line"], riskOn());
     for (const id of ["chokepoints", "energy", "bases", "nuclear", "pipelines", "cables"]) vis([id], state.layers.has(id));
     tone();
     focusStory();
@@ -1455,7 +1464,7 @@
       paint("wire-count", "text-halo-color", quiet && !dark ? "rgba(255,255,255,0.8)" : "rgba(0,0,0,0.65)");
       Object.assign(tone, {quiet, map, style:map.getLayer("risk-top")});
     }
-    map.setLayoutProperty("risk-top", "visibility", quiet && state.layers.has("risk") ? "visible" : "none");
+    map.setLayoutProperty("risk-top", "visibility", quiet ? "visible" : "none");
   }
   // A map opened from a story (?event=<id>) keeps the view the link set and opens that story's pin once the wire has loaded.
   function focusStory() {
@@ -1687,6 +1696,11 @@
     if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = stories</li>`);
     if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);
     key.innerHTML = items.join("");
+    // Views such as Hormuz add marks of their own; the key on the map names them too.
+    const extra = active.filter(l => l[0] !== "risk" && l[0] !== "maritime" && l[0] !== "chokepoints" && l[4] !== "wire");
+    const label = $("mapLabel");
+    label.querySelectorAll(".is-extra").forEach(li => li.remove());
+    label.insertAdjacentHTML("beforeend", extra.map(([, , text, color, kind]) => `<li class="is-extra"><i class="${kind === "line" ? "k-line" : "k-dot"}" style="--c:${color}"></i>${esc(text.replace(/ \(.*$/, ""))}</li>`).join(""));
   }
   function renderLegend() {
     const body = $("mapLegendBody");
@@ -1987,6 +2001,7 @@
     addLayers();
     bindEvents();
     mapReady = true;
+    map.on("moveend",syncStories);
     map.on("moveend",syncCrossings);
     map.on("resize",syncCrossings);
     map.on("idle",syncCrossings);

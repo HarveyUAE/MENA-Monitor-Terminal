@@ -388,7 +388,7 @@
     const card = $("watchBroadcastCard"), host = $("mapTv"), opener = $("mapTvOpen");
     if (!card || !host || open === !!dockHome) return;
     if (open) {
-      dockHome = { mark: document.createComment("Live TV"), hidden: card.hidden };
+      dockHome = { mark: Object.assign(document.createElement("p"), { className: "card empty", textContent: "Live TV is open on the map." }), hidden: card.hidden };
       card.before(dockHome.mark);
       host.append(card);
       card.hidden = false;
@@ -402,11 +402,13 @@
     opener.setAttribute("aria-expanded", String(open));
     if (remember) try { localStorage.setItem(DOCK_KEY, open ? "1" : "0"); } catch (e) { /* private window */ }
     if (open && card.dataset.tvReady) { cardNear = true; renderCardStage(); }
+    document.dispatchEvent(new CustomEvent("mena:today-map"));   // strait labels keep clear of the player
     if (focus) (open ? $("mapTvClose") : opener).focus({ preventScroll: true });
   }
   function reopenDock() {
     let kept = "";
     try { kept = localStorage.getItem(DOCK_KEY); } catch (e) { /* private window */ }
+    if (/^#overview\/live-tv/.test(location.hash)) return;   // that link leads to the card itself
     if (kept === "1" && matchMedia("(min-width: 1024px)").matches && !navigator.connection?.saveData) dockTv(true, { remember: false, focus: false });
   }
   function headlineLink(x) {
@@ -746,6 +748,7 @@
   function init() {
     injectCss();
     loadPrefs();
+    $("mapTv")?.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); dockTv(false); } });
     const pressed = document.querySelector("[data-watch-scope][aria-pressed='true']");
     if (pressed) st.scope = SCOPES[pressed.dataset.watchScope] ? pressed.dataset.watchScope : "all";
     document.addEventListener("click", onClick);
