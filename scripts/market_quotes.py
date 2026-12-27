@@ -153,13 +153,29 @@ def bars(chart):
             yield stamp, close
 
 
+def matches_instrument(meta, symbol, currency):
+    """Yahoo can spell TRY=X as USDTRY=X. Never accept the reverse pair or infer currency."""
+    if meta.get("currency") != currency or not currency:
+        return False
+    if not symbol.endswith("=X"):
+        return meta.get("symbol") == symbol
+    if currency not in ("EGP", "TRY", "ILS") or symbol != LIVE[currency][0]:
+        return False
+    exact = meta.get("symbol") == symbol
+    if not exact and meta.get("symbol") != "USD" + symbol:
+        return False
+    fields = {"shortName": f"USD/{currency}", "instrumentType": "CURRENCY", "exchangeName": "CCY"}
+    # Older exact-symbol charts may omit these fields. An alias must supply all three.
+    return all((exact and key not in meta) or meta.get(key) == value for key, value in fields.items())
+
+
 def parse(payload, key, now, symbol=None, contract=""):
     expected, currency, factor = LIVE[key]
     symbol = symbol or expected
     chart = chart_result(payload)
     meta = chart["meta"]
     price, stamp = meta["regularMarketPrice"], meta["regularMarketTime"]
-    if (meta["symbol"] != symbol or meta["currency"] != currency
+    if ((expected.endswith("=X") and symbol != expected) or not matches_instrument(meta, symbol, currency)
             or not positive(stamp) or stamp > now):
         raise ValueError("Invalid quote")
     change = meta.get("regularMarketChangePercent")
@@ -214,7 +230,7 @@ def daily_history(symbol, currency, factor, today, verify_usd=None):
                and "currency" in meta and meta["currency"] is None and meta.get("exchangeName") == "NYM"
                and meta.get("instrumentType") == "ALTSYMBOL" and meta.get("isCMEFuture") is True
                and verify_usd is not None)
-    if meta["symbol"] != symbol or not currency or (meta.get("currency") != currency and not alt_usd):
+    if not matches_instrument(meta, symbol, currency) and not (alt_usd and meta.get("symbol") == symbol):
         raise ValueError("Unexpected instrument")
     # A currency bar starts at midnight in London, which is the evening before in UTC during British Summer Time.
     zone = ZoneInfo(chart["meta"].get("exchangeTimezoneName") or "UTC") if symbol.endswith("=X") else timezone.utc
