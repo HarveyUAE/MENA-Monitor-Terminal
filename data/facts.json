@@ -1,48 +1,8 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T03:30:48Z",
+ "generatedAt": "2026-12-27T07:30:38Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
-  {
-   "id": "9c6a32e2",
-   "theatre": "iraq",
-   "topic": "Basra oil exports halted",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, Iraq halted oil exports after drone attacks targeted three tankers near Basra port, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2026-12-23T19:50:40Z",
-   "refs": [
-    {
-     "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
-     "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-23T19:50:40Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "9b2aeeef",
-   "theatre": "levant",
-   "topic": "Gaza aid blockade",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T16:30:43Z",
-   "now": "On 22 December, the UN said Israel had not lifted the aid blockade on Gaza, The Guardian reported.",
-   "before": "",
-   "changedAt": "2026-12-22T18:01:51Z",
-   "refs": [
-    {
-     "title": "Israel has not lifted Gaza aid blockade, says UN, as fifth child dies of hypothermia",
-     "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
-     "publisher": "The Guardian",
-     "publishedAt": "2026-12-22T18:01:51Z",
-     "grade": "B3"
-    }
-   ]
-  },
   {
    "id": "a9f2f73c",
    "theatre": "sudan",
@@ -50,7 +10,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, UN agencies said the escalation in Sudan had displaced 380,000 people. Fighting in Darfur, Kordofan and Blue Nile was cutting communities off from aid, UN News reported.",
+   "now": "On 23 December, UN agencies said escalation in Sudan had displaced 380,000 people. Fighting in Darfur, Kordofan and Blue Nile was cutting communities off from aid, UN News reported.",
    "before": "",
    "changedAt": "2026-12-23T12:00:00Z",
    "refs": [
@@ -70,7 +30,7 @@
    "status": "claimed",
    "firm": true,
    "since": "2026-12-27T03:30:48Z",
-   "now": "On 26 December, Sudan called what it said was Ethiopian aggression through the RSF a ‘declaration of war’, Al Jazeera reported.",
+   "now": "By 26 December, Sudan had called what it said was Ethiopian aggression through the RSF a ‘declaration of war’, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-26T07:55:15Z",
    "refs": [
@@ -84,13 +44,40 @@
    ]
   },
   {
+   "id": "9c6a32e2",
+   "theatre": "iraq",
+   "topic": "Basra oil exports halted",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-24T12:20:51Z",
+   "now": "On 23 December, Iraq halted oil exports after drone attacks targeted three tankers near Basra port, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2026-12-23T19:50:40Z",
+   "refs": [
+    {
+     "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+     "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-23T19:50:40Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Three oil tankers attacked off Iraq's Basra port",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0x0bDNGN3hSY0Z4YlY4TmYxNUc5MUwxbXFDbTNscFF2RURyai1TQjg1WXhYdDdGQnJvenJZcmh6Z3hHUUViMG9Zdm9aTF9zQzNObWRRZjZTYjV2WWZlcllXbnFDX1BGc2ZoMVk3Qk1DLXZqLUVERG4wZGlvOVJHY2hGS0lSd1F0bzh4SHYxV3E3UWtPaE5UclJVdUVPQQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-23T18:49:10Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "00788876",
    "theatre": "hormuz",
    "topic": "Hormuz mine dispute",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-26T17:30:54Z",
-   "now": "On 23 December, Iran's Revolutionary Guards said two tankers had hit mines and caught fire in Hormuz. On 25 December, the US said Iran was lying about tankers hitting mines there, Al Jazeera reported.",
+   "now": "On 23 December, Iran's Revolutionary Guards said two tankers caught fire after hitting mines in Hormuz. On 25 December, the US said Iran was lying about tankers hitting mines there, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-25T00:00:00Z",
    "refs": [
@@ -111,73 +98,6 @@
    ]
   },
   {
-   "id": "d6139e5a",
-   "theatre": "hormuz",
-   "topic": "Iran reports tanker fire",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-26T17:30:54Z",
-   "now": "On 26 December, Iran's navy said an oil tanker had caught fire after hitting a naval mine in the Strait of Hormuz, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2026-12-26T16:55:29Z",
-   "refs": [
-    {
-     "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-26T16:55:29Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "7db672da",
-   "theatre": "lebanon",
-   "topic": "Hezbollah commander targeted",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-27T03:30:48Z",
-   "now": "On 26 December, Israel struck in Mount Lebanon near Beirut, targeting a senior Hezbollah military commander, the Israeli military said, according to Gulf News and the BBC.",
-   "before": "",
-   "changedAt": "2026-12-27T02:53:29Z",
-   "refs": [
-    {
-     "title": "Hezbollah's top military commander targeted in air strike, Israel says",
-     "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o",
-     "publisher": "BBC News",
-     "publishedAt": "2026-12-27T00:38:41Z",
-     "grade": "B2"
-    },
-    {
-     "title": "Israel strikes Hezbollah chief of staff near Beirut in latest attack",
-     "url": "https://gulfnews.com/world/mena/israel-strikes-hezbollah-chief-of-staff-near-beirut-in-latest-attack-1.500797088",
-     "publisher": "Gulf News",
-     "publishedAt": "2026-12-27T02:53:29Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "e0bec660",
-   "theatre": "levant",
-   "topic": "Israel prime minister",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-27T03:30:48Z",
-   "now": "As of 27 December, Gadi Eisenkot was Israel's prime minister, having taken office earlier in December, the BBC reported.",
-   "before": "",
-   "changedAt": "2026-12-27T00:38:41Z",
-   "refs": [
-    {
-     "title": "Hezbollah's top military commander targeted in air strike, Israel says",
-     "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o",
-     "publisher": "BBC News",
-     "publishedAt": "2026-12-27T00:38:41Z",
-     "grade": "B2"
-    }
-   ]
-  },
-  {
    "id": "58287a5e",
    "theatre": "hormuz",
    "topic": "Gulf of Oman tug",
@@ -185,7 +105,7 @@
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
    "now": "On 24 December, UKMTO corrected its account of a Gulf of Oman incident: a tug attached to a tanker was hit, not the tanker.",
-   "before": "UKMTO had previously reported that the tanker was struck.",
+   "before": "The tanker had initially been reported struck.",
    "changedAt": "2026-12-24T09:56:38Z",
    "refs": [
     {
@@ -218,6 +138,46 @@
    ]
   },
   {
+   "id": "9b2aeeef",
+   "theatre": "levant",
+   "topic": "Gaza aid blockade",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-24T16:30:43Z",
+   "now": "On 22 December, the UN said Israel had not lifted the aid blockade on Gaza, The Guardian reported.",
+   "before": "",
+   "changedAt": "2026-12-22T18:01:51Z",
+   "refs": [
+    {
+     "title": "Israel has not lifted Gaza aid blockade, says UN, as fifth child dies of hypothermia",
+     "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
+     "publisher": "The Guardian",
+     "publishedAt": "2026-12-22T18:01:51Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "d6139e5a",
+   "theatre": "hormuz",
+   "topic": "Iran reports tanker fire",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-26T17:30:54Z",
+   "now": "On 26 December, Iran's navy said an oil tanker had caught fire after hitting a naval mine in the Strait of Hormuz, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2026-12-26T16:55:29Z",
+   "refs": [
+    {
+     "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-26T16:55:29Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "9710356b",
    "theatre": "gulf",
    "topic": "Riyadh missile debris",
@@ -238,13 +198,47 @@
    ]
   },
   {
+   "id": "e83f72bc",
+   "theatre": "lebanon",
+   "topic": "Beirut blockade suspended",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-27T07:30:38Z",
+   "now": "On 27 December, Hezbollah suspended its blockade of the road to Beirut's airport, Asharq Al-Awsat reported.",
+   "before": "Supporters blocked airport roads on 26 December after a Christmas pause in protests.",
+   "changedAt": "2026-12-27T05:57:42Z",
+   "refs": [
+    {
+     "title": "Hezbollah Suspends Beirut Airport Road Blockade after Senior Commander Killed",
+     "url": "https://english.aawsat.com/node/5357266",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-27T05:57:42Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh anti-govt protests",
+     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-keep-beirut-airport-roads-blockade-fresh-anti-govt-protests",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T20:30:23Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Kuwaiti air defences thwart drone attacks; Hezbollah pause protests for Christmas",
+     "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
+     "publisher": "Khaleej Times",
+     "publishedAt": "2026-12-24T03:25:51Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "176e65c5",
    "theatre": "redsea",
    "topic": "Ras Isa port strike",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T23:30:37Z",
-   "now": "An airstrike hit Yemen's Ras Isa fuel port on 25 December, Al Jazeera reported. Yemeni government military sources said a vessel was struck; the Houthis blamed Saudi Arabia and said two people were killed.",
+   "now": "An airstrike hit Yemen's Ras Isa port on 25 December. The Houthis blamed Saudi Arabia and said two people died; Yemeni government military sources said a vessel was hit, Reuters and the Jerusalem Post reported.",
    "before": "",
    "changedAt": "2026-12-25T20:18:51Z",
    "refs": [
@@ -278,7 +272,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "A strike hit a camp in northern Sanaa on 22 December. A Houthi health official said it killed 17 people, AP reported; the BBC said the Houthis and Yemen's government blamed each other.",
+   "now": "By 22 December, an airstrike had hit a camp in northern Sanaa, killing 17 people according to a Houthi health official, AP reported. The BBC said the Houthis and Yemen's government blamed each other.",
    "before": "",
    "changedAt": "2026-12-22T19:05:00Z",
    "refs": [
@@ -304,11 +298,18 @@
    "topic": "Kuwait drone attacks",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-26T10:30:40Z",
-   "now": "Kuwait's foreign ministry said the 24 December drone attacks on Kuwait were launched from Iraqi territory, Asharq Al-Awsat reported.",
+   "since": "2026-12-27T07:30:38Z",
+   "now": "Kuwait's foreign ministry said the 24 December drone attacks on Kuwait were launched from Iraqi territory, Asharq Al-Awsat reported on 25 December.",
    "before": "",
-   "changedAt": "2026-12-25T17:29:21Z",
+   "changedAt": "2026-12-25T17:48:28Z",
    "refs": [
+    {
+     "title": "Kuwait says Thursday drone attack launched from Iraqi territory",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeHJQY0hUZFdGN1ZwT0xyTm9DQ2o1WDM0V2NFU3ZKMkZBMzE3dkVnNDV6OERfN1BfbURoUU1Ka0w3Z1k2QlpydkFGcnBtcU5XN2pzNFFlbjA3QjlUQTgzakhHQVVoLUFxWm9tbmc4RGd5X2VXVDRwN0pacWpTbklfTnRiNm9SaGJTcjJwZHNxc0ZTY292QjBfYTlGeDdvQTVWbnBTVTVlV216LTZkYUZkT2tvd0dvbmM?oc=5",
+     "publisher": "L'Orient Today (via Google News)",
+     "publishedAt": "2026-12-25T17:48:28Z",
+     "grade": "B3"
+    },
     {
      "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
      "url": "https://english.aawsat.com/node/5356912",
@@ -334,6 +335,26 @@
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdUdhU2ZWYVBfMmlIZ1NxTGgzMkxSZ0dMVnI3MFpSeVhEVUYtMDVXVlY4SUlKcmVLMVhqSmNOMUlMeVBSMVFtd3B5S0Vad2M5dUIzZXRrZEc1clQxUGdkblJUUTZOV0hNejdHb3RWOU5WX3pBN2Yzb0pzaGdxdVo2b3NWVG9sTVMwOVFKQ0VUV09LVkFzRVh6Q3VnZjFLQlYtZnRnNHp4YnBQOUZtaDFjQWhfODh1ckY4UDJYcE5yUGJIMk1XU1VicHhVNy1HUQ?oc=5",
      "publisher": "Reuters (via Google News)",
      "publishedAt": "2026-12-26T00:34:22Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "76fc71da",
+   "theatre": "levant",
+   "topic": "Gaza strike deaths",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-26T23:30:37Z",
+   "now": "By 26 December, Israeli fire had killed at least 10 people in Gaza, AP reported.",
+   "before": "",
+   "changedAt": "2026-12-26T21:19:00Z",
+   "refs": [
+    {
+     "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-26T21:19:00Z",
      "grade": "B3"
     }
    ]
@@ -366,13 +387,73 @@
    ]
   },
   {
+   "id": "e0bec660",
+   "theatre": "levant",
+   "topic": "Israel prime minister",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-27T03:30:48Z",
+   "now": "As of 27 December, Gadi Eisenkot was Israel's prime minister, having taken office earlier in December, the BBC reported.",
+   "before": "",
+   "changedAt": "2026-12-27T06:48:17Z",
+   "refs": [
+    {
+     "title": "Hezbollah's top military commander killed in Israeli air strike",
+     "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o",
+     "publisher": "BBC News",
+     "publishedAt": "2026-12-27T06:48:17Z",
+     "grade": "B2"
+    }
+   ]
+  },
+  {
+   "id": "b8999eaa",
+   "theatre": "libya",
+   "topic": "Tripoli airport reopens",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-26T10:30:40Z",
+   "now": "Libyan authorities reopened Tripoli International Airport on 24 December after 12 years of closure, Reuters reported.",
+   "before": "The airport had been closed for 12 years.",
+   "changedAt": "2026-12-24T23:03:13Z",
+   "refs": [
+    {
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-24T23:03:13Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "2f0722da",
+   "theatre": "turkey",
+   "topic": "Hamas chief protection",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-27T07:30:38Z",
+   "now": "On 26 December, a Palestinian official told the BBC that Turkey had put Hamas chief Khalil al-Hayya under protection over fears of an Israeli assassination plot.",
+   "before": "",
+   "changedAt": "2026-12-26T19:03:59Z",
+   "refs": [
+    {
+     "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+     "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo",
+     "publisher": "BBC News",
+     "publishedAt": "2026-12-26T19:03:59Z",
+     "grade": "B2"
+    }
+   ]
+  },
+  {
    "id": "57ef6f66",
    "theatre": "gulf",
    "topic": "Al Shamal LNG carrier",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T19:30:40Z",
-   "now": "Gulf News reported on 22 December that Qatar's LNG carrier Al Shamal had been hit by an unidentified object in the Arabian Gulf. Reuters reported on 23 December that operator Nakilat was assessing damage.",
+   "now": "By 22 December, Qatar's LNG carrier Al Shamal had been hit by an unidentified object in the Arabian Gulf, Gulf News reported. Reuters reported on 23 December that operator Nakilat was assessing damage.",
    "before": "",
    "changedAt": "2026-12-23T10:55:07Z",
    "refs": [
@@ -399,7 +480,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T14:30:37Z",
-   "now": "By 20 December, two tankers had been hit off Iraq, Bloomberg reported. Attacks there therefore preceded the 23 December incident near Basra.",
+   "now": "By 20 December, two tankers had been hit off Iraq, Bloomberg reported. Attacks off Iraq therefore preceded the 23 December strikes near Basra.",
    "before": "",
    "changedAt": "2026-12-23T19:50:40Z",
    "refs": [
@@ -440,53 +521,6 @@
    ]
   },
   {
-   "id": "e83f72bc",
-   "theatre": "lebanon",
-   "topic": "Beirut protests resume",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T23:30:37Z",
-   "now": "Hezbollah supporters blocked roads to Beirut's airport on 26 December, Al-Monitor reported, after protests paused for Christmas.",
-   "before": "Hezbollah had paused protests for Christmas.",
-   "changedAt": "2026-12-26T20:30:23Z",
-   "refs": [
-    {
-     "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh anti-govt protests",
-     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-keep-beirut-airport-roads-blockade-fresh-anti-govt-protests",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-26T20:30:23Z",
-     "grade": "B3"
-    },
-    {
-     "title": "Kuwaiti air defences thwart drone attacks; Hezbollah pause protests for Christmas",
-     "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-24T03:25:51Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b8999eaa",
-   "theatre": "libya",
-   "topic": "Tripoli airport reopens",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T10:30:40Z",
-   "now": "Libyan authorities reopened Tripoli International Airport on 24 December after 12 years of closure, Reuters reported.",
-   "before": "The airport had been closed for 12 years.",
-   "changedAt": "2026-12-24T23:03:13Z",
-   "refs": [
-    {
-     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-24T23:03:13Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
    "id": "29f08e6a",
    "theatre": "libya",
    "topic": "Teachers' strike ends",
@@ -502,26 +536,6 @@
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQODJ3MEVfa2l1enlrU2JWTUh5Nmx0Sldha1UtOVNsOW9BcFp6QkxJUUQyU3RlRFdOazRKZnh6YXJTcWVnSGRkT0pBWHF1VnVoclhHSS1XOFg3MUFJODNRQTNRSU1Dd0pkVDVrOHZwMWtaQnVuZDVsQjFKX1B2cW5GNTEyZkNoSV9DSzd5XzVKVVNSSHgtekV3bVowcTJIQjdLRlE?oc=5",
      "publisher": "Arab News (via Google News)",
      "publishedAt": "2026-12-20T20:01:53Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "76fc71da",
-   "theatre": "levant",
-   "topic": "Gaza strike deaths",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T23:30:37Z",
-   "now": "AP reported on 26 December that Israeli fire had killed at least 10 people in Gaza.",
-   "before": "",
-   "changedAt": "2026-12-26T21:19:00Z",
-   "refs": [
-    {
-     "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-26T21:19:00Z",
      "grade": "B3"
     }
    ]
