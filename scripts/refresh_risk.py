@@ -61,7 +61,7 @@ def source(row):
     return {k: row[k] for k in ("title", "url", "publisher", "publishedAt")}
 
 
-SCORE_SELECTION = "country-diverse-v1"
+SCORE_SELECTION = "country-diverse-v2"
 SCORE_LIMIT = 12
 DRAFT_AGE = timedelta(hours=6)
 # These terms are retrieval hints and a conservative topic check for moves.
@@ -92,7 +92,7 @@ def export_state(row):
     return "interruption" if re.search(r"halt|stop|suspend|disrupt|shut", title) else ""
 
 
-def score_reports(feed, archive, now, holds, selection):
+def score_reports(feed, archive, now, holds, selection, *, assessed_at=None):
     """Choose score inputs separately from profile coverage, independent of feed ordering."""
     blocked = {key for e in feed.get("events", []) if e.get("digestEligible") is False
                for key in (e.get("key"), e.get("eventId")) if key}
@@ -136,11 +136,11 @@ def score_reports(feed, archive, now, holds, selection):
             if seen.isdisjoint(keys):
                 eligible.append(item)
                 seen.update(keys)
-        groups[country], selection[country] = select_score_reports(eligible, now)
+        groups[country], selection[country] = select_score_reports(eligible, now, country, assessed_at)
     return groups
 
 
-def select_score_reports(eligible, now):
+def select_score_reports(eligible, now, country=None, assessed_at=None):
     """Protect up to three recent severe events, then direct records and distinct risk channels."""
     selected, covered, origins = [], set(), {}
     recent = iso(now - timedelta(hours=48))
@@ -180,6 +180,11 @@ def select_score_reports(eligible, now):
             take([r for r in remaining if topic in r["topics"]])
     while remaining and len(selected) < SCORE_LIMIT:
         take(remaining)
+    cutoff = parse_time(assessed_at) if isinstance(assessed_at, str) and "T" in assessed_at else None
+    if remaining and country in COUNTRIES and cutoff and cutoff < now:
+        selected = improve_score_coverage(selected, remaining, country, cutoff)
+        origins = {row["origin"].casefold() for row in selected}
+        covered = {t for row in selected for t in row["topics"]}
     return selected, dict(method=SCORE_SELECTION, asOf=iso(now), eligible=len(eligible), selected=len(selected),
                           omitted=len(remaining), origins=len(origins), official=sum(r["official"] for r in selected),
                           recentSevere=sum(severe(r) for r in selected), topics=sorted(covered))
@@ -200,9 +205,9 @@ def profile_export_state(title):
     return "interruption" if CLOSURE.search(title) or re.search(r"\bdisrupt\w*", title, re.I) else ""
 
 
-def country_reports(feed, archive, now, holds, selection=None):
+def country_reports(feed, archive, now, holds, selection=None, *, assessed_at=None):
     if selection is not None:
-        return score_reports(feed, archive, now, holds, selection)
+        return score_reports(feed, archive, now, holds, selection, assessed_at=assessed_at)
     groups = {key: [] for key in COUNTRIES}
     seen = {key: set() for key in COUNTRIES}
     blocked = {key for event in feed.get("events", []) if event.get("digestEligible") is False
@@ -327,6 +332,64 @@ def dimension_match(dim, row, reason, country):
         return False
     terms = SCORE_TERMS[dim]
     return bool(terms.search(text) and terms.search(reason))
+
+
+# Selection only. A title naming an official or a general discussion of the
+# economy is too weak to displace another report. A plan remains a plan.
+PRIORITY_TITLE = {
+    "political": r"elections?|cabinet reshuffle|resign\w*|parliament|coup|protests?",
+    "macro": r"central bank|rate (?:cut|rise|hike)|inflation|gdp|unemployment|trade deficit|budget",
+    "energy": r"lng|pipeline\w*|oil|gas|fuel|refiner\w*|opec\w*|blackouts?|power (?:plant|grid)",
+    "security": r"attacks?|strike[s]?|ceasefire|missiles?|clashes|intercept\w*",
+}
+
+
+def improve_score_coverage(selected, remaining, country, cutoff):
+    """Fill gaps since the last assessment only through strictly better coverage."""
+    def matches(row):
+        text = row["title"] + " " + row["note"]
+        return {dim for dim in DIMS if dimension_match(dim, row, text, country)}
+
+    def recent(row):
+        return matched[row["url"]] if parse_time(row["publishedAt"]) > cutoff else set()
+
+    def priority(row):
+        return {dim for dim in recent(row) if SCORE_TERMS[dim].search(row["title"])
+                and (dim not in PRIORITY_TITLE or re.search(
+                    r"\b(?:" + PRIORITY_TITLE[dim] + r")\b", row["title"], re.I))}
+
+    def coverage(rows, key):
+        return set().union(*(key(row) for row in rows))
+
+    def origins(rows):
+        return len({r["origin"].casefold() for r in rows})
+
+    matched = {row["url"]: matches(row) for row in selected + remaining}
+    packet = selected.copy()
+    while True:
+        covered = coverage(packet, recent)
+        all_dims = coverage(packet, lambda r: matched[r["url"]])
+        topics = coverage(packet, lambda r: r["topics"])
+        candidates = []
+        for row in remaining:
+            gain = priority(row) - covered
+            if not gain:
+                continue
+            for i, old in enumerate(packet):
+                if old["severity"] >= 4 or old["official"] or export_state(old):
+                    continue
+                trial = packet.copy()
+                trial[i] = dict(row, id=old["id"])
+                if (origins(trial) < origins(packet) or not covered <= coverage(trial, recent)
+                        or not all_dims <= coverage(trial, lambda r: matched[r["url"]])
+                        or not topics <= coverage(trial, lambda r: r["topics"])):
+                    continue
+                rank = (len(gain), origins(trial), row["official"], row["severity"], row["publishedAt"],
+                        not recent(old), -old["severity"], i)
+                candidates.append((rank, trial))
+        if not candidates:
+            return packet
+        packet = max(candidates, key=lambda entry: entry[0])[1]
 
 
 LIMITED_COUNTRY_NOTE = "Limited new evidence. See the dated basis for each dimension."
@@ -1635,7 +1698,7 @@ def refresh(data, models, now, holds):
                     new = regional(snap, evidence, models, now, store)
             elif kind == "countries":
                 selection = {}
-                reports = country_reports(feed, archive, now, holds, selection)
+                reports = country_reports(feed, archive, now, holds, selection, assessed_at=score.get("asOf"))
                 new = countries(score, reports, models, now, drafts.get(kind), selection)
             elif kind == "profiles":
                 new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
