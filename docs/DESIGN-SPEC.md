@@ -78,6 +78,12 @@ Weights 400, 500, 600. Line heights 1.2 (headings), 1.35 (rows), 1.55 (reading).
 
 Compact is the default. On desktop it sets Today's theatres side by side, uses 24px market rows and drops a panel title that only repeats the selected tab. On the other tabs, long lists run in two columns, short panels are paired, and a market instrument takes one line (`compact-pages.css`). On phones, long sections start closed, long lists start short, and any link or menu that points inside one opens it (`phone-folds.js`). Standard and Reading keep the stacked, roomier layout. Compact removes space and repetition, never information: hidden headings stay available to screen readers.
 
+## Today
+
+One lead a screen. Today opens with a single headline (the day's brief), three stories and one large map; then five measures; then the five highest theatre levels beside the scenarios. Everything else sits in one closed section, "More on today", and a link to anything inside it opens it first.
+
+Country risk uses one five-step scale, `--lv1` to `--lv5`, on the map, its key and the level chips. A first visit shows no unread or alert counts: a count means something the visitor set up or has not seen since last time. Layout: `today-lead.css`.
+
 ## Accessibility
 
 - Text contrast 4.5:1, or 3:1 from 18px and for bold text.

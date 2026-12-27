@@ -1,8 +1,8 @@
-// Today layout smoke: short headline, map and change cards, then markets beside scenarios, a one-line 60-second briefing
-// and four tabs, one open at a time. Theatre headlines do not repeat the ones above them, and the preview map stays out
-// of the tab order. Writes full-page screenshots.
+// Today layout smoke: the lead and three headlines beside one large map, five measures, the five highest theatre levels
+// beside the scenarios, then one closed section that holds the rest, with four tabs, one open at a time. The preview map
+// stays out of the tab order. Writes full-page screenshots.
 // Usage: node tests/today_layout_smoke.mjs [baseUrl] [outDir]
-import {openPanel, openMenu} from './lib/today_panels.mjs';
+import {openPanel, openMenu, openRest} from './lib/today_panels.mjs';
 import assert from "node:assert/strict";
 import {mkdirSync, readFileSync} from "node:fs";
 import {chromium} from "playwright";
@@ -14,6 +14,7 @@ const fixture = name => JSON.parse(readFileSync(new URL("../data/" + name + ".js
 const feed = fixture("feed");
 const now = new Date(Date.parse(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
+const FIRST = {desktop: [".tl-story", "#todayMeasures", ".tl-pair", "#todayMore"], phone: ["#leadTitle", ".today-map", "#gulf60", "#todayMeasures", "#todayRiskTop", "#todayScen", "#todayMore"]};
 const ORDER = ["#todayFirst", ".pulse-grid", "#todayEditorial", "#deskPanels", "#intelBoard", "#todayStrip"];
 const TABS = {brief: ["#todayBrief", "#todayImpl"], indicators: ["#regionalTape", "#watchBroadcastCard", "#todayChokeFreight", "#todayBreakevens", "#todayNext", "#todayRisk"], regional: [".today-briefing"], theatres: ["#intelBoard", "#todayStrip"]};
 try {
@@ -25,21 +26,46 @@ try {
     await page.clock.setFixedTime(now);
     await page.route(url => url.origin !== base.origin, route => route.abort());
     await page.goto(new URL("#overview", base).href);
-    await page.locator("#tsLights button[data-dive]").first().waitFor();
     await page.locator("#g60List .g60-dev").first().waitFor();
     await page.waitForFunction(() => /\d/.test(document.getElementById("tsBrent")?.textContent || ""));
     await page.waitForTimeout(1500);
 
     assert.equal(await page.locator("#todayLeadTitle").textContent(), "Regional roundup");
-    // Row one: three stories, the map, three changes, each with its tools in a closed menu.
-    const whole = await page.locator("#g60List .g60-dev").evaluateAll(rows => { const end = document.querySelector("#gulf60").getBoundingClientRect().bottom; return rows.filter(r => r.offsetHeight && r.getBoundingClientRect().bottom <= end + 1).length; });
-    assert.equal(whole, 3, name + ": three whole headlines show, " + whole);
-    const changes = await page.locator("#todayChanges").evaluate(el => ({all: el.querySelectorAll(".chg-row").length, scrolls: getComputedStyle(el).overflowY === "auto" || el.scrollHeight <= el.clientHeight + 1}));
-    assert.ok(changes.scrolls, name + ": every change can be reached " + JSON.stringify(changes));
+    // The first screen: today's lead, three stories, and a map that fills most of a wide screen.
+    assert.ok(!await page.locator("#todayMore").evaluate(el => el.open), name + ": the rest starts closed");
+    assert.equal(await page.locator("h1:visible").count(), 1, name + ": one lead");
+    assert.ok((await page.locator("#leadTitle").innerText()).length > 10);
+    const brief = fixture("ai-brief").brief;
+    if (brief.date === new Date(+now + 4 * 3600e3).toISOString().slice(0, 10)) {
+      assert.equal(await page.locator("#leadTitle").innerText(), brief.title, name + ": the brief leads");
+      assert.match(await page.locator("#leadText").innerText(), /[.!?]$/, name + ": the opening is not cut mid-sentence");
+    }
+    assert.equal(await page.locator("#g60List .g60-dev:visible").count(), 3, name + ": three headlines");
+    const cut = await page.locator("#g60List .g60-t, #riskTop .tl-line, #leadText").evaluateAll(els => els.filter(el => el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflow !== "visible").length);
+    assert.equal(cut, 0, name + ": no text is cut off");
+    const map = await page.locator(".today-map").boundingBox();
+    assert.ok(mobile ? map.height >= 280 && map.width >= viewport.width - 20 : map.width * map.height > .4 * viewport.width * viewport.height, name + ": the map is large " + JSON.stringify(map));
+    // Each strait shows its count against a normal week, from the published file.
+    const transits = fixture("portwatch").rows, measures = await page.locator("#todayMeasures .tl-measure").allInnerTexts();
+    assert.equal(measures.length, 5, name + ": five measures " + measures);
+    transits.forEach((row, i) => { assert.ok(measures[i].includes(row.current + " ships") && measures[i].includes(Math.round(row.current / row.usual * 100) + "% of normal"), measures[i]); });
+    // The highest levels first, as published.
+    const levels = await page.locator("#riskTop .tl-level").evaluateAll(els => els.map(el => +el.textContent.match(/[1-5]/)[0]));
+    assert.ok(levels.length === 5 && levels.every((n, i) => !i || n <= levels[i - 1]), name + ": risk order " + levels);
+    assert.match(await page.locator("#riskTopDate").innerText(), /no human review/);
+    // A first visit starts quiet: no unread or alert marks.
+    assert.equal(await page.locator("[data-nav-badge]:visible, #todayAlertPill:visible").count(), 0, name + ": a first visit shows no badges");
+    const first = await page.evaluate(sels => sels.map(sel => document.querySelector(sel).getBoundingClientRect().top), FIRST[name]);
+    assert.deepEqual([...first].sort((a, b) => a - b), first, name + ": first screens in order " + first.map(Math.round));
+    await page.screenshot({path: OUT + "today-lead-" + name + ".png", fullPage: true});
+    await openRest(page);
+    await page.locator("#tsLights button[data-dive]").first().waitFor();
+    const changes = await page.locator("#todayChanges").evaluate(el => el.scrollHeight <= el.clientHeight + 1);
+    assert.ok(changes, name + ": What changed shows its rows without a scrolling box");
     // A headline without confirmation says so, and a confirmed one does not.
     const marks = await page.locator("#g60List .g60-dev").evaluateAll(rows => rows.slice(0, 3).map(r => !!r.querySelector(".g60-ev") === !/^(Result c|C)(onfirmed|orroborated)/.test(r.querySelector(".g60-m").textContent.trim())));
     assert.ok(marks.every(Boolean), name + ": unconfirmed headlines are marked " + marks);
-    assert.match(await page.locator("#glanceBrent").innerText(), /Brent \$\d/);
+    assert.match(await page.locator("#glanceBrent").innerText(), /Brent crude\s+\$\d/);
     await page.locator("#glanceBrent").click();
     assert.ok(await page.locator("#regionalTape").isVisible(), name + ": Brent opens the indicators");
     await openPanel(page, "theatres");
@@ -80,14 +106,9 @@ try {
     assert.ok(await page.locator("#intelBoard .intel-news li").count() >= 2, name + ": latest updates");
     if (!mobile) {
       // Panels that share a row share a height, and the page stays short.
-      const heights = await page.evaluate(() => [["#todayMkt", "#todayScen"], ["#gulf60", ".today-map", ".today-changes-lead"]]
+      const heights = await page.evaluate(() => [[".tl-story", ".today-map"]]
         .map(row => row.map(sel => document.querySelector(sel)).filter(el => el?.offsetHeight).map(el => el.offsetHeight)));
       for (const row of heights) assert.ok(Math.max(...row) - Math.min(...row) <= 2, "even rows " + JSON.stringify(heights));
-    }
-    if (!mobile) {
-      const card = await page.locator("#intelBoard").evaluate(el => el.getBoundingClientRect().top + scrollY);
-      assert.ok(card < viewport.height - 80, "the theatre card starts on a laptop's first screen, at " + card);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 1700, "the page stays short");
     }
     const repeats = await page.evaluate(() => {
       const norm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();

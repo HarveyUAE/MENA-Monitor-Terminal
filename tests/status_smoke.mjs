@@ -1,6 +1,7 @@
 // Priority lanes, stale display and automated-assessment labels.
 // Usage: SERVE_ROOT=<repo> node tests/status_smoke.mjs [baseUrl] [outDir]
 // Exit code = number of failed checks.
+import {openRest} from "./lib/today_panels.mjs";
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,6 +63,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       } else {
         check(!T.stripStale && !T.scStale, `${name}: nothing is flagged stale on a fresh day`);
         // Where views differ now lives in Today's Deep Dives Studio
+        await openRest(page);
         if (!await page.locator('#dossierFold').evaluate(d => d.open)) await page.locator('#dossierFold > summary').click();
         await page.locator('#diveDetail [data-dive-tab="disagree"]').click();
         await page.locator('#ddPanel-disagree').waitFor({ state: 'visible' });

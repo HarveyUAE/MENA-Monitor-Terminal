@@ -1591,7 +1591,7 @@
     const sig = active.map(l => l[0]).join(",") + "|" + riskDate();
     if (sig === keySig) return;
     keySig = sig;
-    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Country risk · ${esc(riskDate())}</li>`] : [];
+    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk">${[1,2,3,4,5].map(n=>`<i class="fl" style="--c:var(--lv${n})"></i>`).join("")}Country risk, low to critical · ${esc(riskDate())}</li>`] : [];
     const items = risk.concat(active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`));
     if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = stories</li>`);
     if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);

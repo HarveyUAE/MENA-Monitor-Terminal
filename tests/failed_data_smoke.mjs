@@ -1,5 +1,6 @@
 // When the file with the brief, scenarios and assessments cannot be read, no page may say there are none.
 // Usage: node tests/failed_data_smoke.mjs [baseUrl]
+import {openRest} from "./lib/today_panels.mjs";
 import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
 let chromium; try { ({chromium} = require('playwright')); } catch { ({chromium} = require('/opt/node-tools/node_modules/playwright/index.js')); }
@@ -22,6 +23,9 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
   await page.goto(base.href);
   await page.waitForFunction(text => document.querySelector('#scMini')?.textContent.includes(text), words, {timeout: 20000});
   await page.waitForTimeout(1500);
+  const lead = await page.locator('#riskTop').innerText();
+  check(lead.includes(words), `desk.json ${state}: the risk list says so (${lead.trim()})`);
+  await openRest(page);
   const today = await page.locator('#todayEditorial, #intelBoard').allInnerTexts();
   check(today.length === 2 && today.every(text => state === 'has failed' ? text.includes(words) && !/Early/.test(text) : /Early/.test(text)), `desk.json ${state}: Today ${state === 'has failed' ? 'says so' : 'keeps its early texts'}`);
   for (const view of ['overview', 'theatres', 'scorecards', 'scenarios', 'reports', 'brief', 'alerts', 'markets/chokepoints']) {

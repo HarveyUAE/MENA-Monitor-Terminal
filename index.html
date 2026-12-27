@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=5f2cac58">
+<link rel="stylesheet" href="site.css?v=02cee4a9">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -158,10 +158,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <p class="tl-text" id="leadText" dir="auto"></p>
         <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="btn pri" id="leadLink" href="#brief">Read today's brief</a><a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></span></p>
       </header>
-      <script>/* The brief's title while the full page loads. Text only, and only today's. */
+      <script>/* The brief's title and opening while the full page loads. Text only, and only today's. */
       (window.menaTop||Promise.resolve()).then(function(top){
         var title=document.getElementById("leadTitle"),today=new Date(Date.now()+144e5).toISOString().slice(0,10); // Dubai is UTC+4
-        if(title&&!title.dataset.date&&top&&top.version===1&&top.brief&&typeof top.brief.title==="string"&&top.brief.title&&top.brief.date===today)title.textContent=top.brief.title;
+        if(title&&!title.dataset.date&&top&&top.version===1&&top.brief&&typeof top.brief.title==="string"&&top.brief.title&&top.brief.date===today){title.textContent=top.brief.title;if(typeof top.brief.text==="string")document.getElementById("leadText").textContent=top.brief.text}
       }).catch(function(){})</script>
     <section class="today-g60" id="gulf60" aria-labelledby="g60Title">
       <div class="today-section-head"><h2 id="g60Title">Latest that matters</h2><span class="g60-asof" id="g60AsOf"></span></div>
@@ -196,7 +196,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <details class="glance-menu" id="mapMenu"><summary>Map options</summary>
       <div class="today-map-filter">
         <span id="todayMapFocus" class="watch-sr">Map and developments</span>
-        <button type="button" id="mapKeyToggle" aria-expanded="false" aria-controls="todayMapKey">Show key</button>
+        <button class="btn sm" type="button" id="mapKeyToggle" aria-expanded="false" aria-controls="todayMapKey">Show key</button>
         <ul class="map-key" id="todayMapKey" tabindex="0" aria-label="Map key" hidden><li><i style="--c:#0e5f6a"></i>Maritime incidents</li><li><i style="--c:#b5462c"></i>Security</li><li><i style="--c:#2b7c87"></i>Maritime</li><li><i style="--c:#c98a2b"></i>Energy</li><li><i style="--c:#7b5592"></i>Sanctions</li><li><i style="--c:#55805f"></i>Politics and talks</li><li><i style="--c:#a99038"></i>Macro and markets</li><li><i style="--c:#d9a648"></i>Chokepoints</li><li class="mk-more">Number = reports</li><li class="mk-more">Select a marker for details</li></ul>
         <div class="watch-scopes" role="group" aria-labelledby="todayMapFocus" id="watchScopes">
           <button class="btn sm" type="button" data-watch-scope="all" aria-pressed="true">Region</button>
@@ -1149,7 +1149,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=a37909f3" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=e7cd6414" as="script">
+<link rel="preload" href="map.js?v=5508d5c0" as="script">
 <link rel="preload" href="today-hub.js?v=0c48530f" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
@@ -1209,7 +1209,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=a37909f3"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=e7cd6414"></script>
+<script src="map.js?v=5508d5c0"></script>
 <script src="today-hub.js?v=0c48530f"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="signals.js?v=67cf2fce" defer></script>
@@ -5212,7 +5212,7 @@ function renderLead(){
   const tasi=arr(mk?.indices).map(equityQuote).find(q=>/TASI/.test(q.row.name)&&q.last);
   const stock=tasi?`<a class="tl-measure" href="#markets/indices"><span>Saudi TASI</span><b>${num(tasi.last[1])}</b><small>${tasi.daily==null?"":equityChange(tasi.daily)+" "}close, ${esc(calendarShort(tasi.last[0]+"T12:00:00Z"))}</small></a>`:"";
   set($("todayMeasures"),ships.join("")+oil+stock);
-  if(!snap)return;
+  if(!snap){set($("riskTop"),`<li class="empty">${menaDeskNone("No current risk levels.")}</li>`);return}
   $("riskTopDate").textContent="Automated, no human review · "+MenaProv.assessment("snapshot",regionalStamp());
   const top=T.map(t=>t[0]).filter(id=>lv(id)&&!lvl(id).ended).sort((a,b)=>lv(b)-lv(a)||(Date.parse(lvl(b).changedAt)||0)-(Date.parse(lvl(a).changedAt)||0)).slice(0,5);
   set($("riskTop"),top.map(id=>{
@@ -5221,8 +5221,8 @@ function renderLead(){
   }).join("")||`<li class="empty">${menaDeskNone("No current risk levels.")}</li>`);
 }
 /* The brief's three developments. Today's other sections leave these out, so no headline is shown twice. */
-/* Enough rows to fill the first screen beside the map; rows after the lead are one-line compact items. */
-const G60_LIMIT=8;
+/* Three stories beside the map. The rest stay free for What changed and the roundup, which leave these out. */
+const G60_LIMIT=3;
 function g60Rows(){
   const source=window.MenaEvents;if(!source?.ready())return [];
   return source.today(G60_LIMIT);

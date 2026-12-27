@@ -86,17 +86,6 @@ async function open(vp, mobile, hash = '') {
   check(links.join() === '#scorecards', `desktop: saved views with unsafe links are ignored (${links})`);
   await page.evaluate(() => document.querySelector('.sv-dialog').close());
 
-  // Focus mode
-  await page.click('#toggleFocus');
-  const focus = await page.evaluate(() => ({
-    on: document.documentElement.hasAttribute('data-focus'),
-    brief: !!document.getElementById('gulf60').offsetParent,
-    changes: !!document.getElementById('todayChanges').offsetParent,
-    stored: localStorage.getItem('menaFocus.v1'),
-  }));
-  check(focus.on && focus.brief && !focus.changes && focus.stored === '1', 'desktop: Focus keeps the brief and hides the rest of Today');
-  await page.keyboard.press('Escape');
-  check(!(await page.evaluate(() => document.documentElement.hasAttribute('data-focus'))), 'desktop: Esc leaves Focus');
   check(!errors.length, `desktop: no page errors ${errors.join(' | ')}`);
   await ctx.close();
 }
@@ -109,8 +98,8 @@ async function open(vp, mobile, hash = '') {
     return { shown: !!n && getComputedStyle(n).display !== 'none', items: n ? n.querySelectorAll('[data-mn]').length : 0 };
   });
   check(nav.shown && nav.items === 6, 'phone: quick-navigation bar shows six items');
-  const hidden = await page.evaluate(() => ['openViews', 'toggleFocus', 'threatChip'].every(id => getComputedStyle(document.getElementById(id)).display === 'none'));
-  check(hidden, 'phone: Views, Focus and the peak chip are hidden to keep the header clear');
+  const hidden = await page.evaluate(() => ['openViews', 'threatChip'].every(id => getComputedStyle(document.getElementById(id)).display === 'none'));
+  check(hidden, 'phone: Views and the peak chip are hidden to keep the header clear');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
   await page.click('#mobileNav [data-mn="map"]');
   await page.waitForFunction(() => location.hash==="#overview/map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});

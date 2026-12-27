@@ -1,4 +1,4 @@
-import {openMenu} from './lib/today_panels.mjs';
+import {openRest} from "./lib/today_panels.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -48,6 +48,7 @@ try {
     await page.route("**/data/desk.json*",r=>r.fulfill({json:doc}));
     for (const [name,json] of Object.entries(wire)) await page.route(`**/data/${name}*`,r=>r.fulfill({json}));
     await page.goto(new URL("#overview",base).href,{waitUntil:"domcontentloaded"});
+    await openRest(page);
     await page.locator('#riskClock[data-state="dated"]').waitFor();
     assert.match(await page.locator("#riskClock").innerText(),/19 Dec 2026 11:40 UTC/);
     for(const stamp of [null,"2026-02-31","31 Nov 2026","2027-01-03"]){
@@ -55,12 +56,6 @@ try {
     }
     assert.equal(await page.evaluate(()=>MenaProv.stale("scores","14 Dec 2026")),"aging");
     assert.equal(await page.evaluate(()=>MenaEnglish.sportsFeature("Iran girl hailed over Tehran pitch invasion to hug player")),true);
-    if(!bad){
-      await openMenu(page,"mapMenu");
-      await page.locator("#columnMode").press("Space");
-      assert.equal(await page.locator("#columnMode").getAttribute("aria-pressed"),"true");
-      await page.locator("#columnMode").press("Enter");
-    }
     await page.locator("#riskClock").press("Enter");
     await page.locator("#dataUpdateRows").waitFor();
     assert.match(await page.locator("#dataUpdateRows").innerText(),/Last successful fetch/i);

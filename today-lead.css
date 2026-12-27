@@ -32,7 +32,6 @@ html.term #mainc#mainc#mainc #g60List a.g60-t { display: block; font: 500 var(--
 html.term #mainc#mainc#mainc #g60List a.g60-t:hover { color: var(--data); }
 html.term #mainc#mainc#mainc #g60List .g60-age { grid-area: 1 / 2; justify-self: end; font: 400 var(--fs-md)/var(--lh-snug) var(--font-reading); color: var(--mute); }
 html.term #mainc#mainc#mainc #g60List .g60-dev > .g60-ev { grid-area: 2 / 2; justify-self: end; margin: 0; font-size: var(--fs-sm); color: var(--amber); }
-html.term #mainc#mainc#mainc #g60List .g60-dev:nth-child(n+4) { display: none; }
 .tl-more { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; border-top: 1px solid var(--line); }
 html.term #mainc#mainc#mainc .tl-more a { display: inline-flex; align-items: center; gap: 4px; min-block-size: 44px; color: var(--data); font: 500 var(--fs-md)/1.2 var(--font-reading); text-decoration: none; }
 html.term #mainc#mainc#mainc .tl-more a[hidden] { display: none; }
@@ -47,6 +46,8 @@ html.term #mainc#mainc#mainc#mainc #overviewMapMount .map-bar { position: absolu
 html.term #mainc#mainc#mainc #mapMenu { inset: 12px auto auto 12px; }
 html.term #mainc#mainc#mainc #mapMenu > summary { min-block-size: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 html.term #mainc#mainc#mainc #mapMenu > .today-map-filter { inset: calc(100% + 4px) auto auto 0; border-radius: 8px; }
+
+html.term #mainc#mainc#mainc #mapMenu #mapKeyToggle { display: inline-flex; }
 
 /* Measures */
 html.term #mainc#mainc .tl-measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; margin: 24px 0 0; padding: 0; min-block-size: 116px; border-block: 1px solid var(--line); }
@@ -129,3 +130,5 @@ html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: blo
   html.term #mainc#mainc .tl-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html.term #mainc#mainc#mainc .sc-sets button { min-block-size: 44px; }
 }
+/* A marker's pop-up has the map to itself. */
+.today-map:has(.maplibregl-popup, .mp-popup) > #mapMenu:not([open]) { visibility: hidden; }

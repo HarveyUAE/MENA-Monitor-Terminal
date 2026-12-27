@@ -21,7 +21,7 @@ try{
     await page.waitForSelector('#g60List h3 a');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     assert.ok(await page.locator('#todayDesk').isHidden(),'no More panels drawer');
-    for(const [tab,id] of [['','todayScen'],['','todayMkt'],['brief','todayImpl'],['indicators','watchBroadcastCard'],['indicators','todayRisk']]){
+    for(const [tab,id] of [['','todayScen'],['theatres','todayMkt'],['brief','todayImpl'],['indicators','watchBroadcastCard'],['indicators','todayRisk']]){
       if(tab)await openPanel(page,tab);
       await page.locator('#'+id).scrollIntoViewIfNeeded();
       assert.ok(await page.locator('#'+id).isVisible(),id+' visible');
