@@ -288,7 +288,7 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
   font: 600 var(--fs-sm) / 1.35 var(--font-reading); color: var(--data); background: transparent; border: 0; padding: 0; cursor: pointer;
 }
 .rd-jumps button { flex: 1 1 auto; min-height: 40px; color: var(--mute); border-bottom: 2px solid transparent; }
-.rd-jumps button:is(:hover,:focus-visible), .rd-jumps button[aria-current] { color: var(--data); border-bottom-color: currentColor; background: var(--panel2); }
+.rd-jumps button:is(:hover,:focus-visible), .rd-jumps button[aria-current] { color: light-dark(#00665d, var(--data)); border-bottom-color: currentColor; background: var(--panel2); }
 .event-paper .rd-sec-head, .event-paper #rdBrief { scroll-margin-block-start: calc(var(--terminal-height, 44px) + 16px); }
 .story-view :is(button,a,summary):focus-visible { outline: 2px solid var(--data); outline-offset: 1px; }
 .rd-activity { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; padding-block: 8px; margin-block: 4px; color: var(--mute); text-align: start; font-weight: 500; border-block: 1px solid var(--line); }

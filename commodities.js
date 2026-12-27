@@ -111,7 +111,7 @@
         .map(([day])=>[day,{source:"Yahoo Finance · "+named.contract,url:named.sourceUrl,contract:named.contract}]));
     }
     function dailyHistory(row){
-      if(row.status!=null&&!["ok","retained"].includes(row.status))return [];
+      if(row.status!=null&&!["ok","fresh","retained"].includes(row.status))return [];
       const dated=observations(row.observations).filter(([day])=>dateStamp(day)<=Date.now());
       return dated.filter(([,value])=>row.type==="Spot"||row.unit==="%"||value>0);
     }
