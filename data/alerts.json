@@ -1,8 +1,76 @@
 {
- "generated": "2026-12-27T16:46:08Z",
+ "generated": "2026-12-27T16:53:46Z",
  "alerts": [
   {
-   "key": "cf11122996",
+   "key": "3fbc856cd5",
+   "eventId": "a3895efeaa",
+   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Ynetnews"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Houthi-run TV",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Houthi-run TV, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:13:22Z",
+   "updated": "2026-12-27T16:46:31Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
+  },
+  {
+   "key": "87ef3b10ec",
+   "eventId": "87ef3b10ec",
+   "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB",
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T16:40:24Z",
+   "updated": "2026-12-27T16:40:24Z",
+   "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "bc8bf07a59",
    "eventId": "4e1595edf4",
    "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
    "theatre": "redsea",
@@ -33,7 +101,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T02:51:15Z",
+   "first": "2026-12-27T05:19:00Z",
    "updated": "2026-12-27T16:39:35Z",
    "url": "https://english.aawsat.com/node/5357415"
   },
@@ -168,73 +236,6 @@
    "first": "2026-12-27T16:20:20Z",
    "updated": "2026-12-27T16:20:20Z",
    "url": "https://en.irna.ir/news/86360829/Iran-s-top-commander-says-assassinations-will-not-weaken-resistance"
-  },
-  {
-   "key": "245b7602e8",
-   "eventId": "245b7602e8",
-   "title": "Bank of Palestine to acquire 28% stake in Ooredoo Palestine in strategic investment deal",
-   "theatre": "levant",
-   "tag": "Markets",
-   "countries": [
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Palestine News Network"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T16:12:00Z",
-   "updated": "2026-12-27T16:12:00Z",
-   "url": "https://english.pnn.ps/news/48433"
-  },
-  {
-   "key": "3fbc856cd5",
-   "eventId": "a3895efeaa",
-   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "Houthi-run TV",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Houthi-run TV, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:13:22Z",
-   "updated": "2026-12-27T16:09:40Z",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5"
   },
   {
    "key": "732e5e553d",
@@ -466,7 +467,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fT1BweWQ5Y09xU3l0Ykg1ZHNnYUJuY1FWUmVnT3Y0dmotWC1EQ0dzNXpDM1J5aDRRMm1KcUY1UjlnSi03ekVlenB0Qms4cHhFME9oelJR?oc=5"
   },
   {
-   "key": "286f049776",
+   "key": "2041859d3d",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -482,25 +483,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "EnterpriseAM"
+     "Reuters"
     ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
+    "outlets": 6,
+    "origins": 1,
+    "independentCount": 6,
     "provenance": true,
     "reactions": 9,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:58:37Z",
+   "first": "2026-12-26T17:46:30Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
