@@ -286,3 +286,50 @@ def test_judgment_and_watch_references_follow_all_points_after_deduplication():
     assert brief["questionsRefs"][0] == k["evidence"][0]["s"]
     assert brief["leadRefs"] == k["s"]
     assert brief["implicationRefs"]["investors"] == [k["evidence"][1]["s"]]
+
+
+def test_market_reports_use_the_actual_tick_and_instrument(tmp_path):
+    observed = NOW - timedelta(minutes=21)
+    quote = {"at": observed.timestamp(), "price": 90.1, "symbol": "BZG27.NYM", "contract": "Feb 2027"}
+    path = tmp_path / "market-quotes.json"
+    path.write_text(json.dumps({"BZ": quote}))
+    numbers, reports = deep.figures(tmp_path, NOW)
+    assert reports[0]["time"] == iso(observed)
+    assert reports[0]["url"] == numbers[0]["url"] == "https://finance.yahoo.com/quote/BZG27.NYM/"
+    assert "Feb 2027" in reports[0]["title"]
+    assert "change unavailable" in numbers[0]["change"] and "07:39 Dubai" in numbers[0]["change"]
+    for bad in ({"at": NOW.timestamp() + 1}, {"at": NOW.timestamp() - 3601}, {"retained": True},
+                {"price": True}, {"symbol": "GC=F"}, {"contract": "Mar 2027"}):
+        path.write_text(json.dumps({"BZ": {**quote, **bad}}))
+        assert deep.figures(tmp_path, NOW) == ([], [])
+
+
+def test_market_reports_require_attributed_consecutive_closes(tmp_path):
+    url = "https://finance.yahoo.com/quote/%5ETASI.SR/history/"
+    prior_url = "https://www.mubasher.info/markets/TDWL/"
+    prices = [["2026-12-21", 9900, "Mubasher", prior_url], ["2026-12-22", 9876, "Yahoo Finance", url]]
+    good = {"id": "tasi", "date": "2026-12-22", "name": "TASI", "url": "https://example.com/legacy",
+            "closeUrl": url, "closeSource": "Yahoo Finance", "closeStatus": "closed", "closeCheckedAt": iso(NOW),
+            "previousDate": "2026-12-21", "previousClose": 9900, "previousSource": "Mubasher",
+            "previousCheckedAt": iso(NOW), "previousUrl": prior_url, "verifiedCloses": prices,
+            "value": 9876, "spark": [["2026-12-22", 9876]], "chgSinceWar": 55}
+
+    def figures(indices):
+        desk = {"cols": {"markets": [["gulf", {"indices": indices}]]}}
+        (tmp_path / "desk.json").write_text(json.dumps(desk))
+        return deep.figures(tmp_path, NOW)
+
+    numbers, reports = figures([good])
+    assert len(numbers) == len(reports) == 1
+    assert numbers[0]["value"] == "9,876.00" and "down 0.24%" in numbers[0]["change"]
+    assert reports[0]["publisher"] == "Yahoo Finance" and "55" not in reports[0]["title"]
+    assert reports[0]["url"] == numbers[0]["url"] == url
+    assert figures([good, good]) == ([], [])
+    bad = [{"date": "2026-12-24"}, {"retained": True}, {"status": "unavailable"}, {"chg1d": 99},
+           {"spark": [["2026-12-22", -10]]}, {"verifiedCloses": [*prices, prices[0]]},
+           {"verifiedCloses": [prices[1]]}, {"verifiedCloses": [None]}, {"closeStatus": "unverified"},
+           {"closeUrl": prior_url}, {"closeSource": "Mubasher"}, {"previousDate": "2026-12-20"},
+           {"previousClose": True}, {"closeCheckedAt": iso(NOW + timedelta(minutes=1))},
+           {"previousCheckedAt": "unparseable"}, {"verifiedCloses": prices + [["2027-01-01", 99, "Mubasher", prior_url]]}]
+    for item in bad:
+        assert figures([{**good, **item}]) == ([], []), item

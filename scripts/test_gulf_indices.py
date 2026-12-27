@@ -221,3 +221,27 @@ def test_isolated_vendor_outage_still_repairs_legacy_one_bar_release():
     df.reconcile(row, NOW, [], [], "^CASE30")
     assert row["previousClose"] == 50029.36 and row["chg1d"] == .55
     assert row["previousSource"] == "Mubasher" and row["previousCheckedAt"] == "2026-12-21"
+
+
+def test_duplicate_session_and_future_market_time_do_not_overwrite_closes():
+    data = chart("DFMGI.AE", "AED", [("2026-12-21", 6863.3), ("2026-12-21", 6900.0)])
+    assert df.daily_closes(data, "DFMGI.AE", "AED", 4, NOW) == []
+    data = chart("DFMGI.AE", "AED", [("2026-12-21", 6900.0)])
+    data["chart"]["result"][0]["meta"]["regularMarketTime"] = NOW.timestamp() + 1
+    assert df.daily_closes(data, "DFMGI.AE", "AED", 4, NOW) == []
+    candle = {"time": 1797811200000, "close": 6900}
+    body = json.dumps({"code": "DFMGI", "interval": "1d", "period": "3m", "candles": [candle]})
+    assert df.vendor_closes("dfm", body, NOW)
+    assert df.vendor_closes("dfm", body.replace("6900}", '6900}, {"time": 1797811200000, "close": 6810}'), NOW) == []
+
+
+def test_damaged_cached_rows_and_future_refresh_clock_do_not_block_peers():
+    d = desk()
+    gulf = d["cols"]["markets"][0][1]
+    gulf["autoCheckedAt"] = df.iso(NOW + timedelta(days=1))
+    for row in gulf["indices"]:
+        row.update(closeStatus="closed", verifiedCloses=[None, [], ["invalid"]])
+    gulf["indices"].extend([None, {"id": "qe", "date": "bad", "value": 42}])
+    data = chart("DFMGI.AE", "AED", [("2026-12-18", 6863.3), ("2026-12-21", 6900.0)])
+    df.update_indices(d, NOW, fetch={"DFMGI.AE": data}.get)
+    assert gulf["indices"][0]["value"] == 6900

@@ -27,7 +27,7 @@ try {
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
     await page.route("**/data/market-quotes.json*",r=>r.fulfill({json:futures?
-      {BZ:{price:87.97,change:.19,at:now.getTime()/1000-600}}:{}}));
+      {BZ:{symbol:"BZ=F",price:87.97,change:.19,at:now.getTime()/1000-600}}:{}}));
     await page.route("**/data/commodities.json*",r=>r.fulfill({json:{version:1,series:[
       {id:"brent",title:"Brent",unit:"USD/bbl",sourceLabel:"Yahoo Finance",observations:[["2026-02-27",71.32],["2026-12-15",83.33]]},
       {id:"japan-lng",title:"Japan LNG imports",unit:"USD/MMBtu",frequency:"Monthly",observations:[

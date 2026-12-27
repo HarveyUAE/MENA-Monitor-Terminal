@@ -18,7 +18,7 @@ import os
 import re
 import sys
 from contextlib import contextmanager
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import ai_drafts as drafts
@@ -31,6 +31,8 @@ from digest_quality import digest_eligible, family, unattributed_mine
 from brief_odds import band, mismatches, sync_odds
 from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
 from refresh_portwatch import CROSSINGS_PAGE, crossings_note, millions, portwatch_line, recent, share_of_usual
+from gulf_indices import verified_return
+from market_quotes import finite, quote_url, valid_quote
 from theatre_merge import canon
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,36 +149,44 @@ def figures(data_dir, now):
     numbers, reports = [], []
     quotes = load_json(data_dir / "market-quotes.json", {})
     for symbol, name, unit in (("BZ", "Brent crude futures", "$/bbl"), ("CL", "WTI crude futures", "$/bbl"), ("GC", "Gold futures", "$/oz")):
-        q = quotes.get(symbol) or {}
-        if not isinstance(q.get("price"), (int, float)) or now.timestamp() - (q.get("at") or 0) > 86400:
+        q = quotes.get(symbol) if isinstance(quotes, dict) else None
+        if not valid_quote(symbol, q, now.timestamp()) or q.get("retained") or now.timestamp() - q["at"] > 3600:
             continue
-        url = f"https://finance.yahoo.com/quote/{symbol}%3DF/"
+        observed = datetime.fromtimestamp(q["at"], timezone.utc)
+        url = quote_url(q["symbol"])
+        if q.get("contract"):
+            name += f" ({q['contract']})"
         change = q.get("change")
-        move = f"{pct(change)} on the session" if isinstance(change, (int, float)) and abs(change) >= 0.05 else "little changed on the session"
+        move = "session change unavailable"
+        if finite(change):
+            move = f"{pct(change)} on the session" if abs(change) >= 0.05 else "little changed on the session"
         if symbol != "CL":   # WTI follows Brent, so it is citable but not a headline figure
-            numbers.append({"label": name, "value": f"${q['price']:,.2f}{unit[1:]}", "change": move, "url": url})
+            numbers.append({"label": name, "value": f"${q['price']:,.2f}{unit[1:]}", "change": f"{move}, {observed.astimezone(DUBAI):%d %b %H:%M} Dubai", "url": url})
         reports.append({"title": f"{name} at ${q['price']:,.2f}{unit[1:]}, {move}", "url": url, "publisher": "Yahoo Finance, delayed",
-                        "time": iso(now), "note": "", "state": False})
+                        "time": iso(observed), "note": "", "state": False})
     desk = load_json(data_dir / "desk.json", {})
     gulf = dict((desk.get("cols") or {}).get("markets") or []).get("gulf") or {}
-    for index in gulf.get("indices") or []:
-        when = parse_time(index.get("date"))
-        if index.get("id") not in {"tasi", "dfm", "fadgi", "qe", "egx30"} or not when or now - when > timedelta(days=4):
+    indices = gulf.get("indices") if isinstance(gulf.get("indices"), list) else []
+    ids = [item.get("id") for item in indices if isinstance(item, dict)]
+    for index in indices:
+        if not isinstance(index, dict) or index.get("id") not in ("tasi", "dfm", "fadgi", "qe", "egx30"):
             continue
-        spark, day = index.get("spark") or [], index.get("chg1d")
-        close = spark[-1][1] if spark and spark[-1][0] == index.get("date") else None
-        if not isinstance(day, (int, float)) or not close or not str(index.get("url") or "").startswith("https://"):
+        if ids.count(index["id"]) != 1 or not isinstance(index.get("name"), str) or not index["name"].strip():
             continue
-        move = pct(day) if abs(day) >= 0.05 else "flat"
-        war = index.get("chgSinceWar")
-        reports.append({"title": f"{index['name']} closed at {close:,.0f} on {index['date']}, {move}"
-                                 + (f", {pct(war)} since the eve of the war" if isinstance(war, (int, float)) else ""),
-                        "url": index["url"], "publisher": "Exchange close", "time": iso(when), "note": "", "state": False})
+        day = verified_return(index, now)
+        if day is None:
+            continue
+        when, close = parse_time(index["date"]), index["value"]
+        move = f"{'up' if day > 0 else 'down'} {abs(day):.2f}%" if day else "flat"
+        reports.append({"title": f"{index['name']} closed at {close:,.2f} on {index['date']}, {move}",
+                        "url": index["closeUrl"], "publisher": index["closeSource"], "time": iso(when),
+                        "note": "", "state": False})
         if index["id"] in {"tasi", "dfm"}:
-            numbers.append({"label": f"{index['name']} close", "value": f"{close:,.0f}", "change": f"{move} on {when.day} {when:%b}", "url": index["url"]})
+            numbers.append({"label": f"{index['name']} close", "value": f"{close:,.2f}",
+                            "change": f"{move} on {when.day} {when:%b}", "url": index["closeUrl"]})
     ports = load_json(data_dir / "portwatch.json", {})
     through = parse_time(ports.get("through"))
-    if ports.get("ok") and through and now - through < timedelta(days=21):
+    if ports.get("ok") and through and timedelta(0) <= now - through < timedelta(days=21):
         url = "https://portwatch.imf.org/"
         for row in ports.get("rows") or []:
             if not isinstance(row.get("current"), (int, float)) or not isinstance(row.get("prior"), (int, float)):

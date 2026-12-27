@@ -14,7 +14,9 @@
     const rows=new Map();
     for (const point of Array.isArray(values)?values:[]) {
       if (Array.isArray(point) && Number.isFinite(dates(point[0])) &&
-        point[1]!==null && point[1]!=="" && Number.isFinite(Number(point[1]))) {
+        typeof point[0]==="string" && /^\d{4}-\d\d(?:-\d\d)?$/.test(point[0]) &&
+        iso(dates(point[0])).startsWith(point[0]) &&
+        (typeof point[1]==="number"||typeof point[1]==="string"&&/^[+-]?\d+(?:\.\d+)?$/.test(point[1].trim())) && Number.isFinite(Number(point[1]))) {
         rows.set(point[0],Number(point[1]));
       }
     }

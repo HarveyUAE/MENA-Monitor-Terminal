@@ -25,11 +25,11 @@ try{
   await page.route(u=>u.origin!==base.origin,r=>r.abort());
   await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
   await page.route("**/data/commodities.json*",r=>r.fulfill({json:{version:1,series:[{
-    id:"brent",title:"Brent",sourceLabel:"Yahoo Finance",unit:"USD/bbl",status:"retained",
+    id:"brent",quote:"BZ",title:"Brent",sourceLabel:"Yahoo Finance",unit:"USD/bbl",status:"retained",
     checkedAt:"2026-12-21T18:52:59Z",observations:[["2026-12-15",83.33]]
   }]}}));
   let bz={at:now/1000-600,price:88.70};
-  await page.route("**/data/market-quotes.json*",r=>bz?r.fulfill({json:{BZ:bz}}):r.abort());
+  await page.route("**/data/market-quotes.json*",r=>bz?r.fulfill({json:{BZ:{symbol:"BZ=F",...bz}}}):r.abort());
   await page.goto(new URL("#alerts",base).href);
   const spot=page.locator("#alertList [data-alert-id=spot]");
   const future=page.locator("#alertList [data-alert-id=future]");
@@ -70,6 +70,31 @@ try{
   await page.evaluate(()=>renderAlerts());
   assert.match(await future.textContent(),/Stale/);
   assert.equal((await notes()).length,2);
+  Object.assign(snapshot.kpis.find(k=>k.id==="strikes"),{unit:"named ships",observedAt:"2026-12-21",value:"22"});
+  Object.assign(snapshot.kpis.find(k=>k.id==="egp"),{observedAt:"2026-12-21",value:"56+"});
+  await page.evaluate(()=>localStorage.setItem("menaUserAlerts",JSON.stringify([
+    {id:"bad",metric:"kpi:brent",op:"?",value:100},{id:"empty",metric:"kpi:brent",op:">",value:null}])));
+  const series={id:"brent",quote:"BZ",title:"Brent",sourceLabel:"Yahoo Finance",unit:"USD/bbl",status:"ok",
+    namedHistory:{from:"2026-12-21",through:"2026-12-21",contract:"Feb 2027",sourceUrl:"https://finance.yahoo.com/quote/BZG27.NYM/"},
+    observations:[["2026-12-21",83.33]]};
+  await page.route("**/data/commodities.json*",r=>r.fulfill({json:{version:1,series:[series]}}));
+  await page.reload();
+  await spot.filter({hasText:"Breached"}).waitFor();
+  await future.filter({hasText:"Stale"}).waitFor();
+  const inspection=await page.evaluate(()=>({
+    rules:evalAlerts().map(({id,v,on})=>[id,v,on]),strike:marketObservation("strikes"),fx:marketObservation("egp"),records:marketRecords()
+  }));
+  assert.ok(inspection.records.some(row=>row.u.includes("BZG27.NYM")));
+  assert.deepEqual(inspection.rules,[["spot",83.33,true],["future",null,false],["bad",null,false],["empty",null,false]]);
+  assert.equal(inspection.strike.status,"Incompatible period or unit");
+  assert.equal(inspection.fx.usable,false);
+  assert.ok(inspection.records.some(row=>row.value==="56+"&&row.status==="Estimate or bound"));
+  series.status="unavailable";
+  series.observations=[["2026-12-21",0]];
+  await page.reload();
+  await future.filter({hasText:"Stale"}).waitFor();
+  await spot.filter({hasText:"No data"}).waitFor();
+  assert.equal(await page.evaluate(()=>marketObservation("brent").usable),false);
   assert.deepEqual(errors,[]);
   console.log("Market rule provenance, distinct Brent references, retention, recovery and expiry passed.");
 }finally{await browser.close()}

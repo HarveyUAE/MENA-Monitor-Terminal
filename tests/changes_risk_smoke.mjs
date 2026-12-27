@@ -31,7 +31,7 @@ try {
     window.desk = desk;
     window.menaSiteJson = async path => path === "data/desk.json" ? desk : {};
   },desk);
-  for (const name of ["country-risk.js","changes.js"]) await page.addScriptTag({path:file(name).pathname});
+  for (const name of ["country-risk.js","market-observations.js","changes.js"]) await page.addScriptTag({path:file(name).pathname});
   await page.waitForFunction(() => window.MenaChanges?.isReady());
   const review = () => page.evaluate(() => MenaChanges.markReviewed());
   const read = () => page.evaluate(async desk => {

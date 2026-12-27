@@ -54,7 +54,7 @@ async function openDesk(page) {
       ({ title, key: 'test' + i, first: now, last: now, theatre: 'gulf', material: { kind: 'shipping-energy' } }));
     window.menaSiteJson = async file => file === 'data/feed.json' ? { events } : { cols: {} };
   });
-  for (const file of ['events.js', 'changes.js']) await preview.addScriptTag({ path: path.join(ROOT_DIR, file) });
+  for (const file of ['events.js', 'market-observations.js', 'changes.js']) await preview.addScriptTag({ path: path.join(ROOT_DIR, file) });
   await preview.waitForFunction(() => window.MenaChanges.isReady());
   const titles = preview.locator('.chg-title');
   check((await titles.allTextContents()).join('|') === 'Oil prices climb|Talks resume', 'Collapsed log shows each wire incident once');

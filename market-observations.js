@@ -20,15 +20,34 @@
     return (dateOnly?Math.floor(now/day)*day:now)-ms>limit*day?"Stale":"";
   }
 
-  function quote(last,next,now=Date.now()){
-    if(Number.isFinite(next?.price)&&next.price>0&&Number.isFinite(next.at)&&next.at>0&&
-       next.at*1000<=now&&(!last||next.at>=last.at))return next;
+  function matchesSymbol(key,q){
+    if(q?.symbol===key+(["EGP","ILS","TRY"].includes(key)?"=X":"=F"))return true;
+    const named=/^(BZ|NG)([FGHJKMNQUVXZ])(\d\d)\.NYM$/.exec(q?.symbol);
+    if(!named||named[1]!==key)return false;
+    const month="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")["FGHJKMNQUVXZ".indexOf(named[2])];
+    return q.contract===month+" 20"+named[3];
+  }
+  function contractLabel(q){
+    const inferred=q.contractBasis==="price-match"||(!q.contractBasis&&/^(HG|SI|KC|CC)=F$/.test(q.symbol));
+    return q.contract?String(q.contract)+(inferred?" (inferred)":""):"";
+  }
+  function quote(last,next,now=Date.now(),key){
+    const valid=q=>(!key||matchesSymbol(key,q))&&Number.isFinite(q?.price)&&q.price>0&&
+      Number.isFinite(q.at)&&q.at>0&&q.at*1000<=now;
+    if(!valid(last))last=null;
+    if(valid(next)&&(!last||next.at>=last.at))return next;
     return last?{...last,retained:true}:null;
+  }
+  function quoteStatus(q,now=Date.now()){
+    if(!q)return "No data";
+    // Thin trading in Dutch gas allows six hours between quotes.
+    if(q.symbol==="TTF=F"&&!q.retained&&now>=q.at*1000&&now-q.at*1000<6*hour)return "";
+    return freshness(futures(q),now);
   }
   function futures(q){
     return {label:"Brent futures",unit:"USD/bbl",source:"Yahoo Finance",
       value:q?.price,observedAt:q?.at?new Date(q.at*1000).toISOString():"",
-      frequency:"Delayed futures",retained:!!q?.retained,checkedAt:q?.checkedAt};
+      frequency:"Delayed futures",contract:q&&contractLabel(q),retained:!!q?.retained,checkedAt:q?.checkedAt};
   }
   /* Quotes, charts and price tables all give the time in Dubai, so one reading never shows two clock times. */
   const dubaiDay=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
@@ -39,8 +58,16 @@
     return (day===dubaiDay.format(now)?"":day+", ")+dubaiClock.format(ms)+" Dubai";
   }
   /* A figure stored as text ("20.93") is still a figure. Anything else is not a price. */
+  function exactValue(value){
+    if(typeof value!=="string")return price(value);
+    const m=/^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(bn|b|m|k)?$/i.exec(value.trim().replace("−","-"));
+    return m?price(Number(m[1].replaceAll(",",""))*({bn:1e9,b:1e9,m:1e6,k:1e3}[m[2]?.toLowerCase()]||1)):null;
+  }
+  function validRule(rule){
+    return [">",">=","<","<="].includes(rule?.op)&&price(rule.value)!=null;
+  }
   function price(value){
-    const number=typeof value==="string"&&value.trim()?Number(value):value;
+    const number=typeof value==="string"&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim())?Number(value):value;
     return Number.isFinite(number)?number:null;
   }
   function evaluate(observation,now=Date.now()){
@@ -61,7 +88,7 @@
     };
   }
   function dateStamp(date){
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return NaN;
+    if(typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date))return NaN;
     const ms=Date.parse(date);
     return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===date?ms:NaN;
   }
@@ -110,8 +137,8 @@
   const eventWindows=[0,1,7];
   function eventStudy(row,date,today=new Date().toISOString().slice(0,10)){
     const anchor=dateStamp(date), asOf=dateStamp(today);
-    if(row.monthly||!Number.isFinite(anchor)||anchor>asOf)return null;
-    const points=row.points.filter(([d,v])=>Number.isFinite(v)&&dateStamp(d)<=asOf&&!row.labels?.[d]);
+    if(row.monthly||!Number.isFinite(asOf)||!Number.isFinite(anchor)||anchor>asOf)return null;
+    const points=row.points.filter(([d,v])=>Number.isFinite(v)&&(row.rate||v>0)&&dateStamp(d)<=asOf&&!row.labels?.[d]).sort(([a],[b])=>a.localeCompare(b));
     const base=points.findLast(([d,v])=>d<date&&dateStamp(d)>=anchor-4*day&&(row.rate||v>0));
     const results=eventWindows.map(offset=>{
       const target=anchor+offset*day;
@@ -119,9 +146,104 @@
       // Keep day zero distinct from day one. Later horizons may roll forward for closures.
       const end=target+(offset===0?0:3*day);
       const point=points.find(([d])=>dateStamp(d)>=target&&dateStamp(d)<=end);
-      return point?{point,change:move(base,point,row.rate)}:null;
+      const change=point&&move(base,point,row.rate);
+      return Number.isFinite(change)?{point,change}:null;
     });
     return {base,results};
   }
-  root.MenaObservations={freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
+  // Preserve the desk's date precision. Only a dated level can represent a CDS quote.
+  function creditEvidence(entries,now=Date.now()){
+    const rows=[],seen=new Set();
+    let withheld=0;
+    for(const c of entries){
+      const m=/^(\d{4}-\d\d-\d\d)(?:\/(\d\d)| \((?:week of|approx[^()]*)\))?$/.exec(c?.date);
+      const date=m?.[1],end=m?.[2]?date.slice(0,8)+m[2]:date;
+      const stamp=dateStamp(date),through=dateStamp(end);
+      const value=String(c?.value??"").trim(),cds=/\bCDS\b/i.test(c?.metric);
+      if(!(stamp<=through&&through<=now)||!c.country||!c.metric||!value||
+          cds&&(c.date!==date||Math.floor(now/day)*day-stamp>30*day||
+          !/^\d+(?:\.\d+)?\s*bp(?:s)?\b/i.test(value)||/stale|not found/i.test(value))){
+        withheld++;continue;
+      }
+      const key=JSON.stringify([c.country,c.metric,c.date,value]);
+      if(seen.has(key))continue;
+      seen.add(key);
+      rows.push({...c,value,stamp,cds});
+    }
+    return {rows:rows.sort((a,b)=>b.stamp-a.stamp),withheld};
+  }
+  function issuanceEvidence(entries,now=Date.now()){
+    const groups=new Map();
+    const norm=x=>String(x??"").trim().replace(/\s+/g," ").toLowerCase();
+    for(const d of entries){
+      if(!(dateStamp(d?.date)<=now)||!norm(d.issuer)||!norm(d.type)||!(/^[A-Z]{3}$/.test(d.currency)))continue;
+      const key=JSON.stringify([d.date,d.currency,...[d.issuer,d.type,d.tenor].map(norm)]);
+      const size=price(d.size),prev=groups.get(key);
+      groups.set(key,{...d,size:size>0&&(!prev||prev.size===size)?size:null,conflict:!!prev&&prev.size!==size});
+    }
+    const rows=[...groups.values()].sort((a,b)=>b.date.localeCompare(a.date));
+    const usd=rows.filter(d=>d.currency==="USD"&&d.size!=null);
+    return {rows,count:usd.length,total:usd.reduce((n,d)=>n+d.size,0),excluded:entries.length-rows.length};
+  }
+  // Generated from the collector's instrument and trading session definitions.
+  const venues={
+    "tasi":{"weekend":[5,6],"holidays":["2026-02-22","2026-09-23"],"close":"15:35","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/TDWL/","https://english.mubasher.info/markets/TDWL/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5ETASI.SR/history/"]}},
+    "dfm":{"weekend":[0,6],"holidays":["2026-12-02"],"close":"15:15","zone":"Etc/GMT-4","urls":{"Mubasher":["https://www.mubasher.info/markets/DFM/","https://english.mubasher.info/markets/DFM/"],"Yahoo Finance":["https://finance.yahoo.com/quote/DFMGI.AE/history/"]}},
+    "fadgi":{"weekend":[0,6],"holidays":["2026-12-02"],"close":"15:15","zone":"Etc/GMT-4","urls":{"Mubasher":["https://www.mubasher.info/markets/ADX/","https://english.mubasher.info/markets/ADX/"],"Yahoo Finance":["https://finance.yahoo.com/quote/FADGI.FGI/history/"],"Abu Dhabi Securities Exchange":["https://www.adx.ae/"]}},
+    "qe":{"weekend":[5,6],"holidays":["2026-12-18"],"close":"13:45","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/DSM/","https://english.mubasher.info/markets/DSM/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EGNRI.QA/history/"]}},
+    "egx30":{"weekend":[5,6],"holidays":[],"close":"14:45","zone":"Africa/Cairo","urls":{"Mubasher":["https://www.mubasher.info/markets/EGX/","https://english.mubasher.info/markets/EGX/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5ECASE30/history/"]}},
+    "kw_premier":{"weekend":[5,6],"holidays":["2026-02-25","2026-02-26","2026-03-01"],"close":"13:45","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/KSE/indices/01","https://english.mubasher.info/markets/KSE/indices/01"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EBKP.KW/history/","https://finance.yahoo.com/quote/BKP.KW/history/"]}},
+    "kw_all":{"weekend":[5,6],"holidays":["2026-02-25","2026-02-26","2026-03-01"],"close":"13:45","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/KSE/","https://english.mubasher.info/markets/KSE/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EBKA.KW/history/","https://finance.yahoo.com/quote/BKA.KW/history/"]}},
+    "msx30":{"weekend":[5,6],"holidays":[],"close":"14:30","zone":"Etc/GMT-4","urls":{"Mubasher":["https://www.mubasher.info/markets/MSM/","https://english.mubasher.info/markets/MSM/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EMSX30/history/","https://finance.yahoo.com/quote/MSX30.OM/history/"]}},
+    "bhb":{"weekend":[5,6],"holidays":["2026-12-16","2026-12-17"],"close":"13:30","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/BB/","https://english.mubasher.info/markets/BB/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EBHSEASI/history/","https://finance.yahoo.com/quote/BAX.BH/history/"]}}
+  };
+  function session(id,stamp){
+    const v=venues[id];
+    return !!v&&Number.isFinite(stamp)&&!v.weekend.includes(new Date(stamp).getUTCDay())&&
+      !v.holidays.includes(new Date(stamp).toISOString().slice(0,10));
+  }
+  function priorSession(id,stamp){
+    if(!Object.hasOwn(venues,id)||!Number.isFinite(stamp))return null;
+    do{stamp-=day}while(!session(id,stamp));
+    return new Date(stamp).toISOString().slice(0,10);
+  }
+  function completed(id,stamp,now){
+    if(!session(id,stamp)||stamp>now)return false;
+    const v=venues[id];
+    if(now-stamp>=day)return true;
+    const clock=new Intl.DateTimeFormat("en-GB",{timeZone:v.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    return clock.format(now)>=v.close;
+  }
+  function equityEvidence(row,now=Date.now()){
+    const {id,date,value}=row,v=Object.hasOwn(venues,id)?venues[id]:null;
+    const seen=new Set(),history=new Map();
+    const validLevel=Number.isFinite(value)&&value>0&&dateStamp(date)<=now;
+    if(!v)return {archive:[],last:null,prev:null,base:null,validLevel};
+    for(const point of Array.isArray(row.verifiedCloses)?row.verifiedCloses:[]){
+      if(!Array.isArray(point))continue;
+      const [d,n,provider,url]=point;
+      if(seen.has(d)){history.delete(d);continue}
+      seen.add(d);
+      if(point.length===4&&d<=date&&Number.isFinite(n)&&n>0&&completed(id,dateStamp(d),now)&&
+          Object.hasOwn(v.urls,provider)&&v.urls[provider].includes(url))history.set(d,point);
+    }
+    function match(d,n,prefix){
+      const point=history.get(d),checked=Date.parse(row[prefix+"CheckedAt"]);
+      return point&&point[1]===n&&point[2]===row[prefix+"Source"]&&point[3]===row[prefix+"Url"]&&
+        checked<=now&&completed(id,dateStamp(d),checked)?[d,n]:null;
+    }
+    const last=row.closeStatus==="closed"&&!row.retained&&!["retained","unavailable"].includes(row.status)
+      ?match(date,value,"close"):null;
+    const prior=priorSession(id,dateStamp(date));
+    const previous=last&&row.previousDate===prior?match(prior,row.previousClose,"previous"):null;
+    const prev=previous&&Math.abs(value/previous[1]-1)<=.15?previous:null;
+    const anchor=row.preWarAnchor;
+    const base=Array.isArray(anchor)&&anchor[0]===priorSession(id,dateStamp("2026-02-28"))&&Number.isFinite(anchor[1])&&anchor[1]>0&&
+      row.preWarSource==="Boursa Kuwait"&&id.startsWith("kw_")&&row.preWarUrl==="https://www.boursakuwait.com.kw/data-api/client-services?RT=3533&L=E&TD=20260224"?anchor:null;
+    if(!last)history.delete(date);
+    if(last&&!prev)history.delete(prior);
+    return {last,prev,base,archive:[...history.values()],validLevel};
+  }
+
+  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,quoteStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
 })(globalThis);

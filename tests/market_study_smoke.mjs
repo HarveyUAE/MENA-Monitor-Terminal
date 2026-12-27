@@ -16,7 +16,7 @@ try{
   assert.match(await brent.textContent(),/9 Mar 2026/);
   // Instruments with nothing after the event are named once, not drawn as rows of dashes.
   assert.equal(await page.locator("#marketStudyResults td").filter({hasText:/^—$/}).count(),0);
-  assert.match(await page.locator("[data-study-missing]").innerText(),/^No reading in the week after this date: TASI/);
+  assert.match(await page.locator("[data-study-missing]").innerText(),/^No comparable reading: TASI/);
   // A dated reading still compares with the fixed pre-war date; a rolling change from it stays blank.
   assert.match(await page.locator("#commodityRows tr").filter({hasText:"Brent crude"}).locator("td").last().innerText(),/%[\s\S]*vs 27 Feb 2026/);
   await page.locator("#marketStudyDate").fill("2026-12-22");
