@@ -38,6 +38,10 @@ on:
       - scripts/sync_desk.py
       - scripts/refresh_risk.py
       - scripts/financial_records.py
+      - scripts/national_releases.py
+      - scripts/lebanon_releases.py
+      - scripts/regional_releases.py
+      - scripts/issuer_coverage.py
       - scripts/boi_releases.py
       - scripts/gulf_releases.py
       - scripts/aramco_releases.py
@@ -148,7 +152,7 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: |
-          timeout 100s python scripts/financial_records.py || rm -f data/financial-records.json
+          timeout 150s python scripts/financial_records.py || rm -f data/financial-records.json
       - name: Review regional levels, country scores and scenarios when due
         id: risk
         timeout-minutes: 12
@@ -169,6 +173,10 @@ jobs:
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/refresh_risk.py
+      - name: Measure financial issuer coverage against published country scores
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: python scripts/issuer_coverage.py || rm -f data/issuer-coverage.json
       - name: Keep the brief's scenario odds and the Hormuz tile in step with their sources
         run: python scripts/brief_odds.py
       - name: Label published texts that the news has overtaken
@@ -205,6 +213,7 @@ jobs:
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
           git add -A -- data/financial-records.json 2>/dev/null || true
+          git add -A -- data/issuer-coverage.json 2>/dev/null || true
           git add data/situation.json data/situation-archive.json data/layers/gps.json
           if [ -f data/feed-stamp.json ]; then git add data/feed-stamp.json; fi
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi

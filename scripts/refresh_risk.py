@@ -61,7 +61,9 @@ SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's rep
 
 def source(row):
     ref = {k: row[k] for k in ("title", "url", "publisher", "publishedAt")}
-    if row["url"].startswith(finance.SOURCES["tr-data"].prefix) and row.get("note"):
+    if row.get("issuerId"):
+        ref.update(issuerId=row["issuerId"], issuerDimension=row["issuerDimension"])
+    if row.get("issuerId") and row.get("note"):
         # The issuer replaces the PDF on the series page each month.
         ref["excerpt"] = row["note"]
     return ref
@@ -75,7 +77,7 @@ DRAFT_AGE = timedelta(hours=6)
 SCORE_TERMS = {key: re.compile(r"\b(?:" + pattern + r")\b", re.I) for key, pattern in {
     "credit": r"sukuk|debt|defaults?|sovereign|bonds?|[et]-bonds?|treasur(?:y|ies)|t-bills?|yields?|credit|borrowing|refinanc\w*|fiscal|financing|repay\w*|ratings?|moody.s|fitch",
     "fx": r"fx|forex|foreign (?:exchange|reserves)|exchange rates?|currenc\w*|devalu\w*|peg\w*|capital controls?|dollar shortage|reserves of foreign currency",
-    "macro": r"(?:base|discount|policy) rates?|monetary policy|gdp|(?:dis)?inflation\w*|interest rates?|rate (?:hike|rise|cut)s?|central bank|economic\w*|economy|budget|recession|growth|unemployment|trade deficit|exports?|imports?|imf",
+    "macro": r"(?:base|discount|policy) rates?|monetary policy|gross domestic product|consumer price index|gdp|(?:dis)?inflation\w*|interest rates?|rate (?:hike|rise|cut)s?|central bank|economic\w*|economy|budget|recession|growth|unemployment|trade deficit|exports?|imports?|imf",
     "energy": r"energy|crude|oil|gas|lng|fuel|refiner\w*|pipeline\w*|opec\w*|power (?:plant|station|grid)s?|electricity|petroleum|tankers?|blackouts?",
     "security": r"secur\w*|attacks?|strikes?|struck|missiles?|drones?|kill\w*|killed|violence|clashes|bomb\w*|war|milit\w*|airstrikes?|fighting|ceasefire|intercept\w*|escalat\w*|terror\w*|insurg\w*|hostilities",
     "political": r"politic\w*|regime|government|coalition|cabinet|parliament\w*|presiden\w*|election\w*|protests?|leadership|minister|coup|governance|resign\w*|dissolv\w*",
@@ -138,6 +140,7 @@ def score_reports(feed, archive, now, holds, selection, *, assessed_at=None):
                     publishedAt=publication(row, stamp), note=tidy(row.get("summary"), 400), topics=topics, severity=severity,
                     official=isinstance(row, finance.IssuerReport) or direct_official(row), grade=row["grade"])
         if isinstance(row, finance.IssuerReport):
+            item["issuerId"] = row["sourceId"]
             item["issuerDimension"] = row["dimension"]
             item["topics"] = [row["dimension"]]
         # Prefer a dated direct report over a recycled wire copy of the same event.

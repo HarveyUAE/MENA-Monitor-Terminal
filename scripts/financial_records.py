@@ -13,6 +13,9 @@ from typing import NamedTuple
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
+import lebanon_releases
+import national_releases
+import regional_releases
 import boi_detail
 import tcmb_detail
 import safe_http
@@ -56,9 +59,14 @@ SOURCES = {
     "tr-press": Listing("TR", CBRT, RSS + "Press+Releases", MENU + "announcements/press+releases/"),
     "sa-energy": Listing("SA", "Saudi Aramco", ENERGY, ENERGY + "/", "company"),
 }
+ADAPTERS = {key: module for module in (national_releases, regional_releases, lebanon_releases) for key in module.SOURCES}
+SOURCES.update({key: Listing(*module.SOURCES[key]) for key, module in ADAPTERS.items()})
 PARSERS = {"il": parse_boi, "sa": parse_ndmc, "kw": parse_cbk, "sa-energy": parse_aramco}
 COUNTRY = {"AE": "UAE", "BH": "Bahrain", "KW": "Kuwait", "IL": "Israel", "SA": "Saudi Arabia", "TR": "Türkiye"}
-TOPIC = re.compile(r"\b(?:monetary|foreign (?:exchange|currency)|reserves?|inflation|policy rate|discount rate|"
+COUNTRY.update(JO="Jordan", EG="Egypt", MA="Morocco", TN="Tunisia", DZ="Algeria", LB="Lebanon",
+               OM="Oman", QA="Qatar", IQ="Iraq", IR="Iran", LY="Libya", SD="Sudan", SY="Syria", YE="Yemen")
+TOPIC = re.compile(r"\b(?:billion package|electronic settlement|unemployment|exports?|wholesale prices|gross domestic product|gdp|consumer price index|"
+                   r"auctions?|exchange rates?|public financial management|fiscal|budget|public spending|sovereign|monetary|foreign (?:exchange|currency)|reserves?|inflation|policy rate|discount rate|"
                    r"interest (?:and profit )?rates?|base rate|repo rate|sukuk|treasury|bonds?|debt|credit|lending|banking statistics|"
                    r"financial stability|balance of payments|economic (?:review|bulletin|forecast|outlook)|"
                    r"bank loans?|liquidity|oil|gas|refinery|production|crude|energy)\b", re.I)
@@ -108,7 +116,7 @@ def normalize(key, title, url, date, summary, now):
     path = url.removeprefix(spec.prefix)
     if (not stamp or stamp > now or date not in (iso(stamp), stamp.date().isoformat())
             or not 8 <= len(title) <= 450 or not url.startswith(spec.prefix)
-            or not re.fullmatch(r"[A-Za-z0-9+_./-]{1,600}", path)
+            or not re.fullmatch(r"[0-9]+&langid=EN" if key == "lb" else r"[A-Za-z0-9+_./-]{1,600}", path)
             or any(p in ("", ".", "..") for p in path.rstrip("/").split("/"))
             or path.rstrip("/") == "feed"):
         return
@@ -229,7 +237,10 @@ def collect(previous, now, holds, fetch=fetch_listing):
             checked, retry = now, None
             try:
                 body = fetch(spec.url)
-                raw = PARSERS[key](body) if key in PARSERS else xml_rows(key, body)
+                if key in ADAPTERS:
+                    raw = ADAPTERS[key].parse(key, body)
+                else:
+                    raw = PARSERS[key](body) if key in PARSERS else xml_rows(key, body)
                 fresh = [record for fields in raw if (record := normalize(key, *fields, now))]
                 if not fresh:
                     raise ValueError("No dated documents")
@@ -249,7 +260,7 @@ def collect(previous, now, holds, fetch=fetch_listing):
         return meta, {r["url"]: r for r in sorted(valid, key=lambda r: r["publishedAt"])}
 
     doc = dict(version=1, sources=[], records=[])
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=10) as pool:
         for meta, rows in pool.map(one, SOURCES):
             doc["sources"].append(meta)
             doc["records"].extend(rows.values())
@@ -278,29 +289,49 @@ def actionable(key, row):
     return key in ACTIONS and re.fullmatch(ACTIONS[key], title, re.I)
 
 
+def issuer_dimension(key, row):
+    if key in ADAPTERS:
+        dim = ADAPTERS[key].actionable(key, row)
+        return dim if dim in ("macro", "credit", "fx", "energy") else ""
+    if not actionable(key, row):
+        return ""
+    if key in ("sa", "bh"):
+        return "credit"
+    if key == "il" or row["title"].startswith(tcmb_detail.FX):
+        return "fx"
+    return "macro"
+
+
+def fresh_check(doc, key, now):
+    spec = SOURCES[key]
+    meta = [r for r in doc.get("sources", []) if r.get("id") == key]
+    if len(meta) != 1:
+        return None
+    state = meta[0]
+    success = parse_time(state.get("lastSuccessAt"))
+    if (state.get("status") == "ok" and state.get("country") == spec.country
+            and state.get("publisher") == spec.publisher and success
+            and state.get("checkedAt") == iso(success) and now - timedelta(hours=24) <= success <= now):
+        return success
+    return None
+
+
 def reports(doc, now, holds):
     """Only dated decisions and observations. Notices and company news stay in the reader."""
     candidates = {}
     for key, spec in SOURCES.items():
-        meta = [r for r in doc.get("sources", []) if r.get("id") == key]
-        if len(meta) != 1 or spec.kind == "company":
-            continue
-        state = meta[0]
-        success = parse_time(state.get("lastSuccessAt"))
-        if (state.get("status") != "ok" or state.get("country") != spec.country
-                or state.get("publisher") != spec.publisher or not success
-                or state.get("checkedAt") != iso(success) or not now - timedelta(hours=24) <= success <= now):
+        success = fresh_check(doc, key, now)
+        if not success or spec.kind == "company":
             continue
         for row in unique(cached(doc, key, success)):
             if not row or not relevant(row["title"]) or not allowed(row, holds):
                 continue
             if parse_time(row["publishedAt"]) < now - timedelta(days=7):
                 continue
-            if not actionable(key, row):
+            dimension = issuer_dimension(key, row)
+            if not dimension:
                 continue
             country = spec.country
-            dimension = ("credit" if key in ("sa", "bh") else "fx" if key == "il" or
-                         row["title"].startswith(tcmb_detail.FX) else "macro")
             item = IssuerReport(row, dimension=dimension, source=spec.publisher, label="official", grade="A2", severity=1,
                                 title=COUNTRY[country] + " · " + row["title"])
             candidates.setdefault(country, []).append(item)
