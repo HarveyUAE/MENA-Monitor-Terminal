@@ -1,81 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T02:30:39Z",
- "expiresAt": "2026-12-27T05:30:39Z",
+ "generatedAt": "2026-12-27T04:30:39Z",
+ "expiresAt": "2026-12-27T07:30:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon’s airport disruption and Yemen tensions test regional coordination",
+   "headline": "Lebanon: strike and airport disruption test fragile calm",
    "what": {
-    "text": "Al Jazeera English says Beirut airport is to suspend flights amid Hezbollah’s sit-in; Jordan Times reports Amman condemned continued Houthi attacks on Saudi Arabia.",
+    "text": "Al Jazeera says Israel struck near Beirut on 26 Dec, threatening the fragile truce. Separately, Khaleej Times reports Sunday-morning flight suspensions at Beirut airport amid road blockades.",
     "refs": [
-     0,
-     1
+     3,
+     2
     ]
    },
    "why": {
-    "text": "If Beirut’s flight suspension proceeds as Houthi attacks on Saudi Arabia continue, governments could face added pressure to coordinate regional security and transport responses; the reports show no direct link.",
+    "text": "If the strike strains the truce while road access remains blocked, renewed security tensions could further disrupt Beirut’s air links and complicate de-escalation.",
     "refs": [
-     0,
-     1
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "A subsequent Beirut airport operating notice and any new Jordanian statement on Houthi attacks would test whether disruption persists and diplomatic responses continue.",
+    "text": "Further Beirut airport flight-status notices and official responses to the strike would show whether access disruption or truce pressure persists.",
     "refs": [
-     0,
-     1
+     2,
+     3
     ]
    }
   },
   "markets": {
-   "headline": "Iraq trade and oil-project reporting offers a commercial watchpoint",
+   "headline": "Sanaa power-plant claim raises a local energy risk to monitor",
    "what": {
-    "text": "Shafaq News reports French exports to Iraq topped $310M through September 2026.",
+    "text": "A 27 Dec Arab Times report says the Houthis claim Saudi strikes hit a presidential palace and power plant in Sanaa; it does not verify damage.",
     "refs": [
-     3
+     0
     ]
    },
    "why": {
-    "text": "If Iraq’s oil play advances and French exports remain substantial, trade exposure could matter more; the reports do not establish a direct link between the project and French sales.",
+    "text": "If power-plant damage is confirmed, electricity supply in Sanaa could be disrupted. Oman has also condemned attacks on Saudi Arabia and Kuwait, but that does not verify the Sanaa claim.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "A later French-export total for Iraq and any disclosed progress on the oil play would test whether trade exposure or investment is changing.",
+    "text": "Follow-up reporting on plant damage or service status would test the energy implication; further official reactions can be tracked alongside Oman’s condemnation.",
     "refs": [
-     2,
-     3
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet?traffic_source=rss",
-   "title": "Beirut airport to suspend flights as Hezbollah stages longest sit-in yet",
+   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/",
+   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
+   "publisher": "Arab Times",
+   "publishedAt": "2026-12-27T04:02:00Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeGxUWmZ4WmtQUEFabkhyVmFKcGJ3cHBHZGtYdTBSanRyQ2tpU2RyQUVrYy1LM1pjVlBZZTA5NElTT1lJNUgwdDg2ZUIyZG5MWkFXVjVOZ2FBdllUbkRIaXZKcHpDYU1TZm1idlo5Vk5pQ0J2TVFBVzczX0xPcEtWWXdMUUlrZVF1aHI4?oc=5",
+   "title": "Oman condemns attacks on KSA, State of Kuwait",
+   "publisher": "Times of Oman (via Google News)",
+   "publishedAt": "2026-12-27T03:32:00Z"
+  },
+  {
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-27-2026",
+   "title": "Beirut airport suspends Sunday morning flights as Hezbollah supporters blockade roads",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-27T03:26:50Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss",
+   "title": "Israeli strike targeting Hezbollah commander threatens “fragile” truce",
    "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-27T01:53:44Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcUFpZ1lsZ1VwVFJfdXY5Z3JzR1RFRlVsN01OUkVMd0FwMWs4LXhqYzlVbEZCdmpHMVdGQ1VKclg0Sm04T2E3VDRHc3UtdVBwbjBRRzk0aGNZclVxMDZNaFFDbVJ6OGNtQjZmb3BhZVdDRDFqR1g5Y3NFUmozVS1SdFQ5ZGRvQ094TmFPMmF1VlVQMTVXVkE?oc=5",
-   "title": "Jordan condemns continued Houthi attacks on Saudi Arabia",
-   "publisher": "Jordan Times (via Google News)",
-   "publishedAt": "2026-12-27T00:24:13Z"
-  },
-  {
-   "url": "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html",
-   "title": "Inside The U.S. Oil Play Unlocking Iraq’s 12 Million Bpd Megafield Reset",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-27T00:00:00Z"
-  },
-  {
-   "url": "https://shafaq.com/en/Economy/French-exports-to-Iraq-top-310M-through-September-2026",
-   "title": "French exports to Iraq top $310M through September 2026",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-26T22:35:10Z"
+   "publishedAt": "2026-12-27T03:21:40Z"
   }
  ]
 }
