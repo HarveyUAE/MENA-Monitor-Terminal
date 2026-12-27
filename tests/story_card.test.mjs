@@ -169,3 +169,16 @@ test("grounded impact note and Gulf direct micro-badge show on lead and high-sev
   assert.doesNotMatch(low, /class="sc-why"/);
   assert.doesNotMatch(low, /class="sc-chip sc-gulf"/);
 });
+
+test("coverage from other sources cannot inflate the count displayed on a provenance card", () => {
+  const evidence = {status:"reported", provenance:true, independentCount:1};
+  assert.equal(SC.evidenceShort(evidence,5).text,"1 eligible newsroom");
+  assert.equal(SC.evidenceShort({...evidence,unverifiedFigures:["injured"]},4).text,"Figures unconfirmed");
+  assert.equal(SC.evidenceShort({status:"confirmed",official:true,independentCount:0,provenance:true},1).text,"Official record");
+});
+
+test("a wire summary retains both the credited origin and the host", () => {
+  assert.equal(SC.publisherCredit("Al-Monitor","Reuters"),"Reuters via Al-Monitor");
+  assert.equal(SC.publisherCredit("Reuters","Reuters"),"Reuters");
+  assert.equal(SC.publisherCredit("Al-Monitor",""),"Al-Monitor");
+});

@@ -322,7 +322,7 @@ def test_early_consequences_can_outrank_volume_and_secondary_mentions():
         accounts = ["Residents describe the evacuation", "Officials report building damage",
                     "Classes cancelled", "Rescue teams arrive", "Local authorities close roads",
                     "Families take shelter", "Hospital treats survivors", "Debris blocks access"]
-        members = [{"title": "Drone strike hits Taiz school", "summary": accounts[i], "_ts": now, "t": now.isoformat(),
+        members = [{"title": "Drone strike hits Taiz school after dawn as " + accounts[i].lower(), "summary": accounts[i], "_ts": now, "t": now.isoformat(),
                     "url": f"https://report{i}.example/story", "source": f"Publisher {i}", "label": "wire",
                     "grade": "B2", "severity": severity, "theatre": "redsea", "tag": "Conflict",
                     "eventKey": "school", "countries": ["YE", "SA"] if i in gulf else ["YE"]}

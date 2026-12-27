@@ -13,7 +13,7 @@ from functools import lru_cache
 
 from maritime_incidents import outcome_conflict, statement_speaker
 from news_evidence import alignment_terms
-from news_index import stated_counts
+from news_index import NUMBER_WORDS, stated_counts
 
 # Words for one thing. A headline says "tanker hit", the report says "vessel struck".
 FAMILIES = (
@@ -221,6 +221,43 @@ def only_stopped(headline, text):
     return "attack" in ours and "stopped" not in ours and "stopped" in theirs and not theirs & {"attack", "blast", "killed", "wounded"}
 
 
+# A change of count can be a milestone in the same story. It cannot establish
+# the earlier figure. Count vessels explicitly, not crew, weapons or dates.
+SHIP_NUMBER = re.compile(
+    r"(?<![\w.,-])(\d{1,2}|" + "|".join(NUMBER_WORDS) + r")\s+"
+    r"(?:(?:['‘’\"“]?violating['’\"”]?|oil|crude|cargo|commercial|merchant|container|foreign)\s+){0,3}"
+    r"(?:tankers?|ships?|vessels?|freighters?)\b(?! (?:crews?|sailors?|seafarers?|workers?|owners?|captains?)\b)", re.I)
+APPROXIMATE = re.compile(r"\b(?:at least|up to|more than|over|nearly|about|around|another|additional|"
+                         r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety) $", re.I)
+INTERCEPT = re.compile(r"\b(?:intercept\w*|downs|downed|shot down|shoots? down)\b", re.I)
+
+
+@lru_cache(maxsize=8192)
+def affected_ships(text):
+    if not ideas(text)[0].intersection({"attack", "mine", "blast", "damaged", "seize"}):
+        return frozenset()
+    return frozenset(int(m[1]) if m[1].isdigit() else NUMBER_WORDS[m[1].lower()]
+                     for m in SHIP_NUMBER.finditer(text) if not APPROXIMATE.search(text[:m.start()]))
+
+
+def incompatible_claims(headline, text):
+    """Veto corroboration and summary reuse without splitting a continuing story."""
+    ours, theirs = ideas(headline)[0], ideas(text)[0]
+    if "vessel" in ours and "vessel" in theirs:
+        a, b = affected_ships(headline), affected_ships(text)
+        if a and b and a.isdisjoint(b):
+            return True
+    # A report of the coalition striking Yemen or Houthis attacking a
+    # substation cannot substantiate an interception. Preserve reports about
+    # the casualties caused by debris from the intercepted missile.
+    for action, other, wording in ((ours, theirs, headline), (theirs, ours, text)):
+        if ("stopped" in action and action & {"drone", "missile"} and INTERCEPT.search(wording)
+                and not action & {"attack", "killed", "wounded", "damaged", "blast"}
+                and "attack" in other and "stopped" not in other):
+            return True
+    return False
+
+
 FIRST_SENTENCE = re.compile(r"[^.!?]*")
 
 
@@ -289,12 +326,12 @@ def tells(headline, text, report_title=""):
         return "yes"
     own = " ".join(str(report_title or "").casefold().split()) in {"", " ".join(str(headline).casefold().split())}
     share = coverage(headline, text)
-    if different_targets(headline, text) or other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
+    if incompatible_claims(headline, text) or different_targets(headline, text) or other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
             or other_country(headline, text) or reacts(FIRST_SENTENCE.match(text)[0]) and not (reacts(headline) or own and SPOKEN.match(headline)):
         return ""
     if own:
         return "yes" if share >= TELLS else "background"
-    if outcome_conflict(headline, report_title):
+    if outcome_conflict(headline, report_title) or incompatible_claims(headline, report_title):
         return ""
     if reacts(report_title) and not reacts(headline) or other_toll(headline, report_title) or only_stopped(headline, text):
         return ""
@@ -368,7 +405,7 @@ def role(lead, title):
         ours, theirs = statement_speaker(lead), statement_speaker(title)
         if ours and theirs and not ours & theirs:
             return "reacts"
-    if different_targets(lead, title) or contradicts(lead, title):
+    if incompatible_claims(lead, title) or different_targets(lead, title) or contradicts(lead, title):
         return "related"
     # "2 killed after largest rally yet": reports of the rally from before anyone died do not carry it.
     if AFTERMATH.search(lead) and stated_counts(short := SECOND_CLAUSE.sub("", lead)) and len(short.split()) < 4 and not ideas(title)[0] & {"killed", "wounded", "missing"}:

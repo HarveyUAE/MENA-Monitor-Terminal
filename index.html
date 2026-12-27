@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=2deef634">
+<link rel="stylesheet" href="site.css?v=d490fc52">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1105,20 +1105,20 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
 <link rel="preload" href="news-evidence.js?v=02c6ad5d" as="script">
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
-<link rel="preload" href="story-summary.js?v=ee088380" as="script">
-<link rel="preload" href="wire-clusters.js?v=40f3f373" as="script">
-<link rel="preload" href="story-model.js?v=44949436" as="script">
+<link rel="preload" href="story-summary.js?v=527fee7f" as="script">
+<link rel="preload" href="wire-clusters.js?v=2de6f581" as="script">
+<link rel="preload" href="story-model.js?v=665e5c99" as="script">
 <link rel="preload" href="site-data.js?v=0ad8f313" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=8723cfc8" as="script">
+<link rel="preload" href="story-card.js?v=e28bd819" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
 <link rel="preload" href="news-triage.js?v=c11240c2" as="script">
 <link rel="preload" href="news-state.js?v=5b7ace93" as="script">
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
 <link rel="preload" href="news-view.js?v=5d945b3f" as="script">
-<link rel="preload" href="story-reader.js?v=22c25742" as="script">
-<link rel="preload" href="briefings.js?v=b356d3da" as="script">
+<link rel="preload" href="story-reader.js?v=0f1643ef" as="script">
+<link rel="preload" href="briefings.js?v=7ddd7097" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1165,20 +1165,20 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="wire-context.js?v=ec3bfab5"></script>
 <script src="news-evidence.js?v=02c6ad5d"></script>
 <script src="news-index.js?v=57246b97"></script>
-<script src="story-summary.js?v=ee088380"></script>
-<script src="wire-clusters.js?v=40f3f373"></script>
-<script src="story-model.js?v=44949436"></script>
+<script src="story-summary.js?v=527fee7f"></script>
+<script src="wire-clusters.js?v=2de6f581"></script>
+<script src="story-model.js?v=665e5c99"></script>
 <script src="site-data.js?v=0ad8f313"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=8723cfc8"></script>
+<script src="story-card.js?v=e28bd819"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
 <script src="news-triage.js?v=c11240c2"></script>
 <script src="news-state.js?v=5b7ace93"></script>
 <script src="news-coverage.js?v=d2054310"></script>
 <script src="news-view.js?v=5d945b3f"></script>
-<script src="story-reader.js?v=22c25742"></script>
-<script src="briefings.js?v=b356d3da"></script>
+<script src="story-reader.js?v=0f1643ef"></script>
+<script src="briefings.js?v=7ddd7097"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -3447,6 +3447,7 @@ function evidenceText(ev){ev=MenaStoryCard.normalizeEvidence(ev);
   const who=(Array.isArray(ev.confirmers)?ev.confirmers:[]).filter(Boolean).slice(0,2);
   if(ev.status==="attributed")return (ev.speaker?possessiveName(ev.speaker)+" account":"A party's account")+" · independent confirmation pending";
   if(ev.status==="confirmed"){if(ev.official)return "Confirmed · official record";const word=who.length?"corroborated":"confirmed",what=ev.claim==="result"?"Result "+word:word[0].toUpperCase()+word.slice(1);return who.length?what+" by "+joinNames(who):what}
+  if(ev.unverifiedFigures?.length)return "Incident reported · figures not corroborated";
   if(ev.status==="reported")return who[0]?"Reported by "+who[0]+" · not yet confirmed":"Reported · not yet confirmed";
   return "Claimed · not yet confirmed"}
 function evidenceTip(ev){
@@ -3455,6 +3456,9 @@ function evidenceTip(ev){
   const what=ev.status==="attributed"?"Coverage establishes what "+(ev.speaker||"one party")+" said. The incident remains unverified."
     :ev.status==="confirmed"?(ev.official?"Official record.":"Independent newsrooms confirm the reported "+(ev.claim==="result"?"result.":"event."))
     :"The incident remains unverified.";
+  if(ev.provenance)return what+(out?" "+out+" publisher"+(out===1?" covers":"s cover")+" the headline.":"")+
+    (Number.isInteger(nr)?" "+nr+" eligible newsroom"+(nr===1?"":"s")+" counted for this headline.":"")+
+    " Distinct newsrooms can rely on the same witness or statement.";
   return what+(out?" "+out+" publisher"+(out===1?" reports":"s report")+" this.":"")+
     (Number.isInteger(nr)?" "+nr+" independent reporting origin"+(nr===1?"":"s")+".":"")+
     " Multiple publishers can repeat one claim."}

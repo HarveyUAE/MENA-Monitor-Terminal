@@ -14,7 +14,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from digest_quality import conflict as headline_conflict, digest_eligible, independent_sources, mine_claim, signatures, retrospective_feature
+from digest_quality import conflict as headline_conflict, digest_eligible, independent_reports, independent_sources, secondary_report, mine_claim, signatures, retrospective_feature
 from maritime_incidents import location_conflict, summary_matches
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
@@ -1724,16 +1724,34 @@ def mentions_held(value, holds):
 
 
 def reporting_origin(source, desc):
-    name = source.replace(" (via Google News)", "")
-    if name in {"AP News", "Associated Press"}:
-        return "Associated Press"
-    if re.search(r"^(?:by\s+)?AP\s*[-–—:]|\(AP\)\s*[-–—:]", clean(desc, 240), re.I):
-        return "Associated Press"
-    for wire in ("Reuters", "Associated Press", "AFP"):
-        # A credit in the lead signals syndication. A later quote of another outlet
-        # does not establish which newsroom produced the story.
-        if name == wire or re.search(r"\(" + wire + r"\)\s*[-–—]|^\s*(?:by )?" + wire + r"\b", clean(desc, 240), re.I):
-            return wire
+    # Keep in sync with wire-clusters.js reportingOrigin. Require a credit,
+    # not a sentence about an agency ("Reuters reports ...").
+    agencies = {"ap": "Associated Press", "ap news": "Associated Press", "associated press": "Associated Press",
+                "the associated press": "Associated Press", "reuters": "Reuters", "reuters world": "Reuters",
+                "reuters business": "Reuters", "afp": "AFP", "agence france-presse": "AFP"}
+    name = re.sub(r"\s*\(via Google News\)\s*$", "", source or "", flags=re.I).strip().lower()
+    if name in agencies:
+        return agencies[name]
+    lead = clean(desc, 240)
+    agency = r"AP(?: News)?|(?:The )?Associated Press|Reuters|AFP|Agence France-Presse"
+    credit = re.match(rf"^(?:by )?({agency})(?: staff)?(?:$|\s*(?:[–—:]|-(?![a-z])))", lead, re.I)
+    if credit:
+        return agencies[credit[1].lower()]
+    # Wire feeds flatten datelines, including "Tel Aviv, Israel AP —".
+    # Allow named bylines before a dateline, but never search later prose.
+    mark = re.search(rf"(?:^| )(?:\(({agency})\)|({agency}))\s*(?:[–—:]|-(?![a-z]))", lead, re.I)
+    if not mark:
+        return ""
+    prefix = lead[:mark.start()]
+    if re.fullmatch(r"B[yY] (?:[A-Z][\w.’'-]* ){0,5}[A-Z][\w.’'-]*,", prefix):
+        return agencies[(mark[1] or mark[2]).lower()]
+    if re.search(r"\b(?:according|told|tells|cites?|citing|quoted?|says?|said|via|from|per|to|photo|image|interview)\b", prefix, re.I):
+        return ""
+    prefix = re.sub(r"^B[yY] (?:[\w.’'-]+,? ){1,16}?(?=[A-Z]{3,}\b)", "", prefix)
+    place = r"[A-Z][A-Za-z.’'-]*(?:[, /]+[A-Z][A-Za-z.’'-]*){0,7}"
+    dateline = rf"(?:{place},? )?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.? \d{{1,2}}(?:, \d{{4}})?"
+    if not prefix or re.fullmatch(rf"{place}|{dateline}", prefix):
+        return agencies[(mark[1] or mark[2]).lower()]
     return ""
 
 
@@ -2085,7 +2103,7 @@ CREDIT = (r"((?:[\w'’.-]+ ){0,3}(?:media|army|military|navy|forces|ministry|mi
 COLON_CREDIT = (re.compile(r":\s*" + CREDIT + r"\s*$", re.I), re.compile(r"^(?!.*\bnew government\s*:)" + CREDIT + r"\s*:\s+(?=\S+\s+\S)", re.I))
 LEADING_VERB = re.compile(r"^" + ATTRIBUTION_VERB + r"$", re.I)
 # "Gaza storm claims more lives" and "UK-led Delegation Report Urges" use the verb's letters for something else.
-NOT_ATTRIBUTION = re.compile(r"^claims?\s+(?:\S+\s+){0,2}li(?:ves|fe)\b|^Reports?\b", re.I)
+NOT_ATTRIBUTION = re.compile(r"^claims?\s+(?:\S+\s+){0,2}li(?:ves|fe)\b|^report\b|^reports?\s+(?:urges?|finds?|shows?|calls?)\b", re.I)
 # "Tanker sinks, multiple casualties reported" reports a toll; nobody is quoted.
 CASUALTY_WORDS = re.compile(r"\b(?:casualt\w*|deaths?|dead|killed|injur\w*|wounded|missing|victims?|crew|survivors?)\b", re.I)
 SPEAKER_JOINERS = {"of", "the", "and", "al", "el", "for"}
@@ -2116,6 +2134,11 @@ def attributed_speaker(title):
     title = re.sub(r"\s+", " ", title or "").strip()
     if not title:
         return ""
+    title = re.sub(r"\s[-–—]\s*(?:media )?reports?\s*$", "", title, flags=re.I)
+    credited = re.search(r"(?:^|,\s+)((?:[\w-]+ ){0,2}(?:officials?|sources?|spokesperson)) "
+                         r"(?:tells?|told) (?:the )?[A-Z][\w. -]{1,40}$", title)
+    if credited and (who := _speaker(credited[1])):
+        return who
     for pattern in (TRAILING_SAYS, TRAILING_SPEAKER):
         m = pattern.search(title)
         # A quoted tail ("..., says 'willing to work together'") is the statement, not the speaker.
@@ -2143,6 +2166,60 @@ def attributed_speaker(title):
     return ""
 
 
+# A lead excerpt can name the sole party behind a headline written as fact.
+# Only a credit at the start of the account qualifies, not a passing quotation.
+ACCOUNT_LEAD = re.compile(
+    r"^(?:the )?((?:[\w’'-]+ ){0,3}(?:coalition|government|army|military|navy|police|"
+    r"ministry|officials?|sources?|guards?|authorities|spokesperson|civil defen[cs]e))"
+    r" (?:says?|said|claim(?:s|ed)?|announced|reported|told|confirmed)\b", re.I)
+
+
+def account_of(row):
+    if speaker := attributed_speaker(row.get("title", "")):
+        return speaker
+    intro = re.sub(r"^\[?[A-Z][\w, ]{1,32} (?:--|[—–])\s*", "", (row.get("summary") or "").strip())
+    credited = ACCOUNT_LEAD.match(intro)
+    if credited:
+        return _speaker(credited[1])
+    named = re.match(r"^(?:The )?([A-Z][\w’'-]+(?: [A-Z][\w’'-]+){0,3}) (?:says?|said|alleges?|denies)\b", intro)
+    return _speaker(named[1]) if named else ""
+
+
+def mark_provenance(members, carrying):
+    """Pick one auditable representative per supporting family, retaining all reports."""
+    eligible = sorted((r for r in carrying if independent_report(r)), key=grade_rank)
+    support = independent_reports(eligible)
+    names = {id(row): name for name, row in support.items()}
+    for row in members:
+        row.pop("evidenceFamily", None)
+        row.pop("evidenceRole", None)
+        if row.get("claimRole"):
+            continue
+        if id(row) in names:
+            row["evidenceRole"] = "counted"
+            row["evidenceFamily"] = names[id(row)]
+        elif news_index.direct_official(row):
+            row["evidenceRole"] = "official"
+        elif secondary_report(row):
+            row["evidenceRole"] = "secondary"
+        elif independent_report(row):
+            row["evidenceRole"] = "shared"
+        else:
+            row["evidenceRole"] = "excluded"
+    return support
+
+
+def unsupported_counts(lead, carrying):
+    """Other coverage of an incident may establish only part of a compound headline."""
+    missing = []
+    for unit, amount in news_index.stated_counts(lead.get("title", "")).items():
+        matching = [r for r in carrying if independent_report(r) and
+                    news_index.stated_counts(r.get("title", "")).get(unit) == amount]
+        if len(independent_sources(matching)) < 2:
+            missing.append(unit)
+    return missing
+
+
 def evidence_of(members, lead, newsrooms):
     """Plain-language evidence for readers, from the reports that carry the lead's claim: Confirmed (two or more independent newsrooms including a reliable
     non-partisan one, or an official source), Attributed (the lead reports what a named party says, so only the
@@ -2153,8 +2230,9 @@ def evidence_of(members, lead, newsrooms):
     gn = " (via Google News)"
     credible = [m for m in members if m.get("label") not in {"partisan", "state"} and not is_secondary_aggregator(m)]
     official = any(news_index.direct_official(m) for m in members)
-    reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible)
-    speaker = "" if official else attributed_speaker(lead.get("title", ""))
+    reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible
+                   if news_index.confirmation_eligible(m))
+    speaker = "" if official else account_of(lead)
     def newsroom(row):
         name = (row.get("source") or "").replace(gn, "")
         return row.get("reportingOrigin") or reporting_origin(row.get("source") or "", row.get("summary", "")) or name
@@ -2165,6 +2243,8 @@ def evidence_of(members, lead, newsrooms):
             or (mine_claim(lead.get("title", "")) and not official and not speaker):
         # Newsrooms repeating that a mine hit a ship repeat one side: Iran says so and shipping bodies dispute it.
         status = "reported"
+    elif speaker and (newsrooms >= 2 or len(members) >= 2 and any(secondary_report(r) for r in members)):
+        status = "attributed"
     elif official or (newsrooms >= 2 and len(credible) >= 2 and reliable):
         status = "attributed" if speaker else "confirmed"
     else:
@@ -2922,7 +3002,7 @@ def shared_claim(lead, peers, members, rank):
 
 def independent_report(row):
     """Whether a report can count towards corroboration at all."""
-    return row.get("label") not in {"partisan", "state", "analysis"} and not is_secondary_aggregator(row)
+    return news_index.newsroom_eligible(row)
 
 
 def mark_roles(lead, members):
@@ -2990,10 +3070,13 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         best = min(("ABCDEF".find((m.get("grade") or "C3")[0]) if (m.get("grade") or "C")[0] in "ABCDEF" else 9) for m in carrying)
         grade_factor = {0: 1.2, 1: 1.0}.get(best, 0.85)
         # Keep all URLs for comparison. A reprint must never manufacture corroboration.
-        families = independent_sources(sorted(carrying, key=grade_rank))
+        representatives = mark_provenance(members, carrying)
         # The ranking and the evidence label use one number: independent newsrooms that report the headline's claim.
-        independent = independent_sources([m for m in sorted(carrying, key=grade_rank) if independent_report(m)])
-        diversity = len(independent)
+        independent = list(representatives)
+        evidence = evidence_of(carrying, lead, len(independent))
+        # Publishers repeating an attributed account do not earn the
+        # corroboration boost reserved for independently reported incidents.
+        diversity = min(1, len(independent)) if evidence.get("speaker") else len(independent)
         weight = sev
         # Reports can add corroboration without moving the event clock. A correction,
         # denial or new consequence advances it through the same detector as the timeline.
@@ -3002,8 +3085,9 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
         if all(map(key_events.skipped, members)):
             fact_h += NO_STEP_HOURS
         if profile and c["identity"]:
-            origins = set(independent_sources(eligible))
-            diversity = max(min(4, len(origins - {""})), diversity if len(members) > len(profiled) else 0)
+            origins = set(independent_sources([m for m in eligible if independent_report(m) and not m.get("claimRole")]))
+            if not evidence.get("speaker"):
+                diversity = max(min(4, len(origins - {""})), diversity if len(members) > len(profiled) else 0)
             if diversity >= 2 and fact_h < 18:
                 floor = 4 if profile["stage"] == "reported-result" else 3.5
                 weight = max(weight, floor if profile["type"] != "rate-decision" else floor - 1)
@@ -3067,12 +3151,12 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
             "timeline": [{"t": m["t"], "source": m.get("source", "").replace(gn, ""), "grade": m.get("grade") or "C3",
                           "title": m.get("title", ""), "url": m.get("url", "")} for m in timeline],
             "exposure": exposure,
-            "evidence": evidence_of(carrying, lead, len(families)),
+            "evidence": evidence,
         }
         if off:
             event["offTheatre"] = True
-        evidence = event["evidence"]
         evidence["independentCount"] = len(independent)
+        evidence["provenance"] = True
         if reacting := len({(m.get("source") or "").replace(gn, "") for m in members if m.get("claimRole") == "reacts"}):
             evidence["reactions"] = reacting
         if evidence["partisanOnly"]:
@@ -3083,6 +3167,14 @@ def build_events(clusters, now, limit=MAX_EVENTS, candidates=()):
                                        "No independent reporting")
         if not evidence["official"]:
             evidence["confirmers"] = independent[:2]
+            interpretation = re.search(r"\b(?:into (?:a )?(?:new )?(?:round of )?uncertainty|raises? questions about|"
+                                       r"casts? doubt on|faces? an uncertain future)\b", lead.get("title", ""), re.I)
+            if (secondary_report(lead) or ANALYSIS_TITLE.search(lead.get("title", "")) or interpretation) and evidence["status"] == "confirmed":
+                evidence["status"] = "reported"
+            if evidence["status"] == "confirmed":
+                if missing := unsupported_counts(lead, carrying):
+                    evidence["unverifiedFigures"] = missing
+                    evidence["status"] = "reported"
             if evidence["status"] == "confirmed" and (len(independent) < 2 or not eligible_leads
                     or lead.get("label") in {"state", "partisan", "analysis"}):
                 evidence["status"] = "reported"

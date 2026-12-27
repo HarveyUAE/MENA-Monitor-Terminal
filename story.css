@@ -362,3 +362,6 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
 .rd-changes li { margin-top: 8px; overflow-wrap: anywhere; }
 .rd-changes strong { display: block; color: var(--data); font-size: var(--fs-sm); }
 .rd-changes a { text-decoration: underline; }
+.rd-counts dd { overflow-wrap: anywhere; }
+.rd-counts dd a { text-decoration: underline; text-underline-offset: 2px; }
+.rd-origins { margin-top: 4px; }

@@ -247,3 +247,21 @@ test("an isolated report retains a count without inheriting the old event assess
   assert.match(status("official"), />1 official source</);
   assert.equal(SR.scorecardHtml({sources:[]}, h), "");
 });
+
+test("the reader links the counted family and distinguishes shared, secondary and related coverage", () => {
+  const t = "2026-12-27T14:00:00Z";
+  const sources = [src(1,t,{evidenceRole:"counted",evidenceFamily:"Reuters"}),
+    src(2,t,{evidenceRole:"shared"}), src(3,t,{evidenceRole:"secondary"}),
+    src(4,t,{evidenceRole:"related"}),src(5,t,{evidenceRole:"reacts",publisher:"<Other>"})];
+  const html=SR.countsHtml({sources,event:{publisherCoverage:{families:["Reuters","Other"]}},
+     evidence:{provenance:true,independentCount:1,status:"attributed"}},h);
+  assert.match(html,/publisher families across the story/);
+  assert.match(html,/1<\/b> eligible newsroom/);
+  assert.match(html,/href="https:\/\/e.test\/1">Reuters via Outlet 1/);
+  assert.match(html,/Same family or repeated text/);
+  assert.match(html,/Cites other coverage/);
+  assert.match(html,/Different detail or event/);
+  assert.match(html,/Reaction/);
+  assert.doesNotMatch(html,/<Other>/);
+  assert.equal((html.match(/href="https:\/\/e.test/g)||[]).length,5);
+});

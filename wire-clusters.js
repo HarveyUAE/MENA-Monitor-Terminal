@@ -126,13 +126,27 @@
       return "";
     }
     function reportingOrigin(x){
-      const source=String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,"");
-      const named=source==="AP News"?"Associated Press":source;
-      if(!x.reportingOrigin && /^(?:by\s+)?AP\s*[-–—:]|\(AP\)\s*[-–—:]/i.test(String(x.summary||"").trim().slice(0,240)))return "Associated Press";
-      return x.reportingOrigin||["Reuters","Associated Press","AFP"].find(name=>{
-        const credit=new RegExp(String.raw`\(${name}\)\s*[-–—]|^\s*(?:by )?${name}\b`,"i");
-        return named===name||credit.test(String(x.summary||"").slice(0,240));
-      })||"";
+      if(x.reportingOrigin)return x.reportingOrigin;
+      // Mirror fetch_feeds.reporting_origin, including flattened publisher datelines.
+      const agencies={"ap":"Associated Press","ap news":"Associated Press","associated press":"Associated Press",
+        "the associated press":"Associated Press","reuters":"Reuters","reuters world":"Reuters",
+        "reuters business":"Reuters","afp":"AFP","agence france-presse":"AFP"};
+      const source=String(x.source||"").replace(/\s*\(via Google News\)\s*$/i,"").trim().toLowerCase();
+      if(Object.hasOwn(agencies,source))return agencies[source];
+      const lead=String(x.summary||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/&mdash;/gi,"—")
+        .replace(/&ndash;/gi,"–").replace(/\s+/g," ").trim().slice(0,240);
+      const agency="AP(?: News)?|(?:The )?Associated Press|Reuters|AFP|Agence France-Presse";
+      const credit=new RegExp(String.raw`^(?:by )?(${agency})(?: staff)?(?:$|\s*(?:[–—:]|-(?![a-z])))`,"i").exec(lead);
+      if(credit)return agencies[credit[1].toLowerCase()];
+      const mark=new RegExp(String.raw`(?:^| )(?:\((${agency})\)|(${agency}))\s*(?:[–—:]|-(?![a-z]))`,"i").exec(lead);
+      if(!mark)return "";
+      let prefix=lead.slice(0,mark.index);
+      if(/^B[yY] (?:[A-Z][\w.’'-]* ){0,5}[A-Z][\w.’'-]*,$/.test(prefix))return agencies[(mark[1]||mark[2]).toLowerCase()];
+      if(/\b(?:according|told|tells|cites?|citing|quoted?|says?|said|via|from|per|to|photo|image|interview)\b/i.test(prefix))return "";
+      prefix=prefix.replace(/^B[yY] (?:[\w.’'-]+,? ){1,16}?(?=[A-Z]{3,}\b)/,"");
+      const place=String.raw`[A-Z][A-Za-z.’'-]*(?:[, /]+[A-Z][A-Za-z.’'-]*){0,7}`;
+      const dateline=String.raw`(?:${place},? )?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.? \d{1,2}(?:, \d{4})?`;
+      return !prefix||new RegExp(`^(?:${place}|${dateline})$`).test(prefix)?agencies[(mark[1]||mark[2]).toLowerCase()]:"";
     }
     function pickLead(items){
       const byline=x=>/\(Reuters\)\s*[-–—]/i.test(x.summary||"");

@@ -282,3 +282,14 @@ def test_a_revised_source_cannot_serve_cached_copy_under_the_same_headline():
     assert not s.build(feed, old, now=NOW, limit=0)["stories"]
     fresh = s.build(feed, old, now=NOW, fetch=lambda _:page(text.replace("15-year","20-year")))
     assert "20-year" in fresh["stories"]["k1"]["text"]
+
+
+def test_prior_summary_cannot_follow_a_report_now_classified_as_related():
+    title = "QatarEnergy agrees to supply LNG to Japan"
+    item = row(title, "https://www.reuters.com/business/energy/qatar-jera/", source="Reuters")
+    item["claimRole"] = "related"
+    text = "QatarEnergy signed a 15-year deal to supply liquefied natural gas to Japan's JERA from 2028, the companies said."
+    feed = {"items":[item],"events":[{"key":"k1","title":title}]}
+    assert not s.build(feed, fetch=lambda _:page(text), now=NOW)["stories"]
+    prior = {"stories":{"k1":s.entry(item, text, "article")}}
+    assert not s.attach(feed,prior)

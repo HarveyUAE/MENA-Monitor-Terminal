@@ -259,7 +259,7 @@ def stories(items, events):
     out = {}
     for key, rows in groups.items():
         lead = titles.get(key) or max(rows, key=lambda r: str(r.get("t") or "")).get("title", "")
-        out[key] = (lead, rows)
+        out[key] = (lead, [r for r in rows if not r.get("claimRole")] if key in titles else rows)
     return out
 
 
@@ -405,7 +405,7 @@ def attach(feed, doc):
     Precedence: reviewed claim, publisher feed text, article page description, publisher preview."""
     rows = {}
     for row in feed.get("items") or ():
-        if row.get("eventKey"):
+        if row.get("eventKey") and not row.get("claimRole"):
             rows.setdefault(row["eventKey"], []).append(row)
     stories = (doc or {}).get("stories") or {}
     previews = feed.get("publisherPreviews") or {}

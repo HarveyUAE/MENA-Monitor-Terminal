@@ -64,6 +64,8 @@
         return { text: "Unverified \u00b7 " + scope, status: "claimed" };
       }
       default:
+        if (ev.unverifiedFigures?.length) return { text:"Figures unconfirmed", status:"reported" };
+        if (ev.provenance && rooms <= 1) return {text:rooms ? "1 eligible newsroom" : "No independent reporting",status:"reported"};
         if (rooms > 1) return { text: rooms + " newsrooms \u00b7 unconfirmed", status: "reported" };
         if (k > 1) return { text: "1 origin \u00b7 " + k + " outlets", status: "reported" };
         return { text: "Single source", status: "reported" };
@@ -201,5 +203,9 @@
       `<div class="sc-side"><span class="sc-top">${sevHtml(m)}<span class="sc-when">${newDot}${timeHtml(m, now)}</span></span>${evidenceHtml(m)}<span class="sc-src-row">${sourcesHtml(m)}${sparkline(m.spark, m.sparkTitle)}</span></div></li>`;
   }
 
-  return { render, normalizeEvidence, evidenceShort, severityLabel, sparkline, fmtAge, link };
+  function publisherCredit(publisher, wire) {
+    return wire && wire !== publisher ? wire + " via " + publisher : publisher;
+  }
+
+  return { render, publisherCredit, normalizeEvidence, evidenceShort, severityLabel, sparkline, fmtAge, link };
 });
