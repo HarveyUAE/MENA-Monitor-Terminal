@@ -48,10 +48,11 @@ try{
     await page.waitForFunction(()=>window.MenaEvents?.ready());
     await page.evaluate(()=>{
       const now=new Date().toISOString();
-      MenaEvents.latest=()=>["redsea","hormuz"].map(theatre=>({
+      const events=["redsea","hormuz"].map(theatre=>({
         first:now,last:now,key:theatre,theatre,severity:4,
         title:theatre==="redsea"?"Jazan port attacked":"Tanker damaged in Strait of Hormuz"
       }));
+      MenaEvents.today=limit=>MenaEvents.todayRows({events},limit);
       renderGulf60();
     });
     for(const id of ["redsea","hormuz"]){

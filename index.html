@@ -4987,7 +4987,9 @@ function renderTodayLead(){
   if(!source?.ready()&&!news.length)return;
   const cutoff=reviewedAt||now.getTime()-DAY_MS;
   $("roundupScope").textContent="Ranked stories beyond the briefing and change log · "+(reviewedAt?"Updated since "+gulfTime(cutoff):"Updated in the last 24h");
-  const fresh=source?.latest().filter(row=>Date.parse(row.last)>=cutoff&&Date.parse(row.last)<=+now&&source.coverageHref(row))||[];
+  // Use the same step clock for the secondary roundup and the shipping story.
+  const updatedAt=row=>"newFactAt" in row?row.newFactAt:row.last;
+  const fresh=source?.latest().filter(row=>row.digestEligible!==false&&Date.parse(updatedAt(row))>=cutoff&&Date.parse(updatedAt(row))<=+now&&source.coverageHref(row))||[];
   const candidates=source?.gulfFirst?source.gulfFirst(fresh):fresh;
 
   const fallback=(!source||source.failed())&&news.length?overviewEvents(wireEvents(),+now).map(({lead,items})=>({
@@ -5007,13 +5009,13 @@ function renderTodayLead(){
   // shipping report only when it adds coverage beyond the other Today lists.
   // A port mention alone can describe an unrelated court or political story.
   const transit=/\b(?:freight|shipping|container(?:s|ship|ships)?|cargo|vessels?|tankers?|ships?|bulk carriers?|blockade|port closures?|suez canal|transit fees?)\b/i;
-  const shipping=remaining.find(row=>row.tag==="Shipping" && transit.test(row.title) && Date.parse(row.last)>=+now-DAY_MS &&
+  const shipping=remaining.find(row=>row.tag==="Shipping" && transit.test(row.title) && Date.parse(updatedAt(row))>=+now-DAY_MS &&
     !leadRows.some(lead=>source?.sameIncident?source.sameIncident(lead,row):lead.key===row.key));
   const freight=$("freightStory");
   freight.hidden=!shipping;
   if(shipping){
     const report=shipping.report||source?.leadReport(shipping);
-    const html=`<span>Shipping news · ${esc(report?.source||shipping.sources?.[0]||"Source unavailable")} · ${esc(fmtAgo(shipping.last))}</span>
+    const html=`<span>Shipping news · ${esc(report?.source||shipping.sources?.[0]||"Source unavailable")} · ${esc(fmtAgo(updatedAt(shipping)))}</span>
       <a href="${esc(shipping.href||source.coverageHref(shipping))}">${esc(shipping.title)}</a>`;
     if(freight.dataset.html!==html){freight.innerHTML=html;freight.dataset.html=html}
   }
@@ -5031,7 +5033,7 @@ function renderTodayLead(){
     const published=report?.t||row.last;
     const n=Number(row.size)||1;
     const topic=fact?.scope||(row.tag==="Sanctions"&&row.theatre==="gulf"?"sanctions":row.theatre);
-    const time=row.first?whenTag(row.first,row.last):`<time datetime="${esc(published)}" title="${esc("First reported "+gulfTime(Date.parse(published)))}">First reported ${esc(fmtAgo(published))}</time>`;
+    const time=row.first?whenTag(row.first,updatedAt(row)):`<time datetime="${esc(published)}" title="${esc("First reported "+gulfTime(Date.parse(published)))}">First reported ${esc(fmtAgo(published))}</time>`;
     const clipS=window.MenaTodayHub?.pure?.clipSentence||clip;
     const footHtml=[lead&&topic?following.topicButton?.(topic)||"":"",lead?theatreGuideLink(row.theatre):""].filter(Boolean).join(" ");
     return `<li class="today-story${lead?" today-story-lead":""}" data-news-key="${esc(row.key)}">
