@@ -95,6 +95,12 @@ def signposts_of(scenario):
     return out
 
 
+def review_ref(row):
+    """Keep the source fields needed to repeat evidence checks at publication."""
+    return {key: row[key] for key in ("title", "url", "publisher", "publishedAt", "grade", "origin", "label")
+            if key in row}
+
+
 def review(scenario, proposal, rows_by_id, sets=None):
     """Apply the rules to one set's proposal. Pure: no I/O and no model."""
     proposal = proposal if isinstance(proposal, dict) else {}
@@ -116,13 +122,11 @@ def review(scenario, proposal, rows_by_id, sets=None):
             reasons.append(f"{cid} moved {prob - before:+d} points, more than {MAX_STEP} in one review")
         elif type(before) is int and abs(prob - before) >= MATERIAL and not evidence_ok(rows):
             reasons.append(f"{cid} moved {prob - before:+d} points without reports that pass the evidence rule")
-        elif (type(before) is int and prob != before and all(is_estimate(r) for r in rows)
-              and (scenario.get("resolution") or rows or any(map(is_estimate, rows_by_id.values())))):
-            # Small steps add up, so the odds do not move at all on a tracker's figure alone, or with nothing cited when one was shown.
+        elif type(before) is int and prob != before and all(is_estimate(r) for r in rows):
+            # Even small adjustments must cite reporting.
             reasons.append(f"{cid} moved {prob - before:+d} points without a report")
         result["cases"][cid] = {"prob": prob, "note": note if note and rows and grounded(note, rows) else "",
-                                "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt", "grade")}
-                                         for r in rows]}
+                                "refs": [review_ref(r) for r in rows]}
     if not reasons and sum(probs.values()) != 100:
         reasons.append(f"probabilities add up to {sum(probs.values())}, not 100")
     if reasons:
@@ -134,19 +138,22 @@ def review(scenario, proposal, rows_by_id, sets=None):
     state = proposal.get("state") if isinstance(proposal.get("state"), dict) else {}
     text, rows = tidy(state.get("text"), 500), cited(state.get("refs"), rows_by_id)
     if text and rows and evidence_ok(rows) and grounded(text, rows):
-        result["state"] = {"text": text, "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt")}
-                                                  for r in rows[:3]]}
+        result["state"] = {"text": text, "refs": [review_ref(r) for r in rows[:3]]}
 
     asked = proposal.get("signposts") if isinstance(proposal.get("signposts"), list) else []
-    answers = {(a.get("case"), a.get("n")): a for a in asked if isinstance(a, dict)}
+    answers = {}
+    for answer in asked:
+        if isinstance(answer, dict) and isinstance(answer.get("case"), str) and type(answer.get("n")) is int:
+            key = answer["case"], answer["n"]
+            answers[key] = answer if key not in answers else {}
     for post in signposts_of(scenario):
         answer = answers.get((post["case"], post["n"]), {})
         status, rows = answer.get("status"), cited(answer.get("refs"), rows_by_id)
         if status in STATUSES and (status != post["published"] or (answer.get("direction") in ("supports", "weakens", "unclear")
                                        and signpost_direction(answer) != post["direction"])) and evidence_ok(rows):
-            result["signposts"].append({**post, "proposed": status, "direction": signpost_direction(answer),
-                                        "refs": [{k: r[k] for k in ("title", "url", "publisher", "publishedAt")}
-                                                 for r in rows[:3]]})
+            result["signposts"].append({**post, "priorDirection": post["direction"], "proposed": status,
+                                        "direction": signpost_direction(answer),
+                                        "refs": [review_ref(r) for r in rows[:3]]})
     return result
 
 

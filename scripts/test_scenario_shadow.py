@@ -52,9 +52,10 @@ class ReviewRules(unittest.TestCase):
         weak = self.review(proposal(40, 44, 16), [row(1, grade="C3")])
         self.assertIsNone(weak["proposed"])
         self.assertIn("evidence rule", " ".join(weak["reasons"]))
-        # Small adjustments need no citation.
+        # Small adjustments still require a report on undated sets.
         small = self.review(proposal(46, 38, 16, refs=()), [row(1)])
-        self.assertEqual(small["proposed"]["esc"], 38)
+        self.assertIsNone(small["proposed"])
+        self.assertIn("without a report", small["reasons"][0])
 
     def test_state_line_needs_evidence_and_grounded_numbers(self):
         good = self.review(proposal(46, 38, 16, state={"text": "Strikes hit a tanker.", "refs": [1]}), [row(1)])
@@ -154,3 +155,15 @@ class RunTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_serialize_source_identity_and_direction_for_adoption():
+    post = dict(case="base", n=1, status="seen", direction="supports", refs=[1])
+    report = row(1)
+    def run(posts):
+        return ss.review(SCENARIO, proposal(48, 36, 16, signposts=posts), {1: report})
+    sign = run([post])["signposts"][0]
+    assert sign["priorDirection"] == "unclear"
+    assert all(sign["refs"][0][k] == report[k] for k in ("label", "origin", "grade"))
+    assert not run([post, dict(post, status="absent")])["signposts"]
+    assert not run([dict(post, n=True)])["signposts"]

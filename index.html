@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=b7d22859">
+<link rel="stylesheet" href="site.css?v=6f5ee966">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1106,7 +1106,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="wire-clusters.js?v=76e1e017" as="script">
 <link rel="preload" href="story-model.js?v=09b78892" as="script">
 <link rel="preload" href="site-data.js?v=0ad8f313" as="script">
-<link rel="preload" href="story-helpers.js?v=ca628a0d" as="script">
+<link rel="preload" href="story-helpers.js?v=3952ce07" as="script">
 <link rel="preload" href="story-card.js?v=5d75b1f7" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
@@ -1163,7 +1163,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="wire-clusters.js?v=76e1e017"></script>
 <script src="story-model.js?v=09b78892"></script>
 <script src="site-data.js?v=0ad8f313"></script>
-<script src="story-helpers.js?v=ca628a0d"></script>
+<script src="story-helpers.js?v=3952ce07"></script>
 <script src="story-card.js?v=5d75b1f7"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
@@ -1197,7 +1197,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 {
 const {reportUpdate,storySpark,previewText,storyModel,storiesWhere,storyListHtml,renderMarketNews,renderScenarioNews,renderTodayLinks,storyCard}=window.MenaStoryModel.create({get $(){return $},get CNAME(){return CNAME},get EVIDENCE_WORD(){return EVIDENCE_WORD},get NV(){return NV},get SPARK_BUCKETS(){return SPARK_BUCKETS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get cachedFeedEventId(){return cachedFeedEventId},get canonicalWireUrl(){return canonicalWireUrl},get chipLink(){return chipLink},get esc(){return esc},get eventPrimaryRecords(){return eventPrimaryRecords},get evidenceTip(){return evidenceTip},get feedEvent(){return feedEvent},get isNew(){return isNew},get isRead(){return isRead},get isSaved(){return isSaved},get itemKey(){return itemKey},get kwHit(){return kwHit},get news(){return news},get outletName(){return outletName},get ovCtry(){return ovCtry},get reports(){return reports},get safeUrl(){return safeUrl},get scenSel(){return scenSel},get siteFeed(){return siteFeed},get tidyText(){return tidyText},get topicLabel(){return topicLabel},get topicOf(){return topicOf},get wireCountries(){return wireCountries},get wireEvents(){return wireEvents}});
 const {deskDb,editorialKeep,isLiveBlogReport,retainNews,publicReviewStatus,readPublishedWire,preferPublishedNews,canonicalWireUrl,wireClaims,withWireBrief,withTopBrief,withAiBrief,publisherTag}=window.MenaSiteData.create({get DISCIPLINARY_ACTION(){return DISCIPLINARY_ACTION},get ECONOMIC_STATECRAFT(){return ECONOMIC_STATECRAFT},get FINANCIAL_SUPERVISOR(){return FINANCIAL_SUPERVISOR},get GENERIC_WIRE_HEADLINE(){return GENERIC_WIRE_HEADLINE},get HOUR(){return HOUR},get ROUTINE_COMPLIANCE(){return ROUTINE_COMPLIANCE},get STRATEGIC_ECONOMICS(){return STRATEGIC_ECONOMICS},get SUPERVISORY_ACTION(){return SUPERVISORY_ACTION},get approvedNews(){return approvedNews},get arr(){return arr},get calendarDate(){return calendarDate},get safeUrl(){return safeUrl},get siteFeed(){return siteFeed}});
-const {feedEvent,cachedFeedEventId,publisherPreview,newsUpdate,citedIn,storyMeta,storyActions,storyReferences,storyReportRows,openStoryRoute,storyBackground,sourceDetail,evidenceLink,sourceRecord,eventPrimaryRecords,primaryEvidence,openStoryFrom}=window.MenaStoryHelpers.create({get DN(){return DN},get PRIMARY_RECORDS(){return PRIMARY_RECORDS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get briefs(){return briefs},get esc(){return esc},get fmtP(){return fmtP},get gulfTime(){return gulfTime},get hostOf(){return hostOf},get news(){return news},get openResearch(){return openResearch},get openUrl(){return openUrl},get reports(){return reports},get safeUrl(){return safeUrl},get scen(){return scen},get score(){return score},get siteFeed(){return siteFeed},get snap(){return snap},get tidyText(){return tidyText},get toast(){return toast}});
+const {feedEvent,cachedFeedEventId,publisherPreview,newsUpdate,citedIn,storyMeta,storyActions,storyReferences,storyReportRows,openStoryRoute,storyBackground,sourceDetail,evidenceLink,sourceRecord,eventPrimaryRecords,primaryEvidence,openStoryFrom}=window.MenaStoryHelpers.create({get DN(){return DN},get PRIMARY_RECORDS(){return PRIMARY_RECORDS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get briefs(){return briefs},get esc(){return esc},get fmtP(){return fmtP},get gulfTime(){return gulfTime},get hostOf(){return hostOf},get news(){return news},get openResearch(){return openResearch},get openUrl(){return openUrl},get reports(){return reports},get safeUrl(){return safeUrl},get scen(){return scen},get scenSets(){return scenSets},get statusReports(){return statusReports},get score(){return score},get siteFeed(){return siteFeed},get snap(){return snap},get tidyText(){return tidyText},get toast(){return toast}});
 const $=id=>document.getElementById(id);
 const terminalFlow=window.MenaTerminalFlow;
 const getSiteJson=terminalFlow.json;
@@ -1536,7 +1536,7 @@ function route(){
   document.documentElement.classList.toggle("watch-active",v==="overview");document.dispatchEvent(new Event("mena:view"));
   
   if(v==="wires")NV.enter({position,staying:routedView==="wires"});
-  if(v==="scenarios"){const q=window.MenaStoryLinks.parseQuery(location.hash);window.__scenarioRoute=q.set?{set:q.set,indicator:q.indicator||""}:null;applyScenarioRoute()}
+  if(v==="scenarios"){const q=window.MenaStoryLinks.parseQuery(location.hash);window.__scenarioRoute=q.set?{set:q.set,indicator:q.indicator||"",caseId:q.case||""}:null;applyScenarioRoute()}
   if(v==="brief"){selDate=parts[1]||null;loadBriefArchive();renderBrief()}if(v==="reports"){selRep=parts[1]||null;renderReports()}
   if(v==="scorecards"&&parts[1]){const cid=parts[1].toUpperCase();if(Object.values(CID).includes(cid)){selC=cid;if(scoreLoaded){renderScore();setTimeout(()=>openCountry(cid),0)}else pendingCountry=cid}}
   if(v==="method"){
@@ -1563,7 +1563,7 @@ function route(){
   }
   drawOpened(v);
   const restored=terminalFlow.restore(position,document.querySelector(`.view[data-view="${v}"]`));
-  if(!restored && location.hash&&!(routedView===v&&panelRoute())&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
+  if(!restored && !(v==="scenarios"&&document.activeElement?.dataset.caseKey) && location.hash&&!(routedView===v&&panelRoute())&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
     const detail=v==="overview"&&parts[1]==="map"?$("overviewMapMount").closest("section"):v==="overview"&&parts[1]==="live-tv"?$("watchBroadcastCard"):v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&parts[1]==="next"?$("todayNext"):null;
     if(detail)detail.scrollIntoView({block:"start"});
     else window.scrollTo(0,0);
@@ -2947,6 +2947,28 @@ function evidenceLinks(urls){
   return [...new Set(arr(urls).filter(u=>safeUrl(u)))].map(u=>
     '<a class="fn" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(new URL(u,location.href).hostname.replace(/^www\./,""))+' ↗</a>').join(" ");
 }
+function statusReports(sign){
+  const evidence=sign?.statusEvidence,review=Date.parse(evidence?.reviewedAt);
+  if(!Number.isFinite(review)||review>Date.now())return [];
+  const refs=arr(evidence.refs);
+  if(refs.length>3||!refs.every(r=>safeUrl(r?.url)&&typeof r.title==="string"&&r.title.trim()&&
+    typeof r.publisher==="string"&&r.publisher.trim()&&Date.parse(r.publishedAt)<=review))return [];
+  return refs;
+}
+function signpostRow(x){
+  const reports=statusReports(x);
+  const status=x.status==="seen"?"Observed":x.status==="watch"?"Watch":x.status==="absent"?"Not yet":"Unknown";
+  const direction=x.direction==="supports"?"Supports":x.direction==="weakens"?"Weakens":"";
+  const label=x.status==="seen"&&direction?direction:status;
+  const review=reports.length?`<details class="status-evidence">
+    <summary>${direction?direction+" this case · ":""}Status reviewed ${esc(gulfTime(x.statusEvidence.reviewedAt))}</summary>
+    ${reports.map(r=>`<p><button class="splink" data-url="${esc(r.url)}" data-title="${esc(r.title)}">${esc(r.title)}</button><br><small>${esc(r.publisher)} · Published ${esc(gulfTime(r.publishedAt))}</small></p>`).join("")}
+  </details>`:"";
+  const original=safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:
+    esc(x.text)+(x.status==="seen"?' <span class="mute">(original source unavailable)</span>':"");
+  return `<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${label}</span>
+    <span>${original}${review}</span></li>`;
+}
 function caseEvidence(s,c){
   const latest=arr(s.changes).at(-1);
   const move=arr(latest?.moves).find(m=>m.id===c.id);
@@ -2976,7 +2998,7 @@ function renderScenarios(){const s=scen;if(!s){$("scMini").innerHTML=`<p class="
   // A redraw must not close what the reader opened, nor open the same place in another set of cases.
   const parts=()=>[...$("scCases").children].flatMap((card,n)=>[...card.querySelectorAll("details")].map((d,m)=>[scenSel+"|"+cs[n]?.id+"|"+m,d]));
   const opened=new Set([...$("scCases").querySelectorAll("details[open]")].map(d=>d.dataset.part));
-  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts);return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(String(s.resolution?.criteria?.[c.id]||c.threshold).replace(/^Neither of the above, and /,"If neither escalation nor settlement applies, "))}</p>`:""}${caseEvidence(s,c)}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<b>Evidence and watch points</b>${(()=>{const row=x=>`<li><span class="pill ${["seen","watch","absent"].includes(x.status)?x.status:"absent"}">${x.status==="seen"?(x.direction==="supports"?"Supports":x.direction==="weakens"?"Weakens":"Observed"):x.status==="watch"?"Watch":"Not yet"}</span><span>${safeUrl(x.url)?`<button class="splink" data-url="${esc(x.url)}" data-title="${esc(x.text)}">${esc(x.text)}</button>`:`${esc(x.text)} ${x.status==="seen"?'<span class="mute">(unsourced)</span>':""}`}</span></li>`;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
+  $("scCases").innerHTML=cs.map(c=>{const sp=arr(c.signposts);return `<article tabindex="-1" class="card case c4" data-case-key="${esc(scenSel)}|${esc(c.id)}" style="--c:${caseC(c)}"><div class="top"><h2>${esc(c.name)}</h2></div>${valid?`<div class="case-estimate"><span class="pp pp-w">${wep(c.prob)}</span><span class="pp-pct" title="Estimated probability">${esc(c.prob)}%</span><span class="pp-k">probability</span>${hasHist()?(bandChip(bandMove(s.history,c.id,c.prob))||''):'<span class="pill" style="--c:var(--data)">New</span>'}${confChip(c.confidence||s.confidence)||'<span class="mute">Confidence unavailable</span>'}</div>`:""}${c.threshold?`<p class="thr"><b>Threshold:</b> ${esc(String(s.resolution?.criteria?.[c.id]||c.threshold).replace(/^Neither of the above, and /,"If neither escalation nor settlement applies, "))}</p>`:""}${caseEvidence(s,c)}<p>${esc(c.narrative)}</p>${scenarioTriggers(c)}<b>Evidence and watch points</b>${(()=>{const row=signpostRow;const cap=2;return `<ul class="sp">${sp.slice(0,cap).map(row).join("")}</ul>${sp.length>cap?`<details class="sp-more"><summary>${sp.length-cap} more signpost${sp.length-cap===1?"":"s"}</summary><ul class="sp">${sp.slice(cap).map(row).join("")}</ul></details>`:""}`})()}<div style="text-align:right">${chalBtn("case:"+c.id,"Scenario · "+c.name)}</div></article>`}).join("");
   for(const [key,d] of parts()){d.dataset.part=key;d.open=opened.has(key)}
   renderRanges();
   const imp=cs.filter(c=>c.impact);const keys=[...new Set(imp.flatMap(c=>Object.keys(c.impact)))];
@@ -3025,6 +3047,15 @@ function applyScenarioRoute(){
   if(!r||curView()!=="scenarios"||!scenSets[r.set])return;
   if(scenSel!==r.set){scenSel=r.set;store.set("menaScen",scenSel);renderScenarios();return}
   renderScenarioNews();
+  if(r.caseId){
+    const card=[...$("scCases").querySelectorAll("[data-case-key]")].find(el=>el.dataset.caseKey===r.set+"|"+r.caseId);
+    if(card){
+      const more=card.querySelector(".sp-more");
+      if(more)more.open=true;
+      card.focus({preventScroll:true});
+      card.scrollIntoView({block:"start"});
+    }
+  }
   if(!r.indicator)return;
   const card=$("scExtraCard");
   if(!card||card.hidden)return;
@@ -6030,7 +6061,7 @@ function buildRefs(question){
   const markets=marketRecords();
   const scenarios=Object.entries(scenSets).flatMap(([id,set])=>arr(set.cases).map(c=>({
     ...assessed,k:"Terminal forecast",t:set.title+" · "+c.name+" · "+c.prob+"%",at:set.asOf,
-    u:terminalSource("scenarios?set="+encodeURIComponent(id)),probability:c.prob,horizon:set.horizon,condition:scenarioCondition(set),
+    u:terminalSource("scenarios?set="+encodeURIComponent(id)+"&case="+encodeURIComponent(c.id)),probability:c.prob,horizon:set.horizon,condition:scenarioCondition(set),
     confidence:c.confidence||set.confidence,method:analysisLanguage(set.method||"Automated scenario judgment"),
     detail:[wep(c.prob),set.horizon,scenarioCondition(set)||"Regional forecast",(c.confidence||set.confidence||"Unknown")+" confidence",
       "Automated judgment based on assumptions and signposts, no human review"].join(" · "),
@@ -6044,7 +6075,11 @@ function buildRefs(question){
     t:(TM[id]?.[1]||id)+" · level "+v.level+"/5",at:v.assessedAt||snap.levelsAssessedAt,
     u:terminalSource("theatres/"+encodeURIComponent(id)),contextOnly:{historicalCommentary:clip(v.line||"",1000)}}));
   const related=new Map([...news,...research].map(x=>[x.url,x]));
+  const statusSources=Object.values(scenSets).flatMap(set=>arr(set.cases).flatMap(c=>arr(c.signposts).flatMap(sign=>
+    statusReports(sign).map(r=>({k:"Reported claim",t:r.title,s:r.publisher,u:r.url,at:r.publishedAt,
+      detail:`Terminal assessment · ${set.title} · ${c.name} · ${sign.text} · ${sign.status} · ${sign.direction||"unclear"} · reviewed ${sign.statusEvidence.reviewedAt}`})))));
   const publications=[
+    ...statusSources.filter(r=>relevance(r.t+" "+r.detail)>0).sort((a,b)=>relevance(b.t+" "+b.detail)-relevance(a.t+" "+a.detail)).slice(0,6),
     ...window.MenaStoryModel.references(wireEvents(),relevance,safeUrl).map(x=>({k:"Reported claim",t:x.title,s:x.source,u:x.url,at:x.t,detail:x.label||""})),
     ...research.slice().sort((a,b)=>relevance(b.title||"")-relevance(a.title||"")).slice(0,6)
       .map(x=>({k:"Research",t:x.title,s:x.org,u:x.url,at:x.date})),
