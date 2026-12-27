@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-27T05:31:21Z",
+ "generated": "2026-12-27T05:46:12Z",
  "alerts": [
   {
-   "key": "db80065d4c",
-   "eventId": "db80065d4c",
+   "key": "00bf9c490d",
+   "eventId": "00bf9c490d",
    "title": "Hezbollah's top military commander killed in Israeli air strike",
    "theatre": "lebanon",
    "tag": "Conflict",
@@ -15,29 +15,92 @@
    "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 13,
+    "newsrooms": 22,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "Haaretz"
     ],
-    "outlets": 15,
-    "origins": 1,
-    "independentCount": 11,
-    "label": "Corroborated by 11 newsrooms"
+    "outlets": 25,
+    "origins": 2,
+    "independentCount": 20,
+    "label": "Corroborated by 20 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T19:46:48Z",
-   "updated": "2026-12-27T05:27:22Z",
+   "first": "2026-12-26T19:27:58Z",
+   "updated": "2026-12-27T05:40:00Z",
    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "43480fd59a",
+   "eventId": "43480fd59a",
+   "title": "Kataib Hezbollah tells fighters to hold off, stay ready",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Rudaw"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Reported by 2 independent newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T05:04:45Z",
+   "updated": "2026-12-27T05:36:55Z",
+   "url": "https://shafaq.com/en/Iraq/Kataib-Hezbollah-tells-fighters-to-hold-off-stay-ready"
+  },
+  {
+   "key": "17f66283e2",
+   "eventId": "17f66283e2",
+   "title": "‘Iran wants me dead’: Netanyahu says assassination threats keep him away from anti-government protests",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T05:28:06Z",
+   "updated": "2026-12-27T05:28:06Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
   },
   {
    "key": "9c70322fbc",
    "eventId": "f5d16b05b3",
-   "title": "Beirut airport to suspend flights as Hezbollah stages longest sit-in yet",
+   "title": "Beirut airport suspends flights as Hezbollah stages longest sit-in yet",
    "theatre": "lebanon",
    "tag": "Politics",
    "countries": [
@@ -97,7 +160,7 @@
    "url": "https://www.thenationalnews.com/travel/2026/12/27/beirut-airport-protests-at-least-53-flights-cancelled-amid-six-hour-shutdown/"
   },
   {
-   "key": "899619cedd",
+   "key": "5086e2dca5",
    "eventId": "855ffc7382",
    "title": "Houthi missile debris kills 2 in Saudi capital",
    "theatre": "redsea",
@@ -105,33 +168,61 @@
    "countries": [
     "SA",
     "YE",
-    "AE",
     "EG",
+    "AE",
     "IR",
     "SY"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 21,
+    "newsrooms": 20,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Khaleej Times",
      "Gulf News"
     ],
-    "outlets": 21,
+    "outlets": 20,
     "origins": 2,
-    "independentCount": 19,
+    "independentCount": 18,
     "reactions": 10,
-    "label": "Corroborated by 19 newsrooms"
+    "label": "Corroborated by 18 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T14:30:00Z",
+   "first": "2026-12-26T14:35:12Z",
    "updated": "2026-12-27T05:19:00Z",
    "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital"
+  },
+  {
+   "key": "e31e3a1c61",
+   "eventId": "e31e3a1c61",
+   "title": "Hormuz attacks cause ‘catastrophic’ oil spills",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Financial Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T05:00:11Z",
+   "updated": "2026-12-27T05:00:11Z",
+   "url": "https://www.ft.com/content/ffeec70b-fe7a-4521-8ae0-766c4924646f"
   },
   {
    "key": "3830206ee5",
@@ -414,38 +505,6 @@
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
   },
   {
-   "key": "6ed1dd4dcc",
-   "eventId": "6ed1dd4dcc",
-   "title": "UNRWA will not apologize for staff who may have taken part in October 7 attack, Gaza director says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Gaza director",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T03:44:17Z",
-   "updated": "2026-12-27T03:44:17Z",
-   "url": "https://www.jpost.com/middle-east/article-919430"
-  },
-  {
    "key": "b81a60de74",
    "eventId": "0c5d323891",
    "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
@@ -473,7 +532,7 @@
     "origins": 0,
     "speaker": "Iran-backed Kataib Hezbollah",
     "independentCount": 4,
-    "reactions": 9,
+    "reactions": 7,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
@@ -798,37 +857,6 @@
    "url": "https://dailynewsegypt.com/2026/12/26/abdelatty-orders-consular-support-for-family-of-egyptian-killed-in-riyadh-attack/"
   },
   {
-   "key": "70c2cbec2b",
-   "eventId": "70c2cbec2b",
-   "title": "Egypt follows up on death of citizen killed in Riyadh missile attack - Foreign Affairs - Egypt",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ahram Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T18:16:50Z",
-   "updated": "2026-12-26T18:16:50Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNUXZFanhPVTRQVnpEcG04czVldlJkMzlLYWFrY3BOQmNqdXFUU2NaRTB5MGxLNmlhbXpwa0toYjZ5Y1ZMbVc2N2ZjQldhbjhQWjFKMDFaZ3dseWlWUTZIdlVNei1lUXJuREJ4WjRkNkdQNlBLRVRLYXJNLTU2ZEZsdDVwM0JVS2ZSOWs2bF8zWFdqWWZ4cTF5QTFvc09XVC1QUUpxZ00zZWNndGhWcUN1YlFzcnhBd3FUV3FvMzR0LVRpV3ZnaDloTXNrQ3k?oc=5"
-  },
-  {
    "key": "91a861328a",
    "eventId": "91a861328a",
    "title": "IDF says it killed some 30 terror operatives in Gaza over past week, hit arms depots, tunnels",
@@ -923,38 +951,6 @@
    "first": "2026-12-26T17:12:42Z",
    "updated": "2026-12-26T17:12:42Z",
    "url": "https://shafaq.com/en/Middle-East/Attacks-in-Yemen-and-Saudi-Arabia-kill-10-injure-48"
-  },
-  {
-   "key": "947760b1b6",
-   "eventId": "a7b20a3663",
-   "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Investing.com"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-26T10:31:44Z",
-   "updated": "2026-12-26T16:55:29Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss"
   }
  ]
 }
