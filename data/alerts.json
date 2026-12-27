@@ -1,6 +1,66 @@
 {
- "generated": "2026-12-27T09:31:08Z",
+ "generated": "2026-12-27T09:42:05Z",
  "alerts": [
+  {
+   "key": "32b8d14535",
+   "eventId": "32b8d14535",
+   "title": "1 killed, 1 injured in train collision in Egypt's Dakahlia",
+   "theatre": "nile",
+   "tag": "Conflict",
+   "countries": [
+    "EG"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T09:41:58Z",
+   "updated": "2026-12-27T09:41:58Z",
+   "url": "https://yemenonline.info/middle-east/15027"
+  },
+  {
+   "key": "6ac0953738",
+   "eventId": "6ac0953738",
+   "title": "Kurdistan24 Exclusive: Iraq Delays 2027 Budget To Open Path For Erbil Deal",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T09:39:08Z",
+   "updated": "2026-12-27T09:39:08Z",
+   "url": "https://www.kurdistan24.net/en/story/963114/kurdistan24-exclusive-iraq-delays-2027-budget-to-open-path-for-erbil-deal"
+  },
   {
    "key": "71e3108061",
    "eventId": "9c70322fbc",
@@ -10,31 +70,28 @@
    "countries": [
     "IL",
     "LB",
-    "IR",
-    "PS",
-    "US"
+    "IR"
    ],
    "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 30,
+    "newsrooms": 23,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "BBC News"
+     "BBC News",
+     "Haaretz"
     ],
-    "outlets": 34,
+    "outlets": 28,
     "origins": 2,
-    "independentCount": 27,
-    "reactions": 3,
-    "label": "Corroborated by 27 newsrooms"
+    "independentCount": 21,
+    "label": "Corroborated by 21 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T19:42:31Z",
-   "updated": "2026-12-27T09:31:24Z",
+   "updated": "2026-12-27T09:33:45Z",
    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
   },
   {
@@ -72,7 +129,7 @@
    "eventId": "acc2ebfb86",
    "title": "Israeli airstrikes hit Lebanon's eastern Bekaa Valley, security sources say",
    "theatre": "lebanon",
-   "tag": "Conflict",
+   "tag": "Other",
    "countries": [
     "IL",
     "LB"
@@ -80,17 +137,17 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
      "The Jerusalem Post"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "speaker": "security sources",
-    "independentCount": 2,
+    "independentCount": 3,
     "label": "Attributed to security sources, not independently confirmed"
    },
    "phase": "developing",
@@ -114,17 +171,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 13,
+    "newsrooms": 14,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Reuters"
     ],
-    "outlets": 13,
+    "outlets": 14,
     "origins": 1,
     "speaker": "Hezbollah",
-    "independentCount": 11,
+    "independentCount": 12,
     "label": "Attributed to Hezbollah, not independently confirmed"
    },
    "phase": "sustained",
@@ -166,7 +223,7 @@
    "url": "https://en.mehrnews.com/news/250394/NATO-s-all-air-defense-sys-used-to-intercept-Iran-missiles"
   },
   {
-   "key": "7ce570775b",
+   "key": "fe656a1f14",
    "eventId": "da48a7f046",
    "title": "Beirut flights to resume after street protests stopped air travel",
    "theatre": "lebanon",
@@ -177,22 +234,22 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
-     "Khaleej Times"
+     "Al-Monitor"
     ],
-    "outlets": 8,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 8,
-    "label": "Corroborated by 8 newsrooms"
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T17:34:29Z",
+   "first": "2026-12-26T17:34:54Z",
    "updated": "2026-12-27T09:18:03Z",
    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
   },
@@ -228,37 +285,69 @@
    "url": "https://www.naharnet.com/stories/en/324675-israel-stages-series-of-airstrikes-on-lebanon-s-eastern-heights"
   },
   {
-   "key": "ab36ca2779",
+   "key": "78c7d08626",
    "eventId": "be3aa22bf0",
    "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "YE",
-    "SA",
-    "IR"
+    "IR",
+    "SA"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
     "status": "reported",
-    "newsrooms": 6,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "The Guardian"
+     "The Guardian",
+     "L'Orient Today"
     ],
-    "outlets": 6,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 6,
-    "label": "Reported by 6 independent newsrooms"
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-26T14:39:02Z",
+   "updated": "2026-12-27T09:15:43Z",
+   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
+  },
+  {
+   "key": "bcc6f90e18",
+   "eventId": "bcc6f90e18",
+   "title": "Photos: Riyadh deputy governor visits those injured in Houthi attack",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Saudi Gazette"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T13:30:06Z",
-   "updated": "2026-12-27T09:15:43Z",
-   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
+   "first": "2026-12-26T19:25:31Z",
+   "updated": "2026-12-27T09:15:34Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/photos-riyadh-deputy-governor-visit-injured-houthi-attack-saudi-arabia"
   },
   {
    "key": "781d919cc9",
@@ -358,9 +447,9 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/27/kataib-hezbollah-orders-fighters-to-stand-down-as-mediation-efforts-under-way-after-us-embassy-threat/"
   },
   {
-   "key": "2ddcb82ba5",
+   "key": "6e5da898ee",
    "eventId": "6e5da898ee",
-   "title": "Tanker struck by unknown projectile off Saudi Arabia",
+   "title": "Tanker struck by unknown projectile while transiting Hormuz: UKMTO",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -371,25 +460,26 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
+    "status": "attributed",
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "The New Arab"
+     "Khaleej Times",
+     "The National"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
+    "speaker": "UKMTO",
+    "independentCount": 3,
+    "label": "Attributed to UKMTO, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-27T08:02:17Z",
+   "first": "2026-12-27T03:26:50Z",
    "updated": "2026-12-27T08:51:00Z",
-   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-27-2026"
   },
   {
    "key": "6a17b9cd87",
@@ -644,38 +734,6 @@
    "url": "https://www.jpost.com/middle-east/article-919453"
   },
   {
-   "key": "0875eb1830",
-   "eventId": "0875eb1830",
-   "title": "Strike hits east Lebanon after Israeli military warning: Lebanese state media",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Lebanese state media",
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:26:15Z",
-   "updated": "2026-12-27T08:26:15Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObTRaMFFCTmNQaWE3NXZGY0kwOGRjLWV2MllRWmlXaDRTZ2ZSeTJ2V2JKcEgtSDdCLUNhdjZYcElqNU13NXEyamRKbHdSUDBEWlltdjdvS2R6VmRtVkdDeTdnb3YwMXZvWUQ4QWx0TG9Qc0JFb1dzSkdyTWhGUkRjWTNOOS1BWEd2T1pTT3RuV0w2c2d4QnNfZWljeEU5dHpHSzRlMDJMbENVRS1DZ3c2cWpaSFRJZVZQMlI5ZzBn?oc=5"
-  },
-  {
    "key": "71a4e320eb",
    "eventId": "71a4e320eb",
    "title": "Peze­shkian: Iran’s next year’s budget bill drafted realistically, responsibly",
@@ -891,66 +949,6 @@
    "first": "2026-12-27T07:46:54Z",
    "updated": "2026-12-27T07:46:54Z",
    "url": "https://en.irna.ir/news/86360167/Yemen-condemns-arrests-of-Iraqi-resistance-figures-warns-against"
-  },
-  {
-   "key": "c96f608f63",
-   "eventId": "c96f608f63",
-   "title": "Father of hostage killed in 2023 Gaza strike: ‘If pilot carries any pain, I release him from that burden’",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T07:38:58Z",
-   "updated": "2026-12-27T07:38:58Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWTF4RUlTUWhDT1pPR3lmVE1yVEpXSkF4Slp6OVk1U2k4Z3pCdm5WR1ZXOHhlRHlmX0Jqc215UTRaYktPS0hEMVBMVXZrNXd6N3V5bXE3R3hJaXlDV01Wc1JKNTk5ZVVlVjdvVzRVWXp5dkxxdXdxSkVSRFpCbzFDWURQSjVkQ2V0RUlXMTJmb05DM1BFX3V6T21jMmw5b29HTUU3TXNJcFZPU0tXR3dDZ0VDWkplQS0tMkl6cDVUT2U2bjQ0UndmcllGQ1XSAdIBQVVfeXFMUGo3OEhoWExUNERPOFgwU25yTTNoVkExalBJQXAwUkg2dVJWQUwxNG1vYkVyZEpvZ0FhenBaWTFFQzcwNUZPNDFIUWoxUVlweDVVX0V5RzdENVZPWWx2MzNzWDE0Q0VXMGhNaGFCWTh5SjRMcTVZNng3MDhRa05uZVRaSnhMTGhEMzB3QzNjZ0QtYkt4cElDVFJrank5cHNjaDVDSlJjdlQtV042QlJSaHVGMmZoWUt6Y0VUVVZDWFZ6QTFHeWNUZXNiMTJlRDVkcWtn?oc=5"
-  },
-  {
-   "key": "7814756175",
-   "eventId": "7814756175",
-   "title": "Locally Grown Roses Replace Imports in Kurdistan Region Markets",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T07:38:00Z",
-   "updated": "2026-12-27T07:38:00Z",
-   "url": "https://www.kurdistan24.net/en/story/963068/locally-grown-roses-replace-imports-in-kurdistan-region-markets"
   }
  ]
 }
