@@ -51,7 +51,7 @@
   window.MenaBriefings = {wireHref,situationHref,openHrefInPanel,start};
   function start({tidyText,storyBackground=()=>"",sourceDetail=()=>"",esc, getJson, copyText, situation, commodities, wireGroup, clusterNews, feedEvent,
     primaryRecords, reportingOrigin, retainNews, preferPublishedNews, liveNews, findReports, readWire,
-    loadFastWire, theatreName, onEvent, terminalFlow, countryName=()=>"", isSaved=()=>false, savedCopy=()=>null, markRead=()=>{}}) {
+    loadFastWire, theatreName, onEvent, terminalFlow, countryName=()=>"", isSaved=()=>false, savedCopy=()=>null, changesFor=()=>[], markRead=()=>{}}) {
     const title = document.getElementById("eventBriefTitle");
     const body = document.getElementById("eventBriefBody");
     const scope = document.getElementById("eventBriefScope");
@@ -203,6 +203,11 @@
       return {
         history: archive ? "" : coverageHistory(feed,event),
         event, updates:alignedUpdates,
+        edition:Date.parse(feed?.lastSuccessfulCheck||feed?.checkedAt),
+        changeEvent:evFromFeed,
+        changeSources:!archive && !group.kept && !mixed && !feed?.coverage?.servedStale && !feed?.curatedOnly && evFromFeed
+          ? (feed?.items||[]).filter(row=>row.eventKey===event.key && !row.claimRole && row.eventId===event.eventId)
+          : [],
         sourceRevisions:archive ? [] : group.items.filter(row=>row.updateRemovedAt || row.correction?.at),
         ...connections(archive ? null : feed,sources),
         regionalLinks,
@@ -391,19 +396,31 @@
       }
     }
     function changeSinceRead(model) {
-      const event = model.event;
-      if (!event?.materialRevision) return "";
-      let previous;
-      const key = "menaEventRevisions";
-      try {
-        const states = JSON.parse(localStorage.getItem(key) || "{}");
-        previous = states[event.eventId];
-        const next = {...states,[event.eventId]:{revision:event.materialRevision,at:new Date().toISOString()}};
-        localStorage.setItem(key,JSON.stringify(Object.fromEntries(Object.entries(next).slice(-150))));
-      } catch {}
-      if (!previous) return "";
-      if (previous.revision===event.materialRevision) return "";
-      return `<p class="event-meta">Material update since ${esc(time(previous.at,"minute"))}. Compare the source records below.</p>`;
+      if (!model.changeSources?.length) return "";
+      const labels = new Map([
+        ["correction","Correction or clarification"], ["withdrawal","Reviewed update removed"],
+        ["review","Reviewed assessment changed"], ["number-change","Revised figure"],
+        ["official","First official record"], ["confirmation","Independent corroboration"],
+        ["development","Reported development"]
+      ]);
+      const reports = new Map();
+      for (const change of changesFor(model.changeEvent).slice().reverse()) {
+        const row = model.changeSources.find(r=>r.sourceId===change.sourceId);
+        if (!row || !safeUrl(row.url) || !labels.has(change.kind)) continue;
+        if (!reports.has(row)) reports.set(row, {at:change.at, reasons:[]});
+        const label=labels.get(change.kind);
+        reports.get(row).reasons.push(change.delta ? label+" · "+change.delta : label);
+      }
+      if (!reports.size) return "";
+      const lines=[...reports].map(([row,{at,reasons}])=>{
+        const report=link(row,esc(shownPublisher(row.source)||"Source"));
+        return `<li><strong>${esc(reasons.join(" · "))}</strong>
+          <span dir="auto">${esc(row.title)}</span>
+          <div class="rd-note">${report} · Detected ${esc(time(at,"minute"))}</div></li>`;
+      });
+      return `<section class="rd-changes" aria-label="Since you read this story">
+        <h3>Since you read this story</h3><ul>${lines.slice(0,3).join("")}</ul>
+        ${lines.length>3?`<details><summary>Show ${lines.length-3} more</summary><ul>${lines.slice(3).join("")}</ul></details>`:""}</section>`;
     }
     /* Feed text arrives as HTML with entities and repeated sentences. Reduce it to plain, deduped prose that is not just the headline. */
     const DANGLING_END = /\b(?:of|to|in|on|at|for|with|from|by|as|into|over|under|about|between|after|before|during|through|against|the|a|an|and|or|but|that|which|who|whose|its|their|our|his|her)$/i;
@@ -501,7 +518,6 @@
       const saveRow=model.kept?.localKey ? savedCopy(model.kept.localKey)?.lead : lead&&(liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url)) || model.kept && savedCopy(lead.url)?.lead);
       const saved=saveRow&&isSaved(saveRow);
       const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(model.kept?.localKey||saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
-      if (saveRow && !model.kept?.localKey) markRead(saveRow);
       const draft=model.note?.kind==="ai" && model.note.refs?.length ? model.note : null;
       const inputs=draft?`<details class="rd-inputs"><summary>AI-drafted from ${draft.refs.length} ${draft.refs.length===1?"report":"reports"}</summary>
         <p class="rd-note">Generated ${timeTag({publishedAt:draft.at})} from these headlines and available excerpts. Check the original reporting.</p>
@@ -569,6 +585,10 @@
           step.disabled=!cards[at+Number(step.dataset.rdStep)];
         }
         if (!panelEl.contains(document.activeElement)) host.title.focus({preventScroll:true});
+      }
+      const readRow=model.changeSources?.find(row=>row.url===lead?.url)||saveRow;
+      if (readRow && !model.kept && !model.archived && (!model.changeEvent || model.changeSources?.length)) {
+        markRead(readRow,model.changeSources?.length ? model.edition : 0);
       }
       document.dispatchEvent(new Event("mena:event-actions"));
       fillImplications(model);

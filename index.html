@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css -->
-<link rel="stylesheet" href="site.css?v=6f5ee966">
+<link rel="stylesheet" href="site.css?v=2deef634">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1107,18 +1107,18 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=ee088380" as="script">
 <link rel="preload" href="wire-clusters.js?v=40f3f373" as="script">
-<link rel="preload" href="story-model.js?v=9aa7f08d" as="script">
+<link rel="preload" href="story-model.js?v=44949436" as="script">
 <link rel="preload" href="site-data.js?v=0ad8f313" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=6602da88" as="script">
+<link rel="preload" href="story-card.js?v=8723cfc8" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
-<link rel="preload" href="news-triage.js?v=dfc345c9" as="script">
+<link rel="preload" href="news-triage.js?v=c11240c2" as="script">
 <link rel="preload" href="news-state.js?v=5b7ace93" as="script">
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
 <link rel="preload" href="news-view.js?v=5d945b3f" as="script">
 <link rel="preload" href="story-reader.js?v=22c25742" as="script">
-<link rel="preload" href="briefings.js?v=297d5adb" as="script">
+<link rel="preload" href="briefings.js?v=b356d3da" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1167,18 +1167,18 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=ee088380"></script>
 <script src="wire-clusters.js?v=40f3f373"></script>
-<script src="story-model.js?v=9aa7f08d"></script>
+<script src="story-model.js?v=44949436"></script>
 <script src="site-data.js?v=0ad8f313"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=6602da88"></script>
+<script src="story-card.js?v=8723cfc8"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
-<script src="news-triage.js?v=dfc345c9"></script>
+<script src="news-triage.js?v=c11240c2"></script>
 <script src="news-state.js?v=5b7ace93"></script>
 <script src="news-coverage.js?v=d2054310"></script>
 <script src="news-view.js?v=5d945b3f"></script>
 <script src="story-reader.js?v=22c25742"></script>
-<script src="briefings.js?v=297d5adb"></script>
+<script src="briefings.js?v=b356d3da"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1203,7 +1203,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 <script>
 {
-const {reportUpdate,storySpark,previewText,storyModel,storiesWhere,storyListHtml,renderMarketNews,renderScenarioNews,renderTodayLinks,storyCard}=window.MenaStoryModel.create({get $(){return $},get CNAME(){return CNAME},get EVIDENCE_WORD(){return EVIDENCE_WORD},get NV(){return NV},get SPARK_BUCKETS(){return SPARK_BUCKETS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get cachedFeedEventId(){return cachedFeedEventId},get canonicalWireUrl(){return canonicalWireUrl},get chipLink(){return chipLink},get esc(){return esc},get eventPrimaryRecords(){return eventPrimaryRecords},get evidenceTip(){return evidenceTip},get feedEvent(){return feedEvent},get isNew(){return isNew},get isRead(){return isRead},get isSaved(){return isSaved},get itemKey(){return itemKey},get kwHit(){return kwHit},get news(){return news},get outletName(){return outletName},get ovCtry(){return ovCtry},get reports(){return reports},get safeUrl(){return safeUrl},get scenSel(){return scenSel},get siteFeed(){return siteFeed},get tidyText(){return tidyText},get topicLabel(){return topicLabel},get topicOf(){return topicOf},get wireCountries(){return wireCountries},get wireEvents(){return wireEvents}});
+const {reportUpdate,storySpark,previewText,storyModel,storiesWhere,storyListHtml,renderMarketNews,renderScenarioNews,renderTodayLinks,storyCard}=window.MenaStoryModel.create({get $(){return $},get CNAME(){return CNAME},get EVIDENCE_WORD(){return EVIDENCE_WORD},get NV(){return NV},get SPARK_BUCKETS(){return SPARK_BUCKETS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get cachedFeedEventId(){return cachedFeedEventId},get canonicalWireUrl(){return canonicalWireUrl},get chipLink(){return chipLink},get esc(){return esc},get eventPrimaryRecords(){return eventPrimaryRecords},get evidenceTip(){return evidenceTip},get feedEvent(){return feedEvent},get isNew(){return isNew},get isRead(){return isRead},changesFor:row=>readStore.changes(readEvent(row)),get isSaved(){return isSaved},get itemKey(){return itemKey},get kwHit(){return kwHit},get news(){return news},get outletName(){return outletName},get ovCtry(){return ovCtry},get reports(){return reports},get safeUrl(){return safeUrl},get scenSel(){return scenSel},get siteFeed(){return siteFeed},get tidyText(){return tidyText},get topicLabel(){return topicLabel},get topicOf(){return topicOf},get wireCountries(){return wireCountries},get wireEvents(){return wireEvents}});
 const {deskDb,editorialKeep,isLiveBlogReport,retainNews,publicReviewStatus,readPublishedWire,preferPublishedNews,canonicalWireUrl,wireClaims,withWireBrief,withTopBrief,withAiBrief,publisherTag}=window.MenaSiteData.create({get DISCIPLINARY_ACTION(){return DISCIPLINARY_ACTION},get ECONOMIC_STATECRAFT(){return ECONOMIC_STATECRAFT},get FINANCIAL_SUPERVISOR(){return FINANCIAL_SUPERVISOR},get GENERIC_WIRE_HEADLINE(){return GENERIC_WIRE_HEADLINE},get HOUR(){return HOUR},get ROUTINE_COMPLIANCE(){return ROUTINE_COMPLIANCE},get STRATEGIC_ECONOMICS(){return STRATEGIC_ECONOMICS},get SUPERVISORY_ACTION(){return SUPERVISORY_ACTION},get approvedNews(){return approvedNews},get arr(){return arr},get calendarDate(){return calendarDate},get safeUrl(){return safeUrl},get siteFeed(){return siteFeed}});
 const {feedEvent,cachedFeedEventId,publisherPreview,newsUpdate,citedIn,storyMeta,storyActions,storyReferences,storyReportRows,openStoryRoute,storyBackground,sourceDetail,evidenceLink,sourceRecord,eventPrimaryRecords,primaryEvidence,openStoryFrom}=window.MenaStoryHelpers.create({get DN(){return DN},get PRIMARY_RECORDS(){return PRIMARY_RECORDS},get TM(){return TM},get approvedNews(){return approvedNews},get arr(){return arr},get briefs(){return briefs},get esc(){return esc},get fmtP(){return fmtP},get gulfTime(){return gulfTime},get hostOf(){return hostOf},get news(){return news},get openResearch(){return openResearch},get openUrl(){return openUrl},get reports(){return reports},get safeUrl(){return safeUrl},get scen(){return scen},get scenSets(){return scenSets},get statusReports(){return statusReports},get score(){return score},get siteFeed(){return siteFeed},get snap(){return snap},get tidyText(){return tidyText},get toast(){return toast}});
 const $=id=>document.getElementById(id);
@@ -1338,11 +1338,17 @@ const itemKey=x=>x?.url||((x?.t||"")+"|"+(x?.title||""));
 /* Read and saved stories (news-triage.js): read keeps up to 2000 hashed keys (eventId, else URL), saved keeps a copy of each story so it outlives the wire. Older menaRead and menaSaved entries are migrated on load. */
 const triageIo=key=>({load:()=>store.get(key,[]),save:v=>store.set(key,v)});
 const triageId=row=>row?cachedFeedEventId(row):"";
-const readStore=window.MenaNewsTriage.createRead({...triageIo("menaRead"),idOf:triageId}),savedStore=window.MenaNewsTriage.createSaved({...triageIo("menaSaved"),idOf:triageId,
+const readEvent=row=>{
+  if(!row||siteFeed?.curatedOnly||siteFeed?.coverage?.servedStale)return null;
+  const event=feedEvent(row.eventKey||row.eventId);
+  return !row.eventId||event?.eventId===row.eventId?event:null;
+};
+const readStore=window.MenaNewsTriage.createRead({...triageIo("menaRead"),idOf:triageId,eventOf:readEvent,
+  edition:()=>Date.parse(siteFeed?.lastSuccessfulCheck||siteFeed?.checkedAt)}),savedStore=window.MenaNewsTriage.createSaved({...triageIo("menaSaved"),idOf:triageId,
   loadCopies:()=>store.get("menaSavedCopies",{}),saveCopies:v=>{try{localStorage.setItem("menaSavedCopies",JSON.stringify(v));return true}catch(e){return false}}});
 let readVersion=0;
 const isRead=x=>readStore.has(x),isSaved=x=>savedStore.has(x);
-const markRead=x=>{if(readStore.add(x))readVersion++};
+const markRead=(x,at)=>{if(readStore.add(x,at))readVersion++};
 const markReadMany=rows=>{if(readStore.add(rows))readVersion++};
 const markUnread=rows=>{if(readStore.remove(rows))readVersion++};
 const withSummary=c=>({...c,summary:window.MenaStorySummary?.forRows(c.items,c.lead)||null});
@@ -4034,7 +4040,8 @@ document.addEventListener("click",e=>{
   const headline=e.target.closest('a[data-wire-url][href^="#event/"],a[data-wire-url][href^="#wires/story/"],a.publisher-link[data-wire-url]');
   if(headline&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
     const report=news.find(x=>x.url===headline.dataset.wireUrl);
-    if(report){markRead(report);if(!headline.closest(".related-reports"))headline.closest(".item,.sc")?.classList.add("read")}
+    // Internal readers acknowledge after rendering the pre-click changes.
+    if(report&&headline.matches(".publisher-link")){markRead(report);NV.patchRow(report)}
   }
   const r=e.target.closest("[data-rd]");if(r){e.preventDefault();openStoryFrom(r);return}
   const f=e.target.closest("[data-url]");if(f&&!f.closest(".kpi")){e.preventDefault();openUrl(f.dataset.url,f.dataset.title);return}
@@ -6528,7 +6535,7 @@ window.MenaBriefings.start({
   preferPublishedNews,primaryRecords:eventPrimaryRecords,liveNews:()=>news,readWire:readPublishedWire,
   loadFastWire:async()=>SITE && await loadEdgeWire() ? liveWireItems : [],
   theatreName:id=>TM[id]?.[1],
-  countryName:id=>CNAME[id]||"",isSaved:row=>isSaved(row),savedCopy,markRead:row=>{markRead(row);NV.patchRow(row)},
+  countryName:id=>CNAME[id]||"",isSaved:row=>isSaved(row),savedCopy,changesFor:event=>readStore.changes(event),markRead:(row,at)=>{markRead(row,at);NV.patchRow(row)},
   feedEvent,
   wireGroup:url=>wireEvents().find(group=>group.items.some(row=>canonicalWireUrl(row.url)===url)),
   findReports:model=>reports.filter(report=>model.sources.some(row=>arr(report.evidence).some(e=>

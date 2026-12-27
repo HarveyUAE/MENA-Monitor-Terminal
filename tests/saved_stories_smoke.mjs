@@ -118,4 +118,60 @@ async function run(width) {
   await context.close();
 }
 
-try { await Promise.all([1022, 390].map(run)); } finally { await browser.close(); }
+// Use an independent browser profile so the two editions share only this reader's history.
+async function changesSinceRead(width) {
+  const context = await browser.newContext({ viewport: { width, height: 800 } });
+  const page = await context.newPage(), errors = [];
+  page.setDefaultTimeout(12000);
+  page.on("pageerror", error => errors.push(error.message));
+  await routeNewsFixtures(page, base);
+  const feed = JSON.parse(fixtureText("feed.json")), index = JSON.parse(fixtureText("news.json"));
+  const reader = page.locator("#storyReader"), changes = reader.locator(".rd-changes");
+  const load = async () => {
+    await page.goto("about:blank");
+    await page.goto(new URL("#wires", base).href);
+    await page.locator("#feed > .sc[data-event-id] a.sc-title").first().waitFor();
+  };
+  await load();
+  const ids = await page.locator("#feed > .sc[data-event-id]:has(a.sc-title)").evaluateAll(cards => cards.map(c => c.dataset.eventId));
+  const source = ids.map(id => feed.items.find(row => row.eventId === id && row.sourceId && !row.claimRole &&
+    feed.items.filter(x => x.sourceId === row.sourceId).length === 1 &&
+    index.events.some(event => event.eventId === id))).find(Boolean);
+  assert.ok(source, "a visible story has a uniquely attributable source");
+  const card = page.locator(`#feed > .sc[data-event-id="${source.eventId}"]`);
+  const open = async () => {
+    await card.locator("a.sc-title").click();
+    await reader.locator("[data-save]").waitFor();
+  };
+  await open();
+  assert.equal(await changes.count(), 0);
+
+  const at = new Date(Date.parse(feed.lastSuccessfulCheck) + 60000).toISOString();
+  const delta = "Injured 3 to 5";
+  for (const [file, doc] of [["feed", feed], ["news", index]]) {
+    doc.lastSuccessfulCheck = doc.checkedAt = at;
+    doc.events.find(event => event.eventId === source.eventId).changeLog = [
+      { at, kind: "number-change", delta, sourceId: source.sourceId }
+    ];
+    await page.route(`**/data/${file}.json`, route => route.fulfill({ json: doc }));
+  }
+  await load();
+  await card.locator(".sc-changed").waitFor();
+  await open();
+  await changes.getByText(delta, { exact: false }).first().waitFor();
+  assert.equal(await changes.getByRole("link").getAttribute("href"), source.url);
+
+  await load();
+  await card.waitFor();
+  assert.equal(await card.locator(".sc-changed").count(), 0);
+  await open();
+  assert.equal(await changes.count(), 0);
+  assert.deepEqual(errors, []);
+  console.log(`ok ${width}px: a changed figure reopens a read story once and cites its source`);
+  await context.close();
+}
+
+try {
+  await Promise.all([1022, 390].map(run));
+  await Promise.all([1022, 390].map(changesSinceRead));
+} finally { await browser.close(); }

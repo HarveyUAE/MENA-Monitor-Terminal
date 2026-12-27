@@ -355,3 +355,10 @@ html.term .story-reader .story-more-menu {inset-inline:auto 0}
 .rd-reg-list li > div { display:flex; flex-direction:column; gap:2px; min-width:0; }
 .rd-reg-list a { color:var(--ink); font:600 var(--fs-md)/1.35 var(--font-reading); text-decoration:none; }
 .rd-reg-list a:hover { color:var(--data); text-decoration:underline; }
+
+.rd-changes { border-inline-start: 3px solid var(--data); padding-inline-start: 12px; margin-block: 12px; max-width: 65ch; }
+.rd-changes h3 { margin: 0; font-size: var(--fs-md); }
+.rd-changes ul { margin: 0; padding: 0; list-style: none; }
+.rd-changes li { margin-top: 8px; overflow-wrap: anywhere; }
+.rd-changes strong { display: block; color: var(--data); font-size: var(--fs-sm); }
+.rd-changes a { text-decoration: underline; }

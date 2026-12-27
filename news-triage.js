@@ -33,15 +33,19 @@
   const itemKey = x => (x && (x.url || ((x.t || "") + "|" + (x.title || "")))) || "";
   const strings = list => (Array.isArray(list) ? list : []).filter(v => typeof v === "string" && v);
 
-  function createRead({ load, save, idOf = () => "", cap = READ_CAP } = {}) {
+  function createRead({ load, save, idOf = () => "", eventOf = () => null, edition = () => 0, cap = READ_CAP } = {}) {
     let order = null; // oldest first
     let set = null;
+    // Store the edition actually read alongside its hashed event key. Legacy
+    // entries have no baseline and must not reopen on the upgrade alone.
+    const seenAt = new Map();
     const ensure = () => {
       if (order) return;
       const seen = new Set();
       order = [];
       for (const raw of strings(load())) {
-        const key = raw.startsWith(HASHED) ? raw : hash(raw);
+        const [key, stamp] = raw.startsWith(HASHED) ? raw.split(":") : [hash(raw)];
+        if (/^[0-9]{1,15}$/.test(stamp)) seenAt.set(key, Number(stamp));
         if (!seen.has(key)) { seen.add(key); order.push(key); }
       }
       order = order.slice(-cap);
@@ -51,14 +55,33 @@
       const id = idOf(x);
       return [id && hash(id), hash(itemKey(x))].filter(Boolean);
     };
-    const persist = () => { order = order.slice(-cap); set = new Set(order); save(order); };
-    const has = x => { ensure(); return !!x && keysOf(x).some(k => set.has(k)); };
-    function add(items) {
+    function persist() {
+      order = order.slice(-cap);
+      set = new Set(order);
+      for (const key of seenAt.keys()) if (!set.has(key)) seenAt.delete(key);
+      save(order.map(k => seenAt.has(k) ? k + ":" + seenAt.get(k) : k));
+    }
+    function changes(event) {
+      ensure();
+      if (!event?.eventId || !Array.isArray(event.changeLog)) return [];
+      const key = hash(event.eventId), at = seenAt.get(key);
+      if (!set.has(key) || !at) return [];
+      return event.changeLog.filter(c => c?.sourceId && Date.parse(c.at) > at);
+    }
+    const has = x => {
+      ensure();
+      return !!x && keysOf(x).some(k => set.has(k)) && !changes(eventOf(x)).length;
+    };
+    function add(items, observed = edition()) {
       ensure();
       let changed = false;
       for (const x of [].concat(items)) {
-        if (!x || !itemKey(x) || keysOf(x).some(k => set.has(k))) continue;
-        const key = hash(idOf(x) || itemKey(x));
+        if (!x || !itemKey(x)) continue;
+        const id = idOf(x), key = hash(id || itemKey(x));
+        const newer = id && Number.isFinite(observed) && observed > (seenAt.get(key) || 0);
+        if (!newer && keysOf(x).some(k => set.has(k))) continue;
+        if (newer) seenAt.set(key, observed);
+        if (set.has(key)) order.splice(order.indexOf(key), 1);
         order.push(key); set.add(key); changed = true;
       }
       if (changed) persist();
@@ -72,7 +95,7 @@
       order = next; persist();
       return true;
     }
-    return { has, add, remove, size: () => (ensure(), order.length), keys: () => (ensure(), order.slice()) };
+    return { has, add, remove, changes, size: () => (ensure(), order.length), keys: () => (ensure(), order.slice()) };
   }
 
   /* Saved stories. keys (menaSaved): the story's eventId, else its report URL, oldest first.

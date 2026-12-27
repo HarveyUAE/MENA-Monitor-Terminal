@@ -214,7 +214,7 @@ ul.list > .sc-compact:last-child { border-bottom: 0; }
   .sc-wire { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
   .sc-wire .sc-body { display: flex; grid-column: 1; grid-row: 1; }
   .sc-wire > .sc-when { grid-column: 2; grid-row: 1; padding-top: 2px; }
-  .sc-wire .sc-new { display: none; }
+  .sc-wire .sc-new:not(.sc-changed) { display: none; }
   .sc-wire .sc-title { font-size: 16px; }
   .sc-wire .sc-side { grid-column: 1 / -1; grid-row: 2; order: 0; flex-direction: row; justify-content: flex-start; gap: 0 8px; text-align: start; }
   .sc-wire .sc-side .sc-sev { display: inline-flex; }

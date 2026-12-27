@@ -169,3 +169,37 @@ test("a URL-only save remains a separate local copy when a live page changes sub
   saved.take({...a,savedKey:key});
   assert.equal(saved.has(b),true);
 });
+
+test("only changes observed after the read edition reopen a stable event", () => {
+  const io = memory([]);
+  const x = row("a", "story"), y = row("b", "story");
+  const event = {eventId:"story"}, eventOf = () => event;
+  const first = Date.parse("2026-12-27T12:00Z"), next = first + 60000;
+  const read = T.createRead({...io,idOf,eventOf,edition:()=>first});
+  read.add(x);
+  event.last = "2026-12-27T12:01Z";
+  event.materialRevision = "routine-copy-edit";
+  assert.ok(read.has(y));
+  event.changeLog = [{at:new Date(next).toISOString(),kind:"correction",sourceId:"ref"}];
+  assert.equal(read.has(y),false);
+  assert.equal(read.changes(event).length,1);
+  const loaded = T.createRead({...io,idOf,eventOf,edition:()=>next});
+  assert.equal(loaded.has(x),false);
+  loaded.add([x,y]);
+  assert.ok(loaded.has(y));
+  assert.equal(loaded.size(),1);
+  assert.deepEqual(loaded.changes(event),[]);
+  loaded.add(x,first);
+  assert.ok(loaded.has(x));
+  loaded.remove(y);
+  assert.equal(loaded.has(x),false);
+  assert.deepEqual(loaded.changes(event),[]);
+});
+
+test("legacy URLs have no invented change baseline", () => {
+  const io = memory(["a"]);
+  const event = {eventId:"e",changeLog:[{at:"2026-12-27T12:01Z",sourceId:"ref"}]};
+  const read = T.createRead({...io,idOf,eventOf:()=>event});
+  assert.ok(read.has(row("a","e")));
+  assert.deepEqual(read.changes(event),[]);
+});
