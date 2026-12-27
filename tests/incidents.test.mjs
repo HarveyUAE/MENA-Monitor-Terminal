@@ -138,3 +138,18 @@ test("the attack on Ras Isa port is one incident in two headlines", () => {
   assert.ok(sameIncident({ key: "a", theatre: "redsea", last: t, title: "Vessel was struck at Yemen's Ras Isa port, military sources say" },
     { key: "b", theatre: "redsea", last: t, title: "Houthis say Saudi attack on Yemen's Ras Isa port killed two, vessel struck off Saudi Arabia" }));
 });
+
+test("a commander's death and confirmation share a lead only with supporting identity", () => {
+  const first = {...row("x", "Hezbollah's top military commander killed in Israeli air strike", "lebanon"),
+    incidentTitles:["Hezbollah military commander Bilal Abu Issa killed near Beirut"]};
+  const confirmed = {...row("y","Hezbollah confirms death of chief of staff in Israeli strike","lebanon"),
+    incidentTitles:["Hezbollah chief of staff Bilal Abou Issa killed"]};
+  assert.ok(sameIncident(first,confirmed));
+  assert.ok(!sameIncident(first,{...confirmed,incidentTitles:[]}));
+  const title="Hezbollah military chief Bilal Abu Issa killed in Beirut strike";
+  for (const other of [title.replace("Hezbollah","Hezbollah denies"), title.replace("Bilal","Karim")]) {
+    const a=row("1",title,"lebanon"), b=row("2",other,"lebanon");
+    assert.ok(!sameIncident(a,b));
+    assert.equal(distinctRows([a,b],2,{incidents:true}).length,2);
+  }
+});

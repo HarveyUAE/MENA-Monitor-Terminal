@@ -35,7 +35,7 @@
       const shown=Number.isFinite(parsed)?(/^\d{4}-\d{2}-\d{2}$/.test(stamp)?E.fmtP(stamp):E.gulfTime(parsed)):"";
       const publisher=String(item.source||item.org||E.hostOf(item.url)||"").replace(/\s*\(via Google News\)\s*$/i,"");
       const theatre=includeTheatre&&E.TM[item.theatre]?.[1];
-      return `<div class="story-meta"><strong>${E.esc(publisher)}</strong>${shown?`<time datetime="${E.esc(stamp)}">${E.esc(shown)}</time>`:""}${theatre?`<span>${E.esc(theatre)}</span>`:""}${item.label==="analysis"?'<span>Analysis</span>':item.label==="official"?'<span>Primary record</span>':""}${E.safeUrl(item.url)?"":'<span class="mute">No source link</span>'}</div>`;
+      return `<div class="story-meta"><strong>${E.esc(publisher)}</strong>${shown?`<time datetime="${E.esc(stamp)}">${E.esc(shown)}</time>`:""}${theatre?`<span>${E.esc(theatre)}</span>`:""}${item.label==="analysis"?'<span>Analysis</span>':window.MenaWireClusters?.directOfficial?.(item)?'<span>Primary record</span>':""}${E.safeUrl(item.url)?"":'<span class="mute">No source link</span>'}</div>`;
     }
     function storyActions(item,{citation=true}={}){
       const url=E.safeUrl(item.url);

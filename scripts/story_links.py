@@ -5,6 +5,7 @@ import math
 import os
 import re
 
+from maritime_incidents import location_conflict
 from digest_quality import conflict
 
 # Only title hashes and high-scoring edges survive a scheduled batch.
@@ -99,7 +100,7 @@ def link_events(events, items, now, cache=None):
             return False
         if actors-who and who-actors:
             return False
-        if conflict(e["title"],f["title"]) or not compatible_incidents(tokens,other):
+        if location_conflict(e["title"], f["title"]) or conflict(e["title"],f["title"]) or not compatible_incidents(tokens,other):
             return False
         common = terms & words
         details = common - GENERIC_TOKENS - {

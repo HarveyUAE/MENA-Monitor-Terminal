@@ -1097,7 +1097,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=953fc9aa" as="script">
-<link rel="preload" href="events.js?v=7974fef1" as="script">
+<link rel="preload" href="events.js?v=087c8e09" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
 <link rel="preload" href="exposure.js?v=155121c4" as="script">
@@ -1106,10 +1106,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-evidence.js?v=02c6ad5d" as="script">
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
 <link rel="preload" href="story-summary.js?v=29ae84b1" as="script">
-<link rel="preload" href="wire-clusters.js?v=76e1e017" as="script">
-<link rel="preload" href="story-model.js?v=09b78892" as="script">
+<link rel="preload" href="wire-clusters.js?v=85da619d" as="script">
+<link rel="preload" href="story-model.js?v=7ce6e083" as="script">
 <link rel="preload" href="site-data.js?v=0ad8f313" as="script">
-<link rel="preload" href="story-helpers.js?v=3952ce07" as="script">
+<link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
 <link rel="preload" href="story-card.js?v=5d75b1f7" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
@@ -1118,7 +1118,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
 <link rel="preload" href="news-view.js?v=c71e4f8d" as="script">
 <link rel="preload" href="story-reader.js?v=1230f418" as="script">
-<link rel="preload" href="briefings.js?v=f463ddd1" as="script">
+<link rel="preload" href="briefings.js?v=83f41a61" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1157,7 +1157,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
-<script src="events.js?v=7974fef1" defer onerror="this.remove()"></script>
+<script src="events.js?v=087c8e09" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=155121c4" defer onerror="this.remove()"></script>
@@ -1166,10 +1166,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-evidence.js?v=02c6ad5d"></script>
 <script src="news-index.js?v=57246b97"></script>
 <script src="story-summary.js?v=29ae84b1"></script>
-<script src="wire-clusters.js?v=76e1e017"></script>
-<script src="story-model.js?v=09b78892"></script>
+<script src="wire-clusters.js?v=85da619d"></script>
+<script src="story-model.js?v=7ce6e083"></script>
 <script src="site-data.js?v=0ad8f313"></script>
-<script src="story-helpers.js?v=3952ce07"></script>
+<script src="story-helpers.js?v=5bd09ac2"></script>
 <script src="story-card.js?v=5d75b1f7"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
@@ -1178,7 +1178,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="news-coverage.js?v=d2054310"></script>
 <script src="news-view.js?v=c71e4f8d"></script>
 <script src="story-reader.js?v=1230f418"></script>
-<script src="briefings.js?v=f463ddd1"></script>
+<script src="briefings.js?v=83f41a61"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1933,7 +1933,7 @@ function overviewEvents(events,now){
     const published=Math.max(...eligible.map(x=>Date.parse(x.t)));
     const lead=event.ranked?.development&&eligible.includes(event.lead)?event.lead:
       pickLead(eligible.filter(x=>published-Date.parse(x.t)<3*36e5));
-    const primary=Boolean(eventPrimaryRecords({items:eligible}).length||eligible.some(x=>x.label==="official"));
+    const primary=Boolean(eventPrimaryRecords({items:eligible}).length||eligible.some(x=>window.MenaWireClusters?.directOfficial?.(x)));
     const material=eligible.some(isMaterial)||Boolean(event.ranked?.development);
     const origins=new Set(eligible.map(reportingOrigin).filter(Boolean)).size;
     if(!primary&&!material&&origins<2&&!eligible.some(x=>x.why))return [];

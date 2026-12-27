@@ -10,9 +10,10 @@ INCIDENT = re.compile(r"\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*
 PLACES = {
     "iraq": r"(?:(?:off|near|in|at|of|ne|nw|se|sw)\s+(?:the\s+)?iraq\b|iraqi coast|\b(?:al[- ]?)?faw\b|\b(?:umm qasr|basra)\b)",
     "uae": r"(?:(?:off|near|in|at|of)\s+(?:the\s+)?(?:uae|united arab emirates)\b|(?:uae|emirati) coast|\b(?:khor\s*fakkan|fujairah|jebel ali)\b)",
-    "saudi": r"(?:(?:off|near|in|at|of)\s+saudi arabia\b|saudi coast|\b(?:jaz[ai]n|yanbu|ras tanura)\b)",
+    "saudi": r"(?:(?:off|near|in|at|of)\s+saudi arabia\b|saudi coast|\b(?:(?:al[- ]?)?jub(?:ai|ay)l|jaz[ai]n|yanbu|ras tanura)\b)",
     "oman": r"(?:(?:off|near|in|at)\s+oman\b|omani coast|\b(?:duqm|sohar|salalah)\b)",
     "iran": r"(?:(?:off|near|in|at)\s+iran\b|iranian coast|\b(?:bandar abbas|kharg island)\b)",
+    "hormuz": r"(?:(?:transit(?:s|ing|ed)?|cross(?:es|ing|ed)?|through|in|near|off|at|within|inside|transit of)\s+(?:the\s+)?(?:strait of )?hormuz|(?:strait of hormuz|hormuz strait)(?=:))\b",
     "yemen": r"(?:(?:off|near|in|at)\s+yemen\b|yemeni coast|\b(?:hodeidah|mukalla)\b)",
 }
 PLACE_PATTERNS = {name: re.compile(r"\b" + pattern, re.I) for name, pattern in PLACES.items()}
@@ -34,7 +35,12 @@ def incident_locations(title):
 
 def location_conflict(left, right):
     a, b = incident_locations(left), incident_locations(right)
-    return bool(a and b and a.isdisjoint(b))
+    if not a or not b:
+        return False
+    # A strait transit can also be described from a neighbouring coast.
+    if a == {"hormuz"} or b == {"hormuz"}:
+        return bool((a | b) & {"iraq", "saudi", "yemen"})
+    return a.isdisjoint(b)
 
 
 # "GCC Secretary-General condemns..." must not carry a summary of what the UAE said. Keep in step with wire-clusters.js.
@@ -49,6 +55,8 @@ def statement_speaker(headline):
 
 def summary_matches(headline, text, report_title=""):
     """Reject excerpts about another incident, even within the same article."""
+    if re.match(r"^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b", text, re.I):
+        return False
     speaker = statement_speaker(headline)
     if speaker and report_title and report_title.strip().lower() != str(headline).strip().lower() and not (
             speaker & set(re.findall(r"[a-z]+", str(text).lower()))):
@@ -57,5 +65,10 @@ def summary_matches(headline, text, report_title=""):
     if not places:
         return True
     reported = incident_locations(report_title) if report_title else places
+    # A conflict roundup can mention the ship only in passing, after an unrelated lead.
+    intro = re.split(r"[.!?](?:\s|$)|\b(?:following|after|amid|in the wake of)\b", text, 1, re.I)[0]
+    if not (VESSEL.search(intro) or re.search(r"\b(?:crews?|seafarers?|sailors?|ukmto|maritime|shipping)\b", intro, re.I)
+            or locations(intro) & places):
+        return False
     described = locations(text)
     return bool(places & reported) and described <= places
