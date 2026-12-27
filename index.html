@@ -538,6 +538,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><p class="note" id="riskHow"></p></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Country risk heatmap"><table class="heat" id="heat"><caption class="empty">Loading…</caption></table></div></div>
     <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download radar as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" style="height:280px"></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
     <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><a class="btn sm" id="cmpEconomy" href="#countries">Compare economies →</a><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
+    <details class="card c12 advice-card" id="issuerCard"><summary>Financial issuer coverage by country and risk dimension</summary><div class="pad" id="issuerTable"><p class="mute">Loading coverage…</p></div></details>
     <details class="card c12 advice-card" id="adviceCard"><summary>Official travel advice for all 20 countries</summary><div id="adviceTable"><p class="empty">Loading…</p></div></details>
     <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
 <div class="card c12"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),28px);padding:2px 24px 2px 8px"></select><a class="more" id="countryNewsAll" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
@@ -3210,6 +3211,7 @@ function renderScore(){const s=score;if(!s){
   renderRiskPlot(sorted,columns,moved);
   $("scoreKac").innerHTML=arr(s.keyAssumptions).map(a=>`<li>${stPill(a.status)}<b>${esc(a.text)}</b><span>${chalBtn("skac:"+a.id,"Assumption · "+a.text)}</span><p>${esc(a.note)}</p></li>`).join("")||`<li class="empty">No assumptions recorded.</li>`;
   const sourceCount=cs.reduce((sum,c)=>sum+dims().filter(k=>riskBasis(c,k).url).length,0);
+  fillIssuerCoverage();
   $("scoreLevel").textContent=sourceCount+" / "+cs.length*dims().length+" linked";
   $("scoreConf").innerHTML='<p>'+sourceCount+' of '+cs.length*dims().length+' dimensions link to a source. Coverage measures traceability, not confidence.</p>'+
     '<dl class="kv"><dt>No direct links</dt><dd>'+esc(cs.filter(c=>!dims().some(k=>riskBasis(c,k).url)).map(c=>c.name).join(", ")||"None")+'</dd><dt>Latest change</dt><dd>'+esc(arr(s.changes).at(-1)?.text||"—")+'</dd></dl>'+reviewNoteHtml(s);
@@ -5991,7 +5993,21 @@ const financialIssuers={
   SA:{sa:["National Debt Management Center","www.ndmc.gov.sa/en/w/","release"],"sa-energy":["Saudi Aramco","www.aramco.com/en/news-media/news/","company"]},
   IL:{il:["Bank of Israel","www.boi.org.il/en/communication-and-publications/press-releases/","release"]},
   TR:{"tr-data":["Central Bank of the Republic of Türkiye","www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/statistics/","statistics","Data"],
-      "tr-press":["Central Bank of the Republic of Türkiye","www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/announcements/press+releases/","release","Press"]}
+      "tr-press":["Central Bank of the Republic of Türkiye","www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/announcements/press+releases/","release","Press"]},
+  JO:{"jo-dos":["Jordan Department of Statistics","dosweb.dos.gov.jo/","release","","https://dosweb.dos.gov.jo/"],"jo-cbj":["Central Bank of Jordan","www.cbj.gov.jo/EN/newsdetails/","release","","https://www.cbj.gov.jo/Default/En"]},
+  EG:{"eg-mof":["Egyptian Ministry of Finance","mof.gov.eg/en/media/press-releases/","release","","https://mof.gov.eg/en/media/press-releases"]},
+  TN:{"tn-ins":["National Institute of Statistics of Tunisia","www.ins.tn/en/publication/","release","","https://www.ins.tn/en"]},
+  MA:{"ma-bam":["Bank Al-Maghrib","www.bkam.ma/en/Press-releases/Bank-al-maghrib-board-meeting/","release","","https://www.bkam.ma/en/Monetary-policy/Strategic-framework/Monetary-policy-decisions/Press-release"]},
+  DZ:{"dz-energy":["Algerian Ministry of Energy and Renewable Energies","www.energy.gov.dz/en/","release","","https://www.energy.gov.dz/en"]},
+  OM:{"om":["Oman Ministry of Finance","www.mof.gov.om/en/","release","","https://www.mof.gov.om/en/news"]},
+  QA:{"qa":["Qatar Ministry of Finance","www.mof.gov.qa/en/News/","release","","https://www.mof.gov.qa/en/news"]},
+  IQ:{"iq":["Central Bank of Iraq","cbi.iq/news/view/","release","","https://cbi.iq/news/section/150"]},
+  IR:{"ir":["SHANA · Iran Petroleum Ministry news","en.shana.ir/news/","release","","https://en.shana.ir/"]},
+  LY:{"ly":["Central Bank of Libya","cbl.gov.ly/en/","release","","https://cbl.gov.ly/en/"]},
+  SD:{"sd":["Central Bank of Sudan","cbos.gov.sd/en/news/","release","","https://cbos.gov.sd/en/news"]},
+  SY:{"sy":["Central Bank of Syria","cb.gov.sy/media/n/","release","","https://cb.gov.sy/en/fx/4"]},
+  YE:{"ye":["Yemen Central Statistical Organization · Aden","cso-ye.org/en/","release","","https://cso-ye.org/en/"]},
+  LB:{"lb":["Banque du Liban","www.bdl.gov.lb/intermediatecirc_detail.php?id=","release","","https://www.bdl.gov.lb/intermediatecirculars.php"]}
 };
 function financialDate(value,dayAllowed=false){
   if(typeof value!=="string")return NaN;
@@ -6000,14 +6016,57 @@ function financialDate(value,dayAllowed=false){
   const time=Date.parse(value);
   return Number.isFinite(time)&&new Date(time).toISOString().slice(0,19)===value.slice(0,19)?time:NaN;
 }
+function issuerCoverageHtml(data){
+  const unavailable='<p class="mute">Financial issuer coverage is unavailable for this assessment.</p>';
+  const now=Date.now(), asOf=financialDate(data?.asOf), until=financialDate(data?.validUntil);
+  const cards=score?.countries, columns=["political","security","macro","fx","energy","credit"];
+  if(!Array.isArray(cards)||cards.length!==20||data?.version!==1||data.assessedAt!==score.asOf||
+     !data.cells||!(asOf<=now&&now<until&&until-asOf<=86400000))return unavailable;
+  const valid=a=>Array.isArray(a)&&a.every(k=>columns.includes(k))&&new Set(a).size===a.length;
+  const total=cards.length*columns.length;
+  let eligible=0,cited=0,unknown=0,checked=0,registered=0;
+  const rows=[];
+  for(const card of [...cards].sort((a,b)=>a.name.localeCompare(b.name))){
+    const cell=data.cells[card.id];
+    if(!cell||!valid(cell.eligible)||!valid(cell.cited)||!valid(cell.unknown)||
+       cell.cited.some(k=>cell.unknown.includes(k))||!Number.isInteger(cell.checked)||!Number.isInteger(cell.registered)||
+       cell.checked<0||cell.registered<cell.checked||(!cell.checked&&cell.eligible.length))return unavailable;
+    eligible+=cell.eligible.length;cited+=cell.cited.length;unknown+=cell.unknown.length;
+    checked+=cell.checked;registered+=cell.registered;
+    const values=columns.map(k=>{
+      const ready=cell.eligible.includes(k),used=cell.cited.includes(k);
+      const label=used?(ready?"Eligible + cited":"Cited"):ready?"Eligible":cell.checked?"—":"Unavailable";
+      return '<td>'+((used||ready)?'<strong>'+label+'</strong>':label)+'</td>';
+    });
+    rows.push('<tr><th scope="row"><a href="#country/'+esc(card.id)+'">'+esc(card.name)+'</a></th><td>'+cell.checked+' / '+cell.registered+'</td>'+values.join("")+'</tr>');
+  }
+  const usage=unknown===total?"Citations unverified for this assessment":cited+" / "+(total-unknown)+" verified cells cited"+(unknown?" · "+unknown+" unverified":"");
+  const header='<p><b>'+eligible+' / '+total+' eligible</b> · '+checked+' / '+registered+' listings checked successfully · '+esc(MenaProv.fmtFull(data.asOf))+'</p>'+
+    '<p><b>'+usage+'</b> · Scores assessed '+esc(MenaProv.fmtFull(score.asOf))+'</p>';
+  const history=arr(data.history).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x?.day)&&["eligible","cited","unknown","checked","registered"].every(k=>Number.isInteger(x[k])&&x[k]>=0&&x[k]<=total));
+  return header+'<p class="note">Eligible means a financial issuer record passed intake for that country and dimension in the past seven days. Cited means the published score used one. A dash means no verified match. Eligibility covers macro, FX and credit. Some listings provide research links only. Other news and company releases are excluded. Open a country for its financial publications.</p>'+
+    '<div class="scroll" tabindex="0" role="region" aria-label="Financial issuer coverage by country"><table class="t advice-table"><thead><tr><th scope="col">Country</th><th scope="col">Checks</th>'+
+    columns.map(k=>'<th scope="col">'+esc(DN[k]||k)+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>'+
+    (history.length?'<details><summary>Daily coverage · up to 30 days</summary><div class="scroll" tabindex="0" role="region" aria-label="Daily coverage history"><table class="t"><thead><tr><th>UTC day</th><th>Checks</th><th>Eligible</th><th>Cited</th><th>Unverified</th></tr></thead><tbody>'+
+    history.slice(-30).reverse().map(x=>'<tr><td>'+esc(x.day)+'</td><td>'+x.checked+' / '+x.registered+'</td><td>'+x.eligible+'</td><td>'+(x.unknown===total?"—":x.cited)+'</td><td>'+x.unknown+'</td></tr>').join("")+'</tbody></table></div></details>':"");
+}
+let issuerRequest=0;
+async function fillIssuerCoverage(){
+  if(!$("issuerCard").open)return;
+  const id=++issuerRequest;
+  const data=await window.menaSiteJson("data/issuer-coverage.json").catch(()=>null);
+  if(id===issuerRequest)$("issuerTable").innerHTML=issuerCoverageHtml(data);
+}
+$("issuerCard").addEventListener("toggle",fillIssuerCoverage);
+
 function financialPublications(data,id){
   const failed='<p class="mute">Financial publications could not be loaded.</p>';
   const loaded=data?.version===1&&Array.isArray(data.sources)&&Array.isArray(data.records);
   const now=Date.now(),day=86400000;
-  const sections=Object.entries(financialIssuers[id]).map(([key,[publisher,path,kind,channel]])=>{
+  const sections=Object.entries(financialIssuers[id]).map(([key,[publisher,path,kind,channel,human]])=>{
     // Only link to known listing pages, never a URL supplied by a failed feed.
-    const listing=key==="sa"?"https://www.ndmc.gov.sa/en/news-and-press-releases":
-      "https://"+(key==="kw"||key==="sa-energy"?path.slice(0,-1):path);
+    const listing=human||(key==="sa"?"https://www.ndmc.gov.sa/en/news-and-press-releases":
+      "https://"+(key==="kw"||key==="sa-energy"?path.slice(0,-1):path));
     const visit=' · <a href="'+listing+'" target="_blank" rel="noopener noreferrer">Visit publisher ↗</a>';
     const matches=loaded?data.sources.filter(s=>s?.id===key):[];
     const s=matches[0];
