@@ -1,51 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T08:30:38Z",
- "expiresAt": "2026-12-27T11:30:38Z",
+ "generatedAt": "2026-12-27T10:30:41Z",
+ "expiresAt": "2026-12-27T13:30:41Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Beirut air links and Gulf shipping face separate continuity tests",
+   "headline": "Fresh military activity spans Lebanon, Yemen and Iran’s nuclear posture",
    "what": {
-    "text": "On 27 December, authorities told The Times of Israel Beirut flights would resume after Hezbollah’s airport protest ended; The National reported a tanker struck by an unknown projectile off Saudi Arabia.",
+    "text": "Reuters reported Israeli strikes in eastern Lebanon; Al Jazeera reported Yemen government air raids, while Iran’s nuclear chief vowed continued work “stronger than before,” The Jerusalem Post reported.",
     "refs": [
      0,
-     2
+     2,
+     1
     ]
    },
    "why": {
-    "text": "If the tanker report is confirmed and incidents persist, operators could reassess Gulf shipping plans even as Beirut air links normalize, making transport continuity a regional security concern.",
+    "text": "If these developments persist, military activity and Tehran’s stated nuclear stance could complicate regional de-escalation efforts.",
     "refs": [
-     2,
-     0
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Any UKMTO follow-up notice on the separate Strait of Hormuz attack, and any clarification of The National’s Saudi-coast report, would test whether maritime alerts continue across distinct corridors.",
+    "text": "Further strike reports from Lebanon or Yemen and Iran’s next public nuclear statement would test whether pressure is broadening.",
     "refs": [
-     1,
-     2
+     0,
+     2,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Iraqi oil exports and Iran-Iraq trade plans offer separate indicators",
+   "headline": "Separate tanker-security reports put regional shipping on watch",
    "what": {
-    "text": "On 27 December, Shafaq News reported Iraq’s oil exports to the US had climbed 7%; Mehr News said Iran and Iraq were targeting $20 billion in annual trade.",
+    "text": "The New Arab reported a tanker struck by an unknown projectile off Saudi Arabia; UKMTO separately logged an attack in the Strait of Hormuz.",
     "refs": [
      3,
      4
     ]
    },
    "why": {
-    "text": "If the bilateral trade target translates into realized commerce, cross-border logistics could become more consequential; the reported oil-export rise is a separate signal of changing trade flows.",
+    "text": "If incidents continue, operators could face added routing, delay or insurance burdens, with possible effects on trade flows.",
     "refs": [
-     4,
-     3
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Subsequent bilateral trade totals or an official implementation decision would test progress against the target; further Iraqi oil-export figures would test whether the reported increase persists.",
+    "text": "Further UKMTO incident notices or shipping-operator advisories would test whether warnings or operational disruption spread.",
     "refs": [
      4,
      3
@@ -55,34 +57,34 @@
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQX1poLW9UYjhmRm5fcDlIOS1jZVRKVFJaNlBhSzZkQUF2WGQ3S3dnUFp6VjBxejc4elBIRHNwTndqVngzNHMyRzZLbXNJNmRNMFVWc3FHbWJyMXQtU3BucHhfLW5JX1pleV9ZQk5GbDNTVjBlTklOc1E2aF9LNUNUZHl5UHRJY2Nvdm82QUFyYmtqMHpraFBsRU8yRnVxQ29nNWx5eGhNTllHUXR3cXdjdTBBX3N0c2dNMEJpSQ?oc=5",
-   "title": "Beirut flights to resume as Hezbollah airport protest ends, say authorities",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-27T08:10:57Z"
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5",
+   "title": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-27T09:53:40Z"
+  },
+  {
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919469",
+   "title": "Iran to continue nuclear activities 'stronger than before', nuclear chief says - report",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-27T09:42:53Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss",
+   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-27T09:41:08Z"
+  },
+  {
+   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia",
+   "title": "Tanker struck by unknown projectile off Saudi Arabia",
+   "publisher": "The New Arab",
+   "publishedAt": "2026-12-27T08:51:00Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents?incident=174a65d5-7e11-4e9a-b70a-6ab2e6d81ca5",
    "title": "UKMTO #272 · Attack · Strait of Hormuz",
    "publisher": "UKMTO",
    "publishedAt": "2026-12-27T08:03:59Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/live-iran-war-tanker-strikes-saudi-arabia/",
-   "title": "Middle East latest: Tanker struck by unknown projectile off Saudi Arabia",
-   "publisher": "The National",
-   "publishedAt": "2026-12-27T08:02:17Z"
-  },
-  {
-   "url": "https://shafaq.com/en/Economy/Iraq-s-oil-exports-to-US-climb-7",
-   "title": "Iraq’s oil exports to US climb 7%",
-   "publisher": "Shafaq News",
-   "publishedAt": "2026-12-27T07:16:55Z"
-  },
-  {
-   "url": "https://en.mehrnews.com/news/250387/Iran-Iraq-targeting-20b-annual-trade-turnover-Chairman",
-   "title": "Iran-Iraq targeting $20b annual trade turnover: Chairman",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-27T06:08:09Z"
   }
  ]
 }
