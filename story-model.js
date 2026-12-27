@@ -98,7 +98,8 @@
           const story=!c.kept&&!E.siteFeed?.curatedOnly?window.MenaStorySummary?.forRows(c.items,x):null;
           const preview=story?"":previewText(x);
           const kept=window.MenaStorySummary?.cleanStory(c.kept?.summary);
-          if(story)text={text:E.tidyText(story.text),by:story.publisher+(story.note?` (${story.note})`:""),kind:"publisher"};
+          const wire=story&&c.items.find(row=>row.url===story.url)?.reportingOrigin;
+          if(story)text={text:E.tidyText(story.text),by:window.MenaStoryCard.publisherCredit(story.publisher,wire)+(story.note?` (${story.note})`:""),kind:"publisher"};
           else if(preview)text={text:preview,by:E.outletName(x),kind:"preview"};
           else if(kept&&window.MenaWireClusters?.summaryMatches?.(x.title,kept.text,kept.title||x.title)!==false)text={text:E.tidyText(kept.text),by:kept.publisher,kind:"publisher"};
         }

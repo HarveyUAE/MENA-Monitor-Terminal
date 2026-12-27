@@ -138,6 +138,7 @@
       return {
         title:row.title, url:row.url, publisher:row.source, publishedAt:row.t,
         summary:row.summary,
+        evidenceRole:row.claimRole || row.evidenceRole, evidenceFamily:row.evidenceFamily,
         origin:reportingOrigin(row), kind:window.MenaWireClusters?.directOfficial?.(row)?"official":"report", label:row.label,
         language:/[\u0600-\u06ff]/.test(row.title)?"ar":"en"
       };
@@ -276,7 +277,7 @@
     // records are visible in the Evidence section; this holds what only a careful reader wants.
     function renderMethod(model) {
       const {reporting}=coverageCounts(model);
-      const unknown = reporting.filter(row=>!origin(row)).length;
+      const unknown = model.evidence?.provenance ? 0 : reporting.filter(row=>!origin(row)).length;
       const byOrigin = new Map();
       for (const row of model.sources) {
         const key=origin(row);
@@ -455,7 +456,9 @@
       const story=model.summary;
       if (story) {
         const publisher=shownPublisher(story.publisher) || "the publisher";
-        const source=safeUrl(story.url) ? link({url:story.url},esc(publisher)) : esc(publisher);
+        const wire=model.sources.find(r=>r.url===story.url)?.origin;
+        const credit=window.MenaStoryCard.publisherCredit(publisher,wire);
+        const source=safeUrl(story.url) ? link({url:story.url},esc(credit)) : esc(credit);
         return `<div class="story-summary-block" data-summary-kind="${esc(story.kind||"publisher")}">
           ${story.url!==lead?.url?`<strong class="summary-origin">Related report \u00b7 ${esc(publisher)}</strong>`:""}
           <p class="story-summary">${esc(tidyText(story.text))}</p>

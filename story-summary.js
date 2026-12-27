@@ -92,7 +92,7 @@
       if(direct)return direct;
     }
     // The event's own summary was checked against the event's headline, so it fits only a report that carries that headline's claim.
-    const included=story=>reports.some(row=>matches(story,row));
+    const included=story=>reports.some(row=>shares(row) && matches(story,row));
     const eventMatch=lead?.claimRole ? null : preferred.find(included);
     if(eventMatch)return eventMatch;
     for(const row of reports.filter(shares)){

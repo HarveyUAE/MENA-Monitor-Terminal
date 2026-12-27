@@ -363,12 +363,37 @@
     ];
     if (known.length) {
       const id = model.event && model.event.eventId;
-      rows.push([`<b>${known.length}</b> reporting ${known.length === 1 ? "family" : "families"}`,
+      rows.push([`<b>${known.length}</b> ${ev.provenance?"publisher":"reporting"} ${known.length === 1 ? "family" : "families"}${ev.provenance?" across the story":""}`,
         `Outlets after sister titles, wire copies and republished text are counted once: ${esc(known.join(", "))}. <a href="trust/${id ? "#event-" + encodeURIComponent(id) : ""}">Publisher coverage</a>`]);
+    }
+    if (ev.provenance && Number.isInteger(rooms)) {
+      const counted = reports.filter(r => r.evidenceRole === "counted" && r.evidenceFamily);
+      const cited = (r, label) => h.link(r, esc(label));
+      const names = counted.map(r => cited(r, r.evidenceFamily === name(r)
+        ? name(r) : r.evidenceFamily + " via " + name(r)));
+      const limit = ev.unverifiedFigures?.length
+        ? " Fewer than two eligible newsrooms give the same " + esc(ev.unverifiedFigures.map(k=>({injured:"injury count",deaths:"death toll",missing:"missing person count"})[k] || "figure").join(" and ")) + " in their headlines."
+        : ev.status === "attributed" ? " Coverage of an account does not independently establish the incident." : "";
+      rows.push([one(rooms, "eligible newsroom"), "One report per eligible reporting family covering the headline." + limit +
+        (names.length ? `<div class="rd-origins">${names.join(" · ")}</div>` : "") +
+        (names.length !== rooms ? " Some counted reports are unavailable in this view." : "")]);
+      const reasons = new Map([["shared","Same family or repeated text"], ["secondary","Cites other coverage"],
+        ["related","Different detail or event"], ["reacts","Reaction"], ["excluded","Ineligible source type"]]);
+      const omitted = [];
+      for (const [role, label] of reasons) {
+        const group = reports.filter(r => r.evidenceRole === role);
+        if (group.length) omitted.push(`<div><strong>${label}</strong> · ${group.map(r=>cited(r,name(r))).join(" · ")}</div>`);
+      }
+      if (omitted.length) rows.push(["Outside the count", omitted.join("")]);
+      return countsSection(rows);
     }
     const carry = Number(ev.outlets) || 0, others = outlets.length - carry;
     if (Number.isInteger(rooms) && rooms >= 0) rows.push([one(rooms, "newsroom"),
       `Independent newsrooms that report the headline itself, the number on the evidence label. ${carry && others > 0 ? `${others} of the outlets react${others === 1 ? "s" : ""} to it, cover${others === 1 ? "s" : ""} another part of the story or could not be matched to this headline. ` : ""}State, partisan and analysis publishers do not count${aside.length ? `; set aside here: ${esc(aside.join(", "))}` : ""}.${ev.status === "confirmed" && !ev.official ? " Two or more are needed for \u201cCorroborated\u201d." : ["claimed", "attributed"].includes(ev.status) ? " Repeating one side\u2019s account does not confirm it." : ""}`]);
+    return countsSection(rows);
+  }
+
+  function countsSection(rows) {
     return `<section class="rd-counts" aria-labelledby="rdCountsH"><h4 id="rdCountsH">How the counts work</h4><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
   }
 
@@ -384,7 +409,7 @@
     parts.push(countsHtml(model, h));
     const facts = [];
     const origins = new Set(reporting.map((r) => r.origin).filter(Boolean)).size;
-    if (origins) facts.push(["Origins", `${origins} distinct reporting ${origins === 1 ? "origin" : "origins"} identified`]);
+    if (origins && !ev?.provenance) facts.push(["Origins", `${origins} distinct reporting ${origins === 1 ? "origin" : "origins"} identified`]);
     const mix = typeMix(model.sources);
     if (mix.length) {
       const total = mix.reduce((n, m) => n + m.count, 0);
@@ -396,7 +421,7 @@
       facts.push(["Primary records", `<ul class="rd-records">${model.official.map((r) => `<li>${h.link(r, esc(r.title || r.publisher || "Primary record"))}${r.publisher ? ` <span class="rd-sub">${esc(h.shownPublisher(r.publisher))}</span>` : ""}</li>`).join("")}</ul>`]);
     }
     if (facts.length) parts.push(`<dl class="rd-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
-    parts.push('<p class="rd-note">Evidence is computed from who reports and how, never from the claim itself. MENA Monitor has not independently verified this story.</p>');
+    parts.push('<p class="rd-note">Different newsrooms can rely on the same witness or statement. MENA Monitor has not independently verified this story.</p>');
     return `<details class="rd-sec rd-evidence"><summary id="rdEvH">How this was assessed</summary>${parts.join("")}${model.methodHtml || ""}</details>`;
   }
 

@@ -120,7 +120,7 @@ def words(text):
 
 
 def copy_signature(row):
-    return _copy_signature(row["title"], row.get("summary") or "")
+    return _copy_signature(row.get("title") or "", row.get("summary") or "")
 
 
 # What a republisher adds around someone else's headline: a column name before it or a publisher credit after it.
@@ -130,15 +130,11 @@ HEADLINE_FRAME = re.compile(r"^(?:mideast stocks|markets|exclusive|breaking|upda
 
 @lru_cache(maxsize=1024)
 def _copy_signature(title, summary):
-    if not summary:
-        # With headline-only feeds an identical headline supplies no new evidence.
-        return frozenset(words(HEADLINE_FRAME.sub("", title)))
-    head, lead = words(title), words(summary)[:60]
-    existing = set(head)
-    if sum(w not in existing for w in lead) < 12:
-        return frozenset()
-    tokens = head + lead
-    return frozenset(zip(tokens, tokens[1:], tokens[2:]))
+    head = frozenset(words(HEADLINE_FRAME.sub("", title)))
+    lead = words(summary)[:60]
+    # A boilerplate or headline-length excerpt must not disable title matching.
+    body = frozenset(zip(lead, lead[1:], lead[2:])) if sum(w not in head for w in lead) >= 12 else frozenset()
+    return head, body, tuple(lead) if len(lead) >= 6 else ()
 
 
 FAMILIES = {"UN Press":"UN News", "AP News":"Associated Press", "BBC":"BBC News", "Reuters World":"Reuters",
@@ -153,31 +149,76 @@ def family(row):
 
 
 def copied(a, b):
-    """Whether two signatures show one text. Two headlines must nearly match as a whole and give the same figures."""
-    if not a or not b:
+    """Compare comparable text. A headline alone cannot demonstrate original reporting."""
+    left, first, excerpt = a
+    right, second, other = b
+    if excerpt and excerpt == other:
+        return True
+    if first and first == second:
+        return True
+    if any(x.isdigit() for x in left ^ right):
         return False
-    if all(isinstance(x, str) for x in a | b):
-        return len(a & b) >= .85 * len(a | b) and not any(x.isdigit() for x in a ^ b)
-    return len(a & b) >= .85 * min(len(a), len(b))
+    if first and second:
+        return len(first & second) >= .85 * min(len(first), len(second))
+    return bool(left and right and len(left & right) >= .85 * len(left | right))
+
+
+# A report credited only to other coverage cannot independently verify it.
+SECONDARY_CREDIT = re.compile(
+    r"\s[-–—]\s*(?:media )?reports?\s*$|\b(?:according to|citing) (?:a |an |the )?"
+    r"(?:media reports?|news reports?|report (?:by|in))\b", re.I)
+WIRE_REFERENCE = re.compile(
+    r"\b(?:according to|citing|told|tells?|(?:witness(?:es)?|officials?|sources?) to) (?:the )?"
+    r"(Reuters|AP|AFP|Associated Press)\b|\b(Reuters|AP|AFP|Associated Press) (?:reports?|reveals?|says|reported)\b", re.I)
+
+
+def secondary_report(row):
+    title = row.get("title") or ""
+    if SECONDARY_CREDIT.search(title):
+        return True
+    name = family(row) or row.get("origin") or row.get("publisher") or ""
+    for match in WIRE_REFERENCE.finditer(title):
+        agency = (match[1] or match[2]).casefold()
+        if agency == "ap":
+            agency = "associated press"
+        if agency != name.casefold():
+            return True
+    return False
+
+
+def independent_reports(rows):
+    """One supporting report per distinct origin. Never join two wires through a host.
+
+    Resolve single-text families first. A publisher carrying both Reuters and AP
+    copy adds no third source, but an additional distinct report can count.
+    Resolve ties consistently across timeline, evidence, ranking and alert order.
+    """
+    groups = defaultdict(list)
+    for row in rows:
+        name = family(row)
+        if name:
+            groups[name].append(row)
+    if len(groups) < 2:
+        return {name: group[0] for name, group in groups.items()}
+    signatures = {name: {copy_signature(r) for r in group} for name, group in groups.items()}
+
+    def priority(name):
+        explicit = any(r.get("reportingOrigin") for r in groups[name])
+        return len(signatures[name]), not explicit, name.casefold(), name
+
+    chosen, prior = {}, []
+    for name in sorted(groups, key=priority):
+        for row in groups[name]:
+            sig = copy_signature(row)
+            if not any(copied(sig, other) for other in prior):
+                chosen[name] = row
+                prior.extend(signatures[name])
+                break
+    return {name: chosen[name] for name in groups if name in chosen}
 
 
 def independent_sources(rows):
-    """A publisher carrying two separate stories must not join their original sources."""
-    groups = defaultdict(list)
-    for row in rows:
-        if family(row):
-            groups[family(row)].append(row)
-    if len(groups) < 2:
-        return list(groups)
-    retained, prior = [], []
-    for name, reports in groups.items():
-        sigs = [copy_signature(r) for r in reports]
-        # Require a single earlier origin to explain every item from this publisher.
-        if all(sigs) and any(all(any(copied(a, b) for b in source) for a in sigs) for source in prior):
-            continue
-        retained.append(name)
-        prior.append(sigs)
-    return retained
+    return list(independent_reports(rows))
 
 
 # What hit a ship is often known only from one side. Iran calls most Hormuz strikes mine strikes; shipping bodies and

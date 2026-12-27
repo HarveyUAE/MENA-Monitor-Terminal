@@ -15,7 +15,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from digest_quality import independent_sources
+from digest_quality import independent_sources, secondary_report
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -134,6 +134,11 @@ def evidence_label(evidence):
     if status == "claimed":
         return "Claim, not confirmed"
     if status == "reported":
+        if evidence.get("unverifiedFigures"):
+            return "Reported incident · figures not corroborated"
+        if evidence.get("provenance"):
+            return (f"Reported by {count} newsrooms · unconfirmed" if count >= 2 else
+                    "One eligible newsroom" if count == 1 else "No independent reporting")
         if not count and "independentCount" in evidence:
             return "Reported, no independent confirmation"
         outlets = evidence.get("outlets") or 0
@@ -190,11 +195,17 @@ def stated_counts(title):
     return {unit: n for unit, (n, words, _) in casualty_figures(title).items() if words.isdigit()}
 
 
-def confirmation_eligible(row):
+def newsroom_eligible(row):
     # A named publisher distributed through Google News can carry the claim.
     aggregator = row.get("label") == "aggregator" and not str(row.get("source") or "").endswith(GN)
-    return (not aggregator and not row.get("claimRole")
+    return (not aggregator and not secondary_report(row)
+            and str(row.get("source") or "").removesuffix(GN) != "The Spectator Index"
             and row.get("label") not in {"partisan", "state", "analysis", "osint", "social", "official"})
+
+
+def confirmation_eligible(row):
+    return (newsroom_eligible(row) and not row.get("claimRole")
+            and row.get("evidenceRole", "counted") == "counted")
 
 
 def milestones(members, headline=""):
@@ -430,7 +441,7 @@ def compact_index(doc):
                                      "primaryRecords", "arabicCount", "regionalLinks") if event.get(k) not in (None, "", [])}
         proof = event.get("evidence") or {}
         if proof:
-            row["evidence"] = {k: proof[k] for k in ("label", "status", "independentCount", "official", "partisanOnly")
+            row["evidence"] = {k: proof[k] for k in ("label", "status", "independentCount", "official", "partisanOnly", "provenance", "unverifiedFigures", "speaker")
                                if k in proof}
         rows.append(row)
     slim = {**doc, "events": rows, "items": [], "details": "feed.json"}

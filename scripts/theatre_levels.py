@@ -22,7 +22,7 @@ from pathlib import Path
 
 from ai_drafts import (DraftError, Models, extract_json, iso, load_json, now_utc, loose_figures, parse_time,
                        tidy, write_json)
-from digest_quality import independent_sources
+from digest_quality import independent_sources, secondary_report
 from refresh_portwatch import estimates
 from theatre_merge import canon
 from fetch_feeds import (SHIP_HIT_AT_SEA, THEATRES, UKMTO_NOTICE, classify_theatre, event_tokens, held_news_urls, mentions_held, moderation_url,
@@ -72,7 +72,7 @@ METHOD = 3
 HISTORY_WINDOW = timedelta(days=120)
 # A tracker's count of ships ("estimate", from refresh_portwatch.estimates) tells a review how large the disruption is. It
 # is not a report of an event, so it never meets the evidence rule, adds a day or renews a level.
-WEAK_LABELS = {"partisan", "state", "social", "osint", "estimate"}
+WEAK_LABELS = {"partisan", "state", "social", "osint", "estimate", "analysis"}
 ESTIMATE_RULE = ('Rows labelled "estimate" are trackers\' counts of ships and cargo. Use them to judge the scale of disruption to shipping, '
                  "and give such a figure only as an estimate, with its limits. They cannot support a change on their own, and must "
                  "never be compared with a figure or threshold from another source.")
@@ -82,7 +82,7 @@ GRADE_RANK = {"A": 0, "B": 1, "C": 2}
 
 def is_weak(row):
     src = str(row.get("publisher") or row.get("source") or "")
-    return row.get("label") in WEAK_LABELS or (
+    return secondary_report(row) or src.removesuffix(" (via Google News)") == "The Spectator Index" or row.get("label") in WEAK_LABELS or (
         row.get("label") == "aggregator" and not src.endswith(" (via Google News)")
     )
 
