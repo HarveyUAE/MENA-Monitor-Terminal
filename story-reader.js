@@ -432,6 +432,8 @@
       const span = mins < 1 ? "" : mins < 60 ? ` in ${mins}m` : mins < 2880 ? ` in ${Math.round(mins / 60)}h` : ` in ${Math.round(mins / 1440)}d`;
       cells.push(`<button type="button" class="rd-sc-jump" data-rd-jump="rdTlH">${rows.length} reports${span}</button>`);
     }
+    // A split or unindexed story can have a source without an event assessment.
+    if (!cells.length && rows.length === 1) cells.push(`<span class="rd-sc-sub">${reporting.length ? "1 report" : "1 official source"}</span>`);
     return cells.length ? `<div class="rd-scorecard" role="group" aria-label="Story status">${cells.join("")}</div>` : "";
   }
 
