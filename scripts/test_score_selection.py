@@ -200,3 +200,84 @@ def test_counterclaim_survives_shared_key_and_stops_stale_assertions(response):
     assert risk.update_profile(prior, {"summary": "Basra volumes remain uncertain.", "refs": [1]}, packet, NOW, "m")
     assert prior["exposureEvidence"]["hormuz"]["status"] == "unavailable"
     assert "hormuz" not in prior["exposure"]
+
+
+def interrupted_scores():
+    base, reports, selection, reply = batch()
+    ae = next(c for c in base["countries"] if c["id"] == "AE")
+    ae["dimensionEvidence"] = {"credit": {"status": "withdrawn"}}
+    ae["why"]["credit"] = "Source withdrawn pending review."
+    ae["src"] = {"energy": "https://example.org/old"}
+    reply["countries"]["AE"]["holds"]["macro"] = {"why": "Growth outlook remains uncertain."}
+    model = Mock()
+    model.complete.side_effect = [(json.dumps(reply), "model"), risk.NoReply("interrupted")]
+    with pytest.raises(risk.NoReply) as interrupted:
+        risk.countries(base, reports, model, NOW, selection=selection)
+    kept = interrupted.value.kept
+    assert risk.country_draft_valid(kept, kept["schema"], reports, NOW)
+    return base, reports, selection, reply, kept
+
+
+@pytest.mark.parametrize("field,dim,value", [
+    ("supportedOn", "fx", "2099-01-01"), ("supportedOn", "fx", "2026-12-25"),
+    ("reviewedOn", "fx", "2099-01-01"), ("reviewedOn", "fx", "2026-02-31"),
+    ("reviewedOn", "fx", "2026-12-25"), ("reviewedOn", "fx", None),
+    ("src", "fx", "https://example.org/wrong"), ("why", "fx", "Currency fell by 987654%"),
+    ("why", "fx", "The government held talks."), ("status", "fx", "unknown"),
+    ("status", "credit", "carried"), ("src", "credit", "https://example.org/held"),
+    ("lastSource", "credit", {"url": "https://example.org/held"}),
+    ("why", "energy", "A different judgment."), ("supportedOn", "energy", "2026-12-26"),
+    ("lastSource", "energy", {"url": "https://example.org/swapped"}),
+    ("src", "macro", "https://example.org/new"), ("why", "macro", "Growth rose by 1234%."),
+])
+def test_tampered_dimension_draft_restarts_all_batches(field, dim, value):
+    base, reports, selection, reply, kept = interrupted_scores()
+    card = kept["cards"]["AE"]["card"]
+    if field in ("src", "why"):
+        card[field][dim] = value
+    else:
+        card["dimensionEvidence"][dim][field] = value
+    assert not risk.country_draft_valid(kept, kept["schema"], reports, NOW)
+    model = Mock()
+    model.complete.return_value = json.dumps(reply), "model"
+    result = risk.countries(base, reports, model, NOW, kept, selection)
+    assert model.complete.call_count == 4
+    ae = next(c for c in result["countries"] if c["id"] == "AE")
+    assert ae["why"]["fx"] == "Currency stable."
+    assert ae["dimensionEvidence"]["credit"]["status"] == "withdrawn"
+
+
+@pytest.mark.parametrize("title", ["Egypt currency crisis", "UAE hosts diplomatic talks"])
+def test_selected_source_still_requires_country_and_topic_when_resuming(title):
+    _, reports, _, _, kept = interrupted_scores()
+    card = kept["cards"]["AE"]["card"]
+    reports["AE"][0]["title"] = title
+    card["reviewSources"][0]["title"] = title
+    card["dimensionEvidence"]["fx"]["lastSource"]["title"] = title
+    assert not risk.country_draft_valid(kept, kept["schema"], reports, NOW)
+
+
+def test_valid_partial_review_reuses_only_unchanged_published_evidence():
+    base, reports, selection, reply, kept = interrupted_scores()
+    model = Mock()
+    model.complete.return_value = json.dumps(reply), "model"
+    risk.countries(base, reports, model, NOW, kept, selection)
+    assert model.complete.call_count == 3
+    next(c for c in base["countries"] if c["id"] == "AE")["src"].clear()
+    model.complete.reset_mock()
+    risk.countries(base, reports, model, NOW, kept, selection)
+    assert model.complete.call_count == 4
+
+
+@pytest.mark.parametrize("field,value", [
+    ("note", "Currency fell by 987654%"), ("note", " "), ("note", None),
+    ("up", ["Unreviewed trigger"]), ("down", ["Edited in transit"]), ("name", "Wrong country"),
+])
+def test_resumption_checks_summary_and_frozen_fields(field, value):
+    base, reports, selection, reply, kept = interrupted_scores()
+    kept["cards"]["AE"]["card"][field] = value
+    model = Mock()
+    model.complete.return_value = json.dumps(reply), "model"
+    result = risk.countries(base, reports, model, NOW, kept, selection)
+    assert model.complete.call_count == 4
+    assert next(c for c in result["countries"] if c["id"] == "AE").get(field) != value

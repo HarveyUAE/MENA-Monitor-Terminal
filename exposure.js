@@ -54,7 +54,7 @@
     const cards = col("scorecards");
     return MenaCountryRisk.validRelease(Array.isArray(cards) && cards.find(row => row?.[0] === "latest")?.[1]);
   }
-  const profiles = () => Object.fromEntries(col("profiles").filter(([id,p])=>p.id===id&&/^[A-Z]{2}$/.test(id)).map(([id, p]) => [id, p]));
+  const profiles = () => MenaCountryRisk.profileViews(col("profiles"));
   const scenarioSets = () => col("scenarios").map(([id, s]) => ({...s,id}));
 
   const arr = v => Array.isArray(v) ? v : [];
@@ -132,10 +132,11 @@
     const keys=unique(routes().map(id=>id==="hormuz"?"hormuz":"redsea").concat("oilPrice"));
     const refs=arr(p?.sources).map(r=>link(r?.url,r?.t||"Source")).filter(Boolean);
     const recent=wireRows().filter(({t,it})=>t>parseDate(stamp)&&arr(it.countries).includes(c.id));
-    const valid=p?.review?.status!=="Evidence withdrawn pending review"&&parseDate(stamp)<=Date.now()&&Date.now()-parseDate(stamp)<=30*864e5;
+    const valid=arr(p?.whatMoves).length||arr(p?.watch).length||refs.length;
     return `<div class="ex-note">Profile · ${prov(stamp,"profiles")}</div>
+      ${p?.profileNotice?`<p class="ex-note">${esc(p.profileNotice)}</p>`:""}
       ${keys.map(k=>channelText(p,k)).join("")}
-      ${keys.some(k=>!arr(p?.exposureEvidence?.[k]?.refs).length)?'<small>Profile judgment · one or more channels lack a direct citation.</small>':""}
+      ${keys.some(k=>p?.exposure?.[k]&&!arr(p.exposureEvidence?.[k]?.refs).length)?'<small>Profile judgment · one or more channels lack a direct citation.</small>':""}
       ${baseline(c.id)}
       ${valid?`<details><summary>Drivers and watch points</summary>
       ${arr(p.whatMoves).map(w=>`<p><b>${esc(w?.driver)}</b> · ${esc(w?.sensitivity)} sensitivity<br>${esc(w?.why)}</p>`).join("")}
