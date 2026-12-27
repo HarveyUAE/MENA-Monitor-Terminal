@@ -135,7 +135,9 @@ def test_control_outage_is_separate_from_missing_article():
     def state():
         return d.compare(reference, d.index(editions, NOW), NOW, control=True)["details"][0]["state"]
     assert state() == "source-unavailable"
-    editions[-1][0]["health"][key]["status"] = "ok"
+    editions[-1][0]["health"][key].update(status="ok", lastOk=clock(-65))
+    assert state() == "source-unavailable"
+    editions[-1][0]["health"][key]["lastOk"] = clock(-1)
     assert state() == "no-match"
 
 
