@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-27T02:31:05Z",
+ "generated": "2026-12-27T02:46:22Z",
  "alerts": [
+  {
+   "key": "8c07657711",
+   "eventId": "8c07657711",
+   "title": "Oman arrests Asian expat over murder of woman in Muscat",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE",
+    "OM"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T02:17:05Z",
+   "updated": "2026-12-27T02:17:05Z",
+   "url": "https://gulfnews.com/world/gulf/oman/oman-arrests-asian-expat-over-murder-of-woman-in-muscat-1.500797060"
+  },
   {
    "key": "9c70322fbc",
    "eventId": "f5d16b05b3",
@@ -166,7 +197,7 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9yU3h5UVFFTEQ4WTA4NkVoS2JFcDgxTUxwemF6RWlFSS1PQVpVWHZ5WkJDM3RfcFZaWjcxUTVJVHpwalRkZzJGSHNwSEZjZ0MyLVRnbg?oc=5"
   },
   {
-   "key": "8893567b16",
+   "key": "902df9e941",
    "eventId": "1545a67704",
    "title": "Israeli strikes on Gaza kill at least 11, including child",
    "theatre": "levant",
@@ -193,7 +224,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T13:13:59Z",
+   "first": "2026-12-26T12:23:00Z",
    "updated": "2026-12-26T23:19:11Z",
    "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
@@ -869,9 +900,9 @@
    "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
   },
   {
-   "key": "bad5d82664",
-   "eventId": "bad5d82664",
-   "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
+   "key": "601d1e50f2",
+   "eventId": "601d1e50f2",
+   "title": "Iran-backed Iraqi militia says it struck U.S. base in Kuwait",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
@@ -882,26 +913,25 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters",
      "Haaretz"
     ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "Iran-backed Iraq militia",
-    "independentCount": 2,
-    "label": "Attributed to Iran-backed Iraq militia, not independently confirmed"
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran-backed Iraqi militia",
+    "independentCount": 1,
+    "label": "Single source"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T20:46:27Z",
+   "first": "2026-12-26T07:36:41Z",
    "updated": "2026-12-26T07:36:41Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait"
+   "url": "https://www.haaretz.com/middle-east-news/2026-12-26/ty-article/.premium/iran-backed-iraqi-militia-says-it-struck-u-s-base-in-kuwait/000001a2-b133-da8c-a9e3-fbff610a0000"
   },
   {
    "key": "de3314afdc",
@@ -936,37 +966,6 @@
    "first": "2026-12-26T05:52:57Z",
    "updated": "2026-12-26T05:52:57Z",
    "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
-  },
-  {
-   "key": "567c4f1a88",
-   "eventId": "567c4f1a88",
-   "title": "Saudi Arabia: Attacks on Kuwait a Dangerous Escalation Undermining Regional Security",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T05:25:58Z",
-   "updated": "2026-12-26T05:25:58Z",
-   "url": "https://english.aawsat.com/node/5356992"
   }
  ]
 }
