@@ -1,82 +1,70 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T16:30:39Z",
- "expiresAt": "2026-12-27T19:30:39Z",
+ "generatedAt": "2026-12-27T18:30:39Z",
+ "expiresAt": "2026-12-27T21:30:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran-linked tensions test Iraq’s ability to contain militia risks",
+   "headline": "Attacks and access disruptions keep regional connectivity exposed",
    "what": {
-    "text": "The Washington Post reports Israel killed Hezbollah’s top military commander near Beirut; IRNA says Iran’s top commander argues assassinations will not weaken resistance.",
+    "text": "On 27 December in Jeddah, Middle East Eye reported a Houthi hit on a power station; in Beirut, Yemen Online reported flights resumed after an 18-hour road blockade.",
     "refs": [
-     1,
+     2,
      0
     ]
    },
    "why": {
-    "text": "If the rhetoric hardens Tehran-aligned pressure, Iraq’s new command appointments could face a tougher task containing militia tensions, Reuters reports.",
+    "text": "If security disruptions recur, power supply and Beirut air links could face further episodic strain; the reports concern separate events and do not establish a common campaign.",
     "refs": [
-     0,
-     3
+     2,
+     0
     ]
    },
    "watch": {
-    "text": "Watch for an Iraqi government or military statement clarifying the new commanders’ role in handling militia tensions; Iraq-Iran talks were also reported.",
+    "text": "A further Saudi account or response to the Jeddah strike, and any new Beirut airport operations notice, would test whether disruption persists at either site.",
     "refs": [
-     3,
-     2
+     2,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Jeddah grid and Hormuz shipping risks bear watching",
+   "headline": "Hormuz shipping reports point to potential operational strain",
    "what": {
-    "text": "Middle East Eye reports a Houthi hit on a Jeddah power station; Al Jazeera reports sailors killed and oil spills as conflict engulfs Hormuz.",
+    "text": "On 27 December, IRNA reported an Iranian navy commander's claim that 112 vessels were damaged east of Hormuz; Al Jazeera reported sailor deaths and mounting oil spills in the Strait.",
     "refs": [
-     4,
-     5
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If damage disrupts transmission or Hormuz incidents persist, electricity reliability and vessel operations could face added strain and costs.",
+    "text": "If vessel damage and spills persist, shipping operations and cargo movements through the corridor could face added disruption and environmental costs.",
     "refs": [
-     4,
-     5
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Watch for a notice on Jeddah power-station damage or service status and for further Hormuz shipping incident reports.",
+    "text": "Further vessel-damage counts from Iranian officials or maritime notices on passage conditions in Hormuz would test whether disruption is continuing; neither is established as scheduled.",
     "refs": [
-     4,
-     5
+     1,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.irna.ir/news/86360829/Iran-s-top-commander-says-assassinations-will-not-weaken-resistance",
-   "title": "Iran’s top commander says assassinations will not weaken resistance",
+   "url": "https://yemenonline.info/middle-east/15037",
+   "title": "Beirut Airport Resumes Flights After 18-Hour Road Blockade",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-27T16:33:28Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86360793/112-offending-vessels-damaged-east-of-Strait-of-Hormuz-Navy",
+   "title": "112 offending vessels damaged east of Strait of Hormuz: Navy commander",
    "publisher": "IRNA",
-   "publishedAt": "2026-12-27T16:20:20Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlEwQkZmWlRsYl9hYWVKSWZHbGdsbDNOOHNsbHZzeU9DUmlDLXZpb0NnZkJzMWNoVnZiQmhScHBjUUlTdWFkSUd0MU8xMF9yRHVwckZwMW9SbUh6TTJva3FCckc3MmdsMVV4YjYzRzNYTWpNWkJ3STNPOWdDV0dyRk9UWXF4UmZpcG9FQkpCbGlpcGlaN1dFZW5BMnRReXpYZlhFSGFZcEhMVURQd25xcEtIYllvQQ?oc=5",
-   "title": "Top Hezbollah military commander killed in Israeli strike near Beirut",
-   "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-27T16:02:54Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9Qc0JpdU9qSml1V2N4ejdQVVJDVERwNmpvMmRFak02bUtyMDR1WUZBZ3dhd25ZT2Mwdlc3VWhGYnFSRk1jRi0xU2pkeWE?oc=5",
-   "title": "Iraq tells Iran its sovereignty is non-negotiable in tense talks – report",
-   "publisher": "Iran International (via Google News)",
-   "publishedAt": "2026-12-27T15:57:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZmI5a3N5N0tnNWFRUFBBNDc2YTJ0M0pwQ2R5emZZZ196ZkZhVHM1QUwzME5qWUthWjJvMzA5c3Q0ekpERzdUY3psRzAzTzdIck9fdllOcnpEQk9fRFJ4VzhHY0hXRGhxRGRKaC12UXlnekxyNUFKSUswY19CRUxETzlqTEd4UURDSG8yOWpJN3hDOXJhRVpGdUdRckdSejF5akxMa3h4MWw0RGE1cGwxdW9XYnpOSkZPU0JpTUJpVmtrdUhBa3M2bTN3?oc=5",
-   "title": "Iraq appoints new military commanders amid rising tensions with Iran-backed militia",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-27T15:41:07Z"
+   "publishedAt": "2026-12-27T15:25:56Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-hit-power-station-jeddah-saudi-arabia",
