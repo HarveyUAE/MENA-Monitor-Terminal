@@ -1,6 +1,164 @@
 {
- "generated": "2026-12-27T10:31:06Z",
+ "generated": "2026-12-27T10:46:08Z",
  "alerts": [
+  {
+   "key": "410552e8c0",
+   "eventId": "410552e8c0",
+   "title": "Iran to continue nuclear activities 'stronger than before', nuclear chief says - report",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "IL",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T09:15:40Z",
+   "updated": "2026-12-27T10:39:23Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919469"
+  },
+  {
+   "key": "3ce085a7d8",
+   "eventId": "3ce085a7d8",
+   "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
+   "theatre": "redsea",
+   "tag": "Shipping",
+   "countries": [
+    "EG"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T10:38:26Z",
+   "updated": "2026-12-27T10:38:26Z",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZmZTYlNBNDhuRWhpMlIxT045NVhxNl9LdmlVZHFlWUJuS1llT3pMV2Jhal9KM1JVUEM2WVNiWmdHZkJWMndUSG11WUxHc0R0SUk4bGRpM014RkFXWWY3d29QRmtiUmlIamtuTlUwbTdPWkpoczVMLTRybWlPQTYwdkx6ZFd2a3A5ZE53LWdSLU01YVVmMTBGekxtelZtbVNSR3pOU2RhR2YtQmRiR3NvQUlsVVNzNzJ6Q3ZnM3I4SnV2N1dhUnoxQUxibFdyQQ?oc=5"
+  },
+  {
+   "key": "69e7ae0076",
+   "eventId": "69e7ae0076",
+   "title": "Parliament approves Iran-Oman preferential trade agreement bill",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "sourceScope": "State media only",
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T10:35:47Z",
+   "updated": "2026-12-27T10:35:47Z",
+   "url": "https://en.irna.ir/news/86360537/Parliament-approves-Iran-Oman-preferential-trade-agreement-bill"
+  },
+  {
+   "key": "218cbdb44a",
+   "eventId": "da48a7f046",
+   "title": "Beirut flights to resume after street protests stopped air travel",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Al-Monitor"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 6,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T20:30:23Z",
+   "updated": "2026-12-27T10:31:50Z",
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "b76f39a363",
+   "eventId": "0d54ae3788",
+   "title": "Hezbollah's top military commander killed in Israeli air strike",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 21,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "Haaretz"
+    ],
+    "outlets": 26,
+    "origins": 2,
+    "independentCount": 19,
+    "reactions": 1,
+    "label": "Corroborated by 19 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:35:39Z",
+   "updated": "2026-12-27T10:31:40Z",
+   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+  },
   {
    "key": "9182ce3414",
    "eventId": "9182ce3414",
@@ -61,73 +219,6 @@
    "first": "2026-12-27T10:18:44Z",
    "updated": "2026-12-27T10:18:44Z",
    "url": "https://www.hurriyetdailynews.com/pentagon-faces-budget-strains-amid-recruitment-surge-iran-war-report-231057"
-  },
-  {
-   "key": "b76f39a363",
-   "eventId": "0d54ae3788",
-   "title": "Hezbollah's top military commander killed in Israeli air strike",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 19,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "Haaretz"
-    ],
-    "outlets": 23,
-    "origins": 1,
-    "independentCount": 17,
-    "reactions": 1,
-    "label": "Corroborated by 17 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T19:35:39Z",
-   "updated": "2026-12-27T10:15:28Z",
-   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "410552e8c0",
-   "eventId": "410552e8c0",
-   "title": "Iran to continue nuclear activities 'stronger than before', nuclear chief says - report",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "IL",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Kurdistan24"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T09:15:40Z",
-   "updated": "2026-12-27T10:11:45Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919469"
   },
   {
    "key": "5072e930db",
@@ -350,38 +441,6 @@
    "first": "2026-12-27T09:46:18Z",
    "updated": "2026-12-27T09:46:18Z",
    "url": "https://www.khaleejtimes.com/business/uae-telecom-sector-sees-regulatory-investment-shifts-in-2026"
-  },
-  {
-   "key": "298b7907f1",
-   "eventId": "298b7907f1",
-   "title": "Iran vows to thwart US efforts to undermine ties with Iraq",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T08:45:38Z",
-   "updated": "2026-12-27T09:43:25Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43SExpRkJDMnAwck9pQTIzUmY0SnZkWUhIUzAwOUpieFdkcllneUJCa2xVbWZkY1Q5dTlDTzZ1cGJDak9qZl8xanphaUpUN3pzREF1VHB3MVdGOVgyMUpLbm0xaw?oc=5"
   },
   {
    "key": "1235ef0a9b",
@@ -628,37 +687,6 @@
    "url": "https://en.mehrnews.com/news/250394/NATO-s-all-air-defense-sys-used-to-intercept-Iran-missiles"
   },
   {
-   "key": "fe656a1f14",
-   "eventId": "da48a7f046",
-   "title": "Beirut flights to resume after street protests stopped air travel",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "Al-Monitor"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 7,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T17:34:54Z",
-   "updated": "2026-12-27T09:18:03Z",
-   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
    "key": "fd7e2d798f",
    "eventId": "fd7e2d798f",
    "title": "Israel stages series of airstrikes on Lebanon's eastern heights",
@@ -852,97 +880,72 @@
    "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
   },
   {
-   "key": "6a17b9cd87",
-   "eventId": "6a17b9cd87",
-   "title": "EXCLUSIVE: Al-Amiri brokers deal to ease Baghdad-Kataib Hezbollah tensions",
-   "theatre": "iraq",
-   "tag": "Politics",
+   "key": "d35a34308b",
+   "eventId": "d35a34308b",
+   "title": "UKMTO #271 · Attack · Central Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
    "countries": [
-    "IQ"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "IraqiNews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Reported by 2 independent newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T08:31:09Z",
-   "updated": "2026-12-27T08:50:10Z",
-   "url": "https://shafaq.com/en/Iraq/EXCLUSIVE-Al-Amiri-brokers-deal-to-ease-Baghdad-Kataib-Hezbollah-tensions-6"
-  },
-  {
-   "key": "2f41a75f4c",
-   "eventId": "2f41a75f4c",
-   "title": "Protests in Israel and Lebanon, crisis in Iraq reflect region at a political crossroads - analysis",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "IQ",
-    "LB"
+    "GB",
+    "SA"
    ],
    "severity": 3,
    "evidence": {
-    "status": "reported",
+    "status": "confirmed",
     "newsrooms": 1,
     "partisanOnly": false,
-    "official": false,
+    "official": true,
     "confirmers": [
-     "The Jerusalem Post"
+     "UKMTO"
     ],
     "outlets": 1,
     "origins": 0,
     "independentCount": 1,
-    "label": "Single source"
+    "label": "Official record"
    },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:44:43Z",
-   "updated": "2026-12-27T08:44:43Z",
-   "url": "https://www.jpost.com/middle-east/article-919458"
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-27T07:34:29Z",
+   "updated": "2026-12-27T07:34:29Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
   },
   {
-   "key": "351a1c90c0",
-   "eventId": "351a1c90c0",
-   "title": "Palestinian killed, several injured in Israeli airstrike on civilians in Gaza",
-   "theatre": "levant",
+   "key": "7c0bd0338b",
+   "eventId": "855ffc7382",
+   "title": "Houthi Missile Attack Kills Two People, Injures Dozens in Riyadh",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "IL",
-    "PS"
+    "SA",
+    "YE",
+    "AE",
+    "EG",
+    "BH",
+    "SY"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
+    "status": "confirmed",
+    "newsrooms": 14,
+    "partisanOnly": false,
     "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
+    "confirmers": [
+     "Bloomberg",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 14,
+    "origins": 2,
+    "independentCount": 13,
+    "reactions": 11,
+    "label": "Corroborated by 13 newsrooms"
    },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:40:05Z",
-   "updated": "2026-12-27T08:40:05Z",
-   "url": "https://www.aa.com.tr/en/middle-east/palestinian-killed-several-injured-in-israeli-airstrike-on-civilians-in-gaza/4172283"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T15:10:09Z",
+   "updated": "2026-12-27T07:13:49Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   }
  ]
 }
