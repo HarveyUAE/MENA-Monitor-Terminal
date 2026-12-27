@@ -1,6 +1,138 @@
 {
- "generated": "2026-12-27T04:16:03Z",
+ "generated": "2026-12-27T04:31:02Z",
  "alerts": [
+  {
+   "key": "923dd4f8b1",
+   "eventId": "923dd4f8b1",
+   "title": "IDF says it killed gunman who opened fire on troops in southern Syria",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "IDF",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T00:09:31Z",
+   "updated": "2026-12-27T04:26:12Z",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbjczbWRYcjVYLVdVazM1YTd1YXpOTGMzZ0U2WXJ1UUVtRjlSYm9kVi1VaFJ2c09qNFdaWU1ud0pVWmNaZ3dDam42V3pDQVU0VUVaUm8xaFVNUFVDMUpKRGQwbjI0LWduQzFzUkhvQ2VSY1RtUGJyV2pFWnNhOUFCLVl4SkxjWlFuQzFjbmhSUXJsYklCQnZDdXBzZkItLTJRclHSAacBQVVfeXFMUEs2NDI5MS1VTnVMZ3NaNHNMOWRLVGFCY2ZBSE9tdXFLT0FJVHBkQk5Ba3pURDVCanlXeWl3RFVqdzVWNGxLaGdNWGxNc0d1Y0F4anI0TEhybnpBYTF2WEh5bGJ5V3hFLUhLUXFZU0ZWclY2Z2pEdURxcS1RWmVzTll1U0FGQVc2SFJvLVU0YnhacUE0NWxta0xUcERvaWdNM0R1YzhrVU0?oc=5"
+  },
+  {
+   "key": "dbc3d61d31",
+   "eventId": "dbc3d61d31",
+   "title": "Israelis can protest their government. Much of the Arab world cannot. Here's why that matters",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T04:19:03Z",
+   "updated": "2026-12-27T04:19:03Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE90WVhRQ2FQdnM2c1BTVElPeHh1OW1tZGstUHZOOTdCU3BIMUdsWkxWbER3MjJtVlRCazNyNDhmaFJKdndfU2d3NlhQZ3U0R21wbUdNZWtXSlRBeExsQ2ZMbE94LWhUSG81N1Zuemdn?oc=5"
+  },
+  {
+   "key": "3830206ee5",
+   "eventId": "1545a67704",
+   "title": "Israeli strikes on Gaza kill at least 11, including child",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 10,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Reuters"
+    ],
+    "outlets": 10,
+    "origins": 1,
+    "independentCount": 8,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T12:47:05Z",
+   "updated": "2026-12-27T04:18:28Z",
+   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
+  },
+  {
+   "key": "899619cedd",
+   "eventId": "855ffc7382",
+   "title": "Houthi missile debris kills 2 in Saudi capital",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "EG",
+    "IR",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 19,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times",
+     "Gulf News"
+    ],
+    "outlets": 19,
+    "origins": 2,
+    "independentCount": 17,
+    "reactions": 10,
+    "label": "Corroborated by 17 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T14:30:00Z",
+   "updated": "2026-12-27T04:14:00Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital"
+  },
   {
    "key": "2a7f051add",
    "eventId": "2a7f051add",
@@ -31,6 +163,36 @@
    "first": "2026-12-27T04:11:18Z",
    "updated": "2026-12-27T04:11:18Z",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZ29jWkU2eUxod3h3Q3p3dThLTXpvbExJVEZMaXpJZ3ZPdlZpU1A5UVdmekRURmRlcUFZR1drMjg0RlA4bGc2eHVMLU1hd2UxS2FGZTBDT041WmJIYU1uZTB3TFVXTUY4NEJTNWEwRWh3UUpKWFV3UjdONm5MMHI0TU5jOXF6Z1d1R3pXeVRPLTdCMGhsSGZGM1V1djg2VEdVbTNNallCM0MtQVVmT3JXRDhEZ9IBuAFBVV95cUxOY2EyQ0pIOWxadGJjdll3RkctbGVqMlJrVTVGdXF0cVF6Q215OWloTjRIRE1XaGY2XzdYT1dxdEsxdnZFQ0tZSTFiUkZ6akJUeDIwazhVZm55Ti04Z3VxV25BRkF6OENYTmY2bzRYZWpRSWVmeEhCR1I0QWxNdVJZMnVtQTl3N09UQWl0d0JBcXFvSjVFbFVVNlZzNjlGbHlLS2lXR0RpNW02N090eGQyeHpDcnFnUV9J?oc=5"
+  },
+  {
+   "key": "b2fc711204",
+   "eventId": "b2fc711204",
+   "title": "Turkey’s Akinci Drone Hits Target in First SOM-B1 Cruise Missile Firing",
+   "theatre": "turkey",
+   "tag": "Conflict",
+   "countries": [
+    "TR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T04:07:02Z",
+   "updated": "2026-12-27T04:07:02Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSG1hbUNTbjJBaFBDMnRIYWowcDVsSHNWMkF3em55M1dIam1VZjZtUUhJTnlFTGxfOWxocjlQZmlWMWVjMzBzVWJnUS1lRVdIV1dsVklMZW1sOEdWN3VPODdHNjVfRXJpSWtZQmlWQk5MZHRHbEhLTmJETDVPSm1FX0R4dVltWFBjTEM2bXFsenFkU3VhZnlEUFZQOTlKSFJzcEdCQlJScnQwV1dVUVE?oc=5"
   },
   {
    "key": "5f8dd446bf",
@@ -379,137 +541,6 @@
    "first": "2026-12-27T02:36:47Z",
    "updated": "2026-12-27T02:36:47Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-police-say-29-people-arrested-anti-government-protests-31"
-  },
-  {
-   "key": "8c07657711",
-   "eventId": "8c07657711",
-   "title": "Oman arrests Asian expat over murder of woman in Muscat",
-   "theatre": "gulf",
-   "tag": "Other",
-   "countries": [
-    "AE",
-    "OM"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T02:17:05Z",
-   "updated": "2026-12-27T02:17:05Z",
-   "url": "https://gulfnews.com/world/gulf/oman/oman-arrests-asian-expat-over-murder-of-woman-in-muscat-1.500797060"
-  },
-  {
-   "key": "899619cedd",
-   "eventId": "855ffc7382",
-   "title": "Two women killed in Riyadh by shrapnel from intercepted Houthi missile",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "EG",
-    "IR",
-    "SY"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 19,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times",
-     "Gulf News"
-    ],
-    "outlets": 19,
-    "origins": 2,
-    "independentCount": 17,
-    "reactions": 9,
-    "label": "Corroborated by 17 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T14:30:00Z",
-   "updated": "2026-12-27T00:24:13Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/two-women-killed-riyadh-shrapnel-intercepted-houthi-missile"
-  },
-  {
-   "key": "923dd4f8b1",
-   "eventId": "923dd4f8b1",
-   "title": "Gaza: '11 killed by IDF fire in the last day'",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T00:09:31Z",
-   "updated": "2026-12-27T00:09:31Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9yU3h5UVFFTEQ4WTA4NkVoS2JFcDgxTUxwemF6RWlFSS1PQVpVWHZ5WkJDM3RfcFZaWjcxUTVJVHpwalRkZzJGSHNwSEZjZ0MyLVRnbg?oc=5"
-  },
-  {
-   "key": "3830206ee5",
-   "eventId": "1545a67704",
-   "title": "Israeli strikes on Gaza kill at least 11, including child",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 9,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Reuters"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "independentCount": 7,
-    "label": "Corroborated by 7 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T12:47:05Z",
-   "updated": "2026-12-26T23:19:11Z",
-   "url": "https://www.france24.com/en/middle-east/20261226-israeli-forces-kill-11-including-child-in-gaza-civil-defence"
   },
   {
    "key": "244e2b89fe",
@@ -920,38 +951,6 @@
    "first": "2026-12-26T17:12:42Z",
    "updated": "2026-12-26T17:12:42Z",
    "url": "https://shafaq.com/en/Middle-East/Attacks-in-Yemen-and-Saudi-Arabia-kill-10-injure-48"
-  },
-  {
-   "key": "947760b1b6",
-   "eventId": "a7b20a3663",
-   "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Investing.com"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-26T10:31:44Z",
-   "updated": "2026-12-26T16:55:29Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss"
   }
  ]
 }
