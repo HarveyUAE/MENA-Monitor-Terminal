@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-27T18:46:17Z",
+ "generated": "2026-12-27T19:01:18Z",
  "alerts": [
+  {
+   "key": "5dbac26e69",
+   "eventId": "5dbac26e69",
+   "title": "Drone strikes Iraqi Kurdistan as tensions mount between Baghdad, Iranian-backed militias - analysis",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T18:45:15Z",
+   "updated": "2026-12-27T18:45:15Z",
+   "url": "https://www.jpost.com/middle-east/article-919523"
+  },
   {
    "key": "20de8ab69e",
    "eventId": "20de8ab69e",
@@ -165,6 +198,41 @@
    "url": "https://www.jpost.com/middle-east/article-919497"
   },
   {
+   "key": "bc8bf07a59",
+   "eventId": "4e1595edf4",
+   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T05:19:00Z",
+   "updated": "2026-12-27T18:21:24Z",
+   "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
+  },
+  {
    "key": "d2a11d8dc7",
    "eventId": "d2a11d8dc7",
    "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
@@ -199,11 +267,43 @@
    "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah"
   },
   {
+   "key": "4b1bd985f4",
+   "eventId": "4b1bd985f4",
+   "title": "Egypt targets lower fuel consumption at power plants, improve electricity supply: Minister - Society - Egypt",
+   "theatre": "nile",
+   "tag": "Energy",
+   "countries": [
+    "EG"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T18:18:04Z",
+   "updated": "2026-12-27T18:18:04Z",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZWJiTTUyUkx2U2NBQ3luaVlHR0Rndk9sSHZ1REFCX3hvZndWVE9uenlQZkNoVGhmRl9nSUJOekZtWnB6QTFNZ0FPZFI1cTRzZ3h4dE5yamduU1J6NFNqZU5BT1ZEcXl4R2R6Z0RDMjZJcTNDUHRQamp0Zlh3TVRkZ0s1UkhScWtXN1FKTklnNDRreUk1dHpaQnNXRXhBLVU1WUMwSFNEbzVLcTN2bmhJRDg0MUpiYk5uMERXSXlB?oc=5"
+  },
+  {
    "key": "526daf9f89",
    "eventId": "526daf9f89",
    "title": "Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say",
    "theatre": "iraq",
-   "tag": "Conflict",
+   "tag": "Other",
    "countries": [
     "IQ",
     "IR"
@@ -217,7 +317,7 @@
     "confirmers": [
      "Reuters"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Unnamed sources",
     "independentCount": 1,
@@ -264,40 +364,6 @@
    "first": "2026-12-27T18:04:36Z",
    "updated": "2026-12-27T18:04:36Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss"
-  },
-  {
-   "key": "ee82c83d07",
-   "eventId": "ee82c83d07",
-   "title": "Sudan Declares Ethiopia 'Aggressor State'",
-   "theatre": "sudan",
-   "tag": "Other",
-   "countries": [
-    "ET",
-    "SD"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Radio Tamazuj"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T16:58:57Z",
-   "updated": "2026-12-27T18:00:54Z",
-   "url": "https://english.aawsat.com/node/5357472"
   },
   {
    "key": "b953fa8927",
@@ -564,39 +630,6 @@
    "url": "https://yemenonline.info/special-reports/15040"
   },
   {
-   "key": "c197c34f93",
-   "eventId": "c197c34f93",
-   "title": "Yemen’s government forces launch 1K+ strikes against Houthis",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T17:00:43Z",
-   "updated": "2026-12-27T17:00:43Z",
-   "url": "https://shafaq.com/en/Middle-East/Yemen-s-government-forces-launch-1K-strikes-against-Houthis"
-  },
-  {
    "key": "d959fa6a12",
    "eventId": "d959fa6a12",
    "title": "Fear of Israel, pressure from Iran and a battle at home: Hezbollah's dilemma after the assassination",
@@ -623,7 +656,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-27T16:59:39Z",
@@ -666,42 +699,6 @@
    "first": "2026-12-27T08:51:00Z",
    "updated": "2026-12-27T16:46:31Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
-  },
-  {
-   "key": "bc8bf07a59",
-   "eventId": "4e1595edf4",
-   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Gulf News"
-    ],
-    "outlets": 9,
-    "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T05:19:00Z",
-   "updated": "2026-12-27T16:39:35Z",
-   "url": "https://english.aawsat.com/node/5357415"
   },
   {
    "key": "a8809e0e5e",
@@ -844,7 +841,7 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
-   "key": "16d6183511",
+   "key": "286f049776",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -860,25 +857,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Reuters"
+     "EnterpriseAM"
     ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 6,
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
     "provenance": true,
     "reactions": 8,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:16:46Z",
+   "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
