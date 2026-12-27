@@ -5,6 +5,7 @@ import re
 import unicodedata
 
 from incident_sites import incident_site
+from maritime_incidents import leader_group
 
 # Distinguish comparable decisions, direction changes and named subjects before
 # computing similarity. Leave tracked legislative stages to the development model.
@@ -45,6 +46,8 @@ def signatures(title):
         name = partner[1].casefold()
         facts["counterparty"] = ACTOR_ALIASES.get(name, name)
     lower = title.casefold()
+    if group := leader_group(title):
+        facts["leader-group"] = group
     if site := incident_site(title):
         facts["attack-site"] = site
     # Split differently described incidents even when the location, actors

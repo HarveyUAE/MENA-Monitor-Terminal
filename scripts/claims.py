@@ -12,7 +12,7 @@ import re
 from functools import lru_cache
 
 from incident_sites import site_conflict
-from maritime_incidents import outcome_conflict, statement_speaker
+from maritime_incidents import leader_conflict, outcome_conflict, statement_speaker, leader_outcome_mismatch
 from news_evidence import alignment_terms
 from news_index import NUMBER_WORDS, stated_counts
 
@@ -336,6 +336,8 @@ def tells(headline, text, report_title=""):
     if incompatible_claims(headline, text) or different_targets(headline, text) or other_toll(headline, text) or elsewhere(headline, text) or share < .6 and EARLIER.search(text) \
             or other_country(headline, text) or reacts(FIRST_SENTENCE.match(text)[0]) and not (reacts(headline) or own and SPOKEN.match(headline)):
         return ""
+    if leader_conflict(report_title, text) or leader_outcome_mismatch(headline, text) or leader_outcome_mismatch(headline, report_title):
+        return ""
     if own:
         return "yes" if share >= TELLS else "background"
     if site_conflict(report_title, text) or site_conflict(headline, report_title):
@@ -445,7 +447,7 @@ def role(lead, title):
         ours, theirs = statement_speaker(lead), statement_speaker(title)
         if ours and theirs and not ours & theirs:
             return "reacts"
-    if unverified(lead) != unverified(title):
+    if leader_outcome_mismatch(lead, title) or unverified(lead) != unverified(title):
         return "related"
     if incompatible_claims(lead, title) or different_targets(lead, title) or contradicts(lead, title):
         return "related"
