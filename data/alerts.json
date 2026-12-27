@@ -1,38 +1,173 @@
 {
- "generated": "2026-12-27T17:01:09Z",
+ "generated": "2026-12-27T17:16:19Z",
  "alerts": [
   {
-   "key": "3fbc856cd5",
-   "eventId": "a3895efeaa",
-   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
+   "key": "934249cca7",
+   "eventId": "934249cca7",
+   "title": "Arab Parliament Reaffirms Support for Yemen’s Unity, Council, Calls for Lifting Taiz Siege",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "YE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T17:13:48Z",
+   "updated": "2026-12-27T17:13:48Z",
+   "url": "https://yemenonline.info/special-reports/15040"
+  },
+  {
+   "key": "935d0e2043",
+   "eventId": "935d0e2043",
+   "title": "Eisenkot promises ‘firm action’ after more violent protests by Netanyahu supporters",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian",
+     "Associated Press"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T16:29:10Z",
+   "updated": "2026-12-27T17:13:32Z",
+   "url": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+  },
+  {
+   "key": "c197c34f93",
+   "eventId": "c197c34f93",
+   "title": "Yemen’s government forces launch 1K+ strikes against Houthis",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
     "YE"
    ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T17:00:43Z",
+   "updated": "2026-12-27T17:00:43Z",
+   "url": "https://shafaq.com/en/Middle-East/Yemen-s-government-forces-launch-1K-strikes-against-Houthis"
+  },
+  {
+   "key": "d959fa6a12",
+   "eventId": "d959fa6a12",
+   "title": "Fear of Israel, pressure from Iran and a battle at home: Hezbollah's dilemma after the assassination",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T16:59:39Z",
+   "updated": "2026-12-27T16:59:39Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
+  },
+  {
+   "key": "682517e4d7",
+   "eventId": "a3895efeaa",
+   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IL",
+    "LB"
+   ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
-     "Ynetnews"
+     "The New Arab"
     ],
-    "outlets": 4,
+    "outlets": 5,
     "origins": 1,
     "speaker": "Houthi-run TV",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthi-run TV, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T15:13:22Z",
+   "first": "2026-12-27T08:51:00Z",
    "updated": "2026-12-27T16:46:31Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
@@ -238,38 +373,6 @@
    "url": "https://en.irna.ir/news/86360829/Iran-s-top-commander-says-assassinations-will-not-weaken-resistance"
   },
   {
-   "key": "245b7602e8",
-   "eventId": "245b7602e8",
-   "title": "Bank of Palestine to acquire 28% stake in Ooredoo Palestine in strategic investment deal",
-   "theatre": "levant",
-   "tag": "Markets",
-   "countries": [
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Palestine News Network"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T16:12:00Z",
-   "updated": "2026-12-27T16:12:00Z",
-   "url": "https://english.pnn.ps/news/48433"
-  },
-  {
    "key": "732e5e553d",
    "eventId": "732e5e553d",
    "title": "Israeli offensive leaves only 19 functioning hospitals in Gaza",
@@ -401,38 +504,6 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
-   "key": "af4915e9fe",
-   "eventId": "af4915e9fe",
-   "title": "Eisenkot vows a ‘firm hand’ after violent anti-government protests, and other Mideast news",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T15:30:00Z",
-   "updated": "2026-12-27T15:30:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOXZYTnVzS1NWVGRXQ0dvNWdEWDl0VjBDNm1qeDNoN2NpajI4amVWMEk2RFJaZHRwajlNd00tS1RDSWZaSGpFaVhjM1NKcVlRVEVSbDEtMUVzU1BaZE03LTJRSm9WVXkta3QwV2JMUGRVSTVUNE9OWnVaOWp5YUVTcnJQZVV3RTZTeHM5WTA1MS15U1FZQ3l2YlA5MGhUazhmU2ZzS25WYVZfSWM0aXluVVhVVQ?oc=5"
-  },
-  {
    "key": "f8760b85f2",
    "eventId": "f8760b85f2",
    "title": "Iraq detains 21K+ for violating residency laws in 2026",
@@ -499,7 +570,47 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fT1BweWQ5Y09xU3l0Ykg1ZHNnYUJuY1FWUmVnT3Y0dmotWC1EQ0dzNXpDM1J5aDRRMm1KcUY1UjlnSi03ekVlenB0Qms4cHhFME9oelJR?oc=5"
   },
   {
-   "key": "d027826dea",
+   "key": "22454344cf",
+   "eventId": "716a246761",
+   "title": "Iraq's Kataib Hezbollah claims responsibility for drone attack on Kuwait",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "KW",
+    "IR",
+    "US",
+    "AE",
+    "BH"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "The Jerusalem Post"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "Iraq's Kataib Hezbollah",
+    "independentCount": 6,
+    "provenance": true,
+    "reactions": 4,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-25T18:00:15Z",
+   "updated": "2026-12-27T15:18:13Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
+  },
+  {
+   "key": "286f049776",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -515,91 +626,27 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "Reuters"
+     "EnterpriseAM"
     ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 6,
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
     "provenance": true,
     "reactions": 9,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:32:20Z",
+   "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
-  },
-  {
-   "key": "e4221ce991",
-   "eventId": "e4221ce991",
-   "title": "3 Airstrikes Target Houthi Militia Positions East of Mount Saber in Yemen's Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T15:10:55Z",
-   "updated": "2026-12-27T15:10:55Z",
-   "url": "https://yemenonline.info/special-reports/15036"
-  },
-  {
-   "key": "89d465f948",
-   "eventId": "89d465f948",
-   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T15:06:02Z",
-   "updated": "2026-12-27T15:06:02Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss"
   },
   {
    "key": "2eb3e60b02",
@@ -671,9 +718,9 @@
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSnRPc202YnlGVEIwRVVxanRTM1hFakk0YzZQWnI1MTZRMFZUN21OcVJSNjhuNXEtV0R2cXVmaVdiaEh0YWlzR2RBa2NpRVJIRVdERlk0Vm1rdkFSaVFYUkJzY1BHcWkxY3JiTjdxbG1pTmd5VWFsMXppSmhuTkU2X2hIX25yOWNqWFZaNGwxcnk5WjNxODh0S256S0Z5Tjd5UzVmUmd6ekZtcXlNaDlxY01oMl9lZWNncXZHeVRLTXJQSDBYZ2c?oc=5"
   },
   {
-   "key": "95c4d72ffb",
-   "eventId": "95c4d72ffb",
-   "title": "Report: Israeli Strikes Kill 11 Palestinians Over Past 24 Hours in Gaza Strip",
+   "key": "8ff0db353b",
+   "eventId": "8ff0db353b",
+   "title": "Report: Israeli strikes kill 11 Palestinians over past 24 hours in Gaza Strip",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -699,9 +746,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T13:29:00Z",
-   "updated": "2026-12-27T13:29:00Z",
-   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOdmtTcFhVejBmNTVKWTRhWTBickpqRzFtZ3ZxSEVtM1R3QkU5QzllUDR1M1ZwQW5Da21oV3BkSDdUclAtN3VSMDNMOVdnaEt4cWNDTTJWT2g1QU5ydDYwMDF5SFJaX1VtY0VIRHdZSVQ0cmc2Z1hjNG83M2Uzb05MUTFpYmtZYlZVa010a2s2a1RDWmxZNWdmN0FLZDhKYU51TzQ1b2xRclF1VTNBWUoxR2dTRVFwYkVBazBKc2FZTzJERFYyV1NmYUpzbFA2cXh2ZVp5V2VkYnpMeTNRSWI4UFFvU05aWGtIUEttSWRObnlmdW90d0pPVWJzaVdrcG9fc2dz?oc=5"
+   "first": "2026-12-27T13:29:20Z",
+   "updated": "2026-12-27T13:29:20Z",
+   "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
   },
   {
    "key": "eaa6a074f8",
@@ -971,39 +1018,6 @@
    "first": "2026-12-27T04:02:00Z",
    "updated": "2026-12-27T09:53:38Z",
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
-  },
-  {
-   "key": "4fe1915883",
-   "eventId": "4fe1915883",
-   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T09:41:08Z",
-   "updated": "2026-12-27T09:41:08Z",
-   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss"
   }
  ]
 }
