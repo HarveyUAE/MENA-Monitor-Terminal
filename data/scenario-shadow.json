@@ -2,30 +2,40 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-26T09:40:19Z",
+ "generatedAt": "2026-12-27T03:17:22Z",
  "model": "openai/gpt-6.2-sol",
  "summary": {
-  "agree": 2,
-  "differ": 0,
+  "agree": 1,
+  "differ": 1,
   "unreviewed": 0
  },
  "sets": {
   "iran": {
-   "published": {
-    "base": 49,
-    "esc": 38,
-    "settle": 13
+   "rules": {
+    "date": "2027-02-28",
+    "criteria": {
+     "base": "Neither of the above, and the US blockade or Iran's Hormuz restrictions are still in force on 28 Feb 2027.",
+     "esc": "Three or more consecutive days of US strikes on Iranian territory, or Iranian strikes on GCC soil causing significant damage, at any point before 28 Feb 2027.",
+     "other": "None of the above (for example informal easing without a signed framework).",
+     "settle": "Not escalation, and a signed framework easing the blockade and reopening Hormuz to normal commercial traffic is in force on 28 Feb 2027."
+    },
+    "precedence": "Resolve in order: (1) Renewed full-scale war if its threshold is met at any point before 28 Feb 2027; otherwise (2) Negotiated de-escalation if a signed framework is in force on 28 Feb; otherwise (3) Armed stalemate if the blockade or Hormuz restrictions persist on 28 Feb; otherwise (4) Other (e.g. informal easing without a signed framework), which scores zero for every case."
    },
-   "proposed": {
+   "published": {
     "base": 50,
     "esc": 41,
     "settle": 9
    },
+   "proposed": {
+    "base": 53,
+    "esc": 42,
+    "settle": 5
+   },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 50,
-     "note": "IMF PortWatch estimates point to sustained Hormuz disruption. On 25 December, UKMTO relayed a third-party report of a tanker hit northeast of Al Jubail. No multi-day US strike campaign is reported.",
+     "prob": 53,
+     "note": "IMF PortWatch estimates show Hormuz traffic remains depressed. On 26 December, Asharq Al-Awsat reported that Iran said there were no serious talks with the US. That favors continued restrictions.",
      "refs": [
       {
        "title": "Strait of Hormuz: 26 vessel transits in the week to 20 Dec, against 26 the week before and an average of 599 a week in 2025. That is 4% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
@@ -35,43 +45,43 @@
        "grade": ""
       },
       {
-       "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
-       "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-25T15:02:24Z",
-       "grade": "A1"
+       "title": "Iran Says No Serious Talks with US to End War",
+       "url": "https://english.aawsat.com/node/5357074",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-26T11:34:16Z",
+       "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 41,
-     "note": "Reuters, via Al-Monitor, reported that an Iraqi militia claimed it attacked a US base in Kuwait on 24 December. That raises the risk of regional escalation but does not establish a direct Iranian strike.",
+     "prob": 42,
+     "note": "On 26 December, Gulf News reported an Iranian threat against US infrastructure in the Middle East. Al-Monitor reported deaths from intercepted Houthi missile debris in Riyadh that day. Neither report meets the escalation threshold.",
      "refs": [
       {
-       "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
-       "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait",
+       "title": "Iran threatens to hit US AI infrastructure in Middle East",
+       "url": "https://gulfnews.com/world/mena/iran-threatens-to-hit-us-ai-infrastructure-in-middle-east-1.500796436",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-26T11:52:02Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Houthi missile debris kills 2 in Saudi capital",
+       "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
        "publisher": "Al-Monitor",
-       "publishedAt": "2026-12-25T20:46:27Z",
+       "publishedAt": "2026-12-26T20:30:23Z",
        "grade": "B3"
       }
      ]
     },
     "settle": {
-     "prob": 9,
-     "note": "On 26 December, Al Jazeera English reported that Tehran saw no serious US move on ceasefire talks. The National reported separate Iraqi talks in Tehran that day over tanker attacks, not a deal to reopen Hormuz.",
+     "prob": 5,
+     "note": "Asharq Al-Awsat reported on 26 December that Iran said there were no serious talks with the US, making a signed deal to ease the blockade and restore normal Hormuz traffic less likely.",
      "refs": [
       {
-       "title": "Iran war live: Tehran sees no serious US moves on ceasefire talks",
-       "url": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-26T00:00:00Z",
-       "grade": "B3"
-      },
-      {
-       "title": "Iraq sends pro-Iran politician to Tehran talks after ship attacks cause $700m in damage",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/26/iraq-sends-pro-iran-politician-to-tehran-over-oil-tanker-drone-attacks-that-caused-700-million-in-damage/",
-       "publisher": "The National",
-       "publishedAt": "2026-12-26T08:31:41Z",
+       "title": "Iran Says No Serious Talks with US to End War",
+       "url": "https://english.aawsat.com/node/5357074",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-26T11:34:16Z",
        "grade": "B3"
       }
      ]
@@ -82,7 +92,8 @@
      "case": "base",
      "n": 4,
      "text": "Sustained maritime disruption without a multi-day US campaign or signed diplomatic framework.",
-     "published": "watch",
+     "published": "seen",
+     "direction": "supports",
      "proposed": "seen",
      "refs": [
       {
@@ -92,22 +103,38 @@
        "publishedAt": "2026-12-20T23:59:59+00:00"
       },
       {
-       "title": "UKMTO #270 · Attack · Northern Arabian Gulf",
-       "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-25T15:02:24Z"
+       "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
+       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-26T16:55:29Z"
       },
       {
-       "title": "Iran war live: Tehran sees no serious US moves on ceasefire talks",
-       "url": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port?traffic_source=rss",
-       "publisher": "Al Jazeera English",
-       "publishedAt": "2026-12-26T00:00:00Z"
+       "title": "Iran Says No Serious Talks with US to End War",
+       "url": "https://english.aawsat.com/node/5357074",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-26T11:34:16Z"
+      }
+     ]
+    },
+    {
+     "case": "settle",
+     "n": 4,
+     "text": "Signed diplomatic framework easing the blockade and reopening Hormuz (not reported as of 24 December).",
+     "published": "absent",
+     "direction": "weakens",
+     "proposed": "absent",
+     "refs": [
+      {
+       "title": "Iran Says No Serious Talks with US to End War",
+       "url": "https://english.aawsat.com/node/5357074",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-26T11:34:16Z"
       }
      ]
     }
    ],
    "state": {
-    "text": "IMF PortWatch estimated Hormuz transits in the week to 20 December at 4% of its 2025 weekly average, excluding ships with transponders off. Asharq Al-Awsat reported that Kuwait’s foreign ministry said the 24 December drone attacks on Kuwait were launched from Iraq.",
+    "text": "IMF PortWatch estimated 26 Hormuz transits in the week to 20 December, 4% of its 2025 weekly average; it misses ships with transponders off. On 26 December, Al Jazeera English reported that Iran’s navy said a tanker caught fire after hitting a mine in the Strait of Hormuz.",
     "refs": [
      {
       "title": "Strait of Hormuz: 26 vessel transits in the week to 20 Dec, against 26 the week before and an average of 599 a week in 2025. That is 4% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
@@ -116,16 +143,10 @@
       "publishedAt": "2026-12-20T23:59:59+00:00"
      },
      {
-      "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
-      "url": "https://english.aawsat.com/node/5356912",
-      "publisher": "Asharq Al-Awsat",
-      "publishedAt": "2026-12-25T17:29:21Z"
-     },
-     {
-      "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
-      "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait",
-      "publisher": "Al-Monitor",
-      "publishedAt": "2026-12-25T20:46:27Z"
+      "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+      "publisher": "Al Jazeera English",
+      "publishedAt": "2026-12-26T16:55:29Z"
      }
     ]
    },
@@ -137,34 +158,65 @@
    }
   },
   "redsea": {
-   "published": {
-    "base": 41,
-    "esc": 52,
-    "settle": 7
+   "rules": {
+    "date": "2027-02-28",
+    "criteria": {
+     "base": "Neither of the above, and Houthi strikes on Saudi territory or Saudi-linked shipping, or coalition strikes in Yemen, occurred in the 30 days before 28 Feb 2027.",
+     "esc": "A Houthi attack halts Yanbu or East-West pipeline exports for 7+ consecutive days, or Houthi forces take control of Aden, or Bab el-Mandeb commercial transits fall below 10 a day for 7+ consecutive days, at any point before 28 Feb 2027.",
+     "other": "None of the above (for example, an informal lull with no declared truce and no strikes for 30 days).",
+     "settle": "Not escalation, and a publicly announced Saudi–Houthi truce or halt to cross-border strikes is in force on 28 Feb 2027 with no Houthi strike on Saudi territory reported in the preceding 14 days."
+    },
+    "precedence": "Resolve in order: (1) Red Sea export crisis if its threshold is met at any point before 28 Feb 2027; otherwise (2) Saudi–Houthi truce if a declared truce is in force on 28 Feb with no Houthi strike on Saudi territory reported in the prior 14 days; otherwise (3) Contained attrition if Houthi–Saudi hostilities continue on 28 Feb; otherwise (4) Other, which scores zero for every case.",
+    "condition": {
+     "set": "iran",
+     "outcome": "base"
+    },
+    "parent": {
+     "date": "2027-02-28",
+     "criteria": {
+      "base": "Neither of the above, and the US blockade or Iran's Hormuz restrictions are still in force on 28 Feb 2027.",
+      "esc": "Three or more consecutive days of US strikes on Iranian territory, or Iranian strikes on GCC soil causing significant damage, at any point before 28 Feb 2027.",
+      "other": "None of the above (for example informal easing without a signed framework).",
+      "settle": "Not escalation, and a signed framework easing the blockade and reopening Hormuz to normal commercial traffic is in force on 28 Feb 2027."
+     },
+     "precedence": "Resolve in order: (1) Renewed full-scale war if its threshold is met at any point before 28 Feb 2027; otherwise (2) Negotiated de-escalation if a signed framework is in force on 28 Feb; otherwise (3) Armed stalemate if the blockade or Hormuz restrictions persist on 28 Feb; otherwise (4) Other (e.g. informal easing without a signed framework), which scores zero for every case."
+    }
    },
-   "proposed": {
+   "published": {
     "base": 43,
     "esc": 52,
     "settle": 5
    },
+   "proposed": {
+    "base": 49,
+    "esc": 48,
+    "settle": 3
+   },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 43,
-     "note": "Asharq Al-Awsat reported on 25 Dec that the coalition said it intercepted a Houthi drone aimed at the Riyadh region. The reported intercept fits continued attrition rather than an export crisis.",
+     "prob": 49,
+     "note": "Al-Monitor reported a deadly Houthi missile interception in Riyadh on 26 Dec. Al Jazeera reported a separate airstrike at Ras Isa, Yemen, on 25 Dec. Fighting continues, but neither report establishes a crisis trigger.",
      "refs": [
       {
-       "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
-       "url": "https://english.aawsat.com/node/5356756",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-25T09:08:35Z",
+       "title": "Houthi missile debris kills 2 in Saudi capital",
+       "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-26T20:30:23Z",
+       "grade": "B3"
+      },
+      {
+       "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
+       "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
+       "publisher": "Al Jazeera English",
+       "publishedAt": "2026-12-25T17:51:58Z",
        "grade": "B3"
       }
      ]
     },
     "esc": {
-     "prob": 52,
-     "note": "Al Jazeera English reported a 25 Dec air strike at Yemen’s Ras Isa fuel port, not a Saudi export outage. The shipping estimates do not establish a sustained drop in daily commercial transits.",
+     "prob": 48,
+     "note": "Al Jazeera’s port strike report concerns Ras Isa, Yemen, not a Saudi export halt. IMF PortWatch’s weekly transit estimate rose from the previous week but remained depressed, and weekly counts cannot establish a daily streak.",
      "refs": [
       {
        "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
@@ -179,39 +231,49 @@
        "publisher": "IMF PortWatch",
        "publishedAt": "2026-12-20T23:59:59+00:00",
        "grade": ""
-      },
-      {
-       "title": "Bab el-Mandeb, by a second tracker: 338 crossings in the week to 25 Dec",
-       "url": "https://hormuz.data-tracking.net/",
-       "publisher": "hormuz.data-tracking.net",
-       "publishedAt": "2026-12-25T23:59:59+00:00",
-       "grade": ""
       }
      ]
     },
     "settle": {
-     "prob": 5,
-     "note": "The coalition’s account of the 25 Dec intercept in the Riyadh region, reported by Asharq Al-Awsat, points to continued cross-border attacks. No public truce is reported.",
+     "prob": 3,
+     "note": "Al-Monitor’s report of the intercepted Houthi missile over Riyadh on 26 Dec shows cross-border attacks were still being attempted. None of the new reports announces a truce.",
      "refs": [
       {
-       "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
-       "url": "https://english.aawsat.com/node/5356756",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-25T09:08:35Z",
+       "title": "Houthi missile debris kills 2 in Saudi capital",
+       "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-26T20:30:23Z",
        "grade": "B3"
       }
      ]
     }
    },
-   "signposts": [],
+   "signposts": [
+    {
+     "case": "settle",
+     "n": 2,
+     "text": "24 Dec: Mutual strikes persist across Yemen and Saudi Arabia, resetting any prospect of 14+ strike-free days (Al Jazeera).",
+     "published": "seen",
+     "direction": "weakens",
+     "proposed": "seen",
+     "refs": [
+      {
+       "title": "Houthi missile debris kills 2 in Saudi capital",
+       "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-26T20:30:23Z"
+      }
+     ]
+    }
+   ],
    "state": {
-    "text": "On 25 Dec, Asharq Al-Awsat reported that the coalition said it intercepted a Houthi drone aimed at the Riyadh region. IMF PortWatch estimates 200 Bab el-Mandeb vessel transits in the week to 20 Dec, up from 184 the previous week but below its 2023 average; it misses ships with transponders off.",
+    "text": "Saudi authorities said debris from an intercepted Houthi missile killed two women and injured 24 in Riyadh on 26 Dec, Al-Monitor reported. IMF PortWatch estimates 200 Bab el-Mandeb transits in the week to 20 Dec, up from 184 the prior week but below its 2023 weekly average of 518; it misses ships with transponders off.",
     "refs": [
      {
-      "title": "Coalition: Air Defenses Intercept, Destroy Drone Launched by Houthis at Riyadh Region",
-      "url": "https://english.aawsat.com/node/5356756",
-      "publisher": "Asharq Al-Awsat",
-      "publishedAt": "2026-12-25T09:08:35Z"
+      "title": "Houthi missile debris kills 2 in Saudi capital",
+      "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
+      "publisher": "Al-Monitor",
+      "publishedAt": "2026-12-26T20:30:23Z"
      },
      {
       "title": "Bab el-Mandeb Strait: 200 vessel transits in the week to 20 Dec, against 184 the week before and an average of 518 a week in 2023. That is 39% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
