@@ -1,8 +1,28 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T23:30:37Z",
+ "generatedAt": "2026-12-27T03:30:48Z",
  "model": "openai/gpt-6.1-terra",
  "facts": [
+  {
+   "id": "9c6a32e2",
+   "theatre": "iraq",
+   "topic": "Basra oil exports halted",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-24T12:20:51Z",
+   "now": "On 23 December, Iraq halted oil exports after drone attacks targeted three tankers near Basra port, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2026-12-23T19:50:40Z",
+   "refs": [
+    {
+     "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+     "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-23T19:50:40Z",
+     "grade": "B3"
+    }
+   ]
+  },
   {
    "id": "9b2aeeef",
    "theatre": "levant",
@@ -19,46 +39,6 @@
      "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
      "publisher": "The Guardian",
      "publishedAt": "2026-12-22T18:01:51Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "76fc71da",
-   "theatre": "levant",
-   "topic": "Gaza strike deaths",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T23:30:37Z",
-   "now": "AP reported on 26 December that Israeli fire had killed at least 10 people in Gaza.",
-   "before": "",
-   "changedAt": "2026-12-26T21:19:00Z",
-   "refs": [
-    {
-     "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-26T21:19:00Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "9c6a32e2",
-   "theatre": "iraq",
-   "topic": "Basra exports halted",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "On 23 December, Iraq halted oil exports after drone attacks targeted three tankers near Basra port, Al Jazeera reported.",
-   "before": "",
-   "changedAt": "2026-12-23T19:50:40Z",
-   "refs": [
-    {
-     "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
-     "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-23T19:50:40Z",
      "grade": "B3"
     }
    ]
@@ -84,13 +64,33 @@
    ]
   },
   {
+   "id": "796ba654",
+   "theatre": "nile",
+   "topic": "Sudan Ethiopia tensions",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-27T03:30:48Z",
+   "now": "On 26 December, Sudan called what it said was Ethiopian aggression through the RSF a ‘declaration of war’, Al Jazeera reported.",
+   "before": "",
+   "changedAt": "2026-12-26T07:55:15Z",
+   "refs": [
+    {
+     "title": "Sudan says Ethiopia’s ‘aggression’ through RSF is a ‘declaration of war’",
+     "url": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss",
+     "publisher": "Al Jazeera English",
+     "publishedAt": "2026-12-26T07:55:15Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
    "id": "00788876",
    "theatre": "hormuz",
    "topic": "Hormuz mine dispute",
    "status": "disputed",
    "firm": true,
    "since": "2026-12-26T17:30:54Z",
-   "now": "On 23 December, Iran's Revolutionary Guards said two tankers were on fire after hitting mines in the Strait of Hormuz. On 25 December, the US said Iran was lying about tankers hitting mines there, Al Jazeera reported.",
+   "now": "On 23 December, Iran's Revolutionary Guards said two tankers had hit mines and caught fire in Hormuz. On 25 December, the US said Iran was lying about tankers hitting mines there, Al Jazeera reported.",
    "before": "",
    "changedAt": "2026-12-25T00:00:00Z",
    "refs": [
@@ -131,62 +131,49 @@
    ]
   },
   {
-   "id": "9710356b",
-   "theatre": "gulf",
-   "topic": "Riyadh missile debris",
+   "id": "7db672da",
+   "theatre": "lebanon",
+   "topic": "Hezbollah commander targeted",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-26T23:30:37Z",
-   "now": "On 26 December, debris from an intercepted Houthi missile killed two women and injured 24 people in Riyadh, Saudi authorities said, according to Al-Monitor.",
+   "since": "2026-12-27T03:30:48Z",
+   "now": "On 26 December, Israel struck in Mount Lebanon near Beirut, targeting a senior Hezbollah military commander, the Israeli military said, according to Gulf News and the BBC.",
    "before": "",
-   "changedAt": "2026-12-26T20:30:23Z",
+   "changedAt": "2026-12-27T02:53:29Z",
    "refs": [
     {
-     "title": "Houthi missile debris kills 2 in Saudi capital",
-     "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-26T20:30:23Z",
+     "title": "Hezbollah's top military commander targeted in air strike, Israel says",
+     "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o",
+     "publisher": "BBC News",
+     "publishedAt": "2026-12-27T00:38:41Z",
+     "grade": "B2"
+    },
+    {
+     "title": "Israel strikes Hezbollah chief of staff near Beirut in latest attack",
+     "url": "https://gulfnews.com/world/mena/israel-strikes-hezbollah-chief-of-staff-near-beirut-in-latest-attack-1.500797088",
+     "publisher": "Gulf News",
+     "publishedAt": "2026-12-27T02:53:29Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "8e1752a7",
-   "theatre": "gulf",
-   "topic": "Kuwait drone attacks",
+   "id": "e0bec660",
+   "theatre": "levant",
+   "topic": "Israel prime minister",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-26T10:30:40Z",
-   "now": "Kuwait's foreign ministry said the 24 December drone attacks on Kuwait were launched from Iraqi territory, Asharq Al-Awsat reported.",
+   "since": "2026-12-27T03:30:48Z",
+   "now": "As of 27 December, Gadi Eisenkot was Israel's prime minister, having taken office earlier in December, the BBC reported.",
    "before": "",
-   "changedAt": "2026-12-25T17:29:21Z",
+   "changedAt": "2026-12-27T00:38:41Z",
    "refs": [
     {
-     "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
-     "url": "https://english.aawsat.com/node/5356912",
-     "publisher": "Asharq Al-Awsat",
-     "publishedAt": "2026-12-25T17:29:21Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "f1add8fa",
-   "theatre": "gulf",
-   "topic": "Kuwait base attack claim",
-   "status": "claimed",
-   "firm": true,
-   "since": "2026-12-26T19:30:40Z",
-   "now": "On 26 December, Reuters reported that an Iran-backed Iraqi militia claimed it had attacked a US base in Kuwait.",
-   "before": "",
-   "changedAt": "2026-12-26T00:34:22Z",
-   "refs": [
-    {
-     "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdUdhU2ZWYVBfMmlIZ1NxTGgzMkxSZ0dMVnI3MFpSeVhEVUYtMDVXVlY4SUlKcmVLMVhqSmNOMUlMeVBSMVFtd3B5S0Vad2M5dUIzZXRrZEc1clQxUGdkblJUUTZOV0hNejdHb3RWOU5WX3pBN2Yzb0pzaGdxdVo2b3NWVG9sTVMwOVFKQ0VUV09LVkFzRVh6Q3VnZjFLQlYtZnRnNHp4YnBQOUZtaDFjQWhfODh1ckY4UDJYcE5yUGJIMk1XU1VicHhVNy1HUQ?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-26T00:34:22Z",
-     "grade": "B3"
+     "title": "Hezbollah's top military commander targeted in air strike, Israel says",
+     "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o",
+     "publisher": "BBC News",
+     "publishedAt": "2026-12-27T00:38:41Z",
+     "grade": "B2"
     }
    ]
   },
@@ -197,8 +184,8 @@
    "status": "corrected",
    "firm": true,
    "since": "2026-12-24T12:20:51Z",
-   "now": "On 24 December, UKMTO corrected its account of an impact in the Gulf of Oman: a tug attached to a tanker was hit, not the tanker.",
-   "before": "UKMTO had reported that the tanker was struck.",
+   "now": "On 24 December, UKMTO corrected its account of a Gulf of Oman incident: a tug attached to a tanker was hit, not the tanker.",
+   "before": "UKMTO had previously reported that the tanker was struck.",
    "changedAt": "2026-12-24T09:56:38Z",
    "refs": [
     {
@@ -231,29 +218,22 @@
    ]
   },
   {
-   "id": "38553fe9",
-   "theatre": "redsea",
-   "topic": "Northern Sanaa strike",
+   "id": "9710356b",
+   "theatre": "gulf",
+   "topic": "Riyadh missile debris",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "A strike hit a camp in northern Sanaa on 22 December. A Houthi health official said it killed 17 people, AP reported; the BBC said the Houthis and Yemen's government blamed each other.",
+   "since": "2026-12-26T23:30:37Z",
+   "now": "On 26 December, debris from an intercepted Houthi missile killed two women and injured 24 people in Riyadh, Saudi authorities said, according to Reuters.",
    "before": "",
-   "changedAt": "2026-12-22T19:05:00Z",
+   "changedAt": "2026-12-26T17:46:30Z",
    "refs": [
     {
-     "title": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnowSkNEcWY0N1BUTjZ0TFR2T0ZHWW1pdWJPaE03SG5uLTNSaW15ZDFhT0FBem5aal9wNVUwZndlMFJfVWlpOGZxcXd0cnhlY0ZmZGJwZ2M5aWx0UGZJVkpVM2N5aFdocnVueE5BcmJRODJyb3ZUV2Z2RVQ1TjNFeTF0TmlYLXZWd0lYMHFLNFNiYl9QcE8wcUluTFlBLWtZNXFWRmhjUEtqY09rVXJmN2d0SEZhWHUzM3hURUJmSVpMRUxzRGpESWJ3?oc=5",
-     "publisher": "AP News (via Google News)",
-     "publishedAt": "2026-12-22T19:05:00Z",
+     "title": "Two women killed in Riyadh by shrapnel from intercepted Houthi missile",
+     "url": "https://www.al-monitor.com/originals/2026/12/two-women-killed-riyadh-shrapnel-intercepted-houthi-missile",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T17:46:30Z",
      "grade": "B3"
-    },
-    {
-     "title": "Houthis and Yemen government trade blame after strike kills 17",
-     "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
-     "publisher": "BBC News",
-     "publishedAt": "2026-12-22T17:11:51Z",
-     "grade": "B2"
     }
    ]
   },
@@ -264,7 +244,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T23:30:37Z",
-   "now": "An airstrike hit Yemen's Ras Isa fuel port on 25 December, Al Jazeera reported. Yemeni government military sources said a vessel was struck; the Houthis blamed Saudi Arabia and said two people were killed, Reuters and The Jerusalem Post reported.",
+   "now": "An airstrike hit Yemen's Ras Isa fuel port on 25 December, Al Jazeera reported. Yemeni government military sources said a vessel was struck; the Houthis blamed Saudi Arabia and said two people were killed.",
    "before": "",
    "changedAt": "2026-12-25T20:18:51Z",
    "refs": [
@@ -292,28 +272,68 @@
    ]
   },
   {
-   "id": "e83f72bc",
-   "theatre": "lebanon",
-   "topic": "Beirut protests resume",
+   "id": "38553fe9",
+   "theatre": "redsea",
+   "topic": "Northern Sanaa strike",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-26T23:30:37Z",
-   "now": "Hezbollah supporters blocked roads to Beirut's airport on 26 December, Al-Monitor reported, after protests paused for Christmas.",
-   "before": "Hezbollah had paused protests for Christmas.",
-   "changedAt": "2026-12-26T20:30:23Z",
+   "since": "2026-12-24T12:20:51Z",
+   "now": "A strike hit a camp in northern Sanaa on 22 December. A Houthi health official said it killed 17 people, AP reported; the BBC said the Houthis and Yemen's government blamed each other.",
+   "before": "",
+   "changedAt": "2026-12-22T19:05:00Z",
    "refs": [
     {
-     "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh anti-govt protests",
-     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-keep-beirut-airport-roads-blockade-fresh-anti-govt-protests",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-26T20:30:23Z",
+     "title": "Airstrike on camp in northern Sanaa kills 17, Houthi health official says",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnowSkNEcWY0N1BUTjZ0TFR2T0ZHWW1pdWJPaE03SG5uLTNSaW15ZDFhT0FBem5aal9wNVUwZndlMFJfVWlpOGZxcXd0cnhlY0ZmZGJwZ2M5aWx0UGZJVkpVM2N5aFdocnVueE5BcmJRODJyb3ZUV2Z2RVQ1TjNFeTF0TmlYLXZWd0lYMHFLNFNiYl9QcE8wcUluTFlBLWtZNXFWRmhjUEtqY09rVXJmN2d0SEZhWHUzM3hURUJmSVpMRUxzRGpESWJ3?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-22T19:05:00Z",
      "grade": "B3"
     },
     {
-     "title": "Kuwaiti air defences thwart drone attacks; Hezbollah pause protests for Christmas",
-     "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
-     "publisher": "Khaleej Times",
-     "publishedAt": "2026-12-24T03:25:51Z",
+     "title": "Houthis and Yemen government trade blame after strike kills 17",
+     "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o",
+     "publisher": "BBC News",
+     "publishedAt": "2026-12-22T17:11:51Z",
+     "grade": "B2"
+    }
+   ]
+  },
+  {
+   "id": "8e1752a7",
+   "theatre": "gulf",
+   "topic": "Kuwait drone attacks",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-26T10:30:40Z",
+   "now": "Kuwait's foreign ministry said the 24 December drone attacks on Kuwait were launched from Iraqi territory, Asharq Al-Awsat reported.",
+   "before": "",
+   "changedAt": "2026-12-25T17:29:21Z",
+   "refs": [
+    {
+     "title": "Drone Attacks on Kuwait Were Launched from Iraqi Territory, Kuwait Foreign Ministry Says",
+     "url": "https://english.aawsat.com/node/5356912",
+     "publisher": "Asharq Al-Awsat",
+     "publishedAt": "2026-12-25T17:29:21Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "f1add8fa",
+   "theatre": "iraq",
+   "topic": "Kuwait base attack claim",
+   "status": "claimed",
+   "firm": true,
+   "since": "2026-12-26T19:30:40Z",
+   "now": "On 26 December, Reuters reported that an Iran-backed Iraqi militia claimed it had attacked a US base in Kuwait.",
+   "before": "",
+   "changedAt": "2026-12-26T00:34:22Z",
+   "refs": [
+    {
+     "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdUdhU2ZWYVBfMmlIZ1NxTGgzMkxSZ0dMVnI3MFpSeVhEVUYtMDVXVlY4SUlKcmVLMVhqSmNOMUlMeVBSMVFtd3B5S0Vad2M5dUIzZXRrZEc1clQxUGdkblJUUTZOV0hNejdHb3RWOU5WX3pBN2Yzb0pzaGdxdVo2b3NWVG9sTVMwOVFKQ0VUV09LVkFzRVh6Q3VnZjFLQlYtZnRnNHp4YnBQOUZtaDFjQWhfODh1ckY4UDJYcE5yUGJIMk1XU1VicHhVNy1HUQ?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-26T00:34:22Z",
      "grade": "B3"
     }
    ]
@@ -325,7 +345,7 @@
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T10:30:40Z",
-   "now": "Indonesia denied on 26 December that it planned to buy Turkey's Russian-made S-400 air defences, Reuters reported. The National had reported that Turkey had begun relinquishing ownership of the systems.",
+   "now": "Indonesia denied on 26 December that it planned to buy Turkey's S-400 air defences, Reuters reported. The National had reported that Turkey had begun relinquishing ownership of the systems.",
    "before": "",
    "changedAt": "2026-12-26T09:26:14Z",
    "refs": [
@@ -341,66 +361,6 @@
      "url": "https://www.thenationalnews.com/news/mena/2026/12/25/turkey-begins-process-of-relinquishing-ownership-of-russias-s-400-systems/",
      "publisher": "The National",
      "publishedAt": "2026-12-25T05:13:40Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "b8999eaa",
-   "theatre": "libya",
-   "topic": "Tripoli airport reopens",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T10:30:40Z",
-   "now": "Libyan authorities reopened Tripoli International Airport on 24 December after 12 years of closure, Reuters reported.",
-   "before": "The airport had been closed.",
-   "changedAt": "2026-12-24T23:03:13Z",
-   "refs": [
-    {
-     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
-     "publisher": "Reuters (via Google News)",
-     "publishedAt": "2026-12-24T23:03:13Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "29f08e6a",
-   "theatre": "libya",
-   "topic": "Teachers' strike ends",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-26T10:30:40Z",
-   "now": "By 20 December, Libya's teachers' strike had ended after more than three months, Arab News reported.",
-   "before": "Teachers had been on strike.",
-   "changedAt": "2026-12-20T20:01:53Z",
-   "refs": [
-    {
-     "title": "Libya teachers’ strike over after more than three months",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQODJ3MEVfa2l1enlrU2JWTUh5Nmx0Sldha1UtOVNsOW9BcFp6QkxJUUQyU3RlRFdOazRKZnh6YXJTcWVnSGRkT0pBWHF1VnVoclhHSS1XOFg3MUFJODNRQTNRSU1Dd0pkVDVrOHZwMWtaQnVuZDVsQjFKX1B2cW5GNTEyZkNoSV9DSzd5XzVKVVNSSHgtekV3bVowcTJIQjdLRlE?oc=5",
-     "publisher": "Arab News (via Google News)",
-     "publishedAt": "2026-12-20T20:01:53Z",
-     "grade": "B3"
-    }
-   ]
-  },
-  {
-   "id": "8e244029",
-   "theatre": "libya",
-   "topic": "Libyan army chief dispute",
-   "status": "confirmed",
-   "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "On 22 December, Libya's Tripoli parliament rejected the rival chamber's appointment of an army chief, Al-Monitor reported.",
-   "before": "",
-   "changedAt": "2026-12-22T15:46:30Z",
-   "refs": [
-    {
-     "title": "Libya's Tripoli parliament rejects rival chamber's appointment of army chief",
-     "url": "https://www.al-monitor.com/originals/2026/12/libyas-tripoli-parliament-rejects-rival-chambers-appointment-army-chief",
-     "publisher": "Al-Monitor",
-     "publishedAt": "2026-12-22T15:46:30Z",
      "grade": "B3"
     }
    ]
@@ -480,65 +440,92 @@
    ]
   },
   {
-   "id": "80dd3a30",
-   "theatre": "iran",
-   "topic": "Tehran suspected assassination",
+   "id": "e83f72bc",
+   "theatre": "lebanon",
+   "topic": "Beirut protests resume",
    "status": "confirmed",
    "firm": true,
-   "since": "2026-12-24T12:20:51Z",
-   "now": "An explosion near Tehran killed two people on 20 December in what Al Jazeera described as a suspected assassination.",
-   "before": "",
-   "changedAt": "2026-12-20T14:58:40Z",
+   "since": "2026-12-26T23:30:37Z",
+   "now": "Hezbollah supporters blocked roads to Beirut's airport on 26 December, Al-Monitor reported, after protests paused for Christmas.",
+   "before": "Hezbollah had paused protests for Christmas.",
+   "changedAt": "2026-12-26T20:30:23Z",
    "refs": [
     {
-     "title": "Explosion near Tehran kills two in suspected assassination",
-     "url": "https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss",
-     "publisher": "Al Jazeera English",
-     "publishedAt": "2026-12-20T14:58:40Z",
+     "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh anti-govt protests",
+     "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-keep-beirut-airport-roads-blockade-fresh-anti-govt-protests",
+     "publisher": "Al-Monitor",
+     "publishedAt": "2026-12-26T20:30:23Z",
+     "grade": "B3"
+    },
+    {
+     "title": "Kuwaiti air defences thwart drone attacks; Hezbollah pause protests for Christmas",
+     "url": "https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-24-2026",
+     "publisher": "Khaleej Times",
+     "publishedAt": "2026-12-24T03:25:51Z",
      "grade": "B3"
     }
    ]
   },
   {
-   "id": "59860ef1",
-   "theatre": "iraq",
-   "topic": "Jurf al-Sakhar deadline",
+   "id": "b8999eaa",
+   "theatre": "libya",
+   "topic": "Tripoli airport reopens",
    "status": "confirmed",
    "firm": true,
    "since": "2026-12-26T10:30:40Z",
-   "now": "By 24 December, the Iraqi prime minister's 23 December deadline for Kataib Hezbollah to vacate sites in Jurf al-Sakhar had passed, The Jerusalem Post reported. It did not say whether the group had complied.",
-   "before": "The deadline had not yet passed.",
-   "changedAt": "2026-12-24T20:40:16Z",
+   "now": "Libyan authorities reopened Tripoli International Airport on 24 December after 12 years of closure, Reuters reported.",
+   "before": "The airport had been closed for 12 years.",
+   "changedAt": "2026-12-24T23:03:13Z",
    "refs": [
     {
-     "title": "Attack on Iraqi Kataib Hezbollah kills five, two sailors go missing in Strait of Hormuz near Oman",
-     "url": "https://www.jpost.com/middle-east/article-919326",
-     "publisher": "The Jerusalem Post",
-     "publishedAt": "2026-12-24T20:40:16Z",
+     "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+     "publisher": "Reuters (via Google News)",
+     "publishedAt": "2026-12-24T23:03:13Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "29f08e6a",
+   "theatre": "libya",
+   "topic": "Teachers' strike ends",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-26T10:30:40Z",
+   "now": "By 20 December, Libya's teachers' strike had ended after more than three months, Arab News reported.",
+   "before": "Teachers had been on strike for more than three months.",
+   "changedAt": "2026-12-20T20:01:53Z",
+   "refs": [
+    {
+     "title": "Libya teachers’ strike over after more than three months",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQODJ3MEVfa2l1enlrU2JWTUh5Nmx0Sldha1UtOVNsOW9BcFp6QkxJUUQyU3RlRFdOazRKZnh6YXJTcWVnSGRkT0pBWHF1VnVoclhHSS1XOFg3MUFJODNRQTNRSU1Dd0pkVDVrOHZwMWtaQnVuZDVsQjFKX1B2cW5GNTEyZkNoSV9DSzd5XzVKVVNSSHgtekV3bVowcTJIQjdLRlE?oc=5",
+     "publisher": "Arab News (via Google News)",
+     "publishedAt": "2026-12-20T20:01:53Z",
+     "grade": "B3"
+    }
+   ]
+  },
+  {
+   "id": "76fc71da",
+   "theatre": "levant",
+   "topic": "Gaza strike deaths",
+   "status": "confirmed",
+   "firm": true,
+   "since": "2026-12-26T23:30:37Z",
+   "now": "AP reported on 26 December that Israeli fire had killed at least 10 people in Gaza.",
+   "before": "",
+   "changedAt": "2026-12-26T21:19:00Z",
+   "refs": [
+    {
+     "title": "Israeli fire kills at least 10 people in Gaza, and other Mideast news",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPanhYNmVoWjRDUFJFQ0dtNElFZFRjM3ZzenNiN1RwN2NwWXpFb3B5UXpYY19WLS1iYlNpVGRzOGVTWG1Hbm5mbDhzTk9ZeHIxdzFvY2VrNlpYWDdBTzBERU05NlVnMFVLVmhITC1vTU55UEpGV1NnbnVmUE95eG40R2s1aXBBWTlpajlsbk8zM2RLWmdWaFJlbVlWd0lyNFlwQkZaN2JULU9XQmh2bDZJTEhSVQ?oc=5",
+     "publisher": "AP News (via Google News)",
+     "publishedAt": "2026-12-26T21:19:00Z",
      "grade": "B3"
     }
    ]
   }
  ],
- "conflicts": [
-  {
-   "where": "story:7a408973db",
-   "key": "why",
-   "textAt": "2026-12-26T20:45:25Z",
-   "quote": "a Houthi cruise missile fell in Riyadh",
-   "kind": "detail",
-   "fact": "9710356b",
-   "now": "On 26 December, debris from an intercepted Houthi missile killed two women and injured 24 people in Riyadh, Saudi authorities said, according to Al-Monitor.",
-   "since": "2026-12-26T23:30:37Z",
-   "changedAt": "2026-12-26T20:30:23Z",
-   "refs": [
-    {
-     "title": "Houthi missile debris kills 2 in Saudi capital",
-     "url": "https://www.al-monitor.com/originals/2026/12/houthi-missile-debris-kills-2-saudi-capital",
-     "publisher": "Al-Monitor"
-    }
-   ],
-   "at": "2026-12-26T23:30:37Z"
-  }
- ]
+ "conflicts": []
 }
