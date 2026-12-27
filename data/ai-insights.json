@@ -1,81 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T04:30:39Z",
- "expiresAt": "2026-12-27T07:30:39Z",
+ "generatedAt": "2026-12-27T06:30:43Z",
+ "expiresAt": "2026-12-27T09:30:43Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon: strike and airport disruption test fragile calm",
+   "headline": "Israeli unrest and Beirut road pause leave regional pressure in focus",
    "what": {
-    "text": "Al Jazeera says Israel struck near Beirut on 26 Dec, threatening the fragile truce. Separately, Khaleej Times reports Sunday-morning flight suspensions at Beirut airport amid road blockades.",
+    "text": "On 27 Dec, The National reported 31 police injured in violent protests in Israel; Asharq said Hezbollah suspended the road blockade at Beirut airport.",
     "refs": [
-     3,
-     2
-    ]
-   },
-   "why": {
-    "text": "If the strike strains the truce while road access remains blocked, renewed security tensions could further disrupt Beirut’s air links and complicate de-escalation.",
-    "refs": [
-     3,
-     2
-    ]
-   },
-   "watch": {
-    "text": "Further Beirut airport flight-status notices and official responses to the strike would show whether access disruption or truce pressure persists.",
-    "refs": [
-     2,
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Sanaa power-plant claim raises a local energy risk to monitor",
-   "what": {
-    "text": "A 27 Dec Arab Times report says the Houthis claim Saudi strikes hit a presidential palace and power plant in Sanaa; it does not verify damage.",
-    "refs": [
+     1,
      0
     ]
    },
    "why": {
-    "text": "If power-plant damage is confirmed, electricity supply in Sanaa could be disrupted. Oman has also condemned attacks on Saudi Arabia and Kuwait, but that does not verify the Sanaa claim.",
+    "text": "If the Beirut pause holds, travel pressure may ease; if Israeli street unrest persists, domestic political bandwidth could remain strained.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Follow-up reporting on plant damage or service status would test the energy implication; further official reactions can be tracked alongside Oman’s condemnation.",
+    "text": "Further Beirut airport access or flight-cancellation notices would test whether the road pause holds.",
     "refs": [
      0,
-     1
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Sanaa power-plant claim and Hormuz spill reports put energy logistics in focus",
+   "what": {
+    "text": "Arab Times reported the Houthis' claim that Saudi strikes hit a power plant in Sanaa; the Financial Times reported “catastrophic” oil spills from Hormuz attacks.",
+    "refs": [
+     4,
+     3
+    ]
+   },
+   "why": {
+    "text": "If the Sanaa damage is confirmed and Hormuz disruption continues, power supply and tanker operations could face added strain, with possible trade knock-on effects.",
+    "refs": [
+     4,
+     3
+    ]
+   },
+   "watch": {
+    "text": "Any Sanaa power-plant operating update or further Hormuz spill or navigation notice would test the potential impact.",
+    "refs": [
+     4,
+     3
     ]
    }
   }
  },
  "sources": [
   {
+   "url": "https://english.aawsat.com/node/5357266",
+   "title": "Hezbollah Suspends Beirut Airport Road Blockade after Senior Commander Killed",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-27T05:57:42Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/31-police-injured-as-netanyahu-backed-protests-turn-violent-in-israel/",
+   "title": "31 police injured as Netanyahu-backed protests turn violent in Israel",
+   "publisher": "The National",
+   "publishedAt": "2026-12-27T05:55:47Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/travel/2026/12/27/beirut-airport-protests-at-least-53-flights-cancelled-amid-six-hour-shutdown/",
+   "title": "Beirut airport protests: At least 53 flights cancelled amid six-hour shutdown",
+   "publisher": "The National",
+   "publishedAt": "2026-12-27T05:19:42Z"
+  },
+  {
+   "url": "https://www.ft.com/content/ffeec70b-fe7a-4521-8ae0-766c4924646f",
+   "title": "Hormuz attacks cause ‘catastrophic’ oil spills",
+   "publisher": "Financial Times",
+   "publishedAt": "2026-12-27T05:00:11Z"
+  },
+  {
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/",
    "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
    "publisher": "Arab Times",
    "publishedAt": "2026-12-27T04:02:00Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPeGxUWmZ4WmtQUEFabkhyVmFKcGJ3cHBHZGtYdTBSanRyQ2tpU2RyQUVrYy1LM1pjVlBZZTA5NElTT1lJNUgwdDg2ZUIyZG5MWkFXVjVOZ2FBdllUbkRIaXZKcHpDYU1TZm1idlo5Vk5pQ0J2TVFBVzczX0xPcEtWWXdMUUlrZVF1aHI4?oc=5",
-   "title": "Oman condemns attacks on KSA, State of Kuwait",
-   "publisher": "Times of Oman (via Google News)",
-   "publishedAt": "2026-12-27T03:32:00Z"
-  },
-  {
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-27-2026",
-   "title": "Beirut airport suspends Sunday morning flights as Hezbollah supporters blockade roads",
-   "publisher": "Khaleej Times",
-   "publishedAt": "2026-12-27T03:26:50Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss",
-   "title": "Israeli strike targeting Hezbollah commander threatens “fragile” truce",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-27T03:21:40Z"
   }
  ]
 }
