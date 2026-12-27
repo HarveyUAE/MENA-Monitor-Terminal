@@ -1083,6 +1083,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <dialog class="desk-dialog export-dialog" id="exportDialog" hidden aria-labelledby="exportTitle">
   <header class="overlay-head"><h2 id="exportTitle">Export weekly pack</h2><button class="btn sm" id="exportClose" type="button">Close</button></header>
   <div class="overlay-body export-options">
+    <p id="exportScope"></p>
     <button class="btn" type="button" data-x="pdf"><b>PDF</b><small>Printable report with sources</small></button>
     <button class="btn" type="button" data-x="pptx"><b>PowerPoint</b><small>Brief, markets, scenarios and scorecards</small></button>
   </div>
@@ -1123,6 +1124,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="following.js?v=9790a232" as="script">
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
+<link rel="preload" href="weekly-pack.js?v=e4cd15cc" as="script">
 <link rel="preload" href="market-observations.js?v=a9885ed3" as="script">
 <link rel="preload" href="commodities.js?v=97e30dfb" as="script">
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
@@ -1180,6 +1182,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="following.js?v=9790a232"></script>
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
+<script src="weekly-pack.js?v=e4cd15cc"></script>
 <script src="market-observations.js?v=a9885ed3"></script>
 <script src="commodities.js?v=97e30dfb"></script>
 <script src="data-health.js?v=d7bd664c"></script>
@@ -1722,14 +1725,19 @@ let kpisRead=[];   // as published: a daily feed that arrives later can still br
 const hormuzUnit=kpis=>arr(kpis).map(k=>k.id==="hormuz"?{...k,unit:hormuzFacts(k).unit}:k);
 const shownKpis=kpis=>withBrent(kpis).filter(k=>!oldFigure(k));
 /* Scenario ranges carry the desk's own typed-in "now"; once the daily feeds load, show the same figure as everywhere else. */
+const frameworkReferences=new WeakMap();
 function reconcileRanges(){
   const feed=id=>{
     const o=liveKpis[id];if(!o?.settled)return null;
     const k=dailyKpi({id},o);
     return {value:k.exact,note:[k.source,k.frequency,fmtD(k.observedAt),MenaObservations.freshness({...k,value:k.exact})].filter(Boolean).join(" · ")};
   };
-  for(const [asset,r] of [[/^brent/i,brentRef()],[/\(JKM\)/,feed("jkm")],[/^egyptian pound/i,feed("egp")]])if(r)
-    for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(asset.test(row.asset)){row.now=r.value.toFixed(2);row.nowNote=r.note}
+  for(const [asset,r] of [[/^brent/i,brentRef()],[/\(JKM\)/,feed("jkm")],[/^egyptian pound/i,feed("egp")]]){
+    for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(asset.test(row.asset)){
+      if(!frameworkReferences.has(row))frameworkReferences.set(row,{now:row.now,nowNote:row.nowNote});
+      Object.assign(row,r?{now:r.value.toFixed(2),nowNote:r.note}:frameworkReferences.get(row),{observedReference:!!r});
+    }
+  }
 }
 function applyBrent(){
   if(snap)snap={...snap,kpis:hormuzUnit(shownKpis(kpisRead))};
@@ -3066,9 +3074,9 @@ function applyScenarioRoute(){
   rows.forEach(tr=>tr.classList.remove("ind-hit"));
   if(row){row.classList.add("ind-hit");setTimeout(()=>row.scrollIntoView({block:"center"}),80)}
 }
-function renderRanges(){const R=scen?.ranges;const cs=arr(scen?.cases);if(!R||!arr(R.rows).length){$("rngNote").textContent="";$("ranges").innerHTML=`<p class="empty">No ranges yet.</p>`;return}$("rngNote").textContent=R.note?"End-February 2027 ranges by case.":"";
-  const key=`<p class="note rng-key">${cs.map(c=>`<span><i style="background:${caseC(c)}"></i>${esc(c.name)}</span>`).join("")}<span><i class="rng-now"></i>Last reading</span></p>`;
-  $("ranges").innerHTML=key+arr(R.rows).map((r,ri)=>`<div class="row"><div><b>${esc(r.asset)}</b><small>${esc(r.unit)} · last reading ${esc(r.now)} <span>(${esc(r.nowNote||"date not given")})</span></small></div><svg data-ri="${ri}" role="img" aria-label="${esc(`${r.asset}, ${r.unit}: ${cs.filter(c=>arr(r[c.id]).length>1).map(c=>c.name+" "+rangeText(r[c.id])).join("; ")}; last reading ${r.now}`)}"></svg></div>`).join("");drawRanges()}
+function renderRanges(){const R=scen?.ranges;const cs=arr(scen?.cases);if(!R||!arr(R.rows).length){$("rngNote").textContent="";$("ranges").innerHTML=`<p class="empty">No ranges yet.</p>`;return}$("rngNote").textContent=R.note||"";
+  const key=`<p class="note rng-key">${cs.map(c=>`<span><i style="background:${caseC(c)}"></i>${esc(c.name)}</span>`).join("")}<span><i class="rng-now"></i>Reference</span></p>`;
+  $("ranges").innerHTML=key+arr(R.rows).map((r,ri)=>`<div class="row"><div><b>${esc(r.asset)}</b><small>${esc(r.unit)} · ${r.observedReference?"last reading":"framework reference"} ${esc(r.now)} <span>(${esc(r.nowNote||"date not given")})</span></small></div><svg data-ri="${ri}" role="img" aria-label="${esc(`${r.asset}, ${r.unit}: ${cs.filter(c=>arr(r[c.id]).length>1).map(c=>c.name+" "+rangeText(r[c.id])).join("; ")}; ${r.observedReference?"last reading":"framework reference"} ${r.now}`)}"></svg></div>`).join("");drawRanges()}
 const rangeText=([a,b])=>a<0||b<0?a+" to "+b:a+"–"+b;
 /* A chart inside a hidden view has no width to measure, and reading clientWidth there still forces a layout of the page.
    Charts skip drawing while their view is hidden; the ResizeObservers below redraw them when the view is shown. */
@@ -4629,9 +4637,10 @@ function loadJs(src){
   scriptLoads.set(src,pending);
   return pending;
 }
-const plain=s=>String(s??"").replace(/[–—−]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"");
+const plain=s=>String(s??"").replace(/≤/g,"<=").replace(/≥/g,">=").replace(/≈/g,"approx. ").replace(/→/g,"->").replace(/[–—−]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"");
 const hex=h=>{const x=String(h).replace("#","");return [parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)]};
-const solidHeat=v=>RC[sev(v)];
+// The document writers require literal RGB values. Use the light risk scale on white pages.
+const solidHeat=v=>["#ddd6c9","#ead6a4","#d6a057","#b0592c","#8b3122","#5a1717"][sev(v)];
 const exportDialog=$("exportDialog");
 function closeExport(){
   modalOrigins.get(exportDialog)?.element?.setAttribute("aria-expanded","false");
@@ -4639,6 +4648,7 @@ function closeExport(){
 }
 document.querySelectorAll(".exp").forEach(button=>{
   button.addEventListener("click",()=>{
+    $("exportScope").textContent="Scenario set · "+(scenSets[scenSel]?.title||scen?.title||"Unavailable")+". Change the selection in Scenarios.";
     if(showDeskDialog(exportDialog,exportDialog.querySelector("[data-x]"),button))button.setAttribute("aria-expanded","true");
   });
 });
@@ -4652,34 +4662,67 @@ exportDialog.addEventListener("click",event=>{
 bindDeskDialog(exportDialog,closeExport);
 const dateTag=()=>calendarDate(new Date());
 async function saveFile(name,blob){if(!downloads){toast("Downloads aren't available in this view.");return}try{await downloads.save({filename:name,data:blob})}catch(err){if(!["cancelled","dismissed"].includes(err?.code))toast("Download not completed")}}
-async function exportPack(kind){toast("Building the "+(kind==="pdf"?"PDF":"deck")+"…");try{const blob=kind==="pdf"?await buildPdf():await buildPptx();await saveFile(`MENA-Risk-Terminal-weekly-pack-${dateTag()}.${kind}`,blob)}catch(err){toast("Could not build the file.")}}
-function packData(){const b=briefs[0]||{},r=reports[0]||{},cs=arr(score?.countries).map(c=>({...c,overall:overall(c)})).sort((a,b)=>b.overall-a.overall);return {b,r,cs,k:arr(snap?.kpis),sc:scen,asOf:snap?.asOf||dateTag()}}
+async function exportPack(kind){toast("Building the "+(kind==="pdf"?"PDF":"deck")+"…");try{await window.MenaPricesReady;const data=packData();const blob=kind==="pdf"?await buildPdf(data):await buildPptx(data);await saveFile(`MENA-Risk-Terminal-weekly-pack-${dateTag()}.${kind}`,blob)}catch(err){console.error("Weekly pack export failed",err);toast("Could not build the file.")}}
+function packData(){
+  reconcileRanges();
+  const b=briefs[0]||{},r=reports[0]||{},now=Date.now();
+  const id=scenSets[scenSel]?scenSel:"iran",set=scenSets[id];
+  const cs=arr(score?.countries).map(c=>({...c,overall:overall(c)})).filter(c=>Number.isFinite(c.overall)).sort((a,b)=>b.overall-a.overall);
+  const model=MenaWeeklyPack.build({brief:b,report:r,markets:marketRecords(),set,id,now,scoreDate:score?.asOf,
+    format:MenaProv.fmtFull,assessment:MenaProv.assessment,probability:wep,condition:scenarioCondition,
+    signals:arr(snap?.signals),updates:briefUpdates(b).map(updText),statusReports,terminalSource,safeUrl});
+  return {...model,b,r,cs,asOf:dateTag(),generated:MenaProv.fmtFull(now)};
+}
 const ptxt=p=>typeof p==="string"?p:p?.t||"";
-async function buildPptx(){await loadJs("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js");const d=packData();const p=new window.PptxGenJS();p.layout="LAYOUT_WIDE";const NAVY="0B1928",TEAL="0A6F7A",F="Calibri";const D=dims();
-  const head=(s,t,sub)=>{s.background={color:"FFFFFF"};s.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:0.9,fill:{color:NAVY}});s.addText(t,{x:0.5,y:0.12,w:10.3,h:0.66,fontFace:F,fontSize:24,bold:true,color:"FFFFFF"});s.addText("MENA Monitor · "+d.asOf,{x:9.3,y:0.12,w:3.6,h:0.66,fontFace:F,fontSize:11,color:"9FB3C8",align:"right"});if(sub)s.addText(sub,{x:0.5,y:1.0,w:12.3,h:0.45,fontFace:F,fontSize:13,color:"566475"});s.addText("Analysis from public sources; not investment advice.",{x:0.5,y:7.1,w:12.3,h:0.3,fontFace:F,fontSize:9,color:"8A97A6"})};
-  let s=p.addSlide();s.background={color:NAVY};s.addText("MENA Monitor weekly pack",{x:0.7,y:2.2,w:12,h:1,fontFace:F,fontSize:40,bold:true,color:"FFFFFF"});s.addText(d.b.title||"",{x:0.7,y:3.2,w:12,h:0.8,fontFace:F,fontSize:20,color:"4FC3CF"});s.addText("Geopolitics and geoeconomics of the Middle East and North Africa · "+d.asOf,{x:0.7,y:4.1,w:12,h:0.5,fontFace:F,fontSize:14,color:"CFDBE7"});
-  s=p.addSlide();head(s,"Bottom line and key judgments");s.addText(d.b.bottomLine||"",{x:0.5,y:1.1,w:12.3,h:1.5,fontFace:F,fontSize:17,color:NAVY,valign:"top"});s.addText(briefUpdates(d.b).slice(0,2).map(u=>({text:updText(u),options:{bullet:true,breakLine:true,bold:true}})).concat(arr(d.b.keyJudgments).map(k=>({text:`${k.t} (${k.conf} confidence)`,options:{bullet:true,breakLine:true}}))).concat(arr(snap?.signals).map(x=>({text:x.text,options:{bullet:true,breakLine:true,color:"566475"}}))),{x:0.5,y:2.7,w:7.6,h:4.3,fontFace:F,fontSize:13.5,color:"333333",valign:"top"});s.addText([{text:"Watch next 72 hours",options:{bold:true,breakLine:true,color:TEAL}}].concat(arr(d.b.watch).map(x=>({text:x,options:{bullet:true,breakLine:true}}))),{x:8.5,y:2.7,w:4.3,h:4.3,fontFace:F,fontSize:13,color:"333333",valign:"top",fill:{color:"F3F6F9"}});
-  s=p.addSlide();head(s,"Market tape");s.addTable([["Indicator","Value","Context","Source"].map(t=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:TEAL}}}))].concat(d.k.map(x=>[x.label,(x.value||"")+" "+(x.unit||""),x.delta||"",x.source||""])),{x:0.5,y:1.15,w:12.3,colW:[2.6,1.7,5.7,2.3],fontFace:F,fontSize:12,border:{type:"solid",pt:0.5,color:"DDE3EA"},rowH:0.5});
-  if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;s=p.addSlide();head(s,d.sc.title||"Scenarios",[scenarioCondition(d.sc),d.sc.currentState||d.sc.horizon].filter(Boolean).join(" "));let x=0.5;cs.forEach(c=>{const w=12.3*(Number(c.prob)||0)/sum;const col=caseC(c).replace("#","");s.addShape(p.ShapeType.rect,{x,y:1.65,w,h:0.5,fill:{color:col}});s.addText(c.prob+"% "+wep(c.prob),{x,y:1.65,w,h:0.5,fontFace:F,fontSize:12,bold:true,color:caseI(c).replace("#",""),align:"center"});x+=w});
-    cs.forEach((c,i)=>{const xx=0.5+i*4.15;const col=caseC(c).replace("#","");s.addShape(p.ShapeType.rect,{x:xx,y:2.35,w:4,h:0.07,fill:{color:col}});s.addText([{text:c.name+"  "+c.prob+"%",options:{bold:true,fontSize:15,color:"0E1B29",breakLine:true}},{text:"Threshold: "+(c.threshold||"-"),options:{fontSize:10.5,italic:true,color:"566475",breakLine:true}},{text:c.narrative,options:{fontSize:11.5,color:"333333",breakLine:true}},{text:"Markets: "+c.markets,options:{fontSize:11,color:"566475",breakLine:true}},{text:"Signposts seen: "+arr(c.signposts).filter(z=>z.status==="seen").length+" of "+arr(c.signposts).length,options:{fontSize:11,color:TEAL}}],{x:xx,y:2.5,w:4,h:4.5,fontFace:F,valign:"top"})});
-    const R=d.sc.ranges;if(R){s=p.addSlide();head(s,"Market ranges and book impact",R.note);s.addTable([[{text:"Asset",options:{bold:true,color:"FFFFFF",fill:{color:NAVY}}},{text:"Now",options:{bold:true,color:"FFFFFF",fill:{color:NAVY}}}].concat(cs.map(c=>({text:c.name,options:{bold:true,color:caseI(c).replace("#",""),fill:{color:caseC(c).replace("#","")}}})))].concat(arr(R.rows).map(r=>[r.asset+" ("+r.unit+")",String(r.now)].concat(cs.map(c=>arr(r[c.id]).join("–"))))),{x:0.5,y:1.55,w:12.3,fontFace:F,fontSize:12,rowH:0.42,border:{type:"solid",pt:0.5,color:"DDE3EA"}});const keys=[...new Set(cs.flatMap(c=>Object.keys(c.impact||{})))];if(keys.length)s.addTable([[{text:"Exposure",options:{bold:true,fill:{color:"F3F6F9"}}}].concat(cs.map(c=>({text:c.name,options:{bold:true,fill:{color:"F3F6F9"}}})))].concat(keys.map(k=>[k].concat(cs.map(c=>c.impact?.[k]||"")))),{x:0.5,y:4.1,w:12.3,fontFace:F,fontSize:10.5,border:{type:"solid",pt:0.5,color:"DDE3EA"}})}}
-  if(d.cs.length){s=p.addSlide();head(s,"Country risk scorecards","1 = low risk, 10 = critical · weighted overall · risk assessment");const hdr=["Country","Overall"].concat(D.map(k=>DN[k]||k)).map(t=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:NAVY},align:"center"}}));const cell=v=>({text:String(Number.isInteger(v)?v:Number(v).toFixed(1)),options:{fill:{color:solidHeat(v).replace("#","")},color:[2,3,4].includes(sev(v))?"0E1B29":"FFFFFF",bold:true,align:"center"}});s.addTable([hdr].concat(d.cs.map(c=>[{text:c.name,options:{bold:true}},cell(c.overall)].concat(D.map(k=>cell(Number(c[k])))))),{x:0.5,y:1.5,w:12.3,fontFace:F,fontSize:12,rowH:0.38,border:{type:"solid",pt:1,color:"FFFFFF"}})}
-  if(d.r.title){s=p.addSlide();head(s,"Deep dive: "+d.r.title);s.addText(d.r.summary||"",{x:0.5,y:1.1,w:12.3,h:1.0,fontFace:F,fontSize:14,color:NAVY,italic:true,valign:"top"});s.addText(arr(d.r.keyFindings).map(x=>({text:x,options:{bullet:{type:"number"},breakLine:true}})),{x:0.5,y:2.2,w:12.3,h:4.8,fontFace:F,fontSize:13,color:"333333",valign:"top",paraSpaceAfter:6})}
-  s=p.addSlide();head(s,"Sources");s.addText(arr(d.b.sources).concat(arr(d.r.evidence).map(e=>({t:e.source+(e.grade?" ["+e.grade+"]":""),url:e.url}))).slice(0,22).map(x=>({text:x.t,options:{bullet:true,breakLine:true,hyperlink:safeUrl(x.url)?{url:x.url}:undefined,color:TEAL}})),{x:0.5,y:1.1,w:12.3,h:5.9,fontFace:F,fontSize:11.5,valign:"top"});
+async function buildPptx(d=packData()){await loadJs("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js");const p=new window.PptxGenJS();p.layout="LAYOUT_WIDE";const NAVY="0B1928",TEAL="0A6F7A",F="Calibri";const D=dims();
+  const head=(s,t,sub)=>{s.background={color:"FFFFFF"};s.addShape(p.ShapeType.rect,{x:0,y:0,w:13.33,h:0.9,fill:{color:NAVY}});s.addText(t,{x:0.5,y:0.12,w:8.6,h:0.66,fit:"shrink",fontFace:F,fontSize:21,bold:true,color:"FFFFFF"});s.addText("MENA Monitor · "+d.asOf,{x:9.3,y:0.12,w:3.6,h:0.66,fontFace:F,fontSize:11,color:"9FB3C8",align:"right"});if(sub)s.addText(sub,{x:0.5,y:1.0,w:12.3,h:0.56,fit:"shrink",fontFace:F,fontSize:12,color:"566475"});s.addText("Analysis from public sources; not investment advice.",{x:0.5,y:7.1,w:12.3,h:0.3,fontFace:F,fontSize:9,color:"566475"})};
+  let s=p.addSlide();s.background={color:NAVY};s.addText("MENA Monitor weekly pack",{x:0.7,y:2.2,w:12,h:1,fontFace:F,fontSize:40,bold:true,color:"FFFFFF"});s.addText(d.b.title||"",{x:0.7,y:3.2,w:12,h:0.8,fit:"shrink",fontFace:F,fontSize:20,color:"4FC3CF"});s.addText(d.edition+" · Generated "+d.generated,{x:0.7,y:4.1,w:12,h:0.5,fontFace:F,fontSize:14,color:"CFDBE7"});
+  // Keep links attached to their claims. Reserve the header and footer on every continuation slide.
+  const chapter=({title,subtitle,rows})=>{
+    let y=8;
+    const lines=(t,width)=>String(t).split("\n").reduce((n,line)=>n+Math.max(1,Math.ceil(line.length/width)),0);
+    const items=rows.length?rows:[{title:"No records available",detail:""}];
+    const measure=row=>Math.min(5.2,lines(row.title,96)*.26+(row.detail?lines(row.detail,116)*.23:0)+.21);
+    for(const [i,row] of items.entries()){
+      const label=lines(row.title,96)*.26,height=measure(row);
+      const orphan=i===items.length-2&&y>3.5&&y+height+measure(items[i+1])>6.96;
+      if(orphan||y+height>6.96){s=p.addSlide();head(s,title,subtitle);y=1.68}
+      const url=safeUrl(row.url);
+      const h=Math.min(height*.65,label+.05);
+      s.addText(row.title,{x:.5,y,w:12.3,h,fontFace:F,fontSize:14,bold:true,margin:0,fit:"shrink",valign:"top",
+        color:url?TEAL:NAVY,...(url?{hyperlink:{url}}:{})});
+      if(row.detail)s.addText(row.detail,{x:.5,y:y+h,w:12.3,h:height-h-.05,fontFace:F,fontSize:12,color:"334760",margin:0,valign:"top",fit:"shrink"});
+      y+=height;
+    }
+  };
+  chapter(d.lead);
+  chapter(d.market);
+  d.scenarios.forEach(chapter);
+  for(let i=0;i<d.cs.length;i+=10){s=p.addSlide();head(s,"Country risk scorecards",d.scoreDate+" · 1 = low risk, 10 = critical · weighted overall");const hdr=["Country","Overall"].concat(D.map(k=>DN[k]||k)).map(t=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:NAVY},align:"center"}}));const cell=v=>({text:String(Number.isInteger(v)?v:Number(v).toFixed(1)),options:{fill:{color:solidHeat(v).replace("#","")},color:sev(v)<=2?"0E1B29":"FFFFFF",bold:true,align:"center"}});s.addTable([hdr].concat(d.cs.slice(i,i+10).map(c=>[{text:c.name,options:{bold:true}},cell(c.overall)].concat(D.map(k=>cell(Number(c[k])))))),{x:0.5,y:1.75,w:12.3,fontFace:F,fontSize:11,rowH:0.38,border:{type:"solid",pt:1,color:"FFFFFF"}})}
+  if(d.r.title)chapter(d.findings);
+  chapter(d.sources);
   return await p.write({outputType:"blob"})}
 /* PDF type: jsPDF ships Helvetica only, so the brief PDF cannot match the site face and has no Arabic glyphs. Embedding Noto Sans (and Noto Sans Arabic) via doc.addFileToVFS/addFont would fix both but costs a few hundred KB; deliberately not done yet. */
-function pdfKit(doc){const W=595,M=48;let y=0;const st={get y(){return y},set y(v){y=v}};const need=h=>{if(y+h>800){doc.addPage();y=M}};const text=(t,size,opt={})=>{doc.setFont("helvetica",opt.bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(...(opt.color||[20,30,42]));doc.splitTextToSize(plain(t),W-2*M-(opt.indent||0)).forEach(l=>{need(size*1.4);doc.text(l,M+(opt.indent||0),y);y+=size*1.4});y+=opt.after??4};const h2=t=>{y+=8;need(30);doc.setFillColor(10,111,122);doc.rect(M,y-11,3,14,"F");text(t,13,{bold:true,indent:10,after:6})};const cover=(t,sub)=>{doc.setFillColor(11,25,40);doc.rect(0,0,W,110,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(24);doc.text(plain(t),M,52);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(160,190,210);doc.text(plain(sub),M,76);y=140};const foot=()=>{const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(140,150,160);doc.text(plain("MENA Monitor - analysis from public sources; not investment advice - page "+i+" of "+n),M,825)}};return {W,M,st,need,text,h2,cover,foot}}
-async function buildPdf(){await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");const d=packData();const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});const K=pdfKit(doc);const {W,M,need,text,h2}=K;const D=dims();
-  K.cover("MENA Monitor weekly pack","Geopolitics and geoeconomics of the Middle East and North Africa - "+d.asOf);text(d.b.title||"",16,{bold:true});text(d.b.bottomLine||"",11.5,{after:8});briefUpdates(d.b).forEach(u=>text("- "+updText(u),10.5));arr(d.b.keyJudgments).forEach(k=>text(`- ${k.t} (${k.conf} confidence)`,10.5));
-  h2("Signals");arr(snap?.signals).forEach(x=>text("- "+x.text,10.5));h2("Market tape");d.k.forEach(x=>text(`${x.label}: ${x.value} ${x.unit||""}  (${x.delta||""})  [${x.source||""}]`,10));
-  if(d.sc){const cs=arr(d.sc.cases),sum=cs.reduce((a,c)=>a+(Number(c.prob)||0),0)||1;h2(d.sc.title||"Scenarios");text([scenarioCondition(d.sc),d.sc.currentState].filter(Boolean).join(" "),10,{color:[86,100,117]});need(30);let x=M;cs.forEach(c=>{const w=(W-2*M)*(Number(c.prob)||0)/sum;doc.setFillColor(...hex(caseC(c)));doc.rect(x,K.st.y,w,18,"F");doc.setTextColor(...hex(caseI(c)));doc.setFontSize(9);doc.setFont("helvetica","bold");if(w>30)doc.text(c.prob+"%",x+w/2,K.st.y+12,{align:"center"});x+=w});K.st.y+=30;
-    cs.forEach(c=>{text(`${c.name} - ${c.prob}% (${wep(c.prob)})`,11.5,{bold:true});text("Threshold: "+(d.sc.resolution?.criteria?.[c.id]||c.threshold||"-"),9.5,{color:[86,100,117]});text(c.narrative,10);text("Markets: "+c.markets,9.5,{color:[86,100,117]});arr(c.signposts).forEach(sp=>text(`[${sp.status==="seen"?"Seen":sp.status==="watch"?"Watch":"Not yet"}] ${sp.text}`,9.5,{indent:10,after:1}));K.st.y+=4});
-    if(d.sc.ranges){h2("Market ranges (scenario estimate, end-Feb 2027)");arr(d.sc.ranges.rows).forEach(r=>text(`${r.asset} (${r.unit}), now ${r.now}: `+cs.map(c=>`${c.name} ${arr(r[c.id]).join("-")}`).join("; "),9.5))}}
-  if(d.cs.length){h2("Country risk scorecards (1 low - 10 critical, weighted)");const cols=["Country","Overall"].concat(D.map(k=>DN[k]||k)),cw=[100].concat(cols.slice(1).map(()=>(W-2*M-100)/(cols.length-1)));need(24);let x=M;doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(86,100,117);cols.forEach((c,i)=>{doc.text(c,x+(i?cw[i]/2:0),K.st.y,{align:i?"center":"left"});x+=cw[i]});K.st.y+=8;
-    d.cs.forEach(c=>{need(20);x=M;[c.name,c.overall].concat(D.map(k=>c[k])).forEach((v,i)=>{if(i){doc.setFillColor(...hex(solidHeat(v)));doc.roundedRect(x+2,K.st.y,cw[i]-4,16,2,2,"F");doc.setTextColor(...([2,3,4].includes(sev(v))?[14,27,41]:[255,255,255]));doc.setFont("helvetica","bold");doc.text(String(i===1?Number(v).toFixed(1):v),x+cw[i]/2,K.st.y+11.5,{align:"center"})}else{doc.setTextColor(20,30,42);doc.setFont("helvetica","bold");doc.text(plain(v),x,K.st.y+11.5)}x+=cw[i]});K.st.y+=19})}
+function pdfKit(doc){const W=595,M=48;let y=0;const st={get y(){return y},set y(v){y=v}};const need=h=>{if(y+h>800){doc.addPage();y=M}};const text=(t,size,opt={})=>{doc.setFont("helvetica",opt.bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(...(opt.color||[20,30,42]));doc.splitTextToSize(plain(t),W-2*M-(opt.indent||0)).forEach(l=>{need(size*1.4);const x=M+(opt.indent||0);doc.text(l,x,y);if(safeUrl(opt.url))doc.link(x,y-size,doc.getTextWidth(l),size*1.2,{url:opt.url});y+=size*1.4});y+=opt.after??4};const h2=t=>{y+=8;need(30);doc.setFillColor(10,111,122);doc.rect(M,y-11,3,14,"F");text(t,13,{bold:true,indent:10,after:6})};const cover=(t,sub)=>{doc.setFillColor(11,25,40);doc.rect(0,0,W,110,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(24);doc.text(plain(t),M,52);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(160,190,210);doc.text(plain(sub),M,76);y=140};const foot=()=>{const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(140,150,160);doc.text(plain("MENA Monitor - analysis from public sources; not investment advice - page "+i+" of "+n),M,825)}};return {W,M,st,need,text,h2,cover,foot}}
+async function buildPdf(d=packData()){await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});const K=pdfKit(doc);const {W,M,need,text,h2}=K;const D=dims();
+  K.cover("MENA Monitor weekly pack",d.edition+" - Generated "+d.generated);
+  const chapter=({title,subtitle,rows})=>{
+    need(100);h2(title);text(subtitle,9.5,{color:[86,100,117]});
+    if(!rows.length)text("No records available",10);
+    for(const row of rows){
+      need(row.detail?52:26);
+      text(row.title,10.5,{bold:true,color:safeUrl(row.url)?[10,111,122]:[20,30,42],url:row.url,after:2});
+      if(row.detail)text(row.detail,10,{after:7});
+    }
+  };
+  chapter(d.lead);
+  chapter(d.market);
+  d.scenarios.forEach(chapter);
+  if(d.cs.length){need(84+19*d.cs.length);h2("Country risk scorecards (1 low - 10 critical, weighted)");text(d.scoreDate,10);const cols=["Country","Overall"].concat(D.map(k=>DN[k]||k)),cw=[100].concat(cols.slice(1).map(()=>(W-2*M-100)/(cols.length-1)));need(24);let x=M;doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(86,100,117);cols.forEach((c,i)=>{doc.text(c,x+(i?cw[i]/2:0),K.st.y,{align:i?"center":"left"});x+=cw[i]});K.st.y+=8;
+    d.cs.forEach(c=>{need(20);x=M;[c.name,c.overall].concat(D.map(k=>c[k])).forEach((v,i)=>{if(i){doc.setFillColor(...hex(solidHeat(v)));doc.roundedRect(x+2,K.st.y,cw[i]-4,16,2,2,"F");doc.setTextColor(...(sev(v)<=2?[14,27,41]:[255,255,255]));doc.setFont("helvetica","bold");doc.text(String(i===1?Number(v).toFixed(1):v),x+cw[i]/2,K.st.y+11.5,{align:"center"})}else{doc.setTextColor(20,30,42);doc.setFont("helvetica","bold");doc.text(plain(v),x,K.st.y+11.5)}x+=cw[i]});K.st.y+=19})}
   h2("Daily brief");arr(d.b.sections).forEach(s=>{text(s.h,11,{bold:true});arr(s.points).forEach(p=>text("- "+ptxt(p)+(arr(p.s).length?" ["+p.s.map(i=>+i+1).join(",")+"]":""),10,{indent:8,after:2}));K.st.y+=3});
   if(d.r.title){h2("Deep dive: "+d.r.title);text(d.r.summary,10.5,{after:6});arr(d.r.keyFindings).forEach((k,i)=>text(`${i+1}. ${k}`,10,{after:3}));arr(d.r.sections).forEach(s=>{text(s.h,11,{bold:true});text(s.body,10)})}
-  h2("Sources");arr(d.b.sources).forEach((x,i)=>text(`[${i+1}] ${x.t} - ${x.url||""}`,8.5,{color:[10,111,122],after:1}));arr(d.r.evidence).forEach(x=>text(`${x.source}${x.grade?" ["+x.grade+"]":""} - ${x.url||""}`,8.5,{color:[10,111,122],after:1}));K.foot();return doc.output("blob")}
+  chapter(d.sources);K.foot();return doc.output("blob")}
 async function svgToPng(el){const s=el.querySelector("svg");if(!s)return null;const c=inlineSvg(s);c.setAttribute("width",s.clientWidth);c.setAttribute("height",s.clientHeight);const xml=new XMLSerializer().serializeToString(c);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml)});const cv=document.createElement("canvas");cv.width=s.clientWidth*2;cv.height=s.clientHeight*2;const g=cv.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,cv.width,cv.height);g.scale(2,2);g.drawImage(img,0,0);return {data:cv.toDataURL("image/png"),w:s.clientWidth,h:s.clientHeight}}
 const EXPORTERS=new Set(["AE","SA","QA","KW","OM","BH","IQ","IR"]);
 $("onePager").addEventListener("click",async()=>{const c=arr(score?.countries).find(x=>x.id===selC);if(!c)return;toast("Building one-pager…");try{await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4",compress:true});const K=pdfKit(doc);const {W,M,text,h2}=K;const D=dims();const refs=[];const ref=u=>{if(!safeUrl(u))return "";let i=refs.indexOf(u);if(i<0){refs.push(u);i=refs.length-1}return " ["+(i+1)+"]"};
