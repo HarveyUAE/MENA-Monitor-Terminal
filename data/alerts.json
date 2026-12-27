@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T02:16:03Z",
+ "generated": "2026-12-27T02:31:05Z",
  "alerts": [
   {
    "key": "9c70322fbc",
@@ -133,67 +133,6 @@
    "first": "2026-12-26T11:32:42Z",
    "updated": "2026-12-27T00:24:13Z",
    "url": "https://www.al-monitor.com/originals/2026/12/two-women-killed-riyadh-shrapnel-intercepted-houthi-missile"
-  },
-  {
-   "key": "6a28e95d65",
-   "eventId": "6a28e95d65",
-   "title": "Houthis claim Saudi Arabia struck presidential palace, other sites in Yemen's Sanaa",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Houthis",
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T00:22:22Z",
-   "updated": "2026-12-27T00:22:22Z",
-   "url": "https://www.aa.com.tr/en/middle-east/houthis-claim-saudi-arabia-struck-presidential-palace-other-sites-in-yemens-sanaa/4172130"
-  },
-  {
-   "key": "040b5b5102",
-   "eventId": "040b5b5102",
-   "title": "Hezbollah protesters burn tyres and dump rubble on airport road as Lebanon's disarmament standoff deepens",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "DW"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T00:17:30Z",
-   "updated": "2026-12-27T00:17:30Z",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbVBZREpGOXAzNUF5ZGs5MUpSdG1fS294ekYyVUNBejduazR0MFAzZTB6VTdFd0tLb2ZOTnQxVjBGREw1THBPLUpkZXUyYVFGSi1LOUhnM19QSTdMV3VITjN4SUdxVUFGTkJ3MFNBMlZaN0UxT2x1SVhIenBoVjV4OW9RaEhjM201S2lWcjVKVlYyM0NK0gGUAUFVX3lxTE1MUDkwNEk5RXA5LTA1ai1KOWNHR2U2QVVNRnlNSldKWGhNaWJndk1zOUNER3EzYnhweFVOSVltUmhjZG5xSVZLamlXY1lQV1R6S1pUbDZEck9rNzVILXl6U0lsOUV1QWVweUFjV3FrMkVESzY4Uml4SUY1ZW5TUGNhaDBaVHlza05uV2hZMHN3dWhPZ3M?oc=5"
   },
   {
    "key": "923dd4f8b1",
@@ -394,24 +333,24 @@
     "KW",
     "IQ",
     "IR",
-    "US",
     "AE",
-    "BH"
+    "BH",
+    "JO"
    ],
    "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "IraqiNews",
      "Yemen Online"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 6,
+    "independentCount": 5,
     "reactions": 9,
     "label": "Claim, not confirmed"
    },
@@ -930,9 +869,9 @@
    "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
   },
   {
-   "key": "18fe63ae71",
+   "key": "bad5d82664",
    "eventId": "bad5d82664",
-   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
+   "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
    "theatre": "iraq",
    "tag": "Conflict",
    "countries": [
@@ -944,25 +883,90 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
+     "Reuters",
+     "Haaretz"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 1,
-    "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 3,
-    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
+    "speaker": "Iran-backed Iraq militia",
+    "independentCount": 2,
+    "label": "Attributed to Iran-backed Iraq militia, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-25T20:38:34Z",
+   "first": "2026-12-25T20:46:27Z",
    "updated": "2026-12-26T07:36:41Z",
-   "url": "https://www.jpost.com/middle-east/article-919377"
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait"
+  },
+  {
+   "key": "de3314afdc",
+   "eventId": "de3314afdc",
+   "title": "Middle East war: From Kuwait drone attacks to Hormuz tensions, the latest updates for UAE residents",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "IQ",
+    "IR",
+    "KW",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T05:52:57Z",
+   "updated": "2026-12-26T05:52:57Z",
+   "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
+  },
+  {
+   "key": "567c4f1a88",
+   "eventId": "567c4f1a88",
+   "title": "Saudi Arabia: Attacks on Kuwait a Dangerous Escalation Undermining Regional Security",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T05:25:58Z",
+   "updated": "2026-12-26T05:25:58Z",
+   "url": "https://english.aawsat.com/node/5356992"
   }
  ]
 }
