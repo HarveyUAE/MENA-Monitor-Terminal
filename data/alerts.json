@@ -1,6 +1,97 @@
 {
- "generated": "2026-12-27T08:01:14Z",
+ "generated": "2026-12-27T08:16:13Z",
  "alerts": [
+  {
+   "key": "b55246c6b4",
+   "eventId": "b55246c6b4",
+   "title": "Iran And Iraq Set Their Sights On $20 Billion In Trade",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T08:08:31Z",
+   "updated": "2026-12-27T08:08:31Z",
+   "url": "https://www.kurdistan24.net/en/story/963083/iran-and-iraq-set-their-sights-on-20-billion-in-trade"
+  },
+  {
+   "key": "dd6a6ce5c6",
+   "eventId": "dd6a6ce5c6",
+   "title": "UKMTO #272 · Attack · Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T08:03:59Z",
+   "updated": "2026-12-27T08:03:59Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=174a65d5-7e11-4e9a-b70a-6ab2e6d81ca5"
+  },
+  {
+   "key": "2ddcb82ba5",
+   "eventId": "2ddcb82ba5",
+   "title": "Middle East latest: Tanker struck by unknown projectile off Saudi Arabia",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T08:02:17Z",
+   "updated": "2026-12-27T08:02:17Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/live-iran-war-tanker-strikes-saudi-arabia/"
+  },
   {
    "key": "4e1595edf4",
    "eventId": "4e1595edf4",
@@ -59,7 +150,7 @@
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-27T06:40:05Z",
+   "first": "2026-12-27T07:13:12Z",
    "updated": "2026-12-27T07:56:33Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5BM1JDRURRcHl2YjQtdzNqYkwtQ0Q3SVlIZDd0TnRXRGxObnRhRF9nZUFNVEtVU3h5RkRFUUFiRk5CWUZyakZraGVTYk5yMTZVdlUwbQ?oc=5"
   },
@@ -129,6 +220,36 @@
    "url": "https://en.mehrnews.com/news/250390/Iran-Army-reports-more-tanker-blasts-in-Strait-of-Hormuz"
   },
   {
+   "key": "c96f608f63",
+   "eventId": "c96f608f63",
+   "title": "Father of hostage killed in 2023 Gaza strike: ‘If pilot carries any pain, I release him from that burden’",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Times of Israel"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T07:38:58Z",
+   "updated": "2026-12-27T07:38:58Z",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWTF4RUlTUWhDT1pPR3lmVE1yVEpXSkF4Slp6OVk1U2k4Z3pCdm5WR1ZXOHhlRHlmX0Jqc215UTRaYktPS0hEMVBMVXZrNXd6N3V5bXE3R3hJaXlDV01Wc1JKNTk5ZVVlVjdvVzRVWXp5dkxxdXdxSkVSRFpCbzFDWURQSjVkQ2V0RUlXMTJmb05DM1BFX3V6T21jMmw5b29HTUU3TXNJcFZPU0tXR3dDZ0VDWkplQS0tMkl6cDVUT2U2bjQ0UndmcllGQ1XSAdIBQVVfeXFMUGo3OEhoWExUNERPOFgwU25yTTNoVkExalBJQXAwUkg2dVJWQUwxNG1vYkVyZEpvZ0FhenBaWTFFQzcwNUZPNDFIUWoxUVlweDVVX0V5RzdENVZPWWx2MzNzWDE0Q0VXMGhNaGFCWTh5SjRMcTVZNng3MDhRa05uZVRaSnhMTGhEMzB3QzNjZ0QtYkt4cElDVFJrank5cHNjaDVDSlJjdlQtV042QlJSaHVGMmZoWUt6Y0VUVVZDWFZ6QTFHeWNUZXNiMTJlRDVkcWtn?oc=5"
+  },
+  {
    "key": "7814756175",
    "eventId": "7814756175",
    "title": "Locally Grown Roses Replace Imports in Kurdistan Region Markets",
@@ -187,36 +308,6 @@
    "first": "2026-12-27T07:34:54Z",
    "updated": "2026-12-27T07:34:54Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9CVks3NkpJWGN2YXJTVXJWYVhERDRhVWFTRGdyMVBYT0RKQUE3R1NHeWY4eWFCMTVmNmg4SFN0VlY3YjhDQnpILVlHOFhONUt4Zzl5bw?oc=5"
-  },
-  {
-   "key": "c96f608f63",
-   "eventId": "c96f608f63",
-   "title": "Father of hostage killed in 2023 Gaza strike: ‘If pilot carries any pain, I release him from that burden’",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T07:34:51Z",
-   "updated": "2026-12-27T07:34:51Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWTF4RUlTUWhDT1pPR3lmVE1yVEpXSkF4Slp6OVk1U2k4Z3pCdm5WR1ZXOHhlRHlmX0Jqc215UTRaYktPS0hEMVBMVXZrNXd6N3V5bXE3R3hJaXlDV01Wc1JKNTk5ZVVlVjdvVzRVWXp5dkxxdXdxSkVSRFpCbzFDWURQSjVkQ2V0RUlXMTJmb05DM1BFX3V6T21jMmw5b29HTUU3TXNJcFZPU0tXR3dDZ0VDWkplQS0tMkl6cDVUT2U2bjQ0UndmcllGQ1XSAdIBQVVfeXFMUGo3OEhoWExUNERPOFgwU25yTTNoVkExalBJQXAwUkg2dVJWQUwxNG1vYkVyZEpvZ0FhenBaWTFFQzcwNUZPNDFIUWoxUVlweDVVX0V5RzdENVZPWWx2MzNzWDE0Q0VXMGhNaGFCWTh5SjRMcTVZNng3MDhRa05uZVRaSnhMTGhEMzB3QzNjZ0QtYkt4cElDVFJrank5cHNjaDVDSlJjdlQtV042QlJSaHVGMmZoWUt6Y0VUVVZDWFZ6QTFHeWNUZXNiMTJlRDVkcWtn?oc=5"
   },
   {
    "key": "d35a34308b",
@@ -660,96 +751,6 @@
    "first": "2026-12-27T06:40:33Z",
    "updated": "2026-12-27T06:40:33Z",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeHBDTEJmQXpxNGxQUkdDTmdHaDUzeVdXeVNqT3hrb0plTlRURUNWbnRwREI2dDRCN3h0a011NmI4alZlSmpnV2FoZEdVaW1nZEd5Vm52bEdiUGlLdEt6eFFZNGh2c19pdW8zSWNST0tYd1pfVERrWEU3Vjhuc1k4UjBXY0FZV2U2ejhMNG03LXdoMWNwTktid3JEeXpOYXoteGxYNjF2WWJSY3lheTNSeU5Dal90cHF4eHFHTXUtX0VLaU9xekl1T3V4dXRpUQ?oc=5"
-  },
-  {
-   "key": "1c13b51bea",
-   "eventId": "1c13b51bea",
-   "title": "Iran-Iraq targeting $20b annual trade turnover: Chairman",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T06:08:09Z",
-   "updated": "2026-12-27T06:08:09Z",
-   "url": "https://en.mehrnews.com/news/250387/Iran-Iraq-targeting-20b-annual-trade-turnover-Chairman"
-  },
-  {
-   "key": "d326fb32bf",
-   "eventId": "d326fb32bf",
-   "title": "'Assassination's won't break will of Palestinians': Hamas condemns top fighter's killing",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T06:08:01Z",
-   "updated": "2026-12-27T06:08:01Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/assassinations-wont-break-will-palestinians-hamas-condemns-top-fighters"
-  },
-  {
-   "key": "985081cb5f",
-   "eventId": "985081cb5f",
-   "title": "IDF strike near Beirut puts Eisenkot's freedom of military action to the test - analysis",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T06:03:16Z",
-   "updated": "2026-12-27T06:03:16Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5Geml5c1l3Q08tcTZVWFpSZmRHS3czYUx2MlVHaUI0U2hoOTE2bmx2R0R6cjhKYV93c3hDbzU3UTRoYl90ajVGd0J1UFVmOEFBWkNNWUdVeU55VDRETm5qcEZudjVhQ3pCSkxKSkp3?oc=5"
   },
   {
    "key": "17f66283e2",
