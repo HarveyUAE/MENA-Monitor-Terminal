@@ -70,9 +70,17 @@ try {
     const pct=await page.locator("#scCases .pp-pct").allTextContents();
     assert.equal(pct.reduce((a,x)=>a+parseFloat(x),0),bad?0:100);
     const trigger=page.locator(".case-triggers summary").first();
-    await trigger.evaluate(el=>{el.focus();renderScenarios()});
-    assert.ok(await trigger.evaluate(el=>el===document.activeElement),"scenario redraw lost keyboard focus");
-    await page.keyboard.press("Enter");
+    // Wait for the live wire and the phone layout before simulating a second redraw.
+    await page.waitForFunction(()=>window.MenaEvents?.ready() && document.querySelector("#scCases .case[data-pf]"));
+    await trigger.scrollIntoViewIfNeeded();
+    const focus = await trigger.evaluate(el=>{
+      el.focus();
+      const before=el===document.activeElement;
+      renderScenarios();
+      return {before,after:document.activeElement===document.querySelector(".case-triggers summary")};
+    });
+    assert.deepEqual(focus,{before:true,after:true});
+    await trigger.press("Enter");
     assert.match(await page.locator(".case-triggers").first().innerText(),/More likely[\s\S]*Less likely/i);
     await page.locator("#scBasis summary").first().press("Space");
     assert.ok(await page.locator("#scKac li").count());
