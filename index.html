@@ -5982,6 +5982,69 @@ function fillCountryWeek(id,name){
     if(el?.dataset.country===id)el.innerHTML=countryWeekHtml(id,name);
   });
 }
+// Keep the issuer, jurisdiction and HTTPS destination bound together, including on retained snapshots.
+const financialIssuers={
+  AE:{"ae-news":["Central Bank of the UAE","centralbank.ae/en/news-and-publications/news-and-insights/","release","News"],
+      "ae-publications":["Central Bank of the UAE","centralbank.ae/en/news-and-publications/publications/","statistics","Publications"]},
+  BH:{bh:["Central Bank of Bahrain","www.cbb.gov.bh/media-center/","release"]},
+  KW:{kw:["Central Bank of Kuwait","www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/","release"]},
+  SA:{sa:["National Debt Management Center","www.ndmc.gov.sa/en/w/","release"],"sa-energy":["Saudi Aramco","www.aramco.com/en/news-media/news/","company"]},
+  IL:{il:["Bank of Israel","www.boi.org.il/en/communication-and-publications/press-releases/","release"]},
+  TR:{"tr-data":["Central Bank of the Republic of Türkiye","www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/statistics/","statistics","Data"],
+      "tr-press":["Central Bank of the Republic of Türkiye","www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/announcements/press+releases/","release","Press"]}
+};
+function financialDate(value,dayAllowed=false){
+  if(typeof value!=="string")return NaN;
+  if(dayAllowed&&/^\d{4}-\d\d-\d\d$/.test(value))return Number.isFinite(MenaProv.toMs(value))?Date.parse(value):NaN;
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)$/.test(value))return NaN;
+  const time=Date.parse(value);
+  return Number.isFinite(time)&&new Date(time).toISOString().slice(0,19)===value.slice(0,19)?time:NaN;
+}
+function financialPublications(data,id){
+  const failed='<p class="mute">Financial publications could not be loaded.</p>';
+  if(data?.version!==1||!Array.isArray(data.sources)||!Array.isArray(data.records))return failed;
+  const now=Date.now(),day=86400000;
+  const sections=Object.entries(financialIssuers[id]).map(([key,[publisher,path,kind,channel]])=>{
+    const matches=data.sources.filter(s=>s?.id===key);
+    const s=matches[0];
+    const heading='<p><b>'+esc(publisher)+(channel?" · "+channel:"")+'</b><br><span class="mute">';
+    if(matches.length!==1||s.country!==id||s.publisher!==publisher)return heading+'Source unavailable</span></p>';
+    const checked=financialDate(s.checkedAt),success=financialDate(s.lastSuccessAt);
+    const stamp=checked<=now?"Checked "+MenaProv.fmtFull(s.checkedAt):"Check date unavailable";
+    if(!["ok","retained"].includes(s.status)||!(success<=checked&&checked<=now)){
+      return heading+'Source unavailable · '+esc(stamp)+'</span></p>';
+    }
+    if(now-success>day)return heading+'Out of date · Last successful check '+esc(MenaProv.fmtFull(s.lastSuccessAt))+' · '+esc(stamp)+'</span></p>';
+    const state=s.status==="retained"?"Retained · Last successful check "+MenaProv.fmtFull(s.lastSuccessAt)+" · ":"";
+    const info=esc(state+stamp)+'</span></p>';
+    const links=[];
+    for(const r of data.records){
+      if(r?.sourceId!==key||r.country!==id||r.kind!==kind||
+         typeof r.title!=="string"||!r.title.trim())continue;
+      const url=safeUrl(r.url),time=financialDate(r.publishedAt,true);
+      if(!url||!url.startsWith("https://"+path)||!(time<=success))continue;
+      const asOf=r.publishedAt.length===10?Math.floor(now/day)*day:now;
+      if(asOf-time>45*day)continue;
+      const summary=typeof r.summary==="string"?r.summary.trim():"";
+      const label={statistics:key==="tr-data"&&summary?"Statistical release":"Statistical release notice",company:"Company release",release:"Release"}[kind];
+      links.push({time,html:'<li><span class="mute">'+label+' · '+esc(MenaProv.fmtFull(r.publishedAt))+
+        '</span><br><a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(r.title)+' ↗</a>'+
+        (summary?'<br><span class="note">'+esc(summary)+'</span>':'')+'</li>'});
+    }
+    if(!links.length)return heading+info+'<p class="mute">No eligible publications in the past 45 days.</p>';
+    links.sort((a,b)=>b.time-a.time);
+    const render=rows=>'<ul class="tl">'+rows.map(r=>r.html).join("")+'</ul>';
+    return heading+info+render(links.slice(0,3))+(links.length>3?'<details><summary>Show '+(links.length-3)+' more</summary>'+render(links.slice(3))+'</details>':"");
+  }).join("");
+  return sections?'<p class="note">Direct issuer records from the past 45 days. These may postdate the country score.</p>'+sections:failed;
+}
+async function fillFinancialPublications(id){
+  const target=$("financialPublications");
+  if(target?.dataset.country!==id)return;
+  const data=await window.menaSiteJson("data/financial-records.json").catch(()=>null);
+  // Write to the requesting frame only. It may now be in the drawer's Back history.
+  target.innerHTML=financialPublications(data,id);
+}
 function openCountry(id){if(!id)return;const p=profiles[id]||{};
   const quiet=!p.profileNotice&&p.asOf&&!freshWithin(p.assessedAt||p.asOf,8);
   const name=p.name||CNAME[id]||id;const sc=arr(score?.countries).find(x=>x.id===id);const cap=arr(p.capital).length===2?p.capital:CAP[id];
@@ -6014,6 +6077,7 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};
   ${arr(p.whatMoves).length?`<h3 class="sub">What moves it</h3><div class="scroll" tabindex="0" role="region" aria-label="What moves ${esc(name)}"><table class="t stack"><thead><tr><th>Driver</th><th>Channel</th><th>Sensitivity</th><th>Why it matters</th></tr></thead><tbody>${p.whatMoves.map(w=>`<tr><td data-l="Driver"><b>${esc(w.driver)}</b></td><td data-l="Channel">${esc(w.channel)}</td><td data-l="Sensitivity"><span class="sens" style="--c:${RC[SNS[w.sensitivity]||3]}">${esc(w.sensitivity||"")}</span></td><td data-l="Why">${esc(analysisLanguage(w.why))}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${px.length?`<h3 class="sub">Proximity to live conflicts</h3><p class="note" style="margin:0 0 8px">Great-circle distance from the capital to each theatre's reference point (approximate). Bars are longer for closer theatres; colour is the theatre's current level.</p><div class="prox">${px.map(x=>`<div><button class="fn fn-link" data-th="${x.t[0]}">${esc(x.t[1])}</button> ${lvBadge(x.t[0])}<div class="bw"><i style="--c:${RC[x.n]||"var(--mute)"};width:${Math.max(5,100-Math.min(x.km,4000)/40)}%"></i></div></div><div class="num" style="text-align:right">${x.km<50?"inside":x.km.toLocaleString()+" km"}</div><div class="rel">${esc(x.rel||x.t[4].split(/(?<=\.)\s/)[0])}</div>`).join("")}</div>`:""}
   ${sc?`<h3 class="sub">Risk scores <button class="fn fn-link" data-gosc="${esc(id)}">full scorecard →</button></h3>${scoreSummary(sc)}${countryDevelopments(sc)}<div class="scroll" tabindex="0" role="region" aria-label="${esc(name)} risk scores"><table class="t"><thead><tr>${D.map(k=>`<th>${DN[k]||k}</th>`).join("")}</tr></thead><tbody><tr>${D.map(k=>`<td class="hc" style="background:${heatBg(sc[k])};color:${heatInk(sc[k])};text-align:center" title="${esc(sc.why?.[k]||"")}">${esc(sc[k]??"—")}</td>`).join("")}</tr></tbody></table></div>`:`<p class="note">Country assessment unavailable for ${esc(name)}</p>`}
+  ${Object.hasOwn(financialIssuers,id)?`<h3 class="sub">Financial publications</h3><div id="financialPublications" data-country="${esc(id)}"><p class="mute">Loading publications…</p></div>`:""}
   ${(()=>{const ok=v=>v&&!/^n\/?a\b/i.test(String(v).trim());const rows=[...countryIndicators.map(([label,key])=>[label,ec[key]]),["Notes",ec.notes]].filter(r=>ok(r[1]));const cn=[name,CNAME[id]].filter(Boolean);const mkI=arr(mk?.indices).filter(x=>cn.some(n=>String(x.country||"").includes(n))||String(x.country||"")===id);const mkC=MenaObservations.creditEvidence(arr(mk?.credit)).rows.filter(x=>String(x.country||"")===id||cn.some(n=>String(x.country||"").includes(n))).slice(0,6);return (rows.length?`<h3 class="sub">Economy</h3><dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:"")+((mkI.length||mkC.length)?`<h3 class="sub">Markets and credit</h3><ul class="tl">${mkI.map(countryEquity).join("")}${mkC.map(x=>`<li><b>${esc(x.metric||"")}</b> ${esc(x.value||x.note||"")} <span class="mute">${esc(creditDate(x))}</span>${safeUrl(x.url)?` <button class="fn" data-url="${esc(x.url)}" data-title="${esc((x.country||"")+" "+(x.metric||""))}">[src]</button>`:""}</li>`).join("")}</ul>`:"")})()}
   ${arr(p.keyActors).length?`<h3 class="sub">Key actors</h3><div class="scroll" tabindex="0" role="region" aria-label="Key actors in ${esc(name)}"><table class="t stack"><tbody>${p.keyActors.map(a=>`<tr><td data-l="Actor"><b>${esc(a.name)}</b></td><td data-l="Role">${esc(a.role)}</td><td data-l="Stance" class="mute t-body">${esc(a.stance)}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${men.length?`<h3 class="sub">In the scenarios</h3><ul class="tl">${men.slice(0,5).map(m=>`<li><span class="sup" style="--c:${caseC(m.c)}"><i></i>${esc(m.set)} · ${esc(m.c.name)} ${esc(m.c.prob)}%</span> ${esc(m.sent)} <a href="#scenarios?set=${encodeURIComponent(m.sid)}&amp;case=${encodeURIComponent(m.c.id)}">${esc(m.condition)} Impact text · ${esc(MenaProv.fmtFull(m.textAt))} →</a></li>`).join("")}</ul>`:""}
@@ -6026,6 +6090,7 @@ function openCountry(id){if(!id)return;const p=profiles[id]||{};
   openDrawer("Country profile",html,true);
   fillTravelAdvice(id);
   fillCountryWeek(id,name);
+  if(Object.hasOwn(financialIssuers,id))fillFinancialPublications(id);
   const jump=$("profileJump");
   if(!jump)return;
   profileSections().forEach((h,i)=>jump.add(new Option(h.firstChild.textContent.trim(),i)));

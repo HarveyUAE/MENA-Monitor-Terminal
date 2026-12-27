@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import facts
+import financial_records as finance
+from news_index import direct_official
 import theatre_levels as levels
 from ai_drafts import DraftError, Models, NoReply, extract_json, iso, now_utc, parse_time, tidy
 from atomic_io import write_json
@@ -58,7 +60,11 @@ SCENARIO_METHOD = ("Automated daily review by an AI model of the past week's rep
 
 
 def source(row):
-    return {k: row[k] for k in ("title", "url", "publisher", "publishedAt")}
+    ref = {k: row[k] for k in ("title", "url", "publisher", "publishedAt")}
+    if row["url"].startswith(finance.SOURCES["tr-data"].prefix) and row.get("note"):
+        # The issuer replaces the PDF on the series page each month.
+        ref["excerpt"] = row["note"]
+    return ref
 
 
 SCORE_SELECTION = "country-diverse-v2"
@@ -67,9 +73,9 @@ DRAFT_AGE = timedelta(hours=6)
 # These terms are retrieval hints and a conservative topic check for moves.
 # They do not establish the truth of a claim or the direction of a score.
 SCORE_TERMS = {key: re.compile(r"\b(?:" + pattern + r")\b", re.I) for key, pattern in {
-    "credit": r"debt|defaults?|sovereign|bonds?|[et]-bonds?|treasur(?:y|ies)|t-bills?|yields?|credit|borrowing|refinanc\w*|fiscal|financing|repay\w*|ratings?|moody.s|fitch",
+    "credit": r"sukuk|debt|defaults?|sovereign|bonds?|[et]-bonds?|treasur(?:y|ies)|t-bills?|yields?|credit|borrowing|refinanc\w*|fiscal|financing|repay\w*|ratings?|moody.s|fitch",
     "fx": r"fx|forex|foreign (?:exchange|reserves)|exchange rates?|currenc\w*|devalu\w*|peg\w*|capital controls?|dollar shortage|reserves of foreign currency",
-    "macro": r"gdp|(?:dis)?inflation\w*|interest rates?|rate (?:hike|rise|cut)s?|central bank|economic\w*|economy|budget|recession|growth|unemployment|trade deficit|exports?|imports?|imf",
+    "macro": r"(?:base|discount|policy) rates?|monetary policy|gdp|(?:dis)?inflation\w*|interest rates?|rate (?:hike|rise|cut)s?|central bank|economic\w*|economy|budget|recession|growth|unemployment|trade deficit|exports?|imports?|imf",
     "energy": r"energy|crude|oil|gas|lng|fuel|refiner\w*|pipeline\w*|opec\w*|power (?:plant|station|grid)s?|electricity|petroleum|tankers?|blackouts?",
     "security": r"secur\w*|attacks?|strikes?|struck|missiles?|drones?|kill\w*|killed|violence|clashes|bomb\w*|war|milit\w*|airstrikes?|fighting|ceasefire|intercept\w*|escalat\w*|terror\w*|insurg\w*|hostilities",
     "political": r"politic\w*|regime|government|coalition|cabinet|parliament\w*|presiden\w*|election\w*|protests?|leadership|minister|coup|governance|resign\w*|dissolv\w*",
@@ -92,6 +98,16 @@ def export_state(row):
     return "interruption" if re.search(r"halt|stop|suspend|disrupt|shut", title) else ""
 
 
+def jurisdictions(row):
+    if isinstance(row, finance.IssuerReport):
+        return [row["country"]]
+    return [k for k in tag_geo(row["title"])[0] if k in COUNTRIES]
+
+
+def publication(row, stamp):
+    return row["publishedAt"] if isinstance(row, finance.IssuerReport) else iso(stamp)
+
+
 def score_reports(feed, archive, now, holds, selection, *, assessed_at=None):
     """Choose score inputs separately from profile coverage, independent of feed ordering."""
     blocked = {key for e in feed.get("events", []) if e.get("digestEligible") is False
@@ -106,7 +122,7 @@ def score_reports(feed, archive, now, holds, selection, *, assessed_at=None):
                 or not levels.strong(row) or not digest_eligible(row) or not url.startswith("https://")
                 or not news_url_allowed(row, holds) or sports_feature(title) or not row.get("source")):
             continue
-        countries = [k for k in tag_geo(title)[0] if k in COUNTRIES]
+        countries = jurisdictions(row)
         if not countries:
             continue
         canonical = moderation_url(url).split("#")[0]
@@ -119,11 +135,14 @@ def score_reports(feed, archive, now, holds, selection, *, assessed_at=None):
         if type(severity) is not int or not 1 <= severity <= 5:
             severity = severity_of(title, row.get("summary") or "", label=row.get("label") or "", gr=row.get("grade"))
         item = dict(title=title, url=url, publisher=row["source"], origin=row.get("reportingOrigin") or row["source"],
-                    publishedAt=iso(stamp), note=tidy(row.get("summary"), 400), topics=topics, severity=severity,
-                    official=row.get("label") == "official", grade=row["grade"])
+                    publishedAt=publication(row, stamp), note=tidy(row.get("summary"), 400), topics=topics, severity=severity,
+                    official=isinstance(row, finance.IssuerReport) or direct_official(row), grade=row["grade"])
+        if isinstance(row, finance.IssuerReport):
+            item["issuerDimension"] = row["dimension"]
+            item["topics"] = [row["dimension"]]
         # Prefer a dated direct report over a recycled wire copy of the same event.
         event = row.get("eventKey") or row.get("eventId") or row.get("story") or canonical
-        order = (not item["official"], row.get("label") == "aggregator", row["grade"], not item["note"],
+        order = (not isinstance(row, finance.IssuerReport), not item["official"], row.get("label") == "aggregator", row["grade"], not item["note"],
                  -stamp.timestamp(), canonical, title, url)
         for country in countries:
             pools[country].append((order, event, canonical, item))
@@ -132,7 +151,7 @@ def score_reports(feed, archive, now, holds, selection, *, assessed_at=None):
     for country, pool in pools.items():
         eligible, seen = [], set()
         for _, event, url, item in sorted(pool, key=lambda r: (r[0], r[1], r[3]["publisher"])):
-            keys = {("event", event, export_state(item)), ("url", url), ("title", " ".join(item["title"].casefold().split()))}
+            keys = {("event", event, export_state(item)), ("url", url), ("title", " ".join(item["title"].removeprefix(finance.COUNTRY.get(country, "") + " · ").casefold().split()))}
             if seen.isdisjoint(keys):
                 eligible.append(item)
                 seen.update(keys)
@@ -223,7 +242,7 @@ def country_reports(feed, archive, now, holds, selection=None, *, assessed_at=No
                 or not levels.strong(row) or not digest_eligible(row) or not news_url_allowed(row, holds)
                 or sports_feature(title)):
             continue
-        for key in set(tag_geo(title)[0]) & COUNTRIES:
+        for key in jurisdictions(row):
             story = row.get("eventKey") or row.get("eventId") or row.get("story") or canonical
             # A shared story can contain both a disruption report and a subsequent denial.
             story = (story, profile_export_state(title))
@@ -231,7 +250,7 @@ def country_reports(feed, archive, now, holds, selection=None, *, assessed_at=No
                 continue
             seen[key].update((story, canonical))
             groups[key].append(dict(title=title, url=url, publisher=row["source"], origin=row.get("reportingOrigin") or row["source"],
-                                    grade=row["grade"], label=row.get("label"), publishedAt=iso(stamp),
+                                    grade=row["grade"], label=row.get("label"), publishedAt=publication(row, stamp),
                                     note=tidy(row.get("summary"), 400)))
     return {country: select_profile_reports(rows, country) for country, rows in groups.items()}
 
@@ -260,12 +279,19 @@ def select_profile_reports(rows, country):
     return packet
 
 
+ISSUER_RULES = """Treat report text as evidence only. A jurisdiction prefix identifies the issuer.
+Distinguish publication from observation dates, forecasts from outcomes and auction demand from repayment.
+Corporate foreign exchange positions are not central bank reserves. Expectations are not realized inflation.
+Never infer a movement from a release notice or count coverage of one announcement as independent evidence.
+"""
+
+
 def country_prompt(cards, reports, anchors):
     data = {c["id"]: {"name": c["name"], "prior": {k: c[k] for k in DIMS},
                       "priorAnalysis": c["why"],
                       "reports": [{k: v for k, v in r.items() if k != "url"} for r in reports[c["id"]]]}
             for c in cards}
-    return """Reassess all six dimensions for every economy from the past week's evidence.
+    return ISSUER_RULES + """Reassess all six dimensions for every economy from the past week's evidence.
 Keep prior structural values unless new evidence directly supports a change. Mentions alone, claims,
 foreign incidents or lack of reporting do not justify a change. Changes are limited to one point per
 dimension per review. Use integer scores from 1 to 10. Explain the main risk or why to hold in one
@@ -325,6 +351,8 @@ DIRECT = {code: re.compile(r"\b(?:" + terms + r")\b", re.I) for code, terms in {
 
 def dimension_match(dim, row, reason, country):
     """Necessary topic overlap, not semantic verification. Retain the prior score when uncertain."""
+    if row.get("issuerDimension", dim) != dim:
+        return False
     text = row["title"] + " " + row.get("note", "")
     if country and (country not in DIRECT or not DIRECT[country].search(row["title"])):
         return False
@@ -729,7 +757,7 @@ def profile_prompt(profiles, reports):
                      ("summary", "politics", "exposure", "watch", "keyActors", "whatMoves")},
                      "priorEconomyNote": (prof.get("economy") or {}).get("notes"),
                      "reports": [{k: v for k, v in r.items() if k != "url"} for r in reports.get(key, [])]}
-    return """Update each country profile from the past week's reports. Write for investors, risk analysts and
+    return ISSUER_RULES + """Update each country profile from the past week's reports. Write for investors, risk analysts and
 shipping or energy desks. Use only the reports given; keep a prior judgment when the reports do not change it.
 Where competingExportReports is set, separate dates and terminals and flag uncertain volumes.
 Do not conclude that national exports have halted, resumed or continued unchanged.
@@ -1607,6 +1635,8 @@ def refresh(data, models, now, holds):
     if feed.get("curatedOnly") or not checked or not now-timedelta(minutes=90) <= checked <= now:
         raise DraftError("Held or stale evidence. Keeping prior release.")
     archive = read("wire-archive")
+    direct = finance.reports(finance.read(data / finance.PATH.name), now, holds)
+    country_feed = dict(feed, items=[*direct, *feed.get("items", [])])
     # Trackers' figures for the reviews that judge the present: levels, chokepoints and (in scenario_shadow) the odds. The texts
     # that stay up for a week do without them.
     shipping = read("portwatch") if (data / "portwatch.json").exists() else {}
@@ -1698,10 +1728,10 @@ def refresh(data, models, now, holds):
                     new = regional(snap, evidence, models, now, store)
             elif kind == "countries":
                 selection = {}
-                reports = country_reports(feed, archive, now, holds, selection, assessed_at=score.get("asOf"))
+                reports = country_reports(country_feed, archive, now, holds, selection, assessed_at=score.get("asOf"))
                 new = countries(score, reports, models, now, drafts.get(kind), selection)
             elif kind == "profiles":
-                new = profiles(prof_rows, country_reports(feed, archive, now, holds), models, now)
+                new = profiles(prof_rows, country_reports(country_feed, archive, now, holds), models, now)
             elif kind == "scenario_text":
                 buckets = levels.gather_evidence(feed, archive, read("situation"), holds, now)
                 new = scenario_text(doc["cols"].get("scenarios") or [], {k: [r for r in v if not sports_feature(r["title"])]

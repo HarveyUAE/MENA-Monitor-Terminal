@@ -838,7 +838,7 @@ class WireIntelligence(unittest.TestCase):
         self.assertEqual(F.evidence_of([partisan], partisan, 1)["status"], "claimed")
         claim = dict(lead, title="Houthis claim missile hit tanker off Fujairah")
         self.assertEqual(F.evidence_of([claim, lead], claim, 2)["status"], "claimed")
-        official = dict(lead, label="official")
+        official = dict(lead, label="official", source="UKMTO", url="https://www.ukmto.org/notice")
         self.assertTrue(F.evidence_of([official], official, 1)["official"])
 
     def test_a_serious_north_african_story_leads_a_quiet_gulf_day(self):

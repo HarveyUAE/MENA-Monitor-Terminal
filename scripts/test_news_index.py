@@ -48,7 +48,7 @@ class Milestones(unittest.TestCase):
 
     def test_first_confirmation_official_and_correction(self):
         rows = [row("Tanker sinks off Djibouti", "gCaptain", 0), row("Tanker down in Gulf of Aden", "gCaptain", 5),
-                row("Lloyd's List: tanker sunk", "Lloyds List", 10), row("UKMTO notice 229", "UKMTO", 20, label="official"),
+                row("Lloyd's List: tanker sunk", "Lloyds List", 10), row("UKMTO notice 229", "UKMTO", 20, label="official", url="https://www.ukmto.org/notice"),
                 row("Correction: tanker was Saudi-linked, not Greek", "Reuters", 30)]
         self.assertEqual([k for k, _ in self.kinds(rows)], ["first", "update", "confirmation", "official", "correction"])
 
@@ -67,7 +67,7 @@ class Milestones(unittest.TestCase):
 
     def test_timeline_keeps_milestones_even_when_the_collector_trimmed_them(self):
         rows = [row("Tanker sinks off Djibouti", "gCaptain", 0), row("Update on tanker", "gCaptain", 5),
-                row("Later update", "gCaptain", 15), row("Official notice", "UKMTO", 25, label="official"),
+                row("Later update", "gCaptain", 15), row("Official notice", "UKMTO", 25, label="official", url="https://www.ukmto.org/notice"),
                 row("Newest update", "gCaptain", 35)]
         event = event_for(rows)   # its stored timeline holds only the first two reports
         timeline = N.milestone_timeline(event, rows)
@@ -118,10 +118,10 @@ class PrimaryRecords(unittest.TestCase):
         self.assertEqual(len(curated), 3)
         report = next(iter(curated))
         rows = [row("Senate vote", "Stripes", 0, url=report + "?utm_source=x"), row("OFAC notice", "OFAC", 5, label="official",
-                                                                                      url="https://ofac.example/notice")]
+                                                                                      url="https://ofac.treasury.gov/notice")]
         records = N.primary_records(rows)
         self.assertEqual(records[0], curated[report])
-        self.assertEqual(records[1], {"label": "Official record · OFAC", "url": "https://ofac.example/notice"})
+        self.assertEqual(records[1], {"label": "Official record · OFAC", "url": "https://ofac.treasury.gov/notice"})
         self.assertEqual(N.primary_records([row("Plain report", "Reuters", 0)]), [])
 
 

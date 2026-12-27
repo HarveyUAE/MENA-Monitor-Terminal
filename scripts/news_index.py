@@ -218,7 +218,7 @@ def milestones(members, headline=""):
             other = len(independent_sources(eligible)) >= 2
         if i == start:
             kind = "first"
-        elif m.get("label") == "official" and not official_done:
+        elif direct_official(m) and not official_done:
             kind, delta = "official", label
         elif CORRECTION.search(m.get("title") or ""):
             kind, delta = "correction", label
@@ -228,7 +228,7 @@ def milestones(members, headline=""):
             kind, delta = "confirmation", label
         elif step:
             kind, delta = "development", label
-        official_done = official_done or m.get("label") == "official"
+        official_done = official_done or direct_official(m)
         confirmed_done = confirmed_done or other
         marks[m["url"]] = (kind, delta)
     return marks
@@ -326,6 +326,19 @@ def curated_records():
     return out
 
 
+OFFICIAL_HOSTS = {
+    "U.S. Department of the Treasury": "home.treasury.gov", "Treasury": "home.treasury.gov",
+    "IMF": "www.imf.org", "OFAC": "ofac.treasury.gov", "OFSI": "www.gov.uk",
+    "U.S. Department of State": "www.state.gov", "U.S. Central Command": "www.centcom.mil",
+    "UKMTO": "www.ukmto.org", "EIA": "www.eia.gov", "UN Press": "press.un.org", "UN News": "news.un.org",
+}
+
+
+def direct_official(row):
+    host = OFFICIAL_HOSTS.get(row.get("source"))
+    return bool(host and row.get("label") == "official" and (row.get("url") or "").startswith(f"https://{host}/"))
+
+
 def primary_records(members):
     """Official records an event rests on: curated report->record pairs, and reports from official sources."""
     curated, found = curated_records(), {}
@@ -333,7 +346,7 @@ def primary_records(members):
         record = curated.get(canonical(m.get("url")))
         if record:
             found.setdefault(record["url"], record)
-        elif m.get("label") == "official" and m.get("url", "").startswith("https://"):
+        elif direct_official(m):
             found.setdefault(m["url"], {"label": f"Official record · {str(m.get('source') or '').replace(GN, '')}", "url": m["url"]})
     return list(found.values())
 
