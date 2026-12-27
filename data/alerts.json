@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-27T03:01:14Z",
+ "generated": "2026-12-27T03:16:07Z",
  "alerts": [
+  {
+   "key": "a712c5c6c2",
+   "eventId": "a712c5c6c2",
+   "title": "Israeli military claims 'militant' killed in strike in southern Syria",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israeli military",
+    "independentCount": 0,
+    "sourceScope": "Partisan media only",
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T03:00:19Z",
+   "updated": "2026-12-27T03:00:19Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-military-claims-militant-killed-strike-southern-syria"
+  },
+  {
+   "key": "00bf9c490d",
+   "eventId": "00bf9c490d",
+   "title": "Israel targets Hezbollah military commander in air strike south of Beirut",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "IR",
+    "QA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 22,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The National"
+    ],
+    "outlets": 24,
+    "origins": 2,
+    "independentCount": 19,
+    "label": "Corroborated by 19 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-26T19:27:58Z",
+   "updated": "2026-12-27T02:57:00Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
+  },
   {
    "key": "cf11122996",
    "eventId": "cf11122996",
@@ -125,39 +190,6 @@
    "first": "2026-12-27T01:37:04Z",
    "updated": "2026-12-27T01:52:53Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/clashes-erupt-at-anti-government-protests-in-israel?traffic_source=rss"
-  },
-  {
-   "key": "00bf9c490d",
-   "eventId": "00bf9c490d",
-   "title": "Israel targets Hezbollah military commander in air strike south of Beirut",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL",
-    "QA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 21,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "BBC News",
-     "The National"
-    ],
-    "outlets": 23,
-    "origins": 2,
-    "independentCount": 18,
-    "label": "Corroborated by 18 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-26T19:27:58Z",
-   "updated": "2026-12-27T01:27:00Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/26/israel-targets-hezbollah-military-commander-in-air-strike-south-of-beirut/"
   },
   {
    "key": "855ffc7382",
@@ -386,42 +418,42 @@
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-26/ty-article/.premium/idf-targets-hezbollahs-military-chief-deep-inside-lebanon/000001a2-b3ef-dcd0-adbf-bffff49c0000"
   },
   {
-   "key": "716a246761",
+   "key": "b81a60de74",
    "eventId": "0c5d323891",
-   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
-   "theatre": "iraq",
+   "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "KW",
     "IQ",
     "IR",
-    "US",
     "AE",
-    "BH"
+    "BH",
+    "JO"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 9,
+    "status": "claimed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
+     "IraqiNews",
+     "Yemen Online"
     ],
-    "outlets": 9,
-    "origins": 1,
+    "outlets": 5,
+    "origins": 0,
     "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 9,
+    "independentCount": 5,
     "reactions": 9,
-    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
-   "reason": "severity",
+   "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-25T20:28:00Z",
+   "first": "2026-12-25T21:18:02Z",
    "updated": "2026-12-26T19:34:25Z",
-   "url": "https://www.jpost.com/middle-east/article-919377"
+   "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
   },
   {
    "key": "bcc6f90e18",
@@ -651,8 +683,8 @@
    "tag": "Conflict",
    "countries": [
     "YE",
-    "IR",
-    "SA"
+    "SA",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
@@ -929,40 +961,6 @@
    "first": "2026-12-26T13:04:52Z",
    "updated": "2026-12-26T13:04:52Z",
    "url": "https://www.middleeasteye.net/news/israel-braces-more-anti-arab-violence-netanyahu-rallies-supporters"
-  },
-  {
-   "key": "de3314afdc",
-   "eventId": "de3314afdc",
-   "title": "Middle East war: From Kuwait drone attacks to Hormuz tensions, the latest updates for UAE residents",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "IQ",
-    "IR",
-    "KW",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T05:52:57Z",
-   "updated": "2026-12-26T05:52:57Z",
-   "url": "https://gulfnews.com/world/mena/middle-east-war-from-kuwait-drone-attacks-to-hormuz-tensions-the-latest-updates-for-uae-residents-1.500796502"
   }
  ]
 }
