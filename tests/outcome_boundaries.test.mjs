@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import clusters from "../wire-clusters.js";
 
 const groups=[
-  ["Hezbollah confirms death of military chief in Israeli strike","Israel kills Hezbollah commander near Beirut"],
+  ["Hezbollah confirms death of military chief in Israeli strike","Israel kills Hezbollah commander near Beirut",
+     "Israeli airstrikes kill Hezbollah commander",
+     "3 dead in strike that killed Hezbollah commander as Israel hits the Bekaa"],
   ["Hezbollah supporters suspend airport blockade after Israel kills commander",
    "Following flight suspensions, Hezbollah announces end to blockade of Beirut airport road",
    "Hezbollah suspends airport blockade, confirms Israel killed top commander"],
@@ -11,7 +13,17 @@ const groups=[
    "Lebanese airline cancels more than 30 flights due to Hezbollah sit-in"],
   ["Beirut airport resumes flights after Hezbollah supporters end road blockade",
    "Beirut airport resumes operations after protests force dozens of flight cancellations",
-   "Beirut airport reopens after Hezbollah blockade"]
+   "Beirut airport reopens after Hezbollah blockade"],
+    ["Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
+     "Israel carried out a series of airstrikes in Lebanon a day after killing a commander near Beirut.",
+     "Israeli strikes on Hezbollah targets in the Beqaa Valley in eastern Lebanon",
+     "May 12 (Reuters) - Israel carried out a series of airstrikes in Lebanon",
+     "Israel launches a wave of attacks that could trigger retaliation",
+     "Israel pounds Lebanon’s Bekaa after killing top Hezbollah commander",
+     "Israel strikes Bekaa Valley day after killing Hezbollah commander"],
+    ["Israeli military says it will strike Hezbollah in Bekaa after killing group's commander",
+     "Israel may launch a wave of attacks in Lebanon",
+     "Israel threatens fresh airstrikes after killing a commander"],
 ];
 
 test("summary checks compare the main outcome, including the originating report title",()=>{

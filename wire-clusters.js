@@ -63,6 +63,14 @@
     const resumed=/\b(?:resum\w*|reopen\w*|restart\w*|restor\w*)\b/.test(lead);
     const halted=/\b(?:suspend\w*|suspensions?|halt\w*|cancel\w*|grounded|delays?|delayed)\b/.test(lead);
     if((flights||/\bairports?\b/.test(intro)&&/\b(?:operations|reopen\w*)\b/.test(lead)) && (resumed||halted))return ["flights",resumed&&halted?"":resumed?"resumed":"disrupted"];
+    const wave=/\b(?:(?:wave|series|barrage) of|fresh|renewed) (?:air[ -]?)?(?:strikes|attacks|raids)\b/.exec(lead);
+    const strike=/\b(?:(?:air[ -]?)?strikes?|struck|pounds?|pounded|bombs|bombed|hits|attacks)\b/.exec(lead);
+    if(wave || strike && (/\b(?:air[ -]?)?strikes on (?:\w+ ){0,3}targets\b/.test(lead) ||
+        /\b(?:after|following)\b[^.!?]{0,100}\b(?:kill\w*|death|assassinat\w*)\b[^.!?]{0,80}\b(?:commander|military chief)\b/.test(intro))){
+      const action=wave||strike;
+      const planned=/\b(?:(?:will|could|may|plans? to|prepares? to|set to|vows? to) (?:soon |also )?(?:launch|carry out|conduct|strike|hit|attack|pound|bomb|begin|start|target)|threatens?|warns? of)\b/.test(lead.slice(0,action.index+action[0].length));
+      return ["offensive",planned?"planned":"reported"];
+    }
     return ["",""];
   }
   function outcomeConflict(left,right,read=namedOutcome){
