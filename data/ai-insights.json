@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T12:30:38Z",
- "expiresAt": "2026-12-27T15:30:38Z",
+ "generatedAt": "2026-12-27T14:30:41Z",
+ "expiresAt": "2026-12-27T17:30:41Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Hezbollah killing draws Iranian condemnation",
+   "headline": "Gulf security signals could raise uncertainty for commercial passage",
    "what": {
-    "text": "In reports published 27 Dec, The Defense Post said Hezbollah confirmed its military chief was killed in an Israeli strike near Beirut; The Times of Israel said Iran condemned the killing.",
+    "text": "On 27 Dec, Mehr News reported an Iranian naval warning against unauthorized passage in Hormuz; IraqiNews reported new Iraqi naval and air-defence commanders amid a heightened security alert.",
     "refs": [
      0,
      1
     ]
    },
    "why": {
-    "text": "If the killing prompts retaliation or further action, Iran’s response could add to regional security tensions; the reports do not establish that retaliation is planned.",
+    "text": "If the warnings and appointments reflect a more cautious Gulf security posture, commercial operators could face greater uncertainty around passage and incident response; neither report says traffic has been disrupted.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Further public statements or claimed actions by Hezbollah, Israel or Iran would test whether condemnation translates into escalation; no next step is reported as scheduled.",
+    "text": "Watch for a further Hormuz passage notice or an Iraqi naval or air-defence update; either would show whether the reported posture is being reinforced.",
     "refs": [
      0,
      1
@@ -29,54 +29,52 @@
    }
   },
   "markets": {
-   "headline": "Hormuz disruption and Suez fees raise shipping-cost exposure",
+   "headline": "Reported Suez surcharge increase could add to crude-shipping costs",
    "what": {
-    "text": "Kurdistan24 reports Iraq’s oil-marketing policy amid a Hormuz closure, with buyers bearing added transport and insurance costs; Ahram reports a 10% Suez crude-tanker surcharge rise from March 2027.",
+    "text": "Ahram Online reports that Egypt will raise crude oil tanker surcharges on the Suez Canal by 10% from March 2027.",
     "refs": [
-     3,
-     2
+     3
     ]
    },
    "why": {
-    "text": "If those costs persist, oil buyers could face higher delivered-shipping expenses and may weigh cargo routes or terms differently; the reports do not quantify the wider effect.",
+    "text": "If operators reassess routes after the IRGC Navy's reported tanker explosions near Hormuz, the reported Suez increase could add to crude-shipping costs; IRNA attributes the account to the navy.",
     "refs": [
      3,
      2
     ]
    },
    "watch": {
-    "text": "Watch for further Iraqi cargo-marketing terms and a Suez tariff notice or update confirming the surcharge’s implementation; neither is reported as a scheduled release.",
+    "text": "Watch for a published Suez surcharge schedule clarifying scope and effective terms; that would test whether the reported increase applies as described.",
     "refs": [
-     3,
-     2
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa1FudmZIZGhtclFsQlVLanRrR0NiRkROVlZ1eGhVZFVrcF9EOWxYbGFkQmFWd1cxb0hDTHVPOS1nWV9GQWFQWmVPS1dJNkNSNUx6ZXozWDBnaU5BUkZ2ZEVCbmdDQm5rOEJ6M0s2bUROZFotUGt2X1pvRzNyVnlLN1ZXSFB4LUROOUlpRExkc1NVX0NaeWh0SFptQS1RVFNvTEJfWG01Z2oxQ0pGUTNsY0lHOTRTQXFE?oc=5",
-   "title": "Hezbollah Confirms Its Military Chief Was Killed in Israeli Strike Near Beirut",
-   "publisher": "The Defense Post (via Google News)",
-   "publishedAt": "2026-12-27T12:09:02Z"
+   "url": "https://en.mehrnews.com/news/250404/Admiral-Bemani-warns-against-unauthorized-passage-in-Hormuz",
+   "title": "Admiral Bemani warns against unauthorized passage in Hormuz",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-27T14:21:58Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlRqS0xnUWRxeklvNlNhNmxHNjREQlpOODRMNi1Fb2JZTU5PdDhYWEQ3UU1yTGktSGpXT2JjSmxOVVhsVVV6T29nTy1kLTRYZWN4S25qNjJYOWViTlVZU3ZHcVZqNmdWMXZMU1AwazhPYV94ZnJFWFNTbmpod3pORVVJczFaWEhEa2ZfZFF3Nmk1NHpTME5UdmkzVkRHS3VteGRmOEszWGxIQ21wcVMwSzNqRFIyZw?oc=5",
-   "title": "Iran condemns Israel’s killing of Hezbollah commander as ‘terrorist act’",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-27T12:00:03Z"
+   "url": "https://www.iraqinews.com/iraq-war/iraq-appoints-new-naval-and-air-defense-commanders-amid-heightened-security-alert/",
+   "title": "Iraq appoints new naval and air defense commanders amid heightened security alert",
+   "publisher": "IraqiNews",
+   "publishedAt": "2026-12-27T14:21:28Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait",
+   "title": "IRGC Navy reports explosions aboard two oil tankers near Strait of Hormuz",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-27T13:32:08Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORE1zb2g2WmV2ZEl0Z2FaUjRXeTdLM3NyaGh1TDFVdzc1bGxXMTNnV0lqYzFXZkE2Zl9yRjRhdkFFTTFDZHdkdWJEOWY2NGZPcHFvZldDVzlwenBlcHU0WDJDUWdIZUxFYy1CRWhtUkZyeUJMN2JNbmVlNUlvOU1XaGEtQmZwRVpUT3NPZmJUVUJqdGRhTVozMzhKdGc1dXlSLVBKYkZwYXByVGQzbFZrRVd3?oc=5",
    "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
    "publisher": "Ahram Online (via Google News)",
    "publishedAt": "2026-12-27T11:15:00Z"
-  },
-  {
-   "url": "https://www.kurdistan24.net/en/story/963141/iraq-adopts-new-oil-marketing-policy-amid-hormuz-closure",
-   "title": "Iraq Adopts New Oil Marketing Policy Amid Hormuz Closure",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-27T11:06:46Z"
   }
  ]
 }
