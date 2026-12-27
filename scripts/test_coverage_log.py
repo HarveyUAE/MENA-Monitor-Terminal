@@ -76,3 +76,47 @@ def test_history_anchors_archive_and_keeps_differences_separate():
     assert not story_history(feed,archive,now,{b["url"]})
     assert not story_history(feed,dict(archive,curatedOnly=True),now,set())
     assert not story_history(feed,dict(archive,moderationRevision="other"),now,set())
+
+
+def test_display_cap_and_rank_churn_do_not_change_current_membership():
+    from coverage_log import source_scores, story_history
+    from datetime import datetime, timezone
+
+    def snapshot(day, previous, *, show_last=False, has_last=True, ranked=True):
+        rows = [dict(url=f"https://example.org/{i}", sourceId=str(i), sourceVersion="v1",
+                     eventId="stable", eventKey="current", source="Reuters",
+                     title="Iran foreign minister visits Libya for first time in 15 years",
+                     t="2026-12-13T01:00:00Z") for i in range(20)]
+        if has_last:
+            rows.append(dict(rows[0], sourceId="tail", source="BBC News", t="2026-12-13T05:00:00Z",
+                             title="Iran foreign minister visits Libya after 17 years",
+                             url="https://example.org/tail"))
+        shown = rows[-20:] if show_last else rows[:20]
+        event = dict(eventId="stable", key="current", title=rows[0]["title"], items=[r["url"] for r in shown])
+        # Prior stable IDs can survive on rows in a different current cluster.
+        rows.append(dict(rows[0], sourceId="other", source="Financial Times", eventKey="other",
+                         url="https://example.org/other"))
+        feed = dict(items=rows, events=[event] if ranked else [], checkedAt=f"2026-12-{day}T12:00:00Z",
+                    coverage={"servedStale": False})
+        feed["publisherCoverage"] = coverage_log(feed, previous)
+        return feed
+
+    initial = snapshot(13, {})
+    assert initial["events"][0]["publisherCoverage"]["label"] == LABELS[0]
+    scores = source_scores(initial)
+    assert scores["tail"]["families"] == scores["0"]["families"] == 2
+    assert scores["other"]["families"] == 1
+    now = datetime(2026, 12, 13, 12, tzinfo=timezone.utc)
+    history = story_history(initial, {"version": 1}, now, set())
+    assert history["stable"]["reports"][-1] == {"sourceId": "tail", "years": "17"}
+    assert not story_history(initial, {"version": 1}, now, {"https://example.org/tail"})
+
+    # Simulate a collector that had classified only the first 20 publisher rows.
+    initial["publisherCoverage"]["last"]["stable"]["label"] = LABELS[1]
+    initial["publisherCoverage"].pop("fullMembership", None)
+    shifted = snapshot(14, initial, show_last=True)
+    absent = snapshot(15, shifted, ranked=False)
+    restored = snapshot(16, absent)
+    assert not restored["publisherCoverage"]["changes"]
+    removed = snapshot(17, restored, has_last=False)
+    assert [x["to"] for x in removed["publisherCoverage"]["changes"]] == [LABELS[1]]

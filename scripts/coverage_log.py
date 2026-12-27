@@ -1,6 +1,6 @@
 """Record changes in publisher breadth separately from claim verification."""
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from digest_quality import independent_sources, family, conflict, digest_eligible
 from news_evidence import terms
@@ -44,6 +44,28 @@ def comparison(reports, families):
     return []
 
 
+def event_members(feed):
+    """Join the current wire by cluster key. eventId survives regrouping and is not membership."""
+    groups, legacy = defaultdict(list), {}
+    for row in feed.get("items", []):
+        if not row.get("url"):
+            continue
+        if row.get("eventKey"):
+            groups[row["eventKey"]].append(row)
+        else:
+            legacy[row["url"]] = row
+    for event in feed.get("events", []):
+        # Only unkeyed legacy reports need the display list as a fallback.
+        rows = list(groups.get(event.get("key"), ()))
+        rows.extend(legacy[url] for url in event.get("items", []) if url in legacy)
+        eid = event.get("eventId")
+        yield event, [r for r in rows if not eid or not r.get("eventId") or r["eventId"] == eid]
+
+
+def breadth(reports):
+    return classify(sorted(reports, key=lambda x: (x.get("grade") or "Z", x["url"])))
+
+
 def coverage_log(feed, previous):
     at = feed["checkedAt"]
     cutoff = (datetime.fromisoformat(at.replace("Z", "+00:00")) - timedelta(days=7)).isoformat().replace("+00:00", "Z")
@@ -52,14 +74,18 @@ def coverage_log(feed, previous):
         old = {}
     changes = [x for x in old.get("changes", []) if cutoff <= x["at"] <= at]
     last = {k: v for k, v in old.get("last", {}).items() if cutoff <= v["at"] <= at}
-    rows = {x["url"]: x for x in feed["items"] if x.get("url")}
+    # Rebase older capped snapshots once so upgrading alone is not a change in reporting.
+    if last and not old.get("fullMembership"):
+        for event, reports in event_members(previous):
+            key = event.get("eventId")
+            if (key in last and last[key]["at"] == previous.get("checkedAt")
+                    and len(reports) > len(event.get("items", []))):
+                last[key] = dict(last[key], label=breadth(reports)["label"])
     counts = Counter()
     stale = feed["coverage"]["servedStale"]
-    for event in feed["events"]:
+    for event, reports in event_members(feed):
         key = event.get("eventId")
-        reports = [rows[u] for u in event.get("items", []) if u in rows]
-        reports.sort(key=lambda x: (x.get("grade") or "Z", x["url"]))
-        event["publisherCoverage"] = result = classify(reports)
+        event["publisherCoverage"] = result = breadth(reports)
         if result["label"] == LABELS[0]:
             result["comparison"] = comparison(reports, result["families"])
         label = result["label"]
@@ -71,7 +97,7 @@ def coverage_log(feed, previous):
             changes.insert(0, {"at": at, "eventId": key, "from": before, "to": label})
         last[key] = {"at": at, "label": label}
     return {"asOf": old.get("asOf") if stale else at, "counts": {k: counts[k] for k in LABELS},
-            "changes": changes, "last": last}
+            "changes": changes, "last": last, "fullMembership": True}
 
 
 # Exact publisher matches in World Monitor's public RSS tier and provenance
@@ -98,17 +124,19 @@ def credibility(tier, risk, families):
 
 def source_scores(feed):
     scores = {}
-    events = {e["eventId"]: e for e in feed["events"] if e.get("eventId")}
+    counts = {}
+    for event, reports in event_members(feed):
+        if event.get("eventId"):
+            count = max(1, len(event["publisherCoverage"]["families"]))
+            for row in reports:
+                counts[row.get("sourceId")] = count
     for row in feed["items"]:
         key = row.get("sourceId")
         name = (row.get("source") or "").removesuffix(" (via Google News)")
         profile = PROFILES.get(ALIASES.get(name, name))
         if not key or not profile:
             continue
-        event = events.get(row.get("eventId"))
-        count = 1
-        if event and row.get("url") in event.get("items", []):
-            count = max(1, len(event["publisherCoverage"]["families"]))
+        count = counts.get(key, 1)
         tier, risk = profile
         scores[key] = dict(score=credibility(tier, risk, count), tier=tier, risk=risk, families=count)
     return scores
@@ -119,7 +147,6 @@ def story_history(feed, archive, now, holds):
     from fetch_feeds import canonical_url, to_utc, title_key, news_url_allowed
     from fetch_feeds import GENERIC_TOKENS, INCIDENT_COMMON
     from news_evidence import alignment_terms
-    from collections import defaultdict
 
     if (holds or feed.get("curatedOnly") or archive.get("curatedOnly") or archive.get("version") != 1
             or archive.get("moderationRevision", "") != feed.get("moderationRevision", "")):
@@ -134,12 +161,11 @@ def story_history(feed, archive, now, holds):
     # Numbers are compared only for a specific reporting interval. A different
     # interval may reflect different definitions, dates or sources.
     interval = re.compile(r"\b(?:visit\w*|first time)\b.{0,50}?\b(?:in|after|for) (\d{1,3}) years\b", re.I)
-    for event in feed["events"]:
+    for event, members in event_members(feed):
         eid = event.get("eventId")
         if not eid or not event.get("digestEligible", True):
             continue
-        current = [live.get(canonical_url(u)) for u in event["items"]]
-        current = [x for x in current if x and x.get("eventId") == eid]
+        current = [x for x in members if x.get("eventId") == eid and x.get("sourceId")]
         if not current:
             continue
         anchor = alignment_terms(event["title"])

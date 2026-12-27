@@ -283,6 +283,7 @@
       const repeats = title && byHeadline.get(title);
       const pair = items.map(item => conversation(item, names)).find(Boolean);
       let group = event && byEvent.get(event);
+      if (group && wire?.reportConflict?.(lead.title, (group.first.lead || reports(group.first)[0]).title)) group = null;
       if (!group && repeats) group = repeats.find(g => wire.sameHeadline(lead, g.first.lead || reports(g.first)[0]));
       const prior = pair && contacts.get(pair);
       if (!group && prior && stamp && Math.abs(prior.stamp - stamp) <= 6 * 3600e3) group = prior;
@@ -330,7 +331,7 @@
     return names;
   }
   function conflictingLeads(a,b) {
-    if (window.MenaWireClusters?.locationConflict?.(a.title,b.title)) return true;
+    if (window.MenaWireClusters?.reportConflict?.(a.title,b.title)) return true;
     const role = /\b(?:military (?:chief|commander)|chief of staff)\b/i;
     if (!role.test(a.title) || !role.test(b.title)) return false;
     // Similarity is especially high for a denial quoting the original headline.

@@ -95,7 +95,7 @@
       save(order);
       stored = saveCopies(Object.fromEntries(copies)) !== false;
     };
-    const keysOf = x => [x.savedKey, idOf(x), x.url].filter(Boolean);
+    const keysOf = x => x.savedKey ? [x.savedKey] : [idOf(x), x.url].filter(Boolean);
     const has = x => { ensure(); return !!x && keysOf(x).some(k => order.includes(k)); };
 
     function copyOf(story, id, at, before) {
@@ -106,8 +106,11 @@
         return id ? { ...row, eventId: id } : row;
       });
       const s = story.summary;
+      const previous = before?.summary, original = rows.find(row=>row.url===previous?.url);
+      const unchanged = before?.items[0].url===items[0].url && original &&
+        !original.correction && !original.updateRemovedAt && before.items.some(row=>row.url===original.url && row.title===original.title);
       const summary = s ? { text: s.text, publisher: s.publisher, url: s.url, ...(s.t ? { t: s.t } : {}) }
-        : before?.items[0].url === items[0].url ? before.summary : null;
+        : unchanged ? previous : null;
       return { ...(at ? { at } : {}), total: rows.length, items, ...(summary ? { summary } : {}) };
     }
 
@@ -164,10 +167,17 @@
         const copy = copies.get(key), leadUrl = copy?.items[0].url;
         const sameLead = byUrl.get(leadUrl), alias = resolve(key);
         // Two places can share one eventId; the copy's own lead says which of them was saved.
-        const story = (sameLead && idOf(sameLead.lead) === key && sameLead) || byId.get(key) || byUrl.get(key) || (alias && byId.get(alias)) || sameLead;
+        // A split follows the exact saved report even when the old ID
+        // stayed on another child. A recycled URL alone cannot move a save.
+        const exact = sameLead?.items.some(x=>x.url===leadUrl && x.title===copy.items[0].title);
+        const story = (exact && sameLead) || byId.get(key) || (!copy && byUrl.get(key)) || (alias && byId.get(alias));
         const id = story ? idOf(story.lead) : "";
         // Without an eventId a story is matched by URL, so the key has to be one of its URLs.
-        const now = !story ? key : id || (story.items.some(x => x.url === key) ? key : story.lead.url || key);
+        // Keep detached copies addressable even when the publisher reuses
+        // the original URL. Local keys must never resolve against live reports.
+        const detached = !story && sameLead && copy && !exact;
+        const local = detached ? "copy-" + hash(leadUrl + "|" + copy.items[0].title).slice(1) : key;
+        const now = !story ? local : id || (story.items.some(x => x.url === key) ? key : story.lead.url || key);
         if (story) live.add(now);
         if (next.includes(now)) continue;
         next.push(now);

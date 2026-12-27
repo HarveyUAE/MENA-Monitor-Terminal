@@ -1097,7 +1097,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=953fc9aa" as="script">
-<link rel="preload" href="events.js?v=56a83ea5" as="script">
+<link rel="preload" href="events.js?v=f6c4a8da" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=cfd48931" as="script">
 <link rel="preload" href="exposure.js?v=155121c4" as="script">
@@ -1105,20 +1105,20 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
 <link rel="preload" href="news-evidence.js?v=02c6ad5d" as="script">
 <link rel="preload" href="news-index.js?v=57246b97" as="script">
-<link rel="preload" href="story-summary.js?v=29ae84b1" as="script">
-<link rel="preload" href="wire-clusters.js?v=5cd93572" as="script">
-<link rel="preload" href="story-model.js?v=7ce6e083" as="script">
+<link rel="preload" href="story-summary.js?v=ee088380" as="script">
+<link rel="preload" href="wire-clusters.js?v=78c8e69f" as="script">
+<link rel="preload" href="story-model.js?v=9aa7f08d" as="script">
 <link rel="preload" href="site-data.js?v=0ad8f313" as="script">
 <link rel="preload" href="story-helpers.js?v=5bd09ac2" as="script">
-<link rel="preload" href="story-card.js?v=5d75b1f7" as="script">
+<link rel="preload" href="story-card.js?v=6602da88" as="script">
 <link rel="preload" href="story-links.js?v=932f4e4d" as="script">
 <link rel="preload" href="saved-searches.js?v=cc30fe13" as="script">
-<link rel="preload" href="news-triage.js?v=c36622bf" as="script">
+<link rel="preload" href="news-triage.js?v=dfc345c9" as="script">
 <link rel="preload" href="news-state.js?v=5b7ace93" as="script">
 <link rel="preload" href="news-coverage.js?v=d2054310" as="script">
-<link rel="preload" href="news-view.js?v=62677543" as="script">
+<link rel="preload" href="news-view.js?v=5d945b3f" as="script">
 <link rel="preload" href="story-reader.js?v=22c25742" as="script">
-<link rel="preload" href="briefings.js?v=83f41a61" as="script">
+<link rel="preload" href="briefings.js?v=297d5adb" as="script">
 <link rel="preload" href="theatre-guides.js?v=28ea26ca" as="script">
 <link rel="preload" href="research-citations.js?v=0d0d427d" as="script">
 <link rel="preload" href="issue-dossiers.js?v=d40e3850" as="script">
@@ -1157,7 +1157,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
-<script src="events.js?v=56a83ea5" defer onerror="this.remove()"></script>
+<script src="events.js?v=f6c4a8da" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=cfd48931" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=155121c4" defer onerror="this.remove()"></script>
@@ -1165,20 +1165,20 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="wire-context.js?v=ec3bfab5"></script>
 <script src="news-evidence.js?v=02c6ad5d"></script>
 <script src="news-index.js?v=57246b97"></script>
-<script src="story-summary.js?v=29ae84b1"></script>
-<script src="wire-clusters.js?v=5cd93572"></script>
-<script src="story-model.js?v=7ce6e083"></script>
+<script src="story-summary.js?v=ee088380"></script>
+<script src="wire-clusters.js?v=78c8e69f"></script>
+<script src="story-model.js?v=9aa7f08d"></script>
 <script src="site-data.js?v=0ad8f313"></script>
 <script src="story-helpers.js?v=5bd09ac2"></script>
-<script src="story-card.js?v=5d75b1f7"></script>
+<script src="story-card.js?v=6602da88"></script>
 <script src="story-links.js?v=932f4e4d"></script>
 <script src="saved-searches.js?v=cc30fe13"></script>
-<script src="news-triage.js?v=c36622bf"></script>
+<script src="news-triage.js?v=dfc345c9"></script>
 <script src="news-state.js?v=5b7ace93"></script>
 <script src="news-coverage.js?v=d2054310"></script>
-<script src="news-view.js?v=62677543"></script>
+<script src="news-view.js?v=5d945b3f"></script>
 <script src="story-reader.js?v=22c25742"></script>
-<script src="briefings.js?v=83f41a61"></script>
+<script src="briefings.js?v=297d5adb"></script>
 <script src="theatre-guides.js?v=28ea26ca"></script>
 <script src="research-citations.js?v=0d0d427d"></script>
 <script src="issue-dossiers.js?v=d40e3850"></script>
@@ -1357,8 +1357,9 @@ function syncSaved(write=true){
 }
 /* A stored copy as a story. The editorial rules still apply to it, as they do to the wire. */
 function savedStory({key,copy}){
-  const items=copy.items.flatMap(x=>safeUrl(x.url)?retainNews({...x,savedKey:key}):[]);
-  return items.length?[{items,lead:items[0],kept:{at:copy.at,summary:copy.summary,total:copy.total}}]:[];
+  const detached=key.startsWith("copy-");
+  const items=copy.items.flatMap(x=>safeUrl(x.url)?retainNews({...x,savedKey:key,...(detached?{eventId:key}:{})}):[]);
+  return items.length?[{items,lead:items[0],kept:{at:copy.at,summary:copy.summary,total:copy.total,localKey:detached?key:""}}]:[];
 }
 const savedCopy=ref=>{const hit=!siteFeed?.curatedOnly&&savedStore.find(ref,url=>canonicalWireUrl(url)||url);return hit?savedStory(hit)[0]||null:null};
 const keptStories=()=>siteFeed?.curatedOnly?[]:savedStore.offWire().flatMap(savedStory).sort((a,b)=>Date.parse(b.lead.t)-Date.parse(a.lead.t));

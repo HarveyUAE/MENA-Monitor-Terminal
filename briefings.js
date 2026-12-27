@@ -143,7 +143,7 @@
       };
     }
     function conflictingReports(rows){
-      const conflict=window.MenaWireClusters?.locationConflict;
+      const conflict=window.MenaWireClusters?.reportConflict;
       return conflict && rows.some((a,i)=>rows.slice(i+1).some(b=>conflict(a.title,b.title)));
     }
     function publishedGroup(urls, items) {
@@ -154,7 +154,7 @@
       const selected = new Set();
       for(const lead of leads){
         const peers=items.filter(row=>row.eventKey===lead.eventKey &&
-          !window.MenaWireClusters?.locationConflict(lead.title,row.title));
+          !window.MenaWireClusters?.reportConflict(lead.title,row.title));
         if(conflictingReports(peers))selected.add(lead);
         else for(const row of peers)selected.add(row);
       }
@@ -169,13 +169,13 @@
         (lead.eventKey && (row.key === lead.eventKey || row.aliases?.includes(lead.eventKey))) ||
         (lead.eventId && (row.eventId === lead.eventId || row.key === lead.eventId))
       )) : null;
-      const conflict = window.MenaWireClusters?.locationConflict;
+      const conflict = window.MenaWireClusters?.reportConflict;
       const found = matchEv(events);
       // A feed event about a different place than the lead headline is not this story.
       const mixed = conflict && found && (conflict(lead.title,found.title) ||
         conflictingReports((feed?.items||[]).filter(row=>row.eventKey===lead.eventKey)));
       const evFromFeed = mixed ? null : found;
-      const evFromMem = mixed ? null : group.ranked || matchEv(window.MenaEvents?.latest?.());
+      const evFromMem = mixed || group.kept ? null : group.ranked || matchEv(window.MenaEvents?.latest?.());
       const baseRow = evFromFeed || evFromMem;
       const mergedRow = baseRow && evFromMem && baseRow !== evFromMem ? {
         ...evFromMem,
@@ -202,7 +202,9 @@
         lead.title,window.MenaNewsEvidence.update(row).text,row.title)??true);
       return {
         history: archive ? "" : coverageHistory(feed,event),
-        event, updates:alignedUpdates, ...connections(archive ? null : feed,sources),
+        event, updates:alignedUpdates,
+        sourceRevisions:archive ? [] : group.items.filter(row=>row.updateRemovedAt || row.correction?.at),
+        ...connections(archive ? null : feed,sources),
         regionalLinks,
         background: archive ? "" : storyBackground(lead,feed),
         sourceDetail: archive ? "" : sourceDetail(lead,feed),
@@ -218,7 +220,7 @@
         sourceName:lead.source,
         // One AI-drafted line on why the story matters (scripts/story_notes.py), labelled.
         note, significance: note?.why || "",
-        summary: window.MenaStorySummary?.forRows(group.items, lead) || safeSaved, kept: group.kept,
+        summary: group.kept ? safeSaved : window.MenaStorySummary?.forRows(group.items, lead), kept: group.kept,
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
         development:group.development,
@@ -467,9 +469,9 @@
       }
       onEvent({href:hash,title:model.title,language:model.language,scope:model.scope,topic:model.topic});
       const lead=model.sources.find(row=>row.url===model.leadUrl)||model.official[0]||model.sources[0];
-      const openUrl=lead && safeUrl(lead.url);
+      const openUrl=!model.kept?.localKey && lead && safeUrl(lead.url);
       const changes=changeSinceRead(model);
-      const corrections=model.updates?.filter(row=>row.correction?.at)||[];
+      const corrections=model.sourceRevisions || model.updates?.filter(row=>row.correction?.at)||[];
       const guide = window.MenaTheatreGuides?.guideHref(model.topic,"origins");
       const {count}=coverageCounts(model);
       const publisher=shownPublisher(lead?.publisher || model.sourceName);
@@ -496,10 +498,10 @@
       const evidenceLine=!model.evidence || model.evidence.status==="confirmed" ? "" :
         [model.evidence.label||evShort?.text||"",sev>=4?"Check the source before acting.":""].filter(Boolean).join(" · ");
       const last=model.event?.last||model.sources.map(row=>row.publishedAt).filter(Boolean).sort().pop();
-      const saveRow=lead&&(liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url)) || model.kept && savedCopy(lead.url)?.lead);
+      const saveRow=model.kept?.localKey ? savedCopy(model.kept.localKey)?.lead : lead&&(liveNews().find(row=>canonicalUrl(row.url)===canonicalUrl(lead.url)) || model.kept && savedCopy(lead.url)?.lead);
       const saved=saveRow&&isSaved(saveRow);
-      const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
-      if (saveRow) markRead(saveRow);
+      const saveButton=saveRow?`<button class="btn" type="button" data-save="-1" data-wire-url="${esc(model.kept?.localKey||saveRow.url)}" aria-pressed="${Boolean(saved)}">${saved?"Saved":"Save"}</button>`:"";
+      if (saveRow && !model.kept?.localKey) markRead(saveRow);
       const draft=model.note?.kind==="ai" && model.note.refs?.length ? model.note : null;
       const inputs=draft?`<details class="rd-inputs"><summary>AI-drafted from ${draft.refs.length} ${draft.refs.length===1?"report":"reports"}</summary>
         <p class="rd-note">Generated ${timeTag({publishedAt:draft.at})} from these headlines and available excerpts. Check the original reporting.</p>
@@ -513,7 +515,7 @@
       const meta=[publisher?`<span class="rd-src">${esc(publisher)}</span>`:"",
         stamped?`<time datetime="${esc(stamped)}" title="${esc(time(stamped,lead?.precision))}">${esc(lead?.precision==="day"?time(stamped,"day"):relative(stamped))}</time>`:(model.clocks||""),
         latest?`<span>Updated <time datetime="${esc(last)}" title="${esc(time(last,"minute"))}">${esc(relative(last))}</time></span>`:"",
-        openUrl?"":'<span class="event-nolink">No source link</span>',model.kept?'<span>Saved copy, no longer updated</span>':model.archived?"<span>Archived</span>":""].filter(Boolean).join("");
+        model.kept?.localKey?"Publisher link may now show a different story":openUrl?"":'<span class="event-nolink">No source link</span>',model.kept?'<span>Saved copy, no longer updated</span>':model.archived?"<span>Archived</span>":""].filter(Boolean).join("");
       const sections=[["rdBrief","Brief"],["rdWhyH","Impact"],...(model.sources.length?[["rdTlH",model.sources.length>1?`Reports (${model.sources.length})`:"Report"]]:[]),
         ["rdRelH","Related"]];
       const jumps=sections.map(([id,text])=>`<button type="button" data-rd-jump="${id}"${panel&&id==="rdBrief"?' aria-current="location"':""}>${text}</button>`).join("");
@@ -528,7 +530,7 @@
           ${model.analysis&&model.summary&&model.summary.url!==lead?.url?`<details class="related-summary"><summary>Also reported by ${esc(shownPublisher(model.summary.publisher))}</summary>${summaryBlock(model,lead)}</details>`:""}
           ${evidenceLine?`<p class="report-basis" data-status="${esc(model.evidence?.status||"")}">${esc(evidenceLine)}</p>`:""}
           ${changes}
-          ${corrections.map(row=>`<p class="event-meta">Source revised ${esc(time(row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
+          ${corrections.map(row=>`<p class="event-meta">${row.updateRemovedAt?"Previous update no longer shown":"Source revision detected"} ${esc(time(row.updateRemovedAt||row.correction.at,"minute"))}. ${link(row,esc(shownPublisher(row.source)||"Source"))}</p>`).join("")}
         </section>
         ${SR.keyEventsHtml(model,h)}
         ${significance}
@@ -584,7 +586,7 @@
       const ranked = publishedGroup([groupUrl], published);
       const lead = ranked.find(row=>canonicalUrl(row.url)===groupUrl);
       if (lead) return {group:{items:ranked,lead,development:events?.find(row=>row.key===lead.eventKey &&
-        !window.MenaWireClusters?.locationConflict(lead.title,row.title))?.development}};
+        !window.MenaWireClusters?.reportConflict(lead.title,row.title))?.development}};
       const group = curatedOnly ? null : wireGroup(groupUrl);
       if (group) return {group};
       const current = [...(curatedOnly ? [] : liveNews()),...published];
@@ -767,6 +769,11 @@
           if(url&&wireHref(url))return terminalFlow.replaceCoverage(wireHref(url));
         }
         if (route.kind==="eventId") {
+          if (!curatedOnly && route.id.startsWith("copy-")) {
+            const copy = savedCopy(route.id);
+            if (copy?.kept?.localKey === route.id)
+              return paint(wireModel(copy,true,canonicalUrl(copy.lead.url),[],null),hash,revision,host);
+          }
           const url = resolveEventUrl(route.id, feed, published) || canonicalUrl(savedCopy(route.id)?.lead.url || "");
           if (url) { route.kind="wire"; route.url=url; }
           else route.kind="";

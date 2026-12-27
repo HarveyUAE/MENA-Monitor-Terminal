@@ -262,3 +262,23 @@ def test_clean_lede_strips_bracketed_live_blog_rejects_promos_and_trims_dangling
     cleaned = s.clean_lede(clipped)
     assert cleaned.endswith("…")
     assert not cleaned.endswith((" of…", " to…", " in…", " the…", " a…"))
+
+
+def test_a_revised_source_cannot_serve_cached_copy_under_the_same_headline():
+    title = "Qatar signs LNG supply deal with Japan's JERA"
+    item = row(title, "https://www.reuters.com/business/energy/qatar-jera/", source="Reuters", sourceVersion="v1")
+    feed = {"items":[item],"events":[{"key":"k1","title":title}]}
+    text = "QatarEnergy signed a 15-year deal to supply liquefied natural gas to Japan's JERA from 2028, the companies said."
+    old = s.build(feed, fetch=lambda _:page(text), now=NOW)
+    assert s.attach(feed,old) == 1
+    legacy = {**old, "pages": {url: {k:v for k,v in page.items() if k != "sourceVersion"}
+                               for url,page in old["pages"].items()}}
+    prior = {"items": [dict(item)]}
+    migrated = s.build(feed, legacy, now=NOW, limit=0, previous_feed=prior)
+    assert migrated["stories"]["k1"]["sourceVersion"] == "v1"
+    item["sourceVersion"] = "v2"
+    assert not s.build(feed, legacy, now=NOW, limit=0, previous_feed=prior)["stories"]
+    assert s.attach(feed,old) == 0
+    assert not s.build(feed, old, now=NOW, limit=0)["stories"]
+    fresh = s.build(feed, old, now=NOW, fetch=lambda _:page(text.replace("15-year","20-year")))
+    assert "20-year" in fresh["stories"]["k1"]["text"]
