@@ -79,14 +79,14 @@ html.term[data-density="compact"] { --gap: 6px; }
   --scrollbar-thumb: light-dark(#8f877a, #59605f);
   --radius: 8px;
 
-  /* Risk ramp, levels 0 to 5: neutral, then sand to oxblood. Lightness ordered; the number is always printed inside,
-     so colour is never the only cue. Light text pairs reach 4.8:1 or better; dark flips so higher is brighter. */
+  /* Risk ramp, levels 0 to 5: neutral, then towards red. The stronger the red, the higher the risk, on the tables and the map
+     alike. The number is always printed inside, so colour is never the only cue. Ink pairs reach 4.5:1 or better. */
   --lv0: light-dark(#ddd6c9, #3a4046); --lv0-ink: light-dark(#1c1b19, #ffffff);
-  --lv1: light-dark(#ead6a4, #5f4b2b); --lv1-ink: light-dark(#1c1b19, #ffffff);
-  --lv2: light-dark(#d6a057, #8c5a28); --lv2-ink: light-dark(#1c1b19, #ffffff);
-  --lv3: light-dark(#b0592c, #c9733f); --lv3-ink: light-dark(#ffffff, #16120f);
-  --lv4: light-dark(#8b3122, #e3967a); --lv4-ink: light-dark(#ffffff, #16120f);
-  --lv5: light-dark(#5a1717, #f3c2b2); --lv5-ink: light-dark(#ffffff, #16120f);
+  --lv1: light-dark(#ead6a4, #2f4252); --lv1-ink: light-dark(#1c1b19, #ffffff);
+  --lv2: light-dark(#d6a057, #574a4a); --lv2-ink: light-dark(#1c1b19, #ffffff);
+  --lv3: light-dark(#b0592c, #7a4338); --lv3-ink: light-dark(#ffffff, #ffffff);
+  --lv4: light-dark(#8b3122, #9f3b2c); --lv4-ink: light-dark(#ffffff, #ffffff);
+  --lv5: light-dark(#5a1717, #cb3527); --lv5-ink: light-dark(#ffffff, #ffffff);
 
   /* Scenario cases: neutral greys ordered by how bad the case is. Direction is shown by arrows, not colour.
      Every step keeps 3:1 against its panel so the mildest case still reads as a line or bar. */

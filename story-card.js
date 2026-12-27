@@ -122,7 +122,7 @@
     if (!m.time) return "";
     const age = fmtAge(m.time, now);
     const label = (m.updated ? "Updated " : "First reported ") + age;
-    return `<time class="sc-time" datetime="${esc(m.time)}" title="${esc(label + (m.first && m.first !== m.time ? " · first reported " + fmtAge(m.first, now) : ""))}">${esc(age)}</time>`;
+    return `<time class="sc-time" datetime="${esc(m.time)}" title="${esc(label + (m.first && m.first !== m.time ? " · first reported " + fmtAge(m.first, now) : ""))}">${m.updated ? "Updated " : ""}${esc(age)}</time>`;
   }
 
   function evidenceHtml(m) {

@@ -30,9 +30,10 @@
   // The Today card opens on the Gulf-weighted frame (Levant, Egypt and the Red Sea to Oman and Iran) so the UAE and Oman are not cropped.
   // The whole region stays one step away: Explore map opens the full map, whose Reset and "Whole region" jump use MENA_BOUNDS.
   const TODAY_BOUNDS = [[24, 10], [63.5, 40]], TODAY_BOUNDS_NARROW = [[31, 11], [61, 35]];
-  // The short map in Today's first row on wide screens: Suez to Hormuz, Bab el-Mandeb to the northern Gulf.
-  const TODAY_BOUNDS_SHORT = [[30, 13], [62, 34]];
-  const todayBounds = () => matchMedia("(max-width: 599px)").matches ? TODAY_BOUNDS_NARROW : matchMedia("(min-width: 1024px)").matches ? TODAY_BOUNDS_SHORT : TODAY_BOUNDS;
+  // The large map beside Today's lead on wide screens: Suez to Hormuz, Bab el-Mandeb to the Caspian.
+  const TODAY_BOUNDS_WIDE = [[30, 11], [62, 36]];
+  const wideToday = () => matchMedia("(min-width: 1024px)").matches;
+  const todayBounds = () => matchMedia("(max-width: 599px)").matches ? TODAY_BOUNDS_NARROW : matchMedia("(min-width: 1024px)").matches ? TODAY_BOUNDS_WIDE : TODAY_BOUNDS;
   // Region quick-jumps: [key, label, bounds].
   const REGIONS = [
     ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
@@ -241,7 +242,7 @@
   const compact = () => view.parentElement?.id === "overviewMapMount";
   const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
   const scopeViews = {
-    all: {center:[44, 25], zoom:3.9, get bounds() { return todayBounds(); }, preset:"overview"},
+    all: {center:[44, 25], get zoom() { return wideToday() ? 4.45 : 3.9; }, get bounds() { return todayBounds(); }, preset:"overview"},
     hormuz: {center:[56.3,26.3],zoom:5.5,bounds:[[51,23.5],[60,28]],preset:"shipping"},
     redsea: {center:[39.5,21],zoom:4.3,bounds:[[32,11],[45,30.5]],preset:"shipping"},
     sanctions: {center:[48,26],zoom:4.0,bounds:[[34,12],[63,40]],preset:"conflict"},
@@ -278,11 +279,17 @@
   readWatch();
 
   // ---------- data ----------
-  const bandColors=["#2e7d32","#c0ca33","#fb8c00","#e53935","#8e0000"];
+  // The same five risk colours as every table (--lv1..5 in reading.css). The map library needs plain colours, so read them from the page.
+  const bandColors=()=>{
+    const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
+    const colors=[1,2,3,4,5].map(n=>{probe.style.color=`var(--lv${n})`;return getComputedStyle(probe).color});
+    probe.remove();return colors;
+  };
   function riskLegend(){
+    const colors=bandColors();
     const entries=MenaCountryRisk.ceilings.map((max,i)=>{
       const min=i?(MenaCountryRisk.ceilings[i-1]+.1).toFixed(1):"1";
-      return `<li><i class="fl" style="--c:${bandColors[i]}"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
+      return `<li><i class="fl" style="--c:${colors[i]}"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
     });
     return `<div class="ml-legend"><span>Country risk / 10</span></div><ul>${entries.join("")}</ul>`;
   }
@@ -804,9 +811,11 @@
   function addLayers() {
     const add = (id, src, layer) => { if (!map.getSource(id)) map.addSource(id, src); };
     add("risk", {type:"geojson", data:data.risk || {type:"FeatureCollection", features:[]}});
+    // Country names stay above the shading.
+    const names = map.getStyle().layers.find(layer => layer.type === "symbol")?.id;
     map.addLayer({id:"risk-fill", type:"fill", source:"risk", paint:{
-      "fill-color":["match", ["get", "band"], ...bandColors.flatMap((color,i)=>[i+1,color]), "#808080"],
-      "fill-opacity":0.34}});
+      "fill-color":["match", ["get", "band"], ...bandColors().flatMap((color,i)=>[i+1,color]), "#808080"],
+      "fill-opacity":0.62}}, names);
     map.addLayer({id:"risk-line", type:"line", source:"risk", paint:{"line-color":"#ffffff", "line-opacity":0.18, "line-width":0.6}});
     map.addLayer({id:"risk-watch", type:"line", source:"risk", filter:["==", ["get", "watch"], 1], paint:{"line-color":"#ffb000", "line-opacity":0.95, "line-width":2.4}});
     map.addLayer({id:"country-new", type:"line", source:"risk", filter:[">", ["coalesce", ["get", "highlights"], 0], 0],
@@ -1042,7 +1051,7 @@
       <div class="mp-meta">${layer === "cables" ? "Source: TeleGeography Submarine Cable Map (CC BY-NC-SA)" : "Approximate location from public sources"}</div>`;
   }
   // Colour of a 1..10 dimension score on the same ramp as the map.
-  const riskColor = v => bandColors[MenaCountryRisk.band(v)-1] || "#808080";
+  const riskColor = v => bandColors()[MenaCountryRisk.band(v)-1] || "#808080";
   const countryWire = id => data.wire.filter(item => inWindow(item) && item.countries.includes(id)).length;
   const countryFeature = name => data.risk?.features.find(x => x.properties.geoName === name || x.properties.name === name);
   const geoBounds = name => {
@@ -1173,7 +1182,7 @@
   }
 
   function fallbackViewport() {
-    const width = 760, height = 410;
+    const width = 760, height = compact() && wideToday() ? 570 : 410;
     const focus = state.view || (compact() ? compactView() : HOME);
     const scale = 7.65 * Math.pow(2,focus.zoom - HOME.zoom);
     const project = ([lon,lat]) => [width/2+(lon-focus.center[0])*scale,height/2-(lat-focus.center[1])*scale];

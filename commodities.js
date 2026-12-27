@@ -83,7 +83,7 @@
         <b>${name} <small>${contractUnit[symbol]}</small></b>
         <span class="num">${q.price.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})} <strong>${move}</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true">${delayed?"":`<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/>`}</svg>
-        <small>${delayed?`<span class="age-badge">${delayed}</span> · `:""}${q.contract?esc(MenaObservations.contractLabel(q))+" · ":""}${esc(dubai(q.at))}</small></a>`;
+        <small>${delayed?`<span class="age-badge">${MenaObservations.shownStatus(delayed)}</span> · `:""}${q.contract?esc(MenaObservations.contractLabel(q))+" · ":""}${esc(dubai(q.at))}</small></a>`;
     }
     /* A row with a live contract ends on its delayed quote. The settled history stays separate for event studies, which
        must not measure a move from a price that is still changing. */
@@ -141,7 +141,7 @@
     const dubai=at=>new Date(at*1000).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Dubai"}).replace(","," ·")+" Dubai";
     // Monthly observations are dated on the first of the period they cover.
     function ageLabel(row,last,now) {
-      if(row.live)return MenaObservations.quoteStatus(row.live,+now);
+      if(row.live)return MenaObservations.shownStatus(MenaObservations.quoteStatus(row.live,+now));
       const asOf=new Date(last[0]);
       const months=(now.getUTCFullYear()-asOf.getUTCFullYear())*12+now.getUTCMonth()-asOf.getUTCMonth();
       const days=Math.floor((now-asOf)/864e5);

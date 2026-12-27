@@ -147,7 +147,6 @@
       if (!a) return "";
       return [
         Number.isFinite(Date.parse(a.generatedAt)) ? `Prepared ${date(a.generatedAt)}` : "",
-        a.model ? String(a.model).split("/").pop().replace(/:free$/,"") : "",
       ].filter(Boolean).join(" · ");
     };
     const provChip = () => ""; // visible provenance chips are retired; see Methodology
