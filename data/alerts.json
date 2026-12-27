@@ -1,40 +1,40 @@
 {
- "generated": "2026-12-27T22:46:09Z",
+ "generated": "2026-12-27T23:01:08Z",
  "alerts": [
   {
-   "key": "8389e9c084",
-   "eventId": "4095add339",
-   "title": "US asked Iran for direct talks, says senior Iranian official",
-   "theatre": "iran",
-   "tag": "Negotiations",
+   "key": "7e68726cd6",
+   "eventId": "7e68726cd6",
+   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
-    "IR",
-    "US",
-    "AE"
+    "SA",
+    "YE",
+    "IR"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "claimed",
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "The National",
+     "Asharq Al-Awsat"
     ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "senior Iranian official",
-    "independentCount": 1,
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Claim, not confirmed"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-27T20:46:26Z",
-   "updated": "2026-12-27T22:13:22Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/us-asked-iran-direct-talks-says-senior-iranian-official"
+   "first": "2026-12-27T05:19:00Z",
+   "updated": "2026-12-27T22:58:23Z",
+   "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
   },
   {
    "key": "3fb6ab68ca",
@@ -164,43 +164,6 @@
    "first": "2026-12-27T21:49:35Z",
    "updated": "2026-12-27T21:49:35Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
-  },
-  {
-   "key": "357740a93c",
-   "eventId": "d2d85bef56",
-   "title": "Report: Trump Asks Eisenkot to Normalize Relations With Syria",
-   "theatre": "lebanon",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "SY",
-    "US",
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T20:54:00Z",
-   "updated": "2026-12-27T21:35:14Z",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNVC1CTUs2SDhZdWk4UFRJSFk1dXNadE1qZkk4Tks2ZVE2RE9BMEJLYXBEMnNUUjlQZEttZFFpYVVSUVlmT1hfazJpYTVCUDFGMmJYVXdKakZCbHFhdGt4ZnZfVEFOUjZzVVhtQ1BXaUVJUGtWM1g3dmNseXdFT20yRXVnR1RpUzdPTUdYd1gyWlF5eGEtYUJFWENDTWdCbHVLcHlZUnZrdlJERlZ6ZVlFTlJkSFF2ZzJfY1Z5VzhLbmt1NXVqbjNQUUlRQ2FLNUI0MkZwcklzcVpsUEV2VlB4WmRmSXRMNVBGSXhvT2djckV4R1dFYzlxN0RwOFVEVUZ2?oc=5"
   },
   {
    "key": "ca4b772a68",
@@ -373,103 +336,6 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
   {
-   "key": "abb4c21a80",
-   "eventId": "abb4c21a80",
-   "title": "Iran ignored US proposal for direct talks to avoid escalation: IRGC media",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "IRGC media",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T20:56:04Z",
-   "updated": "2026-12-27T20:56:04Z",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMkQ2WVI5R3hMb2ZEQzNESVBWdllZbVp6Y2ljQmppRG5oRkpBTDVMYzd2cTdqRDhoZnNBUXZhTk5ZSmNQT3UxVzlpSTFyc0dIUS10OWx2TVhsbzV5TlUxSEd4VnREMEVoM2NCbDlhUHdfaE8yLTliRmNveE5yQXNRTkx0Qkk2cERFZXlRUmk4bHpLZkluOWZaQi1DYW1XNzFiUXpka2FlZXdCaFJZNW1BRFlDVDc3eU55YUNvaFEtcWZnOUdR?oc=5"
-  },
-  {
-   "key": "6fb1982aca",
-   "eventId": "6fb1982aca",
-   "title": "From Oil Refineries to Heaters: Waste Threatens Health in Syria’s Hasakah",
-   "theatre": "lebanon",
-   "tag": "Energy",
-   "countries": [
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Enab Baladi"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T20:55:11Z",
-   "updated": "2026-12-27T20:55:11Z",
-   "url": "https://english.enabbaladi.net/archives/2026/12/from-oil-refineries-to-heaters-waste-threatens-health-in-syrias-hasakah/"
-  },
-  {
-   "key": "a99f0d0a25",
-   "eventId": "a99f0d0a25",
-   "title": "8 Lebanese security personnel injured in grenade attack during Hezbollah protests in Beirut",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T20:53:57Z",
-   "updated": "2026-12-27T20:53:57Z",
-   "url": "https://www.aa.com.tr/en/middle-east/8-lebanese-security-personnel-injured-in-grenade-attack-during-hezbollah-protests-in-beirut/4172775"
-  },
-  {
    "key": "dcbac76ae6",
    "eventId": "67b2d46d37",
    "title": "Houthis claim responsibility for attack on Saudi power station",
@@ -505,39 +371,6 @@
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
   },
   {
-   "key": "dfc657ab45",
-   "eventId": "dfc657ab45",
-   "title": "Houthis launch 14 ballistic missiles, drones towards Yemen’s Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The New Arab"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T18:48:59Z",
-   "updated": "2026-12-27T20:37:26Z",
-   "url": "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz?traffic_source=rss"
-  },
-  {
    "key": "ea47303676",
    "eventId": "ea47303676",
    "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
@@ -571,40 +404,40 @@
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   },
   {
-   "key": "73ff2a8068",
-   "eventId": "73ff2a8068",
-   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-   "theatre": "gulf",
+   "key": "b10b395263",
+   "eventId": "b10b395263",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "SA",
     "YE",
+    "SA",
     "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
+    "status": "claimed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Gulf News"
+     "The Jerusalem Post",
+     "Reuters"
     ],
-    "outlets": 7,
-    "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 5,
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Saudi Arabia",
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Coalition, not independently confirmed"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T08:02:17Z",
-   "updated": "2026-12-27T19:28:36Z",
-   "url": "https://english.aawsat.com/node/5357415"
+   "first": "2026-12-27T14:28:14Z",
+   "updated": "2026-12-27T19:41:22Z",
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "e1a2960384",
@@ -839,40 +672,6 @@
    "url": "https://en.irna.ir/news/86360829/Iran-s-top-commander-says-assassinations-will-not-weaken-resistance"
   },
   {
-   "key": "c663c5419a",
-   "eventId": "c663c5419a",
-   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Saudi Arabia",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
-   "updated": "2026-12-27T15:36:55Z",
-   "url": "https://www.jpost.com/middle-east/article-919508"
-  },
-  {
    "key": "22454344cf",
    "eventId": "716a246761",
    "title": "Iraq's Kataib Hezbollah claims responsibility for drone attack on Kuwait",
@@ -916,13 +715,13 @@
    "key": "286f049776",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
-   "theatre": "redsea",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "SA",
     "YE",
-    "EG",
     "AE",
+    "EG",
     "SY",
     "BH"
    ],
@@ -1016,6 +815,210 @@
    "first": "2026-12-27T13:00:49Z",
    "updated": "2026-12-27T13:00:49Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTW0xay1WeFZsdUZ6cWNqRzhERWRROEp4RVhvRU9OV1JwZFBtQU5uOEwya28xdl9rSWs3QjBDdU5LNW1kOG9uSVBucnp1VWw1dzVVRlNON3VJMWtBRzM4SFdRaVNvVUh6TmlUeXlYSXFxRDU3bE94dVQ3ZWZyU1BLZ1MwUEJIUGpZeWF1VXZBSTNVTExCQlZ5MjBNbkk2WHBnXzlQTnM3V2g3WTQyREFDbEpoQVc5NEhxek1rUE96a1VaZTg?oc=5"
+  },
+  {
+   "key": "73e941337a",
+   "eventId": "cbf5a97dde",
+   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Africanews",
+     "The Peninsula"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T10:42:39Z",
+   "updated": "2026-12-27T12:33:45Z",
+   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
+  },
+  {
+   "key": "fb445f62ac",
+   "eventId": "fb445f62ac",
+   "title": "Israel's Eisenkot resumes assassinations and strikes in Lebanon",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T12:08:39Z",
+   "updated": "2026-12-27T12:08:39Z",
+   "url": "https://www.newarab.com/news/israels-eisenkot-resumes-assassinations-and-strikes-lebanon"
+  },
+  {
+   "key": "353c259d0e",
+   "eventId": "353c259d0e",
+   "title": "At least 103 killed in Gaza since Eisenkot assumed premiership",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T12:07:26Z",
+   "updated": "2026-12-27T12:07:26Z",
+   "url": "https://www.newarab.com/news/least-103-killed-gaza-eisenkot-assumed-premiership"
+  },
+  {
+   "key": "1e4491edde",
+   "eventId": "1e4491edde",
+   "title": "Another blood-soaked weekend in Gaza sees Israel kill 14 people | Daily Sabah",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T10:13:00Z",
+   "updated": "2026-12-27T10:13:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
+  },
+  {
+   "key": "2864ac8ede",
+   "eventId": "2864ac8ede",
+   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
+   "theatre": "redsea",
+   "tag": "Energy",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran-backed Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran-backed Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T04:02:00Z",
+   "updated": "2026-12-27T09:53:38Z",
+   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
+  },
+  {
+   "key": "a2ec984253",
+   "eventId": "2ddcb82ba5",
+   "title": "Tanker struck by unknown projectile off Saudi Arabia",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T08:51:00Z",
+   "updated": "2026-12-27T09:32:40Z",
+   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
   }
  ]
 }
