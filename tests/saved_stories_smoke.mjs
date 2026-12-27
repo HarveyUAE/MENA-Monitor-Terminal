@@ -74,6 +74,30 @@ async function run(width) {
   assert.deepEqual(await page.evaluate(() => [JSON.parse(localStorage.menaSaved).length, Object.keys(JSON.parse(localStorage.menaSavedCopies)).length]), [1, 1]);
   ok("removing it removes the copy");
 
+  // A publisher repurposes a live URL. The stored headline must still
+  // open its own copy, even when the old save only identified a URL.
+  const former = "Oman announces new port safety rules";
+  await page.evaluate(({url,title})=>{
+    const item={url,title,source:"Regional desk",t:"2026-12-16T12:00:00Z",theatre:"hormuz",tag:"Shipping"};
+    localStorage.removeItem("menaRead");
+    localStorage.menaSaved=JSON.stringify([url]);
+    localStorage.menaSavedCopies=JSON.stringify({[url]:{at:Date.now(),items:[item],total:1}});
+  },{url:saved[1].url,title:former});
+  await load("#wires/saved");
+  const original=cards.locator("a.sc-title").filter({hasText:former});
+  await original.waitFor();
+  assert.match(await original.getAttribute("href"), /wires[/]story[/]copy-/);
+  const readKeys = () => page.evaluate(() => JSON.parse(localStorage.menaRead || "[]"));
+  assert.deepEqual(await readKeys(), []);
+  await original.click();
+  await reader.getByText("Saved copy, no longer updated").waitFor();
+  assert.deepEqual(await readKeys(), []);
+  assert.ok((await reader.innerText()).includes(former));
+  assert.ok(!(await reader.innerText()).includes(saved[1].title));
+  await page.keyboard.press("Escape");
+  await reader.waitFor({state:"hidden"});
+  ok("a recycled URL keeps its old local copy separate");
+
   // An entry from before copies were kept has nothing to show: say so once, and let the reader clear it.
   await page.evaluate(() => { localStorage.menaSaved = '["evt-long-gone"]'; localStorage.removeItem("menaSavedCopies"); });
   await load("#wires/saved");

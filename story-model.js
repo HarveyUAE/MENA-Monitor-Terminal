@@ -95,7 +95,7 @@
         if(approved){const cites=window.MenaNewsEvidence.citations(update).map(s=>s.publisher.replace(/\s*\(via Google News\)$/i,""));
           text={text:approved.text,by:cites.length?cites.join(", "):"Reviewed update",claimId:approved.claimId,kind:"reviewed"}}
         else{
-          const story=!E.siteFeed?.curatedOnly?window.MenaStorySummary?.forRows(c.items,x):null;
+          const story=!c.kept&&!E.siteFeed?.curatedOnly?window.MenaStorySummary?.forRows(c.items,x):null;
           const preview=story?"":previewText(x);
           const kept=window.MenaStorySummary?.cleanStory(c.kept?.summary);
           if(story)text={text:E.tidyText(story.text),by:story.publisher+(story.note?` (${story.note})`:""),kind:"publisher"};
@@ -128,7 +128,7 @@
       const spark=storySpark(c.items);
       const watchRules=window.MenaWatchlist&&!window.MenaWatchlist.isEmpty()?[...new Set(window.MenaWatchlist.match(c.items.map(i=>i.title).join(". "),{theatre:th,countries,topic:E.topicOf(x.tag),label:x.label}).map(h=>h.label))]:[];
       const others=outlets.filter(o=>o!==E.outletName(x));
-      return {key:E.itemKey(x),eventId:c.splitEvent?"":E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,dispute:window.MenaNewsEvidence?.dispute?.(x,E.siteFeed?.items)||null,url:x.url,href:reader&&coverage&&eventKey&&!c.splitEvent?E.NV.storyHref(eventKey):coverage||"",
+      return {key:c.kept?.localKey||E.itemKey(x),localKey:c.kept?.localKey,eventId:c.splitEvent?"":E.cachedFeedEventId(x),idx:E.news.indexOf(x),title:x.title,dispute:window.MenaNewsEvidence?.dispute?.(x,E.siteFeed?.items)||null,url:x.url,href:reader&&coverage&&eventKey&&!c.splitEvent?E.NV.storyHref(eventKey):coverage||"",
         theatre:E.TM[th]?{id:th,name:MenaTaxonomy.name(th,E.TM[th][1]),short:MenaTaxonomy.short(th,E.TM[th][1])}:null,topic:E.topicLabel(x.tag),
         sev:Number(r?.severity)||window.MenaStorylines?.severity(c)||0,summary:text,why:!ev?.partisanOnly&&!x.claimRole&&note?.why?E.tidyText(note.why):"",exposure:r?.exposure||"",evidence:ev,reports:c.kept?.total||c.items.length,outlets,independent:ev?.independent,
         time:latest,first:earliest,updated:c.items.length>1&&Date.parse(latest)-Date.parse(earliest)>10*60e3,

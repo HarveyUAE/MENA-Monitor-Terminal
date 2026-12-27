@@ -1,4 +1,4 @@
-"""Incident-location checks shared by feed clustering and publisher summaries."""
+"""Incident-location and outcome checks shared by feed clustering and publisher summaries."""
 import re
 from functools import lru_cache
 
@@ -53,9 +53,42 @@ def statement_speaker(headline):
     return {w for w in re.findall(r"[a-z]+", match[1].lower()) if len(w) > 1} - SPEAKER_FILLER if match else set()
 
 
+# A shared actor or venue can tie distinct events together. Compare the lead
+# action only, so context ("flights resume after a blockade") cannot join them.
+# Keep in step with namedOutcome in wire-clusters.js.
+@lru_cache(maxsize=8192)
+def named_outcome(text):
+    intro = re.split(r"[.!?;](?:\s|$)", text.lower(), 1)[0]
+    intro = re.sub(r"^(?:following|after|amid) [^,]+,\s*", "", intro)
+    lead = re.split(r"\s(?:following|after|amid|due to|because of|in the wake of)\s", intro, 1)[0]
+    person = re.search(r"\b(?:commanders?|chief of staff|military (?:chief|leader|official)|senior (?:military )?leader)\b", lead)
+    if person and re.search(r"\b(?:kill\w*|dead|death|slain|assassinat\w*|target\w*|strikes?|airstrikes?|struck|hits?)\b", lead):
+        if not re.search(r"\b(?:blockad\w*|flights?|sit[ -]ins?)\b", lead[:person.start()]):
+            return "personnel", ""
+    flights = re.search(r"\b(?:flights?|air traffic|flight operations)\b", lead)
+    airport = re.search(r"\bairports?\b", intro)
+    access = re.search(r"\b(?:roads?|blockad\w*|sit[ -]ins?)\b", lead)
+    if airport and access and (not flights or access.start() < flights.start()) and \
+            re.search(r"\b(?:block\w*|sit[ -]ins?|protest\w*|clos\w*|reopen\w*|open\w*)\b", lead):
+        return "access", ""
+    resumed = re.search(r"\b(?:resum\w*|reopen\w*|restart\w*|restor\w*)\b", lead)
+    halted = re.search(r"\b(?:suspend\w*|suspensions?|halt\w*|cancel\w*|grounded|delays?|delayed)\b", lead)
+    if (flights or airport and re.search(r"\b(?:operations|reopen\w*)\b", lead)) and (resumed or halted):
+        return "flights", "" if resumed and halted else "resumed" if resumed else "disrupted"
+    return "", ""
+
+
+def outcome_conflict(left, right):
+    a, phase = named_outcome(left or "")
+    b, other = named_outcome(right or "")
+    return bool(a and b and (a != b or phase and other and phase != other))
+
+
 def summary_matches(headline, text, report_title=""):
     """Reject excerpts about another incident, even within the same article."""
     if re.match(r"^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b", text, re.I):
+        return False
+    if outcome_conflict(headline, text) or outcome_conflict(headline, report_title):
         return False
     speaker = statement_speaker(headline)
     if speaker and report_title and report_title.strip().lower() != str(headline).strip().lower() and not (

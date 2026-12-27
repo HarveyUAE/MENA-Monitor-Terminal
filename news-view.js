@@ -334,7 +334,7 @@
         const source = m.outlets.join(" · ") || m.lead;
         const status = m.evidence ? window.MenaStoryCard.evidenceShort(m.evidence,m.reports).text : "Verification unavailable";
         const href = window.MenaStoryCard.link(m.href || m.url);
-        const link = href ? `<a href="${esc(href)}" data-wire-url="${esc(m.url)}">${esc(m.title)}</a>` : esc(m.title);
+        const link = href ? `<a href="${esc(href)}" data-wire-url="${esc(m.localKey || m.url)}">${esc(m.title)}</a>` : esc(m.title);
         return `<div>${link}<small>${esc(source)} · <time datetime="${esc(m.time)}" title="${esc(m.time)}">${esc(window.MenaStoryCard.fmtAge(m.time))}</time> · ${esc(status)}</small></div>`;
       }
       const match = index.get(c.lead.eventKey);

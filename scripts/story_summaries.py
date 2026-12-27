@@ -238,6 +238,8 @@ def rank(row, lead_title):
 
 def entry(row, text, kind):
     out = {"text": text, "kind": kind, "publisher": publisher(row), "url": row["url"], "title": row.get("title", "")}
+    if row.get("sourceVersion"):
+        out["sourceVersion"] = row["sourceVersion"]
     if row.get("t"):
         out["t"] = row["t"]      # when the summarised report was published, so a card can say how old it is
     note = LABEL_NOTE.get(row.get("label"))
@@ -285,13 +287,36 @@ def default_fetch(url):
 
 
 def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit=FETCH_LIMIT,
-          per_host=FETCH_PER_HOST, budget=FETCH_BUDGET, clock=time.monotonic):
+          per_host=FETCH_PER_HOST, budget=FETCH_BUDGET, clock=time.monotonic, previous_feed=None):
     """Return the summaries document for this feed. ``previous`` is the last document (for the page cache)."""
     now = now or now_utc()
     excluded = set(excluded or ())
     items = [row for row in feed.get("items") or () if row.get("url") not in excluded]
     google = feed.get("googleLinks") or {}
     cache = dict(((previous or {}).get("pages") or {}) if (previous or {}).get("version") == VERSION else {})
+    # Migrate legacy pages only when the preceding edition identifies the
+    # same article unambiguously. The version check below still applies.
+    if previous_feed and any("sourceVersion" not in page for page in cache.values()):
+        prior = {}
+        for old in previous_feed.get("items") or ():
+            url = resolved_url(old, previous_feed.get("googleLinks") or {})
+            if url in cache:
+                prior[url] = None if url in prior else old
+        for url, page in list(cache.items()):
+            if "sourceVersion" in page:
+                continue
+            old = prior.get(url)
+            if (old and old.get("sourceVersion") and page.get("title") == old.get("title")
+                    and not old.get("correction") and not old.get("updateRemovedAt")):
+                cache[url] = dict(page, sourceVersion=old["sourceVersion"])
+            else:
+                del cache[url]
+    # The same headline and URL can carry corrected copy. A cached page is
+    # valid only for the edition read, including when retrying a failed fetch.
+    for row in items:
+        url = resolved_url(row, google)
+        if url in cache and cache[url].get("sourceVersion") != row.get("sourceVersion"):
+            del cache[url]
     out, pending = {}, []
     groups = stories(items, feed.get("events"))
     listed = {e.get("key") for e in feed.get("events") or ()}
@@ -360,6 +385,8 @@ def build(feed, previous=None, fetch=default_fetch, now=None, excluded=(), limit
         for (key, row, url), text in results:
             text = "" if counts.get(text, 0) > 1 else text
             cache[url] = {"text": text[:1000], "at": iso(now), "title": row.get("title", "")}
+            if row.get("sourceVersion"):
+                cache[url]["sourceVersion"] = row["sourceVersion"]
             lead_title, rows = groups[key]
             cleaned = clean_lede(text, row.get("title", ""))
             if (cleaned and aligned(cleaned, row.get("title", ""), {lead_title, *(r.get("title") for r in rows)}, lead_title)
@@ -402,6 +429,11 @@ def attach(feed, doc):
             if fit and not backup:
                 backup = entry(row, str(claim["text"]), kind)
         candidate = stories.get(event.get("key"))
+        if candidate and not any(row.get("url") == candidate.get("url")
+                                 and row.get("sourceVersion") == candidate.get("sourceVersion")
+                                 and (not candidate.get("title") or row.get("title") == candidate["title"])
+                                 for row in members):
+            candidate = None
         if not choice and candidate and summary_matches(lead, candidate["text"], candidate.get("title") or ""):
             fit = verdict(lead, candidate["text"], candidate.get("title") or "")
             if fit == "yes" or fit and not backup:
@@ -424,7 +456,7 @@ def attach(feed, doc):
     return have
 
 
-def refresh(feed, path, excluded=(), held=False, fetch=default_fetch, now=None):
+def refresh(feed, path, excluded=(), held=False, fetch=default_fetch, now=None, previous_feed=None):
     """Write summaries.json beside feed.json. With held news (curated-only mode) no summaries are published."""
     import json
     from pathlib import Path
@@ -438,7 +470,7 @@ def refresh(feed, path, excluded=(), held=False, fetch=default_fetch, now=None):
         doc = {"version": VERSION, "updated": iso(now or now_utc()), "stories": {},
                "pages": (previous or {}).get("pages", {}) if (previous or {}).get("version") == VERSION else {}}
     else:
-        doc = build(feed, previous, fetch=fetch, now=now, excluded=excluded)
+        doc = build(feed, previous, fetch=fetch, now=now, excluded=excluded, previous_feed=previous_feed)
     write_json(path, doc, separators=(",", ":"), newline=False)
     if not held:
         attach(feed, doc)

@@ -244,3 +244,64 @@ def test_named_facility_strike_creates_possible_link_without_false_cross_place_m
     assert not link([same[0], "Projectile strikes Yanbu oil terminal causing minor damage"], [1, 3])
     assert not link([same[0], "Projectile strikes Jeddah refinery causing minor damage"], [1, 3])
 
+
+
+def _notice(number=272, hours=2):
+    area = "Strait of Hormuz" if number == 272 else "Central Arabian Gulf"
+    place = "whilst conducting an inbound transit of the Strait of Hormuz" if number == 272 else (
+        f"{66 if number == 270 else 69}NM northeast of Al Jubail causing a fire")
+    return dict(title=f"UKMTO #{number} · Attack · {area}", source="UKMTO", eventKey=f"notice{number}",
+                label="official", t=(NOW - timedelta(hours=hours)).isoformat(),
+                url=f"https://www.ukmto.org/recent-incidents?incident=174a65d5-7e11-4e9a-b70a-6ab2e6d81{number}",
+                summary=f"UKMTO received a time late report. The tanker was struck by an unknown projectile {place}.")
+
+
+def _article(**changes):
+    return dict(eventKey="press", source="Outlet", label="regional", t=(NOW - timedelta(hours=6)).isoformat(),
+                url="https://example.com/news", title="Tanker struck by unknown projectile while transiting Hormuz: UKMTO") | changes
+
+
+def test_unique_notice_is_only_a_navigation_hint():
+    articles = [_article(), _notice()]
+    original = deepcopy(articles)
+    for rows in (articles, articles[::-1]):
+        [link] = link_incidents(rows, [], NOW)
+        assert link["keys"] == ["press", "notice272"]
+        assert link["kind"] == "possible" and not link["ai"] and "transit" in link["reason"]
+    assert articles == original
+    assert not link_incidents([*articles, _article(eventKey="more")], [], NOW)
+    assert not link_incidents([*articles, _article(summary="This vessel was not struck.")], [], NOW)
+    assert not link_incidents([*articles, _notice(273) | {"title": "UKMTO #273 · Attack · Strait of Hormuz", "summary": _notice()["summary"]}], [], NOW)
+
+
+def test_jubail_close_calls_never_default_to_latest_notice():
+    lead = _article(title="Tanker struck by unknown projectile off Saudi Arabia")
+    detailed = _article(title="Tanker catches fire after projectile strike off Saudi Arabia: UK maritime agency",
+                        summary="All crew safe, no environmental impact reported following incident northeast of Jubail, says UKMTO")
+    group = [lead, detailed, _notice(271)]
+    assert not link_incidents([lead, _notice(271)], [], NOW)
+    assert link_incidents(group, [], NOW)[0]["kind"] == "possible"
+    assert not link_incidents(group + [_notice(270, 42)], [], NOW)
+    assert not link_incidents(group + [_article()], [], NOW)
+    detailed["summary"] = "UKMTO reports fire 66NM northeast of Jubail."
+    assert not link_incidents(group, [], NOW)
+
+
+def test_notice_relationships_require_current_direct_specific_accounts():
+    notice = _notice()
+    for changes in [dict(source="News"), dict(label="regional"), dict(url=notice["url"]+"&redirect=1"),
+                    dict(url=notice["url"].replace("ukmto.org", "ukmto.org.example")),
+                    dict(summary="UPDATE 001: UKMTO confirms the tanker was not struck. A tug was hit."),
+                    dict(summary=notice["summary"]+" A second tanker was attacked.")]:
+        assert not link_incidents([_article(), notice | changes], [], NOW)
+    for changes in [dict(title="Tanker struck by unknown projectile while transiting Hormuz"),
+                    dict(title="Two tankers struck by unknown projectiles while transiting Hormuz: UKMTO"),
+                    dict(summary="The vessel made an outbound transit."), dict(label="analysis"),
+                    dict(t=(NOW - timedelta(hours=9)).isoformat())]:
+        assert not link_incidents([_article(**changes), notice], [], NOW)
+
+
+def test_withdrawn_reports_do_not_suggest_official_notice_links():
+    for summary in ("UKMTO retracts the report.", "UKMTO says there was no such incident.",
+                    "UKMTO withdraws the report.", "This report was false."):
+        assert not link_incidents([_article(summary=summary), _notice()], [], NOW)

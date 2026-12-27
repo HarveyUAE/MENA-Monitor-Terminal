@@ -132,3 +132,40 @@ test("a saved-search alert matches on theatre, country, topic, source type and t
   assert.deepEqual(compile("triage=unread&multi=1"), [], "no content filter, no alert");
   assert.deepEqual(compile("theatre=hormuz", false), [], "alert off compiles to nothing");
 });
+
+test("a saved report follows the correct split child without dragging the old summary along", () => {
+  const {c,make} = store(), saved = make();
+  const keep = row("https://a.test/1","one"), other = row("https://b.test/2","one");
+  saved.toggle(keep, story([keep,other],{text:"Superseded",publisher:"B",url:other.url}));
+  saved.sync([story([other]),story([{...keep,eventId:"two"}])]);
+  assert.deepEqual(saved.keys(),["two"]);
+  assert.equal(c.get().two.summary,undefined);
+});
+
+test("revision or withdrawn update invalidates a saved excerpt and a recycled URL cannot move the save", () => {
+  for(const change of [{correction:{at:"2026-12-17"}},{updateRemovedAt:"2026-12-17"}]){
+    const {c,make} = store(), saved=make(), source=row("https://a.test/1","one");
+    saved.toggle(source,story([source],{text:"Superseded",publisher:"A",url:source.url}));
+    saved.sync([story([{...source,...change}])]);
+    assert.equal(c.get().one.summary,undefined);
+    saved.sync([story([{...source,eventId:"two",title:"Unrelated new story"}])]);
+    assert.match(saved.keys()[0],/^copy-/);
+    assert.equal(saved.offWire()[0].copy.items[0].title, source.title);
+    assert.equal(saved.has({...source,eventId:"two",title:"Unrelated new story"}),false);
+  }
+});
+
+test("a URL-only save remains a separate local copy when a live page changes subject", () => {
+  const {make}=store(), saved=make(), a=row("https://a.test/live"), b={...a,title:"Unrelated",eventId:"other"};
+  saved.toggle(a,story([a]));
+  saved.sync([story([b])]);
+  assert.equal(saved.has(b),false);
+  const [{key,copy}]=saved.offWire();
+  assert.match(key,/^copy-/);
+  assert.equal(copy.items[0].title,a.title);
+  assert.equal(saved.find(key).copy,copy);
+  assert.equal(saved.toggle(b,story([b])),true);
+  assert.equal(saved.size(),2);
+  saved.take({...a,savedKey:key});
+  assert.equal(saved.has(b),true);
+});

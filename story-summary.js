@@ -80,6 +80,7 @@
     const aligned = (title, text, reportTitle=title) =>
       window.MenaWireClusters?.summaryMatches(title, text, reportTitle) ?? true;
     const matches = (story,row) => story?.url===row.url && usable(story) &&
+      (story.sourceVersion ? story.sourceVersion===row.sourceVersion : !row.correction && !row.updateRemovedAt) &&
       (!story.title || !row.title || headline(story.title)===headline(row.title)) &&
       aligned(row.title,story.text) && aligned(lead?.title,story.text,row.title || "");
     const shares = row => row.url===lead?.url || !lead?.claimRole && !row.claimRole;

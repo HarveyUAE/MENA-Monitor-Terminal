@@ -306,8 +306,98 @@ def _mixed_crashes(leads):
     return [info for keys, info in proposed.items() if not any(keys & other for other in proposed if keys != other)]
 
 
+# The notice time is publication time. A late report may describe a much
+# earlier strike, so never resolve multiple candidates by nearest timestamp.
+UKMTO_URL = re.compile(r"https://www\.ukmto\.org/recent-incidents\?incident=[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.I)
+ATTACK_NOTICE = re.compile(r"UKMTO #\d{3} · Attack · (Strait of Hormuz|(?:Central|Northern) Arabian Gulf)")
+TRANSIT = re.compile(r"\btransit(?:ing| of)? (?:the )?(?:strait of )?hormuz\b", re.I)
+JUBAIL = re.compile(r"\b(?:(\d{1,3})\s*(?:nm|nautical miles?)\s+)?(?:north[- ]?east|ne) of (?:al[- ])?jub(?:ai|ay)l\b", re.I)
+UNSAFE = re.compile(r"\b(?:not|den(?:ies|ied|ial|y)|retract\w*|withdraw\w*|withdrew|false|hoax|debunk\w*|no (?:such )?incident|correction|corrected|update|another|second|two|several|multiple|tankers|"
+                    r"tug\w*|missiles?|drones?|mines?|sunk|sank|sinking|collision|seized|previous|separate|"
+                    r"unconfirmed|disputed|instead|yesterday|last week|no (?:strike|projectile|attack|tanker))\b", re.I)
+STRIKE = re.compile(r"\btanker\b.{0,75}\b(?:(?:struck|hit) by (?:an? )?(?:unknown )?projectile|"
+                    r"catches fire after projectile strike)\b", re.I)
+
+
+def _detail(text):
+    """One explicitly attributed account. Don't stitch facts across reports."""
+    if UNSAFE.search(text) or not STRIKE.search(text) or not re.search(r"\bUKMTO\b", text, re.I):
+        return None
+    if TRANSIT.search(text) and not JUBAIL.search(text):
+        return "Hormuz transit", ""
+    jubail = JUBAIL.search(text)
+    if jubail and "hormuz" not in text.lower() and re.search(r"\bfire\b", text, re.I):
+        return "fire northeast of Jubail", jubail[1] or ""
+    return None
+
+
+def _notice_links(items, rows, now, assigned):
+    from fetch_feeds import to_utc, reader_safe_title
+    from maritime_incidents import locations
+
+    def fresh(row):
+        t = to_utc(row.get("publishedAt") or row.get("t"))
+        return t if t and 0 <= (now - t).total_seconds() <= 86400 else None
+
+    notices, reports = [], {}
+    for row in items:
+        key, title = row.get("eventKey"), row.get("title") or ""
+        if not key:
+            continue
+        official = ATTACK_NOTICE.fullmatch(title)
+        if (official and row.get("source") == "UKMTO" and row.get("label") == "official"
+                and UKMTO_URL.fullmatch(row.get("url") or "")):
+            text = row.get("summary") or ""
+            detail = _detail(text)
+            if (detail and (detail[0] == "Hormuz transit") == (official[1] == "Strait of Hormuz")
+                    and not (locations(text) - ({"hormuz", "iran", "oman", "uae"} if TRANSIT.search(text) else {"saudi"}))):
+                notices.append((key, row, detail, text))
+        elif re.search(r"\b(?:tankers?|vessels?|ships?|tugs?)\b", title, re.I):
+            reports.setdefault(key, []).append(row)
+    if not notices:
+        return []
+    proposals = []
+    for key, group in reports.items():
+        lead = rows.get(key)
+        if (not lead or lead not in group or not fresh(lead) or lead.get("label") in {"analysis", "official"}
+                or not STRIKE.search(lead["title"]) or EXCLUDE.search(lead["title"])):
+            continue
+        texts = [r["title"] + " " + (r.get("summary") or "") for r in group]
+        if any(UNSAFE.search(t) or NOTICE.search(t) or IMO.search(t) or VESSEL.search(t) for t in texts):
+            continue
+        combined = " ".join(texts)
+        if len(set(filter(None, JUBAIL.findall(combined)))) > 1:
+            continue
+        for r, text in zip(group, texts):
+            detail = _detail(text)
+            stamp = fresh(r)
+            if (not detail or not stamp or r.get("label") in {"analysis", "official"} or EXCLUDE.search(r["title"])
+                    or not STRIKE.search(r["title"]) or not reader_safe_title(r["title"]) or not (r.get("url") or "").startswith("https://")):
+                continue
+            place, distance = detail
+            scope = {"hormuz", "iran", "oman", "uae"} if place == "Hormuz transit" else {"saudi"}
+            if any(locations(t) - scope for t in texts):
+                continue
+            # Check older notices too, before applying the publication window.
+            candidates = [(other, notice) for other, notice, (site, miles), body in notices
+                          if site == place and not (distance and miles and distance != miles)
+                          and len(set(re.findall(r"\b(?:inbound|outbound)\b", (combined + " " + body).lower()))) < 2]
+            if len(candidates) != 1:
+                continue
+            other, notice = candidates[0]
+            issued = fresh(notice)
+            if (not issued or rows.get(other) is not notice or abs((stamp - issued).total_seconds()) > 21600
+                    or abs((fresh(lead) - issued).total_seconds()) > 21600):
+                continue
+            proposals.append(dict(keys=[key, other], kind="possible", ai=False,
+                                  reason=f"UKMTO and press reports describe a tanker projectile strike · {place}"))
+            break
+    return [link for link in proposals if not assigned.intersection(link["keys"])
+            and sum(other["keys"][1] == link["keys"][1] for other in proposals) == 1]
+
+
 def link_incidents(items, events, now, cache=None):
-    """Compare current lead headlines only. Never change identity or evidence."""
+    """Compare current leads and explicit UKMTO accounts. Never change identity or evidence."""
     ranked = {e["key"]: e.get("title") for e in events if e.get("key")}
     rows = {}
     for row in items:
@@ -339,4 +429,6 @@ def link_incidents(items, events, now, cache=None):
             break
         else:
             groups.append(([candidate], {}))
-    return (crashes + [info for _, info in groups if info])[:24]
+    links = crashes + [info for _, info in groups if info]
+    assigned = {k for group in links for k in group["keys"]}
+    return (links + _notice_links(items, rows, now, assigned))[:24]

@@ -166,3 +166,12 @@ test("an official source name does not authenticate a search redirect",()=>{
   }
   assert.ok(!WC.locationConflict("Tanker struck off Saudi Arabia","Tanker bound for the Strait of Hormuz struck by projectile"));
 });
+
+test("numbered official amendments cannot inherit a roundup from a stale cluster", () => {
+  const notice=row("UKMTO #267 · Attack · Gulf of Oman",{eventKey:"shared"});
+  const roundup=row("Two Tankers Attacked Off Oman, UKMTO Says",{eventKey:"shared"});
+  const groups=make([notice,roundup],{events:[{key:"shared",title:notice.title}]}).api.wireEvents();
+  assert.equal(groups.length,2);
+  assert.ok(groups.every(group=>group.splitEvent && !group.ranked));
+  assert.ok(!WC.summaryMatches(notice.title,"Two tankers were attacked.",roundup.title));
+});

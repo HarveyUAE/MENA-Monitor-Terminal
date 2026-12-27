@@ -25,6 +25,13 @@
   const strait = 1 << 6, distant = (1 << 0) | (1 << 2) | (1 << 5); // Iraq, Saudi Arabia, Yemen
   const locationMask = text => locations.reduce((mask, re, i) => re.test(text) ? mask | (1 << i) : mask, 0);
   const incidentLocations = title => vessel.test(title) && incident.test(title) ? locationMask(title) : 0;
+  function noticeConflict(left,right){
+    const number = title => /^UKMTO #?([\d-]+) · /.exec(title || "")?.[1];
+    return !!left && !!right && number(left)!==number(right);
+  }
+  function reportConflict(left,right){
+    return noticeConflict(left,right)||locationConflict(left,right)||outcomeConflict(left,right);
+  }
   function locationConflict(left, right) {
     const a = incidentLocations(left), b = incidentLocations(right);
     if (!a || !b) return false;
@@ -39,7 +46,31 @@
     const match = statement.exec(String(headline || "").trim());
     return match ? words(match[1]).filter(w => w.length > 1 && !speakerFiller.has(w)) : [];
   }
+  // Compare lead actions, not the context that follows. Mirrors named_outcome.
+  function namedOutcome(text) {
+    const intro=String(text||"").toLowerCase().split(/[.!?;](?:\s|$)/,1)[0]
+      .replace(/^(?:following|after|amid) [^,]+,\s*/,"");
+    const lead=intro.split(/\s(?:following|after|amid|due to|because of|in the wake of)\s/,1)[0];
+    const person=/\b(?:commanders?|chief of staff|military (?:chief|leader|official)|senior (?:military )?leader)\b/.exec(lead);
+    if(person && !/\b(?:blockad\w*|flights?|sit[ -]ins?)\b/.test(lead.slice(0,person.index)) &&
+       /\b(?:kill\w*|dead|death|slain|assassinat\w*|target\w*|strikes?|airstrikes?|struck|hits?)\b/.test(lead))
+      return ["personnel",""];
+    const flights=/\b(?:flights?|air traffic|flight operations)\b/.exec(lead);
+    const access=/\b(?:roads?|blockad\w*|sit[ -]ins?)\b/.exec(lead);
+    if(/\bairports?\b/.test(intro) && access && (!flights||access.index<flights.index) &&
+       /\b(?:block\w*|sit[ -]ins?|protest\w*|clos\w*|reopen\w*|open\w*)\b/.test(lead))
+      return ["access",""];
+    const resumed=/\b(?:resum\w*|reopen\w*|restart\w*|restor\w*)\b/.test(lead);
+    const halted=/\b(?:suspend\w*|suspensions?|halt\w*|cancel\w*|grounded|delays?|delayed)\b/.test(lead);
+    if((flights||/\bairports?\b/.test(intro)&&/\b(?:operations|reopen\w*)\b/.test(lead)) && (resumed||halted))return ["flights",resumed&&halted?"":resumed?"resumed":"disrupted"];
+    return ["",""];
+  }
+  function outcomeConflict(left,right,read=namedOutcome){
+    const [a,phase]=read(left),[b,other]=read(right);
+    return Boolean(a&&b&&(a!==b||phase&&other&&phase!==other));
+  }
   function summaryMatches(headline, text, reportTitle=headline) {
+    if(noticeConflict(headline,reportTitle)||outcomeConflict(headline,text)||outcomeConflict(headline,reportTitle))return false;
     if (/^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(text)) return false;
     const speaker = statementSpeaker(headline);
     if (speaker.length && String(reportTitle).trim().toLowerCase() !== String(headline).trim().toLowerCase()) {
@@ -116,6 +147,12 @@
       return overlap>=3?overlap/(a.size+b.size-overlap):0;
     }
     function clusterNews(L){
+      const outcomes=new Map();
+      function outcome(title){
+        if(!outcomes.has(title))outcomes.set(title,namedOutcome(title));
+        return outcomes.get(title);
+      }
+      const eventConflict=(a,b)=>noticeConflict(a,b)||locationConflict(a,b)||outcomeConflict(a,b,outcome);
       const out=[],published=new Map(), positions=new Map(L.map((row,i)=>[row,i]));
       const ranked=new Map(arr(env.feed()?.events).map(row=>[row.key,(typeof window!=="undefined"&&window.MenaNewsIndex?.decorate(row))||row]));
       const add=(rows,lead,ranked)=>out.push({items:rows,lead,ranked});
@@ -129,11 +166,11 @@
         const event=ranked.get(key);
         const groups=[];
         for(const row of items){
-          const group=groups.find(rows=>rows.every(member=>!locationConflict(row.title,member.title)));
+          const group=groups.find(rows=>rows.every(member=>!eventConflict(row.title,member.title)));
           if(group)group.push(row);
           else groups.push([row]);
         }
-        const split=groups.length>1 || items.some(row=>locationConflict(row.title,event?.title));
+        const split=groups.length>1 || items.some(row=>eventConflict(row.title,event?.title));
         for(const rows of groups){
           add(rows,(!split && rows.find(row=>row.title===event?.title))||pickLead(rows),split?undefined:event);
           if(split)out.at(-1).splitEvent=true;
@@ -146,7 +183,7 @@
         let best=null,score=0;
         for(const group of fallback){
           if(Math.abs(group.t-t)>48*HOUR)continue;
-          if(group.items.some(member=>locationConflict(x.title,member.title)))continue;
+          if(group.items.some(member=>eventConflict(x.title,member.title)))continue;
           if(key||group.key){
             if(key&&key===group.key){best=group;break}
             continue;
@@ -191,7 +228,7 @@
     const host=officialHosts.get(row?.source);
     return Boolean(host&&row.label==="official"&&String(row.url||"").startsWith("https://"+host+"/"));
   }
-  const api={create,headlineKey,sameHeadline,locationConflict,summaryMatches,directOfficial};
+  const api={create,headlineKey,sameHeadline,locationConflict,reportConflict,summaryMatches,directOfficial};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

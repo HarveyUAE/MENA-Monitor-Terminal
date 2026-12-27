@@ -216,7 +216,13 @@ def milestones(members, headline=""):
                 and m.get("label") not in {"partisan", "state", "analysis", "osint", "social", "official"}):
             eligible.append(m)
             other = len(independent_sources(eligible)) >= 2
-        if i == start:
+        # Amended notices may be the only publication. Preserve their publication time.
+        notice = direct_official(m) and m.get("source") == "UKMTO"
+        update = notice and re.match(r"^UPDATE\s+(\d{1,3})\s*:", m.get("summary") or "", re.I)
+        if update:
+            corrected = re.search(r"\b(?:was not struck|not hit|correction|incorrectly|in error)\b", m["summary"], re.I)
+            kind, delta = ("correction" if corrected else "development"), "UKMTO update " + update[1]
+        elif i == start:
             kind = "first"
         elif direct_official(m) and not official_done:
             kind, delta = "official", label

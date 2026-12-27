@@ -183,11 +183,130 @@ def lead_identity(value):
     return " ".join(unicodedata.normalize("NFC", value or "").replace("’", "'").split()).casefold()
 
 
+def _continuity(by_event, revisions, previous_items):
+    """Assign a prior identity at most once, before any score-ordered row can claim its key."""
+    # Keep identities through a dip below the ranked-event cutoff while the
+    # original source is still visible. Never reconstruct missing assessments.
+    old_rows = {}
+    for row in previous_items:
+        if row.get("eventKey") and row.get("sourceId") and row.get("sourceVersion") and row.get("eventId"):
+            old_rows.setdefault(row["eventKey"], []).append(row)
+    for key, rows in old_rows.items():
+        if key not in revisions and len({r["eventId"] for r in rows}) == 1:
+            revisions[key] = {"key": key, "eventId": rows[0]["eventId"],
+                              "evidenceSources": [(r["sourceId"], r["sourceVersion"]) for r in rows]}
+
+    prior_sets = {k: {s for s, _ in p["evidenceSources"]} for k, p in revisions.items() if p.get("evidenceSources")}
+    current = {k: {r["sourceId"] for r in rows} for k, rows in by_event.items()}
+    owners = {s: k for k, ids in current.items() for s in ids}
+    # A rolling URL can be repurposed for a different headline. It supplies
+    # continuity only when there is still a shared subject or explicit correction.
+    by_source = {r["sourceId"]: r for rows in by_event.values() for r in rows}
+    for rows in old_rows.values():
+        for old in rows:
+            sid = old["sourceId"]
+            if sid not in by_source:
+                continue
+            before, after = old.get("title", ""), by_source[sid].get("title", "")
+            if (before and after and lead_identity(before) != lead_identity(after)
+                    and not terms(before).intersection(terms(after))
+                    and not re.match(r"^(?:correction|retraction)[: ]", after, re.I)):
+                owners.pop(sid, None)
+    candidates = {}
+    parent_count = Counter()
+    for k, ids in prior_sets.items():
+        overlaps = Counter(owners[s] for s in ids if s in owners)
+        parent_count.update(overlaps.keys())
+        if not overlaps:
+            continue
+        # A split follows the prior lead only if one surviving report still
+        # carries that exact headline. Otherwise require a strict majority.
+        title = lead_identity(revisions[k].get("title"))
+        anchors = {r["sourceId"] for r in old_rows.get(k, ()) if title and lead_identity(r.get("title")) == title}
+        leads = {child for child in overlaps if any(r["sourceId"] in anchors and
+                 lead_identity(r.get("title")) == title for r in by_event[child])}
+        if len(overlaps) > 1 and len(leads) == 1:
+            child = next(iter(leads))
+        else:
+            child = max(overlaps, key=overlaps.get)
+            if len(overlaps) > 1 and overlaps[child] * 2 <= len(ids):
+                # Legacy snapshots without lead metadata still have their
+                # URL-derived root. Preserve that child alone on an even split.
+                if title or k not in overlaps:
+                    continue
+                child = k
+        if child != k and child not in leads and overlaps[child] * 2 <= max(len(ids), len(current[child])):
+            continue
+        candidates.setdefault(child, []).append(k)
+
+    inherited = {}
+    for child, parents in candidates.items():
+        # An equal merge has no single owner. A dominant parent may keep its
+        # identity, but never mix the parents' annotations, peaks or aliases.
+        if parent_count[child] > 1:
+            parents = [p for p in parents if sum(owners.get(s) == child for s in prior_sets[p]) * 2 > len(current[child])]
+        if len(parents) == 1:
+            inherited[child] = revisions[parents[0]]
+    counts = Counter(p.get("eventId", p["key"]) for p in inherited.values())
+    return {k: p for k, p in inherited.items() if counts[p.get("eventId", p["key"])] == 1}
+
+
+def _assign_keys(by_event, events, revisions, inherited, previous_items):
+    # The reader accepts both root keys and durable IDs. A recycled root must
+    # not shadow another event's durable URL in either lookup order.
+    reserved = {p.get("eventId", k) for k, p in revisions.items()}
+    routes = {r for p in revisions.values() for r in [p["key"], *p.get("aliases", [])]}
+    # Keep the previous allocation for each displaced root with its sources.
+    # A live page can change topics repeatedly or leave and rejoin a cluster.
+    # Carry hashes only, for as long as those reports remain on the wire.
+    history = {row["sourceId"]: row["displacedRoots"] for row in previous_items
+               if row.get("sourceId") and row.get("displacedRoots")}
+    displaced = {root: value for entry in history.values() for root, value in entry.items()}
+    occupied = set(by_event) | reserved | routes | set(displaced) | set(displaced.values())
+    renamed = {}
+    for key, rows in sorted(by_event.items()):
+        prior = inherited.get(key)
+        own = prior and (key == prior.get("eventId", prior["key"]) or
+                         (key not in reserved and (key == prior["key"] or key in prior.get("aliases", []))))
+        if key in displaced or ((key in reserved or key in routes) and not own):
+            prior_key = displaced.get(key)
+            if prior and prior_key == prior["key"] and prior_key not in by_event:
+                replacement = prior_key
+            else:
+                seed = ["split", key, prior_key, sorted(r["sourceId"] for r in rows)]
+                n = 0
+                replacement = digest([seed, n])[:10]
+                while replacement in occupied:
+                    n += 1
+                    replacement = digest([seed, n])[:10]
+            occupied.add(replacement)
+            renamed[key] = replacement
+        for row in rows:
+            row["eventKey"] = renamed.get(key, key)
+            if prior:
+                row["eventId"] = prior.get("eventId", prior["key"])
+    for root_key, rows in by_event.items():
+        for row in rows:
+            row.pop("displacedRoots", None)
+            roots = {root: renamed.get(root, old) for root, old in history.get(row["sourceId"], {}).items()}
+            if root_key in renamed:
+                roots[root_key] = renamed[root_key]
+            if roots:
+                row["displacedRoots"] = roots
+    for event in events:
+        event["key"] = renamed.get(event["key"], event["key"])
+    return ({renamed.get(k, k): v for k, v in by_event.items()},
+            {renamed.get(k, k): v for k, v in inherited.items()})
+
+
+
 def prepare(items, events, previous_items=(), previous_events=(), checked_at="", reviews=None, blocked=()):
-    old_sources = {r.get("url"): r for r in previous_items if r.get("sourceVersion")}
+    # Stale fallback can pass the same dictionaries for both editions.
+    previous_items = [dict(r) for r in previous_items if r.get("sourceVersion")]
+    old_sources = {r.get("url"): r for r in previous_items}
     by_event = {}
     event_leads = {event.get("key"): lead_identity(event.get("title")) for event in events}
-    revisions = {r.get("key"): r for r in previous_events if r.get("evidenceRevision")}
+    revisions = {r.get("key"): dict(r) for r in previous_events if r.get("evidenceRevision")}
     # Publishers sometimes reuse the live-blog introduction across unrelated headlines.
     excerpt_titles = {}
     for row in items:
@@ -216,7 +335,10 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
         row["sourceVersion"] = version
         row["sourceId"] = source_id
         row.pop("approvedUpdate", None)
-        if previous and review_anchor_version(previous) != content_version:
+        if previous and (any(lead_identity(previous.get(field)) != lead_identity(row.get(field))
+                             for field in ("title", "summary"))
+                         or (previous.get("approvedUpdate") and review_anchor_version(previous) != content_version
+                             and previous["approvedUpdate"].get("kind") == "reviewed-claim")):
             row["correction"] = {"previousVersion": previous["sourceVersion"], "at": checked_at}
         elif previous and previous.get("correction"):
             row["correction"] = previous["correction"]
@@ -241,31 +363,29 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
                 "version": SCHEMA, "claimId": digest([version, update]), "sourceId": source_id,
                 "sourceVersion": version, "kind": "publisher-excerpt", "text": update,
             }
+        # Never copy a superseded excerpt or citation into the new edition.
+        row.pop("updateRemovedAt", None)
+        if previous and not row.get("approvedUpdate"):
+            removed = checked_at if previous.get("approvedUpdate") else previous.get("updateRemovedAt")
+            if removed:
+                row["updateRemovedAt"] = removed
         if row.get("eventKey"):
             by_event.setdefault(row["eventKey"], []).append(row)
 
-    # A split must not transfer a bookmark, read cursor or alias to multiple children.
-    live_keys = set(event_leads)
-    used_ids = set()
-    prior_sources = {key: {pair[0] for pair in prior.get("evidenceSources", [])}
-                     for key, prior in revisions.items()}
+    inherited = _continuity(by_event, revisions, previous_items)
+    by_event, inherited = _assign_keys(by_event, events, revisions, inherited, previous_items)
+    live_keys = set(by_event) | {e["key"] for e in events}
+    reserved = {p.get("eventId", k) for k, p in revisions.items()}
+    alias_counts = Counter(a for p in inherited.values() for a in p.get("aliases", []))
     for event in events:
         key = event["key"]
         rows = by_event.get(key, [])
         sources = sorted((r["sourceId"], r["sourceVersion"]) for r in rows)
-        prior = revisions.get(key)
-        if not prior:
-            # Re-clustering can change the root URL. Only inherit from a uniquely overlapping prior event.
-            current = {source_id for source_id, _ in sources}
-            matches = [p for k, p in revisions.items() if k not in live_keys
-                       and len(current & prior_sources[k]) * 2 > max(len(current), len(prior_sources[k]))]
-            prior = matches[0] if len(matches) == 1 else None
+        prior = inherited.get(key)
         event_id = (prior or {}).get("eventId", key)
-        if event_id in used_ids or (event_id != key and event_id in live_keys):
-            prior, event_id = None, key
-        used_ids.add(event_id)
         event["eventId"] = event_id
-        event["aliases"] = sorted(({key} | (set((prior or {}).get("aliases", [])) - live_keys)) - {event_id})
+        aliases = {a for a in (prior or {}).get("aliases", []) if alias_counts[a] == 1}
+        event["aliases"] = sorted(({key} | (aliases - live_keys - reserved)) - {event_id})
         event["evidenceSources"] = sources
         if event.get("firstSeenAt") and prior and prior.get("firstSeenAt"):
             event["firstSeenAt"] = min(event["firstSeenAt"], prior["firstSeenAt"])
@@ -280,11 +400,35 @@ def prepare(items, events, previous_items=(), previous_events=(), checked_at="",
             claim = row.get("approvedUpdate")
             if claim or row.get("correction"):
                 current_markers.add(digest([terms_key(row.get("title", "")),
-                    claim["text"] if claim else "", (row.get("correction") or {}).get("at")]))
+                    claim["text"] if claim else "", (row.get("correction") or {}).get("at"),
+                    *([row["sourceId"]] if row.get("correction") else [])]))
+            if row.get("updateRemovedAt"):
+                current_markers.add(digest(["removed", row["sourceId"], row["updateRemovedAt"]]))
+        # Material milestones can be headline-only, including a denial or changed toll.
+        def steps(record):
+            return {digest(["step", lead_identity(point.get("title")), point.get("delta", "")])
+                    for point in record.get("timeline", [])
+                    if point.get("kind") in {"development", "number-change", "correction"}}
+        current_markers.update(steps(event))
         previous_markers = list((prior or {}).get("materialMarkers", ()))
-        markers = [*previous_markers, *sorted(current_markers - set(previous_markers))][-24:]
-        event["materialMarkers"] = markers
-        event["materialRevision"] = digest([stage, markers])
+        # Backfill already published steps without notifying readers again.
+        previous_markers.extend(sorted(steps(prior or {}) - set(previous_markers)))
+        for row in rows:
+            if row.get("correction") and old_sources.get(row["url"], {}).get("correction") == row["correction"]:
+                fields = [terms_key(row.get("title", "")), (row.get("approvedUpdate") or {}).get("text", ""),
+                          row["correction"].get("at")]
+                legacy = digest(fields)
+                if legacy in previous_markers:
+                    previous_markers[previous_markers.index(legacy)] = digest([*fields, row["sourceId"]])
+        # Bound only departed markers. Evicting a live marker would flag
+        # an unchanged high-volume story as new on every subsequent poll.
+        additions = sorted(current_markers - set(previous_markers))
+        departed = [m for m in previous_markers if m not in current_markers][-24:]
+        event["materialMarkers"] = departed + sorted(current_markers)
+        prior_stage = ((prior or {}).get("development") or {}).get("stage", "")
+        cursor = (prior or {}).get("materialRevision")
+        event["materialRevision"] = (cursor if cursor and not additions and stage == prior_stage
+                                     else digest([stage, event["materialMarkers"]]))
         for row in rows:
             row["eventId"] = event_id
             row["evidenceRevision"] = event["evidenceRevision"]

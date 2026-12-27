@@ -1531,7 +1531,9 @@ def grade_rank(x):
 
 def conflict(left, right):
     a, b = UKMTO_NOTICE.match(left), UKMTO_NOTICE.match(right)
-    if a and b and a[1] != b[1]:   # each UKMTO number is a separate incident, however alike the wording
+    # An issuer's numbered record is its own source thread. Even a likely
+    # match to press coverage is a reading link, never corroboration.
+    if (a or b) and not (a and b and a[1] == b[1]):
         return True
     # Do not let a running total seed a cluster through the background clause
     # after "since". A timeline may still present totals alongside individual incidents.
@@ -3424,7 +3426,7 @@ def refresh_headlines():
         # One attributed publisher summary per story, read by the story view (data/summaries.json).
         from story_summaries import refresh as refresh_summaries
         excluded = set(reviews or ()) | set(blocked or ())   # withheld or editor-reviewed reports
-        refresh_summaries(feed, Path(FEED_OUT).with_name("summaries.json"), excluded=excluded,
+        refresh_summaries(feed, Path(FEED_OUT).with_name("summaries.json"), excluded=excluded, previous_feed=previous,
                           held=bool(holds) or bool(feed.get("curatedOnly")) or reviews is None)
     except Exception as error:  # A missing summary never stops the wire.
         print(f"Story summaries unavailable: {type(error).__name__}", file=sys.stderr)

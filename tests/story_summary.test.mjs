@@ -134,3 +134,11 @@ test("a dated explosion report can support a Hormuz headline without crossing co
   assert.equal(read("TEHRAN, Dec. 16 – Talks resumed. " + text),null);
   assert.ok(window.MenaWireClusters.locationConflict(report.title,"Tanker attacked off Saudi Arabia"));
 });
+
+test("a revised report rejects the old cached excerpt despite identical title and URL", () => {
+  const row={title:"Port opens",url:"https://example.com/1",eventKey:"port",sourceVersion:"two",correction:{at:"now"}};
+  const doc={version:1,stories:{port:{...row,text:"The port reopened for cargo vessels after repairs.",publisher:"Desk",sourceVersion:"one"}}};
+  assert.equal(forRows([row],row,doc),null);
+  doc.stories.port.sourceVersion="two";
+  assert.ok(forRows([row],row,doc));
+});
