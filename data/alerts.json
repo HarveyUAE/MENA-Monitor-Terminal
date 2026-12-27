@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-27T23:01:08Z",
+ "generated": "2026-12-27T23:16:21Z",
  "alerts": [
   {
-   "key": "7e68726cd6",
+   "key": "4801ce877f",
    "eventId": "7e68726cd6",
    "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
    "theatre": "redsea",
@@ -32,9 +32,75 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T05:19:00Z",
-   "updated": "2026-12-27T22:58:23Z",
+   "first": "2026-12-27T07:47:22Z",
+   "updated": "2026-12-27T23:12:51Z",
    "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
+  },
+  {
+   "key": "73d91c0abc",
+   "eventId": "73d91c0abc",
+   "title": "251 maritime incidents: JMIC warns of more attacks on tankers in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T23:00:43Z",
+   "updated": "2026-12-27T23:00:43Z",
+   "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724"
+  },
+  {
+   "key": "b10b395263",
+   "eventId": "b10b395263",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "SA",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Saudi Arabia",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T14:28:14Z",
+   "updated": "2026-12-27T22:13:28Z",
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "3fb6ab68ca",
@@ -267,75 +333,6 @@
    "url": "https://www.jpost.com/middle-east/article-919497"
   },
   {
-   "key": "0c1827ffe4",
-   "eventId": "0c1827ffe4",
-   "title": "Iranian Army downs US MQ-170 drone over Qeshm Island",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T21:06:55Z",
-   "updated": "2026-12-27T21:06:55Z",
-   "url": "https://en.irna.ir/news/86360957/Iranian-Army-downs-US-MQ-170-drone-over-Qeshm-Island"
-  },
-  {
-   "key": "144fb989af",
-   "eventId": "a3895efeaa",
-   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IL",
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Houthi-run TV",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Houthi-run TV, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T08:51:00Z",
-   "updated": "2026-12-27T20:56:14Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
-  },
-  {
    "key": "dcbac76ae6",
    "eventId": "67b2d46d37",
    "title": "Houthis claim responsibility for attack on Saudi power station",
@@ -402,42 +399,6 @@
    "first": "2026-12-27T20:35:00Z",
    "updated": "2026-12-27T20:35:00Z",
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
-  },
-  {
-   "key": "b10b395263",
-   "eventId": "b10b395263",
-   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "SA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Saudi Arabia",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T14:28:14Z",
-   "updated": "2026-12-27T19:41:22Z",
-   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "e1a2960384",
@@ -606,6 +567,43 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
   },
   {
+   "key": "144fb989af",
+   "eventId": "a3895efeaa",
+   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IL",
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "The New Arab"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Houthi-run TV",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Houthi-run TV, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T08:51:00Z",
+   "updated": "2026-12-27T16:46:31Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
+  },
+  {
    "key": "af75a62adf",
    "eventId": "af75a62adf",
    "title": "Beirut Airport Resumes Flights After 18-Hour Road Blockade",
@@ -722,26 +720,26 @@
     "YE",
     "AE",
     "EG",
-    "SY",
-    "BH"
+    "BH",
+    "SY"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "EnterpriseAM"
+     "Saudi Gazette"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
     "reactions": 6,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
