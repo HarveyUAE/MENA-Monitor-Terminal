@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 import claims
 import fetch_feeds as wire
 import notice_coverage
+import source_coverage as sources
 from news_index import stated_counts
 from news_evidence import alignment_terms
 
@@ -37,24 +38,33 @@ PANEL = {
 # pipeline, never coverage of events outside our existing sources.
 CONTROLS = {name: url for name, url, *_ in wire.FEEDS
             if name in {"Sudan Tribune", "Al Jazeera English", "BBC News", "The Guardian", "Al-Monitor"}}
-WINDOW = timedelta(hours=18)
+WINDOW = sources.WINDOW
 GRACE = timedelta(minutes=45)
-MAX_GAP = timedelta(minutes=45)
+MAX_GAP = sources.MAX_GAP
 # Later publishers often recap a development already on the wire overnight.
 PRIOR = timedelta(hours=18)
 # Deliberately independent of the collector's country, severity and digest gates.
 REGION = re.compile(
     r"\b(?:Iran\w*|Iraq\w*|Tehran|Baghdad|Israel\w*|Tel Aviv|Palestin\w*|West Bank|Gaza|Leban\w*|Beirut|"
-    r"Syria\w*|Damascus|Jordan\w*|Egypt\w*|Cairo|Sudan\w*|Darfur|Libya\w*|Tunisi\w*|Algeri\w*|Morocc\w*|"
-    r"Yemen\w*|Saudi\w*|Riyadh|Jeddah|UAE|Emirati\w*|Abu Dhabi|Dubai|Qatar\w*|Doha|Bahrain\w*|Kuwait\w*|"
+    r"Syria\w*|Damascus|Jordan(?:ians?)?|Amman|Egypt\w*|Cairo|Sudan(?:ese)?|Darfur|Khartoum|Omdurman|"
+    r"El Fasher|Port Sudan|Libya\w*|Tunisi\w*|Algeri\w*|Morocc\w*|"
+    r"Yemen\w*|Saudi\w*|Riyadh|Jeddah|United Arab Emirates|UAE|Emirati\w*|Abu Dhabi|Dubai|Qatar\w*|Doha|Bahrain\w*|Kuwait\w*|"
     r"Oman\w*|Muscat|Turkey|Türkiye|Turkish|Ankara|Hormuz|Red Sea|Suez|Houthis?|RSF|Hezbollah|Hamas|OPEC)\b", re.I)
 SIGNALS = {
     "civilian": r"displac\w+|flee\w*|famine|evacuat\w+|hospital\w*|humanitarian|refugees?",
-    "transport": r"tankers?|cargo ships?|vessels?|airspace|ports?|airports?|shipping|strait|pipeline\w*",
-    "economy": r"sanctions?|tariffs?|interest rates?|rate (?:cut|hike)|default\w*|devalu\w*|oil exports?|oil output|OPEC",
+    "transport": r"tankers?|cargo ships?|vessels?|airspace|ports?|airports?|shipping|strait|pipeline\w*|"
+                 r"flights? (?:to |will )?(?:resum\w*|halt\w*|suspend\w*)",
+    "economy": r"sanctions?|tariffs?|(?:interest|discount|policy|benchmark|lending|deposit) rates?|"
+               r"central bank.{0,48}\brates?|rate (?:cut|hike)|default\w*|devalu\w*|oil exports?|oil output|OPEC",
     "politics": r"ceasefire|truce|coup|resigns?|elections?|parliament dissolv\w*|martial law|state of emergency",
-    "security": r"airstrikes?|strikes?|missiles?|drones?|attack\w*|kills?|killed|dead|clashes|bomb\w*|injured|nuclear",
+    "security": r"airstrikes?|strikes?|missiles?|drones?|attack\w*|kills?|killed|dead|clash(?:es|ed)?|"
+                r"fighting|hostilities|shelling|bomb\w*|injured|nuclear",
 }
+# Remove only ambiguous place or actor mentions. A separate regional anchor
+# still admits cross-border reporting such as "South Sudan and Sudan".
+SOUTH_SUDAN = re.compile(r"\bSouth[\s‐‑–—-]+Sudan(?:ese)?\b", re.I)
+PRESS_CONTEXT = re.compile(r"\b(?:journalists?|reporters?|press freedom|media workers?|newsrooms?)\b", re.I)
+SPORT_CONTEXT = re.compile(r"\b(?:NBA|Chicago Bulls|basketball|the basket|slam dunk|touchdowns?)\b", re.I)
 PATTERNS = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in SIGNALS.items()}
 GENERIC = set("reported reports after against over military forces army says said more latest updates news live today".split())
 
@@ -90,20 +100,31 @@ def references(panel, now, catalog=PANEL):
             continue
         seen = set()
         recent = False
+        expected = {"DW": "www.dw.com", "BBC News": "www.bbc.com"}.get(publisher, urlsplit(url).hostname)
+        hosts = {expected, "www.bbc.co.uk"} if publisher == "BBC News" else {expected}
+        authorities = {h + port for h in hosts if h for port in ("", ":443")}
         for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("title"), str):
+                continue
             at = stamp(row.get("date"))
             if not at or not now - WINDOW <= at <= now:
                 continue
-            link = wire.canonical_url(row.get("link"))
+            raw = row.get("link")
+            if not isinstance(raw, str) or re.search(r"[\x00-\x20\\\x7f]", raw):
+                continue
+            link = wire.canonical_url(raw)
             title = wire.clean(row.get("title"), 300)
-            expected = {"DW": "www.dw.com", "BBC News": "www.bbc.com"}.get(publisher, urlsplit(url).hostname)
-            hosts = {expected, "www.bbc.co.uk"} if publisher == "BBC News" else {expected}
-            if not title or not link or urlsplit(link).hostname not in hosts:
+            if not title or not link or urlsplit(link).netloc not in authorities:
                 continue
             recent = True
             topic = next((key for key, pattern in PATTERNS.items() if pattern.search(title)), None)
             identity = title.casefold()
-            if not topic or not REGION.search(title) or link in seen or identity in seen:
+            anchors = SOUTH_SUDAN.sub("", title)
+            if PRESS_CONTEXT.search(title):
+                anchors = re.sub(r"\bRSF\b", "", anchors, flags=re.I)
+            if SPORT_CONTEXT.search(title):
+                anchors = re.sub(r"\bJordan\b", "", anchors, flags=re.I)
+            if not topic or not REGION.search(anchors) or link in seen or identity in seen:
                 continue
             seen.update((link, identity))
             refs.append(dict(publisher=publisher, title=title, link=link, at=at, topic=topic))
@@ -111,16 +132,19 @@ def references(panel, now, catalog=PANEL):
     return health, refs
 
 
-def history():
+def history(now=None):
     """Read the paired snapshots committed by the publisher, including evicted articles."""
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT, stderr=subprocess.DEVNULL)
-    commits = git("log", "-125", "--format=%H", "--", "data/feed.json").decode().splitlines()
+    commits = git("log", "-300", "--format=%H", "--", "data/feed.json").decode().splitlines()
     for sha in commits:
         try:
             feed = json.loads(git("show", sha + ":data/feed.json"))
         except (subprocess.CalledProcessError, ValueError):
             continue
+        at = stamp(feed.get("checkedAt"))
+        if now and at and at < now - WINDOW - PRIOR - 2 * MAX_GAP:
+            break
         try:
             top = json.loads(git("show", sha + ":data/top.json"))
         except (subprocess.CalledProcessError, ValueError):
@@ -132,24 +156,36 @@ def index(editions, now):
     # First appearance in a *fresh edition* of this exact headline. firstSeenAt
     # follows URLs through edits, so using that field here would backdate news.
     observed, clocks, monitored = {}, set(), {}
+    active = {}
+    direct = {wire.feed_key(f):wire.norm_src(f[0]) for f in wire.FEEDS
+              if f[0] != "GN" and f[1] not in wire.recovery.ROUTES}
     control_keys = {wire.feed_key((name, url)): name for name, url in CONTROLS.items()}
     for feed, top in editions:
         at = stamp(feed.get("lastSuccessfulCheck"))
-        quality = feed.get("coverage") or {}
-        if (not at or not now - WINDOW - PRIOR - MAX_GAP <= at <= now or not feed.get("items")
-                or quality.get("state") != "fresh" or quality.get("servedStale") or quality.get("providerDegraded")
-                or feed.get("curatedOnly") or feed.get("heldTitleKeys") or feed.get("moderationRevision")):
+        if not at or at < now - WINDOW - PRIOR - MAX_GAP or not sources.fresh(feed, now):
             continue
         clocks.add(at)
+        active[at] = set()
+        for key, status in feed.get("health", {}).items():
+            if status.get("standby"):
+                continue
+            if key in direct:
+                active[at].add(direct[key])
+            if key in wire.RECOVERY_FEEDS:
+                for area in (status.get("recovery") or {}).get("areas", [None]):
+                    active[at].add((key, area))
         for key, publisher in control_keys.items():
             health = feed.get("health", {}).get(key)
             if health and health.get("name") == publisher:
-                monitored.setdefault(publisher, []).append((at, health.get("status")))
+                read_at = stamp(health.get("lastOk"))
+                monitored.setdefault(publisher, []).append((at, health.get("status"), read_at))
         ranked = {e["key"]: e for e in feed.get("events", []) if e.get("key")}
         above = ({(r.get("id"), r.get("title")) for r in top.get("rows", [])}
                  if isinstance(top.get("rows"), list) and stamp(top.get("lastSuccessfulCheck")) == at else None)
         for row in feed["items"]:
             url, title = wire.canonical_url(row.get("url")), row.get("title")
+            if row.get("source") == "UKMTO" and url:
+                url = wire.moderation_url(row["url"])
             published = stamp(row.get("t"))
             if not title or not url or not published or published > at:
                 continue
@@ -158,10 +194,19 @@ def index(editions, now):
                 observed[key] = dict(url=url, title=title, terms=alignment_terms(title) - GENERIC,
                                      published=published, first=at, stages={})
             item = observed[key]
-            if at < item["first"]:
-                item.update(first=at, published=published)
+            if published != item["published"]:
+                item["revisedClock"] = True
+            if at <= item["first"]:
+                via = str(row.get("source", "")).endswith(sources.GOOGLE)
+                route = ("google-backup" if via else "direct-backup") if row.get("recoveryFeed") else (
+                    "google" if via else "direct")
+                item.update(first=at, published=published, publisher=sources.publisher(row),
+                            route=route, arrival=stamp(row.get("firstSeenAt")),
+                            backup=row.get("recoveryFeed"), area=row.get("recoveryArea"))
             event = ranked.get(row.get("eventKey"))
-            if not event or row.get("claimRole") or event.get("title") != title or not notice_coverage.member(event, row):
+            if (not event or row.get("claimRole") or event.get("title") != title
+                    or event.get("digestEligible") is False or row.get("digestEligible") is False
+                    or not notice_coverage.member(event, row)):
                 continue
             eid = event.get("eventId") or event["key"]
             stages = item["stages"]
@@ -170,7 +215,15 @@ def index(editions, now):
                 stages["checkedTop"] = True
                 if (eid, title) in above:
                     stages["top"] = min(at, stages.get("top", at))
-    return sorted(clocks), list(observed.values()), monitored
+    clocks = sorted(clocks)
+    first_by_url = {}
+    for row in observed.values():
+        url = row["url"]
+        first_by_url[url] = min(row["first"], first_by_url.get(url, row["first"]))
+    for row in observed.values():
+        row["retitled"] = first_by_url[row["url"]] < row["first"]
+        row["timingExclusion"] = sources.timing_exclusion(row, clocks, active)
+    return clocks, list(observed.values()), monitored
 
 
 def match(ref, rows, control=False):
@@ -216,7 +269,7 @@ def compare(panel, indexed, now, *, control=False, local=False):
     for ref in sorted(refs, key=lambda x: x["at"]):
         at = ref["at"]
         item = dict(publisher=ref["publisher"], category=ref["topic"], published=wire.iso(at),
-                    reference=fingerprint(ref["link"]))
+                    reference=fingerprint(ref["link"]), version=fingerprint(ref["link"] + "\n" + ref["title"]))
         if local:
             item.update(title=ref["title"], link=ref["link"])
         # The complete grace period must have elapsed in the *wire*, with
@@ -225,17 +278,23 @@ def compare(panel, indexed, now, *, control=False, local=False):
         after = [t for t in clocks if t > at]
         if now - at < GRACE:
             item["state"] = "pending"
-        elif control and not any(t <= at for t, _ in monitored.get(ref["publisher"], [])):
+        elif control and not any(t <= at for t, _, _ in monitored.get(ref["publisher"], [])):
             item["state"] = "pre-monitoring"
         elif (not before or len(after) < 2 or after[-1] < at + GRACE or now - after[-1] > MAX_GAP
               or any(b - a > MAX_GAP for a, b in zip([before[-1], *after], after))):
             item["state"] = "incomplete"
         else:
             kind, row = match(ref, rows, control)
+            if not control:
+                prior = [t for t in clocks if t <= at - PRIOR]
+                timeline = [t for t in clocks if t <= at and (not prior or t >= prior[-1])]
+                item["limitedLookback"] = not prior or any(
+                    b - a > MAX_GAP for a, b in zip(timeline, timeline[1:]))
             item["state"] = kind
             if control and not row:
-                if not any(t > at and status in {"ok", "filtered", "partial-undated", "unchanged"}
-                           for t, status in monitored[ref["publisher"]]):
+                if not any(read and at < read <= t and t - read <= MAX_GAP
+                           and status in {"ok", "filtered", "partial-undated", "unchanged"}
+                           for t, status, read in monitored[ref["publisher"]]):
                     item["state"] = "source-unavailable"
                 elif wire.wire_noise(ref["title"], "regional"):
                     item["state"] = "excluded-format"
@@ -243,6 +302,7 @@ def compare(panel, indexed, now, *, control=False, local=False):
                     item["state"] = "excluded-editorial"
             if row:
                 item["wireRef"] = fingerprint(row["url"])
+                item["wireVersion"] = fingerprint(row["url"] + "\n" + row["title"])
                 if local:
                     item.update(wireTitle=row["title"], wireLink=row["url"])
                 item["edition"] = wire.iso(row["first"])
@@ -256,8 +316,23 @@ def compare(panel, indexed, now, *, control=False, local=False):
                     prior = [t for t in clocks if t < row["first"]]
                     if prior and row["first"] - prior[-1] <= MAX_GAP:
                         item["minutes"] = round((row["first"] - at).total_seconds() / 60, 1)
+                    if kind == "same-report" and row["timingExclusion"]:
+                        item["timingExclusion"] = row["timingExclusion"]
+                    if kind == "same-report":
+                        earlier = min((x["first"] for x in rows if x["title"].casefold() == ref["title"].casefold()
+                                       and x["published"] >= at - PRIOR), default=row["first"])
+                        if earlier < row["first"]:
+                            item["earlierWording"] = wire.iso(earlier)
         results.append(item)
-    return dict(panel=health, editions=len(clocks), states=dict(Counter(i["state"] for i in results)), details=results)
+    publishers = []
+    for name, status in health.items():
+        sample = [i for i in results if i["publisher"] == name]
+        measured = [i["minutes"] for i in sample if i["state"] == "same-report"
+                    and "minutes" in i and not i.get("timingExclusion")]
+        publishers.append(dict(name=name, health=status, sample=len(sample), **sources.distribution(measured),
+                               states=dict(Counter(i["state"] for i in sample))))
+    return dict(panel=health, editions=len(clocks), states=dict(Counter(i["state"] for i in results)),
+                publishers=publishers, details=results)
 
 
 def read(name):
@@ -274,8 +349,9 @@ def run(now, local=False):
     catalog = PANEL | CONTROLS
     with ThreadPoolExecutor(5) as pool:
         panel = dict(zip(catalog, pool.map(capture, catalog.values())))
-    indexed = index(history(), now)
+    indexed = index(history(now), now)
     return {"at": wire.iso(now), "press": compare(panel, indexed, now, local=local),
+            "sources": sources.audit(feed, read("top"), indexed, now, local),
             "controls": compare(panel, indexed, now, control=True, local=local),
             **notice_coverage.assess(feed, read("situation"), read("official-records"), now)}
 
@@ -286,17 +362,34 @@ def summary(result):
     lines = ["## Development coverage", "",
              "The sample counts publisher headlines. Several headlines may describe one incident.",
              "Review candidates and missing matches require human review. Only identical headlines receive a timing estimate.",
-             "Signed minutes compare the first observed wire edition with publisher time. Negative means the wire was earlier.", ""]
+             "Signed minutes compare the first observed matching edition with publisher time. Negative means earlier wording.",
+             "The same article takes precedence over other copies. Stage follows the matching headline, never a source credit.", ""]
+    lines.extend(sources.summary(result["sources"]))
     for field, label in (("press", "Outside publisher sample"), ("controls", "Direct feed controls")):
         report = result[field]
         good = sum(v == "ok" for v in report["panel"].values())
         lines += ["### " + label, f"{good}/{len(report['panel'])} feeds usable · {report['editions']} fresh editions",
                   ", ".join(f"{name} ({status})" for name, status in report["panel"].items() if status != "ok"),
                   " · ".join(f"{k} {v}" for k, v in sorted(report["states"].items())) or "No eligible references",
+                  "", "| Publisher | Sample | Same article | Same wording only | Review | No match | Other | Article timing n / median min |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for publisher in report["publishers"]:
+            counts = publisher["states"]
+            hits = [counts.get(k, 0) for k in ("same-report", "same-headline", "review-candidate", "no-match")]
+            lines.append(f"| {publisher['name']} | {publisher['sample']} | " + " | ".join(map(str, hits))
+                         + f" | {publisher['sample'] - sum(hits)} | {publisher['timed']} / {sources.show(publisher['median'])} |")
+        lines += ["", "Other includes pending, incomplete and excluded cases. See individual outcomes below.",
+                  "Article medians exclude uncertain clocks and changed versions. Detail minutes only compare wording.",
+                  "An asterisk indicates a gap in the preceding 18 hours. Check earlier coverage manually.",
                   "", "| Publisher | UTC | Topic | Finding | Highest stage | Minutes | Reference |",
                   "|---|---|---|---|---|---:|---|"]
         for r in report["details"][:80]:
-            lines.append(f"| {r['publisher']} | {r['published']} | {r['category']} | {r['state']} | "
+            finding = r["state"] + ("*" if r.get("limitedLookback") else "")
+            if r.get("timingExclusion"):
+                finding += " (excluded from median, " + r["timingExclusion"] + ")"
+            if r.get("earlierWording"):
+                finding += " (earlier wording)"
+            lines.append(f"| {r['publisher']} | {r['published']} | {r['category']} | {finding} | "
                          f"{r.get('stage','–')} | {r.get('minutes','–')} | {r['reference']} |")
         if len(report["details"]) > 80:
             lines.append("Remaining rows are in the job log.")

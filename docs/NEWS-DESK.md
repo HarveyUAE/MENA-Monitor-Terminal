@@ -47,6 +47,31 @@ Each direct backup can contribute up to four reports to an edition. The collecto
 
 In **News → Coverage & languages → Feed health**, search for **backup**, an affected publisher or an area. The original failure stays visible. Candidates passed the initial filters. **On wire** counts reports from that route in the published edition, including retained reports. **New this check** counts first arrivals among them. A dedicated search gets no credit for the same URL supplied by a general search. Older editions without route tracking show combined Google News counts. Partial, stale and curated editions withhold placement counts.
 
+## Measuring source dependence and delivery
+
+The [News comparison workflow](../.github/workflows/news-comparison.yml) runs every six hours. Read the **Development coverage** job summary for the latest edition. Run `python scripts/development_coverage.py --local` with at least 37 hours of Git history for the underlying links and headlines. Moderation holds suspend the audit. Keep local review text out of CI.
+
+### Which sources matter to this edition?
+
+The unit is a ranked claim in one edition. Only current evidence members with matching source IDs, versions and event IDs qualify. The audit verifies the original independent count and keeps official, disputed or withheld, unverified and out-of-scope cases separate. A ranked claim can be attributed to a speaker. Independent articles about the statement do not verify the underlying allegation.
+
+- **Publisher** groups a publisher’s direct and Google News routes. **Origin** uses recorded agency credits and newsroom families. The two tables answer different questions and should never be added together.
+- **Present** counts claims with at least one eligible report from that source. **Reduced** counts claims where the independent count falls after removing all that source’s reports and running the production copy checks again. A retained copy can replace the original representative. If removing a copy changes comparison order and increases the count, the JSON records that separately.
+- **Sole** means removal leaves no eligible newsroom. **Below two** means a claim with two or more drops below two. Neither determines the reader’s evidence label. The exercise holds the claim and membership fixed. It cannot establish who broke a story or what the ranking would have been after an outage.
+- **Priority** counts reductions on claims at severity 3 or higher, or on Top Developments with a matching edition, event ID and title. Investigate high dependence alongside the outlet’s health and coverage area. A regional publisher with few reports can be the only source for an important development.
+
+### How long did delivery take?
+
+Article timing covers versions first observed in the last 18 hours. Start with the published timestamp and stop at the first successful edition containing the canonical URL and exact title. A later reappearance is not a new delivery. Direct and Google News figures describe different mixes of articles. Feed availability, editorial selection, syndication, polling and publisher clocks can all contribute to a delay.
+
+The priority table uses the earliest publication and earliest observation across **surviving eligible reports for each current claim**. It requires valid timing for every one of them and preserves ties. An earlier report could have fallen off the wire. This measure cannot establish elapsed time since the incident or time to the reader’s screen.
+
+Exclude changed publication clocks, retitled URLs, earlier recorded arrivals, missing baselines, gaps over 45 minutes and reports predating direct or backup monitoring. The tail statistic is the nearest-rank 90th percentile, shown for ten or more observations. Review `sources.arrivals.late` for articles over 45 minutes and `sources.dependence.details` for the corresponding claim-level measurements and removal counts. No placement, credibility or ranking rule consumes these results.
+
+### What might be missing?
+
+Keep the outside sample separate from direct feed controls. Open a reference and check the wire, archive, article and any earlier account for the same action, time, actors, location, quantities and attribution. A detail buried in an article may be a discovery problem. A publisher’s recap may describe an earlier incident. Classify those separately from possible gaps. Article medians use exact URL and wording with usable timing. Signed detail minutes can also describe earlier wording alone. Do not pool overlapping runs. To track an article version across runs use the publisher and the version token, computed from canonical URL, newline and exact title.
+
 ## Findings and measurements
 
 The starting point was [299686f](https://github.com/HarveyUAE/MENA-Monitor-Terminal/tree/299686f), with the full feed checked at 18:30:49 UTC. The scheduled replay combined those published reports with the XML of 11 newly sampled feeds. Existing sources were not all refetched. It used cached publisher links and disabled fresh article retrieval and AI generation. This is a one-edition comparison. Live performance may vary.
