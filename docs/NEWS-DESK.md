@@ -28,6 +28,10 @@ The scheduled snapshot stores these reports in a separate `regional` section of 
 
 Reports of attacks in different named cities stay separate even when the rest of the headlines match. For example, a drone strike in Khartoum and one in Omdurman get separate source counts and timelines. Khartoum North and Bahri are treated as the same city. The check uses a limited list of places and looks for an explicit incident location. When a report names multiple sites or only a wider region, the location check makes no decision. Other grouping rules still apply.
 
+### Leadership reports
+
+Reports about attacks on leaders of Hamas, Hezbollah and Kataib Hezbollah stay separate when the wording directly connects a leader to one of these groups. A shared spokesperson or an unnamed commander cannot join two identified targets. Reports of targeting alone or deaths of bystanders can appear as related coverage without corroborating a leader’s death. This check covers specific English wording. It cannot distinguish every individual in one organization or resolve ambiguous affiliations.
+
 ## When a publisher fails
 
 The scheduled collector checks direct feeds first. A request failure, an empty feed, unusable dates, expired reports or a feed with no valid current article links can activate a backup in the same check. The backup continues during publisher backoff and returns to standby when the direct feed works again. An editorial filter alone never triggers it.

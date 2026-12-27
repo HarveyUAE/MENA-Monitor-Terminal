@@ -320,7 +320,8 @@
     const death = text => /\b(?:killed|kills?|death|dead|assassinated)\b/i.test(text) &&
       /\b(?:military (?:chief|commander)|chief of staff)\b/i.test(text) &&
       !/\b(?:denies|denied|denial|not|unconfirmed|reportedly|may|might|possibly|former|deputy|kataib|iraqi)\b|\?/i.test(text);
-    const group = text => /\b(hezbollah|hamas|houthis?)\b/i.exec(text)?.[1].toLowerCase();
+    const group = text => window.MenaWireClusters?.leaderGroup?.(text) ||
+      /\b(hezbollah|hamas|houthis?)\b/i.exec(text)?.[1].toLowerCase();
     const actor = group(row.title);
     if (!actor || !death(row.title)) return new Set();
     const names = new Set();

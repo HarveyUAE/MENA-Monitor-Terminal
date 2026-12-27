@@ -116,7 +116,69 @@
     }
     return ["",""];
   }
-  function outcomeConflict(left,right,read=namedOutcome){
+  // Mirror maritime_incidents.leader_group. A mention of an organisation
+  // alone says nothing about whose personnel a strike targeted.
+  const leaderOrg = "(?:hamas|(?:kata[’']?[ie]b )?h[ei]zb[aou]?ll?ah)";
+  const leaderRole = "(?:(?:top|senior|military|political|armed wing|operations?|west bank|gaza|deputy|security) ){0,4}" +
+    "(?:commanders?|chiefs?(?: of staff)?|leaders?|officials?|heads?|secretary[ -]general)";
+  const leaderPerson = new RegExp("(?<![\\p{L}\\p{N}_])(?:(" + leaderOrg + ")(?:['’]s?)? " +
+    "(?:(?:confirms?|announces?|reports?|says?) (?:the )?(?:(?:killing|assassination|death) of )?(?:its )?|" +
+    "(?:holds?|held) (?:a )?funeral for (?:its )?)?" + leaderRole +
+    "|(?:commander|leader|head|chief(?: of staff)?) of (?:the )?(" + leaderOrg + "))(?![\\p{L}\\p{N}_])", "gu");
+  const mixedOrgs = new RegExp("(?<![\\p{L}\\p{N}_])" + leaderOrg + " (?:and|&) " + leaderOrg + "(?![\\p{L}\\p{N}_])", "u");
+  const targeting = /\b(?:kill\w*|dead|death|dies?|died|slain|assassinat\w*|target\w*|strikes?|airstrikes?|struck|hits?|survives?|survived|alive|unharmed|escapes?|escaped|eliminat\w*|slaying|funeral)\b/;
+  function leaderGroup(text) {
+    const intro=String(text||"").toLowerCase().replaceAll("u.s.","us").split(/[.!?;](?:\s|$)/,1)[0]
+      .replace(/^(?:following|after|amid) [^,]+,\s*/,"");
+    const lead=intro.split(/\s(?:following|after|amid|due to|because of|in the wake of)\s/,1)[0];
+    if(!targeting.test(lead)||mixedOrgs.test(lead))return "";
+    if(/\b(?:assassination (?:fears?|threats?|plots?)|fears? of (?:an? )?(?:israeli )?assassination)\b/.test(lead))return "";
+    let group="";
+    for(const match of lead.matchAll(leaderPerson)){
+      const end=match.index+match[0].length;
+      if(/^ (?:says?|said|confirms?|announces?|condemns?|reports?|warns?|denies|claims?)\b/.test(lead.slice(end)))continue;
+      if(lead[end]===":"&&!targeting.test(lead.slice(0,end)))continue;
+      const org=match[1]||match[2];
+      const name=org==="hamas"?"hamas":org.startsWith("kata")?"kataib":"hezbollah";
+      if(group&&group!==name)return "";
+      group=name;
+    }
+    return group;
+  }
+  const death = /\b(?:kill\w*|dead|death|dies?|died|slain|assassinat\w*|eliminat\w*|slaying|funeral)\b/i;
+  // A strike can kill bystanders without killing its intended target.
+  function leaderOutcome(text){
+    const intro=String(text||"").toLowerCase().replaceAll("u.s.","us").split(/[.!?;](?:\s|$)/,1)[0];
+    let person=false;
+    for(const match of intro.matchAll(leaderPerson)){
+      person=true;
+      const prefix=intro.slice(0,match.index), tail=intro.slice(match.index+match[0].length);
+      if(/^(?: was| is| has| remains)? (?:survives?|survived|escapes?|escaped|unharmed|alive|not killed)\b/.test(tail))return "survived";
+      if(/^(?: was| is| has been)? (?:(?:targeted|struck|hit) and )?(?:killed|dead|slain|eliminated|assassinated|dies|died)\b/.test(tail))return "dead";
+      if(/^ (?:kills?|killed) him\b/.test(tail))return "dead";
+      if(/\b(?:kills?|killed|killing|assassinated|eliminated|(?:killing|death|assassination|elimination) of|funeral for) (?:an? |the )?(?:senior |top )?$/.test(prefix)||
+         /\b(?:(?:killing|death|assassination) of|funeral for) /.test(match[0])||
+         /^['’]s (?:funeral|death|killing|assassination)\b/.test(tail))return "dead";
+    }
+    if(!person&&death.test(intro))return "dead";
+    return targeting.test(intro)?"unclear":"";
+  }
+  function leaderOutcomeMismatch(headline,text){
+    if(!leaderGroup(headline))return false;
+    const claim=leaderOutcome(headline), report=leaderOutcome(text);
+    return Boolean(claim&&report&&claim!==report&&(claim==="dead"||report==="dead"));
+  }
+  // A legacy event can contain both named targets and unrelated reactions.
+  // Unassigned reports must not inflate either named story in the list or reader.
+  function mixedLeaders(items,read=leaderGroup){
+    return items.length>1 && new Set(items.map(row=>read(row.title)).filter(Boolean)).size>1;
+  }
+  function leaderConflict(left,right,read=leaderGroup){
+    const a=read(left), b=read(right);
+    return Boolean(a && b && a!==b);
+  }
+  function outcomeConflict(left,right,read=namedOutcome,leader=leaderGroup){
+    if(leaderConflict(left,right,leader))return true;
     const [a,phase]=read(left),[b,other]=read(right);
     return Boolean(a&&b&&(a!==b||phase&&other&&phase!==other));
   }
@@ -149,6 +211,8 @@
   }
   function summaryMatches(headline, text, reportTitle=headline) {
     if(siteConflict(headline,text)||reportTitle!==headline&&(siteConflict(headline,reportTitle)||siteConflict(reportTitle,text)))return false;
+    if(leaderOutcomeMismatch(headline,text)||reportTitle!==headline&&leaderOutcomeMismatch(headline,reportTitle))return false;
+    if(reportTitle!==headline&&leaderConflict(reportTitle,text))return false;
     if(opposingSummary(headline,text)||opposingSummary(headline,reportTitle))return false;
     if(noticeConflict(headline,reportTitle)||outcomeConflict(headline,text)||outcomeConflict(headline,reportTitle))return false;
     if (/^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(text)) return false;
@@ -248,8 +312,8 @@
           return cache.get(title);
         };
       }
-      const outcome=memoize(namedOutcome), site=memoize(incidentSite);
-      const eventConflict=(a,b)=>noticeConflict(a,b)||locationConflict(a,b)||siteConflict(a,b,site)||outcomeConflict(a,b,outcome);
+      const outcome=memoize(namedOutcome), site=memoize(incidentSite), leader=memoize(leaderGroup);
+      const eventConflict=(a,b)=>noticeConflict(a,b)||locationConflict(a,b)||siteConflict(a,b,site)||outcomeConflict(a,b,outcome,leader);
       const out=[],published=new Map(), positions=new Map(L.map((row,i)=>[row,i]));
       const ranked=new Map(arr(env.feed()?.events).map(row=>[row.key,(typeof window!=="undefined"&&window.MenaNewsIndex?.decorate(row))||row]));
       const add=(rows,lead,ranked)=>out.push({items:rows,lead,ranked});
@@ -262,8 +326,10 @@
       for(const [key,items] of published){
         const event=ranked.get(key);
         const groups=[];
+        const separate=mixedLeaders(items,leader);
         for(const row of items){
-          const group=groups.find(rows=>rows.every(member=>!eventConflict(row.title,member.title)));
+          const group=groups.find(rows=>(!separate||leader(row.title)===leader(rows[0].title)) &&
+            rows.every(member=>!eventConflict(row.title,member.title)));
           if(group)group.push(row);
           else groups.push([row]);
         }
@@ -325,7 +391,7 @@
     const host=officialHosts.get(row?.source);
     return Boolean(host&&row.label==="official"&&String(row.url||"").startsWith("https://"+host+"/"));
   }
-  const api={create,headlineKey,sameHeadline,incidentSite,locationConflict,reportConflict,summaryMatches,directOfficial};
+  const api={create,headlineKey,sameHeadline,incidentSite,leaderGroup,mixedLeaders,locationConflict,reportConflict,summaryMatches,directOfficial};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

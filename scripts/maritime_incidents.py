@@ -88,7 +88,85 @@ def named_outcome(text):
     return "", ""
 
 
+# A named speaker is not necessarily the target. Require a title directly
+# attached to the organization, or explicit wording about its own personnel.
+# Keep in sync with leaderGroup in wire-clusters.js.
+GROUP = r"(?:hamas|(?:kata[\u2019\x27]?[ie]b )?h[ei]zb[aou]?ll?ah)"
+ROLE = (r"(?:(?:top|senior|military|political|armed wing|operations?|west bank|gaza|deputy|security) ){0,4}"
+        r"(?:commanders?|chiefs?(?: of staff)?|leaders?|officials?|heads?|secretary[ -]general)")
+PERSON = re.compile(
+    rf"\b({GROUP})(?:['’]s?)? (?:"
+    rf"(?:(?:confirms?|announces?|reports?|says?) (?:the )?(?:(?:killing|assassination|death) of )?(?:its )?|"
+    rf"(?:holds?|held) (?:a )?funeral for (?:its )?)?{ROLE})\b"
+    rf"|\b(?:commander|leader|head|chief(?: of staff)?) of (?:the )?({GROUP})\b")
+TARGETING = re.compile(r"\b(?:kill\w*|dead|death|dies?|died|slain|assassinat\w*|target\w*|strikes?|airstrikes?|"
+                       r"struck|hits?|survives?|survived|alive|unharmed|escapes?|escaped|eliminat\w*|slaying|funeral)\b")
+
+
+@lru_cache(maxsize=8192)
+def leader_group(text):
+    intro = (text or "").lower().replace("u.s.", "us")
+    intro = re.split(r"[.!?;](?:\s|$)", intro, 1)[0]
+    intro = re.sub(r"^(?:following|after|amid) [^,]+,\s*", "", intro)
+    lead = re.split(r"\s(?:following|after|amid|due to|because of|in the wake of)\s", intro, 1)[0]
+    if not TARGETING.search(lead) or re.search(rf"\b{GROUP} (?:and|&) {GROUP}\b", lead):
+        return ""
+    if re.search(r"\b(?:assassination (?:fears?|threats?|plots?)|fears? of (?:an? )?(?:israeli )?assassination)\b", lead):
+        return ""
+    groups = set()
+    for match in PERSON.finditer(lead):
+        if re.match(r" (?:says?|said|confirms?|announces?|condemns?|reports?|warns?|denies|claims?)\b", lead[match.end():]):
+            continue
+        if lead[match.end():].startswith(":") and not TARGETING.search(lead[:match.end()]):
+            continue
+        group = match[1] or match[2]
+        groups.add("hamas" if group == "hamas" else "kataib" if group.startswith("kata") else "hezbollah")
+    return next(iter(groups)) if len(groups) == 1 else ""
+
+
+DEATH = re.compile(r"\b(?:kill\w*|dead|death|dies?|died|slain|assassinat\w*|eliminat\w*|slaying|funeral)\b", re.I)
+
+
+@lru_cache(maxsize=8192)
+def _leader_outcome(text):
+    intro = re.split(r"[.!?;](?:\s|$)", (text or "").lower().replace("u.s.", "us"), 1)[0]
+    # Require the death to attach to the leader. A death word elsewhere
+    # can describe civilians, guards, or casualties reported by the leader.
+    person = False
+    for match in PERSON.finditer(intro):
+        person = True
+        prefix, tail = intro[:match.start()], intro[match.end():]
+        if re.match(r"(?: was| is| has| remains)? (?:survives?|survived|escapes?|escaped|unharmed|alive|not killed)\b", tail):
+            return "survived"
+        if re.match(r"(?: was| is| has been)? (?:(?:targeted|struck|hit) and )?(?:killed|dead|slain|eliminated|assassinated|dies|died)\b", tail):
+            return "dead"
+        if re.match(r" (?:kills?|killed) him\b", tail):
+            return "dead"
+        if (re.search(r"\b(?:kills?|killed|killing|assassinated|eliminated|(?:killing|death|assassination|elimination) of|funeral for) (?:an? |the )?(?:senior |top )?$", prefix)
+                or re.search(r"\b(?:(?:killing|death|assassination) of|funeral for) ", match[0])
+                or re.match(r"['’]s (?:funeral|death|killing|assassination)\b", tail)):
+            return "dead"
+    if not person and DEATH.search(intro):
+        return "dead"
+    return "unclear" if TARGETING.search(intro) else ""
+
+
+def leader_outcome_mismatch(headline, text):
+    """Bystander casualties or a strike alone cannot establish a leader's death."""
+    if not leader_group(headline):
+        return False
+    claim, report = _leader_outcome(headline), _leader_outcome(text)
+    return bool(claim and report and claim != report and "dead" in (claim, report))
+
+
+def leader_conflict(left, right):
+    a, b = leader_group(left), leader_group(right)
+    return bool(a and b and a != b)
+
+
 def outcome_conflict(left, right):
+    if leader_conflict(left, right):
+        return True
     a, phase = named_outcome(left or "")
     b, other = named_outcome(right or "")
     return bool(a and b and (a != b or phase and other and phase != other))
@@ -100,7 +178,9 @@ def summary_matches(headline, text, report_title=""):
         return False
     if site_conflict(headline, text) or site_conflict(headline, report_title) or site_conflict(report_title, text):
         return False
-    if outcome_conflict(headline, text) or outcome_conflict(headline, report_title):
+    if leader_outcome_mismatch(headline, text) or leader_outcome_mismatch(headline, report_title):
+        return False
+    if leader_conflict(report_title, text) or outcome_conflict(headline, text) or outcome_conflict(headline, report_title):
         return False
     speaker = statement_speaker(headline)
     if speaker and report_title and report_title.strip().lower() != str(headline).strip().lower() and not (

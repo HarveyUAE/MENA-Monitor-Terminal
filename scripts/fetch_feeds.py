@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from digest_quality import conflict as headline_conflict, digest_eligible, independent_reports, independent_sources, secondary_report, mine_claim, signatures, retrospective_feature
-from maritime_incidents import location_conflict, summary_matches
+from maritime_incidents import leader_conflict, leader_group, location_conflict, summary_matches
 from incident_sites import incident_site, site_conflict
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
@@ -1733,8 +1733,9 @@ def group_stories(items, window_hours=36):
             # reports stay as separate articles so the event view can count them as evidence.
             # A generic headline cannot consume the first report identifying
             # a city. Keep it in the story so later reports must agree with it.
-            site = incident_site(x["title"])
+            site, group = incident_site(x["title"]), leader_group(x["title"])
             dup = any(b == base and (not site or site == incident_site(title))
+                      and (not group or group == leader_group(title))
                       and (len(toks & m) / len(toks | m) >= 0.75 or
                            (src.endswith(gn) != x["source"].endswith(gn) and len(toks & m) / len(toks | m) >= 0.5))
                       for m, b, src, title in zip(story["toks"], story["bases"], story["sources"], story["titles"]))
@@ -2090,14 +2091,15 @@ def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
         byurl[url] = x
     # A newly specific headline can split an old story. Rebuild credits
     # and arrival times using the reports that remain on each side.
-    sites = defaultdict(set)
+    identities = defaultdict(set)
     for url, previous in seen_urls.items():
         story = previous.get("story")
         if story:
             for row in (previous, byurl.get(url)):
-                if row and (site := incident_site(row.get("title"))):
-                    sites[story].add(site)
-    split = {story for story, names in sites.items() if len(names) > 1}
+                for identify in (incident_site, leader_group):
+                    if row and (value := identify(row.get("title"))):
+                        identities[story, identify].add(value)
+    split = {story for (story, _), names in identities.items() if len(names) > 1}
     if split:
         for url, row in byurl.items():
             if seen_urls.get(url, {}).get("story") in split:
@@ -2942,6 +2944,7 @@ def cluster_events(items, window_hours=30):
                        and all(abs((m["_ts"] - x["_ts"]).total_seconds()) <= window_hours * 3600
                                and not location_conflict(x["title"], m["title"])
                                and not site_conflict(x["title"], m["title"])
+                               and not leader_conflict(x["title"], m["title"])
                                for m in c["members"])), None)
         if not profile and cl is None and len(x["_toks"]) >= 3:
             best, best_sim = None, 0.0
