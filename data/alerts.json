@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T01:01:13Z",
+ "generated": "2026-12-27T01:16:19Z",
  "alerts": [
   {
    "key": "00bf9c490d",
@@ -126,6 +126,37 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbVBZREpGOXAzNUF5ZGs5MUpSdG1fS294ekYyVUNBejduazR0MFAzZTB6VTdFd0tLb2ZOTnQxVjBGREw1THBPLUpkZXUyYVFGSi1LOUhnM19QSTdMV3VITjN4SUdxVUFGTkJ3MFNBMlZaN0UxT2x1SVhIenBoVjV4OW9RaEhjM201S2lWcjVKVlYyM0NK0gGUAUFVX3lxTE1MUDkwNEk5RXA5LTA1ai1KOWNHR2U2QVVNRnlNSldKWGhNaWJndk1zOUNER3EzYnhweFVOSVltUmhjZG5xSVZLamlXY1lQV1R6S1pUbDZEck9rNzVILXl6U0lsOUV1QWVweUFjV3FrMkVESzY4Uml4SUY1ZW5TUGNhaDBaVHlza05uV2hZMHN3dWhPZ3M?oc=5"
   },
   {
+   "key": "9c70322fbc",
+   "eventId": "f5d16b05b3",
+   "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh protests",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The National"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T14:03:01Z",
+   "updated": "2026-12-27T00:10:51Z",
+   "url": "https://www.france24.com/en/middle-east/20261226-hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-protests"
+  },
+  {
    "key": "923dd4f8b1",
    "eventId": "923dd4f8b1",
    "title": "Gaza: '11 killed by IDF fire in the last day'",
@@ -242,7 +273,7 @@
     "sourceScope": "Partisan media only",
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T23:09:53Z",
@@ -250,72 +281,40 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/over-100-palestinians-killed-dahieh-doctrine-general-eisenkot-took"
   },
   {
-   "key": "391d27f4fe",
-   "eventId": "391d27f4fe",
-   "title": "Two Pakistanis based in Iran linked to Quds Force attacks on Jewish sites in India",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IN",
-    "IR",
-    "PK"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "Partisan media only",
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-26T23:01:03Z",
-   "updated": "2026-12-26T23:01:03Z",
-   "url": "https://www.iranintl.com/en/202612269371"
-  },
-  {
-   "key": "18fe63ae71",
+   "key": "601d1e50f2",
    "eventId": "601d1e50f2",
-   "title": "Iran-backed Kataib Hezbollah says it attacked US base in Kuwait over 'aggression against Iraq'",
+   "title": "Iraq's Kataib Hezbollah warns residents near US embassy to move away",
    "theatre": "iraq",
    "tag": "Politics",
    "countries": [
     "IQ",
     "US",
     "IR",
-    "KW",
     "AE",
-    "EG"
+    "EG",
+    "KW"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
+    "status": "confirmed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
+     "Reuters",
+     "Haaretz"
     ],
-    "outlets": 3,
+    "outlets": 5,
     "origins": 1,
-    "speaker": "Iran-backed Kataib Hezbollah",
-    "independentCount": 3,
-    "label": "Attributed to Iran-backed Kataib Hezbollah, not independently confirmed"
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-25T20:38:34Z",
+   "first": "2026-12-26T07:36:41Z",
    "updated": "2026-12-26T22:42:13Z",
-   "url": "https://www.jpost.com/middle-east/article-919377"
+   "url": "https://www.al-monitor.com/originals/2026/12/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-move-away"
   },
   {
    "key": "79868576c2",
@@ -380,37 +379,6 @@
    "first": "2026-12-26T16:53:12Z",
    "updated": "2026-12-26T21:19:00Z",
    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRzRFYThHeU5sbDhwNHhBOTItajRhY3VYdzBuc0x1QWd0TU93ZlBEZXBkdWMwRk9ibEx1Y2xsUXR3QW5ZNnc2Y2pPTng2dlhXZ0lKLUJULWducEJQQ0Rua1ducURScGtWRVVUYThrYWs5c0pEMEFfUTZHam5GaUpCc0tleUVacnBQbmpyTXl3eVlrUmRmUm5VakVaOENwcXJ2aDF0bEVzRnBlZFJtVG1WdnBTTlZtUnFxRVFkY1ZkVDdaYkdVU2JGQVF0UTZtSGJzRXI5bHpfdzZEYXpEemVnQy1FWmUydUk?oc=5"
-  },
-  {
-   "key": "9c70322fbc",
-   "eventId": "f5d16b05b3",
-   "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh protests",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The National"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 4,
-    "label": "Corroborated by 4 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T14:03:01Z",
-   "updated": "2026-12-26T21:05:03Z",
-   "url": "https://www.france24.com/en/middle-east/20261226-hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-protests"
   },
   {
    "key": "855ffc7382",
@@ -481,10 +449,10 @@
    "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-26/ty-article/.premium/idf-targets-hezbollahs-military-chief-deep-inside-lebanon/000001a2-b3ef-dcd0-adbf-bffff49c0000"
   },
   {
-   "key": "698be9cbef",
+   "key": "b81a60de74",
    "eventId": "0c5d323891",
-   "title": "Kataib Hezbollah Claims Attack On US Base In Kuwait",
-   "theatre": "iraq",
+   "title": "Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "KW",
@@ -497,26 +465,26 @@
    "severity": 3,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 8,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Kurdistan24",
-     "Arab Times"
+     "IraqiNews",
+     "Yemen Online"
     ],
-    "outlets": 8,
+    "outlets": 6,
     "origins": 0,
-    "speaker": "Kataib Hezbollah",
-    "independentCount": 8,
+    "speaker": "Iran-backed Kataib Hezbollah",
+    "independentCount": 6,
     "reactions": 9,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-25T19:56:56Z",
+   "first": "2026-12-25T21:18:02Z",
    "updated": "2026-12-26T19:34:25Z",
-   "url": "https://www.kurdistan24.net/en/story/962785/kataib-hezbollah-claims-attack-on-us-base-in-kuwait"
+   "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
   },
   {
    "key": "bcc6f90e18",
@@ -963,6 +931,39 @@
    "first": "2026-12-26T13:48:13Z",
    "updated": "2026-12-26T15:06:59Z",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNLU1fYWYyVWxjbXRWZUdRQzZaWUJNek9VY3k3RVBnYXRaWXhIdmZtSEVyekh0YkVLZW4wa09xNVJjbWgwdWp4ck1hVFMwaEo2NnZyRDU1SXBQVnJjalEwSGlCdzR2V2I3R0xPRy1CMzBETjg5QTVUMVo3Q0dKSjJySS1yeVZpRW9ZVzVZakJFS0VqMzVwdUVNbTFsbWd2M2JXcmZUNWduR21jalNTZm9SXzdUSTFISkRXYWl1LXdBR2d0WlBXVnBZ?oc=5"
+  },
+  {
+   "key": "403b034b9b",
+   "eventId": "403b034b9b",
+   "title": "Khalid bin Salman’s Smile in Beijing: Saudi Oil Flows to China, Missile Parts Flow to the Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "CN",
+    "FR",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T14:24:17Z",
+   "updated": "2026-12-26T14:24:17Z",
+   "url": "https://yemenonline.info/research-studies/15010"
   }
  ]
 }
