@@ -28,7 +28,7 @@ def choose(rows, archive=(), holds=(), events=()):
 def test_reproducible_selection_protects_severe_official_and_omitted_channels():
     rows = [report(i) for i in range(14)]
     late = [report(15, "Iraq drone attack reported", severity=5),
-            report(16, "Iraq issues new economic forecast", label="official", source="IMF"),
+            report(16, "Iraq issues new economic forecast", label="official", source="IMF", url="https://www.imf.org/news/16"),
             report(17, "Iraq halts oil exports at Basra port", source="A"),
             report(18, "Iraq oil exports continue after disruption", source="B"),
             report(19, "Iraq currency depreciates", source="C"),
@@ -313,8 +313,9 @@ def test_recent_pass_preserves_protected_evidence(mode):
     rows = [report(i, "Iraq government statement " + str(i), severity=3) for i in range(120, 132)]
     new = report(110, "Iraq cabinet reshuffle announced")
     if mode == "official":
+        new["source"] = "IMF"  # same origin so the diversity pass cannot select it first
         for r in rows:
-            r["label"] = "official"
+            r.update(label="official", source="IMF", url=r["url"].replace("example.org", "www.imf.org"))
     if mode == "severe":
         for r in rows:
             r["severity"] = 4

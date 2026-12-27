@@ -2143,7 +2143,7 @@ def evidence_of(members, lead, newsrooms):
     The A-F grades stay internal; they still decide leads and theatre levels."""
     gn = " (via Google News)"
     credible = [m for m in members if m.get("label") not in {"partisan", "state"} and not is_secondary_aggregator(m)]
-    official = any(m.get("label") == "official" for m in members)
+    official = any(news_index.direct_official(m) for m in members)
     reliable = any(str(m.get("grade") or "")[:1] in {"A", "B"} for m in credible)
     speaker = "" if official else attributed_speaker(lead.get("title", ""))
     def newsroom(row):
@@ -2162,7 +2162,7 @@ def evidence_of(members, lead, newsrooms):
         status = "reported"
 
     confirmers = []
-    pool = [m for m in members if m.get("label") == "official"] if official else (credible or members)
+    pool = [m for m in members if news_index.direct_official(m)] if official else (credible or members)
     for row in sorted(pool, key=lambda m: (grade_rank(m), str(m.get("t") or ""))):
         name = newsroom(row)
         if name and name not in confirmers:

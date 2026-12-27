@@ -37,6 +37,12 @@ on:
       - scripts/archive_briefings.py
       - scripts/sync_desk.py
       - scripts/refresh_risk.py
+      - scripts/financial_records.py
+      - scripts/boi_releases.py
+      - scripts/gulf_releases.py
+      - scripts/aramco_releases.py
+      - scripts/boi_detail.py
+      - scripts/tcmb_detail.py
       - .github/workflows/refresh-headlines.yml
   workflow_dispatch:
 
@@ -133,6 +139,16 @@ jobs:
         env:
           MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
         run: python scripts/brief_fallback.py
+      - name: Prepare PDF reader when Turkish statistics are due
+        run: |
+          if ! command -v pdftotext >/dev/null && PYTHONPATH=scripts python -c 'import financial_records as f; exit(not f.needs_pdf(f.datetime.now(f.timezone.utc)))'; then
+            timeout 45s sudo apt-get install -y poppler-utils || echo "::warning::CBRT releases limited to notices"
+          fi
+      - name: Collect direct financial publications
+        env:
+          MENA_HELD_NEWS_URLS: ${{ secrets.MENA_HELD_NEWS_URLS }}
+        run: |
+          timeout 100s python scripts/financial_records.py || rm -f data/financial-records.json
       - name: Review regional levels, country scores and scenarios when due
         id: risk
         timeout-minutes: 12
@@ -188,6 +204,7 @@ jobs:
           git add -A -- data/country-week.json 2>/dev/null || true
           git add data/feed.json data/desk.json data/wire-archive.json feed.xml
           git add data/market-quotes.json
+          git add -A -- data/financial-records.json 2>/dev/null || true
           git add data/situation.json data/situation-archive.json data/layers/gps.json
           if [ -f data/feed-stamp.json ]; then git add data/feed-stamp.json; fi
           if [ -f data/alerts.json ]; then git add data/alerts.json; fi
