@@ -62,3 +62,18 @@ test("matched paraphrases share one display and Ask slot without pooling evidenc
   assert.deepEqual(a.items,[a.lead]);
   assert.equal(window.MenaEvents.relatedGroups([b,c],x=>x.items).length,2);
 });
+
+test("legacy shared identifiers cannot recombine separate attack sites through a generic lead",()=>{
+  const title="Sudan army drone strike kills three civilians";
+  const reports=[title,title+" in Khartoum",title+" in Omdurman"].map((t,i)=>({
+    ...row(i,t),eventKey:"mixed",incidentKey:"legacy"
+  }));
+  const cards=reports.slice(1).map(lead=>({lead,items:[lead],splitEvent:true}));
+  assert.equal(distinct(cards).length,2);
+  assert.equal(window.MenaEvents.relatedGroups(reports).length,2);
+  const clusters=window.MenaWireClusters.create({arr:a=>a,feed:()=>({events:[]})}).clusterNews(reports);
+  assert.equal(clusters.length,2);
+  assert.equal(window.MenaEvents.relatedGroups(clusters,c=>c.items).length,2);
+  assert.equal(distinct(clusters).length,2);
+  assert.equal(window.MenaEvents.sameIncident(reports[1],reports[2]),false);
+});

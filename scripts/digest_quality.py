@@ -4,6 +4,8 @@ from functools import lru_cache
 import re
 import unicodedata
 
+from incident_sites import incident_site
+
 # Distinguish comparable decisions, direction changes and named subjects before
 # computing similarity. Leave tracked legislative stages to the development model.
 ACTIONS = {
@@ -43,6 +45,8 @@ def signatures(title):
         name = partner[1].casefold()
         facts["counterparty"] = ACTOR_ALIASES.get(name, name)
     lower = title.casefold()
+    if site := incident_site(title):
+        facts["attack-site"] = site
     # Split differently described incidents even when the location, actors
     # and timing match. Mixed headlines do not establish either subtype.
     # Distinguish the target from the attacker. A Saudi-led strike at a

@@ -29,8 +29,51 @@
     const number = title => /^UKMTO #?([\d-]+) · /.exec(title || "")?.[1];
     return !!left && !!right && number(left)!==number(right);
   }
+  // Mirror scripts/incident_sites.py. Require a single explicit site after
+  // the first incident verb or noun, excluding speakers and datelines.
+  const cities =
+    "port sudan|khartoum|omdurman|bahri|nyala|zalingei|geneina|el fasher|el obeid|gedaref|gallabat|" +
+    "kassala|wad madani|kadugli|kosti|sennar|gaza city|rafah|khan younis|deir al balah|jabalia|" +
+    "nablus|jenin|tulkarm|ramallah|hebron|jerusalem|tel aviv|haifa|ashkelon|beersheba|" +
+    "beirut|tyre|sidon|baalbek|nabatieh|damascus|aleppo|homs|hama|idlib|latakia|daraa|" +
+    "baghdad|erbil|basra|mosul|kirkuk|tehran|isfahan|tabriz|shiraz|bandar abbas|" +
+    "sanaa|aden|taiz|hodeidah|marib|saada|mukalla|riyadh|jeddah|jazan|yanbu|" +
+    "abu dhabi|dubai|sharjah|fujairah|doha|manama|kuwait city|muscat|amman|cairo|" +
+    "tripoli|benghazi|misrata|tunis|algiers|rabat|istanbul|ankara";
+  const aliases = {
+    "khartoum north":"bahri", "khartoum bahri":"bahri",
+    "al fasher":"el fasher", "al fashir":"el fasher", "el fashir":"el fasher",
+    "al obeid":"el obeid", "khan yunis":"khan younis", "deir el balah":"deir al balah",
+    "sana'a":"sanaa", hudaydah:"hodeidah", hudaidah:"hodeidah",
+    taizz:"taiz", jizan:"jazan", esfahan:"isfahan", arbil:"erbil"
+  };
+  // Python's word boundaries include Unicode letters and numbers.
+  const city = new RegExp("(?<![\\p{L}\\p{N}_])(?:" + Object.keys(aliases).join("|") + "|" + cities + ")(?![\\p{L}\\p{N}_])", "gu");
+  const violence = /(?<![\p{L}\p{N}_])(?:(?:air ?)?strikes?|struck|attacks?|attacked|raids?|raided|shelling|shelled|shells|bombs|rockets?|bombing|bombed|missiles?|drones?|air ?raids?|gunfire|clashes|clash|battles?|fighting|explosions?|blasts?)(?![\p{L}\p{N}_])/u;
+  const locative = /(?<![\p{L}\p{N}_])(?:in|near|at|outside|over|hits?|struck|targets?|targeted|attacks?|attacked|strikes?|shells|shelled|raids?|bombs|bombed|(?:strike|attack|raid)s? on) (?:the city of )?$/u;
+  const region = /^ (?:state|province|region|governorate|district|metro|metropolitan|area|talks|summit)(?![\p{L}\p{N}_])/u;
+  const speakerSite = /(?<![\p{L}\p{N}_])(?:officials?|authorities|witnesses|residents|sources?|reporters?|army|police|ministry|diplomats?|doctors?|military|government|correspondents?) (?:in|near|at) $/u;
+  const attribution = /^ (?:says?|said|reports?|reported|confirms?|confirmed|warns?|warned|announces?|announced)(?![\p{L}\p{N}_])/u;
+  function incidentSite(title) {
+    const text = String(title || "").toLowerCase().replaceAll("u.s.","us").replaceAll("u.k.","uk")
+      .split(/[.!?](?:\s|$)/,1)[0]
+      .replace(/’/g,"'").replace(/[\s‐‑–—-]+/g," ");
+    const action = text.search(violence);
+    if (action < 0) return null;
+    const sites = text.slice(action).matchAll(city);
+    const match = sites.next().value;
+    if (!match || !sites.next().done) return null;
+    const start = action + match.index;
+    const before=text.slice(0,start), after=text.slice(start + match[0].length);
+    if (!locative.test(before) || region.test(after) || (speakerSite.test(before) && attribution.test(after))) return null;
+    return aliases[match[0]] || match[0];
+  }
+  function siteConflict(left,right,read=incidentSite){
+    const a=read(left), b=read(right);
+    return Boolean(a && b && a!==b);
+  }
   function reportConflict(left,right){
-    return noticeConflict(left,right)||locationConflict(left,right)||outcomeConflict(left,right);
+    return noticeConflict(left,right)||locationConflict(left,right)||siteConflict(left,right)||outcomeConflict(left,right);
   }
   function locationConflict(left, right) {
     const a = incidentLocations(left), b = incidentLocations(right);
@@ -105,6 +148,7 @@
     return false;
   }
   function summaryMatches(headline, text, reportTitle=headline) {
+    if(siteConflict(headline,text)||reportTitle!==headline&&(siteConflict(headline,reportTitle)||siteConflict(reportTitle,text)))return false;
     if(opposingSummary(headline,text)||opposingSummary(headline,reportTitle))return false;
     if(noticeConflict(headline,reportTitle)||outcomeConflict(headline,text)||outcomeConflict(headline,reportTitle))return false;
     if (/^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(text)) return false;
@@ -197,12 +241,15 @@
       return overlap>=3?overlap/(a.size+b.size-overlap):0;
     }
     function clusterNews(L){
-      const outcomes=new Map();
-      function outcome(title){
-        if(!outcomes.has(title))outcomes.set(title,namedOutcome(title));
-        return outcomes.get(title);
+      function memoize(read){
+        const cache=new Map();
+        return title=>{
+          if(!cache.has(title))cache.set(title,read(title));
+          return cache.get(title);
+        };
       }
-      const eventConflict=(a,b)=>noticeConflict(a,b)||locationConflict(a,b)||outcomeConflict(a,b,outcome);
+      const outcome=memoize(namedOutcome), site=memoize(incidentSite);
+      const eventConflict=(a,b)=>noticeConflict(a,b)||locationConflict(a,b)||siteConflict(a,b,site)||outcomeConflict(a,b,outcome);
       const out=[],published=new Map(), positions=new Map(L.map((row,i)=>[row,i]));
       const ranked=new Map(arr(env.feed()?.events).map(row=>[row.key,(typeof window!=="undefined"&&window.MenaNewsIndex?.decorate(row))||row]));
       const add=(rows,lead,ranked)=>out.push({items:rows,lead,ranked});
@@ -278,7 +325,7 @@
     const host=officialHosts.get(row?.source);
     return Boolean(host&&row.label==="official"&&String(row.url||"").startsWith("https://"+host+"/"));
   }
-  const api={create,headlineKey,sameHeadline,locationConflict,reportConflict,summaryMatches,directOfficial};
+  const api={create,headlineKey,sameHeadline,incidentSite,locationConflict,reportConflict,summaryMatches,directOfficial};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

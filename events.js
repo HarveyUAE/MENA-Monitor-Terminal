@@ -278,15 +278,17 @@
       const items = reports(row);
       const stamp = Math.max(...items.map(rowTime));
       const lead = row.lead || items[0];
-      const event = row.ranked?.incidentKey || lead?.incidentKey || row.ranked?.eventId || lead?.eventId || lead?.eventKey;
+      const event = row.splitEvent ? null : row.ranked?.incidentKey || lead?.incidentKey || row.ranked?.eventId || lead?.eventId || lead?.eventKey;
       const title = wire?.headlineKey?.(lead);
       const repeats = title && byHeadline.get(title);
       const pair = items.map(item => conversation(item, names)).find(Boolean);
       let group = event && byEvent.get(event);
-      if (group && wire?.reportConflict?.(lead.title, (group.first.lead || reports(group.first)[0]).title)) group = null;
       if (!group && repeats) group = repeats.find(g => wire.sameHeadline(lead, g.first.lead || reports(g.first)[0]));
       const prior = pair && contacts.get(pair);
       if (!group && prior && stamp && Math.abs(prior.stamp - stamp) <= 6 * 3600e3) group = prior;
+      // A generic first headline must not bridge contradictory incident sites.
+      if (group && [group.first,...group.related].some(other =>
+        items.some(a => reports(other).some(b => wire?.reportConflict?.(a.title,b.title))))) group = null;
       if (!group) {
         group = { first: row, stamp, related: [] };
         groups.push(group);

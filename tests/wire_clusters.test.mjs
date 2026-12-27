@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 const WC = createRequire(import.meta.url)("../wire-clusters.js");
 
 const STOP = new Set("the a an and or of to in on for with as at by from after over amid says said".split(" "));
@@ -13,6 +14,48 @@ const make = (rows, feed = {}) => {
   const api = WC.create({ feed: () => snapshot, rows: () => current, toks, arr, HOUR: 36e5 });
   return { api, set: (r, f) => { current = r; if (f) snapshot = f; } };
 };
+
+test("incident cities use the collector's site, alias and ambiguity cases", () => {
+  const cases = JSON.parse(readFileSync(new URL("./incident_sites.json", import.meta.url), "utf8"));
+  for (const [headline, city] of cases) assert.equal(WC.incidentSite(headline), city, headline);
+});
+
+test("a generic headline cannot bridge two explicit cities in legacy or live clusters, even for one publisher", () => {
+  const generic = "Sudan army drone strike kills three civilians";
+  const a = generic + " in Khartoum", b = generic + " in Omdurman";
+  assert.ok(WC.reportConflict(a,b) && WC.reportConflict(b,a));
+  assert.ok(!WC.reportConflict(a,generic) && !WC.reportConflict(generic,b));
+  for (const eventKey of ["old", undefined]) {
+    for (const [first, second] of [[a,b], [b,a]]) {
+      for (const titles of [[generic,first,second],[first,generic,second],[first,second,generic]]) {
+        const rows = titles.map(title=>row(title, {eventKey, source:"Sudan Tribune", theatre:"sudan"}));
+        const groups = make(rows,{events:[{key:"old",title:generic}]}).api.wireEvents();
+        assert.equal(groups.length,2);
+        assert.equal(new Set(groups.flatMap(g=>g.items)).size,rows.length);
+        for (const g of groups) {
+          assert.ok(!g.ranked && (!eventKey || g.splitEvent));
+          assert.equal(g.items.filter(x=>x.title!==generic).length,1);
+        }
+      }
+    }
+  }
+});
+
+test("legacy rankings cannot cross cities and spelling variants keep the same ranked story", () => {
+  const event = {key:"old",title:"Airstrike hits El Fasher"};
+  const groupFor = city => make([row("Airstrike hits "+city,{eventKey:event.key})],{events:[event]}).api.wireEvents()[0];
+  assert.equal(groupFor("Nyala").ranked,undefined);
+  assert.equal(groupFor("Al-Fashir").ranked,event);
+});
+
+test("a conflicting city in any pair of story, source and summary blocks the summary", () => {
+  const a = "New shelling in Khan Yunis", b = "New shelling in Rafah", generic = "New shelling reported";
+  assert.equal(WC.summaryMatches(a,b),false);
+  assert.equal(WC.summaryMatches(a,generic,b),false);
+  assert.equal(WC.summaryMatches(generic,b,a),false);
+  assert.equal(WC.summaryMatches(a,"Artillery shelling near Khan Younis.",generic),true);
+  assert.equal(WC.summaryMatches(a,"The hospital received three patients."),true);
+});
 
 test("legacy published maritime groups and live fallback keep distinct incidents apart", () => {
   const headlines = [

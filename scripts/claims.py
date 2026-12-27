@@ -11,6 +11,7 @@ miss lowers a count or leaves a summary out, and never adds one.
 import re
 from functools import lru_cache
 
+from incident_sites import site_conflict
 from maritime_incidents import outcome_conflict, statement_speaker
 from news_evidence import alignment_terms
 from news_index import NUMBER_WORDS, stated_counts
@@ -306,7 +307,7 @@ def period_toll(title):
 
 
 def different_targets(left, right):
-    if outcome_conflict(left, right):
+    if site_conflict(left, right) or outcome_conflict(left, right):
         return True
     places = condemned_places(left)
     if places and (other := condemned_places(right)) and places.isdisjoint(other):
@@ -337,6 +338,8 @@ def tells(headline, text, report_title=""):
         return ""
     if own:
         return "yes" if share >= TELLS else "background"
+    if site_conflict(report_title, text) or site_conflict(headline, report_title):
+        return ""
     if outcome_conflict(headline, report_title) or incompatible_claims(headline, report_title):
         return ""
     if reacts(report_title) and not reacts(headline) or other_toll(headline, report_title) or only_stopped(headline, text):
