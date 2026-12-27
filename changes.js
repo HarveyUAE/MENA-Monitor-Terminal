@@ -111,7 +111,8 @@
         title: set?.title || id, asOf: set?.assessedAt ?? set?.asOf ?? "", names, condition,
         resolved: !!set?.resolution?.outcome, end: set?.resolution?.date,
         complete: Object.keys(cases).length === arr(set?.cases).length,
-        history: arr(set?.history), grade: gradeOf(set?.evidenceGrade)
+        history: typeof window.scenarioHistory === "function" ? window.scenarioHistory(set) : arr(set?.history).filter(Boolean),
+        grade: gradeOf(set?.evidenceGrade)
       };
     }
     const sc = window.MenaCountryRisk?.validRelease?.(deskRow(desk, "scorecards", "latest"));

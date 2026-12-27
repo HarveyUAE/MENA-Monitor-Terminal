@@ -1,6 +1,8 @@
 import "../scenario-review.js";
 import test from "node:test";
 import assert from "node:assert/strict";
+import audit from "../forecast-audit.js";
+globalThis.forecastAudit=audit;
 import "../weekly-pack.js";
 
 const sign={status:"seen",direction:"weakens",text:"Route is open",url:"https://example.org/source",

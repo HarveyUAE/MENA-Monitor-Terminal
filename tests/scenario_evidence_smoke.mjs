@@ -5,6 +5,9 @@ import assert from "node:assert/strict";
 const base=new URL(process.argv[2]||"http://localhost:8765/");
 const desk=JSON.parse(readFileSync("data/desk.json"));
 const set=Object.fromEntries(desk.cols.scenarios).redsea;
+const point=(d,base)=>({d,p:{base,esc:95-base,settle:5}});
+set.history=[null,point("2026-12-21",47),point("2026-12-22",46),point("2026-12-23",45),
+  point("2026-12-24",44),point("2026-12-24",43),point("2099-01-01",90)];
 const ref={title:"New report on Red Sea shipping",publisher:"Test publisher",publishedAt:"2026-12-24T20:40:00Z",url:"https://example.org/status"};
 const original="https://example.org/original";
 const sign={text:"Original signpost wording",status:"seen",direction:"weakens",url:original,
@@ -16,7 +19,7 @@ try{
   for(const width of [390,1360]){
     const page=await browser.newPage({viewport:{width,height:900}});
     const errors=[];
-    page.on("pageerror",e=>errors.push(e.message));
+    page.on("pageerror",e=>errors.push(e.stack));
     await page.clock.setFixedTime(new Date("2026-12-27T01:00:00Z"));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
@@ -28,6 +31,10 @@ try{
     assert.equal(await details.getByText(ref.title).getAttribute("data-url"),ref.url);
     assert.match(await details.innerText(),/Weakens this case.*26 Dec[\s\S]*Test publisher.*25 Dec/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    assert.equal(await page.locator("#ledger tbody tr").count(),3);
+    assert.match(await page.locator("#ledger").textContent(),/Conflicting dates excluded.*2026-12-24/);
+    assert.match(await page.locator("#resCrit").textContent(),/Other · 0% assigned/);
+    assert.match(await page.locator("#scHist svg").getAttribute("aria-label"),/45%/);
     const refs=await page.evaluate(()=>buildRefs("wording"));
     assert.ok(refs.some(r=>r.u===ref.url&&r.at===ref.publishedAt));
     const caseLink=refs.find(r=>r.u?.includes("set=redsea&case="+set.cases[0].id));

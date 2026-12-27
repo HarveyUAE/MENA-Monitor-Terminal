@@ -22,7 +22,7 @@
     const sections=[section(title,summary,[
       item("Situation summary",set.currentState||"No current assessment text.",terminalSource(route)),
       ...cases.map(c=>item(join(c.name,c.prob+"%",probability(c.prob)),join((c.confidence||set.confidence||"Unknown")+" confidence",
-        set.resolution?.criteria?.[c.id]||c.threshold),terminalSource(route+"&case="+encodeURIComponent(c.id))))
+        String(set.resolution?.criteria?.[c.id]||c.threshold||"").replace(/^Neither of the above, and /,"If neither escalation nor settlement applies, ")),terminalSource(route+"&case="+encodeURIComponent(c.id))))
     ])];
     const moves=root.MenaScenarioReview.moves(set,safeUrl,now);
     const background=root.MenaScenarioReview.background(set,format,now);
@@ -54,6 +54,8 @@
       }
       if(signs.length)sections.push(section(c.name+" · Evidence and watch points",context,signs));
     }
+    const rules=forecastAudit.rules(set);
+    if(rules.length)sections.push(section("Resolution criteria · "+(end||"Date unavailable"),join(title,condition(set)),rules));
     const ranges=list(set.ranges?.rows);
     if(ranges.length)sections.push(section("Scenario ranges · "+(set.horizon||end||"Horizon unavailable"),join(title,condition(set),when),
       ranges.map(r=>{
