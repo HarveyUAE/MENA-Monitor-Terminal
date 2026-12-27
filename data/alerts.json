@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T23:31:10Z",
+ "generated": "2026-12-27T23:39:47Z",
  "alerts": [
   {
    "key": "4801ce877f",
@@ -159,45 +159,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
    "first": "2026-12-27T21:39:10Z",
    "updated": "2026-12-27T22:10:02Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-  },
-  {
-   "key": "4fdc56a04a",
-   "eventId": "4fdc56a04a",
-   "title": "Trump warns Iran is ‘overplaying its hand’, says Tehran is treading on dangerous territory",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T21:33:11Z",
-   "updated": "2026-12-27T22:04:00Z",
-   "url": "https://www.arabtimesonline.com/news/trump-warns-iran-is-overplaying-its-hand-says-tehran-is-treading-on-dangerous-territory/"
   },
   {
    "key": "46df358ba1",
@@ -232,39 +199,39 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
   },
   {
-   "key": "70520b8d16",
-   "eventId": "dd7fb4c313",
-   "title": "Hezbollah lifts Beirut airport blockade for slain military chief Bilal Abu Issa's funeral",
+   "key": "06339d8750",
+   "eventId": "06339d8750",
+   "title": "Weekend | Hezbollah supporters suspend Beirut airport road blockade",
    "theatre": "lebanon",
-   "tag": "Politics",
+   "tag": "Sanctions",
    "countries": [
     "LB",
     "IL"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 4,
+    "status": "reported",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "L'Orient Today"
+     "Yemen Online",
+     "BBC News"
     ],
-    "outlets": 5,
+    "outlets": 3,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 2,
     "provenance": true,
     "reactions": 2,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Reported by 2 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T07:55:05Z",
+   "first": "2026-12-27T09:05:00Z",
    "updated": "2026-12-27T21:13:32Z",
-   "url": "https://www.jpost.com/middle-east/article-919497"
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94LS15OWNObVk0SVNLLTRYWFIzalRpbnlxenoxMzlEUzhJbVBQclpHcUd5ZENacTkyaUp4STRQbXQzV2VvZUVvUFo5VDd3My1sZVRPR3pMOG1NQQ?oc=5"
   },
   {
    "key": "dcbac76ae6",
@@ -644,7 +611,7 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
-   "key": "c330e3e690",
+   "key": "286f049776",
    "eventId": "855ffc7382",
    "title": "Two women killed from intercepted Huthi missile over Riyadh region, Saudi Arabia says",
    "theatre": "gulf",
@@ -653,9 +620,9 @@
     "SA",
     "YE",
     "AE",
-    "BH",
     "EG",
-    "QA"
+    "BH",
+    "SY"
    ],
    "severity": 4,
    "evidence": {
@@ -672,16 +639,48 @@
     "speaker": "Saudi Arabia",
     "independentCount": 3,
     "provenance": true,
-    "reactions": 7,
+    "reactions": 6,
     "contestChecked": true,
     "label": "Attributed to Saudi Arabia, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T17:44:44Z",
+   "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.egyptindependent.com/two-women-killed-from-intercepted-huthi-missile-over-riyadh-region-saudi-arabia-says/"
+  },
+  {
+   "key": "1e3a3698d4",
+   "eventId": "dd7fb4c313",
+   "title": "Hezbollah lifts Beirut airport blockade for slain military chief Bilal Abu Issa's funeral",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T13:44:16Z",
+   "updated": "2026-12-27T13:44:16Z",
+   "url": "https://www.jpost.com/middle-east/article-919497"
   },
   {
    "key": "eaa6a074f8",
@@ -954,6 +953,40 @@
    "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
   },
   {
+   "key": "7f7375e8ff",
+   "eventId": "7f7375e8ff",
+   "title": "Hezbollah suspends airport blockade, confirms Israel killed top commander",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Naharnet",
+     "The Arab Weekly"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T08:52:01Z",
+   "updated": "2026-12-27T09:27:03Z",
+   "url": "https://www.naharnet.com/stories/en/324677-hezbollah-suspends-airport-blockade-confirms-israel-killed-top-commander"
+  },
+  {
    "key": "d35a34308b",
    "eventId": "d35a34308b",
    "title": "UKMTO #271 · Attack · Central Arabian Gulf",
@@ -985,39 +1018,6 @@
    "first": "2026-12-27T07:34:29Z",
    "updated": "2026-12-27T07:34:29Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
-  },
-  {
-   "key": "88a98ec595",
-   "eventId": "88a98ec595",
-   "title": "Abdelatty orders consular support for family of Egyptian killed in Riyadh attack",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily News Egypt"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T18:23:47Z",
-   "updated": "2026-12-26T18:23:47Z",
-   "url": "https://dailynewsegypt.com/2026/12/26/abdelatty-orders-consular-support-for-family-of-egyptian-killed-in-riyadh-attack/"
   }
  ]
 }
