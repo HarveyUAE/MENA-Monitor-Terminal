@@ -54,7 +54,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(await page.locator('#todayDesk').isHidden() && await page.locator('#todayScen').isVisible() && await page.locator('#todayRisk').isVisible(), `${name}: scenarios and risk sit on Today, with no "More panels" drawer`);
     // 4. scenarios
     await page.locator('#scMini tbody tr').first().waitFor();
-    const scenarios = () => page.evaluate(() => [...document.querySelectorAll('#scMini tbody tr')].map(r => ({ name: r.querySelector('th').textContent.trim(), pct: r.querySelector('.sc-prob').textContent, word: r.querySelector('.wep').textContent.trim(), why: r.lastElementChild.title, move: r.lastElementChild.textContent })));
+    const scenarios = () => page.evaluate(() => [...document.querySelectorAll('#scMini tbody tr:has(.sc-prob)')].map(r => ({ name: r.querySelector('th').textContent.trim(), pct: r.querySelector('.sc-prob').textContent, word: r.querySelector('.wep').textContent.trim(), why: r.nextElementSibling.innerText, move: r.lastElementChild.textContent })));
     const S = await scenarios();
     check(S.length >= 3 && S.every(r => /^\d+%$/.test(r.pct) && /chance|likely|certain/i.test(r.word) && r.name && r.why && /^(|No change|(Up|Down) \d+ points?)$/.test(r.move)), `${name}: each scenario shows its probability, the word for it a takeaway and its last move (${S.map(r => r.pct)})`);
     check(S.reduce((sum, r) => sum + parseFloat(r.pct), 0) === 100, `${name}: the shown scenarios add up to 100%`);

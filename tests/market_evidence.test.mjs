@@ -32,6 +32,8 @@ test("equity close, source and session must all agree",()=>{
   const evidence=diff=>equityEvidence({...row,...diff},now);
   assert.equal(evidence({}).last[1],101);
   assert.equal(evidence({}).prev[1],100);
+  // After midnight in Riyadh the day's close still stands, although the clock reads earlier than the closing bell.
+  assert.equal(equityEvidence(row,Date.parse("2026-12-24T22:00:00Z")).last?.[1],101);
   for(const diff of [{value:0},{value:102},{date:"2026-12-31"},{closeUrl:"https://example.org"},
     {closeCheckedAt:"2026-12-24T06:00:00Z"},{retained:true},{verifiedCloses:[...row.verifiedCloses,row.verifiedCloses[1]]}])
     assert.equal(evidence(diff).last,null);

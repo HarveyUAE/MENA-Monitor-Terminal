@@ -49,6 +49,13 @@ html.term #mainc#mainc#mainc #mapMenu > .today-map-filter { inset: calc(100% + 4
 
 html.term #mainc#mainc#mainc #mapMenu #mapKeyToggle { display: inline-flex; }
 
+.tl-maplabel { position: absolute; z-index: 5; inset: auto auto 12px 12px; display: flex; align-items: center; gap: 2px; margin: 0; padding: 4px 8px; border-radius: 4px; background: var(--panel); color: var(--ink); font-size: var(--fs-sm); pointer-events: none; }
+.tl-maplabel em { font-style: normal; }
+.tl-maplabel span { inline-size: 12px; block-size: 12px; background: var(--lv1); }
+.tl-maplabel span:first-of-type { margin-inline-start: 6px; } .tl-maplabel span:last-of-type { margin-inline-end: 6px; }
+.tl-maplabel span:nth-of-type(2) { background: var(--lv2); } .tl-maplabel span:nth-of-type(3) { background: var(--lv3); }
+.tl-maplabel span:nth-of-type(4) { background: var(--lv4); } .tl-maplabel span:nth-of-type(5) { background: var(--lv5); }
+
 /* Measures */
 html.term #mainc#mainc .tl-measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; margin: 24px 0 0; padding: 0; min-block-size: 116px; border-block: 1px solid var(--line); }
 html.term #mainc#mainc .tl-measure { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px 0; border: 0; background: none; color: var(--ink); font: 400 var(--fs-md)/var(--lh-snug) var(--font-reading); text-align: start; text-decoration: none; cursor: pointer; }
@@ -59,6 +66,8 @@ html.term #mainc#mainc .tl-measure .t-data { font: inherit; }
 .tl-measure > i > i { display: block; block-size: 4px; border-radius: 2px; background: var(--amber); }
 .tl-measure:is(:hover, :focus-visible) > span:first-child { text-decoration: underline; }
 .tl-measure [data-move="1"] { color: var(--good); } .tl-measure [data-move="-1"] { color: var(--bad); }
+
+html.term #mainc#mainc .tl-note { margin: 8px 0 0; min-block-size: 16px; color: var(--mute); font-size: var(--fs-sm); }
 
 /* Risk and scenarios */
 html.term #mainc#mainc#mainc .tl-pair { display: grid; gap: 32px; margin: 32px 0 0; }
@@ -79,9 +88,12 @@ html.term #mainc#mainc#mainc .sc-sets button { min-block-size: 32px; padding: 0 
 html.term #mainc#mainc .sc-table tbody th > span:first-of-type { display: inline; }
 .sc-key { display: inline-block; inline-size: 12px; block-size: 12px; margin-inline-end: 12px; border-radius: 2px; }
 html.term #mainc#mainc#mainc .sc-table.sc-table { table-layout: auto; }
-html.term #mainc#mainc#mainc .sc-table tbody :is(th, td) { padding: 12px 0; font-size: var(--fs-lg); border: 0; border-top: 1px solid var(--line); }
+html.term #mainc#mainc#mainc .sc-table tbody :is(th, td) { padding: 12px 0 4px; font-size: var(--fs-lg); border: 0; border-top: 1px solid var(--line); }
 html.term #mainc#mainc#mainc .sc-table tbody th { inline-size: 99%; font-weight: 400; }
+html.term #mainc#mainc#mainc .sc-table thead th { padding: 0 0 4px 16px; border: 0; background: none; color: var(--mute); font-size: var(--fs-sm); font-weight: 400; text-align: end; white-space: nowrap; }
+html.term #mainc#mainc#mainc .sc-table thead th:first-child { padding-inline-start: 0; text-align: start; }
 html.term #mainc#mainc#mainc .sc-table tbody td { padding-inline-start: 16px; white-space: nowrap; text-align: end; color: var(--mute); font-size: var(--fs-sm); }
+html.term #mainc#mainc#mainc .sc-table tbody .sc-take td { padding: 0 0 12px 24px; border: 0; text-align: start; white-space: normal; font-size: var(--fs-md); line-height: var(--lh-snug); }
 html.term #mainc#mainc#mainc .sc-prob { padding: 0; min-inline-size: 0; background: none; color: var(--ink); font-size: var(--fs-xl); }
 
 /* The rest, closed until asked for */
@@ -114,10 +126,8 @@ html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: blo
   html.term.theatre-open #mainc#mainc#mainc .tl-pair { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 1023px) {
-  .tl-story { display: contents; }
   .tl-first { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: 12px; }
-  html.term #mainc#mainc#mainc .today-map { order: 1; margin: 20px 0 0; block-size: 360px; }
-  html.term #mainc#mainc#mainc #gulf60 { order: 2; }
+  html.term #mainc#mainc#mainc .today-map { margin: 12px 0 0; block-size: 360px; }
 }
 @media (max-width: 839px) {
   html.term #mainc#mainc#mainc #leadTitle { font-size: var(--fs-2xl) !important; margin-block: 8px; }
@@ -125,6 +135,7 @@ html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: blo
   html.term #mainc#mainc#mainc #mapMenu > summary { min-block-size: 44px; }
   html.term #mainc#mainc #riskTop a { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 12px; }
   #riskTop .tl-line { grid-column: 2 / -1; grid-row: 2; }
+  .tl-maplabel em { display: none; }
   .tl-rest > summary { grid-template-columns: minmax(0, 1fr) auto; }
   .tl-rest > summary > span { grid-area: 2 / 1; } .tl-rest > summary::after { grid-area: 1 / 2 / span 2; }
   html.term #mainc#mainc .tl-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }

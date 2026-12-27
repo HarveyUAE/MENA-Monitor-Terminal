@@ -19,6 +19,8 @@ const ok = (name) => { checks++; console.log("PASS", name); };
 for (const width of [1440, 390]) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 500, hasTouch: width < 500 });
   const page = await context.newPage();
+  // A returning reader: a first visit shows no unread counts.
+  await page.addInitScript(() => { localStorage.menaLastVisit ??= JSON.stringify(Date.now() - 12 * 3600e3); });
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   await throttle(page);

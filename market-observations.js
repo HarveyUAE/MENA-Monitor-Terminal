@@ -214,6 +214,8 @@
     if(!session(id,stamp)||stamp>now)return false;
     const v=venues[id];
     if(now-stamp>=day)return true;
+    // Past midnight at the exchange, the dated session is over whatever the clock reads.
+    if(new Intl.DateTimeFormat("en-CA",{timeZone:v.zone}).format(now)>new Date(stamp).toISOString().slice(0,10))return true;
     const clock=new Intl.DateTimeFormat("en-GB",{timeZone:v.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
     return clock.format(now)>=v.close;
   }

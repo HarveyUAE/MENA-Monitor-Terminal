@@ -80,7 +80,7 @@ Compact is the default. On desktop it sets Today's theatres side by side, uses 2
 
 ## Today
 
-One lead a screen. Today opens with a single headline (the day's brief), three stories and one large map; then five measures; then the five highest theatre levels beside the scenarios. Everything else sits in one closed section, "More on today", and a link to anything inside it opens it first.
+One lead a screen. Today opens with a single headline (the day's brief, labelled as written by AI), three stories and one large map; then five measures; then the five highest theatre levels beside the scenarios. Everything else sits in one closed section, "More on today", and a link to anything inside it opens it first.
 
 Country risk uses one five-step scale, `--lv1` to `--lv5`, on the map, its key and the level chips. A first visit shows no unread or alert counts: a count means something the visitor set up or has not seen since last time. Layout: `today-lead.css`.
 

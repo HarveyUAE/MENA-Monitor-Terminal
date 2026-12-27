@@ -14,7 +14,7 @@ const fixture = name => JSON.parse(readFileSync(new URL("../data/" + name + ".js
 const feed = fixture("feed");
 const now = new Date(Date.parse(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
-const FIRST = {desktop: [".tl-story", "#todayMeasures", ".tl-pair", "#todayMore"], phone: ["#leadTitle", ".today-map", "#gulf60", "#todayMeasures", "#todayRiskTop", "#todayScen", "#todayMore"]};
+const FIRST = {desktop: [".tl-story", "#todayMeasures", ".tl-pair", "#todayMore"], phone: ["#leadTitle", "#gulf60", ".today-map", "#todayMeasures", "#todayRiskTop", "#todayScen", "#todayMore"]};
 const ORDER = ["#todayFirst", ".pulse-grid", "#todayEditorial", "#deskPanels", "#intelBoard", "#todayStrip"];
 const TABS = {brief: ["#todayBrief", "#todayImpl"], indicators: ["#regionalTape", "#watchBroadcastCard", "#todayChokeFreight", "#todayBreakevens", "#todayNext", "#todayRisk"], regional: [".today-briefing"], theatres: ["#intelBoard", "#todayStrip"]};
 try {
@@ -48,15 +48,28 @@ try {
     // Each strait shows its count against a normal week, from the published file.
     const transits = fixture("portwatch").rows, measures = await page.locator("#todayMeasures .tl-measure").allInnerTexts();
     assert.equal(measures.length, 5, name + ": five measures " + measures);
-    transits.forEach((row, i) => { assert.ok(measures[i].includes(row.current + " ships") && measures[i].includes(Math.round(row.current / row.usual * 100) + "% of normal"), measures[i]); });
+    transits.forEach((row, i) => { assert.ok(measures[i].includes(row.current + " ships") && measures[i].includes(Math.round(row.current / row.usual * 100) + "% of " + row.usualYear + " average"), measures[i]); });
     // The highest levels first, as published.
     const levels = await page.locator("#riskTop .tl-level").evaluateAll(els => els.map(el => +el.textContent.match(/[1-5]/)[0]));
     assert.ok(levels.length === 5 && levels.every((n, i) => !i || n <= levels[i - 1]), name + ": risk order " + levels);
     assert.match(await page.locator("#riskTopDate").innerText(), /no human review/);
     // A first visit starts quiet: no unread or alert marks.
-    assert.equal(await page.locator("[data-nav-badge]:visible, #todayAlertPill:visible").count(), 0, name + ": a first visit shows no badges");
+    assert.equal(await page.locator("[data-nav-badge]:visible, #todayAlertPill:visible, #jumpChanges b:not(:empty)").count(), 0, name + ": a first visit shows no badges");
     const first = await page.evaluate(sels => sels.map(sel => document.querySelector(sel).getBoundingClientRect().top), FIRST[name]);
     assert.deepEqual([...first].sort((a, b) => a - b), first, name + ": first screens in order " + first.map(Math.round));
+    if (await page.locator("#leadTitle").getAttribute("data-date")) assert.match(await page.locator("#leadBy").innerText(), /by AI from public reporting/, name + ": the lead says who wrote it");
+    // Whole published lines: a cut can drop a correction.
+    const lines = await page.locator("#riskTop .tl-line").allInnerTexts(), published = Object.values(fixture("desk").cols.snapshot[0][1].theatres).map(t => t.line);
+    assert.ok(lines.every(line => published.includes(line)), name + ": risk lines are shown whole");
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+    assert.ok(tall < (mobile ? 4200 : 2000), name + ": the closed page stays short, " + tall + "px");
+    // Closing the section lets the same link open it again.
+    await page.locator("#jumpChanges").click(); await page.locator("#todayMore[open]").waitFor();
+    await page.locator("#todayMore > summary").click(); await page.locator("#todayMore:not([open])").waitFor({state: "attached"});
+    await page.waitForFunction(() => location.hash === "#overview");
+    await page.locator("#jumpChanges").click(); await page.locator("#todayMore[open]").waitFor();
+    await page.locator("#todayMore > summary").click();
+    await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({path: OUT + "today-lead-" + name + ".png", fullPage: true});
     await openRest(page);
     await page.locator("#tsLights button[data-dive]").first().waitFor();

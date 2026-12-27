@@ -34,6 +34,8 @@ const PAGES = [
 ];
 const browser = await chromium.launch();
 const page = await browser.newPage({viewport: {width: 1280, height: 900}});
+// A returning reader: a first visit shows no unread counts.
+await page.addInitScript(() => { localStorage.menaLastVisit ??= JSON.stringify(Date.now() - 12 * 3600e3); });
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 await page.route(u => u.origin !== base.origin, r => r.abort());

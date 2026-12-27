@@ -27,7 +27,7 @@ try{
       assert.ok(await page.locator('#'+id).isVisible(),id+' visible');
     }
     await page.locator('#scMini tbody tr').first().waitFor();
-    assert.ok(await page.locator('#scMini tbody tr').count()>=3);
+    assert.ok(await page.locator('#scMini tbody tr:has(.sc-prob)').count()>=3);
     await page.locator('#todayLadder li').first().waitFor();
     assert.ok(await page.locator('#rankMini .rrow:visible').count()<=8,'country risk keeps to the top eight');
     // Gulf markets: one row per index with its close and its move on the previous close.

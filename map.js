@@ -286,10 +286,9 @@
     probe.remove();return colors;
   };
   function riskLegend(){
-    const colors=bandColors();
     const entries=MenaCountryRisk.ceilings.map((max,i)=>{
       const min=i?(MenaCountryRisk.ceilings[i-1]+.1).toFixed(1):"1";
-      return `<li><i class="fl" style="--c:${colors[i]}"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
+      return `<li><i class="fl" style="--c:var(--lv${i+1})"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
     });
     return `<div class="ml-legend"><span>Country risk / 10</span></div><ul>${entries.join("")}</ul>`;
   }

@@ -42,6 +42,10 @@ test("the newest briefing's title and each featured theatre's line come with the
   assert.deepEqual(topTexts(desk, { brief: { date: "2026-12-14", title: "New" } }, taxonomy),
     { brief: { date: "2026-12-14", title: "New" }, corridors: [{ id: "hormuz", name: "Hormuz", line: "Talks stall." }] });
   assert.equal(topTexts(desk, null, taxonomy).brief.title, "Old");
+  // The opening comes too, as whole sentences short enough for the lead.
+  const bottomLine = "Hormuz stays shut. " + "Talks continue in Muscat. ".repeat(20);
+  const { text } = topTexts(desk, { brief: { date: "2026-12-14", title: "New", bottomLine } }, taxonomy).brief;
+  assert.ok(text.startsWith("Hormuz stays shut.") && text.endsWith("Muscat.") && text.length <= 320, text);
   assert.equal(topTexts(desk, { brief: { date: "2026-12-14", title: "New", wire: true } }, taxonomy).brief, null);
   assert.deepEqual(topTexts(null, null, {}), { brief: null, corridors: [] });
 });
