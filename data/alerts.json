@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T05:01:25Z",
+ "generated": "2026-12-27T05:16:22Z",
  "alerts": [
   {
    "key": "3830206ee5",
@@ -13,26 +13,26 @@
     "PS",
     "IR"
    ],
-   "severity": 4,
+   "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 21,
+    "newsrooms": 22,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Al Jazeera English"
+     "Haaretz",
+     "The National"
     ],
-    "outlets": 22,
+    "outlets": 23,
     "origins": 1,
-    "independentCount": 18,
-    "label": "Corroborated by 18 newsrooms"
+    "independentCount": 19,
+    "label": "Corroborated by 19 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-26T12:47:05Z",
-   "updated": "2026-12-27T04:54:53Z",
+   "updated": "2026-12-27T05:05:00Z",
    "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut?traffic_source=rss"
   },
   {
@@ -380,7 +380,7 @@
     "origins": 0,
     "speaker": "Iran-backed Kataib Hezbollah",
     "independentCount": 4,
-    "reactions": 9,
+    "reactions": 8,
     "label": "Claim, not confirmed"
    },
    "phase": "sustained",
@@ -578,37 +578,6 @@
    "first": "2026-12-26T16:53:12Z",
    "updated": "2026-12-26T21:19:00Z",
    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRzRFYThHeU5sbDhwNHhBOTItajRhY3VYdzBuc0x1QWd0TU93ZlBEZXBkdWMwRk9ibEx1Y2xsUXR3QW5ZNnc2Y2pPTng2dlhXZ0lKLUJULWducEJQQ0Rua1ducURScGtWRVVUYThrYWs5c0pEMEFfUTZHam5GaUpCc0tleUVacnBQbmpyTXl3eVlrUmRmUm5VakVaOENwcXJ2aDF0bEVzRnBlZFJtVG1WdnBTTlZtUnFxRVFkY1ZkVDdaYkdVU2JGQVF0UTZtSGJzRXI5bHpfdzZEYXpEemVnQy1FWmUydUk?oc=5"
-  },
-  {
-   "key": "ab77309c84",
-   "eventId": "ab77309c84",
-   "title": "Israel attempts to assassinate Hezbollah's military chief deep inside Lebanon",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T20:05:33Z",
-   "updated": "2026-12-26T20:05:33Z",
-   "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-26/ty-article/.premium/idf-targets-hezbollahs-military-chief-deep-inside-lebanon/000001a2-b3ef-dcd0-adbf-bffff49c0000"
   },
   {
    "key": "bcc6f90e18",
@@ -958,6 +927,39 @@
    "first": "2026-12-26T16:50:20Z",
    "updated": "2026-12-26T16:50:20Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/26/two-women-killed-by-debris-of-houthi-cruise-missile-in-riyadh/"
+  },
+  {
+   "key": "d893bd294a",
+   "eventId": "d893bd294a",
+   "title": "Russia Strikes Kyiv Post-Truce, Houthis Ramp Up Saudi Attacks",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "RU",
+    "SA",
+    "UA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T16:06:41Z",
+   "updated": "2026-12-26T16:06:41Z",
+   "url": "https://www.bloomberg.com/news/audio/2026-12-26/russia-strikes-kyiv-post-truce-houthis-ramp-up-saudi-attacks"
   }
  ]
 }
