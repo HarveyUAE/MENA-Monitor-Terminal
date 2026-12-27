@@ -196,9 +196,19 @@ def casualty_figures(title):
     return found
 
 
+DISPLACED = re.compile(
+    r"(?<![\w.,-])(\d{1,3}(?:,\d{3}){1,2}|\d{1,9}) (?:people |residents |civilians )?"
+    r"(?:flee|(?:have |has )?fled|(?:were |are |have been )?displaced(?! (?:people|families|persons)))\b", re.I)
+
+
 def stated_counts(title):
-    """{unit: number} for the casualty figures a headline states ("four crew missing" -> missing 4)."""
-    return {unit: n for unit, (n, words, _) in casualty_figures(title).items() if words.isdigit()}
+    """Explicit headline figures for checking support from other reports."""
+    counts = {unit: n for unit, (n, words, _) in casualty_figures(title).items() if words.isdigit()}
+    # A town's daily departures and a region's displaced population are
+    # different measures. Do not feed either into casualty progression.
+    if match := DISPLACED.search(title or ""):
+        counts["displaced"] = int(match[1].replace(",", ""))
+    return counts
 
 
 def newsroom_eligible(row):

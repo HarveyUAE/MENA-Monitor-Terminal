@@ -133,6 +133,8 @@ def clean_lede(text, title=""):
     text = re.sub(r"^\[?\s*Follow\b[^.!?\]]{0,120}\blive[ -]?blog\b[^.!?\]]*[\].!?]+\s*", "", text, flags=re.I)
     text = re.sub(r"\s*(?:\bRead (?:more|full)\b|\bContinue reading\b|The post .* appeared first on ).*$", "", text,
                   flags=re.I | re.S).strip()
+    if re.search(r"\bSubmitted by MEE staff on\b", text, re.I):
+        return ""
     if not text or FURNITURE.search(text) or PROMO_INTRO.search(text) or re.search(r"[֐-ࣿ]", text):
         return ""
     text = AGENCY.sub("", text)

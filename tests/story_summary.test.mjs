@@ -144,3 +144,7 @@ test("a revised report rejects the old cached excerpt despite identical title an
   doc.stories.port.sourceVersion="two";
   assert.ok(forRows([row],row,doc));
 });
+
+test("reject cached publisher submission metadata", () => {
+  assert.equal(window.MenaStorySummary.publisherText("Sudan's army says fighting continues. Submitted by MEE staff on Sun, 12/27/2026 - 11:19"), "");
+});

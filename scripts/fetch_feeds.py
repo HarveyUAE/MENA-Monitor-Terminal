@@ -84,8 +84,8 @@ FEEDS = [
     ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "regional", "B3"),
     ("Amwaj.media", "https://amwaj.media/rss", "regional", "B3"),
     ("The New Arab", "https://www.newarab.com/rss", "regional", "C3"),
+    ("Sudan Tribune", "https://sudantribune.com/feed/", "regional", "C3"),
     ("Radio Dabanga", "https://www.dabangasudan.org/en/feed", "regional", "B3"),
-    ("GN", G + "site:sudantribune.com+when:2d", "aggregator", None),
     ("Kurdistan24", "https://www.kurdistan24.net/en/rss.xml", "regional", "C3"),
     ("IranWire", "https://iranwire.com/en/feed/", "partisan", "C3"),
     ("Libya Herald", "https://libyaherald.com/feed/", "regional", "C3"),
@@ -193,6 +193,7 @@ FEEDS = [
 # Only query a mirror after checking its own publisher. Keep these routes
 # in the normal catalog so backoff, diagnostics and source limits apply.
 FALLBACK_HOSTS = {
+    "Sudan Tribune": "sudantribune.com",
     "Arab News": "arabnews.com",
     "Morocco World News": "moroccoworldnews.com",
     "The North Africa Post": "northafricapost.com",
@@ -341,6 +342,8 @@ STRATEGIC_ECONOMICS = re.compile(
 
 def editorial_keep(title, source=""):
     """Keep strategic statecraft and economic changes when a regulator is also named."""
+    if source == "Sudan Tribune" and re.search(r"named to .{0,70}most influential .{0,40}list", title, re.I):
+        return False
     supervisory_source = FINANCIAL_SUPERVISOR.search(source)
     supervisory_title = FINANCIAL_SUPERVISOR.search(title) or re.search(r"\b(?:ADGM|DIFC)\b", title, re.I)
     if (supervisory_source or supervisory_title) and DISCIPLINARY_ACTION.search(title):
@@ -1262,6 +1265,8 @@ def publisher_entry(source, entry):
             r"http://yemenonline\.info/[A-Za-z0-9%-]+/[0-9]+", entry.get("link") or ""):
         return dict(entry, link="https:" + entry["link"][5:],
                     title=(entry.get("title") or "").removeprefix("[").strip())
+    if source == "Sudan Tribune" and not re.fullmatch(r"https://sudantribune[.]com/article/[0-9]+/?", entry.get("link") or ""):
+        return dict(entry, link="")
     if source == "The Spectator Index":
         raw_desc = str(entry.get("desc") or "")
         # Drop pure multi-line stat/ranking trivia posts (>=3 "Name: Number" pairs with no clear news verb).
@@ -1855,7 +1860,32 @@ def gulf_floor(selected, capped_out, keep=lambda row: False):
     return out
 
 
-def merge(new, old, now, reviews=None, blocked=()):
+def archive_arrivals(archive, now, holds):
+    """Recover observation times only, never reports or annotations from the archive."""
+    if (holds or not isinstance(archive, dict) or archive.get("version") != 1
+            or archive.get("curatedOnly") or archive.get("moderationRevision")
+            or not isinstance(archive.get("items"), list)):
+        return {}
+    cutoff = now - timedelta(days=7)
+    arrivals = {}
+    for row in archive["items"]:
+        if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k].strip()
+                                                for k in ("source", "title", "url", "t", "firstSeenAt")):
+            continue
+        url = canonical_url(row["url"])
+        try:
+            published, seen = (datetime.fromisoformat(row[k].replace("Z", "+00:00")) for k in ("t", "firstSeenAt"))
+            if not url or not (cutoff <= published <= now and cutoff <= seen <= now):
+                continue
+            stamp = iso(seen.astimezone(timezone.utc))
+        except (TypeError, ValueError, OverflowError):
+            continue
+        key = (url, row["source"], row["title"])
+        arrivals[key] = min(arrivals.get(key, stamp), stamp)
+    return arrivals
+
+
+def merge(new, old, now, reviews=None, blocked=(), *, arrivals=None):
     byurl = {}
     seen_urls = {canonical_url(row.get("url")): row for row in old}
     for raw in old + new:
@@ -1896,6 +1926,10 @@ def merge(new, old, now, reviews=None, blocked=()):
                 x.pop(key, None)
         previous = seen_urls.get(url)
         x["firstSeenAt"] = (previous or {}).get("firstSeenAt") or raw.get("firstSeenAt") or iso(now)
+        # Continuing URLs keep their original clock across edits. After a gap
+        # require the same publisher and headline as well, since URLs get reused.
+        if not previous and arrivals and (seen := arrivals.get((url, src, title))):
+            x["firstSeenAt"] = min(x["firstSeenAt"], seen)
         if (previous or {}).get("storyFirstSeenAt"):
             x["storyFirstSeenAt"] = previous["storyFirstSeenAt"]
         x.pop("regulator", None)
@@ -2181,11 +2215,25 @@ ACCOUNT_LEAD = re.compile(
     r"ministry|officials?|sources?|guards?|authorities|spokesperson|civil defen[cs]e))"
     r" (?:says?|said|claim(?:s|ed)?|announced|reported|told|confirmed)\b", re.I)
 
+# A report may credit the UN migration agency by its common name or by
+# initials. A mention later in the article is not attribution of the lead.
+UN_PREFIX = r"(?:U\.?N\.?|United Nations)(?:['’]s?)? "
+IOM_NAME = (rf"(?:the )?(?:{UN_PREFIX}migration agency|(?:{UN_PREFIX})?"
+            r"(?:International Organi[sz]ation for Migration(?: \(IOM\))?|IOM))")
+IOM_CREDIT = re.compile(
+    r"^(?:[A-Z][a-z]+ \d{1,2}, \d{4} \([A-Z .'-]+\) [–—-] )?"
+    + IOM_NAME +
+    r" (?:says?|said|reports?|reported|estimates?|estimated|announced|confirmed|warns?|warned)\b", re.I)
+
 
 def account_of(row):
+    if re.match(IOM_NAME + r"\s*:", row.get("title", ""), re.I) or IOM_CREDIT.match(row.get("title", "")):
+        return "IOM"
     if speaker := attributed_speaker(row.get("title", "")):
-        return speaker
+        return "IOM" if re.fullmatch(IOM_NAME, speaker, re.I) else speaker
     intro = re.sub(r"^\[?[A-Z][\w, ]{1,32} (?:--|[—–])\s*", "", (row.get("summary") or "").strip())
+    if IOM_CREDIT.match(intro):
+        return "IOM"
     credited = ACCOUNT_LEAD.match(intro)
     if credited:
         return _speaker(credited[1])
@@ -3507,7 +3555,14 @@ def refresh_headlines():
     except Exception as error:
         print(f"review registry unavailable: {type(error).__name__}", file=sys.stderr)
         reviews, blocked = None, set()
-    candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews, blocked))) if reachable else []
+    try:
+        archive = json.loads(Path(FEED_OUT).with_name("wire-archive.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"Wire archive unavailable: {type(error).__name__}", file=sys.stderr)
+        archive = {}
+    arrivals = archive_arrivals(archive, now, holds) if reachable and not previous.get("curatedOnly") else {}
+    candidate = tidy(collapse_report_sections(merge(allowed_new, allowed_old, now, reviews, blocked,
+                                                   arrivals=arrivals))) if reachable else []
     items, guard, coverage_status = protect_digest(previous, candidate, healthy, checked, holds, health)
     try:
         events = enrich(items, now, previous_items=previous.get("items", []))
@@ -3599,7 +3654,6 @@ def refresh_headlines():
     feed["sourceScores"] = source_scores(feed)
     try:
         from coverage_log import story_history
-        archive = json.loads(Path(FEED_OUT).with_name("wire-archive.json").read_text(encoding="utf-8"))
         feed["storyHistory"] = story_history(feed, archive, now, holds)
     except (OSError, TypeError, ValueError, KeyError, AttributeError) as error:
         print(f"Story history unavailable: {type(error).__name__}", file=sys.stderr)
