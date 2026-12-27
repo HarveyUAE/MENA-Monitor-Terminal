@@ -43,7 +43,10 @@ const focused = await page.evaluate(async () => {
 });
 check(focused.redrawn && focused.href === '#theatres/hormuz', 'a redraw keeps keyboard focus on the same link');
 // A finger that scrolls the page past the map.
-const box = await page.locator('#mapFallback').boundingBox();
+// The map follows the headlines, so bring it to the middle of the screen first.
+const centre = () => page.locator('.today-map').evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
+await centre();
+const before = await page.evaluate(() => scrollY), box = await page.locator('#mapFallback').boundingBox();
 const touch = await context.newCDPSession(page);
 const at = (x, y, id = 0) => ({x, y, id});
 const x = box.x + box.width / 2, y = box.y + box.height / 2;
@@ -51,8 +54,8 @@ await touch.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [
 for (let i = 1; i <= 8; i++) await touch.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [at(x, y - i * 25)]});
 await touch.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
 await page.waitForTimeout(700);
-check(!seen.engine && await page.evaluate(() => scrollY > 50), 'scrolling past the map does not load it');
-await page.evaluate(() => scrollTo(0, 0));
+check(!seen.engine && await page.evaluate(from => scrollY > from + 50, before), 'scrolling past the map does not load it');
+await centre();
 await page.waitForTimeout(300);
 await touch.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [at(x - 40, y, 0), at(x + 40, y, 1)]});
 await touch.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});

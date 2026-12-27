@@ -7885,6 +7885,7 @@ html.term #mainc#mainc#mainc .today-head :is(.tl-when time, #leadTitle, .today-a
 html.term #mainc#mainc#mainc .tl-when time { font: inherit; color: inherit; }
 html.term #mainc#mainc#mainc #leadTitle { margin: 12px 0; font: 600 var(--fs-3xl)/1.15 'Source Serif 4', Georgia, serif !important; letter-spacing: -.01em; text-wrap: balance; color: var(--ink); text-align: start; }
 html.term #mainc#mainc#mainc .tl-text { margin: 0; font: 400 var(--fs-lg)/1.5 var(--font-reading); color: var(--ink); max-inline-size: 60ch; }
+.tl-text:empty { min-block-size: 168px; }
 html.term #mainc#mainc#mainc .today-about { margin: 16px 0 0; }
 html.term #mainc#mainc#mainc .today-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 html.term #mainc#mainc#mainc #leadLink { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--data); color: var(--onData); font: 600 var(--fs-lg)/1.2 var(--font-reading); text-decoration: none; }
