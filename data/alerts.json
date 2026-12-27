@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-27T10:46:08Z",
+ "generated": "2026-12-27T10:56:58Z",
  "alerts": [
+  {
+   "key": "b80a326d4c",
+   "eventId": "b80a326d4c",
+   "title": "Two Palestinians killed in Israeli shelling in Gaza, Palestinian media say",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Palestinian media",
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T10:52:13Z",
+   "updated": "2026-12-27T10:52:13Z",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxONGVpSEN1eWdCQmwyb3Z2TnAybWdEd3VDRjFMYWM5b1JUY3JSSndOME1lREFhMjRHR2pnbjMwTTlIbmdMY3lPSGhpbTNtaWRaTTlyMi11WHBEa1RTYWdVVjlDaXU4QUJ6SWNiNEhyTnNRWTM3TG9zdVF5Y2FBeVoyZC1zd3hzRlQ3OUlRcDAyMTM4cmlfaGxQazdGUE5VaDQzc2w0SEtJRUhsV1ptd0FrNU1ySFJLek5aVUE?oc=5"
+  },
+  {
+   "key": "cf11122996",
+   "eventId": "4e1595edf4",
+   "title": "Saudi-Led Coalition Downs Two Houthi Drones In The West",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arabian Business",
+     "Kurdistan24"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 4,
+    "label": "Reported by 4 independent newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T02:51:15Z",
+   "updated": "2026-12-27T10:51:30Z",
+   "url": "https://www.kurdistan24.net/en/story/963075/saudi-led-coalition-downs-two-houthi-drones-in-the-west"
+  },
   {
    "key": "410552e8c0",
    "eventId": "410552e8c0",
@@ -190,6 +255,38 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-strike-injures-two-rescue-workers-lebanon"
   },
   {
+   "key": "5072e930db",
+   "eventId": "5072e930db",
+   "title": "Syria: Israel Kills Man in Airstrike, Shelling Damages Water Pumping Station",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Khaleej Times"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 4,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T09:42:19Z",
+   "updated": "2026-12-27T10:21:29Z",
+   "url": "https://english.aawsat.com/node/5357307"
+  },
+  {
    "key": "cf15bf12fd",
    "eventId": "cf15bf12fd",
    "title": "Pentagon faces budget strains amid recruitment surge, Iran war: Report",
@@ -219,71 +316,6 @@
    "first": "2026-12-27T10:18:44Z",
    "updated": "2026-12-27T10:18:44Z",
    "url": "https://www.hurriyetdailynews.com/pentagon-faces-budget-strains-amid-recruitment-surge-iran-war-report-231057"
-  },
-  {
-   "key": "5072e930db",
-   "eventId": "5072e930db",
-   "title": "Syria: Israel Kills Man in Airstrike, Shelling Damages Water Pumping Station",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Reuters"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "independentCount": 3,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T09:42:19Z",
-   "updated": "2026-12-27T10:10:03Z",
-   "url": "https://english.aawsat.com/node/5357307"
-  },
-  {
-   "key": "cf11122996",
-   "eventId": "4e1595edf4",
-   "title": "Saudi-Led Coalition Downs Two Houthi Drones In The West",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arabian Business",
-     "Kurdistan24"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T02:51:15Z",
-   "updated": "2026-12-27T10:06:00Z",
-   "url": "https://www.kurdistan24.net/en/story/963075/saudi-led-coalition-downs-two-houthi-drones-in-the-west"
   },
   {
    "key": "af4915e9fe",
@@ -718,72 +750,6 @@
    "url": "https://www.naharnet.com/stories/en/324675-israel-stages-series-of-airstrikes-on-lebanon-s-eastern-heights"
   },
   {
-   "key": "5d35c3f20e",
-   "eventId": "be3aa22bf0",
-   "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian",
-     "L'Orient Today"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
-    "label": "Reported by 3 independent newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-26T16:23:08Z",
-   "updated": "2026-12-27T09:15:43Z",
-   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
-  },
-  {
-   "key": "781d919cc9",
-   "eventId": "781d919cc9",
-   "title": "Aoun condemns Israeli strikes in Lebanon as 'dangerous escalation,' violation of US-backed framework",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Naharnet"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T08:50:03Z",
-   "updated": "2026-12-27T09:05:35Z",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQR3hMb1FiVW1vQ1o3X0kwTUhRN2g5WWVHNEZCdjNMdlVXaGNhSC1jVzdTbC1WMElWQlVFT0RhRlpiTjdhNnR5UGJIYXRYQTVEajB4eTBiM1FsNHZscjJYNV95d2QxZ3ZQZ0FhRXFSb2tUZGtJVmNlSXlZai01cExrZUo5TldPcnNTUFpUMUp0dFh5bjE3Vmg0NTQ0cWUtQ1ZOdHFZZHdWNlBybDI3QzZIb1l1S2QtbGFhdTJKNWlpSFBCQkpTVXJ3QjkxTTVHSTJOd0ZWaXhwenAxalE?oc=5"
-  },
-  {
    "key": "2b937057ed",
    "eventId": "2b937057ed",
    "title": "Egyptian, Saudi foreign ministers discuss efforts to resume US-Iran talks, developments in Yemen",
@@ -815,37 +781,6 @@
    "first": "2026-12-27T08:59:28Z",
    "updated": "2026-12-27T08:59:28Z",
    "url": "https://www.aa.com.tr/en/middle-east/egyptian-saudi-foreign-ministers-discuss-efforts-to-resume-us-iran-talks-developments-in-yemen/4172303"
-  },
-  {
-   "key": "2986c62d14",
-   "eventId": "2986c62d14",
-   "title": "Kataib Hezbollah orders fighters to stand down as mediation efforts under way after US embassy threat",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Single source"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:56:17Z",
-   "updated": "2026-12-27T08:56:17Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/kataib-hezbollah-orders-fighters-to-stand-down-as-mediation-efforts-under-way-after-us-embassy-threat/"
   },
   {
    "key": "2ddcb82ba5",
@@ -946,6 +881,70 @@
    "first": "2026-12-26T15:10:09Z",
    "updated": "2026-12-27T07:13:49Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
+  },
+  {
+   "key": "6468179553",
+   "eventId": "6468179553",
+   "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS",
+    "TR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "BBC News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T19:03:59Z",
+   "updated": "2026-12-27T07:04:20Z",
+   "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "key": "17f66283e2",
+   "eventId": "17f66283e2",
+   "title": "‘Iran wants me dead’: Netanyahu says assassination threats keep him away from anti-government protests",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T05:28:06Z",
+   "updated": "2026-12-27T05:28:06Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1RVV9aWWJLWC1RWjlodnFIZ0w4UTB1dnluNTRvX01JX3ktSlFWUmp2YWdKRXkySnNLLUowVVFWRWZ3WU04a0ZaWnlsbDJyYVRYdVZuT2c4OA?oc=5"
   }
  ]
 }
