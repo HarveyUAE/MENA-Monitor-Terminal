@@ -2,6 +2,8 @@
 import html
 import json
 import re
+import ssl
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -114,6 +116,16 @@ def normalize(key, title, url, date, summary, now):
                 summary=" ".join(summary.split())[:400], kind=spec.kind)
 
 
+def failure_code(error):
+    # Report the type only. Never put source content or URLs in workflow logs.
+    if isinstance(error, urllib.error.HTTPError):
+        return f"HTTP {error.code}"
+    reason = getattr(error, "reason", error)
+    if isinstance(reason, ssl.SSLCertVerificationError):
+        return f"certificate validation {reason.verify_code}"
+    return type(reason).__name__
+
+
 def fetch_listing(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; MENA Monitor Terminal)"})
     with safe_http.open_url(request, timeout=10) as response:
@@ -154,7 +166,7 @@ def enrich(key, rows, fetch, holds):
             if key == "tr-data" and tcmb_detail.series(title, date)[0]:
                 row["summary"] = tcmb_detail.extract(title, date, fetch(row["url"]), fetch)
         except Exception as error:
-            print(f"{key} detail unavailable ({type(error).__name__})")
+            print(f"{key} detail unavailable ({failure_code(error)})")
 
 
 def cached(doc, key, now):
@@ -196,7 +208,7 @@ def collect(previous, now, holds, fetch=fetch_listing):
                 rows, success, status = unique(fresh), now, "ok"
                 enrich(key, rows, fetch, holds)
             except Exception as error:  # an individual publisher must never block the wire
-                print(f"{key} listing unavailable ({type(error).__name__})")
+                print(f"{key} listing unavailable ({failure_code(error)})")
         meta = dict(id=key, country=spec.country, publisher=spec.publisher, checkedAt=iso(checked),
                     lastSuccessAt=iso(success) if success else None, status=status)
         valid = [r for r in rows if r and success and parse_time(r["publishedAt"]) <= success
