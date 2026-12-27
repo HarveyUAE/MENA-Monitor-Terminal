@@ -17,6 +17,7 @@ const json={version:1,sources:[
   ...[{url:"https://centralbank.ae.bad.example/"},{url:"http://centralbank.ae/"},{country:"BH"},
     {publishedAt:"2026-12-28"},{publishedAt:"2026-12-27T07:00:00Z"},{publishedAt:"2026-11-31"},
     {publishedAt:"2026-11-11"}].map(x=>({...release,title:"Invalid",...x})),
+  {...release,country:"BH",sourceId:"bh",url:"https://www.cbb.gov.bh/media-center/decision"},
   {...release,country:"KW",sourceId:"kw",url:"https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/decision"},
   {...release,country:"TR",sourceId:"tr-data",url:"https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/statistics/weekly",title:"Weekly reserves",kind:"statistics",publishedAt:"2026-12-24T08:30:00Z"},
   {...release,country:"TR",sourceId:"tr-data",url:"https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/statistics/monthly",title:"Monthly reserves",kind:"statistics",summary:"Reserves <b>rose</b> 3%."},
@@ -53,13 +54,21 @@ try{
     assert.match(content,/Release · 25 Dec 2026Policy <decision>/);
     assert.match(content,/No eligible publications/);
     assert.doesNotMatch(content,/Invalid/);
-    assert.equal(await panel.locator("a").getAttribute("href"),release.url);
-    assert.equal(await panel.locator("a").getAttribute("rel"),"noopener noreferrer");
+    assert.equal(await panel.locator("li a").getAttribute("href"),release.url);
+    assert.equal(await panel.locator("li a").getAttribute("rel"),"noopener noreferrer");
+    assert.equal(await panel.getByRole("link",{name:/Visit publisher/}).getAttribute("href"),"https://centralbank.ae/en/news-and-publications/news-and-insights/");
     assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     for(const [id,label] of [["BH","Source unavailable"],["KW","Out of date"],["SA","Company release"],["TR","Statistical release notice · 24 Dec 2026 08:30 UTC"]]){
       await open(id);
       await panel.getByText(label).waitFor();
-      assert.equal(await panel.locator("a").count(),id==="TR"?2:id==="SA"?1:0);
+      assert.equal(await panel.locator("a").count(),id==="TR"||id==="SA"?2:1);
+      if(id==="BH"||id==="KW"){
+        const visit=panel.getByRole("link",{name:/Visit publisher/});
+        assert.equal(await visit.getAttribute("href"),id==="BH"?"https://www.cbb.gov.bh/media-center/":
+          "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases");
+        assert.equal(await visit.getAttribute("rel"),"noopener noreferrer");
+        assert.doesNotMatch(await panel.textContent(),/Policy/);
+      }
       if(id==="SA"){
         assert.doesNotMatch(await panel.textContent(),/Spoofed issuer|Untrusted title/);
         assert.match(await panel.textContent(),/National Debt Management CenterSource unavailable/);
@@ -73,6 +82,18 @@ try{
     await page.route(route,r=>r.fulfill({status:503}));
     await page.reload();
     await panel.getByText("Financial publications could not be loaded.").waitFor();
+    for(const [id,urls] of Object.entries({
+      TR:["https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/statistics/",
+          "https://www.tcmb.gov.tr/wps/wcm/connect/en/tcmb+en/main+menu/announcements/press+releases/"],
+      SA:["https://www.ndmc.gov.sa/en/news-and-press-releases","https://www.aramco.com/en/news-media/news"],
+      AE:["https://centralbank.ae/en/news-and-publications/news-and-insights/","https://centralbank.ae/en/news-and-publications/publications/"],
+      IL:["https://www.boi.org.il/en/communication-and-publications/press-releases/"]
+    })){
+      if(id!=="TR")await open(id);
+      await panel.getByText("Financial publications could not be loaded.").waitFor();
+      assert.deepEqual(await panel.getByRole("link",{name:/Visit publisher/}).evaluateAll(links=>links.map(a=>a.href)),urls);
+      assert.equal(await panel.locator("li").count(),0);
+    }
     assert.deepEqual(errors,[]);
     await page.close();
   }

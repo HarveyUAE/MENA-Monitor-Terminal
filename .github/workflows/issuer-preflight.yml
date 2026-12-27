@@ -29,7 +29,10 @@ jobs:
           from datetime import datetime, timezone
           import financial_records as f
           result = f.collect({}, datetime.now(timezone.utc), set())
+          assert {s["id"] for s in result["sources"]} == set(f.SOURCES)
           for source in result["sources"]:
+              if source["status"] != "ok":
+                  print(f"::warning::Listing unavailable for {source['id']}")
               count = sum(row["sourceId"] == source["id"] for row in result["records"])
               print(source["id"], source["status"], count)
           assert any(s["status"] == "ok" for s in result["sources"]), "No issuer listing could be checked"

@@ -142,3 +142,29 @@ def test_cached_records_must_have_been_valid_at_last_success():
     ])
     cached = collect(first, NOW + timedelta(minutes=1), set(), fetch)
     assert [row["url"] for row in cached["records"] if row["sourceId"] == "bh"] == [BH_URL]
+
+
+def test_retry_after_and_transient_schedule_never_relabel_an_outage():
+    from urllib.error import HTTPError, URLError
+    from financial_records import retry_time, failure_code
+    from ssl import SSLError
+
+    def unavailable(url):
+        if url == BH_FEED:
+            raise URLError(TimeoutError("sensitive text"))
+        return fetch(url)
+
+    first = collect({}, NOW, set(), unavailable)
+    assert source(first, "bh")["retryAt"] == "2026-12-27T11:00:00Z"
+    early = collect(first, NOW + timedelta(minutes=59), set(), fetch)
+    assert source(early, "bh") == source(first, "bh")
+    recovered = collect(early, NOW + timedelta(hours=1), set(), fetch)
+    assert source(recovered, "bh")["status"] == "ok"
+    assert "retryAt" not in source(recovered, "bh")
+    assert source(recovered, "ae-news") == source(first, "ae-news")
+    for code, header, hours in [(403, "", 6), (429, "28800", 8), (503, "", 1),
+                                 (503, "Sun, 27 Dec 2026 14:00:00 GMT", 4), (503, "bad", 6)]:
+        error = HTTPError(BH_FEED, code, "private", {"Retry-After": header}, None)
+        assert retry_time(error, NOW) == NOW + timedelta(hours=hours)
+        assert failure_code(error) == f"HTTP {code}"
+    assert retry_time(URLError(SSLError("test")), NOW) == NOW + timedelta(hours=6)

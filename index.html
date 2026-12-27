@@ -6002,21 +6002,25 @@ function financialDate(value,dayAllowed=false){
 }
 function financialPublications(data,id){
   const failed='<p class="mute">Financial publications could not be loaded.</p>';
-  if(data?.version!==1||!Array.isArray(data.sources)||!Array.isArray(data.records))return failed;
+  const loaded=data?.version===1&&Array.isArray(data.sources)&&Array.isArray(data.records);
   const now=Date.now(),day=86400000;
   const sections=Object.entries(financialIssuers[id]).map(([key,[publisher,path,kind,channel]])=>{
-    const matches=data.sources.filter(s=>s?.id===key);
+    // Only link to known listing pages, never a URL supplied by a failed feed.
+    const listing=key==="sa"?"https://www.ndmc.gov.sa/en/news-and-press-releases":
+      "https://"+(key==="kw"||key==="sa-energy"?path.slice(0,-1):path);
+    const visit=' · <a href="'+listing+'" target="_blank" rel="noopener noreferrer">Visit publisher ↗</a>';
+    const matches=loaded?data.sources.filter(s=>s?.id===key):[];
     const s=matches[0];
     const heading='<p><b>'+esc(publisher)+(channel?" · "+channel:"")+'</b><br><span class="mute">';
-    if(matches.length!==1||s.country!==id||s.publisher!==publisher)return heading+'Source unavailable</span></p>';
+    if(matches.length!==1||s.country!==id||s.publisher!==publisher)return heading+'Source unavailable'+visit+'</span></p>';
     const checked=financialDate(s.checkedAt),success=financialDate(s.lastSuccessAt);
     const stamp=checked<=now?"Checked "+MenaProv.fmtFull(s.checkedAt):"Check date unavailable";
     if(!["ok","retained"].includes(s.status)||!(success<=checked&&checked<=now)){
-      return heading+'Source unavailable · '+esc(stamp)+'</span></p>';
+      return heading+'Source unavailable · '+esc(stamp)+visit+'</span></p>';
     }
-    if(now-success>day)return heading+'Out of date · Last successful check '+esc(MenaProv.fmtFull(s.lastSuccessAt))+' · '+esc(stamp)+'</span></p>';
+    if(now-success>day)return heading+'Out of date · Last successful check '+esc(MenaProv.fmtFull(s.lastSuccessAt))+' · '+esc(stamp)+visit+'</span></p>';
     const state=s.status==="retained"?"Retained · Last successful check "+MenaProv.fmtFull(s.lastSuccessAt)+" · ":"";
-    const info=esc(state+stamp)+'</span></p>';
+    const info=esc(state+stamp)+(state?visit:'')+'</span></p>';
     const links=[];
     for(const r of data.records){
       if(r?.sourceId!==key||r.country!==id||r.kind!==kind||
@@ -6036,7 +6040,7 @@ function financialPublications(data,id){
     const render=rows=>'<ul class="tl">'+rows.map(r=>r.html).join("")+'</ul>';
     return heading+info+render(links.slice(0,3))+(links.length>3?'<details><summary>Show '+(links.length-3)+' more</summary>'+render(links.slice(3))+'</details>':"");
   }).join("");
-  return sections?'<p class="note">Direct issuer records from the past 45 days. These may postdate the country score.</p>'+sections:failed;
+  return (loaded?'<p class="note">Coverage spans the past 45 days. Releases may postdate the country score.</p>':failed)+sections;
 }
 async function fillFinancialPublications(id){
   const target=$("financialPublications");
