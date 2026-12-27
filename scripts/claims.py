@@ -242,7 +242,36 @@ def target_types(title):
                      for m in FACILITY.finditer(title) if not SPEAKER.match(title, m.end()))
 
 
+@lru_cache(maxsize=8192)
+def condemned_places(title):
+    # Ignore the speaker and alleged attacker. The common prefix "UAE
+    # condemns terrorist attack" cannot reconcile different attack sites.
+    match = re.search(r"\b(?:condemn\w*|denounc\w*|deplor\w*)\b.*?\b(?:attacks?|strikes?|targeting|bombings?)\b", title, re.I)
+    if not match:
+        return frozenset()
+    target = title[match.end():]
+    _, sites, countries = ideas(target)
+    places = {code for code, cities in WHERE.items() if sites.intersection(cities.split())}
+    if re.search(r"\bChad\b", target, re.I):
+        places.add("chad")
+    return frozenset(places or countries)
+
+
+@lru_cache(maxsize=8192)
+def period_toll(title):
+    # Context after "since" can name an officeholder or attack without
+    # identifying the incident responsible for this cumulative death toll.
+    before, _, _ = title.lower().partition(" since ")
+    return (before != title.lower() and running(title)
+            and bool(re.search(r"\b(?:killed|dead|deaths|death toll)\b", before))
+            and bool(re.search(r"\b\d+\b", before))
+            and not TARGET_ACTION.search(before))
+
+
 def different_targets(left, right):
+    places = condemned_places(left)
+    if places and (other := condemned_places(right)) and places.isdisjoint(other):
+        return True
     a, b = target_types(left), target_types(right)
     return bool(a and b and a.isdisjoint(b))
 

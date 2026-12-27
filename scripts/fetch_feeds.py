@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from digest_quality import conflict as headline_conflict, digest_eligible, independent_sources, mine_claim, signatures, retrospective_feature
-from maritime_incidents import location_conflict
+from maritime_incidents import location_conflict, summary_matches
 from atomic_io import write_json  # noqa: E402
 from developments import STAGE_RANK, TITLES, coverage, recognise  # noqa: E402
 import claims  # noqa: E402
@@ -1027,7 +1027,7 @@ JUNK_SUMMARY = re.compile(
 def usable_summary(text, title=""):
     """Return the summary only when it adds something: not junk, at least six words, and not just the headline again."""
     s = LIVE_BLOG_PROMO.sub("", (text or "").strip())
-    if not s or JUNK_SUMMARY.search(s) or len(s.split()) < 6:
+    if not s or JUNK_SUMMARY.search(s) or len(s.split()) < 6 or not summary_matches(title or "", s):
         return ""
     words, head = title_tokens(s), title_tokens(title or "")
     if words and head and len(words - head) < 3:
@@ -1532,6 +1532,11 @@ def grade_rank(x):
 def conflict(left, right):
     a, b = UKMTO_NOTICE.match(left), UKMTO_NOTICE.match(right)
     if a and b and a[1] != b[1]:   # each UKMTO number is a separate incident, however alike the wording
+        return True
+    # Do not let a running total seed a cluster through the background clause
+    # after "since". A timeline may still present totals alongside individual incidents.
+    if claims.period_toll(left) != claims.period_toll(right) and claims.TARGET_ACTION.search(
+            right if claims.period_toll(left) else left):
         return True
     return location_conflict(left, right) or headline_conflict(left, right) or claims.different_targets(left, right)
 
@@ -2397,6 +2402,22 @@ def rule_level(text):
     return 1
 
 
+# The attack explains the visit. Do not score a hospital courtesy call as fresh casualties.
+VISIT = re.compile(r"\b(?:governor|emir|minister|president|king|prince|officials?)\b.{0,34}\bvisits?\s+"
+                   r"(?:hospitals?\b|(?:the |those |people |patients? )?(?:injured|wounded|victims?)\b)", re.I)
+NEW_HARM = re.compile(r"\b(?:death toll|rises? to|dies?|died|succumb\w*|fresh|new|another|second|evacu\w*|"
+                      r"kills?|killed|killing|dead|fatal\w*|as|while|amid|following|after|during|and)\b|[,;]|\d", re.I)
+
+
+def casualty_visit(title):
+    visit = VISIT.search(title)
+    if not visit or NEW_HARM.search(title) or re.search(r"\b" + KINETIC + r"\b", title[:visit.start()], re.I):
+        return False
+    # Require the attack to be background to the visit, not a new attack at the hospital.
+    return bool(re.search(r"\b(?:injured|wounded|victims?) (?:in|of|by|from) (?:[\w’-]+ ){0,5}(?:attack|strike|blast|bombing)s?[.!]?$",
+                          title, re.I))
+
+
 def severity_of(title, summary="", theatre="", label="", gr=""):
     """Rule-table severity 1-5 by consequence. The headline's main clause sets the level. Reactions (denials, vows,
     warnings) are capped at 2, explicit CLAIM wording without casualties at 3, goods smuggling at 2,
@@ -2405,7 +2426,7 @@ def severity_of(title, summary="", theatre="", label="", gr=""):
     full = title or ""
     if sports_feature(full):
         return 1
-    if judicial_followup(full):
+    if judicial_followup(full) or casualty_visit(full):
         return 2
     # A pitch invasion is not a military invasion. Keep other harm in the same headline.
     full = PITCH_INCIDENT.sub("sports incident", full)

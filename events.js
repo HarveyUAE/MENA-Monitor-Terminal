@@ -71,12 +71,18 @@
     if (Array.isArray(feed?.events) && feed.events.length) {
       const leads = new Map(items.map(item => [JSON.stringify([item.eventKey, item.title]), item]));
       const byUrl = new Map(items.map(item => [item.url, item]));
+      const titles = new Map();
+      for (const item of items) {
+        if (!item.eventKey || !item.title) continue;
+        if (!titles.has(item.eventKey)) titles.set(item.eventKey, []);
+        titles.get(item.eventKey).push(item.title);
+      }
       const ranked = feed.events.filter(relevant);
       const selected = window.MenaStoryModel?.distinct(ranked,MAX_ROWS) || ranked.slice(0,MAX_ROWS);
       const rows = selected.map(ev => ({
         ...ev,
         // A secondary headline can supply the missing location on the lead.
-        incidentTitles: (Array.isArray(ev.items) ? ev.items : []).map(url => byUrl.get(url)?.title).filter(Boolean),
+        incidentTitles: titles.get(ev.key) || (Array.isArray(ev.items) ? ev.items : []).map(url => byUrl.get(url)?.title).filter(Boolean),
         lead: leads.get(JSON.stringify([ev.key, ev.title])) || ev.items?.map(url => byUrl.get(url)).find(item => item?.title === ev.title)
       }));
       return { rows, degraded: false };
@@ -261,8 +267,39 @@
     }
     return places;
   }
+  // A death and its later confirmation can occupy two lead slots. Require
+  // the same organisation and senior role, plus a shared named person in
+  // the source headlines. Never pool the stories or their confirmations.
+  function commanderNames(row) {
+    const reports = [row.title, ...(row.incidentTitles || [])];
+    const death = text => /\b(?:killed|kills?|death|dead|assassinated)\b/i.test(text) &&
+      /\b(?:military (?:chief|commander)|chief of staff)\b/i.test(text) &&
+      !/\b(?:denies|denied|denial|not|unconfirmed|reportedly|may|might|possibly|former|deputy|kataib|iraqi)\b|\?/i.test(text);
+    const group = text => /\b(hezbollah|hamas|houthis?)\b/i.exec(text)?.[1].toLowerCase();
+    const actor = group(row.title);
+    if (!actor || !death(row.title)) return new Set();
+    const names = new Set();
+    for (const title of reports) {
+      if (group(title) !== actor || !death(title)) continue;
+      for (const name of title.matchAll(/\b([A-Z][a-z]{2,}) (?:Abu|Abou|al)[ -]([A-Z][a-z]{2,})\b/g)) {
+        names.add(actor + ":" + name[0].toLowerCase().replace(" abou ", " abu ").replace(" al-", " al "));
+      }
+    }
+    return names;
+  }
+  function conflictingLeads(a,b) {
+    if (window.MenaWireClusters?.locationConflict?.(a.title,b.title)) return true;
+    const role = /\b(?:military (?:chief|commander)|chief of staff)\b/i;
+    if (!role.test(a.title) || !role.test(b.title)) return false;
+    // Similarity is especially high for a denial quoting the original headline.
+    const uncertainty = /\b(?:denies|denied|denial|not|alive|survives?|survived|false|unconfirmed|disputes?|refutes?|reportedly|may|might|possibly)\b|\?/i;
+    if (uncertainty.test(a.title) || uncertainty.test(b.title)) return true;
+    const x = commanderNames(a), y = commanderNames(b);
+    return x.size && y.size && ![...x].some(name => y.has(name));
+  }
   function sameIncident(a, b) {
     if (!a || !b) return false;
+    if (conflictingLeads(a,b)) return false;
     if (a.incidentKey && a.incidentKey === b.incidentKey) return true;
     if ((a.key && a.key === b.key) || a.items?.some(url => b.items?.includes(url))) return true;
     const start = rowTime(a), end = rowTime(b);
@@ -273,6 +310,8 @@
     if (!a.theatre || a.theatre !== b.theatre) return false;
     const title = headline(a.title);
     if (title && title === headline(b.title)) return true;
+    const commanders = commanderNames(a);
+    if (commanders.size && [...commanderNames(b)].some(name => commanders.has(name))) return true;
     const names = participants([a, b]);
     const pair = conversation(a, names);
     if (pair && pair === conversation(b, names) && Math.abs(start - end) <= 6 * 3600e3) return true;
@@ -290,6 +329,7 @@
       if (selected.length >= limit) break;
       const words = headlineWords(event.title);
       const same = selected.some(({event: prior, words: previous}) => {
+        if (conflictingLeads(event,prior)) return false;
         if (event.incidentKey && event.incidentKey === prior.incidentKey) return true;
         if ((event.key && event.key === prior.key) || event.items?.some(url => prior.items?.includes(url))) return true;
         if (options.incidents && sameIncident(event, prior)) return true;

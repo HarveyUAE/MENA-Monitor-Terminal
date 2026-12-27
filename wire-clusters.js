@@ -11,20 +11,25 @@
   const outlet = text => plain(text).replace(/\s*\(via google news\)$/, "").trim();
   // Keep these incident-location aliases in sync with scripts/maritime_incidents.py.
   const vessel = /\b(?:tankers?|vessels?|ships?|freighters?|bulk carriers?)\b/i;
-  const incident = /\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fire|explosion)\b/i;
+  const incident = /\b(?:hit|struck|projectiles?|attack\w*|targeted|colli\w*|grounded|seized|fires?|explosions?|explod(?:e[ds]?|ing))\b/i;
   const locations = [
     /\b(?:(?:off|near|in|at|of|ne|nw|se|sw)\s+(?:the\s+)?iraq\b|iraqi coast|(?:al[- ]?)?faw\b|(?:umm qasr|basra)\b)/i,
     /\b(?:(?:off|near|in|at|of)\s+(?:the\s+)?(?:uae|united arab emirates)\b|(?:uae|emirati) coast|(?:khor\s*fakkan|fujairah|jebel ali)\b)/i,
-    /\b(?:(?:off|near|in|at|of)\s+saudi arabia\b|saudi coast|(?:jaz[ai]n|yanbu|ras tanura)\b)/i,
+    /\b(?:(?:off|near|in|at|of)\s+saudi arabia\b|saudi coast|(?:jaz[ai]n|yanbu|ras tanura|(?:al[- ]?)?jub(?:ai|ay)l)\b)/i,
     /\b(?:(?:off|near|in|at)\s+oman\b|omani coast|(?:duqm|sohar|salalah)\b)/i,
     /\b(?:(?:off|near|in|at)\s+iran\b|iranian coast|(?:bandar abbas|kharg island)\b)/i,
     /\b(?:(?:off|near|in|at)\s+yemen\b|yemeni coast|(?:hodeidah|mukalla)\b)/i,
+    /\b(?:(?:transit(?:s|ing|ed)?|cross(?:es|ing|ed)?|through|in|near|off|at|within|inside|transit of|(?:east|west) of)\s+(?:the\s+)?(?:strait of )?hormuz|(?:strait of hormuz|hormuz strait)(?=:))\b/i,
   ];
+  // Strait-only wording can also refer to the UAE, Omani or Iranian coast.
+  const strait = 1 << 6, distant = (1 << 0) | (1 << 2) | (1 << 5); // Iraq, Saudi Arabia, Yemen
   const locationMask = text => locations.reduce((mask, re, i) => re.test(text) ? mask | (1 << i) : mask, 0);
   const incidentLocations = title => vessel.test(title) && incident.test(title) ? locationMask(title) : 0;
   function locationConflict(left, right) {
     const a = incidentLocations(left), b = incidentLocations(right);
-    return Boolean(a && b && !(a & b));
+    if (!a || !b) return false;
+    if (a === strait || b === strait) return Boolean((a | b) & distant);
+    return !(a & b);
   }
   // "GCC Secretary-General condemns..." must not carry a summary of what the UAE said.
   const statement = /^(.{2,60}?)\s+(?:strongly |firmly |again )?(?:condemns?|condemned|denounces?|slams?|welcomes?|deplores?)\b/i;
@@ -35,13 +40,20 @@
     return match ? words(match[1]).filter(w => w.length > 1 && !speakerFiller.has(w)) : [];
   }
   function summaryMatches(headline, text, reportTitle=headline) {
+    if (/^\s*(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(text)) return false;
     const speaker = statementSpeaker(headline);
     if (speaker.length && String(reportTitle).trim().toLowerCase() !== String(headline).trim().toLowerCase()) {
       const body = new Set(words(text));
       if (!speaker.some(w => body.has(w))) return false;
     }
     const places = incidentLocations(headline);
-    return !places || Boolean(places & incidentLocations(reportTitle)) && !(locationMask(text) & ~places);
+    if (!places) return true;
+    if (!(places & incidentLocations(reportTitle)) || (locationMask(text) & ~places)) return false;
+    // A round-up can mention a tanker in passing while leading on a different event.
+    const bodyText = String(text || "").replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.(?=\s+\d{1,2}\b)/gi, "$1");
+    const intro = bodyText.split(/[.!?](?:\s|$)|\b(?:following|after|amid|in the wake of)\b/i, 1)[0];
+    return vessel.test(intro) || /\b(?:crews?|seafarers?|sailors?|ukmto|maritime|shipping)\b/i.test(intro) ||
+      Boolean(locationMask(intro) & places);
   }
   function headlineKey(row) {
     let title = plain(row?.title);
@@ -167,7 +179,19 @@
     }
     return {eventKey,reportingOrigin,pickLead,eventHeadline,sameHeadlineEvent,headlineSimilarity,clusterNews,wireEvents,filteredEvents,invalidate};
   }
-  const api={create,headlineKey,sameHeadline,locationConflict,summaryMatches};
+  // Mirror news_index.OFFICIAL_HOSTS. A publisher label on a search redirect
+  // identifies the outlet, but cannot turn that redirect into a primary record.
+  const officialHosts = new Map(Object.entries({
+    "U.S. Department of the Treasury":"home.treasury.gov",Treasury:"home.treasury.gov",
+    IMF:"www.imf.org",OFAC:"ofac.treasury.gov",OFSI:"www.gov.uk",
+    "U.S. Department of State":"www.state.gov","U.S. Central Command":"www.centcom.mil",
+    UKMTO:"www.ukmto.org",EIA:"www.eia.gov","UN Press":"press.un.org","UN News":"news.un.org"
+  }));
+  function directOfficial(row){
+    const host=officialHosts.get(row?.source);
+    return Boolean(host&&row.label==="official"&&String(row.url||"").startsWith("https://"+host+"/"));
+  }
+  const api={create,headlineKey,sameHeadline,locationConflict,summaryMatches,directOfficial};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.MenaWireClusters=api;
 })(typeof window!=="undefined"?window:null);

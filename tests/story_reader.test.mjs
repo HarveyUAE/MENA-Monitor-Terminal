@@ -240,3 +240,10 @@ test("key events preview only sourced changes, newest three first, without losin
   assert.match(html,/href="https:\/\/e.test\/5"/);
   assert.match(SR.timelineHtml(model,h),/Report 1[\s\S]*Report 3/);
 });
+
+test("an isolated report retains a count without inheriting the old event assessment", () => {
+  const status = kind => SR.scorecardHtml({sources:[{kind}], evidence:null}, h);
+  assert.match(status("wire"), />1 report</);
+  assert.match(status("official"), />1 official source</);
+  assert.equal(SR.scorecardHtml({sources:[]}, h), "");
+});

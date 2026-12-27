@@ -100,7 +100,7 @@
           const kept=window.MenaStorySummary?.cleanStory(c.kept?.summary);
           if(story)text={text:E.tidyText(story.text),by:story.publisher+(story.note?` (${story.note})`:""),kind:"publisher"};
           else if(preview)text={text:preview,by:E.outletName(x),kind:"preview"};
-          else if(kept)text={text:E.tidyText(kept.text),by:kept.publisher,kind:"publisher"};
+          else if(kept&&window.MenaWireClusters?.summaryMatches?.(x.title,kept.text,kept.title||x.title)!==false)text={text:E.tidyText(kept.text),by:kept.publisher,kind:"publisher"};
         }
       }
       const countries=(r?.impact?.countries||r?.countries||[...new Set(c.items.flatMap(E.wireCountries))]).filter(id=>E.CNAME[id]);

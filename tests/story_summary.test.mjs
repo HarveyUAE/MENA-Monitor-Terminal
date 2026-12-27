@@ -124,3 +124,13 @@ test("strip a delimited live blog invitation before comparing reports without ch
     assert.equal(result.url,row.url);
   }
 });
+
+test("a dated explosion report can support a Hormuz headline without crossing coasts", () => {
+  const lead = {title:"Four oil tankers on fire in Strait of Hormuz",url:"https://example.com/fire",eventKey:"fire"};
+  const report = {title:"Four tankers explode in east and west of Strait of Hormuz",url:"https://example.com/explosion",eventKey:"fire"};
+  const text = "TEHRAN, Dec. 16 (MNA) – The IRGC Navy reported fires aboard four oil tankers.";
+  const read = value => forRows([lead,report],lead,{version:1,stories:{fire:{...report,text:value,publisher:"Example"}}});
+  assert.equal(read(text)?.text,text);
+  assert.equal(read("TEHRAN, Dec. 16 – Talks resumed. " + text),null);
+  assert.ok(window.MenaWireClusters.locationConflict(report.title,"Tanker attacked off Saudi Arabia"));
+});

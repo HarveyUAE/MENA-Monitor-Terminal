@@ -117,3 +117,52 @@ test("a statement headline never carries another speaker's summary", () => {
   assert.equal(WC.summaryMatches(head, "The GCC chief condemned the attack.", "Gulf bloc condemns attack"), true);
   assert.equal(WC.summaryMatches(head, "Text from the same report.", head), true);
 });
+
+test("a generic report cannot bridge a Hormuz transit and an offshore Saudi strike", () => {
+  const transit = "Tanker struck by unknown projectile while transiting Hormuz: UKMTO";
+  const generic = "Tanker struck by unknown projectile";
+  const saudi = "Tanker struck by unknown projectile off Saudi Arabia";
+  for (const place of ["Jubail", "Al Jubayl", "Al-Jubail", "Saudi Arabia", "Iraq", "Yemen"]) {
+    const coast = generic + " off " + place;
+    assert.equal(WC.locationConflict(coast, transit), true, place);
+    assert.equal(WC.locationConflict(transit, coast), true, place);
+  }
+  for (const place of ["UAE", "Oman", "Iran"]) {
+    const coast = generic + " near " + place;
+    assert.equal(WC.locationConflict(coast, transit), false, place);
+    assert.equal(WC.locationConflict(transit, coast), false, place);
+  }
+  assert.equal(WC.locationConflict(generic + " in the Strait of Hormuz", saudi), true);
+  assert.equal(WC.locationConflict(generic + " off Saudi Arabia", generic + " near Jubail"), false);
+  for (const eventKey of ["old", undefined]) {
+    for (const titles of [[transit, generic, saudi], [saudi, generic, transit], [generic, transit, saudi]]) {
+      const items = titles.map(title=>row(title, {eventKey}));
+      const groups = make(items,{events:[{key:"old", title:transit}]}).api.wireEvents();
+      assert.equal(groups.flatMap(g=>g.items).length, items.length);
+      assert(groups.every(g=>!g.ranked && !(g.items.some(x=>x.title===transit) && g.items.some(x=>x.title===saudi))));
+    }
+  }
+});
+
+test("a maritime card rejects incidentally related summaries and unrelated live-blog intros", () => {
+  const saudi = "Tanker struck by unknown projectile off Saudi Arabia";
+  const transit = "Tanker struck by unknown projectile while transiting Hormuz";
+  const crew = "All crew members safe, no environmental impact reported following late Saturday incident northeast of Jubail, says UKMTO";
+  assert.equal(WC.summaryMatches(saudi,crew),true);
+  assert.equal(WC.summaryMatches(transit,crew),false);
+  assert.equal(WC.summaryMatches(saudi,"The vessel was able to continue its voyage.",transit),false);
+  assert.equal(WC.summaryMatches(transit,"The tanker was struck while in the Strait of Hormuz."),true);
+  assert.equal(WC.summaryMatches(transit,"The tanker was struck while in the Strait of Hormuz, near Iran."),false);
+  assert.equal(WC.summaryMatches(saudi,"Israeli strikes in Lebanon kill civilians and Hezbollah’s military chief as regional tensions escalate following a tanker attack near Saudi Arabia."),false);
+  assert.equal(WC.summaryMatches(saudi,"Israeli strikes in Lebanon killed civilians. A tanker was hit off Saudi Arabia."),false);
+  assert.equal(WC.summaryMatches("Flights resume","[Follow our live blog for updates] Flights resumed."),false);
+});
+
+test("an official source name does not authenticate a search redirect",()=>{
+  const report = {source:"IMF",label:"official",url:"https://www.imf.org/en/press"};
+  assert.ok(WC.directOfficial(report));
+  for(const url of ["https://news.google.com/article","https://www.imf.org.example/press","https://www.imf.org@news.example/a"]){
+    assert.ok(!WC.directOfficial({...report,url}));
+  }
+  assert.ok(!WC.locationConflict("Tanker struck off Saudi Arabia","Tanker bound for the Strait of Hormuz struck by projectile"));
+});

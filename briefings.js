@@ -138,15 +138,27 @@
       return {
         title:row.title, url:row.url, publisher:row.source, publishedAt:row.t,
         summary:row.summary,
-        origin:reportingOrigin(row), kind:row.label==="official"?"official":"report", label:row.label,
+        origin:reportingOrigin(row), kind:window.MenaWireClusters?.directOfficial?.(row)?"official":"report", label:row.label,
         language:/[\u0600-\u06ff]/.test(row.title)?"ar":"en"
       };
+    }
+    function conflictingReports(rows){
+      const conflict=window.MenaWireClusters?.locationConflict;
+      return conflict && rows.some((a,i)=>rows.slice(i+1).some(b=>conflict(a.title,b.title)));
     }
     function publishedGroup(urls, items) {
       const matchedUrls = new Set(urls.map(canonicalUrl).filter(Boolean));
       const leads = items.filter(row => row.eventKey && matchedUrls.has(canonicalUrl(row.url)));
-      return items.filter(row => leads.some(lead => row.eventKey===lead.eventKey &&
-        !window.MenaWireClusters?.locationConflict(lead.title,row.title))).flatMap(retainNews);
+      // A generic headline from a stale cluster must not reunite incompatible
+      // locations. Keep the requested source alone if it cannot disambiguate.
+      const selected = new Set();
+      for(const lead of leads){
+        const peers=items.filter(row=>row.eventKey===lead.eventKey &&
+          !window.MenaWireClusters?.locationConflict(lead.title,row.title));
+        if(conflictingReports(peers))selected.add(lead);
+        else for(const row of peers)selected.add(row);
+      }
+      return items.filter(row=>selected.has(row)).flatMap(retainNews);
     }
     function wireModel(group, archive, requestedUrl, events, feed) {
       const lead = group.items.find(row=>canonicalUrl(row.url)===requestedUrl) || group.lead;
@@ -161,7 +173,7 @@
       const found = matchEv(events);
       // A feed event about a different place than the lead headline is not this story.
       const mixed = conflict && found && (conflict(lead.title,found.title) ||
-        feed?.items?.some(row=>row.eventKey===lead.eventKey && conflict(lead.title,row.title)));
+        conflictingReports((feed?.items||[]).filter(row=>row.eventKey===lead.eventKey)));
       const evFromFeed = mixed ? null : found;
       const evFromMem = mixed ? null : group.ranked || matchEv(window.MenaEvents?.latest?.());
       const baseRow = evFromFeed || evFromMem;
@@ -184,11 +196,13 @@
         ? (Array.isArray(event?.regionalLinks) && event.regionalLinks.length ? event.regionalLinks
           : (Array.isArray(feed?.regional?.items) ? feed.regional.items.filter(r => r && (r.theatre === (event?.theatre || lead.theatre))).slice(0, 3) : []))
         : [];
+      const saved=window.MenaStorySummary?.cleanStory(group.kept?.summary);
+      const safeSaved=saved&&window.MenaWireClusters?.summaryMatches?.(lead.title,saved.text,saved.title||lead.title)!==false ? saved : null;
       const alignedUpdates = updates.filter(row=>window.MenaWireClusters?.summaryMatches(
         lead.title,window.MenaNewsEvidence.update(row).text,row.title)??true);
       return {
         history: archive ? "" : coverageHistory(feed,event),
-        event, updates, ...connections(archive ? null : feed,sources),
+        event, updates:alignedUpdates, ...connections(archive ? null : feed,sources),
         regionalLinks,
         background: archive ? "" : storyBackground(lead,feed),
         sourceDetail: archive ? "" : sourceDetail(lead,feed),
@@ -204,7 +218,7 @@
         sourceName:lead.source,
         // One AI-drafted line on why the story matters (scripts/story_notes.py), labelled.
         note, significance: note?.why || "",
-        summary: window.MenaStorySummary?.forRows(group.items, lead) || window.MenaStorySummary?.cleanStory(group.kept?.summary) || null, kept: group.kept,
+        summary: window.MenaStorySummary?.forRows(group.items, lead) || safeSaved, kept: group.kept,
         analysis:alignedUpdates.length ? `<h2 class="sr-only">Reported updates</h2>${alignedUpdates.map(row=>`<p class="story-summary">${window.MenaNewsEvidence.statusLabel?.(row)?`<strong>${esc(window.MenaNewsEvidence.statusLabel(row))}. </strong>`:""}${esc(window.MenaNewsEvidence.update(row).text)} ${window.MenaNewsEvidence.citations(row).map(ref=>link(ref,esc(shownPublisher(ref.publisher)||"Source"))).join(" ")}</p>`).join("")}`
           : "",
         development:group.development,
