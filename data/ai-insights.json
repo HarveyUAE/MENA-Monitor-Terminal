@@ -1,90 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T10:30:41Z",
- "expiresAt": "2026-12-27T13:30:41Z",
+ "generatedAt": "2026-12-27T12:30:38Z",
+ "expiresAt": "2026-12-27T15:30:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Fresh military activity spans Lebanon, Yemen and Iran’s nuclear posture",
+   "headline": "Hezbollah killing draws Iranian condemnation",
    "what": {
-    "text": "Reuters reported Israeli strikes in eastern Lebanon; Al Jazeera reported Yemen government air raids, while Iran’s nuclear chief vowed continued work “stronger than before,” The Jerusalem Post reported.",
+    "text": "In reports published 27 Dec, The Defense Post said Hezbollah confirmed its military chief was killed in an Israeli strike near Beirut; The Times of Israel said Iran condemned the killing.",
     "refs": [
      0,
-     2,
      1
     ]
    },
    "why": {
-    "text": "If these developments persist, military activity and Tehran’s stated nuclear stance could complicate regional de-escalation efforts.",
+    "text": "If the killing prompts retaliation or further action, Iran’s response could add to regional security tensions; the reports do not establish that retaliation is planned.",
     "refs": [
      0,
      1
     ]
    },
    "watch": {
-    "text": "Further strike reports from Lebanon or Yemen and Iran’s next public nuclear statement would test whether pressure is broadening.",
+    "text": "Further public statements or claimed actions by Hezbollah, Israel or Iran would test whether condemnation translates into escalation; no next step is reported as scheduled.",
     "refs": [
      0,
-     2,
      1
     ]
    }
   },
   "markets": {
-   "headline": "Separate tanker-security reports put regional shipping on watch",
+   "headline": "Hormuz disruption and Suez fees raise shipping-cost exposure",
    "what": {
-    "text": "The New Arab reported a tanker struck by an unknown projectile off Saudi Arabia; UKMTO separately logged an attack in the Strait of Hormuz.",
+    "text": "Kurdistan24 reports Iraq’s oil-marketing policy amid a Hormuz closure, with buyers bearing added transport and insurance costs; Ahram reports a 10% Suez crude-tanker surcharge rise from March 2027.",
     "refs": [
      3,
-     4
+     2
     ]
    },
    "why": {
-    "text": "If incidents continue, operators could face added routing, delay or insurance burdens, with possible effects on trade flows.",
+    "text": "If those costs persist, oil buyers could face higher delivered-shipping expenses and may weigh cargo routes or terms differently; the reports do not quantify the wider effect.",
     "refs": [
      3,
-     4
+     2
     ]
    },
    "watch": {
-    "text": "Further UKMTO incident notices or shipping-operator advisories would test whether warnings or operational disruption spread.",
+    "text": "Watch for further Iraqi cargo-marketing terms and a Suez tariff notice or update confirming the surcharge’s implementation; neither is reported as a scheduled release.",
     "refs": [
-     4,
-     3
+     3,
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5",
-   "title": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-27T09:53:40Z"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa1FudmZIZGhtclFsQlVLanRrR0NiRkROVlZ1eGhVZFVrcF9EOWxYbGFkQmFWd1cxb0hDTHVPOS1nWV9GQWFQWmVPS1dJNkNSNUx6ZXozWDBnaU5BUkZ2ZEVCbmdDQm5rOEJ6M0s2bUROZFotUGt2X1pvRzNyVnlLN1ZXSFB4LUROOUlpRExkc1NVX0NaeWh0SFptQS1RVFNvTEJfWG01Z2oxQ0pGUTNsY0lHOTRTQXFE?oc=5",
+   "title": "Hezbollah Confirms Its Military Chief Was Killed in Israeli Strike Near Beirut",
+   "publisher": "The Defense Post (via Google News)",
+   "publishedAt": "2026-12-27T12:09:02Z"
   },
   {
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919469",
-   "title": "Iran to continue nuclear activities 'stronger than before', nuclear chief says - report",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-27T09:42:53Z"
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlRqS0xnUWRxeklvNlNhNmxHNjREQlpOODRMNi1Fb2JZTU5PdDhYWEQ3UU1yTGktSGpXT2JjSmxOVVhsVVV6T29nTy1kLTRYZWN4S25qNjJYOWViTlVZU3ZHcVZqNmdWMXZMU1AwazhPYV94ZnJFWFNTbmpod3pORVVJczFaWEhEa2ZfZFF3Nmk1NHpTME5UdmkzVkRHS3VteGRmOEszWGxIQ21wcVMwSzNqRFIyZw?oc=5",
+   "title": "Iran condemns Israel’s killing of Hezbollah commander as ‘terrorist act’",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-27T12:00:03Z"
   },
   {
-   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss",
-   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-27T09:41:08Z"
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORE1zb2g2WmV2ZEl0Z2FaUjRXeTdLM3NyaGh1TDFVdzc1bGxXMTNnV0lqYzFXZkE2Zl9yRjRhdkFFTTFDZHdkdWJEOWY2NGZPcHFvZldDVzlwenBlcHU0WDJDUWdIZUxFYy1CRWhtUkZyeUJMN2JNbmVlNUlvOU1XaGEtQmZwRVpUT3NPZmJUVUJqdGRhTVozMzhKdGc1dXlSLVBKYkZwYXByVGQzbFZrRVd3?oc=5",
+   "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-27T11:15:00Z"
   },
   {
-   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia",
-   "title": "Tanker struck by unknown projectile off Saudi Arabia",
-   "publisher": "The New Arab",
-   "publishedAt": "2026-12-27T08:51:00Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents?incident=174a65d5-7e11-4e9a-b70a-6ab2e6d81ca5",
-   "title": "UKMTO #272 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-27T08:03:59Z"
+   "url": "https://www.kurdistan24.net/en/story/963141/iraq-adopts-new-oil-marketing-policy-amid-hormuz-closure",
+   "title": "Iraq Adopts New Oil Marketing Policy Amid Hormuz Closure",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-27T11:06:46Z"
   }
  ]
 }
