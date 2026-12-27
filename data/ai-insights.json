@@ -1,87 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T22:30:46Z",
- "expiresAt": "2026-12-27T01:30:46Z",
+ "generatedAt": "2026-12-27T00:30:40Z",
+ "expiresAt": "2026-12-27T03:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Beirut airport disruption and Sudan border tensions test containment",
+   "headline": "Gaza deaths and Beirut flight halt add to regional disruption",
    "what": {
-    "text": "On 26 Dec in Beirut, The Jerusalem Post said Hezbollah protests halted more than 30 flights; on Sudan’s borders, Sudan Tribune reported the US urged an end to attacks and warned neighbours against backing the war.",
+    "text": "Ynetnews reported 11 killed by IDF fire in Gaza in the last day; BBC reported Beirut suspended all flights amid renewed road blockades.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If disruption and border attacks continue, Lebanese authorities could face pressure to restore airport access while Washington presses Sudan’s neighbours to avoid deeper involvement.",
+    "text": "If Gaza violence and Beirut's airport disruption persist, regional travel links could face added strain.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "watch": {
-    "text": "Watch for Beirut airport’s next operating notice and any response from Sudan’s neighbours to the US warning.",
+    "text": "Beirut airport flight-status notices and subsequent Gaza casualty reporting would test whether disruption is continuing.",
     "refs": [
      2,
-     1
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz disruption could redirect attention to Libyan oil",
+   "headline": "Iraq trade and oil activity point to commercial exposure",
    "what": {
-    "text": "On 26 Dec, Libya Review said Libya’s oil sector was benefiting from a Hormuz closure; Al Jazeera reported Iran’s navy said a tanker caught fire after hitting a mine there.",
+    "text": "Shafaq News reported French exports to Iraq topped $310M through September 2026; OilPrice described a US oil play in Iraq.",
     "refs": [
      3,
-     4
+     1
     ]
    },
    "why": {
-    "text": "If disruption to Hormuz shipping persists, commercial attention could shift toward Libyan supply, potentially supporting the sector; the reports do not establish the scale of any shift.",
+    "text": "If trade links and oil-sector activity deepen, Iraqi project execution and trade conditions could matter more to suppliers and energy investors.",
     "refs": [
      3,
-     4
+     1
     ]
    },
    "watch": {
-    "text": "Watch for a new shipping notice or independent account confirming or disputing Iran’s navy’s tanker-fire claim.",
+    "text": "Further French-Iraq trade updates and Iraq oil-project announcements would test whether this commercial and energy exposure is building.",
     "refs": [
-     4
+     3,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.jpost.com/middle-east/article-919425",
-   "title": "Hezbollah resumes massive sit-in protests after Christmas, halts over 30 flights from Beirut",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-26T21:48:04Z"
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9yU3h5UVFFTEQ4WTA4NkVoS2JFcDgxTUxwemF6RWlFSS1PQVpVWHZ5WkJDM3RfcFZaWjcxUTVJVHpwalRkZzJGSHNwSEZjZ0MyLVRnbg?oc=5",
+   "title": "Gaza: '11 killed by IDF fire in the last day'",
+   "publisher": "Ynetnews (via Google News)",
+   "publishedAt": "2026-12-27T00:09:31Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ldXN1b0xFd3h3dDZhN2lWekdlTm1RR3ViTnZsRy1Wd1NfOG15dGNEd3ZiaWg5MTl0VlVocm1PbFpkdlRPQnJ5YU4tZ01MdmVy?oc=5",
-   "title": "U.S. urges halt to Sudan border attacks, warns neighbours against backing war",
-   "publisher": "Sudan Tribune (via Google News)",
-   "publishedAt": "2026-12-26T21:37:20Z"
+   "url": "https://oilprice.com/Energy/Crude-Oil/Inside-The-US-Oil-Play-Unlocking-Iraqs-12-Million-Bpd-Megafield-Reset.html",
+   "title": "Inside The U.S. Oil Play Unlocking Iraq’s 12 Million Bpd Megafield Reset",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-27T00:00:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNckpFTkdyMUM5VnVjWk5rTDJBbGRORkpwYzJ4WU5tUTVQMHEwcXY0NTdUU2t5MmdDME5XUTN4U3NnNi14bDJlaHVkWnZHOXczZWNwNVZxLWR1NEluT091bUxkMTItMjZZYnY0dkZnM0phTWM5WURzSVVDSGl3bGRUTkp2cUJwWnVFRDVremhzdzFCRnJQTzdFUUNXYkhLTjVrSmttMHBxOVRZY3oyakNXcGdKMnF4RU9CTkE?oc=5",
-   "title": "Beirut airport suspends Sunday morning flights due to Hezbollah protests",
-   "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-26T21:05:03Z"
+   "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo",
+   "title": "Beirut suspends all flights as protests block roads again after Christmas pause",
+   "publisher": "BBC News",
+   "publishedAt": "2026-12-26T23:03:13Z"
   },
   {
-   "url": "https://libyareview.com/70605/libyas-oil-sector-benefits-from-hormuz-closure/",
-   "title": "Libya’s Oil Sector Benefits from Hormuz Closure",
-   "publisher": "Libya Review",
-   "publishedAt": "2026-12-26T18:51:32Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
-   "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-26T16:55:29Z"
+   "url": "https://shafaq.com/en/Economy/French-exports-to-Iraq-top-310M-through-September-2026",
+   "title": "French exports to Iraq top $310M through September 2026",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-26T22:35:10Z"
   }
  ]
 }
