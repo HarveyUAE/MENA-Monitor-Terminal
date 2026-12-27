@@ -370,7 +370,8 @@ class FeedConfig(unittest.TestCase):
         urls = [f[1] for f in F.FEEDS]
         self.assertNotIn("AGBI", names)
         self.assertFalse(any("alarabiya" in u and not u.startswith(F.G) for u in urls))
-        self.assertFalse(any("sudantribune.com" in u and not u.startswith(F.G) for u in urls))
+        self.assertEqual([u for u in urls if "sudantribune.com" in u and not u.startswith(F.G)],
+                         ["https://sudantribune.com/feed/"])
         self.assertFalse(any("timesofisrael.com" in u and not u.startswith(F.G) for u in urls))
 
     def test_every_direct_outlet_is_trusted_and_google_news_is_last_resort(self):
@@ -385,7 +386,7 @@ class FeedConfig(unittest.TestCase):
                                                                        "UN News", "Gulf News", "CSIS", "The Cairo Review", "EnterpriseAM Egypt",
                                                                        "EnterpriseAM UAE", "EnterpriseAM KSA", "OilPrice", "BBC News", "France 24",
                                                                        "Middle East Economic Digest", "Amwaj.media", "Atlantic Council"}, f[0])
-        self.assertEqual(set(F.GN_FALLBACK.values()), {"Arab News", "Morocco World News", "Enab Baladi",
+        self.assertEqual(set(F.GN_FALLBACK.values()), {"Sudan Tribune", "Arab News", "Morocco World News", "Enab Baladi",
                          "Arabian Business", "+972 Magazine", "News of Bahrain", "Offshore Energy", "The New Arab",
                          "The North Africa Post"})
         for url, outlet in F.GN_FALLBACK.items():

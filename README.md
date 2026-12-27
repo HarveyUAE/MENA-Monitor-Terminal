@@ -68,7 +68,7 @@ The wire focuses on geopolitical developments and material changes to trade, ene
 **News → Coverage & languages → Languages** shows original Arabic, Persian, French and Turkish headlines from the last 24 hours. Open the publisher or search the English wire by place. These searches may return other events. The originals stay out of English story counts, map markers, alerts and AI briefings. **Feed health** distinguishes publisher failures from backup results.
 
 The wire and research feed publish English headlines. Direct analysis feeds include ECFR, Stimson Center, World Politics Review, Geopolitical Monitor, Responsible Statecraft, War on the Rocks and The Diplomat. Analysis is identified separately from publisher reporting. The terminal uses English-language reporting for Situation and suppresses untranslated headlines in older snapshots.
-The wire collects directly from The Africa Report and MEED’s Algeria and Morocco feeds, with a publisher-specific Google News feed for Sudan Tribune. General live-blog recap headings are omitted. Reports are grouped by the event described in their headlines, and publisher quotes are kept distinct from syndication credits.
+The wire collects directly from The Africa Report and MEED’s Algeria and Morocco feeds, and from Sudan Tribune’s English RSS feed. The Sudan Tribune Google News query runs when the direct feed fails. General live-blog recap headings are omitted. Reports are grouped by the event described in their headlines, and publisher quotes are kept distinct from syndication credits.
 
 Open a headline for the event briefing, linked evidence and the original publisher. Primary records appear first, and the reporting timeline identifies shared origins where available. **Quick read** in News opens the reader.
 
@@ -302,3 +302,15 @@ Only the repository owner's comments count, and only branches in this repository
 | `ANTHROPIC_API_KEY` | Claude, billed per use. Used only without the token above |
 
 An AI with no secret is skipped, and a comment that calls it gets a reply saying so. The repository variable `HANDOFF_CHATGPT_MODEL` sets ChatGPT's model (`gpt-6.1-terra` by default).
+
+### Checking news coverage
+
+The [News comparison workflow](.github/workflows/news-comparison.yml) audits the wire every six hours. The **Development coverage** job summary contains the review queue. It never changes the ranker or publishes a reference as evidence.
+
+Run `python scripts/development_coverage.py --local` from a recent checkout with at least a day of feed history to see candidate titles and publisher URLs. CI omits those fields. Match a reference by publisher, publication time and the first 16 hexadecimal characters of SHA-256 of its canonical URL. Publisher feeds rotate, so later captures may differ. Moderation holds suspend this audit.
+
+- **Outside sample** uses seven English feeds outside the scheduled collector. Look for regional security, civilian, transport, economic and political terms in the last 18 hours. Several publishers can cover one event. A headline can also reach the wire indirectly. Counts describe the sampled headlines and cannot establish regional recall.
+- **Direct controls** check selected production feeds for the same article URL. A changed headline, a feed outage, a known format exclusion and a period before monitoring began have separate labels. If the source was available, inspect the article against collection filters, publisher limits and the overall wire cap.
+- **Review** starts with no-match and review-candidate rows. Check the underlying sources for the same action, actors, time and location. Distinguish a later correction or a change in geographic scope. Search up to 18 hours before the reference for earlier reporting in the available editions. A similar headline gets no timing credit. Check the archived editions before calling a story missed. For wire-only reports check whether another headline led the same event.
+- **Timing** uses the first fresh edition with identical wording, recorded at collection time. Negative minutes mean matching wording appeared earlier. This does not measure the time of the incident, availability on a publisher feed or browser delivery. Allow 45 minutes and two fresh checks. Gaps longer than 45 minutes, missing history and stale editions limit conclusions. The highest observed stage tracks the exact headline from wire to ranked lead to the matching Top Developments snapshot. Severity and relevance still determine placement.
+- **Official records** compare the latest seven days of numbered UKMTO notices across two collection paths. Reissues replace earlier versions. A missing latest record after 45 minutes raises a workflow warning. The separate NGA check searches current wire text for vessel names in recent threat warnings. Investigate unmatched names manually, as UKMTO can describe a ship without naming it.

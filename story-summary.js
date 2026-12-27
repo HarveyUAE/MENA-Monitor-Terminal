@@ -45,6 +45,7 @@
   function publisherText(value) {
     if (typeof value !== "string") return "";
     const text=value.trim();
+    if (/\bSubmitted by MEE staff on\b/i.test(text)) return "";
     if (!/^(?:\[\s*)?(?:editor['’]s\s+note\s*:\s*)?follow\b[^.!?]{0,90}\blive[ -]?blog\b/i.test(text)) return text;
     const end=text.indexOf("]");
     const body=end>=0 && end<220 ? text.slice(end+1).trim() : "";

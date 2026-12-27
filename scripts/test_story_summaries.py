@@ -293,3 +293,7 @@ def test_prior_summary_cannot_follow_a_report_now_classified_as_related():
     assert not s.build(feed, fetch=lambda _:page(text), now=NOW)["stories"]
     prior = {"stories":{"k1":s.entry(item, text, "article")}}
     assert not s.attach(feed,prior)
+
+
+def test_drop_cms_submission_metadata_from_cached_descriptions():
+    assert not s.clean_lede("Sudan's army says fighting continues. Submitted by MEE staff on Sun, 12/27/2026 - 11:19")
