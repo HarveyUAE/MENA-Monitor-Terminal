@@ -93,6 +93,7 @@ async function run(width) {
 
   await open("#markets/indices", "#mkIdx [data-equity-chart]");
   assert.ok(await page.evaluate(() => document.getElementById("indexPeriod").getBoundingClientRect().bottom <= document.getElementById("mkIdx").getBoundingClientRect().top), "the period control is above the table");
+  await page.selectOption("#indexPeriod", "war");
   assert.match(await page.locator("#indexBasis").innerText(), /27 Feb 2026/);
   await page.selectOption("#indexPeriod", "7");
   assert.match(await page.locator("#indexBasis").innerText(), /7 days/);

@@ -23,13 +23,26 @@ market.indices=cases.map(([id,country,value,previousClose,older])=>({
   spark:[...(id==='kw_all'?[['2026-02-26',8000]]:[]),['2026-12-16',older],['2026-12-20',value]]
 }));
 Object.assign(market.indices.find(row=>row.id==='kw_premier'),{
-  preWarAnchor:['2026-02-24',9155.77],preWarSource:'Boursa Kuwait',preWarUrl:'https://www.boursakuwait.com.kw/'
+  preWarAnchor:['2026-02-24',9155.77],preWarSource:'Boursa Kuwait',preWarUrl:'https://www.boursakuwait.com.kw/data-api/client-services?RT=3533&L=E&TD=20260224'
 });
+const instruments={tasi:["%5ETASI.SR","TDWL"],egx30:["%5ECASE30","EGX"],qe:["%5EGNRI.QA","DSM"],kw_all:["%5EBKA.KW","KSE"],kw_premier:["%5EBKP.KW","KSE"]};
+for(const row of market.indices){
+  if(!instruments[row.id])continue;
+  const [symbol,venue]=instruments[row.id];
+  row.closeUrl="https://finance.yahoo.com/quote/"+symbol+"/history/";
+  row.previousUrl="https://www.mubasher.info/markets/"+venue+"/";
+  row.closeCheckedAt=row.previousCheckedAt="2026-12-20T18:00:00Z";
+  row.verifiedCloses=[[row.date,row.value,row.closeSource,row.closeUrl]];
+  if(row.previousClose)row.verifiedCloses.unshift([row.previousDate,row.previousClose,row.previousSource,row.previousUrl]);
+}
+const duplicate={...market.indices[0],id:'conflict'};
+market.indices.push(null,{},duplicate,{...duplicate,value:42});
 market.indices.push({id:'legacy',country:'AE',name:'Legacy',value:11000,date:'2026-12-20',
   autoSource:'Yahoo Finance daily close (DFMGI.AE), delayed; checked 2026-12-20T06:34:15Z',chg1d:15});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
   const page=await browser.newPage();
+  await page.clock.setFixedTime(new Date("2026-12-20T19:00:00Z"));
   await page.route(u=>u.origin!==base.origin,r=>r.abort());
   await page.route('**/data/desk.json*',r=>r.fulfill({json:desk}));
   await page.goto(base.href,{waitUntil:"domcontentloaded"});
@@ -39,6 +52,8 @@ try{
   assert.equal(await today('fadgi').count(),0);
   assert.equal(await today('legacy').count(),0);
   await page.goto(new URL('#markets/indices',base).href);   // its table is drawn when the page is opened
+  await page.selectOption('#indexPeriod','war');
+  assert.equal(await markets('conflict').count(),0);
   assert.match(await markets('legacy').textContent(),/Unverified/);
   assert.equal(await markets('legacy').locator('a').getAttribute('href'),'https://finance.yahoo.com/quote/DFMGI.AE/');
   assert.equal(await markets('kw_premier').locator('td a').textContent(),'24 Feb 2026');
@@ -48,8 +63,8 @@ try{
     const daily=today(id).locator('td').nth(1);
     assert.equal(await daily.textContent(),expected);
     if(expected!=='—')assert.match(await daily.getAttribute('title'),/17 Dec 2026/);
-    assert.equal(await markets(id).locator('a').getAttribute('href'),'https://finance.yahoo.com/');
-    assert.match(await markets(id).textContent(),/26 Feb 2026/);
+    assert.equal(await markets(id).locator('a').getAttribute('href'),market.indices.find(row=>row.id===id).closeUrl);
+    assert.equal(await markets(id).locator('td:last-child > span').textContent(),'—','unsourced pre-war anchor');
     await page.goto(new URL('#scorecards/'+country,base).href);
     const profile=await page.locator(`[data-equity-profile="${id}"]`).textContent();
     assert.ok(profile.includes(expected==='—'?'Previous close unavailable':expected+' vs 17 Dec 2026'),profile);
@@ -60,7 +75,7 @@ try{
   await markets('tasi').locator('button').click();
   const [file]=await Promise.all([page.waitForEvent('download'),page.click('#marketChartCsv')]);
   const csv=await readFile(await file.path(),'utf8');
-  assert.match(csv,/2026-02-26.*10000/);
+  assert.doesNotMatch(csv,/2026-02-26|2026-12-16/);
   assert.match(csv,/2026-12-17.*9831\.03.*Mubasher/);
   assert.match(csv,/2026-12-20.*9957\.83.*Yahoo Finance/);
   await page.keyboard.press('Escape');

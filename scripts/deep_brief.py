@@ -31,7 +31,8 @@ from digest_quality import digest_eligible, family, unattributed_mine
 from brief_odds import band, mismatches, sync_odds
 from fetch_feeds import held_news_urls, moderation_url, news_url_allowed
 from refresh_portwatch import CROSSINGS_PAGE, crossings_note, millions, portwatch_line, recent, share_of_usual
-from market_quotes import finite, positive, quote_url, valid_quote
+from gulf_indices import verified_return
+from market_quotes import finite, quote_url, valid_quote
 from theatre_merge import canon
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -165,24 +166,24 @@ def figures(data_dir, now):
                         "time": iso(observed), "note": "", "state": False})
     desk = load_json(data_dir / "desk.json", {})
     gulf = dict((desk.get("cols") or {}).get("markets") or []).get("gulf") or {}
-    for index in gulf.get("indices") or []:
-        if not isinstance(index, dict) or index.get("retained") or index.get("status") in ("retained", "unavailable"):
+    indices = gulf.get("indices") if isinstance(gulf.get("indices"), list) else []
+    ids = [item.get("id") for item in indices if isinstance(item, dict)]
+    for index in indices:
+        if not isinstance(index, dict) or index.get("id") not in ("tasi", "dfm", "fadgi", "qe", "egx30"):
             continue
-        when = parse_time(index.get("date"))
-        if index.get("id") not in {"tasi", "dfm", "fadgi", "qe", "egx30"} or not when or not timedelta(0) <= now - when <= timedelta(days=4):
+        if ids.count(index["id"]) != 1 or not isinstance(index.get("name"), str) or not index["name"].strip():
             continue
-        spark, day = index.get("spark") or [], index.get("chg1d")
-        last = spark[-1] if isinstance(spark, list) and spark else None
-        close = last[1] if isinstance(last, list) and len(last) == 2 and last[0] == index.get("date") else None
-        if not finite(day) or not positive(close) or not index.get("name") or not str(index.get("url") or "").startswith("https://"):
+        day = verified_return(index, now)
+        if day is None:
             continue
-        move = pct(day) if abs(day) >= 0.05 else "flat"
-        war = index.get("chgSinceWar")
-        reports.append({"title": f"{index['name']} closed at {close:,.0f} on {index['date']}, {move}"
-                                 + (f", {pct(war)} since the eve of the war" if finite(war) else ""),
-                        "url": index["url"], "publisher": "Exchange close", "time": iso(when), "note": "", "state": False})
+        when, close = parse_time(index["date"]), index["value"]
+        move = f"{'up' if day > 0 else 'down'} {abs(day):.2f}%" if day else "flat"
+        reports.append({"title": f"{index['name']} closed at {close:,.2f} on {index['date']}, {move}",
+                        "url": index["closeUrl"], "publisher": index["closeSource"], "time": iso(when),
+                        "note": "", "state": False})
         if index["id"] in {"tasi", "dfm"}:
-            numbers.append({"label": f"{index['name']} close", "value": f"{close:,.0f}", "change": f"{move} on {when.day} {when:%b}", "url": index["url"]})
+            numbers.append({"label": f"{index['name']} close", "value": f"{close:,.2f}",
+                            "change": f"{move} on {when.day} {when:%b}", "url": index["closeUrl"]})
     ports = load_json(data_dir / "portwatch.json", {})
     through = parse_time(ports.get("through"))
     if ports.get("ok") and through and timedelta(0) <= now - through < timedelta(days=21):

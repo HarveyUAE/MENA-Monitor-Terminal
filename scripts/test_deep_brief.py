@@ -304,13 +304,32 @@ def test_market_reports_use_the_actual_tick_and_instrument(tmp_path):
         assert deep.figures(tmp_path, NOW) == ([], [])
 
 
-def test_market_reports_exclude_future_retained_and_invalid_index_closes(tmp_path):
-    good = {"id": "tasi", "date": "2026-12-22", "name": "TASI", "url": "https://example.com",
-            "chg1d": 2.3, "spark": [["2026-12-22", 9876]]}
-    bad = [{"date": "2026-12-24", "spark": [["2026-12-24", 9876]]}, {"retained": True},
-           {"status": "unavailable"}, {"chg1d": None}, {"spark": [["2026-12-22", -10]]}]
-    gulf = {"indices": [good, *[{**good, **item} for item in bad]]}
-    (tmp_path / "desk.json").write_text(json.dumps({"cols": {"markets": [["gulf", gulf]]}}))
-    numbers, reports = deep.figures(tmp_path, NOW)
+def test_market_reports_require_attributed_consecutive_closes(tmp_path):
+    url = "https://finance.yahoo.com/quote/%5ETASI.SR/history/"
+    prior_url = "https://www.mubasher.info/markets/TDWL/"
+    prices = [["2026-12-21", 9900, "Mubasher", prior_url], ["2026-12-22", 9876, "Yahoo Finance", url]]
+    good = {"id": "tasi", "date": "2026-12-22", "name": "TASI", "url": "https://example.com/legacy",
+            "closeUrl": url, "closeSource": "Yahoo Finance", "closeStatus": "closed", "closeCheckedAt": iso(NOW),
+            "previousDate": "2026-12-21", "previousClose": 9900, "previousSource": "Mubasher",
+            "previousCheckedAt": iso(NOW), "previousUrl": prior_url, "verifiedCloses": prices,
+            "value": 9876, "spark": [["2026-12-22", 9876]], "chgSinceWar": 55}
+
+    def figures(indices):
+        desk = {"cols": {"markets": [["gulf", {"indices": indices}]]}}
+        (tmp_path / "desk.json").write_text(json.dumps(desk))
+        return deep.figures(tmp_path, NOW)
+
+    numbers, reports = figures([good])
     assert len(numbers) == len(reports) == 1
-    assert numbers[0]["value"] == "9,876"
+    assert numbers[0]["value"] == "9,876.00" and "down 0.24%" in numbers[0]["change"]
+    assert reports[0]["publisher"] == "Yahoo Finance" and "55" not in reports[0]["title"]
+    assert reports[0]["url"] == numbers[0]["url"] == url
+    assert figures([good, good]) == ([], [])
+    bad = [{"date": "2026-12-24"}, {"retained": True}, {"status": "unavailable"}, {"chg1d": 99},
+           {"spark": [["2026-12-22", -10]]}, {"verifiedCloses": [*prices, prices[0]]},
+           {"verifiedCloses": [prices[1]]}, {"verifiedCloses": [None]}, {"closeStatus": "unverified"},
+           {"closeUrl": prior_url}, {"closeSource": "Mubasher"}, {"previousDate": "2026-12-20"},
+           {"previousClose": True}, {"closeCheckedAt": iso(NOW + timedelta(minutes=1))},
+           {"previousCheckedAt": "unparseable"}, {"verifiedCloses": prices + [["2027-01-01", 99, "Mubasher", prior_url]]}]
+    for item in bad:
+        assert figures([{**good, **item}]) == ([], []), item

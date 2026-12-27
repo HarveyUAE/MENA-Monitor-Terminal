@@ -10,6 +10,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
   for(const width of [1440,390,320]){
     const page=await browser.newPage({viewport:{width,height:820},deviceScaleFactor:0.65});
+    await page.clock.setFixedTime(new Date("2026-12-21T20:00:00Z"));
     await withIndexCloses(page);
   // Lower panels start folded on a phone. These checks read their contents, so open them as a returning reader would.
   await page.addInitScript(() => { try { localStorage.setItem('menaTodayOpen.v1', JSON.stringify(["#todayInsightsPulse","#todayImpl","#todayChokeFreight","#todayBreakevens",".pulse-impact","#todayRisk",".today-briefing"])); } catch { /* blank frame */ } });

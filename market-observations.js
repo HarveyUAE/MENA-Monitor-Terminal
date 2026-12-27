@@ -88,7 +88,7 @@
     };
   }
   function dateStamp(date){
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return NaN;
+    if(typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date))return NaN;
     const ms=Date.parse(date);
     return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===date?ms:NaN;
   }
@@ -151,5 +151,99 @@
     });
     return {base,results};
   }
-  root.MenaObservations={exactValue,validRule,contractLabel,quoteStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
+  // Preserve the desk's date precision. Only a dated level can represent a CDS quote.
+  function creditEvidence(entries,now=Date.now()){
+    const rows=[],seen=new Set();
+    let withheld=0;
+    for(const c of entries){
+      const m=/^(\d{4}-\d\d-\d\d)(?:\/(\d\d)| \((?:week of|approx[^()]*)\))?$/.exec(c?.date);
+      const date=m?.[1],end=m?.[2]?date.slice(0,8)+m[2]:date;
+      const stamp=dateStamp(date),through=dateStamp(end);
+      const value=String(c?.value??"").trim(),cds=/\bCDS\b/i.test(c?.metric);
+      if(!(stamp<=through&&through<=now)||!c.country||!c.metric||!value||
+          cds&&(c.date!==date||Math.floor(now/day)*day-stamp>30*day||
+          !/^\d+(?:\.\d+)?\s*bp(?:s)?\b/i.test(value)||/stale|not found/i.test(value))){
+        withheld++;continue;
+      }
+      const key=JSON.stringify([c.country,c.metric,c.date,value]);
+      if(seen.has(key))continue;
+      seen.add(key);
+      rows.push({...c,value,stamp,cds});
+    }
+    return {rows:rows.sort((a,b)=>b.stamp-a.stamp),withheld};
+  }
+  function issuanceEvidence(entries,now=Date.now()){
+    const groups=new Map();
+    const norm=x=>String(x??"").trim().replace(/\s+/g," ").toLowerCase();
+    for(const d of entries){
+      if(!(dateStamp(d?.date)<=now)||!norm(d.issuer)||!norm(d.type)||!(/^[A-Z]{3}$/.test(d.currency)))continue;
+      const key=JSON.stringify([d.date,d.currency,...[d.issuer,d.type,d.tenor].map(norm)]);
+      const size=price(d.size),prev=groups.get(key);
+      groups.set(key,{...d,size:size>0&&(!prev||prev.size===size)?size:null,conflict:!!prev&&prev.size!==size});
+    }
+    const rows=[...groups.values()].sort((a,b)=>b.date.localeCompare(a.date));
+    const usd=rows.filter(d=>d.currency==="USD"&&d.size!=null);
+    return {rows,count:usd.length,total:usd.reduce((n,d)=>n+d.size,0),excluded:entries.length-rows.length};
+  }
+  // Generated from the collector's instrument and trading session definitions.
+  const venues={
+    "tasi":{"weekend":[5,6],"holidays":["2026-02-22","2026-09-23"],"close":"15:35","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/TDWL/","https://english.mubasher.info/markets/TDWL/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5ETASI.SR/history/"]}},
+    "dfm":{"weekend":[0,6],"holidays":["2026-12-02"],"close":"15:15","zone":"Etc/GMT-4","urls":{"Mubasher":["https://www.mubasher.info/markets/DFM/","https://english.mubasher.info/markets/DFM/"],"Yahoo Finance":["https://finance.yahoo.com/quote/DFMGI.AE/history/"]}},
+    "fadgi":{"weekend":[0,6],"holidays":["2026-12-02"],"close":"15:15","zone":"Etc/GMT-4","urls":{"Mubasher":["https://www.mubasher.info/markets/ADX/","https://english.mubasher.info/markets/ADX/"],"Yahoo Finance":["https://finance.yahoo.com/quote/FADGI.FGI/history/"],"Abu Dhabi Securities Exchange":["https://www.adx.ae/"]}},
+    "qe":{"weekend":[5,6],"holidays":["2026-12-18"],"close":"13:45","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/DSM/","https://english.mubasher.info/markets/DSM/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EGNRI.QA/history/"]}},
+    "egx30":{"weekend":[5,6],"holidays":[],"close":"14:45","zone":"Africa/Cairo","urls":{"Mubasher":["https://www.mubasher.info/markets/EGX/","https://english.mubasher.info/markets/EGX/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5ECASE30/history/"]}},
+    "kw_premier":{"weekend":[5,6],"holidays":["2026-02-25","2026-02-26","2026-03-01"],"close":"13:45","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/KSE/indices/01","https://english.mubasher.info/markets/KSE/indices/01"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EBKP.KW/history/","https://finance.yahoo.com/quote/BKP.KW/history/"]}},
+    "kw_all":{"weekend":[5,6],"holidays":["2026-02-25","2026-02-26","2026-03-01"],"close":"13:45","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/KSE/","https://english.mubasher.info/markets/KSE/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EBKA.KW/history/","https://finance.yahoo.com/quote/BKA.KW/history/"]}},
+    "msx30":{"weekend":[5,6],"holidays":[],"close":"14:30","zone":"Etc/GMT-4","urls":{"Mubasher":["https://www.mubasher.info/markets/MSM/","https://english.mubasher.info/markets/MSM/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EMSX30/history/","https://finance.yahoo.com/quote/MSX30.OM/history/"]}},
+    "bhb":{"weekend":[5,6],"holidays":["2026-12-16","2026-12-17"],"close":"13:30","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/BB/","https://english.mubasher.info/markets/BB/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EBHSEASI/history/","https://finance.yahoo.com/quote/BAX.BH/history/"]}}
+  };
+  function session(id,stamp){
+    const v=venues[id];
+    return !!v&&Number.isFinite(stamp)&&!v.weekend.includes(new Date(stamp).getUTCDay())&&
+      !v.holidays.includes(new Date(stamp).toISOString().slice(0,10));
+  }
+  function priorSession(id,stamp){
+    if(!Object.hasOwn(venues,id)||!Number.isFinite(stamp))return null;
+    do{stamp-=day}while(!session(id,stamp));
+    return new Date(stamp).toISOString().slice(0,10);
+  }
+  function completed(id,stamp,now){
+    if(!session(id,stamp)||stamp>now)return false;
+    const v=venues[id];
+    if(now-stamp>=day)return true;
+    const clock=new Intl.DateTimeFormat("en-GB",{timeZone:v.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    return clock.format(now)>=v.close;
+  }
+  function equityEvidence(row,now=Date.now()){
+    const {id,date,value}=row,v=Object.hasOwn(venues,id)?venues[id]:null;
+    const seen=new Set(),history=new Map();
+    const validLevel=Number.isFinite(value)&&value>0&&dateStamp(date)<=now;
+    if(!v)return {archive:[],last:null,prev:null,base:null,validLevel};
+    for(const point of Array.isArray(row.verifiedCloses)?row.verifiedCloses:[]){
+      if(!Array.isArray(point))continue;
+      const [d,n,provider,url]=point;
+      if(seen.has(d)){history.delete(d);continue}
+      seen.add(d);
+      if(point.length===4&&d<=date&&Number.isFinite(n)&&n>0&&completed(id,dateStamp(d),now)&&
+          Object.hasOwn(v.urls,provider)&&v.urls[provider].includes(url))history.set(d,point);
+    }
+    function match(d,n,prefix){
+      const point=history.get(d),checked=Date.parse(row[prefix+"CheckedAt"]);
+      return point&&point[1]===n&&point[2]===row[prefix+"Source"]&&point[3]===row[prefix+"Url"]&&
+        checked<=now&&completed(id,dateStamp(d),checked)?[d,n]:null;
+    }
+    const last=row.closeStatus==="closed"&&!row.retained&&!["retained","unavailable"].includes(row.status)
+      ?match(date,value,"close"):null;
+    const prior=priorSession(id,dateStamp(date));
+    const previous=last&&row.previousDate===prior?match(prior,row.previousClose,"previous"):null;
+    const prev=previous&&Math.abs(value/previous[1]-1)<=.15?previous:null;
+    const anchor=row.preWarAnchor;
+    const base=Array.isArray(anchor)&&anchor[0]===priorSession(id,dateStamp("2026-02-28"))&&Number.isFinite(anchor[1])&&anchor[1]>0&&
+      row.preWarSource==="Boursa Kuwait"&&id.startsWith("kw_")&&row.preWarUrl==="https://www.boursakuwait.com.kw/data-api/client-services?RT=3533&L=E&TD=20260224"?anchor:null;
+    if(!last)history.delete(date);
+    if(last&&!prev)history.delete(prior);
+    return {last,prev,base,archive:[...history.values()],validLevel};
+  }
+
+  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,quoteStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
 })(globalThis);

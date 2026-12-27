@@ -601,7 +601,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     </section>
     <details class="card c12 market-detail" id="marketFinance"><summary>Fiscal breakevens, issuance and credit</summary><div class="grid">    <div class="card c12" id="mkBreakevenCard"><div class="ch"><h2>Fiscal breakeven oil prices</h2><p id="mkBeSub"></p></div><div class="be-chart" id="mkBeChart"></div><div class="scroll" tabindex="0" role="region" aria-label="Brent vs fiscal breakevens"><table class="t" id="mkBreakeven"></table></div></div>
     <div class="card c12" data-desk="markets"><div class="ch"><h2>Debt issuance tracker</h2><p id="mkIssSum"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Debt issuance tracker"><table class="t" id="mkIss"></table></div></div>
-    <div class="card c7" data-desk="markets"><div class="ch"><h2>Sovereign credit</h2></div><div class="scroll" tabindex="0" role="region" aria-label="Sovereign credit markers"><table class="t" id="mkCredit"></table></div></div>
+    <div class="card c7" data-desk="markets"><div class="ch"><h2>Credit and rating history</h2><p id="mkCreditNote"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Credit and rating history"><table class="t" id="mkCredit"></table></div></div>
     <div class="card c5" data-desk="markets"><div class="ch"><h2>Aggregates and context</h2></div><ul class="list" id="mkAgg"></ul></div>
     </div></details>
     <details class="card c12 market-detail" id="marketChokepoints"><summary>Shipping</summary><div class="desk-resources"><div class="card" id="chokepointDetails" data-desk="snapshot"><div class="ch"><h2>Port and route status</h2><p id="cpAssessed"></p></div><div class="portwatch" data-portwatch></div><div id="cpLadder"></div><details class="dmore" id="trHolder" hidden style="padding:8px 16px 12px;border-top:1px solid var(--line)"><summary id="trSum">Transits by source</summary><p class="note" id="trNote"></p><div class="scroll" tabindex="0" role="region" aria-label="Chokepoint transits by source"><table class="t" id="trTable"></table></div></details></div>
@@ -1123,7 +1123,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="following.js?v=9790a232" as="script">
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
-<link rel="preload" href="market-observations.js?v=14627c94" as="script">
+<link rel="preload" href="market-observations.js?v=a9885ed3" as="script">
 <link rel="preload" href="commodities.js?v=b4fc5308" as="script">
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=1d329e35" as="script">
@@ -1180,7 +1180,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="following.js?v=9790a232"></script>
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
-<script src="market-observations.js?v=14627c94"></script>
+<script src="market-observations.js?v=a9885ed3"></script>
 <script src="commodities.js?v=b4fc5308"></script>
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=1d329e35"></script>
@@ -2516,35 +2516,27 @@ const num=v=>v==null?'<span class="mute">—</span>':`<span class="t-data">${Num
 // Sparse historical samples cannot establish that a trading session was consecutive.
 function equityQuote(row){
   if(!row.closeStatus){
-    const yahoo=row.autoSource?.match(/^Yahoo Finance daily close \(([^)]+)\)/);
+    const yahoo=String(row.autoSource||"").match(/^Yahoo Finance daily close \(([^)]+)\)/);
     row={...row,closeSource:yahoo?"Yahoo Finance":"Historical source",
       closeUrl:yahoo?"https://finance.yahoo.com/quote/"+encodeURIComponent(yahoo[1])+"/":row.autoSource?null:row.url};
   }
-  const last=row.closeStatus==="closed"&&row.value>0&&row.date?[row.date,row.value]:null;
-  const prev=last&&row.previousClose>0&&row.previousDate&&row.previousDate<last[0]?[row.previousDate,row.previousClose]:null;
-  const base=row.preWarAnchor?.[1]>0&&row.preWarAnchor[0]<="2026-02-27"?row.preWarAnchor:null;
+  const {last,prev,base,archive,validLevel}=MenaObservations.equityEvidence(row);
+  if(!validLevel)row={...row,value:null,date:""};
   const change=point=>last&&point?(last[1]/point[1]-1)*100:null;
-  return {row,last,prev,base,daily:change(prev),move:change(base)};
+  return {row,last,prev,base,archive,daily:change(prev),move:change(base)};
 }
 const equityChange=(v,precision=2)=>v==null?'<span class="mute">—</span>':`<span class="t-data ${v<0?"pct-neg":"pct-pos"}">${v>0?"+":""}${v.toFixed(precision)}%</span>`;
 function equitySeries(input){
   const {row,last,prev,base}=equityQuote(input);
-  const history=arr(row.spark).filter(([date])=>date<row.date&&!(row.country==="KW"&&date==="2026-02-26"));
-  const points=window.MenaMarketChart.observations([...history,base,prev,last].filter(Boolean));
-  const sources=Object.fromEntries(points.map(([date])=>[date,{source:"Historical snapshot",url:""}]));
-  if(base&&row.preWarSource)sources[base[0]]={source:row.preWarSource,url:row.preWarUrl};
-  if(last)sources[last[0]]={source:row.closeSource,url:row.closeUrl};
-  if(prev)sources[prev[0]]={source:row.previousSource,url:row.previousUrl};
+  const series=verifiedEquitySeries(input);
   const note=[row.exchange,row.closeCheckedAt&&`Checked ${row.closeCheckedAt}`,
-    prev?`Previous close ${fmtD(prev[0])} · ${row.previousSource||"Source unavailable"}`:"Previous close unavailable",
-    base&&row.preWarSource&&`Pre-war · ${row.preWarSource}`,
-    "Earlier observations from multiple sources"].filter(Boolean).join(" · ");
-  return {name:row.name,unit:"Points",points,prewar:base,sparse:true,sources,source:last?"Latest close · "+(row.closeSource||"Source unavailable"):"Historical snapshots · unverified latest level excluded",url:last?row.closeUrl:null,note};
+    prev?`Previous close ${fmtD(prev[0])} · ${row.previousSource}`:"Previous close unavailable",
+    base&&`Pre-war · ${row.preWarSource}`,
+    "Only sourced closes are included"].filter(Boolean).join(" · ");
+  return {...series,unit:"Points",sparse:true,source:last?"Latest close · "+row.closeSource:"Historical closes · unverified latest level excluded",url:last?row.closeUrl:null,note};
 }
 function verifiedEquitySeries(input){
-  const {row,last,prev,base}=equityQuote(input);
-  const archive=arr(row.verifiedCloses).filter(([date,value,source,url])=>
-    date<=row.date&&Number.isFinite(MenaObservations.dateStamp(date))&&value>0&&source&&safeUrl(url));
+  const {row,last,prev,base,archive}=equityQuote(input);
   const observations=[
     ...archive.map(([date,value,source,url])=>[[date,value],source,url]),
     [base,row.preWarSource,row.preWarUrl],[prev,row.previousSource,row.previousUrl],[last,row.closeSource,row.closeUrl]
@@ -2558,9 +2550,9 @@ function equityAnchorLink(row,base){
 }
 function countryEquity(input){
   const {row,last,prev,base,daily,move}=equityQuote(input);
-  const level=`${last?"":"Unverified · "}${num(row.value)} pts · ${esc(fmtD(row.date))} · ${link(row.closeUrl,row.closeSource||"Source unavailable")}`;
+  const level=`${last?"":"Unverified · "}${num(row.value)} pts · ${esc(row.date?fmtD(row.date):"Unavailable")} · ${link(row.closeUrl,row.closeSource||"Source unavailable")}`;
   const comparison=prev?`${equityChange(daily)} vs ${esc(fmtD(prev[0]))} · ${link(row.previousUrl,row.previousSource||"Source unavailable")}`:"Previous close unavailable";
-  const war=base?`${pct(move)} vs pre-war (${equityAnchorLink(row,base)})`:"Pre-war baseline unavailable";
+  const war=base?`${equityChange(move)} vs pre-war (${equityAnchorLink(row,base)})`:"Pre-war baseline unavailable";
   return `<li data-equity-profile="${esc(row.id)}"><b>${esc(row.name)}</b> ${level}${last?`<br>${comparison} · ${war}`:""}</li>`;
 }
 function latestEquityDate(){
@@ -2569,19 +2561,19 @@ function latestEquityDate(){
 $("indexOrder").addEventListener("change",renderIndices);
 const indexPeriod=$("indexPeriod");
 for(const [id,label] of MenaObservations.horizons)indexPeriod.add(new Option(label,id));
-indexPeriod.value="war";
+indexPeriod.value="7";
 indexPeriod.addEventListener("change",renderIndices);
 function renderIndices(){
   const order=$("indexOrder").value;
   const period=indexPeriod.value;
   const rows=arr(mk?.indices).map(input=>{
     const quote=equityQuote(input),series=verifiedEquitySeries(input);
-    const comparison=quote.last&&MenaObservations.comparison(series,period);
+    const comparison=quote.last&&(period==="1"?quote.prev&&{base:quote.prev,change:quote.daily}:MenaObservations.comparison(series,period));
     return {...quote,base:comparison?.base,move:comparison?.change,source:series.sources[comparison?.base?.[0]]};
   });
   $("indexOrder").options[1].textContent="Biggest gains first";
   $("indexOrder").options[2].textContent="Biggest falls first";
-  $("indexBasis").textContent=MenaObservations.periodNote(period,"close")+" Verified closes only. A dash means one of the two is missing.";
+  $("indexBasis").textContent=MenaObservations.periodNote(period,"close")+" Verified closes only. A dash means one of the two is missing."+(period==="war"?" Pre-war comparisons require a sourced baseline.":"");
   /* The 1D move Today shows stays in view whichever longer period is chosen. */
   const daily=period!=="1";
   const asOf=new Date().toISOString().slice(0,10);
@@ -2598,9 +2590,9 @@ function renderIndices(){
       const old=latest&&missedSessions(row.id,latest[0],asOf)>1;
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button>
           <small>${link(row.closeUrl,label)}</small></th>
-        <td class="num">${num(row.value)}<small>${esc(fmtP(row.date))}${!latest?' <span class="age-badge">Unverified</span>':old?' <span class="age-badge">Older close</span>':""}</small></td>
+        <td class="num">${num(row.value)}<small>${esc(row.date?fmtP(row.date):"Unavailable")}${!latest?' <span class="age-badge">Unverified</span>':old?' <span class="age-badge">Older close</span>':""}</small></td>
         ${daily?`<td class="num idx-day">${latest&&prev?equityChange(day)+`<small>vs ${esc(fmtD(prev[0]))}</small>`:"—"}</td>`:""}
-        <td class="num">${pct(move)}${base&&latest?`<small>${link(source?.url,fmtD(base[0]))}</small>`:""}${daily&&latest&&prev?`<small class="idx-day-in">1D ${pct(day)}</small>`:""}</td></tr>`;
+        <td class="num">${equityChange(move)}${base&&latest?`<small>${link(source?.url,fmtD(base[0]))}</small>`:""}${daily&&latest&&prev?`<small class="idx-day-in">1D ${equityChange(day)}</small>`:""}</td></tr>`;
     }).join(""):`<tr><td class="empty" colspan="${daily?4:3}">Equity data unavailable.</td></tr>`)+"</tbody>";
 }
 /* Today's compact market monitor: each index's latest close and its move on the close before it.
@@ -2622,7 +2614,8 @@ function renderTodayIndices(){
   const rows=legacy?quotes.filter(q=>q.row.date&&q.row.value>0).map(q=>({...q,last:[q.row.date,q.row.value]}))
     :quotes.filter(q=>q.last);
   const newest=rows.map(r=>r.last[0]).sort().at(-1);
-  const fresh=rows.filter(r=>missedSessions(r.row.id,r.last[0],newest)<=1);
+  const asOf=new Date().toISOString().slice(0,10);
+  const fresh=rows.filter(r=>missedSessions(r.row.id,r.last[0],newest)<=1&&(legacy||missedSessions(r.row.id,r.last[0],asOf)<=1));
   // All bars share a zero and a scale. Never infer a move from incomplete closes.
   const scale=Math.max(0.01,...fresh.map(q=>Math.abs(q.daily||0)));
   const bar=v=>Number.isFinite(v)?`<i class="pulse-bar" aria-hidden="true" style="--move:${50*Math.abs(v)/scale}%" data-side="${v<0?"loss":"gain"}"></i>`:"";
@@ -2639,13 +2632,23 @@ function renderMarkets(){
   drawMarkets();
   renderBreakevens();
 }
+const creditDate=c=>c.date.length===10?fmtD(c.date):c.date;
 function drawMarkets(){
   if(later("markets",drawMarkets))return;
-  const S=arr(mk?.issuance),Cr=arr(mk?.credit).filter(c=>!/CDS/i.test(c.metric||"")||Date.now()-Date.parse(String(c.date).slice(0,10))<=30*864e5),A=arr(mk?.aggregates);
+  const issuance=MenaObservations.issuanceEvidence(arr(mk?.issuance)),S=issuance.rows;
+  const credit=MenaObservations.creditEvidence(arr(mk?.credit)),Cr=credit.rows,A=arr(mk?.aggregates);
   renderIndices();
-  const tot={};S.forEach(d=>{if(d.currency==="USD"&&isFinite(Number(d.size)))tot[d.type]=(tot[d.type]||0)+Number(d.size)});$("mkIssSum").textContent=S.length?`${S.length} deals · USD-denominated: ${Object.entries(tot).map(([k,v])=>`${k} ${v>=1000?(v/1000).toFixed(1)+"bn":v+"m"}`).join(" · ")}`:"";
-  $("mkIss").innerHTML=S.length?`<thead><tr><th>Date</th><th>Issuer</th><th>Type</th><th>Size</th><th>Pricing</th><th>Tenor</th><th>Cover</th><th>Source</th></tr></thead><tbody>${[...S].sort((a,b)=>String(b.date).localeCompare(a.date)).map(d=>`<tr><td style="white-space:nowrap">${esc(fmtD(d.date))}</td><td><b>${esc(d.issuer)}</b> <span class="pill">${esc(d.country||"")}</span></td><td>${esc(d.type)}</td><td style="white-space:nowrap">${num(d.size)} ${esc(d.currency||"")}${Number(d.size)<100000?"m":""}</td><td>${esc(d.pricing||"—")}</td><td>${esc(d.tenor||"—")}</td><td>${esc(d.cover||"—")}</td><td>${safeUrl(d.url)?`<button class="fn fn-link" data-url="${esc(d.url)}" data-title="${esc(d.issuer)}" title="${esc(d.source||"")}">${esc(String(d.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(d.source||"").slice(0,26))}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No issuance logged yet.</td></tr></tbody>`;
-  $("mkCredit").innerHTML=Cr.length?`<thead><tr><th>Country</th><th>Marker</th><th>Value</th><th>Date</th><th>Source</th></tr></thead><tbody>${Cr.map(c=>`<tr><td><b>${esc(c.country)}</b></td><td>${esc(c.metric)}</td><td>${esc(String(c.value??"").replace(/\s*\(stale\)/gi,""))}</td><td style="white-space:nowrap">${esc(c.date?fmtD(c.date):"—")}</td><td>${safeUrl(c.url)?`<button class="fn fn-link" data-url="${esc(c.url)}" data-title="${esc(c.country+" "+c.metric)}" title="${esc(c.source||"")}">${esc(String(c.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(c.source||"").slice(0,26))}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent CDS or rating actions logged.</td></tr></tbody>`;
+  const missing=S.filter(d=>d.size==null).length;
+  $("mkIssSum").textContent=[
+    S.length?`Tracked sample · ${S.length} deals · ${fmtD(S.at(-1).date)} – ${fmtD(S[0].date)}`:"",
+    issuance.count?`USD ${issuance.total.toLocaleString('en-GB')}m across ${issuance.count} USD deals`:"",
+    missing?missing+" unknown or conflicting sizes excluded from totals":"",
+    issuance.excluded?issuance.excluded+" duplicate or invalid records omitted":""
+  ].filter(Boolean).join(" · ");
+  $("mkCreditNote").textContent="Ratings are dated actions. CDS levels cover the last 30 days."+
+    (credit.withheld?" "+credit.withheld+" expired or incomplete records withheld.":"");
+  $("mkIss").innerHTML=S.length?`<thead><tr><th>Date</th><th>Issuer</th><th>Type</th><th>Size (millions)</th><th>Pricing</th><th>Tenor</th><th>Cover</th><th>Source</th></tr></thead><tbody>${[...S].sort((a,b)=>String(b.date).localeCompare(a.date)).map(d=>`<tr><td style="white-space:nowrap">${esc(fmtD(d.date))}</td><td><b>${esc(d.issuer)}</b> <span class="pill">${esc(d.country||"")}</span></td><td>${esc(d.type)}</td><td style="white-space:nowrap">${d.size==null?(d.conflict?"Conflicting":"Unknown"):num(d.size)} ${esc(d.currency)}</td><td>${esc(d.pricing||"—")}</td><td>${esc(d.tenor||"—")}</td><td>${esc(d.cover||"—")}</td><td>${safeUrl(d.url)?`<button class="fn fn-link" data-url="${esc(d.url)}" data-title="${esc(d.issuer)}" title="${esc(d.source||"")}">${esc(String(d.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(d.source||"").slice(0,26))}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No issuance logged yet.</td></tr></tbody>`;
+  $("mkCredit").innerHTML=Cr.length?`<thead><tr><th>Country</th><th>Marker</th><th>Value</th><th>Date</th><th>Source</th></tr></thead><tbody>${Cr.map(c=>`<tr><td><b>${esc(c.country)}</b></td><td>${esc(c.metric)}</td><td>${esc(c.value)}</td><td>${esc(creditDate(c))}</td><td>${safeUrl(c.url)?`<button class="fn fn-link" data-url="${esc(c.url)}" data-title="${esc(c.country+" "+c.metric)}" title="${esc(c.source||"")}">${esc(String(c.source||"src").split(/[;,(]/)[0].slice(0,26))}</button>`:esc(String(c.source||"").slice(0,26))}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent CDS or rating actions logged.</td></tr></tbody>`;
   $("mkAgg").innerHTML=A.length?A.map(a=>`<li class="alrt"><span class="pill">→</span><span>${esc(a.t)}</span>${safeUrl(a.url)?`<button class="fn" data-url="${esc(a.url)}" data-title="Aggregate">[src]</button>`:"<span></span>"}</li>`).join(""):`<li class="empty">No aggregates logged.</li>`;
 }
 window.menaVerifiedEquitySeries=()=>arr(mk?.indices).map(verifiedEquitySeries);
@@ -5405,7 +5408,15 @@ use("db").then(async db=>{
   if(!SITE)db.doc("events/upcoming").onSnapshot(s=>{events=s.exists?s.data():null;renderEvents()},()=>{});
   db.doc("attention/log").onSnapshot(s=>{att=s.exists?s.data():null;renderTheatres()},()=>{});
   db.doc("sources/registry").onSnapshot(s=>{reg=s.exists?s.data():null;renderFeeds()},()=>{});
-  db.doc("markets/gulf").onSnapshot(s=>{stampSoon();mk=s.exists?s.data():null;renderMarkets()},()=>{});
+  db.doc("markets/gulf").onSnapshot(s=>{
+    stampSoon();
+    const data=s.exists?s.data():null,rows=arr(data?.indices);
+    const counts=new Map();
+    for(const r of rows)if(typeof r?.id==="string")counts.set(r.id,(counts.get(r.id)||0)+1);
+    const indices=rows.filter(r=>r?.id&&counts.get(r.id)===1&&typeof r.name==="string"&&r.name.trim());
+    mk=data?{...data,indices}:null;
+    renderMarkets();
+  },()=>{});
   db.doc("tv/now").onSnapshot(s=>{tvNow=s.exists?s.data():null;renderTV()},()=>{});
   db.doc("alerts/config").onSnapshot(s=>{stampSoon();alertsCfg=s.exists?s.data():{rules:[]};renderAlerts()},()=>{});
   db.collection("challenges").onSnapshot(q=>{challenges=q.docs.flatMap(d=>arr(d.data()?.items).map(x=>({...x,owner:d.id}))).concat(store.get("menaLocalChallenges",[]));renderReview();if(scen)renderScenarios();if(score)renderScore()},()=>{});
@@ -5874,7 +5885,7 @@ function openCountry(id){if(!id)return;const p0=profiles[id]||{};
   ${arr(p.whatMoves).length?`<h3 class="sub">What moves it</h3><div class="scroll" tabindex="0" role="region" aria-label="What moves ${esc(name)}"><table class="t stack"><thead><tr><th>Driver</th><th>Channel</th><th>Sensitivity</th><th>Why it matters</th></tr></thead><tbody>${p.whatMoves.map(w=>`<tr><td data-l="Driver"><b>${esc(w.driver)}</b></td><td data-l="Channel">${esc(w.channel)}</td><td data-l="Sensitivity"><span class="sens" style="--c:${RC[SNS[w.sensitivity]||3]}">${esc(w.sensitivity||"")}</span></td><td data-l="Why">${esc(analysisLanguage(w.why))}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${px.length?`<h3 class="sub">Proximity to live conflicts</h3><p class="note" style="margin:0 0 8px">Great-circle distance from the capital to each theatre's reference point (approximate). Bars are longer for closer theatres; colour is the theatre's current level.</p><div class="prox">${px.map(x=>`<div><button class="fn fn-link" data-th="${x.t[0]}">${esc(x.t[1])}</button> ${lvBadge(x.t[0])}<div class="bw"><i style="--c:${RC[x.n]||"var(--mute)"};width:${Math.max(5,100-Math.min(x.km,4000)/40)}%"></i></div></div><div class="num" style="text-align:right">${x.km<50?"inside":x.km.toLocaleString()+" km"}</div><div class="rel">${esc(x.rel||x.t[4].split(/(?<=\.)\s/)[0])}</div>`).join("")}</div>`:""}
   ${sc?`<h3 class="sub">Risk scores <button class="fn fn-link" data-gosc="${esc(id)}">full scorecard →</button></h3>${scoreSummary(sc)}${countryDevelopments(sc)}<div class="scroll" tabindex="0" role="region" aria-label="${esc(name)} risk scores"><table class="t"><thead><tr>${D.map(k=>`<th>${DN[k]||k}</th>`).join("")}</tr></thead><tbody><tr>${D.map(k=>`<td class="hc" style="background:${heatBg(sc[k])};color:${heatInk(sc[k])};text-align:center" title="${esc(sc.why?.[k]||"")}">${esc(sc[k]??"—")}</td>`).join("")}</tr></tbody></table></div>`:`<p class="note">Country assessment unavailable for ${esc(name)}</p>`}
-  ${(()=>{const ok=v=>v&&!/^n\/?a\b/i.test(String(v).trim());const rows=[...countryIndicators.map(([label,key])=>[label,ec[key]]),["Notes",ec.notes]].filter(r=>ok(r[1]));const cn=[name,CNAME[id]].filter(Boolean);const mkI=arr(mk?.indices).filter(x=>cn.some(n=>String(x.country||"").includes(n))||String(x.country||"")===id);const mkC=arr(mk?.credit).filter(x=>String(x.country||"")===id||cn.some(n=>String(x.country||"").includes(n))).slice(0,6);return (rows.length?`<h3 class="sub">Economy</h3><dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:"")+((mkI.length||mkC.length)?`<h3 class="sub">Markets and credit</h3><ul class="tl">${mkI.map(countryEquity).join("")}${mkC.map(x=>`<li><b>${esc(x.metric||"")}</b> ${esc(x.value||x.note||"")} <span class="mute">${esc(x.date?fmtD(x.date):"")}</span>${safeUrl(x.url)?` <button class="fn" data-url="${esc(x.url)}" data-title="${esc((x.country||"")+" "+(x.metric||""))}">[src]</button>`:""}</li>`).join("")}</ul>`:"")})()}
+  ${(()=>{const ok=v=>v&&!/^n\/?a\b/i.test(String(v).trim());const rows=[...countryIndicators.map(([label,key])=>[label,ec[key]]),["Notes",ec.notes]].filter(r=>ok(r[1]));const cn=[name,CNAME[id]].filter(Boolean);const mkI=arr(mk?.indices).filter(x=>cn.some(n=>String(x.country||"").includes(n))||String(x.country||"")===id);const mkC=MenaObservations.creditEvidence(arr(mk?.credit)).rows.filter(x=>String(x.country||"")===id||cn.some(n=>String(x.country||"").includes(n))).slice(0,6);return (rows.length?`<h3 class="sub">Economy</h3><dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`:"")+((mkI.length||mkC.length)?`<h3 class="sub">Markets and credit</h3><ul class="tl">${mkI.map(countryEquity).join("")}${mkC.map(x=>`<li><b>${esc(x.metric||"")}</b> ${esc(x.value||x.note||"")} <span class="mute">${esc(creditDate(x))}</span>${safeUrl(x.url)?` <button class="fn" data-url="${esc(x.url)}" data-title="${esc((x.country||"")+" "+(x.metric||""))}">[src]</button>`:""}</li>`).join("")}</ul>`:"")})()}
   ${arr(p.keyActors).length?`<h3 class="sub">Key actors</h3><div class="scroll" tabindex="0" role="region" aria-label="Key actors in ${esc(name)}"><table class="t stack"><tbody>${p.keyActors.map(a=>`<tr><td data-l="Actor"><b>${esc(a.name)}</b></td><td data-l="Role">${esc(a.role)}</td><td data-l="Stance" class="mute t-body">${esc(a.stance)}</td></tr>`).join("")}</tbody></table></div>`:""}
   ${men.length?`<h3 class="sub">In the scenarios</h3><ul class="tl">${men.slice(0,5).map(m=>`<li><span class="sup" style="--c:${caseC(m.c)}"><i></i>${esc(m.set)} · ${esc(m.c.name)} ${esc(m.c.prob)}%</span> ${esc(m.sent)} <a href="#scenarios?set=${encodeURIComponent(m.sid)}">${esc(m.condition)} Impact text · ${esc(MenaProv.fmtFull(m.textAt))} →</a></li>`).join("")}</ul>`:""}
   ${arr(p.watch).length?`<h3 class="sub">Watch</h3><ul class="tl">${p.watch.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}

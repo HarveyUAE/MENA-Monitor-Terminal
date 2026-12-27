@@ -124,7 +124,10 @@ def prior_session(key, day):
 
 
 def valid_price(value):
-    return type(value) in (int, float) and math.isfinite(value) and value > 0
+    try:
+        return type(value) in (int, float) and math.isfinite(value) and value > 0
+    except OverflowError:
+        return False
 
 
 def daily_closes(payload, symbol, currency, offset, now=None):
@@ -135,18 +138,22 @@ def daily_closes(payload, symbol, currency, offset, now=None):
         return []
     zone = exchange_zone(key)
     try:
+        if payload["chart"].get("error"):
+            return []
         chart = payload["chart"]["result"][0]
         meta = chart["meta"]
         if meta.get("symbol") != symbol or meta.get("currency") != currency:
             return []
         stamps, closes = chart["timestamp"], chart["indicators"]["quote"][0]["close"]
-        if len(stamps) != len(closes):
+        if not isinstance(stamps, list) or not isinstance(closes, list) or len(stamps) != len(closes):
             return []
         regular = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
         end = regular.get("end")
         end = datetime.fromtimestamp(end, zone) if valid_price(end) else None
         traded = meta.get("regularMarketTime")
-        traded = datetime.fromtimestamp(traded, zone) if valid_price(traded) else None
+        if traded is not None and (not valid_price(traded) or traded > now.timestamp()):
+            return []
+        traded = datetime.fromtimestamp(traded, zone) if traded is not None else None
         out = {}
         for stamp, close in zip(stamps, closes):
             if not valid_price(stamp) or not valid_price(close) or stamp > now.timestamp():
@@ -159,6 +166,8 @@ def daily_closes(payload, symbol, currency, offset, now=None):
             if traded and (day > traded.date() or (traded.date() == day and
                     traded.time() < (datetime.combine(day, VENUES[key][2]) - timedelta(minutes=20)).time())):
                 continue
+            if day.isoformat() in out or round(close, 2) <= 0:
+                return []
             out[day.isoformat()] = round(close, 2)
         return sorted(out.items())
     except (AttributeError, KeyError, IndexError, TypeError, ValueError, OverflowError, OSError):
@@ -173,6 +182,8 @@ def vendor_url(key):
 
 def vendor_closes(key, body, now):
     """Read only the matching daily chart, never the page's live ticker or undated previousClose."""
+    if not isinstance(body, str):
+        return []
     code = VENUES[key][1]
     decoder = json.JSONDecoder()
     for match in re.finditer(r'\{"code"\s*:\s*"' + re.escape(code) + '"', body):
@@ -187,6 +198,8 @@ def vendor_closes(key, body, now):
                     continue
                 day = datetime.fromtimestamp(stamp / 1000, timezone.utc).date()
                 if completed(key, day, now):
+                    if day.isoformat() in out or round(close, 2) <= 0:
+                        return []
                     out[day.isoformat()] = round(close, 2)
             return sorted(out.items())[-10:]
         except (KeyError, TypeError, ValueError, OverflowError, OSError):
@@ -215,7 +228,7 @@ def kuwait_closes(key, raw, day, now):
     """The exchange identifies the actual previous session, including unscheduled closures."""
     try:
         data = json.loads(raw)
-        row = next(r for r in data if r["DisplayTicker"] == KUWAIT[key][0])
+        row, = [r for r in data if r["DisplayTicker"] == KUWAIT[key][0]]
         prev = datetime.strptime(str(row["PrevTradedDate"]), "%Y%m%d").date()
         current = date.fromisoformat(day)
         if (str(row["TransactionDate"]) != day.replace("-", "") or prev >= current
@@ -223,14 +236,15 @@ def kuwait_closes(key, raw, day, now):
                 or not valid_price(row["Last"]) or not valid_price(row["PreviousClosed"])):
             return []
         return [(prev.isoformat(), round(row["PreviousClosed"], 2)), (day, round(row["Last"], 2))]
-    except (ValueError, KeyError, TypeError, StopIteration):
+    except (ValueError, KeyError, TypeError):
         return []
 
 
 def reconcile(row, now, yahoo, vendor, symbol, official=()):
     key = row["id"]
     old_day, old = row["date"], row["value"]
-    history = dict(row.get("spark") or [])
+    history = {day: item[0] for day, item in unique_history(row.get("spark"), 2).items()}
+    stored = unique_history(row.get("verifiedCloses"), 4)
     anchor = row.get("preWarAnchor")
     base_day = prior_session(key, "2026-02-28")
     if not (isinstance(anchor, list) and len(anchor) == 2 and anchor[0] == base_day and valid_price(anchor[1])):
@@ -246,7 +260,9 @@ def reconcile(row, now, yahoo, vendor, symbol, official=()):
     retrieved = {}
     for prefix, day, price in (("close", old_day, old), ("previous", row.get("previousDate"), row.get("previousClose"))):
         source, url = row.get(prefix+"Source"), row.get(prefix+"Url")
-        if day and valid_price(price) and source and url and completed(key, date.fromisoformat(day), now):
+        if "verifiedCloses" in row and (not valid_day(day) or stored.get(day) != (price, source, url)):
+            continue
+        if valid_day(day) and valid_price(price) and source and url and completed(key, date.fromisoformat(day), now):
             if prefix == "previous" or row.get("closeStatus") == "closed":
                 known[day] = (price, source, url)
                 retrieved[day] = row.get(prefix+"CheckedAt")
@@ -321,8 +337,8 @@ def reconcile(row, now, yahoo, vendor, symbol, official=()):
     lower = (date.fromisoformat(day) - timedelta(days=400)).isoformat()
     verified = {
         stamp: (value, provider, href)
-        for stamp, value, provider, href in row.get("verifiedCloses", [])
-        if lower <= stamp <= day and valid_price(value) and provider and href
+        for stamp, (value, provider, href) in stored.items()
+        if lower <= stamp <= day and provider and href
     }
     verified.update({stamp: item for stamp, item in known.items() if lower <= stamp <= day})
     row["verifiedCloses"] = [[stamp, *verified[stamp]] for stamp in sorted(verified)]
@@ -336,18 +352,89 @@ def yahoo_url(symbol):
     return "https://finance.yahoo.com/quote/" + quote(symbol, safe="") + "/history/"
 
 
+def valid_day(value):
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def unique_history(rows, width):
+    """Keep only well-formed unambiguous dates, even through a provider outage."""
+    seen, valid = set(), {}
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, list) or not row or not valid_day(row[0]):
+            continue
+        stamp = row[0]
+        if stamp in seen:
+            valid.pop(stamp, None)
+        elif len(row) == width and valid_price(row[1]):
+            valid[stamp] = tuple(row[1:])
+        seen.add(stamp)
+    return valid
+
+
+def source_matches(key, provider, url):
+    """Only link to the provider page for this particular instrument."""
+    if provider == "Yahoo Finance":
+        return any(url == yahoo_url(symbol) for symbol in INDEXES[key][0])
+    if provider == "Mubasher":
+        return url in (vendor_url(key), vendor_url(key).replace("www.", "english."))
+    return key == "fadgi" and provider == "Abu Dhabi Securities Exchange" and url == "https://www.adx.ae/"
+
+
+def verified_return(row, now):
+    """A briefing requires two completed, consecutive sessions with matching evidence."""
+    key = row.get("id")
+    if (not isinstance(key, str) or key not in INDEXES or row.get("closeStatus") != "closed" or row.get("retained")
+            or row.get("status") in ("unavailable", "retained") or not valid_day(row.get("date"))):
+        return None
+    current = row["date"]
+    if not timedelta(0) <= now.date() - date.fromisoformat(current) <= timedelta(days=4):
+        return None
+    previous = prior_session(key, current)
+    if row.get("previousDate") != previous:
+        return None
+    evidence = unique_history(row.get("verifiedCloses"), 4)
+    if not evidence or len(evidence) != len(row["verifiedCloses"]):
+        return None
+    for stamp, (price, provider, url) in evidence.items():
+        if stamp > current or not completed(key, date.fromisoformat(stamp), now) or not source_matches(key, provider, url):
+            return None
+    if "spark" in row:
+        spark = unique_history(row["spark"], 2)
+        if not spark or max(spark) != current or spark[current] != (row.get("value"),):
+            return None
+    for stamp, field, prefix in ((current, "value", "close"), (previous, "previousClose", "previous")):
+        if not valid_price(row.get(field)) or evidence.get(stamp) != (
+                row[field], row.get(prefix+"Source"), row.get(prefix+"Url")):
+            return None
+        checked = parse_time(row.get(prefix+"CheckedAt"))
+        if not checked or checked > now or not completed(key, date.fromisoformat(stamp), checked):
+            return None
+    change = (row["value"] / row["previousClose"] - 1) * 100
+    if not math.isfinite(change) or abs(change) > MAX_MOVE * 100:
+        return None
+    change = round(change, 2)
+    if "chg1d" in row and (type(row["chg1d"]) not in (int, float) or row["chg1d"] != change):
+        return None
+    return change
+
+
 def update_indices(desk, now, fetch=fetch_chart, vendor_fetch=None):
     markets = row_body(desk, "markets", "gulf")
     if not markets or not isinstance(markets.get("indices"), list):
         return False, []
     last = parse_time(markets.get("autoCheckedAt"))
-    if last and now - last < INDEX_EVERY and all("closeStatus" in row for row in markets["indices"]):
+    if last and timedelta(0) <= now - last < INDEX_EVERY and all(isinstance(row, dict) and "closeStatus" in row for row in markets["indices"]):
         return False, []
     markets["autoCheckedAt"] = iso(now)
     changed, skipped, pages = False, [], {}
     for row in markets["indices"]:
-        key = row.get("id")
-        if key not in INDEXES or not valid_price(row.get("value")) or not row.get("date"):
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+            continue
+        key = row["id"]
+        if key not in INDEXES or not valid_price(row.get("value")) or not valid_day(row.get("date")):
             continue
         symbols, currency, offset = INDEXES[key]
         before = row.copy()
@@ -377,7 +464,7 @@ def update_indices(desk, now, fetch=fetch_chart, vendor_fetch=None):
             changed = True
             print(f"  {key}: {row['date']} {row['value']} {row['closeStatus']}, previous {row['previousDate']} {row['previousClose']}")
     if changed:
-        latest = max((r["date"] for r in markets["indices"] if r.get("closeStatus") == "closed"), default=None)
+        latest = max((r["date"] for r in markets["indices"] if isinstance(r, dict) and r.get("closeStatus") == "closed" and valid_day(r.get("date"))), default=None)
         if latest:
             markets["asOf"] = date.fromisoformat(latest).strftime("%-d %b %Y")
     return changed, skipped
