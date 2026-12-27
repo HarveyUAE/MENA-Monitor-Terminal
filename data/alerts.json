@@ -1,6 +1,69 @@
 {
- "generated": "2026-12-27T09:42:05Z",
+ "generated": "2026-12-27T09:46:07Z",
  "alerts": [
+  {
+   "key": "09781ebd3e",
+   "eventId": "09781ebd3e",
+   "title": "Israeli minister to hold emergency meeting with PM after latest night of violent protests",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Guardian"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T09:43:53Z",
+   "updated": "2026-12-27T09:43:53Z",
+   "url": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent"
+  },
+  {
+   "key": "410552e8c0",
+   "eventId": "410552e8c0",
+   "title": "Iran to continue nuclear activities 'stronger than before', nuclear chief says",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "nuclear chief",
+    "independentCount": 2,
+    "label": "Attributed to nuclear chief, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-27T09:15:40Z",
+   "updated": "2026-12-27T09:42:53Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919469"
+  },
   {
    "key": "32b8d14535",
    "eventId": "32b8d14535",
@@ -30,6 +93,37 @@
    "first": "2026-12-27T09:41:58Z",
    "updated": "2026-12-27T09:41:58Z",
    "url": "https://yemenonline.info/middle-east/15027"
+  },
+  {
+   "key": "4fe1915883",
+   "eventId": "4fe1915883",
+   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "GCC security",
+   "first": "2026-12-27T09:41:08Z",
+   "updated": "2026-12-27T09:41:08Z",
+   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss"
   },
   {
    "key": "6ac0953738",
@@ -62,6 +156,36 @@
    "url": "https://www.kurdistan24.net/en/story/963114/kurdistan24-exclusive-iraq-delays-2027-budget-to-open-path-for-erbil-deal"
   },
   {
+   "key": "0ea766f059",
+   "eventId": "0ea766f059",
+   "title": "Oman interior minister reviews municipal election voting progress and technical readiness",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "OM"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Times of Oman"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "label": "Single source"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T09:39:00Z",
+   "updated": "2026-12-27T09:39:00Z",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbmhhUjN5VmM5cVJqcDJYaGgxYmFMR3FEdV9xc0JYaEVaeDFmNUZFV1I0RjJ5M0x1TFZJeXZyTUFaa0xyeGpRUjJGd19ueF9iQnRBMk16a0NJNWh3Y1h2TWtvR0tXV19pUVZkenhVX3hvNVQ5NUtfNVZTZHhVR1UzZ2wwVU5tUU5yUkdCYkthRC1xcmZwR085MkJTdXBqV2NyaEEwb29HbXE1bHR1eGxuREppUUpuUVNmaVNjeXVCcnJidFA3NUFN?oc=5"
+  },
+  {
    "key": "71e3108061",
    "eventId": "9c70322fbc",
    "title": "Hezbollah's top military commander killed in Israeli air strike",
@@ -75,17 +199,17 @@
    "severity": 5,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 23,
+    "newsrooms": 22,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "BBC News",
      "Haaretz"
     ],
-    "outlets": 28,
-    "origins": 2,
-    "independentCount": 21,
-    "label": "Corroborated by 21 newsrooms"
+    "outlets": 26,
+    "origins": 1,
+    "independentCount": 20,
+    "label": "Corroborated by 20 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -93,36 +217,6 @@
    "first": "2026-12-26T19:42:31Z",
    "updated": "2026-12-27T09:33:45Z",
    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-   "key": "410552e8c0",
-   "eventId": "410552e8c0",
-   "title": "Head of Iran's Atomic Energy Organization: 'Nuclear activities will not stop'",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-27T09:15:40Z",
-   "updated": "2026-12-27T09:30:07Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE55dEpxUFo0UUNQeHpOd0h4LWFuNzFpZlF4VmVCTmtLVFVqZHlUSmxONmp5V2hsTVlubWhLNWgwXzR4azRjeDR4SGs2MFpUMzR3R3JRTQ?oc=5"
   },
   {
    "key": "acc2ebfb86",
@@ -171,17 +265,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 14,
+    "newsrooms": 15,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Reuters"
     ],
-    "outlets": 14,
+    "outlets": 15,
     "origins": 1,
     "speaker": "Hezbollah",
-    "independentCount": 12,
+    "independentCount": 13,
     "label": "Attributed to Hezbollah, not independently confirmed"
    },
    "phase": "sustained",
@@ -795,7 +889,7 @@
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbjczbWRYcjVYLVdVazM1YTd1YXpOTGMzZ0U2WXJ1UUVtRjlSYm9kVi1VaFJ2c09qNFdaWU1ud0pVWmNaZ3dDam42V3pDQVU0VUVaUm8xaFVNUFVDMUpKRGQwbjI0LWduQzFzUkhvQ2VSY1RtUGJyV2pFWnNhOUFCLVl4SkxjWlFuQzFjbmhSUXJsYklCQnZDdXBzZkItLTJRclHSAacBQVVfeXFMUEs2NDI5MS1VTnVMZ3NaNHNMOWRLVGFCY2ZBSE9tdXFLT0FJVHBkQk5Ba3pURDVCanlXeWl3RFVqdzVWNGxLaGdNWGxNc0d1Y0F4anI0TEhybnpBYTF2WEh5bGJ5V3hFLUhLUXFZU0ZWclY2Z2pEdURxcS1RWmVzTll1U0FGQVc2SFJvLVU0YnhacUE0NWxta0xUcERvaWdNM0R1YzhrVU0?oc=5"
   },
   {
-   "key": "3a87dbf077",
+   "key": "15ae5d2f99",
    "eventId": "b36e78c4ec",
    "title": "Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
    "theatre": "sudan",
@@ -821,7 +915,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-26T13:48:13Z",
+   "first": "2026-12-26T14:39:02Z",
    "updated": "2026-12-27T08:23:42Z",
    "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border?traffic_source=rss"
   },
@@ -855,100 +949,6 @@
    "first": "2026-12-27T08:08:31Z",
    "updated": "2026-12-27T08:08:31Z",
    "url": "https://www.kurdistan24.net/en/story/963083/iran-and-iraq-set-their-sights-on-20-billion-in-trade"
-  },
-  {
-   "key": "dd6a6ce5c6",
-   "eventId": "dd6a6ce5c6",
-   "title": "UKMTO #272 · Attack · Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Official record"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T08:03:59Z",
-   "updated": "2026-12-27T08:03:59Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=174a65d5-7e11-4e9a-b70a-6ab2e6d81ca5"
-  },
-  {
-   "key": "cf11122996",
-   "eventId": "4e1595edf4",
-   "title": "Saudi-Led Coalition Downs Two Houthi Drones In The West",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "label": "Reported by 2 outlets, one origin"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T02:51:15Z",
-   "updated": "2026-12-27T07:57:12Z",
-   "url": "https://www.kurdistan24.net/en/story/963075/saudi-led-coalition-downs-two-houthi-drones-in-the-west"
-  },
-  {
-   "key": "a6306dd823",
-   "eventId": "a6306dd823",
-   "title": "Yemen condemns arrests of Iraqi resistance figures, warns against internal conflict",
-   "theatre": "redsea",
-   "tag": "Other",
-   "countries": [
-    "IL",
-    "IQ",
-    "IR",
-    "US",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T07:46:54Z",
-   "updated": "2026-12-27T07:46:54Z",
-   "url": "https://en.irna.ir/news/86360167/Yemen-condemns-arrests-of-Iraqi-resistance-figures-warns-against"
   }
  ]
 }
