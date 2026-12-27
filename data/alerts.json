@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-27T17:16:19Z",
+ "generated": "2026-12-27T17:31:16Z",
  "alerts": [
+  {
+   "key": "8ff0db353b",
+   "eventId": "8ff0db353b",
+   "title": "Report: Israeli strikes kill 11 Palestinians over past 24 hours in Gaza Strip",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T13:29:20Z",
+   "updated": "2026-12-27T17:28:16Z",
+   "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
+  },
   {
    "key": "934249cca7",
    "eventId": "934249cca7",
@@ -504,72 +537,6 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
-   "key": "f8760b85f2",
-   "eventId": "f8760b85f2",
-   "title": "Iraq detains 21K+ for violating residency laws in 2026",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T15:26:45Z",
-   "updated": "2026-12-27T15:26:45Z",
-   "url": "https://shafaq.com/en/society/Iraq-detains-21K-for-violating-residency-laws-in-2026"
-  },
-  {
-   "key": "05b52750fe",
-   "eventId": "05b52750fe",
-   "title": "Iran's Revolutionary Guards recruited Pakistanis to attack Jews in India, report says",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IN",
-    "IR",
-    "PK"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T15:19:25Z",
-   "updated": "2026-12-27T15:19:25Z",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fT1BweWQ5Y09xU3l0Ykg1ZHNnYUJuY1FWUmVnT3Y0dmotWC1EQ0dzNXpDM1J5aDRRMm1KcUY1UjlnSi03ekVlenB0Qms4cHhFME9oelJR?oc=5"
-  },
-  {
    "key": "22454344cf",
    "eventId": "716a246761",
    "title": "Iraq's Kataib Hezbollah claims responsibility for drone attack on Kuwait",
@@ -610,7 +577,7 @@
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
   },
   {
-   "key": "286f049776",
+   "key": "7c0bd0338b",
    "eventId": "855ffc7382",
    "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
@@ -626,25 +593,25 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Bloomberg",
-     "EnterpriseAM"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 4,
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 7,
     "provenance": true,
     "reactions": 9,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:58:37Z",
+   "first": "2026-12-26T15:10:09Z",
    "updated": "2026-12-27T15:13:20Z",
    "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
@@ -716,39 +683,6 @@
    "first": "2026-12-26T10:42:39Z",
    "updated": "2026-12-27T13:32:08Z",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSnRPc202YnlGVEIwRVVxanRTM1hFakk0YzZQWnI1MTZRMFZUN21OcVJSNjhuNXEtV0R2cXVmaVdiaEh0YWlzR2RBa2NpRVJIRVdERlk0Vm1rdkFSaVFYUkJzY1BHcWkxY3JiTjdxbG1pTmd5VWFsMXppSmhuTkU2X2hIX25yOWNqWFZaNGwxcnk5WjNxODh0S256S0Z5Tjd5UzVmUmd6ekZtcXlNaDlxY01oMl9lZWNncXZHeVRLTXJQSDBYZ2c?oc=5"
-  },
-  {
-   "key": "8ff0db353b",
-   "eventId": "8ff0db353b",
-   "title": "Report: Israeli strikes kill 11 Palestinians over past 24 hours in Gaza Strip",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T13:29:20Z",
-   "updated": "2026-12-27T13:29:20Z",
-   "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
   },
   {
    "key": "eaa6a074f8",
@@ -950,15 +884,14 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
   },
   {
-   "key": "0ece2a94dd",
-   "eventId": "6468179553",
-   "title": "Turkey tightened security around Hamas chief over fears of Israeli assassination attempt - report",
+   "key": "985c217861",
+   "eventId": "985c217861",
+   "title": "Turkey reportedly moves Hamas leader to secure site over assassination fears",
    "theatre": "levant",
-   "tag": "Conflict",
+   "tag": "Politics",
    "countries": [
     "PS",
-    "TR",
-    "IL"
+    "TR"
    ],
    "severity": 5,
    "evidence": {
@@ -969,7 +902,7 @@
     "confirmers": [
      "Haaretz"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
     "independentCount": 1,
     "provenance": true,
@@ -979,9 +912,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T07:04:20Z",
+   "first": "2026-12-27T10:06:33Z",
    "updated": "2026-12-27T10:06:33Z",
-   "url": "https://www.jpost.com/middle-east/article-919437"
+   "url": "https://www.haaretz.com/middle-east-news/2026-12-27/ty-article/turkey-reportedly-moves-hamas-leader-to-secure-site-over-assassination-fears/000001a2-b631-df19-ade3-f63d52790000"
   },
   {
    "key": "2864ac8ede",
@@ -1018,6 +951,73 @@
    "first": "2026-12-27T04:02:00Z",
    "updated": "2026-12-27T09:53:38Z",
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
+  },
+  {
+   "key": "4fe1915883",
+   "eventId": "4fe1915883",
+   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-27T09:41:08Z",
+   "updated": "2026-12-27T09:41:08Z",
+   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss"
+  },
+  {
+   "key": "a2ec984253",
+   "eventId": "2ddcb82ba5",
+   "title": "Tanker struck by unknown projectile off Saudi Arabia",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "SA",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab",
+     "Gulf Daily News (Bahrain)"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T08:51:00Z",
+   "updated": "2026-12-27T09:32:40Z",
+   "url": "https://www.newarab.com/news/tanker-struck-unknown-projectile-saudi-arabia"
   }
  ]
 }
