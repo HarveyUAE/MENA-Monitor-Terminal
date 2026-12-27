@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T15:01:10Z",
+ "generated": "2026-12-27T15:16:06Z",
  "alerts": [
   {
    "key": "cf11122996",
@@ -22,7 +22,7 @@
      "The National",
      "Gulf News"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 0,
     "speaker": "Coalition",
     "independentCount": 4,
@@ -33,8 +33,39 @@
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-27T02:51:15Z",
-   "updated": "2026-12-27T14:41:03Z",
+   "updated": "2026-12-27T15:12:21Z",
    "url": "https://english.aawsat.com/node/5357415"
+  },
+  {
+   "key": "e4221ce991",
+   "eventId": "e4221ce991",
+   "title": "3 Airstrikes Target Houthi Militia Positions East of Mount Saber in Yemen's Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T15:10:55Z",
+   "updated": "2026-12-27T15:10:55Z",
+   "url": "https://yemenonline.info/special-reports/15036"
   },
   {
    "key": "d5f43d353a",
@@ -419,106 +450,12 @@
     "provenance": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-27T13:11:22Z",
    "updated": "2026-12-27T13:11:22Z",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNOThPeGxocHB4a3l6czRudTgxNW9UN1NpTXJBWW9HREQ2MkxuTUwyRTJ0cURoRTdEY044Z2ktQWRteEwxd1poUGQ2M05FUW9yTWJEM3pKR0dYWHBvaEV2QkJmdVM2Z0pLbGtVaGI4MUtOVlhqOUZ2d2kxX21rMlJnNXhQOFF3SHZDTnl6Q0RwNDFLaWtjOWRYLXVVMWV6cG5XQWdsN1Znd3BDM2lSMVE3cmNzWFpDNWZYRE1qYnhVQnM3a0ozUEV1NExIYmhHZw?oc=5"
-  },
-  {
-   "key": "c02386f180",
-   "eventId": "c02386f180",
-   "title": "Iraq’s PM walks a ‘tightrope’ in escalating Kataib Hezbollah standoff",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T13:07:15Z",
-   "updated": "2026-12-27T13:07:15Z",
-   "url": "https://www.aljazeera.com/news/2026/12/27/iraqs-pm-walks-a-tightrope-in-escalating-kataib-hezbollah-standoff?traffic_source=rss"
-  },
-  {
-   "key": "3722675a38",
-   "eventId": "3722675a38",
-   "title": "Nuclear talks btw Iran, US have reached an impasse: Ulyanov",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR",
-    "RU",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T13:03:18Z",
-   "updated": "2026-12-27T13:03:18Z",
-   "url": "https://en.mehrnews.com/news/250402/Nuclear-talks-btw-Iran-US-have-reached-an-impasse-Ulyanov"
-  },
-  {
-   "key": "2bfa250152",
-   "eventId": "2bfa250152",
-   "title": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.66%",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Investing.com"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T13:02:20Z",
-   "updated": "2026-12-27T13:02:20Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOREVOd1pQSV9KekQtdVlLYkFFYlVmREcyd2hpY0h4d3Jnek1UZmthYTVfY28yajg1WVo3TXR0U1djSXZyRWxrRWpLaFFWWmhudlRhZ3dndVpQYlRIa1djVlo4U1NZSjQtUVpsSng5X1ZvY3FVb2pfc1NwRnBsSTd1Y19TNjdxT3hybDNBSEg5SXlrQ0lJVG5qakg0QlNxZ3VXUG50TDhJbURNdnhYc19MVWV3UV9YY1ByYmFWSjdNNUdlM0xzOWc?oc=5"
   },
   {
    "key": "e2f1990f80",
@@ -970,6 +907,70 @@
    "first": "2026-12-27T05:00:11Z",
    "updated": "2026-12-27T05:00:11Z",
    "url": "https://www.ft.com/content/ffeec70b-fe7a-4521-8ae0-766c4924646f"
+  },
+  {
+   "key": "474a3ee791",
+   "eventId": "1545a67704",
+   "title": "Israeli attacks on Gaza kill at least 11 Palestinians, including child",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T04:27:56Z",
+   "updated": "2026-12-27T04:54:53Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMjFkVkwzNGRrdW5RaEc2NG9IbEpEcjdBTzhRVE11dkpoRGZ0ZlpsdTdWRnRFZmtiR01TM1FkTHVubTRfWGlfQ1IzNUVxRnFCUWowSlc0MldzaEt2Zmszd2NBSC16WloxMW9GLXpUYWxWTm1uLVpPekRJdFJDb3lCSUNvSVd4eVlzbVhJUS03OEJ1LURHSkR3TWJJNzZYV092aFNGVVluNzlJOEJr0gGyAUFVX3lxTE1ELURpRGJQZjFRLVNwQTF6NVE2LTluNGxrWXNZQVFPXzRFa1Z5Y3VyQndpU0drNlhhdHRaVENhZ25sX1lwY0c2ZUZpVmhNUGstaElneUhiYW03WmM0ZnpmRUFWQWR5ZmpGWXkyOGc5ZjlTSlF5TnJ0UUk3OFBFRkFIXzYwTl9BNTJBWmpNc1hVN3dRR0IzTFBkVHdmUmY3YmhXN1BMZEZpMEZZTTFLd3A3alE?oc=5"
+  },
+  {
+   "key": "fd04f2ca8e",
+   "eventId": "fd04f2ca8e",
+   "title": "10 Palestinians Martyred in Gaza as Israel Threatens Renewed War",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T04:43:06Z",
+   "updated": "2026-12-27T04:43:06Z",
+   "url": "https://www.jordannews.jo/Section-20/Middle%20East/10-Palestinians-Martyred-in-Gaza-as-Israel-Threatens-Renewed-War-60497"
   }
  ]
 }
