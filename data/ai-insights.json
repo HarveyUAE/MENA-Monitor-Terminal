@@ -1,51 +1,51 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T06:30:43Z",
- "expiresAt": "2026-12-27T09:30:43Z",
+ "generatedAt": "2026-12-27T08:30:38Z",
+ "expiresAt": "2026-12-27T11:30:38Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Israeli unrest and Beirut road pause leave regional pressure in focus",
+   "headline": "Beirut air links and Gulf shipping face separate continuity tests",
    "what": {
-    "text": "On 27 Dec, The National reported 31 police injured in violent protests in Israel; Asharq said Hezbollah suspended the road blockade at Beirut airport.",
+    "text": "On 27 December, authorities told The Times of Israel Beirut flights would resume after Hezbollah’s airport protest ended; The National reported a tanker struck by an unknown projectile off Saudi Arabia.",
     "refs": [
-     1,
-     0
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If the Beirut pause holds, travel pressure may ease; if Israeli street unrest persists, domestic political bandwidth could remain strained.",
+    "text": "If the tanker report is confirmed and incidents persist, operators could reassess Gulf shipping plans even as Beirut air links normalize, making transport continuity a regional security concern.",
     "refs": [
-     0,
-     1
+     2,
+     0
     ]
    },
    "watch": {
-    "text": "Further Beirut airport access or flight-cancellation notices would test whether the road pause holds.",
+    "text": "Any UKMTO follow-up notice on the separate Strait of Hormuz attack, and any clarification of The National’s Saudi-coast report, would test whether maritime alerts continue across distinct corridors.",
     "refs": [
-     0,
+     1,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Sanaa power-plant claim and Hormuz spill reports put energy logistics in focus",
+   "headline": "Iraqi oil exports and Iran-Iraq trade plans offer separate indicators",
    "what": {
-    "text": "Arab Times reported the Houthis' claim that Saudi strikes hit a power plant in Sanaa; the Financial Times reported “catastrophic” oil spills from Hormuz attacks.",
+    "text": "On 27 December, Shafaq News reported Iraq’s oil exports to the US had climbed 7%; Mehr News said Iran and Iraq were targeting $20 billion in annual trade.",
     "refs": [
-     4,
-     3
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If the Sanaa damage is confirmed and Hormuz disruption continues, power supply and tanker operations could face added strain, with possible trade knock-on effects.",
+    "text": "If the bilateral trade target translates into realized commerce, cross-border logistics could become more consequential; the reported oil-export rise is a separate signal of changing trade flows.",
     "refs": [
      4,
      3
     ]
    },
    "watch": {
-    "text": "Any Sanaa power-plant operating update or further Hormuz spill or navigation notice would test the potential impact.",
+    "text": "Subsequent bilateral trade totals or an official implementation decision would test progress against the target; further Iraqi oil-export figures would test whether the reported increase persists.",
     "refs": [
      4,
      3
@@ -55,34 +55,34 @@
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5357266",
-   "title": "Hezbollah Suspends Beirut Airport Road Blockade after Senior Commander Killed",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-27T05:57:42Z"
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQX1poLW9UYjhmRm5fcDlIOS1jZVRKVFJaNlBhSzZkQUF2WGQ3S3dnUFp6VjBxejc4elBIRHNwTndqVngzNHMyRzZLbXNJNmRNMFVWc3FHbWJyMXQtU3BucHhfLW5JX1pleV9ZQk5GbDNTVjBlTklOc1E2aF9LNUNUZHl5UHRJY2Nvdm82QUFyYmtqMHpraFBsRU8yRnVxQ29nNWx5eGhNTllHUXR3cXdjdTBBX3N0c2dNMEJpSQ?oc=5",
+   "title": "Beirut flights to resume as Hezbollah airport protest ends, say authorities",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-27T08:10:57Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/31-police-injured-as-netanyahu-backed-protests-turn-violent-in-israel/",
-   "title": "31 police injured as Netanyahu-backed protests turn violent in Israel",
+   "url": "https://www.ukmto.org/recent-incidents?incident=174a65d5-7e11-4e9a-b70a-6ab2e6d81ca5",
+   "title": "UKMTO #272 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-27T08:03:59Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/live-iran-war-tanker-strikes-saudi-arabia/",
+   "title": "Middle East latest: Tanker struck by unknown projectile off Saudi Arabia",
    "publisher": "The National",
-   "publishedAt": "2026-12-27T05:55:47Z"
+   "publishedAt": "2026-12-27T08:02:17Z"
   },
   {
-   "url": "https://www.thenationalnews.com/travel/2026/12/27/beirut-airport-protests-at-least-53-flights-cancelled-amid-six-hour-shutdown/",
-   "title": "Beirut airport protests: At least 53 flights cancelled amid six-hour shutdown",
-   "publisher": "The National",
-   "publishedAt": "2026-12-27T05:19:42Z"
+   "url": "https://shafaq.com/en/Economy/Iraq-s-oil-exports-to-US-climb-7",
+   "title": "Iraq’s oil exports to US climb 7%",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-27T07:16:55Z"
   },
   {
-   "url": "https://www.ft.com/content/ffeec70b-fe7a-4521-8ae0-766c4924646f",
-   "title": "Hormuz attacks cause ‘catastrophic’ oil spills",
-   "publisher": "Financial Times",
-   "publishedAt": "2026-12-27T05:00:11Z"
-  },
-  {
-   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/",
-   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
-   "publisher": "Arab Times",
-   "publishedAt": "2026-12-27T04:02:00Z"
+   "url": "https://en.mehrnews.com/news/250387/Iran-Iraq-targeting-20b-annual-trade-turnover-Chairman",
+   "title": "Iran-Iraq targeting $20b annual trade turnover: Chairman",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-27T06:08:09Z"
   }
  ]
 }
