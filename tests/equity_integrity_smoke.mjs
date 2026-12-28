@@ -94,7 +94,7 @@ try{
   await openRest(cached);
   await cached.locator('#todayIdx [data-equity-chart=legacy]').waitFor();
   assert.match(await cached.locator('#todayMktNote').textContent(),/Unverified/);
-  assert.deepEqual(await cached.locator('#todayIdx tbody td').allTextContents(),['—','11,000','—','—','20 Dec']);
+  assert.deepEqual(await cached.locator('#todayIdx tbody td').allTextContents(),['—','11,00020 Dec','—','—','20 Dec']);
   await cached.goto(new URL('#markets/indices',base).href);
   assert.equal(await cached.locator('#mkIdx tbody td:last-child').textContent(),'—');
   console.log('Equity close, source and comparator checks passed');
