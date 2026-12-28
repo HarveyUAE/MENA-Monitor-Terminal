@@ -1,94 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T06:30:39Z",
- "expiresAt": "2026-12-28T09:30:39Z",
+ "generatedAt": "2026-12-28T08:30:40Z",
+ "expiresAt": "2026-12-28T11:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "US-Iran outreach coincides with renewed Saudi security claims",
+   "headline": "Sudan border tensions and strikes in Lebanon raise spillover concerns",
    "what": {
-    "text": "Mehr News quoted a Yemeni army spokesperson claiming strikes on Saudi targets; Kurdistan24 reported a US push for direct talks with Iran.",
+    "text": "In 28 Dec reporting, Africanews said Sudan declared Ethiopia an aggressor as thousands fled border clashes; Al Jazeera reported an Israeli strike interrupted a report in eastern Lebanon.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "why": {
-    "text": "If security incidents continue alongside diplomacy, they could complicate efforts to contain regional escalation.",
+    "text": "If both pressures persist, authorities could face greater demands to manage border security and limit displacement or further cross-border escalation.",
     "refs": [
      0,
-     2
+     1
     ]
    },
    "watch": {
-    "text": "A public Iranian response to US outreach and further coalition notices on drone activity would test whether diplomacy is gaining traction amid security incidents.",
+    "text": "Further displacement reporting from the Sudan-Ethiopia border and follow-up reporting on strikes in eastern Lebanon would test whether the pressures are widening.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz shipping risk keeps supply security in focus",
+   "headline": "Hormuz mine claims put shipping risk in focus",
    "what": {
-    "text": "Bloomberg reported oil edged lower with Hormuz flows and tanker attacks in focus; Gulf News reported oil eased and natural gas fell nearly 6%.",
+    "text": "IRNA claimed three tankers caught fire after striking mines east of the Strait of Hormuz; separately, Asharq Al-Awsat reported oil fell amid US-Iran direct-talk hopes.",
     "refs": [
-     4,
-     5
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If tanker risk keeps attention on Hormuz flows despite softer prices, Asian refiners could seek to bolster supply arrangements; Bloomberg reported they are in talks to do so.",
+    "text": "If the reported hazard is confirmed, shipping disruption could add pressure to freight and insurance costs and complicate the easing in oil prices reported by Asharq Al-Awsat.",
     "refs": [
      3,
      4
     ]
    },
    "watch": {
-    "text": "Further reporting on Hormuz flows and the status of Asian refiners’ supply talks would test whether shipping concerns are prompting supply changes.",
+    "text": "A further UKMTO notice on the Strait of Hormuz, if issued, would test whether the reported hazard is independently confirmed.",
     "refs": [
-     3,
-     4
+     2
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.mehrnews.com/news/250415/Yemeni-army-strike-Saudi-targets-in-retaliatory-attack",
-   "title": "Yemeni army strikes Saudi targets in retaliatory attack: Spox",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-28T06:12:06Z"
+   "url": "https://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes/",
+   "title": "Sudan declares Ethiopia an aggressor state as thousands flee border clashes",
+   "publisher": "Africanews",
+   "publishedAt": "2026-12-28T07:32:35Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5357592",
-   "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
+   "title": "Israeli air strike interrupts live report in eastern Lebanon",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-28T07:12:14Z"
+  },
+  {
+   "url": "https://www.ukmto.org/recent-incidents?incident=cfaff492-8a7e-4559-8617-21ec7ee783bf",
+   "title": "UKMTO #274 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-28T07:04:43Z"
+  },
+  {
+   "url": "https://en.irna.ir/news/86361166/Three-oil-tankers-catch-fire-after-striking-naval-mines-east",
+   "title": "Three oil tankers catch fire after striking naval mines east of Strait of Hormuz",
+   "publisher": "IRNA",
+   "publishedAt": "2026-12-28T06:50:13Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5357595",
+   "title": "Oil Falls as US Push for Direct Talks with Iran Reduces Middle East Tensions",
    "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-28T05:52:38Z"
-  },
-  {
-   "url": "https://www.kurdistan24.net/en/story/963299/us-seeks-direct-talks-with-iran-as-trump-warns-tehran-against-further-escalation",
-   "title": "US Seeks Direct Talks With Iran as Trump Warns Tehran Against Further Escalation",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-28T05:50:13Z"
-  },
-  {
-   "url": "https://www.bloomberg.com/news/articles/2026-12-28/asia-refiners-oil-supply-deals-2027-wti-brent-crude",
-   "title": "Asia Refiners in Talks to Bolster Oil-Supply Deals as 2027 Looms",
-   "publisher": "Bloomberg",
-   "publishedAt": "2026-12-28T05:36:29Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
-   "title": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
-   "publisher": "Bloomberg (via Google News)",
-   "publishedAt": "2026-12-28T05:31:00Z"
-  },
-  {
-   "url": "https://gulfnews.com/business/energy/oil-prices-ease-natural-gas-plunges-nearly-6-1.500797810",
-   "title": "Oil prices ease; natural gas plunges nearly 6%",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-28T03:57:55Z"
+   "publishedAt": "2026-12-28T06:08:09Z"
   }
  ]
 }
