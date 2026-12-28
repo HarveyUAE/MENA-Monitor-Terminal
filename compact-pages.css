@@ -47,7 +47,7 @@
   /* Markets, Indices and Commodities tabs: one line per instrument, dates in their own column */
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows th small { display: inline; margin-inline-start: 8px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows td small { display: inline-block; inline-size: 120px; margin: 0; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="commodities"] .market-rows td:nth-child(2) small { inline-size: 256px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="commodities"] .market-rows td:nth-child(3) small { inline-size: 256px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows tbody :is(th, td) { padding-block: 2px; }
 
   /* Daily brief: judgments and bullets in two columns, each a comfortable line length */

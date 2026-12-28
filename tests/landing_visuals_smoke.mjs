@@ -85,7 +85,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     // The deep dive folds under the theatre risk levels; open it as a reader would.
     await openPanel(page, 'theatres');
     if (!await page.locator('#dossierFold').evaluate(d => d.open)) await page.locator('#dossierFold > summary').click();
-    check(await page.locator('#tsSecondary [data-dive]').count() === 5 && await page.locator('#todayReportsShelf').isVisible(), `${name}: Deep Dives Studio, secondary theatres, reports shelf and fiscal breakevens sit on Today`);
+    check(await page.locator('#tsLights [data-dive]').count() === 11 && await page.locator('#todayReportsShelf').isVisible(), `${name}: Deep Dives Studio, all theatres, reports shelf and fiscal breakevens sit on Today`);
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
     await openPanel(page, 'indicators');
     check(await page.locator('#todayBreakevens').isVisible(), `${name}: fiscal breakevens sit with the indicators`);
@@ -149,9 +149,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(ST.brentLine.includes(obsValue.toFixed(2)), `${name}: Brent is among the key measures (${ST.brentLine})`);
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.heads.join('|') === 'What changed|Regional roundup', `${name}: headings (${ST.heads})`);
-    const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];
+    const strip = Object.keys(published);
     check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
-      `${name}: six theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
+      `${name}: eleven theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
     const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     // With a futures quote from the last four days the strip leads with it and keeps the last settlement beside it.
     const bz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;

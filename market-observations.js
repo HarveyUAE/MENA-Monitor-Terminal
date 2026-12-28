@@ -200,6 +200,19 @@
     "msx30":{"weekend":[5,6],"holidays":[],"close":"14:30","zone":"Etc/GMT-4","urls":{"Mubasher":["https://www.mubasher.info/markets/MSM/","https://english.mubasher.info/markets/MSM/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EMSX30/history/","https://finance.yahoo.com/quote/MSX30.OM/history/"]}},
     "bhb":{"weekend":[5,6],"holidays":["2026-12-16","2026-12-17"],"close":"13:30","zone":"Etc/GMT-3","urls":{"Mubasher":["https://www.mubasher.info/markets/BB/","https://english.mubasher.info/markets/BB/"],"Yahoo Finance":["https://finance.yahoo.com/quote/%5EBHSEASI/history/","https://finance.yahoo.com/quote/BAX.BH/history/"]}}
   };
+  // The last close before the war, checked on 28 Dec 2026 against the source named here (docs/market-verification.md).
+  const WFE="https://focus.world-exchanges.org/issue/may-2026/market-statistics";
+  const preWar={
+    tasi:["2026-02-26",10709.04,"Arab News","https://www.arabnews.com/finance/closing-bell-saudi-main-index-closes-in-red-at-10709-2634540"],
+    dfm:["2026-02-27",6503.5,"Dubai Financial Market","https://www.dfm.ae/the-exchange/statistics-reports/historical-data/dfmgi"],
+    fadgi:["2026-02-27",10453.88,"World Federation of Exchanges",WFE],
+    qe:["2026-02-26",11055.18,"Wasata","https://www.wasata.qa/wp-content/uploads/2026/03/QSE-Daily-Market-Update-26-February-2026.pdf"],
+    egx30:["2026-02-26",49212.83,"The Egyptian Exchange","https://www.egx.com.eg/get_pdf.aspx?ID=54278&Lang=ENG"],
+    msx30:["2026-02-26",7393.37,"Wasata","https://www.wasata.qa/wp-content/uploads/2026/03/QSE-Daily-Market-Update-26-February-2026.pdf"],
+    bhb:["2026-02-26",2060.72,"Bahrain Bourse","https://bahrainbourse.com/en/Publications/Bulletins/Monthly%20Bulletin/February%202026.pdf"],
+    kw_premier:["2026-02-24",9155.77,"Boursa Kuwait","https://www.boursakuwait.com.kw/data-api/client-services?RT=3533&L=E&TD=20260224"],
+    kw_all:["2026-02-24",8572.31,"Boursa Kuwait","https://www.boursakuwait.com.kw/data-api/client-services?RT=3533&L=E&TD=20260224"]
+  };
   function session(id,stamp){
     const v=venues[id];
     return !!v&&Number.isFinite(stamp)&&!v.weekend.includes(new Date(stamp).getUTCDay())&&
@@ -223,7 +236,7 @@
     const {id,date,value}=row,v=Object.hasOwn(venues,id)?venues[id]:null;
     const seen=new Set(),history=new Map();
     const validLevel=Number.isFinite(value)&&value>0&&dateStamp(date)<=now;
-    if(!v)return {archive:[],last:null,prev:null,base:null,validLevel};
+    if(!v)return {archive:[],last:null,prev:null,base:null,baseSource:null,baseUrl:null,validLevel};
     for(const point of Array.isArray(row.verifiedCloses)?row.verifiedCloses:[]){
       if(!Array.isArray(point))continue;
       const [d,n,provider,url]=point;
@@ -242,12 +255,12 @@
     const prior=priorSession(id,dateStamp(date));
     const previous=last&&row.previousDate===prior?match(prior,row.previousClose,"previous"):null;
     const prev=previous&&Math.abs(value/previous[1]-1)<=.15?previous:null;
-    const anchor=row.preWarAnchor;
-    const base=Array.isArray(anchor)&&anchor[0]===priorSession(id,dateStamp("2026-02-28"))&&Number.isFinite(anchor[1])&&anchor[1]>0&&
-      row.preWarSource==="Boursa Kuwait"&&id.startsWith("kw_")&&row.preWarUrl==="https://www.boursakuwait.com.kw/data-api/client-services?RT=3533&L=E&TD=20260224"?anchor:null;
+    // The desk's own figure must match the checked one, so a changed or mistyped baseline shows as missing.
+    const anchor=row.preWarAnchor,known=Object.hasOwn(preWar,id)?preWar[id]:null;
+    const base=known&&Array.isArray(anchor)&&anchor[0]===known[0]&&anchor[1]===known[1]&&known[0]===priorSession(id,dateStamp("2026-02-28"))?anchor:null;
     if(!last)history.delete(date);
     if(last&&!prev)history.delete(prior);
-    return {last,prev,base,archive:[...history.values()],validLevel};
+    return {last,prev,base,baseSource:base?known[2]:null,baseUrl:base?known[3]:null,archive:[...history.values()],validLevel};
   }
 
   root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,quoteStatus,shownStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};

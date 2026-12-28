@@ -27,6 +27,16 @@
 
   // Both the Today tape and Markets must resolve the same futures contract.
   window.menaFuturesUrl=(symbol,q)=>"https://finance.yahoo.com/quote/"+encodeURIComponent(q?.symbol||symbol+"=F")+"/";
+  /* One table for every group on Today: before the war, now, and the move between them. All bars share a zero and a scale. */
+  window.menaPriceTable=(first,rows,empty,caption="")=>{
+    const scale=Math.max(0.01,...rows.map(r=>Math.abs(r.move||0)));
+    const move=r=>r.move==null?'<span class="mute">—</span>':`<i class="mk-bar" aria-hidden="true" data-side="${r.move<0?"loss":"gain"}"${r.neutral?" data-neutral":""} style="--move:${(50*Math.abs(r.move)/scale).toFixed(1)}%"></i><span class="t-data ${r.neutral?"":r.move<0?"pct-neg":r.move>0?"pct-pos":""}">${r.move>0?"+":r.move<0?"−":""}${r.rate?Math.abs(Math.round(r.move))+" bp":Math.abs(r.move).toFixed(1)+"%"}</span>`;
+    const badge=r=>r.age?`<span class="age-badge">${r.age}</span> `:"";
+    return (caption?`<caption class="watch-sr">${caption}</caption>`:"")+`<thead><tr><th scope="col">${first}</th><th scope="col" class="num">Before the war</th><th scope="col" class="num">Latest</th><th scope="col" class="num">Since the war</th><th scope="col" class="num mk-wide">1D</th><th scope="col" class="num mk-wide">Date</th></tr></thead><tbody>`+
+      (rows.length?rows.map(r=>`<tr><th scope="row">${r.name}</th><td class="num mk-before" title="${r.beforeTitle||""}">${r.before?`${r.before}<span class="watch-sr"> on ${r.beforeTitle}</span>`:'<span class="mute">—</span>'}</td><td class="num mk-now">${r.now}<small class="mk-narrow">${badge(r)}${r.date}</small></td><td class="num mk-move">${move(r)}</td><td class="num mk-wide" title="${r.dayTitle||""}">${r.day||'<span class="mute">—</span>'}</td><td class="num mk-wide">${badge(r)}${r.date}</td></tr>`).join(""):`<tr><td class="empty" colspan="6">${empty}</td></tr>`)+"</tbody>";
+  };
+  // The reading that speaks for each group on its button, so a reader sees what is inside before opening it.
+  const leads={energy:["brent","Brent"],food:["wheat","Wheat"],softs:["cocoa","Cocoa"],metals:["gold","Gold"],fertiliser:["urea","Urea"],rates:["fed-upper","Fed rate"],fx:["egp","EGP per $"]};
   window.startMenaCommodities=({getJson,esc,link,chart})=>{
     const tbody=document.getElementById("commodityRows");
     const filter=document.getElementById("commodityFilter");
@@ -61,12 +71,20 @@
     const pendingTile=symbol=>`<a class="futures-pending" aria-disabled="true"><b>${contracts[symbol]} <small>${contractUnit[symbol]}</small></b>
         <span class="num">— <strong>&nbsp;</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true"></svg>
+        <small class="futures-war">&nbsp;</small>
         <small>Loading quote…</small></a>`;
     /* The board draws at once with placeholder tiles of the same shape, so the quotes fill space that is already held and the cards below never jump. */
     const drawBoard=(pending=false)=>{
       board.innerHTML='<div class="ch"><h2>Delayed futures</h2><small>Yahoo Finance · session change · 24h trend</small></div><div class="futures-strip"'+(pending?' aria-busy="true"':'')+'>'+Object.keys(contracts).map(symbol=>pending?pendingTile(symbol):quoteTile(symbol)).join("")+'</div>'+context;
     };
     drawBoard(true);
+    // Before the war beside the live price, from the same series the table below uses.
+    function preWarLine(symbol,price) {
+      const base=rows.find(row=>row.quote===symbol),was=base&&baseline(base);
+      if(!was)return '<small class="futures-war">&nbsp;</small>';
+      const move=(price/was[1]-1)*100;
+      return `<small class="futures-war">${was[1].toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})} before the war, <b data-direction="${move>0?"up":"down"}">${move>0?"+":"−"}${Math.abs(move).toFixed(1)}%</b></small>`;
+    }
     function quoteTile(symbol) {
       const q=quotes[symbol];
       const url=window.menaFuturesUrl(symbol,q);
@@ -83,6 +101,7 @@
         <b>${name} <small>${contractUnit[symbol]}</small></b>
         <span class="num">${q.price.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})} <strong>${move}</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true">${delayed?"":`<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6"/>`}</svg>
+        ${preWarLine(symbol,q.price)}
         <small>${delayed?`<span class="age-badge">${MenaObservations.shownStatus(delayed)}</span> · `:""}${q.contract?esc(MenaObservations.contractLabel(q))+" · ":""}${esc(dubai(q.at))}</small></a>`;
     }
     /* A row with a live contract ends on its delayed quote. The settled history stays separate for event studies, which
@@ -133,7 +152,7 @@
           loadedAt=rows.length?Date.now():0;
         } else rows=rows.map(row=>({...row,status:"retained"}));
         return rows;
-      }).finally(()=>{loading=null;render()});
+      }).finally(()=>{loading=null;if(Object.keys(quotes).length)drawBoard();render()});
       return loading;
     }
     const date=(day,row)=>shortDate(day,row.monthly);
@@ -164,32 +183,34 @@
       basisNote.textContent=MenaObservations.periodNote(period.value,"reading")+
         (period.value==="war"?" Monthly averages compare with January 2026.":["1","7"].includes(period.value)?" Monthly averages have no change this short.":"")+
         " Interest rates move in basis points (bp).";
-      tbody.closest("table").tHead.rows[0].cells[2].textContent=period.value==="war"?"vs pre-war":selected+" change";
+      tbody.closest("table").tHead.rows[0].cells[3].textContent=period.value==="war"?"vs pre-war":selected+" change";
       // The Markets table is drawn when that page is open; Today has its own short list.
       if(!window.menaLater?.("markets",render))renderRows(tbody,keys,period.value);
-      if(todayAsset.value)renderRows(todayPrices,groups[todayAsset.value]);
+      renderToday();
       if(!study.closest("[hidden]"))renderStudy();
     }
     function renderRows(target,keys,selectedPeriod="war") {
       const now=new Date();
       const list=keys.map(id=>rows.find(row=>row.id===id) || (softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
       const html=list.length?list.map(row=>{
-        if(!row.points.length)return `<tr><th scope="row">${esc(row.name)}</th><td colspan="2" class="mute">Unavailable</td></tr>`;
+        if(!row.points.length)return `<tr><th scope="row">${esc(row.name)}</th><td colspan="3" class="mute">Unavailable</td></tr>`;
         const last=row.points.at(-1);
         // Rates move in basis points; a percent change of a rate would mislead.
         const age=ageLabel(row,last,now);
         // A rolling change from an old reading misleads; a change from the fixed pre-war date stays true when dated.
-        const result=row.status==="retained"||age&&selectedPeriod!=="war"?null:comparison({...row,prewar:baseline(row)},selectedPeriod);
+        const was=baseline(row);
+        const result=selectedPeriod!=="war"&&(row.status==="retained"||age)?null:comparison({...row,prewar:was},selectedPeriod);
         const session=!age&&selectedPeriod==="1"&&Number.isFinite(row.live?.change)?row.live.change:null;
         const change=session??(result?(row.rate?Math.round(result.change):result.change):null);
         const value=change===null?"—":(change>0?"+":"")+(row.rate?change+" bp":change.toFixed(1)+"%");
         return `<tr><th scope="row"><button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>
           <small>${esc(row.unit)}${row.live?.contract?", "+esc(MenaObservations.contractLabel(row.live)):row.sources[last[0]]?", "+esc(row.sources[last[0]].contract):""} · ${link(row.live?window.menaFuturesUrl(row.quote,row.live):row.sources[last[0]]?.url || row.sourceUrl || row.url,row.sourceLabel==="World Bank Pink Sheet"?"World Bank":row.sourceLabel || row.source || "Source unavailable")}</small></th>
+          <td class="num">${was?`${format.format(was[1])}<small>${esc(date(was[0],row))}</small>`:'<span class="mute">—</span>'}</td>
           <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])}
           <small><span class="basis">${esc(liveBasis(row))}<span class="sep"> · </span></span>${row.live?dubai(row.live.at):esc(date(last[0],row))}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
-          <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
+          <td class="num" data-direction="${change===null||row.rate||groups.fx.includes(row.id)?"":change>0?"up":change<0?"down":""}">${value}
           ${session!==null?"<small>on the session</small>":result?`<small>vs ${esc(date(result.base[0],row))}</small>`:`<small>${row.labels?.[last[0]]?"Latest is an estimate":age?"Latest is old":row.monthly&&["1","7"].includes(selectedPeriod)?"Monthly data":"No earlier reading"}</small>`}</td></tr>`;
-      }).join(""):'<tr><td colspan="3" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
+      }).join(""):'<tr><td colspan="4" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(target.innerHTML!==html)target.innerHTML=html;
     }
     const oilSeries=()=>rows.filter(row=>comparisons.compare.includes(row.id)).map(row=>({...row,points:row.settled}));
@@ -266,16 +287,51 @@
     // Both views use the same observation dates, price bases and chart drawer.
     const todayAsset=document.getElementById("todayAsset");
     const todayPrices=document.getElementById("todayPrices");
-    for(const key of Object.keys(groups))todayAsset.add(new Option(categories[key],key));
-    todayAsset.addEventListener("change",async()=>{
-      const key=todayAsset.value;
-      document.getElementById("todayMktNote").hidden=!!key;
+    let group="";const previews={};
+    todayAsset.innerHTML=["",...Object.keys(groups)].map(key=>`<button type="button" data-group="${key}" aria-pressed="${!key}"><b>${key?esc(categories[key]):"Gulf &amp; Egypt stocks"}</b><small>&nbsp;</small></button>`).join("");
+    function preview(key,text) {
+      if(previews[key]===text)return;
+      previews[key]=text;todayAsset.querySelector(`[data-group="${key}"] small`).textContent=text||"\u00a0";
+    }
+    /* Today's short list: the same readings and baselines as the Markets table, one line each. */
+    function renderToday() {
+      if(!rows.length&&!loadedAt&&!group)return;
+      const now=new Date(),change=row=>row?.points.length?comparison({...row,prewar:baseline(row)},"war")?.change??null:null;
+      const shortDay=row=>new Intl.DateTimeFormat("en-GB",{day:row.monthly?undefined:"numeric",month:"short",timeZone:"UTC"}).format(new Date(row.points.at(-1)[0]+"T00:00:00Z")).replace(" ","\u00a0");
+      const words=(row,move)=>move==null?"":(move>0?"+":move<0?"−":"")+(row.rate?Math.abs(Math.round(move))+" bp":Math.abs(move).toFixed(1)+"%");
+      for(const [key,[id,name]] of Object.entries(leads)){
+        const row=rows.find(r=>r.id===id),move=change(row);
+        preview(key,move==null?"":name+" "+words(row,move)+(!row.live&&ageLabel(row,row.points.at(-1),now)?" to "+shortDay(row):""));
+      }
+      if(!group)return;
+      const html=window.menaPriceTable("Benchmark",groups[group].map(id=>rows.find(row=>row.id===id)).filter(row=>row?.points.length).map(row=>{
+        const last=row.points.at(-1),was=baseline(row),age=ageLabel(row,last,now),estimate=row.labels?.[last[0]];
+        const neutral=row.rate||groups.fx.includes(row.id);
+        const session=age||row.monthly?null:row.live&&Number.isFinite(row.live.change)?row.live.change:comparison(row,"1")?.change??null;
+        return {name:`<button type="button" class="market-name" data-commodity-chart="${row.id}" title="${esc(row.sourceLabel||row.source||"")}">${esc(row.name)}</button> <small>${esc(row.unit)}</small>`,
+          before:was?format.format(was[1]):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
+          now:estimate?esc(estimate):format.format(last[1]),move:change(row),rate:row.rate,
+          day:session==null?"":`<span class="${neutral?"":session<0?"pct-neg":session>0?"pct-pos":""}">${session>0?"+":session<0?"−":""}${row.rate?Math.abs(Math.round(session))+" bp":Math.abs(session).toFixed(2)+"%"}</span>`,
+          age,neutral,date:shortDay(row)+(estimate?" est.":"")};
+      }),'Prices unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button>',`${esc(categories[group])}: price before the war, latest price and the change between them`);
+      if(todayPrices.dataset.html!==html){
+        const held=todayPrices.contains(document.activeElement)?document.activeElement.dataset.commodityChart:null;
+        todayPrices.innerHTML=html;todayPrices.dataset.html=html;
+        if(held)todayPrices.querySelector(`[data-commodity-chart="${held}"]`)?.focus({preventScroll:true});
+      }
+    }
+    todayAsset.addEventListener("click",async event=>{
+      const button=event.target.closest("[data-group]");
+      if(!button)return;
+      const key=group=button.dataset.group;
+      for(const other of todayAsset.children)other.setAttribute("aria-pressed",String(other===button));
+      document.getElementById("todayMktNote").hidden=!!key;document.getElementById("gulfHours").hidden=!!key;
       document.getElementById("todayIdx").hidden=!!key;
       document.getElementById("todayBenchmarks").hidden=!key;
       document.getElementById("todayMarketLink").href=key?"#markets/commodities":"#markets/indices";
-      if(!key)return;
+      if(!key){document.getElementById("todayMktSaid").textContent="Gulf and Egypt stocks shown";return}
       await load();
-      if(todayAsset.value===key)renderRows(todayPrices,groups[key]);
+      if(group===key){renderToday();document.getElementById("todayMktSaid").textContent=categories[key]+" prices shown"}
     });
     async function onPriceClick(event){
       const button=event.target.closest("[data-commodity-chart],[data-commodity-retry]");
@@ -289,7 +345,7 @@
     document.addEventListener("mena:view",enter);
     enter();
     return {
-      applyQuotes,
+      applyQuotes,preview,
       async open(id,opts) {await load();show(id,undefined,undefined,opts?.mark);},
       async latest(id) {
         await load();

@@ -181,7 +181,6 @@ html.term #todayStrip.hub-dive-studio { padding: 0; display: block; border-color
 .hub-studio-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hub-studio-actions a.more { font: 500 12px/1.35 var(--font-reading); color: var(--data); text-decoration: none; }
 .hub-studio-actions a.more:hover { text-decoration: underline; }
-html.term #divePick.hub-dive-select { min-height: 28px; max-width: 235px; font: 500 12px/1.2 var(--font-reading); }
 
 html.term #todayStrip #tsLights {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -198,33 +197,6 @@ html.term #todayStrip #tsLights [aria-pressed="true"] {
 }
 .th-att-spark { grid-column: 1 / -1; width: 100%; height: 16px; display: block; margin-top: auto; align-self: end; }
 
-.hub-sec-bar { padding: 2px 12px 8px; border-bottom: 1px solid var(--line); }
-.hub-sec-toggle {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 28px;
-  padding: 2px 4px; border: 0; background: transparent; color: var(--data);
-  font: 600 12px/1.2 var(--font-reading); cursor: pointer;
-}
-.hub-sec-toggle:hover { text-decoration: underline; }
-.hub-sec-lights {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-  padding: 4px 0 4px;
-}
-.hub-sec-lights[hidden] { display: none !important; }
-.th-sec-pill {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 28px;
-  padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line);
-  background: var(--panel2); color: var(--ink); font: 500 12px/1.2 var(--font-reading); cursor: pointer;
-}
-.th-sec-pill:hover { border-color: var(--data); }
-.th-sec-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--data) 14%, var(--panel)); border-color: var(--data); font-weight: 600; }
-.th-sec-lv {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 18px; height: 18px; border-radius: 4px;
-  font: 600 11px/1 var(--font-data); background: var(--line); color: var(--ink);
-}
-.th-sec-lv[data-lv="5"] { background: var(--lv5); color: var(--lv5-ink, #fff); }
-.th-sec-lv[data-lv="4"] { background: var(--lv4); color: var(--lv4-ink, #fff); }
-.th-sec-lv[data-lv="3"] { background: var(--lv3); color: var(--lv3-ink, #111); }
 
 /* In-place 5-tab Theatre Dossier Stage */
 #diveDetail { display: block; width: 100%; }

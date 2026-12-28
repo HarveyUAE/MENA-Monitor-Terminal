@@ -403,7 +403,7 @@
       const word = s => (s ? s[0].toUpperCase() + s.slice(1) : "");
       add({
         type: "choke", key: `choke:${id}`, severity: worse === false ? 2 : ci >= 2 ? 5 : 4,
-        title: `${name} status`, label: name, before: before === "earlier" ? "" : word(before), after: word(c.ladder || c.status),
+        title: `${name} status`, label: name, before: before === "earlier" ? "" : word(before), after: word(c.ladder),
         dir: worse == null ? "neutral" : worse ? "worse" : "better", href: "#exposure?route="+id,
         at: ts(c.since) || ts(c.assessedAt), prov: { kind: "automated", asOf: c.assessedAt }, choke: id, tag: name,
       });

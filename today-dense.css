@@ -237,7 +237,6 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
 .dive-row,#diveDetail,#diveDetail nav {display:flex;align-items:center;gap:6px 12px}
 .dive-row {width:100%;padding:8px 8px;border-top:1px solid var(--line);font:14px/1.35 var(--font-reading)}
 .dive-row label {font-weight:600;white-space:nowrap}
-#divePick {color:var(--ink);background:var(--panel2);padding:4px;border:1px solid var(--line);max-width:175px;font:inherit}
 #diveDetail {flex:1;justify-content:space-between}
 #diveDetail small {color:var(--mute);margin-left:6px;font-size:12px}
 #diveDetail p {margin:2px 0 0}
@@ -254,7 +253,6 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
   html.term #todayStrip #tsLights {grid-template-columns:repeat(3,minmax(0,1fr))}
   .dive-row {flex-wrap:wrap}
   #diveDetail {flex-basis:100%}
-  #divePick {max-width:70%;min-height:36px}
   #todayFirst .today-tv .tv-body {padding-inline:2px}
   #diveDetail nav a {min-height:40px}
 }
@@ -262,15 +260,6 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
   html.term #todayStrip #tsLights {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-#todayAsset {font:600 14px var(--font-reading);min-width:0;max-width:65%;padding:2px 4px}
-#todayBenchmarks {max-height:260px;overflow:auto}
-#todayBenchmarks .market-rows {width:100%;table-layout:fixed;font-size:12px}
-#todayBenchmarks .market-rows :is(th,td) {padding:4px;white-space:normal;overflow-wrap:anywhere}
-#todayBenchmarks .market-rows th:first-child {width:37%;text-align:left}
-#todayBenchmarks .market-rows th:last-child {width:24%}
-#todayBenchmarks small {display:block;font-size:11px;color:var(--mute)}
-#todayBenchmarks .age-badge {color:var(--amber)}
-#todayBenchmarks .market-name {text-align:left;white-space:normal;min-height:28px}
 
 /* Reserve the loading space before the date, risk steps and closes arrive. */
 @media(min-width:1200px){

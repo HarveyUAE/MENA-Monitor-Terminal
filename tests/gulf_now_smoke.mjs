@@ -39,7 +39,9 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   const {page, done} = await open();
   const head = await page.locator("#gnHead").innerText(), points = col("snapshot", "latest").chokepoints;
   const fresh = id => now - Date.parse(points[id].assessedAt) < 36 * 36e5;
-  if (fresh("hormuz") && !/open|recovering/.test(points.hormuz.status)) ok(head.includes("Hormuz is " + points.hormuz.status), "the headline states the published status: " + head);
+  const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"};
+  if (fresh("hormuz") && points.hormuz.ladder !== "Open") ok(head.includes("Hormuz is " + says[points.hormuz.ladder]), "the headline states the published status: " + head);
+  for (const id of ["hormuz", "babelmandeb", "suez"]) if (fresh(id)) ok((await page.locator(`#gnFlow [data-pick="${id}"]`).innerText()).includes(points[id].ladder), `${id}: the same status word as Shipping`);
   if (week.size) ok(head.includes(`${week.size} ship ${week.size === 1 ? "attack" : "attacks"} reported by UKMTO in seven days`), `it counts ${week.size} attacks, one per UKMTO notice`);
   const marks = await page.locator("#gnMap .ship").evaluateAll(els => els.map(el => el.dataset.hover.slice(4)).sort());
   assert.deepEqual(marks, [...week.keys()].filter(n => places.has(n)).sort()); ok(true, `only the ${marks.length} attacks with a published position are drawn`);

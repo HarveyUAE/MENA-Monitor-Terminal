@@ -178,3 +178,54 @@ html.term #mainc#mainc .gn .gn-map .tl-live { border: 1px solid var(--line); bac
 @media (max-width: 839px) {
   #gnPorts { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 0 16px; } #gnPorts > div + div { margin-top: 0; } #gnPorts > :is(p, .empty) { grid-column: 1 / -1; } html.term #mainc#mainc#mainc .gn #gnPorts h3 { margin-top: 0; min-block-size: 34px; } html.term #mainc#mainc .gn .gn-lanes button { grid-template-columns: 1fr auto; gap: 4px 8px; align-content: center; } .gn-lanes button > i { grid-area: 2 / 1 / auto / -1; }
 }
+
+/* Market prices on Today: every group in view with its lead reading, then one table with the pre-war price beside today's. */
+html.term #mainc#mainc#mainc .mk-groups { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+html.term #mainc#mainc#mainc .mk-groups button { display: grid; align-content: center; gap: 2px; min-block-size: 48px; padding: 4px 8px; text-align: start; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+html.term #mainc#mainc#mainc .mk-groups b { font: 600 var(--fs-sm)/1.2 var(--font-reading); }
+html.term #mainc#mainc#mainc .mk-groups small { font: 400 var(--fs-sm)/1.2 var(--font-reading); color: var(--mute); font-variant-numeric: tabular-nums; }
+html.term #mainc#mainc#mainc .mk-groups button:hover { background: var(--panel2); }
+html.term #mainc#mainc#mainc .mk-groups [aria-pressed="true"] { border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent); }
+html.term #mainc#mainc#mainc #todayMkt table { table-layout: fixed; inline-size: 100%; }
+html.term #mainc#mainc#mainc #todayMkt :is(th, td) { padding: 4px 8px; font-size: 14px; vertical-align: middle; white-space: normal; }
+html.term #mainc#mainc#mainc #todayMkt thead th { font-size: var(--fs-sm); white-space: normal; }
+html.term #mainc#mainc#mainc #todayMkt thead th:first-child { inline-size: 26%; }
+html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 26%; }
+html.term #mainc#mainc#mainc #todayMkt tbody th small { text-transform: none; letter-spacing: 0; color: var(--mute); font: 400 var(--fs-sm)/1.2 var(--font-reading); }
+html.term #mainc#mainc#mainc #todayMkt .mk-before { color: var(--mute); }
+html.term #mainc#mainc#mainc #todayMkt .mk-now { font-weight: 600; }
+html.term #mainc#mainc#mainc #todayMkt .mk-move { position: static; padding-inline-start: 8px; }
+.mk-move > span { display: inline-block; min-inline-size: 72px; }
+.mk-bar { display: inline-block; position: relative; inline-size: calc(100% - 88px); block-size: 10px; margin-inline-end: 8px; vertical-align: middle; background: linear-gradient(to right, transparent calc(50% - .5px), var(--mute) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.mk-bar::after { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 50%; inline-size: var(--move); background: var(--good); }
+.mk-bar[data-side="loss"]::after { inset-inline: auto 50%; background: var(--bad); }
+html.term #mainc#mainc#mainc .mk-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--mute); }
+html.term #mainc#mainc#mainc #todayMkt #todayMktNote { display: inline; } html.term #mainc#mainc#mainc #todayMkt [hidden] { display: none; }
+@media (max-width: 1199px) { html.term #mainc#mainc#mainc .mk-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  html.term #mainc#mainc#mainc .mk-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.term #mainc#mainc#mainc #todayMkt .mk-wide, .mk-bar { display: none; }
+  html.term #mainc#mainc#mainc #todayMkt :is(th, td) { padding: 6px 4px; } html.term #mainc#mainc#mainc #todayMkt tbody td { font-size: var(--fs-sm); }
+  html.term #mainc#mainc#mainc #todayMkt thead th:first-child { inline-size: 32%; } html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 22%; }
+  html.term #mainc#mainc#mainc #todayMkt tbody th small { display: block; } .mk-move > span { min-inline-size: 0; }
+}
+html.term #mainc#mainc#mainc #todayMkt .market-name { white-space: normal; text-align: start; overflow-wrap: anywhere; }
+.mk-bar[data-neutral]::after { background: var(--data); } .mk-narrow { display: none; }
+html.term #mainc#mainc#mainc #todayMkt .age-badge { display: inline-block; padding: 0; background: none; color: var(--amber); font: 500 var(--fs-xs)/1.2 var(--font-reading); white-space: nowrap; }
+@media (max-width: 599px) { html.term #mainc#mainc#mainc #todayMkt .mk-narrow { display: block; color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); } }
+/* Markets: the pre-war price has its own column. */
+html.term #mainc#mainc#mainc .market-rows thead th:first-child { inline-size: 32%; }
+html.term #mainc#mainc#mainc .market-rows thead th:nth-child(2) { inline-size: 18%; }
+html.term #mainc#mainc#mainc .market-rows thead th:last-child { inline-size: 20%; }
+html.term #mainc#mainc#mainc .market-rows td:nth-child(2):not([colspan]) { color: var(--mute); }
+@media (max-width: 599px) {
+  html.term #mainc#mainc#mainc .market-rows thead th { white-space: normal; letter-spacing: 0; padding-inline: 4px; }
+  html.term #mainc#mainc#mainc .market-rows thead th:first-child { inline-size: 30%; } html.term #mainc#mainc#mainc .market-rows thead th:nth-child(2) { inline-size: 21%; } html.term #mainc#mainc#mainc .market-rows thead th:last-child { inline-size: 22%; }
+  html.term #mainc#mainc#mainc .market-rows tbody td { font-size: var(--fs-sm); padding-inline: 4px; } html.term #mainc#mainc#mainc .market-rows tbody td .t-data { font-size: inherit; }
+}
+.futures-war [data-direction="up"] { color: var(--good); } .futures-war [data-direction="down"] { color: var(--bad); }
+/* Theatre risk: all theatres in view, worst first. */
+@media (min-width: 1200px) { html.term #mainc#mainc#mainc #todayStrip #tsLights { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { display: block; align-self: center; padding: 4px 8px; color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); }
+@media (min-width: 600px) and (max-width: 1199px) { html.term #mainc#mainc#mainc #todayStrip #tsLights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 599px) { html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { grid-column: 1 / -1; } }

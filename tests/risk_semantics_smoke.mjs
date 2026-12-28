@@ -61,7 +61,7 @@ try{
     });
     for(const id of ["redsea","hormuz"])
       assert.match(await page.locator(`#gnChanges [data-event-id="x-${id}"] .gn-tags`).innerText(),/Serious/);
-    assert.match(await page.locator("#tsLights").textContent(),/4 → 5 · Changed in the last 24h/);
+    assert.match(await page.locator("#tsLights").textContent(),/Active conflict, up from 4 on \d+ [A-Z][a-z]+/);
     await page.goto(new URL("#theatres",base).href);
     const row=page.locator("#thGrid [data-th=gulf]");
     assert.match(await row.innerText(),/Since /);
