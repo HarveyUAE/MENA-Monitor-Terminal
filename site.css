@@ -7306,16 +7306,6 @@ html.term #mainc#mainc#mainc .tl-tv .tv-body { display: grid; gap: 8px; padding:
 html.term #mainc#mainc#mainc .tl-tv .tv-quick { display: flex; gap: 4px; padding: 0 8px; }
 html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { flex: 1; min-inline-size: 0; min-block-size: 32px; padding: 0 4px; }
 #mapTvClose { position: absolute; z-index: 1; inset: 6px 8px auto auto; min-block-size: 32px; }
-html.term #mainc#mainc .tl-measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; margin: 24px 0 0; padding: 0; min-block-size: 116px; border-block: 1px solid var(--line); }
-html.term #mainc#mainc .tl-measure { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px 0; border: 0; background: none; color: var(--ink); font: 400 var(--fs-md)/var(--lh-snug) var(--font-reading); text-align: start; text-decoration: none; cursor: pointer; }
-.tl-measure > b { font-size: var(--fs-2xl); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
-html.term #mainc#mainc .tl-measure .t-data { font: inherit; }
-.tl-measure > small { margin-block-start: auto; color: var(--mute); font-size: var(--fs-sm); }
-.tl-measure > i { display: block; inline-size: 100%; block-size: 4px; margin-block: 6px; border-radius: 2px; background: var(--line); }
-.tl-measure > i > i { display: block; block-size: 4px; border-radius: 2px; background: var(--amber); }
-.tl-measure:is(:hover, :focus-visible) > span:first-child { text-decoration: underline; }
-.tl-measure [data-move="1"] { color: var(--good); } .tl-measure [data-move="-1"] { color: var(--bad); }
-html.term #mainc#mainc .tl-note { margin: 8px 0 0; min-block-size: 16px; color: var(--mute); font-size: var(--fs-sm); }
 html.term #mainc#mainc#mainc .tl-rest { margin: 32px 0 24px; padding: 0; border-block: 1px solid var(--line); }
 .tl-rest > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-block-size: 56px; padding: 8px 0; cursor: pointer; list-style: none; color: var(--mute); font-size: var(--fs-md); }
 .tl-rest > summary::-webkit-details-marker { display: none; }
@@ -7337,7 +7327,6 @@ html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: blo
   html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { min-block-size: 44px; }
   .tl-rest > summary { grid-template-columns: minmax(0, 1fr) auto; }
   .tl-rest > summary > span { grid-area: 2 / 1; } .tl-rest > summary::after { grid-area: 1 / 2 / span 2; }
-  html.term #mainc#mainc .tl-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 html.term #mainc#mainc .gn { display: grid; gap: 8px; padding: 8px 0; font: 400 var(--fs-sm)/1.35 var(--font-reading); color: var(--ink); }
 html.term #mainc#mainc#mainc .gn :is(h1, h2, h3, p, ul, table) { margin: 0; padding: 0; list-style: none; } .gn small { color: var(--mute); font-size: var(--fs-sm); } .gn b { font-weight: 600; } .gn > *, .gn-right > * { min-inline-size: 0; }
@@ -7485,3 +7474,7 @@ html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { display: block; ali
 html.term #mainc#mainc .gn .gn-bars b span { font: 400 var(--fs-sm)/1 var(--font-reading); color: var(--mute); } html.term #mainc#mainc .gn .gn-bars button { align-content: start; } .gn-big > .gn-level { display: grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 8px; } .gn-level[hidden] { display: none; }
 @media (min-width: 1200px) { html.term #mainc#mainc#mainc #todayStrip #tsLights [data-dive] { grid-template-rows: auto auto auto; } }
 html.term #mainc#mainc#mainc #todayStrip #tsLights [data-dive] small { white-space: normal; }
+.gn-beyond { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--fs-sm); } .gn-beyond:empty { display: none; }
+html.term #mainc#mainc .gn .gn-beyond a { display: inline-flex; align-items: center; gap: 6px; min-block-size: 24px; color: var(--ink); } .gn-beyond b { min-inline-size: 18px; padding: 2px 4px; border-radius: 4px; text-align: center; font: 600 var(--fs-xs)/1.2 var(--font-reading); }
+html.term #mainc#mainc .gn .gn-days button { flex-direction: column; align-items: center; justify-content: end; padding-block-end: 4px; } html.term #mainc#mainc .gn .gn-days b { font: 400 var(--fs-xs)/1.2 var(--font-reading); font-variant-numeric: tabular-nums; } .gn-says { color: var(--mute); }
+@media (max-width: 839px) { .gn-deck > .gn-p:has(#gnCost) { order: 1; } .gn-deck > .gn-p:has(:is(#gnReach, #gnPorts)) { order: 2; } }

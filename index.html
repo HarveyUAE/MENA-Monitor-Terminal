@@ -72,7 +72,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     var d=Date.parse(s);return isFinite(d)?d:NaN;
   }
   function fmtDate(v){var t=toMs(v);if(!isFinite(t))return "";var d=new Date(t);return d.getUTCDate()+" "+MON[d.getUTCMonth()]}
-  function fmtFull(v){var t=toMs(v);if(!isFinite(t))return "";var d=new Date(t);var iso=typeof v==="string"&&/T\d/.test(v)||typeof v==="number";return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear()+(iso?" "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")+" UTC":"")}
+  function fmtFull(v){var t=toMs(v);if(!isFinite(t))return "";var d=new Date(t);var iso=typeof v==="string"&&/T\d/.test(v)||typeof v==="number";if(iso)d=new Date(t+4*H);return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear()+(iso?" "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")+" Dubai":"")}
   function ageText(v,now){var t=toMs(v);if(!isFinite(t))return "";var ms=(now||Date.now())-t;if(ms<0)ms=0;if(ms<H)return "under 1 hour";if(ms<48*H)return Math.round(ms/H)+" hours";return Math.round(ms/D)+" days"}
   function stale(section,asOf,now){
     var t=toMs(asOf),lim=THRESHOLDS[section];
@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=5e3bee5c">
+<link rel="stylesheet" href="site.css?v=2e2c0b9a">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -184,7 +184,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       }).catch(function(){})</script></section>
       <section class="gn-p gn-home" aria-labelledby="gnNextT"><h2 id="gnNextT">What could happen next<a href="#scenarios">All scenarios</a></h2><div class="gn-next" id="gnNext"></div></section>
     </div>
-    <section class="gn-p gn-score" aria-labelledby="gnStatesT"><h2 id="gnStatesT">Risk level<small id="gnScale">1 calm to 5 active conflict</small></h2><ul class="gn-bars" id="gnStates"></ul></section>
+    <section class="gn-p gn-score" aria-labelledby="gnStatesT"><h2 id="gnStatesT">Risk level<small id="gnScale">1 calm to 5 active conflict</small></h2><ul class="gn-bars" id="gnStates"></ul><p class="gn-beyond" id="gnBeyond"></p></section>
     <div class="gn-deck" id="gnDeck">
       <section class="gn-p" aria-labelledby="gnFlowT"><h2 id="gnFlowT">Getting through<a href="#markets/chokepoints">All data</a></h2><div class="gn-in" id="gnFlow"></div></section>
       <section class="gn-p" aria-labelledby="gnReachT"><h2 id="gnReachT">Who it reaches<a href="#exposure">Exposure</a></h2><div class="gn-in" id="gnReach"></div></section>
@@ -196,10 +196,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
   <!-- Everything else on Today, closed until asked for. A link that points inside opens it. -->
   <details class="tl-rest" id="todayMore">
-  <summary><h2>More on today</h2><span>What changed, Gulf indices, theatres, indicators and the regional roundup</span></summary>
+  <summary><h2>More on today</h2><span>What changed, market prices, all theatres, the daily brief and the regional roundup</span></summary>
   <div class="tl-rest-body">
-  <section class="tl-measures" id="todayMeasures" aria-label="Key measures"></section>
-  <p class="tl-note" id="measuresNote"></p>
   <div class="today-first" id="todayFirst">
     <section class="card today-changes-lead" aria-labelledby="todayChangesTitle">
       <div class="today-section-head">
@@ -1086,7 +1084,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=113f06d6" as="script">
+<link rel="preload" href="changes.js?v=20dea3b5" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=a1df1b57" as="script">
@@ -1127,7 +1125,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="today-hub.js?v=b807ed79" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=1695f358" as="script">
-<link rel="preload" href="situation-now.js?v=6a2bf314" as="script">
+<link rel="preload" href="situation-now.js?v=24c68620" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1148,7 +1146,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=113f06d6" defer onerror="this.remove()"></script>
+<script src="changes.js?v=20dea3b5" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=a1df1b57" defer onerror="this.remove()"></script>
@@ -1189,7 +1187,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="today-hub.js?v=b807ed79"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=1695f358" defer></script>
-<script src="situation-now.js?v=6a2bf314" defer></script>
+<script src="situation-now.js?v=24c68620" defer></script>
 <script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -2641,7 +2639,6 @@ function missedSessions(id,from,to){
   return n;
 }
 function renderTodayIndices(){
-  renderMeasures();
   const box=$("todayIdx");if(!box)return;
   const day=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
   const quotes=arr(mk?.indices).map(equityQuote);
@@ -3820,7 +3817,7 @@ function shownAbove(){
 /* Status and weekly ship counts for the straits on each corridor: [chokepoint id, label, PortWatch row name]. */
 const CORRIDOR_STRAITS={hormuz:[["hormuz","Strait","Strait of Hormuz"]],redsea:[["babelmandeb","Bab el-Mandeb","Bab el-Mandeb Strait"],["suez","Suez","Suez Canal"]]};
 let corridorTransits=null,transitsAsked=false;
-window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard();renderTheatrePanel();renderScShipping()}}).catch(()=>{}).finally(()=>{transitsAsked=true;renderMeasures()});
+window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard();renderTheatrePanel();renderScShipping()}}).catch(()=>{}).finally(()=>{transitsAsked=true});
 const FACT_ICON={
   risk:"M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z",
   strait:"M4 13l1.5 6h13L20 13zM7 13V8h10v5M12 8V4",
@@ -3833,7 +3830,7 @@ function corridorFacts(group){
   const row=(icon,href,label,value,title="")=>`<li><a href="${href}"${title?` title="${esc(title)}"`:""}>${factIcon(icon)}<span>${esc(label)}</span> <b>${esc(value)}</b></a></li>`;
   const counts=straits.map(x=>corridorTransits?.rows.find(r=>r.name===x[2])?.current);
   const period=corridorTransits?.through?`IMF PortWatch, all ships, 7 days to ${corridorTransits.through}`:"";
-  return group.theatres.slice(1).map(key=>row("risk","#theatres/"+key,MenaTaxonomy.short(key)+" risk",RN[lv(key)])).join("")+
+  return group.theatres.slice(1).map(key=>row("risk","#theatres/"+key,MenaTaxonomy.short(key)+" risk",lv(key)?lv(key)+", "+RN[lv(key)]:RN[0])).join("")+
     straits.map(([cp,label])=>row("strait","#markets/chokepoints",label==="Strait"?"Strait status":label,cpSt(cp)?.[0]||"–")).join("")+
     row("ships","#markets/chokepoints",straits.length>1?"Ships a week, each":"Ships a week",counts.length&&counts.every(Number.isFinite)?counts.map(n=>n.toLocaleString("en-GB")).join(" / "):"–",period);
 }
@@ -3859,7 +3856,7 @@ function renderIntelBoard(){
     }).join("");
     return `<article class="intel-card" data-corridor="${group.id}">
       <a class="sea-photo" href="${route}" tabindex="-1" aria-hidden="true" title="Illustrative image"></a>
-      <div class="intel-about"><h3><a href="${route}">${esc(group.name)}</a> ${lvBadge(group.theatres[0])}</h3>
+      <div class="intel-about"><h3><a href="${route}">${esc(group.name)}</a> ${group.theatres.length>1?`<small>${esc(MenaTaxonomy.short(group.theatres[0]))}</small> `:""}${lvBadge(group.theatres[0])}</h3>
         <p class="intel-line">${esc(line||menaDeskNone("No current assessment summary."))}</p>${line&&!lvl(lead).ended?`<small class="mute">AI-drafted · ${esc(MenaProv.assessment("snapshot",lvl(lead).assessedAt||regionalStamp()))}</small>`:""}</div>
       <ul class="intel-facts">${corridorFacts(group)}</ul>
       <div class="intel-news"><h4>Latest updates</h4>${leads?`<ul>${leads}</ul>`:'<p class="mute">No dated stories available.</p>'}</div>
@@ -5161,7 +5158,6 @@ $("deskPanels").addEventListener("click",event=>{
 /* The rest of Today stays as the reader left it. */
 $("todayMore").open=store.get("menaTodayMore",false)===true;
 $("todayMore").addEventListener("toggle",()=>{store.set("menaTodayMore",$("todayMore").open);if(!$("todayMore").open&&/^#overview\/(changes|next|live-tv)/.test(location.hash))history.replaceState(null,"","#overview");if($("todayMore").open)dispatchEvent(new Event("resize"))});
-$("todayMeasures").addEventListener("click",event=>{if(!event.target.closest("#glanceBrent"))return;$("todayMore").open=true;selectDeskPanel("indicators");$("deskPanels").scrollIntoView({block:"start"});$("deskPanels").querySelector('[data-panel="indicators"]').focus({preventScroll:true})});
 for(const menu of document.querySelectorAll(".glance-menu")){
   menu.addEventListener("keydown",event=>{if(event.key==="Escape"&&menu.open){event.stopPropagation();menu.open=false;menu.querySelector("summary").focus()}});
   document.addEventListener("click",event=>{if(!event.composedPath().includes(menu))menu.open=false});
@@ -5209,28 +5205,9 @@ function renderTodayStrip(){
     <small>${esc(fut.clock)} · ${stale}</small><span class="sr-only"> Yahoo Finance, session change.</span></a>${spot}`
     :`<button type="button" class="ts-btn" data-kpi="brent" ${r?"":"disabled"}><span class="ts-k">Brent futures · $/bbl</span> <b>${r?r.text:"–"}</b> <small>${r?`${esc(r.label)} · ${esc(fmtD(r.date))}`:brentFailed?"Unavailable":""}</small><span class="sr-only"> Open Brent chart.</span></button>${brentStale?` <span class="ts-stale" role="status">${spotStatus}</span>`:""}`);
   if(strip)strip.dataset.stale=snapStale||brentStale?"dated":"fresh";
-  renderMeasures();
   syncTapePager();
 }
 /* Five measures at the top of More on today. */
-function renderMeasures(){
-  const set=(el,html)=>{if(el&&el.dataset.h!==html){const id=el.contains(document.activeElement)?document.activeElement.id:"";el.innerHTML=html;el.dataset.h=html;if(id)$(id)?.focus({preventScroll:true})}};
-  // Ships a week against a normal week, oil, and the largest Gulf exchange. A missing reading says so.
-  const missing=(href,label,note)=>`<a class="tl-measure" href="${href}"><span>${label}</span><b>–</b><small>${note}</small></a>`;
-  const ships=[["Strait of Hormuz","Hormuz"],["Bab el-Mandeb Strait","Bab el-Mandeb"],["Suez Canal","Suez Canal"]].map(([name,label])=>{
-    const row=corridorTransits?.rows.find(r=>r.name===name),share=row?.usual>0&&Number.isFinite(row.current)?Math.round(row.current/row.usual*100):null;
-    return `<a class="tl-measure" href="#markets/chokepoints"><span>${label}</span>${share==null?`<b>–</b><small>${transitsAsked?"No recent count":"Loading…"}</small>`:
-      `<b>${row.current.toLocaleString("en-GB")} ships</b><i aria-hidden="true"><i style="inline-size:${Math.min(100,share)}%"></i></i><small>${share}% of ${esc(row.usualYear)} average</small>`}</a>`;
-  });
-  const fut=liveBrentNow(),ref=fut?null:brentRef(),price=fut?fut.value:Number(ref?.value);
-  const oil=!Number.isFinite(price)?missing("#markets/oil","Brent crude","No recent price"):`<button type="button" class="tl-measure" id="glanceBrent" aria-controls="regionalTape"><span>Brent crude</span><b>$${price.toFixed(2)}</b><small>${
-    fut?.move?`<span data-move="${fut.dir}">${esc(fut.move)}</span> this session`:esc("Last price, "+(fut?fut.stamp.split(",")[0]:fmtD(ref.date)))}</small><span class="sr-only"> a barrel. Open indicators.</span></button>`;
-  const tasi=arr(mk?.indices).map(equityQuote).find(q=>/TASI/.test(q.row.name)&&q.last);
-  const stock=tasi?`<a class="tl-measure" href="#markets/indices"><span>Saudi TASI</span><b>${num(tasi.last[1])}</b><small>${tasi.daily==null?"":equityChange(tasi.daily)+" "}close, ${esc(calendarShort(tasi.last[0]+"T12:00:00Z"))}</small></a>`:missing("#markets/indices","Saudi TASI",mk?"No recent close":"Loading…");
-  set($("todayMeasures"),ships.join("")+oil+stock);
-  const through=Date.parse(corridorTransits?.through+"T12:00:00Z");
-  $("measuresNote").textContent=Number.isFinite(through)?`Ships in the seven days to ${calendarShort(corridorTransits.through+"T12:00:00Z")}, IMF PortWatch. Ships that switch off their signals are not counted.`:"";
-}
 /* The stories already listed under Latest developments. Today's other sections leave these out, so no headline is shown twice. */
 const listedStories=()=>window.MenaGulfNow?.listed?.()||[];
 /* Where an event happened and how it reaches the Gulf are two facts: an Israeli vote is an Israeli story with a
