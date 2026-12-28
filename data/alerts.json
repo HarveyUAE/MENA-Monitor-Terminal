@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-28T05:46:14Z",
+ "generated": "2026-12-28T05:54:05Z",
  "alerts": [
+  {
+   "key": "9568f662d8",
+   "eventId": "c798390465",
+   "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Yemen Online"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T10:51:30Z",
+   "updated": "2026-12-28T05:52:38Z",
+   "url": "https://english.aawsat.com/node/5357592"
+  },
   {
    "key": "88dc31169d",
    "eventId": "88dc31169d",
@@ -99,6 +134,39 @@
    "first": "2026-12-28T05:40:25Z",
    "updated": "2026-12-28T05:40:25Z",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43TnV5Uy13OWJnZnQ5TWVuYkNHcVdzWHZ1MEVtN21HYVpyODN4QXlLdGh4aTdmUm5Xekt2Skc2TUpWM3lnMXlsTGUtV0l0Y1RGa0oycUNuYVJPMEY1bUNMNUNBY2R5OTVUTWhRZ09aUQ?oc=5"
+  },
+  {
+   "key": "9ab0778147",
+   "eventId": "9ab0778147",
+   "title": "Asia Refiners in Talks to Bolster Oil-Supply Deals as 2027 Looms",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T05:36:29Z",
+   "updated": "2026-12-28T05:36:29Z",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-28/asia-refiners-oil-supply-deals-2027-wti-brent-crude"
   },
   {
    "key": "b60977b6f0",
@@ -303,41 +371,6 @@
    "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-28/ty-article/.premium/the-key-to-dismantling-hezbollah-lies-in-beirut-not-more-israeli-assassinations/000001a2-b953-da8c-a9e3-fbff66070000"
   },
   {
-   "key": "9568f662d8",
-   "eventId": "c798390465",
-   "title": "Saudi Arabia intercepts Houthi drones after Jeddah power station attack",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 8,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T10:51:30Z",
-   "updated": "2026-12-28T03:51:39Z",
-   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-intercepts-houthi-drones-after-jeddah-power-station-attack-1.500797764"
-  },
-  {
    "key": "eaa6a074f8",
    "eventId": "eaa6a074f8",
    "title": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh",
@@ -380,8 +413,7 @@
    "countries": [
     "SA",
     "YE",
-    "IR",
-    "US"
+    "IL"
    ],
    "severity": 4,
    "evidence": {
@@ -546,11 +578,11 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
   },
   {
-   "key": "94ea87d962",
-   "eventId": "a0e4b33d87",
+   "key": "5cfaf15ca4",
+   "eventId": "5cfaf15ca4",
    "title": "Hezbollah supporters block a major road in Beirut",
    "theatre": "lebanon",
-   "tag": "Politics",
+   "tag": "Sanctions",
    "countries": [
     "LB"
    ],
@@ -569,13 +601,14 @@
     "speaker": "Unnamed sources",
     "independentCount": 2,
     "provenance": true,
+    "reactions": 3,
     "contestChecked": true,
     "label": "Attributed to Unnamed sources, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T18:21:55Z",
+   "first": "2026-12-27T09:46:03Z",
    "updated": "2026-12-27T21:13:32Z",
    "url": "https://yemenonline.info/middle-east/15047"
   },
@@ -983,39 +1016,6 @@
    "first": "2026-12-27T13:32:08Z",
    "updated": "2026-12-27T13:32:08Z",
    "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait"
-  },
-  {
-   "key": "8ff0db353b",
-   "eventId": "8ff0db353b",
-   "title": "Report: Israeli strikes kill 11 Palestinians over past 24 hours in Gaza Strip",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T13:29:20Z",
-   "updated": "2026-12-27T13:29:20Z",
-   "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
   }
  ]
 }
