@@ -278,24 +278,23 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     assert model.complete.call_count == 2                             # regional came due; profiles wait a week
 
 
-def test_a_country_below_the_straits_minimum_is_reviewed_within_the_hour(tmp_path, monkeypatch):
-    fixture(tmp_path, monkeypatch)
-    saved = json.loads((tmp_path / 'desk.json').read_text())
-    for minutes, calls in ((30, 0), (61, 1)):
-        doc = json.loads(json.dumps(saved))
-        snap = doc["cols"]["snapshot"][0][1]
-        snap.update(levelsAssessedAt=risk.iso(NOW - timedelta(minutes=minutes)), levelsMethod=risk.levels.METHOD,
-                    chokepoints={"hormuz": {"ladder": "Restricted"}}, chokepointsAssessedAt=risk.iso(NOW), states={"AE": {"level": 1}})
-        doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
-        doc["reviewMethods"] = dict.fromkeys(("regional", "countries", "chokepoints"), risk.ANALYSIS_METHOD)
-        (tmp_path / 'desk.json').write_text(json.dumps(doc))
-        asked = Mock(side_effect=risk.DraftError("stop"))
-        monkeypatch.setattr(risk, "regional", asked)
-        try:
-            risk.refresh(tmp_path, Mock(limited=""), NOW, set())
-        except risk.DraftError:
-            pass
-        assert asked.call_count == calls
+def test_countries_follow_the_strait_between_reviews_without_a_model(tmp_path):
+    doc = {"cols": {"snapshot": [["latest", {"theatres": {"gulf": {"level": 2}}, "chokepoints": {"hormuz": {"ladder": "Restricted"}},
+                                            "states": {"AE": {"level": 1, "line": "x", "reasons": []}, "YE": {"level": 5, "line": "y"}}}]]}}
+    snap = risk.levels.snapshot_of(doc)
+    risk.settle_strait(doc, tmp_path, NOW)
+    ae = snap["states"]["AE"]
+    assert (ae["level"], ae["own"], ae.get("prev")) == (3, 1, None) and "is restricted" in ae["line"]   # a new rule is not a rise
+    assert snap["theatres"]["gulf"]["level"] == 3 and snap["theatres"]["gulf"]["drivers"] == ["AE"]
+    for ladder, level, words in (("Closed", 4, "is closed"), ("Conditional", 2, "open with conditions"), ("Open", 1, "No material incident")):
+        snap["chokepoints"]["hormuz"]["ladder"] = ladder
+        before = ae["level"]
+        risk.settle_strait(doc, tmp_path, NOW)
+        assert (ae["level"], ae["prev"]) == (level, before) and words in ae["line"]
+    assert "Hormuz" not in ae["line"] and snap["states"]["YE"]["level"] == 5
+    (tmp_path / "desk.json").unlink()
+    risk.settle_strait(doc, tmp_path, NOW)
+    assert not (tmp_path / "desk.json").exists()   # nothing new, nothing written
 
 
 def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):

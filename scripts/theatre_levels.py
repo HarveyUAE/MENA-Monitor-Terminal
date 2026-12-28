@@ -295,6 +295,34 @@ def strait_floor(state, snapshot):
     return max(chokepoint_floor("hormuz", snapshot) - 1, 0) if state in MEMBERS["gulf"] else 0
 
 
+QUIET = "No material incident on its soil in this week's reports."
+
+
+def with_strait(states, snapshot, now, before):
+    """Publish the higher of each country's own rating, kept as `own`, and the strait's minimum.
+
+    Plain arithmetic on the published strait status, so it runs on every refresh and its words never outlive that status.
+    `before` is the countries as last published. Returns whether anything changed.
+    """
+    ladder, changed = ((snapshot.get("chokepoints") or {}).get("hormuz") or {}).get("ladder"), False
+    says = {"Conditional": "open with conditions"}.get(ladder, str(ladder).lower())
+    for key, row in states.items():
+        was, old = before.get(key) or {}, {k: row.get(k) for k in ("level", "line", "own")}
+        lifted = any(r.startswith("chokepoint floor") for r in row.get("reasons") or [])
+        own, floor = row.get("own") or row.get("level"), strait_floor(key, snapshot)
+        row["own"] = own
+        if floor > own:
+            strait = f"The Strait of Hormuz, on its coast or on its way to sea, is {says}, which sets this minimum."
+            row.update(level=floor, refs=[], reasons=[f"chokepoint floor {floor}"], line=f"{QUIET} {strait}" if own == 1 else strait)
+        elif lifted:   # the strait no longer sets it, and its own reports come back with the next review
+            row.update(level=own, refs=[], reasons=[f"criterion {own} met"], line=QUIET if own == 1 else "")
+        # A country first lifted by this rule has not become riskier since its last rating.
+        if was.get("level") and was["level"] != row["level"] and not (floor > own and "own" not in was):
+            row.update(prev=was["level"], changedAt=iso(now), trend="up" if row["level"] > was["level"] else "down")
+        changed |= old != {k: row.get(k) for k in ("level", "line", "own")}
+    return changed
+
+
 def cited(refs, rows_by_id):
     if not isinstance(refs, list):
         return []

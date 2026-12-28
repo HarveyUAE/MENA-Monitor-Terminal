@@ -723,38 +723,31 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
         proposal = proposals.get(key)
         answered = isinstance(proposal, dict)
         proposal = proposal if answered else {}
-        floor = levels.strait_floor(key, snapshot)
-        assessed = levels.decide(prior, proposal, lookup, floor, now)
-        refs, reasons, claim = assessed["refs"], assessed["reasons"], proposal.get("level")
+        assessed = levels.decide(prior, proposal, lookup, 0, now)
+        refs, claim = assessed["refs"], proposal.get("level")
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
         calm = bool(answered and rows and (claim == 1 and refs or claim is None and max(row.get("severity") or 0 for row in rows) < 3))
-        level, held = assessed["level"] or (1 if calm else None), any(r.startswith("held at") for r in reasons)
+        level = assessed["level"] or (1 if calm else None)
         if level is None:
             continue   # nothing to rate it on, which is not calm
-        quiet = "No incident on its soil in this week's reports."
-        if reasons and reasons[0].startswith("chokepoint floor") and not held:
-            ladder = snapshot["chokepoints"]["hormuz"]["ladder"].lower()
-            strait = f"The Strait of Hormuz, on its coast or on its way to sea, is {ladder}, which sets this minimum."
-            line, refs = f"{quiet} {strait}" if calm else strait, []
-        elif calm and not held:
-            line, refs = quiet, []
+        if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it
+            met, refs = _parse_ts(assessed["lastMet"][str(level)]), []
+            line, shown = f"Rated on incidents up to {met.day} {met:%b}; nothing as serious reported since.", prior.get("refs", [])
+        elif level == 1:
+            line, refs, shown = levels.QUIET, [], []
         else:
-            line = levels.optional_fields(proposal, lookup)["line"] or (newest(refs) if refs else prior.get("line", ""))
-        kept = prior.get("refs", []) if held and not refs else []
+            line, shown = levels.optional_fields(proposal, lookup)["line"] or newest(refs), [source(r) for r in refs]
         out[key] = dict(level=level, lastMet=assessed["lastMet"], assessedAt=iso(now), line=line,
-                        reasons=reasons, refs=[source(r) for r in refs] or kept, trend="flat")
+                        reasons=assessed["reasons"], refs=shown, trend="flat")
         if refs:
             cited[key] = refs
-        was = prior.get("level")
-        if was and was != out[key]["level"]:
-            out[key].update(prev=was, changedAt=iso(now), trend="up" if out[key]["level"] > was else "down")
-        elif was and prior.get("changedAt"):
+        if prior.get("changedAt"):
             out[key].update(prev=prior["prev"], changedAt=prior["changedAt"])
-    # Counted on what the model answered: the strait's minimum would otherwise fill in for a failed reply.
-    if min(len(out), sum(isinstance(proposals.get(k), dict) for k in levels.STATE_IDS)) < len(levels.STATE_IDS) - 2:
+    if len(out) < len(levels.STATE_IDS) - 2:
         raise DraftError("Insufficient country evidence")
     if cited:
         check_lines(out, cited, models, store)
+    levels.with_strait(out, snapshot, now, old)
     return out
 
 
@@ -1691,6 +1684,21 @@ def level_interval(snap, store=None):
     return timedelta(hours=1 if overtaken or "lite" in str(snap.get("levelsModel")) else 4)
 
 
+def settle_strait(doc, data, now):
+    """Keep the countries in step with Hormuz between reviews, and the Gulf states theatre no lower than its highest one."""
+    snap = levels.snapshot_of(doc)
+    states = snap.get("states") or {}
+    if not states or not levels.with_strait(states, snap, now, deepcopy(states)):
+        return
+    gulf, tops = (snap.get("theatres") or {}).get("gulf") or {}, {k: states[k]["level"] for k in levels.MEMBERS["gulf"] if k in states}
+    top = max(tops.values(), default=0)
+    if gulf.get("level") and gulf["level"] < top:
+        drivers = [k for k, n in tops.items() if n == top]
+        gulf.update(prev=gulf["level"], level=top, changedAt=iso(now), trend="up", drivers=drivers, line=states[drivers[0]]["line"],
+                    refs=states[drivers[0]]["refs"], reasons=[f"highest of its countries: {', '.join(drivers)}"])
+    write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
+
+
 def refresh(data, models, now, holds):
     def read(name):
         return json.loads((data / (name + ".json")).read_text())
@@ -1778,10 +1786,6 @@ def refresh(data, models, now, holds):
             previous = None
         if kind == "regional" and snap.get("levelsAssessedAt") and "states" not in snap:   # the first review with country levels
             previous = None
-        # A strait that has just closed further lifts the countries behind it within the hour, not at the next full review.
-        if kind == "regional" and previous and now - previous >= timedelta(hours=1) and any(
-                row.get("level", 5) < levels.strait_floor(key, snap) for key, row in (snap.get("states") or {}).items()):
-            previous = None
         if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
                 or (kind == "profiles" and (not prof_rows or model_runs)) \
                 or (kind == "context" and (not ctx_doc or model_runs)) \
@@ -1861,6 +1865,7 @@ def refresh(data, models, now, holds):
             record_level_history(doc, path=data / "level-history.json", now=now)
         write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
         print(f"Published {kind} review at {iso(now)}")
+    settle_strait(doc, data, now)
     if failed and models.limited:   # a pause until midnight UTC, not a failure
         print("Reviews wait: the daily AI limit is reached: " + ", ".join(failed))
     elif failed and not broken and models.no_account():

@@ -167,7 +167,15 @@ def test_a_restricted_hormuz_sets_a_minimum_for_the_gulf_states(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     out = review(quiet=("AE", "YE"), silent=(), ladder="Restricted")
     assert out["AE"]["level"] == 3 and out["AE"]["refs"] == []
-    assert out["AE"]["line"].startswith("No incident on its soil") and "is restricted" in out["AE"]["line"]
+    assert out["AE"]["line"].startswith("No material incident") and "is restricted" in out["AE"]["line"]
     assert out["YE"]["level"] == 1 and out["SA"]["level"] == 5   # Yemen is not behind Hormuz; a higher rating stands
-    missing = review(skip=("QA",), ladder="Restricted")["QA"]
-    assert missing["level"] == 3 and "No incident" not in missing["line"]   # unread is not reported as quiet
+    assert "QA" not in review(skip=("QA",), ladder="Restricted")   # unread is not rated at the minimum either
+
+
+def test_a_held_country_says_so_and_never_repeats_an_old_strait_line(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    old = {"SA": {"level": 5, "own": 5, "lastMet": {"5": risk.iso(NOW - timedelta(days=2))}, "refs": [{"url": "u"}], "line": "old"},
+           "AE": {"level": 3, "own": 1, "lastMet": {}, "refs": [], "reasons": ["chokepoint floor 3"], "line": "is restricted, which sets this minimum."}}
+    out = review(old, quiet=("SA", "AE"), ladder="Open")
+    assert out["SA"]["level"] == 5 and out["SA"]["line"].startswith("Rated on incidents up to") and out["SA"]["refs"] == [{"url": "u"}]
+    assert (out["AE"]["level"], out["AE"]["prev"], out["AE"]["line"]) == (1, 3, risk.levels.QUIET)
