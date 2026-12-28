@@ -2,7 +2,7 @@ import json,sys,cv2,numpy as np
 from tiles import *
 G=json.load(open('ne_10m_admin_0_countries.geojson'))['features']+json.load(open('ne_10m_minor_islands.geojson'))['features']
 AREAS={ # box w,s,e,n ; terrain zoom ; colour zoom ; output width
- 'region':((26,9,70,41),7,6,2400),'gulf':((46.5,21.5,61,31.5),8,7,2000),
+ 'region':((26,9,70,41),7,6,2800),'gulf':((46.5,21.5,61,31.5),8,7,2200),
  'hormuz':((53.9,24.2,59.1,27.9),9,8,2000),'babelmandeb':((41.2,11.0,45.7,14.5),9,8,1900),'suez':((30.2,28.9,35.0,31.9),9,8,1900)}
 def ramp(v,stops):
     k=[s[0] for s in stops]; return np.dstack([np.interp(v,k,[s[1][c] for s in stops]) for c in range(3)]).astype(np.float32)
@@ -42,9 +42,14 @@ def build(name):
         else:
             L=(col*.55+np.array(H('efe6d6'),np.float32)/255*.52)*(.5+.5*hs)
             S=ramp(d,[(0,H('d3e6e8')),(20,H('c3dde3')),(60,H('b0d0db')),(120,H('9fc3d2')),(400,H('8db4c8')),(1500,H('7da6bd')),(3500,H('6f99b2'))])/255*sh
-        o=np.clip(L*m+S*(1-m),0,1)
+        o=(L*.80 if th=="dark" else L)*m+S*(1-m)*(.88 if th=="dark" else 1)
+        if th=='dark':   # NASA night lights: towns, roads and the gas flares of the fields offshore
+            n=cv2.resize(mosaic('n',box,min(8,zc)),(W,Hh),interpolation=cv2.INTER_CUBIC).astype(np.float32); l=np.clip((n[...,2]-48)/200,0,1)**1.15
+            if mpp<400: l=cv2.GaussianBlur(l,(0,0),2.2)*.8
+            o=o+l[...,None]*np.array([.30,.56,.80],np.float32)*(.36 if mpp>400 else .28)
+        o=np.clip(o,0,1)
         cv2.imwrite(f'out/{name}-{th}.png',(o*255).astype(np.uint8))
-        q=76
+        q=74
         cv2.imwrite(f'out/{name}-{th}.webp',(o*255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,q])
     print(name,W,Hh,round(mpp),[os.path.getsize(f'out/{name}-{t}.webp')//1024 for t in('dark','light')])
 os.makedirs('out',exist_ok=True)
