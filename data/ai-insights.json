@@ -1,82 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T20:30:39Z",
- "expiresAt": "2026-12-28T23:30:39Z",
+ "generatedAt": "2026-12-28T22:30:45Z",
+ "expiresAt": "2026-12-29T01:30:45Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Egypt’s Syria outreach meets a guarded Israel-Syria track",
+   "headline": "Iran’s conditions and Syria’s security overture point to separate tracks",
    "what": {
-    "text": "Daily News Egypt reported that Egypt’s foreign minister met Sharaa and demanded an Israeli withdrawal from Syrian territory; The Jerusalem Post reported the US was pushing an Israel-Syria meeting as Damascus played down peace prospects.",
+    "text": "On 28 Dec, Yemen Online said Iran made talks with Washington conditional on sanctions relief and ending the naval blockade; separately, The Times of Israel reported Syria wants to discuss a security accord with Israel.",
     "refs": [
-     0,
-     1
+     3,
+     2
     ]
    },
    "why": {
-    "text": "If Egyptian engagement and a US-pushed meeting advance, they could offer a channel to manage tensions; Damascus’s caution and the withdrawal demand could limit progress.",
+    "text": "If both positions hold, diplomacy may split into separate tracks: US-Iran talks hinge on sanctions and the blockade, while Syrian-Israeli security contacts could develop independently.",
     "refs": [
-     0,
-     1
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "Whether the US-pushed meeting proceeds, and any follow-up statement from Damascus or Cairo, would test whether the diplomatic track is moving beyond initial contacts.",
+    "text": "A public US response to Tehran’s conditions or a stated next step in Syrian-Israeli security talks would test whether either track advances; neither report identifies a scheduled step.",
     "refs": [
-     1,
-     0
+     3,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Oman tanker report and Iran’s talks condition put Gulf shipping in focus",
+   "headline": "Hormuz tanker attack puts shipping continuity in focus",
    "what": {
-    "text": "Mehr News reported UKMTO said a tanker was targeted near Oman’s coast; separately, Yemen Online reported Iran conditioned talks with Washington on lifting sanctions and the naval blockade.",
+    "text": "On 28 Dec, UKMTO issued an attack notice for the Strait of Hormuz; Middle East Eye reported UKMTO said an unknown projectile hit a tanker in Hormuz.",
     "refs": [
-     3,
-     2
+     1,
+     0
     ]
    },
    "why": {
-    "text": "If tanker incidents continue, operators could face greater uncertainty around Gulf transits; if Iran maintains its condition, diplomatic scope for easing that uncertainty could remain limited.",
+    "text": "If attacks continue on this route, tanker transits and energy cargo movements could face disruption; the reports do not establish a broader interruption.",
     "refs": [
-     3,
-     2
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "Any further UKMTO incident notice and Iran’s next public position on talks would test whether shipping concerns persist alongside the diplomatic impasse.",
+    "text": "A subsequent UKMTO incident notice or update on the tanker would test whether the incident remains isolated; these reports identify no follow-up.",
     "refs": [
-     3,
-     2
+     1,
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://dailynewsegypt.com/2026/12/28/abdelatty-meets-sharaa-in-damascus-demands-israeli-withdrawal-from-syrian-territory/",
-   "title": "Abdelatty meets Sharaa in Damascus, demands Israeli withdrawal from Syrian territory",
-   "publisher": "Daily News Egypt",
-   "publishedAt": "2026-12-28T19:50:43Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-hit-unknown-projectile-hormuz-ukmto",
+   "title": "Tanker hit by 'unknown projectile' in Hormuz: UKMTO",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-28T21:55:56Z"
   },
   {
-   "url": "https://www.jpost.com/middle-east/article-919625",
-   "title": "US pushes January meeting between Israel and Syria as Damascus plays down peace prospects",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-28T19:25:13Z"
+   "url": "https://www.ukmto.org/recent-incidents?incident=a0f6ff1e-df22-45fb-9abb-7b0a8fab5f91",
+   "title": "UKMTO #276 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-28T21:43:01Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOOGtxQ1VPV3h5VkZQSXJxZGw1dUhHXzNuSmxVeEhlYnVBTE0wVHZ5M3UwQzdLaDBhUUdHSHE4XzZLT2tVOTgtU28tQjFjWFFlNUFBTzBxeWJXb0g1QmpWUEJCMF9iSVdscTZubjd4QXRzZThORi13N3NkZWU0REpfel8tVWJXbEZDQ2Q4ZFZxN0g3dEN1UGFmbk1nMTFPMVBUeFRKV3BfNFBaQ2pHTzdQV0pGMkhJWDVwbHFvNTVva05xMWdtVklvY1hCaWhfQU4wRGRDYlBTVGZiVnY2X2l3?oc=5",
+   "title": "Syria says it understands Israel's 'security needs' after Oct. 7, wants to discuss security accord -- report",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-28T20:50:12Z"
   },
   {
    "url": "https://yemenonline.info/middle-east/15062",
    "title": "Iran Conditions Talks with Washington on Lifting Sanctions and Naval Blockade",
    "publisher": "Yemen Online",
    "publishedAt": "2026-12-28T18:54:02Z"
-  },
-  {
-   "url": "https://en.mehrnews.com/news/250437/Tanker-targeted-near-Oman-s-coast-UKMTO",
-   "title": "Tanker targeted near Oman’s coast: UKMTO",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-28T18:24:51Z"
   }
  ]
 }
