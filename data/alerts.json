@@ -1,6 +1,76 @@
 {
- "generated": "2026-12-28T10:01:08Z",
+ "generated": "2026-12-28T10:16:04Z",
  "alerts": [
+  {
+   "key": "c663c5419a",
+   "eventId": "b10b395263",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "Saudi Arabia",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
+   "updated": "2026-12-28T10:13:03Z",
+   "url": "https://www.jpost.com/middle-east/article-919508"
+  },
+  {
+   "key": "d2b06b384f",
+   "eventId": "d2b06b384f",
+   "title": "Iran Says Iraq Capable of Resolving Tensions with Armed Factions",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-28T09:43:49Z",
+   "updated": "2026-12-28T09:57:16Z",
+   "url": "https://english.aawsat.com/node/5357659"
+  },
   {
    "key": "c974e83b41",
    "eventId": "c974e83b41",
@@ -66,6 +136,38 @@
    "first": "2026-12-28T09:53:00Z",
    "updated": "2026-12-28T09:53:00Z",
    "url": "https://www.jordannews.jo/Section-111/All/Iran-Rejects-US-Negotiations-on-Washington-s-Terms-Accuses-It-of-Psychological-Warfare-60554"
+  },
+  {
+   "key": "e098bb9dc8",
+   "eventId": "e098bb9dc8",
+   "title": "Hezbollah Resumes Blocking Roads in Beirut , Vows Continued Escalation",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T09:52:11Z",
+   "updated": "2026-12-28T09:52:11Z",
+   "url": "https://yemenonline.info/middle-east/15049"
   },
   {
    "key": "a39680a2c2",
@@ -199,42 +301,6 @@
    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9nU2x5cVF3SG1IUmM5WUlBbUY2ZmtSangxZVVPUko0aUxHU3NDR2N1bkVSWnY1TXVHbDhyMWgtcDROSkM1SGZ2MmxadVNlS1ZBMVQ3S3NKWWtvb1YyWF9pZV91SG9kRURtZ2piQVZSNjdLa2o3SmxrTjZ3ZTA?oc=5"
   },
   {
-   "key": "c663c5419a",
-   "eventId": "b10b395263",
-   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "Saudi Arabia",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
-   "updated": "2026-12-28T09:09:20Z",
-   "url": "https://www.jpost.com/middle-east/article-919508"
-  },
-  {
    "key": "6bc37fff92",
    "eventId": "6bc37fff92",
    "title": "Iran decries Cuba strike, questions US diplomatic credibility",
@@ -334,13 +400,14 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWlBfM0pQUGtoaml1aW56ZUVFcWxhV0hDU1dlcEpYWnRaT3JjbjZFX3ZRVk1CaEJFVy1EUDdIeDVZZVZVcXNuWXlZd1FYUzViUHFqZTJJUEpVdk1hc3lPUnJRV094TnZpTGJiSS1HOG1EYl9jQlIzb2lkanhxM3RxdU9GMDZXdk9fUDZhVFNUREZUUkREbWVNbnBVcGdwMzVaY1ZKMmNOY2NjbEU?oc=5"
   },
   {
-   "key": "a1c9ca59ce",
-   "eventId": "a1c9ca59ce",
-   "title": "Blast at Beirut factory triggers concerns, tankers hit in Hormuz",
+   "key": "348933cffc",
+   "eventId": "348933cffc",
+   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "GB",
+    "OM",
     "IR",
     "LB"
    ],
@@ -351,10 +418,11 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The New Arab"
+     "Reuters"
     ],
-    "outlets": 3,
-    "origins": 0,
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "UKMTO",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -362,10 +430,10 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
+   "label": "Shipping and energy",
    "first": "2026-12-27T21:37:27Z",
    "updated": "2026-12-28T08:55:46Z",
-   "url": "https://www.newarab.com/news/blast-beirut-factory-triggers-concerns-tankers-hit-hormuz"
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
   },
   {
    "key": "94343a62db",
@@ -496,73 +564,6 @@
    "first": "2026-12-28T08:32:11Z",
    "updated": "2026-12-28T08:32:11Z",
    "url": "https://en.irna.ir/news/86361337/Direct-talks-with-US-meaningless-without-addressing-sanctions"
-  },
-  {
-   "key": "cc5625317f",
-   "eventId": "cc5625317f",
-   "title": "Mideast Stocks: Most Gulf bourses gain on US-Iran hopes as Saudi shares slip",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "IR",
-    "SA",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T08:04:00Z",
-   "updated": "2026-12-28T08:05:30Z",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQVNrbHMwYWdaRkVvV0kzeG5vaER4QTYwWXF6ZG1sRzhYeUJHZ1pYWC1vYVc5SGNEblE1UzcxNXBZUnlSYXJiTTJvcXBmVHRLUUhabVFHMzZfclV6djlvUHBmbnVfNEk3OWM1UmJkeXcweDVQb01CRUR6OVBUYUpLSWsyRGNydnRkNDJITjl0OF9IMzlaVW9rcmRZeE56RUs3UERQU19XSVZERHBEc3hYNk53YzF0NTZ4TjBLVXRScWlIUQ?oc=5"
-  },
-  {
-   "key": "30acf8444f",
-   "eventId": "30acf8444f",
-   "title": "Hezbollah vows to continue street protests despite Israeli military escalation",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T08:04:34Z",
-   "updated": "2026-12-28T08:04:34Z",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNmNGemMyb0dqQmFCazVfS1BabDJCaUh3ZXk0bmN3M3N5OFdJRENTVkJXUXZzQk5kUmx6NGNwU2RXdnNaNTZVTHRzNDJlZWdETlJOSkRqQTBndm1lSkFURnd1cHJlV1c4NE1IZzNLeGxXVEdra2F4VjZXRkxZWUVtOFhiT3laQUtPbGpYVzcwcDl4VGxJeGIzT0NGV2VJMHRqTl9pNnVaaTQ1c1ZoM3F2TzNuZmJxbGZxbFV6aDBkSkM?oc=5"
   },
   {
    "key": "b733192888",
@@ -766,6 +767,39 @@
    "url": "https://www.haaretz.com/middle-east-news/lebanonnews/2026-12-28/ty-article/.premium/the-key-to-dismantling-hezbollah-lies-in-beirut-not-more-israeli-assassinations/000001a2-b953-da8c-a9e3-fbff66070000"
   },
   {
+   "key": "7e8950c8c0",
+   "eventId": "7e8950c8c0",
+   "title": "Middle East latest: At least 11 killed in Saudi strike in Yemen",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T03:47:19Z",
+   "updated": "2026-12-28T03:47:19Z",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVmZOQ3hBSnZrcTMxNkFPRFlSMjl0M3FGcUhWMFhYR095REJrTzhmb0JGSENOeWZFMTZ1bGxUZjhRUDA2Ry1LVDBvM0QzcEJQVUcxZmpnRmZEbHBqUkdVc21OODhYdDBIbVk3aGRWSjhtQURFVXQ4ZzduTExvT2kyU1VDYVBvMVFYZEhpMlQzQkNwcHRNQzkxQlJzYw?oc=5"
+  },
+  {
    "key": "eaa6a074f8",
    "eventId": "eaa6a074f8",
    "title": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh",
@@ -833,77 +867,43 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSldneWtpX2RObVl1d0ZJYkhELXRLNDZEUWV5X1ZuNjVGSTFXT1E4bURfTklaYWhORUpna1NCeUpPcWVVdTlCV0hMTDZuX0xiZ3JKb016dWNjc2pFZ3ZxV29LY2wyenF2ZVRrbThGVUtMb3VyNE43QUtfQXFFeU5NZmVyenFyNTc4eGVKWVY0cVBJZlhQZVE?oc=5"
   },
   {
-   "key": "75f8dbf3b5",
+   "key": "e83419e31e",
    "eventId": "08fb1acc95",
    "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
     "EG",
-    "SY"
+    "SY",
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Associated Press",
      "Egypt Independent"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 1,
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T12:09:02Z",
+   "first": "2026-12-27T13:37:12Z",
    "updated": "2026-12-27T23:47:56Z",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
   },
   {
-   "key": "8fc58ece92",
-   "eventId": "8fc58ece92",
-   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T21:39:10Z",
-   "updated": "2026-12-27T22:10:02Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-  },
-  {
-   "key": "42c847f2de",
+   "key": "b0668fe5cc",
    "eventId": "5cfaf15ca4",
    "title": "Hezbollah supporters block a major road in Beirut",
    "theatre": "lebanon",
@@ -926,14 +926,14 @@
     "speaker": "Unnamed sources",
     "independentCount": 2,
     "provenance": true,
-    "reactions": 1,
+    "reactions": 2,
     "contestChecked": true,
     "label": "Attributed to Unnamed sources, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T15:34:05Z",
+   "first": "2026-12-27T09:46:03Z",
    "updated": "2026-12-27T21:13:32Z",
    "url": "https://yemenonline.info/middle-east/15047"
   },
