@@ -12,7 +12,6 @@
   .hub-geo-grid { grid-template-columns: 1.1fr 1fr 1fr; }
 }
 html.term .pulse-grid .today-section-head { min-height: 41px; flex-wrap: wrap; }
-#todayAsset { min-width: 0; max-width: 45%; }
 #todayMktNote { font-size: 12px; color: var(--mute); }
 html.term #todayIdx :is(th,td) { padding: 2px 8px; height: 26px; }
 html.term #todayIdx .market-name { white-space: normal; color: var(--data); }

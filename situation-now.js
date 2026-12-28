@@ -15,7 +15,8 @@
     {id:"babelmandeb", own:"bab", name:"Bab el-Mandeb", short:"Bab el-Mandeb", flow:"Bab el-Mandeb Strait", dark:"babCrossings", at:[43.33, 12.58], tag:[16, -26]},
     {id:"suez", name:"Suez Canal", short:"Suez", flow:"Suez Canal", at:[32.33, 30.0], tag:[12, -12]},
   ];
-  const TONE = {closed:"bad", restricted:"bad", disrupted:"mid", recovering:"ok", open:"ok"};
+  // The chokepoint ladder every page uses (Methodology): the label, its tone, and how a sentence says it.
+  const LADDER = {Open:["ok", "open"], Conditional:["mid", "open with conditions"], Restricted:["bad", "restricted"], Closed:["bad", "closed"]};
   // Where UKMTO places an attack, and where the count sits on the map.
   const WATERS = [
     {id:"gulf", name:"the Gulf", re:/Arabian Gulf|Persian Gulf/i, at:[50.6, 27.6], gate:"hormuz"},
@@ -43,7 +44,7 @@
   const read = name => (window.menaSiteJson ? window.menaSiteJson(name, {maxAgeMs:6e4}) : fetch(name).then(r => r.ok ? r.json() : Promise.reject(r.status))).catch(() => null);
   const FILES = {desk:"data/desk.json", feed:"data/feed.json", geo:"map/shapes.json", flows:"data/portwatch.json", notices:"data/situation.json", oil:"data/hormuz-exposure.json", prices:"data/commodities.json"};
   // Fetched when first needed: the detail files when the reader first points at, or opens, a country or strait.
-  const LATER = {deck:{bab:"data/bab-exposure.json", freight:"data/shipping.json"}, military:{gps:"data/layers/gps.json"}, energy:{cables:"data/layers/cables.geojson", breakeven:"data/fiscal-breakevens.json"},
+  const LATER = {deck:{bab:"data/bab-exposure.json", freight:"data/shipping.json", quotes:"data/market-quotes.json"}, military:{gps:"data/layers/gps.json"}, energy:{cables:"data/layers/cables.geojson", breakeven:"data/fiscal-breakevens.json"},
     detail:{bypass:"data/bypass-routes.json", bab:"data/bab-exposure.json", week:"data/country-week.json", travel:"data/travel-advice.json", net:"data/connectivity.json", economy:"data/country-indicators.json", breakeven:"data/fiscal-breakevens.json"}}, wanted = new Set();
   const want = group => { if (LATER[group] && !wanted.has(group)) { wanted.add(group); load(LATER[group]); } };
   /** Each file shows as soon as it arrives, so one slow file holds nothing else back. A failed file keeps its last good copy. */
@@ -69,9 +70,9 @@
     const points = col("snapshot", "latest")?.chokepoints || {}, hits = attacks();
     return GATES.map(g => {
       const p = points[g.id] || {}, row = arr(data.flows?.rows).find(r => r.name === g.flow), dark = data.flows?.[g.dark];
-      const age = Date.now() - Date.parse(p.assessedAt), known = TONE[p.status] && age < 36 * 36e5;
+      const age = Date.now() - Date.parse(p.assessedAt), step = LADDER[p.ladder], known = !!step && age < 36 * 36e5;
       const waters = WATERS.filter(w => w.gate === g.id && hits.by[w.id]);
-      return {...g, status:p.status, known, assessedAt:p.assessedAt, tone:known ? TONE[p.status] : "none", word:known ? p.status[0].toUpperCase() + p.status.slice(1) : "Not assessed today",
+      return {...g, says:step?.[1], known, assessedAt:p.assessedAt, tone:known ? step[0] : "none", word:known ? p.ladder : "Not assessed today",
         share:row?.usual > 0 && Number.isFinite(row.current) ? Math.round(row.current / row.usual * 100) : null, row, dark, hits:waters.reduce((n, w) => n + hits.by[w.id], 0), waters, way:p.diversion?.t || "", insurance:p.insurance};
     });
   }
@@ -85,7 +86,7 @@
   function verdict(all) {
     const hits = attacks(), bad = all.filter(g => g.known && g.tone !== "ok"), fine = all.filter(g => g.known && g.tone === "ok");
     if (!all.some(g => g.known)) return asked ? {head:"No current assessment of the straits.", sub:"The figures below carry their own dates."} : {head:"Reading the situation…", sub:""};
-    const says = g => `${g.short} is ${g.status}`;
+    const says = g => `${g.short} is ${g.says}`;
     const head = (bad.length ? list(bad.map(says)) : "The straits are open") + (hits.known && hits.total ? `, with ${hits.total} ship ${hits.total === 1 ? "attack" : "attacks"} reported by UKMTO in seven days` : "") + ".";
     const ranked = STATES.map(s => ({...s, s:conflict(s.id)})).filter(s => s.s).sort((a, b) => b.s.now - a.s.now), most = Math.max(...ranked.map(s => s.s.change)), up = ranked.filter(s => s.s.change === most && most >= .1), oil = brentMove();
     const parts = [];
@@ -410,14 +411,19 @@
   }
   /** What the war costs: two daily prices as lines from the week it began, two rates as before and now. */
   function costs(all) {
-    const began = Date.parse(arr(data.freight?.rates)[0]?.baseDate || "2026-02-26"), cell = (href, name, now, small, art) => `<div class="gn-price"><a href="${href}"><span>${name}</span><b>${now}</b></a>${art}<small>${small}</small></div>`;
-    const series = id => arr(arr(data.prices?.series).find(s => s.id === id)?.observations).filter(o => o?.[1] > 0 && Date.parse(o[0]) >= began);
+    const PREWAR = "2026-02-27", quotes = {brent:"BZ"}, cell = (href, name, now, small, art) => `<div class="gn-price"><a href="${href}"><span>${name}</span><b>${now}</b></a>${art}<small>${small}</small></div>`;
+    // From the last close before the war, as on Markets, to the delayed quote where there is one.
+    const series = id => {
+      const all = arr(arr(data.prices?.series).find(s => s.id === id)?.observations).filter(o => o?.[1] > 0), base = all.filter(o => o[0] <= PREWAR).at(-1); if (!base) return [];
+      const obs = all.filter(o => o[0] >= base[0]), q = window.MenaObservations?.quote?.(null, data.quotes?.[quotes[id]]), at = q && new Date(q.at * 1000).toISOString().slice(0, 10);
+      return q && at >= obs.at(-1)[0] ? [...obs.filter(o => o[0] < at), [at, q.price]] : obs;
+    };
     const ratios = ["brent", "jkm"].flatMap(id => { const obs = series(id); return obs.map(o => o[1] / obs[0][1]); }), low = Math.min(1, ...ratios), high = Math.max(1.01, ...ratios), Y = n => (38 - (n - low) / (high - low) * 36).toFixed(1);   // one scale for both: the change since the war began
     const price = (id, name, unit) => {
       const obs = series(id), last = obs.at(-1); if (obs.length < 3) return "";
-      const move = Math.round((last[1] / obs[0][1] - 1) * 100), t = obs.map(o => Date.parse(o[0])), v = obs.map(o => o[1]), lo = Math.min(...v), hi = Math.max(...v);
+      const move = (last[1] / obs[0][1] - 1) * 100, t = obs.map(o => Date.parse(o[0])), v = obs.map(o => o[1]), lo = Math.min(...v), hi = Math.max(...v);
       const pts = v.map((n, i) => `${((t[i] - t[0]) / (t.at(-1) - t[0]) * 200).toFixed(1)},${Y(n / v[0])}`).join(" ");
-      return cell("#markets/oil", name, `$${last[1].toFixed(2)}`, `${move >= 0 ? "+" : "−"}${Math.abs(move)}% from ${day(obs[0][0])} to ${day(last[0])}`, `<figure ${plot(id, t, [{v}], n => `$${n.toFixed(2)} ${unit}, ${n >= v[0] ? "+" : "−"}${Math.abs(Math.round((n / v[0] - 1) * 100))}% since ${day(obs[0][0])}`)} role="group" aria-label="${name} since ${day(obs[0][0])}: from $${v[0].toFixed(2)} to $${v.at(-1).toFixed(2)}, between $${lo.toFixed(2)} and $${hi.toFixed(2)}. Arrow keys read each day."><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 ${Y(1)}H200"/><polyline points="${pts}"/></svg></figure>`);
+      return cell("#markets/oil", name, `$${last[1].toFixed(2)}`, `$${obs[0][1].toFixed(2)} before the war, ${move >= 0 ? "+" : "−"}${Math.abs(move).toFixed(1)}% to ${day(last[0])}`, `<figure ${plot(id, t, [{v}], n => `$${n.toFixed(2)} ${unit}, ${n >= v[0] ? "+" : "−"}${Math.abs(Math.round((n / v[0] - 1) * 100))}% since ${day(obs[0][0])}`)} role="group" aria-label="${name} since ${day(obs[0][0])}: from $${v[0].toFixed(2)} to $${v.at(-1).toFixed(2)}, between $${lo.toFixed(2)} and $${hi.toFixed(2)}. Arrow keys read each day."><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 ${Y(1)}H200"/><polyline points="${pts}"/></svg></figure>`);
     };
     const pair = (was, now) => `<span class="gn-pair" aria-hidden="true"><i style="inline-size:${was / now * 100}%"></i><i style="inline-size:100%"></i></span>`;
     const box = arr(data.freight?.rates).find(r => r.id === "genoa"), risk = /(\d+(?:\.\d+)?)[-–](\d+(?:\.\d+)?)%.*?about (\d+(?:\.\d+)?)% pre-war.*?(\d{1,2} \w{3})\)/.exec(all.find(g => g.id === "hormuz")?.insurance?.t || "");

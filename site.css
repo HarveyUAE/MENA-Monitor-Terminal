@@ -4869,7 +4869,6 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
 .dive-row,#diveDetail,#diveDetail nav {display:flex;align-items:center;gap:6px 12px}
 .dive-row {width:100%;padding:8px 8px;border-top:1px solid var(--line);font:14px/1.35 var(--font-reading)}
 .dive-row label {font-weight:600;white-space:nowrap}
-#divePick {color:var(--ink);background:var(--panel2);padding:4px;border:1px solid var(--line);max-width:175px;font:inherit}
 #diveDetail {flex:1;justify-content:space-between}
 #diveDetail small {color:var(--mute);margin-left:6px;font-size:12px}
 #diveDetail p {margin:2px 0 0}
@@ -4886,22 +4885,12 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
   html.term #todayStrip #tsLights {grid-template-columns:repeat(3,minmax(0,1fr))}
   .dive-row {flex-wrap:wrap}
   #diveDetail {flex-basis:100%}
-  #divePick {max-width:70%;min-height:36px}
   #todayFirst .today-tv .tv-body {padding-inline:2px}
   #diveDetail nav a {min-height:40px}
 }
 @media(max-width:599px){
   html.term #todayStrip #tsLights {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-#todayAsset {font:600 14px var(--font-reading);min-width:0;max-width:65%;padding:2px 4px}
-#todayBenchmarks {max-height:260px;overflow:auto}
-#todayBenchmarks .market-rows {width:100%;table-layout:fixed;font-size:12px}
-#todayBenchmarks .market-rows :is(th,td) {padding:4px;white-space:normal;overflow-wrap:anywhere}
-#todayBenchmarks .market-rows th:first-child {width:37%;text-align:left}
-#todayBenchmarks .market-rows th:last-child {width:24%}
-#todayBenchmarks small {display:block;font-size:11px;color:var(--mute)}
-#todayBenchmarks .age-badge {color:var(--amber)}
-#todayBenchmarks .market-name {text-align:left;white-space:normal;min-height:28px}
 @media(min-width:1200px){
   #todayStrip #tsLights:empty {min-height:64px}
   #todayMkt:has(#todayIdx .empty) {min-height:254px}
@@ -5080,7 +5069,6 @@ html.term #todayStrip.hub-dive-studio { padding: 0; display: block; border-color
 .hub-studio-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hub-studio-actions a.more { font: 500 12px/1.35 var(--font-reading); color: var(--data); text-decoration: none; }
 .hub-studio-actions a.more:hover { text-decoration: underline; }
-html.term #divePick.hub-dive-select { min-height: 28px; max-width: 235px; font: 500 12px/1.2 var(--font-reading); }
 html.term #todayStrip #tsLights {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px; padding: 8px 12px 6px; margin: 0; list-style: none;
@@ -5095,33 +5083,6 @@ html.term #todayStrip #tsLights [aria-pressed="true"] {
   border-color: var(--data);
 }
 .th-att-spark { grid-column: 1 / -1; width: 100%; height: 16px; display: block; margin-top: auto; align-self: end; }
-.hub-sec-bar { padding: 2px 12px 8px; border-bottom: 1px solid var(--line); }
-.hub-sec-toggle {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 28px;
-  padding: 2px 4px; border: 0; background: transparent; color: var(--data);
-  font: 600 12px/1.2 var(--font-reading); cursor: pointer;
-}
-.hub-sec-toggle:hover { text-decoration: underline; }
-.hub-sec-lights {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-  padding: 4px 0 4px;
-}
-.hub-sec-lights[hidden] { display: none !important; }
-.th-sec-pill {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 28px;
-  padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line);
-  background: var(--panel2); color: var(--ink); font: 500 12px/1.2 var(--font-reading); cursor: pointer;
-}
-.th-sec-pill:hover { border-color: var(--data); }
-.th-sec-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--data) 14%, var(--panel)); border-color: var(--data); font-weight: 600; }
-.th-sec-lv {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 18px; height: 18px; border-radius: 4px;
-  font: 600 11px/1 var(--font-data); background: var(--line); color: var(--ink);
-}
-.th-sec-lv[data-lv="5"] { background: var(--lv5); color: var(--lv5-ink, #fff); }
-.th-sec-lv[data-lv="4"] { background: var(--lv4); color: var(--lv4-ink, #fff); }
-.th-sec-lv[data-lv="3"] { background: var(--lv3); color: var(--lv3-ink, #111); }
 #diveDetail { display: block; width: 100%; }
 .dd-stage { padding: 8px 12px; display: grid; gap: 8px; }
 .dd-stage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; }
@@ -6395,7 +6356,6 @@ html.term #mobileNav :focus-visible {
   .hub-geo-grid { grid-template-columns: 1.1fr 1fr 1fr; }
 }
 html.term .pulse-grid .today-section-head { min-height: 41px; flex-wrap: wrap; }
-#todayAsset { min-width: 0; max-width: 45%; }
 #todayMktNote { font-size: 12px; color: var(--mute); }
 html.term #todayIdx :is(th,td) { padding: 2px 8px; height: 26px; }
 html.term #todayIdx .market-name { white-space: normal; color: var(--data); }
@@ -6713,11 +6673,9 @@ html.term #mainc .today-utility #rankMini .rrow { min-block-size: 24px; min-heig
 html.term #todayStrip.hub-dive-studio { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 html.term #todayStrip > * { grid-column: 1 / -1; min-inline-size: 0; }
 html.term #todayStrip #tsLights { padding-block: 6px; border-bottom: 1px solid var(--line); }
-html.term #todayStrip #tsLights [data-dive] { min-height: 58px; padding: 4px 8px; align-content: start; }
-html.term #todayStrip > .hub-sec-bar { grid-column: 1; border-bottom: 0; padding-block: 2px; }
-html.term #todayStrip > #dossierFold { grid-column: 2; }
-html.term #todayStrip > .hub-sec-bar:has(#tsSecondary:not([hidden])),
 html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
+html.term #todayStrip #tsLights [data-dive] { min-height: 58px; padding: 4px 8px; align-content: start; }
+html.term #todayStrip > #dossierFold { grid-column: 2; }
 #dossierFold > summary { padding-block: 6px; }
 .today-aibrief .tab-bl-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; padding-block: 0; margin-block: 6px; }
 .today-aibrief .tab-side .bt-h .mute { display: none; }
@@ -7018,7 +6976,6 @@ html.term #mainc [data-view="overview"] #todayEditorial#todayEditorial { display
 html.term #mainc [data-view="overview"] .pulse-grid.pulse-grid { margin: 0; }
 html.term #mainc [data-view="overview"] > .today-first { margin-block: 0 12px; }
 html.term #mainc #todayMkt .today-section-head { flex-wrap: nowrap; }
-html.term #mainc #todayMkt #todayAsset { inline-size: auto; max-inline-size: 130px; margin-inline-start: 4px; border-color: transparent; background: none; color: var(--mute); }
 html.term #mainc #todayMkt #todayMktNote { display: none; }
 html.term #mainc #todayIdx :is(th, td) { height: 25px; font-size: 14px; }
 html.term #mainc #todayIdx .market-name { color: var(--ink); font-weight: 500; }
@@ -7070,12 +7027,9 @@ html.term .tp-title { justify-content: flex-start; align-items: center; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news a > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   html.term[data-density="compact"] #mainc #todayStrip { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; }
   html.term[data-density="compact"] #mainc #todayStrip > * { grid-column: 1 / -1; }
-  html.term[data-density="compact"] #mainc #todayStrip > .hub-sec-bar { grid-column: 1; }
-  html.term[data-density="compact"] #mainc #todayStrip > .th-att-note { grid-column: 3; order: 1; margin: 0; padding-inline: 12px; text-align: end; }
   html.term[data-density="compact"] #mainc #todayStrip > #dossierFold { grid-column: 2; }
   html.term[data-density="compact"] #mainc #todayStrip > #dossierFold[open] { grid-column: 1 / -1; order: 2; }
 }
-html.term #mainc #todayStrip > .th-att-note { padding-inline: 12px; }
 /* design-system.css */
 html.term #mainc#mainc :is(.card, .ex-sec) { border-radius: var(--radius); }
 html.term #mainc#mainc :is(.card.pad, .card > .pad, .ex-sec) { padding-inline: var(--sp-3); }
@@ -7301,7 +7255,7 @@ html.term .view[data-market=overview] .market-rows .basis .sep { display: none; 
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex > :not(:has(> .ex-list)) { grid-column: 1 / -1; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows th small { display: inline; margin-inline-start: 8px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows td small { display: inline-block; inline-size: 120px; margin: 0; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="commodities"] .market-rows td:nth-child(2) small { inline-size: 256px; }
+  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="commodities"] .market-rows td:nth-child(3) small { inline-size: 256px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows tbody :is(th, td) { padding-block: 2px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc #bBody .bsec > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-inline-size: none; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc #bBody .bsec > ul > li { max-inline-size: none; min-inline-size: 0; margin: 0; }
@@ -7500,3 +7454,46 @@ html.term #mainc#mainc .gn .gn-map .tl-live { border: 1px solid var(--line); bac
 @media (max-width: 839px) {
   #gnPorts { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 0 16px; } #gnPorts > div + div { margin-top: 0; } #gnPorts > :is(p, .empty) { grid-column: 1 / -1; } html.term #mainc#mainc#mainc .gn #gnPorts h3 { margin-top: 0; min-block-size: 34px; } html.term #mainc#mainc .gn .gn-lanes button { grid-template-columns: 1fr auto; gap: 4px 8px; align-content: center; } .gn-lanes button > i { grid-area: 2 / 1 / auto / -1; }
 }
+html.term #mainc#mainc#mainc .mk-groups { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+html.term #mainc#mainc#mainc .mk-groups button { display: grid; align-content: center; gap: 2px; min-block-size: 48px; padding: 4px 8px; text-align: start; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+html.term #mainc#mainc#mainc .mk-groups b { font: 600 var(--fs-sm)/1.2 var(--font-reading); }
+html.term #mainc#mainc#mainc .mk-groups small { font: 400 var(--fs-sm)/1.2 var(--font-reading); color: var(--mute); font-variant-numeric: tabular-nums; }
+html.term #mainc#mainc#mainc .mk-groups button:hover { background: var(--panel2); }
+html.term #mainc#mainc#mainc .mk-groups [aria-pressed="true"] { border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent); }
+html.term #mainc#mainc#mainc #todayMkt table { table-layout: fixed; inline-size: 100%; }
+html.term #mainc#mainc#mainc #todayMkt :is(th, td) { padding: 4px 8px; font-size: 14px; vertical-align: middle; }
+html.term #mainc#mainc#mainc #todayMkt thead th { font-size: var(--fs-sm); white-space: normal; }
+html.term #mainc#mainc#mainc #todayMkt thead th:first-child { inline-size: 26%; }
+html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 26%; }
+html.term #mainc#mainc#mainc #todayMkt tbody th small { text-transform: none; letter-spacing: 0; color: var(--mute); font: 400 var(--fs-sm)/1.2 var(--font-reading); }
+html.term #mainc#mainc#mainc #todayMkt .mk-before { color: var(--mute); }
+html.term #mainc#mainc#mainc #todayMkt .mk-now { font-weight: 600; }
+html.term #mainc#mainc#mainc #todayMkt .mk-move { position: static; padding-inline-start: 8px; }
+.mk-move > span { display: inline-block; min-inline-size: 72px; }
+.mk-bar { display: inline-block; position: relative; inline-size: calc(100% - 88px); block-size: 10px; margin-inline-end: 8px; vertical-align: middle; background: linear-gradient(to right, transparent calc(50% - .5px), var(--mute) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.mk-bar::after { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 50%; inline-size: var(--move); background: var(--good); }
+.mk-bar[data-side="loss"]::after { inset-inline: auto 50%; background: var(--bad); }
+html.term #mainc#mainc#mainc .mk-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--mute); }
+html.term #mainc#mainc#mainc #todayMkt #todayMktNote { display: inline; } html.term #mainc#mainc#mainc #todayMkt [hidden] { display: none; }
+@media (max-width: 1199px) { html.term #mainc#mainc#mainc .mk-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  html.term #mainc#mainc#mainc .mk-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.term #mainc#mainc#mainc #todayMkt .mk-wide, .mk-bar { display: none; }
+  html.term #mainc#mainc#mainc #todayMkt :is(th, td) { padding: 6px 4px; } html.term #mainc#mainc#mainc #todayMkt tbody td { font-size: var(--fs-sm); }
+  html.term #mainc#mainc#mainc #todayMkt thead th:first-child { inline-size: 32%; } html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 22%; }
+  html.term #mainc#mainc#mainc #todayMkt tbody th small { display: block; } .mk-move > span { min-inline-size: 0; }
+}
+html.term #mainc#mainc#mainc .market-rows thead th:first-child { inline-size: 32%; }
+html.term #mainc#mainc#mainc .market-rows thead th:nth-child(2) { inline-size: 18%; }
+html.term #mainc#mainc#mainc .market-rows thead th:last-child { inline-size: 20%; }
+html.term #mainc#mainc#mainc .market-rows td:nth-child(2):not([colspan]) { color: var(--mute); }
+@media (max-width: 599px) {
+  html.term #mainc#mainc#mainc .market-rows thead th { white-space: normal; letter-spacing: 0; padding-inline: 4px; }
+  html.term #mainc#mainc#mainc .market-rows thead th:first-child { inline-size: 30%; } html.term #mainc#mainc#mainc .market-rows thead th:nth-child(2) { inline-size: 21%; } html.term #mainc#mainc#mainc .market-rows thead th:last-child { inline-size: 22%; }
+  html.term #mainc#mainc#mainc .market-rows tbody td { font-size: var(--fs-sm); padding-inline: 4px; } html.term #mainc#mainc#mainc .market-rows tbody td .t-data { font-size: inherit; }
+}
+.futures-war [data-direction="up"] { color: var(--good); } .futures-war [data-direction="down"] { color: var(--bad); }
+@media (min-width: 1200px) { html.term #mainc#mainc#mainc #todayStrip #tsLights { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { display: block; align-self: center; padding: 4px 8px; color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); }
+@media (min-width: 600px) and (max-width: 1199px) { html.term #mainc#mainc#mainc #todayStrip #tsLights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 599px) { html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { grid-column: 1 / -1; } }

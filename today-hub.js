@@ -358,11 +358,9 @@
   let signalsData = null, portwatchData = null, theatreLevelsData = null, insightsData = null;
   let osintFilter = "all", railTab = "changes", activeDiveTab = "overview", shelfTab = "flagship";
   let scenTabId = "iran", exposureScope = "all", rankDim = "overall", rankAll = false;
-  let currentDiveId = "gulf", diveToken = 0, secOpen = false;
+  let currentDiveId = "gulf", diveToken = 0;
   const guideCache = new Map();
 
-  const SECONDARY_THEATRES = ["lebanon", "sudan", "turkey", "libya", "nile"];
-  const PRIORITY_THEATRES = ["gulf", "hormuz", "iran", "redsea", "iraq", "levant"];
 
   const safeAgo = iso => {
     const ms = Date.parse(iso || "");
@@ -542,34 +540,6 @@
   }
 
   /* ---- Band 3: Crown-Jewel Deep Dives & Theatre Intelligence Hub ---- */
-  function syncSecondaryVisibility() {
-    const host = document.getElementById("tsSecondary");
-    const btn = document.getElementById("tsSecToggle");
-    if (!host) return;
-    const expanded = secOpen || SECONDARY_THEATRES.includes(currentDiveId);
-    host.hidden = !expanded;
-    if (btn) {
-      btn.setAttribute("aria-expanded", String(expanded));
-      const activeName = SECONDARY_THEATRES.includes(currentDiveId) && cfg ? ` · ${cfg.shortName(currentDiveId)}` : "";
-      btn.innerHTML = `${expanded ? `Hide other ${SECONDARY_THEATRES.length} theatres` : `Other ${SECONDARY_THEATRES.length} theatres${esc(activeName)}`} <span aria-hidden="true">${expanded ? "▴" : "▾"}</span>`;
-    }
-  }
-
-  function renderSecondaryLights() {
-    const host = document.getElementById("tsSecondary");
-    if (!host || !cfg) return;
-    host.innerHTML = SECONDARY_THEATRES.map(id => {
-      const name = cfg.shortName(id);
-      const n = cfg.levelOf(id);
-      const active = currentDiveId === id;
-      const high = n >= 4;
-      return `<button type="button" class="th-sec-pill${high ? " is-high" : ""}" data-dive="${esc(id)}" aria-controls="diveDetail" aria-pressed="${active}">
-        <span>${esc(name)}</span><b class="th-sec-lv" data-lv="${n || 0}">${n || "–"}</b>
-      </button>`;
-    }).join("");
-    syncSecondaryVisibility();
-  }
-
   function enhancePriorityLights() {
     const ul = document.getElementById("tsLights");
     if (!ul || !cfg) return;
@@ -584,8 +554,6 @@
         if (svg) btn.insertAdjacentHTML("beforeend", svg);
       }
     }
-    if (ul.querySelector(".th-att-spark") && !ul.parentElement.querySelector(".th-att-note"))
-      ul.insertAdjacentHTML("afterend", '<p class="note th-att-note">Small line: reports per day, not risk.</p>');
   }
 
   function refsHtml(ids, sources) {
@@ -738,8 +706,6 @@
   async function selectTheatreDossier(id) {
     if (!cfg || !id) return;
     currentDiveId = id;
-    if (SECONDARY_THEATRES.includes(id)) secOpen = true;
-    renderSecondaryLights();
     enhancePriorityLights();
     const myTok = ++diveToken;
     let guide = guideCache.get(id) || null;
@@ -954,7 +920,6 @@
     if (railTab === "osint") renderOsintRail();
     renderInsightsPulse();
     applyFolds();
-    renderSecondaryLights();
     enhancePriorityLights();
     if (currentDiveId && document.getElementById("diveDetail")) {
       paintDossier(buildDossier(currentDiveId, guideCache.get(currentDiveId) || null));
@@ -985,9 +950,6 @@
       const st = e.target.closest("[data-shelf-tab]");
       if (st) { shelfTab = st.dataset.shelfTab; renderReportsShelf(); return; }
 
-      const secTog = e.target.closest("#tsSecToggle");
-      if (secTog) { secOpen = !secOpen; syncSecondaryVisibility(); return; }
-
       const sc = e.target.closest("[data-hub-scen]");
       if (sc) { scenTabId = sc.dataset.hubScen; renderScenarioControls(); return; }
 
@@ -1003,13 +965,6 @@
       const beC = e.target.closest(".hub-be-country[data-c]");
       if (beC) { cfg?.openCountryDrawer?.(beC.dataset.c); return; }
 
-      const secDive = e.target.closest("#tsSecondary [data-dive]");
-      if (secDive) {
-        const id = secDive.dataset.dive;
-        const pick = document.getElementById("divePick");
-        if (pick) pick.value = id;
-        selectTheatreDossier(id);
-      }
     });
 
     document.addEventListener("change", e => {

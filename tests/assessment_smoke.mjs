@@ -87,7 +87,7 @@ try {
     assert.equal(new URL(page.url()).hash,"#scenarios?set=iran");
     await page.goto(new URL("#overview",base).href);
     for(const id of ["sudan","libya","iran","redsea"]){
-      await page.selectOption("#divePick",id);
+      await page.click(`#tsLights [data-dive="${id}"]`);
       await page.locator('#diveDetail [data-dive-tab="disagree"]').click();
       await page.locator("#ddPanel-disagree").waitFor({state:"visible"});
     }

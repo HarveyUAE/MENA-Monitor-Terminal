@@ -69,6 +69,9 @@ Weights 400, 500, 600. Line heights 1.2 (headings), 1.35 (rows), 1.55 (reading).
 
 - **Section header:** one bar on every page. The section name (24px serif, 20px under 840px) sits first, its tabs start at the same x position, and status or actions sit at the end. Analysis pages add their own 20px title under the bar.
 - **Data-set choice:** a labelled segmented control or select. Never a second row of tabs.
+- **Choice of groups:** when a reader must pick a group before seeing its data, show every group with one lead reading (Market prices on Today), not a closed menu.
+- **Before the war:** one baseline everywhere, the last reading on or before 27 Feb 2026. Show the price itself beside the latest one, then the change.
+- **Strait status:** Open, Conditional, Restricted or Closed on every page. A headline says "open with conditions" for Conditional.
 - **Table controls:** a control that changes a column sits in the panel header above it, and the note under the table names the current choice.
 - **Scale:** a colored table prints its scale, with words and ranges, above the first row.
 - **Missing value:** say why it is missing ("Not applicable", "No IMF figure", "Monthly data"). A bare dash needs a note under the table.

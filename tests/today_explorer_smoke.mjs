@@ -80,15 +80,19 @@ try {
   assert(await p.locator('#tvCardMeta select').count());
   // The player fills its Today column (one of three at 1440px since 22 Dec), so it stays watchable without a fixed width.
   if(width===1440)assert.ok(await p.locator('#tvCardStage').evaluate(el=>{const w=el.getBoundingClientRect().width,c=el.closest('.card').getBoundingClientRect().width;return w>=300&&w>=c-40}));
-  await p.selectOption('#todayAsset','softs');
+  // Every market group is in view with its lead reading before anything is opened.
+  assert.equal(await p.locator('#todayAsset [data-group]').count(),8);
+  await p.waitForFunction(()=>/Brent [+−]\d/.test(document.querySelector('[data-group=energy]').textContent));
+  await p.click('[data-group=softs]');
   await p.waitForSelector('#todayPrices [data-commodity-chart=coffee]');
-  assert.equal(await p.locator('#todayPrices tr').count(),3);
+  assert.equal(await p.locator('#todayPrices tbody tr').count(),3);
+  assert.match(await p.locator('#todayPrices tr:has([data-commodity-chart=cocoa])').innerText(),/3\.23[\s\S]*%/);
   await p.locator('#todayMkt').scrollIntoViewIfNeeded();
   if(process.env.SHOTS)await p.screenshot({path:'/tmp/mkt'+width+'.png'});
   await p.click('#todayPrices [data-commodity-chart=coffee]');
   await p.waitForSelector('#marketChartBody svg');
   await p.click('#drX');
-  await p.selectOption('#todayAsset','');
+  await p.click('[data-group=""]');
   await p.waitForSelector('#todayIdx [data-equity-chart=tasi]');
   const freight=await p.evaluate(()=>{
     const now=new Date().toISOString();
@@ -112,14 +116,17 @@ try {
   await p.locator('[data-dive=hormuz]').press('Enter');
   assert.equal(await p.inputValue('#divePick'),'hormuz');
   await p.waitForSelector('#diveDetail a[href="#wires?theatre=hormuz"]');
-  await p.selectOption('#divePick','sudan');
-  assert.equal(await p.locator('#tsLights [data-dive][aria-pressed=true]').count(),0);
-  assert.equal(await p.locator('#tsSecondary [data-dive="sudan"][aria-pressed=true]').count(),1);
+  await p.click('#tsLights [data-dive=sudan]');
+  assert.equal(await p.locator('#tsLights [data-dive][aria-pressed=true]').count(),1);
+  assert.equal(await p.locator('#tsLights [data-dive="sudan"][aria-pressed=true]').count(),1);
+  // All theatres are shown, highest level first.
+  const levels=(await p.locator('#tsLights [data-dive] b').allTextContents()).map(Number);
+  assert.equal(levels.length,11);assert.deepEqual(levels,[...levels].sort((a,b)=>b-a));
   // Every theatre with reports in the wire lists some, also when none is among the 30 events ranked for Today.
   const held=await p.evaluate(async()=>{
    const n={};for(const ev of (await (await fetch('data/feed.json')).json()).events)if(!ev.offTheatre&&!window.MenaEnglish?.sportsFeature?.(ev.title))for(const id of new Set([ev.origin,ev.theatre]))if(id)n[id]=(n[id]||0)+1;return n});
   for(const id of await p.evaluate(()=>[...divePick.options].map(o=>o.value))){
-   await p.selectOption('#divePick',id);
+   await p.click(`#tsLights [data-dive="${id}"]`);
    const listed=await p.locator('#diveDetail .dd-stories li').count();
    assert.ok(held[id]?listed>0&&listed<=3:/No recent ranked reports/.test(await p.locator('#diveDetail').textContent()),`${id}: ${held[id]||0} in the wire, ${listed} listed`);
   }
@@ -138,7 +145,7 @@ try {
    push(feed);
    return {shared,single,repeated}});
   assert.deepEqual(lists,{shared:false,single:['Quiet theatre report'],repeated:1});
-  await p.selectOption('#divePick','sudan');
+  await p.click('#tsLights [data-dive=sudan]');
   // A wire update that redraws the open dossier leaves a keyboard reader on the same link.
   const kept=await p.evaluate(async()=>{
    const link=document.querySelector('#diveDetail .dd-stories a[href]'),href=link.getAttribute('href');link.focus();

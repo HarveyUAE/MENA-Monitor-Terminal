@@ -85,7 +85,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     // The deep dive folds under the theatre risk levels; open it as a reader would.
     await openPanel(page, 'theatres');
     if (!await page.locator('#dossierFold').evaluate(d => d.open)) await page.locator('#dossierFold > summary').click();
-    check(await page.locator('#tsSecondary [data-dive]').count() === 5 && await page.locator('#todayReportsShelf').isVisible(), `${name}: Deep Dives Studio, secondary theatres, reports shelf and fiscal breakevens sit on Today`);
+    check(await page.locator('#tsLights [data-dive]').count() === 11 && await page.locator('#todayReportsShelf').isVisible(), `${name}: Deep Dives Studio, all theatres, reports shelf and fiscal breakevens sit on Today`);
     check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
     await openPanel(page, 'indicators');
     check(await page.locator('#todayBreakevens').isVisible(), `${name}: fiscal breakevens sit with the indicators`);

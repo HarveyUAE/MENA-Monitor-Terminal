@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=7c47b96f">
+<link rel="stylesheet" href="site.css?v=5319d953">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -224,13 +224,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
   <div class="today-split pulse-grid">
     <section class="card today-mkt" id="todayMkt" aria-labelledby="todayMktTitle">
-      <div class="today-section-head"><h2 id="todayMktTitle">Market indices</h2><span class="gulf-hours" id="gulfHours"></span>
-        <select class="btn sm" id="todayAsset" aria-label="Market group on Today"><option value="">Gulf &amp; Egypt</option></select><span id="todayMktNote">Latest close</span><a class="more" id="todayMarketLink" href="#markets/indices">All markets →</a></div>
-      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt equity indices: latest close and change on the previous close</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
-      <div id="todayBenchmarks" class="scroll" hidden>
-        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
-        <tbody id="todayPrices"><tr><td colspan="3">Loading prices…</td></tr></tbody></table>
-      </div>
+      <div class="today-section-head"><h2 id="todayMktTitle">Market prices</h2><span id="todayMktNote">Latest close</span><span class="gulf-hours" id="gulfHours"></span><a class="more" id="todayMarketLink" href="#markets/indices">All markets →</a></div>
+      <div class="mk-groups" id="todayAsset" role="group" aria-label="Market group"></div>
+      <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt stock indices: last close before the war, latest close and the change between them</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
+      <div id="todayBenchmarks" hidden><table class="t today-idx" id="todayPrices"><tbody><tr><td class="empty">Loading prices…</td></tr></tbody></table></div>
+      <p class="note mk-note">Before the war is the last close on or before 27 Feb 2026, the day before it began. Monthly prices use the January average.</p>
     </section>
   </div>
 
@@ -277,17 +275,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <a class="btn sm threat-chip" id="threatChip" href="#theatres" hidden>Peak</a>
       <a class="risk-clock" id="riskClock" href="#method/freshness"></a>
       <div class="hub-studio-actions">
-        <label for="divePick" class="watch-sr">All 11 theatres</label>
-        <select class="btn sm hub-dive-select" id="divePick" aria-label="Choose a theatre for a deep dive"></select>
+        <select id="divePick" hidden></select>
         <a class="more" href="#method">Method</a>
         <a class="more" href="#theatres">All theatres →</a>
       </div>
     </div>
-    <ul class="ts-lights" id="tsLights" aria-label="Select a priority theatre by risk level, from 1 to 5"></ul>
-    <div class="hub-sec-bar">
-      <button type="button" class="hub-sec-toggle" id="tsSecToggle" aria-expanded="false" aria-controls="tsSecondary">Other 5 theatres <span aria-hidden="true">▾</span></button>
-      <div class="hub-sec-lights" id="tsSecondary" role="group" aria-label="Secondary theatres" hidden></div>
-    </div>
+    <ul class="ts-lights" id="tsLights" aria-label="All theatres by risk level, highest first"></ul>
     <details id="dossierFold">
     <summary>Deep dive · <span id="dossierName">Gulf states</span></summary>
     <div id="diveDetail" aria-live="polite" aria-atomic="true"></div>
@@ -546,7 +539,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="c6 market-stack">
     <section id="marketIndices" class="card market-panel" data-desk="markets" aria-labelledby="marketEquitiesTitle">
       <div class="ch"><h2 id="marketEquitiesTitle">Regional index closes</h2><div class="tools market-tools"><label for="indexPeriod">Change</label><select class="btn sm" id="indexPeriod"></select><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Default order</option><option value="gain">Gainers since pre-war</option><option value="loss">Losers since pre-war</option><option value="recent">Latest close</option></select></div></div>
-      <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"><thead><tr><th scope="col">Index</th><th scope="col">Close · pts</th><th scope="col">vs pre-war</th></tr></thead><tbody><tr><td class="empty" colspan="3">Loading index closes…</td></tr></tbody></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Equity indices"><table class="t market-rows" id="mkIdx"><thead><tr><th scope="col">Index</th><th scope="col">Before the war</th><th scope="col">Close · pts</th><th scope="col">vs pre-war</th></tr></thead><tbody><tr><td class="empty" colspan="4">Loading index closes…</td></tr></tbody></table></div>
       <p class="note market-basis" id="indexBasis"></p>
       <a class="market-expand" href="#markets/indices">All indices →</a>
     </section>
@@ -570,8 +563,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <section class="card c6 market-panel" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
       <div class="ch"><h2 id="marketCommoditiesTitle">Commodities and dollar rates</h2><div class="tools market-tools"><label for="commodityPeriod">Change</label><select class="btn sm" id="commodityPeriod"></select><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Commodity performance">
-        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
-        <tbody id="commodityRows"><tr><td colspan="3" class="empty">Loading commodities…</td></tr></tbody></table>
+        <table class="t market-rows"><thead><tr><th scope="col">Benchmark</th><th scope="col">Before the war</th><th scope="col">Latest</th><th scope="col">vs pre-war</th></tr></thead>
+        <tbody id="commodityRows"><tr><td colspan="4" class="empty">Loading commodities…</td></tr></tbody></table>
       </div>
       <p class="note market-basis" id="commodityBasis"></p>
       <p class="note market-basis basis-key"><b>Futures, delayed</b> can still change today. <b>Futures settlement</b> is the day's official close. <b>Spot</b> is the price for delivery now. <b>Monthly average</b> is a whole month's mean, so it lags the market.</p>
@@ -941,7 +934,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="card"><div class="ch"><h2>Evidence grading</h2><p>Admiralty-style, set per publisher</p></div><table class="mtable"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
       <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></div>
     <div class="card"><div class="ch"><h2>Score anchors</h2><p>Each dimension, 1–10</p></div><table class="mtable"><tbody id="anchorT"></tbody></table><p class="note" style="padding:0 16px 12px" id="weightNote"></p><p class="note" style="padding:0 16px 12px">The conflict score on Today uses two of the six: Security 70%, Politics 30%. It is set at each review, about every five days; the arrow compares it with the review about a month before. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></div>
-    <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline. Today's headline and map use a shorter status from the same review: open, recovering, disrupted, restricted or closed. It says how traffic is moving now, so a strait can be “recovering” there and Open here, or “disrupted” there and Conditional here.</p></div>
+    <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></div>
     <div class="card"><div class="ch"><h2>Updates and sources</h2></div><table class="mtable"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
       <tr><td><b>Developments</b></td><td>Reports are grouped by event. Government transitions, elections, ceasefire diplomacy and policy-rate decisions also use the jurisdiction, event type and stage. Ranking weighs severity, distinct reporting sources and freshness, counted from both the newest report and the last thing that happened. Sourced consequence paths show indicators to watch and conditional effects.</td></tr>
@@ -1124,16 +1117,16 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
 <link rel="preload" href="weekly-pack.js?v=e1a7d0fe" as="script">
-<link rel="preload" href="market-observations.js?v=d9228ab6" as="script">
-<link rel="preload" href="commodities.js?v=48ce4361" as="script">
+<link rel="preload" href="market-observations.js?v=516c5248" as="script">
+<link rel="preload" href="commodities.js?v=07cd9b0e" as="script">
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=145ae3e3" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e0ac0db9" as="script">
-<link rel="preload" href="today-hub.js?v=0c48530f" as="script">
+<link rel="preload" href="today-hub.js?v=b807ed79" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=1695f358" as="script">
-<link rel="preload" href="situation-now.js?v=54083b74" as="script">
+<link rel="preload" href="situation-now.js?v=d3110fdc" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1186,16 +1179,16 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
 <script src="weekly-pack.js?v=e1a7d0fe"></script>
-<script src="market-observations.js?v=d9228ab6"></script>
-<script src="commodities.js?v=48ce4361"></script>
+<script src="market-observations.js?v=516c5248"></script>
+<script src="commodities.js?v=07cd9b0e"></script>
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=145ae3e3"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e0ac0db9"></script>
-<script src="today-hub.js?v=0c48530f"></script>
+<script src="today-hub.js?v=b807ed79"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=1695f358" defer></script>
-<script src="situation-now.js?v=54083b74" defer></script>
+<script src="situation-now.js?v=d3110fdc" defer></script>
 <script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -1746,7 +1739,10 @@ function reconcileRanges(){
     const k=dailyKpi({id},o);
     return {value:k.exact,note:[k.source,k.frequency,fmtD(k.observedAt),MenaObservations.freshness({...k,value:k.exact})].filter(Boolean).join(" · ")};
   };
-  for(const [asset,r] of [[/^brent/i,brentRef()],[/\(JKM\)/,feed("jkm")],[/^egyptian pound/i,feed("egp")]]){
+  // The quoted range beside the strait's status, so both pages name one figure.
+  const warRisk=()=>{const m=/(\d+(?:\.\d+)?)[-–](\d+(?:\.\d+)?)% of hull value.*\(([^)]+)\)\s*$/.exec(snap?.chokepoints?.hormuz?.insurance?.t||"");
+    return m?{value:(+m[1]+ +m[2])/2,note:`midpoint of ${m[1]}–${m[2]}%, ${m[3]}`}:null};
+  for(const [asset,r] of [[/^brent/i,brentRef()],[/\(JKM\)/,feed("jkm")],[/^egyptian pound/i,feed("egp")],[/war-risk/i,warRisk()]]){
     for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(asset.test(row.asset)){
       if(!frameworkReferences.has(row))frameworkReferences.set(row,{now:row.now,nowNote:row.nowNote});
       Object.assign(row,r?{now:r.value.toFixed(2),nowNote:r.note}:frameworkReferences.get(row),{observedReference:!!r});
@@ -2555,7 +2551,8 @@ function equityQuote(row){
     row={...row,closeSource:yahoo?"Yahoo Finance":"Historical source",
       closeUrl:yahoo?"https://finance.yahoo.com/quote/"+encodeURIComponent(yahoo[1])+"/":row.autoSource?null:row.url};
   }
-  const {last,prev,base,archive,validLevel}=MenaObservations.equityEvidence(row);
+  const {last,prev,base,baseSource,baseUrl,archive,validLevel}=MenaObservations.equityEvidence(row);
+  row={...row,preWarSource:baseSource,preWarUrl:baseUrl};
   if(!validLevel)row={...row,value:null,date:""};
   const change=point=>last&&point?(last[1]/point[1]-1)*100:null;
   return {row,last,prev,base,archive,daily:change(prev),move:change(base)};
@@ -2596,7 +2593,7 @@ function latestEquityDate(){
 $("indexOrder").addEventListener("change",renderIndices);
 const indexPeriod=$("indexPeriod");
 for(const [id,label] of MenaObservations.horizons)indexPeriod.add(new Option(label,id));
-indexPeriod.value="7";
+indexPeriod.value="war";
 indexPeriod.addEventListener("change",renderIndices);
 function renderIndices(){
   const order=$("indexOrder").value;
@@ -2604,7 +2601,7 @@ function renderIndices(){
   const rows=arr(mk?.indices).map(input=>{
     const quote=equityQuote(input),series=verifiedEquitySeries(input);
     const comparison=quote.last&&(period==="1"?quote.prev&&{base:quote.prev,change:quote.daily}:MenaObservations.comparison(series,period));
-    return {...quote,base:comparison?.base,move:comparison?.change,source:series.sources[comparison?.base?.[0]]};
+    return {...quote,anchor:quote.base,base:comparison?.base,move:comparison?.change,source:series.sources[comparison?.base?.[0]]};
   });
   $("indexOrder").options[1].textContent="Biggest gains first";
   $("indexOrder").options[2].textContent="Biggest falls first";
@@ -2619,16 +2616,17 @@ function renderIndices(){
   });
 
   const label=MenaObservations.horizons.find(([id])=>id===period)?.[1]||"Pre-war";
-  $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Close · pts</th>${daily?'<th scope="col" class="idx-day">1D</th>':""}<th scope="col">${label==="Pre-war"?"vs pre-war":label+" return"}</th></tr></thead><tbody>`+
-    (rows.length?rows.map(({row,last:latest,prev,daily:day,base,move,source})=>{
+  $("mkIdx").innerHTML=`<thead><tr><th scope="col">Index</th><th scope="col">Before the war</th><th scope="col">Close · pts</th>${daily?'<th scope="col" class="idx-day">1D</th>':""}<th scope="col">${label==="Pre-war"?"vs pre-war":label+" return"}</th></tr></thead><tbody>`+
+    (rows.length?rows.map(({row,last:latest,prev,daily:day,anchor,base,move,source})=>{
       const label=row.closeSource||"Source unavailable";
       const old=latest&&missedSessions(row.id,latest[0],asOf)>1;
       return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}">${esc(row.name)}</button>
           <small>${link(row.closeUrl,label)}</small></th>
+        <td class="num">${anchor?`${num(anchor[1])}<small>${equityAnchorLink(row,anchor)}</small>`:'<span class="mute">—</span>'}</td>
         <td class="num">${num(row.value)}<small>${esc(row.date?fmtP(row.date):"Unavailable")}${!latest?' <span class="age-badge">Unverified</span>':old?' <span class="age-badge">Older close</span>':""}</small></td>
         ${daily?`<td class="num idx-day">${latest&&prev?equityChange(day)+`<small>vs ${esc(fmtD(prev[0]))}</small>`:"—"}</td>`:""}
         <td class="num">${equityChange(move)}${base&&latest?`<small>${link(source?.url,fmtD(base[0]))}</small>`:""}${daily&&latest&&prev?`<small class="idx-day-in">1D ${equityChange(day)}</small>`:""}</td></tr>`;
-    }).join(""):`<tr><td class="empty" colspan="${daily?4:3}">Equity data unavailable.</td></tr>`)+"</tbody>";
+    }).join(""):`<tr><td class="empty" colspan="${daily?5:4}">Equity data unavailable.</td></tr>`)+"</tbody>";
 }
 /* Today's compact market monitor: each index's latest close and its move on the close before it.
    A close is stale once its exchange has missed more than one session up to the newest close on the board (UAE
@@ -2652,15 +2650,15 @@ function renderTodayIndices(){
   const newest=rows.map(r=>r.last[0]).sort().at(-1);
   const asOf=new Date().toISOString().slice(0,10);
   const fresh=rows.filter(r=>missedSessions(r.row.id,r.last[0],newest)<=1&&(legacy||missedSessions(r.row.id,r.last[0],asOf)<=1));
-  // All bars share a zero and a scale. Never infer a move from incomplete closes.
-  const scale=Math.max(0.01,...fresh.map(q=>Math.abs(q.daily||0)));
-  const bar=v=>Number.isFinite(v)?`<i class="pulse-bar" aria-hidden="true" style="--move:${50*Math.abs(v)/scale}%" data-side="${v<0?"loss":"gain"}"></i>`:"";
   $("todayMktNote").textContent=legacy?"Unverified levels":newest?`Latest close ${day(newest)}`:"Latest close";
   const short={"DFM General Index":"DFM","FTSE ADX General (FADGI)":"ADX","QE Index":"Qatar","Boursa Kuwait Premier Market Index":"Kuwait Premier","Boursa Kuwait All-Share Index":"Kuwait All-Share","Bahrain All Share Index":"Bahrain"};
-  box.innerHTML=`<caption class="watch-sr">Gulf and Egypt equity indices: ${legacy?"unverified levels":"latest close and change on the previous close"}</caption><thead><tr><th scope="col">Index</th><th scope="col" class="num">${legacy?"Level":"Close"}</th><th scope="col" class="num">1D %</th><th scope="col" class="num">Date</th></tr></thead><tbody>`+
-    (fresh.length?fresh.map(({row,last,prev,daily})=>{
-      return `<tr><th scope="row"><button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)} · ${esc(row.closeSource||"Source unavailable")}">${esc(short[row.name]||row.name)}</button></th><td class="num">${num(last[1])}</td><td class="num" title="${esc(prev?`vs ${fmtD(prev[0])} · ${row.previousSource||"Source unavailable"}`:"Previous close unavailable")}">${bar(daily)}${equityChange(daily,Math.abs(daily)<0.005&&daily?3:2)}</td><td class="num">${esc(day(last[0]))}</td></tr>`;
-    }).join(""):'<tr><td class="empty" colspan="4">Index closes are not available.</td></tr>')+"</tbody>";
+  box.innerHTML=`<caption class="watch-sr">Gulf and Egypt stock indices: ${legacy?"unverified levels":"last close before the war, latest close and the change between them"}</caption>`+
+    window.menaPriceTable("Index",fresh.map(({row,last,prev,base,daily,move})=>({
+      name:`<button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)} · ${esc(row.closeSource||"Source unavailable")}">${esc(short[row.name]||row.name)}</button>`,
+      before:base?num(base[1]):"",beforeTitle:base?`${fmtD(base[0])} · ${row.preWarSource}`:"No sourced close before the war",now:num(last[1]),move,
+      day:equityChange(daily,Math.abs(daily)<0.005&&daily?3:2),dayTitle:prev?`vs ${fmtD(prev[0])} · ${row.previousSource||"Source unavailable"}`:"Previous close unavailable",date:day(last[0])})),"Index closes are not available.");
+  const lead=fresh.find(q=>q.row.id==="tasi"&&q.move!=null)||fresh.find(q=>q.move!=null);
+  commodities?.preview("",lead?(short[lead.row.name]||lead.row.name)+" "+(lead.move>0?"+":"−")+Math.abs(lead.move).toFixed(1)+"%":"");
 }
 function renderMarkets(){
   renderTodayIndices();
@@ -5109,7 +5107,8 @@ function renderTodayNext(){
   if(m.dataset.h!==html){m.innerHTML=html;m.dataset.h=html;stampProv(m)}
 }
 /* Published regional levels and the Brent quote in the market strip. */
-const STRIP_THEATRES=["gulf","hormuz","iran","redsea","iraq","levant"].map(id=>[id,MenaTaxonomy.short(id)]);
+/* Every theatre, highest level first; within a level, the one that changed last. */
+const stripTheatres=()=>T.map(([id])=>[id,MenaTaxonomy.short(id)]).sort(([a],[b])=>(lv(b)||0)-(lv(a)||0)||(Date.parse(lvl(b).changedAt)||0)-(Date.parse(lvl(a).changedAt)||0));
 /* The comparison model runs independently. Only published levels establish a change date. */
 
 const daysSince=t=>{const ms=Date.parse(t);return Number.isFinite(ms)?Math.max(0,Math.floor((Date.now()-ms)/864e5)):null};
@@ -5149,10 +5148,6 @@ $("tsLights").addEventListener("click",event=>{
   if(button){$("dossierFold").open=true;selectDive(button.dataset.dive)}
 });
 divePick.addEventListener("change",()=>{$("dossierFold").open=true;selectDive(divePick.value)});
-$("tsSecondary").addEventListener("click",event=>{
-  const button=event.target.closest("[data-dive]");
-  if(button){$("dossierFold").open=true;$("dossierName").textContent=TM[button.dataset.dive][1]}
-});
 function selectDeskPanel(key){
   for(const button of $("deskPanels").children)button.setAttribute("aria-pressed",String(button.dataset.panel===key));
   for(const group of document.querySelectorAll("[data-panel-group]"))group.hidden=group.dataset.panelGroup!==key;
@@ -5188,16 +5183,16 @@ function renderTodayStrip(){
   const snapAsOf=regionalStamp(),snapStale=snap?.theatres&&window.MenaProv?.stale("snapshot",snapAsOf)==="dated";
   const set=(el,html)=>{if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}};
   const focused=lights.contains(document.activeElement)?document.activeElement.dataset.dive:null;
-  set(lights,STRIP_THEATRES.map(([id,name])=>{
+  set(lights,stripTheatres().map(([id,name])=>{
     const n=lv(id),t=lvl(id),prev=Number(t.prev),days=daysSince(t.changedAt);
     const changed=prev&&n&&prev!==n&&days!=null&&days<=7;
-    const move=changed?`${prev} → ${n} · ${days<1?"Changed in the last 24h":days+(days===1?" day":" days")+" ago"}`:"";
+    const move=n?RN[n]+(changed?`, ${n>prev?"up":"down"} from ${prev} on ${new Date(t.changedAt).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"})}`:""):"Not assessed";
     return `<li><button type="button" data-dive="${id}" aria-controls="diveDetail">
       <span>${esc(name)}</span> <b>${n||"–"}</b>
       <span class="risk-steps" aria-hidden="true" style="--level:${RC[n]||"var(--mute)"}">${[1,2,3,4,5].map(k=>k<=n?"<i></i>":"<i class=empty-step></i>").join("")}</span>
-      ${move?`<small>${move}</small>`:""}
-      <span class="watch-sr">${n?esc(RN[n]):"Level unavailable"} · Explore theatre</span></button></li>`;
-  }).join(""));
+      <small>${esc(move)}</small>
+      <span class="watch-sr">Explore theatre</span></button></li>`;
+  }).join("")+`<li class="ts-key">Levels rate each theatre now, 1 to 5. The conflict score on the map rates countries, 1 to 10${score?.asOf?`, reviewed ${esc(fmtD(String(score.asOf).slice(0,10)).replace(/ \d{4}$/,""))}`:""}. Small line: reports per day.</li>`);
   selectDive(divePick.value);
   if(focused)lights.querySelector(`[data-dive="${focused}"]`)?.focus({preventScroll:true});
   const fut=liveBrentNow(),r=fut?brentRef():fiscalBrent?.settled?{date:fiscalBrent.settled[0],value:fiscalBrent.settled[1],
@@ -6364,7 +6359,7 @@ document.addEventListener("mena:situation-updated",()=>{
   if($("dataUpdates").open)renderDataUpdates();
 });
 const marketChart=window.MenaMarketChart.start({esc,openDrawer,saveFile,chartPng,toast,formatDate:fmtP});
-const commodities = window.startMenaCommodities({getJson:getSiteJson,esc,link,chart:marketChart});
+var commodities = window.startMenaCommodities({getJson:getSiteJson,esc,link,chart:marketChart});
 getSiteJson("data/country-indicators.json").then(data=>{
   if(data?.version===1 && Number.isInteger(data.year) && /^\d{4}-\d{2}$/.test(data.vintage) &&
     imfColumns.every(([key])=>data.indicators?.[key]?.values && safeUrl(data.indicators[key].sourceUrl))) imfData=data;

@@ -143,7 +143,6 @@ html.term #mainc [data-view="overview"] #todayEditorial#todayEditorial { display
 html.term #mainc [data-view="overview"] .pulse-grid.pulse-grid { margin: 0; }
 html.term #mainc [data-view="overview"] > .today-first { margin-block: 0 12px; }
 html.term #mainc #todayMkt .today-section-head { flex-wrap: nowrap; }
-html.term #mainc #todayMkt #todayAsset { inline-size: auto; max-inline-size: 130px; margin-inline-start: 4px; border-color: transparent; background: none; color: var(--mute); }
 html.term #mainc #todayMkt #todayMktNote { display: none; }
 html.term #mainc #todayIdx :is(th, td) { height: 25px; font-size: 14px; }
 html.term #mainc #todayIdx .market-name { color: var(--ink); font-weight: 500; }
@@ -208,9 +207,6 @@ html.term .tp-title { justify-content: flex-start; align-items: center; }
   /* Risk panel: note, other theatres and deep dive share one row */
   html.term[data-density="compact"] #mainc #todayStrip { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; }
   html.term[data-density="compact"] #mainc #todayStrip > * { grid-column: 1 / -1; }
-  html.term[data-density="compact"] #mainc #todayStrip > .hub-sec-bar { grid-column: 1; }
-  html.term[data-density="compact"] #mainc #todayStrip > .th-att-note { grid-column: 3; order: 1; margin: 0; padding-inline: 12px; text-align: end; }
   html.term[data-density="compact"] #mainc #todayStrip > #dossierFold { grid-column: 2; }
   html.term[data-density="compact"] #mainc #todayStrip > #dossierFold[open] { grid-column: 1 / -1; order: 2; }
 }
-html.term #mainc #todayStrip > .th-att-note { padding-inline: 12px; }

@@ -80,11 +80,9 @@ html.term #mainc .today-utility #rankMini .rrow { min-block-size: 24px; min-heig
 html.term #todayStrip.hub-dive-studio { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 html.term #todayStrip > * { grid-column: 1 / -1; min-inline-size: 0; }
 html.term #todayStrip #tsLights { padding-block: 6px; border-bottom: 1px solid var(--line); }
-html.term #todayStrip #tsLights [data-dive] { min-height: 58px; padding: 4px 8px; align-content: start; }
-html.term #todayStrip > .hub-sec-bar { grid-column: 1; border-bottom: 0; padding-block: 2px; }
-html.term #todayStrip > #dossierFold { grid-column: 2; }
-html.term #todayStrip > .hub-sec-bar:has(#tsSecondary:not([hidden])),
 html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
+html.term #todayStrip #tsLights [data-dive] { min-height: 58px; padding: 4px 8px; align-content: start; }
+html.term #todayStrip > #dossierFold { grid-column: 2; }
 #dossierFold > summary { padding-block: 6px; }
 
 /* The brief's opening runs to four lines here; Read the brief has the rest. */
