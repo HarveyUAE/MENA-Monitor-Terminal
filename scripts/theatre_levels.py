@@ -290,6 +290,39 @@ def chokepoint_floor(theatre, snapshot):
     return max((LADDER_FLOOR.get((points.get(c) or {}).get("ladder"), 0) for c in CHOKE.get(theatre, ())), default=0)
 
 
+def strait_floor(state, snapshot):
+    """The Gulf states lie on Hormuz or behind it: none is rated more than one step below the strait's own minimum."""
+    return max(chokepoint_floor("hormuz", snapshot) - 1, 0) if state in MEMBERS["gulf"] else 0
+
+
+QUIET = "No material incident on its soil in this week's reports."
+
+
+def with_strait(states, snapshot, now, before):
+    """Publish the higher of each country's own rating, kept as `own`, and the strait's minimum.
+
+    Plain arithmetic on the published strait status, so it runs on every refresh and its words never outlive that status.
+    `before` is the countries as last published. Returns whether anything changed.
+    """
+    ladder, changed = ((snapshot.get("chokepoints") or {}).get("hormuz") or {}).get("ladder"), False
+    says = {"Conditional": "open with conditions"}.get(ladder, str(ladder).lower())
+    for key, row in states.items():
+        was, old = before.get(key) or {}, {k: row.get(k) for k in ("level", "line", "own")}
+        lifted = any(r.startswith("chokepoint floor") for r in row.get("reasons") or [])
+        own, floor = row.get("own") or row.get("level"), strait_floor(key, snapshot)
+        row["own"] = own
+        if floor > own:
+            strait = f"The Strait of Hormuz, on its coast or on its way to sea, is {says}, which sets this minimum."
+            row.update(level=floor, refs=[], reasons=[f"chokepoint floor {floor}"], line=f"{QUIET} {strait}" if own == 1 else strait)
+        elif lifted:   # the strait no longer sets it, and its own reports come back with the next review
+            row.update(level=own, refs=[], reasons=[f"criterion {own} met"], line=QUIET if own == 1 else f"Level {own} on its own incidents. Hormuz no longer sets a higher minimum.")
+        # A country first lifted by this rule has not become riskier since its last rating.
+        if was.get("level") and was["level"] != row["level"] and not (floor > own and "own" not in was):
+            row.update(prev=was["level"], changedAt=iso(now), trend="up" if row["level"] > was["level"] else "down")
+        changed |= old != {k: row.get(k) for k in ("level", "line", "own")}
+    return changed
+
+
 def cited(refs, rows_by_id):
     if not isinstance(refs, list):
         return []
@@ -370,7 +403,9 @@ def roll_up(theatres, states, prior, now):
     rating, or one kept from an earlier review, never pulls its theatre down: the theatre's own level then counts as well.
     """
     for key, members in MEMBERS.items():
-        rated = {m: states[m]["level"] for m in members if (states.get(m) or {}).get("level")}
+        # The page stops showing a country rating after three days, so it stops counting here too.
+        rated = {m: states[m]["level"] for m in members if (states.get(m) or {}).get("level")
+                 and (at := parse_time(states[m].get("assessedAt"))) and now - at < timedelta(days=3)}
         row = theatres.get(key)
         if not rated or not isinstance(row, dict):
             continue
@@ -383,7 +418,13 @@ def roll_up(theatres, states, prior, now):
         if key == "gulf":
             steps = [states[m].get("lastMet") or {} for m in rated] + [held] + ([] if whole else [row.get("lastMet") or {}])
             row["lastMet"] = {str(n): at for n in range(1, 6) if (at := max((s.get(str(n), "") for s in steps), default=""))}
-        if level != own and drivers:   # the words must describe the level shown
+        row.pop("own", None)
+        # What it would be without the strait's minimum, so it can come down again between reviews when the strait reopens.
+        bare = max(states[m].get("own") or states[m]["level"] for m in rated)
+        bare = max(bare, held_level(held, now)) if whole else max(bare, own)
+        if key == "gulf" and level > bare:
+            row["own"] = bare
+        if drivers and (level != own or not row.get("line")):   # the words must describe the level shown
             lead = max((states[m] for m in drivers), key=lambda r: len(r.get("refs") or []))
             row.update(line=lead.get("line") or row.get("line", ""), refs=lead.get("refs") or [])
         if drivers:
@@ -405,7 +446,8 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         f"{table}\n"
         "Rules: rate only what is happening inside the area the theatre covers. Ignore spillover, price effects, "
         "statements, anniversaries and wars in other theatres, even when a report mentions them. Take the highest "
-        "level whose criterion is met by the reports you cite. Drones or missiles intercepted over a state's territory "
+        "level whose criterion is met by the reports you cite. Ordinary crime, accidents, business and diplomatic visits are "
+        "not incidents. Drones or missiles intercepted over a state's territory "
         "count as strikes on it. A blockade, siege or occupation counts every day the reports show it still in force, "
         "even with no new incident. Level 5 needs reports of fighting or strikes from at least three different days, level 4 from "
         "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "

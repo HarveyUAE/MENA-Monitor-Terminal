@@ -711,7 +711,7 @@ def rewrite_headlines(result, cited_rows, models, store):
             print(f"::notice::{key} line rewritten in place of a headline")
 
 
-def state_levels(old, evidence, models, now, used, store):
+def state_levels(old, evidence, models, now, used, store, snapshot):
     """The countries on the map, rated on the theatre criteria in the same review, so the two can never disagree."""
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
     proposals = levels.read_reply(text, levels.STATE_IDS)
@@ -724,28 +724,31 @@ def state_levels(old, evidence, models, now, used, store):
         answered = isinstance(proposal, dict)
         proposal = proposal if answered else {}
         assessed = levels.decide(prior, proposal, lookup, 0, now)
-        refs = assessed["refs"]
+        refs, claim = assessed["refs"], proposal.get("level")
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
-        if assessed["level"] is None and answered and proposal.get("level") is None and rows and max(row.get("severity") or 0 for row in rows) < 3:
-            out[key] = dict(level=1, lastMet={}, assessedAt=iso(now), line="No incident on its soil in this week's reports.",
-                            reasons=["reports read, none of an incident"], refs=[], trend="flat")
-        elif assessed["level"] is None:
+        calm = bool(answered and rows and (claim == 1 and refs or claim is None and max(row.get("severity") or 0 for row in rows) < 3))
+        level = assessed["level"] or (1 if calm else None)
+        if level is None:
             continue   # nothing to rate it on, which is not calm
+        if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it
+            met, refs = _parse_ts(assessed["lastMet"][str(level)]), []
+            when, shown = f"{met.day} {met:%b}", prior.get("refs", [])
+            line = f"Held at {level} on incidents up to {when}." if level > 1 else levels.QUIET if calm else f"Rated calm on {when}; not rated again since."
+        elif level == 1:
+            line, refs, shown = levels.QUIET, [], []
         else:
-            line = levels.optional_fields(proposal, lookup)["line"] or (newest(refs) if refs else prior.get("line", ""))
-            out[key] = dict(level=assessed["level"], lastMet=assessed["lastMet"], assessedAt=iso(now), line=line,
-                            reasons=assessed["reasons"], refs=[source(r) for r in refs] or prior.get("refs", []), trend="flat")
+            line, shown = levels.optional_fields(proposal, lookup)["line"] or newest(refs), [source(r) for r in refs]
+        out[key] = dict(level=level, lastMet=assessed["lastMet"], assessedAt=iso(now), line=line,
+                        reasons=assessed["reasons"], refs=shown, trend="flat")
         if refs:
             cited[key] = refs
-        was = prior.get("level")
-        if was and was != out[key]["level"]:
-            out[key].update(prev=was, changedAt=iso(now), trend="up" if out[key]["level"] > was else "down")
-        elif was and prior.get("changedAt"):
+        if prior.get("changedAt"):
             out[key].update(prev=prior["prev"], changedAt=prior["changedAt"])
     if len(out) < len(levels.STATE_IDS) - 2:
         raise DraftError("Insufficient country evidence")
     if cited:
         check_lines(out, cited, models, store)
+    levels.with_strait(out, snapshot, now, old)
     return out
 
 
@@ -765,6 +768,8 @@ def regional(snapshot, evidence, models, now, store=None):
         for key in keys:
             proposal = proposals[key]
             prior = deepcopy(old[key])
+            if "own" in prior:   # raised between reviews by the strait: judge it on its own level again
+                prior.update(level=prior.pop("own"), line="", refs=[], reasons=[])
             if rescaled:
                 prior["lastMet"] = {}
             if "lastMet" not in prior:
@@ -787,7 +792,7 @@ def regional(snapshot, evidence, models, now, store=None):
     asked = any(k in evidence for k in levels.STATE_IDS)
     if asked:
         try:
-            states = state_levels(states, evidence, models, now, used, store or {})
+            states = state_levels(states, evidence, models, now, used, store or {}, snapshot)
         except DraftError as error:   # the theatres stand on their own; the countries keep their last ratings
             print(f"::warning::Country levels kept: {str(error)[:160]}")
     check_lines(result, cited_rows, models, store or {})
@@ -1682,6 +1687,29 @@ def level_interval(snap, store=None):
     return timedelta(hours=1 if overtaken or "lite" in str(snap.get("levelsModel")) else 4)
 
 
+def settle_strait(doc, data, now):
+    """Keep the countries in step with Hormuz between reviews, and the Gulf states theatre no lower than its highest one."""
+    snap = levels.snapshot_of(doc)
+    states = snap.get("states") or {}
+    before = deepcopy(states)
+    if not states or not levels.with_strait(states, snap, now, before):
+        return
+    gulf = (snap.get("theatres") or {}).get("gulf") or {}
+    tops = {k: states[k]["level"] for k in levels.MEMBERS["gulf"] if k in states
+            and (at := _parse_ts(states[k].get("assessedAt"))) and now - at < timedelta(days=3)}
+    top, was = max(tops.values(), default=0), gulf.get("level")
+    own = gulf.get("own") or was
+    if was and tops and (top > own or "own" in gulf):   # `own` is its last reviewed level, kept while the strait lifts it
+        drivers = [k for k, n in tops.items() if n == top] if top >= own else []
+        gulf.update(level=max(top, own), drivers=drivers, refs=[], own=own,
+                    line=states[drivers[0]]["line"] if drivers else f"Level {own} at its last review. Hormuz no longer sets a higher minimum.",
+                    reasons=[f"highest of its countries: {', '.join(drivers)}"] if drivers else [f"criterion {own} met"])
+        # The day this rule first applies is not a day the risk rose.
+        if gulf["level"] != was and all("own" in before[k] for k in drivers):
+            gulf.update(prev=was, changedAt=iso(now), trend="up" if gulf["level"] > was else "down")
+    write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
+
+
 def refresh(data, models, now, holds):
     def read(name):
         return json.loads((data / (name + ".json")).read_text())
@@ -1848,6 +1876,7 @@ def refresh(data, models, now, holds):
             record_level_history(doc, path=data / "level-history.json", now=now)
         write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
         print(f"Published {kind} review at {iso(now)}")
+    settle_strait(doc, data, now)
     if failed and models.limited:   # a pause until midnight UTC, not a failure
         print("Reviews wait: the daily AI limit is reached: " + ", ".join(failed))
     elif failed and not broken and models.no_account():

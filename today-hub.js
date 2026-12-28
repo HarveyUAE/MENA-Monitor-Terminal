@@ -165,10 +165,27 @@
       <p class="ship-est-note">Estimates from ship signals. Tankers are taken as 95% full, and recent days can still change. Not comparable with PortWatch or with total exports from other sources. Source: <a href="https://hormuz.data-tracking.net/" target="_blank" rel="noopener">hormuz.data-tracking.net</a> (CC BY 4.0), added up here.</p></div>`;
   }
 
+  /** The engine's notes on a level, in plain words. Anything it does not know is shown as it came. */
+  function reasonText(reasons) {
+    const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+    const names = { SA: "Saudi Arabia", AE: "UAE", QA: "Qatar", KW: "Kuwait", BH: "Bahrain", OM: "Oman", YE: "Yemen" };
+    return arr(reasons).map(String).map(r => {
+      let m;
+      if ((m = /^held at (\d): criterion last met (\d{4}-\d\d-\d\d), hold until (\d{4}-\d\d-\d\d)$/.exec(r))) return `Held at ${m[1]}: last met on ${day(m[2])}. It can fall after ${day(m[3])} if nothing as serious happens.`;
+      if ((m = /^criterion (\d) met$/.exec(r))) return `This week's reports meet level ${m[1]}.`;
+      if ((m = /^chokepoint floor (\d)$/.exec(r))) return `The strait's status sets a minimum of ${m[1]}.`;
+      if ((m = /^highest of its countries: (.+)$/.exec(r))) return `Set by its highest country: ${m[1].split(", ").map(c => names[c] || c).join(", ")}.`;
+      if ((m = /^evidence rule failed for proposed level (\d)$/.exec(r))) return `Reports pointing to ${m[1]} came from too few reliable sources to count.`;
+      if ((m = /^lowered from (\d):/.exec(r))) return `Reports pointing to ${m[1]} covered too few days or sources.`;
+      if (r === "no assessment this run") return "Not rated again in the latest review.";
+      return r;
+    }).join(" ");
+  }
+
   function buildHoldLabel(levelRow, nowMs = Date.now()) {
     const reasons = arr(levelRow?.reasons);
     const holdText = reasons.find(r => /hold until/i.test(String(r)));
-    if (holdText) return String(holdText);
+    if (holdText) return reasonText([holdText]);
     const since = Date.parse(levelRow?.since || "");
     if (!Number.isFinite(since)) return "";
     const days = Math.max(0, Math.floor((nowMs - since) / 864e5));
@@ -336,6 +353,7 @@
     attentionSparkSvg,
     formatPortwatchDelta,
     buildHoldLabel,
+    reasonText,
     computeBreakevenRows,
     filterOsintItems,
     filterImpactKeys,

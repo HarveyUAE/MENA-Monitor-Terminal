@@ -383,7 +383,7 @@
       const name = window.MenaWatchlist?.names?.theatres?.[id] || id;
       add({
         type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
-        title: `${name} risk level`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
+        title: `${name} risk level ${t.level > before ? "rose" : "fell"} to ${t.level}`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
         href: /^[a-z][a-z0-9-]{1,20}$/.test(id) ? "#theatres/" + id : "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
         tag: name,
       });
@@ -487,8 +487,10 @@
     /* watchlist boost */
     for (const item of items) item.watch = watchHit(item);
     const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, wire: 6, reg: 7, cal: 8 };
-    /* One chronological log: what became known, newest first. Severity and the watchlist break ties only. */
-    items.sort((a, b) => Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs) || b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9));
+    /* A move in a level, a strait, a scenario or a score comes before single reports; then newest first. Severity and the
+       watchlist break ties only. Routine reports are not changes. */
+    const MOVES = new Set(["theatre", "choke", "scen", "score"]), kept = items.filter(i => i.type !== "wire" || i.severity > 1 || i.watch); items.length = 0; items.push(...kept);
+    items.sort((a, b) => MOVES.has(b.type) - MOVES.has(a.type) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs) || b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9));
     return { items, cutoff, reviewedAt };
   }
 

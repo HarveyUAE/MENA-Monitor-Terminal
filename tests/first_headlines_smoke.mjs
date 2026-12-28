@@ -28,7 +28,7 @@ async function open(body, {hash = '', hold = true, late = 0} = {}) {
   await page.goto(base.href + hash, {waitUntil: 'commit'});
   return {page, seen, release};
 }
-const titles = page => page.locator('#gnChanges li > a').allTextContents();
+const titles = page => page.locator('#gnChanges li > a').allTextContents().then(all => all.map(t => t.replace(/^[^:]{2,40} says: /, ''))); // state media is named before its headline
 const expected = top.rows.map(row => row.title);
 
 let {page, seen, release} = await open(top);
@@ -45,7 +45,7 @@ const third = await page.locator('#gnChanges li > a').nth(2).evaluate(el => { el
 release();
 await page.waitForFunction(() => !document.querySelector('#gnChanges .is-early') && document.querySelector('#gnChanges li[data-event-id]'), null, {timeout: 20000});
 check((await titles(page)).join('|') === expected.join('|'), 'the full wire replaces them with the same stories in the same order');
-check(await page.evaluate(() => document.activeElement?.closest('#gnChanges li')?.querySelector('a')?.textContent) === third, 'keyboard focus stays on the same story');
+check(await page.evaluate(() => document.activeElement?.closest('#gnChanges li')?.querySelector('a')?.textContent).then(t => t?.replace(/^[^:]{2,40} says: /, '')) === third, 'keyboard focus stays on the same story');
 check(await page.waitForFunction(() => !document.querySelector('#todayEditorial .is-early, #intelBoard .is-early') && document.querySelector('#intelBoard .intel-facts'), null, {timeout: 15000}).then(() => true, () => false), 'the full briefing and theatre cards take their places');
 check(!seen.errors.length, 'no script errors' + (seen.errors.length ? ': ' + seen.errors.join(' | ') : ''));
 await page.close();

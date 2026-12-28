@@ -13,7 +13,7 @@ const fixture = name => JSON.parse(readFileSync(new URL("../data/" + name + ".js
 const feed = fixture("feed");
 const now = new Date(Date.parse(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
-const ORDER = ["#todayMeasures", "#todayFirst", ".pulse-grid", "#todayEditorial", "#deskPanels", "#intelBoard", "#todayStrip"];
+const ORDER = ["#todayFirst", ".pulse-grid", "#todayEditorial", "#deskPanels", "#intelBoard", "#todayStrip"];
 const TABS = {brief: ["#todayBrief", "#todayImpl"], indicators: ["#regionalTape", "#watchBroadcastCard", "#todayChokeFreight", "#todayBreakevens", "#todayNext", "#todayRisk"], regional: [".today-briefing"], theatres: ["#intelBoard", "#todayStrip"]};
 try {
   for (const [name, viewport, mobile] of [["desktop", {width: 1440, height: 900}, false], ["phone", {width: 390, height: 844}, true]]) {
@@ -31,10 +31,6 @@ try {
     assert.equal(await page.locator("#todayLeadTitle").textContent(), "Regional roundup");
     assert.ok(!await page.locator("#todayMore").evaluate(el => el.open), name + ": the rest starts closed");
     assert.equal(await page.locator("h1:visible").count(), 1, name + ": one heading");
-    // Each strait shows its count against a normal week, from the published file.
-    const transits = fixture("portwatch").rows, measures = await page.locator("#todayMeasures .tl-measure").allTextContents();
-    assert.equal(measures.length, 5, name + ": five measures " + measures);
-    transits.forEach((row, i) => { assert.ok(measures[i].includes(row.current + " ships") && measures[i].includes(Math.round(row.current / row.usual * 100) + "% of " + row.usualYear + " average"), measures[i]); });
     // A first visit starts quiet: no unread or alert marks.
     assert.equal(await page.locator("[data-nav-badge]:visible, #todayAlertPill:visible, #jumpChanges b:not(:empty)").count(), 0, name + ": a first visit shows no badges");
     const tall = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -63,9 +59,6 @@ try {
     await page.locator("#tsLights button[data-dive]").first().waitFor();
     const changes = await page.locator("#todayChanges").evaluate(el => el.scrollHeight <= el.clientHeight + 1);
     assert.ok(changes, name + ": What changed shows its rows without a scrolling box");
-    assert.match(await page.locator("#glanceBrent").innerText(), /Brent crude\s+\$\d/);
-    await page.locator("#glanceBrent").click();
-    assert.ok(await page.locator("#regionalTape").isVisible(), name + ": Brent opens the indicators");
     await openPanel(page, "theatres");
     // The briefing is one line and opens in place.
     const minute = page.locator("#todayEditorial details");

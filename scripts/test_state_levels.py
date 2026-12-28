@@ -65,6 +65,13 @@ def test_ratings_kept_from_an_earlier_review_do_not_hide_a_new_escalation():
     assert again["gulf"]["level"] == 5
 
 
+def test_a_rating_too_old_for_the_page_no_longer_counts():
+    old = {key: {**row, "assessedAt": risk.iso(NOW - timedelta(days=4))} for key, row in rated(SA=5).items()}
+    theatres = {"gulf": {"level": 4}}
+    levels.roll_up(theatres, old, {}, NOW)
+    assert theatres["gulf"] == {"level": 4}
+
+
 def test_reviews_do_not_pile_up_reasons_and_a_full_one_dates_the_theatre():
     theatres = {"gulf": {"level": 4, "reasons": ["structural"], "assessedAt": "2026-01-01T00:00:00Z"}}
     for _ in range(3):
@@ -99,14 +106,14 @@ def rows(key, start, severity=4):
              "publishedAt": risk.iso(NOW - timedelta(days=n)), "grade": "B2", "label": "global", "severity": severity} for n, o in enumerate(("Reuters", "AP", "BBC"))]
 
 
-def review(old=None, skip=(), quiet=(), silent=()):
+def review(old=None, skip=(), quiet=(), silent=(), ladder="Open"):
     evidence = {key: rows(key, 1 + 10 * n, 2 if key in quiet else 4) for n, key in enumerate(levels.STATE_IDS)}
     reply = {key: {"level": 5, "criterion": "Strikes on most days", "refs": [r["id"] for r in evidence[key]]}
              for key in levels.STATE_IDS if key not in (*skip, *quiet)}
     reply.update({key: {"level": None} for key in quiet if key not in silent})
     model = Mock()
     model.complete.return_value = json.dumps({"theatres": reply}), "test"
-    return risk.state_levels(old or {}, evidence, model, NOW, [], {})
+    return risk.state_levels(old or {}, evidence, model, NOW, [], {}, {"chokepoints": {"hormuz": {"ladder": ladder}}})
 
 
 def test_levels_changes_and_quiet_countries(monkeypatch):
@@ -122,6 +129,8 @@ def test_too_few_ratings_keep_the_prior_review(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     with pytest.raises(risk.DraftError):
         review(skip=("AE", "QA", "OM"))
+    with pytest.raises(risk.DraftError):
+        review(skip=("AE", "QA", "OM"), ladder="Restricted")   # the strait's minimum does not stand in for an answer
 
 
 def test_calm_needs_an_answer(monkeypatch):
@@ -152,3 +161,21 @@ def test_a_new_scale_drops_the_old_country_holds(monkeypatch):
     snap = {"updated": risk.iso(NOW), "levelsMethod": 1, "theatres": {k: {"level": 5, "lastMet": {"5": risk.iso(NOW)}} for k in levels.THEATRE_IDS}, "states": held}
     out = risk.regional(snap, evidence, model, NOW, {})
     assert out["states"]["SA"]["level"] == 4 and "prev" not in out["states"]["SA"] and out["theatres"]["gulf"]["level"] == 4
+
+
+def test_a_restricted_hormuz_sets_a_minimum_for_the_gulf_states(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    out = review(quiet=("AE", "YE"), silent=(), ladder="Restricted")
+    assert out["AE"]["level"] == 3 and out["AE"]["refs"] == []
+    assert out["AE"]["line"].startswith("No material incident") and "is restricted" in out["AE"]["line"]
+    assert out["YE"]["level"] == 1 and out["SA"]["level"] == 5   # Yemen is not behind Hormuz; a higher rating stands
+    assert "QA" not in review(skip=("QA",), ladder="Restricted")   # unread is not rated at the minimum either
+
+
+def test_a_held_country_says_so_and_never_repeats_an_old_strait_line(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    old = {"SA": {"level": 5, "own": 5, "lastMet": {"5": risk.iso(NOW - timedelta(days=2))}, "refs": [{"url": "u"}], "line": "old"},
+           "AE": {"level": 3, "own": 1, "lastMet": {}, "refs": [], "reasons": ["chokepoint floor 3"], "line": "is restricted, which sets this minimum."}}
+    out = review(old, quiet=("SA", "AE"), ladder="Open")
+    assert out["SA"]["level"] == 5 and out["SA"]["line"].startswith("Held at 5 on incidents up to") and out["SA"]["refs"] == [{"url": "u"}]
+    assert (out["AE"]["level"], out["AE"]["prev"], out["AE"]["line"]) == (1, 3, risk.levels.QUIET)

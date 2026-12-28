@@ -278,6 +278,39 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     assert model.complete.call_count == 2                             # regional came due; profiles wait a week
 
 
+def test_countries_follow_the_strait_between_reviews_without_a_model(tmp_path):
+    doc = {"cols": {"snapshot": [["latest", {"theatres": {"gulf": {"level": 2}}, "chokepoints": {"hormuz": {"ladder": "Restricted"}},
+                                            "states": {"AE": {"level": 1, "line": "x", "reasons": [], "assessedAt": risk.iso(NOW)}, "YE": {"level": 5, "line": "y"}}}]]}}
+    snap = risk.levels.snapshot_of(doc)
+    risk.settle_strait(doc, tmp_path, NOW)
+    ae = snap["states"]["AE"]
+    assert (ae["level"], ae["own"], ae.get("prev")) == (3, 1, None) and "is restricted" in ae["line"]   # a new rule is not a rise
+    assert snap["theatres"]["gulf"]["level"] == 3 and snap["theatres"]["gulf"]["drivers"] == ["AE"]
+    for ladder, level, words in (("Closed", 4, "is closed"), ("Conditional", 2, "open with conditions"), ("Open", 1, "No material incident")):
+        snap["chokepoints"]["hormuz"]["ladder"] = ladder
+        before = ae["level"]
+        risk.settle_strait(doc, tmp_path, NOW)
+        assert (ae["level"], ae["prev"]) == (level, before) and words in ae["line"]
+        gulf = snap["theatres"]["gulf"]
+        assert gulf["level"] == max(level, 2)   # its own last review said 2
+        assert ladder == "Closed" or "closed" not in gulf["line"]
+    assert "Hormuz" not in ae["line"] and snap["states"]["YE"]["level"] == 5
+    (tmp_path / "desk.json").unlink()
+    risk.settle_strait(doc, tmp_path, NOW)
+    assert not (tmp_path / "desk.json").exists()   # nothing new, nothing written
+
+
+def test_a_closure_that_spans_a_review_still_lets_the_gulf_states_come_down(tmp_path):
+    states = {k: {"level": 4, "own": 2 if k in ("SA", "KW") else 1, "line": "is closed", "refs": [], "lastMet": {}, "assessedAt": risk.iso(NOW),
+                  "reasons": ["chokepoint floor 4"]} for k in risk.levels.MEMBERS["gulf"]}
+    theatres = {"gulf": {"level": 2, "line": "own", "reasons": [], "lastMet": {}}}
+    risk.levels.roll_up(theatres, states, {}, NOW)
+    assert (theatres["gulf"]["level"], theatres["gulf"]["own"]) == (4, 2)
+    doc = {"cols": {"snapshot": [["latest", {"theatres": theatres, "states": states, "chokepoints": {"hormuz": {"ladder": "Open"}}}]]}}
+    risk.settle_strait(doc, tmp_path, NOW)
+    assert theatres["gulf"]["level"] == 2 and "closed" not in theatres["gulf"]["line"]
+
+
 def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
     monkeypatch.setattr(risk, "PROFILE_BATCH", 1)
     rows = [[k, profile(id=k)] for k in ("AE", "SA", "QA")]

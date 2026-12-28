@@ -6,7 +6,7 @@
   const date = new Intl.DateTimeFormat("en-GB", {
     timeZone:"UTC", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"
   });
-  const stamp = time => Number.isFinite(Date.parse(time)) ? date.format(new Date(time))+" UTC" : "Unknown";
+  const stamp = time => Number.isFinite(Date.parse(time)) ? date.format(new Date(Date.parse(time)+4*36e5))+" Dubai" : "Unknown";
   const node = (tag, label, cls) => {
     const el = document.createElement(tag);
     if (label) el.textContent = label;

@@ -1,5 +1,6 @@
 // Run against a local static server. Use the real MapLibre popup and map, with
 // deterministic co-located leaves so this doesn't depend on today's headlines.
+import {readFileSync} from "node:fs";
 import {openPanel} from './lib/today_panels.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
@@ -86,7 +87,10 @@ try {
   await p.click('[data-group=softs]');
   await p.waitForSelector('#todayPrices [data-commodity-chart=coffee]');
   assert.equal(await p.locator('#todayPrices tbody tr').count(),3);
-  assert.match(await p.locator('#todayPrices tr:has([data-commodity-chart=cocoa])').innerText(),/3\.23[\s\S]*%/);
+  // The pre-war close is read from the published file: the source sometimes restates its history.
+  const cocoa=JSON.parse(readFileSync(new URL('../data/commodities.json',import.meta.url))).series.find(s=>s.id==='cocoa').observations.filter(o=>o[0]<='2026-02-27').at(-1)[1].toFixed(2);
+  const cocoaRow=await p.locator('#todayPrices tr:has([data-commodity-chart=cocoa])').innerText();
+  assert.ok(cocoaRow.includes(cocoa)&&cocoaRow.includes('%'),`${cocoa}: ${cocoaRow}`);
   await p.locator('#todayMkt').scrollIntoViewIfNeeded();
   if(process.env.SHOTS)await p.screenshot({path:'/tmp/mkt'+width+'.png'});
   await p.click('#todayPrices [data-commodity-chart=coffee]');

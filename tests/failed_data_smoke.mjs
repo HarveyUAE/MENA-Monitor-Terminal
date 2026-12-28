@@ -24,7 +24,7 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
   await page.waitForFunction(text => document.querySelector('#gnNext')?.textContent.includes(text), words, {timeout: 20000});
   await page.waitForTimeout(1500);
   const scores = await page.locator('#gnScale').innerText();
-  check(scores.includes(words), `desk.json ${state}: the conflict scores say so (${scores.trim()})`);
+  check(scores.includes(words), `desk.json ${state}: the risk levels say so (${scores.trim()})`);
   await openRest(page);
   const today = await page.locator('#todayEditorial, #intelBoard').allInnerTexts();
   check(today.length === 2 && today.every(text => state === 'has failed' ? text.includes(words) && !/Early/.test(text) : /Early/.test(text)), `desk.json ${state}: Today ${state === 'has failed' ? 'says so' : 'keeps its early texts'}`);
