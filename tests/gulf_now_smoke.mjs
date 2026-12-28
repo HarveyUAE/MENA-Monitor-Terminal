@@ -82,7 +82,8 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   await page.evaluate(() => document.querySelector("#gnDetail .gn-body").scrollTop = 60); await page.evaluate(() => { document.querySelector("#gnDetail").dataset.h = ""; window.MenaGulfNow.render(); });
   ok(await page.evaluate(() => document.querySelector("#gnDetail").getClientRects().length && document.querySelector("#gnDetail .gn-body").scrollTop === 60 && document.activeElement.id === "gnPick"), "a refresh leaves the country open where the reader was");
   ok(await page.locator('#gnDetail a[href="#scorecards/KW"]').count() === 1, "and leads to its full profile");
-  await page.locator("#gnBack").click(); await page.waitForTimeout(300);
+  await page.evaluate(() => { location.hash = "#wires"; }); await page.waitForTimeout(500); await page.evaluate(() => { location.hash = "#overview"; }); await page.waitForTimeout(700);
+  ok(await page.locator("#gnMap .marks.is-near").count() === 0 && await page.locator("#gnBack").isHidden() && await page.locator("#gnDetail").isHidden(), "coming back to Today shows the region again");
 
   /* ---------- lenses ---------- */
   for (const [lens, mark] of [["shipping", '.site[data-hover^="port"]'], ["energy", ".ln-cable"], ["military", '.site[data-hover^="ba"]'], ["conflict", ".rim"]]) {

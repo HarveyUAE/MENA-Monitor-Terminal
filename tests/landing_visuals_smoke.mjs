@@ -36,7 +36,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
     await openPanel(page, 'indicators');
-    check(await page.locator('#gulfNow a[href="#wires"]').isVisible(), name + ' direct News entry');
+    check(await page.locator('#gulfNow a[href^="#wires"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
     check(await page.locator('#gnKey').evaluate(el => el.scrollWidth <= el.clientWidth + 1), name + ' map key fits');
     if (mobile) {

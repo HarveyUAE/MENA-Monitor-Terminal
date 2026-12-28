@@ -391,6 +391,8 @@
   /** Two headlines that tell the same story in much the same words. */
   function alike(a, b) {
     const x = headlineWords(a), y = headlineWords(b), shared = [...x].filter(word => y.has(word)).length;
+    const toll = title => /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?: \w+){0,2} killed\b/i.exec(title)?.[1].toLowerCase(), count = title => { const n = toll(title), i = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].indexOf(n); return i < 0 ? n : String(i + 2); };
+    if (toll(a) && count(a) === count(b) && shared >= 3) return true;   // the same toll in the same place
     return shared >= 4 && shared / Math.min(x.size, y.size) >= .6;
   }
   /** The main developments on Today: one row a story, without the shipping notices the map already counts. */

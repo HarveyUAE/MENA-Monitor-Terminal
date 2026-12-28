@@ -1075,7 +1075,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=953fc9aa" as="script">
-<link rel="preload" href="events.js?v=4c0d6a15" as="script">
+<link rel="preload" href="events.js?v=334a79fd" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=a1df1b57" as="script">
 <link rel="preload" href="exposure.js?v=155121c4" as="script">
@@ -1115,7 +1115,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="today-hub.js?v=0c48530f" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=9a748a1a" as="script">
-<link rel="preload" href="situation-now.js?v=1d27c6ba" as="script">
+<link rel="preload" href="situation-now.js?v=d5d40a45" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1137,7 +1137,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
-<script src="events.js?v=4c0d6a15" defer onerror="this.remove()"></script>
+<script src="events.js?v=334a79fd" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=a1df1b57" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=155121c4" defer onerror="this.remove()"></script>
@@ -1177,7 +1177,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="today-hub.js?v=0c48530f"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=9a748a1a" defer></script>
-<script src="situation-now.js?v=1d27c6ba" defer></script>
+<script src="situation-now.js?v=d5d40a45" defer></script>
 <script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -3393,7 +3393,7 @@ function drawRadar(el,series,avg){if(offscreen(el))return;const W=el.clientWidth
   [2,4,6,8,10].forEach(v=>{s+=`<text x="${cx+4}" y="${pt(0,v)[1]+10}" font-size="11" fill="var(--mute)">${v}</text>`});
   if(avg)s+=`<polygon points="${D.map((k,i)=>pt(i,avg[k]).join(",")).join(" ")}" fill="none" stroke="color-mix(in srgb,var(--ink) 55%,var(--mute))" stroke-width="1.75" stroke-dasharray="5 3"/>`;
   series.forEach(o=>{s+=`<polygon points="${D.map((k,i)=>pt(i,Number(o.c[k])||0).join(",")).join(" ")}" fill="${o.col}" fill-opacity="${o.fill?.25:.08}" stroke="${o.col}" stroke-width="${o.w}"/>`});
-  const leg=series.map((o,i)=>`<text x="12" y="${16+i*16}" font-size="12" font-weight="600" fill="${o.col}">■ ${esc(o.c.name)}</text>`).join("")+(avg?`<text x="12" y="${H-10}" font-size="11.5" fill="color-mix(in srgb,var(--ink) 70%,var(--mute))">- - average of ${arr(score?.countries).length} countries</text>`:"");
+  const leg=series.map((o,i)=>`<text x="12" y="${16+i*16}" font-size="12" font-weight="600" fill="var(--ink)"><tspan fill="${o.col}">■</tspan> ${esc(o.c.name)}</text>`).join("")+(avg?`<text x="12" y="${H-10}" font-size="11.5" fill="color-mix(in srgb,var(--ink) 70%,var(--mute))">- - average of ${arr(score?.countries).length} countries</text>`:"");
   el.innerHTML=`<svg role="img" aria-label="Risk profile radar" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}${leg}</svg>`}
 const CMPC=["#0a6f7a","#c8312f","#7a4fd1","#e0a21b"];
 function renderCompare(){
