@@ -104,7 +104,7 @@
       const d = polys.map(poly => poly.map(ring => line(ring) + "Z").join("")).join(""), r = risk[c.n], v = r && score(r.id);
       return [r ? `<path d="${d}" data-pick="${r.id}" class="land${picked === r.id ? " is-on" : ""}"${v ? ` style="fill:var(--lv${v.band})"` : ""}><title>${esc(r.name)}${v ? `, instability ${v.now.toFixed(1)}` : ""}</title></path>` : `<path d="${d}"/>`];
     }).join("");
-    const at = {IR:[54.8, 29.9], SA:[44.6, 22.8], IQ:[43.3, 30.8], YE:[47.2, 15.9], OM:[56.6, 20.7], ...(small ? {} : {AE:[53.9, 23.2], KW:[46.4, 29.35], QA:[51.2, 24.4]})};
+    const at = {IR:[54.8, 29.9], SA:[44.6, 22.8], IQ:[43.3, 30.8], YE:small ? [48.6, 17.0] : [47.2, 15.9], OM:[56.6, 20.7], ...(small ? {} : {AE:[53.9, 23.2], KW:[46.4, 29.35], QA:[51.2, 24.4]})};
     const names = STATES.filter(s => at[s.id]).map(s => { const [x, y] = P(at[s.id]), v = score(s.id); return `<text x="${x}" y="${y}" style="font-size:${12 * z}px">${esc(s.name)}${v ? `<tspan x="${x}" dy="1.25em" class="num">${v.now.toFixed(1)}</tspan>` : ""}</text>`; }).join("");
     const pipes = picked !== "hormuz" ? "" : [[[49.68, 25.94], [46.7, 24.7], [42, 24.3], [38.05, 24.08]], [[53.6, 23.8], [55, 24.4], [56.36, 25.17]]].map(p => `<path d="${line(p)}" class="pipe"/>`).join("");
     // One dot an attack, grouped by the water UKMTO names: an area, not a position.
