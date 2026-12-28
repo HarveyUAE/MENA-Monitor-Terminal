@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-28T01:31:08Z",
+ "generated": "2026-12-28T01:46:08Z",
  "alerts": [
+  {
+   "key": "0727ec9ac3",
+   "eventId": "0727ec9ac3",
+   "title": "Australia vows to protect citizens after Iran designates its navy a terrorist organization",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T01:30:48Z",
+   "updated": "2026-12-28T01:30:48Z",
+   "url": "https://www.iranintl.com/en/202612281547"
+  },
   {
    "key": "e297d7b2d9",
    "eventId": "e297d7b2d9",
@@ -137,7 +168,7 @@
   {
    "key": "51cd414e87",
    "eventId": "ec32045234",
-   "title": "IDF denies attacking Lebanon after reports of strikes on Hezbollah stronghold in Beirut - report",
+   "title": "IDF denies attacking Lebanon after reports of strikes on Hezbollah stronghold in Beirut",
    "theatre": "lebanon",
    "tag": "Politics",
    "countries": [
@@ -147,17 +178,17 @@
    "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab News",
-     "Ynetnews"
+     "The Jerusalem Post",
+     "Arab News"
     ],
     "outlets": 4,
     "origins": 0,
     "speaker": "IDF",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to IDF, not independently confirmed"
@@ -203,6 +234,36 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9rYTdHdlJMWGJLWWxrbDBpR1Y4ZV82dEtZSmNjd2ZWNzVDbkRscmZjend0djhEenA1Q3Vqd216QUpFWEdyTmc1RHRVRGNSRVlxOUxiUg?oc=5"
   },
   {
+   "key": "5b40429c32",
+   "eventId": "5b40429c32",
+   "title": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T23:59:14Z",
+   "updated": "2026-12-27T23:59:14Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5"
+  },
+  {
    "key": "83d560082c",
    "eventId": "83d560082c",
    "title": "Massive Israeli strikes south of Beirut",
@@ -235,9 +296,9 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5osuhjugl25"
   },
   {
-   "key": "c2cf4e232a",
+   "key": "75f8dbf3b5",
    "eventId": "855ffc7382",
-   "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
+   "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -248,97 +309,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 4,
+    "status": "confirmed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "EnterpriseAM",
-     "Associated Press"
+     "Associated Press",
+     "Egypt Independent"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 1,
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
-    "unverifiedFigures": [
-     "injured"
-    ],
     "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T22:00:00Z",
+   "first": "2026-12-27T12:09:02Z",
    "updated": "2026-12-27T23:47:56Z",
-   "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/"
-  },
-  {
-   "key": "f1baca866d",
-   "eventId": "f1baca866d",
-   "title": "IDF carries out series of targeted strikes as Gadi Eisenkot takes office",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-27T23:36:39Z",
-   "updated": "2026-12-27T23:36:39Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZenpEdGlwS2p3bWxHWjhFaElYQmhyVko3X0dIWXdiaEE2a0VhNlhBeGREcHlXcWphY0tTTzRQb0dkaWZid1JsMm1GdElOa1FUTmdHR2FfQTIwM09CSGQ1YmxmY19xSVE3cDk2ZXVB?oc=5"
-  },
-  {
-   "key": "1923d004ab",
-   "eventId": "1923d004ab",
-   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T07:47:22Z",
-   "updated": "2026-12-27T23:12:51Z",
-   "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
   },
   {
    "key": "b10b395263",
@@ -444,6 +435,42 @@
    "first": "2026-12-27T09:05:00Z",
    "updated": "2026-12-27T21:13:32Z",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94LS15OWNObVk0SVNLLTRYWFIzalRpbnlxenoxMzlEUzhJbVBQclpHcUd5ZENacTkyaUp4STRQbXQzV2VvZUVvUFo5VDd3My1sZVRPR3pMOG1NQQ?oc=5"
+  },
+  {
+   "key": "3349e74498",
+   "eventId": "3349e74498",
+   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 9,
+    "origins": 0,
+    "speaker": "Coalition",
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Coalition, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T13:50:29Z",
+   "updated": "2026-12-27T20:48:06Z",
+   "url": "https://english.aawsat.com/node/5357415"
   },
   {
    "key": "ea47303676",
@@ -679,31 +706,29 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
   },
   {
-   "key": "144fb989af",
+   "key": "3fbc856cd5",
    "eventId": "a3895efeaa",
    "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
-    "IL",
-    "LB"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
-     "The New Arab"
+     "Ynetnews"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Houthi-run TV",
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthi-run TV, not independently confirmed"
@@ -711,7 +736,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T08:51:00Z",
+   "first": "2026-12-27T15:13:22Z",
    "updated": "2026-12-27T16:46:31Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
@@ -824,7 +849,7 @@
   {
    "key": "974d32cf48",
    "eventId": "974d32cf48",
-   "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
+   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -837,28 +862,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Bloomberg",
      "Saudi Gazette"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "reactions": 4,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
+   "label": "",
    "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T15:13:20Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
+   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
   },
   {
    "key": "1e3a3698d4",
@@ -989,40 +1013,6 @@
    "first": "2026-12-27T13:00:49Z",
    "updated": "2026-12-27T13:00:49Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTW0xay1WeFZsdUZ6cWNqRzhERWRROEp4RVhvRU9OV1JwZFBtQU5uOEwya28xdl9rSWs3QjBDdU5LNW1kOG9uSVBucnp1VWw1dzVVRlNON3VJMWtBRzM4SFdRaVNvVUh6TmlUeXlYSXFxRDU3bE94dVQ3ZWZyU1BLZ1MwUEJIUGpZeWF1VXZBSTNVTExCQlZ5MjBNbkk2WHBnXzlQTnM3V2g3WTQyREFDbEpoQVc5NEhxek1rUE96a1VaZTg?oc=5"
-  },
-  {
-   "key": "73e941337a",
-   "eventId": "cbf5a97dde",
-   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Africanews",
-     "The Peninsula"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T10:42:39Z",
-   "updated": "2026-12-27T12:33:45Z",
-   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
   }
  ]
 }
