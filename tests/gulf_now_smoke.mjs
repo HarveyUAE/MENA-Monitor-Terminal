@@ -58,7 +58,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ok(shown.length === IDS.length && shown.every(([, v], i) => !i || (parseInt(v) || 0) <= (parseInt(shown[i - 1][1]) || 0)), "each country shows its published 1 to 5 level, highest first");
   const onMap = await page.locator("#gnMap .land[data-pick]").evaluateAll(els => els.length); ok(onMap >= IDS.length, "every one of them is on the map");
   const far = Object.entries(snap.theatres).filter(([id, t]) => ["levant", "lebanon", "sudan", "turkey", "libya", "nile"].includes(id) && t.level >= 4 && now - Date.parse(t.assessedAt) < 72 * 36e5);
-  ok(await page.locator("#gnBeyond a").count() === far.length, `${far.length} theatres at 4 or 5 beyond the map are named`);
+  ok(far.length ? (await page.locator("#gnBeyond").innerText()).includes(`${far.length} more`) : !(await page.locator("#gnBeyond").innerText()), `the ${far.length} theatres at 4 or 5 beyond the map are counted, with a link to them`);
   ok(/Assessed \d+ \w+/.test(await page.locator("#gnScale").innerText()), "and carry their date");
   // Every development carries how far to trust it, its type and its age, and opens inside the site.
   const rows = await page.locator("#gnChanges li").evaluateAll(els => els.map(el => ({tags: el.querySelectorAll(".gn-tag").length, time: el.querySelector("time")?.textContent, href: el.querySelector("a")?.getAttribute("href")})));

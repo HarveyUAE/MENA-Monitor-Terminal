@@ -19,21 +19,6 @@ export function modules(read = name => readFileSync(new URL("../" + name, import
   return window;
 }
 
-/** The two other texts at the top of Today: the newest briefing's title and each featured theatre's current line. */
-export function topTexts(desk, aiBrief, taxonomy, now = Date.now()) {
-  // Each collection is a list of [id, record].
-  const rows = name => (desk?.cols?.[name] || []).map(([, record]) => record);
-  const snap = rows("snapshot")[0] || {};
-  const ended = row => now - Date.parse(row?.assessedAt || snap.levelsAssessedAt || snap.updated || snap.asOf) > 72 * 3600e3;   // LEVELS_END in index.html
-  const brief = [aiBrief?.brief, ...rows("briefs")].filter(row => row?.date && row.title)
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
-  return {
-    brief: brief && !brief.wire ? { date: brief.date, title: brief.title } : null,
-    corridors: (taxonomy.coverageGroups || []).map(({ id, name, theatres }) => ({ id, name,
-      line: theatres.map(key => ended(snap.theatres?.[key]) ? "" : snap.theatres?.[key]?.line).find(Boolean) || "" })).filter(row => row.line),
-  };
-}
-
 export function topStories(feed, site = modules(), now = Date.now()) {
   const { MenaEvents: events, MenaStoryCard: card } = site;
   const listed = events.main(events.todayRows(feed, 400, now).filter(row => HOME.has(row.origin || row.theatre) && now - Date.parse(row.newFactAt || row.last) < 864e5), LIMIT);
@@ -49,10 +34,7 @@ export function topStories(feed, site = modules(), now = Date.now()) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const at = name => new URL("../data/" + name, import.meta.url);
-  const read = name => { try { return JSON.parse(readFileSync(at(name), "utf8")); } catch { return null; } };
-  // The headlines must be there; the other two texts are left out when their files cannot be read.
-  const text = JSON.stringify({ ...topStories(JSON.parse(readFileSync(at("feed.json"), "utf8"))),
-    ...topTexts(read("desk.json"), read("ai-brief.json"), read("taxonomy.json") || {}) }) + "\n";
+  const text = JSON.stringify(topStories(JSON.parse(readFileSync(at("feed.json"), "utf8")))) + "\n";
   writeFileSync(at("top.json.tmp"), text);
   renameSync(at("top.json.tmp"), at("top.json"));
   console.log(`top.json: ${JSON.parse(text).rows.length} rows, ${text.length} bytes`);

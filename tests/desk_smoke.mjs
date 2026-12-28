@@ -27,7 +27,7 @@ try{
     await page.locator('#gnNext .gn-out li').first().waitFor();
     assert.ok(await page.locator('#gnNext .gn-out li').count()>=3);
     assert.equal(await page.locator('#lwElse li').count(),6,'the theatres the map does not show');
-    assert.ok(await page.locator('#lwSanctions li').count()>=1,'new sanctions listings, or that there are none');
+    await page.locator('#lwSanctions li a').first().waitFor({state:'attached'});
     // Gulf markets: one row per index with its close and its move on the previous close.
     await page.locator('#todayIdx tbody tr th').first().waitFor();
     assert.ok(await page.locator('#todayIdx tbody tr').count()>=3,'Gulf markets lists the index closes');

@@ -90,6 +90,12 @@ try {
     for(const [route,target] of [["live-tv","#mapTv #watchBroadcastCard"],["next","#todayNext"]]){
       await page.goto(base.href+"#overview/"+route);
       await page.waitForSelector(target);
+      // Opened cold, the link shows its target on the screen.
+      const cold=await browser.newPage({viewport:{width,height:900}});
+      await cold.route(url=>url.origin!==base.origin,r=>r.abort());
+      await cold.goto(base.href+"#overview/"+route);
+      await cold.waitForFunction(sel=>{const r=document.querySelector(sel)?.getBoundingClientRect();return r&&r.height>40&&r.top<innerHeight&&r.bottom>0},target);
+      await cold.close();
     }
     assert.deepEqual(errors,[]);
     console.log(width,"passed",dates.length,"stories",compact,"px");

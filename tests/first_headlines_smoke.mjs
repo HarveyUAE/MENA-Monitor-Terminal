@@ -3,7 +3,7 @@
 import {openRest} from './lib/today_panels.mjs';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
-import {modules, topStories, topTexts} from '../scripts/top_stories.mjs';
+import {modules, topStories} from '../scripts/top_stories.mjs';
 const require = createRequire(import.meta.url);
 let chromium; try { ({chromium} = require('playwright')); } catch { ({chromium} = require('/opt/node-tools/node_modules/playwright/index.js')); }
 const base = new URL(process.argv[2] || 'http://localhost:8765/');
@@ -13,7 +13,7 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
 const feed = JSON.parse(readFileSync(new URL('../data/feed.json', import.meta.url), 'utf8'));
 const now = Date.parse(feed.lastSuccessfulCheck) + 15 * 60e3;
 const read = name => JSON.parse(readFileSync(new URL('../data/' + name, import.meta.url), 'utf8'));
-const top = {...topStories(feed, modules(), now), ...topTexts(read('desk.json'), null, read('taxonomy.json')), brief: {date: new Date(now + 4 * 36e5).toISOString().slice(0, 10), title: 'A <b>briefing</b> title'}};
+const top = topStories(feed, modules(), now);
 const browser = await chromium.launch();
 
 async function open(body, {hash = '', hold = true, late = 0} = {}) {
@@ -51,7 +51,7 @@ await page.close();
 check(await page.waitForSelector('#gnChanges .is-early', {timeout: 8000}).then(() => true, () => false), 'headlines that arrive after the page has started still show');
 await page.close();
 
-const hostile = {...top, brief: {...top.brief, title: {}}, corridors: [null, {id: 'x'}], rows: [
+const hostile = {...top, rows: [
   {...top.rows[0], title: '<img src=x onerror=window.hit=1>'}, {...top.rows[0], title: 'Off site', href: 'https://example.org/'},
   {...top.rows[0], title: 'Script', href: 'javascript:window.hit=1'}, {...top.rows[0], title: 'Old', last: new Date(now - 40 * 36e5).toISOString()}]};
 ({page, seen, release} = await open(hostile));

@@ -15,30 +15,11 @@
     return safe;
   };
   const arr = v => Array.isArray(v) ? v : [];
-  const DANGLING_WORD = /\s+(?:a|an|the|of|to|in|on|at|by|for|from|with|as|and|or|but|that|which|who|into|over|under|after|before|during|between|ahead|amid|against|toward|towards|about|within|without|through|is|are|was|were|be|been|has|have|had)$/i;
-
   function possessive(name) {
     const s = String(name || "").trim();
     if (!s) return "";
     if (/'s?$/i.test(s) || /’s?$/i.test(s)) return s;
     return /s$/i.test(s) ? s + "'" : s + "'s";
-  }
-
-  function clipSentence(text, max = 180) {
-    const s = String(text || "").replace(/\s+/g, " ").trim();
-    if (!s || s.length <= max) return s;
-    const slice = s.slice(0, max);
-    const ends = [...slice.matchAll(/[.!?](?=\s|$)/g)];
-    if (ends.length) {
-      const idx = ends.at(-1).index + 1;
-      if (idx >= Math.min(28, max * 0.32)) return slice.slice(0, idx).trim();
-    }
-    const sp = slice.lastIndexOf(" ");
-    let out = (sp > max * 0.5 ? slice.slice(0, sp) : slice).trimEnd();
-    while (DANGLING_WORD.test(out) && out.length > 24) {
-      out = out.replace(DANGLING_WORD, "").trimEnd();
-    }
-    return out.replace(/[,;:\-–—]+$/, "").trimEnd() + "…";
   }
 
   function curateUpcoming(items) {
@@ -54,53 +35,6 @@
     }
     const rank = r => r === "high" ? 0 : r === "medium" ? 1 : 2;
     return deduped.sort((a, b) => rank(a.relevance) - rank(b.relevance) || String(a.date || "").localeCompare(String(b.date || "")));
-  }
-
-  function formatOperatorNote(text) {
-    const s = String(text || "").replace(/\s+/g, " ").trim();
-    if (!s) return { lead: "", rest: "" };
-    const m = s.match(/^(.{25,210}?[.!?])(?:\s+(.+))$/);
-    if (m && m[2]) return { lead: m[1].trim(), rest: m[2].trim() };
-    if (s.length <= 165) return { lead: s, rest: "" };
-    const cut = clipSentence(s, 155);
-    return { lead: cut, rest: s };
-  }
-
-  /* ---------- Pure data & formatting helpers (unit-tested in tests/today_hub.test.mjs) ---------- */
-
-  function attentionSeries(attDays, theatreId, maxDays = 19) {
-    const days = arr(attDays).slice(-maxDays);
-    return days.map(d => ({ d: d?.d || "", v: Number(d?.counts?.[theatreId]) || 0 }));
-  }
-
-  /* Report counts start at zero. Prices use their own range, or every move would look flat. */
-  function attentionSparkSvg(series, colorVar = "var(--data)", price = false) {
-    const pts = arr(series).map(p => Number(Array.isArray(p) ? p[1] : p?.v) || 0);
-    if (pts.length < 2 || pts.every(v => v === 0)) return "";
-    const lo = price ? Math.min(...pts) : 0, mx = price ? Math.max(...pts) : Math.max(...pts, 1), w = 64, h = 16, pad = 1.5;
-    const step = (w - pad * 2) / (pts.length - 1);
-    const coords = pts.map((v, i) => [pad + i * step, h - pad - ((v - lo) / (mx - lo || 1)) * (h - pad * 2)]);
-    const line = coords.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
-    const area = line + ` L${coords.at(-1)[0].toFixed(1)} ${h} L${coords[0][0].toFixed(1)} ${h}Z`;
-    const peak = Math.max(...pts), latest = pts.at(-1);
-    return `<svg class="th-att-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><title>${price ? "Price" : "Reports per day"} (${pts.length}d): latest ${latest}, ${price ? "high" : "peak"} ${peak}</title><path d="${area}" fill="${colorVar}" fill-opacity="0.14"/><path d="${line}" fill="none" stroke="${colorVar}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-  }
-
-  function formatPortwatchDelta(row) {
-    const cur = Number(row?.current), prior = Number(row?.prior);
-    if (!Number.isFinite(cur)) return { name: String(row?.name || ""), current: "—", prior: "—", pct: null, dir: "flat", text: "Unavailable" };
-    if (!Number.isFinite(prior) || prior <= 0) return { name: String(row?.name || ""), current: cur, prior: Number.isFinite(prior) ? prior : null, pct: null, dir: "flat", text: `${cur} transits` };
-    const pct = ((cur - prior) / prior) * 100;
-    const dir = pct > 0.5 ? "up" : pct < -0.5 ? "dn" : "flat";
-    const sign = pct > 0 ? "+" : "";
-    const week = `${sign}${pct.toFixed(0)}% vs prior 7d`, usual = Number(row?.usual), usualYear = Number(row?.usualYear);
-    // A disrupted strait shows no change from week to week, so an ordinary year is the comparison that comes first.
-    if (usualYear && usual > 0) {
-      const share = (cur / usual) * 100;
-      return { name: String(row?.name || ""), current: cur, prior, pct, dir: share < 75 ? "dn" : dir,
-        text: `${share < 1 && cur ? "<1" : share.toFixed(0)}% of ${usualYear} average · ${week}` };
-    }
-    return { name: String(row?.name || ""), current: cur, prior, pct, dir, text: week };
   }
 
   const shortDay = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});
@@ -174,140 +108,6 @@
     }).join(" ");
   }
 
-  function buildHoldLabel(levelRow, nowMs = Date.now()) {
-    const reasons = arr(levelRow?.reasons);
-    const holdText = reasons.find(r => /hold until/i.test(String(r)));
-    if (holdText) return reasonText([holdText]);
-    const since = Date.parse(levelRow?.since || "");
-    if (!Number.isFinite(since)) return "";
-    const days = Math.max(0, Math.floor((nowMs - since) / 864e5));
-    return days < 1 ? "Changed in the last 24h" : `At this level for ${days} ${days === 1 ? "day" : "days"}`;
-  }
-
-  function computeBreakevenRows(estimates, exporters, brentFutures) {
-    return arr(exporters).map(([id, name]) => {
-      const raw = estimates?.[id];
-      if (raw == null || raw === "") return null;
-      const val = Number(raw);
-      if (!Number.isFinite(val)) return null;
-      const diff = Number.isFinite(brentFutures) ? brentFutures - val : null;
-      return { id, name, val, diff, over: diff !== null && val > brentFutures };
-    }).filter(Boolean).sort((a, b) => b.val - a.val);
-  }
-
-  function filterOsintItems(items, sourcesById, filter = "all") {
-    const rows = arr(items).filter(it => it && typeof it.title === "string" && it.title.trim());
-    if (filter === "spectator") return rows.filter(it => it.source === "spectatorindexen.bsky.social" || /spectator/i.test(sourcesById?.[it.source]?.name || ""));
-    if (filter === "institutional") return rows.filter(it => it.source !== "spectatorindexen.bsky.social" && !/spectator/i.test(sourcesById?.[it.source]?.name || ""));
-    return rows;
-  }
-
-  function filterImpactKeys(keys, scope) {
-    const list = arr(keys);
-    if (!scope || scope === "all") return list;
-    const rx = {
-      banks: /bank/i,
-      deals: /deal|m&a|ipo|swf/i,
-      fx: /fx|peg|currenc|egp/i,
-      sovereigns: /sovereign|spread|debt|credit|fiscal/i,
-    }[scope];
-    if (rx) {
-      const hit = list.filter(k => rx.test(String(k)));
-      return hit.length ? hit : list;
-    }
-    return list;
-  }
-
-  function filterImpactText(text, scope) {
-    const s = String(text || "");
-    const rx = { gcc: /\b(GCC|Gulf|Saudi|UAE|Qatar|Kuwait|Oman|Bahrain|AED|SAR)\b/i, sa: /\b(Saudi|Riyadh|SAR|PIF|Tadawul)\b/i, ae: /\b(UAE|Emirat|Abu Dhabi|Dubai|AED|ADIB|ADGM|DIFC)\b/i, eg: /\b(Egypt|Cairo|EGP)\b/i }[scope];
-    return rx ? rx.test(s) : true;
-  }
-
-  function assembleDossier({ id, name, levelObj, guide, context, shadow, stories, research, reports, nowMs }) {
-    const chapters = {};
-    for (const ch of arr(guide?.chapters)) chapters[ch.id] = ch;
-    if (levelObj?.ended) shadow = null;   // the comparison review must not stand in for a level that has run out
-    const lvlNum = Number(levelObj?.level) || Number(shadow?.published) || Number(shadow?.level) || 0;
-    return {
-      id,
-      name: name || id,
-      level: lvlNum,
-      line: String(levelObj?.line || shadow?.criterion || levelObj?.criterion || "").trim(),
-      holdLabel: buildHoldLabel(shadow || { since: levelObj?.changedAt }, nowMs),
-      question: String(guide?.question || "").trim(),
-      reviewed: String(guide?.reviewed || "").trim(),
-      gulf: shadow?.gulf && shadow.gulf.text ? shadow.gulf : null,
-      deskView: String(context?.deskView || "").trim(),
-      actors: arr(context?.actors),
-      disagree: arr(context?.disagree),
-      viewQuestion: String(context?.question || "").trim(),
-      chapters,
-      milestones: arr(guide?.milestones),
-      sources: guide?.sources || {},
-      stories: arr(stories).slice(0, 3),
-      reports: arr(reports).slice(0, 3),
-      research: arr(research).slice(0, 6),
-    };
-  }
-
-  function wireContext({publisher,evidence}) {
-    const status = evidence?.status;
-    const label = status==="disputed" ? (evidence.contest?.state==="unresolved"?"Unresolved":"Disputed") :
-      evidence?.amendment ? "Corrected notice" : status==="claimed" ? "Unverified claim" :
-      status==="attributed" ? "Attributed claim" :
-      evidence?.partisanOnly ? "Unverified" :
-      status==="confirmed" && evidence?.official ? "Official source" :
-      status==="confirmed" && evidence?.independentCount>=2 ? "Multiple newsrooms" :
-      status==="reported" ? "Unconfirmed" : "";
-    return [...new Set([publisher,label,evidence?.sourceScope].filter(Boolean))].join(" · ");
-  }
-
-  function editorialBrief({brief, deskBriefs, today, yesterday, changes, calendar, followed, reviewed}) {
-    const edition = [today,yesterday].includes(brief?.date) ? brief : null;
-    const briefHref = edition ? "#brief/" + edition.date : "#brief";
-    const section = arr(edition?.sections).find(row => /^what changed\b/i.test(row.h));
-    // Avoid promoting clipped syndication titles. Keep the original in the wire.
-    const clipped = /(?:…|\.{3}|\b(?:in|with|from|after|over|during|under)\s+(?:a |the )?[a-z]{1,2})\s*$/;
-    const material = arr(changes).filter(row => row.severity >= 3 && row.title && !clipped.test(row.title));
-    const updates = (material.length ? material.map(row => ({
-      text:row.title, href:row.href || "#overview/changes",
-      ...(row.type==="wire" ? {context:wireContext(row)} : {}),
-    })) : arr(section?.points).filter(point => point.t).map(point => ({
-      text:point.t, href:briefHref,
-    }))).slice(0,2);
-    // A statement that later reports have overtaken does not lead (scripts/facts.py).
-    const stands = (row, key) => !arr(row?.updates).some(update => update?.key === key && update.kind === "reversed");
-    const assessmentText = row => Object.entries(row?.implications || {})
-      .flatMap(([side, texts]) => arr(texts).filter((text, i) => stands(row, `implications.${side}.${i}`)))
-      .find(text => typeof text === "string" && text.trim()) ||
-      arr(row?.keyJudgments).find((judgment, i) => judgment.t && stands(row, `keyJudgments.${i}`))?.t ||
-      (stands(row, "bottomLine") ? row?.bottomLine : arr(row?.updates).find(update => update.key === "bottomLine")?.now);
-    const assessment = [brief,...arr(deskBriefs)].filter(row =>
-      row && !row.wire && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.date <= today && assessmentText(row))
-      .sort((a,b) => b.date.localeCompare(a.date))[0];
-    const next = arr(edition?.watch).find(text => typeof text === "string" && text.trim());
-    return {
-      updates, briefHref, edition,
-      implication:assessment && {text:assessmentText(assessment), date:assessment.date, href:"#brief/" + assessment.date},
-      watch:next ? {text:next,href:briefHref} : calendar,
-      followed, sinceReview:Boolean(reviewed && material.length), reviewed:Number(reviewed) || 0,
-      fromChanges:material.length > 0,
-    };
-  }
-
-  function riskMoves(score) {
-    const risk = root.MenaCountryRisk || (typeof module !== "undefined" && require("./country-risk.js"));
-    const release = risk?.validRelease?.(score);
-    if (!release?.history.length) return null;
-    const moves = release.countries.flatMap(country=>{
-      const change = risk.change(release,country);
-      return change?.delta ? [{id:country.id,name:country.name,...change}] : [];
-    }).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3);
-    if (!moves.length) return null;
-    const from = moves.every(m=>m.since===moves[0].since) ? moves[0].since : null;
-    return {from,to:release.asOf,moves};
-  }
   // Coverage groups combine reporting only. Published ratings stay attached to their theatre.
   function theatreStories(items,group) {
     const stories=new Map();
@@ -323,38 +123,12 @@
     }
     return [...stories.values()].sort((a,b)=>b.stamp-a.stamp);
   }
-  // Reserve a lead for each desk before filling the remaining space by recency. Routine items (severity 1) lead only
-  // when there is nothing else.
-  function theatreLeads(all,group){
-    const routine=({row})=>Number(row.severity)<2;
-    const stories=[...all.filter(s=>!routine(s)),...all.filter(routine)];
-    const leads=new Set(group.theatres.map(key=>stories.find(s=>s.row.theatre===key)).filter(Boolean));
-    for(const item of stories){
-      if(leads.size>=3)break;
-      leads.add(item);
-    }
-    return [...leads].sort((a,b)=>b.stamp-a.stamp);
-  }
   const pure = {
     trackerTable,
-    theatreLeads,
     theatreStories,
-    riskMoves,
-    editorialBrief,
-    attentionSeries,
-    attentionSparkSvg,
-    formatPortwatchDelta,
-    buildHoldLabel,
     reasonText,
-    computeBreakevenRows,
-    filterOsintItems,
-    filterImpactKeys,
-    filterImpactText,
-    assembleDossier,
     possessive,
-    clipSentence,
     curateUpcoming,
-    formatOperatorNote,
   };
 
   /* ---------- Browser runtime ---------- */

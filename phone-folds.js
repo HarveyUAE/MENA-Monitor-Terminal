@@ -47,7 +47,7 @@
         head.after(button);
       }
       if (button.getAttribute("aria-label") !== title) button.setAttribute("aria-label", title);
-      if (changed) setSection(section, chosen.get(key) ?? open.includes(i));
+      if (changed) setSection(section, chosen.get(key) ?? (open.includes(i) || !!section.dataset.lower && location.hash === "#overview/" + section.dataset.lower));   // a direct link opens its section
     });
   }
   function markLists() {

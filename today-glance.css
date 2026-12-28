@@ -64,7 +64,7 @@ html.term .theatre-panel .tp-facts > div { display: grid; grid-template-columns:
 html.term .tp-body .tp-list-title h3 { margin: 0; font-size: 16px; } .tp-list-title a { color: var(--data); font-size: 14px; text-decoration: none; }
 
 @media (max-width: 839px) {
-  html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+4) { display: none !important; }
+  html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+6) { display: none !important; }
   html.term #mainc #todayChanges .chg-title { min-block-size: 40px; }
 }
 

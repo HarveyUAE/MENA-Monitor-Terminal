@@ -60,7 +60,7 @@ async function openDesk(page) {
   check(await titles.count() === 0 && /No level, strait, scenario or score has moved/.test(await preview.locator('#todayChanges').innerText()), 'Collapsed log leaves single reports to the news list');
   await preview.evaluate(() => window.MenaChanges.setAbove([{ key: 'test2' }]));
   check(await titles.count() === 0, 'Collapsed log still shows no single reports');
-  await preview.getByText('Show all 3').click();
+  await preview.getByText('Show full log, 3').click();
   check(await titles.count() === 3, 'Full log retains all wire reports');
   await preview.getByText('Show fewer').click();
   check(await titles.count() === 0, 'Short expanded log can still collapse');

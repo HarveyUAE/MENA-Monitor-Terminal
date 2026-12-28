@@ -49,7 +49,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       await page.waitForFunction(ended => ended ? /^–/.test(document.querySelector('#lwElse .lw-lv')?.textContent || '–') && /Out of date/.test(document.querySelector('#gnNext')?.textContent || '') : /^\d/.test(document.querySelector('#lwElse .lw-lv')?.textContent || ''), label === 'stale');
       await page.waitForFunction(() => document.querySelector('#gnNext .gn-out'));
       const T = await page.evaluate(() => ({
-        stripStale: !/^\d/.test(document.querySelector('#lwElse .lw-lv')?.textContent || ''),
+        stripStale: /No current levels/.test(document.querySelector('#lwElse').textContent) && !document.querySelector('#lwElse .lw-lv'),
         scStale: /Out of date/.test(document.querySelector('#gnNext').textContent),
       }));
       if (label === 'stale') {
@@ -66,7 +66,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         await page.goto(BASE + '#theatres/iran', { waitUntil: 'domcontentloaded' });
         await page.locator('#theatrePanel .tp-analysis').waitFor();
         const text = await page.locator('#theatrePanel .tp-analysis').textContent();
-        check(text.length > 200 && !/analyst/i.test(text), `${name}: the theatre's analysis opens`);
+        check(/differ|disagree/i.test(text) && !/analyst/i.test(text), `${name}: the theatre's analysis says where views differ`);
       }
       check(errors.length === 0, `${name} ${label}: no page errors ${errors.slice(0, 2).join(' | ')}`);
       await ctx.close();

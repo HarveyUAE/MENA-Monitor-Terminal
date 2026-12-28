@@ -25,7 +25,7 @@ try {
   for(const link of ["#lwBriefLink","#todayBrief .lw-lead"]){
     await openRest(page);
     await page.locator("#todayBrief .lw-lead").waitFor();
-    assert.match(await page.textContent("#lwBriefKey"),/^Today\. Wire brief/);
+    assert.match(await page.textContent("#lwBriefKey"),/^\d+ \w+\. Wire brief/);
     assert.equal(await page.textContent("#todayBrief .lw-lead"),wire.title);
     assert.equal(await page.getAttribute(link,"href"),"#brief/"+day);
     await page.click(link);

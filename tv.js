@@ -386,7 +386,9 @@
   let dockHome = null;
   function dockTv(open, { remember = true, focus = true } = {}) {
     const card = $("watchBroadcastCard"), host = $("mapTv"), opener = $("mapTvOpen");
-    if (!card || !host || open === !!dockHome) return;
+    if (!card || !host) return;
+    if (open && dockHome && focus) host.scrollIntoView({ block: "nearest" });
+    if (open === !!dockHome) return;
     if (open) {
       dockHome = { mark: Object.assign(document.createElement("p"), { className: "card empty", textContent: "Live TV is open on the map." }), hidden: card.hidden };
       card.before(dockHome.mark);
@@ -403,11 +405,11 @@
     if (remember) try { localStorage.setItem(DOCK_KEY, open ? "1" : "0"); } catch (e) { /* private window */ }
     if (open && card.dataset.tvReady) { cardNear = true; renderCardStage(); }
     if (focus) (open ? $("mapTvClose") : opener).focus({ preventScroll: true });
+    if (open && focus) host.scrollIntoView({ block: "nearest" });   // on a phone or tablet the player sits under the map
   }
   function reopenDock() {
     let kept = "";
     try { kept = localStorage.getItem(DOCK_KEY); } catch (e) { /* private window */ }
-    if (/^#overview\/live-tv/.test(location.hash)) return;   // that link leads to the card itself
     if (kept === "1" && matchMedia("(min-width: 1024px)").matches && !navigator.connection?.saveData) dockTv(true, { remember: false, focus: false });
   }
   function headlineLink(x) {
@@ -763,6 +765,9 @@
     window.addEventListener("online", () => { if (shown($("tvCardStage")) && !st.cardPlaying) refresh(); });
     window.addEventListener("pagehide", () => { stopCard(); stopWall(); stopCamera(); });
     scopeFromHash();
+    const asked = () => { if (/^#overview\/live-tv/.test(location.hash)) dockTv(true); };   // a link to the player opens it
+    window.addEventListener("hashchange", () => setTimeout(asked, 0));   // after the route has set the scroll position
+    asked();
     refresh().then(() => setTimeout(reopenDock, 1500));   // after the page itself has drawn
   }
 

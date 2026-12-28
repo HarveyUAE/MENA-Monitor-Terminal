@@ -13,7 +13,7 @@ const fixture = name => JSON.parse(readFileSync(new URL("../data/" + name + ".js
 const feed = fixture("feed");
 const now = new Date(Date.parse(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000);
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
-const ORDER = ["prices", "changes", "elsewhere", "sanctions", "brief", "next"].map(k => `[data-lower="${k}"]`);
+const ORDER = ["prices", "changes", "next", "elsewhere", "sanctions", "brief"].map(k => `[data-lower="${k}"]`);
 try {
   for (const [name, viewport, mobile] of [["desktop", {width: 1440, height: 900}, false], ["phone", {width: 390, height: 844}, true]]) {
     const ctx = await browser.newContext({viewport, isMobile: mobile, hasTouch: mobile});
@@ -59,6 +59,19 @@ try {
     const tops = await page.evaluate(sels => sels.map(sel => document.querySelector(sel)?.getBoundingClientRect().top ?? NaN), ORDER);
     assert.ok(tops.every(Number.isFinite), name + ": every panel present " + tops);
     assert.deepEqual([...tops].sort((a, b) => a - b).map(Math.round), tops.map(Math.round), name + ": panels in reading order " + tops.map(Math.round));
+    // The strip under the risk levels leads to the theatres off the map.
+    if (await page.locator("#gnBeyond a").count()) {
+      await page.locator("#gnBeyond a").click();
+      await page.waitForFunction(() => { const r = document.querySelector('[data-lower="elsewhere"]').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
+    }
+    // Every batch names the Gulf states it touches, and says how many countries it leaves out.
+    const groups = JSON.parse(readFileSync(new URL("../data/official-records.json", import.meta.url))).sanctions.groups.filter(g => ["listed", "removed", "amended"].includes(g.op)).sort((a, b) => b.date.localeCompare(a.date));
+    const lines = await page.locator("#lwSanctions .lw-line").allTextContents();
+    lines.forEach((line, i) => { const c = groups[i].countries || {}; for (const [id, word] of [["AE", "United Arab Emirates"], ["SA", "Saudi Arabia"], ["QA", "Qatar"]]) if (c[id]) assert.ok(line.includes(word), name + ": " + word + " in " + line); });
+    // What changed lists values that moved, not single reports.
+    assert.ok(await page.locator("#todayChanges .chg-row").evaluateAll(rows => rows.every(r => r.querySelector(".chg-delta"))), name + ": every row has its values");
+    // Only rules the reader set are called theirs.
+    assert.ok(!await page.locator("#lwRules").isVisible(), name + ": no rules line for a reader who set none");
     // The menus open on screen and close with Escape.
     for (const id of ["changesMenu"]) {
       await openMenu(page, id);
@@ -78,6 +91,14 @@ try {
     await ctx.close();
   }
   console.log("Today layout passed at desktop and phone widths");
+  const mine = await browser.newPage({viewport: {width: 1440, height: 900}});
+  await mine.addInitScript(() => localStorage.setItem("menaUserAlerts", JSON.stringify([{id: "mine", label: "Any theatre at 5", metric: "theatre:count5", op: ">=", value: 1}])));
+  await mine.clock.setFixedTime(now);
+  await mine.route(url => url.origin !== base.origin, route => route.abort());
+  await mine.goto(new URL("#overview", base).href);
+  await mine.locator("#lwRules:visible").waitFor();
+  assert.match(await mine.locator("#lwRules").innerText(), /One of your rules is breached\s+Any theatre at 5/);
+  await mine.close();
 } finally {
   await browser.close();
 }
