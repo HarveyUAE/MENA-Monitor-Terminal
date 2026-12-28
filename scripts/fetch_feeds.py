@@ -3884,7 +3884,7 @@ def refresh_headlines():
         except Exception as error:
             print(f"Regional headlines unavailable: {type(error).__name__}", file=sys.stderr)
     if healthy and not feed["curatedOnly"] and not coverage_status["servedStale"]:
-        feed["conflictWindows"] = conflict_windows(items, events, now)
+        feed["conflictWindows"] = conflict_windows(items, events, to_utc(feed["lastSuccessfulCheck"]))
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     # The page compares these two dates with its own copy before it downloads the whole wire a second time.
     write_json(Path(FEED_OUT).with_name("feed-stamp.json"),
