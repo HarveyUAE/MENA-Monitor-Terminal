@@ -33,7 +33,7 @@ SIX = {"SA": 4, "AE": 2, "QA": 2, "KW": 4, "BH": 1, "OM": 2}
 
 
 def rated(**changes):
-    return {key: {"level": level, "line": f"{key} line", "refs": [{"url": "x"}], "lastMet": {str(level): risk.iso(NOW)}}
+    return {key: {"level": level, "line": f"{key} line", "refs": [{"url": "x"}], "lastMet": {str(level): risk.iso(NOW)}, "assessedAt": risk.iso(NOW)}
             for key, level in {**SIX, **changes}.items() if level}
 
 
@@ -53,6 +53,26 @@ def test_a_country_without_a_rating_never_pulls_its_theatre_down():
     assert theatres["gulf"]["level"] == 5
 
 
+def test_ratings_kept_from_an_earlier_review_do_not_hide_a_new_escalation():
+    kept = {key: {**row, "assessedAt": risk.iso(NOW - timedelta(hours=4))} for key, row in rated().items()}
+    theatres = {"gulf": {"level": 5, "lastMet": {"5": risk.iso(NOW)}}}
+    levels.roll_up(theatres, kept, {}, NOW)
+    assert theatres["gulf"]["level"] == 5
+    # and the level it met on its own evidence is held at the next full review
+    later, again = NOW + timedelta(hours=4), {"gulf": {"level": 4}}
+    fresh = {key: {**row, "assessedAt": risk.iso(later)} for key, row in rated().items()}
+    levels.roll_up(again, fresh, theatres, later)
+    assert again["gulf"]["level"] == 5
+
+
+def test_reviews_do_not_pile_up_reasons_and_a_full_one_dates_the_theatre():
+    theatres = {"gulf": {"level": 4, "reasons": ["structural"], "assessedAt": "2026-01-01T00:00:00Z"}}
+    for _ in range(3):
+        levels.roll_up(theatres, rated(), {}, NOW)
+    assert theatres["gulf"]["reasons"] == ["highest of its countries: SA, KW", "structural"]
+    assert theatres["gulf"]["assessedAt"] == risk.iso(NOW)
+
+
 def test_a_published_level_is_held_until_its_five_days_are_over():
     for age, level in ((2, 5), (6, 4)):
         theatres = {"gulf": {"level": 5}}
@@ -68,6 +88,8 @@ def test_red_sea_keeps_its_own_level_when_the_strait_is_worse():
 
 def test_which_countries_a_headline_puts_on_the_map():
     assert levels.named_states("Five killed in Iraq attack, drones target Kuwait, tankers struck off Oman") == ["KW"]
+    assert levels.named_states("Tankers struck off Iraq, UAE") == []
+    assert levels.named_states("Saudis intercept missile over capital") == ["SA"]
     assert levels.named_states("Air strike hits Hodeida port") == ["YE"]
     assert levels.named_states("Beirut airport reopens; Emirates cancels flights") == []
 
