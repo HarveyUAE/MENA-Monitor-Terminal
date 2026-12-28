@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-28T20:16:03Z",
+ "generated": "2026-12-28T20:31:00Z",
  "alerts": [
+  {
+   "key": "0cad2cd530",
+   "eventId": "0cad2cd530",
+   "title": "Quneitra Residents Recount Israeli Shelling of Their Village",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "SY"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Enab Baladi"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T20:23:43Z",
+   "updated": "2026-12-28T20:23:43Z",
+   "url": "https://english.enabbaladi.net/archives/2026/12/quneitra-residents-recount-israeli-shelling-of-their-village/"
+  },
   {
    "key": "661b3506f2",
    "eventId": "661b3506f2",
@@ -32,6 +65,38 @@
    "first": "2026-12-28T20:09:12Z",
    "updated": "2026-12-28T20:09:12Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91Wm5BNzlnN3U5TlJwa0VrM2YzUTBsOHhvSHFQdUhtckY0ZUQxOE9QWUJGY3FGRVhRRHBjYUZCc0xtcFZZVnFHMGZqUlhCVHlocnRJOVFn?oc=5"
+  },
+  {
+   "key": "4b32f06216",
+   "eventId": "4b32f06216",
+   "title": "From Tehran to Havana: How US strikes on Cuba could shape the war with Iran",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T20:02:19Z",
+   "updated": "2026-12-28T20:02:19Z",
+   "url": "https://www.iranintl.com/en/202612281850"
   },
   {
    "key": "9284cde413",
@@ -305,36 +370,41 @@
    "url": "https://shafaq.com/en/Security/INSS-arrests-135-terrorism-suspects-across-Iraq"
   },
   {
-   "key": "cb1dda8d9d",
-   "eventId": "cb1dda8d9d",
-   "title": "Nigeria joins Multinational Maritime Defense Alliance following defense talks in Riyadh",
-   "theatre": "gulf",
-   "tag": "Shipping",
+   "key": "7023789f0c",
+   "eventId": "51cd414e87",
+   "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
+   "theatre": "lebanon",
+   "tag": "Politics",
    "countries": [
-    "SA"
+    "LB",
+    "IL",
+    "IQ",
+    "PK"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Saudi Gazette"
+     "Al Jazeera English",
+     "The Jerusalem Post"
     ],
-    "outlets": 1,
+    "outlets": 9,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Hezbollah",
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Hezbollah, not independently confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-28T18:28:25Z",
-   "updated": "2026-12-28T18:28:25Z",
-   "url": "https://saudigazette.com.sa/article/667284/saudi-arabia/nigeria-joins-multinational-maritime-defense-alliance-following-defense-talks-in-riyadh"
+   "first": "2026-12-28T03:33:01Z",
+   "updated": "2026-12-28T18:32:09Z",
+   "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
   },
   {
    "key": "9ef93ffb57",
@@ -440,43 +510,6 @@
    "url": "https://libyaherald.com/2026/12/rome-court-ruling-halts-seizure-of-libyan-embassy-accounts-and-disclosure-of-its-banking-data/"
   },
   {
-   "key": "7023789f0c",
-   "eventId": "51cd414e87",
-   "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL",
-    "IQ",
-    "PK"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The Jerusalem Post"
-    ],
-    "outlets": 9,
-    "origins": 0,
-    "speaker": "Hezbollah",
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Hezbollah, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T03:33:01Z",
-   "updated": "2026-12-28T17:56:20Z",
-   "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
-  },
-  {
    "key": "a9afd8a5dd",
    "eventId": "a9afd8a5dd",
    "title": "Saudi attacks on Yemen kill, wound civilians, including children, Houthis say",
@@ -527,7 +560,7 @@
     "official": false,
     "confirmers": [
      "The National",
-     "Yemen Online"
+     "Arab Times"
     ],
     "outlets": 3,
     "origins": 0,
@@ -607,6 +640,42 @@
    "first": "2026-12-28T12:42:58Z",
    "updated": "2026-12-28T13:00:10Z",
    "url": "https://en.irna.ir/news/86361597/Two-more-offending-tankers-catch-fire-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "2eed331529",
+   "eventId": "2eed331529",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi Arabia",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
+   "updated": "2026-12-28T12:38:03Z",
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "0a6f8b6310",
@@ -843,46 +912,6 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVmZOQ3hBSnZrcTMxNkFPRFlSMjl0M3FGcUhWMFhYR095REJrTzhmb0JGSENOeWZFMTZ1bGxUZjhRUDA2Ry1LVDBvM0QzcEJQVUcxZmpnRmZEbHBqUkdVc21OODhYdDBIbVk3aGRWSjhtQURFVXQ4ZzduTExvT2kyU1VDYVBvMVFYZEhpMlQzQkNwcHRNQzkxQlJzYw?oc=5"
   },
   {
-   "key": "4ed508faed",
-   "eventId": "4ed508faed",
-   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "SA",
-    "YE",
-    "US",
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Arab Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran-backed Houthis",
-    "independentCount": 2,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "Attributed to Iran-backed Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T04:02:00Z",
-   "updated": "2026-12-28T02:25:36Z",
-   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
-  },
-  {
    "key": "ea47303676",
    "eventId": "ea47303676",
    "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
@@ -980,46 +1009,6 @@
    "first": "2026-12-27T07:34:29Z",
    "updated": "2026-12-27T07:34:29Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=7e98ef35-acb3-4715-ae8b-86d542b52e73"
-  },
-  {
-   "key": "716a246761",
-   "eventId": "716a246761",
-   "title": "Iran-backed Iraq militia says it attacked US base in Kuwait",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "KW",
-    "IR",
-    "US",
-    "AE",
-    "BH"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Arab Times"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Iran-backed Iraq militia",
-    "independentCount": 4,
-    "provenance": true,
-    "reactions": 3,
-    "contestChecked": true,
-    "label": "Attributed to Iran-backed Iraq militia, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-25T20:28:00Z",
-   "updated": "2026-12-26T19:30:15Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/iran-backed-iraq-militia-says-it-attacked-us-base-kuwait"
   }
  ]
 }
