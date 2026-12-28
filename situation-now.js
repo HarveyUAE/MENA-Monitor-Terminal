@@ -107,8 +107,8 @@
     const c = card(id); if (!(c?.security >= 1 && c?.political >= 1)) return null;
     const now = blend(c.security, c.political), at = String(col("scorecards", "latest")?.asOf || "").slice(0, 10), old = Object.entries(PAST).filter(([d, v]) => v[id] && d !== at).map(([d, v]) => [d, blend(...v[id])]);
     const later = arr(col("scorecards", "latest")?.history).filter(h => !PAST[h.d] && h.d !== at && h.dimensions?.[id]?.security).map(h => [h.d, blend(h.dimensions[id].security, h.dimensions[id].political)]);
-    const past = [...old, ...later], first = past[0], change = first ? Math.round((now - first[1]) * 10) / 10 : 0;
-    return {now, past, change, since:first?.[0], band:band(now)};
+    const past = [...old, ...later].sort((a, b) => a[0] < b[0] ? -1 : 1), first = past.filter(p => Date.parse(at) - Date.parse(p[0]) >= 28 * DAY).at(-1) || past[0], change = first ? Math.round((now - first[1]) * 10) / 10 : 0;
+    return {now, at, past, change, since:first?.[0], band:band(now)};   // the change over about a month: the review 28 days back, or the oldest one
   }
   /** The worst case most likely to reach a country: of the scenario sets it is exposed to, the bad outcome with the highest probability. */
   const SETS = {iran:"US and Iran", redsea:"Red Sea and the Houthis"}, EXPOSED = {iran:["IR", "IQ", "KW", "QA", "BH", "AE", "SA", "OM"], redsea:["SA", "YE"]};
@@ -289,8 +289,8 @@
   }
   function country(s) {
     const c = card(s.id), v = conflict(s.id), all = score(s.id), t = threat(s.id), oil = arr(data.oil?.countries).find(x => x.id === s.id); if (!c || !v) return "<p>No current score.</p>";
-    const pts = [...v.past.map(p => p[1]), v.now], lo = Math.min(...pts) - .3, hi = Math.max(...pts) + .3;
-    const spark = pts.length > 2 ? `<svg class="gn-spark" viewBox="0 0 120 32" aria-hidden="true"><polyline points="${pts.map((n, i) => `${(i / (pts.length - 1) * 116 + 2).toFixed(1)},${(30 - (n - lo) / (hi - lo) * 28).toFixed(1)}`).join(" ")}"/></svg>` : "";
+    const pts = [...v.past, [v.at, v.now]].slice(-12), all12 = pts.map(p => p[1]), lo = Math.min(...all12) - .3, hi = Math.max(...all12) + .3, t0 = Date.parse(pts[0][0]), t1 = Math.max(t0 + 1, Date.parse(v.at)), px = d => (Date.parse(d) - t0) / (t1 - t0) * 112 + 4, py = n => 30 - (n - lo) / (hi - lo) * 28;
+    const spark = pts.length > 2 ? `<svg class="gn-spark" viewBox="0 0 120 32" aria-hidden="true"><polyline points="${pts.map(([d, n]) => `${px(d).toFixed(1)},${py(n).toFixed(1)}`).join(" ")}"/>${pts.map(([d, n]) => `<circle cx="${px(d).toFixed(1)}" cy="${py(n).toFixed(1)}" r="2.5"/>`).join("")}</svg>` : "";
     const news = newsOf(s.id, 5), want = arr(c.up).slice(0, 2), ease = arr(c.down).slice(0, 2), bar = ([k, label]) => `<li title="${esc(c.why?.[k] || "")}"><span>${label}</span><i class="gn-bar" aria-hidden="true"><i style="inline-size:${c[k] * 10}%;background:var(--lv${Math.min(5, Math.ceil(c[k] / 2))})"></i></i><b>${c[k]}</b></li>`;
     const eco = k => data.economy?.indicators?.[k]?.values?.[s.id], be = data.breakeven?.estimates?.[s.id], adv = data.travel?.countries?.[s.id]?.us?.level, net = data.net?.countries?.[s.id];
     const glanceAt = [["Oil through Hormuz", oil ? `${oil.total.toFixed(1)} mb/d in 2025` : ""], ["Way round", oil ? s.route || "not viable" : s.fixed || ""], ["Budget balances at", be ? `$${be.toFixed(0)} oil (IMF, ${vintage()})` : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
@@ -298,7 +298,7 @@
       ${weekStrip(s.id)}
       ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>${t.move ? `${t.move > 0 ? "Up" : "Down"} ${Math.abs(t.move)} points since ${day(t.since)}. ` : ""}${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
       <h3>Latest developments</h3>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : noNews(s)}
-      <h3>Behind the conflict score</h3><ul class="gn-dims">${SCORES.slice(0, 2).map(bar).join("")}</ul><p>${esc(c.why?.security || c.note || "")}</p>
+      <h3>Behind the conflict score</h3><ul class="gn-dims">${SCORES.slice(0, 2).map(bar).join("")}</ul><p>${esc(c.why?.security || c.note || "")}</p>${pts.length > 1 ? `<p><small>At each review: ${pts.slice(-6).map(([d, n]) => `${n.toFixed(1)} on ${day(d)}`).join(", ")}.</small></p>` : ""}
       <h3>Overall country risk${all ? `: ${all.now.toFixed(1)}` : ""}</h3><ul class="gn-dims">${SCORES.slice(2).map(bar).join("")}</ul>
       <h3>Key facts</h3><dl class="gn-facts">${glanceAt.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       ${want.length ? `<h3>Risk would rise on</h3><p>${esc(want.join("; "))}</p>` : ""}${ease.length ? `<h3>And fall on</h3><p>${esc(ease.join("; "))}</p>` : ""}
