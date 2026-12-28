@@ -1,39 +1,75 @@
 {
- "generated": "2026-12-28T13:46:15Z",
+ "generated": "2026-12-28T14:01:05Z",
  "alerts": [
   {
-   "key": "aece83eb3b",
-   "eventId": "aece83eb3b",
-   "title": "Yemeni army says nearly 250 Houthis killed in Taiz as thousands protest siege",
+   "key": "dc81a134ed",
+   "eventId": "3bec4cdc97",
+   "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Baghaei",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Baghaei, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Sanctions",
+   "first": "2026-12-28T03:30:56Z",
+   "updated": "2026-12-28T13:51:35Z",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
+  },
+  {
+   "key": "6c783cdc58",
+   "eventId": "b10b395263",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "YE",
     "IR"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab Times"
+     "Al Jazeera English",
+     "The National"
     ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Yemeni army",
-    "independentCount": 1,
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Yemeni government",
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Yemeni government, not independently confirmed"
    },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T13:11:09Z",
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T20:37:26Z",
    "updated": "2026-12-28T13:32:00Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-nearly-250-houthis-killed-in-taiz-as-thousands-protest-siege/4173596"
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
   },
   {
    "key": "3a73a78767",
@@ -233,6 +269,40 @@
    "url": "https://en.irna.ir/news/86361597/Two-more-offending-tankers-catch-fire-in-Strait-of-Hormuz"
   },
   {
+   "key": "aef76defa6",
+   "eventId": "aef76defa6",
+   "title": "Facing a political choice: Gadi Eisenkot should seize Trump's window for a Syria deal",
+   "theatre": "lebanon",
+   "tag": "Markets",
+   "countries": [
+    "IL",
+    "SY",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T13:00:00Z",
+   "updated": "2026-12-28T13:00:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5RbUs3cWpYRUxBRWNiTEV1MHljNldBTTF5bVA5NDEwSExRX1hxN056ZlR6R3VqZkFLNDUySEhvSFdUMV9mU0V4UFg1MFpuTHpkTXZzSEdnVQ?oc=5"
+  },
+  {
    "key": "5a0dfac289",
    "eventId": "5a0dfac289",
    "title": "Two Afghan ISIS members get life sentences in Iraq",
@@ -397,42 +467,6 @@
    "url": "https://en.mehrnews.com/news/250428/Iran-s-non-oil-exports-to-Turkey-up-22-in-8-months-TPOI"
   },
   {
-   "key": "c663c5419a",
-   "eventId": "b10b395263",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 7,
-    "origins": 1,
-    "speaker": "Yemeni government",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
-   "updated": "2026-12-28T12:38:03Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
-  },
-  {
    "key": "469b01d4ae",
    "eventId": "469b01d4ae",
    "title": "Kuwait arrests 57 for harassing market visitors",
@@ -485,7 +519,7 @@
      "Associated Press",
      "Arab News"
     ],
-    "outlets": 5,
+    "outlets": 6,
     "origins": 1,
     "speaker": "Gaza’s Health Ministry",
     "independentCount": 2,
@@ -535,39 +569,6 @@
    "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks"
   },
   {
-   "key": "fe2ca0d98e",
-   "eventId": "fe2ca0d98e",
-   "title": "Aoun says Lebanon shouldn't be an arena for others' conflicts",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Naharnet"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Aoun",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T11:59:23Z",
-   "updated": "2026-12-28T11:59:23Z",
-   "url": "https://naharnet.com/stories/en/324691-aoun-says-lebanon-shouldn-t-be-an-arena-for-others-conflicts"
-  },
-  {
    "key": "d7bc1a97fd",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
@@ -603,72 +604,6 @@
    "url": "https://english.aawsat.com/node/5357592"
   },
   {
-   "key": "c9a771a1d3",
-   "eventId": "c9a771a1d3",
-   "title": "Israeli attacks on Gaza kill one person as hospital generators fail",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T11:53:44Z",
-   "updated": "2026-12-28T11:53:44Z",
-   "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss"
-  },
-  {
-   "key": "3437c51be7",
-   "eventId": "3437c51be7",
-   "title": "Gaza Martyr Toll Since October 7 Nears 75,000",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T11:50:56Z",
-   "updated": "2026-12-28T11:50:56Z",
-   "url": "https://www.jordannews.jo/Section-20/Middle%20East/Gaza-Martyr-Toll-Since-October-7-Nears-75-000-60565"
-  },
-  {
    "key": "9f857c6d89",
    "eventId": "9f857c6d89",
    "title": "2 violating oil tankers exploded in north Khasab, west Hormuz",
@@ -699,41 +634,6 @@
    "first": "2026-12-28T11:15:53Z",
    "updated": "2026-12-28T11:34:39Z",
    "url": "https://en.mehrnews.com/news/250425/2-violating-oil-tankers-exploded-in-north-Khasab-west-Hormuz"
-  },
-  {
-   "key": "dc81a134ed",
-   "eventId": "3bec4cdc97",
-   "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "The New Arab"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Sanctions",
-   "first": "2026-12-28T03:30:56Z",
-   "updated": "2026-12-28T11:22:35Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-28-2026"
   },
   {
    "key": "50a2eb837b",
@@ -1008,6 +908,105 @@
    "first": "2026-12-28T00:54:27Z",
    "updated": "2026-12-28T00:54:27Z",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSldneWtpX2RObVl1d0ZJYkhELXRLNDZEUWV5X1ZuNjVGSTFXT1E4bURfTklaYWhORUpna1NCeUpPcWVVdTlCV0hMTDZuX0xiZ3JKb016dWNjc2pFZ3ZxV29LY2wyenF2ZVRrbThGVUtMb3VyNE43QUtfQXFFeU5NZmVyenFyNTc4eGVKWVY0cVBJZlhQZVE?oc=5"
+  },
+  {
+   "key": "d027826dea",
+   "eventId": "08fb1acc95",
+   "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T23:47:56Z",
+   "updated": "2026-12-27T23:47:56Z",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
+  },
+  {
+   "key": "46df358ba1",
+   "eventId": "46df358ba1",
+   "title": "Israeli attacks killed 4,397 killed in Lebanon since last March, report says",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T21:49:35Z",
+   "updated": "2026-12-27T21:49:35Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
+  },
+  {
+   "key": "94ea87d962",
+   "eventId": "5cfaf15ca4",
+   "title": "Hezbollah supporters block a major road in Beirut",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online",
+     "BBC News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Unnamed sources",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Unnamed sources, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T18:21:55Z",
+   "updated": "2026-12-27T21:13:32Z",
+   "url": "https://yemenonline.info/middle-east/15047"
   }
  ]
 }
