@@ -1,59 +1,70 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T14:30:42Z",
- "expiresAt": "2026-12-28T17:30:42Z",
+ "generatedAt": "2026-12-28T16:30:43Z",
+ "expiresAt": "2026-12-28T19:30:43Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran’s talks condition meets Israel’s rising military costs",
+   "headline": "Gaza toll puts regional diplomacy in focus",
    "what": {
-    "text": "The Jerusalem Post reports Iran will not talk with the US unless sanctions and the naval blockade end; Anadolu says Israel is set to allocate a quarter of its state budget to the military as war costs threaten tax hikes.",
+    "text": "Middle East Eye reports Gaza’s Health Ministry put war deaths at 75,000; Asharq Al-Awsat says the Saudi foreign minister and Arab League chief discussed regional developments.",
     "refs": [
      1,
-     2
+     0
     ]
    },
    "why": {
-    "text": "If Tehran maintains that condition and Israel follows through, diplomatic room could narrow while military spending sharpens Israel’s fiscal trade-offs.",
+    "text": "If the toll sustains regional attention on Gaza, the Saudi-Arab League channel could face pressure to turn broad consultations into a more specific diplomatic position.",
     "refs": [
      1,
-     2
+     0
     ]
    },
    "watch": {
-    "text": "A further US proposal or Iranian response, and Israel’s budget or tax decisions, would test whether the standoff and spending plans translate into policy; no timing is established.",
+    "text": "Any follow-up statement from Saudi Arabia or the Arab League setting out a position on Gaza would test whether the discussion produces a concrete diplomatic line.",
     "refs": [
-     1,
-     2
+     0,
+     1
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker claim puts shipping risk beside oil-supply talks",
+   "headline": "Iran’s conditions keep sanctions in oil-supply discussions",
    "what": {
-    "text": "Middle East Eye reports the IRGC claimed two oil tankers exploded near Oman on the Strait of Hormuz; OilPrice reports Asian buyers are bargaining for better 2027 term oil deals.",
+    "text": "The Jerusalem Post reports Iran ruled out US talks absent sanctions relief and an end to the naval blockade; OilPrice reports Asian buyers are seeking better 2027 term oil deals.",
     "refs": [
      3,
-     0
+     2
     ]
    },
    "why": {
-    "text": "If the tanker claim is confirmed or incidents recur, shipping risk could add friction to oil procurement and strengthen buyers’ incentive to secure term deals.",
+    "text": "If Iran’s conditions persist, buyers may keep weighing the sanctions outlook and supply terms in oil negotiations; the reports do not establish a supply shortfall.",
     "refs": [
      3,
-     0
+     2
     ]
    },
    "watch": {
-    "text": "Further incident reporting and any disclosed 2027 term-supply deal terms would test whether the claim affects shipping risk or procurement choices.",
+    "text": "A public Iranian revision of its terms or a US decision on sanctions or the naval blockade would test whether the negotiating impasse can ease.",
     "refs": [
-     3,
-     0
+     3
     ]
    }
   }
  },
  "sources": [
+  {
+   "url": "https://english.aawsat.com/node/5357805",
+   "title": "Saudi Foreign Minister, Arab League Secretary-General Discuss Regional Developments",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-28T16:14:03Z"
+  },
+  {
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-death-toll-gaza-reached-75000-health-ministry",
+   "title": "Palestinian death toll in Gaza reaches 75,000: Health Ministry",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-28T15:52:03Z"
+  },
   {
    "url": "https://oilprice.com/Latest-Energy-News/World-News/Asia-Bargains-for-Better-Term-Oil-Supply-Deals-for-2027.html",
    "title": "Asia Bargains for Better Term Oil Supply Deals for 2027",
@@ -65,18 +76,6 @@
    "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
    "publisher": "The Jerusalem Post",
    "publishedAt": "2026-12-28T13:51:35Z"
-  },
-  {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-set-to-allocate-quarter-of-state-budget-to-military-as-war-costs-threaten-tax-hikes/4173634",
-   "title": "Israel set to allocate quarter of state budget to military as war costs threaten tax hikes",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-28T13:36:00Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-oil-tankers-explode-near-oman-strait-hormuz-irgc",
-   "title": "Two oil tankers explode near Oman on Strait of Hormuz: IRGC",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-28T13:00:10Z"
   }
  ]
 }
