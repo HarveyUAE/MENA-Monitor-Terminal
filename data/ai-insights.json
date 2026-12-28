@@ -1,82 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T10:30:41Z",
- "expiresAt": "2026-12-28T13:30:41Z",
+ "generatedAt": "2026-12-28T12:28:56Z",
+ "expiresAt": "2026-12-28T15:28:56Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Beirut road blockages and Gaza strikes test regional de-escalation",
+   "headline": "Diplomatic openings remain limited",
    "what": {
-    "text": "Yemen Online reports road blockages resumed in Beirut and vows of continued escalation; Anadolu reports Israeli attacks killed one Palestinian and injured two in Gaza despite a ceasefire.",
+    "text": "Reuters reports Iran will not talk with the US unless sanctions are lifted and the naval blockade ends; Naharnet reports Syria says it is nowhere near discussing normalization with Israel.",
     "refs": [
-     0,
-     1
+     3,
+     0
     ]
    },
    "why": {
-    "text": "If the Beirut blockages persist while attacks continue in Gaza, pressure on Lebanese authorities could grow and efforts to sustain de-escalation and aid access could become harder.",
+    "text": "If these positions persist, diplomatic channels that might help limit regional tensions could remain constrained.",
     "refs": [
-     0,
-     1
+     3,
+     0
     ]
    },
    "watch": {
-    "text": "Further Beirut road-access reports and any Gaza ceasefire or aid-access update would test whether these pressures are easing.",
+    "text": "Further public US-Iran exchanges on direct talks, and any change in Syria’s public position on normalization, would test whether either stance shifts.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker report highlights exposure in Iraqi oil shipments",
+   "headline": "Tanker reports put energy shipping in focus",
    "what": {
-    "text": "Mehr News reports UKMTO said a tanker was hit in the Strait of Hormuz; OilPrice says Iraq is shifting the risks of Hormuz oil shipments to buyers.",
+    "text": "On 28 December, Anadolu reported Iran’s account of two oil tankers exploding north of Oman’s Khasab.",
     "refs": [
-     2,
-     3
+     2
     ]
    },
    "why": {
-    "text": "If tanker incidents add uncertainty to Hormuz transit, buyers bearing more shipment risk could face greater exposure to transport costs or delivery disruption.",
+    "text": "If further incidents affect tanker traffic, energy cargo schedules and shipping costs could come under pressure; the Peninsula reports Qatar’s Shura Council condemned what it called Iran’s targeting of LNG carrier Al Shamal.",
     "refs": [
      2,
-     3
+     4
     ]
    },
    "watch": {
-    "text": "Further UKMTO incident notices and any disclosure of changes to Iraqi oil shipment terms would test whether transit or buyer exposure is changing.",
+    "text": "Any subsequent shipping notice near Khasab and any update on the Al Shamal matter would test whether exposure is widening to energy cargoes.",
     "refs": [
      2,
-     3
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://yemenonline.info/middle-east/15049",
-   "title": "Hezbollah Resumes Blocking Roads in Beirut , Vows Continued Escalation",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-28T09:52:11Z"
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUlBJYktjdUIxNm9Bd3oxWXNBZmctd1haWEVqbGJNWGtPMnhfcHhWemZoekpicTB2cnpPRWdXcjhmVlNhOW42RXdqbkt1MTJjU1VWVDVzT2tsQ25vZ1d1Yl9HYmtVNnY5RXN1RkFzYXcwMENocXMyVTlua2M0bFYtdTQwd3A3YmwyVGZFMnJTN2c5OW5RLWw3YlhadkwzcHY2QklJN2p3?oc=5",
+   "title": "Syria says 'nowhere near' discussing normalization with Israel",
+   "publisher": "Naharnet (via Google News)",
+   "publishedAt": "2026-12-28T12:11:00Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-attacks-kill-1-palestinian-injure-2-in-gaza-despite-ceasefire/4173231",
-   "title": "Israeli attacks kill 1 Palestinian, injure 2 in Gaza despite ceasefire",
+   "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+   "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
+   "publisher": "The Guardian",
+   "publishedAt": "2026-12-28T12:06:48Z"
+  },
+  {
+   "url": "https://www.aa.com.tr/en/middle-east/iran-reports-explosion-of-2-oil-tankers-north-of-oman-s-khasab/4173440",
+   "title": "Iran reports explosion of 2 oil tankers north of Oman’s Khasab",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-28T09:44:37Z"
+   "publishedAt": "2026-12-28T11:34:39Z"
   },
   {
-   "url": "https://en.mehrnews.com/news/250421/UKMTO-reports-tanker-hit-in-Strait-of-Hormuz",
-   "title": "UKMTO reports tanker hit in Strait of Hormuz",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-28T08:55:46Z"
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
+   "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-28T11:22:35Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
-   "title": "Iraq Shifts the Risks of Hormuz Oil Shipments to Buyers",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-28T08:50:25Z"
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeVpseWFxUTVqYUZTc250MlYwYWZSWTJqbE5pMmtpXy0tVGRUeWZNUVV5b3RERTQya0wybDIzdy1fMEwwMVBGTzZocXFBV1JnQm5DTnFLbHpZLTBhVlIzLXlyTWN5dXkwc3lpcmJvaE9nTjYzc1Z1eWt1LUcxMUozV19UV1hiRnFMQkMzQk1EWU5ZREZsTjlmV1ZPTXJMZXZCWWJORkNBWlJkS0VEbExsMnViaDNPeTNTeWRUZVF5TE5WZGJPLWx6dTBfR3Axdw?oc=5",
+   "title": "Shura Council holds weekly session, condemns Iran's targeting of LNG carrier \"Al Shamal\"",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-28T10:56:00Z"
   }
  ]
 }
