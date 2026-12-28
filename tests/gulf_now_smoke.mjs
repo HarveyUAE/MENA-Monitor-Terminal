@@ -137,6 +137,15 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
 }
 /* ---------- old, missing and hostile data ---------- */
 {
+  // Without the pipelines file a state that has a way round must never read as having none.
+  const {page, done} = await open({block: ["bypass-routes.json"]});
+  for (const [id, words] of [["SA", "Red Sea pipeline"], ["AE", "Fujairah pipeline"], ["IQ", "Almost none"]]) {
+    await page.evaluate(id => window.MenaGulfNow.pick(id), id); await page.waitForTimeout(400);
+    const text = await page.locator("#gnDetail").innerText(); ok(text.includes(words) && !/None\. No pipeline/.test(text), `without bypass-routes.json ${id} still shows its way round`);
+  }
+  await done("no pipelines");
+}
+{
   let {page, done} = await open({at: now + 3 * DAY});
   ok(/No current assessment/.test(await page.locator("#gnHead").innerText()) && !/Restricted|Closed/.test(await page.locator("#gnMap").textContent()), "three days later no strait status is shown as current"); await done("old data");
   ({page, done} = await open({give: {"/data/feed.json": {...feed, lastSuccessfulCheck: new Date(now - 9 * 36e5).toISOString()}}}));

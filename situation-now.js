@@ -292,25 +292,26 @@
   function reached() {
     const rank = s => ["none", "almost none"].includes(s.route) ? 0 : s.id === "IR" ? 1 : s.route ? 2 : 3;
     const rows = STATES.filter(s => oilOf(s.id) || s.id === "OM").sort((a, b) => rank(a) - rank(b) || (oilOf(b.id)?.total || 0) - (oilOf(a.id)?.total || 0)); if (!data.oil) return "";
-    return `<h3>Who it reaches</h3><table class="gn-reach"><thead><tr><th scope="col">Country</th><th scope="col">Oil, mb/d</th><th scope="col">Way round</th><th scope="col">Ports now</th></tr></thead><tbody>${rows.map(s => `<tr><th scope="row"><button type="button" data-pick="${s.id}">${esc(s.name)}</button></th><td>${oilOf(s.id)?.total.toFixed(1) || "–"}</td><td>${s.id === "OM" ? "Not needed" : esc(roundOf(s))}</td><td>${inside(s.id)}</td></tr>`).join("")}</tbody></table>
-      <p><small>Oil sent through the strait in ${esc(data.oil.year)} (IEA).${portDate() ? ` Ports inside it: ships in the week to ${portDate()}, as a share of usual (IMF PortWatch).` : ""}</small></p>`;
+    return `<h3 id="gnReachT">Who it reaches</h3><table class="gn-reach" aria-labelledby="gnReachT"><thead><tr><th scope="col">Country</th><th scope="col">Oil, mb/d</th><th scope="col">Way round</th><th scope="col">Port calls</th></tr></thead><tbody>${rows.map(s => `<tr><th scope="row"><button type="button" data-pick="${s.id}">${esc(s.name)}</button></th><td>${oilOf(s.id)?.total.toFixed(1) || "–"}</td><td>${s.id === "OM" ? "Not needed" : esc(roundOf(s))}</td><td>${inside(s.id)}</td></tr>`).join("")}</tbody></table>
+      <p><small>Oil sent through the strait in ${esc(data.oil.year)} (IEA).${portDate() ? ` Port calls: the main tracked ports inside it, week to ${portDate()}, against an average week of ${esc(data.flows.ports.year)} (IMF PortWatch). A dash means none tracked.` : ""}</small></p>`;
   }
   function reaches(s) {
     const o = oilOf(s.id); if (!o && s.id !== "OM") return "";
     const route = CARRIES[s.id] && arr(data.bypass?.groups).flatMap(g => arr(g.routes)).find(r => r.carries === CARRIES[s.id]), be = data.breakeven?.estimates?.[s.id], oil = brentMove(), end = t => String(t).replace(/\.$/, "") + ".";
     const rows = [
-      o && ["Oil", `${o.total.toFixed(1)} million barrels a day crossed in ${esc(data.oil.year)}.`],
-      o?.lng && ["Gas", esc(o.lng)],
-      ["Way round", route ? `${esc(route.name)}. ${esc(end(route.now))} <small>${day(route.asOf)}</small>` : o ? "None. No pipeline takes its oil round the strait." : "Its main ports lie outside the strait."],
+      o && ["Oil", `${o.total.toFixed(1)} million barrels a day crossed in ${esc(data.oil.year)}, before the war. <small>IEA</small>`],
+      o?.lng && ["Gas", `Before the war: ${esc(o.lng[0].toLowerCase() + o.lng.slice(1))} <small>IEA</small>`],
+      ["Way round", route ? `${s.id === "IR" ? "Not a viable one, says the IEA. " : ""}${esc(route.name)}: ${esc(end(route.now))} <small>${day(route.asOf)}</small>` : s.route === "none" ? "None. No pipeline takes its oil round the strait." : o ? `${esc(roundOf(s))}. <small>${tried.has("bypass") ? "Details unavailable" : "Loading details…"}</small>` : "Its main ports lie outside the strait."],
       route?.limit && ["Weak point", esc(route.limit)],
-      portDate() && portsOf(s.id).length && ["Ports", `${portsOf(s.id).map(r => `${esc(portName(r))} ${r.current}, usually ${r.usual}`).join("; ")}. <small>Ships, week to ${portDate()}</small>`],
-      be && ["Budget", `Balances at $${be.toFixed(0)} oil <small>(IMF, ${vintage()})</small>.${oil ? ` Brent was $${oil.now.toFixed(0)} on ${day(oil.at)}.` : ""}${o ? " A higher price helps only on oil that gets out." : ""}`],
+      ...[["Inside Hormuz", "Ports inside"], ["Outside Hormuz", "Ports outside"]].map(([group, label]) => { const rows = portsOf(s.id).filter(r => r.group === group); return portDate() && rows.length && [label, `${rows.map(r => `${esc(portName(r))} ${r.current}, usually ${r.usual}`).join("; ")}. <small>Ships, week to ${portDate()}</small>`]; }),
+      be && ["Budget", `Forecast before the war to balance at $${be.toFixed(0)} oil in ${esc(data.breakeven.year)} <small>(IMF, ${vintage()})</small>.${oil ? ` Brent was $${oil.now.toFixed(0)} on ${day(oil.at)}.` : ""}${o ? " A higher price helps only on oil that gets out." : ""}`],
     ].filter(Boolean);
     return `<h3>How Hormuz reaches it</h3><dl class="gn-how">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
   }
   function strait(g) {
     const routes = arr(data.bypass?.groups).flatMap(x => arr(x.routes)), hits = attacks();
     const news = newsOf(g.id, 4), near = arr(data.flows?.ports?.rows).filter(r => ({babelmandeb:/Red Sea/})[g.id]?.test(r.group)), oilOut = data.flows?.oilOut, seen = g.id === "hormuz" && oilOut?.current > 0 && Date.now() - Date.parse(oilOut.through) < 5 * DAY, out = seen ? `<h3>Oil seen leaving</h3><p>${(oilOut.current / 1e6).toFixed(1)} million barrels a day on ${oilOut.tankers} tankers, week to ${day(oilOut.through)}. A low estimate: most large tankers hide their signal.</p>` : "", now = (re, name) => { const r = routes.find(x => re.test(x.name)); return r ? `<li><b>${name}</b> ${esc(String(r.now).replace(/\.$/, ""))} <small>${day(r.asOf)}</small></li>` : ""; };
+    const fuj = portDate() && portsOf("AE").find(r => r.name === "Fujairah");
     const why = arr(col("snapshot", "latest")?.chokepoints?.[g.id]?.criteria).slice(0, 3);
     return `<p class="gn-big"><b class="t-${g.tone}">${esc(g.word)}</b></p>
       ${g.row ? `<h3>Traffic</h3><i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><p><b>${g.share}%</b> of the ${esc(g.row.usualYear)} average: ${g.row.current} ships with signals on, week to ${day(data.flows.through)}.${g.dark?.current ? ` About ${g.dark.current} counting ${g.id === "hormuz" ? "small craft and " : ""}ships that go dark, week to ${day(g.dark.through)}.` : ""}</p>` : `<p>No recent ship count.</p>`}
@@ -318,7 +319,7 @@
       ${g.id === "hormuz" ? reached() : ""}
       ${news.length ? `<h3>Latest developments</h3><ul class="gn-list">${news.map(item).join("")}</ul>` : ""}
       ${near.length ? `<h3>Ports, ships in the week to ${day(data.flows.ports.through)}</h3><dl class="gn-facts">${near.map(r => `<div><dt>${esc(r.name.replace(/ \(.*/, ""))}</dt><dd>${r.current}, usually ${r.usual}</dd></div>`).join("")}</dl>` : ""}${out}
-      <h3>Way round</h3>${g.id === "hormuz" ? `<ul>${now(/Fujairah/, "Fujairah line:")}${now(/East.West/, "Yanbu line:")}</ul>` : `<p>${esc(g.way)}</p>`}
+      <h3>Way round</h3>${g.id === "hormuz" ? `<ul>${now(/Fujairah/, "Fujairah line:")}${fuj ? `<li><b>Fujairah port:</b> ${fuj.current} ships, usually ${fuj.usual} <small>week to ${portDate()}</small></li>` : ""}${now(/East.West/, "Yanbu line:")}</ul>` : `<p>${esc(g.way)}</p>`}
       ${g.id === "hormuz" ? `<h3>What it costs</h3><div class="gn-cost">${costs([g])}</div>` : ""}
       ${why.length ? `<h3>Why this status</h3><ul>${why.map(c => `<li>${/^https?:/.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>` : esc(c.t)}</li>`).join("")}</ul>` : ""}
       <p class="gn-go"><a href="#markets/chokepoints">All chokepoint data</a></p>`;
@@ -332,7 +333,7 @@
     const glanceAt = [["Position", s.id === "YE" ? s.fixed : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
     return `<div class="gn-big"><b>${v.now.toFixed(1)}</b><span>${WORDS[v.band]} conflict risk<small>${v.change ? `${v.change > 0 ? "Up" : "Down"} ${Math.abs(v.change).toFixed(1)}` : "No change"} since ${day(v.since)}</small></span>${spark}</div>
       ${weekStrip(s.id)}
-      ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>The chance of this scenario${t.move ? `, ${t.move > 0 ? "up" : "down"} ${Math.abs(t.move)} points since ${day(t.since)}` : ""}. ${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
+      ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>The chance of this scenario by ${esc(String(col("scenarios", t.set)?.horizon || "").split(/ – | - /).at(-1))}${t.move ? `, ${t.move > 0 ? "up" : "down"} ${Math.abs(t.move)} points since ${day(t.since)}` : ""}. ${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
       ${reaches(s)}
       <h3>Latest developments</h3>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : noNews(s)}
       <h3>Behind the conflict score</h3><ul class="gn-dims">${SCORES.slice(0, 2).map(bar).join("")}</ul><p>${esc(c.why?.security || c.note || "")}</p>${pts.length > 1 ? `<p><small>At each review: ${pts.slice(-6).map(([d, n]) => `${n.toFixed(1)} on ${day(d)}`).join(", ")}.</small></p>` : ""}
