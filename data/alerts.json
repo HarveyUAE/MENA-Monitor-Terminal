@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-28T09:46:06Z",
+ "generated": "2026-12-28T09:47:24Z",
  "alerts": [
+  {
+   "key": "e098bb9dc8",
+   "eventId": "e098bb9dc8",
+   "title": "Hezbollah Resumes Blocking Roads in Beirut , Vows Continued Escalation",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T09:52:11Z",
+   "updated": "2026-12-28T09:52:11Z",
+   "url": "https://yemenonline.info/middle-east/15049"
+  },
   {
    "key": "1e4bc318b7",
    "eventId": "1e4bc318b7",
@@ -108,8 +140,8 @@
    "tag": "Conflict",
    "countries": [
     "YE",
-    "SA",
-    "IR"
+    "IR",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
@@ -970,39 +1002,6 @@
    "first": "2026-12-27T18:52:04Z",
    "updated": "2026-12-27T18:52:04Z",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5"
-  },
-  {
-   "key": "20de8ab69e",
-   "eventId": "20de8ab69e",
-   "title": "Iraq arrests Speicher massacre suspect returned from Egypt",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "EG",
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T18:30:10Z",
-   "updated": "2026-12-27T18:30:10Z",
-   "url": "https://shafaq.com/en/Security/Iraq-arrests-Speicher-massacre-suspect-returned-from-Egypt"
   }
  ]
 }
