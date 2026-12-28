@@ -1,87 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T12:28:56Z",
- "expiresAt": "2026-12-28T15:28:56Z",
+ "generatedAt": "2026-12-28T14:30:42Z",
+ "expiresAt": "2026-12-28T17:30:42Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Diplomatic openings remain limited",
+   "headline": "Iran’s talks condition meets Israel’s rising military costs",
    "what": {
-    "text": "Reuters reports Iran will not talk with the US unless sanctions are lifted and the naval blockade ends; Naharnet reports Syria says it is nowhere near discussing normalization with Israel.",
-    "refs": [
-     3,
-     0
-    ]
-   },
-   "why": {
-    "text": "If these positions persist, diplomatic channels that might help limit regional tensions could remain constrained.",
-    "refs": [
-     3,
-     0
-    ]
-   },
-   "watch": {
-    "text": "Further public US-Iran exchanges on direct talks, and any change in Syria’s public position on normalization, would test whether either stance shifts.",
+    "text": "The Jerusalem Post reports Iran will not talk with the US unless sanctions and the naval blockade end; Anadolu says Israel is set to allocate a quarter of its state budget to the military as war costs threaten tax hikes.",
     "refs": [
      1,
-     0
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Tanker reports put energy shipping in focus",
-   "what": {
-    "text": "On 28 December, Anadolu reported Iran’s account of two oil tankers exploding north of Oman’s Khasab.",
-    "refs": [
      2
     ]
    },
    "why": {
-    "text": "If further incidents affect tanker traffic, energy cargo schedules and shipping costs could come under pressure; the Peninsula reports Qatar’s Shura Council condemned what it called Iran’s targeting of LNG carrier Al Shamal.",
+    "text": "If Tehran maintains that condition and Israel follows through, diplomatic room could narrow while military spending sharpens Israel’s fiscal trade-offs.",
     "refs": [
-     2,
-     4
+     1,
+     2
     ]
    },
    "watch": {
-    "text": "Any subsequent shipping notice near Khasab and any update on the Al Shamal matter would test whether exposure is widening to energy cargoes.",
+    "text": "A further US proposal or Iranian response, and Israel’s budget or tax decisions, would test whether the standoff and spending plans translate into policy; no timing is established.",
     "refs": [
-     2,
-     4
+     1,
+     2
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz tanker claim puts shipping risk beside oil-supply talks",
+   "what": {
+    "text": "Middle East Eye reports the IRGC claimed two oil tankers exploded near Oman on the Strait of Hormuz; OilPrice reports Asian buyers are bargaining for better 2027 term oil deals.",
+    "refs": [
+     3,
+     0
+    ]
+   },
+   "why": {
+    "text": "If the tanker claim is confirmed or incidents recur, shipping risk could add friction to oil procurement and strengthen buyers’ incentive to secure term deals.",
+    "refs": [
+     3,
+     0
+    ]
+   },
+   "watch": {
+    "text": "Further incident reporting and any disclosed 2027 term-supply deal terms would test whether the claim affects shipping risk or procurement choices.",
+    "refs": [
+     3,
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUlBJYktjdUIxNm9Bd3oxWXNBZmctd1haWEVqbGJNWGtPMnhfcHhWemZoekpicTB2cnpPRWdXcjhmVlNhOW42RXdqbkt1MTJjU1VWVDVzT2tsQ25vZ1d1Yl9HYmtVNnY5RXN1RkFzYXcwMENocXMyVTlua2M0bFYtdTQwd3A3YmwyVGZFMnJTN2c5OW5RLWw3YlhadkwzcHY2QklJN2p3?oc=5",
-   "title": "Syria says 'nowhere near' discussing normalization with Israel",
-   "publisher": "Naharnet (via Google News)",
-   "publishedAt": "2026-12-28T12:11:00Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Asia-Bargains-for-Better-Term-Oil-Supply-Deals-for-2027.html",
+   "title": "Asia Bargains for Better Term Oil Supply Deals for 2027",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-28T14:00:00Z"
   },
   {
-   "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
-   "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
-   "publisher": "The Guardian",
-   "publishedAt": "2026-12-28T12:06:48Z"
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919585",
+   "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-28T13:51:35Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iran-reports-explosion-of-2-oil-tankers-north-of-oman-s-khasab/4173440",
-   "title": "Iran reports explosion of 2 oil tankers north of Oman’s Khasab",
+   "url": "https://www.aa.com.tr/en/middle-east/israel-set-to-allocate-quarter-of-state-budget-to-military-as-war-costs-threaten-tax-hikes/4173634",
+   "title": "Israel set to allocate quarter of state budget to military as war costs threaten tax hikes",
    "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-28T11:34:39Z"
+   "publishedAt": "2026-12-28T13:36:00Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-   "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-28T11:22:35Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeVpseWFxUTVqYUZTc250MlYwYWZSWTJqbE5pMmtpXy0tVGRUeWZNUVV5b3RERTQya0wybDIzdy1fMEwwMVBGTzZocXFBV1JnQm5DTnFLbHpZLTBhVlIzLXlyTWN5dXkwc3lpcmJvaE9nTjYzc1Z1eWt1LUcxMUozV19UV1hiRnFMQkMzQk1EWU5ZREZsTjlmV1ZPTXJMZXZCWWJORkNBWlJkS0VEbExsMnViaDNPeTNTeWRUZVF5TE5WZGJPLWx6dTBfR3Axdw?oc=5",
-   "title": "Shura Council holds weekly session, condemns Iran's targeting of LNG carrier \"Al Shamal\"",
-   "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-28T10:56:00Z"
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/two-oil-tankers-explode-near-oman-strait-hormuz-irgc",
+   "title": "Two oil tankers explode near Oman on Strait of Hormuz: IRGC",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-28T13:00:10Z"
   }
  ]
 }
