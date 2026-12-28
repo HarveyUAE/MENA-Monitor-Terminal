@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-28T22:30:53Z",
+ "generated": "2026-12-28T22:45:55Z",
  "alerts": [
+  {
+   "key": "99f9604411",
+   "eventId": "99f9604411",
+   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "OM",
+    "GB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The Jerusalem Post"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T13:00:10Z",
+   "updated": "2026-12-28T22:39:35Z",
+   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
+  },
   {
    "key": "9ef93ffb57",
    "eventId": "9ef93ffb57",
@@ -71,41 +106,6 @@
    "first": "2026-12-28T11:50:56Z",
    "updated": "2026-12-28T21:59:32Z",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5"
-  },
-  {
-   "key": "99f9604411",
-   "eventId": "99f9604411",
-   "title": "2 tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "UKMTO",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T13:00:10Z",
-   "updated": "2026-12-28T21:57:06Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbFlET2k3WE9BbjdSZ0RCQTVHRkVTLUl5SW90UF9CalNhZlRrelB1bjljQnloTW8xaVI3dXVNaE5IMXdXMWFzVVJza0EtdzJrandNYUd0ekY2Xy1ZMzJqRU8tTWtGbDJKMC1KUGZTSk1pQ3o2b3VFRVJTZmxHcUY5M3RvTjd5WHZ2OUZ5TGJKSWdZUFhFVlROdVhiNzBjTFNLU3VkbWQ1ZW9YbWFMNFdfRXJPTU8yLURIUHBTS1BR?oc=5"
   },
   {
    "key": "71317e67b7",
@@ -303,47 +303,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-28T20:44:12Z",
    "updated": "2026-12-28T20:44:12Z",
    "url": "https://shafaq.com/en/Middle-East/Houthis-report-204-Saudi-strikes-in-24-hours"
-  },
-  {
-   "key": "f6ef59e4eb",
-   "eventId": "f6ef59e4eb",
-   "title": "Hamas Cairo talks test Trump's Board of Peace and Israel's Gaza timeline",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "EG",
-    "IL",
-    "PS",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T20:34:41Z",
-   "updated": "2026-12-28T20:34:41Z",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9KeTg4bVJYS0xfbm45OFZVbXljTnRsX1NNR3JxLXF2WjBtMGZPdjhrVEIyYXN3SkZ0TFFmTmV0SU5hbXpoVmQzb0s1cnNidDN4VGNPcEJhS1lQWDVUOWhDNUw5TWFzM0hLc01lZVhvclFfdzFYcDVBNi1mRQ?oc=5"
   },
   {
    "key": "ef7d67763e",
@@ -400,7 +365,7 @@
      "The Jerusalem Post",
      "gCaptain"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 1,
     "speaker": "Baghaei",
     "independentCount": 4,
@@ -451,7 +416,7 @@
   {
    "key": "7023789f0c",
    "eventId": "51cd414e87",
-   "title": "Hezbollah MP says Beirut shoe factory blast was caused by chemical fire",
+   "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
    "theatre": "lebanon",
    "tag": "Politics",
    "countries": [
@@ -463,27 +428,27 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 10,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "Khaleej Times"
+     "Al Jazeera English",
+     "The Jerusalem Post"
     ],
-    "outlets": 10,
+    "outlets": 9,
     "origins": 0,
-    "speaker": "Hezbollah MP",
-    "independentCount": 10,
+    "speaker": "Hezbollah",
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Hezbollah MP, not independently confirmed"
+    "label": "Attributed to Hezbollah, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-28T03:33:01Z",
    "updated": "2026-12-28T17:56:20Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/hezbollah-mp-says-beirut-shoe-factory-blast-was-caused-by-chemical-fire?traffic_source=rss"
+   "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
   },
   {
    "key": "a9afd8a5dd",
@@ -820,14 +785,14 @@
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   },
   {
-   "key": "6e9affdfbc",
+   "key": "c2cf4e232a",
    "eventId": "6e9affdfbc",
-   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
-   "theatre": "redsea",
+   "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
+   "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
-    "EG",
     "SA",
+    "EG",
     "SY",
     "YE"
    ],
@@ -838,7 +803,7 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Saudi Gazette"
+     "EnterpriseAM"
     ],
     "outlets": 1,
     "origins": 0,
@@ -849,10 +814,10 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T15:13:20Z",
+   "label": "GCC security",
+   "first": "2026-12-26T22:00:00Z",
    "updated": "2026-12-27T15:13:20Z",
-   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
+   "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/"
   },
   {
    "key": "02e7fe5bb5",
@@ -1021,6 +986,38 @@
    "first": "2026-12-24T08:57:20Z",
    "updated": "2026-12-24T08:57:20Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=6817a270-40e9-4d0e-b3a0-6fc66ebac3e8"
+  },
+  {
+   "key": "ae48a73728",
+   "eventId": "ae48a73728",
+   "title": "UKMTO #263 · Advisory · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-22T21:22:05Z",
+   "updated": "2026-12-22T21:22:05Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f"
   }
  ]
 }
