@@ -1,44 +1,108 @@
 {
- "generated": "2026-12-28T12:31:10Z",
+ "generated": "2026-12-28T12:46:08Z",
  "alerts": [
   {
-   "key": "cffd0ba2a1",
-   "eventId": "cffd0ba2a1",
-   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
-   "theatre": "levant",
-   "tag": "Conflict",
+   "key": "8d99a1f2a2",
+   "eventId": "8d99a1f2a2",
+   "title": "Three oil tankers catch fire after striking naval mines east of Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
    "countries": [
-    "IL",
-    "PS",
     "IR"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T06:50:13Z",
+   "updated": "2026-12-28T12:42:58Z",
+   "url": "https://en.irna.ir/news/86361166/Three-oil-tankers-catch-fire-after-striking-naval-mines-east"
+  },
+  {
+   "key": "d34af7c4dd",
+   "eventId": "d34af7c4dd",
+   "title": "Iran’s non-oil exports to Turkey up 22% in 8 months: TPOI",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T12:41:20Z",
+   "updated": "2026-12-28T12:41:20Z",
+   "url": "https://en.mehrnews.com/news/250428/Iran-s-non-oil-exports-to-Turkey-up-22-in-8-months-TPOI"
+  },
+  {
+   "key": "c663c5419a",
+   "eventId": "b10b395263",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press"
+     "The Jerusalem Post",
+     "Reuters"
     ],
-    "outlets": 4,
+    "outlets": 8,
     "origins": 1,
-    "speaker": "Gaza’s Health Ministry",
-    "independentCount": 1,
+    "speaker": "Yemeni government",
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Yemeni government, not independently confirmed"
    },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T11:05:25Z",
-   "updated": "2026-12-28T12:23:21Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5"
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
+   "updated": "2026-12-28T12:38:03Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
   },
   {
-   "key": "369babcf23",
-   "eventId": "369babcf23",
+   "key": "469b01d4ae",
+   "eventId": "469b01d4ae",
    "title": "Kuwait arrests 57 for harassing market visitors",
    "theatre": "gulf",
    "tag": "Markets",
@@ -64,9 +128,45 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-28T12:23:10Z",
-   "updated": "2026-12-28T12:23:10Z",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1na1Ytd3ptZFlpRWhjSmdSNFNyQ0I5MFFzcFktLV9hMmd4VEM1QUhiLWFNOUhYQjhmc056SHZ4Mlh3THZfdDJYYzdhQUZnTTh0d0lj?oc=5"
+   "first": "2026-12-28T12:32:27Z",
+   "updated": "2026-12-28T12:32:27Z",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNQ2xJUEZsRmIwa2FVSXNIbnVKZnNHTTJOM1dWdVRLVUZycXRORDM2MlM3aDdtUGxXTy1uVlpSMnA4dTBjZkMwWFIwYTZiZFpiLTJ1WUhiMzA2OFEyR1RkV2J1ZXJCZjY0ZVd6V3VLakkwdC1OY0RMemJzUVJvZU9NRFR1Rmc1TGttRUliVjNVR3pJRkE?oc=5"
+  },
+  {
+   "key": "cffd0ba2a1",
+   "eventId": "cffd0ba2a1",
+   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press",
+     "Arab News"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Gaza’s Health Ministry",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Gaza’s Health Ministry, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T11:05:25Z",
+   "updated": "2026-12-28T12:23:21Z",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5"
   },
   {
    "key": "26cf87c73f",
@@ -136,7 +236,7 @@
    "url": "https://naharnet.com/stories/en/324691-aoun-says-lebanon-shouldn-t-be-an-arena-for-others-conflicts"
   },
   {
-   "key": "565971149a",
+   "key": "8599c225e6",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
    "theatre": "gulf",
@@ -149,24 +249,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 8,
+    "outlets": 7,
     "origins": 0,
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T07:47:22Z",
+   "first": "2026-12-27T14:07:27Z",
    "updated": "2026-12-28T11:57:20Z",
    "url": "https://english.aawsat.com/node/5357592"
   },
@@ -369,170 +469,6 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-claims-us-defeat-iran-behind-attack-cuba"
   },
   {
-   "key": "6b63341495",
-   "eventId": "6b63341495",
-   "title": "Beirut prepares for renewed Hezbollah protests after turbulent weekend",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T10:41:11Z",
-   "updated": "2026-12-28T10:41:11Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/28/beirut-prepares-for-renewed-hezbollah-protests-after-turbulent-weekend/"
-  },
-  {
-   "key": "6b19190281",
-   "eventId": "6b19190281",
-   "title": "Countries where the US military conducted strikes in 2026. · Venezuela: Maduro capture and cartel strikes · Syria: ISIS targets · Somalia: 100+ strikes on militants · Iran: Major air campaign and naval…",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "SO",
-    "SY",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "No independent reporting",
-    "contestChecked": true,
-    "label": "Unverified claim · No independent reporting"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T10:38:00Z",
-   "updated": "2026-12-28T10:38:00Z",
-   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5px5lpxkw2a"
-  },
-  {
-   "key": "91fb342aed",
-   "eventId": "91fb342aed",
-   "title": "Türkiye successfully completes batch acceptance tests for 2 Tayfun ballistic missile variants",
-   "theatre": "turkey",
-   "tag": "Conflict",
-   "countries": [
-    "TR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T10:36:36Z",
-   "updated": "2026-12-28T10:36:36Z",
-   "url": "https://www.aa.com.tr/en/economy/turkiye-successfully-completes-batch-acceptance-tests-for-2-tayfun-ballistic-missile-variants/4173349"
-  },
-  {
-   "key": "966fbb28c8",
-   "eventId": "966fbb28c8",
-   "title": "8 Security Personnel Injured in Beirut After \"Bomb\" Thrown by Hezbollah Supporters",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T10:32:36Z",
-   "updated": "2026-12-28T10:32:36Z",
-   "url": "https://yemenonline.info/middle-east/15051"
-  },
-  {
-   "key": "51b554888e",
-   "eventId": "51b554888e",
-   "title": "Iran’s drone proliferation in Latin America comes into focus after US strikes Cuba - analysis",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "RU",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T10:31:57Z",
-   "updated": "2026-12-28T10:31:57Z",
-   "url": "https://www.jpost.com/middle-east/article-919568"
-  },
-  {
    "key": "50a2eb837b",
    "eventId": "50a2eb837b",
    "title": "Iran Steps Up Attacks on Ships in the Middle East",
@@ -564,42 +500,6 @@
    "first": "2026-12-28T10:25:00Z",
    "updated": "2026-12-28T10:25:00Z",
    "url": "https://oilprice.com/Energy/Energy-General/Iran-Steps-Up-Attacks-on-Ships-in-the-Middle-East.html"
-  },
-  {
-   "key": "c663c5419a",
-   "eventId": "b10b395263",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 8,
-    "origins": 1,
-    "speaker": "Yemeni government",
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
-   "updated": "2026-12-28T10:13:03Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
   },
   {
    "key": "348933cffc",
@@ -638,40 +538,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
   },
   {
-   "key": "1e0c70b98d",
-   "eventId": "1e0c70b98d",
-   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Africanews",
-     "The Peninsula"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T10:42:39Z",
-   "updated": "2026-12-28T06:50:13Z",
-   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
-  },
-  {
    "key": "61580f217d",
    "eventId": "61580f217d",
    "title": "Six Hezbollah Chiefs of Staff Assassinated by Israel Across Syria and Lebanon",
@@ -704,72 +570,6 @@
    "first": "2026-12-28T06:34:43Z",
    "updated": "2026-12-28T06:34:43Z",
    "url": "https://english.aawsat.com/node/5357600"
-  },
-  {
-   "key": "0156070c90",
-   "eventId": "0156070c90",
-   "title": "Yemeni army strikes Saudi targets in retaliatory attack: Spox",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T06:12:06Z",
-   "updated": "2026-12-28T06:12:06Z",
-   "url": "https://en.mehrnews.com/news/250415/Yemeni-army-strike-Saudi-targets-in-retaliatory-attack"
-  },
-  {
-   "key": "46df358ba1",
-   "eventId": "46df358ba1",
-   "title": "Lebanon death toll from Israeli aggression since March reaches 4,397",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T21:49:35Z",
-   "updated": "2026-12-28T05:53:19Z",
-   "url": "https://en.irna.ir/news/86361083/Lebanon-death-toll-from-Israeli-aggression-since-March-reaches"
   },
   {
    "key": "ca17bb792f",
@@ -904,6 +704,38 @@
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
   },
   {
+   "key": "46df358ba1",
+   "eventId": "46df358ba1",
+   "title": "Israeli attacks killed 4,397 killed in Lebanon since last March, report says",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T21:49:35Z",
+   "updated": "2026-12-27T21:49:35Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
+  },
+  {
    "key": "42c847f2de",
    "eventId": "5cfaf15ca4",
    "title": "Hezbollah supporters block a major road in Beirut",
@@ -1002,6 +834,173 @@
    "first": "2026-12-27T19:11:12Z",
    "updated": "2026-12-27T19:11:12Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/"
+  },
+  {
+   "key": "4ffaf79baf",
+   "eventId": "57e323197b",
+   "title": "Israel risks new Hezbollah war after Abu Issa assassination",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T18:52:04Z",
+   "updated": "2026-12-27T18:52:04Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5"
+  },
+  {
+   "key": "20de8ab69e",
+   "eventId": "20de8ab69e",
+   "title": "Iraq arrests Speicher massacre suspect returned from Egypt",
+   "theatre": "iraq",
+   "tag": "Other",
+   "countries": [
+    "EG",
+    "IQ"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T18:30:10Z",
+   "updated": "2026-12-27T18:30:10Z",
+   "url": "https://shafaq.com/en/Security/Iraq-arrests-Speicher-massacre-suspect-returned-from-Egypt"
+  },
+  {
+   "key": "1e0c70b98d",
+   "eventId": "1e0c70b98d",
+   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Africanews",
+     "The Peninsula"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T10:42:39Z",
+   "updated": "2026-12-27T18:23:23Z",
+   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
+  },
+  {
+   "key": "bdcf547ec5",
+   "eventId": "a3895efeaa",
+   "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Houthi-run TV",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T16:09:40Z",
+   "updated": "2026-12-27T16:46:31Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
+  },
+  {
+   "key": "02e7fe5bb5",
+   "eventId": "02e7fe5bb5",
+   "title": "Qatar shifts to resell millions of tons of US LNG as Hormuz blockade, war cuts exports in half",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "QA",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T10:55:48Z",
+   "updated": "2026-12-27T10:55:48Z",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdnpsSW1ia29jcllnbUxhel9EOVdNNnY1U3BkS0hRNlRUTWNsX3BtUE5ZV2FnaXBqbThuS0ZpazBVdjhlY0hPeTJGUnJNQ1k2VzRwaHNGbS1POVhtZWU3dzVGS2RpZG9wX0ZzRGwxVGpPa09sandTcVBGb0ZmVzh1MVhZTEt1Z0w4Tl9nLVRqUQ?oc=5"
   }
  ]
 }
