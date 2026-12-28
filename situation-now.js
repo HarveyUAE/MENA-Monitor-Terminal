@@ -4,7 +4,7 @@
   "use strict";
   const $ = id => document.getElementById(id), arr = v => Array.isArray(v) ? v : [];
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
-  const DAY = 864e5, DUBAI = 4 * 36e5;
+  const DAY = 864e5;
   const day = t => { const n = Date.parse(String(t).length === 10 ? t + "T12:00:00Z" : t); return Number.isFinite(n) ? new Date(n).toLocaleDateString("en-GB", {day:"numeric", month:"short", timeZone:"Asia/Dubai"}) : ""; };
   const clock = t => new Date(t).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", timeZone:"Asia/Dubai"});
   const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
@@ -167,8 +167,8 @@
   function drawMap(all) {
     const box = $("gnMap"), M = window.MenaGulfMap; if (!data.geo?.states || !M || flying) return;
     const cw = Math.round(box.clientWidth), small = cw < 520, ch = Math.round(cw * (small ? .8 : .575)); if (!cw) return;
-    const now = Date.now(), dubai = t => Math.floor((Date.parse(t) + DUBAI) / DAY); hits = strikeMarks();
-    ships = shipMarks().map(m => ({...m, day:dubai(m.when), fresh:now - Date.parse(m.when) < DAY, age:(now - Date.parse(m.when)) / DAY}));
+    const now = Date.now(); hits = strikeMarks();
+    ships = shipMarks().map(m => ({...m, day:back(m.when), fresh:now - Date.parse(m.when) < DAY, age:(now - Date.parse(m.when)) / DAY}));
     const oil = id => arr(data.oil?.countries).find(x => x.id === id)?.total;
     const rows = STATES.map(s => { const v = conflict(s.id), o = oil(s.id); return {id:s.id, name:s.name, chip:lens === "conflict" ? v?.now.toFixed(1) : lens === "energy" && o ? o.toFixed(1) : "", band:v?.band}; });
     const line = g => `${g.known ? g.word : "Not assessed"}${lens === "conflict" ? (g.hits ? ` · ${g.hits} ${g.hits === 1 ? "attack" : "attacks"}, 7 days` : "") : lens === "shipping" && g.share != null ? ` · ${g.share}% of usual tracked ships` : ""}`;
@@ -180,17 +180,20 @@
     const html = M.draw({lens, shapes:data.geo, picked, gates:all.map(g => ({...g, line:line(g)})), states:rows, ships:lens === "energy" && !picked ? [] : ships, strikes:lens === "energy" || lens === "shipping" && !picked ? [] : hits, sites, lines, cells, cw, ch});
     if (box.querySelector("svg") && shown !== picked) { flying = true; shown = picked; M.fly(box, M.view(picked, data.geo, cw, ch), () => { flying = false; drawMap(gates()); }); return; }
     shown = picked; put("gnMap", html); $("gnBack").hidden = !picked;
-    put("gnKey", [...LENSES[lens][1], ...(GATES.some(g => g.id === picked) && lens !== "shipping" ? [["ring", "Port: ring is usual traffic, disc is now"]] : [])].map(([k, words]) => `<b><i class="k-${k}"></i>${words}</b>`).join("")); $("gnKey").dataset.lens = lens;
+    put("gnKey", [...LENSES[lens][1], ...(GATES.some(g => g.id === picked) && lens !== "shipping" ? [["ring", "Port: ring is usual traffic, disc is now"]] : [])].map(([k, words]) => `<b><i class="k-${k}"></i>${words}</b>`).join(""));
   }
   function lenses() {
-    return Object.entries(LENSES).map(([id, [name]]) => `<button type="button" data-lens="${id}" aria-pressed="${id === lens}">${name}</button>`).join("");
+    return Object.entries(LENSES).map(([id, [name]]) => `<button type="button" data-maplens="${id}" aria-pressed="${id === lens}">${name}</button>`).join("");
   }
-  /** Ship attacks a day over the last week. A day picks out its own marks on the map. */
+  /** Ship attacks over the last week, in the seven 24-hour steps up to now, so they add up to the headline's count. Pointing at
+      a step picks out its own marks on the map. */
+  const back = t => Math.floor((Date.now() - Date.parse(t)) / DAY);
   function daily() {
-    const today = Math.floor((Date.now() + DUBAI) / DAY), n = {}, a = attacks(); if (!a.known) return "";
-    const seen = new Set(); for (const e of arr(data.feed?.events)) { const m = /^UKMTO #(\d+) · Attack · /.exec(e.title || ""), t = Date.parse(e.first); if (m && !seen.has(m[1]) && Date.now() - t < 7 * DAY) { seen.add(m[1]); const d = Math.floor((t + DUBAI) / DAY); n[d] = (n[d] || 0) + 1; } }
-    const days = Array.from({length:7}, (_, i) => today - 6 + i), top = Math.max(1, ...Object.values(n));
-    return `<span>Ship attacks a day</span>${days.map(d => { const at = new Date(d * DAY + DAY / 2), words = `${at.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"})}: ${n[d] || 0} ship ${n[d] === 1 ? "attack" : "attacks"}`; return `<button type="button" data-day="${d}" aria-label="${words}" title="${words}"><i style="block-size:${n[d] ? Math.max(4, Math.round(n[d] / top * 18)) : 2}px"></i></button>`; }).join("")}`;
+    const n = Array(7).fill(0), a = attacks(), seen = new Map(); if (!a.known) return "";
+    for (const e of arr(data.feed?.events)) { const m = /^UKMTO #(\d+) · Attack · /.exec(e.title || ""), b = back(e.first); if (m && b >= 0 && b < 7) seen.set(m[1], b); }
+    for (const b of seen.values()) n[b]++;
+    const top = Math.max(1, ...n), end = b => day(new Date(Date.now() - b * DAY).toISOString());
+    return `<span>Ship attacks a day</span>${[6, 5, 4, 3, 2, 1, 0].map(b => { const words = `${b ? `${end(b + 1)} to ${end(b)}` : "Last 24 hours"}: ${n[b]} ship ${n[b] === 1 ? "attack" : "attacks"}`; return `<button type="button" data-day="${b}" aria-label="${words}" title="${words}"><i style="block-size:${n[b] ? Math.max(4, Math.round(n[b] / top * 18)) : 2}px"></i></button>`; }).join("")}`;
   }
   const oneDay = d => document.querySelectorAll("#gnMap .ship").forEach(x => x.classList.toggle("is-dim", !!d && String(ships.find(m => m.key === x.dataset.hover)?.day) !== d));
 
@@ -366,7 +369,7 @@
       ${lead ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>${dated("scenarios", s.assessedAt || s.asOf)}Automated estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. ${prior ? `Arrows show the change since ${day(prior.d)}.` : ""}</small></p>`;
   }
   /** Replace a panel when its content changed. The keyboard stays on the same story, country or button. */
-  const SAME = ["data-event-id", "data-pick", "data-lens", "data-day", "data-set", "href"];
+  const SAME = ["data-event-id", "data-pick", "data-maplens", "data-day", "data-set", "href"];
   function put(id, html) {
     const el = $(id); if (!el || el.dataset.h === html) return;
     const at = el.contains(document.activeElement) && document.activeElement !== el ? document.activeElement : null, key = at && SAME.map(a => { const n = a === "data-event-id" ? at.closest(`[${a}]`) : at.hasAttribute(a) ? at : null; return n && `[${a}="${CSS.escape(n.getAttribute(a))}"]${a === "data-event-id" ? " > a" : ""}`; }).find(Boolean);
@@ -381,15 +384,14 @@
   }
   window.MenaGulfNow = {render, attacks, gates, verdict, conflict, threat, listed:() => listed, pick:id => pick(id)};
   $("gulfNow")?.addEventListener("click", e => {
-    const look = e.target.closest("[data-lens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), spot = e.target.closest("[data-pick]");
-    if (look) { lens = look.dataset.lens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); }
+    const look = e.target.closest("[data-maplens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), spot = e.target.closest("[data-pick]");
+    if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); }
     else if (date) oneDay(date.dataset.day);
     else if (tab) { set = tab.dataset.set; put("gnNext", next()); document.querySelector(`#gnNext [data-set="${set}"]`)?.focus(); }
     else if (spot) pick(spot.dataset.pick, spot);
   });
   $("gulfNow")?.addEventListener("keydown", e => {
-    if (e.key === "Escape" && over && !picked) glance("");
-    else if (e.key === "Escape" && picked && !e.target.closest("#mapTv")) pick("", e.target);
+    if (e.key === "Escape" && $("gnTip").hidden && picked && !e.target.closest("#mapTv")) pick("", e.target);
     else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".gt")) { e.preventDefault(); pick(e.target.dataset.pick, e.target); }
   });
   const target = e => e.target.closest?.("#gnMap [data-hover]")?.dataset.hover || e.target.closest?.("#gnNext [data-hover]")?.dataset.hover || e.target.closest?.("#gnStates [data-pick]")?.dataset.pick || "";
@@ -402,6 +404,8 @@
   $("gulfNow")?.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) glance(target(e)); });
   $("gulfNow")?.addEventListener("focusout", () => glance(""));
   document.addEventListener("mena:scheme", () => { if ($("gulfNow")) drawMap(gates()); });
+  // Escape puts the card away wherever the keyboard is; with no card, it closes the open country or strait (above).
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $("gulfNow") && !$("gnTip").hidden) { still = true; glance(""); } });
   load(); setInterval(load, 5 * 6e4);
   for (const type of ["mena:changes", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, () => { changes(); detail(); drawMap(gates()); });
   // #overview/hormuz and #overview/redsea open that strait.

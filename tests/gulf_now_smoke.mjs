@@ -60,7 +60,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
     await page.locator(`#gnStates [data-pick="${id}"]`).hover();
     ok(await tip.isVisible() && (await tip.locator("header b").innerText()) === (await page.locator(`#gnStates [data-pick="${id}"] span`).innerText()), id + ": pointing at a country names it at once");
   }
-  const box = await page.locator("#gnMap").boundingBox(), at = await page.evaluate(() => { const r = document.querySelector('#gnMap .land[data-pick="YE"]').getBoundingClientRect(); return [r.x + r.width * .25, r.y + r.height * .45]; });
+  const box = await page.locator("#gnMap").boundingBox(), at = await page.evaluate(() => { const r = document.querySelector('#gnMap .land[data-pick="YE"]').getBoundingClientRect(); for (let x = r.x; x < r.right; x += 6) for (let y = r.y; y < r.bottom; y += 6) if (document.elementFromPoint(x, y)?.closest("[data-hover]")?.dataset.hover === "YE") return [x, y]; });
   await page.mouse.move(...at);
   ok(/^Yemen/.test(await tip.innerText()) && await tip.evaluate((el, b) => { const r = el.getBoundingClientRect(); return r.left >= b.x && r.right <= b.x + b.width && r.top >= b.y; }, box), "so does the map, with the card inside it");
   await page.keyboard.press("Escape"); ok(!await tip.isVisible(), "Escape puts the card away");
@@ -84,13 +84,13 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
 
   /* ---------- lenses ---------- */
   for (const [lens, mark] of [["shipping", '.site[data-hover^="port"]'], ["energy", ".ln-cable"], ["military", '.site[data-hover^="ba"]'], ["conflict", ".rim"]]) {
-    await page.locator(`[data-lens="${lens}"]`).click();
-    ok(await page.locator("#gnMap " + mark).count() > 3 && await page.locator(`[data-lens="${lens}"]`).getAttribute("aria-pressed") === "true" && await page.locator("#gnKey b").count() >= 3, lens + ": shows its own marks and key");
+    await page.locator(`[data-maplens="${lens}"]`).click();
+    ok(await page.locator("#gnMap " + mark).count() > 3 && await page.locator(`[data-maplens="${lens}"]`).getAttribute("aria-pressed") === "true" && await page.locator("#gnKey b").count() >= 3, lens + ": shows its own marks and key");
     const clash = await page.evaluate(() => { const r = [...document.querySelectorAll("#gnMap :is(.cn, .pl, .pm)")].map(t => t.getBoundingClientRect()); return r.some((a, i) => r.some((b, j) => j > i && a.left + 2 < b.right && b.left + 2 < a.right && a.top + 4 < b.bottom && b.top + 4 < a.bottom)); });
     ok(!clash, lens + ": no two names overlap");
     await page.screenshot({path: OUT + "gulf-" + lens + ".png"});
   }
-  await page.locator('[data-lens="shipping"]').click(); await page.locator('#gnMap [data-hover="portJebel Ali"] .hold').hover({force: true});
+  await page.locator('[data-maplens="shipping"]').click(); await page.locator('#gnMap [data-hover="portJebel Ali"] .hold').hover({force: true});
   const jebel = flows.ports.rows.find(r => r.name === "Jebel Ali");
   ok((await tip.innerText()).includes(`${jebel.current} ships in the week`) && (await tip.innerText()).includes(String(jebel.usual)), "a port's card gives its count and its usual");
   await done("wide screen");
