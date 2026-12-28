@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-28T13:31:08Z",
+ "generated": "2026-12-28T13:46:15Z",
  "alerts": [
+  {
+   "key": "aece83eb3b",
+   "eventId": "aece83eb3b",
+   "title": "Yemeni army says nearly 250 Houthis killed in Taiz as thousands protest siege",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Yemeni army",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-28T13:11:09Z",
+   "updated": "2026-12-28T13:32:00Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-nearly-250-houthis-killed-in-taiz-as-thousands-protest-siege/4173596"
+  },
   {
    "key": "3a73a78767",
    "eventId": "3a73a78767",
@@ -68,42 +102,6 @@
    "first": "2026-12-28T13:18:34Z",
    "updated": "2026-12-28T13:18:34Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/28/sudans-military-backed-government-claims-major-rsf-offensive-thwarted/"
-  },
-  {
-   "key": "534e6be298",
-   "eventId": "b10b395263",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Al Jazeera English"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "Yemeni government",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T16:46:31Z",
-   "updated": "2026-12-28T13:11:09Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
   },
   {
    "key": "82d60ceeed",
@@ -399,6 +397,42 @@
    "url": "https://en.mehrnews.com/news/250428/Iran-s-non-oil-exports-to-Turkey-up-22-in-8-months-TPOI"
   },
   {
+   "key": "c663c5419a",
+   "eventId": "b10b395263",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "speaker": "Yemeni government",
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemeni government, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
+   "updated": "2026-12-28T12:38:03Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
+  },
+  {
    "key": "469b01d4ae",
    "eventId": "469b01d4ae",
    "title": "Kuwait arrests 57 for harassing market visitors",
@@ -537,7 +571,7 @@
    "key": "d7bc1a97fd",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
-   "theatre": "gulf",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
@@ -905,6 +939,44 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVmZOQ3hBSnZrcTMxNkFPRFlSMjl0M3FGcUhWMFhYR095REJrTzhmb0JGSENOeWZFMTZ1bGxUZjhRUDA2Ry1LVDBvM0QzcEJQVUcxZmpnRmZEbHBqUkdVc21OODhYdDBIbVk3aGRWSjhtQURFVXQ4ZzduTExvT2kyU1VDYVBvMVFYZEhpMlQzQkNwcHRNQzkxQlJzYw?oc=5"
   },
   {
+   "key": "47db8b7790",
+   "eventId": "d0132084b3",
+   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "YE",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Arab Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran-backed Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "Attributed to Iran-backed Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T04:02:00Z",
+   "updated": "2026-12-28T02:25:36Z",
+   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
+  },
+  {
    "key": "ecd0b4b661",
    "eventId": "ecd0b4b661",
    "title": "Dozens dead as Israel and Hamas escalate aerial bombardments",
@@ -936,71 +1008,6 @@
    "first": "2026-12-28T00:54:27Z",
    "updated": "2026-12-28T00:54:27Z",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSldneWtpX2RObVl1d0ZJYkhELXRLNDZEUWV5X1ZuNjVGSTFXT1E4bURfTklaYWhORUpna1NCeUpPcWVVdTlCV0hMTDZuX0xiZ3JKb016dWNjc2pFZ3ZxV29LY2wyenF2ZVRrbThGVUtMb3VyNE43QUtfQXFFeU5NZmVyenFyNTc4eGVKWVY0cVBJZlhQZVE?oc=5"
-  },
-  {
-   "key": "d027826dea",
-   "eventId": "08fb1acc95",
-   "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T23:47:56Z",
-   "updated": "2026-12-27T23:47:56Z",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
-  },
-  {
-   "key": "46df358ba1",
-   "eventId": "46df358ba1",
-   "title": "Israeli attacks killed 4,397 killed in Lebanon since last March, report says",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T21:49:35Z",
-   "updated": "2026-12-27T21:49:35Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
   }
  ]
 }
