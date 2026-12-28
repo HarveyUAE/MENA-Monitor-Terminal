@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T04:01:09Z",
+ "generated": "2026-12-28T04:16:15Z",
  "alerts": [
   {
    "key": "c798390465",
@@ -179,7 +179,7 @@
     "YE",
     "IL",
     "IR",
-    "LB"
+    "PS"
    ],
    "severity": 4,
    "evidence": {
@@ -613,39 +613,6 @@
    "url": "https://shafaq.com/en/Security/Iraq-arrests-Speicher-massacre-suspect-returned-from-Egypt"
   },
   {
-   "key": "8ff0db353b",
-   "eventId": "8ff0db353b",
-   "title": "Report: Israeli strikes kill 11 Palestinians over past 24 hours in Gaza Strip",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T13:29:20Z",
-   "updated": "2026-12-27T17:28:16Z",
-   "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
-  },
-  {
    "key": "d959fa6a12",
    "eventId": "d959fa6a12",
    "title": "Fear of Israel, pressure from Iran and a battle at home: Hezbollah's dilemma after the assassination",
@@ -680,29 +647,31 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
   },
   {
-   "key": "3fbc856cd5",
+   "key": "144fb989af",
    "eventId": "a3895efeaa",
    "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE"
+    "YE",
+    "IL",
+    "LB"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
-     "Ynetnews"
+     "The New Arab"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 1,
     "speaker": "Houthi-run TV",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthi-run TV, not independently confirmed"
@@ -710,7 +679,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T15:13:22Z",
+   "first": "2026-12-27T08:51:00Z",
    "updated": "2026-12-27T16:46:31Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
@@ -921,6 +890,39 @@
    "first": "2026-12-27T13:32:08Z",
    "updated": "2026-12-27T13:32:08Z",
    "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait"
+  },
+  {
+   "key": "8ff0db353b",
+   "eventId": "8ff0db353b",
+   "title": "Report: Israeli strikes kill 11 Palestinians over past 24 hours in Gaza Strip",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Haaretz"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T13:29:20Z",
+   "updated": "2026-12-27T13:29:20Z",
+   "url": "https://www.haaretz.com/gaza/2026-12-27/ty-article/.premium/report-israeli-strikes-kill-11-palestinians-over-past-24-hours-in-gaza-strip/000001a2-b732-df37-aff6-bfb2ac150000"
   },
   {
    "key": "e2f1990f80",
