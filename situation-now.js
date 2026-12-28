@@ -144,10 +144,11 @@
   const NOT = /\b(?:den(?:y|ies|ied)|did not|warns?|vows?|threat\w*|could|may|would|plans?|condemn\w*|funeral|imports?|study|analys[it]\w*|tankers?|vessels?|ships?|shipowners?|anchorage|lorry|bus|deals?|seiz\w*|refus\w*|restor\w*|visits?|ambassador|awards?|says? it will|contrast|calls?|talks|recall\w*|anniversary|charged|sentenc\w*|arrest\w*|bets?|fears?|shows?|fireworks|forums?|rescue\w*|will|won['’]t|presses|anxious|briefs?|guide|blames?|examines?|gains|updates?|everything you|alleges|announces they|UKMTO)\b/i;
   const NEAR = "(?:in|on|near|at|over|towards?|targets?|targeting|targeted|hits?|hitting|struck|strikes?|rocks?|outside|around|shelling|shells|into|above|across|against|of)\\s+(?:(?:the|central|northern|southern|eastern|western|north|south|east|west|capital|[A-Z][\\w-]+['’]s|of|Saudi|Yemeni|Iraqi|Iranian|(?:residential|populated)\\s+areas\\s+(?:in|of))\\s+){0,3}";
   const THING = "(?:['’]s)?\\s+(?:(?:international|oil|power|military|air|main)\\s+)?(?:station|airport|port|refinery|palace|base|airbase|market|hospital|power|depot|suburbs?|province|region|areas?|attack|strikes?|blasts?|explosions?)\\b";
+  const forms = new Map(), namedAs = n => { if (!forms.has(n)) { const t = n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); forms.set(n, new RegExp(`(?:${NEAR}|^)${t}(?![\\w-])|(?<![\\w-])${t}${THING}`)); } return forms.get(n); };
   function strikeAt(title, towns) {
     const text = title.replace(/(Saudi|Iranian|Iraqi|Yemeni) capital/, (_, c) => "in " + {Saudi:"Riyadh", Iranian:"Tehran", Iraqi:"Baghdad", Yemeni:"Sanaa"}[c]);
     if (!HIT.test(text) || NOT.test(text)) return null;
-    return towns.find(([name, , , ...also]) => !/Sea|Strait|Gulf/.test(name) && [name, ...also].some(n => /^[A-Z]/.test(n) && new RegExp(`(?:${NEAR}|^)${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])|(?<![\\w-])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${THING}`).test(text)));
+    return towns.find(([name, , , ...also]) => !/Sea|Strait|Gulf/.test(name) && [name, ...also].some(n => /^[A-Z]/.test(n) && text.includes(n) && namedAs(n).test(text)));
   }
   /** Attacks and interceptions on land in the last day that a report puts at a named town: one mark a place. */
   function strikeMarks() {
@@ -219,7 +220,7 @@
   const PLACE = {hormuz:/Hormuz|Gulf of Oman|Fujairah|Khasab|Larak|Bandar Abbas/i, babelmandeb:/\bBab[ -]|Mandeb|Red Sea|Gulf of Aden|Houthis? .*\b(?:ship|vessel|tanker)|Ras Isa/i, suez:/Suez|SUMED|Sukhna/i};
   /** Latest reports on a place: the headline names it, or it is one of at most three countries the report is about. */
   function newsOf(id, n = 3) {
-    const re = STATES.find(s => s.id === id)?.re || PLACE[id], sea = {hormuz:"hormuz", babelmandeb:"redsea"}[id], all = reports(400).filter(({r}) => !NOTICE.test(r.title || "")), weight = ({r, e}) => Number(e.severity || 0) + ((r.title || "").search(re) <= 12) + (/Conflict|Shipping/.test(e.tag) ? .5 : 0), named = all.filter(({r, e}) => re.test(r.title || "") || sea && e.tag === "Shipping" && e.origin === sea).sort((a, b) => weight(b) - weight(a)), also = all.filter(({r, e}) => !re.test(r.title || "") && arr(e.countries).includes(id) && e.countries.length <= 3);
+    const re = STATES.find(s => s.id === id)?.re || PLACE[id], sea = {hormuz:"hormuz", babelmandeb:"redsea"}[id], all = reports().filter(({r}) => !NOTICE.test(r.title || "")), weight = ({r, e}) => Number(e.severity || 0) + ((r.title || "").search(re) <= 12) + (/Conflict|Shipping/.test(e.tag) ? .5 : 0), named = all.filter(({r, e}) => re.test(r.title || "") || sea && e.tag === "Shipping" && e.origin === sea).sort((a, b) => weight(b) - weight(a)), also = all.filter(({r, e}) => !re.test(r.title || "") && arr(e.countries).includes(id) && e.countries.length <= 3);
     const got = [...named, ...also].filter(({e}) => !(e.tag === "Markets" && Number(e.severity) < 4)), known = new Set(got.map(({r}) => r.eventId));   // then older reports still in the feed, newest first
     if (got.length < n) for (const e of arr(data.feed?.events).filter(e => HOME.has(e.origin) && !known.has(e.eventId) && !NOTICE.test(e.title) && Number(e.severity) >= 3 && re.test(e.title || "")).sort((a, b) => Date.parse(b.last) - Date.parse(a.last))) got.push({r:e, e});
     // and last, the week's serious headlines on the country, each with its day
@@ -355,10 +356,13 @@
   const GRADES = {A:"completely reliable", B:"usually reliable", C:"fairly reliable", D:"not usually reliable", E:"unreliable", F:"reliability cannot be judged"};
   const HOME = new Set(["hormuz", "redsea", "gulf", "iran", "iraq"]), NOTICE = /^UKMTO #/;
   /** Reports of the last 24 hours on the Gulf, Iran, Iraq and the two straits, in the site's own order of importance. */
-  function reports(limit = 60) {
+  let sorted = {};   // sorting the wire is the page's heaviest step: once a minute, or when the wire or the feed changes
+  function reports() {
     const source = window.MenaEvents; if (!source?.ready?.()) return [];
+    const minute = Math.floor(Date.now() / 6e4); if (sorted.minute === minute && sorted.today === source.today && sorted.feed === data.feed) return sorted.rows;
     const full = new Map(arr(data.feed?.events).map(e => [e.eventId, e]));
-    return source.today(limit).map(r => ({r, e:full.get(r.eventId) || r})).filter(({r}) => HOME.has(r.origin || r.theatre) && Date.now() - Date.parse(r.newFactAt || r.last) < DAY);
+    const rows = source.today(400).map(r => ({r, e:full.get(r.eventId) || r})).filter(({r}) => HOME.has(r.origin || r.theatre) && Date.now() - Date.parse(r.newFactAt || r.last) < DAY);
+    sorted = {minute, today:source.today, feed:data.feed, rows}; return rows;
   }
   function item({r, e, past}) {
     if (past) return `<li>${/^https?:/.test(past.url || "") ? `<a href="${esc(past.url)}" target="_blank" rel="noopener">${esc(past.title)}</a>` : esc(past.title)}<p class="gn-tags">${past.outlets > 1 ? `<span class="gn-tag">${past.outlets} outlets</span>` : ""}<time datetime="${esc(past.d)}">${day(past.d)}</time></p></li>`;
@@ -437,7 +441,7 @@
   // Escape puts the card away wherever the keyboard is; with no card, it closes the open country or strait (above).
   document.addEventListener("keydown", e => { if (e.key !== "Escape" || !$("gulfNow")) return; if (!$("gnTip").hidden) { still = true; glance(""); } else if (picked && document.activeElement === document.body && $("gulfNow").getClientRects().length) pick("", document.body); });
   render(); load(); setInterval(() => load(), 5 * 6e4);
-  for (const type of ["mena:changes", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, () => { changes(); detail(); drawMap(gates()); });
+  for (const type of ["mena:changes", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, () => { sorted = {}; soon(); });
   // #overview/hormuz, /redsea and /suez open that strait; plain #overview shows the region again. Leaving Today closes the detail.
   const linked = () => {
     const [view, part] = location.hash.slice(1).split("?")[0].split("/"), id = {hormuz:"hormuz", redsea:"babelmandeb", suez:"suez"}[part];
