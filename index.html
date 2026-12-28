@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=a49572ae">
+<link rel="stylesheet" href="site.css?v=bc2029c8">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -150,52 +150,9 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 
 <section class="view" data-view="overview">
   <!-- The first screen: the day's lead and latest headlines beside one large map, five measures, then risk and scenarios. -->
-  <div class="tl-first" id="todayLeadRow">
-    <div class="tl-story">
-      <header class="today-head">
-        <p class="tl-when"><time id="todayDate"></time><span id="leadBy"></span></p>
-        <h1 id="leadTitle" tabindex="-1" dir="auto">MENA Monitor today</h1>
-        <p class="tl-text" id="leadText" dir="auto"></p>
-        <p class="today-about"><span class="watch-sr">Risk levels, scenarios and markets for the Gulf and wider MENA.</span><span class="today-cta"><a class="btn pri" id="leadLink" href="#brief">Read the latest brief</a><a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></span></p>
-      </header>
-      <script>/* The brief's title and opening while the full page loads. Text only; today's, or yesterday's and labelled so. */
-      (window.menaTop||Promise.resolve()).then(function(top){
-        var el=function(id){return document.getElementById(id)},title=el("leadTitle"),day=function(back){return new Date(Date.now()+144e5-back*864e5).toISOString().slice(0,10)}; // Dubai is UTC+4
-        var brief=top&&top.version===1&&top.brief,old=brief&&brief.date===day(1);
-        if(!title||title.dataset.date||!brief||typeof brief.title!=="string"||!brief.title||!(old||brief.date===day(0)))return;
-        title.textContent=brief.title;
-        el("leadBy").textContent=(old?"Yesterday's brief, written":"Written")+" by AI from public reporting";
-        el("leadLink").textContent=old?"Read yesterday's brief":"Read today's brief";
-        if(typeof brief.text==="string")el("leadText").textContent=brief.text;
-      }).catch(function(){})</script>
-    <section class="today-g60" id="gulf60" aria-labelledby="g60Title">
-      <div class="today-section-head"><h2 id="g60Title">Latest that matters</h2><span class="g60-asof" id="g60AsOf"></span></div>
-      <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
-      <p class="desk-caption"><span id="gulfCount"></span>Severity 3–5 · Last 36 hours</p>
-      <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
-      <script>/* Headlines while the full wire downloads. renderGulf60() replaces them with the same rows in full. Text is set as
-        text, links stay inside the site, and a copy more than two hours old is not shown as current. */
-      (window.menaTop||Promise.resolve()).then(function(top){
-        var list=document.getElementById("g60List"),now=Date.now();
-        if(!list||(window.MenaEvents&&window.MenaEvents.ready())||!top||top.version!==1||!Array.isArray(top.rows)||!(now-Date.parse(top.lastSuccessfulCheck)<72e5))return;
-        var add=function(tag,cls,text,to){var el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;to.appendChild(el);return el};
-        var rows=document.createDocumentFragment();
-        var ago=window.menaEarlyAge=function(last){var min=(Date.now()-Date.parse(last))/6e4;return min<60?Math.max(1,Math.round(min))+"m":min<1440?Math.round(min/60)+"h":new Date(last).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
-        list.dataset.checked=top.lastSuccessfulCheck;
-        top.rows.slice(0,3).forEach(function(row,i){
-          var min=(now-Date.parse(row.last))/6e4;
-          if(min<0||!row.title||!/^#(event\/|wires)/.test(row.href||"")||!(min<2160))return;
-          var li=add("li","g60-dev is-early"+(i?" is-compact":""),"",rows);li.dataset.eventId=row.id; // focus stays on the story when the full row replaces it
-          var link=add("a","g60-t",row.title,add("h3","g60-head","",li));link.setAttribute("href",row.href);
-          var age=add("time","g60-age",ago(row.last),li);
-          age.dateTime=row.last;age.setAttribute("aria-hidden","true");
-          if(!row.confirmed)add("span","g60-ev",row.caution||"Unconfirmed",li).title="Details load with the full wire.";
-        });
-        if(rows.childNodes.length){list.replaceChildren(rows);list.setAttribute("aria-busy","false")}
-      }).catch(function(){})</script>
-    <p class="tl-more"><a href="#wires?triage=all">All stories</a><a id="jumpChanges" href="#overview/changes" hidden>Changes <b></b></a></p>
-    </section>
-    </div>
+  <div class="mon-now"><h1 id="monNow" tabindex="-1">MENA Monitor today</h1><time id="todayDate"></time><a class="hub-alert-pill" id="todayAlertPill" href="#alerts" hidden></a></div>
+  <div class="mon" id="todayLeadRow">
+    <div class="mon-map">
     <section class="today-map" aria-label="Explore the regional map">
       <div class="watch-map" id="overviewMapMount"></div>
       <ul class="tl-maplabel" id="mapLabel" aria-label="Map key"><li><i class="k-story">1</i>Today's stories</li><li><i class="k-risk"></i>Critical risk</li><li><i class="k-ship"></i>Ship incidents</li><li><i class="k-more"></i>Other reports</li></ul>
@@ -219,21 +176,61 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <button class="tl-live" type="button" id="mapTvOpen" aria-expanded="false" aria-controls="mapTv"><i aria-hidden="true"></i>Watch live TV</button>
       <div class="tl-tv" id="mapTv" hidden><button class="btn sm" type="button" id="mapTvClose">Close TV</button></div>
     </section>
-  </div>
-
   <section class="tl-measures" id="todayMeasures" aria-label="Key measures"></section>
   <p class="tl-note" id="measuresNote"></p>
-
-  <div class="tl-pair">
+    </div>
+    <div class="mon-rail">
+    <section class="today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
+      <div class="today-section-head"><h2 id="todayScenTitle">What could happen next</h2><a class="more" href="#scenarios">All scenarios</a></div>
+      <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
+    </section>
     <section class="tl-risk" id="todayRiskTop" aria-labelledby="riskTopTitle">
-      <div class="today-section-head"><h2 id="riskTopTitle">Where risk is highest</h2><a class="more" href="#theatres">All theatres</a></div>
+      <div class="today-section-head"><h2 id="riskTopTitle">Risk now</h2><a class="more" href="#theatres">All theatres</a></div>
       <ol id="riskTop"><li class="empty">Loading…</li></ol>
       <p class="assessment-date" id="riskTopDate"></p>
     </section>
-    <section class="today-scen" id="todayScen" data-desk="scenarios" aria-labelledby="todayScenTitle">
-      <div class="today-section-head"><h2 id="todayScenTitle">Scenario outlook</h2><a class="more" href="#scenarios">All scenarios</a></div>
-      <div class="pad today-scen-body" id="scMini"><p class="mute">Loading…</p></div>
+    </div>
+    <div class="mon-rail">
+    <section class="today-g60" id="gulf60" aria-labelledby="g60Title">
+      <div class="today-section-head"><h2 id="g60Title">Latest</h2><span class="g60-asof" id="g60AsOf"></span></div>
+      <p class="g60-hint watch-sr" role="status" id="g60Hint">Use Map beside a headline to locate it.</p>
+      <p class="desk-caption"><span id="gulfCount"></span>Severity 3–5 · Last 36 hours</p>
+      <ol class="g60" id="g60List" aria-busy="true"><li class="empty">Loading…</li></ol>
+      <script>/* Headlines while the full wire downloads. renderGulf60() replaces them with the same rows in full. Text is set as
+        text, links stay inside the site, and a copy more than two hours old is not shown as current. */
+      (window.menaTop||Promise.resolve()).then(function(top){
+        var list=document.getElementById("g60List"),now=Date.now();
+        if(!list||(window.MenaEvents&&window.MenaEvents.ready())||!top||top.version!==1||!Array.isArray(top.rows)||!(now-Date.parse(top.lastSuccessfulCheck)<72e5))return;
+        var add=function(tag,cls,text,to){var el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;to.appendChild(el);return el};
+        var rows=document.createDocumentFragment();
+        var ago=window.menaEarlyAge=function(last){var min=(Date.now()-Date.parse(last))/6e4;return min<60?Math.max(1,Math.round(min))+"m":min<1440?Math.round(min/60)+"h":new Date(last).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
+        list.dataset.checked=top.lastSuccessfulCheck;
+        top.rows.slice(0,5).forEach(function(row,i){
+          var min=(now-Date.parse(row.last))/6e4;
+          if(min<0||!row.title||!/^#(event\/|wires)/.test(row.href||"")||!(min<2160))return;
+          var li=add("li","g60-dev is-early"+(i?" is-compact":""),"",rows);li.dataset.eventId=row.id; // focus stays on the story when the full row replaces it
+          var link=add("a","g60-t",row.title,add("h3","g60-head","",li));link.setAttribute("href",row.href);
+          var age=add("time","g60-age",ago(row.last),li);
+          age.dateTime=row.last;age.setAttribute("aria-hidden","true");
+          if(!row.confirmed)add("span","g60-ev",row.caution||"Unconfirmed",li).title="Details load with the full wire.";
+        });
+        if(rows.childNodes.length){list.replaceChildren(rows);list.setAttribute("aria-busy","false")}
+      }).catch(function(){})</script>
+    <p class="tl-more"><a href="#wires?triage=all">All stories</a><a id="jumpChanges" href="#overview/changes" hidden>Changes <b></b></a></p>
     </section>
+    <section class="mon-brief" aria-labelledby="leadTitle"><div class="today-section-head"><h2>AI brief</h2><a class="more" id="leadLink" href="#brief">Read the latest brief</a></div>
+      <h3 id="leadTitle" dir="auto"></h3><p class="tl-text" id="leadText" dir="auto"></p><p class="tl-when"><span id="leadBy"></span></p>
+      <script>/* The brief's title and opening while the full page loads. Text only; today's, or yesterday's and labelled so. */
+      (window.menaTop||Promise.resolve()).then(function(top){
+        var el=function(id){return document.getElementById(id)},title=el("leadTitle"),day=function(back){return new Date(Date.now()+144e5-back*864e5).toISOString().slice(0,10)}; // Dubai is UTC+4
+        var brief=top&&top.version===1&&top.brief,old=brief&&brief.date===day(1);
+        if(!title||title.dataset.date||!brief||typeof brief.title!=="string"||!brief.title||!(old||brief.date===day(0)))return;
+        title.textContent=brief.title;
+        el("leadBy").textContent=(old?"Yesterday's brief, written":"Written")+" by AI from public reporting";
+        el("leadLink").textContent=old?"Read yesterday's brief":"Read today's brief";
+        if(typeof brief.text==="string")el("leadText").textContent=brief.text;
+      }).catch(function(){})</script></section>
+    </div>
   </div>
 
   <!-- Everything else on Today, closed until asked for. A link that points inside opens it. -->
@@ -5232,6 +5229,8 @@ function renderLead(){
   $("measuresNote").textContent=Number.isFinite(through)?`Ships in the seven days to ${calendarShort(corridorTransits.through+"T12:00:00Z")}, IMF PortWatch. Ships that switch off their signals are not counted.`:"";
   if(!snap){set($("riskTop"),`<li class="empty">${menaDeskNone("No current risk levels.")}</li>`);return}
   $("riskTopDate").textContent="Automated, no human review · "+MenaProv.assessment("snapshot",regionalStamp());
+  const live=T.map(t=>t[0]).filter(id=>lv(id)&&!lvl(id).ended),worst=live.filter(id=>lv(id)===5).length,up=live.filter(id=>{const t=riskSince(lvl(id));return t.fresh&&/^Up/.test(t.text)}).length;
+  $("monNow").textContent=`${worst} of ${live.length} theatres in active conflict`+(up?`, ${up} up today`:"");
   const top=T.map(t=>t[0]).filter(id=>lv(id)&&!lvl(id).ended).sort((a,b)=>lv(b)-lv(a)||(Date.parse(lvl(b).changedAt)||0)-(Date.parse(lvl(a).changedAt)||0)).slice(0,5);
   set($("riskTop"),top.map(id=>{
     const t=lvl(id),n=lv(id),since=riskSince(t);
@@ -5240,7 +5239,7 @@ function renderLead(){
 }
 /* The brief's three developments. Today's other sections leave these out, so no headline is shown twice. */
 /* Three stories beside the map. The rest stay free for What changed and the roundup, which leave these out. */
-const G60_LIMIT=3;
+const G60_LIMIT=5;
 function g60Rows(){
   const source=window.MenaEvents;if(!source?.ready())return [];
   return source.today(G60_LIMIT);
@@ -5342,6 +5341,7 @@ function renderGulf60(){
     }).join("")}</details>`:"";
     const denied=!ev?.contestChecked&&!siteFeed?.coverage?.servedStale&&window.MenaNewsEvidence.dispute({title:row.title,at:row.last||row.first},siteFeed?.items);
     return `<li class="g60-dev${idx?" is-compact":""}${on?" is-selected":""}" data-event-id="${esc(eventId)}" data-theatre="${esc(theatre||"")}">
+      <div class="mon-tags"><span class="mon-tag" data-tag="${esc(event?.tag||row.tag||"")}">${esc(event?.tag||row.tag||"Other")}</span>${n>=3?`<span class="mon-sev" data-sev="${n}">${esc(eventLabel)}</span>`:""}</div>
       <div class="g60-k">${esc(placeOf(row))}${whenTag(row.first,row.newFactAt||row.last)}</div>
       <h3 class="g60-head"><a class="g60-t" href="${esc(href)}">${esc(row.title)}</a></h3>
       <time class="g60-age" datetime="${esc(row.newFactAt||row.last||row.first||"")}" aria-hidden="true">${esc(fmtT(row.newFactAt||row.last||row.first))}</time>${denied?`<a class="g60-ev" href="${esc(denied.url)}" target="_blank" rel="noopener" title="Another report disputes this: ${esc(denied.title)} (${esc(denied.source)})">Disputed</a>`:MenaStoryCard.normalizeEvidence(row.evidence)?.status==="confirmed"?"":`<span class="g60-ev" title="${esc(row.evidence?evidenceTip(row.evidence):"No independent confirmation is recorded.")}">${ev?.status==="disputed"?(ev.contest?.state==="unresolved"?"Unresolved":"Disputed"):"Unconfirmed"}</span>`}
@@ -5646,7 +5646,7 @@ function scMiniAll(){
     return `<div class="sc-bar" aria-hidden="true">${cs.map(c=>`<i style="inline-size:${Number(c.prob)}%;background:${tone(c)}"></i>`).join("")}</div>
       <table class="sc-table"><caption class="watch-sr">${esc(SCSHORT[shown]||s.title)}: model estimates</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Probability</th><th scope="col">Since last review</th></tr></thead><tbody>${cs.map(c=>
       `<tr><th scope="row"><i class="sc-key" aria-hidden="true" style="background:${tone(c)}"></i><span>${esc(c.name)}</span>${bandChip(bandMove(scenarioHistory(s),c.id,c.prob))}</th>
-      <td><span class="sc-prob" title="${esc(wep(c.prob))}">${esc(c.prob)}%</span><span class="watch-sr wep"> ${esc(wep(c.prob))}</span></td><td>${moved(c)}</td></tr><tr class="sc-take"><td colspan="3">${esc(caseTakeaway(s,c))}</td></tr>`).join("")}</tbody></table>
+      <td><span class="sc-prob" title="${esc(wep(c.prob))}">${esc(c.prob)}%</span><span class="watch-sr wep"> ${esc(wep(c.prob))}</span></td><td>${moved(c)}</td></tr><tr class="sc-take"><td colspan="3">${arr(c.raise)[0]?`<b>Rises if</b> ${esc(arr(c.raise)[0])}`:esc(caseTakeaway(s,c))}</td></tr>`).join("")}</tbody></table>
       <p class="assessment-date">Automated judgment · ${esc(MenaProv.assessment("scenarios",s.assessedAt||s.asOf))} · ${esc(s.horizon||"")}${scenarioCondition(s)?" · "+scenarioCondition(s):""}</p>`;
   });
   scenSel=S0;

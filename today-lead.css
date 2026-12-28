@@ -189,3 +189,56 @@ html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: blo
 }
 /* A marker's pop-up has the map to itself. */
 .today-map:has(.maplibregl-popup, .mp-popup) > #mapMenu:not([open]) { visibility: hidden; }
+
+/* Monitor layout: the map, with panels beside it. */
+.mon-now { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; }
+html.term #mainc#mainc#mainc .mon-now h1 { margin: 0; font: 600 var(--fs-xl)/1.2 var(--font-reading); color: var(--ink); position: static; clip-path: none; inline-size: auto; block-size: auto; }
+html.term #mainc#mainc#mainc .mon-now time { margin-inline-start: auto; color: var(--mute); font: 400 var(--fs-md)/1.2 var(--font-reading); position: static; }
+.mon { display: grid; gap: 12px; } .mon-map, .mon-rail { min-inline-size: 0; display: flex; flex-direction: column; gap: 12px; }
+html.term #mainc#mainc#mainc#mainc .mon-rail > section { margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-inline-size: 0; block-size: auto; max-block-size: none; overflow: visible; display: block; position: static; }
+html.term #mainc#mainc#mainc#mainc#mainc .mon-rail .today-section-head { display: flex; align-items: baseline; padding: 0 0 8px; min-block-size: 0; border: 0; background: none; }
+html.term #mainc#mainc#mainc#mainc#mainc .mon-rail .today-section-head h2 { font: 600 var(--fs-lg)/1.3 var(--font-reading); color: var(--ink); }
+html.term #mainc#mainc#mainc#mainc .mon-rail .today-section-head .more { margin-inline-start: auto; color: var(--data); font-size: var(--fs-sm); }
+html.term #mainc#mainc#mainc .mon-map .today-map { min-block-size: 0; margin: 0; inline-size: 100%; border-radius: 8px; overflow: clip; }
+html.term #mainc#mainc .mon-map .tl-measures { margin: 0; min-block-size: 0; gap: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); grid-template-columns: repeat(5, 1fr); }
+html.term #mainc#mainc .mon-map .tl-measure { padding: 8px 12px; } .mon-map .tl-measure > b { font-size: var(--fs-lg); } .mon-map .tl-note { margin-block-start: -4px !important; }
+/* latest */
+html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; gap: 4px 12px; }
+html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev > .mon-tags { grid-area: 1 / 1; display: flex; gap: 8px; align-items: center; font-size: var(--fs-sm); line-height: 16px; }
+html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev > .g60-head { grid-area: 2 / 1 / 3 / 3; }
+html.term #mainc#mainc#mainc .mon-rail #g60List a.g60-t { font-size: var(--fs-md); line-height: 1.35; }
+html.term #mainc#mainc#mainc .mon-rail #g60List .g60-age { grid-area: 1 / 2; font-size: var(--fs-sm); }
+html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev > .g60-ev { display: none; }
+.mon-tag { padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); } .mon-tag[data-tag="Conflict"] { border-color: var(--bad); color: var(--bad); } .mon-tag:is([data-tag="Shipping"], [data-tag="Energy"], [data-tag="Markets"]) { border-color: var(--data); color: var(--data); }
+.mon-sev { color: var(--amber); } 
+html.term #mainc#mainc#mainc .mon-rail .tl-more a { min-block-size: 32px; }
+/* brief */
+html.term #mainc#mainc#mainc .mon-brief #leadTitle { margin: 0 0 4px; font: 600 var(--fs-md)/1.35 var(--font-reading) !important; }
+html.term #mainc#mainc#mainc .mon-brief .tl-text { min-block-size: 0; font-size: var(--fs-md); line-height: 1.45; color: var(--mute); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; } .mon-brief .tl-when { font-size: var(--fs-sm); margin-block-start: 8px; }
+/* scenarios */
+html.term #mainc#mainc#mainc .mon-rail .sc-bar { block-size: 12px; }
+html.term #mainc#mainc#mainc .mon-rail .sc-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+html.term #mainc#mainc#mainc .mon-rail .sc-table tbody :is(th, td) { padding-block: 8px 2px; font-size: var(--fs-md); font-weight: 600; } html.term #mainc#mainc#mainc .mon-rail .sc-table tbody td { padding-inline-start: 8px; font-weight: 400; font-size: var(--fs-sm); }
+html.term #mainc#mainc#mainc .mon-rail .sc-table tbody .sc-take td { padding: 0 0 8px 24px; font-size: var(--fs-sm); font-weight: 400; } .sc-take b { color: var(--ink); font-weight: 600; }
+html.term #mainc#mainc#mainc .mon-rail .sc-prob { font-size: var(--fs-lg); } html.term #mainc#mainc#mainc .mon-rail .assessment-date { font-size: var(--fs-xs, 11px); margin: 0; }
+/* risk */
+html.term #mainc#mainc .mon-rail #riskTop { min-block-size: 0; } html.term #mainc#mainc .mon-rail #riskTop a { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 6px 0; } html.term #mainc#mainc .mon-rail #riskTop b { font-size: var(--fs-md); } .mon-rail #riskTop .tl-line { display: none; }
+@media (min-width: 1200px) { .mon { grid-template-columns: minmax(0, 1fr) 328px 328px; } html.term #mainc#mainc#mainc .mon-map .today-map { flex: 1; min-block-size: 520px; } }
+@media (min-width: 840px) and (max-width: 1199px) { .mon { grid-template-columns: 1fr 1fr; } .mon-map { grid-column: 1 / -1; } html.term #mainc#mainc#mainc .mon-map .today-map { block-size: 420px; } }
+@media (max-width: 839px) { html.term #mainc#mainc .mon-map .tl-measures { grid-template-columns: repeat(2, 1fr); } .mon-map .tl-note { margin-block-start: 0 !important; } }
+
+html.term #mainc#mainc#mainc#mainc .mon-brief #leadLink { display: inline; min-block-size: 0; padding: 0; background: none; color: var(--data); font: 400 var(--fs-sm)/1.3 var(--font-reading); }
+html.term #mainc#mainc#mainc .mon-rail .sc-table tbody th { position: relative; padding-inline-start: 24px; } html.term #mainc#mainc .mon-rail .sc-table .sc-key { position: absolute; inset: 11px auto auto 0; margin: 0; }
+.mon-map .tl-maplabel { gap: 4px 10px; max-inline-size: calc(100% - 172px); padding: 6px 10px; font-size: 11px; }
+@media (min-width: 1200px) { .mon-now { padding: 8px 0; } html.term #mainc#mainc#mainc .mon-map .today-map { min-block-size: 480px; } }
+@media (max-width: 839px) { .mon-now { flex-wrap: wrap; gap: 0 16px; } html.term #mainc#mainc#mainc .mon-now time { order: -1; margin: 0; inline-size: 100%; } }
+html.term #mainc#mainc#mainc .mon-rail .sc-table tbody th > :not(.sc-key, span:first-of-type) { display: none; }
+html.term #mainc#mainc#mainc .mon-rail .sc-table { inline-size: 100%; }
+@media (max-width: 839px) { .mon-map, .mon-rail { display: contents; } .mon-map > :is(.tl-measures, .tl-note) { order: 2; } html.term #mainc#mainc#mainc .mon-map .today-map { overflow: visible; } .mon-map .tl-maplabel { max-inline-size: none; font-size: 12px; } }
+@media (max-width: 839px) {
+  html.term #mainc#mainc#mainc .mon.mon { display: flex; flex-direction: column; }
+  html.term #mainc#mainc#mainc#mainc .mon.mon > * > * { grid-area: auto; order: 1; inline-size: auto; }
+  html.term #mainc#mainc#mainc#mainc .mon.mon > .mon-map > .today-map { order: 0; margin-inline: 0; }
+  html.term #mainc#mainc#mainc#mainc .mon.mon > .mon-map > :is(.tl-measures, .tl-note) { order: 2; }
+  html.term #mainc#mainc .mon .tl-maplabel { display: flex; flex-flow: row wrap; inline-size: auto; }
+}
