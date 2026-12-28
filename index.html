@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=5319d953">
+<link rel="stylesheet" href="site.css?v=1caa1a39">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -228,6 +228,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <div class="mk-groups" id="todayAsset" role="group" aria-label="Market group"></div>
       <table class="t today-idx" id="todayIdx"><caption class="watch-sr">Gulf and Egypt stock indices: last close before the war, latest close and the change between them</caption><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
       <div id="todayBenchmarks" hidden><table class="t today-idx" id="todayPrices"><tbody><tr><td class="empty">Loading prices…</td></tr></tbody></table></div>
+      <p class="watch-sr" id="todayMktSaid" role="status"></p>
       <p class="note mk-note">Before the war is the last close on or before 27 Feb 2026, the day before it began. Monthly prices use the January average.</p>
     </section>
   </div>
@@ -1085,7 +1086,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=953fc9aa" as="script">
+<link rel="preload" href="changes.js?v=113f06d6" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=a1df1b57" as="script">
@@ -1116,11 +1117,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="market-chart.js?v=fa30c90e" as="script">
 <link rel="preload" href="ask-evidence.js?v=b8051a03" as="script">
 <link rel="preload" href="scenario-review.js?v=23ba4f29" as="script">
-<link rel="preload" href="weekly-pack.js?v=e1a7d0fe" as="script">
+<link rel="preload" href="weekly-pack.js?v=9b825fd7" as="script">
 <link rel="preload" href="market-observations.js?v=516c5248" as="script">
-<link rel="preload" href="commodities.js?v=07cd9b0e" as="script">
+<link rel="preload" href="commodities.js?v=dd860a17" as="script">
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
-<link rel="preload" href="situation.js?v=145ae3e3" as="script">
+<link rel="preload" href="situation.js?v=b7712cee" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e0ac0db9" as="script">
 <link rel="preload" href="today-hub.js?v=b807ed79" as="script">
@@ -1147,7 +1148,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
+<script src="changes.js?v=113f06d6" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=a1df1b57" defer onerror="this.remove()"></script>
@@ -1178,11 +1179,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="market-chart.js?v=fa30c90e"></script>
 <script src="ask-evidence.js?v=b8051a03"></script>
 <script src="scenario-review.js?v=23ba4f29"></script>
-<script src="weekly-pack.js?v=e1a7d0fe"></script>
+<script src="weekly-pack.js?v=9b825fd7"></script>
 <script src="market-observations.js?v=516c5248"></script>
-<script src="commodities.js?v=07cd9b0e"></script>
+<script src="commodities.js?v=dd860a17"></script>
 <script src="data-health.js?v=d7bd664c"></script>
-<script src="situation.js?v=145ae3e3"></script>
+<script src="situation.js?v=b7712cee"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e0ac0db9"></script>
 <script src="today-hub.js?v=b807ed79"></script>
@@ -1621,9 +1622,8 @@ const T=[
 ["nile",taxName("nile"),taxKind("nile"),taxLonLat("nile"),"Egypt's water security and economy, Ethiopia's dam, and the port and basing race from Eritrea to Somalia.",["Egypt gas imports and reserves","GERD release data","Eritrea–Ethiopia border","Basing and port deals"]]];
 const TM=Object.fromEntries(T.map(t=>[t[0],t]));
 const CP=[["hormuz","Hormuz",[56.5,26.6]],["babelmandeb","Bab el-Mandeb",[43.4,12.6]],["suez","Suez",[32.5,30.2]]];
-const ST={open:["Open",1],recovering:["Recovering",2],disrupted:["Disrupted",3],restricted:["Severely restricted",4],closed:["Closed",5]};
 const LAD=["Open","Conditional","Restricted","Closed"],LADN={Open:1,Conditional:3,Restricted:4,Closed:5};
-const cpSt=id=>{if(!MenaCountryRisk.routeReading(snap,id).value)return null;const c=snap?.chokepoints?.[id];if(!c)return null;if(c.ladder&&LADN[c.ladder])return [c.ladder,LADN[c.ladder]];return ST[c.status]||null};
+const cpSt=id=>{if(!MenaCountryRisk.routeReading(snap,id).value)return null;const c=snap?.chokepoints?.[id];if(!c)return null;if(c.ladder&&LADN[c.ladder])return [c.ladder,LADN[c.ladder]];return null};
 /* Three days after the last review a level is a record, not today's assessment, so the page stops showing it as one. */
 const LEVELS_END=72*36e5;
 /* A market figure someone entered by hand goes once its newest dated point is over 30 days old. One without any date, such as a yearly forecast, stays. */
@@ -1741,11 +1741,13 @@ function reconcileRanges(){
   };
   // The quoted range beside the strait's status, so both pages name one figure.
   const warRisk=()=>{const m=/(\d+(?:\.\d+)?)[-–](\d+(?:\.\d+)?)% of hull value.*\(([^)]+)\)\s*$/.exec(snap?.chokepoints?.hormuz?.insurance?.t||"");
-    return m?{value:(+m[1]+ +m[2])/2,note:`midpoint of ${m[1]}–${m[2]}%, ${m[3]}`}:null};
-  for(const [asset,r] of [[/^brent/i,brentRef()],[/\(JKM\)/,feed("jkm")],[/^egyptian pound/i,feed("egp")],[/war-risk/i,warRisk()]]){
+    return m?{value:(+m[1]+ +m[2])/2,text:`${m[1]}–${m[2]}`,note:m[3]}:null};
+  // The delayed quote the price tables show, or the last daily close without one.
+  const egp=()=>{const q=liveKpis.egp?.live;return q?{value:q.price,note:"delayed quote "+gulfTime(q.at*1000)+", Yahoo Finance"}:feed("egp")};
+  for(const [asset,r] of [[/^brent/i,brentRef()],[/\(JKM\)/,feed("jkm")],[/^egyptian pound/i,egp()],[/war-risk/i,warRisk()]]){
     for(const set of Object.values(scenSets))for(const row of arr(set?.ranges?.rows))if(asset.test(row.asset)){
       if(!frameworkReferences.has(row))frameworkReferences.set(row,{now:row.now,nowNote:row.nowNote});
-      Object.assign(row,r?{now:r.value.toFixed(2),nowNote:r.note}:frameworkReferences.get(row),{observedReference:!!r});
+      Object.assign(row,r?{now:r.value.toFixed(2),nowNote:r.note}:frameworkReferences.get(row),{observedReference:!!r,nowText:r?.text||""});
     }
   }
 }
@@ -2656,7 +2658,7 @@ function renderTodayIndices(){
     window.menaPriceTable("Index",fresh.map(({row,last,prev,base,daily,move})=>({
       name:`<button class="market-name" type="button" data-equity-chart="${esc(row.id)}" title="${esc(row.name)} · ${esc(row.closeSource||"Source unavailable")}">${esc(short[row.name]||row.name)}</button>`,
       before:base?num(base[1]):"",beforeTitle:base?`${fmtD(base[0])} · ${row.preWarSource}`:"No sourced close before the war",now:num(last[1]),move,
-      day:equityChange(daily,Math.abs(daily)<0.005&&daily?3:2),dayTitle:prev?`vs ${fmtD(prev[0])} · ${row.previousSource||"Source unavailable"}`:"Previous close unavailable",date:day(last[0])})),"Index closes are not available.");
+      day:equityChange(daily,Math.abs(daily)<0.005&&daily?3:2).replace(">-",">−"),dayTitle:prev?`vs ${fmtD(prev[0])} · ${row.previousSource||"Source unavailable"}`:"Previous close unavailable",date:day(last[0])})),"Index closes are not available.");
   const lead=fresh.find(q=>q.row.id==="tasi"&&q.move!=null)||fresh.find(q=>q.move!=null);
   commodities?.preview("",lead?(short[lead.row.name]||lead.row.name)+" "+(lead.move>0?"+":"−")+Math.abs(lead.move).toFixed(1)+"%":"");
 }
@@ -3128,7 +3130,7 @@ function applyScenarioRoute(){
 }
 function renderRanges(){const R=scen?.ranges;const cs=arr(scen?.cases);if(!R||!arr(R.rows).length){$("rngNote").textContent="";$("ranges").innerHTML=`<p class="empty">No ranges yet.</p>`;return}$("rngNote").textContent=R.note||"";
   const key=`<p class="note rng-key">${cs.map(c=>`<span><i style="background:${caseC(c)}"></i>${esc(c.name)}</span>`).join("")}<span><i class="rng-now"></i>Reference</span></p>`;
-  $("ranges").innerHTML=key+arr(R.rows).map((r,ri)=>`<div class="row"><div><b>${esc(r.asset)}</b><small>${esc(r.unit)} · ${r.observedReference?"last reading":"framework reference"} ${esc(r.now)} <span>(${esc(r.nowNote||"date not given")})</span></small></div><svg data-ri="${ri}" role="img" aria-label="${esc(`${r.asset}, ${r.unit}: ${cs.filter(c=>arr(r[c.id]).length>1).map(c=>c.name+" "+rangeText(r[c.id])).join("; ")}; ${r.observedReference?"last reading":"framework reference"} ${r.now}`)}"></svg></div>`).join("");drawRanges()}
+  $("ranges").innerHTML=key+arr(R.rows).map((r,ri)=>`<div class="row"><div><b>${esc(r.asset)}</b><small>${esc(r.unit)} · ${r.nowText?"latest quote":r.observedReference?"last reading":"framework reference"} ${esc(r.nowText||r.now)} <span>(${esc(r.nowNote||"date not given")})</span></small></div><svg data-ri="${ri}" role="img" aria-label="${esc(`${r.asset}, ${r.unit}: ${cs.filter(c=>arr(r[c.id]).length>1).map(c=>c.name+" "+rangeText(r[c.id])).join("; ")}; ${r.nowText?"latest quote":r.observedReference?"last reading":"framework reference"} ${r.nowText||r.now}`)}"></svg></div>`).join("");drawRanges()}
 const rangeText=([a,b])=>a<0||b<0?a+" to "+b:a+"–"+b;
 /* A chart inside a hidden view has no width to measure, and reading clientWidth there still forces a layout of the page.
    Charts skip drawing while their view is hidden; the ResizeObservers below redraw them when the view is shown. */
@@ -4737,7 +4739,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-png]");if(
 
 let s0tmp=null;
 function rangesSvg(){const R=scen?.ranges;if(!R)return null;const cs=arr(scen.cases);const W=900,rowH=64,lw=230,H=40+arr(R.rows).length*rowH;let s=`<rect width="${W}" height="${H}" fill="var(--panel)"/>`;cs.forEach((c,i)=>{s+=`<rect x="${lw+i*170}" y="8" width="12" height="12" rx="2" fill="${caseC(c)}"/><text x="${lw+18+i*170}" y="18" font-size="12" fill="var(--ink)">${esc(c.name)} ${esc(c.prob)}%</text>`});s+=`<line x1="${W-150}" x2="${W-150}" y1="6" y2="22" stroke="var(--ink)" stroke-dasharray="3 2"/><text x="${W-144}" y="18" font-size="12" fill="var(--ink)">last reading</text>`;
-  arr(R.rows).forEach((r,ri)=>{const y0=34+ri*rowH;const vals=cs.flatMap(c=>arr(r[c.id])).concat([Number(r.now)]).filter(isFinite);let lo=Math.min(...vals),hi=Math.max(...vals);const pd=(hi-lo)*.08||1;lo-=pd;hi+=pd;const x=v=>lw+(v-lo)/(hi-lo)*(W-lw-70);s+=`<text x="0" y="${y0+20}" font-size="13" font-weight="700" fill="var(--ink)">${esc(r.asset)}</text><text x="0" y="${y0+36}" font-size="11.5" fill="var(--mute)">${esc(r.unit)} · now ${esc(r.now)}${r.nowNote?" ("+esc(r.nowNote)+")":""}</text>`;if(isFinite(Number(r.now)))s+=`<line x1="${x(r.now)}" x2="${x(r.now)}" y1="${y0}" y2="${y0+52}" stroke="var(--ink)" stroke-dasharray="3 2"/>`;cs.forEach((c,i)=>{const gg=arr(r[c.id]);if(gg.length<2)return;const yy=y0+4+i*16;s+=`<rect x="${x(gg[0])}" y="${yy}" width="${Math.max(3,x(gg[1])-x(gg[0]))}" height="11" rx="3" fill="${caseC(c)}"/><text class="halo2" x="${x(gg[1])+5}" y="${yy+9.5}" font-size="11" fill="var(--mute)">${gg[0]}–${gg[1]}</text>`});s+=`<line x1="0" x2="${W}" y1="${y0+rowH-4}" y2="${y0+rowH-4}" stroke="var(--line)"/>`});
+  arr(R.rows).forEach((r,ri)=>{const y0=34+ri*rowH;const vals=cs.flatMap(c=>arr(r[c.id])).concat([Number(r.now)]).filter(isFinite);let lo=Math.min(...vals),hi=Math.max(...vals);const pd=(hi-lo)*.08||1;lo-=pd;hi+=pd;const x=v=>lw+(v-lo)/(hi-lo)*(W-lw-70);s+=`<text x="0" y="${y0+20}" font-size="13" font-weight="700" fill="var(--ink)">${esc(r.asset)}</text><text x="0" y="${y0+36}" font-size="11.5" fill="var(--mute)">${esc(r.unit)} · now ${esc(r.nowText||r.now)}${r.nowNote?" ("+esc(r.nowNote)+")":""}</text>`;if(isFinite(Number(r.now)))s+=`<line x1="${x(r.now)}" x2="${x(r.now)}" y1="${y0}" y2="${y0+52}" stroke="var(--ink)" stroke-dasharray="3 2"/>`;cs.forEach((c,i)=>{const gg=arr(r[c.id]);if(gg.length<2)return;const yy=y0+4+i*16;s+=`<rect x="${x(gg[0])}" y="${yy}" width="${Math.max(3,x(gg[1])-x(gg[0]))}" height="11" rx="3" fill="${caseC(c)}"/><text class="halo2" x="${x(gg[1])+5}" y="${yy+9.5}" font-size="11" fill="var(--mute)">${gg[0]}–${gg[1]}</text>`});s+=`<line x1="0" x2="${W}" y1="${y0+rowH-4}" y2="${y0+rowH-4}" stroke="var(--line)"/>`});
   const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;width:"+W+"px";host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" style="display:block;width:${W}px;height:${H}px">${s}</svg>`;document.body.appendChild(host);s0tmp=host;return host.querySelector("svg")}
 
 /* ---------- PDF / PPTX ---------- */
@@ -5147,7 +5149,6 @@ $("tsLights").addEventListener("click",event=>{
   const button=event.target.closest("[data-dive]");
   if(button){$("dossierFold").open=true;selectDive(button.dataset.dive)}
 });
-divePick.addEventListener("change",()=>{$("dossierFold").open=true;selectDive(divePick.value)});
 function selectDeskPanel(key){
   for(const button of $("deskPanels").children)button.setAttribute("aria-pressed",String(button.dataset.panel===key));
   for(const group of document.querySelectorAll("[data-panel-group]"))group.hidden=group.dataset.panelGroup!==key;

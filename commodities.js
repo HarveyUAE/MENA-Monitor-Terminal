@@ -28,11 +28,12 @@
   // Both the Today tape and Markets must resolve the same futures contract.
   window.menaFuturesUrl=(symbol,q)=>"https://finance.yahoo.com/quote/"+encodeURIComponent(q?.symbol||symbol+"=F")+"/";
   /* One table for every group on Today: before the war, now, and the move between them. All bars share a zero and a scale. */
-  window.menaPriceTable=(first,rows,empty)=>{
+  window.menaPriceTable=(first,rows,empty,caption="")=>{
     const scale=Math.max(0.01,...rows.map(r=>Math.abs(r.move||0)));
-    const move=r=>r.move==null?'<span class="mute">—</span>':`<i class="mk-bar" aria-hidden="true" data-side="${r.move<0?"loss":"gain"}" style="--move:${(50*Math.abs(r.move)/scale).toFixed(1)}%"></i><span class="t-data ${r.move<0?"pct-neg":r.move>0?"pct-pos":""}">${r.move>0?"+":r.move<0?"−":""}${r.rate?Math.abs(Math.round(r.move))+" bp":Math.abs(r.move).toFixed(1)+"%"}</span>`;
-    return `<thead><tr><th scope="col">${first}</th><th scope="col" class="num">Before the war</th><th scope="col" class="num">Latest</th><th scope="col" class="num">Since the war</th><th scope="col" class="num mk-wide">1D</th><th scope="col" class="num mk-wide">Date</th></tr></thead><tbody>`+
-      (rows.length?rows.map(r=>`<tr><th scope="row">${r.name}</th><td class="num mk-before" title="${r.beforeTitle||""}">${r.before||'<span class="mute">—</span>'}</td><td class="num mk-now">${r.now}</td><td class="num mk-move">${move(r)}</td><td class="num mk-wide" title="${r.dayTitle||""}">${r.day||'<span class="mute">—</span>'}</td><td class="num mk-wide">${r.date}</td></tr>`).join(""):`<tr><td class="empty" colspan="6">${empty}</td></tr>`)+"</tbody>";
+    const move=r=>r.move==null?'<span class="mute">—</span>':`<i class="mk-bar" aria-hidden="true" data-side="${r.move<0?"loss":"gain"}"${r.neutral?" data-neutral":""} style="--move:${(50*Math.abs(r.move)/scale).toFixed(1)}%"></i><span class="t-data ${r.neutral?"":r.move<0?"pct-neg":r.move>0?"pct-pos":""}">${r.move>0?"+":r.move<0?"−":""}${r.rate?Math.abs(Math.round(r.move))+" bp":Math.abs(r.move).toFixed(1)+"%"}</span>`;
+    const badge=r=>r.age?`<span class="age-badge">${r.age}</span> `:"";
+    return (caption?`<caption class="watch-sr">${caption}</caption>`:"")+`<thead><tr><th scope="col">${first}</th><th scope="col" class="num">Before the war</th><th scope="col" class="num">Latest</th><th scope="col" class="num">Since the war</th><th scope="col" class="num mk-wide">1D</th><th scope="col" class="num mk-wide">Date</th></tr></thead><tbody>`+
+      (rows.length?rows.map(r=>`<tr><th scope="row">${r.name}</th><td class="num mk-before" title="${r.beforeTitle||""}">${r.before?`${r.before}<span class="watch-sr"> on ${r.beforeTitle}</span>`:'<span class="mute">—</span>'}</td><td class="num mk-now">${r.now}<small class="mk-narrow">${badge(r)}${r.date}</small></td><td class="num mk-move">${move(r)}</td><td class="num mk-wide" title="${r.dayTitle||""}">${r.day||'<span class="mute">—</span>'}</td><td class="num mk-wide">${badge(r)}${r.date}</td></tr>`).join(""):`<tr><td class="empty" colspan="6">${empty}</td></tr>`)+"</tbody>";
   };
   // The reading that speaks for each group on its button, so a reader sees what is inside before opening it.
   const leads={energy:["brent","Brent"],food:["wheat","Wheat"],softs:["cocoa","Cocoa"],metals:["gold","Gold"],fertiliser:["urea","Urea"],rates:["fed-upper","Fed rate"],fx:["egp","EGP per $"]};
@@ -206,7 +207,7 @@
           <td class="num">${was?`${format.format(was[1])}<small>${esc(date(was[0],row))}</small>`:'<span class="mute">—</span>'}</td>
           <td class="num">${row.labels?.[last[0]]?esc(row.labels[last[0]])+" · estimate":format.format(last[1])}
           <small><span class="basis">${esc(liveBasis(row))}<span class="sep"> · </span></span>${row.live?dubai(row.live.at):esc(date(last[0],row))}${age?` · <span class="age-badge">${age}</span>`:""}</small></td>
-          <td class="num" data-direction="${change===null?"":change>0?"up":change<0?"down":""}">${value}
+          <td class="num" data-direction="${change===null||row.rate||groups.fx.includes(row.id)?"":change>0?"up":change<0?"down":""}">${value}
           ${session!==null?"<small>on the session</small>":result?`<small>vs ${esc(date(result.base[0],row))}</small>`:`<small>${row.labels?.[last[0]]?"Latest is an estimate":age?"Latest is old":row.monthly&&["1","7"].includes(selectedPeriod)?"Monthly data":"No earlier reading"}</small>`}</td></tr>`;
       }).join(""):'<tr><td colspan="4" class="empty">Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button></td></tr>';
       if(target.innerHTML!==html)target.innerHTML=html;
@@ -295,21 +296,23 @@
     function renderToday() {
       if(!rows.length&&!loadedAt&&!group)return;
       const now=new Date(),change=row=>row?.points.length?comparison({...row,prewar:baseline(row)},"war")?.change??null:null;
+      const shortDay=row=>new Intl.DateTimeFormat("en-GB",{day:row.monthly?undefined:"numeric",month:"short",timeZone:"UTC"}).format(new Date(row.points.at(-1)[0]+"T00:00:00Z")).replace(" ","\u00a0");
       const words=(row,move)=>move==null?"":(move>0?"+":move<0?"−":"")+(row.rate?Math.abs(Math.round(move))+" bp":Math.abs(move).toFixed(1)+"%");
       for(const [key,[id,name]] of Object.entries(leads)){
         const row=rows.find(r=>r.id===id),move=change(row);
-        preview(key,move==null?"":name+" "+words(row,move));
+        preview(key,move==null?"":name+" "+words(row,move)+(!row.live&&ageLabel(row,row.points.at(-1),now)?" to "+shortDay(row):""));
       }
       if(!group)return;
       const html=window.menaPriceTable("Benchmark",groups[group].map(id=>rows.find(row=>row.id===id)).filter(row=>row?.points.length).map(row=>{
         const last=row.points.at(-1),was=baseline(row),age=ageLabel(row,last,now),estimate=row.labels?.[last[0]];
+        const neutral=row.rate||groups.fx.includes(row.id);
         const session=age||row.monthly?null:row.live&&Number.isFinite(row.live.change)?row.live.change:comparison(row,"1")?.change??null;
         return {name:`<button type="button" class="market-name" data-commodity-chart="${row.id}" title="${esc(row.sourceLabel||row.source||"")}">${esc(row.name)}</button> <small>${esc(row.unit)}</small>`,
           before:was?format.format(was[1]):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
           now:estimate?esc(estimate):format.format(last[1]),move:change(row),rate:row.rate,
-          day:session==null?"":`<span class="${session<0?"pct-neg":session>0?"pct-pos":""}">${session>0?"+":session<0?"−":""}${row.rate?Math.abs(Math.round(session))+" bp":Math.abs(session).toFixed(2)+"%"}</span>`,
-          date:new Intl.DateTimeFormat("en-GB",{day:row.monthly?undefined:"numeric",month:"short",timeZone:"UTC"}).format(new Date(last[0]+"T00:00:00Z"))+(estimate?" est.":"")};
-      }),'Prices unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button>');
+          day:session==null?"":`<span class="${neutral?"":session<0?"pct-neg":session>0?"pct-pos":""}">${session>0?"+":session<0?"−":""}${row.rate?Math.abs(Math.round(session))+" bp":Math.abs(session).toFixed(2)+"%"}</span>`,
+          age,neutral,date:shortDay(row)+(estimate?" est.":"")};
+      }),'Prices unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button>',`${esc(categories[group])}: price before the war, latest price and the change between them`);
       if(todayPrices.dataset.html!==html){
         const held=todayPrices.contains(document.activeElement)?document.activeElement.dataset.commodityChart:null;
         todayPrices.innerHTML=html;todayPrices.dataset.html=html;
@@ -325,9 +328,9 @@
       document.getElementById("todayIdx").hidden=!!key;
       document.getElementById("todayBenchmarks").hidden=!key;
       document.getElementById("todayMarketLink").href=key?"#markets/commodities":"#markets/indices";
-      if(!key)return;
+      if(!key){document.getElementById("todayMktSaid").textContent="Gulf and Egypt stocks shown";return}
       await load();
-      if(group===key)renderToday();
+      if(group===key){renderToday();document.getElementById("todayMktSaid").textContent=categories[key]+" prices shown"}
     });
     async function onPriceClick(event){
       const button=event.target.closest("[data-commodity-chart],[data-commodity-retry]");

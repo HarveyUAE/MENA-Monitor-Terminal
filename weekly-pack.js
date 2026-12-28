@@ -63,7 +63,7 @@
           const bounds=list(r[c.id]);
           return c.name+" "+(bounds.length===2&&bounds.every(Number.isFinite)&&bounds[0]<=bounds[1]?bounds.join(bounds[0]<0?" to ":"–"):"unavailable");
         });
-        const reference=r.now!=null&&r.nowNote?join(r.observedReference?"Observed reference":"Framework reference",r.now,r.nowNote):"Reference unavailable";
+        const reference=r.now!=null&&r.nowNote?join(r.observedReference?"Observed reference":"Framework reference",r.nowText||r.now,r.nowNote):"Reference unavailable";
         return item(join(r.asset,r.unit),join(...values)+"\n"+reference);
       })));
     return sections;

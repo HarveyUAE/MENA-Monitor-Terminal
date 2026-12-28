@@ -26,6 +26,7 @@ try {
     await page.locator('#mkIdx tbody tr:first-child small a').first().waitFor();
     await page.locator('#commodityRows button[data-commodity-chart=brent]').waitFor();
     assert.match(await page.locator('#commodityRows').textContent(),/Brent crude[\s\S]*USD\/bbl[\s\S]*Yahoo Finance[\s\S]*daily close/);
+    await page.selectOption('#indexPeriod','7');   // the fixture's pre-war closes are not the checked ones
     for(const order of ['gain','loss']){
       await page.selectOption('#indexOrder',order);
       const numbers=(await page.locator('#mkIdx tbody td:last-child > span').allTextContents()).map(x=>parseFloat(x)).filter(Number.isFinite);

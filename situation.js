@@ -245,7 +245,7 @@
       const latest = history[0];
       const transits = (snapshot?.transits?.sources || []).filter(row => row.value && row.unit && validUrl(row.url));
       rendering(panel, corridor ? `
-        <p><strong>Status: ${esc(corridor.ladder || corridor.status || "Unavailable")}</strong></p>
+        <p><strong>Status: ${esc(corridor.ladder || "Unavailable")}</strong></p>
         ${corridor.figure ? `<p>${esc(corridor.figure)}</p>` : ""}
         <details${expanded?" open":""}><summary>Transit observations and sources</summary>
         ${latest ? `<p>Latest status on record · ${esc(date(latest.d, "day"))} · ${esc(latest.level)}. ${esc(latest.why || "")} ${latest.url ? evidenceLink("Source", latest.url) : ""}</p>` : ""}

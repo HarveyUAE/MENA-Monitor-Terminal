@@ -187,7 +187,7 @@ html.term #mainc#mainc#mainc .mk-groups small { font: 400 var(--fs-sm)/1.2 var(-
 html.term #mainc#mainc#mainc .mk-groups button:hover { background: var(--panel2); }
 html.term #mainc#mainc#mainc .mk-groups [aria-pressed="true"] { border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent); }
 html.term #mainc#mainc#mainc #todayMkt table { table-layout: fixed; inline-size: 100%; }
-html.term #mainc#mainc#mainc #todayMkt :is(th, td) { padding: 4px 8px; font-size: 14px; vertical-align: middle; }
+html.term #mainc#mainc#mainc #todayMkt :is(th, td) { padding: 4px 8px; font-size: 14px; vertical-align: middle; white-space: normal; }
 html.term #mainc#mainc#mainc #todayMkt thead th { font-size: var(--fs-sm); white-space: normal; }
 html.term #mainc#mainc#mainc #todayMkt thead th:first-child { inline-size: 26%; }
 html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 26%; }
@@ -209,6 +209,10 @@ html.term #mainc#mainc#mainc #todayMkt #todayMktNote { display: inline; } html.t
   html.term #mainc#mainc#mainc #todayMkt thead th:first-child { inline-size: 32%; } html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 22%; }
   html.term #mainc#mainc#mainc #todayMkt tbody th small { display: block; } .mk-move > span { min-inline-size: 0; }
 }
+html.term #mainc#mainc#mainc #todayMkt .market-name { white-space: normal; text-align: start; overflow-wrap: anywhere; }
+.mk-bar[data-neutral]::after { background: var(--data); } .mk-narrow { display: none; }
+html.term #mainc#mainc#mainc #todayMkt .age-badge { display: inline-block; padding: 0; background: none; color: var(--amber); font: 500 var(--fs-xs)/1.2 var(--font-reading); white-space: nowrap; }
+@media (max-width: 599px) { html.term #mainc#mainc#mainc #todayMkt .mk-narrow { display: block; color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); } }
 /* Markets: the pre-war price has its own column. */
 html.term #mainc#mainc#mainc .market-rows thead th:first-child { inline-size: 32%; }
 html.term #mainc#mainc#mainc .market-rows thead th:nth-child(2) { inline-size: 18%; }

@@ -149,9 +149,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(ST.brentLine.includes(obsValue.toFixed(2)), `${name}: Brent is among the key measures (${ST.brentLine})`);
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.heads.join('|') === 'What changed|Regional roundup', `${name}: headings (${ST.heads})`);
-    const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];
+    const strip = Object.keys(published);
     check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
-      `${name}: six theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
+      `${name}: eleven theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
     const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     // With a futures quote from the last four days the strip leads with it and keeps the last settlement beside it.
     const bz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
