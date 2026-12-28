@@ -1,81 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T00:30:51Z",
- "expiresAt": "2026-12-28T03:30:51Z",
+ "generatedAt": "2026-12-28T02:30:42Z",
+ "expiresAt": "2026-12-28T05:30:42Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Sudan border dispute and Israeli protests add to security demands",
+   "headline": "Jeddah attack and disputed Beirut reports keep regional tensions in focus",
    "what": {
-    "text": "On 27 Dec, Sudan Tribune said the UN Security Council would meet over Sudan’s border crisis; also on 27 Dec, Anadolu reported Israel’s Eisenkot ordered a taskforce on protest-linked violence.",
+    "text": "Gulf News reported Saudi Arabia intercepted Houthi drones after an attack on a Jeddah power station; Naharnet reported Israel’s army denied overnight strikes in Beirut.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If the border dispute and protest-linked violence persist, governments could face sustained pressure on security management and political attention; the reports do not establish a direct link.",
+    "text": "If further attacks are confirmed, Saudi security measures could intensify; unresolved Beirut attribution could add pressure to efforts to contain regional tensions.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Any Security Council statement or decision on Sudan’s border crisis would test whether diplomacy is containing the dispute.",
+    "text": "A further Saudi account of damage or attribution, or an Israeli clarification on Beirut, would test whether either incident is widening.",
     "refs": [
+     0,
      1
     ]
    }
   },
   "markets": {
-   "headline": "Oman tanker strike puts Gulf shipping security in focus",
+   "headline": "Hormuz transits offer a test of shipping resilience amid tanker concerns",
    "what": {
-    "text": "On 27 Dec, Middle East Eye, citing UKMTO, reported an unknown projectile hit a tanker off Khasab, Oman; Gulf News reported JMIC warning of more Hormuz tanker attacks.",
+    "text": "Gulf News reported 105 US-facilitated Hormuz transits between December 24 and 26; Bloomberg said oil was edging lower with Hormuz flows and tanker attacks in focus.",
     "refs": [
      3,
      2
     ]
    },
    "why": {
-    "text": "If further incidents increase operator caution, vessels could face delays or higher insurance costs, adding friction to Gulf trade; these reports do not establish such impacts.",
+    "text": "If tanker attacks persist despite assisted transits, vessel movement and energy-trade continuity could remain exposed to disruption.",
     "refs": [
-     3,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "A further UKMTO incident notice or JMIC maritime-risk update for Hormuz would test whether the Khasab strike is isolated or part of a continuing threat.",
+    "text": "A subsequent Hormuz transit count or JMIC security update would test whether assisted passage continues amid the warning of further tanker attacks.",
     "refs": [
      3,
-     2
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israel-s-eisenkot-orders-creation-of-taskforce-to-address-violence-amid-protests/4172824",
-   "title": "Israel’s Eisenkot orders creation of taskforce to address violence amid protests",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-27T23:51:13Z"
+   "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-intercepts-houthi-drones-after-jeddah-power-station-attack-1.500797764",
+   "title": "Saudi Arabia intercepts Houthi drones after Jeddah power station attack",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-28T01:59:57Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fZUo0UTY4cFdtcmc4azBTd0xfZjM3a3VOWVpCYVByWFdYZVpJd3ZqV0tQNVJOOXJ0alhCcXN2UThNR09iZGUwbTNJS3pmRHlp?oc=5",
-   "title": "U.N. Security Council to meet on Sudan border crisis as Khartoum and Addis Ababa trade blame",
-   "publisher": "Sudan Tribune (via Google News)",
-   "publishedAt": "2026-12-27T23:03:40Z"
+   "url": "https://www.naharnet.com/stories/en/324681-israeli-army-says-did-not-conduct-any-strikes-overnight-in-beirut",
+   "title": "Israeli army says did not conduct 'any strikes overnight' in Beirut",
+   "publisher": "Naharnet",
+   "publishedAt": "2026-12-28T01:09:46Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
+   "title": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
+   "publisher": "Bloomberg (via Google News)",
+   "publishedAt": "2026-12-27T23:59:14Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/us-facilitated-105-vessel-transits-through-hormuz-between-december-24-and-26-report-1.500797725",
+   "title": "US facilitated 105 vessel transits through Hormuz between December 24 and 26: report",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-27T23:26:56Z"
   },
   {
    "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724",
    "title": "251 maritime incidents: JMIC warns of more attacks on tankers in Strait of Hormuz",
    "publisher": "Gulf News",
    "publishedAt": "2026-12-27T23:00:43Z"
-  },
-  {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-struck-unknown-projectile-omans-khasab-ukmto-says",
-   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-27T22:10:02Z"
   }
  ]
 }
