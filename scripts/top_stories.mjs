@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const MODULES = ["english-coverage.js", "wire-clusters.js", "story-card.js", "story-model.js", "briefings.js", "events.js"];
-export const LIMIT = 8;
+export const LIMIT = 10;         // as many as Latest developments lists
 const HOME = new Set(["hormuz", "redsea", "gulf", "iran", "iraq"]);   // the theatres Today lists (HOME in situation-now.js)
 /** The browser modules in a sandbox that has no page, network or file access. */
 export function modules(read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8")) {

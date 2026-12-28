@@ -38,15 +38,16 @@
   const SCORES = [["security", "Security"], ["political", "Politics"], ["macro", "Economy"], ["energy", "Energy"], ["fx", "Currency"], ["credit", "Credit"]];
   const WORDS = ["Not assessed", "Minimal", "Moderate", "Elevated", "Severe", "Critical"];
 
-  let data = {}, asked = false;
+  const data = {}; let asked = false;
   const read = name => (window.menaSiteJson ? window.menaSiteJson(name, {maxAgeMs:6e4}) : fetch(name).then(r => r.ok ? r.json() : Promise.reject(r.status))).catch(() => null);
-  async function load() {
-    const names = ["data/desk.json", "data/feed.json", "data/portwatch.json", "data/hormuz-exposure.json", "data/bypass-routes.json", "data/commodities.json", "data/shipping.json", "data/country-week.json", "map/shapes.json", "data/situation.json", "data/layers/gps.json", "data/layers/cables.geojson", "data/travel-advice.json", "data/connectivity.json", "data/country-indicators.json", "data/fiscal-breakevens.json"];
-    const got = await Promise.all(names.map(read));
-    const raw = got.map((v, i) => v || data.raw?.[i] || null), [desk, feed, flows, oil, bypass, prices, freight, week, geo, notices, gps, cables, travel, net, economy, breakeven] = raw;
-    data = {raw, desk, feed, flows, oil, bypass, prices, freight, week, geo, notices, gps, cables, travel, net, economy, breakeven};
-    asked = true; render();
+  const FILES = {desk:"data/desk.json", feed:"data/feed.json", geo:"map/shapes.json", flows:"data/portwatch.json", notices:"data/situation.json", oil:"data/hormuz-exposure.json", bypass:"data/bypass-routes.json",
+    prices:"data/commodities.json", freight:"data/shipping.json", week:"data/country-week.json", gps:"data/layers/gps.json", cables:"data/layers/cables.geojson", travel:"data/travel-advice.json",
+    net:"data/connectivity.json", economy:"data/country-indicators.json", breakeven:"data/fiscal-breakevens.json"};
+  /** Each file shows as soon as it arrives, so one slow file holds nothing else back. A failed file keeps its last good copy. */
+  function load() {
+    for (const [key, name] of Object.entries(FILES)) read(name).then(v => { if (v) data[key] = v; if (key === "desk") asked = true; soon(); });
   }
+  let frame = 0; const soon = () => { frame ||= setTimeout(() => { frame = 0; render(); }, 60); };
   const none = words => window.menaDeskNone?.(words) || words;   // says so when the file has failed or is still loading
   const dated = (what, at) => window.MenaProv?.stale?.(what, at) === "dated" ? "Out of date. " : "";
   const col = (name, id) => arr(data.desk?.cols?.[name]).find(row => row?.[0] === id)?.[1];
@@ -406,7 +407,7 @@
   document.addEventListener("mena:scheme", () => { if ($("gulfNow")) drawMap(gates()); });
   // Escape puts the card away wherever the keyboard is; with no card, it closes the open country or strait (above).
   document.addEventListener("keydown", e => { if (e.key === "Escape" && $("gulfNow") && !$("gnTip").hidden) { still = true; glance(""); } });
-  load(); setInterval(load, 5 * 6e4);
+  render(); load(); setInterval(load, 5 * 6e4);
   for (const type of ["mena:changes", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, () => { changes(); detail(); drawMap(gates()); });
   // #overview/hormuz and #overview/redsea open that strait.
   const linked = () => { const id = {hormuz:"hormuz", redsea:"babelmandeb", suez:"suez"}[/^#overview\/(\w+)/.exec(location.hash)?.[1]]; if (id && id !== picked) pick(id); };
