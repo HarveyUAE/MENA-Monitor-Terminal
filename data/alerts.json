@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-28T22:45:55Z",
+ "generated": "2026-12-28T23:01:03Z",
  "alerts": [
+  {
+   "key": "7e8950c8c0",
+   "eventId": "7e8950c8c0",
+   "title": "Houthi-run Saba says at least 10 killed in reported Saudi attack on Yemen's Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "The National"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Houthi-run Saba",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Houthi-run Saba, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T03:47:19Z",
+   "updated": "2026-12-28T22:59:48Z",
+   "url": "https://www.jpost.com/middle-east/article-919634"
+  },
   {
    "key": "99f9604411",
    "eventId": "99f9604411",
@@ -242,40 +277,6 @@
    "first": "2026-12-28T21:04:48Z",
    "updated": "2026-12-28T21:04:48Z",
    "url": "https://shafaq.com/en/World/Tehran-answered-US-talks-offer-Iranian-official-says"
-  },
-  {
-   "key": "250c835085",
-   "eventId": "250c835085",
-   "title": "Syria says it understands Israel's 'security needs' after Oct. 7, wants to discuss security accord -- report",
-   "theatre": "lebanon",
-   "tag": "Negotiations",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "wants to discuss security accord --",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T20:50:12Z",
-   "updated": "2026-12-28T20:50:12Z",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOOGtxQ1VPV3h5VkZQSXJxZGw1dUhHXzNuSmxVeEhlYnVBTE0wVHZ5M3UwQzdLaDBhUUdHSHE4XzZLT2tVOTgtU28tQjFjWFFlNUFBTzBxeWJXb0g1QmpWUEJCMF9iSVdscTZubjd4QXRzZThORi13N3NkZWU0REpfel8tVWJXbEZDQ2Q4ZFZxN0g3dEN1UGFmbk1nMTFPMVBUeFRKV3BfNFBaQ2pHTzdQV0pGMkhJWDVwbHFvNTVva05xMWdtVklvY1hCaWhfQU4wRGRDYlBTVGZiVnY2X2l3?oc=5"
   },
   {
    "key": "ebabe970a1",
@@ -552,7 +553,7 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
-   "key": "91d947a795",
+   "key": "8b9e92c375",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
    "theatre": "gulf",
@@ -582,7 +583,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T09:53:38Z",
+   "first": "2026-12-27T04:02:00Z",
    "updated": "2026-12-28T11:57:20Z",
    "url": "https://english.aawsat.com/node/5357592"
   },
@@ -719,39 +720,6 @@
    "url": "https://oilprice.com/Energy/Energy-General/Iran-Steps-Up-Attacks-on-Ships-in-the-Middle-East.html"
   },
   {
-   "key": "7e8950c8c0",
-   "eventId": "7e8950c8c0",
-   "title": "Middle East latest: At least 11 killed in Saudi strike in Yemen",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-28T03:47:19Z",
-   "updated": "2026-12-28T03:47:19Z",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVmZOQ3hBSnZrcTMxNkFPRFlSMjl0M3FGcUhWMFhYR095REJrTzhmb0JGSENOeWZFMTZ1bGxUZjhRUDA2Ry1LVDBvM0QzcEJQVUcxZmpnRmZEbHBqUkdVc21OODhYdDBIbVk3aGRWSjhtQURFVXQ4ZzduTExvT2kyU1VDYVBvMVFYZEhpMlQzQkNwcHRNQzkxQlJzYw?oc=5"
-  },
-  {
    "key": "ea47303676",
    "eventId": "ea47303676",
    "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
@@ -785,14 +753,14 @@
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   },
   {
-   "key": "c2cf4e232a",
-   "eventId": "6e9affdfbc",
-   "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
-   "theatre": "gulf",
+   "key": "fa3ec210dd",
+   "eventId": "fa3ec210dd",
+   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
-    "SA",
     "EG",
+    "SA",
     "SY",
     "YE"
    ],
@@ -803,7 +771,7 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "EnterpriseAM"
+     "Saudi Gazette"
     ],
     "outlets": 1,
     "origins": 0,
@@ -814,43 +782,10 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T22:00:00Z",
+   "label": "",
+   "first": "2026-12-27T15:13:20Z",
    "updated": "2026-12-27T15:13:20Z",
-   "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/"
-  },
-  {
-   "key": "02e7fe5bb5",
-   "eventId": "02e7fe5bb5",
-   "title": "Qatar shifts to resell millions of tons of US LNG as Hormuz blockade, war cuts exports in half",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "QA",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T10:55:48Z",
-   "updated": "2026-12-27T10:55:48Z",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdnpsSW1ia29jcllnbUxhel9EOVdNNnY1U3BkS0hRNlRUTWNsX3BtUE5ZV2FnaXBqbThuS0ZpazBVdjhlY0hPeTJGUnJNQ1k2VzRwaHNGbS1POVhtZWU3dzVGS2RpZG9wX0ZzRGwxVGpPa09sandTcVBGb0ZmVzh1MVhZTEt1Z0w4Tl9nLVRqUQ?oc=5"
+   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
   },
   {
    "key": "d35a34308b",
@@ -1018,6 +953,72 @@
    "first": "2026-12-22T21:22:05Z",
    "updated": "2026-12-22T21:22:05Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f"
+  },
+  {
+   "key": "6209df2ff4",
+   "eventId": "6209df2ff4",
+   "title": "UKMTO #262 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T11:16:11Z",
+   "updated": "2026-12-22T11:16:11Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda"
+  },
+  {
+   "key": "27117ff009",
+   "eventId": "27117ff009",
+   "title": "UKMTO #261 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T08:58:00Z",
+   "updated": "2026-12-22T08:58:00Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=313fa1f4-13e7-4527-ae53-3b5a616dc0d9"
   }
  ]
 }
