@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-28T06:46:33Z",
+ "generated": "2026-12-28T07:01:04Z",
  "alerts": [
+  {
+   "key": "a70b312f3a",
+   "eventId": "a70b312f3a",
+   "title": "Tehran ignores US direct-talks offer, Fars says",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Fars",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T06:58:07Z",
+   "updated": "2026-12-28T06:58:07Z",
+   "url": "https://shafaq.com/en/World/Tehran-ignores-US-direct-talks-offer-Fars-says"
+  },
+  {
+   "key": "520ed022e4",
+   "eventId": "b60977b6f0",
+   "title": "Iran says 4 'violating' oil tankers explode after hitting mines in Hormuz Strait",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T18:23:23Z",
+   "updated": "2026-12-28T06:50:13Z",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSnRPc202YnlGVEIwRVVxanRTM1hFakk0YzZQWnI1MTZRMFZUN21OcVJSNjhuNXEtV0R2cXVmaVdiaEh0YWlzR2RBa2NpRVJIRVdERlk0Vm1rdkFSaVFYUkJzY1BHcWkxY3JiTjdxbG1pTmd5VWFsMXppSmhuTkU2X2hIX25yOWNqWFZaNGwxcnk5WjNxODh0S256S0Z5Tjd5UzVmUmd6ekZtcXlNaDlxY01oMl9lZWNncXZHeVRLTXJQSDBYZ2c?oc=5"
+  },
   {
    "key": "621fe59684",
    "eventId": "621fe59684",
@@ -343,19 +410,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Kurdistan24"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -498,6 +565,40 @@
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43TnV5Uy13OWJnZnQ5TWVuYkNHcVdzWHZ1MEVtN21HYVpyODN4QXlLdGh4aTdmUm5Xekt2Skc2TUpWM3lnMXlsTGUtV0l0Y1RGa0oycUNuYVJPMEY1bUNMNUNBY2R5OTVUTWhRZ09aUQ?oc=5"
   },
   {
+   "key": "c413a4bf7e",
+   "eventId": "c413a4bf7e",
+   "title": "Israel military denies strikes that caused large fire near Beirut",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Israel military",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T05:37:30Z",
+   "updated": "2026-12-28T05:37:30Z",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9mSnV5emxCVXdqck85Z3hOdS1tQ1g2TmVsRlY0N3RyZ05EUjhzekUyMV9zdmk3S19sSnotU0tod09jZHRFcHRsQzVrVWU1LWxCT3RjU3kyY0s2ZnFHcXM1NFM0Z2d1VHc?oc=5"
+  },
+  {
    "key": "9ab0778147",
    "eventId": "9ab0778147",
    "title": "Asia Refiners in Talks to Bolster Oil-Supply Deals as 2027 Looms",
@@ -561,39 +662,6 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5"
   },
   {
-   "key": "520ed022e4",
-   "eventId": "b60977b6f0",
-   "title": "Iran says 4 'violating' oil tankers explode after hitting mines in Hormuz Strait",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Peninsula"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T18:23:23Z",
-   "updated": "2026-12-28T05:23:04Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSnRPc202YnlGVEIwRVVxanRTM1hFakk0YzZQWnI1MTZRMFZUN21OcVJSNjhuNXEtV0R2cXVmaVdiaEh0YWlzR2RBa2NpRVJIRVdERlk0Vm1rdkFSaVFYUkJzY1BHcWkxY3JiTjdxbG1pTmd5VWFsMXppSmhuTkU2X2hIX25yOWNqWFZaNGwxcnk5WjNxODh0S256S0Z5Tjd5UzVmUmd6ekZtcXlNaDlxY01oMl9lZWNncXZHeVRLTXJQSDBYZ2c?oc=5"
-  },
-  {
    "key": "974d32cf48",
    "eventId": "974d32cf48",
    "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
@@ -630,38 +698,6 @@
    "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-28T05:18:51Z",
    "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
-  },
-  {
-   "key": "16f8d5e7eb",
-   "eventId": "16f8d5e7eb",
-   "title": "Israeli PM Eisenkot creates task force to tackle violence after 100 arrested during riots",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Khaleej Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T04:51:01Z",
-   "updated": "2026-12-28T04:51:01Z",
-   "url": "https://www.khaleejtimes.com/world/mena/israel-pm-eisenkot-task-force-tackle-violence-100-arrested-riots"
   },
   {
    "key": "ca17bb792f",
@@ -873,7 +909,7 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
-   "key": "8fc58ece92",
+   "key": "8fc268f9b8",
    "eventId": "8fc58ece92",
    "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
    "theatre": "hormuz",
@@ -891,7 +927,7 @@
     "confirmers": [
      "Reuters"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 1,
     "speaker": "UKMTO",
     "independentCount": 1,
@@ -902,7 +938,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-27T21:39:10Z",
+   "first": "2026-12-27T21:37:27Z",
    "updated": "2026-12-27T22:10:02Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
   },
@@ -975,39 +1011,6 @@
    "first": "2026-12-27T14:28:38Z",
    "updated": "2026-12-27T20:48:06Z",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
-  },
-  {
-   "key": "ea47303676",
-   "eventId": "ea47303676",
-   "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Maritime Executive"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T20:35:00Z",
-   "updated": "2026-12-27T20:35:00Z",
-   "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   }
  ]
 }
