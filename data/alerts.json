@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-28T10:46:04Z",
+ "generated": "2026-12-28T11:01:12Z",
  "alerts": [
+  {
+   "key": "dcd969fbf0",
+   "eventId": "dcd969fbf0",
+   "title": "Iran claims 'US defeat on Iran' behind attack on Cuba",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T10:58:45Z",
+   "updated": "2026-12-28T10:58:45Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-claims-us-defeat-iran-behind-attack-cuba"
+  },
   {
    "key": "6b63341495",
    "eventId": "6b63341495",
@@ -34,8 +67,8 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/28/beirut-prepares-for-renewed-hezbollah-protests-after-turbulent-weekend/"
   },
   {
-   "key": "3dc693dbdb",
-   "eventId": "3dc693dbdb",
+   "key": "3bec4cdc97",
+   "eventId": "3bec4cdc97",
    "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
    "theatre": "iran",
    "tag": "Sanctions",
@@ -45,27 +78,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "Reuters",
+     "The New Arab"
     ],
-    "outlets": 2,
+    "outlets": 4,
     "origins": 1,
     "speaker": "Iran",
-    "independentCount": 1,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Iran, not independently confirmed"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "Sanctions",
-   "first": "2026-12-28T10:31:28Z",
+   "first": "2026-12-28T03:30:56Z",
    "updated": "2026-12-28T10:39:05Z",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcWhkcHBrSlFUeGFPcmRMSElGX3RfcndlVjdEV3M2dkhGeTFhaXdqbXdaQ2J0bjhhTEswMjlTRERjZWl4ZXVkMERhcGhqUGtITU1ud3AwWmp5R3RYdnR4aGl0aUo1UzJDZDYwTmR0bDEzWmFYay1nNVNfcmQ2UmxacldPem5OZ2N2N1RXWUh2MExXdGJBZklVZy1jaDVsN0UtODJuTG9qOTIzaDRydnVRYkF2bFgyZ2s?oc=5"
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-28-2026"
   },
   {
    "key": "6b19190281",
@@ -267,7 +301,7 @@
   {
    "key": "c663c5419a",
    "eventId": "b10b395263",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -277,28 +311,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 6,
+    "status": "claimed",
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The Jerusalem Post",
      "Reuters"
     ],
-    "outlets": 8,
+    "outlets": 6,
     "origins": 1,
-    "speaker": "Yemeni government",
-    "independentCount": 6,
+    "speaker": "Saudi Arabia",
+    "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-27T15:36:55Z",
    "updated": "2026-12-28T10:13:03Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "fc891b321f",
@@ -465,6 +499,39 @@
    "url": "https://www.aa.com.tr/en/middle-east/israeli-attacks-kill-1-palestinian-injure-2-in-gaza-despite-ceasefire/4173231"
   },
   {
+   "key": "a3707b7e8d",
+   "eventId": "a3707b7e8d",
+   "title": "Airstrikes Target Houthi Positions as Fighting Escalates in Yemen’s Taiz Province",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T09:29:13Z",
+   "updated": "2026-12-28T09:29:13Z",
+   "url": "https://yemenonline.info/special-reports/15048"
+  },
+  {
    "key": "bc7f46eb16",
    "eventId": "bc7f46eb16",
    "title": "Sudan Recalls Envoy to Ethiopia, Says Ethiopian Aircraft Joined Border Attack",
@@ -499,6 +566,39 @@
    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9nU2x5cVF3SG1IUmM5WUlBbUY2ZmtSangxZVVPUko0aUxHU3NDR2N1bkVSWnY1TXVHbDhyMWgtcDROSkM1SGZ2MmxadVNlS1ZBMVQ3S3NKWWtvb1YyWF9pZV91SG9kRURtZ2piQVZSNjdLa2o3SmxrTjZ3ZTA?oc=5"
   },
   {
+   "key": "2cbf197e06",
+   "eventId": "2cbf197e06",
+   "title": "Syria records 6.2 million visitor arrivals in first nine months of 2026, up 118 pct",
+   "theatre": "lebanon",
+   "tag": "Markets",
+   "countries": [
+    "SY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-28T09:07:00Z",
+   "updated": "2026-12-28T09:15:00Z",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNWXFBT2doOHlnVTgyS0toZV9xLVp0NWFnWW96OVVGTGZVRGxOd25Yb0ZmanFHdlJHRTd5RnVEZVJLLUM1ajNfLXpvMUlNY0p4cTVfR2ZkbXRYYXNFYnotOHFXSFRJZ3Z4dnEtOGZnYW1BZ2ZEcUNIUHhhUWthbjdMTk9jbkNVSGtVUFNaNkJzZjY2UHR1R2R1OEQ2WVgxQXZka05MU0JENHV1RUdZSFFCNkN1aEtVcHdrT0hmaVhKb0VzSmN2UWItQld4UU90Mll3NjhIREFR0gHbAUFVX3lxTE1kZHE1enlMOTM0TTRzRnNPRGV6U05xenFNVlBZbXpJdzlMb3NvTGZCQ0FnZkxucm5xbWkxOTVZOFQxY095Q0NMRHVLdk9sZ01SLUtDVnh1bTJmbl9WZ2diZlR6SUY0Z3NwNTJjX3VNZ0VGbmFrODFQaWZ3MHh4Qnk2azJxbHIwRzgyQU5PNGlnWXlsMFJKdDBiM19PbFdpLXlPY2puSFFJWXQzc2gyOGtYZ1FHMUx5ZHFOdnctcE15ay1NY21nUl9vckNDbGdpNVduQ09jLXBPb3FyQQ?oc=5"
+  },
+  {
    "key": "6bc37fff92",
    "eventId": "6bc37fff92",
    "title": "Iran decries Cuba strike, questions US diplomatic credibility",
@@ -530,72 +630,6 @@
    "first": "2026-12-28T09:03:14Z",
    "updated": "2026-12-28T09:03:14Z",
    "url": "https://shafaq.com/en/World/Iran-decries-Cuba-strike-questions-US-diplomatic-credibility"
-  },
-  {
-   "key": "3ffb30da7f",
-   "eventId": "3ffb30da7f",
-   "title": "Iraqi gas overtakes Iranian imports in power generation",
-   "theatre": "iraq",
-   "tag": "Energy",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T08:58:15Z",
-   "updated": "2026-12-28T08:58:15Z",
-   "url": "https://shafaq.com/en/Economy/Iraqi-gas-overtakes-Iranian-imports-in-power-generation"
-  },
-  {
-   "key": "2168bc5085",
-   "eventId": "2168bc5085",
-   "title": "Saudi Arabia, Syria step up agricultural investment and trade ties",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "SA",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T08:57:45Z",
-   "updated": "2026-12-28T08:57:45Z",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWlBfM0pQUGtoaml1aW56ZUVFcWxhV0hDU1dlcEpYWnRaT3JjbjZFX3ZRVk1CaEJFVy1EUDdIeDVZZVZVcXNuWXlZd1FYUzViUHFqZTJJUEpVdk1hc3lPUnJRV094TnZpTGJiSS1HOG1EYl9jQlIzb2lkanhxM3RxdU9GMDZXdk9fUDZhVFNUREZUUkREbWVNbnBVcGdwMzVaY1ZKMmNOY2NjbEU?oc=5"
   },
   {
    "key": "348933cffc",
@@ -632,39 +666,6 @@
    "first": "2026-12-27T21:37:27Z",
    "updated": "2026-12-28T08:55:46Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-  },
-  {
-   "key": "94343a62db",
-   "eventId": "94343a62db",
-   "title": "UAE dispatches aid ship to Gaza to mark 'Zayed The Founder Day', 'Year of Resilience'",
-   "theatre": "levant",
-   "tag": "Shipping",
-   "countries": [
-    "AE",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T08:52:03Z",
-   "updated": "2026-12-28T08:52:03Z",
-   "url": "https://gulfnews.com/uae/uae-dispatches-aid-ship-to-gaza-to-mark-zayed-the-founder-day-year-of-resilience-1.500798131"
   },
   {
    "key": "b733192888",
@@ -934,38 +935,35 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSldneWtpX2RObVl1d0ZJYkhELXRLNDZEUWV5X1ZuNjVGSTFXT1E4bURfTklaYWhORUpna1NCeUpPcWVVdTlCV0hMTDZuX0xiZ3JKb016dWNjc2pFZ3ZxV29LY2wyenF2ZVRrbThGVUtMb3VyNE43QUtfQXFFeU5NZmVyenFyNTc4eGVKWVY0cVBJZlhQZVE?oc=5"
   },
   {
-   "key": "e83419e31e",
+   "key": "d027826dea",
    "eventId": "08fb1acc95",
    "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
-   "theatre": "gulf",
+   "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "EG",
-    "SY",
     "YE"
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press",
-     "Egypt Independent"
+     "Associated Press"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 1,
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T13:37:12Z",
+   "first": "2026-12-27T23:47:56Z",
    "updated": "2026-12-27T23:47:56Z",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
   },
