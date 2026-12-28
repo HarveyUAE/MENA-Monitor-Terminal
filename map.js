@@ -36,7 +36,7 @@
   ];
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
   // Topic colours follow the site palette (reading.css: petrol, brick, ochre, sage, brass) at mid tones that read on
-  // both the light and the dark basemap. index.html #todayMapKey repeats them; scripts/test_site_palette.py keeps them in step.
+  // both the light and the dark basemap.
   const TAG_COLORS = {Conflict:"#b5462c", Shipping:"#2b7c87", Energy:"#c98a2b", Sanctions:"#7b5592", Regulation:"#3f7f74", Diplomacy:"#55805f", Politics:"#55805f", Negotiations:"#55805f", Humanitarian:"#8a6e5a", Other:"#8b918d", Markets:"#a99038"};
   const MARITIME_COLOR = "#0e5f6a", MARITIME_UNOFFICIAL = "#7fb8bd", CHOKEPOINT_COLOR = "#d9a648";
 
@@ -90,7 +90,6 @@
     sanctions: ["w-sanctions", "chokepoints"],
     economy: ["w-markets", "w-energy", "w-shipping", "pipelines", "chokepoints"],
     default: ["maritime", ...WIRE, "chokepoints"],
-    // Today's card: the developments over countries shaded by their risk score, so hot spots read at a glance.
     overview: ["risk", "maritime", ...WIRE, "chokepoints"],
     risk: ["risk", "chokepoints"],
     conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear", "outages", "fires"],

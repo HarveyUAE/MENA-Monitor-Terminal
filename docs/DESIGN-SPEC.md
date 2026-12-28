@@ -80,11 +80,15 @@ Compact is the default. On desktop it sets Today's theatres side by side, uses 2
 
 ## Today
 
-One lead a screen. Today opens with a single headline (the day's brief, labelled as written by AI), three stories and one large map; then five measures; then the five highest theatre levels beside the scenarios. Everything else sits in one closed section, "More on today", and a link to anything inside it opens it first.
+Today answers one question in under a minute: what is the situation across the Gulf and its chokepoints? One headline, written by rule from published data, states the straits and the attacks. Below it: one map, a conflict score for nine countries, the scenarios, and the latest developments. Everything else sits in one closed section, "More on today", and a link to anything inside it opens it first. Nothing on the first screen repeats inside it.
 
-Today's map says one thing. Land is plain and only critical country risk is shaded; the listed stories carry their list number; ship incidents are teal and other reports small grey circles; each strait shows its ships against the usual level. The key is always in view. Only a story with a named town, port or site, or an official position, gets a pin and a number. The full map keeps every layer and colour. Live TV opens from a button on the map: nothing streams until it is pressed, and an open player comes back by itself only on a wide screen that is not saving data.
+**Show little, hold much.** The first screen carries one number a country and one status a strait. Detail comes with pointing (a card with the facts and the latest news) and with selecting (the map moves in and the side column shows the whole picture). On a phone, tapping selects.
 
-Country risk uses one five-step scale, `--lv1` to `--lv5`, on the map, its key and the level chips. A first visit shows no unread or alert counts: a count means something the visitor set up or has not seen since last time. Layout: `today-lead.css`.
+**The map is a real place.** Terrain, sea depth and night lights come from satellite and elevation data (`scripts/map-pictures`), under thin lines. Colour is kept for risk, attacks and the state of the straits. Four lenses (Conflict, Shipping, Energy and cables, Military) show one subject at a time, each with its own key; a new layer joins a lens or replaces something, never the default view. Names that would overlap are left to the card. A mark on the map has a published position or a named town; an approximate route or area says so.
+
+**Conflict score.** Security and politics, seven parts to three, from the published country scores; the overall score, which also weighs the economy, currency, energy and credit, stays in the country's detail and on the Risk page. "The scenario that would hit it hardest" is the likeliest worst case among the scenario sets that country is exposed to (`EXPOSED` in `situation-now.js`).
+
+**News** carries how far to trust it, its type and its seriousness. Live TV opens from a button on the map: nothing streams until it is pressed. Risk uses one five-step scale, `--lv1` to `--lv5`. A first visit shows no unread or alert counts. Motion is short, starts on a choice, and stops within five seconds. Files: `situation-now.js`, `situation-map.js`, `today-lead.css`.
 
 ## Accessibility
 

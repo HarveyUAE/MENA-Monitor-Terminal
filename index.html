@@ -921,7 +921,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <tr><td><span class="conf low"><i><b></b><b></b><b></b></i>Low</span></td><td>Scant, questionable or fragmented information, or logic resting on significant assumptions.</td></tr></tbody></table></div>
     <div class="card"><div class="ch"><h2>Evidence grading</h2><p>Admiralty-style, set per publisher</p></div><table class="mtable"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
       <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></div>
-    <div class="card"><div class="ch"><h2>Score anchors</h2><p>Each dimension, 1–10</p></div><table class="mtable"><tbody id="anchorT"></tbody></table><p class="note" style="padding:0 16px 12px" id="weightNote"></p></div>
+    <div class="card"><div class="ch"><h2>Score anchors</h2><p>Each dimension, 1–10</p></div><table class="mtable"><tbody id="anchorT"></tbody></table><p class="note" style="padding:0 16px 12px" id="weightNote"></p><p class="note" style="padding:0 16px 12px">The conflict score on Today uses two of the six: Security 70%, Politics 30%. “The scenario that would hit it hardest” is the likeliest worst case among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></div>
     <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline.</p></div>
     <div class="card"><div class="ch"><h2>Updates and sources</h2></div><table class="mtable"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
@@ -1110,7 +1110,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="data-health.js?v=d7bd664c" as="script">
 <link rel="preload" href="situation.js?v=145ae3e3" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
-<link rel="preload" href="map.js?v=ee1e3697" as="script">
+<link rel="preload" href="map.js?v=e0ac0db9" as="script">
 <link rel="preload" href="today-hub.js?v=0c48530f" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=03ad76bf" as="script">
@@ -1172,7 +1172,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="data-health.js?v=d7bd664c"></script>
 <script src="situation.js?v=145ae3e3"></script>
 <script src="map-data.js?v=fc071ce5"></script>
-<script src="map.js?v=ee1e3697"></script>
+<script src="map.js?v=e0ac0db9"></script>
 <script src="today-hub.js?v=0c48530f"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=03ad76bf" defer></script>
