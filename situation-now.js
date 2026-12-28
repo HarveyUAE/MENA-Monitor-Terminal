@@ -87,10 +87,10 @@
     if (!all.some(g => g.known)) return asked ? {head:"No current assessment of the straits.", sub:"The figures below carry their own dates."} : {head:"Reading the situation…", sub:""};
     const says = g => `${g.short} is ${g.says}`;
     const head = (bad.length ? list(bad.map(says)) : "The straits are open") + (hits.known && hits.total ? `, with ${hits.total} ship ${hits.total === 1 ? "attack" : "attacks"} reported by UKMTO in seven days` : "") + ".";
-    const top = STATES.map(s => ({...s, v:level(s.id)})).filter(s => s.v?.n === 5), up = top.filter(s => s.v.was && s.v.was < 5), oil = brentMove();
+    const top = STATES.map(s => ({...s, v:level(s.id)})).filter(s => s.v?.n === 5), up = top.filter(s => s.v.was).sort((a, b) => a.v.changedAt < b.v.changedAt ? 1 : -1)[0], oil = brentMove();
     const parts = [];
+    if (top.length) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level, 5 of 5${up ? `; ${up.name} rose to it on ${day(up.v.changedAt)}` : ""}.`);
     if (fine.length && bad.length) parts.push(list(fine.map(says)) + ".");
-    if (top.length) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level${up.length ? `, ${up.length === top.length ? "" : list(up.map(s => s.name)) + " "}since ${day(up.map(s => s.v.changedAt).sort().at(-1))}` : ""}.`);
     if (oil) parts.push(`Brent closed at $${oil.now.toFixed(2)} on ${day(oil.at)}${oil.move == null ? "" : `, ${oil.move >= 0 ? "up" : "down"} ${Math.abs(oil.move).toFixed(1)}% in a week`}.`);
     return {head, sub:parts.join(" ")};
   }
@@ -163,13 +163,13 @@
 
   /* What each lens shows. One subject at a time; the terrain, the straits and the countries stay. */
   const LENSES = {
-    conflict:["Conflict", () => [["hit", attacks().known ? `Ship attack, 7 days, UKMTO${unplaced()}` : ships.length ? "Ship attack with a published position; the full count is not available" : "Ship attacks: not available right now"], ["strike", "Attack or interception on land, 24 hours"], ["lane", "Shipping lane, approximate"], ["rim", "Risk level, 1 to 5"]]],
+    conflict:["Conflict", () => [["hit", attacks().known ? `Ship attack, 7 days, UKMTO${unplaced()}` : ships.length ? "Ship attack with a published position; the full count is not available" : "Ship attacks: not available right now"], ["strike", "Attack or interception on land, 24 hours"], ["lane", "Shipping lane, approximate"], ["rim", "Risk level"]]],
     shipping:["Shipping", () => [["dots", `Each dot, 10 tracked ships a week: dim is usual, bright is the week to ${day(data.flows?.through)}`], ["ring", `Port: ring is usual, disc is the week to ${day(data.flows?.ports?.through)}`], ["hit", "Ship attack, 7 days"]]],
     energy:["Energy and cables", () => [["oil", "Oil terminal or plant"], ["gas", "Gas"], ["pipe", "Pipeline"], ["cable", "Undersea cable (TeleGeography, CC BY-NC-SA)"], ["chip", "Oil through Hormuz in 2025, million barrels a day"]]],
     military:["Military", () => [["us", "US base"], ["base", "Other base"], ["nuke", "Nuclear site"], ["jam", "GPS interference, 6 hours"], ["strike", "Attack or interception, 24 hours"], ["hit", "Ship attack, 7 days"]]],
   };
   const PORT_AT = {"Jebel Ali":[55.03, 25.01], Dammam:[50.2, 26.5], Hamad:[51.62, 25.0], "Ras Laffan":[51.58, 25.91], "Umm Qasr":[47.95, 30.03], "Bandar Abbas (Shahid Rajaee)":[56.21, 27.15], Fujairah:[56.36, 25.17], "Khor Fakkan":[56.36, 25.36], Sohar:[56.63, 24.5], Salalah:[54.0, 16.95], Jeddah:[39.15, 21.45]};
-  const unplaced = () => { const n = attacks().total - shipMarks().length; return n > 0 ? ` (${n} more have no published position)` : ""; };
+  const unplaced = () => { const n = attacks().total - shipMarks().length; return n > 0 ? ` (${n} not placed)` : ""; };
   let lens = "conflict", marks = new Map();
   /** The marks of the lens, each with the words its card shows. */
   function marksOf(all) {
@@ -427,7 +427,7 @@
   }
   function states() {
     return STATES.map(s => ({...s, v:level(s.id)})).sort((a, b) => (b.v?.n || 0) - (a.v?.n || 0) || (score(b.id)?.now || 0) - (score(a.id)?.now || 0)).map(({id, name, v}) =>
-      `<li><button type="button" data-pick="${id}" aria-pressed="${picked === id}"><span>${name}</span><b>${v ? v.n : "–"}</b><i class="gn-steps" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= (v?.n || 0) ? ` style="background:var(--lv${v.n})"` : ""}></i>`).join("")}</i><small>${v ? v.word : "Not assessed"}${v?.was ? `<span>${v.n > v.was ? "▲" : "▼"} from ${v.was}</span>` : ""}</small></button></li>`).join("");
+      `<li><button type="button" data-pick="${id}" aria-pressed="${picked === id}"><span>${name}</span><b>${v ? v.n : "–"}${v?.was ? `<span> ${v.n > v.was ? "▲" : "▼"} from ${v.was}</span>` : ""}</b><i class="gn-steps" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= (v?.n || 0) ? ` style="background:var(--lv${v.n})"` : ""}></i>`).join("")}</i><small>${v ? v.word : "Not assessed"}</small></button></li>`).join("");
   }
   /** What the score means and when it was set. */
   function scale() {

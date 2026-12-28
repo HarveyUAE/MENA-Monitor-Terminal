@@ -232,4 +232,6 @@ html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { display: block; ali
 
 /* Risk level: one scale, five steps */
 .gn-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; } .gn-steps i { block-size: 4px; border-radius: 2px; background: var(--line); }
-html.term #mainc#mainc .gn .gn-bars small span { display: block; } .gn-big > .gn-level { display: grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 8px; } .gn-level[hidden] { display: none; }
+html.term #mainc#mainc .gn .gn-bars b span { font: 400 var(--fs-sm)/1 var(--font-reading); color: var(--mute); } html.term #mainc#mainc .gn .gn-bars button { align-content: start; } .gn-big > .gn-level { display: grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 8px; } .gn-level[hidden] { display: none; }
+@media (min-width: 1200px) { html.term #mainc#mainc#mainc #todayStrip #tsLights [data-dive] { grid-template-rows: auto auto auto; } }
+html.term #mainc#mainc#mainc #todayStrip #tsLights [data-dive] small { white-space: normal; }
