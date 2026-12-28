@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T04:16:15Z",
+ "generated": "2026-12-28T04:31:11Z",
  "alerts": [
   {
    "key": "c798390465",
@@ -22,7 +22,7 @@
      "Gulf News",
      "Asharq Al-Awsat"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 0,
     "independentCount": 8,
     "provenance": true,
@@ -135,6 +135,39 @@
    "url": "https://www.thenationalnews.com/opinion/editorial/2026/12/28/lebanon-hezbollah-israel-beirut/"
   },
   {
+   "key": "d4db1a1b2a",
+   "eventId": "d4db1a1b2a",
+   "title": "Iran offers mediation as Baghdad cracks down on Iraqi ‘resistance’",
+   "theatre": "iraq",
+   "tag": "Negotiations",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Amwaj.media"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T02:59:20Z",
+   "updated": "2026-12-28T02:59:20Z",
+   "url": "https://amwaj.media/en/media-monitor/iran-offers-mediation-as-baghdad-cracks-down-on-iraqi-resistance"
+  },
+  {
    "key": "eaa6a074f8",
    "eventId": "eaa6a074f8",
    "title": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh",
@@ -178,8 +211,7 @@
     "SA",
     "YE",
     "IL",
-    "IR",
-    "PS"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
@@ -205,73 +237,6 @@
    "first": "2026-12-27T04:02:00Z",
    "updated": "2026-12-28T02:25:36Z",
    "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
-  },
-  {
-   "key": "04588225aa",
-   "eventId": "04588225aa",
-   "title": "Oil falls as US push for direct talks with Iran reduces Middle East tensions",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T02:24:00Z",
-   "updated": "2026-12-28T02:24:00Z",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5"
-  },
-  {
-   "key": "956004fac4",
-   "eventId": "956004fac4",
-   "title": "Israel military denies strikes that caused large fire near Beirut",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "speaker": "Israel military",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T02:17:58Z",
-   "updated": "2026-12-28T02:17:58Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZDVBU2FmeGFhTzlGUjBhMmxkU0lzM1JZZ2d1YlNrRkJ2cEdmM0V3dE9oTnBpTmdJUnNueUZzYk9tam1XUTlMd2tsSlJfNDdsd2U3WTFhdGVzOEJ1WmpUdzYyU0FhQldnTWlxYUxuVlFYMGZPOUJEWC1BampQNVVGT3gwVVpyQURFWkI4Q2JzNWh5b1lIQ1VTakM0R2R2NkFBRVMyVmIzd1lhcDBBYzBtWVpZd1dVMUp2UHBpbVV2MjdjVFdjbzA5Sg?oc=5"
   },
   {
    "key": "46df358ba1",
@@ -647,31 +612,29 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
   },
   {
-   "key": "144fb989af",
+   "key": "3fbc856cd5",
    "eventId": "a3895efeaa",
    "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
-    "IL",
-    "LB"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
-     "The New Arab"
+     "Ynetnews"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Houthi-run TV",
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthi-run TV, not independently confirmed"
@@ -679,7 +642,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T08:51:00Z",
+   "first": "2026-12-27T15:13:22Z",
    "updated": "2026-12-27T16:46:31Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
@@ -1023,6 +986,39 @@
    "first": "2026-12-27T12:08:39Z",
    "updated": "2026-12-27T12:08:39Z",
    "url": "https://www.newarab.com/news/israels-eisenkot-resumes-assassinations-and-strikes-lebanon"
+  },
+  {
+   "key": "1e4491edde",
+   "eventId": "1e4491edde",
+   "title": "Another blood-soaked weekend in Gaza sees Israel kill 14 people | Daily Sabah",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T10:13:00Z",
+   "updated": "2026-12-27T10:13:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
   }
  ]
 }
