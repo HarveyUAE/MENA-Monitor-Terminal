@@ -231,4 +231,4 @@ html.term #mainc#mainc .gn .gn-days button { flex-direction: column; align-items
 html.term #mainc#mainc .gn h2 a { display: inline-flex; align-items: center; min-block-size: 24px; }
 @media (pointer: coarse) { html.term #mainc#mainc .gn :is(h2 a, .gn-beyond a) { min-block-size: 44px; } html.term #mainc#mainc .gn #gnChanges li > a { display: block; min-block-size: 44px; } }
 @media (max-width: 1199px) { html.term #mainc#mainc#mainc .gn #gnFlow { justify-content: start; } }
-#gnChanges li.is-cut { visibility: hidden; }   /* never half a story: its trust label is on its last line */
+#gnChanges:not(:focus-within) li.is-cut { opacity: 0; pointer-events: none; }   /* never half a story: its trust label is on its last line */
