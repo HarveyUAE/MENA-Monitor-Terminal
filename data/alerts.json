@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-28T00:16:11Z",
+ "generated": "2026-12-28T00:31:10Z",
  "alerts": [
   {
    "key": "b1b1ba1113",
    "eventId": "b1b1ba1113",
-   "title": "Explosions rock Beirut’s Dahieh amid conflicting reports of Israeli airstrikes",
+   "title": "Explosions rock Beirut’s Hezbollah stronghold amid conflicting reports of Israeli airstrikes",
    "theatre": "lebanon",
-   "tag": "Other",
+   "tag": "Politics",
    "countries": [
-    "IL",
-    "LB"
+    "LB",
+    "IL"
    ],
    "severity": 3,
    "evidence": {
@@ -20,18 +20,18 @@
     "confirmers": [
      "Ynetnews"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "developing",
+   "reason": "developing",
    "label": "",
    "first": "2026-12-28T00:12:22Z",
-   "updated": "2026-12-28T00:12:22Z",
+   "updated": "2026-12-28T00:18:12Z",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9oUmEtUWNidXlta0FQOGlXUkE0WFdsbVpiSzR6UXFRdE1oNkJWSHNOdXVxTmJsTHhfX01Ub3hXT2ZUM2wzUjdwT054aTd1b0FzTjNCeVd3?oc=5"
   },
   {
@@ -170,7 +170,7 @@
   {
    "key": "286f049776",
    "eventId": "855ffc7382",
-   "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
+   "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -178,33 +178,33 @@
     "YE",
     "AE",
     "EG",
-    "BH",
-    "SY"
+    "SY",
+    "BH"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 3,
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press",
-     "Egypt Independent"
+     "Bloomberg",
+     "EnterpriseAM"
     ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 3,
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
     "provenance": true,
     "reactions": 6,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
    "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T23:47:56Z",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
   {
    "key": "f1baca866d",
@@ -239,6 +239,41 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZenpEdGlwS2p3bWxHWjhFaElYQmhyVko3X0dIWXdiaEE2a0VhNlhBeGREcHlXcWphY0tTTzRQb0dkaWZid1JsMm1GdElOa1FUTmdHR2FfQTIwM09CSGQ1YmxmY19xSVE3cDk2ZXVB?oc=5"
   },
   {
+   "key": "4801ce877f",
+   "eventId": "7e68726cd6",
+   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T07:47:22Z",
+   "updated": "2026-12-27T23:12:51Z",
+   "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
+  },
+  {
    "key": "73d91c0abc",
    "eventId": "73d91c0abc",
    "title": "251 maritime incidents: JMIC warns of more attacks on tankers in Strait of Hormuz",
@@ -267,6 +302,40 @@
    "first": "2026-12-27T23:00:43Z",
    "updated": "2026-12-27T23:00:43Z",
    "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724"
+  },
+  {
+   "key": "b9ddad92aa",
+   "eventId": "c1cd9ad3a1",
+   "title": "Iranian Army claims US drone downed near Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iranian Army",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-27T22:39:29Z",
+   "updated": "2026-12-27T22:39:29Z",
+   "url": "https://shafaq.com/en/Middle-East/Iranian-Army-claims-US-drone-downed-near-Hormuz"
   },
   {
    "key": "b10b395263",
@@ -323,7 +392,7 @@
     "confirmers": [
      "Reuters"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 1,
     "speaker": "UKMTO",
     "independentCount": 1,
@@ -473,42 +542,6 @@
    "first": "2026-12-27T20:35:00Z",
    "updated": "2026-12-27T20:35:00Z",
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
-  },
-  {
-   "key": "3349e74498",
-   "eventId": "3349e74498",
-   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Coalition, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T13:50:29Z",
-   "updated": "2026-12-27T19:28:36Z",
-   "url": "https://english.aawsat.com/node/5357415"
   },
   {
    "key": "e1a2960384",
@@ -852,6 +885,38 @@
    "url": "https://www.jpost.com/middle-east/article-919497"
   },
   {
+   "key": "c2e86bbd02",
+   "eventId": "c2e86bbd02",
+   "title": "IRGC Navy reports explosions aboard two oil tankers near Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "IRGC Navy",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T13:32:08Z",
+   "updated": "2026-12-27T13:32:08Z",
+   "url": "https://en.irna.ir/news/86360710/IRGC-Navy-reports-explosions-aboard-two-oil-tankers-near-Strait"
+  },
+  {
    "key": "eaa6a074f8",
    "eventId": "eaa6a074f8",
    "title": "Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh",
@@ -950,73 +1015,6 @@
    "first": "2026-12-26T10:42:39Z",
    "updated": "2026-12-27T12:33:45Z",
    "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
-  },
-  {
-   "key": "fb445f62ac",
-   "eventId": "fb445f62ac",
-   "title": "Israel's Eisenkot resumes assassinations and strikes in Lebanon",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T12:08:39Z",
-   "updated": "2026-12-27T12:08:39Z",
-   "url": "https://www.newarab.com/news/israels-eisenkot-resumes-assassinations-and-strikes-lebanon"
-  },
-  {
-   "key": "353c259d0e",
-   "eventId": "353c259d0e",
-   "title": "At least 103 killed in Gaza since Eisenkot assumed premiership",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T12:07:26Z",
-   "updated": "2026-12-27T12:07:26Z",
-   "url": "https://www.newarab.com/news/least-103-killed-gaza-eisenkot-assumed-premiership"
   }
  ]
 }
