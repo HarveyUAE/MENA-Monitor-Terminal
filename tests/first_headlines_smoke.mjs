@@ -28,7 +28,7 @@ async function open(body, {hash = '', hold = true, late = 0} = {}) {
   await page.goto(base.href + hash, {waitUntil: 'commit'});
   return {page, seen, release};
 }
-const titles = page => page.locator('#gnChanges li > a').allTextContents();
+const titles = page => page.locator('#gnChanges li > a').allTextContents().then(all => all.map(t => t.replace(/^[^:]{2,40} says: /, ''))); // state media is named before its headline
 const expected = top.rows.map(row => row.title);
 
 let {page, seen, release} = await open(top);

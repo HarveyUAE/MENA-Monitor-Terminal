@@ -43,7 +43,7 @@ try{
       await page.locator('#profileFollow[data-country="'+id+'"]').waitFor({state:"attached"});
       const drawer=page.locator("#drB");
       await drawer.locator("[data-score-date]").waitFor();
-      assert.match(await drawer.locator("[data-score-date]").textContent(),/24 Dec 2026 12:21 UTC/);
+      assert.match(await drawer.locator("[data-score-date]").textContent(),/24 Dec 2026 16:21 Dubai/);
       await drawer.locator("[data-profile-notice]").waitFor();
       const text=await drawer.textContent();
       assert.doesNotMatch(text,/Removed/);

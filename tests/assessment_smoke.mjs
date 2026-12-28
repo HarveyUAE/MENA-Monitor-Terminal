@@ -50,7 +50,7 @@ try {
     await page.goto(new URL("#overview",base).href,{waitUntil:"domcontentloaded"});
     await openRest(page);
     await page.locator('#riskClock[data-state="dated"]').waitFor();
-    assert.match(await page.locator("#riskClock").innerText(),/19 Dec 2026 11:40 UTC/);
+    assert.match(await page.locator("#riskClock").innerText(),/19 Dec 2026 15:40 Dubai/);
     for(const stamp of [null,"2026-02-31","31 Nov 2026","2027-01-03"]){
       assert.equal(await page.evaluate(v=>MenaProv.stale("scores",v),stamp),"unknown");
     }

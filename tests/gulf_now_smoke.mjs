@@ -48,8 +48,13 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   const bars = await page.locator("#gnDays button").evaluateAll(els => els.reduce((n, el) => n + +/: (\d+) ship/.exec(el.getAttribute("aria-label"))[1], 0));
   ok(bars === week.size, "the seven days add up to the same count");
   const shown = await page.locator("#gnStates li").evaluateAll(els => els.map(el => [el.querySelector("button").dataset.pick, el.querySelector("b").textContent]));
-  for (const [id, value] of shown) assert.equal(value, ((cards[id].security * 7 + cards[id].political * 3) / 10).toFixed(1), id);
-  ok(shown.length === IDS.length && shown.every(([, v], i) => !i || +v <= +shown[i - 1][1]), "conflict scores are seven parts security to three politics, highest first");
+  // One scale on the whole page: a card shows the published level, and Iran and Iraq show their theatre's.
+  const snap = col("snapshot", "latest"), rated = id => { const r = {IR:snap.theatres.iran, IQ:snap.theatres.iraq}[id] || snap.states?.[id]; return r?.level && now - Date.parse(r.assessedAt) < 72 * 36e5 ? r.level : 0; };
+  for (const [id, value] of shown) assert.equal(parseInt(value) || 0, rated(id), id);
+  ok(shown.length === IDS.length && shown.every(([, v], i) => !i || (parseInt(v) || 0) <= (parseInt(shown[i - 1][1]) || 0)), "each country shows its published 1 to 5 level, highest first");
+  const onMap = await page.locator("#gnMap .land[data-pick]").evaluateAll(els => els.length); ok(onMap >= IDS.length, "every one of them is on the map");
+  const far = Object.entries(snap.theatres).filter(([id, t]) => ["levant", "lebanon", "sudan", "turkey", "libya", "nile"].includes(id) && t.level >= 4 && now - Date.parse(t.assessedAt) < 72 * 36e5);
+  ok(await page.locator("#gnBeyond a").count() === far.length, `${far.length} theatres at 4 or 5 beyond the map are named`);
   ok(/Assessed \d+ \w+/.test(await page.locator("#gnScale").innerText()), "and carry their date");
   // Every development carries how far to trust it, its type and its age, and opens inside the site.
   const rows = await page.locator("#gnChanges li").evaluateAll(els => els.map(el => ({tags: el.querySelectorAll(".gn-tag").length, time: el.querySelector("time")?.textContent, href: el.querySelector("a")?.getAttribute("href")})));
@@ -57,7 +62,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ok(await page.evaluate(() => document.querySelector("#gnStates").getBoundingClientRect().bottom <= innerHeight + 1 && document.querySelector(".gn-news").getBoundingClientRect().bottom <= innerHeight + 1), "it all fits one laptop screen");
 
   const own = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length, label = await page.locator('#gnMap .gt[data-pick="hormuz"]').innerText().catch(() => page.locator('#gnMap .gt[data-pick="hormuz"]').textContent());
-  ok(own ? label.includes(`${own} ${own === 1 ? "attack" : "attacks"} in 7 days`) : !/attack/.test(label), "the strait's label counts only the attacks in the strait: " + own);
+  ok(own ? label.includes(`${own} of ${week.size} attacks, 7 days`) : !/attack/.test(label), "the strait's label counts only the attacks in the strait: " + own);
 
   /* ---------- hover and keyboard ---------- */
   const tip = page.locator("#gnTip");
@@ -89,11 +94,11 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   await page.locator('#gnStates [data-pick="KW"]').click(); await page.waitForTimeout(300);
   const kuwait = await page.locator("#gnDetail").innerText(), worst = col("scenarios", "iran").cases.filter(c => /r[45]/.test(c.color)).sort((a, b) => b.prob - a.prob)[0];
   ok(kuwait.includes(worst.name) && kuwait.includes(worst.prob + "%"), "Kuwait shows the worst case most likely to reach it, with its published probability");
-  ok(/How Hormuz reaches it/.test(kuwait) && kuwait.includes(oil.countries.find(c => c.id === "KW").total.toFixed(1) + " million barrels") && /None\. No pipeline takes its oil round/.test(kuwait) && /Overall country risk: \d/.test(kuwait), "why it reaches Kuwait, and the overall risk score");
+  ok(/How Hormuz reaches it/.test(kuwait) && kuwait.includes(oil.countries.find(c => c.id === "KW").total.toFixed(1) + " million barrels") && /None\. No pipeline takes its oil round/.test(kuwait) && /each 1 to 10/.test(kuwait), "why it reaches Kuwait, and its country profile on its own scale");
   await page.evaluate(() => document.querySelector("#gnDetail .gn-body").scrollTop = 60); await page.evaluate(() => { document.querySelector("#gnDetail").dataset.h = ""; window.MenaGulfNow.render(); });
   ok(await page.evaluate(() => document.querySelector("#gnDetail").getClientRects().length && document.querySelector("#gnDetail .gn-body").scrollTop === 60 && document.activeElement.id === "gnPick"), "a refresh leaves the country open where the reader was");
   ok(await page.locator('#gnDetail a[href="#scorecards/KW"]').count() === 1, "and leads to its full profile");
-  ok(/At each review: (?:\d+\.\d on \d+ \w+(?:, )?)+\./.test(kuwait) && kuwait.includes(await page.locator('#gnStates [data-pick="KW"] b').innerText() + " on "), "its score at each review is listed with its date");
+  ok(rated("KW") ? kuwait.startsWith("Kuwait") && kuwait.includes(`Level ${rated("KW")} of 5`) : /not assessed/.test(kuwait), "its level is the one on its card");
   await page.evaluate(() => { location.hash = "#wires"; }); await page.waitForTimeout(500); await page.evaluate(() => { location.hash = "#overview"; }); await page.waitForTimeout(700);
   ok(await page.locator("#gnMap .marks.is-near").count() === 0 && await page.locator("#gnBack").isHidden() && await page.locator("#gnDetail").isHidden(), "coming back to Today shows the region again");
 

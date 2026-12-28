@@ -50,7 +50,7 @@ try{
     await panel.getByText("Central Bank of the UAE · News").waitFor();
     await page.locator("#profileJump").selectOption({label:"Financial publications"});
     const content=await panel.textContent();
-    assert.match(content,/Retained · Last successful check 27 Dec 2026 04:00 UTC · Checked 27 Dec 2026 10:00 UTC/);
+    assert.match(content,/Retained · Last successful check 27 Dec 2026 08:00 Dubai · Checked 27 Dec 2026 14:00 Dubai/);
     assert.match(content,/Release · 25 Dec 2026Policy <decision>/);
     assert.match(content,/No eligible publications/);
     assert.doesNotMatch(content,/Invalid/);
@@ -58,7 +58,7 @@ try{
     assert.equal(await panel.locator("li a").getAttribute("rel"),"noopener noreferrer");
     assert.equal(await panel.getByRole("link",{name:/Visit publisher/}).getAttribute("href"),"https://centralbank.ae/en/news-and-publications/news-and-insights/");
     assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
-    for(const [id,label] of [["BH","Source unavailable"],["KW","Out of date"],["SA","Company release"],["TR","Statistical release notice · 24 Dec 2026 08:30 UTC"]]){
+    for(const [id,label] of [["BH","Source unavailable"],["KW","Out of date"],["SA","Company release"],["TR","Statistical release notice · 24 Dec 2026 12:30 Dubai"]]){
       await open(id);
       await panel.getByText(label).waitFor();
       assert.equal(await panel.locator("a").count(),id==="TR"||id==="SA"?2:1);

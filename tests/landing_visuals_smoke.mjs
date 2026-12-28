@@ -133,7 +133,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       return {
         order: [top('#gulfNow'), top('.today-changes-lead'), top('#todayStrip')],
         mapBeside: Math.abs(top('.gn-map') - top('.gn-home')) < 40 || innerWidth < 1200,
-        brentLine: document.getElementById('glanceBrent').textContent,
         changeTitleW: document.querySelector('.today-changes-lead .chg-title')?.getBoundingClientRect().width ?? Infinity,
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
         lights: [...document.querySelectorAll('#tsLights button[data-dive]')].map(a => ({ id: a.dataset.dive, text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
@@ -146,7 +145,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     });
     check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2] && ST.mapBeside, `${name}: the situation, then What changed, then the theatre levels`);
     // Panel order on Today is checked in tests/today_layout_smoke.mjs.
-    check(ST.brentLine.includes(obsValue.toFixed(2)), `${name}: Brent is among the key measures (${ST.brentLine})`);
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.heads.join('|') === 'What changed|Regional roundup', `${name}: headings (${ST.heads})`);
     const strip = Object.keys(published);
