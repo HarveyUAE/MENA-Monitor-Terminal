@@ -12,7 +12,7 @@
 
   const GATES = [
     {id:"hormuz", own:"strait", name:"Strait of Hormuz", short:"Hormuz", flow:"Strait of Hormuz", dark:"crossings", at:[56.25, 26.57], tag:[10, -52]},
-    {id:"babelmandeb", name:"Bab el-Mandeb", short:"Bab el-Mandeb", flow:"Bab el-Mandeb Strait", dark:"babCrossings", at:[43.33, 12.58], tag:[16, -26]},
+    {id:"babelmandeb", own:"bab", name:"Bab el-Mandeb", short:"Bab el-Mandeb", flow:"Bab el-Mandeb Strait", dark:"babCrossings", at:[43.33, 12.58], tag:[16, -26]},
     {id:"suez", name:"Suez Canal", short:"Suez", flow:"Suez Canal", at:[32.33, 30.0], tag:[12, -12]},
   ];
   const TONE = {closed:"bad", restricted:"bad", disrupted:"mid", recovering:"ok", open:"ok"};
@@ -21,7 +21,8 @@
     {id:"gulf", name:"the Gulf", re:/Arabian Gulf|Persian Gulf/i, at:[50.6, 27.6], gate:"hormuz"},
     {id:"strait", name:"the strait", re:/Strait of Hormuz/i, at:[54.4, 26.35], gate:"hormuz"},
     {id:"oman", name:"the Gulf of Oman", re:/Gulf of Oman/i, at:[60.3, 24.7], gate:"hormuz"},
-    {id:"redsea", name:"the Red Sea", re:/Red Sea|Bab|Mandeb/i, at:[40.6, 16.6], gate:"babelmandeb"},
+    {id:"bab", name:"the strait", re:/Bab|Mandeb/i, at:[43.33, 12.58], gate:"babelmandeb"},
+    {id:"redsea", name:"the Red Sea", re:/Red Sea/i, at:[40.6, 16.6], gate:"babelmandeb"},
     {id:"aden", name:"the Gulf of Aden", re:/Aden/i, at:[48.0, 12.9], gate:"babelmandeb"},
   ];
   const STATES = [
@@ -313,11 +314,11 @@
     if (on) put("gnDetail", `<h2 id="gnPick" tabindex="-1">${esc((g || s).name)}<button type="button" data-pick="">Close</button></h2><div class="gn-body">${g ? strait(g) : country(s)}</div>`);
     el.dataset.of = picked;
   }
-  let from = null, refocus = "";
+  let from = null, fromList = false, refocus = "";
   /** After closing, the keyboard goes back to the country or strait it came from, once that is drawn again. */
-  function returnFocus() { const el = refocus && document.querySelector(`#gulfNow button[data-pick="${refocus}"], #gulfNow .gt[data-pick="${refocus}"]`); if (el && !flying) { refocus = ""; el.focus({preventScroll:innerWidth >= 1200}); } }
+  function returnFocus() { const el = refocus && document.querySelector(`#gulfNow button[data-pick="${refocus}"], #gulfNow .gt[data-pick="${refocus}"]`); if (el && !flying) { refocus = ""; el.focus({preventScroll:innerWidth >= 1200 || !fromList}); } }
   function pick(id, opener) {
-    glance(""); still = true; if (id) { from = id; want("detail"); } picked = id === picked ? "" : id;
+    glance(""); still = true; if (id) { from = id; fromList = !!opener?.closest?.("#gnStates"); want("detail"); } picked = id === picked ? "" : id;
     render();
     if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) document.querySelector(".gn-stage").scrollIntoView({block:"start"}); }
     else if (opener) { refocus = from; returnFocus(); }
@@ -367,12 +368,18 @@
     const rows = source.today(400).map(r => ({r, e:full.get(r.eventId) || r})).filter(({r}) => HOME.has(r.origin || r.theatre) && Date.now() - Date.parse(r.newFactAt || r.last) < DAY);
     sorted = {minute, today:source.today, feed:data.feed, rows}; return rows;
   }
+  /** A later report in the same story that gives another number of dead than its headline. */
+  function laterToll(e) {
+    const count = window.MenaEvents?.toll, own = count?.(e.title); if (!own) return "";
+    const line = [...arr(e.timeline)].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)), at = line.findIndex(x => x.title === e.title), next = at < 0 ? null : line.slice(at + 1).filter(x => count(x.title)).at(-1);
+    return next && count(next.title) !== own ? `<span class="gn-tag" title="${esc(`${next.source}: ${next.title}`)}">Later report: ${count(next.title)} killed</span>` : "";
+  }
   function item({r, e, past}) {
     if (past) return `<li>${/^https?:/.test(past.url || "") ? `<a href="${esc(past.url)}" target="_blank" rel="noopener">${esc(past.title)}</a>` : esc(past.title)}<p class="gn-tags">${past.outlets > 1 ? `<span class="gn-tag">${past.outlets} outlets</span>` : ""}<time datetime="${esc(past.d)}">${day(past.d)}</time></p></li>`;
     const [word, tone, why] = trust(e), at = r.newFactAt || r.last, n = Number(e.severity), names = arr(e.sources), sev = n >= 3 ? window.MenaStoryCard?.severityLabel?.(n) : "";
     const grade = Object.keys(e.grades || {}).map(g => g[0]).filter(g => GRADES[g]).sort()[0];
     return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${esc(r.title)}</a>
-      <p class="gn-tags"><span class="gn-tag" title="${esc((why || "").replace("eligible ", ""))}"><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}</span><span class="gn-tag">${esc(e.tag || "Other")}</span>${sev ? `<span class="gn-tag">${esc(sev)}</span>` : ""}<small${grade ? ` title="Best source grade: ${grade}, ${GRADES[grade]}"` : ""}>${esc(names[0] || "")}${names.length > 1 ? ` +${names.length - 1}` : ""}</small><time datetime="${esc(at)}">${ago(at)}</time></p></li>`;
+      <p class="gn-tags"><span class="gn-tag" title="${esc((why || "").replace("eligible ", ""))}"><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}</span><span class="gn-tag">${esc(e.tag || "Other")}</span>${sev ? `<span class="gn-tag">${esc(sev)}</span>` : ""}${laterToll(e)}<small${grade ? ` title="Best source grade: ${grade}, ${GRADES[grade]}"` : ""}>${esc(names[0] || "")}${names.length > 1 ? ` +${names.length - 1}` : ""}</small><time datetime="${esc(at)}">${ago(at)}</time></p></li>`;
   }
   /** Fill the list of latest developments. Until the full wire is ready the headlines already on the page (index.html) stay,
       and for two hours after their own check if the wire cannot be read. */

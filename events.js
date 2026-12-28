@@ -388,11 +388,15 @@
     return selected.map(({event}) => event);
   }
 
+  /** The number of people a headline says were killed, or 0. */
+  function toll(title) {
+    const n = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?: \w+){0,2} killed\b/i.exec(title)?.[1].toLowerCase();
+    return !n ? 0 : Number(n) || ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].indexOf(n) + 2;
+  }
   /** Two headlines that tell the same story in much the same words. */
   function alike(a, b) {
     const x = headlineWords(a), y = headlineWords(b), shared = [...x].filter(word => y.has(word)).length;
-    const toll = title => /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?: \w+){0,2} killed\b/i.exec(title)?.[1].toLowerCase(), count = title => { const n = toll(title), i = ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].indexOf(n); return i < 0 ? n : String(i + 2); };
-    if (toll(a) && count(a) === count(b) && shared >= 3) return true;   // the same toll in the same place
+    if (toll(a) && toll(a) === toll(b) && shared >= 3) return true;   // the same toll in the same place
     return shared >= 4 && shared / Math.min(x.size, y.size) >= .6;
   }
   /** The main developments on Today: one row a story, without the shipping notices the map already counts. */
@@ -600,7 +604,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, alike, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, alike, toll, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

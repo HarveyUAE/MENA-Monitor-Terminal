@@ -130,7 +130,7 @@ html.term #mainc#mainc .gn #gnDetail h2 { font-size: var(--fs-lg); min-block-siz
 .gn-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; } .gn-cost :is(span, b, small) { display: block; } .gn-cost span { color: var(--mute); font-size: var(--fs-sm); }
 .gn [hidden] { display: none !important; }
 @media (min-width: 1200px) {
-  html.term #mainc#mainc .gn { grid-template-columns: minmax(0, 1fr) 400px; } .gn-top { grid-column: 1 / -1; } .gn-score { grid-column: 1; } .gn-right { grid-area: 2 / 2 / span 2; }
+  html.term #mainc#mainc .gn { grid-template-columns: minmax(0, 1fr) 400px; } .gn-top { grid-column: 1 / -1; } html.term #mainc#mainc .gn { grid-template-rows: auto auto 1fr; } .gn-score { align-self: start; } .gn-score { grid-column: 1; } .gn-right { grid-area: 2 / 2 / span 2; }
   /* The right column takes the height the map sets; long lists scroll inside it. */
   .gn-right { position: relative; } html.term #mainc#mainc#mainc .gn :is(.gn-news, .gn-detail) { flex: 1 1 200px; min-block-size: 200px; display: flex; flex-direction: column; } html.term #mainc#mainc#mainc .gn #gnChanges, .gn-body { flex: 1 1 0; min-block-size: 0; overflow-y: auto; } #gnChanges:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
 }

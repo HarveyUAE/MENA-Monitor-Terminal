@@ -116,6 +116,10 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
     ok(await phone.page.locator("#gnMap image").first().getAttribute("href") === `map/region-${scheme}-s.webp`, scheme + " phone: the map matches the colours");
     await phone.page.locator('#gnMap .gt[data-pick="hormuz"] .tag').tap(); await phone.page.waitForTimeout(400);
     ok(await phone.page.evaluate(() => document.querySelector("#gnMap").getBoundingClientRect().top < innerHeight / 2 && document.querySelector("#gnDetail").getBoundingClientRect().top < innerHeight), scheme + " phone: a tap opens the strait with the map still in view");
+    await phone.page.locator("#gnBack").tap(); await phone.page.waitForTimeout(700);
+    await phone.page.evaluate(() => { const el = document.querySelector('#gnMap .land[data-pick="SA"]'), b = el.getBoundingClientRect(); el.dispatchEvent(new MouseEvent("click", {bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2})); }); await phone.page.waitForTimeout(700);
+    await phone.page.locator("#gnBack").tap(); await phone.page.waitForTimeout(900);
+    ok(await phone.page.evaluate(() => { const r = document.querySelector("#gnMap").getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }), scheme + " phone: going back to the region keeps the map in view");
     await phone.page.screenshot({path: OUT + `gulf-phone-${scheme}.png`}); await phone.done(scheme + " phone");
   }
 }
