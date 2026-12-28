@@ -103,6 +103,17 @@ try {
     await mine.setViewportSize({width, height: 900});
     assert.equal(await mine.locator("#todayMkt td:visible").evaluateAll(cells => cells.filter(c => c.scrollWidth > c.clientWidth + 1 || c.offsetHeight > 64).length), 0, width + ": prices fit their cells");
   }
+  // Back within the seconds a direct link holds its place: the page stays where the reader left it, however it grows.
+  await mine.evaluate(() => scrollTo(0, 500));
+  await mine.evaluate(() => { location.hash = "#overview/changes"; });
+  await mine.waitForTimeout(400);
+  await mine.evaluate(() => history.back());
+  await mine.waitForFunction(() => location.hash === "#overview");
+  await mine.waitForTimeout(400);
+  const back = await mine.evaluate(() => scrollY);
+  await mine.evaluate(() => { document.querySelector("#mainc").style.paddingBlockEnd = "300px"; });
+  await mine.waitForTimeout(400);
+  assert.equal(await mine.evaluate(() => scrollY), back, "Back keeps its place");
   await mine.close();
 } finally {
   await browser.close();

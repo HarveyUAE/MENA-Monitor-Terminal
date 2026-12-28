@@ -1398,6 +1398,7 @@ function drawOpened(view){
 }
 let routedView;
 function route(){
+  letGo?.();   // no earlier link may move the page once the reader has gone elsewhere, Back included
   const dialog=activeModal();
   const v=curView();
   const position=terminalFlow.enter(location.hash,v,modalOrigins.get(dialog)?.element || document.activeElement);
@@ -1436,7 +1437,7 @@ function route(){
   if(!restored && !(v==="scenarios"&&document.activeElement?.dataset.caseKey) && location.hash&&!(routedView===v&&panelRoute())&&(v!=="situation"||routedView!==v)&&!(v==="wires"&&parts[1]==="story")){
     const detail=v==="overview"&&parts[1]==="changes"?$("todayChanges").closest("section"):v==="overview"&&["next","elsewhere","sanctions","brief"].includes(parts[1])?document.querySelector(`#todayMore [data-lower="${parts[1]}"]`):null;
     if(detail)holdAt(detail);
-    else{letGo();window.scrollTo(0,0)}
+    else window.scrollTo(0,0);
     const heading=detail?.querySelector("h2")||detail?.closest("section")?.querySelector("h2")||document.querySelector(`.view[data-view="${v}"] h1`);
     if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
   }else if(!restored&&v==="wires"&&parts[1]==="story"&&routedView&&routedView!==v)window.scrollTo(0,0);   // a story opened from another page: the list behind it starts at its top
@@ -4679,7 +4680,7 @@ function renderTodayStatus(){
 }
 const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).trimEnd()+"…":t};
 /* A direct link lands before the panels above it have filled. Stay on its target while they grow, until the reader moves. */
-let letGo=()=>{};
+var letGo=()=>{};
 function holdAt(el){
   letGo();
   const moves=["wheel","touchstart","pointerdown","keydown"],stay=()=>el.scrollIntoView({block:"start"}),watch=new ResizeObserver(stay);
