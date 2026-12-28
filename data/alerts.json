@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-28T09:31:00Z",
+ "generated": "2026-12-28T09:37:27Z",
  "alerts": [
+  {
+   "key": "1e4bc318b7",
+   "eventId": "1e4bc318b7",
+   "title": "Iran condemns US strikes on Cuba and calls it a 'military aggression'",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "No independent reporting",
+    "contestChecked": true,
+    "label": "Unverified claim · No independent reporting"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-28T08:26:45Z",
+   "updated": "2026-12-28T09:32:00Z",
+   "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5ptglgb7t22"
+  },
   {
    "key": "a3707b7e8d",
    "eventId": "a3707b7e8d",
@@ -370,38 +402,6 @@
    "url": "https://en.irna.ir/news/86361337/Direct-talks-with-US-meaningless-without-addressing-sanctions"
   },
   {
-   "key": "1e4bc318b7",
-   "eventId": "1e4bc318b7",
-   "title": "Iran strongly condemns US military aggression against Cuba",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T08:26:45Z",
-   "updated": "2026-12-28T08:30:39Z",
-   "url": "https://en.irna.ir/news/86361321/Iran-strongly-condemns-US-military-aggression-against-Cuba"
-  },
-  {
    "key": "cc5625317f",
    "eventId": "cc5625317f",
    "title": "Mideast Stocks: Most Gulf bourses gain on US-Iran hopes as Saudi shares slip",
@@ -531,38 +531,6 @@
    "first": "2026-12-28T07:40:55Z",
    "updated": "2026-12-28T07:40:55Z",
    "url": "https://gulfnews.com/world/mena/un-expert-urges-iran-to-protect-right-to-protest-on-uprising-anniversary-1.500797935"
-  },
-  {
-   "key": "6ca797fbec",
-   "eventId": "6ca797fbec",
-   "title": "Iran halves rail transit to keep trade moving",
-   "theatre": "iran",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T07:32:46Z",
-   "updated": "2026-12-28T07:32:46Z",
-   "url": "https://www.iranintl.com/en/202612286454"
   },
   {
    "key": "b733192888",
@@ -1001,6 +969,39 @@
    "first": "2026-12-27T19:11:12Z",
    "updated": "2026-12-27T19:11:12Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/"
+  },
+  {
+   "key": "4ffaf79baf",
+   "eventId": "57e323197b",
+   "title": "Israel risks new Hezbollah war after Abu Issa assassination",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T18:52:04Z",
+   "updated": "2026-12-27T18:52:04Z",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5"
   }
  ]
 }
