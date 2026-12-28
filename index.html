@@ -843,6 +843,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     </div>
   </header>
   <p class="note th-how"><b>Level</b> is how severe conditions are now, 1 to 5, and when that last changed. <b>Direction</b> is what the latest review found: worsening, improving or unchanging. The two can differ. A level that rose yesterday reads "Unchanging" if today's review found no further move.</p>
+  <div class="risk-controls" id="conflictFacets">
+    <label>Type <select class="btn" id="conflictType"><option value="">All types</option></select></label>
+    <label>Market exposure <select class="btn" id="conflictMarket"><option value="">All channels</option></select></label>
+    <label>Direction <select class="btn" id="conflictDirection"><option value="">All directions</option><option value="up">Worsening</option><option value="down">Improving</option><option value="steady">Unchanging</option><option value="unknown">No current review</option></select></label>
+    <button class="btn" id="conflictReset" type="button">Reset filters</button>
+    <span class="note" role="status" id="conflictCount"></span>
+  </div>
+  <details class="card" id="conflictCompare">
+    <summary style="cursor:pointer;padding:12px">Compare conflict reporting · last 6 hours vs previous 6</summary>
+    <div id="conflictPeriods" style="padding:0 12px 12px"></div>
+  </details>
   <div class="ths" id="thGrid"></div>
   <div class="desk-resources">
     <div class="card pad">
@@ -4492,10 +4503,69 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if
 /* ---------- static reference views ---------- */
 let watch=store.get("menaWatch",["hormuz","iran"]);
 let theatreScope="all";
+function fillConflictOptions(id,values){
+  for(const value of [...new Set(values.filter(Boolean))].sort())$(id).add(new Option(value,value));
+}
+fillConflictOptions("conflictType",T.map(row=>row[2]));
+fillConflictOptions("conflictMarket",Object.values(CHN).flat());
+function conflictMatch([id,,type]){
+  const review=lvl(id),market=$("conflictMarket").value,kind=$("conflictType").value;
+  const direction=$("conflictDirection").value;
+  const trend=review.basis==="structural"||!review.trend?"unknown":
+    ["up","down"].includes(review.trend)?review.trend:"steady";
+  return (!kind||type===kind)&&(!market||CHN[id]?.includes(market))&&(!direction||trend===direction);
+}
+$("conflictFacets").addEventListener("change",event=>{
+  if(event.target.id==="conflictDirection"&&theatreScope==="up")theatreScope="all";
+  renderTheatres();
+});
+$("conflictReset").addEventListener("click",()=>{
+  for(const select of $("conflictFacets").querySelectorAll("select"))select.value="";
+  theatreScope="all";
+  renderTheatres();
+});
+let conflictRows=[],conflictExpiry;
+function renderConflictPeriods(){
+  clearTimeout(conflictExpiry);
+  const box=$("conflictPeriods");
+  if(!$("conflictCompare").open)return;
+  const rows=conflictRows.slice();
+  const data=siteFeed?.conflictWindows,stamp=Date.parse(data?.asOf);
+  if(!rows.length){box.textContent="No matching theatres. Reset filters to see all.";return}
+  if(!Array.isArray(siteFeed?.events)||!data?.byTheatre||data.hours!==6||siteWireFailed||siteFeed.curatedOnly||siteFeed.coverage?.servedStale||
+    !stamp||stamp!==wireChecked(siteFeed)||stamp>Date.now()||Date.now()-stamp>3600000){
+    box.textContent="Comparison unavailable. A fresh, unrestricted wire edition is required.";return;
+  }
+  conflictExpiry=setTimeout(renderConflictPeriods,Math.max(1000,stamp+3600001-Date.now()));
+  const events=new Map(siteFeed.events.map(e=>[e.key,e]));
+  const pair=id=>data.byTheatre[id]||[[],[]];
+  const open=new Set(Array.from(box.querySelectorAll("details[open]"),el=>el.dataset.period));
+  const period=(keys,id)=>{
+    if(!keys.length)return "0";
+    const items=keys.map(key=>{
+      const e=events.get(key);
+      const href=e&&window.MenaStoryLinks?.storyHref(e.eventId||key);
+      const title=esc(e?.title||"Report unavailable");
+      return '<li>'+(href?'<a href="'+esc(href)+'">'+title+'</a>':title)+'</li>';
+    }).join("");
+    return '<details data-period="'+id+'"'+(open.has(id)?" open":"")+'><summary style="cursor:pointer;min-height:32px">'+keys.length+' '+(keys.length===1?"story":"stories")+'</summary><ul>'+items+'</ul></details>';
+  };
+  rows.sort(([a],[b])=>pair(b)[0].length-pair(a)[0].length);
+  const body=rows.map(([id,name])=>{
+    const [recent,prior]=pair(id);
+    return '<tr><th scope="row"><a href="#theatres/'+esc(id)+'">'+esc(name)+'</a></th><td>'+period(recent,id+"-now")+'</td><td>'+period(prior,id+"-prior")+'</td></tr>';
+  }).join("");
+  box.innerHTML='<p class="note">Through '+esc(new Date(stamp).toISOString().slice(0,16).replace("T"," "))+' UTC. '+(siteFeed.coverage?.providerDegraded?'Some sources are unavailable. ':'')+'Each retained conflict story counts once per window with a published report. A story can appear in both. Expand counts for coverage. Zero means no matching reports. Counts measure coverage, not incidents or risk.</p>'+
+    '<table class="t" style="width:100%;table-layout:fixed;overflow-wrap:anywhere"><thead><tr><th scope="col">Theatre</th><th scope="col">Latest 6h</th><th scope="col">Prior 6h</th></tr></thead><tbody>'+body+'</tbody></table>';
+}
+$("conflictCompare").addEventListener("toggle",renderConflictPeriods);
+document.addEventListener("mena:feed-updated",renderConflictPeriods);
+
 $("theatreFilters").addEventListener("click",event=>{
   const button=event.target.closest("[data-scope]");
   if(!button)return;
   theatreScope=button.dataset.scope;
+  if(theatreScope==="up")$("conflictDirection").value="";
   renderTheatres();
 });
 function nowCell(text){
@@ -4514,9 +4584,9 @@ function renderTheatres(){if(later("theatres",renderTheatres))return;
     button.setAttribute("aria-pressed",String(theatreScope===scope));
     button.dataset.label ||= button.textContent;
     // Without the assessments a zero would read as calm. The full list and the reader's own watchlist are always known.
-    button.textContent=button.dataset.label+((deskUnread===false&&!levelsEnded())||["all","watch"].includes(scope)?" ("+T.filter(([id])=>matches[scope](id)).length+")":"");
+    button.textContent=button.dataset.label+((deskUnread===false&&!levelsEnded())||["all","watch"].includes(scope)?" ("+T.filter(conflictMatch).filter(([id])=>matches[scope](id)).length+")":"");
   }
-  const rows=T.filter(([id])=>matches[theatreScope](id)).sort(([a],[b])=>
+  const rows=T.filter(conflictMatch).filter(([id])=>matches[theatreScope](id)).sort(([a],[b])=>
     (watch.includes(b)-watch.includes(a))||(lv(b)-lv(a)));
   const body=rows.map(([id,name,type,,summary])=>{
     const data=lvl(id);
@@ -4532,8 +4602,11 @@ function renderTheatres(){if(later("theatres",renderTheatres))return;
   }).join("");
   $("thGrid").innerHTML=`<div class="card scroll noclip" tabindex="0" role="region" aria-label="Theatres risk table">
     <table class="t thtab"><thead><tr><th scope="col">Theatre</th><th scope="col">Level</th><th scope="col">Direction</th><th scope="col">Latest assessment</th><th scope="col">Channels</th></tr></thead>
-    <tbody>${body||'<tr><td class="empty" colspan="5">No matching theatres. Select All to reset.</td></tr>'}</tbody></table></div>
+    <tbody>${body||'<tr><td class="empty" colspan="5">No matching theatres. Use Reset filters.</td></tr>'}</tbody></table></div>
     <div class="card" id="lvLog" hidden></div>`;
+  conflictRows=rows;
+  $("conflictCount").textContent=rows.length+" of "+T.length+" theatres";
+  renderConflictPeriods();
   renderLevelLog();
 }
 const C=[["UAE","GCC","Oil and gas exporter","AED pegged to USD (3.6725)",1,"ADIA, Mubadala, ADQ, ICD","Fujairah outlet eases Hormuz exposure; trade hub","https://www.centralbank.ae"],["Saudi Arabia","GCC","Largest crude exporter","SAR pegged to USD (3.75)",1,"PIF","Exports rerouted to Red Sea; Houthi strikes","https://www.sama.gov.sa"],["Qatar","GCC","Major LNG exporter","QAR pegged to USD (3.64)",1,"QIA","LNG trapped behind Hormuz; lead mediator","https://www.qcb.gov.qa"],["Kuwait","GCC","Oil exporter","KWD pegged to a basket",1,"KIA","Fully Hormuz-dependent","https://www.cbk.gov.kw"],["Oman","GCC","Oil and gas exporter","OMR pegged to USD",1,"Oman Investment Authority","Ports outside Hormuz; growing","https://cbo.gov.om"],["Bahrain","GCC","Small oil producer","BHD pegged to USD",1,"Mumtalakat","Public debt and oil revenue dependence","https://www.cbb.gov.bh"],["Iran","Gulf","Oil and gas, sanctioned","Multiple rates; parallel discount",0,"NDFI","War, US blockade, austerity","https://www.cbi.ir"],["Iraq","Gulf","Oil exporter","IQD managed peg",0,"None major","Basra exports via Hormuz","https://cbi.iq"],["Egypt","North Africa","Net energy importer","EGP floating since Mar 2024",0,"TSFE","Exchange rate and Suez Canal receipts","https://www.cbe.org.eg"],["Libya","North Africa","Oil exporter","LYD pegged (SDR-linked)",1,"LIA","Split governments; windfall","https://cbl.gov.ly"],["Algeria","North Africa","Gas exporter to Europe","DZD managed; parallel gap",0,"None major","European gas demand; Sahel","https://www.bank-of-algeria.dz"],["Morocco","North Africa","Energy importer","MAD basket peg, band",1,"Ithmar Capital","Import bill; phosphates","https://www.bkam.ma"],["Tunisia","North Africa","Energy importer","TND managed float",0,"None major","Debt without IMF deal","https://www.bct.gov.tn"],["Israel","Levant","Gas exporter","ILS free float",0,"None major","Multi-front war; gas shut-ins","https://www.boi.org.il"],["Jordan","Levant","Energy importer","JOD pegged to USD (0.709)",1,"None major","IMF programme; spillover","https://www.cbj.gov.jo"],["Lebanon","Levant","Energy importer","LBP after 2019 collapse",0,"None","War damage, banking crisis","https://www.bdl.gov.lb"],["Turkey","Levant","Energy importer; transit hub","TRY managed float; high inflation",0,"TWF","Mediator role; lira & reserves under pressure","https://www.tcmb.gov.tr"],["Syria","Levant","Energy importer","SYP; sanctions easing",0,"None","Transition, reconstruction","https://cb.gov.sy"],["Yemen","Gulf","Exports halted","Split currency",0,"None","Houthi–Saudi hostilities","https://cby-ye.com"],["Sudan","Horn","Gold, oil transit","SDG collapsing",0,"None","SAF–RSF war; Red Sea ports","https://cbos.gov.sd"]];
