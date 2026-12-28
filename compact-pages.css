@@ -70,8 +70,6 @@
   html.term[data-density="compact"] .sv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* Today with the theatre panel docked: the set buttons no longer cover the panel title */
-  html.term.theatre-open #mainc#mainc #todayScen .today-section-head .more { display: none; }
-  html.term.theatre-open #mainc#mainc #todayScen .sc-sets { inset-inline-end: 8px; }
 }
 
 /* Phones: folds and short lists (phone-folds.js), then rows that waste a line */

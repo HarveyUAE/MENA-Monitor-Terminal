@@ -88,9 +88,7 @@
   window.startMenaSituation = ({desk, preferPublishedNews, getSiteJson, publishedWire=()=>null}) => {
     const $scope = byId("sitScope"), $window = byId("sitWindow"), $list = byId("sitList");
     const $check = byId("sitCheck");
-    const $riskCheck = byId("riskCheck"), $watchWindow = byId("watchWindow"), $watchScopes = byId("watchScopes");
-    let watchScope = "all";
-    const followingActive = () => location.hash.split("/")[0]==="#following" && location.hash!=="#following/saved";
+        const followingActive = () => location.hash.split("/")[0]==="#following" && location.hash!=="#following/saved";
     const homeActive = () => document.querySelector('.view[data-view="overview"]:not([hidden])');
     const target = document.querySelector('meta[name="situation-endpoint"]')?.content;
     let snapshot, assessments={}, nextLoad, loading, lastAttempt = 0, loadFailed = false, selected, atDone = "";
@@ -237,12 +235,6 @@
         `${limited?"Limited coverage: "+reasons.join(", "):"Coverage checked"} · ${healthy.length}/${relevant.length} feeds · ${date(snapshot.checkedAt)}` :
         loadFailed ? "Coverage unavailable" : "Checking coverage…"};
     }
-    function showCoverage(element, {limited, down, sanctions}) {
-      element.dataset.level = limited ? "limited" : "normal";
-      element.textContent = [down ? "Developments unavailable" : "",sanctions].filter(Boolean).join(" · ");
-      const wrap = element.parentElement;
-      if (wrap?.classList.contains("watch-feed-meta")) wrap.hidden = !element.textContent;
-    }
     function renderHormuz() {
       const panel = byId("riskHormuz");
       if (!panel) return;
@@ -262,57 +254,7 @@
         </details>
         <p><a href="#theatres/hormuz">Read the Hormuz outlook</a></p>` : '<p class="mute">The automated corridor assessment is unavailable.</p>');
     }
-    function renderHome() {
-      if (!homeActive()) return;
-      const riskEventsEl = byId("riskEvents");
-      const health = coverage(watchScope);
-      if (!riskEventsEl) return;
-      if (byId("riskCoverage")) showCoverage(byId("riskCoverage"), health);
-      if ($riskCheck) {
-        $riskCheck.disabled = Boolean(loading);
-        $riskCheck.textContent = loading ? "Refreshing…" : "Refresh";
-      }
-      const range = $watchWindow.value;
-      if (byId("watchSituation")) byId("watchSituation").href = hashFor(watchScope, range);
-      const strength = {official:3, corroborated:2, multiple:1, single:0};
-      const recent = filtered({scope:watchScope, window:range})
-        .sort((a,b) => Date.parse(b.materialReportAt || b.latestReportAt) - Date.parse(a.materialReportAt || a.latestReportAt));
-      // Keep the highest-quality recent record in each scope on the first screen.
-      const priority = new Map();
-      for (const event of recent) {
-        const existing = priority.get(event.scope);
-        if (!existing || (strength[event.status] ?? 0) > (strength[existing.status] ?? 0)) priority.set(event.scope, event);
-      }
-      const events = [...new Set([...priority.values(), ...recent])].slice(0,7);
-      rendering(riskEventsEl, events.length ? `<ul class="watch-event-list">${events.map(ev => {
-        const lead = primary(ev);
-        return `<li><a href="${window.MenaBriefings.situationHref(ev.id)}" data-watch-event="${esc(ev.id)}" class="watch-event">
-          <span class="watch-event-title">${sourceTitle(lead || ev)}</span>
-          <span class="watch-event-meta">${evidenceLabel[ev.status] ? `<span class="watch-evidence" data-evidence="${esc(ev.status)}">${esc(evidenceLabel[ev.status])}</span>` : ""}<span>${esc(lead?.publisher || scopeNames[ev.scope])}</span>
-          <time>${esc(date(ev.publishedAt,ev.precision))}</time></span></a></li>`;
-      }).join("")}</ul>` : `<p class="empty">${snapshot ? health.limited ? "No matching developments in the available coverage." : "No developments found in the selected window." : loadFailed ? "Developments could not be loaded." : "Loading developments…"}</p>`);
-    }
-    const watchHash = () => {
-      const [view, scope] = location.hash.slice(1).split("/");
-      return view === "overview" && Object.hasOwn(scopeNames,scope) ? scope : "all";
-    };
-    function setWatchScope(scope) {
-      watchScope = scope;
-      $watchScopes.querySelectorAll("[data-watch-scope]").forEach(control=>control.setAttribute("aria-pressed",String(control.dataset.watchScope===scope)));
-    }
-    function syncScopeFromHash() {
-      if (location.hash.split("/")[0] !== "#overview" || location.hash.split("/")[1] === "live-tv") return false;
-      const scope = watchHash();
-      if (scope === watchScope) return false;
-      setWatchScope(scope);
-      return true;
-    }
-    function filterWatch(recenter) {
-      renderHome();
-      document.dispatchEvent(new CustomEvent("mena:watch-filter",{detail:{scope:watchScope,window:$watchWindow.value,recenter}}));
-    }
     function render() {
-      renderHome();
       const state = locationState();
       if (!state.active) return;
       $scope.value=state.scope;
@@ -431,7 +373,6 @@
       render();
     }
     function enter() {
-      const scopeChanged = syncScopeFromHash();
       const situationActive = locationState().active;
       if (!situationActive && !homeActive() && !followingActive()) {
         clearInterval(nextLoad);
@@ -440,7 +381,6 @@
       }
       render();
       renderHormuz();
-      if (scopeChanged) filterWatch(true);
       if (!snapshot || Date.now()-lastAttempt>300000) refresh();
       if (!nextLoad) nextLoad=setInterval(()=>{if (!document.hidden) refresh();},300000);
     }
@@ -457,20 +397,6 @@
       title.scrollIntoView({block:"center"});
     });
     $check.addEventListener("click",refresh);
-    $riskCheck?.addEventListener("click",()=>{
-      refresh();
-      byId("mapRefresh")?.click();
-      document.querySelector("#wireStatus [data-check-wire]")?.click();
-    });
-    $watchWindow.addEventListener("change",()=>filterWatch(false));
-    $watchScopes.addEventListener("click",event=>{
-      const button = event.target.closest("[data-watch-scope]");
-      if (!button || button.dataset.watchScope === watchScope) return;
-      setWatchScope(button.dataset.watchScope);
-      if (location.hash.split("/")[0] === "#overview" || !location.hash)
-        window.MenaTerminalFlow.replaceCurrent(watchScope === "all" ? "#overview" : "#overview/" + watchScope);
-      filterWatch(true);
-    });
     document.addEventListener("mena:desk-updated",renderHormuz);
     document.addEventListener("mena:feed-updated",()=>{if(locationState().active)render()});
     document.addEventListener("mena:implications-ready",()=>{if (locationState().active) render();});
@@ -492,8 +418,6 @@
       if (!document.hidden && (locationState().active || homeActive() || followingActive()) && Date.now()-lastAttempt>=300000) refresh();
     });
     enter();
-    // map.js loads after this file; replay a restored scope once its listener exists.
-    if (watchScope !== "all") document.addEventListener("DOMContentLoaded",()=>filterWatch(true),{once:true});
     return {
       load:()=>!snapshot || Date.now()-lastAttempt>300000 ? refresh() : loading || Promise.resolve(),
       byId:(id,curatedOnly)=>!curatedOnly || snapshot?.curatedOnly ?

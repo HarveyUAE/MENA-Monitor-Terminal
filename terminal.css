@@ -262,9 +262,7 @@ html.wide-view .inner { max-width: 2240px; }
   margin-bottom: var(--desk-gap);
 }
 .watch-grid .monitor-wire { max-height: 23rem; }
-.watch-map, .monitor-wire { min-height: 0; }
-.watch-map .map-bar { gap: 4px 8px; }
-.watch-map .map-stage { border-radius: 0 0 2px 2px; }
+.monitor-wire { min-height: 0; }
 .monitor-wire { display: flex; flex-direction: column; }
 .monitor-wire .watch-panel-head { min-height: 40px; gap: 4px 8px; flex-wrap: wrap; }
 .wire-modes { display: flex; gap: 4px; margin-inline-start: auto; }
@@ -329,12 +327,6 @@ html.wide-view .inner { max-width: 2240px; }
 #ev7 li { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: var(--sp-1, 4px) var(--desk-inset); }
 #ev7 .meta { gap: 4px 6px; }
 #ev7 .meta .mute { display: none; }
-#scMini .scm { margin-bottom: 8px; }
-#scMini .scm:last-child { margin-bottom: 0; }
-#scMini .pbar { height: 22px; }
-#scMini .plegend { margin-top: 6px; gap: 4px; }
-#scMini .plegend > div { grid-template-columns: 12px minmax(0, 1fr) auto; }
-#scMini .plegend .conf, #scMini .scenario-review { display: none; }
 #signals .sig { padding: var(--sp-1, 4px) var(--desk-inset); }
 #signals .sig > span:last-child, .corridor-list li p {
   display: -webkit-box;
@@ -482,9 +474,6 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 .today-hero { grid-template-areas: "lead more"; grid-template-rows: auto; align-items: start; }
 .today-hero > .card, .today-utility > .card { margin: 0; min-width: 0; }
 .today-briefing { grid-area: lead; }
-.today-map { grid-area: map; display: flex; flex-direction: column; }
-.today-map .watch-map, .today-map .mapview { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-.today-map .map-stage { flex: 1 1 auto; }
 .today-brief-more { grid-area: more; }
 .today-section-head {
   display: flex;
@@ -525,38 +514,9 @@ html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; lett
 .today-context-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-block-end: 2px; }
 .today-story .follow-button { margin-block-start: 8px; }
 .today-briefing .empty { padding: var(--sp-3, 12px) var(--desk-inset); }
-.today-map { --watch-map-height: clamp(270px, 33vw, 350px); }
 /* Reserved space for Today's async blocks, so loading placeholders do not shift the page when data arrives (CLS). */
-#overviewMapMount:empty { min-block-size: calc(var(--watch-map-height) + 65px); }
 .today-utility { min-block-size: 222px; }
-.today-map .watch-map .map-bar {
-  gap: 4px 8px;
-  padding: var(--sp-1, 4px) var(--desk-inset);
-  min-height: var(--panel-head-h, 36px);
-}
-.today-map .watch-map .map-open-full {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: max(32px, var(--target-size));
-  padding-inline: var(--sp-3, 12px);
-  line-height: 1.2;
-}
-.today-map .watch-map .map-stage { border-radius: 0; }
-.today-map .watch-map :is(.map-search, #mapLegendToggle, #mapRetry) { display: none; }
 /* Layers stays on the Today card so a reader can switch on risk, shipping or military layers without leaving the page. */
-.today-map .watch-map #mapLayerToggle { display: inline-flex; min-block-size: max(32px, var(--target-size)); }
-.today-map-filter {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  padding: 6px 8px;
-  border-top: 1px solid var(--line);
-}
-.today-map-filter > span { flex: 0 0 100%; color: var(--mute); }
-.today-map-filter #watchWindow { flex: none; margin-inline-start: auto; padding-inline: 6px; }
-.today-map-filter .watch-scopes { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 4px; min-width: 0; }
-.today-map-filter [aria-pressed="true"] { border-color: var(--data); color: var(--data); background: color-mix(in srgb, var(--data) 10%, var(--panel)); }
 .today-trigger { border-top: 1px solid var(--line); padding: var(--sp-2, 8px) var(--desk-inset); }
 .today-trigger h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 .today-trigger p { margin: 4px 0 0; }
@@ -614,11 +574,7 @@ li.ts-stale { align-self: center; }
 .wep.pp-word { color: var(--ink); font-size: var(--fs-md,14px); font-weight: var(--fw-bold, 600); }
 .pp-pct { color: var(--mute); font-size: var(--fs-sm,12px); font-weight: 400; font-variant-numeric: tabular-nums; }
 .band-move { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border: 1px solid var(--data); color: var(--data); border-radius: var(--radius,8px); font-size: var(--fs-sm,12px); font-weight: 600; white-space: nowrap; }
-#scMini .plegend b { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 6px; text-align: right; }
-@media (max-width: 839px) { #scMini .plegend b { max-width: 11rem; } }
-.scm-change { margin: 6px 0 0; font-size: var(--fs-sm,12px); color: var(--mute); }
-.scm-change ul { margin: 2px 0 0; padding-left: 16px; }
-.scm-change b { color: var(--ink); font-weight: 600; }
+
 @media (max-width: 839px) {
   .today-strip { gap: 2px 12px; }
   .ts-lights { gap: 0 12px; min-block-size: var(--target-size, 24px); }
@@ -673,9 +629,6 @@ li.ts-stale { align-self: center; }
   .today-hero, .today-utility, .today-grid { grid-template-columns: minmax(0, 1fr); gap: var(--desk-gap); }
   .today-hero { grid-template-areas: "lead" "more"; grid-template-rows: auto; }
   .today-head > div { display: grid; min-block-size: 48px; }
-  .today-map { --watch-map-height: clamp(175px, 58vw, 260px); }
-  .today-map-filter .watch-scopes { flex-basis: 220px; }
-  .today-map-filter #watchWindow { align-self: start; }
   .today-utility { min-block-size: 0; }
   .today-utility > .card { min-block-size: 240px; }
   .today-desk > summary > span { display: none; }
@@ -749,9 +702,6 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 
 /* ---------- Today visuals: intro, trust line, risk-level strip, market tiles, scenario drift, map key ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.today-about { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0; color: var(--mute); max-inline-size: none; }
-.today-cta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
-.today-cta .more { display: inline-flex; align-items: center; min-block-size: max(32px, var(--target-size)); }
 .today-status.today-trust { margin: 0 0 0 auto; padding: 0; border: 0; background: none; align-items: center; min-block-size: 28px; }
 .mk-strip { list-style: none; margin: 0; padding: var(--sp-1) var(--desk-inset) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--sp-4); min-block-size: 284px; align-content: start; }
 .mk-strip > li { min-width: 0; }
@@ -767,12 +717,6 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 .mk-tile .mk-basis { color: var(--mute); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .mk-strip .empty { grid-column: 1 / -1; padding: 8px 0; color: var(--mute); }
 .mk-note { margin: 0; padding: var(--sp-1) var(--desk-inset) var(--sp-2); color: var(--mute); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }
-.today-scen .pad { padding: var(--sp-2) var(--desk-inset); }
-.map-key { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0; padding: 0; list-style: none; color: var(--mute); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }
-.map-key li { display: inline-flex; align-items: center; gap: 4px; }
-.map-key i { flex: none; inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); }
-.map-key i.ln { block-size: 3px; border-radius: 2px; }
-.map-key i.fl { border-radius: 2px; opacity: .7; }
 @media (max-width: 1023px) {
   .mk-strip { min-block-size: 0; }
 }
@@ -780,11 +724,9 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   .mk-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-3); }
   .mk-strip { min-block-size: 440px; }
   .today-status.today-trust { margin: 0; }
-  .today-cta .btn { min-block-size: var(--target-size); }
 }
 /* Narrow screens: keep the lead and the map on the first screen. The intro line and the long link return at tablet width. */
 @media (max-width: 839px) {
-  .today-about { display: none; }
   .today-status.today-trust { flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; min-block-size: 24px; scrollbar-width: none; }
 }
 /* Alerts: the "When" select is as wide as its longest option, so the Value input no longer sits under it. */
@@ -815,19 +757,6 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ts-box { position: fixed; inset: auto 12px 12px auto; z-index: 60; }
 
 /* The Gulf in 60 seconds. */
-.today-g60 { padding-block-end: 6px; }
-.g60 { list-style: none; margin: 0; padding: 0 var(--desk-inset); }
-.g60 .g60-dev { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-items: start; padding: 8px 0; border-block-start: 1px solid var(--line); }
-.g60 .g60-dev:first-child { border-block-start: 0; }
-.g60 .empty { color: var(--mute); }
-.g60 a { color: var(--ink); font-weight: 600; text-decoration: none; }
-.g60 a:hover { text-decoration: underline; text-underline-offset: .14em; }
-.g60-k { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; color: var(--mute); font-weight: 600; font-size: var(--label-size, .6875rem); text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); }
-.g60-m { display: flex; flex-wrap: wrap; gap: 2px 8px; color: var(--mute); font-size: var(--fs-sm,12px); }
-.g60-m .ev-chip { display: inline; white-space: normal; }
-.g60-m .ev-chip::before { display: inline-block; margin-inline-end: 4px; }
-.g60 .s { margin: 0; font-size: var(--fs-sm,12px); }
-.g60-asof { margin-inline-start: auto; color: var(--mute); font-size: var(--fs-sm,12px); }
 
 /* Named theatre strip: level word, direction, days at level and the driver. */
 .ts-lights { align-items: stretch; gap: 6px 20px; }
@@ -859,8 +788,6 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ev-chip.ev-attributed { color: var(--amber, #8a5a00); }
 .ev-chip.ev-attributed::before { background: transparent; border: 1.5px solid currentColor; opacity: 1; }
 .age-badge { display: inline-block; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--amber, #b7791f) 16%, transparent); color: light-dark(#6f4700, var(--amber)); font-weight: 600; font-size: var(--fs-xs,11px); }
-.today-map-row { margin-block-end: var(--desk-gap); }
-.today-map-row .today-map { max-inline-size: none; --watch-map-height: clamp(280px, 30vw, 420px); }
 /* Research: the title, then one small line of date, outlet, label and topic */
 #rfeed > .res-line { padding: 4px var(--desk-inset); }
 #rfeed > .res-line .t { text-align: start; }
@@ -879,27 +806,18 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 /* First view: the three developments beside a compact map; selecting one highlights where it is. */
 .today-first { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--desk-gap); align-items: start; margin-block-end: var(--desk-gap); }
 .today-first > .card { margin: 0; min-width: 0; }
-.today-first .today-map { grid-area: auto; --watch-map-height: clamp(240px, 24vw, 340px); }
-@media (max-width: 839px) { .today-first { grid-template-columns: 1fr; } .today-first .today-map { --watch-map-height: 220px; } }
+@media (max-width: 839px) { .today-first { grid-template-columns: 1fr; }  }
 /* One screen on wide displays: the developments, the map and What changed sit side by side, so the risk lights and Brent
    come straight after them. Narrower screens keep What changed full width under the first row. */
 .today-first > .today-changes-lead { grid-column: 1 / -1; }
 @media (min-width: 1200px) {
   .today-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .95fr); }
   .today-first > .today-changes-lead { grid-column: auto; align-self: stretch; display: flex; flex-direction: column; }
-  .today-first .today-map { --watch-map-height: clamp(260px, 21vw, 330px); }
   .today-first .today-changes-lead .today-mount { flex: 1 1 auto; max-block-size: 480px; overflow-y: auto; overscroll-behavior: contain; }
 }
-.g60-hint { margin: 0; padding: 0 var(--desk-inset) 4px; color: var(--mute); font-size: var(--fs-sm,12px); }
-.g60-head { margin: 0; min-width: 0; font-size: var(--fs-lg,16px); line-height: 1.35; overflow-wrap: anywhere; }
-.g60-lv { display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 4px; font-size: var(--fs-sm,12px); font-weight: 600; margin-inline-end: 6px; vertical-align: 1px; }
-.g60-chg { display: inline-block; margin-inline-end: 6px; font-size: var(--label-size, 11px); font-weight: 600; text-transform: uppercase; letter-spacing: var(--label-tracking, .06em); color: var(--mute); }
 .g60-chg-new, .g60-chg-escalated { color: var(--bad); }
 .g60-chg-confirmed { color: var(--ink); }
 .g60-chg-eased { color: var(--good); }
-.g60 .g60-dev.is-selected { box-shadow: inset 3px 0 0 var(--data); padding-inline-start: 8px; }
-.g60-pin { justify-self: start; font: inherit; font-size: var(--fs-sm,12px); color: var(--data); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; cursor: pointer; min-block-size: 32px; }
-.g60-pin[aria-pressed="true"] { border-color: var(--data); background: color-mix(in srgb, var(--data) 12%, transparent); }
 .today-questions { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-block-end: var(--desk-gap); }
 .today-questions a { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-sm,12px); background: var(--panel); }
 .today-questions a:hover, .today-questions a:focus-visible { border-color: var(--data); color: var(--data); }
@@ -909,7 +827,6 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 
 /* Where it happened and how it reaches the Gulf are shown apart. */
 .gulf-effect { display: inline-flex; align-items: center; font-size: var(--fs-sm,12px); color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
-.g60-k .gulf-effect { text-transform: none; letter-spacing: normal; }
 .impl-verdict { margin: 0 0 8px; }
 .impl-verdict[data-change="none"] strong { color: var(--good, #2f6b45); }
 .impl-table-wrap { overflow-x: auto; margin: 0 0 12px; }
@@ -1018,9 +935,7 @@ details.opara:not([open]) { padding-block: 6px; }
 /* Today, below the briefing: scenarios with their book impact, what to act on, and chokepoint and country risk.
    These were behind "More panels"; they sit on the page now, kept short. */
 .today-desk[hidden] { display: none !important; }
-.today-scen, .today-pair { margin: 0; }
-.today-scen-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 8px 24px; }
-#scMini.today-scen-body .scm { margin: 0; }
+.today-pair { margin: 0; }
 .today-impact { padding: 0 var(--desk-inset) var(--sp-2, 8px); }
 .today-impact table.impact { font-size: var(--fs-sm,12px); }
 .today-impact table.impact :is(th, td) { padding: 4px 8px; vertical-align: top; line-height: 1.35; }

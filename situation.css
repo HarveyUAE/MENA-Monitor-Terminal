@@ -38,13 +38,12 @@
   .sit-row{min-height:52px}
 }
 
-
 .watch-grid{display:grid;gap:var(--desk-gap,8px);margin-bottom:var(--desk-gap,8px)}
 .watch-grid:has(>:nth-child(2)){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 .watch-grid{--watch-map-height:clamp(330px,43vh,435px)}
 .watch-panel-head{display:flex;align-items:center;gap:6px 8px;min-height:35px;justify-content:space-between;padding:4px 8px;border-bottom:1px solid var(--line);background:var(--panel2)}
 .watch-panel-head h2{font-size:14px;line-height:1.2}
-.watch-panel-head a,.map-open-full{font-size:12px;font-weight:600;white-space:nowrap}
+.watch-panel-head a {font-size:12px;font-weight:600;white-space:nowrap}
 .watch-feed-meta{padding:4px 8px;min-height:36px;border-bottom:1px solid var(--line)}
 .watch-feed-meta select{max-width:76px}
 #riskCoverage{font-size:12px;line-height:1.2;color:var(--mute)}

@@ -1,30 +1,20 @@
 /* Briefing and public sources */
 .public-sources-link {color:var(--data);font-weight:500;text-decoration:none}
 .public-sources-link:hover,.os-grid a:hover{text-decoration:underline}
-html.term .today-section-head h2,html.term #g60Title,html.term .today-map .map-bar h2{font:600 14px/1.35 var(--font-reading);letter-spacing:normal;text-transform:none}
-html.term .today-first .g60-k {font-weight:500;color:var(--mute)}
-html.term #mainc .today-first .g60-head a.g60-t {font:600 16px/1.35 var(--font-reading)}
-html.term .g60-dev .g60-m {font-size:12px;line-height:1.35}
-html.term .g60-dev .briefing-link {font:400 12px/1.35 var(--font-reading);color:var(--mute);margin:0}
+html.term .today-section-head h2 {font:600 14px/1.35 var(--font-reading);letter-spacing:normal;text-transform:none}
 .briefing-link a {color:var(--data);text-decoration:none}
 .briefing-link a:hover {text-decoration:underline}
 @media(min-width:840px){
  html.term .today-first, html.term[data-focus] .today-first {grid-template-columns:minmax(360px,1fr) minmax(0,1.25fr)}
- html.term .today-first .today-map {grid-area:1/2}
- html.term .today-first .today-g60 {grid-area:1/1}
 }
 @media(min-width:1200px){
  html.term .today-first {grid-template-columns:minmax(365px,1.1fr) minmax(380px,1.16fr) minmax(318px,.88fr)}
 }
 @media(max-width:839px){
  html.term .today-head time {font-size:12px}
- html.term .today-head .today-cta {gap:8px}
- html.term #g60List[aria-busy]{min-block-size:460px}
  .public-sources-link {font-size:12px}
 }
-@media(max-width:375px){
- html.term .today-head .today-cta .btn{padding-inline:6px}
-}
+
 .os-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,26%);gap:var(--desk-gap,8px);align-items:start}
 .os-grid>* {min-width:0}
 .os-feed,.os-side {font:400 14px/1.35 var(--font-reading)}
@@ -73,7 +63,6 @@ html.term .os-side h2 {font:600 16px/1.35 var(--font-reading);margin:12px 16px 4
 }
 @media(max-width:375px){
  html.term .today-head time {font-size:11px}
- html.term .today-head .today-cta .public-sources-link {font-size:12px}
 }
 .portwatch {padding:12px 12px;font:400 14px/1.35 var(--font-reading);overflow-wrap:anywhere}
 .pw-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
@@ -198,42 +187,15 @@ html.term #cmpCard .ch,html.term #cmpCard .tools {flex-wrap:wrap;gap:6px}
 }
 
 /* Give the top-ranked development a distinct reading level. */
-html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {
-  font-size:var(--fs-2xl,24px);
-  line-height:var(--lh-tight,1.2);
-  letter-spacing:-.015em;
-}
-html.term .today-first .g60-dev:first-child .g60-k {color:var(--data)}
-html.term .today-first .g60-dev .briefing-link a {font-size:12px;font-weight:500}
 
 /* Keep location, severity and map action clear of the headline at any text size. */
-html.term .today-first .g60-dev {
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;
-  row-gap:4px;
-  padding-block:8px;
-}
-html.term .g60-dev > * {grid-column:1/-1}
-html.term .g60-dev .g60-k {grid-area:1/1;padding:0;align-items:center}
-html.term .g60-dev .g60-lv {margin:0}
-html.term .g60-dev .g60-pin {position:static;grid-area:1/2}
-html.term .g60-dev .g60-chg-ongoing {display:none}
-html.term .g60-dev .gulf-update {margin:0}
-html.term #gulf60 .today-section-head {justify-content:start;gap:12px}
-html.term #gulf60 .more {order:1;color:var(--data);font:500 12px/1.35 var(--font-reading);text-decoration:none}
-html.term #gulf60 .more:hover {text-decoration:underline}
 html.term .today-hero:has(.today-brief-more[hidden]) {grid-template-columns:1fr;grid-template-areas:"lead"}
 html.term .today-hero .today-story h3 {text-wrap:pretty}
 html.term #todayStrip #tsLights:not(:has(.ts-th)) {flex:1 1 auto}
 html.term #todayStrip .ts-method {font-size:12px}
 @media(min-width:840px) {
-  html.term .today-first #g60List {scrollbar-width:thin}
   html.term .today-hero,html.term .today-utility {align-items:stretch}
   html.term .today-first .chg-row .chg-title {line-height:1.35}
-}
-@media(max-width:839px) {
-  html.term #gulf60 .today-section-head {gap:6px}
-  html.term .today-first .g60-dev .g60-pin {min-height:40px}
 }
 
 /* Today — compact instruments and section hierarchy */
@@ -243,22 +205,12 @@ html.term [data-view="overview"] {--signal:light-dark(#904b00,#ffb65c)}
 #jumpChanges {display:none}
 .today-changes-lead {scroll-margin-top:calc(var(--terminal-height) + 8px)}
 html.term .today-head h1 {font-size:var(--fs-xl,20px);letter-spacing:-.02em;text-transform:none}
-html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {
+html.term .today-first :is(#todayChangesTitle,.map-bar h2) {
   display:inline-flex;align-items:center;gap:8px;
   font:600 var(--fs-md,14px)/1.35 var(--font-reading);letter-spacing:normal;text-transform:none
 }
 .panel-symbol {color:var(--data);flex:none}
-#g60Title .panel-symbol {color:var(--signal)}
-html.term .today-first .today-g60 {border-top:2px solid var(--signal)}
-html.term .today-first .today-g60 .today-section-head {background:color-mix(in srgb,var(--signal) 5%,var(--panel))}
-html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {font-size:var(--fs-2xl,24px);line-height:var(--lh-tight,1.2);letter-spacing:-.02em}
-@media(max-width:839px){
-  html.term #mainc .today-first .g60-dev:first-child .g60-head a.g60-t {font-size:var(--fs-xl,20px)}
-}
-html.term .today-first .g60-head {text-wrap:pretty}
-html.term .today-first .g60-dev .g60-k {font:600 12px/1.35 var(--font-reading);color:var(--mute)}
-html.term .today-first .g60-dev:first-child .g60-k {color:var(--signal)}
-html.term .today-first .g60-dev .g60-lv {font:600 12px var(--font-data);width:21px}
+
 html.term #mainc .today-briefing .today-story-lead h3 {font-size:var(--fs-2xl,24px);line-height:var(--lh-tight,1.2)}
 @media(max-width:839px){
   html.term #mainc .today-briefing .today-story-lead h3 {font-size:var(--fs-xl,20px)}
@@ -270,8 +222,6 @@ html.term .today-first .today-actions .btn {font:500 12px var(--font-reading);ba
 html.term .today-first .today-actions [data-chg-action="reviewed"] {color:var(--data);margin-left:auto}
 html.term .today-first .today-actions .btn:hover {background:var(--panel);border-color:var(--line)}
 html.term .today-first .chg-actions {width:100%}
-html.term .today-first .today-map .map-open-full {background:none;border-color:var(--line);color:var(--data)}
-html.term .today-first .today-map .map-open-full:hover {background:var(--panel)}
 #regionalTape:not([hidden]) {scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #regionalTape .ts-brent {min-inline-size:0;align-items:stretch;flex:1.1 0 195px}
 #regionalTape button {
@@ -306,16 +256,11 @@ html.term .today-first .today-map .map-open-full:hover {background:var(--panel)}
   .desk-clocks {display:none}
 }
 @media(max-width:839px){
-  html.term .today-head .today-cta .public-sources-link {display:none}
-  html.term .today-first :is(#g60Title,#todayChangesTitle,.map-bar h2) {font-size:12px;gap:4px}
+  html.term .today-first :is(#todayChangesTitle,.map-bar h2) {font-size:12px;gap:4px}
   #regionalTape button {padding:4px 8px;min-width:160px}
   #regionalTape .ts-brent {flex-basis:155px}
   #regionalTape button b {font-size:14px}
   #regionalTape button .spark {width:38px}
-}
-.today-map #mapFallback .fallback-labels text {
-  pointer-events:none;fill:light-dark(#193548,#f4f5ef);opacity:.87;
-  font:600 16px var(--font-reading);letter-spacing:.025em;stroke-width:2px
 }
 
 /* Upcoming decisions alignment */
@@ -333,11 +278,7 @@ html.term .today-first .today-changes-lead:has(#todayWatchlist) #todayChanges {
 }
 #shortDate {display:none}
 @media(max-width:375px) {
-  #todayDate {display:none}
   #shortDate {display:inline}
-  html.term #gulf60 .today-section-head {padding-inline:8px}
-  html.term #gulf60 #g60Title {letter-spacing:0}
-  #g60Title .panel-symbol {display:none}
 }
 
 /* Keep the regional shortcuts and risk links in view at phone widths. */
@@ -379,7 +320,6 @@ html.term .today-story-meta .ev-chip::before {display:inline-block;margin-right:
   #regionalTape .ts-brent button {gap:2px 4px;padding-inline:6px}
   #regionalTape .tape-rest button {padding-inline:6px}
   #regionalTape .tape-rest button b {white-space:nowrap}
-  .today-map #mapFallback .fallback-map-note {bottom:4px;right:4px;font-size:11px}
 }
 
 /* Keep the assessment clock separate from the wire refresh. */

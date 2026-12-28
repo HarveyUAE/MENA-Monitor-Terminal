@@ -26,7 +26,7 @@
         document.getElementById("openCmd").click();
       });
     }
-    else el.href=id==="map"?"#overview/map":"#"+id;
+    else el.href="#"+id;
     el.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>${name}`;
     nav.append(el);
   }
@@ -36,7 +36,7 @@
   const sync=()=>{
     const current=primary.querySelector("[aria-current]");
     const route=location.hash.slice(1).split("?")[0];
-    const map=route==="map"||route.startsWith("map/")||route==="overview/map";
+    const map=route==="map"||route.startsWith("map/");
     for(const link of links){
       const state=map
         ? link.dataset.mn==="map" && "page"

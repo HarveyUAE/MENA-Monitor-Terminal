@@ -307,6 +307,8 @@
   /** How far a report can be trusted, in one or two words: [words, tone, explanation]. */
   function trust(e) {
     const v = e?.evidence || {}, n = v.independentCount || v.newsrooms || 0;
+    const against = !v.contestChecked && window.MenaNewsEvidence?.dispute?.({title:e?.title, at:e?.last || e?.first}, data.feed?.items);
+    if (v.status === "disputed" || against) return [v.contest?.state === "unresolved" ? "Unresolved" : "Disputed", "bad", against ? `Another report disputes this: ${against.title} (${against.source})` : v.label];
     if (v.official) return ["Official record", "ok", v.label];
     if (v.status === "confirmed") return [`Confirmed by ${n}`, "ok", v.label];
     if (v.partisanOnly || /state media|partisan/i.test(v.label || "")) return ["State media only", "bad", v.label];
@@ -325,12 +327,23 @@
   function item({r, e}) {
     const [word, tone, why] = trust(e), at = r.newFactAt || r.last, n = Number(e.severity), names = arr(e.sources), sev = n >= 3 ? window.MenaStoryCard?.severityLabel?.(n) : "";
     const grade = Object.keys(e.grades || {}).map(g => g[0]).filter(g => GRADES[g]).sort()[0];
-    return `<li><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${esc(r.title)}</a>
+    return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${esc(r.title)}</a>
       <p class="gn-tags"><span class="gn-tag" title="${esc((why || "").replace("eligible ", ""))}"><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}</span><span class="gn-tag">${esc(e.tag || "Other")}</span>${sev ? `<span class="gn-tag">${esc(sev)}</span>` : ""}<small${grade ? ` title="Best source grade: ${grade}, ${GRADES[grade]}"` : ""}>${esc(names[0] || "")}${names.length > 1 ? ` +${names.length - 1}` : ""}</small><time datetime="${esc(at)}">${ago(at)}</time></p></li>`;
   }
+  /** Fill the list of latest developments. Until the full wire is ready the headlines already on the page (index.html) stay,
+      and for two hours after their own check if the wire cannot be read. */
+  let listed = [];
   function changes() {
-    if (!window.MenaEvents?.ready?.()) return `<li class="empty">Loading reports…</li>`;
-    return reports().slice(0, 10).map(item).join("") || `<li class="empty">No report in the last 24 hours.</li>`;
+    const source = window.MenaEvents, el = $("gnChanges"), early = el.querySelector(".is-early");
+    if (!source?.ready?.() || source.failed?.()) {
+      const fresh = early && Date.now() - Date.parse(el.dataset.checked) < 2 * 36e5;
+      if (fresh && source?.failed?.() && !el.querySelector(".empty")) el.insertAdjacentHTML("beforeend", `<li class="empty">The full wire is unavailable right now. These headlines were checked at ${clock(el.dataset.checked)} Dubai.</li>`);
+      if (!fresh && !listed.length) put("gnChanges", `<li class="empty">${source?.failed?.() ? "The news feed is unavailable right now." : "Loading reports…"}</li>`);
+      return;
+    }
+    const rows = reports().slice(0, 10); listed = rows.map(x => x.r);
+    put("gnChanges", rows.map(item).join("") || `<li class="empty">No report in the last 24 hours.</li>`);
+    el.removeAttribute("aria-busy"); window.MenaChanges?.setAbove?.(listed);
   }
   let set = "iran";
   function next() {
@@ -344,15 +357,21 @@
       <ul class="gn-out">${cases.map(c => { const d = prior ? c.prob - prior.p[c.id] : 0; return `<li data-hover="set:${set}"><i class="t-${tone[c.color] || "none"}" aria-hidden="true"></i><span>${esc(c.name)}</span><small>${d ? `${d > 0 ? "▲" : "▼"} ${Math.abs(d)}` : ""}</small><b>${c.prob}%</b></li>`; }).join("")}</ul>
       ${lead ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>Estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. ${prior ? `Arrows show the change since ${day(prior.d)}.` : ""}</small></p>`;
   }
-  const put = (id, html) => { const el = $(id); if (el && el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; } };
+  /** Replace a panel when its content changed. The keyboard stays on the same story, country or button. */
+  const SAME = ["data-event-id", "data-pick", "data-lens", "data-day", "data-set", "href"];
+  function put(id, html) {
+    const el = $(id); if (!el || el.dataset.h === html) return;
+    const at = el.contains(document.activeElement) && document.activeElement !== el ? document.activeElement : null, key = at && SAME.map(a => { const n = a === "data-event-id" ? at.closest(`[${a}]`) : at.hasAttribute(a) ? at : null; return n && `[${a}="${CSS.escape(n.getAttribute(a))}"]${a === "data-event-id" ? " > a" : ""}`; }).find(Boolean);
+    el.innerHTML = html; el.dataset.h = html; if (key) el.querySelector(key)?.focus({preventScroll:true});
+  }
   function render() {
     if (!$("gulfNow")) return;
     const all = gates(), v = verdict(all), at = all.map(g => g.assessedAt).filter(Boolean).sort().at(-1);
     $("gnHead").textContent = v.head; $("gnSub").textContent = v.sub;
     $("gnAt").textContent = at ? `Automated assessment, ${day(at)} ${clock(at)} Dubai` : "";
-    drawMap(all); put("gnStates", states()); put("gnLens", lenses()); put("gnDays", daily()); put("gnChanges", changes()); put("gnNext", next()); detail();
+    drawMap(all); put("gnStates", states()); put("gnLens", lenses()); put("gnDays", daily()); changes(); put("gnNext", next()); detail();
   }
-  window.MenaGulfNow = {render, attacks, gates, verdict};
+  window.MenaGulfNow = {render, attacks, gates, verdict, conflict, threat, listed:() => listed, pick:id => pick(id)};
   $("gulfNow")?.addEventListener("click", e => {
     const look = e.target.closest("[data-lens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), spot = e.target.closest("[data-pick]");
     if (look) { lens = look.dataset.lens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); }
@@ -376,6 +395,9 @@
   $("gulfNow")?.addEventListener("focusout", () => glance(""));
   document.addEventListener("mena:scheme", () => { if ($("gulfNow")) drawMap(gates()); });
   load(); setInterval(load, 5 * 6e4);
-  for (const type of ["mena:changes", "mena:today-map"]) document.addEventListener(type, () => { put("gnChanges", changes()); drawMap(gates()); });
+  for (const type of ["mena:changes", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, () => { changes(); detail(); drawMap(gates()); });
+  // #overview/hormuz and #overview/redsea open that strait.
+  const linked = () => { const id = {hormuz:"hormuz", redsea:"babelmandeb", suez:"suez"}[/^#overview\/(\w+)/.exec(location.hash)?.[1]]; if (id && id !== picked) pick(id); };
+  addEventListener("hashchange", linked); linked();
   let width = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - width) > 60) { width = innerWidth; render(); } });
 })();

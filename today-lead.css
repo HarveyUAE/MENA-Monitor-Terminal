@@ -1,82 +1,6 @@
-/* Today's first screen: the lead beside one large map, five measures, then risk and scenarios. Loaded last.
-   One thing leads. Space and thin lines separate the parts; borders belong to things you can press. */
+/* Today: the Gulf situation (map, scores, scenarios, developments), then everything else closed under More on today. Loaded last. */
 html.term #mainc#mainc [data-view="overview"] { display: block; background: none; }
 html.term #mainc#mainc [data-view="overview"][hidden] { display: none; }
-html.term #mainc#mainc#mainc#mainc [data-view="overview"] :is(#gulf60, .tl-pair) > .today-section-head,
-html.term #mainc#mainc#mainc#mainc .tl-pair section > .today-section-head { padding: 0 0 var(--sp-2); min-block-size: 0; background: none; border: 0; }
-html.term #mainc#mainc#mainc#mainc .tl-pair .today-section-head h2 { font: 600 var(--fs-xl)/var(--lh-tight) var(--font-reading); }
-html.term #mainc#mainc#mainc#mainc .tl-pair .today-section-head .more { margin-inline-start: auto; font-size: var(--fs-md); font-weight: 500; }
-
-/* Lead */
-.tl-first { display: grid; }
-.tl-first > *, .tl-story > * { grid-area: auto !important; }
-.tl-story { min-inline-size: 0; }
-html.term #mainc#mainc#mainc .tl-story .today-head { display: block; margin: 0; padding: 0; border: 0; background: none; min-block-size: 0; }
-.tl-when { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; color: var(--mute); font-size: var(--fs-md); }
-html.term #mainc#mainc#mainc .today-head :is(.tl-when time, #leadTitle, .today-about) { display: block; position: static; clip: auto; clip-path: none; block-size: auto; inline-size: auto; overflow: visible; }
-html.term #mainc#mainc#mainc .tl-when time { font: inherit; color: inherit; }
-html.term #mainc#mainc#mainc #leadTitle { margin: 12px 0; font: 600 var(--fs-3xl)/1.15 'Source Serif 4', Georgia, serif !important; letter-spacing: -.01em; text-wrap: balance; color: var(--ink); text-align: start; }
-html.term #mainc#mainc#mainc .tl-text { margin: 0; font: 400 var(--fs-lg)/1.5 var(--font-reading); color: var(--ink); max-inline-size: 60ch; }
-/* Room for the opening while it loads, so the stories and the map do not move when it arrives. */
-.tl-text:empty { min-block-size: 168px; }
-html.term #mainc#mainc#mainc .today-about { margin: 16px 0 0; }
-html.term #mainc#mainc#mainc .today-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-html.term #mainc#mainc#mainc #leadLink { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--data); color: var(--onData); font: 600 var(--fs-lg)/1.2 var(--font-reading); text-decoration: none; }
-
-/* Latest */
-html.term #mainc#mainc#mainc #gulf60 { display: block; margin: 24px 0 0; padding: 0; border: 0; background: none; block-size: auto; max-block-size: none; overflow: visible; }
-html.term #mainc#mainc#mainc#mainc #gulf60 .today-section-head h2 { font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); color: var(--ink); }
-html.term #mainc#mainc#mainc #g60List { display: block; margin: 0; padding: 0; list-style: none; overflow: visible; block-size: auto; max-block-size: none; }
-html.term #mainc#mainc#mainc #g60List .g60-dev { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; margin: 0; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; }
-html.term #mainc#mainc#mainc #g60List .g60-dev::before { display: none; }
-html.term #mainc#mainc#mainc #g60List .g60-dev > .g60-head { grid-area: 1 / 1 / span 2; margin: 0; }
-html.term #mainc#mainc#mainc #g60List a.g60-t { display: block; font: 500 var(--fs-lg)/var(--lh-snug) var(--font-reading); color: var(--ink); text-decoration: none; overflow: visible; -webkit-line-clamp: none; }
-html.term #mainc#mainc#mainc #g60List a.g60-t:hover { color: var(--data); }
-html.term #mainc#mainc#mainc #g60List .g60-age { grid-area: 1 / 2; justify-self: end; font: 400 var(--fs-md)/var(--lh-snug) var(--font-reading); color: var(--mute); }
-html.term #mainc#mainc#mainc #g60List .g60-dev > .g60-ev { grid-area: 2 / 2; justify-self: end; margin: 0; font-size: var(--fs-sm); color: var(--amber); }
-.tl-more { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; border-top: 1px solid var(--line); }
-html.term #mainc#mainc#mainc .tl-more a { display: inline-flex; align-items: center; gap: 4px; min-block-size: 44px; color: var(--data); font: 500 var(--fs-md)/1.2 var(--font-reading); text-decoration: none; }
-html.term #mainc#mainc#mainc .tl-more a[hidden] { display: none; }
-html.term #mainc#mainc#mainc .tl-more a:hover { text-decoration: underline; }
-
-/* Map */
-html.term #mainc#mainc#mainc .today-map { position: relative; display: flex; flex-direction: column; margin: 0; border: 0; border-radius: 0; background: none; min-inline-size: 0; overflow: visible; }
-html.term #mainc#mainc#mainc #overviewMapMount { flex: 1; display: flex; flex-direction: column; min-block-size: 0; block-size: auto; }
-html.term #mainc#mainc#mainc #overviewMapMount .map-shell { flex: 1 1 0; position: relative; min-block-size: 0; block-size: auto; }
-html.term #mainc#mainc#mainc #overviewMapMount .map-stage:not(:fullscreen) { position: absolute; inset: 0; block-size: auto; min-block-size: 0; border: 0; border-radius: 0; }
-html.term #mainc#mainc#mainc#mainc #overviewMapMount .map-bar { position: absolute; inline-size: 1px; block-size: 1px; min-block-size: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
-html.term #mainc#mainc#mainc #mapMenu { inset: 12px auto auto 12px; }
-html.term #mainc#mainc#mainc #mapMenu > summary { min-block-size: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-html.term #mainc#mainc#mainc #mapMenu > .today-map-filter { inset: calc(100% + 4px) auto auto 0; border-radius: 8px; }
-
-html.term #mainc#mainc#mainc #mapMenu #mapKeyToggle { display: inline-flex; }
-
-.tl-maplabel { max-inline-size: calc(100% - 212px); position: absolute; z-index: 5; inset: auto auto 12px 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 6px 12px; border-radius: 4px; background: var(--panel); color: var(--ink); font-size: var(--fs-sm); line-height: 20px; list-style: none; pointer-events: none; }
-.tl-maplabel li { display: flex; align-items: center; gap: 6px; }
-.tl-maplabel i { display: grid; place-items: center; inline-size: 16px; block-size: 16px; font: 700 11px/1 var(--font-reading); }
-.tl-maplabel .k-story { border-radius: 99px; background: var(--ink); color: var(--panel); }
-.tl-maplabel .k-risk { block-size: 12px; border: 1px dashed var(--lv5); background: color-mix(in srgb, var(--lv5) 38%, transparent); }
-.tl-maplabel .k-ship { inline-size: 12px; block-size: 12px; border: 1px solid #003b44; border-radius: 99px; background: #0e8a9a; }
-.tl-maplabel .k-dot { inline-size: 12px; block-size: 12px; border-radius: 99px; background: var(--c); } .tl-maplabel .k-line { block-size: 0; border-block-start: 2px dashed var(--c); }
-.tl-maplabel .k-more { inline-size: 12px; block-size: 12px; border: 1px solid #8fa3b0; border-radius: 99px; background: rgb(143 163 176 / 25%); }
-
-/* The day's stories carry the same number in the list and on the map. */
-.map-story { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border: 2px solid #0a1520; border-radius: 99px; background: #ffffff; color: #0a1520; font: 700 14px/1 var(--font-reading); text-decoration: none; box-shadow: 0 0 0 4px rgb(255 255 255 / 25%); z-index: 3; }
-html.term #mainc#mainc a.map-story { color: #0a1520; }
-.map-story:is(:hover, .is-on) { background: #ffce76; box-shadow: 0 0 0 8px rgb(255 206 118 / 35%); z-index: 4; }
-#mapFallback .fallback-story circle { fill: #ffffff; stroke: #0a1520; stroke-width: 2; }
-#mapFallback .fallback-story text { fill: #0a1520; stroke: none; font-weight: 700; }
-#mapFallback .fallback-story:is(:hover, .is-on) circle { fill: #ffce76; }
-html.term #mainc#mainc#mainc #g60List { counter-reset: story; }
-html.term #mainc#mainc#mainc #g60List .g60-dev { counter-increment: story; }
-html.term #mainc#mainc#mainc #g60List .has-pin a.g60-t::before { content: counter(story); display: inline-grid; place-items: center; inline-size: 20px; block-size: 20px; margin-inline-end: 8px; border-radius: 99px; background: var(--ink); color: var(--bg); font: 700 var(--fs-sm)/1 var(--font-reading); }
-.map-crossing small { display: block; color: #d9e6ee; font: 400 12px/1.35 var(--font-reading); text-align: center; }
-.map-crossing small.is-low { color: #ff9d8f; }
-#mapFallback .crossing-tag text + text { fill: #d9e6ee; font-weight: 400; } #mapFallback .crossing-tag text + text.is-low { fill: #ff9d8f; }
-/* Plain land on Today; only critical risk is shaded. */
-#overviewMapMount #mapFallback .fallback-land:is(.risk-0, .risk-1, .risk-2, .risk-3) { fill: light-dark(#f5f3e9, #233a40); }
-#overviewMapMount #mapFallback .fallback-land.risk-4 { fill: color-mix(in srgb, var(--lv5) 38%, light-dark(#f5f3e9, #233a40)); stroke: var(--lv5); stroke-width: 1.5; stroke-dasharray: 5 3; }
-#overviewMapMount #mapFallback .fallback-group circle { fill: #4d626e; stroke: #a9bac5; stroke-width: 1; }
 
 /* Live TV: a button on the map that opens a small player in the same corner. Nothing streams until it is pressed. */
 .tl-live { position: absolute; z-index: 6; inset: auto 12px 36px auto; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 600 var(--fs-md)/1.2 var(--font-reading); cursor: pointer; }
@@ -108,33 +32,6 @@ html.term #mainc#mainc .tl-measure .t-data { font: inherit; }
 
 html.term #mainc#mainc .tl-note { margin: 8px 0 0; min-block-size: 16px; color: var(--mute); font-size: var(--fs-sm); }
 
-/* Risk and scenarios */
-html.term #mainc#mainc#mainc .tl-pair { display: grid; gap: 32px; margin: 32px 0 0; }
-html.term #mainc#mainc#mainc .tl-pair > section { min-inline-size: 0; margin: 0; padding: 0; border: 0; background: none; }
-html.term #mainc#mainc#mainc .tl-pair .assessment-date { margin: 0; padding-block-start: 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--fs-sm); }
-#riskTop { margin: 0; padding: 0; list-style: none; min-block-size: 280px; }
-html.term #mainc#mainc #riskTop a { display: grid; grid-template-columns: 28px minmax(0, 170px) minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); font-size: var(--fs-md); line-height: var(--lh-snug); text-decoration: none; }
-#riskTop b { font-size: var(--fs-lg); font-weight: 600; }
-#riskTop a:hover b { color: var(--data); }
-#riskTop small { color: var(--mute); font-size: var(--fs-sm); white-space: nowrap; } #riskTop small.is-fresh { color: var(--amber); }
-.tl-level { padding: 2px 0; border-radius: 4px; text-align: center; font-weight: 600; }
-html.term #mainc#mainc#mainc #todayScen { position: static; }
-html.term #mainc#mainc#mainc #scMini.today-scen-body { padding: 0; }
-html.term #mainc#mainc#mainc .sc-sets { position: static; margin: 0; padding: 0 0 12px; gap: 8px; }
-html.term #mainc#mainc#mainc .sc-sets button { min-block-size: 32px; padding: 0 12px; font-size: var(--fs-md); }
-.sc-bar { display: flex; gap: 2px; block-size: 32px; margin-block-end: 8px; }
-.sc-bar i { min-inline-size: 4px; } .sc-bar i:first-child { border-radius: 4px 0 0 4px; } .sc-bar i:last-child { border-radius: 0 4px 4px 0; }
-html.term #mainc#mainc .sc-table tbody th > span:first-of-type { display: inline; }
-.sc-key { display: inline-block; inline-size: 12px; block-size: 12px; margin-inline-end: 12px; border-radius: 2px; }
-html.term #mainc#mainc#mainc .sc-table.sc-table { table-layout: auto; }
-html.term #mainc#mainc#mainc .sc-table tbody :is(th, td) { padding: 12px 0 4px; font-size: var(--fs-lg); border: 0; border-top: 1px solid var(--line); }
-html.term #mainc#mainc#mainc .sc-table tbody th { inline-size: 99%; font-weight: 400; }
-html.term #mainc#mainc#mainc .sc-table thead th { padding: 0 0 4px 16px; border: 0; background: none; color: var(--mute); font-size: var(--fs-sm); font-weight: 400; text-align: end; white-space: nowrap; }
-html.term #mainc#mainc#mainc .sc-table thead th:first-child { padding-inline-start: 0; text-align: start; }
-html.term #mainc#mainc#mainc .sc-table tbody td { padding-inline-start: 16px; white-space: nowrap; text-align: end; color: var(--mute); font-size: var(--fs-sm); }
-html.term #mainc#mainc#mainc .sc-table tbody .sc-take td { padding: 0 0 12px 24px; border: 0; text-align: start; white-space: normal; font-size: var(--fs-md); line-height: var(--lh-snug); }
-html.term #mainc#mainc#mainc .sc-prob { padding: 0; min-inline-size: 0; background: none; color: var(--ink); font-size: var(--fs-xl); }
-
 /* The rest, closed until asked for */
 html.term #mainc#mainc#mainc .tl-rest { margin: 32px 0 24px; padding: 0; border-block: 1px solid var(--line); }
 .tl-rest > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-block-size: 56px; padding: 8px 0; cursor: pointer; list-style: none; color: var(--mute); font-size: var(--fs-md); }
@@ -152,96 +49,25 @@ html.term[data-density] #mainc#mainc#mainc #todayFirst#todayFirst > .card { disp
 html.term #mainc#mainc#mainc #todayFirst#todayFirst .today-changes-lead .today-mount { block-size: auto; max-block-size: none; overflow: visible; }
 html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: block; margin: 0; }
 
-@media (min-width: 1024px) {
-  .tl-first { grid-template-columns: minmax(360px, 5fr) minmax(0, 9fr); gap: 0 32px; }
-  html.term #mainc#mainc#mainc .today-map { min-block-size: 620px; }
-  .tl-story { padding-block: 24px 0; }
-  html.term #mainc#mainc#mainc .tl-pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 64px; }
-  .tl-text { min-block-size: 120px; }
-}
-@media (min-width: 1200px) { html.term:not(.theatre-open) #mainc#mainc#mainc .today-map { inline-size: calc(100% + 28px); } }
 /* The theatre panel takes a third of the page: the two lists stack beside it. */
-@media (min-width: 1024px) {
-  html.term.theatre-open #mainc#mainc#mainc .tl-pair { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-}
-@media (max-width: 1023px) {
-  .tl-first { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: 12px; }
-  html.term #mainc#mainc#mainc .today-map { margin: 12px 0 0; block-size: 360px; }
-}
-@media (min-width: 840px) { .today-map:has(#mapTv:not([hidden])) .tl-maplabel { max-inline-size: calc(100% - 24px); } .today-map:has(.tl-maplabel .is-extra) .tl-tv { inset-block-end: 80px; } }
+
 @media (max-width: 839px) {
-  html.term #mainc#mainc#mainc #leadTitle { font-size: var(--fs-2xl) !important; margin-block: 8px; }
-  html.term #mainc#mainc#mainc .today-map { margin-inline: -8px; block-size: auto; }
-  html.term #mainc#mainc#mainc #overviewMapMount { flex: none; block-size: 300px; }
   /* A phone has no spare corner: the key, the button and the player follow the map. */
-  .tl-maplabel { position: static; max-inline-size: none; margin: 0 8px; padding: 8px 0; background: none; color: var(--mute); }
   .tl-live, .tl-tv { position: relative; inset: auto; margin-inline: 8px; }
   .tl-live { justify-content: center; } .tl-tv { inline-size: auto; max-inline-size: 480px; }
   #mapTvClose { min-block-size: 40px; inset-block-start: 2px; }
   html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { min-block-size: 44px; }
-  html.term #mainc#mainc#mainc #mapMenu > summary { min-block-size: 44px; }
-  html.term #mainc#mainc #riskTop a { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 12px; }
-  #riskTop .tl-line { grid-column: 2 / -1; grid-row: 2; }
   .tl-rest > summary { grid-template-columns: minmax(0, 1fr) auto; }
   .tl-rest > summary > span { grid-area: 2 / 1; } .tl-rest > summary::after { grid-area: 1 / 2 / span 2; }
   html.term #mainc#mainc .tl-measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html.term #mainc#mainc#mainc .sc-sets button { min-block-size: 44px; }
 }
 /* A marker's pop-up has the map to itself. */
-.today-map:has(.maplibregl-popup, .mp-popup) > #mapMenu:not([open]) { visibility: hidden; }
 
-/* Monitor layout: the map, with panels beside it. */
-.mon-now { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; }
-html.term #mainc#mainc#mainc .mon-now h1 { margin: 0; font: 600 var(--fs-xl)/1.2 var(--font-reading); color: var(--ink); position: static; clip-path: none; inline-size: auto; block-size: auto; }
-html.term #mainc#mainc#mainc .mon-now time { margin-inline-start: auto; color: var(--mute); font: 400 var(--fs-md)/1.2 var(--font-reading); position: static; }
-.mon { display: grid; gap: 12px; } .mon-map, .mon-rail { min-inline-size: 0; display: flex; flex-direction: column; gap: 12px; }
-html.term #mainc#mainc#mainc#mainc .mon-rail > section { margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-inline-size: 0; block-size: auto; max-block-size: none; overflow: visible; display: block; position: static; }
-html.term #mainc#mainc#mainc#mainc#mainc .mon-rail .today-section-head { display: flex; align-items: baseline; padding: 0 0 8px; min-block-size: 0; border: 0; background: none; }
-html.term #mainc#mainc#mainc#mainc#mainc .mon-rail .today-section-head h2 { font: 600 var(--fs-lg)/1.3 var(--font-reading); color: var(--ink); }
-html.term #mainc#mainc#mainc#mainc .mon-rail .today-section-head .more { margin-inline-start: auto; color: var(--data); font-size: var(--fs-sm); }
-html.term #mainc#mainc#mainc .mon-map .today-map { min-block-size: 0; margin: 0; inline-size: 100%; border-radius: 8px; overflow: clip; }
-html.term #mainc#mainc .mon-map .tl-measures { margin: 0; min-block-size: 0; gap: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); grid-template-columns: repeat(5, 1fr); }
-html.term #mainc#mainc .mon-map .tl-measure { padding: 8px 12px; } .mon-map .tl-measure > b { font-size: var(--fs-lg); } .mon-map .tl-note { margin-block-start: -4px !important; }
-/* latest */
-html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; gap: 4px 12px; }
-html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev > .mon-tags { grid-area: 1 / 1; display: flex; gap: 8px; align-items: center; font-size: var(--fs-sm); line-height: 16px; }
-html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev > .g60-head { grid-area: 2 / 1 / 3 / 3; }
-html.term #mainc#mainc#mainc .mon-rail #g60List a.g60-t { font-size: var(--fs-md); line-height: 1.35; }
-html.term #mainc#mainc#mainc .mon-rail #g60List .g60-age { grid-area: 1 / 2; font-size: var(--fs-sm); }
-html.term #mainc#mainc#mainc .mon-rail #g60List .g60-dev > .g60-ev { display: none; }
-.mon-tag { padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); } .mon-tag[data-tag="Conflict"] { border-color: var(--bad); color: var(--bad); } .mon-tag:is([data-tag="Shipping"], [data-tag="Energy"], [data-tag="Markets"]) { border-color: var(--data); color: var(--data); }
-.mon-sev { color: var(--amber); } 
-html.term #mainc#mainc#mainc .mon-rail .tl-more a { min-block-size: 32px; }
-/* brief */
-html.term #mainc#mainc#mainc .mon-brief #leadTitle { margin: 0 0 4px; font: 600 var(--fs-md)/1.35 var(--font-reading) !important; }
-html.term #mainc#mainc#mainc .mon-brief .tl-text { min-block-size: 0; font-size: var(--fs-md); line-height: 1.45; color: var(--mute); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; } .mon-brief .tl-when { font-size: var(--fs-sm); margin-block-start: 8px; }
-/* scenarios */
-html.term #mainc#mainc#mainc .mon-rail .sc-bar { block-size: 12px; }
-html.term #mainc#mainc#mainc .mon-rail .sc-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-html.term #mainc#mainc#mainc .mon-rail .sc-table tbody :is(th, td) { padding-block: 8px 2px; font-size: var(--fs-md); font-weight: 600; } html.term #mainc#mainc#mainc .mon-rail .sc-table tbody td { padding-inline-start: 8px; font-weight: 400; font-size: var(--fs-sm); }
-html.term #mainc#mainc#mainc .mon-rail .sc-table tbody .sc-take td { padding: 0 0 8px 24px; font-size: var(--fs-sm); font-weight: 400; } .sc-take b { color: var(--ink); font-weight: 600; }
-html.term #mainc#mainc#mainc .mon-rail .sc-prob { font-size: var(--fs-lg); } html.term #mainc#mainc#mainc .mon-rail .assessment-date { font-size: var(--fs-xs, 11px); margin: 0; }
-/* risk */
-html.term #mainc#mainc .mon-rail #riskTop { min-block-size: 0; } html.term #mainc#mainc .mon-rail #riskTop a { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 6px 0; } html.term #mainc#mainc .mon-rail #riskTop b { font-size: var(--fs-md); } .mon-rail #riskTop .tl-line { display: none; }
-@media (min-width: 1200px) { .mon { grid-template-columns: minmax(0, 1fr) 328px 328px; } html.term #mainc#mainc#mainc .mon-map .today-map { flex: 1; min-block-size: 520px; } }
-@media (min-width: 840px) and (max-width: 1199px) { .mon { grid-template-columns: 1fr 1fr; } .mon-map { grid-column: 1 / -1; } html.term #mainc#mainc#mainc .mon-map .today-map { block-size: 420px; } }
-@media (max-width: 839px) { html.term #mainc#mainc .mon-map .tl-measures { grid-template-columns: repeat(2, 1fr); } .mon-map .tl-note { margin-block-start: 0 !important; } }
-
-html.term #mainc#mainc#mainc#mainc .mon-brief #leadLink { display: inline; min-block-size: 0; padding: 0; background: none; color: var(--data); font: 400 var(--fs-sm)/1.3 var(--font-reading); }
-html.term #mainc#mainc#mainc .mon-rail .sc-table tbody th { position: relative; padding-inline-start: 24px; } html.term #mainc#mainc .mon-rail .sc-table .sc-key { position: absolute; inset: 11px auto auto 0; margin: 0; }
-.mon-map .tl-maplabel { gap: 4px 8px; max-inline-size: calc(100% - 172px); padding: 6px 8px; font-size: 11px; }
-@media (min-width: 1200px) { .mon-now { padding: 8px 0; } html.term #mainc#mainc#mainc .mon-map .today-map { min-block-size: 480px; } }
-@media (max-width: 839px) { .mon-now { flex-wrap: wrap; gap: 0 16px; } html.term #mainc#mainc#mainc .mon-now time { order: -1; margin: 0; inline-size: 100%; } }
-html.term #mainc#mainc#mainc .mon-rail .sc-table tbody th > :not(.sc-key, span:first-of-type) { display: none; }
-html.term #mainc#mainc#mainc .mon-rail .sc-table { inline-size: 100%; }
-@media (max-width: 839px) { .mon-map, .mon-rail { display: contents; } .mon-map > :is(.tl-measures, .tl-note) { order: 2; } html.term #mainc#mainc#mainc .mon-map .today-map { overflow: visible; } .mon-map .tl-maplabel { max-inline-size: none; font-size: 12px; } }
-@media (max-width: 839px) {
-  html.term #mainc#mainc#mainc .mon.mon { display: flex; flex-direction: column; }
-  html.term #mainc#mainc#mainc#mainc .mon.mon > * > * { grid-area: auto; order: 1; inline-size: auto; }
-  html.term #mainc#mainc#mainc#mainc .mon.mon > .mon-map > .today-map { order: 0; margin-inline: 0; }
-  html.term #mainc#mainc#mainc#mainc .mon.mon > .mon-map > :is(.tl-measures, .tl-note) { order: 2; }
-  html.term #mainc#mainc .mon .tl-maplabel { display: flex; flex-flow: row wrap; inline-size: auto; }
-}
+/* Monitor layout: the map, with panels beside it. */   
+/* latest */   
+/* brief */ 
+/* scenarios */   
+/* risk */   
 
 /* ---------- The Gulf situation: an interactive map, one score a country, the scenarios and the news behind them ---------- */
 html.term #mainc#mainc .gn { display: grid; gap: 8px; padding: 8px 0; font: 400 var(--fs-sm)/1.35 var(--font-reading); color: var(--ink); }

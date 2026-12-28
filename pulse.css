@@ -41,32 +41,8 @@ html.term #todayIdx .market-name { white-space: normal; color: var(--data); }
 @container (max-width: 350px) {
   html.term #todayIdx :is(th,td) { padding-inline: 4px; }
 }
-#todayScen { container-type: inline-size; }
-html.term #scMini.today-scen-body {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  padding: 8px 12px;
-}
-#scMini .scm { min-width: 0; }
-#scMini .scm + .scm { border-top: 1px solid var(--line); padding-top: 8px; }
-@container (min-width: 635px) {
-  html.term #scMini.today-scen-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  #scMini .scm + .scm { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 12px; }
-}
-#scMini .scmh { color: var(--data); margin-bottom: 2px; }
-#scMini .assessment-date { margin: 0 0 8px; font-size: 12px; }
-#scMini .pbar { height: 8px; border-radius: 2px; }
-#scMini .plegend { gap: 0; font-size: 14px; }
-#scMini .plegend > div { grid-template-columns: 8px minmax(0,1fr) minmax(0,44%); padding-block: 4px; }
-#scMini .plegend > div + div { border-top: 1px solid var(--line); }
-#scMini .plegend i { width: 8px; height: 8px; border-radius: 2px; }
-#scMini .plegend .wep { font-size: 12px; font-weight: 600; }
-#scMini .plegend .pp-pct { font: 12px var(--font-data); min-width: 3ch; }
-#scMini .scm-change summary { cursor: pointer; color: var(--data); padding: 4px 0; }
+
 #todayMarketLink { margin-left: auto; }
-#todayScen { display: flex; flex-direction: column; }
-#scMini .pulse-condition { margin: 12px 0 0; color: var(--mute); font-size: 12px; }
-#scMini .assessment-date { line-height: 1.35; }
 .pulse-analysis {
   display: flex;
   flex-wrap: wrap;

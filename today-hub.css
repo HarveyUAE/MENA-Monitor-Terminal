@@ -4,7 +4,6 @@
 /* ---- Band 1: Calm header & enriched indicator tape ---- */
 html.term .view[data-view="overview"] { display: grid; gap: 8px; }
 html.term .today-head { min-height: 36px; margin: 0; padding: 2px 0; align-items: center; }
-html.term .today-head .today-cta { gap: 6px; align-items: center; }
 .hub-alert-pill {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 4px 8px; border-radius: 999px;
@@ -45,50 +44,12 @@ html.term #regionalTape { gap: 0; align-items: stretch; }
 
 /* ---- Band 2: Above-the-fold Situation Room (Gulf Briefing | Expanded Map | Changes & OSINT Rail) ---- */
 html.term #todayFirst { display: grid; gap: 8px; margin: 0; align-items: stretch; }
-html.term #todayFirst #gulf60,
 html.term #todayFirst .today-changes-lead {
   contain: none; overflow: visible; min-height: 0;
   display: flex; flex-direction: column;
 }
-html.term #todayFirst #g60List { max-height: none; overflow: visible; padding: 4px 12px 8px; }
-html.term #todayFirst .g60-dev { padding: 8px 0; gap: 4px 8px; }
-html.term #todayFirst .g60-dev + .g60-dev { border-top: 1px solid var(--line); }
-html.term #mainc #todayFirst .g60-dev .g60-head a.g60-t { font: 600 14px/1.35 var(--font-reading); color: var(--ink); }
-html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t { font: 600 16px/1.2 var(--font-reading); }
-html.term #mainc #todayFirst .g60-dev .g60-head a.g60-t:hover { color: var(--data); text-decoration: underline; }
-.g60-why {
-  grid-column: 1 / -1; margin: 4px 0 4px; padding: 4px 8px;
-  border-left: 2px solid var(--data); background: color-mix(in srgb, var(--data) 6%, transparent);
-  font: 400 12px/1.35 var(--font-reading); color: var(--ink);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.g60-why > span {
-  display: inline-block; margin-inline-end: 4px;
-  font: 600 11px/1 var(--font-reading); text-transform: uppercase; letter-spacing: 0.04em; color: var(--data);
-}
-html.term #todayFirst .g60-dev .event-severity {
-  display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px;
-  background: color-mix(in srgb, var(--amber) 18%, var(--panel2));
-  border: 1px solid color-mix(in srgb, var(--amber) 38%, var(--line));
-  font: 600 11px/1.35 var(--font-reading); color: var(--ink);
-}
-html.term #todayFirst .g60-dev .g60-theatre {
-  display: inline-flex; align-items: center; min-height: 24px;
-  font: 500 12px/1.35 var(--font-reading); color: var(--data); text-decoration: none;
-}
-html.term #todayFirst .g60-dev .g60-theatre:hover { text-decoration: underline; }
 
 /* Map key collapsed by default on desktop and mobile behind #mapKeyToggle */
-html.term #todayFirst #mapKeyToggle {
-  display: inline-flex; align-items: center; padding: 2px 8px; min-height: 28px;
-  border: 1px solid var(--line); border-radius: 4px; background: var(--panel2);
-  color: var(--data); font: 600 12px/1.2 var(--font-reading); cursor: pointer; white-space: nowrap;
-}
-html.term #todayFirst #mapKeyToggle:hover { border-color: var(--data); }
-html.term #todayFirst #todayMapKey[hidden] { display: none !important; }
-html.term #todayFirst #mapKeyToggle[aria-expanded="true"] + #todayMapKey {
-  display: flex; flex-wrap: wrap; gap: 4px 8px; padding-top: 4px;
-}
 
 /* Row 1 Col 3: Changes / OSINT rail switcher & sticky footer */
 .hub-rail-tabs { display: inline-flex; align-items: center; gap: 2px; background: var(--bg); padding: 2px; border-radius: 4px; border: 1px solid var(--line); }
@@ -159,22 +120,15 @@ html.term #todayFirst #mapKeyToggle[aria-expanded="true"] + #todayMapKey {
 /* Tablet Row 1 Layout: avoid today-dense.css contain:size clipping at 901-1099px */
 @media (min-width: 840px) and (max-width: 1199px) {
   html.term #todayFirst { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-  html.term #todayFirst #gulf60 { grid-area: 1 / 1; contain: none; }
-  html.term #todayFirst .today-map { grid-area: 1 / 2; --watch-map-height: 300px; }
   html.term #todayFirst .today-changes-lead { grid-area: 2 / 1 / 3 / 3; contain: none; max-height: 360px; }
 }
 
 /* Desktop Row 1 Layout: Gulf Briefing (1fr) | Expanded Map (1.28fr) | What Changed & OSINT (1.02fr) */
 @media (min-width: 1200px) {
-  html.term #todayFirst .today-map { --watch-map-height: 310px; }
   html.term:not([data-focus]) #todayFirst {
     grid-template-columns: minmax(310px, 1.02fr) minmax(420px, 1.28fr) minmax(320px, 1.02fr);
     grid-template-rows: auto;
   }
-  html.term #todayFirst #gulf60 { grid-area: auto; grid-column: 1; grid-row: 1; contain: none; }
-  html.term #todayFirst .today-map { grid-area: auto; grid-column: 2; grid-row: 1; display: flex; flex-direction: column; }
-  html.term #todayFirst .today-map .watch-map { flex: 1; display: flex; flex-direction: column; }
-  html.term #todayFirst .today-map #mapCanvas { flex: 1; min-height: 310px; }
   html.term:not([data-focus]) #todayFirst .today-changes-lead { grid-area: auto; grid-column: 3; grid-row: 1; contain: none; max-height: 495px; overflow: hidden; }
   html.term #todayFirst .today-changes-lead #todayChanges { flex: 1; overflow: auto; min-height: 0 !important; }
   html.term #todayFirst.three-columns .today-changes-lead { grid-area: auto; grid-column: 3; grid-row: 1; }
@@ -402,7 +356,6 @@ html.term #todayStrip #tsLights [aria-pressed="true"] {
 html.term .hub-be-wrap .be-row > b.num { font: 600 12px/1.2 var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; color: var(--ink); }
 
 /* Band 5 Quadrant 4: Compact Scenarios & Trigger Watch */
-.hub-geo-grid #todayScen .today-scen-body { padding: 8px 12px; gap: 8px 12px; grid-template-columns: minmax(0, 1fr); }
 .hub-scen-indicators { padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .hub-scen-indicators:empty { display: none; }
 .hub-ind-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; font: 600 12px/1.2 var(--font-reading); color: var(--ink); }
@@ -516,9 +469,6 @@ html.term[data-focus] #todayFirst { grid-template-columns: minmax(0, 1fr) minmax
     min-height:0;
     grid-template-rows:clamp(395px,47vh,510px);
   }
-  html.term[data-density="compact"] #todayFirst #gulf60 { min-height:0; overflow:auto; }
-  html.term[data-density="compact"] #todayFirst .today-map { --watch-map-height:245px; min-height:0; }
-  html.term[data-density="compact"] #todayFirst .today-map #mapCanvas { min-height:245px; }
 }
 
 /* Today is long. Panels below the first screen are laid out and painted only as they come near it.

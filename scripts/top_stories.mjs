@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const MODULES = ["english-coverage.js", "wire-clusters.js", "story-card.js", "story-model.js", "briefings.js", "events.js"];
-export const LIMIT = 3;          // G60_LIMIT in index.html
+export const LIMIT = 8;
+const HOME = new Set(["hormuz", "redsea", "gulf", "iran", "iraq"]);   // the theatres Today lists (HOME in situation-now.js)
 /** The browser modules in a sandbox that has no page, network or file access. */
 export function modules(read = name => readFileSync(new URL("../" + name, import.meta.url), "utf8")) {
   const window = {};
@@ -40,7 +41,8 @@ export function topTexts(desk, aiBrief, taxonomy, now = Date.now()) {
 
 export function topStories(feed, site = modules(), now = Date.now()) {
   const { MenaEvents: events, MenaStoryCard: card } = site;
-  const rows = events.todayRows(feed, LIMIT, now).map(row => ({
+  const listed = events.todayRows(feed, 60, now).filter(row => HOME.has(row.origin || row.theatre) && now - Date.parse(row.newFactAt || row.last) < 864e5).slice(0, LIMIT);
+  const rows = listed.map(row => ({
     id: String(row.eventId || row.key), title: row.title, href: events.coverageHref(row) || "#wires",
     theatre: row.origin || row.theatre || "", first: row.first || row.last, last: row.newFactAt || row.last,
     confirmed: card.normalizeEvidence(row.evidence)?.status === "confirmed",

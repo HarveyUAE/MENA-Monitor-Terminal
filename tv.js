@@ -6,7 +6,7 @@
  *                        (created inside [data-view="tv"] if the shell has not provided it)
  * Data: data/tv.json (built by scripts/refresh_tv.py), data/feed.json, data/desk.json (optional desk.tv).
  * Storage: menaTv.v1 {mode:"youtube"|"direct", slots:[name x4], autoScope:true}; migrates menaTvMode/menaTvWall.
- * Events in: mena:scope / mena:watch-filter {scope}, mena:view, mena:feed-updated, mena:desk-updated.
+ * Events in: mena:scope {scope}, mena:view, mena:feed-updated, mena:desk-updated.
  * Today autoplays muted, preferring allowlisted HLS. The TV wall stays click-to-play.
  */
 (() => {
@@ -402,7 +402,6 @@
     opener.setAttribute("aria-expanded", String(open));
     if (remember) try { localStorage.setItem(DOCK_KEY, open ? "1" : "0"); } catch (e) { /* private window */ }
     if (open && card.dataset.tvReady) { cardNear = true; renderCardStage(); }
-    document.dispatchEvent(new CustomEvent("mena:today-map"));   // strait labels keep clear of the player
     if (focus) (open ? $("mapTvClose") : opener).focus({ preventScroll: true });
   }
   function reopenDock() {
@@ -682,8 +681,6 @@
     if (!(t instanceof Element)) return;
     const tvScope = t.closest("[data-tv-scope]");
     if (tvScope) { applyScope(tvScope.dataset.tvScope, { force: true }); window.MenaTerminalFlow?.replaceCurrent?.("#tv" + (tvScope.dataset.tvScope === "all" ? "" : "?scope=" + tvScope.dataset.tvScope)); return; }
-    const scopeBtn = t.closest("[data-watch-scope]");
-    if (scopeBtn) { setTimeout(() => applyScope(scopeBtn.dataset.watchScope), 0); return; }
     if (t.closest("#mapTvOpen")) { dockTv(true); return; }
     if (t.closest("#mapTvClose")) { dockTv(false); return; }
     if (t.closest("[data-tv-cardplay]")) { playCard(); return; }
@@ -749,14 +746,11 @@
     injectCss();
     loadPrefs();
     $("mapTv")?.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); dockTv(false); } });
-    const pressed = document.querySelector("[data-watch-scope][aria-pressed='true']");
-    if (pressed) st.scope = SCOPES[pressed.dataset.watchScope] ? pressed.dataset.watchScope : "all";
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("input",e=>{if(e.target.id==="tvQuery")filterDirectory()});
     const onScope = (e) => { const s = e.detail?.scope; if (s) applyScope(s); };
     document.addEventListener("mena:scope", onScope);
-    document.addEventListener("mena:watch-filter", onScope);
     document.addEventListener("mena:view", () => setTimeout(sync, 0));
     document.addEventListener("mena:desk-panel", sync);
     window.addEventListener("hashchange", () => setTimeout(sync, 0));

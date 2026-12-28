@@ -74,7 +74,6 @@ html.term #mainc :is([data-view="method"],[data-view="following"],[data-view="al
   padding:12px 16px;line-height:1.55;
 }
 html.term #mainc :is([data-view="method"],[data-view="event"],[data-view="review"]) .pad {padding:16px;line-height:1.55}
-html.term #mainc .today-head #todayDate {font-size:14px;color:var(--ed-gold);font-weight:500}
 @media(min-width:1200px){
   html.term {--terminal-height:60px}
   html.term .terminal-bar {padding-inline:20px;gap:24px}
