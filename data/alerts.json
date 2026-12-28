@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T01:16:04Z",
+ "generated": "2026-12-28T01:31:08Z",
  "alerts": [
   {
    "key": "e297d7b2d9",
@@ -135,7 +135,7 @@
    "url": "https://www.aa.com.tr/en/middle-east/lebanon-death-toll-from-israeli-attacks-since-march-reaches-4-397-ministry/4172830"
   },
   {
-   "key": "ec32045234",
+   "key": "51cd414e87",
    "eventId": "ec32045234",
    "title": "IDF denies attacking Lebanon after reports of strikes on Hezbollah stronghold in Beirut - report",
    "theatre": "lebanon",
@@ -165,7 +165,7 @@
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-27T23:54:59Z",
+   "first": "2026-12-27T23:59:06Z",
    "updated": "2026-12-28T00:49:03Z",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBmNDBENnJTVTNQSV9keVZJaEJBVWVaRmR2VEQzWFgyYVZqNHh5b3RxREpkUDBpVXBTRXZmUjgyakJ4bHdKVjNmeVFUNDV2bTRSOUZ2ZEpNUC1pUjRSd05XRmVlY0RCUUpkcFh2NWhR?oc=5"
   },
@@ -235,9 +235,9 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5osuhjugl25"
   },
   {
-   "key": "75f8dbf3b5",
+   "key": "c2cf4e232a",
    "eventId": "855ffc7382",
-   "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
+   "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
@@ -248,27 +248,30 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
+    "status": "reported",
+    "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press",
-     "Egypt Independent"
+     "EnterpriseAM",
+     "Associated Press"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 1,
-    "independentCount": 3,
+    "independentCount": 4,
     "provenance": true,
+    "unverifiedFigures": [
+     "injured"
+    ],
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Reported incident · figures not corroborated"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T12:09:02Z",
+   "first": "2026-12-26T22:00:00Z",
    "updated": "2026-12-27T23:47:56Z",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
+   "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/"
   },
   {
    "key": "f1baca866d",
@@ -301,6 +304,41 @@
    "first": "2026-12-27T23:36:39Z",
    "updated": "2026-12-27T23:36:39Z",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZenpEdGlwS2p3bWxHWjhFaElYQmhyVko3X0dIWXdiaEE2a0VhNlhBeGREcHlXcWphY0tTTzRQb0dkaWZid1JsMm1GdElOa1FUTmdHR2FfQTIwM09CSGQ1YmxmY19xSVE3cDk2ZXVB?oc=5"
+  },
+  {
+   "key": "1923d004ab",
+   "eventId": "1923d004ab",
+   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 6,
+    "origins": 0,
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T07:47:22Z",
+   "updated": "2026-12-27T23:12:51Z",
+   "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
   },
   {
    "key": "b10b395263",
@@ -408,41 +446,6 @@
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94LS15OWNObVk0SVNLLTRYWFIzalRpbnlxenoxMzlEUzhJbVBQclpHcUd5ZENacTkyaUp4STRQbXQzV2VvZUVvUFo5VDd3My1sZVRPR3pMOG1NQQ?oc=5"
   },
   {
-   "key": "67b2d46d37",
-   "eventId": "67b2d46d37",
-   "title": "Houthis claim responsibility for attack on Saudi power station",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Saudi Gazette"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Houthis",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T14:28:38Z",
-   "updated": "2026-12-27T20:48:06Z",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
-  },
-  {
    "key": "ea47303676",
    "eventId": "ea47303676",
    "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
@@ -476,40 +479,38 @@
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   },
   {
-   "key": "3349e74498",
-   "eventId": "3349e74498",
-   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
+   "key": "2b9299f26f",
+   "eventId": "67b2d46d37",
+   "title": "Houthis claim responsibility for attack on Saudi power station",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
-    "IR"
+    "YE"
    ],
-   "severity": 4,
+   "severity": 3,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
+    "status": "claimed",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Gulf News",
-     "Asharq Al-Awsat"
+     "Reuters"
     ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 4,
+    "outlets": 1,
+    "origins": 1,
+    "speaker": "Houthis",
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Coalition, not independently confirmed"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
-   "reason": "severity",
+   "reason": "material",
    "label": "GCC security",
-   "first": "2026-12-27T13:50:29Z",
-   "updated": "2026-12-27T19:28:36Z",
-   "url": "https://english.aawsat.com/node/5357415"
+   "first": "2026-12-27T19:25:02Z",
+   "updated": "2026-12-27T19:25:02Z",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
   },
   {
    "key": "e1a2960384",
@@ -678,29 +679,31 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
   },
   {
-   "key": "3fbc856cd5",
+   "key": "144fb989af",
    "eventId": "a3895efeaa",
    "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE"
+    "YE",
+    "IL",
+    "LB"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
-     "Ynetnews"
+     "The New Arab"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 1,
     "speaker": "Houthi-run TV",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthi-run TV, not independently confirmed"
@@ -708,7 +711,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T15:13:22Z",
+   "first": "2026-12-27T08:51:00Z",
    "updated": "2026-12-27T16:46:31Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
@@ -821,7 +824,7 @@
   {
    "key": "974d32cf48",
    "eventId": "974d32cf48",
-   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
+   "title": "Houthi Attack Kills Two People, Injures Dozens in Riyadh",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -834,27 +837,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "Bloomberg",
      "Saudi Gazette"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
+    "independentCount": 2,
     "provenance": true,
     "reactions": 4,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 2 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
+   "label": "GCC security",
    "first": "2026-12-26T17:58:37Z",
    "updated": "2026-12-27T15:13:20Z",
-   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/houthi-missile-attack-kills-two-people-injures-dozens-in-riyadh"
   },
   {
    "key": "1e3a3698d4",
