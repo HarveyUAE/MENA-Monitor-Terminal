@@ -3883,6 +3883,8 @@ def refresh_headlines():
             regional_news.attach_to_events(feed["events"], feed["regional"])
         except Exception as error:
             print(f"Regional headlines unavailable: {type(error).__name__}", file=sys.stderr)
+    if healthy and not feed["curatedOnly"] and not coverage_status["servedStale"]:
+        feed["conflictWindows"] = conflict_windows(items, events, now)
     write_json(FEED_OUT, feed, separators=(",", ":"), newline=False)
     # The page compares these two dates with its own copy before it downloads the whole wire a second time.
     write_json(Path(FEED_OUT).with_name("feed-stamp.json"),
@@ -3908,6 +3910,28 @@ def refresh_headlines():
           f"{len(new)} candidates, {len(items)} kept in {feed['stories']} stories")
     for n, u in resting:
         print("  resting:", n, "until", u)
+
+
+def conflict_windows(items, events, now):
+    """Distinct active conflict clusters per period, indexed to this edition only."""
+    origins = {e["key"]: e["origin"] for e in events
+               if e.get("key") and e.get("origin") and e.get("tag") == "Conflict"
+               and not e.get("offTheatre")}
+    periods = {}
+    for row in items:
+        key = row.get("eventKey")
+        if key not in origins or row.get("offTheatre") or row.get("tag") != "Conflict":
+            continue
+        stamp = to_utc(row.get("publishedAt") or row.get("t"))
+        if not stamp or not now - timedelta(hours=12) < stamp <= now:
+            continue
+        slot = int(stamp <= now - timedelta(hours=6))
+        bucket = periods.setdefault(origins[key], [{}, {}])[slot]
+        bucket[key] = max(stamp, bucket.get(key, stamp))
+    return {"asOf": iso(now), "hours": 6, "byTheatre": {
+        theatre: [sorted(group, key=lambda k: (-group[k].timestamp(), k)) for group in pair]
+        for theatre, pair in sorted(periods.items())
+    }}
 
 
 def main():
