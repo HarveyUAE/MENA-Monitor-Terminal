@@ -51,6 +51,8 @@ def build(name):
         cv2.imwrite(f'out/{name}-{th}.png',(o*255).astype(np.uint8))
         q=74
         cv2.imwrite(f'out/{name}-{th}.webp',(o*255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,q])
+        if name=='region':   # the copy that shows first, and the one phones keep
+            cv2.imwrite(f'out/{name}-{th}-s.webp',cv2.resize((o*255).astype(np.uint8),(1500,round(1500*Hh/W)),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,70])
     print(name,W,Hh,round(mpp),[os.path.getsize(f'out/{name}-{t}.webp')//1024 for t in('dark','light')])
 os.makedirs('out',exist_ok=True)
 for n in sys.argv[1:] or AREAS: build(n)

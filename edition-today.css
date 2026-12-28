@@ -147,7 +147,6 @@ html.term #mainc #todayFirst :is(.today-changes-lead) .today-section-head {
   #todayEditorial .risk-moves a {padding-block:4px}
 }
 @media (min-width:840px) {
-  html.term #mainc .today-head {flex-wrap:wrap}
   html.term[data-density="compact"] #mainc #todayEditorial {padding-block:8px;gap:6px}
   #todayEditorial::before {opacity:.55}
 }
@@ -162,8 +161,6 @@ html.term #mainc [data-view="overview"] {
   --radius: 8px;
   gap: var(--desk-gap);
 }
-html.term #mainc .today-head { margin: 0; padding: 0; gap: 4px 12px; }
-html.term #mainc .today-head h1 { font: 600 20px/1.2 var(--font-reading); }
 html.term #mainc [data-view="overview"] :is(.quote-row,.pulse-grid,#todayEditorial) { margin:0; }
 html.term #mainc #todayEditorial {
   scroll-margin-top: calc(var(--terminal-height, 48px) + 8px);
@@ -192,7 +189,6 @@ html.term #mainc #todayFirst .panel-symbol { color:var(--data); }
   html.term #mainc #todayFirst .today-changes-lead { max-height:none; }
 }
 @media(max-width:839px) {
-  html.term #mainc .today-head { gap:2px; }
 }
 html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline:8px; }
 

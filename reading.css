@@ -80,13 +80,14 @@ html.term[data-density="compact"] { --gap: 6px; }
   --radius: 8px;
 
   /* Risk ramp, levels 0 to 5: neutral, then towards red. The stronger the red, the higher the risk, on the tables and the map
-     alike. The number is always printed inside, so colour is never the only cue. Ink pairs reach 4.5:1 or better. */
+     alike. The number is always printed inside, so colour is never the only cue. Ink pairs reach 4.5:1 or better,
+     and in the dark theme every level reaches 3:1 against its panel. */
   --lv0: light-dark(#ddd6c9, #3a4046); --lv0-ink: light-dark(#1c1b19, #ffffff);
-  --lv1: light-dark(#ead6a4, #22313d); --lv1-ink: light-dark(#1c1b19, #ffffff);
-  --lv2: light-dark(#d6a057, #3f4650); --lv2-ink: light-dark(#1c1b19, #ffffff);
-  --lv3: light-dark(#b0592c, #7a4a3c); --lv3-ink: light-dark(#ffffff, #ffffff);
-  --lv4: light-dark(#8b3122, #a53c2b); --lv4-ink: light-dark(#ffffff, #ffffff);
-  --lv5: light-dark(#5a1717, #d0392a); --lv5-ink: light-dark(#ffffff, #ffffff);
+  --lv1: light-dark(#ead6a4, #4f7086); --lv1-ink: light-dark(#1c1b19, #ffffff);
+  --lv2: light-dark(#d6a057, #66735f); --lv2-ink: light-dark(#1c1b19, #ffffff);
+  --lv3: light-dark(#b0592c, #996a28); --lv3-ink: light-dark(#ffffff, #ffffff);
+  --lv4: light-dark(#8b3122, #c2512b); --lv4-ink: light-dark(#ffffff, #ffffff);
+  --lv5: light-dark(#5a1717, #d8342c); --lv5-ink: light-dark(#ffffff, #ffffff);
 
   /* Scenario cases: neutral greys ordered by how bad the case is. Direction is shown by arrows, not colour.
      Every step keeps 3:1 against its panel so the mildest case still reads as a line or bar. */
@@ -97,7 +98,7 @@ html.term[data-density="compact"] { --gap: 6px; }
   --sc5: light-dark(#2f2c27, #e2e6e7); --sc5-ink: light-dark(#ffffff, #16120f);
 }
 /* Headlines: the serif carries the page title and story headlines; panel labels stay in the sans. */
-html.term :is(.today-head h1, .workspace-head h1, .today-story h3, .rbody h2.ttl, .drawer h2.rt) {
+html.term :is(.workspace-head h1, .today-story h3, .rbody h2.ttl, .drawer h2.rt) {
   font-family: var(--font-head); font-weight: 600; letter-spacing: -.005em;
 }
 html.term .today-story-lead h3 { font-size: var(--fs-2xl); line-height: 1.2; }
@@ -356,8 +357,8 @@ html.term body { font: var(--fw-regular) var(--fs-md)/var(--lh-body) var(--font-
 html.term :is(button, input, select, textarea) { font-family: var(--font-reading); }
 
 /* Page title */
-html.term :is(.workspace-head h1, .today-head h1, .view > h1, .overlay-head h1),
-html.term[data-density] :is(.workspace-head h1, .today-head h1) {
+html.term :is(.workspace-head h1, .view > h1, .overlay-head h1),
+html.term[data-density] :is(.workspace-head h1) {
   font: var(--fw-bold) var(--fs-xl)/var(--lh-tight) var(--font-reading);
   text-transform: none; letter-spacing: -.01em;
 }

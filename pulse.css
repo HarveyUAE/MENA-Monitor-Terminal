@@ -43,12 +43,3 @@ html.term #todayIdx .market-name { white-space: normal; color: var(--data); }
 }
 
 #todayMarketLink { margin-left: auto; }
-.pulse-analysis {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: auto;
-  gap: 0 16px;
-  padding: 2px 12px;
-  border-top: 1px solid var(--line);
-}
-.pulse-analysis a { color: var(--data); font-size: 12px; padding-block: 6px; text-underline-offset: 3px; }

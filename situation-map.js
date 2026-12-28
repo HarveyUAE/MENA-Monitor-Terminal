@@ -38,7 +38,7 @@ window.MenaGulfMap = (() => {
   }
 
   /** s: {lens, shapes, picked, gates, states:[{id,name,chip,band}], ships:[{at,key,fresh,age}], strikes:[{at,name,key}],
-      sites:[{key,kind,at,name,more,now,usual,first}], lines:[{d:[[lon,lat]],kind}], cells:[{ring,level,key}], cw, ch}
+      sites:[{key,kind,at,name,more,now,usual,first}], lines:[{d:[[lon,lat]],kind}], north:[{at,words,pick,hover}], cells:[{ring,level,key}], cw, ch}
       kind: port, oil, gas, base, baseus, nuclear, town. */
   function draw(s) {
     const v = view(s.picked, s.shapes, s.cw, s.ch), z = v.w / s.cw, small = s.cw < 520, px = n => +(n * z).toFixed(2), th = theme(), gate = CLOSE[s.picked] ? s.picked : "", far = v.w > 2400, war = s.lens === "conflict";
@@ -53,7 +53,7 @@ window.MenaGulfMap = (() => {
     if (s.picked) claim(v.x, v.y, 150 * z, 52 * z); if (!small) claim(v.x + v.w - 130 * z, v.y + v.h - 44 * z, 130 * z, 44 * z);
 
     const shows = ["region", ...(gate ? [gate] : fits(PICTURES.gulf) ? ["gulf"] : [])];
-    const ground = shows.map(n => { const b = PICTURES[n], [x0, y1] = P([b[0], b[1]]), [x1, y0] = P([b[2], b[3]]); return `<image href="map/${n}-${th}.webp" x="${x0}" y="${y0}" width="${f1(x1 - x0)}" height="${f1(y1 - y0)}" preserveAspectRatio="none"/>`; }).join("");
+    const ground = shows.map(n => { const b = PICTURES[n], [x0, y1] = P([b[0], b[1]]), [x1, y0] = P([b[2], b[3]]); return `<image href="map/${n}-${th}${n === "region" && small ? "-s" : ""}.webp" x="${x0}" y="${y0}" width="${f1(x1 - x0)}" height="${f1(y1 - y0)}" preserveAspectRatio="none"/>`; }).join("");
 
     // A quiet chart grid, with the figures at the edge.
     const step = far ? 10 : gate ? 1 : 5, grid = []; for (let lo = Math.ceil((v.x / 100 + 26) / step) * step; lo < (v.x + v.w) / 100 + 26; lo += step) { const [x] = P([lo, 0]); grid.push(`<path d="M${x} ${f1(v.y)}V${f1(v.y + v.h)}" class="grid"/>`, small || !far || x > v.x + v.w - 280 * z ? "" : text(x + 4 * z, v.y + v.h - 6 * z, `${lo}°E`, "gl", 11, "start")); }
@@ -120,8 +120,11 @@ window.MenaGulfMap = (() => {
     // How far is far: a bar of a round length at the middle latitude of the view.
     const km = v.w / 100 * 111.32 * Math.cos(latAt(v.y + v.h / 2) * Math.PI / 180) / s.cw, long = [10, 20, 50, 100, 200, 300, 500].filter(n => n / km < 130).at(-1) || 10, bx = v.x + v.w - (small ? 12 : 146) * z, by = v.y + v.h - 14 * z;
     const scale = small ? "" : `<path d="M${f1(bx - long / km * z)} ${f1(by - 4 * z)}v${px(4)}H${f1(bx)}v${px(-4)}" class="scale" style="stroke-width:${px(1.5)}px"/>${text(bx - long / km * z / 2, by - 6 * z, `${long} km`, "gl", 11)}`;
+    // What lies beyond the top edge is named there, so a strike on Baghdad or Tehran is not simply missing.
+    const north = far ? arr(s.north).map(m => { const [x0] = P(m.at), words = `↑ ${m.words}`, w = (words.length * 6.4 + 16) * z, y = v.y + 8 * z, at = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6].map(n => Math.max(v.x + 8 * z, Math.min(v.x + v.w - w - 8 * z, x0 - w / 2 + n * 32 * z))), x = at.find(x => room(x, y, w, 24 * z)); if (x === undefined) return "";
+      return `<g role="button" tabindex="0" data-pick="${esc(m.pick)}" data-hover="${esc(m.hover)}" class="gt far" aria-label="${esc(m.words)}, north of this map. Open the country"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${px(24)}" rx="${px(4)}" class="tag" style="stroke-width:${px(1)}px"/><text x="${f1(x + 8 * z)}" y="${f1(y + 16 * z)}" class="tn" style="font-size:${px(12)}px">${esc(words)}</text></g>`; }).join("") : "";
     const box = [v.x, v.y, v.w, v.h].map(f1).join(" "), at = `viewBox="${box}" width="${s.cw}" height="${s.ch}"`;
-    return `<svg ${at} class="ground" aria-hidden="true">${ground}</svg><svg ${at} class="marks is-${s.lens}${far ? "" : " is-near"}" role="group" aria-label="Map of the Gulf and its chokepoints"><defs><radialGradient id="gHeat"><stop offset="0" stop-color="#ff4a36" stop-opacity=".5"/><stop offset="1" stop-color="#ff4a36" stop-opacity="0"/></radialGradient>${clip.join("")}</defs><g class="under">${grid.join("")}</g><g class="lands">${land}<path d="${s.shapes.borders}" class="edge"/></g>${cells}${lines}${lanes}<g class="over">${glow}${near}${sites}${labels}${siteNames}${strikeMarks}${shipMarks}${scale}${tags}</g></svg>`;
+    return `<svg ${at} class="ground" aria-hidden="true">${ground}</svg><svg ${at} class="marks is-${s.lens}${far ? "" : " is-near"}" role="group" aria-label="Map of the Gulf and its chokepoints"><defs><radialGradient id="gHeat"><stop offset="0" stop-color="#ff4a36" stop-opacity=".5"/><stop offset="1" stop-color="#ff4a36" stop-opacity="0"/></radialGradient>${clip.join("")}</defs><g class="under">${grid.join("")}</g><g class="lands">${land}<path d="${s.shapes.borders}" class="edge"/></g>${cells}${lines}${lanes}<g class="over">${glow}${near}${sites}${labels}${siteNames}${strikeMarks}${shipMarks}${scale}${tags}${north}</g></svg>`;
   }
   const arr = v => Array.isArray(v) ? v : [];
 

@@ -102,8 +102,8 @@ async function open(vp, mobile, hash = '') {
   check(hidden, 'phone: Views and the peak chip are hidden to keep the header clear');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
   await page.click('#mobileNav [data-mn="map"]');
-  await page.waitForFunction(() => location.hash==="#overview/map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});
-  check(await page.evaluate(() => location.hash==="#overview/map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map'), 'phone: Map item navigates and highlights');
+  await page.waitForFunction(() => location.hash==="#map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});
+  check(await page.evaluate(() => location.hash==="#map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map'), 'phone: Map item navigates and highlights');
   await page.click('#mobileNav [data-mn="search"]');
   check(await page.evaluate(() => document.getElementById('cmd').open), 'phone: Search item opens the command bar');
   check(!errors.length, `phone: no page errors ${errors.join(' | ')}`);

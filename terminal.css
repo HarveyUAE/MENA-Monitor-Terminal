@@ -445,19 +445,9 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
 }
 
 /* Today briefing and map */
-.today-head, .today-strip, .today-changes-lead, .today-hero, .today-utility, .today-desk { margin-block-end: var(--desk-gap); }
-.today-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
-  padding: var(--sp-1, 4px) 2px 0;
-  flex-wrap: wrap;
-}
-.today-head > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
-html.term .today-head h1, .today-head h1 { margin: 0; text-transform: none; letter-spacing: -.01em; }
-.today-head time, .today-section-head > span { color: var(--mute); }
-.today-head .more, .today-section-head .more {
+.today-strip, .today-changes-lead, .today-hero, .today-utility, .today-desk { margin-block-end: var(--desk-gap); }
+.today-section-head > span { color: var(--mute); }
+.today-section-head .more {
   display: inline-flex;
   align-items: center;
   min-block-size: max(32px, var(--target-size));
@@ -628,7 +618,6 @@ li.ts-stale { align-self: center; }
 @media (max-width: 839px) {
   .today-hero, .today-utility, .today-grid { grid-template-columns: minmax(0, 1fr); gap: var(--desk-gap); }
   .today-hero { grid-template-areas: "lead" "more"; grid-template-rows: auto; }
-  .today-head > div { display: grid; min-block-size: 48px; }
   .today-utility { min-block-size: 0; }
   .today-utility > .card { min-block-size: 240px; }
   .today-desk > summary > span { display: none; }
@@ -815,9 +804,6 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
   .today-first > .today-changes-lead { grid-column: auto; align-self: stretch; display: flex; flex-direction: column; }
   .today-first .today-changes-lead .today-mount { flex: 1 1 auto; max-block-size: 480px; overflow-y: auto; overscroll-behavior: contain; }
 }
-.g60-chg-new, .g60-chg-escalated { color: var(--bad); }
-.g60-chg-confirmed { color: var(--ink); }
-.g60-chg-eased { color: var(--good); }
 .today-questions { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-block-end: var(--desk-gap); }
 .today-questions a { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-sm,12px); background: var(--panel); }
 .today-questions a:hover, .today-questions a:focus-visible { border-color: var(--data); color: var(--data); }

@@ -24,7 +24,7 @@
 .ml-note{font-size:var(--desk-meta,12px);color:var(--mute);line-height:1.35;margin:8px 0 0}
 .map-stage{position:relative;border:1px solid var(--line);border-radius:var(--radius,8px);overflow:hidden;min-height:0;background:#0e0e0e}
 #mapCanvas{position:absolute;inset:0}
-#mapHome{position:absolute;left:10px;top:10px;z-index:2}
+#mapHome{position:absolute;left:10px;top:10px;z-index:2} .map-stage:has(.maplibregl-popup) #mapHome{visibility:hidden} /* a popup may reach the corner */
 .map-feed h2{position:sticky;top:0;z-index:1;margin:0;padding:8px 12px;color:var(--ink);background:var(--panel);border-bottom:1px solid var(--line)}
 .map-feed ol{list-style:none;margin:0;padding:0}
 .map-feed li+li{border-top:1px solid var(--line)}

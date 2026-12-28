@@ -388,6 +388,22 @@
     return selected.map(({event}) => event);
   }
 
+  /** Two headlines that tell the same story in much the same words. */
+  function alike(a, b) {
+    const x = headlineWords(a), y = headlineWords(b), shared = [...x].filter(word => y.has(word)).length;
+    return shared >= 4 && shared / Math.min(x.size, y.size) >= .6;
+  }
+  /** The main developments on Today: one row a story, without the shipping notices the map already counts. */
+  function mainRows(rows, limit) {
+    const kept = [];
+    for (const row of rows) {
+      if (kept.length >= limit) break;
+      if (/^UKMTO #/.test(row.title || "") || kept.some(old => alike(old.title, row.title) || (row.relatedEvents || []).includes(old.eventId) || (old.relatedEvents || []).includes(row.eventId) || sameIncident(old, row))) continue;
+      kept.push(row);
+    }
+    return kept;
+  }
+
   /* One row of the Today table is the compact story card (story-card.js) plus the timeline toggle and its detail. */
   function rowHtml(ev, w) {
     const open = ev.key === expandedKey;
@@ -582,7 +598,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, alike, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

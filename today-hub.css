@@ -3,7 +3,6 @@
 
 /* ---- Band 1: Calm header & enriched indicator tape ---- */
 html.term .view[data-view="overview"] { display: grid; gap: 8px; }
-html.term .today-head { min-height: 36px; margin: 0; padding: 2px 0; align-items: center; }
 .hub-alert-pill {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 4px 8px; border-radius: 999px;
@@ -49,7 +48,6 @@ html.term #todayFirst .today-changes-lead {
   display: flex; flex-direction: column;
 }
 
-/* Map key collapsed by default on desktop and mobile behind #mapKeyToggle */
 
 /* Row 1 Col 3: Changes / OSINT rail switcher & sticky footer */
 .hub-rail-tabs { display: inline-flex; align-items: center; gap: 2px; background: var(--bg); padding: 2px; border-radius: 4px; border: 1px solid var(--line); }

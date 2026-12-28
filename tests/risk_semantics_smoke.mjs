@@ -30,9 +30,13 @@ try{
     page.setDefaultTimeout(12000);
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
-    await page.goto(base.href);
+    await page.goto(new URL("#map",base).href);
     await page.waitForSelector('#mapFallback a[href="#country/SA"] title',{state:"attached"});
     await page.waitForSelector("#rankMini [data-c=SA]",{state:"attached"});
+    // The country scores are one layer of the full map.
+    await page.waitForSelector("#mapPresetSel option[value=risk]",{state:"attached"});
+    await page.evaluate(()=>{const el=document.getElementById("mapPresetSel");el.value="risk";el.dispatchEvent(new Event("change",{bubbles:true}))});
+    await page.locator('#mapFallback a[href="#country/SA"] title',{hasText:"/10"}).waitFor({state:"attached"});
     for(const [id,[,value,band]] of Object.entries(fixtures)){
       const path=page.locator(`#mapFallback a[href="#country/${id}"] path`).first();
       assert.equal((await path.locator("title").textContent()).includes(value+"/10"),true,id);

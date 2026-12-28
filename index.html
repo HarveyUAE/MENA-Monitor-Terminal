@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=148e575a">
+<link rel="stylesheet" href="site.css?v=cb49790a">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -153,17 +153,17 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <div class="gn" id="gulfNow">
     <header class="gn-top"><h1 id="gnHead" tabindex="-1">Reading the situation…</h1><p id="gnSub"></p><p class="gn-at" id="gnAt"></p></header>
     <div class="gn-left">
-      <section class="gn-p gn-map" aria-label="Map of the Gulf and its chokepoints"><div class="gn-tools"><div class="gn-lens" id="gnLens" role="group" aria-label="What the map shows"></div><div class="gn-days" id="gnDays" role="group" aria-label="Ship attacks a day, last 7 days"></div></div><div class="gn-stage"><div id="gnMap"></div><button type="button" class="gn-back" id="gnBack" data-pick="" hidden>Back to the region</button><div class="gn-tip" id="gnTip" role="status" hidden></div></div>
+      <section class="gn-p gn-map" aria-label="Map of the Gulf and its chokepoints"><div class="gn-tools"><div class="gn-lens" id="gnLens" role="group" aria-label="What the map shows"></div><div class="gn-days" id="gnDays" role="group" aria-label="Ship attacks a day, last 7 days"></div></div><div class="gn-stage"><div id="gnMap"></div><button type="button" class="gn-back" id="gnBack" data-pick="" hidden>Back to the region</button><div class="gn-tip" id="gnTip" role="status" hidden></div>
       <!-- Live TV, on request: the card moves here from "More on today" while it is open (tv.js). -->
       <button class="tl-live" type="button" id="mapTvOpen" aria-expanded="false" aria-controls="mapTv"><i aria-hidden="true"></i>Watch live TV</button>
+      </div>
       <p class="gn-key" id="gnKey"></p></section>
       <section class="gn-p" aria-labelledby="gnStatesT"><h2 id="gnStatesT">Conflict score<small id="gnScale">Security and politics, 1 calm to 10 critical</small></h2><ul class="gn-bars" id="gnStates"></ul></section>
     </div>
     <div class="gn-right">
       <div class="tl-tv" id="mapTv" hidden><button class="btn sm" type="button" id="mapTvClose">Close TV</button></div>
       <section class="gn-p gn-detail" id="gnDetail" aria-labelledby="gnPick" hidden></section>
-      <section class="gn-p gn-home" aria-labelledby="gnNextT"><h2 id="gnNextT">What could happen next<a href="#scenarios">All scenarios</a></h2><div class="gn-next" id="gnNext"></div></section>
-      <section class="gn-p gn-news gn-home" aria-labelledby="gnChT"><h2 id="gnChT">Latest developments<a id="jumpChanges" href="#overview/changes" hidden>Changes <b></b></a><a href="#wires">All news</a></h2><ul id="gnChanges" tabindex="0" aria-label="Latest developments" aria-busy="true"><li class="empty">Loading reports…</li></ul>
+      <section class="gn-p gn-news gn-home" aria-labelledby="gnChT"><h2 id="gnChT">Main developments, last 24 hours<a id="jumpChanges" href="#overview/changes" hidden>Changes <b></b></a><a href="#wires?triage=all">All news</a></h2><ul id="gnChanges" tabindex="0" aria-label="Latest developments" aria-busy="true"><li class="empty">Loading reports…</li></ul>
       <script>/* Headlines while the full wire downloads. situation-now.js replaces them with the same stories in full. Text is set as
         text, links stay inside the site, and a copy more than two hours old is not shown as current. */
       (window.menaTop||Promise.resolve()).then(function(top){
@@ -183,6 +183,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         list.dataset.checked=top.lastSuccessfulCheck;
         if(rows.childNodes.length){list.replaceChildren(rows);list.setAttribute("aria-busy","false")}
       }).catch(function(){})</script></section>
+      <section class="gn-p gn-home" aria-labelledby="gnNextT"><h2 id="gnNextT">What could happen next<a href="#scenarios">All scenarios</a></h2><div class="gn-next" id="gnNext"></div></section>
     </div>
   </div>
 
@@ -1074,7 +1075,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
 <link rel="preload" href="changes.js?v=953fc9aa" as="script">
-<link rel="preload" href="events.js?v=51a1d5e7" as="script">
+<link rel="preload" href="events.js?v=4c0d6a15" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=a1df1b57" as="script">
 <link rel="preload" href="exposure.js?v=155121c4" as="script">
@@ -1113,8 +1114,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="map.js?v=e0ac0db9" as="script">
 <link rel="preload" href="today-hub.js?v=0c48530f" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
-<link rel="preload" href="situation-map.js?v=03ad76bf" as="script">
-<link rel="preload" href="situation-now.js?v=fc3bd392" as="script">
+<link rel="preload" href="situation-map.js?v=9a748a1a" as="script">
+<link rel="preload" href="situation-now.js?v=1d27c6ba" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1136,7 +1137,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
 <script src="changes.js?v=953fc9aa" defer onerror="this.remove()"></script>
-<script src="events.js?v=51a1d5e7" defer onerror="this.remove()"></script>
+<script src="events.js?v=4c0d6a15" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=a1df1b57" defer onerror="this.remove()"></script>
 <script src="exposure.js?v=155121c4" defer onerror="this.remove()"></script>
@@ -1175,8 +1176,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="map.js?v=e0ac0db9"></script>
 <script src="today-hub.js?v=0c48530f"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
-<script src="situation-map.js?v=03ad76bf" defer></script>
-<script src="situation-now.js?v=fc3bd392" defer></script>
+<script src="situation-map.js?v=9a748a1a" defer></script>
+<script src="situation-now.js?v=1d27c6ba" defer></script>
 <script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>

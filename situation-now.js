@@ -25,27 +25,29 @@
     {id:"aden", name:"the Gulf of Aden", re:/Aden/i, at:[48.0, 12.9], gate:"babelmandeb"},
   ];
   const STATES = [
-    {id:"IR", name:"Iran", geo:"Iran", re:/Iran|Tehran|IRGC/i, fixed:"Holds the north shore of Hormuz"},
-    {id:"SA", name:"Saudi Arabia", geo:"Saudi Arabia", re:/Saudi|Riyadh|Jeddah|Yanbu|Dammam|Jubail/i, route:"Red Sea pipeline"},
-    {id:"AE", name:"UAE", geo:"United Arab Emirates", re:/UAE|Emirat|Dubai|Abu Dhabi|Fujairah|Khor Fakkan|Sharjah/i, route:"Fujairah pipeline"},
-    {id:"IQ", name:"Iraq", geo:"Iraq", re:/Iraq|Basra|Baghdad|Kurdistan/i, route:"almost none"},
-    {id:"KW", name:"Kuwait", geo:"Kuwait", re:/Kuwait/i, route:"none"},
-    {id:"QA", name:"Qatar", geo:"Qatar", re:/Qatar|Doha|Ras Laffan/i, route:"none"},
-    {id:"BH", name:"Bahrain", geo:"Bahrain", re:/Bahrain|Manama/i, route:"none"},
-    {id:"OM", name:"Oman", geo:"Oman", re:/Oman(?!i? Sea)|Muscat|Khasab|Sohar|Duqm|Salalah/i, fixed:"Ports outside the strait"},
-    {id:"YE", name:"Yemen", geo:"Yemen", re:/Yemen|Sanaa|Taiz|Aden|Hodeidah|Ras Isa|Marib/i, fixed:"On Bab el-Mandeb"},
+    {id:"IR", name:"Iran", geo:"Iran", re:/\b(?:Iran(?!(?:ian)?[- ](?:backed|aligned|allied|Kurdish))|Tehran|IRGC|Isfahan|Bushehr|Kharg)/i},
+    {id:"SA", name:"Saudi Arabia", geo:"Saudi Arabia", re:/\b(?:Saudi|Riyadh|Jeddah|Yanbu|Dammam|Jubail|Jazan|Jizan)/i, route:"Red Sea pipeline"},
+    {id:"AE", name:"UAE", geo:"United Arab Emirates", re:/\b(?:UAE|Emirat|Dubai|Abu Dhabi|Fujairah|Khor Fakkan|Sharjah)/i, route:"Fujairah pipeline"},
+    {id:"IQ", name:"Iraq", geo:"Iraq", re:/\b(?:Iraq|Basra|Baghdad|Kurdistan|Erbil|Kirkuk)/i, route:"almost none"},
+    {id:"KW", name:"Kuwait", geo:"Kuwait", re:/\bKuwait/i, route:"none"},
+    {id:"QA", name:"Qatar", geo:"Qatar", re:/\b(?:Qatar|Doha|Ras Laffan)/i, route:"none"},
+    {id:"BH", name:"Bahrain", geo:"Bahrain", re:/\b(?:Bahrain|Manama)/i, route:"none"},
+    {id:"OM", name:"Oman", geo:"Oman", re:/(?<!Gulf of )\bOman(?!i? Sea)|\b(?:Muscat|Khasab|Sohar|Duqm|Salalah)\b/i, fixed:"Ports outside the strait"},
+    {id:"YE", name:"Yemen", geo:"Yemen", re:/\b(?:Yemen|Sana'?a|Taiz|Aden\b|Hodeidah|Ras Isa|Marib|Mocha)/i, fixed:"On Bab el-Mandeb"},
   ];
   const SCORES = [["security", "Security"], ["political", "Politics"], ["macro", "Economy"], ["energy", "Energy"], ["fx", "Currency"], ["credit", "Credit"]];
   const WORDS = ["Not assessed", "Minimal", "Moderate", "Elevated", "Severe", "Critical"];
 
-  const data = {}; let asked = false;
+  const data = {}, tried = new Set(); let asked = false;
   const read = name => (window.menaSiteJson ? window.menaSiteJson(name, {maxAgeMs:6e4}) : fetch(name).then(r => r.ok ? r.json() : Promise.reject(r.status))).catch(() => null);
-  const FILES = {desk:"data/desk.json", feed:"data/feed.json", geo:"map/shapes.json", flows:"data/portwatch.json", notices:"data/situation.json", oil:"data/hormuz-exposure.json", bypass:"data/bypass-routes.json",
-    prices:"data/commodities.json", freight:"data/shipping.json", week:"data/country-week.json", gps:"data/layers/gps.json", cables:"data/layers/cables.geojson", travel:"data/travel-advice.json",
-    net:"data/connectivity.json", economy:"data/country-indicators.json", breakeven:"data/fiscal-breakevens.json"};
+  const FILES = {desk:"data/desk.json", feed:"data/feed.json", geo:"map/shapes.json", flows:"data/portwatch.json", notices:"data/situation.json", oil:"data/hormuz-exposure.json", prices:"data/commodities.json"};
+  // Fetched when first needed: the detail files when the reader first points at, or opens, a country or strait.
+  const LATER = {military:{gps:"data/layers/gps.json"}, energy:{cables:"data/layers/cables.geojson", breakeven:"data/fiscal-breakevens.json"},
+    detail:{bypass:"data/bypass-routes.json", freight:"data/shipping.json", week:"data/country-week.json", travel:"data/travel-advice.json", net:"data/connectivity.json", economy:"data/country-indicators.json", breakeven:"data/fiscal-breakevens.json"}}, wanted = new Set();
+  const want = group => { if (LATER[group] && !wanted.has(group)) { wanted.add(group); load(LATER[group]); } };
   /** Each file shows as soon as it arrives, so one slow file holds nothing else back. A failed file keeps its last good copy. */
-  function load() {
-    for (const [key, name] of Object.entries(FILES)) read(name).then(v => { if (v) data[key] = v; if (key === "desk") asked = true; soon(); });
+  function load(files = Object.assign({}, FILES, ...[...wanted].map(g => LATER[g]))) {
+    for (const [key, name] of Object.entries(files)) read(name).then(v => { if (v) data[key] = v; tried.add(key); if (key === "desk") asked = true; soon(); });
   }
   let frame = 0; const soon = () => { frame ||= setTimeout(() => { frame = 0; render(); }, 60); };
   const none = words => window.menaDeskNone?.(words) || words;   // says so when the file has failed or is still loading
@@ -60,7 +62,7 @@
       if (m && now - at < 7 * DAY && at <= now) seen.set(m[1], WATERS.find(w => w.re.test(m[2]))?.id || "other");
     }
     const by = {}; for (const id of seen.values()) by[id] = (by[id] || 0) + 1;
-    return {known:!!data.feed, total:seen.size, by};
+    return {known:now - Date.parse(data.feed?.lastSuccessfulCheck) < 6 * 36e5, total:seen.size, by};   // a feed that has stopped is not a quiet week
   }
   function gates() {
     const points = col("snapshot", "latest")?.chokepoints || {}, hits = attacks();
@@ -73,15 +75,20 @@
     });
   }
 
+  function brentMove() {
+    const obs = arr(arr(data.prices?.series).find(x => x.id === "brent")?.observations).filter(o => Number.isFinite(o?.[1])), last = obs.at(-1), prior = last && obs.filter(o => Date.parse(last[0]) - Date.parse(o[0]) >= 7 * DAY).at(-1);
+    return last && Date.now() - Date.parse(last[0]) < 8 * DAY ? {now:last[1], move:prior ? (last[1] / prior[1] - 1) * 100 : null} : null;
+  }
   function verdict(all) {
     const hits = attacks(), bad = all.filter(g => g.known && g.tone !== "ok"), fine = all.filter(g => g.known && g.tone === "ok");
     if (!all.some(g => g.known)) return asked ? {head:"No current assessment of the straits.", sub:"The figures below carry their own dates."} : {head:"Reading the situation…", sub:""};
     const says = g => `${g.short} is ${g.status}`;
-    const head = (bad.length ? list(bad.map(says)) : "The straits are open") + (hits.total ? `, with ${hits.total} ship ${hits.total === 1 ? "attack" : "attacks"} in seven days` : "") + ".";
-    const ranked = STATES.map(s => ({...s, s:conflict(s.id)})).filter(s => s.s).sort((a, b) => b.s.now - a.s.now), up = ranked.filter(s => s.s.change >= .1).sort((a, b) => b.s.change - a.s.change);
+    const head = (bad.length ? list(bad.map(says)) : "The straits are open") + (hits.known && hits.total ? `, with ${hits.total} ship ${hits.total === 1 ? "attack" : "attacks"} reported by UKMTO in seven days` : "") + ".";
+    const ranked = STATES.map(s => ({...s, s:conflict(s.id)})).filter(s => s.s).sort((a, b) => b.s.now - a.s.now), most = Math.max(...ranked.map(s => s.s.change)), up = ranked.filter(s => s.s.change === most && most >= .1), oil = brentMove();
     const parts = [];
     if (fine.length && bad.length) parts.push(list(fine.map(says)) + ".");
-    if (up.length) parts.push(`Conflict risk has risen most in ${list(up.slice(0, 3).map(s => s.name))} since ${day(up[0].s.since)}.`);
+    if (up.length) parts.push(`Conflict risk has risen most in ${list(up.map(s => s.name))}, up ${most.toFixed(1)} since ${day(up[0].s.since)}.`);
+    if (oil) parts.push(`Brent is $${oil.now.toFixed(2)}${oil.move == null ? "" : `, ${oil.move >= 0 ? "up" : "down"} ${Math.abs(oil.move).toFixed(1)}% in a week`}.`);
     return {head, sub:parts.join(" ")};
   }
   /** The published country score: the six dimensions at the release's own weights, with its past values. */
@@ -94,22 +101,22 @@
   }
   /** The conflict score: security and politics alone, seven parts to three. The overall score also weighs the economy, currency,
       energy and credit, so strong finances can hide a country under fire. Past values: the releases of the dates below. */
-  const PAST = {"2026-11-27":{IR:[10, 8], YE:[9, 9], IQ:[7, 7], SA:[7, 3], KW:[7, 4], BH:[6, 4], AE:[6, 3], QA:[6, 2], OM:[4, 3]}, "2026-12-20":{IR:[10, 8], YE:[9, 9], IQ:[8, 7], SA:[8, 3], KW:[7, 4], BH:[6, 4], AE:[6, 3], QA:[6, 2], OM:[4, 3]}};   // [security, politics]
+  const PAST = {"2026-11-27":{IR:[10, 8], YE:[9, 9], IQ:[7, 7], SA:[7, 3], KW:[7, 4], BH:[6, 4], AE:[6, 3], QA:[6, 2], OM:[4, 3]}, "2026-12-20":{IR:[10, 8], YE:[9, 9], IQ:[8, 7], SA:[8, 3], KW:[7, 4], BH:[6, 4], AE:[6, 3], QA:[6, 2], OM:[4, 3]}, "2026-12-24":{IR:[10, 8], YE:[10, 9], IQ:[9, 7], SA:[8, 3], KW:[8, 4], BH:[6, 4], AE:[6, 3], QA:[6, 2], OM:[5, 3]}};   // [security, politics]
   const blend = (sec, pol) => Math.round(sec * 7 + pol * 3) / 10;
   function conflict(id) {
     const c = card(id); if (!(c?.security >= 1 && c?.political >= 1)) return null;
-    const now = blend(c.security, c.political), old = Object.entries(PAST).filter(([, v]) => v[id]).map(([d, v]) => [d, blend(...v[id])]);
-    const later = arr(col("scorecards", "latest")?.history).filter(h => !PAST[h.d] && h.dimensions?.[id]?.security).map(h => [h.d, blend(h.dimensions[id].security, h.dimensions[id].political)]);
+    const now = blend(c.security, c.political), at = String(col("scorecards", "latest")?.asOf || "").slice(0, 10), old = Object.entries(PAST).filter(([d, v]) => v[id] && d !== at).map(([d, v]) => [d, blend(...v[id])]);
+    const later = arr(col("scorecards", "latest")?.history).filter(h => !PAST[h.d] && h.d !== at && h.dimensions?.[id]?.security).map(h => [h.d, blend(h.dimensions[id].security, h.dimensions[id].political)]);
     const past = [...old, ...later], first = past[0], change = first ? Math.round((now - first[1]) * 10) / 10 : 0;
     return {now, past, change, since:first?.[0], band:band(now)};
   }
-  /** The scenario that would hit a country hardest: of the sets it is exposed to, the worst case with the highest probability. */
+  /** The worst case most likely to reach a country: of the scenario sets it is exposed to, the bad outcome with the highest probability. */
   const SETS = {iran:"US and Iran", redsea:"Red Sea and the Houthis"}, EXPOSED = {iran:["IR", "IQ", "KW", "QA", "BH", "AE", "SA", "OM"], redsea:["SA", "YE"]};
   function threat(id) {
     return Object.keys(SETS).filter(set => EXPOSED[set].includes(id)).flatMap(set => {
       const s = col("scenarios", set), cases = arr(s?.cases).filter(c => Number.isFinite(c.prob)), worst = cases.filter(c => c.color === "r4" || c.color === "r5").sort((a, b) => b.prob - a.prob)[0]; if (!worst) return [];
       const past = arr(s.history).filter(h => Number.isFinite(h.p?.[worst.id])), last = Date.parse(past.at(-1)?.d), prior = past.filter(h => last - Date.parse(h.d) >= 7 * DAY).at(-1);
-      return [{set, worst, likely:[...cases].sort((a, b) => b.prob - a.prob)[0], move:prior ? worst.prob - prior.p[worst.id] : 0, since:prior?.d}];
+      return [{set, worst, trigger:arr(worst.raise).find(x => STATES.find(s => s.id === id).re.test(x)) || worst.raise?.[0], likely:[...cases].sort((a, b) => b.prob - a.prob)[0], move:prior ? worst.prob - prior.p[worst.id] : 0, since:prior?.d}];
     }).sort((a, b) => b.worst.prob - a.worst.prob)[0];
   }
   /** Why that scenario reaches the country: what it sends through the straits, or where it stands. */
@@ -132,27 +139,36 @@
       return m && at.has(m[1]) && now - t < 7 * DAY && t <= now ? [{key:"ship" + m[1], at:at.get(m[1]), when:e.first, title:`Ship attacked, ${m[2].replace("Arabian Gulf", "Gulf")}`, source:`UKMTO notice ${m[1]}`}] : [];
     });
   }
-  const HIT = /\b(?:strikes?|struck|air ?strikes?|hits?|attack(?:s|ed)?|missiles?|drones?|shell(?:s|ed|ing)|intercept(?:s|ed)?|blasts?|explosions?)\b/i, NOT = /\b(?:den(?:y|ies|ied)|did not|warns?|vows?|threat\w*|could|may|would|plans?|condemns?|funeral|imports?|markets? fall|study|analysis)\b/i;
-  /** Strikes and attacks on land in the last day that a report puts at a named town: one mark a place. */
+  // A strike is placed only when the headline says something was hit in, on or near a named town, or names the thing hit there.
+  const HIT = /\b(?:strikes?|struck|air ?strikes?|hits?|attack(?:s|ed)?|missiles?|drones?|shell(?:s|ed|ing)|intercept(?:s|ed)?|blasts?|explosions?|debris)\b/i;
+  const NOT = /\b(?:den(?:y|ies|ied)|did not|warns?|vows?|threat\w*|could|may|would|plans?|condemn\w*|funeral|imports?|study|analys[it]\w*|tankers?|vessels?|ships?|shipowners?|anchorage|lorry|bus|deals?|seiz\w*|refus\w*|restor\w*|visits?|ambassador|awards?|says? it will|contrast|calls?|talks|recall\w*|anniversary|charged|sentenc\w*|arrest\w*|bets?|fears?|shows?|fireworks|forums?|rescue\w*|will|won['’]t|presses|anxious|briefs?|guide|blames?|examines?|updates?|everything you|alleges|announces they|UKMTO)\b/i;
+  const NEAR = "(?:in|on|near|at|over|towards?|targets?|targeting|targeted|hits?|hitting|struck|strikes?|rocks?|outside|around|shelling|shells|into|above|across|against|of)\\s+(?:(?:the|central|northern|southern|eastern|western|north|south|east|west|capital|[A-Z][\\w-]+['’]s|of|Saudi|Yemeni|Iraqi|Iranian|(?:residential|populated)\\s+areas\\s+(?:in|of))\\s+){0,3}";
+  const THING = "(?:['’]s)?\\s+(?:(?:international|oil|power|military|air|main)\\s+)?(?:station|airport|port|refinery|palace|base|airbase|market|hospital|power|depot|suburbs?|province|region|areas?|attack|strikes?|blasts?|explosions?)\\b";
+  function strikeAt(title, towns) {
+    const text = title.replace(/(Saudi|Iranian|Iraqi|Yemeni) capital/, (_, c) => "in " + {Saudi:"Riyadh", Iranian:"Tehran", Iraqi:"Baghdad", Yemeni:"Sanaa"}[c]);
+    if (!HIT.test(text) || NOT.test(text)) return null;
+    return towns.find(([name, , , ...also]) => !/Sea|Strait|Gulf/.test(name) && [name, ...also].some(n => /^[A-Z]/.test(n) && new RegExp(`(?:${NEAR}|^)${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])|(?<![\\w-])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${THING}`).test(text)));
+  }
+  /** Attacks and interceptions on land in the last day that a report puts at a named town: one mark a place. */
   function strikeMarks() {
     const towns = arr(window.MENA_MAP_DATA?.places), end = towns.findIndex(p => p[0] === "Iran"), found = new Map();
     for (const e of arr(data.feed?.events)) {
-      const r = e; if (!HOME.has(e.origin) || !(e.severity >= 3) || Date.now() - Date.parse(e.newFactAt || e.last) > DAY) continue;
-      const title = (r.title || "").replace(/Saudi capital/, "Riyadh"); if (e.tag !== "Conflict" || !HIT.test(title) || NOT.test(title)) continue;
-      const town = towns.slice(0, end).find(([name, , , ...also]) => [name, ...also].some(n => /^[A-Z]/.test(n) && new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u").test(title)));
-      if (!town || /Sea|Strait|Gulf/.test(town[0]) || town[2] > 31 && town[1] < 39) continue;   // the Levant is not on this page
-      const mark = found.get(town[0]) || {key:"at" + town[0], name:town[0], at:[town[1], town[2]], items:[]}; mark.items.push({r, e}); found.set(town[0], mark);
+      if (!/^(?:Conflict|Energy)$/.test(e.tag) || !HOME.has(e.origin) || !(e.severity >= 3) || !(Date.now() - Date.parse(e.newFactAt || e.last) < DAY)) continue;
+      const town = strikeAt(e.title || "", towns.slice(0, end)); if (!town || town[2] > 31 && town[1] < 39) continue;   // the Levant is not on this page
+      const mark = found.get(town[0]) || {key:"at" + town[0], name:town[0], at:[town[1], town[2]], items:[]}; mark.items.push({r:e, e}); found.set(town[0], mark);
     }
     return [...found.values()];
   }
+
   /* What each lens shows. One subject at a time; the terrain, the straits and the countries stay. */
   const LENSES = {
-    conflict:["Conflict", [["hit", "Ship attack, last 7 days"], ["strike", "Strike on land, last 24 hours"], ["rim", "Border colour: conflict score"]]],
-    shipping:["Shipping", [["dots", "Each dot, 10 ships a week: dim is usual, bright is now"], ["ring", "Port: ring is usual, disc is now"], ["hit", "Ship attack, 7 days"]]],
-    energy:["Energy and cables", [["oil", "Oil terminal or plant"], ["gas", "Gas"], ["pipe", "Pipeline"], ["cable", "Undersea cable"], ["chip", "Oil through Hormuz in 2025, million barrels a day"]]],
-    military:["Military", [["us", "US base"], ["base", "Other base"], ["nuke", "Nuclear site"], ["jam", "GPS interference, 6 hours"], ["strike", "Strike, 24 hours"], ["hit", "Ship attack, 7 days"]]],
+    conflict:["Conflict", () => [["hit", `Ship attack, 7 days${unplaced()}`], ["strike", "Attack or interception on land, 24 hours"], ["lane", "Shipping lane, approximate"], ["rim", "Conflict score"]]],
+    shipping:["Shipping", () => [["dots", `Each dot, 10 tracked ships a week: dim is usual, bright is the week to ${day(data.flows?.through)}`], ["ring", `Port: ring is usual, disc is the week to ${day(data.flows?.ports?.through)}`], ["hit", "Ship attack, 7 days"]]],
+    energy:["Energy and cables", () => [["oil", "Oil terminal or plant"], ["gas", "Gas"], ["pipe", "Pipeline"], ["cable", "Undersea cable"], ["chip", "Oil through Hormuz in 2025, million barrels a day"]]],
+    military:["Military", () => [["us", "US base"], ["base", "Other base"], ["nuke", "Nuclear site"], ["jam", "GPS interference, 6 hours"], ["strike", "Attack or interception, 24 hours"], ["hit", "Ship attack, 7 days"]]],
   };
   const PORT_AT = {"Jebel Ali":[55.03, 25.01], Dammam:[50.2, 26.5], Hamad:[51.62, 25.0], "Ras Laffan":[51.58, 25.91], "Umm Qasr":[47.95, 30.03], "Bandar Abbas (Shahid Rajaee)":[56.21, 27.15], Fujairah:[56.36, 25.17], "Khor Fakkan":[56.36, 25.36], Sohar:[56.63, 24.5], Salalah:[54.0, 16.95], Jeddah:[39.15, 21.45]};
+  const unplaced = () => { const n = attacks().total - shipMarks().length; return n > 0 ? ` (${n} more have no published position)` : ""; };
   let lens = "conflict", marks = new Map();
   /** The marks of the lens, each with the words its card shows. */
   function marksOf(all) {
@@ -161,27 +177,28 @@
     if (lens === "shipping" || gate) for (const r of arr(data.flows?.ports?.rows)) if (PORT_AT[r.name]) { const n = r.name.replace(/ \(.*/, ""), pc = Math.round(r.current / r.usual * 100); add({key:"port" + n, kind:"port", at:PORT_AT[r.name], name:n, more:gate || own ? `${r.current} ships a week, usually ${r.usual}` : `${pc}% of usual`, now:r.current, usual:r.usual, title:n, say:`${r.current} ships in the week to ${day(data.flows.ports.through)}. The ${data.flows.ports.year} average was ${r.usual}; the week before, ${r.prior}.`}); }
     if (lens === "energy" || gate) for (const p of arr(D.energy)) add({key:"en" + p[0], kind:/LNG|gas/i.test(p[0] + p[3]) ? "gas" : "oil", at:[p[1], p[2]], name:p[0].replace(/ (terminals?|port|processing)$/, ""), title:p[0], say:p[3]});
     if (lens === "military") for (const p of arr(D.nuclear)) add({key:"nu" + p[0], kind:"nuclear", at:[p[1], p[2]], name:p[0].replace(/ (nuclear|enrichment|\().*/, ""), title:p[0], say:p[3]});
-    if (picked) { const towns = arr(D.places), end = towns.findIndex(p => p[0] === "Iran"); for (const p of towns.slice(0, end)) if (!/Sea|Strait|Gulf|Lebanon|Golan|Bank/.test(p[0]) && inOwn([p[1], p[2]])) add({kind:"town", at:[p[1], p[2]], name:p[0]}); }
+    if (picked) { const towns = arr(D.places), end = towns.findIndex(p => p[0] === "Iran"); for (const p of towns.slice(0, end)) if (!/Sea|Strait|Gulf|Mandeb|Lebanon|Golan|Bank/.test(p[0]) && inOwn([p[1], p[2]])) add({kind:"town", at:[p[1], p[2]], name:p[0]}); }
     return out;
   }
   let shown = "", flying = false, hits = [], ships = [];
   function drawMap(all) {
-    const box = $("gnMap"), M = window.MenaGulfMap; if (!data.geo?.states || !M || flying) return;
+    const box = $("gnMap"), M = window.MenaGulfMap; if (!data.geo?.states || !M) { if (tried.has("geo") && !box.firstChild) put("gnMap", `<p class="empty">The map could not be loaded.</p>`); return; } if (flying) return;
     const cw = Math.round(box.clientWidth), small = cw < 520, ch = Math.round(cw * (small ? .8 : .575)); if (!cw) return;
     const now = Date.now(); hits = strikeMarks();
     ships = shipMarks().map(m => ({...m, day:back(m.when), fresh:now - Date.parse(m.when) < DAY, age:(now - Date.parse(m.when)) / DAY}));
     const oil = id => arr(data.oil?.countries).find(x => x.id === id)?.total;
     const rows = STATES.map(s => { const v = conflict(s.id), o = oil(s.id); return {id:s.id, name:s.name, chip:lens === "conflict" ? v?.now.toFixed(1) : lens === "energy" && o ? o.toFixed(1) : "", band:v?.band}; });
-    const line = g => `${g.known ? g.word : "Not assessed"}${lens === "conflict" ? (g.hits ? ` · ${g.hits} ${g.hits === 1 ? "attack" : "attacks"}, 7 days` : "") : lens === "shipping" && g.share != null ? ` · ${g.share}% of usual tracked ships` : ""}`;
+    const line = g => `${g.known ? g.word : "Not assessed"}${lens === "conflict" ? (g.hits && attacks().known ? ` · ${g.hits} ${g.hits === 1 ? "attack" : "attacks"}, 7 days` : "") : lens === "shipping" && g.share != null ? ` · ${g.share}% of usual tracked ships` : ""}`;
     const D = window.MENA_MAP_DATA, near = ([lo, la]) => lo > 29 && lo < 67 && la > 10 && la < 38, sites = marksOf(all), lines = [], cells = [];
     if (lens === "energy" || picked === "hormuz") for (const p of arr(D?.pipelines)) if (p[2].some(near)) lines.push({kind:"pipe", d:p[2]});
     if (lens === "energy") for (const f of arr(data.cables?.features)) for (const part of f.geometry.type === "MultiLineString" ? f.geometry.coordinates : [f.geometry.coordinates]) if (part.some(near)) lines.unshift({kind:"cable", d:part.filter((p, i) => near(p) || near(part[i - 1] || p) || near(part[i + 1] || p))});
-    if (lens === "military" && now - Date.parse(data.gps?.generatedAt) < DAY / 2) for (const f of arr(data.gps.features)) { const p = f.properties, m = {key:"gps" + p.id, ring:f.geometry.coordinates[0], level:p.level, title:"GPS interference", say:`${p.bad} of ${p.total} aircraft here lost accurate GPS in the last ${data.gps.windowHours} hours.`}; cells.push(m); }
+    if (lens === "military" && now - Date.parse(data.gps?.generatedAt) < DAY / 4) for (const f of arr(data.gps.features)) { const p = f.properties, m = {key:"gps" + p.id, ring:f.geometry.coordinates[0], level:p.level, title:"GPS interference", say:`${p.bad} of ${p.total} aircraft here lost accurate GPS in the last ${data.gps.windowHours} hours.`}; cells.push(m); }
     marks = new Map([...sites, ...cells].filter(m => m.key).map(m => [m.key, m]));
-    const html = M.draw({lens, shapes:data.geo, picked, gates:all.map(g => ({...g, line:line(g)})), states:rows, ships:lens === "energy" && !picked ? [] : ships, strikes:lens === "energy" || lens === "shipping" && !picked ? [] : hits, sites, lines, cells, cw, ch});
-    if (box.querySelector("svg") && shown !== picked) { flying = true; shown = picked; M.fly(box, M.view(picked, data.geo, cw, ch), () => { flying = false; drawMap(gates()); }); return; }
+    const north = !picked ? [...(lens === "conflict" || lens === "military" ? hits.filter(m => m.at[1] > 31).map(m => ({at:m.at, words:m.name, pick:m.at[0] > 46 ? "IR" : "IQ", hover:m.key})) : []), ...(lens === "military" ? [{at:[51.6, 34], words:`${arr(D?.nuclear).filter(p => /^Iran/.test(p[3]) && p[2] > 31).length} nuclear sites in Iran`, pick:"IR", hover:"IR"}] : [])] : [];
+    const html = M.draw({lens, north, shapes:data.geo, picked, gates:all.map(g => ({...g, line:line(g)})), states:rows, ships:lens === "energy" && !picked ? [] : ships, strikes:lens === "energy" || lens === "shipping" && !picked ? [] : hits, sites, lines, cells, cw, ch});
+    box.querySelector(".empty")?.remove(); if (box.querySelector("svg") && shown !== picked) { flying = true; shown = picked; M.fly(box, M.view(picked, data.geo, cw, ch), () => { flying = false; drawMap(gates()); returnFocus(); }); return; }
     shown = picked; put("gnMap", html); $("gnBack").hidden = !picked;
-    put("gnKey", [...LENSES[lens][1], ...(GATES.some(g => g.id === picked) && lens !== "shipping" ? [["ring", "Port: ring is usual traffic, disc is now"]] : [])].map(([k, words]) => `<b><i class="k-${k}"></i>${words}</b>`).join(""));
+    put("gnKey", [...LENSES[lens][1](), ...(GATES.some(g => g.id === picked) && lens !== "shipping" ? [["ring", "Port: ring is usual traffic, disc is now"]] : [])].map(([k, words]) => `<b><i class="k-${k}"></i>${words}</b>`).join(""));
   }
   function lenses() {
     return Object.entries(LENSES).map(([id, [name]]) => `<button type="button" data-maplens="${id}" aria-pressed="${id === lens}">${name}</button>`).join("");
@@ -199,19 +216,21 @@
   const oneDay = d => document.querySelectorAll("#gnMap .ship").forEach(x => x.classList.toggle("is-dim", !!d && String(ships.find(m => m.key === x.dataset.hover)?.day) !== d));
 
   /* ---------- a glance: the news of whatever the pointer or the keyboard is on ---------- */
-  const PLACE = {hormuz:/Hormuz|Gulf of Oman|Fujairah|Khasab|Larak|Bandar Abbas/i, babelmandeb:/Bab[ -]|Mandeb|Red Sea|Aden|Houthis? .*(?:ship|vessel|tanker)|Ras Isa/i, suez:/Suez|SUMED|Sukhna/i};
+  const PLACE = {hormuz:/Hormuz|Gulf of Oman|Fujairah|Khasab|Larak|Bandar Abbas/i, babelmandeb:/\bBab[ -]|Mandeb|Red Sea|Gulf of Aden|Houthis? .*\b(?:ship|vessel|tanker)|Ras Isa/i, suez:/Suez|SUMED|Sukhna/i};
   /** Latest reports on a place: the headline names it, or it is one of at most three countries the report is about. */
   function newsOf(id, n = 3) {
     const re = STATES.find(s => s.id === id)?.re || PLACE[id], sea = {hormuz:"hormuz", babelmandeb:"redsea"}[id], all = reports(400), weight = ({r, e}) => Number(e.severity || 0) + ((r.title || "").search(re) <= 12) + (/Conflict|Shipping/.test(e.tag) ? .5 : 0), named = all.filter(({r, e}) => re.test(r.title || "") || sea && e.tag === "Shipping" && e.origin === sea).sort((a, b) => weight(b) - weight(a)), also = all.filter(({r, e}) => !re.test(r.title || "") && arr(e.countries).includes(id) && e.countries.length <= 3);
-    const got = [...named, ...also], known = new Set(got.map(({r}) => r.eventId));   // then older reports still in the feed, newest first
-    if (got.length < n) for (const e of arr(data.feed?.events).filter(e => HOME.has(e.origin) && !known.has(e.eventId) && !/^UKMTO #/.test(e.title) && Number(e.severity) >= 3 && re.test(e.title || "")).sort((a, b) => Date.parse(b.last) - Date.parse(a.last))) got.push({r:e, e});
+    const got = [...named, ...also].filter(({e}) => !(e.tag === "Markets" && Number(e.severity) < 4)), known = new Set(got.map(({r}) => r.eventId));   // then older reports still in the feed, newest first
+    if (got.length < n) for (const e of arr(data.feed?.events).filter(e => HOME.has(e.origin) && !known.has(e.eventId) && !NOTICE.test(e.title) && Number(e.severity) >= 3 && re.test(e.title || "")).sort((a, b) => Date.parse(b.last) - Date.parse(a.last))) got.push({r:e, e});
+    // and last, the week's serious headlines on the country, each with its day
+    if (got.length < n) for (const [d, rows] of Object.entries(data.week?.countries?.[id] || {}).sort().reverse()) for (const x of arr(rows)) if (!got.some(({r, past}) => window.MenaEvents?.alike?.((r || past).title, x.title))) got.push({past:{...x, d}});
     return got.slice(0, n);
   }
-  const brief = ({r, e}) => { const [word, tone] = trust(e); return `<li>${esc(r.title)}<span><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}, ${esc(e.tag || "Other")}, ${ago(r.newFactAt || r.last)} ago</span></li>`; };
+  const brief = ({r, e, past}) => { if (past) return `<li>${esc(past.title)}<span>${past.outlets > 1 ? `${past.outlets} outlets, ` : ""}${day(past.d)}</span></li>`; const [word, tone] = trust(e); return `<li>${esc(r.title)}<span><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}, ${esc(e.tag || "Other")}, ${ago(r.newFactAt || r.last)} ago</span></li>`; };
   const ago = t => { const m = Math.max(1, Math.round((Date.now() - Date.parse(t)) / 6e4)); return m < 60 ? m + "m" : m < 48 * 60 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
   let over = "", still = false;
   function glance(id, from) {
-    if (id === over) return; over = id || "";
+    if (id === over) return; over = id || ""; if (id) want("detail");
     const tip = $("gnTip"), s = STATES.find(x => x.id === id), g = GATES.find(x => x.id === id) && gates().find(x => x.id === id), ship = ships.find(x => x.key === id), hit = hits.find(x => x.key === id), mark = marks.get(id);
     document.querySelectorAll("#gulfNow .is-over").forEach(x => x.classList.remove("is-over"));
     if (/^set:/.test(id || "")) { tip.hidden = true; for (const c of EXPOSED[id.slice(4)] || []) document.querySelectorAll(`#gnMap .land[data-hover="${c}"], #gnStates [data-pick="${c}"]`).forEach(x => x.classList.add("is-over")); return; }
@@ -219,8 +238,8 @@
     document.querySelectorAll(`#gulfNow [data-hover="${CSS.escape(id)}"], #gnStates [data-pick="${CSS.escape(id)}"]`).forEach(x => x.classList.add("is-over"));
     const v = s && conflict(s.id), news = s || g ? newsOf(id, 2) : hit ? hit.items.slice(0, 3) : [];
     const head = s ? `<b>${esc(s.name)}</b>${v ? `<em style="background:var(--lv${v.band});color:var(--lv${v.band}-ink)">${v.now.toFixed(1)}</em><small>${WORDS[v.band]}${v.change ? `, ${v.change > 0 ? "up" : "down"} ${Math.abs(v.change).toFixed(1)} since ${day(v.since)}` : ""}</small>` : ""}`
-      : g ? `<b>${esc(g.name)}</b><small class="t-${g.tone}">${esc(g.word)}</small>` : ship || mark ? `<b>${esc((ship || mark).title)}</b>` : `<b>${esc(hit.name)}</b><small>${hit.items.length} ${hit.items.length === 1 ? "report" : "reports"} of an attack in 24 hours</small>`;
-    const facts = g ? `<p>${g.share != null ? `${g.share}% of its usual tracked ships. ` : ""}${g.id !== "suez" ? `${g.hits} ${g.hits === 1 ? "attack" : "attacks"} nearby in seven days.` : ""}</p>` : ship ? `<p>${day(ship.when)}, ${clock(ship.when)} Dubai. ${esc(ship.source)}.</p>` : mark ? `<p>${esc(mark.say)}</p>` : s ? lensFacts(s) : "";
+      : g ? `<b>${esc(g.name)}</b><small class="t-${g.tone}">${esc(g.word)}</small>` : ship || mark ? `<b>${esc((ship || mark).title)}</b>` : `<b>${esc(hit.name)}</b><small>${hit.items.length} ${hit.items.length === 1 ? "report" : "reports"} of an attack or interception in 24 hours</small>`;
+    const facts = g ? `<p>${g.share != null ? `${g.share}% of the ${esc(g.row.usualYear)} average for tracked ships, week to ${day(data.flows.through)}. ` : ""}${g.id !== "suez" && attacks().known ? `${g.hits} ship ${g.hits === 1 ? "attack" : "attacks"} nearby in seven days.` : ""}</p>` : ship ? `<p>${day(ship.when)}, ${clock(ship.when)} Dubai. ${esc(ship.source)}.</p>` : mark ? `<p>${esc(mark.say)}</p>` : s ? lensFacts(s) : "";
     tip.innerHTML = `<header>${head}</header>${facts}${news.length ? `<ul>${news.map(brief).join("")}</ul>` : s || g ? "<p>No recent report.</p>" : ""}`;
     tip.hidden = false; place(tip, id);
   }
@@ -230,17 +249,17 @@
     const top = days.map(d => Math.max(0, ...arr(rows[d]).map(x => x.level || 0))), n = top.filter(l => l >= 4).length;
     return `<p class="gn-week"><span aria-hidden="true">${days.map((d, i) => `<i title="${day(d)}"${top[i] ? ` style="background:var(--lv${top[i]})"` : ""}></i>`).join("")}</span><small>Serious news on ${n} of the last 7 days</small></p>`;
   }
-  const brent = () => arr(arr(data.prices?.series).find(x => x.id === "brent")?.observations).filter(o => Number.isFinite(o?.[1])).at(-1);
   /** Under the name of a country: what the chosen lens has on it. */
   function lensFacts(s) {
     const o = arr(data.oil?.countries).find(x => x.id === s.id), c = card(s.id), t = threat(s.id), rows = [];
     if (lens === "shipping") for (const r of arr(data.flows?.ports?.rows)) if (s.re.test(r.name) || HOMEPORT[r.name.replace(/ \(.*/, "")] === s.id) rows.push([r.name.replace(/ \(.*/, ""), `${r.current} ships a week, usually ${r.usual}`]);
-    if (lens === "energy") { if (o) rows.push(["Through Hormuz", `${o.total.toFixed(1)} mb/d in 2025`], ["Way round", s.route || "not viable"]); const b = data.breakeven?.estimates?.[s.id], p = brent(); if (b && p) rows.push(["Budget balances at", `$${b.toFixed(0)} oil; Brent is $${p[1].toFixed(0)}`]); }
+    if (lens === "energy") { if (o) rows.push(["Through Hormuz", `${o.total.toFixed(1)} mb/d in 2025`], ["Way round", s.route || "not viable"]); const b = data.breakeven?.estimates?.[s.id]; if (b) rows.push(["Budget balances at", `$${b.toFixed(0)} oil (IMF, ${vintage()})`]); }
     if (lens === "military") { const l = data.travel?.countries?.[s.id]?.us?.level, n = arr(window.MENA_MAP_DATA?.bases).filter(p => s.re.test(p[3] || "") && /^US/.test(p[3])).length; if (n) rows.push(["US bases shown", n]); if (l) rows.push(["US travel advice", `Level ${l} of 4`]); }
     if (lens === "conflict" && c) rows.push(["Security", `${c.security} of 10`], ["Politics", `${c.political} of 10`]);
     if (lens === "conflict" && t) rows.push(["Worst case for it", `${t.worst.name}, ${t.worst.prob}%`]);
     return (rows.length ? `<dl class="gn-facts">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>` : "") + (lens === "conflict" ? weekStrip(s.id) : "");
   }
+  const vintage = () => { const d = Date.parse(data.breakeven?.vintage + "-01"); return Number.isFinite(d) ? new Date(d).toLocaleDateString("en-GB", {month:"short", year:"numeric", timeZone:"UTC"}) : ""; };
   const HOMEPORT = {"Jebel Ali":"AE", Fujairah:"AE", "Khor Fakkan":"AE", Dammam:"SA", Jeddah:"SA", Hamad:"QA", "Ras Laffan":"QA", "Umm Qasr":"IQ", "Bandar Abbas":"IR", Sohar:"OM", Salalah:"OM"};
   /** Put the card in the corner of the map that covers least of what it describes. */
   function place(tip, id) {
@@ -254,12 +273,13 @@
   let picked = "";
   function strait(g) {
     const routes = arr(data.bypass?.groups).flatMap(x => arr(x.routes)), hits = attacks();
-    const news = newsOf(g.id, 4), now = (re, name) => { const r = routes.find(x => re.test(x.name)); return r ? `<li><b>${name}</b> ${esc(String(r.now).replace(/\.$/, ""))} <small>${day(r.asOf)}</small></li>` : ""; };
+    const news = newsOf(g.id, 4), near = arr(data.flows?.ports?.rows).filter(r => ({hormuz:/Hormuz/, babelmandeb:/Red Sea/, suez:/^$/})[g.id].test(r.group)), oilOut = data.flows?.oilOut, seen = g.id === "hormuz" && oilOut?.current > 0 && Date.now() - Date.parse(oilOut.through) < 5 * DAY, out = seen ? `<h4>Oil seen leaving</h4><p>${(oilOut.current / 1e6).toFixed(1)} million barrels a day on ${oilOut.tankers} tankers, week to ${day(oilOut.through)}. A low estimate: most large tankers hide their signal.</p>` : "", now = (re, name) => { const r = routes.find(x => re.test(x.name)); return r ? `<li><b>${name}</b> ${esc(String(r.now).replace(/\.$/, ""))} <small>${day(r.asOf)}</small></li>` : ""; };
     const why = arr(col("snapshot", "latest")?.chokepoints?.[g.id]?.criteria).slice(0, 3);
     return `<p class="gn-big"><b class="t-${g.tone}">${esc(g.word)}</b></p>
       ${g.row ? `<h4>Traffic</h4><i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><p><b>${g.share}%</b> of the ${esc(g.row.usualYear)} average: ${g.row.current} ships with signals on, week to ${day(data.flows.through)}.${g.dark?.current ? ` About ${g.dark.current} counting ${g.id === "hormuz" ? "small craft and " : ""}ships that go dark, week to ${day(g.dark.through)}.` : ""}</p>` : `<p>No recent ship count.</p>`}
       <h4>Attacks in seven days</h4><p><b>${hits.known ? g.hits : "–"}</b>${g.waters.length ? `: ${esc(list(g.waters.map(w => `${hits.by[w.id]} in ${w.name}`)))}` : ""}. <small>UKMTO</small></p>
       ${news.length ? `<h4>Latest developments</h4><ul class="gn-list">${news.map(item).join("")}</ul>` : ""}
+      ${near.length ? `<h4>Ports, ships in the week to ${day(data.flows.ports.through)}</h4><dl class="gn-facts">${near.map(r => `<div><dt>${esc(r.name.replace(/ \(.*/, ""))}</dt><dd>${r.current}, usually ${r.usual}</dd></div>`).join("")}</dl>` : ""}${out}
       <h4>Way round</h4>${g.id === "hormuz" ? `<ul>${now(/Fujairah/, "Fujairah line:")}${now(/East.West/, "Yanbu line:")}</ul>` : `<p>${esc(g.way)}</p>`}
       ${g.id === "hormuz" ? `<h4>What it costs</h4><div class="gn-cost">${costs([g])}</div>` : ""}
       ${why.length ? `<h4>Why this status</h4><ul>${why.map(c => `<li>${/^https?:/.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>` : esc(c.t)}</li>`).join("")}</ul>` : ""}
@@ -270,29 +290,33 @@
     const pts = [...v.past.map(p => p[1]), v.now], lo = Math.min(...pts) - .3, hi = Math.max(...pts) + .3;
     const spark = pts.length > 2 ? `<svg class="gn-spark" viewBox="0 0 120 32" aria-hidden="true"><polyline points="${pts.map((n, i) => `${(i / (pts.length - 1) * 116 + 2).toFixed(1)},${(30 - (n - lo) / (hi - lo) * 28).toFixed(1)}`).join(" ")}"/></svg>` : "";
     const news = newsOf(s.id, 5), want = arr(c.up).slice(0, 2), ease = arr(c.down).slice(0, 2), bar = ([k, label]) => `<li title="${esc(c.why?.[k] || "")}"><span>${label}</span><i class="gn-bar" aria-hidden="true"><i style="inline-size:${c[k] * 10}%;background:var(--lv${Math.min(5, Math.ceil(c[k] / 2))})"></i></i><b>${c[k]}</b></li>`;
-    const eco = k => data.economy?.indicators?.[k]?.values?.[s.id], be = data.breakeven?.estimates?.[s.id], p = brent(), adv = data.travel?.countries?.[s.id]?.us?.level, net = data.net?.countries?.[s.id];
-    const glanceAt = [["Oil through Hormuz", oil ? `${oil.total.toFixed(1)} mb/d in 2025` : ""], ["Way round", oil ? s.route || "not viable" : s.fixed || ""], ["Budget balances at", be ? `$${be.toFixed(0)} oil${p ? `; Brent $${p[1].toFixed(0)}` : ""}` : ""], [`Economy in ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
+    const eco = k => data.economy?.indicators?.[k]?.values?.[s.id], be = data.breakeven?.estimates?.[s.id], adv = data.travel?.countries?.[s.id]?.us?.level, net = data.net?.countries?.[s.id];
+    const glanceAt = [["Oil through Hormuz", oil ? `${oil.total.toFixed(1)} mb/d in 2025` : ""], ["Way round", oil ? s.route || "not viable" : s.fixed || ""], ["Budget balances at", be ? `$${be.toFixed(0)} oil (IMF, ${vintage()})` : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
     return `<div class="gn-big"><b>${v.now.toFixed(1)}</b><span>${WORDS[v.band]} conflict risk<small>${v.change ? `${v.change > 0 ? "Up" : "Down"} ${Math.abs(v.change).toFixed(1)}` : "No change"} since ${day(v.since)}</small></span>${spark}</div>
       ${weekStrip(s.id)}
-      ${t ? `<section class="gn-threat"><h4>The scenario that would hit it hardest</h4><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>${t.move ? `${t.move > 0 ? "Up" : "Down"} ${Math.abs(t.move)} points since ${day(t.since)}. ` : ""}${esc(reach(s.id, t.set))}</p>${t.worst.raise?.[0] ? `<p>Likelier if: ${esc(t.worst.raise[0][0].toLowerCase() === "a" ? t.worst.raise[0][0].toLowerCase() + t.worst.raise[0].slice(1) : t.worst.raise[0])}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
+      ${t ? `<section class="gn-threat"><h4>The worst case most likely to reach it</h4><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>${t.move ? `${t.move > 0 ? "Up" : "Down"} ${Math.abs(t.move)} points since ${day(t.since)}. ` : ""}${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
       <h4>Latest developments</h4>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : "<p>No recent report.</p>"}
       <h4>Behind the conflict score</h4><ul class="gn-dims">${SCORES.slice(0, 2).map(bar).join("")}</ul><p>${esc(c.why?.security || c.note || "")}</p>
       <h4>Overall country risk${all ? `: ${all.now.toFixed(1)}` : ""}</h4><ul class="gn-dims">${SCORES.slice(2).map(bar).join("")}</ul>
       <h4>Key facts</h4><dl class="gn-facts">${glanceAt.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       ${want.length ? `<h4>Risk would rise on</h4><p>${esc(want.join("; "))}</p>` : ""}${ease.length ? `<h4>And fall on</h4><p>${esc(ease.join("; "))}</p>` : ""}
-      <p class="gn-go"><a href="#risk/${s.id}">Full country profile</a></p>`;
+      <p class="gn-go"><a href="#scorecards/${s.id}">Full country profile</a></p>`;
   }
   function detail() {
     const el = $("gnDetail"), g = gates().find(x => x.id === picked), s = STATES.find(x => x.id === picked), on = !!(g || s);
     el.hidden = !on; $("gulfNow").classList.toggle("is-picked", on); document.querySelectorAll("#gulfNow .gn-home").forEach(x => { x.hidden = on; });
     if (on) put("gnDetail", `<h2 id="gnPick" tabindex="-1">${esc((g || s).name)}<button type="button" data-pick="">Close</button></h2><div class="gn-body">${g ? strait(g) : country(s)}</div>`);
+    el.dataset.of = picked;
   }
-  let from = null;
+  let from = null, refocus = "";
+  /** After closing, the keyboard goes back to the country or strait it came from, once that is drawn again. */
+  function returnFocus() { const el = refocus && document.querySelector(`#gulfNow button[data-pick="${refocus}"], #gulfNow .gt[data-pick="${refocus}"]`); if (el && !flying) { refocus = ""; el.focus({preventScroll:innerWidth >= 1200}); } }
   function pick(id, opener) {
-    glance(""); still = true; if (id) from = id; picked = id === picked ? "" : id;
+    glance(""); still = true; if (id) { from = id; want("detail"); } picked = id === picked ? "" : id;
     render();
     if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) document.querySelector(".gn-stage").scrollIntoView({block:"start"}); }
-    else if (opener) document.querySelector(`#gulfNow button[data-pick="${from}"], #gulfNow .gt[data-pick="${from}"]`)?.focus({preventScroll:innerWidth >= 1200});
+    else if (opener) { refocus = from; returnFocus(); }
+    const strait = /^#overview\/(?:hormuz|redsea|suez)/.test(location.hash); if (strait && !GATES.some(g => g.id === picked)) history.replaceState(history.state, "", "#overview");
   }
   function costs(all) {
     const series = id => arr(arr(data.prices?.series).find(s => s.id === id)?.observations).filter(o => Number.isFinite(o?.[1]));
@@ -312,7 +336,7 @@
   }
   /** What the score means and when it was set. */
   function scale() {
-    const at = col("scorecards", "latest")?.asOf; if (!at) return asked ? none("No scores yet.") : "";
+    const at = col("scorecards", "latest")?.asOf; if (!at) return none("No scores yet.");
     return `Security and politics, 1 calm to 10 critical. ${dated("scores", at)}Assessed ${day(at)}`;
   }
   /** How far a report can be trusted, in one or two words: [words, tone, explanation]. */
@@ -328,14 +352,15 @@
     return n > 1 ? [`${n} newsrooms, unconfirmed`, "mid", v.label] : ["Single source", "mid", v.label];
   }
   const GRADES = {A:"completely reliable", B:"usually reliable", C:"fairly reliable", D:"not usually reliable", E:"unreliable", F:"reliability cannot be judged"};
-  const HOME = new Set(["hormuz", "redsea", "gulf", "iran", "iraq"]);
+  const HOME = new Set(["hormuz", "redsea", "gulf", "iran", "iraq"]), NOTICE = /^UKMTO #/;
   /** Reports of the last 24 hours on the Gulf, Iran, Iraq and the two straits, in the site's own order of importance. */
   function reports(limit = 60) {
     const source = window.MenaEvents; if (!source?.ready?.()) return [];
     const full = new Map(arr(data.feed?.events).map(e => [e.eventId, e]));
     return source.today(limit).map(r => ({r, e:full.get(r.eventId) || r})).filter(({r}) => HOME.has(r.origin || r.theatre) && Date.now() - Date.parse(r.newFactAt || r.last) < DAY);
   }
-  function item({r, e}) {
+  function item({r, e, past}) {
+    if (past) return `<li>${/^https?:/.test(past.url || "") ? `<a href="${esc(past.url)}" target="_blank" rel="noopener">${esc(past.title)}</a>` : esc(past.title)}<p class="gn-tags">${past.outlets > 1 ? `<span class="gn-tag">${past.outlets} outlets</span>` : ""}<time datetime="${esc(past.d)}">${day(past.d)}</time></p></li>`;
     const [word, tone, why] = trust(e), at = r.newFactAt || r.last, n = Number(e.severity), names = arr(e.sources), sev = n >= 3 ? window.MenaStoryCard?.severityLabel?.(n) : "";
     const grade = Object.keys(e.grades || {}).map(g => g[0]).filter(g => GRADES[g]).sort()[0];
     return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${esc(r.title)}</a>
@@ -353,7 +378,7 @@
       if (!fresh && !listed.length) put("gnChanges", `<li class="empty">${source?.failed?.() ? "The news feed is unavailable right now." : "Loading reports…"}</li>`);
       return;
     }
-    const rows = reports().slice(0, 10); listed = rows.map(x => x.r);
+    const all = reports(), rows = source.main(all.map(x => x.r), 10).map(r => all.find(x => x.r === r)); listed = rows.map(x => x.r);
     put("gnChanges", rows.map(item).join("") || `<li class="empty">No report in the last 24 hours.</li>`);
     el.removeAttribute("aria-busy"); window.MenaChanges?.setAbove?.(listed);
   }
@@ -362,7 +387,7 @@
     const tone = {r1:"ok", r2:"ok", r3:"mid", r4:"bad", r5:"bad"}, title = {iran:"US and Iran", redsea:"Red Sea and the Houthis"}, s = col("scenarios", set);
     const cases = arr(s?.cases).filter(c => Number.isFinite(c.prob)); if (!cases.length) return `<p class="empty">${asked ? none("No scenario set yet.") : "Loading…"}</p>`;
     const past = arr(s.history).filter(h => cases.every(c => Number.isFinite(h.p?.[c.id]))), t = past.map(h => Date.parse(h.d)), t0 = t[0], t1 = t.at(-1), W = 360, H = 96;
-    const X = n => (n - t0) / (t1 - t0) * W, Y = n => H - n / 70 * H, prior = past.filter(h => t1 - Date.parse(h.d) >= 7 * DAY).at(-1);
+    const X = n => (n - t0) / (t1 - t0) * W, peak = Math.max(70, ...past.flatMap(h => cases.map(c => h.p[c.id]))), Y = n => H - n / peak * H, prior = past.filter(h => t1 - Date.parse(h.d) >= 7 * DAY).at(-1);
     const chart = past.length > 2 ? `<figure><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Probability of each outcome from ${day(past[0].d)} to ${day(past.at(-1).d)}">${[25, 50].map(n => `<path d="M0 ${Y(n)}H${W}" class="grid"/>`).join("")}${cases.map(c => `<polyline class="t-${tone[c.color] || "none"}" points="${past.map((h, i) => `${X(t[i]).toFixed(1)},${Y(h.p[c.id]).toFixed(1)}`).join(" ")}"/>`).join("")}</svg><figcaption><span>${day(past[0].d)}</span><span>${day(past.at(-1).d)}</span></figcaption></figure>` : "";
     const worse = cases.filter(c => tone[c.color] === "bad").sort((a, b) => b.prob - a.prob)[0], lead = worse?.raise?.[0];
     return `<div class="gn-tabs" role="group" aria-label="Scenario set">${["iran", "redsea"].map(id => `<button type="button" data-set="${id}" aria-pressed="${id === set}">${title[id]}</button>`).join("")}</div>${chart}
@@ -374,7 +399,8 @@
   function put(id, html) {
     const el = $(id); if (!el || el.dataset.h === html) return;
     const at = el.contains(document.activeElement) && document.activeElement !== el ? document.activeElement : null, key = at && SAME.map(a => { const n = a === "data-event-id" ? at.closest(`[${a}]`) : at.hasAttribute(a) ? at : null; return n && `[${a}="${CSS.escape(n.getAttribute(a))}"]${a === "data-event-id" ? " > a" : ""}`; }).find(Boolean);
-    el.innerHTML = html; el.dataset.h = html; if (key) el.querySelector(key)?.focus({preventScroll:true});
+    const scroll = el.querySelector(".gn-body")?.scrollTop, title = at?.id === "gnPick";
+    el.innerHTML = html; el.dataset.h = html; if (scroll && el.dataset.of === picked) el.querySelector(".gn-body").scrollTop = scroll; if (key || title) el.querySelector(title ? "#gnPick" : key)?.focus({preventScroll:true});
   }
   function render() {
     if (!$("gulfNow")) return;
@@ -382,14 +408,16 @@
     $("gnHead").textContent = v.head; $("gnSub").textContent = v.sub;
     $("gnAt").textContent = at ? `Automated assessment, ${day(at)} ${clock(at)} Dubai` : "";
     drawMap(all); put("gnStates", states()); $("gnScale").textContent = scale(); put("gnLens", lenses()); put("gnDays", daily()); changes(); put("gnNext", next()); detail();
+    if (over && !$("gnTip").hidden) { const id = over; over = ""; glance(id); }   // an open card gains what has just arrived
   }
-  window.MenaGulfNow = {render, attacks, gates, verdict, conflict, threat, listed:() => listed, pick:id => pick(id)};
+  window.MenaGulfNow = {render, attacks, gates, verdict, conflict, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
   $("gulfNow")?.addEventListener("click", e => {
     const look = e.target.closest("[data-maplens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), spot = e.target.closest("[data-pick]");
-    if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); }
+    if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); want(lens); }
     else if (date) oneDay(date.dataset.day);
     else if (tab) { set = tab.dataset.set; put("gnNext", next()); document.querySelector(`#gnNext [data-set="${set}"]`)?.focus(); }
     else if (spot) pick(spot.dataset.pick, spot);
+    else { const mark = e.target.closest("#gnMap [data-hover]"); glance(mark?.dataset.hover || ""); }   // a tap on a mark shows its card; a tap elsewhere puts it away
   });
   $("gulfNow")?.addEventListener("keydown", e => {
     if (e.key === "Escape" && $("gnTip").hidden && picked && !e.target.closest("#mapTv")) pick("", e.target);
@@ -406,11 +434,15 @@
   $("gulfNow")?.addEventListener("focusout", () => glance(""));
   document.addEventListener("mena:scheme", () => { if ($("gulfNow")) drawMap(gates()); });
   // Escape puts the card away wherever the keyboard is; with no card, it closes the open country or strait (above).
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && $("gulfNow") && !$("gnTip").hidden) { still = true; glance(""); } });
-  render(); load(); setInterval(load, 5 * 6e4);
+  document.addEventListener("keydown", e => { if (e.key !== "Escape" || !$("gulfNow")) return; if (!$("gnTip").hidden) { still = true; glance(""); } else if (picked && document.activeElement === document.body && $("gulfNow").getClientRects().length) pick("", document.body); });
+  render(); load(); setInterval(() => load(), 5 * 6e4);
   for (const type of ["mena:changes", "mena:events-updated", "mena:feed-updated"]) document.addEventListener(type, () => { changes(); detail(); drawMap(gates()); });
-  // #overview/hormuz and #overview/redsea open that strait.
-  const linked = () => { const id = {hormuz:"hormuz", redsea:"babelmandeb", suez:"suez"}[/^#overview\/(\w+)/.exec(location.hash)?.[1]]; if (id && id !== picked) pick(id); };
+  // #overview/hormuz, /redsea and /suez open that strait; plain #overview shows the region again. Leaving Today closes the detail.
+  const linked = () => {
+    const [view, part] = location.hash.slice(1).split("?")[0].split("/"), id = {hormuz:"hormuz", redsea:"babelmandeb", suez:"suez"}[part];
+    if (view === "overview" && part === "map") { location.replace("#map"); return; }
+    if (id && view === "overview") { if (id !== picked) pick(id); } else if (picked && (view !== "overview" || !part)) pick("");
+  };
   addEventListener("hashchange", linked); linked();
   let width = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - width) > 60) { width = innerWidth; render(); } });
 })();

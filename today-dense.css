@@ -89,7 +89,6 @@ html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:
 }
 #freightRates a {color:var(--data)}
 @media(min-width:840px){
-  html.term .today-head {min-height:32px;margin-bottom:4px}
   html.term #regionalTape button {padding-block:4px;gap:2px 6px}
   html.term #todayFirst .today-changes-lead {display:flex;flex-direction:column;contain:size;overflow:hidden;min-height:180px}
   html.term #todayFirst .today-changes-lead #todayChanges {min-height:0!important;overflow:auto;flex:1}
@@ -155,12 +154,6 @@ html.term .terminal-mark i:last-child { height:13px }
 html.term .terminal-nav a[aria-current] { background:color-mix(in srgb,var(--data) 6%,transparent); font-weight:600 }
 html.term #mtabs .nav-alert-mark:not([hidden]) { font:500 11px/1.2 var(--font-data); padding:2px 4px; height:auto; min-width:16px; border-radius:4px; background:color-mix(in srgb,currentColor 10%,transparent); color:inherit }
 html.term .terminal-actions #openCmd { font-weight:500; background:var(--panel2) }
-html.term .today-head { margin-bottom:4px }
-html.term #mainc .today-head h1[tabindex="-1"]:focus { outline:none }
-html.term .today-head #columnMode { align-items:center; gap:4px }
-html.term .today-head :is(#columnMode,#toggleFocus)[aria-pressed=false] { color:var(--mute); background:transparent; border-color:transparent }
-html.term .today-head :is(#columnMode,#toggleFocus):hover { color:var(--ink); background:var(--panel2) }
-html.term .today-head .desk-clocks { border-inline-start:1px solid var(--line); padding-inline-start:12px }
 html.term #todayFirst { gap:6px; margin-bottom:6px }
 html.term #todayFirst :is(.today-section-head, .map-bar, .ch) { padding:4px 8px; background:var(--panel2); min-height:36px; align-items:center }
 html.term #todayFirst :is(.today-section-head, .map-bar, .ch) h2 { font:600 14px/1.35 var(--font-reading); letter-spacing:0 }
@@ -289,7 +282,6 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
 }
 /* Reserve the second line before the News change count and alerts arrive. */
 @media(max-width:599px){
-  html.term .today-head > div {flex-basis:100%;justify-content:space-between}
 }
 @media(max-width:375px){
   html.term #todayFirst #todayIdx :is(td,th) {padding-inline:4px}
