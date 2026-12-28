@@ -25,7 +25,7 @@ async function open(vp, mobile, hash = '') {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => document.getElementById('gulf60') && document.querySelector('#g60List li:not(.empty)'), null, { timeout: 20000 }).catch(() => {});
+  await page.waitForFunction(() => document.querySelector('#gnChanges li:not(.empty)'), null, { timeout: 20000 }).catch(() => {});
   return { ctx, page, errors };
 }
 

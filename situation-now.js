@@ -47,6 +47,8 @@
     data = {raw, desk, feed, flows, oil, bypass, prices, freight, week, geo, notices, gps, cables, travel, net, economy, breakeven};
     asked = true; render();
   }
+  const none = words => window.menaDeskNone?.(words) || words;   // says so when the file has failed or is still loading
+  const dated = (what, at) => window.MenaProv?.stale?.(what, at) === "dated" ? "Out of date. " : "";
   const col = (name, id) => arr(data.desk?.cols?.[name]).find(row => row?.[0] === id)?.[1];
 
   /** Ship attacks UKMTO recorded in the last seven days, one per notice number, by water. */
@@ -304,6 +306,11 @@
     return STATES.map(s => ({...s, v:conflict(s.id)})).sort((a, b) => (b.v?.now || 0) - (a.v?.now || 0)).map(({id, name, v}) =>
       `<li><button type="button" data-pick="${id}" aria-pressed="${picked === id}"><span>${name}</span><b>${v ? v.now.toFixed(1) : "–"}</b><i class="gn-bar" aria-hidden="true"><i style="inline-size:${(v?.now || 0) * 10}%;background:var(--lv${v?.band || 1})"></i></i><small>${!v ? "" : v.change ? `${v.change > 0 ? "▲" : "▼"} ${Math.abs(v.change).toFixed(1)}` : "No change"}</small></button></li>`).join("");
   }
+  /** What the score means and when it was set. */
+  function scale() {
+    const at = col("scorecards", "latest")?.asOf; if (!at) return asked ? none("No scores yet.") : "";
+    return `Security and politics, 1 calm to 10 critical. ${dated("scores", at)}Assessed ${day(at)}`;
+  }
   /** How far a report can be trusted, in one or two words: [words, tone, explanation]. */
   function trust(e) {
     const v = e?.evidence || {}, n = v.independentCount || v.newsrooms || 0;
@@ -337,7 +344,8 @@
     const source = window.MenaEvents, el = $("gnChanges"), early = el.querySelector(".is-early");
     if (!source?.ready?.() || source.failed?.()) {
       const fresh = early && Date.now() - Date.parse(el.dataset.checked) < 2 * 36e5;
-      if (fresh && source?.failed?.() && !el.querySelector(".empty")) el.insertAdjacentHTML("beforeend", `<li class="empty">The full wire is unavailable right now. These headlines were checked at ${clock(el.dataset.checked)} Dubai.</li>`);
+      if (fresh) for (const t of el.querySelectorAll(".is-early time")) t.textContent = ago(t.dateTime);
+      if (fresh && source?.failed?.() && !el.querySelector(".gn-note")) el.insertAdjacentHTML("afterbegin", `<li class="gn-note">The full wire is unavailable right now. These headlines were checked at ${clock(el.dataset.checked)} Dubai.</li>`);
       if (!fresh && !listed.length) put("gnChanges", `<li class="empty">${source?.failed?.() ? "The news feed is unavailable right now." : "Loading reports…"}</li>`);
       return;
     }
@@ -348,14 +356,14 @@
   let set = "iran";
   function next() {
     const tone = {r1:"ok", r2:"ok", r3:"mid", r4:"bad", r5:"bad"}, title = {iran:"US and Iran", redsea:"Red Sea and the Houthis"}, s = col("scenarios", set);
-    const cases = arr(s?.cases).filter(c => Number.isFinite(c.prob)); if (!cases.length) return `<p class="empty">${asked ? "No scenario set yet." : "Loading…"}</p>`;
+    const cases = arr(s?.cases).filter(c => Number.isFinite(c.prob)); if (!cases.length) return `<p class="empty">${asked ? none("No scenario set yet.") : "Loading…"}</p>`;
     const past = arr(s.history).filter(h => cases.every(c => Number.isFinite(h.p?.[c.id]))), t = past.map(h => Date.parse(h.d)), t0 = t[0], t1 = t.at(-1), W = 360, H = 96;
     const X = n => (n - t0) / (t1 - t0) * W, Y = n => H - n / 70 * H, prior = past.filter(h => t1 - Date.parse(h.d) >= 7 * DAY).at(-1);
     const chart = past.length > 2 ? `<figure><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Probability of each outcome from ${day(past[0].d)} to ${day(past.at(-1).d)}">${[25, 50].map(n => `<path d="M0 ${Y(n)}H${W}" class="grid"/>`).join("")}${cases.map(c => `<polyline class="t-${tone[c.color] || "none"}" points="${past.map((h, i) => `${X(t[i]).toFixed(1)},${Y(h.p[c.id]).toFixed(1)}`).join(" ")}"/>`).join("")}</svg><figcaption><span>${day(past[0].d)}</span><span>${day(past.at(-1).d)}</span></figcaption></figure>` : "";
     const worse = cases.filter(c => tone[c.color] === "bad").sort((a, b) => b.prob - a.prob)[0], lead = worse?.raise?.[0];
     return `<div class="gn-tabs" role="group" aria-label="Scenario set">${["iran", "redsea"].map(id => `<button type="button" data-set="${id}" aria-pressed="${id === set}">${title[id]}</button>`).join("")}</div>${chart}
       <ul class="gn-out">${cases.map(c => { const d = prior ? c.prob - prior.p[c.id] : 0; return `<li data-hover="set:${set}"><i class="t-${tone[c.color] || "none"}" aria-hidden="true"></i><span>${esc(c.name)}</span><small>${d ? `${d > 0 ? "▲" : "▼"} ${Math.abs(d)}` : ""}</small><b>${c.prob}%</b></li>`; }).join("")}</ul>
-      ${lead ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>Estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. ${prior ? `Arrows show the change since ${day(prior.d)}.` : ""}</small></p>`;
+      ${lead ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>${dated("scenarios", s.assessedAt || s.asOf)}Automated estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. ${prior ? `Arrows show the change since ${day(prior.d)}.` : ""}</small></p>`;
   }
   /** Replace a panel when its content changed. The keyboard stays on the same story, country or button. */
   const SAME = ["data-event-id", "data-pick", "data-lens", "data-day", "data-set", "href"];
@@ -369,7 +377,7 @@
     const all = gates(), v = verdict(all), at = all.map(g => g.assessedAt).filter(Boolean).sort().at(-1);
     $("gnHead").textContent = v.head; $("gnSub").textContent = v.sub;
     $("gnAt").textContent = at ? `Automated assessment, ${day(at)} ${clock(at)} Dubai` : "";
-    drawMap(all); put("gnStates", states()); put("gnLens", lenses()); put("gnDays", daily()); changes(); put("gnNext", next()); detail();
+    drawMap(all); put("gnStates", states()); $("gnScale").textContent = scale(); put("gnLens", lenses()); put("gnDays", daily()); changes(); put("gnNext", next()); detail();
   }
   window.MenaGulfNow = {render, attacks, gates, verdict, conflict, threat, listed:() => listed, pick:id => pick(id)};
   $("gulfNow")?.addEventListener("click", e => {

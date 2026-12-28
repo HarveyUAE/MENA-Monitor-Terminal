@@ -41,11 +41,11 @@ let release; const held = new Promise(done => { release = done; });
 // Every other data file is held back until the first headline shows, so a headline that waits for one never comes.
 await page.route(u => u.origin === base.origin && data(u.pathname) && !u.pathname.endsWith('/data/top.json'), async r => { await held; await r.continue(); });
 await page.goto(base.href, {waitUntil: 'commit'});
-await page.waitForSelector('#g60List .g60-t', {timeout: 20000});
-const early = await page.locator('#g60List .is-early').count();
+await page.waitForSelector('#gnChanges li > a', {timeout: 20000});
+const early = await page.locator('#gnChanges .is-early').count();
 beforeHeadline = sum(data);
 release();
-await page.waitForSelector('#g60List .g60-dev:not(.is-early)', {timeout: 20000});
+await page.waitForSelector('#gnChanges li:not(.is-early) > a', {timeout: 20000});
 // Slow files count too: wait until nothing has arrived for four seconds.
 for (let i = 0; i < 60 && Date.now() - lastData < 4000; i++) await page.waitForTimeout(500);
 await Promise.all(reading);

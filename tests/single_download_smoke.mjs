@@ -46,7 +46,7 @@ async function open(age, mainAge, stampStatus = 200) {
     return route.fulfill({body, contentType:TYPES[path.extname(file)] || 'application/octet-stream', headers:{etag, 'cache-control':'max-age=600'}});
   });
   await page.goto(SITE);
-  await page.waitForFunction(() => document.querySelector('#g60List a'), null, {timeout:15000});
+  await page.waitForFunction(() => document.querySelector('#gnChanges li > a'), null, {timeout:15000});
   await page.waitForTimeout(3000);
   const shown = await page.locator('[data-wire-state]').first().textContent();
   await context.close();

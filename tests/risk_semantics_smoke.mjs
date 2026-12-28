@@ -49,17 +49,14 @@ try{
     await page.evaluate(()=>{
       const now=new Date().toISOString();
       const events=["redsea","hormuz"].map(theatre=>({
-        first:now,last:now,key:theatre,theatre,severity:4,
+        first:now,last:now,key:theatre,eventId:"x-"+theatre,theatre,severity:4,
         title:theatre==="redsea"?"Jazan port attacked":"Tanker damaged in Strait of Hormuz"
       }));
       MenaEvents.today=limit=>MenaEvents.todayRows({events},limit);
-      renderGulf60();
+      MenaGulfNow.render();
     });
-    for(const id of ["redsea","hormuz"]){
-      const row=page.locator(`#g60List [data-theatre="${id}"]`);
-      assert.equal(await row.locator(".event-severity").innerText(),"Severity 4 · Serious");
-      assert.equal(await row.locator(`a[href="#theatres/${id}"]`).innerText(),"Theatre 5 · Active conflict");
-    }
+    for(const id of ["redsea","hormuz"])
+      assert.match(await page.locator(`#gnChanges [data-event-id="x-${id}"] .gn-tags`).innerText(),/Serious/);
     assert.match(await page.locator("#tsLights").textContent(),/4 → 5 · Changed in the last 24h/);
     await page.goto(new URL("#theatres",base).href);
     const row=page.locator("#thGrid [data-th=gulf]");

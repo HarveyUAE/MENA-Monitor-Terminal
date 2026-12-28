@@ -21,7 +21,7 @@ async function axe(page, label, include) {
   const result = await page.evaluate(async scope => {
     // The Today map draws each country as a link whose bounding box reaches under the Gulf 60 "Map" pins; the pointer hits the pin,
     // but axe measures boxes, so that one pin is excluded from the target-size rule only (it is 32 px high and has room on both sides).
-    window.axe.configure({ rules: [{ id: "target-size", selector: "*:not([data-g60-theatre]):not([data-under-nav] *)" }] });
+    window.axe.configure({ rules: [{ id: "target-size", selector: "*:not([data-under-nav] *)" }] });
     const r = await window.axe.run(scope ? { include: [[scope]] } : document, { resultTypes: ["violations"], runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] } });
     return r.violations.filter(v => v.impact === "serious" || v.impact === "critical")
       .map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 4).map(n => n.target.join(" ") + " :: " + (n.any[0]?.message || n.all[0]?.message || n.none[0]?.message || "")) }));

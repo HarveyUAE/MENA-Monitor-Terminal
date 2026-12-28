@@ -29,15 +29,10 @@ try {
     };`);
   await p.route(/\/map\.js(\?|$)/,r=>r.fulfill({body:code,contentType:'application/javascript'}));
   await p.route('https://basemaps.cartocdn.com/**',r=>r.fulfill({json:{version:8,sources:{},layers:[]},headers:{'access-control-allow-origin':'*'}}));
-  await p.goto(base,{waitUntil:'domcontentloaded'});
-  // A phone draws the simple map first and loads the interactive one on request.
-  await p.waitForSelector('#mapFallback svg, #mapCanvas.map-ready');
-  await p.locator('#mapProj [data-proj="2d"]').click();
+  await p.goto(base+'#map',{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#mapCanvas.map-ready');
   await p.locator('#mapCanvas').evaluate(e=>e.scrollIntoView({block:'center'}));
   await p.waitForFunction(()=>window.testCluster);
-  // The made-up circles sit mid-map, where a numbered story may be today: take the stories off first.
-  await p.evaluate(()=>{window.menaTodayStories=[];document.dispatchEvent(new CustomEvent('mena:today-map'))});
   for(const count of [3,6,15]){
    await p.evaluate(n=>window.testCluster(n),count);
    await p.locator('#mapCanvas canvas.maplibregl-canvas').click();
@@ -78,6 +73,7 @@ try {
    assert(Math.abs(await list.evaluate(e=>e.scrollTop)-position)<=1);
    await p.keyboard.press('Escape');await p.locator('.mp-popup').waitFor({state:'detached'});
   }
+  await p.evaluate(()=>{location.hash='#overview'});
   assert.equal(await p.locator('#mtabs a').count(),4);
   await openPanel(p,'indicators');
   await p.locator('#watchBroadcastCard a[href="#tv"]').waitFor();

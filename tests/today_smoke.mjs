@@ -2,7 +2,7 @@
 // Usage: node tests/today_smoke.mjs [baseUrl] [outDir]
 // Set SERVE_ROOT=<repo> to serve the files from disk through page routes at http://localhost:8765/ (no http server needed).
 // Exit code = number of failed checks.
-import {openPanel, openMenu} from './lib/today_panels.mjs';
+import {openPanel} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -49,11 +49,10 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     }
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
-    await page.locator('#watchOpenMap').waitFor({ state: 'attached' });
     await page.waitForFunction(() =>
       [...document.querySelectorAll('[data-desk][data-prov]')].every(el => /[0-9]/.test(el.dataset.asof || ''))
     );
-    if (process.env.SERVE_ROOT) await page.locator('#mapFallback svg').waitFor();
+    await page.locator('#gnMap svg.marks').waitFor();
     await page.screenshot({ path: OUT + `today-${name}.png` });
     // Mount points and fold
     await openPanel(page, 'regional');
@@ -63,10 +62,9 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       const links = [...document.querySelectorAll('#todayLead h3 a')];
       return {
         mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
-        g60Top: top('#gulf60'), g60Links: document.querySelectorAll('#g60List a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('.today-map'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
-        stripTop: top('#todayStrip'), mapBottom: document.querySelector('.today-map').getBoundingClientRect().bottom,
+        newsTop: top('#gnChanges'), newsLinks: document.querySelectorAll('#gnChanges a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('#gnMap'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
+        stripTop: top('#todayStrip'),
         left: document.querySelector('.today-briefing').getBoundingClientRect().left,
-        mapLeft: document.querySelector('.today-map').getBoundingClientRect().left,
         links: links.map(link => link.getAttribute('href')), ih: innerHeight,
         deskOpen: document.getElementById('todayDesk').open,
         period: document.getElementById('todayPeriod').textContent,
@@ -80,12 +78,11 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       };
     });
     check(!T.mounts.length, `${name}: mount points present (${T.mounts.join(',') || 'all'})`);
-    check(T.g60Top < T.ih && T.g60Links > 0 && T.g60Top < T.leadTop, `${name}: the Gulf headlines open the page above the fold, before more reporting`);
-    check(await page.locator(".g60-dev").evaluateAll(rows => rows.every(row => !row.querySelector(".g60-pin") || row.querySelector(".g60-pin").getBoundingClientRect().bottom <= row.querySelector("h3").getBoundingClientRect().top)), name + " map actions clear of headlines");
+    check((mobile || T.newsTop < T.ih) && T.newsLinks > 0 && T.newsTop < T.leadTop, `${name}: the latest developments open the page before more reporting`);
     check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
-    check(Number.isFinite(T.mapTop) && T.mapTop < T.leadTop && (mobile || T.mapTop < T.ih), `${name}: the compact map sits with the brief${mobile ? '' : ' above the fold'}`);
+    check(T.mapTop < T.ih && T.mapTop <= T.newsTop + 60, `${name}: the map opens the page above the fold`);
     await openPanel(page, 'theatres');
-    check(await page.evaluate(() => document.querySelector('#todayStrip').getBoundingClientRect().top > document.querySelector('.today-map').getBoundingClientRect().bottom), `${name}: lead and map precede the theatre summary`);
+    check(await page.evaluate(() => document.querySelector('#todayStrip').getBoundingClientRect().top > document.querySelector('#gulfNow').getBoundingClientRect().bottom), `${name}: the situation precedes the theatre summary`);
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
     check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
@@ -100,11 +97,7 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
     await page.locator('#storyReaderClose').click();
     // By link, not by node: a data refresh can repaint the list between finding the link and comparing it.
     check(await page.evaluate(href => document.activeElement.matches('#todayLead h3 a') && document.activeElement.getAttribute('href') === href, headlineHref), `${name}: Back to Today restores headline focus`);
-    await openMenu(page, 'mapMenu');
-    await page.locator('[data-watch-scope="hormuz"]').click();
-    check((await page.locator('#glanceMap').getAttribute('href')).startsWith('#map/'), `${name}: map preview has a shareable focused view`);
-    await page.locator('[data-watch-scope="all"]').click();
-    await page.locator('#glanceMap').click();
+    await page.evaluate(() => { location.hash = '#map'; });
     await page.locator('#mapPresetSel').waitFor();
     if (process.env.SERVE_ROOT) {
       const fallback = page.locator('#mapFallback svg');

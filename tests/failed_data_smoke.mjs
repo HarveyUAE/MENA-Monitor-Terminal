@@ -21,10 +21,10 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
   await page.route('**/data/top.json*', r => r.fulfill({json: {version: 1, lastSuccessfulCheck: new Date().toISOString(), rows: [], ...line}}));
   await page.route('**/data/ai-brief.json*', r => state === 'has failed' ? r.fulfill({status: 503, body: ''}) : undefined);
   await page.goto(base.href);
-  await page.waitForFunction(text => document.querySelector('#scMini')?.textContent.includes(text), words, {timeout: 20000});
+  await page.waitForFunction(text => document.querySelector('#gnNext')?.textContent.includes(text), words, {timeout: 20000});
   await page.waitForTimeout(1500);
-  const lead = await page.locator('#riskTop').innerText();
-  check(lead.includes(words), `desk.json ${state}: the risk list says so (${lead.trim()})`);
+  const scores = await page.locator('#gnScale').innerText();
+  check(scores.includes(words), `desk.json ${state}: the conflict scores say so (${scores.trim()})`);
   await openRest(page);
   const today = await page.locator('#todayEditorial, #intelBoard').allInnerTexts();
   check(today.length === 2 && today.every(text => state === 'has failed' ? text.includes(words) && !/Early/.test(text) : /Early/.test(text)), `desk.json ${state}: Today ${state === 'has failed' ? 'says so' : 'keeps its early texts'}`);

@@ -26,29 +26,11 @@ const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!o
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
     // ---- landing ----
     await page.goto(BASE, {waitUntil:'domcontentloaded'});
-    if (mobile) {
-      // A phone opens with the drawn map and loads the interactive one, measured below, on request.
-      await page.waitForSelector('#mapFallback svg');
-      await page.locator('#mapProj [data-proj="2d"]').tap();
-    }
-    await page.waitForFunction(() => document.getElementById('mapCanvas')?.classList.contains('map-ready'), null, {timeout:30000}).catch(()=>{});
-    await page.waitForTimeout(4000);
+    await page.waitForSelector('#gnMap svg.marks');
+    await page.waitForTimeout(1500);
     await page.screenshot({path:OUT+`landing-${name}.png`});
-    const L = await page.evaluate(() => {
-      const attr = document.querySelector('#overviewMapMount .maplibregl-ctrl-attrib');
-      const stage = document.querySelector('#overviewMapMount .map-stage')?.getBoundingClientRect();
-      return {
-        attrH: attr ? attr.getBoundingClientRect().height : 0, stageH: stage?.height || 0,
-        status: document.getElementById('mapStatus')?.textContent || '',
-        sw: document.documentElement.scrollWidth, iw: innerWidth,
-      };
-    });
+    const L = await page.evaluate(() => ({sw: document.documentElement.scrollWidth, iw: innerWidth}));
     check(L.sw <= L.iw, `${name} landing: no horizontal page scroll (${L.sw} <= ${L.iw})`);
-    check(L.attrH < 30, `${name} landing: map attribution collapsed (height ${Math.round(L.attrH)}px)`);
-    check(!/outages unavailable|satellite fires unavailable/.test(L.status), `${name} landing: no unconfigured-layer noise in status ("${L.status}")`);
-    // The Today card opens Gulf-weighted: Cairo (31,30), Iran east (60,31), Oman (57,21) and Yemen (44,15) must be inside the canvas, including on mobile
-    const fit = await page.evaluate(() => window.menaMapDebug?.inView?.([[31,30],[60,31],[57,21],[44,15]]));
-    check(fit === true, `${name} landing: default view fits Cairo..Iran..Oman..Yemen (menaMapDebug.inView -> ${fit})`);
     // The optional regional wire panel is gone from Today (News carries the wire).
     check(await page.locator('#todayDesk').isHidden(), `${name} landing: no "More panels" drawer`);
     // ---- full map ----

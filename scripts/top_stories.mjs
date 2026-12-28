@@ -3,7 +3,6 @@
    shows until the full feed is ready, with the briefing's title and the line on each featured theatre.
    Run after holds are applied and before the commit, so both files carry the same decisions: node scripts/top_stories.mjs */
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
@@ -20,11 +19,7 @@ export function modules(read = name => readFileSync(new URL("../" + name, import
   return window;
 }
 
-/** The brief's opening, whole sentences up to the length Today shows (clipSentence in today-hub.js). */
-const { pure } = createRequire(import.meta.url)("../today-hub.js");
-const opening = row => typeof row.bottomLine === "string" ? pure.clipSentence(row.bottomLine, 320) : "";
-
-/** The two other texts at the top of Today: the newest briefing's title and opening, and each featured theatre's current line. */
+/** The two other texts at the top of Today: the newest briefing's title and each featured theatre's current line. */
 export function topTexts(desk, aiBrief, taxonomy, now = Date.now()) {
   // Each collection is a list of [id, record].
   const rows = name => (desk?.cols?.[name] || []).map(([, record]) => record);
@@ -33,7 +28,7 @@ export function topTexts(desk, aiBrief, taxonomy, now = Date.now()) {
   const brief = [aiBrief?.brief, ...rows("briefs")].filter(row => row?.date && row.title)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   return {
-    brief: brief && !brief.wire ? { date: brief.date, title: brief.title, ...(opening(brief) ? { text: opening(brief) } : {}) } : null,
+    brief: brief && !brief.wire ? { date: brief.date, title: brief.title } : null,
     corridors: (taxonomy.coverageGroups || []).map(({ id, name, theatres }) => ({ id, name,
       line: theatres.map(key => ended(snap.theatres?.[key]) ? "" : snap.theatres?.[key]?.line).find(Boolean) || "" })).filter(row => row.line),
   };

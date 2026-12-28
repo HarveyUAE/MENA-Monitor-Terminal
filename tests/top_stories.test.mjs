@@ -27,9 +27,14 @@ test("keeps severe, recent stories, each incident once, with a link into the sit
 });
 
 test("a material Gulf event leads, as on the page", () => {
-  const rows = pick([event("a", "Clashes in Khartoum", 1, { theatre: "sudan" }),
+  const rows = pick([event("a", "Clashes in Basra", 1, { theatre: "iraq" }),
     event("b", "Drones hit Ruwais refinery", 2, { theatre: "gulf", material: { gulf: true, kind: "gcc-security" } })]);
   assert.equal(rows[0].id, "b");
+});
+
+test("only the theatres Today lists are kept, and only the last day", () => {
+  assert.equal(pick([event("a", "Clashes in Khartoum", 1, { theatre: "sudan" }), event("b", "Drones hit Ruwais refinery", 2, { theatre: "gulf" }),
+    event("c", "Explosion reported in Isfahan", 25)]).map(row => row.id).join(), "b");
 });
 
 test("an empty wire gives an empty list, not an old one", () => {
@@ -42,10 +47,6 @@ test("the newest briefing's title and each featured theatre's line come with the
   assert.deepEqual(topTexts(desk, { brief: { date: "2026-12-14", title: "New" } }, taxonomy),
     { brief: { date: "2026-12-14", title: "New" }, corridors: [{ id: "hormuz", name: "Hormuz", line: "Talks stall." }] });
   assert.equal(topTexts(desk, null, taxonomy).brief.title, "Old");
-  // The opening comes too, as whole sentences short enough for the lead.
-  const bottomLine = "Hormuz stays shut. " + "Talks continue in Muscat. ".repeat(20);
-  const { text } = topTexts(desk, { brief: { date: "2026-12-14", title: "New", bottomLine } }, taxonomy).brief;
-  assert.ok(text.startsWith("Hormuz stays shut.") && text.endsWith("Muscat.") && text.length <= 320, text);
   assert.equal(topTexts(desk, { brief: { date: "2026-12-14", title: "New", wire: true } }, taxonomy).brief, null);
   assert.deepEqual(topTexts(null, null, {}), { brief: null, corridors: [] });
 });
@@ -77,8 +78,8 @@ test("lead balance requires a close, confirmed outcome and protects urgent first
 
 test("fallback reports use the supplied clock and respect individual exclusions", () => {
   const report = (title, hours, more={}) => ({title,url:"https://example.org/"+title,severity:5,
-    t:new Date(now-hours*hour).toISOString(), ...more});
-  const items = [report("Excluded",1,{digestEligible:false}),report("Future",-1),report("Old",36),report("Eligible",2)];
+    theatre:"iran", t:new Date(now-hours*hour).toISOString(), ...more});
+  const items = [report("Excluded",1,{digestEligible:false}),report("Future",-1),report("Old",25),report("Eligible",2)];
   assert.equal(topStories({items},site,now).rows.map(r=>r.title).join(), "Eligible");
 });
 

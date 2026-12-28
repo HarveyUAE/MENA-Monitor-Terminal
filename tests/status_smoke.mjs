@@ -47,10 +47,10 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       // After 72 hours a level gives way to a dash (old_levels_smoke.mjs).
       await page.waitForFunction(ended => ended ? document.querySelector('#tsLights b')?.textContent.trim() === '–' : /\d/.test(document.querySelector('#tsLights b')?.textContent || ''), label === 'stale');
-      await page.waitForFunction(() => document.querySelector('#scMini .wep'));
+      await page.waitForFunction(() => document.querySelector('#gnNext .gn-out'));
       const T = await page.evaluate(() => ({
         stripStale: document.querySelector('#riskClock')?.dataset.state==='dated',
-        scStale: /Out of date/.test(document.querySelector('#scMini').textContent),
+        scStale: /Out of date/.test(document.querySelector('#gnNext').textContent),
       }));
       if (label === 'stale') {
         check(T.stripStale, `${name}: status strip says the levels are out of date when the snapshot is old`);

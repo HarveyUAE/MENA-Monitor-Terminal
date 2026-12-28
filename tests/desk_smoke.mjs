@@ -18,16 +18,16 @@ try{
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     await page.goto(base.href);
-    await page.waitForSelector('#g60List h3 a');
+    await page.waitForSelector('#gnChanges li > a');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     assert.ok(await page.locator('#todayDesk').isHidden(),'no More panels drawer');
-    for(const [tab,id] of [['','todayScen'],['theatres','todayMkt'],['brief','todayImpl'],['indicators','watchBroadcastCard'],['indicators','todayRisk']]){
+    for(const [tab,id] of [['','gnNext'],['theatres','todayMkt'],['brief','todayImpl'],['indicators','watchBroadcastCard'],['indicators','todayRisk']]){
       if(tab)await openPanel(page,tab);
       await page.locator('#'+id).scrollIntoViewIfNeeded();
       assert.ok(await page.locator('#'+id).isVisible(),id+' visible');
     }
-    await page.locator('#scMini tbody tr').first().waitFor();
-    assert.ok(await page.locator('#scMini tbody tr:has(.sc-prob)').count()>=3);
+    await page.locator('#gnNext .gn-out li').first().waitFor();
+    assert.ok(await page.locator('#gnNext .gn-out li').count()>=3);
     await page.locator('#todayLadder li').first().waitFor();
     assert.ok(await page.locator('#rankMini .rrow:visible').count()<=8,'country risk keeps to the top eight');
     // Gulf markets: one row per index with its close and its move on the previous close.
