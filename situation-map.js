@@ -88,8 +88,10 @@ window.MenaGulfMap = (() => {
     const labels = gate ? "" : s.states.filter(c => NAMES[c.id] && (!small || !far || !NUDGE[c.id]) && inside(NAMES[c.id], 12)).map(c => {
       const [x0, y0] = P(small && far && SMALL[c.id] || NAMES[c.id]), n = far ? NUDGE[c.id] || [0, 0] : [0, 0], x = x0 + n[0] * z, y = y0 + n[1] * z, main = far || c.id === s.picked, w = (c.chip ? c.chip.length * 7.4 + 12 : 0) * z, wide = Math.max(w, c.name.length * 7.4 * z);
       claim(x - wide / 2, y - 13 * z, wide, (main && c.chip ? 38 : 17) * z);
-      if (!main) return text(x, y, c.name, "ln");
-      return `${text(x, y, c.name, "cn", 13)}${c.chip ? `<rect x="${f1(x - w / 2)}" y="${f1(y + 6 * z)}" width="${f1(w)}" height="${px(18)}" rx="${px(2)}" class="chip"${war ? ` style="fill:var(--lv${c.band})"` : ""}/><text x="${f1(x)}" y="${f1(y + 19.5 * z)}" text-anchor="middle" class="sc" style="font-size:${px(13)}px;${war ? `fill:var(--lv${c.band}-ink)` : ""}">${esc(c.chip)}</text>` : ""}`;
+      // A name or number belongs to its own country, though on a small state it lies over the neighbour's land.
+      const own = inner => `<g data-pick="${c.id}" data-hover="${c.id}" class="lab"><rect x="${f1(x - wide / 2 - 4 * z)}" y="${f1(y - 14 * z)}" width="${f1(wide + 8 * z)}" height="${f1((main && c.chip ? 40 : 20) * z)}"/>${inner}</g>`;
+      if (!main) return own(text(x, y, c.name, "ln"));
+      return own(`${text(x, y, c.name, "cn", 13)}${c.chip ? `<rect x="${f1(x - w / 2)}" y="${f1(y + 6 * z)}" width="${f1(w)}" height="${px(18)}" rx="${px(2)}" class="chip"${war ? ` style="fill:var(--lv${c.band})"` : ""}/><text x="${f1(x)}" y="${f1(y + 19.5 * z)}" text-anchor="middle" class="sc" style="font-size:${px(13)}px;${war ? `fill:var(--lv${c.band}-ink)` : ""}">${esc(c.chip)}</text>` : ""}`);
     }).join("");
     if (far || !gate) for (const [name, lo, la, turn] of SEAS) if (!small && far && inside([lo, la], 30)) { const [x, y] = P([lo, la]); near += text(x, y, name, "sea", 13, "middle", turn ? ` transform="rotate(${turn} ${x} ${y})"` : ""); if (!turn) claim(x - name.length * 4 * z, y - 13 * z, name.length * 8 * z, 17 * z); }
 

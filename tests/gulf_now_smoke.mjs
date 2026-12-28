@@ -77,6 +77,9 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   const box = await page.locator("#gnMap").boundingBox(), at = await page.evaluate(() => { const r = document.querySelector('#gnMap .land[data-pick="YE"]').getBoundingClientRect(); for (let x = r.x; x < r.right; x += 6) for (let y = r.y; y < r.bottom; y += 6) if (document.elementFromPoint(x, y)?.closest("[data-hover]")?.dataset.hover === "YE") return [x, y]; });
   await page.mouse.move(...at);
   ok(/^Yemen/.test(await tip.innerText()) && await tip.evaluate((el, b) => { const r = el.getBoundingClientRect(); return r.left >= b.x && r.right <= b.x + b.width && r.top >= b.y; }, box), "so does the map, with the card inside it");
+  // Every name and number on the map answers for its own country, whatever land lies under it.
+  const owned = await page.evaluate(() => [...document.querySelectorAll("#gnMap .lab")].flatMap(g => [...g.querySelectorAll("text")].map(t => { const r = t.getBoundingClientRect(); return [g.dataset.pick, document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("[data-pick]")?.dataset.pick]; })));
+  ok(owned.length >= 9 && owned.every(([a, b]) => a === b), "each name and number belongs to its own country: " + owned.filter(([a, b]) => a !== b).join(" "));
   await page.keyboard.press("Escape"); ok(!await tip.isVisible(), "Escape puts the card away");
   await page.mouse.move(5, 5);
   await page.locator('#gnMap .gt[data-pick="hormuz"]').focus(); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
