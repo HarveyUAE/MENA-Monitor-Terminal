@@ -1,6 +1,207 @@
 {
- "generated": "2026-12-28T17:01:07Z",
+ "generated": "2026-12-28T17:16:07Z",
  "alerts": [
+  {
+   "key": "bd19dcc574",
+   "eventId": "bd19dcc574",
+   "title": "Yemeni army says it repels hours-long Houthi attack on eastern front of Taiz",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Yemeni army",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T17:09:32Z",
+   "updated": "2026-12-28T17:09:32Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-it-repels-hours-long-houthi-attack-on-eastern-front-of-taiz/4173904"
+  },
+  {
+   "key": "9fb44b6084",
+   "eventId": "9fb44b6084",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Yemeni government",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemeni government, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T09:09:20Z",
+   "updated": "2026-12-28T17:07:36Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
+  },
+  {
+   "key": "0d6dee2497",
+   "eventId": "0d6dee2497",
+   "title": "Iraq seeks control of two Kurdish airports in smuggling crackdown",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T17:05:06Z",
+   "updated": "2026-12-28T17:05:06Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/28/iraq-seeks-control-of-two-kurdish-airports-in-smuggling-crackdown/"
+  },
+  {
+   "key": "9ef93ffb57",
+   "eventId": "9ef93ffb57",
+   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM",
+    "IR",
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T21:39:10Z",
+   "updated": "2026-12-28T17:04:56Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+  },
+  {
+   "key": "c9a771a1d3",
+   "eventId": "cffd0ba2a1",
+   "title": "Death toll in Israel’s genocidal war on Gaza rises to 75,000",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T11:53:44Z",
+   "updated": "2026-12-28T17:02:16Z",
+   "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss"
+  },
+  {
+   "key": "af98e36fba",
+   "eventId": "af98e36fba",
+   "title": "UN chief expresses ‘grave concern’ over RSF cross-border attacks in Sudan’s Gedaref state",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T17:02:14Z",
+   "updated": "2026-12-28T17:02:14Z",
+   "url": "https://www.aa.com.tr/en/africa/un-chief-expresses-grave-concern-over-rsf-cross-border-attacks-in-sudan-s-gedaref-state/4173892"
+  },
   {
    "key": "2122f13cc6",
    "eventId": "2122f13cc6",
@@ -295,40 +496,6 @@
    "url": "https://yemenonline.info/special-reports/15058"
   },
   {
-   "key": "cffd0ba2a1",
-   "eventId": "cffd0ba2a1",
-   "title": "Death toll in Israel’s genocidal war on Gaza rises to 75,000",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Arab News"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T11:05:25Z",
-   "updated": "2026-12-28T15:59:00Z",
-   "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss"
-  },
-  {
    "key": "9d9b5485f5",
    "eventId": "9d9b5485f5",
    "title": "Baghdad Arrests Kataib Hezbollah Shura Council Members as Confessions Shed Light on Tanker Attacks",
@@ -460,37 +627,6 @@
    "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/"
   },
   {
-   "key": "341437566e",
-   "eventId": "341437566e",
-   "title": "Araghchi calls for active, effective Iranian diplomatic presence in Geneva",
-   "theatre": "iran",
-   "tag": "Politics",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T15:02:41Z",
-   "updated": "2026-12-28T15:02:41Z",
-   "url": "https://en.irna.ir/news/86361712/Araghchi-calls-for-active-effective-Iranian-diplomatic-presence"
-  },
-  {
    "key": "3dc693dbdb",
    "eventId": "3bec4cdc97",
    "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
@@ -526,41 +662,6 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
   },
   {
-   "key": "9fb44b6084",
-   "eventId": "9fb44b6084",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Yemen Online"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Yemeni government",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T09:09:20Z",
-   "updated": "2026-12-28T13:32:00Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
-  },
-  {
    "key": "7d6fc43cf9",
    "eventId": "7d6fc43cf9",
    "title": "Two more offending tankers catch fire in Strait of Hormuz",
@@ -593,7 +694,43 @@
    "url": "https://en.irna.ir/news/86361597/Two-more-offending-tankers-catch-fire-in-Strait-of-Hormuz"
   },
   {
-   "key": "8610f8ab44",
+   "key": "4753594d23",
+   "eventId": "4753594d23",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE",
+    "IR",
+    "SA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Yemen Online"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi Arabia",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
+   "updated": "2026-12-28T12:38:03Z",
+   "url": "https://www.jpost.com/middle-east/article-919508"
+  },
+  {
+   "key": "6477c8ce70",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
    "theatre": "gulf",
@@ -623,7 +760,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T09:53:38Z",
+   "first": "2026-12-27T14:11:54Z",
    "updated": "2026-12-28T11:57:20Z",
    "url": "https://english.aawsat.com/node/5357592"
   },
@@ -711,7 +848,7 @@
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
     "independentCount": 0,
     "provenance": true,
@@ -723,7 +860,7 @@
    "reason": "severity",
    "label": "",
    "first": "2026-12-28T11:15:53Z",
-   "updated": "2026-12-28T11:34:39Z",
+   "updated": "2026-12-28T11:15:53Z",
    "url": "https://en.mehrnews.com/news/250425/2-violating-oil-tankers-exploded-in-north-Khasab-west-Hormuz"
   },
   {
@@ -758,40 +895,6 @@
    "first": "2026-12-28T10:25:00Z",
    "updated": "2026-12-28T10:25:00Z",
    "url": "https://oilprice.com/Energy/Energy-General/Iran-Steps-Up-Attacks-on-Ships-in-the-Middle-East.html"
-  },
-  {
-   "key": "7957c2bc7a",
-   "eventId": "7957c2bc7a",
-   "title": "Blast at Beirut factory triggers concerns, tankers hit in Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IR",
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T07:22:38Z",
-   "updated": "2026-12-28T08:55:46Z",
-   "url": "https://www.newarab.com/news/blast-beirut-factory-triggers-concerns-tankers-hit-hormuz"
   },
   {
    "key": "61580f217d",
@@ -892,111 +995,6 @@
    "first": "2026-12-28T03:47:19Z",
    "updated": "2026-12-28T03:47:19Z",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVmZOQ3hBSnZrcTMxNkFPRFlSMjl0M3FGcUhWMFhYR095REJrTzhmb0JGSENOeWZFMTZ1bGxUZjhRUDA2Ry1LVDBvM0QzcEJQVUcxZmpnRmZEbHBqUkdVc21OODhYdDBIbVk3aGRWSjhtQURFVXQ4ZzduTExvT2kyU1VDYVBvMVFYZEhpMlQzQkNwcHRNQzkxQlJzYw?oc=5"
-  },
-  {
-   "key": "5d8fdf7c0e",
-   "eventId": "70af38cafc",
-   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "SA",
-    "YE",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Arab Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran-backed Houthis",
-    "independentCount": 2,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "Attributed to Iran-backed Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T04:02:00Z",
-   "updated": "2026-12-28T02:25:36Z",
-   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
-  },
-  {
-   "key": "ecd0b4b661",
-   "eventId": "ecd0b4b661",
-   "title": "Dozens dead as Israel and Hamas escalate aerial bombardments",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T00:54:27Z",
-   "updated": "2026-12-28T00:54:27Z",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSldneWtpX2RObVl1d0ZJYkhELXRLNDZEUWV5X1ZuNjVGSTFXT1E4bURfTklaYWhORUpna1NCeUpPcWVVdTlCV0hMTDZuX0xiZ3JKb016dWNjc2pFZ3ZxV29LY2wyenF2ZVRrbThGVUtMb3VyNE43QUtfQXFFeU5NZmVyenFyNTc4eGVKWVY0cVBJZlhQZVE?oc=5"
-  },
-  {
-   "key": "8fc58ece92",
-   "eventId": "348933cffc",
-   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T21:39:10Z",
-   "updated": "2026-12-27T22:10:02Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
   }
  ]
 }
