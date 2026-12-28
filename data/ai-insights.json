@@ -1,52 +1,52 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T16:30:43Z",
- "expiresAt": "2026-12-28T19:30:43Z",
+ "generatedAt": "2026-12-28T18:30:52Z",
+ "expiresAt": "2026-12-28T21:30:52Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Gaza toll puts regional diplomacy in focus",
+   "headline": "Sudan fighting and reported prison deaths raise humanitarian concerns",
    "what": {
-    "text": "Middle East Eye reports Gaza’s Health Ministry put war deaths at 75,000; Asharq Al-Awsat says the Saudi foreign minister and Arab League chief discussed regional developments.",
+    "text": "The UN chief called for an end to cross-border fighting in Sudan; Anadolu reported a medical group said over 69 detainees died in a week at an RSF-run Darfur prison.",
     "refs": [
-     1,
-     0
+     2,
+     1
     ]
    },
    "why": {
-    "text": "If the toll sustains regional attention on Gaza, the Saudi-Arab League channel could face pressure to turn broad consultations into a more specific diplomatic position.",
+    "text": "If hostilities widen, humanitarian conditions and access could come under greater pressure, consistent with the UN chief’s warning.",
     "refs": [
-     1,
-     0
+     2
     ]
    },
    "watch": {
-    "text": "Any follow-up statement from Saudi Arabia or the Arab League setting out a position on Gaza would test whether the discussion produces a concrete diplomatic line.",
+    "text": "Further UN comment on cross-border fighting or an update from the medical group on the prison deaths would test whether concerns are escalating.",
     "refs": [
-     0,
+     2,
      1
     ]
    }
   },
   "markets": {
-   "headline": "Iran’s conditions keep sanctions in oil-supply discussions",
+   "headline": "Gulf shipping alerts put transit exposure in focus",
    "what": {
-    "text": "The Jerusalem Post reports Iran ruled out US talks absent sanctions relief and an end to the naval blockade; OilPrice reports Asian buyers are seeking better 2027 term oil deals.",
+    "text": "Kurdistan24 reported a tanker was struck by an unknown projectile off Oman, injuring one crew member; UKMTO issued an attack notice for the Strait of Hormuz.",
     "refs": [
-     3,
-     2
+     0,
+     3
     ]
    },
    "why": {
-    "text": "If Iran’s conditions persist, buyers may keep weighing the sanctions outlook and supply terms in oil negotiations; the reports do not establish a supply shortfall.",
+    "text": "If incidents or alerts persist, operators could reassess Gulf transit and insurance exposure, potentially complicating energy-cargo movements.",
     "refs": [
-     3,
-     2
+     0,
+     3
     ]
    },
    "watch": {
-    "text": "A public Iranian revision of its terms or a US decision on sanctions or the naval blockade would test whether the negotiating impasse can ease.",
+    "text": "Further UKMTO notices or an update on the Oman tanker would test whether the reported shipping risks are recurring; neither is reported as scheduled.",
     "refs": [
+     0,
      3
     ]
    }
@@ -54,28 +54,28 @@
  },
  "sources": [
   {
-   "url": "https://english.aawsat.com/node/5357805",
-   "title": "Saudi Foreign Minister, Arab League Secretary-General Discuss Regional Developments",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-28T16:14:03Z"
+   "url": "https://www.kurdistan24.net/en/story/963496/tanker-struck-by-unknown-projectile-off-oman-injuring-one-crew-member",
+   "title": "Tanker Struck by Unknown Projectile Off Oman, Injuring One Crew Member",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-28T18:15:00Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-death-toll-gaza-reached-75000-health-ministry",
-   "title": "Palestinian death toll in Gaza reaches 75,000: Health Ministry",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-28T15:52:03Z"
+   "url": "https://www.aa.com.tr/en/africa/over-69-detainees-die-in-week-at-rsf-run-prison-in-sudans-darfur-medical-group/4173936",
+   "title": "Over 69 detainees die in week at RSF-run prison in Sudan's Darfur: Medical group",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-28T18:01:09Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Asia-Bargains-for-Better-Term-Oil-Supply-Deals-for-2027.html",
-   "title": "Asia Bargains for Better Term Oil Supply Deals for 2027",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-28T14:00:00Z"
+   "url": "https://press.un.org/en/2026/sgsm23423.doc.htm",
+   "title": "Concerned about Cross-Border Fighting in Sudan, Secretary-General Calls for Immediate End to Hostilities, Warning against Conflict’s Further Widening",
+   "publisher": "UN Press",
+   "publishedAt": "2026-12-28T17:43:04Z"
   },
   {
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919585",
-   "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
-   "publisher": "The Jerusalem Post",
-   "publishedAt": "2026-12-28T13:51:35Z"
+   "url": "https://www.ukmto.org/recent-incidents?incident=460b8c61-8831-4cc7-aa92-dc48e677f74d",
+   "title": "UKMTO #275 · Attack · Strait of Hormuz",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-28T16:44:19Z"
   }
  ]
 }
