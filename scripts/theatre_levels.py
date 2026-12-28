@@ -53,6 +53,21 @@ SCOPE = {
     "libya": "Libya, Tunisia, Algeria, Morocco and Western Sahara",
     "nile": "Egypt, Ethiopia, Eritrea and Somalia. The Sudan war belongs to sudan",
 }
+# The countries the map rates one by one, on the same criteria. Iran and Iraq are theatres of their own, so their level is
+# the theatre's. A theatre made of several countries takes the highest level among them (see roll_up).
+STATES = {
+    "SA": ("Saudi Arabia", r"\b(?:Saudis?|Riyadh|Jeddah|Yanbu|Dammam|Jubail|Jazan|Jizan|Najran|Abha|Khamis Mushait|Abqaiq|Ras Tanura|Aramco)\b"),
+    "AE": ("the United Arab Emirates", r"\b(?:UAE|U\.A\.E|United Arab Emirates|Emiratis?|Dubai|Abu Dhabi|Fujairah|Khor Fakkan|Sharjah|Al Dhafra)\b"),
+    "QA": ("Qatar", r"\b(?:Qataris?|Qatar|Doha|Ras Laffan|Al[- ]Udeid)\b"),
+    "KW": ("Kuwait", r"\b(?:Kuwaitis?|Kuwait|Mina (?:al-|Al )?Ahmadi)\b"),
+    "BH": ("Bahrain", r"\b(?:Bahrainis?|Bahrain|Manama)\b"),
+    "OM": ("Oman", r"(?<!Gulf of )\b(?:Omanis?|Oman)\b(?! Sea)|\b(?:Muscat|Khasab|Sohar|Duqm|Salalah)\b"),
+    "YE": ("Yemen", r"\b(?:Yemenis?|Yemen|Sana'?a|Taiz|Aden|Hodeidah?|Hudaydah|Saada|Ras Isa|Marib|Mocha)\b"),
+}
+STATE_IDS = tuple(STATES)
+STATE_SCOPE = {key: f"{name}'s own land, airspace, ports and terminals. Not attacks that {name} carries out elsewhere, and not "
+                    "ships hit at sea, unless in its port" for key, (name, _) in STATES.items()}
+MEMBERS = {"gulf": ("SA", "AE", "QA", "KW", "BH", "OM"), "redsea": ("YE",)}
 CHOKE = {"hormuz": ("hormuz",), "redsea": ("babelmandeb", "suez")}
 LADDER_FLOOR = {"Open": 0, "Conditional": 3, "Restricted": 4, "Closed": 5}
 HOLD = timedelta(days=5)
@@ -151,6 +166,18 @@ def theatres_of(row):
     return home, named
 
 
+def named_states(title):
+    """The countries a headline names, leaving out a clause about a ship hit at sea: that is not on any state's soil."""
+    clauses = []
+    for part in re.split(r"[,;:]\s", title):   # "tankers hit off Iraq, UAE": a word or two carries on the clause before it
+        if clauses and len(part.split()) < 3:
+            clauses[-1] += ", " + part
+        else:
+            clauses.append(part)
+    return [key for key, (_, terms) in STATES.items()
+            if any(re.search(terms, part, re.I) and not (key != "YE" and SHIP_HIT_AT_SEA.search(part)) for part in clauses)]
+
+
 def pick(rows, theatre):
     """Up to PER_THEATRE rows: the gravest first, spread over the week, then the newest. At most PER_STORY per story,
     and per incident that several outlets report on one day in much the same words, unless the report is graver."""
@@ -188,8 +215,8 @@ def pick(rows, theatre):
     return picked
 
 
-def gather_evidence(feed, archive, situation, holds, now, shipping=None):
-    """Return {theatre: [rows]} with ids unique across theatres. `shipping` is data/portwatch.json: its estimates come first."""
+def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=False):
+    """Return {theatre: [rows]} with ids unique across theatres; with `states`, each country in STATES as well. `shipping` is data/portwatch.json: its estimates come first."""
     candidates = []
     for row in list(feed.get("items", [])) + list(archive.get("items", [])):
         candidates.append({
@@ -215,7 +242,8 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None):
                 "off": False if scope in ("hormuz", "redsea") else None,
             })
 
-    buckets, seen, notices = {key: [] for key in THEATRE_IDS}, set(), set()
+    keys = THEATRE_IDS + (STATE_IDS if states else ())
+    buckets, seen, notices = {key: [] for key in keys}, set(), set()
     disputed = contested_urls(feed, archive)
     for row in candidates:
         link = moderation_url(row["url"])
@@ -245,9 +273,12 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None):
             # A story filed elsewhere is evidence here only if it reports an event, not a passing mention.
             if key == home or clean["severity"] >= 2:
                 buckets[key].append(clean)
+        if states and home and not UKMTO_NOTICE.match(title):
+            for key in named_states(title) if clean["severity"] >= 2 else ():
+                buckets[key].append(clean)
 
     measured, number = estimates(shipping, now) if shipping else {}, 0
-    for key in THEATRE_IDS:
+    for key in keys:
         rows = [row for row in measured.get(key, []) if news_url_allowed(row, holds)] + pick(buckets[key], key)
         buckets[key] = [{**row, "id": number + n} for n, row in enumerate(rows, 1)]
         number += len(buckets[key])
@@ -328,6 +359,39 @@ def optional_fields(proposal, rows_by_id):
     return out
 
 
+def held_level(last_met, now):
+    return max((int(step) for step, at in (last_met or {}).items() if (when := parse_time(at)) and now - when < HOLD), default=0)
+
+
+def roll_up(theatres, states, prior, now):
+    """A theatre of several countries takes the highest level among them, so the map and the list cannot disagree.
+
+    `prior` is the theatres as last published. A level they still hold is kept until it runs out, and a country without a
+    rating, or one kept from an earlier review, never pulls its theatre down: the theatre's own level then counts as well.
+    """
+    for key, members in MEMBERS.items():
+        rated = {m: states[m]["level"] for m in members if (states.get(m) or {}).get("level")}
+        row = theatres.get(key)
+        if not rated or not isinstance(row, dict):
+            continue
+        own, held = row.get("level") or 0, (prior.get(key) or {}).get("lastMet") or {}
+        top, stamp = max(rated.values()), now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        whole = key == "gulf" and all(m in rated and states[m].get("assessedAt") == stamp for m in members)
+        # The Gulf states theatre is its countries and nothing else; the Red Sea is also a strait and a sea.
+        level = max(top, held_level(held, now)) if whole else max(top, own)
+        drivers = [m for m in members if rated.get(m) == level]
+        if key == "gulf":
+            steps = [states[m].get("lastMet") or {} for m in rated] + [held] + ([] if whole else [row.get("lastMet") or {}])
+            row["lastMet"] = {str(n): at for n in range(1, 6) if (at := max((s.get(str(n), "") for s in steps), default=""))}
+        if level != own and drivers:   # the words must describe the level shown
+            lead = max((states[m] for m in drivers), key=lambda r: len(r.get("refs") or []))
+            row.update(line=lead.get("line") or row.get("line", ""), refs=lead.get("refs") or [])
+        if drivers:
+            row["reasons"] = [f"highest of its countries: {', '.join(drivers)}", *(r for r in row.get("reasons") or [] if not r.startswith("highest of its countries"))]
+        row.update(level=level, drivers=drivers, **({"assessedAt": stamp} if whole else {}))
+    return theatres
+
+
 def build_prompt(evidence, keys=THEATRE_IDS):
     table = "\n".join(f"{n}. {text}" for n, text in enumerate(CRITERIA, 1))
     blocks = []
@@ -335,7 +399,7 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         rows = [{k: row[k] for k in ("id", "publisher", "publishedAt", "grade", "label", "title", "note")}
                 for row in evidence[key]]
         body = json.dumps(rows, ensure_ascii=False) if rows else 'No reports this week: reply {"level": null}.'
-        blocks.append(f"## {key}\nCovers: {SCOPE[key]}.\n{body}")
+        blocks.append(f"## {key}\nCovers: {({**SCOPE, **STATE_SCOPE})[key]}.\n{body}")
     return (
         "Rate each theatre from 1 to 5 against these criteria, using only its numbered reports.\n"
         f"{table}\n"
