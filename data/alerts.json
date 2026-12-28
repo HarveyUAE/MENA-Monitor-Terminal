@@ -1,14 +1,15 @@
 {
- "generated": "2026-12-28T09:47:24Z",
+ "generated": "2026-12-28T10:01:08Z",
  "alerts": [
   {
-   "key": "e098bb9dc8",
-   "eventId": "e098bb9dc8",
-   "title": "Hezbollah Resumes Blocking Roads in Beirut , Vows Continued Escalation",
-   "theatre": "lebanon",
-   "tag": "Politics",
+   "key": "c974e83b41",
+   "eventId": "c974e83b41",
+   "title": "UAE ship carrying 5,848 tonnes of Gaza aid sets sail on relief mission",
+   "theatre": "levant",
+   "tag": "Shipping",
    "countries": [
-    "LB"
+    "AE",
+    "PS"
    ],
    "severity": 2,
    "evidence": {
@@ -17,7 +18,7 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Yemen Online"
+     "The National"
     ],
     "outlets": 1,
     "origins": 0,
@@ -29,9 +30,74 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-28T09:52:11Z",
-   "updated": "2026-12-28T09:52:11Z",
-   "url": "https://yemenonline.info/middle-east/15049"
+   "first": "2026-12-28T09:53:48Z",
+   "updated": "2026-12-28T09:53:48Z",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/28/uae-ship-carrying-5848-tonnes-of-gaza-aid-sets-sail-on-relief-mission/"
+  },
+  {
+   "key": "26f43abb75",
+   "eventId": "26f43abb75",
+   "title": "Iran Rejects US Negotiations on Washington's Terms, Accuses It of Psychological Warfare",
+   "theatre": "iran",
+   "tag": "Negotiations",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Jordan News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T09:53:00Z",
+   "updated": "2026-12-28T09:53:00Z",
+   "url": "https://www.jordannews.jo/Section-111/All/Iran-Rejects-US-Negotiations-on-Washington-s-Terms-Accuses-It-of-Psychological-Warfare-60554"
+  },
+  {
+   "key": "a39680a2c2",
+   "eventId": "a39680a2c2",
+   "title": "Israeli attacks kill 1 Palestinian, injure 2 in Gaza despite ceasefire",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T09:44:37Z",
+   "updated": "2026-12-28T09:44:37Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-attacks-kill-1-palestinian-injure-2-in-gaza-despite-ceasefire/4173231"
   },
   {
    "key": "1e4bc318b7",
@@ -268,14 +334,13 @@
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWlBfM0pQUGtoaml1aW56ZUVFcWxhV0hDU1dlcEpYWnRaT3JjbjZFX3ZRVk1CaEJFVy1EUDdIeDVZZVZVcXNuWXlZd1FYUzViUHFqZTJJUEpVdk1hc3lPUnJRV094TnZpTGJiSS1HOG1EYl9jQlIzb2lkanhxM3RxdU9GMDZXdk9fUDZhVFNUREZUUkREbWVNbnBVcGdwMzVaY1ZKMmNOY2NjbEU?oc=5"
   },
   {
-   "key": "8fc268f9b8",
-   "eventId": "8fc58ece92",
-   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
+   "key": "a1c9ca59ce",
+   "eventId": "a1c9ca59ce",
+   "title": "Blast at Beirut factory triggers concerns, tankers hit in Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "GB",
-    "OM",
     "IR",
     "LB"
    ],
@@ -286,11 +351,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "The New Arab"
     ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "UKMTO",
+    "outlets": 3,
+    "origins": 0,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -298,10 +362,10 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
+   "label": "",
    "first": "2026-12-27T21:37:27Z",
    "updated": "2026-12-28T08:55:46Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+   "url": "https://www.newarab.com/news/blast-beirut-factory-triggers-concerns-tankers-hit-hormuz"
   },
   {
    "key": "94343a62db",
@@ -501,38 +565,6 @@
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNNmNGemMyb0dqQmFCazVfS1BabDJCaUh3ZXk0bmN3M3N5OFdJRENTVkJXUXZzQk5kUmx6NGNwU2RXdnNaNTZVTHRzNDJlZWdETlJOSkRqQTBndm1lSkFURnd1cHJlV1c4NE1IZzNLeGxXVEdra2F4VjZXRkxZWUVtOFhiT3laQUtPbGpYVzcwcDl4VGxJeGIzT0NGV2VJMHRqTl9pNnVaaTQ1c1ZoM3F2TzNuZmJxbGZxbFV6aDBkSkM?oc=5"
   },
   {
-   "key": "777d730bb4",
-   "eventId": "777d730bb4",
-   "title": "Israeli army arrests 37 Palestinians, including 2 journalists, in West Bank raids",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T07:56:15Z",
-   "updated": "2026-12-28T07:56:15Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-arrests-37-palestinians-including-2-journalists-in-west-bank-raids/4172998"
-  },
-  {
    "key": "b733192888",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
@@ -585,7 +617,7 @@
     "confirmers": [
      "The Peninsula"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
     "speaker": "Iran",
     "independentCount": 1,
@@ -801,43 +833,77 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSldneWtpX2RObVl1d0ZJYkhELXRLNDZEUWV5X1ZuNjVGSTFXT1E4bURfTklaYWhORUpna1NCeUpPcWVVdTlCV0hMTDZuX0xiZ3JKb016dWNjc2pFZ3ZxV29LY2wyenF2ZVRrbThGVUtMb3VyNE43QUtfQXFFeU5NZmVyenFyNTc4eGVKWVY0cVBJZlhQZVE?oc=5"
   },
   {
-   "key": "e83419e31e",
+   "key": "75f8dbf3b5",
    "eventId": "08fb1acc95",
    "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
    "theatre": "gulf",
    "tag": "Conflict",
    "countries": [
     "SA",
+    "YE",
     "EG",
-    "SY",
-    "YE"
+    "SY"
    ],
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Associated Press",
      "Egypt Independent"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T13:37:12Z",
+   "first": "2026-12-27T12:09:02Z",
    "updated": "2026-12-27T23:47:56Z",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
   },
   {
-   "key": "5cfaf15ca4",
+   "key": "8fc58ece92",
+   "eventId": "8fc58ece92",
+   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T21:39:10Z",
+   "updated": "2026-12-27T22:10:02Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+  },
+  {
+   "key": "42c847f2de",
    "eventId": "5cfaf15ca4",
    "title": "Hezbollah supporters block a major road in Beirut",
    "theatre": "lebanon",
@@ -860,14 +926,14 @@
     "speaker": "Unnamed sources",
     "independentCount": 2,
     "provenance": true,
-    "reactions": 2,
+    "reactions": 1,
     "contestChecked": true,
     "label": "Attributed to Unnamed sources, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T09:46:03Z",
+   "first": "2026-12-27T15:34:05Z",
    "updated": "2026-12-27T21:13:32Z",
    "url": "https://yemenonline.info/middle-east/15047"
   },
@@ -937,71 +1003,6 @@
    "first": "2026-12-27T19:25:02Z",
    "updated": "2026-12-27T19:25:02Z",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
-  },
-  {
-   "key": "e1a2960384",
-   "eventId": "e1a2960384",
-   "title": "Travel chaos grips Beirut as Hezbollah renews blockades",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T19:11:12Z",
-   "updated": "2026-12-27T19:11:12Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/"
-  },
-  {
-   "key": "4ffaf79baf",
-   "eventId": "57e323197b",
-   "title": "Israel risks new Hezbollah war after Abu Issa assassination",
-   "theatre": "lebanon",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T18:52:04Z",
-   "updated": "2026-12-27T18:52:04Z",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5"
   }
  ]
 }
