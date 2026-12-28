@@ -1,14 +1,15 @@
 {
- "generated": "2026-12-28T12:46:08Z",
+ "generated": "2026-12-28T13:01:10Z",
  "alerts": [
   {
-   "key": "8d99a1f2a2",
-   "eventId": "8d99a1f2a2",
-   "title": "Three oil tankers catch fire after striking naval mines east of Strait of Hormuz",
+   "key": "7d6fc43cf9",
+   "eventId": "7d6fc43cf9",
+   "title": "Two more offending tankers catch fire in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR"
+    "IR",
+    "OM"
    ],
    "severity": 4,
    "evidence": {
@@ -17,20 +18,88 @@
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
     "independentCount": 0,
     "provenance": true,
-    "sourceScope": "State media only",
+    "sourceScope": "Partisan or state media only",
     "contestChecked": true,
-    "label": "Unverified claim · State media only"
+    "label": "Unverified claim · Partisan or state media only"
    },
-   "phase": "sustained",
+   "phase": "developing",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-28T06:50:13Z",
-   "updated": "2026-12-28T12:42:58Z",
-   "url": "https://en.irna.ir/news/86361166/Three-oil-tankers-catch-fire-after-striking-naval-mines-east"
+   "first": "2026-12-28T12:42:58Z",
+   "updated": "2026-12-28T13:00:10Z",
+   "url": "https://en.irna.ir/news/86361597/Two-more-offending-tankers-catch-fire-in-Strait-of-Hormuz"
+  },
+  {
+   "key": "5a0dfac289",
+   "eventId": "5a0dfac289",
+   "title": "Two Afghan ISIS members get life sentences in Iraq",
+   "theatre": "iraq",
+   "tag": "Markets",
+   "countries": [
+    "AF",
+    "IQ",
+    "SY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Rudaw"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-28T12:25:45Z",
+   "updated": "2026-12-28T12:56:08Z",
+   "url": "https://shafaq.com/en/Security/Two-Afghan-ISIS-members-get-life-sentences-in-Iraq"
+  },
+  {
+   "key": "c27809b12b",
+   "eventId": "c27809b12b",
+   "title": "Israel to submit budgets for both 2027 and 2028, finance minister says",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Zawya"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "finance minister",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T12:53:00Z",
+   "updated": "2026-12-28T12:53:00Z",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVF9DeDNMX1pTNXFyYWV6MTBZNmo2ckRSYnRveVRwMlkwbzA3X2RzN1VfTmhkdlVDZmd4czZod082R2lrcGVQeGlYX0tNSnQ0M0VTWGlpeHZZN0FPb0VsQ0lsV3JHRTFiZlZSYjVRYXZwNGFRZWNNc0pBdUpJS3k4WWFQS0Q0ZDVqOXllc2l0T2diRm9YUlZLd3liMDhJek90Wnh2YVZ4bTF1bVkz?oc=5"
   },
   {
    "key": "d34af7c4dd",
@@ -236,7 +305,7 @@
    "url": "https://naharnet.com/stories/en/324691-aoun-says-lebanon-shouldn-t-be-an-arena-for-others-conflicts"
   },
   {
-   "key": "8599c225e6",
+   "key": "d7bc1a97fd",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
    "theatre": "gulf",
@@ -249,24 +318,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 5,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 7,
+    "outlets": 8,
     "origins": 0,
-    "independentCount": 5,
+    "independentCount": 6,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T14:07:27Z",
+   "first": "2026-12-27T07:47:22Z",
    "updated": "2026-12-28T11:57:20Z",
    "url": "https://english.aawsat.com/node/5357592"
   },
@@ -436,39 +505,6 @@
    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-28-2026"
   },
   {
-   "key": "dcd969fbf0",
-   "eventId": "dcd969fbf0",
-   "title": "Iran claims 'US defeat on Iran' behind attack on Cuba",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T10:58:45Z",
-   "updated": "2026-12-28T10:58:45Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-claims-us-defeat-iran-behind-attack-cuba"
-  },
-  {
    "key": "50a2eb837b",
    "eventId": "50a2eb837b",
    "title": "Iran Steps Up Attacks on Ships in the Middle East",
@@ -536,6 +572,40 @@
    "first": "2026-12-27T21:37:27Z",
    "updated": "2026-12-28T08:55:46Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+  },
+  {
+   "key": "1e0c70b98d",
+   "eventId": "1e0c70b98d",
+   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Africanews",
+     "The Peninsula"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T10:42:39Z",
+   "updated": "2026-12-28T06:50:13Z",
+   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
   },
   {
    "key": "61580f217d",
@@ -736,7 +806,7 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
   },
   {
-   "key": "42c847f2de",
+   "key": "94ea87d962",
    "eventId": "5cfaf15ca4",
    "title": "Hezbollah supporters block a major road in Beirut",
    "theatre": "lebanon",
@@ -759,14 +829,13 @@
     "speaker": "Unnamed sources",
     "independentCount": 2,
     "provenance": true,
-    "reactions": 1,
     "contestChecked": true,
     "label": "Attributed to Unnamed sources, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T15:34:05Z",
+   "first": "2026-12-27T18:21:55Z",
    "updated": "2026-12-27T21:13:32Z",
    "url": "https://yemenonline.info/middle-east/15047"
   },
@@ -867,73 +936,6 @@
    "first": "2026-12-27T18:52:04Z",
    "updated": "2026-12-27T18:52:04Z",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5"
-  },
-  {
-   "key": "20de8ab69e",
-   "eventId": "20de8ab69e",
-   "title": "Iraq arrests Speicher massacre suspect returned from Egypt",
-   "theatre": "iraq",
-   "tag": "Other",
-   "countries": [
-    "EG",
-    "IQ"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T18:30:10Z",
-   "updated": "2026-12-27T18:30:10Z",
-   "url": "https://shafaq.com/en/Security/Iraq-arrests-Speicher-massacre-suspect-returned-from-Egypt"
-  },
-  {
-   "key": "1e0c70b98d",
-   "eventId": "1e0c70b98d",
-   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Africanews",
-     "The Peninsula"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T10:42:39Z",
-   "updated": "2026-12-27T18:23:23Z",
-   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
   },
   {
    "key": "bdcf547ec5",
