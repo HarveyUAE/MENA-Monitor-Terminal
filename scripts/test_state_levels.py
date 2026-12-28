@@ -177,5 +177,5 @@ def test_a_held_country_says_so_and_never_repeats_an_old_strait_line(monkeypatch
     old = {"SA": {"level": 5, "own": 5, "lastMet": {"5": risk.iso(NOW - timedelta(days=2))}, "refs": [{"url": "u"}], "line": "old"},
            "AE": {"level": 3, "own": 1, "lastMet": {}, "refs": [], "reasons": ["chokepoint floor 3"], "line": "is restricted, which sets this minimum."}}
     out = review(old, quiet=("SA", "AE"), ladder="Open")
-    assert out["SA"]["level"] == 5 and out["SA"]["line"].startswith("Rated on incidents up to") and out["SA"]["refs"] == [{"url": "u"}]
+    assert out["SA"]["level"] == 5 and out["SA"]["line"].startswith("Held at 5 on incidents up to") and out["SA"]["refs"] == [{"url": "u"}]
     assert (out["AE"]["level"], out["AE"]["prev"], out["AE"]["line"]) == (1, 3, risk.levels.QUIET)

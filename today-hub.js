@@ -171,7 +171,7 @@
     const names = { SA: "Saudi Arabia", AE: "UAE", QA: "Qatar", KW: "Kuwait", BH: "Bahrain", OM: "Oman", YE: "Yemen" };
     return arr(reasons).map(String).map(r => {
       let m;
-      if ((m = /^held at (\d): criterion last met (\d{4}-\d\d-\d\d), hold until (\d{4}-\d\d-\d\d)$/.exec(r))) return `Held at ${m[1]} from ${day(m[2])}. It can fall after ${day(m[3])} if nothing as serious happens.`;
+      if ((m = /^held at (\d): criterion last met (\d{4}-\d\d-\d\d), hold until (\d{4}-\d\d-\d\d)$/.exec(r))) return `Held at ${m[1]}: last met on ${day(m[2])}. It can fall after ${day(m[3])} if nothing as serious happens.`;
       if ((m = /^criterion (\d) met$/.exec(r))) return `This week's reports meet level ${m[1]}.`;
       if ((m = /^chokepoint floor (\d)$/.exec(r))) return `The strait's status sets a minimum of ${m[1]}.`;
       if ((m = /^highest of its countries: (.+)$/.exec(r))) return `Set by its highest country: ${m[1].split(", ").map(c => names[c] || c).join(", ")}.`;

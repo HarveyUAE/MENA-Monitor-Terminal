@@ -280,7 +280,7 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
 
 def test_countries_follow_the_strait_between_reviews_without_a_model(tmp_path):
     doc = {"cols": {"snapshot": [["latest", {"theatres": {"gulf": {"level": 2}}, "chokepoints": {"hormuz": {"ladder": "Restricted"}},
-                                            "states": {"AE": {"level": 1, "line": "x", "reasons": []}, "YE": {"level": 5, "line": "y"}}}]]}}
+                                            "states": {"AE": {"level": 1, "line": "x", "reasons": [], "assessedAt": risk.iso(NOW)}, "YE": {"level": 5, "line": "y"}}}]]}}
     snap = risk.levels.snapshot_of(doc)
     risk.settle_strait(doc, tmp_path, NOW)
     ae = snap["states"]["AE"]
@@ -291,6 +291,9 @@ def test_countries_follow_the_strait_between_reviews_without_a_model(tmp_path):
         before = ae["level"]
         risk.settle_strait(doc, tmp_path, NOW)
         assert (ae["level"], ae["prev"]) == (level, before) and words in ae["line"]
+        gulf = snap["theatres"]["gulf"]
+        assert gulf["level"] == max(level, 2)   # its own last review said 2
+        assert ladder == "Closed" or "closed" not in gulf["line"]
     assert "Hormuz" not in ae["line"] and snap["states"]["YE"]["level"] == 5
     (tmp_path / "desk.json").unlink()
     risk.settle_strait(doc, tmp_path, NOW)

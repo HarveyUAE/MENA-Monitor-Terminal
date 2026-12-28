@@ -315,7 +315,7 @@ def with_strait(states, snapshot, now, before):
             strait = f"The Strait of Hormuz, on its coast or on its way to sea, is {says}, which sets this minimum."
             row.update(level=floor, refs=[], reasons=[f"chokepoint floor {floor}"], line=f"{QUIET} {strait}" if own == 1 else strait)
         elif lifted:   # the strait no longer sets it, and its own reports come back with the next review
-            row.update(level=own, refs=[], reasons=[f"criterion {own} met"], line=QUIET if own == 1 else "")
+            row.update(level=own, refs=[], reasons=[f"criterion {own} met"], line=QUIET if own == 1 else f"Level {own} on its own incidents. Hormuz no longer sets a higher minimum.")
         # A country first lifted by this rule has not become riskier since its last rating.
         if was.get("level") and was["level"] != row["level"] and not (floor > own and "own" not in was):
             row.update(prev=was["level"], changedAt=iso(now), trend="up" if row["level"] > was["level"] else "down")
@@ -418,7 +418,8 @@ def roll_up(theatres, states, prior, now):
         if key == "gulf":
             steps = [states[m].get("lastMet") or {} for m in rated] + [held] + ([] if whole else [row.get("lastMet") or {}])
             row["lastMet"] = {str(n): at for n in range(1, 6) if (at := max((s.get(str(n), "") for s in steps), default=""))}
-        if level != own and drivers:   # the words must describe the level shown
+        row.pop("own", None)
+        if drivers and (level != own or not row.get("line")):   # the words must describe the level shown
             lead = max((states[m] for m in drivers), key=lambda r: len(r.get("refs") or []))
             row.update(line=lead.get("line") or row.get("line", ""), refs=lead.get("refs") or [])
         if drivers:

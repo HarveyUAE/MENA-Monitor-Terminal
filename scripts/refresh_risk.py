@@ -732,7 +732,8 @@ def state_levels(old, evidence, models, now, used, store, snapshot):
             continue   # nothing to rate it on, which is not calm
         if assessed["reasons"] and assessed["reasons"][0].startswith("held at"):   # today's lesser reports do not describe it
             met, refs = _parse_ts(assessed["lastMet"][str(level)]), []
-            line, shown = f"Rated on incidents up to {met.day} {met:%b}; nothing as serious reported since.", prior.get("refs", [])
+            when, shown = f"{met.day} {met:%b}", prior.get("refs", [])
+            line = f"Held at {level} on incidents up to {when}." if level > 1 else levels.QUIET if calm else f"Rated calm on {when}; not rated again since."
         elif level == 1:
             line, refs, shown = levels.QUIET, [], []
         else:
@@ -767,6 +768,8 @@ def regional(snapshot, evidence, models, now, store=None):
         for key in keys:
             proposal = proposals[key]
             prior = deepcopy(old[key])
+            if "own" in prior:   # raised between reviews by the strait: judge it on its own level again
+                prior.update(level=prior.pop("own"), line="", refs=[], reasons=[])
             if rescaled:
                 prior["lastMet"] = {}
             if "lastMet" not in prior:
@@ -1688,14 +1691,22 @@ def settle_strait(doc, data, now):
     """Keep the countries in step with Hormuz between reviews, and the Gulf states theatre no lower than its highest one."""
     snap = levels.snapshot_of(doc)
     states = snap.get("states") or {}
-    if not states or not levels.with_strait(states, snap, now, deepcopy(states)):
+    before = deepcopy(states)
+    if not states or not levels.with_strait(states, snap, now, before):
         return
-    gulf, tops = (snap.get("theatres") or {}).get("gulf") or {}, {k: states[k]["level"] for k in levels.MEMBERS["gulf"] if k in states}
-    top = max(tops.values(), default=0)
-    if gulf.get("level") and gulf["level"] < top:
-        drivers = [k for k, n in tops.items() if n == top]
-        gulf.update(prev=gulf["level"], level=top, changedAt=iso(now), trend="up", drivers=drivers, line=states[drivers[0]]["line"],
-                    refs=states[drivers[0]]["refs"], reasons=[f"highest of its countries: {', '.join(drivers)}"])
+    gulf = (snap.get("theatres") or {}).get("gulf") or {}
+    tops = {k: states[k]["level"] for k in levels.MEMBERS["gulf"] if k in states
+            and (at := _parse_ts(states[k].get("assessedAt"))) and now - at < timedelta(days=3)}
+    top, was = max(tops.values(), default=0), gulf.get("level")
+    own = gulf.get("own") or was
+    if was and tops and (top > own or "own" in gulf):   # `own` is its last reviewed level, kept while the strait lifts it
+        drivers = [k for k, n in tops.items() if n == top] if top >= own else []
+        gulf.update(level=max(top, own), drivers=drivers, refs=[], own=own,
+                    line=states[drivers[0]]["line"] if drivers else f"Level {own} at its last review. Hormuz no longer sets a higher minimum.",
+                    reasons=[f"highest of its countries: {', '.join(drivers)}"] if drivers else [f"criterion {own} met"])
+        # The day this rule first applies is not a day the risk rose.
+        if gulf["level"] != was and all("own" in before[k] for k in drivers):
+            gulf.update(prev=was, changedAt=iso(now), trend="up" if gulf["level"] > was else "down")
     write_json(data / "desk.json", doc, separators=(",", ":"), newline=False)
 
 

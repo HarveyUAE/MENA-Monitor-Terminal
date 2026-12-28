@@ -1122,7 +1122,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="situation.js?v=b7712cee" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e0ac0db9" as="script">
-<link rel="preload" href="today-hub.js?v=c9daeedd" as="script">
+<link rel="preload" href="today-hub.js?v=ffa84e74" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=1695f358" as="script">
 <link rel="preload" href="situation-now.js?v=1ab8e485" as="script">
@@ -1184,7 +1184,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="situation.js?v=b7712cee"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e0ac0db9"></script>
-<script src="today-hub.js?v=c9daeedd"></script>
+<script src="today-hub.js?v=ffa84e74"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=1695f358" defer></script>
 <script src="situation-now.js?v=1ab8e485" defer></script>
@@ -5184,8 +5184,8 @@ function renderTodayStrip(){
   const gulfWhy=(t,n)=>{
     if(arr(t.drivers).length)return `<br>${esc(new Intl.ListFormat("en-GB").format(t.drivers.map(c=>CNAME[c]||c)))}`;
     const top=Math.max(0,...["SA","AE","QA","KW","BH","OM"].map(c=>Number(snap?.states?.[c]?.level)||0)),until=Date.parse(t.lastMet?.[n])+5*864e5;
-    const on=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
-    return top&&top<n&&until>Date.now()?`<br>Held from ${on(t.lastMet[n])}. Highest country now: ${top}. Can fall after ${on(until)} if nothing as serious happens`:"";
+    const on=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+    return top&&top<n&&until>Date.now()?`<br>Held: last met on ${on(t.lastMet[n])}. Highest country now: ${top}. Can fall after ${on(until)} if nothing as serious happens`:"";
   };
   set(lights,stripTheatres().map(([id,name])=>{
     const n=lv(id),t=lvl(id),prev=Number(t.prev),days=daysSince(t.changedAt);
