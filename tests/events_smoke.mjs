@@ -57,7 +57,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   }
   await page.waitForFunction(() => !!document.querySelector('#todayEvents .ev'), null, { timeout: 15000 }).catch(() => {});
   // The first development now sits in the three-item brief at the top of Today; the lead section lists the rest.
-  const lead = page.locator('#gnChanges a[href^="#event/"], #todayLead h3 a').first();
+  const lead = page.locator('#gnChanges a[href^="#event/"]').first();
   await lead.waitFor();
   check((await lead.getAttribute('href')).startsWith('#event/'), `${name}: Today lead opens internal coverage in one click`);
   const leadHref = await lead.getAttribute('href');
@@ -67,7 +67,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await page.locator('#storyReaderClose').click();
   await lead.waitFor();
   // A data refresh can repaint the list at any moment and replace the link, so ask which story holds focus, not which node.
-  const leadFocused = () => page.evaluate(href => document.activeElement.matches('#gnChanges a, #todayLead h3 a') && document.activeElement.getAttribute('href') === href, leadHref);
+  const leadFocused = () => page.evaluate(href => document.activeElement.matches('#gnChanges a') && document.activeElement.getAttribute('href') === href, leadHref);
   check(await leadFocused(), `${name}: Today lead keeps its focus on return`);
   const repainted = await page.evaluate(() => { const before = document.activeElement; delete document.getElementById('gnChanges').dataset.h; window.MenaGulfNow.render(); return !before.isConnected; });
   check(repainted && await leadFocused(), `${name}: Today lead keeps its focus when the list repaints`);

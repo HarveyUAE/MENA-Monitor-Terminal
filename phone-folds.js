@@ -1,10 +1,11 @@
 /* Phones, compact density: long sections start closed and long lists start short, each with a clear toggle.
    This file only marks sections and lists; compact-pages.css hides them, on phone screens alone, so wider screens,
-   print and the roomier densities always show everything. Today has its own folds in today-hub.js. */
+   print and the roomier densities always show everything. */
 (() => {
   "use strict";
   // Sections that fold. `open` lists the positions that start open.
   const SECTIONS = [
+    { sel: "#todayMore > .gn-p", open: [1] },
     { sel: "#bBody > .bsec", open: [0] },
     { sel: '[data-view="brief"] .side > .card' },
     { sel: "#scCases > .case", open: [0] },
@@ -46,7 +47,7 @@
         head.after(button);
       }
       if (button.getAttribute("aria-label") !== title) button.setAttribute("aria-label", title);
-      if (changed) setSection(section, chosen.get(key) ?? open.includes(i));
+      if (changed) setSection(section, chosen.get(key) ?? (open.includes(i) || !!section.dataset.lower && location.hash === "#overview/" + section.dataset.lower));   // a direct link opens its section
     });
   }
   function markLists() {
@@ -98,7 +99,7 @@
     const head = event.target.closest?.(".pf-btn, [data-pf-head]");
     const section = head?.closest("[data-pf]");
     if (!section || !matchMedia("(max-width: 599px)").matches || document.documentElement.dataset.density !== "compact") return;
-    if (!head.matches(".pf-btn") && event.target.closest("a, select, input, button, label")) return;
+    if (!head.matches(".pf-btn") && event.target.closest("a, select, input, button, label, details")) return;
     const open = section.dataset.pf !== "open";
     chosen.set(section.dataset.pfKey, open);
     setSection(section, open);

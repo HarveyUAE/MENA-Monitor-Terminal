@@ -13,10 +13,10 @@
   const LADDER = ["open", "conditional", "restricted", "closed"];
   const REFRESH_MS = 5 * 60 * 1000;
   const FIRST_VISIT_MS = 24 * 60 * 60 * 1000;
-  const COLLAPSED_ROWS = 6;
+  const COLLAPSED_ROWS = 9, COLLAPSED_PHONE = 8;
   const MAX_WIRE_CHANGES = 5;
   const GCC = new Set(["AE", "SA", "QA", "KW", "OM", "BH"]);
-  const collapsedRows = () => (window.matchMedia?.("(max-width: 839px)").matches ? 4 : COLLAPSED_ROWS);
+  const collapsedRows = () => (window.matchMedia?.("(max-width: 839px)").matches ? COLLAPSED_PHONE : COLLAPSED_ROWS);
 
   const arr = v => (Array.isArray(v) ? v : []);
   const obj = v => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -273,7 +273,6 @@
   }
 
   /* ---------- diff ---------- */
-  const CASE_WORD = { esc: "Escalation", base: "Base case", settle: "Settlement" };
   const SCOPE_THEATRE = { hormuz: "hormuz", redsea: "redsea", sanctions: "iran" };
   const SCOPE_CHOKE = { hormuz: "hormuz", redsea: "babelmandeb" };
 
@@ -318,12 +317,14 @@
       const meta = cur.meta["scen:" + setId] || {};
       const base = seen ? obj(obj(seen.scen)[setId]) : obj(priorSnapshot(meta.history)?.p);
       const lead = activeForecast(meta, nowMs) ? leadChange(base, cases, meta) : null;
-      for (const [id, now] of Object.entries(cases)) {
+      const valid = id => Number.isFinite(base[id]) && base[id] >= 0 && base[id] <= 100;
+      // The cases add up to 100, so once one of them has moved enough to list, the others that moved are listed with it.
+      const listed = Object.entries(cases).some(([id, now]) => valid(id) && (bandIdx(now) !== bandIdx(base[id]) || Math.abs(now - base[id]) >= 5 || lead?.id === id));
+      for (const [id, now] of listed ? Object.entries(cases) : []) {
         const before = base[id];
-        if (!Number.isFinite(before) || before < 0 || before > 100) continue;
+        if (!valid(id) || before === now && lead?.id !== id) continue;
         const delta = now - before, abs = Math.abs(delta);
         const moved = bandIdx(now) !== bandIdx(before);
-        if (!moved && abs < 5 && lead?.id !== id) continue;
         const worse = !delta ? null : /^esc/.test(id) ? delta > 0 : /^settle/.test(id) ? delta < 0 : null;
         const setName = (meta.title || setId).replace(/:.*$/, "");
         const context = [lead?.id === id ? lead.text : "", meta.condition].filter(Boolean).join(" ");
@@ -332,13 +333,14 @@
           : "#scenarios";
         add({
           type: "scen", key: `scen:${setId}:${id}`, severity: abs >= 5 ? 4 : moved ? 3 : 2,
-          title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})${context ? " · " + context : ""}`, label: meta.names?.[id] || id,
-          before: moved ? WEP[bandIdx(before)][1] : delta ? before + "%" : "",
-          after: moved ? WEP[bandIdx(now)][1] : delta ? now + "%" : "Unchanged at " + now + "%",
-          detail: delta ? `${before}% to ${now}%` : "",
+          title: `${meta.names?.[id] || id} (${setName})${context ? " · " + context : ""}`, label: meta.names?.[id] || id,
+          before: delta ? before + "%" : "",
+          after: delta ? now + "%" : "Unchanged at " + now + "%",
+          detail: moved ? `${WEP[bandIdx(before)][1]} to ${WEP[bandIdx(now)][1]}` : "",
           tag: setName, grade: meta.grade,
           dir: worse == null ? "neutral" : worse ? "worse" : "better", href, at: ts(meta.asOf) || cur.meta.deskAsOf,
-          prov: { kind: "automated", asOf: meta.asOf }, scenario: setId,
+          prov: { kind: "automated", asOf: meta.asOf }, scenario: setId, condition: lead?.id === id ? "" : meta.condition,
+          from: seen ? reviewedAt : ts(priorSnapshot(meta.history)?.d),
         });
       }
     }
@@ -383,7 +385,7 @@
       const name = window.MenaWatchlist?.names?.theatres?.[id] || id;
       add({
         type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
-        title: `${name} risk level ${t.level > before ? "rose" : "fell"} to ${t.level}`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
+        title: `${name} risk level`, label: name, before: String(before), after: String(t.level), dir: t.level > before ? "worse" : "better",
         href: /^[a-z][a-z0-9-]{1,20}$/.test(id) ? "#theatres/" + id : "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
         tag: name,
       });
@@ -432,7 +434,10 @@
        own rule-based level, not a fixed number per category. */
     const seenWire = Array.isArray(seen?.wire) ? new Set(seen.wire) : null;
     const seenState = obj(seen?.wireState);
+    // A UKMTO notice is listed once, as the official record, not again as a wire report of the same number.
+    const notice = title => (/^UKMTO #(\d+)\b/.exec(title) || [])[1], noticed = new Set(cur.records.map(r => notice(r.title)).filter(Boolean));
     for (const w of cur.wire) {
+      if (noticed.has(notice(w.title))) continue;
       let change = "";
       if (seenWire ? !seenWire.has(w.key) : ts(w.first) > cutoff) change = "New";
       else if (Array.isArray(seenState[w.key])) {
@@ -489,8 +494,8 @@
     const TYPE_RANK = { scen: 0, score: 1, choke: 2, theatre: 3, alert: 4, record: 5, wire: 6, reg: 7, cal: 8 };
     /* A move in a level, a strait, a scenario or a score comes before single reports; then newest first. Severity and the
        watchlist break ties only. Routine reports are not changes. */
-    const MOVES = new Set(["theatre", "choke", "scen", "score"]), kept = items.filter(i => i.type !== "wire" || i.severity > 1 || i.watch); items.length = 0; items.push(...kept);
-    items.sort((a, b) => MOVES.has(b.type) - MOVES.has(a.type) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs) || b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9));
+    const kept = items.filter(i => i.type !== "wire" || i.severity > 1 || i.watch); items.length = 0; items.push(...kept);
+    items.sort((a, b) => MOVES.has(b.type) - MOVES.has(a.type) || Math.min(ts(b.at), nowMs) - Math.min(ts(a.at), nowMs) || String(a.scenario || "").localeCompare(String(b.scenario || "")) || b.severity - a.severity || (b.watch ? 1 : 0) - (a.watch ? 1 : 0) || (TYPE_RANK[a.type] ?? 9) - (TYPE_RANK[b.type] ?? 9));
     return { items, cutoff, reviewedAt };
   }
 
@@ -571,7 +576,10 @@
   }
 
   /* ---------- change log render ---------- */
+  const MOVES = new Set(["theatre", "choke", "scen", "score"]);
   const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Level change", choke: "Chokepoint", record: "Official", wire: "New", reg: "Regulator", alert: "Alert", cal: "Date" };
+  // News severity is a word everywhere: 1 to 5 is the risk level, and one number must not mean two things.
+  const SEV_WORD = { 1: "Routine", 2: "Notable", 3: "Significant", 4: "Serious", 5: "Critical" };
   const DIR_WORD = { worse: "risk up", better: "risk down", neutral: "" };
   const ARROW = { worse: "▲", better: "▼", neutral: "→" };
 
@@ -585,17 +593,19 @@
 
   function rowHtml(item) {
     const hasVals = item.before !== "" || item.after !== "";
+    // The arrow points the way the number moved; its colour says whether risk rose or fell.
+    const from = parseFloat(item.before), to = parseFloat(item.after), way = from < to ? "▲" : from > to ? "▼" : "";
     const change = hasVals
-      ? `<span class="chg-delta" data-dir="${item.dir}"${item.detail ? ` title="${esc(item.detail)}"` : ""}><span class="chg-vals">${item.before !== "" ? `${esc(item.before)}<span aria-hidden="true">→</span><span class="sr">to</span>` : ""}${esc(item.after)}</span>${item.dir !== "neutral" ? `<span class="chg-arrow" aria-hidden="true">${ARROW[item.dir]}</span><span class="sr">${DIR_WORD[item.dir]}</span>` : ""}</span>`
+      ? `<span class="chg-delta" data-dir="${item.dir}"${item.detail ? ` title="${esc(item.detail)}"` : ""}><span class="chg-vals">${item.before !== "" ? `${esc(item.before)}<span aria-hidden="true">→</span><span class="sr">to</span>` : ""}${esc(item.after)}</span>${item.dir !== "neutral" ? `<span class="chg-arrow" aria-hidden="true">${way || ARROW[item.dir]}</span><span class="sr">${DIR_WORD[item.dir]}</span>` : way ? `<span class="chg-arrow" aria-hidden="true">${way}</span>` : ""}</span>`
       : "";
     const prov = item.prov?.kind === "official" ? "official" : item.prov?.kind === "local" ? "local" : "automated";
     const link = item.external ? ` target="_blank" rel="noopener noreferrer"` : "";
     const when = item.at ? (item.atWord ? item.atWord + " " : "") + ago(item.at) : "";
     return `<li class="chg-row" data-type="${item.type}" data-key="${esc(item.key)}" data-sev="${item.severity}" data-prov="${prov}"${item.watch ? ' data-watch="1"' : ""}>
-      <span class="chg-sev" title="Severity ${item.severity} of 5"><span class="sr">Severity </span>${item.severity}<small aria-hidden="true">/5</small><span class="sr"> of 5</span></span>
+      <span class="chg-sev">${item.type === "wire" || item.type === "record" ? SEV_WORD[item.severity] || "" : ""}</span>
       <span class="chg-type">${esc(item.typeLabel || TYPE_LABEL[item.type] || item.type)}</span>
       <a class="chg-title" href="${esc(item.href || "#")}"${link}${item.detail && !hasVals ? ` title="${esc(item.detail)}"` : ""}>${esc(item.title)}</a>
-      ${item.at ? `<time class="chg-when" datetime="${esc(new Date(item.at).toISOString())}">${esc(ago(item.at))}</time>` : ""}
+      ${item.at ? `<time class="chg-when" datetime="${esc(new Date(item.at).toISOString())}">${esc(item.from ? "since " + dayText(item.from) : ago(item.at))}</time>` : ""}
       ${change}
       <span class="chg-meta">${item.watch ? '<span class="chg-watch">Watching</span>' : ""}${item.tag && !item.title.includes(item.tag) ? `<span class="chg-tag">${esc(item.tag)}</span>` : ""}${item.evidence && window.MenaEvidenceChip ? window.MenaEvidenceChip(item.evidence) : item.grade ? `<span class="chg-grade" title="${esc(gradeTitle(item.grade))}">${esc(item.grade)}</span>` : ""}${when ? `<span class="chg-age">${esc(when)}</span>` : ""}${provHtml(item)}</span>
     </li>`;
@@ -619,6 +629,8 @@
         if (seen.some(row => window.MenaEvents?.sameIncident?.(event, row))) continue;
         seen.push(event);
       }
+      // Reports and notices are in the news list and the attack count above. Here: what has a value before and after.
+      if (!(MOVES.has(item.type) || item.type === "alert")) continue;
       preview.push(item);
       if (preview.length >= limit) break;
     }
@@ -643,14 +655,16 @@
     } else {
       const d = S.diff, items = d.items, rows = collapsedRows();
       const preview = previewChanges(items, rows);
-      const shown = S.expanded ? items : preview;
+      // A set's condition is said once, on its first row.
+      const said = new Set(), once = i => { if (!i.condition) return i; const again = said.has(i.scenario); said.add(i.scenario); return again ? { ...i, title: i.title.replace(" · " + i.condition, "") } : i; };
+      const shown = (S.expanded ? items : preview).map(once);
       const baseline = baselineText(d);
       let body;
       if (!items.length) {
         body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
       } else {
-        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : '<p class="chg-note chg-above">All changes are in the Gulf headlines.</p>'}${preview.length < items.length
-          ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
+        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : `<p class="chg-note chg-above">No level, strait, scenario or score has moved ${esc(baseline)}.</p>`}${preview.length < items.length
+          ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show full log, " + items.length}</button>` : ""}`;
       }
       const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";
       const gaps = S.cur.meta.situationLoaded ? "" : '<p class="chg-note chg-warn">Primary records (UKMTO, OFAC) did not load, so they are not in this comparison.</p>';
@@ -662,6 +676,7 @@
     mount.innerHTML = html;
     mount.classList.add("chg-panel");
     mount.setAttribute("data-changes-count", S.diff ? String(S.diff.items.length) : "");
+    mount.setAttribute("data-moves", S.diff ? String(S.diff.items.filter(i => MOVES.has(i.type)).length) : "");
     rememberHeight(mount);
     if (focused) (mount.querySelector(`[data-chg-action="${focused}"]`) || slot?.querySelector(`[data-chg-action="${focused}"]`))?.focus({ preventScroll: true });
     return true;
@@ -764,14 +779,20 @@
           painted.set(panel, content);
         }
       }
-      rows.push(...hits.wire.slice(0,8).map(wireRow));
+      // Today shows five at most, each notice or story once; the rest is under Manage.
+      const told = new Set(), short = title => (/^UKMTO #\d+/.exec(title) || [title])[0], fresh = [], WATCH_ROWS = 5;
+      for (const [title, row] of [...topicRows.map((e, i) => [e.title, rows[i]]), ...hits.moves.map((m, i) => [m.title, rows[topicRows.length + i]]), ...hits.reg.slice(0, 4).map(({ r }, i) => [r.title || "", rows[topicRows.length + hits.moves.length + i]]), ...hits.wire.map(w => [w.x.title, wireRow(w)])])
+        if (!told.has(short(title))) { told.add(short(title)); fresh.push(row); }
+      rows.splice(0, rows.length, ...fresh.slice(0, WATCH_ROWS));
+      const rest = fresh.length - rows.length, watchKey = document.getElementById("lwWatchKey"), keyText = !S.loaded ? "" : fresh.length ? fresh.length + " in 72 hours" : "Nothing in 72 hours";
+      if (watchKey && watchKey.textContent !== keyText) watchKey.textContent = keyText;
       html = `${outerWatch ? "" : `<header class="chg-head"><h2 class="chg-h">My watchlist</h2>${S.loaded ? `<span class="chg-count" aria-label="${total} hits">${total}</span>` : ""}
         <span class="chg-actions"><a class="btn sm" href="#following">Edit</a></span></header>`}
         ${following ? `<div class="wl-starters">${initial ? '<p class="chg-note">Follow a topic:</p>' : ""}
           <ul class="wl-list wl-list-inline" aria-label="Topics to follow">${Object.entries(WATCH_TOPICS).map(([id, label]) =>
           `<li>${following.topicButton(id, label)}</li>`).join("")}</ul></div>` : ""}
         ${chips ? `<ul class="wl-list wl-list-inline" aria-label="Watching">${chips}</ul>` : ""}
-        ${initial ? "" : !S.loaded ? '<p class="chg-empty">Loading…</p>' : rows.length ? `<ul class="wl-hits">${rows.join("")}</ul>${hits.wire.length > 8 ? `<p class="chg-note">${hits.wire.length - 8} more wire matches in the last 72h. <a href="#wires">Open the wire</a>.</p>` : ""}` :
+        ${initial ? "" : !S.loaded ? '<p class="chg-empty">Loading…</p>' : rows.length ? `<ul class="wl-hits">${rows.join("")}</ul>${rest ? `<p class="chg-note"><a href="#following">${rest} more in the last 72 hours</a></p>` : ""}` :
           '<p class="chg-empty">No matching updates in the last 72 hours.</p>'}
         ${alertBlock(S.cur?.alerts || [])}`;
     }

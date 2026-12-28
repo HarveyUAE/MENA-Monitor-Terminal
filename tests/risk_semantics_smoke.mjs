@@ -32,7 +32,6 @@ try{
     await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
     await page.goto(new URL("#map",base).href);
     await page.waitForSelector('#mapFallback a[href="#country/SA"] title',{state:"attached"});
-    await page.waitForSelector("#rankMini [data-c=SA]",{state:"attached"});
     // The country scores are one layer of the full map.
     await page.waitForSelector("#mapPresetSel option[value=risk]",{state:"attached"});
     await page.evaluate(()=>{const el=document.getElementById("mapPresetSel");el.value="risk";el.dispatchEvent(new Event("change",{bubbles:true}))});
@@ -41,14 +40,12 @@ try{
       const path=page.locator(`#mapFallback a[href="#country/${id}"] path`).first();
       assert.equal((await path.locator("title").textContent()).includes(value+"/10"),true,id);
       assert.match(await path.getAttribute("class"),new RegExp("risk-"+(band-1)));
-      assert.equal(await page.locator(`#rankMini [data-c="${id}"] b`).textContent(),value);
     }
     // The risk table is drawn when its page opens.
     await page.evaluate(()=>{location.hash="#scorecards"});
     for(const [id,[,value]] of Object.entries(fixtures))
       assert.equal(await page.locator(`#heat tr:has([data-c="${id}"]) .ov`).textContent(),value);
     await page.evaluate(()=>{location.hash="#overview"});
-    assert.equal(await page.locator("#rankMini [data-c=SA] .rk-d").textContent(),"+0.2");
     await page.waitForFunction(()=>window.MenaEvents?.ready());
     await page.evaluate(()=>{
       const now=new Date().toISOString();
@@ -61,7 +58,7 @@ try{
     });
     for(const id of ["redsea","hormuz"])
       assert.match(await page.locator(`#gnChanges [data-event-id="x-${id}"] .gn-tags`).innerText(),/Serious/);
-    assert.match(await page.locator("#tsLights").textContent(),/Active conflict, up from 4 on \d+ [A-Z][a-z]+/);
+    assert.match(await page.locator("#lwElse").textContent(),/Active conflict/);
     await page.goto(new URL("#theatres",base).href);
     const row=page.locator("#thGrid [data-th=gulf]");
     assert.match(await row.innerText(),/Since /);

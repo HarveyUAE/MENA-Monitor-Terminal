@@ -79,11 +79,15 @@ Weights 400, 500, 600. Line heights 1.2 (headings), 1.35 (rows), 1.55 (reading).
 
 ## Density
 
-Compact is the default. On desktop it sets Today's theatres side by side, uses 24px market rows and drops a panel title that only repeats the selected tab. On the other tabs, long lists run in two columns, short panels are paired, and a market instrument takes one line (`compact-pages.css`). On phones, long sections start closed, long lists start short, and any link or menu that points inside one opens it (`phone-folds.js`). Standard and Reading keep the stacked, roomier layout. Compact removes space and repetition, never information: hidden headings stay available to screen readers.
+Compact is the default. On desktop it uses 24px market rows and drops a panel title that only repeats the selected tab. On the other tabs, long lists run in two columns, short panels are paired, and a market instrument takes one line (`compact-pages.css`). On phones, long sections start closed, long lists start short, and any link or menu that points inside one opens it (`phone-folds.js`). Standard and Reading keep the stacked, roomier layout. Compact removes space and repetition, never information: hidden headings stay available to screen readers.
 
 ## Today
 
-Today answers one question in under a minute: what is the situation across the Gulf and its chokepoints? One headline, written by rule from published data, states the straits and the attacks. Below it: one map, a risk level for nine countries, the scenarios, and the latest developments. Everything else sits in one closed section, "More on today", and a link to anything inside it opens it first. Nothing on the first screen repeats inside it.
+Today answers one question in under a minute: what is the situation across the Gulf and its chokepoints? One headline, written by rule from published data, states the straits and the attacks. Below it: one map, a risk level for nine countries, the scenarios, and the latest developments. Under them, open panels in pairs add what the first screen does not show (`today-more.js`): market prices, what changed, the theatres off the map, new sanctions listings, the daily brief, what is coming up, and the situations a reader follows. A panel that would repeat something above it does not belong there. On a phone each is one row with its key figure, opened by a tap; What changed starts open.
+
+**What changed** shows values, from and to ("53% → 55%", "level 2 → 3"), and leaves reports and official notices to the news list, the attack count and its own full log. When one case of a scenario set has moved enough to list, every case that moved is listed with it, with the date compared.
+
+**Direct links.** `#overview/next`, `/elsewhere`, `/sanctions`, `/brief` and `/changes` lead to a panel and open it on a phone; `#overview/live-tv` opens the player.
 
 **Show little, hold much.** The first screen carries one number a country and one status a strait. Detail comes with pointing (a card with the facts and the latest news) and with selecting (the map moves in and the side column shows the whole picture). On a phone, tapping selects.
 

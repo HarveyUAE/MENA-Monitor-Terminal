@@ -120,7 +120,7 @@ try{
     await page.evaluate(()=>{
       window.__feedMutations=0;window.__todayRenders=0;
       new MutationObserver(m=>{window.__feedMutations+=m.length}).observe(document.getElementById('feed'),{childList:true});
-      new MutationObserver(m=>{window.__todayRenders+=m.length}).observe(document.getElementById('todayLead'),{childList:true});
+      new MutationObserver(m=>{window.__todayRenders+=m.length}).observe(document.getElementById('gnChanges'),{childList:true});
     });
     const star=page.locator('#feed .sc [data-save]').first();
     await star.evaluate(button=>button.click());

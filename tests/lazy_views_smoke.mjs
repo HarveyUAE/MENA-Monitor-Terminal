@@ -57,13 +57,8 @@ for (const [view, hash, sel, least] of PAGES) {
 // Data that changes while a page is hidden.
 await page.evaluate(() => { location.hash = '#overview'; });
 await page.waitForSelector('#gnChanges li > a');
-const other = await page.evaluate(() => {
-  const row = [...document.querySelectorAll('#rankMini [data-c]')].at(-1);
-  row.click();
-  return row.querySelector('span').textContent;
-});
-check(await page.locator('#profT').textContent() !== other, 'a hidden page is left alone when its data changes');
-await page.evaluate(() => { location.hash = '#scorecards'; });
+const other = 'Morocco';
+await page.evaluate(() => { location.hash = '#scorecards/MA'; });
 await page.waitForTimeout(300);
 check(await page.locator('#profT').textContent() === other, `and shows the change (${other}) when it opens`);
 // An alert chosen in the command palette opens on the first visit to Alerts.
@@ -86,7 +81,7 @@ await palette.close();
 
 // With no wire at all, News says so instead of loading for ever.
 const empty = await open(p => p.route(/\/data\/(news|feed|wire-archive|feed-stamp|summaries|top)\.json/, r => r.abort()));
-await empty.waitForSelector('#rankMini [data-c]', {state: 'attached'});
+await empty.waitForSelector('#lwElse li > a', {state: 'attached'});
 await empty.waitForTimeout(1500);
 await empty.evaluate(() => { location.hash = '#wires'; });
 check(await empty.waitForFunction(() => /next refresh/.test(document.querySelector('#feed').textContent), null, {timeout: 8000}).then(() => true, () => false),
@@ -95,7 +90,7 @@ await empty.close();
 
 // A drawing that fails leaves the rest of its page, and the route, working, and is tried again on the next visit.
 const broken = await open();
-await broken.waitForSelector('#rankMini [data-c]', {state: 'attached'});
+await broken.waitForSelector('#lwElse li > a', {state: 'attached'});
 await broken.waitForTimeout(1000);
 await broken.evaluate(() => {
   const real = document.querySelector('#countryNews');

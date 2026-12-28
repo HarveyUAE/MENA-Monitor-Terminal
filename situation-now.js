@@ -449,7 +449,7 @@
   const ELSEWHERE = {levant:"Israel and Gaza", lebanon:"Lebanon and Syria", sudan:"Sudan", turkey:"Turkey", libya:"Libya and Maghreb", nile:"Egypt and Horn"};
   function beyond() {
     const rows = Object.entries(ELSEWHERE).map(([id, name]) => ({id, name, ...col("snapshot", "latest")?.theatres?.[id]})).filter(r => r.level >= 4 && Date.now() - Date.parse(r.assessedAt) < 3 * DAY).sort((a, b) => b.level - a.level);
-    return rows.length ? `Beyond the map: ${rows.map(r => `<a href="#theatres/${r.id}"><b style="background:var(--lv${r.level});color:var(--lv${r.level}-ink)">${r.level}</b> ${esc(r.name)}</a>`).join(" ")}` : "";
+    return rows.length ? `<a href="#overview/elsewhere">Beyond the map, ${rows.length} more ${rows.length === 1 ? "theatre" : "theatres"} at 4 or 5</a>` : "";   // named, with reasons, in Elsewhere in the region
   }
   /** How far a report can be trusted, in a few words: [words, tone, explanation]. */
   function trust(e) {

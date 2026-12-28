@@ -1,17 +1,4 @@
 /* One row for observed closes and modelled outcomes. */
-.pulse-grid {
-  display: grid;
-  gap: var(--desk-gap, 8px);
-  grid-template-columns: minmax(0, 1fr);
-  margin-block: var(--desk-gap, 8px);
-}
-@media (min-width: 1200px) {
-  .pulse-grid { grid-template-columns: minmax(375px, 35fr) minmax(0, 65fr); }
-}
-@media (min-width: 1200px) {
-  .hub-geo-grid { grid-template-columns: 1.1fr 1fr 1fr; }
-}
-html.term .pulse-grid .today-section-head { min-height: 41px; flex-wrap: wrap; }
 #todayMktNote { font-size: 12px; color: var(--mute); }
 html.term #todayIdx :is(th,td) { padding: 2px 8px; height: 26px; }
 html.term #todayIdx .market-name { white-space: normal; color: var(--data); }

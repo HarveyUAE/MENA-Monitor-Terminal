@@ -1,3 +1,4 @@
+import {openRest} from "./lib/today_panels.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -195,14 +196,15 @@ for (const width of [1440, 390]) {
 
   // Today: the lead story and a timeline row open the reader, Back returns to Today; its "all stories" links carry the filter on screen.
   await page.goto(new URL("#overview", base).href);
-  await page.waitForSelector("#gnChanges li > a, #todayLead h3 a");
-  await page.locator("#gnChanges li > a, #todayLead h3 a").first().click();
+  await page.waitForSelector("#gnChanges li > a");
+  await page.locator("#gnChanges li > a").first().click();
   await page.waitForSelector("#storyReader .rd-scorecard");
   assert.equal(new URL(page.url()).hash, "#overview");
   await page.click("#storyReaderClose");
   await page.locator("#storyReader").waitFor({state:"hidden"});
   ok("Today lead story opens and closes in place");
   // A "What changed" row opens the reader too (the event-timeline list that repeated it is gone from Today).
+  const all = page.locator('#todayChanges .chg-more[aria-expanded="false"]'); if (await all.count()) await all.click();
   await page.locator("#todayChanges a[href^='#event/']").first().click();
   await page.waitForSelector("#storyReader .rd-scorecard");
   assert.equal(new URL(page.url()).hash, "#overview");
@@ -215,9 +217,10 @@ for (const width of [1440, 390]) {
   await page.waitForFunction(() => location.hash === "#wires?country=YE");
   assert.ok(await page.locator("#feed .sc").count() > 0);
   await returns("#overview", "Today country headlines to the filtered News list; Back returns to Today");
-  await page.locator('#tsLights [data-dive="hormuz"]').click();
-  await page.locator('#diveDetail a[href="#wires?theatre=hormuz"]').waitFor();
-  ok("Today dossier news link follows the selected theatre (Hormuz)");
+  await openRest(page);
+  await page.locator('#lwElse a[href="#theatres/sudan"]').click();
+  await page.locator('#theatrePanel a[href="#wires?theatre=sudan"]').waitFor();
+  ok("A theatre on Today opens its page, with its news link");
 
   // Markets: the news panel and a story open the reader; Back returns to Markets.
   await page.goto(new URL("#markets", base).href);

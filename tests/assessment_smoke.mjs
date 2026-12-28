@@ -43,20 +43,20 @@ try {
     }
     doc.cols.snapshot[0][1].updated="2026-12-20T16:00:00Z";
     doc.cols.snapshot[0][1].levelsAssessedAt="2026-12-19T11:40:00Z";
+    for(const set of ["theatres","states"])for(const row of Object.values(doc.cols.snapshot[0][1][set]||{}))row.assessedAt="2026-12-19T11:40:00Z";
     await page.clock.setFixedTime(new Date("2026-12-20T17:00:00Z"));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:doc}));
     for (const [name,json] of Object.entries(wire)) await page.route(`**/data/${name}*`,r=>r.fulfill({json}));
     await page.goto(new URL("#overview",base).href,{waitUntil:"domcontentloaded"});
     await openRest(page);
-    await page.locator('#riskClock[data-state="dated"]').waitFor();
-    assert.match(await page.locator("#riskClock").innerText(),/19 Dec 2026 15:40 Dubai/);
+    await page.waitForFunction(()=>/Assessed 19 Dec 15:40 Dubai/.test(document.querySelector("#gnScale").textContent));
     for(const stamp of [null,"2026-02-31","31 Nov 2026","2027-01-03"]){
       assert.equal(await page.evaluate(v=>MenaProv.stale("scores",v),stamp),"unknown");
     }
     assert.equal(await page.evaluate(()=>MenaProv.stale("scores","14 Dec 2026")),"aging");
     assert.equal(await page.evaluate(()=>MenaEnglish.sportsFeature("Iran girl hailed over Tehran pitch invasion to hug player")),true);
-    await page.locator("#riskClock").press("Enter");
+    await page.goto(new URL("#method/freshness",base).href);
     await page.locator("#dataUpdateRows").waitFor();
     assert.match(await page.locator("#dataUpdateRows").innerText(),/Last successful fetch/i);
     await page.goto(new URL("#scenarios?set=iran",base).href);
@@ -85,11 +85,9 @@ try {
     assert.match(await page.locator("#scQ").innerText(),/Assumes the Iran base case/);
     await page.locator("#scPick [data-scs=iran]").click();
     assert.equal(new URL(page.url()).hash,"#scenarios?set=iran");
-    await page.goto(new URL("#overview",base).href);
     for(const id of ["sudan","libya","iran","redsea"]){
-      await page.click(`#tsLights [data-dive="${id}"]`);
-      await page.locator('#diveDetail [data-dive-tab="disagree"]').click();
-      await page.locator("#ddPanel-disagree").waitFor({state:"visible"});
+      await page.goto(new URL("#theatres/"+id,base).href);
+      await page.locator("#theatrePanel .tp-analysis").waitFor();
     }
     await page.goto(new URL("#theatres",base).href);
     await page.locator("#thGrid").waitFor({state:"visible"});

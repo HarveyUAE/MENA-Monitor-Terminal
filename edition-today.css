@@ -10,150 +10,9 @@ html.term #mainc [data-view="overview"] {
   --ed-today-serif: var(--ed-serif, Georgia, "Times New Roman", serif);
   background: var(--ed-today-ground);
 }
-
-html.term #mainc #todayEditorial {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  margin-block: 0 8px;
-  padding: clamp(12px, 1.35vw, 20px);
-  color: #fff3dc;
-  background: radial-gradient(ellipse at 68% 0%, #153b45 0%, #0c2530 40%, #081722 81%);
-  border: 1px solid #31515a;
-  border-radius: 8px;
-}
-
-html.term #mainc #todayEditorial:empty { display: none; }
-
-#todayEditorial::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  content: "";
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='340' viewBox='0 0 780 340'%3E%3Cdefs%3E%3Cpath id='c' d='M427 174C391 166 373 145 386 124S442 80 488 77s54-27 91-22 77 37 88 63-14 43-43 53-40 38-82 42-78-29-115-39Z'/%3E%3C/defs%3E%3Cg fill='none' stroke='%2365e0ca' stroke-width='.75' opacity='.44'%3E%3Cuse href='%23c'/%3E%3Cuse href='%23c' transform='translate(-57 -16) scale(1.11)'/%3E%3Cuse href='%23c' transform='translate(-114 -32) scale(1.22)'/%3E%3Cuse href='%23c' transform='translate(-171 -48) scale(1.33)'/%3E%3Cuse href='%23c' transform='translate(-228 -64) scale(1.44)'/%3E%3Cuse href='%23c' transform='translate(-285 -80) scale(1.55)'/%3E%3Cuse href='%23c' transform='translate(-342 -96) scale(1.66)'/%3E%3Cuse href='%23c' transform='translate(-399 -112) scale(1.77)'/%3E%3Cuse href='%23c' transform='translate(-456 -128) scale(1.88)'/%3E%3Cuse href='%23c' transform='translate(-513 -144) scale(1.99)'/%3E%3Cuse href='%23c' transform='translate(-570 -160) scale(2.1)'/%3E%3C/g%3E%3C/svg%3E") right 34% / min(76%, 900px) auto no-repeat;
-  mask-image: linear-gradient(90deg, transparent 5%, #0008 52%, #000);
-}
-
-#todayEditorial .today-editorial-head {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding-block-end: 8px;
-  border-block-end: 1px solid #78a8ae50;
-}
-
-#todayEditorial :is(.today-editorial-head h2, h3) {
-  color: #f4c47b;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .105em;
-  text-transform: uppercase;
-}
-
-#todayEditorial .today-editorial-head h2 { font-size: .75rem; }
-#todayEditorial :is(small, .today-editorial-head a) { color: #c2d4d3; font-size: .75rem; }
-#todayEditorial a { color: inherit; text-decoration-color: #8db4ac; }
-#todayEditorial a:hover { color: #65e0ca; text-decoration-color: currentColor; }
-#todayEditorial a:focus-visible { outline: 2px solid #65e0ca; outline-offset: 3px; }
-
-#todayEditorial .today-editorial-grid {
-  grid-template-columns: minmax(0, 1.75fr) repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  font-size: 14px;
-}
-
-#todayEditorial .today-editorial-grid > section { min-width: 0; }
-#todayEditorial .today-editorial-grid > section + section { border-color: #78a8ae50; }
-#todayEditorial .today-editorial-grid > section:first-child ul { list-style: none; padding: 0; }
-#todayEditorial .today-editorial-grid > section:first-child li:first-child {
-  color: #fff3dc;
-  font: 600 clamp(1.25rem, 2vw, 2rem)/1.2 var(--ed-today-serif);
-  letter-spacing: -.018em;
-}
-#todayEditorial .today-editorial-grid > section:first-child li:first-child a { text-decoration: none; }
-#todayEditorial .today-editorial-grid > section:first-child li:first-child a:hover { text-decoration: underline; }
-
-#todayEditorial .today-editorial-follow {
-  display: flex;
-  margin: 0;
-  padding: 8px 0 0;
-  border: 0;
-  border-block-start: 1px solid #78a8ae50;
-  color: #d7e5e0;
-  font-size: 14px;
-}
-#todayEditorial .today-editorial-follow h3 { margin: 0; }
-#todayEditorial .today-editorial-follow > a { color: #65e0ca; }
-
-html.term #mainc [data-view="overview"] .quote-row {
-  background: var(--ed-today-panel);
-  border: 1px solid var(--ed-today-line);
-  border-radius: 8px;
-}
-#mainc [data-view="overview"] #regionalTape :is(.ts-k, .hub-tape-link > span) {
-  color: var(--ed-today-gold);
-  font-weight: 600;
-  letter-spacing: .025em;
-}
 #mainc [data-view="overview"] #regionalTape .num { font-variant-numeric: tabular-nums; }
 
-html.term #mainc #todayFirst > :is(.today-changes-lead) {
-  color: var(--ed-today-ivory);
-  background: var(--ed-today-panel);
-  border: 1px solid var(--ed-today-line);
-  border-radius: 8px;
-}
-html.term #mainc #todayFirst :is(.today-changes-lead) .today-section-head {
-  background: color-mix(in srgb, var(--ed-today-panel) 91%, var(--ed-today-teal));
-  border-block-end: 1px solid var(--ed-today-line);
-  border-radius: 8px 8px 0 0;
-}
-#mainc #todayFirst :is(#todayChangesTitle) { color: var(--ed-today-gold); }
-#mainc #todayFirst .chg-row { border-color: var(--ed-today-line); }
-#mainc #todayFirst :is(.chg-row):hover {
-  background-color: color-mix(in srgb, var(--ed-today-teal) 7%, transparent);
-}
-
 /* Keep the opening three panels and the published risk strip within the desktop landing layout. */
-@media (min-width: 1200px) {
-  html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top) {
-    grid-template-rows: clamp(350px, 43vh, 460px);
-  }
-}
-
-@media (max-width: 839px) {
-  html.term #mainc #todayEditorial { gap: 8px; padding: 12px; }
-  #todayEditorial::before { background-position: 44% 0; background-size: 180% auto; }
-  #todayEditorial .today-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  #todayEditorial .today-editorial-grid > section + section { padding: 8px 0 0; }
-  #todayEditorial .today-editorial-grid > section:first-child li:first-child { font-size: 24px; }
-  #todayEditorial .today-editorial-follow p { flex-basis: 100%; }
-}
-#todayEditorial .risk-moves {
-  grid-column:1/-1; display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px;
-  padding-top:8px; border-top:1px solid #78a8ae50; font-size:14px;
-}
-#todayEditorial .risk-moves :is(small,h3) {margin:0}
-#todayEditorial .risk-moves a {white-space:nowrap;text-decoration:none}
-#todayEditorial .risk-moves a:hover {text-decoration:underline}
-#todayEditorial .risk-moves b {font:500 14px var(--font-data)}
-#todayEditorial .risk-moves .higher {color:#ffb697}
-#todayEditorial .risk-moves :is(.lower,a:last-child) {color:#65e0ca}
-@media(max-width:839px){
-  #todayEditorial .risk-moves {gap:4px 12px}
-  #todayEditorial .risk-moves a {padding-block:4px}
-}
-@media (min-width:840px) {
-  html.term[data-density="compact"] #mainc #todayEditorial {padding-block:8px;gap:6px}
-  #todayEditorial::before {opacity:.55}
-}
-#todayEditorial .today-editorial-grid .brief-origin {
-  display:block; margin:4px 0 0; font:500 12px/1.35 var(--font-reading);
-  color:#c2d4d3; letter-spacing:normal; overflow-wrap:anywhere;
-}
 
 /* Give the live feed, map and change log first priority. */
 html.term #mainc [data-view="overview"] {
@@ -161,52 +20,12 @@ html.term #mainc [data-view="overview"] {
   --radius: 8px;
   gap: var(--desk-gap);
 }
-html.term #mainc [data-view="overview"] :is(.quote-row,.pulse-grid,#todayEditorial) { margin:0; }
-html.term #mainc #todayEditorial {
-  scroll-margin-top: calc(var(--terminal-height, 48px) + 8px);
-  border-radius:var(--radius);
-}
-html.term #mainc #todayEditorial .today-editorial-grid li:first-child {
-  font-size:clamp(20px,1.45vw,24px);
-}
-html.term #mainc #todayFirst > .card,
-html.term #mainc .pulse-grid > .card { border-radius:var(--radius); }
-html.term #mainc #todayFirst :is(.today-section-head,.map-bar) {
-  background:var(--panel2);
-  border-bottom:1px solid var(--line);
-}
-html.term #mainc #todayFirst :is(#todayChangesTitle,.map-bar h2) {
-  font:600 16px/1.35 var(--font-reading);
-  letter-spacing:-.015em;
-  color:var(--ink);
-}
-html.term #mainc #todayFirst .panel-symbol { color:var(--data); }
-@media(min-width:1200px) {
-  html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top) {
-    grid-template-columns:minmax(310px,1fr) minmax(410px,1.48fr) minmax(320px,1fr);
-    grid-template-rows:clamp(365px,42vh,465px);
-  }
-  html.term #mainc #todayFirst .today-changes-lead { max-height:none; }
-}
-@media(max-width:839px) {
-}
 html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline:8px; }
 
 /* Permanent theatre panels and daily monitors */
 html.term .view[data-view="overview"] {gap:6px}
-.intel-board {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
-.intel-board h2 {grid-column:1/-1;margin:0;font:600 14px/1.35 var(--font-reading);color:var(--data);text-transform:uppercase;letter-spacing:.055em}
-.intel-scope {color:var(--mute);font:400 12px/1.35 var(--font-reading)}
-html.term .intel-card {padding:0;margin:0;min-width:0}
-.intel-card header,.intel-body,.intel-levels,.intel-headlines {display:flex;align-items:center;gap:8px}
-.intel-card header {justify-content:space-between;background:var(--panel2);border-bottom:1px solid var(--line);padding:6px 8px}
-.intel-card h3 {font:600 16px/1.2 var(--font-reading);margin:0}
-.intel-card a {font-size:14px;color:var(--data);text-decoration:none}
-.intel-card h3 a {color:var(--ink);font:inherit}
-.intel-card a:hover {text-decoration:underline}
+.intel-body, .intel-levels, .intel-headlines {display:flex;align-items:center;gap:8px}
 .intel-body {padding:8px 8px}
-.sea-photo {flex:none;width:clamp(68px,6vw,96px);aspect-ratio:1;border-radius:4px;background:url(sea-lanes.webp) left center/200% 100% no-repeat}
-[data-corridor=redsea] .sea-photo {background-position:right center}
 .intel-levels,.intel-headlines {align-items:stretch;flex-direction:column;gap:4px;min-width:0}
 .intel-levels {flex:0 0 137px;align-self:stretch;justify-content:center}
 .intel-levels a {display:flex;align-items:center;gap:4px;justify-content:space-between;min-height:23px}
@@ -217,45 +36,26 @@ html.term .intel-card {padding:0;margin:0;min-width:0}
 .intel-headlines a+a {border-top:1px solid var(--line);padding-top:4px}
 .intel-headlines a span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .intel-headlines time {white-space:nowrap;font:12px var(--font-data);color:var(--mute)}
-#dossierFold > summary {padding:8px 12px;cursor:pointer;color:var(--data);font-size:14px}
-#dossierFold[open] > summary {border-bottom:1px solid var(--line)}
 html.term #mainc .view[data-view=overview] > :is(.today-pair,.today-utility) {content-visibility:visible;margin:0}
-@media(max-width:1199px){
-  .intel-board {grid-template-columns:1fr}
-}
 @media(max-width:599px){
   .intel-body {flex-wrap:wrap;gap:6px 12px}
   .intel-levels {flex:auto}
   .intel-headlines {flex:1 0 100%;border:0;padding:0}
   .intel-headlines a {min-height:33px;font-size:14px}
   .intel-headlines a span {white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  .intel-card header>a {white-space:nowrap}
 }
-html.term #mainc #intelBoard h3 a {color:var(--ink);font:600 16px/1.2 var(--font-reading)}
-html.term #mainc #intelBoard .intel-headlines a {color:var(--ink);font-size:14px}
-html.term #mainc #intelBoard .intel-levels a:has(.badge) {color:var(--mute);white-space:nowrap}
-html.term #mainc #intelBoard a:hover {color:var(--data)}
 .intel-levels {flex-basis:155px}
-html.term #mainc #todayStrip {min-height:0}
 html.term #mainc .view[data-view=overview] > .today-utility {grid-template-columns:minmax(0,1fr)}
 @media(min-width:1200px){
   html.term #mainc .view[data-view=overview] > .today-utility {grid-template-columns:1.1fr 1.15fr 1fr}
   html.term #mainc .today-utility .today-section-head {flex-wrap:wrap;gap:4px 8px}
-  html.term #mainc .today-utility #rankMini .rrow {min-height:19px;line-height:1.2}
-  html.term #mainc .today-utility #rankMini.is-expanded {overflow:auto;max-height:315px}
   html.term #mainc .today-utility #todayNext,html.term #mainc .today-utility #todayWatchlist {max-height:200px;overflow:auto}
 }
 @media(max-width:599px){
   .intel-levels {flex:auto}
 }
 @media(min-width:1200px){
-  html.term[data-density=compact] #mainc .pulse-grid {margin:0}
   html.term[data-density=compact] #mainc #todayIdx tbody :is(td,th) {height:22px;line-height:1.2;padding-block:2px}
-  html.term[data-density=compact] #mainc .pulse-grid .today-section-head {min-height:33px;padding-block:4px}
-}
-@media(max-width:839px){
-  html.term[data-density=compact] #mainc #todayFirst #todayChanges {max-height:255px;overflow-y:auto}
-  html.term[data-density=compact] #mainc #todayStrip #tsLights {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* The terminal scheme keeps its own black panels. */

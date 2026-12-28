@@ -1,6 +1,5 @@
 // Run against the local static server with CHROMIUM_PATH set when needed.
 import {openRest} from "./lib/today_panels.mjs";
-import {openPanel} from './lib/today_panels.mjs';
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {chromium} from "playwright";
@@ -16,7 +15,7 @@ const filedUnder=href=>{
 };
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try {
-  for(const width of [1440,390]){
+  for(const width of [1440,768,390]){
     const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
@@ -26,10 +25,8 @@ try {
     await page.clock.setFixedTime(new Date(Date.parse(feed.lastSuccessfulCheck||feed.checkedAt)+900000));
     await page.goto(base.href);
     await openRest(page);
-    await page.waitForSelector("#tsLights button");
-    assert.equal(await page.locator(".intel-card:visible").count(),2);
+    await page.waitForSelector("#lwElse li > a");
     for(const [key,label] of [["hormuz","Iran & Strait of Hormuz"],["redsea","Red Sea & Yemen"]]){
-      assert.equal(await page.getAttribute(`[data-corridor="${key}"] h3 a`,"href"),"#theatres/"+key+"/news/region");
       await page.goto(base.href+"#theatres/"+key+"/news/region"); // Opening it from Today: theatre_panel_smoke.mjs
       await page.waitForSelector("#theatrePanel .tp-story");
       assert.equal(await page.textContent("#tpTitle"),label);
@@ -40,11 +37,6 @@ try {
       assert.equal(await page.isVisible(".tp-analysis"),true);
       await page.click("#tpClose");
       await page.goto(base.href+"#overview");
-    }
-    // Every lower panel opens from one of the four tabs.
-    for(const [tab,panels] of Object.entries({brief:["#todayImpl"],indicators:["#todayChokeFreight","#todayBreakevens","#watchBroadcastCard","#todayRisk","#todayNext","#todayWatchlist",".pulse-impact"],regional:[".today-briefing"],theatres:["#intelBoard","#todayStrip"]})){
-      await openPanel(page,tab);
-      for(const panel of panels)assert(await page.locator(panel).first().isVisible(),tab+" "+panel);
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const compact=await page.evaluate(()=>document.body.scrollHeight);
@@ -85,7 +77,7 @@ try {
     await page.waitForSelector("#theatrePanel",{state:"hidden"});
     assert.equal(new URL(page.url()).hash,"#theatres");
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    const ids=await page.locator("#divePick option").evaluateAll(options=>options.map(o=>o.value));
+    const ids=await page.locator("#thGrid [data-th]").evaluateAll(rows=>[...new Set(rows.map(r=>r.dataset.th))]);
     assert.equal(ids.length,11);
     for(const id of ids){
       await page.goto(base.href+"#theatres/"+id+"/news");
@@ -95,9 +87,20 @@ try {
       assert(await page.locator(".tp-analysis").textContent());
       await page.click("#tpClose");
     }
-    for(const [route,target] of [["live-tv","#watchBroadcastCard"],["next","#todayNext"]]){
+    for(const [route,target] of [["live-tv","#mapTv #watchBroadcastCard"],["next","#todayNext"],["changes","#lwChanges"],["sanctions","[data-lower=sanctions]"]]){
       await page.goto(base.href+"#overview/"+route);
       await page.waitForSelector(target);
+      // Opened cold, the link shows its target on the screen.
+      const cold=await browser.newPage({viewport:{width,height:900}});
+      await cold.route(url=>url.origin!==base.origin,r=>r.abort());
+      await cold.goto(base.href+"#overview/"+route);
+await cold.waitForFunction(sel=>{const r=document.querySelector(sel)?.getBoundingClientRect();return r&&r.height>40&&r.top<innerHeight&&r.bottom>0},target);
+      if(route!=="live-tv"){
+        await cold.waitForTimeout(3500);
+        const {top,last}=await cold.evaluate(sel=>({top:document.querySelector(sel).getBoundingClientRect().top,last:scrollY+innerHeight>=document.documentElement.scrollHeight-2}),target);
+        assert(top>=0&&(top<260||last),`${width} ${route} lands at ${Math.round(top)}px`);
+      }
+      await cold.close();
     }
     assert.deepEqual(errors,[]);
     console.log(width,"passed",dates.length,"stories",compact,"px");

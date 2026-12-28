@@ -150,7 +150,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
     }
     await page.addInitScript(() => { try { localStorage.setItem('color-scheme', 'light'); } catch {} });
     await page.goto(BASE + '#overview', { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor();
+    await page.locator('#gnChanges li[data-event-id] > a').first().waitFor();
     await page.waitForTimeout(800);
 
     const audit = async (label, root) => {
@@ -183,7 +183,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
 
     // Full coverage page
     await page.evaluate(() => { location.hash = 'overview'; });
-    await page.locator('#todayLead h3 a').first().click();
+    await page.locator('#gnChanges li[data-event-id] > a').first().click();
     await page.waitForSelector('.event-paper');
     await page.waitForTimeout(800);
     await audit('event page', '.view[data-view="event"]:not([hidden])');
@@ -426,7 +426,7 @@ const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) 
         await scan(v);
       }
       await page.evaluate(() => { location.hash = 'overview'; });
-      await page.locator('#todayLead h3 a').first().click();
+      await page.locator('#gnChanges li[data-event-id] > a').first().click();
       await page.waitForSelector('.event-paper');
       await page.waitForTimeout(500);
       await scan('event page');

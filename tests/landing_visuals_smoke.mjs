@@ -1,7 +1,7 @@
 // Landing visuals smoke: risk-level strip (published levels only), market tiles, scenario bars, map key, polish items, P2 charts.
 // Usage: SERVE_ROOT=<repo> node tests/landing_visuals_smoke.mjs [baseUrl] [outDir]   (page routes, no http server needed)
 // Exit code = number of failed checks.
-import {openPanel, openRest} from './lib/today_panels.mjs';
+import {openRest} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,8 +19,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, isMobile: mobile, hasTouch: mobile });
-  // Lower panels start folded on a phone. These checks read their contents, so open them as a returning reader would.
-  await ctx.addInitScript(() => { try { localStorage.setItem('menaTodayOpen.v1', JSON.stringify(["#todayInsightsPulse","#todayImpl","#todayChokeFreight","#todayBreakevens","#todayRisk",".today-briefing"])); } catch { /* blank frame */ } });
     await ctx.route(u => u.origin !== new URL(BASE).origin, r => r.abort());
     await ctx.route(new RegExp('^' + BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), r => {
       let p = new URL(r.request().url()).pathname; if (p.endsWith('/')) p += 'index.html';
@@ -34,22 +32,16 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
     await page.clock.setFixedTime(new Date(+new Date(feed.lastSuccessfulCheck || feed.checkedAt) + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
-    await openPanel(page, 'indicators');
+    await page.locator('#gnChanges li[data-event-id] > a').first().waitFor({ state: 'attached' });
+    await openRest(page);
     check(await page.locator('#gulfNow a[href^="#wires"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
     check(await page.locator('#gnKey').evaluate(el => el.scrollWidth <= el.clientWidth + 1), name + ' map key fits');
-    if (mobile) {
-      const tape = page.locator('#regionalTape');
-      await page.click('#nextQuotes');
-      await page.waitForFunction(() => document.getElementById('regionalTape').scrollLeft > 1);
-      check(await tape.evaluate(el => el.scrollWidth > el.clientWidth), 'Mobile market control advances the tape');
-    }
     // polish: intro, trust, no shift of order
     const foot = (await page.locator('footer.terminal-foot').textContent()).replace(/\s+/g, ' ').trim();
     check(await page.locator('#todayTrust').count() === 0 && /^For information only\. Public sources; not investment advice or credit ratings\./.test(foot), `${name}: no trust line; footnote carries the disclaimer (${foot})`);
     // 3. markets: the indicator tiles that repeated the strip at the top of Today are gone; Markets keeps them.
-    check(await page.locator('#todayDesk').isHidden() && await page.locator('#gnNext').isVisible() && await page.locator('#todayRisk').isVisible(), `${name}: scenarios and risk sit on Today, with no "More panels" drawer`);
+    check(await page.locator('#todayDesk').isHidden() && await page.locator('#gnNext').isVisible(), `${name}: scenarios sit on Today, with no "More panels" drawer`);
     // 4. scenarios
     await page.locator('#gnNext .gn-out li').first().waitFor();
     const scenarios = () => page.evaluate(() => [...document.querySelectorAll('#gnNext .gn-out li')].map(r => ({ name: r.querySelector('span').textContent.trim(), pct: r.querySelector('b').textContent, move: r.querySelector('small').textContent })));
@@ -73,32 +65,11 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     });
     check(BM.drift === null && BM.old === null && BM.up?.dir === 'up' && BM.up.from === 'Unlikely' && BM.down?.dir === 'down' && BM.down.from === 'Likely', `${name}: band-move indicator ignores in-band drift and flags a change of band (${JSON.stringify([BM.up?.from, BM.down?.from])})`);
     check(BM.word.join() === 'Roughly even chance,Likely,Unlikely,Very unlikely,Almost certain', `${name}: ICD 203 bands (${BM.word})`);
-    await page.locator("#freightRates tbody tr").first().waitFor();
-    const rates = JSON.parse(fs.readFileSync(path.join(ROOT,"data/shipping.json"),"utf8")).rates;
-    const moves = await page.locator("#freightRates tbody td:last-child").allTextContents();
-    check(moves.length===rates.length && moves.every((v,i)=>parseFloat(v)===rates[i].changePct),name+": freight moves match the published baseline");
     // calendar: ongoing shows Now, never a past date
     const tn = await page.locator('#todayNext .tn-list time').allTextContents();
     check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 14 days shows no past start dates (${tn.join(', ')})`);
-    // P2
-    check(await page.locator('#todayLadder li').count() === 3 && /Restricted/.test(await page.locator('#todayLadder').textContent()), `${name}: chokepoint ladder with three rows and status words`);
-    // The deep dive folds under the theatre risk levels; open it as a reader would.
-    await openPanel(page, 'theatres');
-    if (!await page.locator('#dossierFold').evaluate(d => d.open)) await page.locator('#dossierFold > summary').click();
-    check(await page.locator('#tsLights [data-dive]').count() === 11 && await page.locator('#todayReportsShelf').isVisible(), `${name}: Deep Dives Studio, all theatres, reports shelf and fiscal breakevens sit on Today`);
-    check(!(await page.locator('#todayVolume, #sevStrip').count()), `${name}: no duplicate theatre panels`);
-    await openPanel(page, 'indicators');
-    check(await page.locator('#todayBreakevens').isVisible(), `${name}: fiscal breakevens sit with the indicators`);
-    // Impact by scenario sits inside Band 5 Quadrant 4 and stays folded until asked for.
-    check(await page.locator('#todayImpact').evaluate(d => d.open) === false, `${name}: impact by scenario starts folded on Today`);
-    if (mobile) {
-      const card = page.locator('.pulse-impact');
-      check(await card.locator('#todayImpact').isHidden(), `${name}: lower panels start as headings`);
-      await card.locator('.fold-btn').click();
-      check(await card.locator('.fold-btn').getAttribute('aria-expanded') === 'true', `${name}: a folded panel opens on tap`);
-    }
-    await page.locator('#todayImpact > summary').click();
-    check(await page.locator('#ovImpact tr').count() >= 3 && await page.locator('#ovImpact').isVisible(), `${name}: impact by scenario opens on Today`);
+    check(await page.locator('#lwElse li').count() === 6, `${name}: the six theatres off the map`);
+    check(!(await page.locator('#todayVolume, #sevStrip, #intelBoard, #tsLights, #regionalTape, #rankMini, #todayLead').count()), `${name}: nothing from the first screen is repeated`);
     await page.screenshot({ path: OUT + `landing-${name}.png` });
     // scenarios view: probability over time visible
     await page.goto(BASE + '#scenarios'); 
@@ -119,53 +90,32 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     // Order: the brief beside the map and What changed/OSINT, then Deep Dives Studio, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await openRest(page);
-    await page.locator('#tsLights button[data-dive]').first().waitFor();
-    await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
+    await page.locator('#lwElse li > a').first().waitFor();
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
     const [obsDate, settled] = brentSeries.observations.at(-1);
     // The site shows one Brent: the delayed quote when it is newer than the last settlement.
     const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
     const obsValue = live && new Date(live.at * 1000).toISOString().slice(0, 10) >= obsDate ? live.price : settled;
-    const brentText = '$' + settled.toFixed(2);
-    await page.locator('.today-changes-lead :is(.chg-title, .chg-empty)').first().waitFor();
+    await page.locator('#lwChanges :is(.chg-title, .chg-empty)').first().waitFor();
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {
-        order: [top('#gulfNow'), top('.today-changes-lead'), top('#todayStrip')],
+        order: [top('#gulfNow'), top('#lwChanges'), top('#lwElse')],
         mapBeside: Math.abs(top('.gn-map') - top('.gn-home')) < 40 || innerWidth < 1200,
-        changeTitleW: document.querySelector('.today-changes-lead .chg-title')?.getBoundingClientRect().width ?? Infinity,
-        heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
-        lights: [...document.querySelectorAll('#tsLights button[data-dive]')].map(a => ({ id: a.dataset.dive, text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
-        brent: document.getElementById('tsBrent').textContent.replace(/\s+/g, ' ').trim(),
-        brentCount: document.querySelectorAll('[data-view="overview"] [data-kpi="brent"]').length,
-        brentInTape: !!document.querySelector('#regionalTape > #tsBrent [data-kpi="brent"]') && document.querySelector('#regionalTape').firstElementChild?.id === 'tsBrent',
+        changeTitleW: document.querySelector('#lwChanges .chg-title')?.getBoundingClientRect().width ?? Infinity,
+        lights: [...document.querySelectorAll('#lwElse li > a')].map(a => ({ id: a.getAttribute('href').split('/')[1], text: a.textContent.replace(/\s+/g, ' ').trim() })),
         tape: document.querySelector('#tape [data-kpi="brent"] .num')?.textContent.trim(),
-        em: document.querySelector('#todayStrip').textContent.includes('\u2014'),
       };
     });
-    check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2] && ST.mapBeside, `${name}: the situation, then What changed, then the theatre levels`);
+    check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2] && ST.mapBeside, `${name}: the situation, then What changed, then the other theatres`);
     // Panel order on Today is checked in tests/today_layout_smoke.mjs.
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
-    check(ST.heads.join('|') === 'What changed|Regional roundup', `${name}: headings (${ST.heads})`);
-    const strip = Object.keys(published);
-    check([...ST.lights.map(l => l.id)].sort().join() === [...strip].sort().join() && ST.lights.every(l => new RegExp(`\\b${published[l.id]}\\b`).test(l.text) && /[A-Za-z]{4,}/.test(l.text.replace(/^\S+\s/, ''))),
-      `${name}: eleven theatre lights show published level number and word (${ST.lights.map(l => l.text).join(' | ')})`);
-    const day = new Date(obsDate + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-    // With a futures quote from the last four days the strip leads with it and keeps the last settlement beside it.
-    const bz = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/market-quotes.json'), 'utf8')).BZ;
-    const liveQuote = Number.isFinite(bz?.price) && Date.now() - bz.at * 1000 < 4 * 864e5;
-    check(ST.brent.includes(brentText) && (liveQuote ? /Brent futures/.test(ST.brent) && ST.brent.includes('$' + bz.price.toFixed(2)) && /Close/.test(ST.brent) : /Close|Yahoo/.test(ST.brent)) && ST.brent.includes(day), `${name}: strip Brent states value, series and observation date (${ST.brent})`);
-    check(ST.brentInTape, `${name}: Brent leads Today's top strip of indicators`);
-    const brentGap = await page.evaluate(() => {
-      const button = document.querySelector('#tsBrent [data-kpi="brent"]');
-      const small = button?.querySelector('small:not(.sr-only)');
-      const before = small?.previousElementSibling;
-      if (!small || !before) return null;
-      const time = small.getBoundingClientRect(), quote = before.getBoundingClientRect();
-      return Math.max(time.top - quote.bottom, time.left - quote.right);
-    });
-    if (brentGap !== null) check(brentGap >= 2, `${name}: Brent's quote time is spaced from the price move (${brentGap}px)`);
-    check(ST.brentCount === 1 && ST.tape?.includes(settled.toFixed(2)), `${name}: Markets snapshots show the daily close alongside Today's delayed quote`);
+    check(ST.lights.length === 6 && ST.lights.every(l => l.text.startsWith(String(published[l.id])) && /[A-Za-z]{4,}/.test(l.text)), `${name}: each shows its published level and word (${ST.lights.map(l => l.text.slice(0, 40)).join(' | ')})`);
+    // Container rates moved to Markets, Shipping.
+    await page.goto(BASE + '#markets/chokepoints'); await page.locator('#freightRates tbody tr').first().waitFor();
+    const rates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/shipping.json'), 'utf8')).rates;
+    const moves = await page.locator('#freightRates tbody td:last-child').allTextContents();
+    check(moves.length === rates.length && moves.every((v, i) => parseFloat(v) === rates[i].changePct), name + ': freight moves match the published baseline');
     await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
     if (mobile) await page.locator('.card:has(> #ranges) .pf-btn').click();
     await page.locator('#ranges .row').first().waitFor();

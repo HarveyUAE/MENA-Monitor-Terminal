@@ -7,9 +7,6 @@ html.term #mainc#mainc :is(.card.pad, .card > .pad, .ex-sec) { padding-inline: v
 
 html.term #mainc#mainc#mainc [data-view="overview"] .card { border-color: var(--line); }
 
-/* Today: one 12px gap between every row and column of panels */
-html.term #mainc#mainc#mainc [data-view="overview"] > :is(.today-first, .pulse-grid, #todayEditorial, .glance-tabs, .glance-panel) { margin-block: 0; }
-
 /* Panel headers: 40px, or taller only when they hold a control */
 html.term #mainc#mainc#mainc#mainc :is(.today-section-head, .map-bar, .hub-studio-head, .card > .ch) {
   padding: var(--sp-1) var(--sp-3);

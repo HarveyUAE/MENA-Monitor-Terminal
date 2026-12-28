@@ -101,7 +101,6 @@ html.term[data-density="compact"] { --gap: 6px; }
 html.term :is(.workspace-head h1, .today-story h3, .rbody h2.ttl, .drawer h2.rt) {
   font-family: var(--font-head); font-weight: 600; letter-spacing: -.005em;
 }
-html.term .today-story-lead h3 { font-size: var(--fs-2xl); line-height: 1.2; }
 html.term[data-skin="terminal"] { --font-data: var(--font-mono); --radius: 0; --rule-strong: var(--amber); }
 
 html.term :is(.num, .clock b, .terminal-actions kbd, .meta time, .event-meta time, .price-meta time,
@@ -513,7 +512,6 @@ html.term :is(.view, .event-paper, dialog) button strong { font-size: var(--fs-m
 html.term :is(.view, .event-paper, dialog) a.t { line-height: var(--lh-snug); }
 html.term .kpi span.num { font-size: var(--fs-xl); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 html.term .view summary { font-weight: var(--fw-regular); line-height: var(--lh-snug); }
-html.term .today-stories .today-story.today-story-lead h3 a { line-height: inherit; }
 html.term :is(#watchMarket, .watch-tape) :is(button, span, small, b) { line-height: var(--lh-snug); }
 html.term :is(.ev-foot button, .actx, .actx *, .view .cprow p) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term .actx b { font-weight: var(--fw-bold); }

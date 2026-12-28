@@ -76,15 +76,15 @@
       const [name,channel,set]=routeInfo[id], point=snap?.chokepoints?.[id];
       const state=MenaCountryRisk.routeReading(snap,id);
       const observation=arr(flows?.rows).find(x=>x?.name===name);
-      const available=flows?.ok===true && Number.isInteger(observation?.current) && observation.current>=0 && parseDate(flows.through)<=Date.now();
+      const available=Number.isInteger(observation?.current) && observation.current>=0 && parseDate(flows?.through)<=Date.now() && Date.now()-parseDate(flows.through)<14*864e5;
       const diversion=id==="hormuz"?null:arr(arr(bypass?.groups).find(g=>g?.around==="Red Sea and Suez")?.routes)
         .find(r=>r?.name===(id==="suez"?"SUMED Pipeline":"Cape of Good Hope"));
       const sources=arr(point?.criteria).map(r=>link(r?.url,r?.t)).filter(Boolean);
       const stories=wireRows().filter(({it})=>routeTerms[id].test([it.title,...arr(it.entities)].join(" ")));
       return `<article class="ex-route" data-route="${id}">
-        <div class="ex-line"><b>${esc(name)}</b><strong>${state.value?esc(point.ladder):"Unavailable"}</strong></div>
+        <div class="ex-line"><b>${esc(name)}</b><strong data-ladder="${state.value?esc(point.ladder):""}">${state.value?esc(point.ladder):"Unavailable"}</strong></div>
         <div class="ex-note">${state.reason?esc(state.reason):"Reviewed"} · ${date(state.stamp)}</div>
-        <p>${available?`<b>${observation.current}</b> estimated transits · week to ${date(flows.through)}`:"Weekly transits unavailable"}</p>
+        <p>${available?`<b>${observation.current}</b> ships with signals on, week to ${date(flows.through)}${observation.usual>0?`, ${Math.round(observation.current/observation.usual*100)}% of ${esc(observation.usualYear)}`:""}${flows.ok===false?". The latest check of this source failed":""}`:"Weekly transits unavailable"}</p>
         <p>${esc(channel)}</p>
         <div class="ex-line"><a href="#scenarios?set=${set}">${set==="iran"?"Iran":"Red Sea"} scenarios →</a>
         ${state.value?`<button class="ex-chip" data-route-alert="choke:${id}" aria-label="Set alert for ${esc(name)}">Set alert</button>`:""}</div>

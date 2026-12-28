@@ -26,8 +26,8 @@ for (const [state, words] of [['has failed', 'could not be loaded right now'], [
   const scores = await page.locator('#gnScale').innerText();
   check(scores.includes(words), `desk.json ${state}: the risk levels say so (${scores.trim()})`);
   await openRest(page);
-  const today = await page.locator('#todayEditorial, #intelBoard').allInnerTexts();
-  check(today.length === 2 && today.every(text => state === 'has failed' ? text.includes(words) && !/Early/.test(text) : /Early/.test(text)), `desk.json ${state}: Today ${state === 'has failed' ? 'says so' : 'keeps its early texts'}`);
+  const today = await page.locator('#lwElse, #lwBrief').allInnerTexts();
+  check(today.length === 2 && today.every(text => state === 'has failed' ? text.includes(words) : !/No /.test(text)), `desk.json ${state}: Today ${state === 'has failed' ? 'says so' : 'claims nothing yet'}`);
   for (const view of ['overview', 'theatres', 'scorecards', 'scenarios', 'reports', 'brief', 'alerts', 'markets/chokepoints']) {
     await page.evaluate(v => { location.hash = v; }, view);
     await page.waitForTimeout(500);

@@ -2,7 +2,7 @@
 // Usage: node tests/today_smoke.mjs [baseUrl] [outDir]
 // Set SERVE_ROOT=<repo> to serve the files from disk through page routes at http://localhost:8765/ (no http server needed).
 // Exit code = number of failed checks.
-import {openPanel} from './lib/today_panels.mjs';
+import {openRest} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -23,8 +23,6 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
   });
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, ignoreHTTPSErrors: true });
-  // Lower panels start folded on a phone. These checks read their contents, so open them as a returning reader would.
-  await ctx.addInitScript(() => { try { localStorage.setItem('menaTodayOpen.v1', JSON.stringify(["#todayInsightsPulse","#todayImpl","#todayChokeFreight","#todayBreakevens",".pulse-impact","#todayRisk",".today-briefing"])); } catch { /* blank frame */ } });
     if (process.env.SERVE_ROOT) await ctx.route(url => url.origin !== new URL(BASE).origin, route => route.abort());
     else await ctx.route(/workers\.dev/, async r => {
       try {
@@ -48,24 +46,22 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       await page.clock.setFixedTime(new Date(+now + 15 * 60000));
     }
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
+    await page.locator('#gnChanges li[data-event-id] > a').first().waitFor({ state: 'attached' });
     await page.waitForFunction(() =>
       [...document.querySelectorAll('[data-desk][data-prov]')].every(el => /[0-9]/.test(el.dataset.asof || ''))
     );
     await page.locator('#gnMap svg.marks').waitFor();
     await page.screenshot({ path: OUT + `today-${name}.png` });
     // Mount points and fold
-    await openPanel(page, 'regional');
+    await openRest(page);
     await page.evaluate(() => scrollTo(0, 0));
     const T = await page.evaluate(() => {
       const top = selector => document.querySelector(selector)?.getBoundingClientRect().top ?? Infinity;
-      const links = [...document.querySelectorAll('#todayLead h3 a')];
       return {
-        mounts: ['footUpdated','todayChanges','todayLead','todayEvents','todayNext','todayWatchlist','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
-        newsTop: top('#gnChanges'), newsLinks: document.querySelectorAll('#gnChanges a[href^="#event/"]').length, leadTop: top('#todayLead h3'), mapTop: top('#gnMap'), moreTop: top('#todayLeadMore'), nextTop: top('#todayNext'),
-        stripTop: top('#todayStrip'),
-        left: document.querySelector('.today-briefing').getBoundingClientRect().left,
-        links: links.map(link => link.getAttribute('href')), ih: innerHeight,
+        mounts: ['footUpdated','todayChanges','todayEvents','todayNext','todayWatchlist','tvWallMount','exposureMount','watchBroadcastCard'].filter(id => !document.getElementById(id)),
+        newsTop: top('#gnChanges'), newsLinks: document.querySelectorAll('#gnChanges a[href^="#event/"]').length, mapTop: top('#gnMap'), nextTop: top('#todayNext'),
+        stripTop: top('#lwElse'),
+        ih: innerHeight,
         deskOpen: document.getElementById('todayDesk').open,
         period: document.getElementById('todayPeriod').textContent,
         unlabelled: document.querySelectorAll('[data-desk]:not([data-prov])').length,
@@ -78,25 +74,24 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       };
     });
     check(!T.mounts.length, `${name}: mount points present (${T.mounts.join(',') || 'all'})`);
-    check((mobile || T.newsTop < T.ih) && T.newsLinks > 0 && T.newsTop < T.leadTop, `${name}: the latest developments open the page before more reporting`);
-    check(T.links.length > 0 && T.links.length <= 3 && T.links.every(link => link.startsWith('#event/')), `${name}: up to three headlines link to internal briefings`);
+    check((mobile || T.newsTop < T.ih) && T.newsLinks > 0, `${name}: the latest developments open the page`);
     check(T.mapTop < T.ih && T.mapTop <= T.newsTop + 60, `${name}: the map opens the page above the fold`);
-    await openPanel(page, 'theatres');
-    check(await page.evaluate(() => document.querySelector('#todayStrip').getBoundingClientRect().top > document.querySelector('#gulfNow').getBoundingClientRect().bottom), `${name}: the situation precedes the theatre summary`);
+    await openRest(page);
+    check(await page.evaluate(() => document.querySelector('#lwElse').getBoundingClientRect().top > document.querySelector('#gulfNow').getBoundingClientRect().bottom), `${name}: the situation precedes the theatre summary`);
     check(!T.deskOpen && T.period === 'Last 24 hours', `${name}: first visit opens the briefing with desk panels collapsed`);
-    check(T.unlabelled === 0 && T.desk > 8, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
+    check(T.unlabelled === 0 && T.desk > 4, `${name}: every [data-desk] panel is stamped (${T.desk} panels, ${T.unlabelled} unlabelled)`);
     check(T.noDate === 0, `${name}: every desk panel carries an as-of date attribute`);
     check(T.tabs === 'overview,wires,scenarios,markets', `${name}: direct primary routes (${T.tabs})`);
     check(T.stale === 'dated' && T.fresh === 'fresh', `${name}: MenaProv.stale thresholds`);
     check(T.sw <= T.iw + 1, `${name}: no horizontal page scroll (${T.sw}/${T.iw})`);
-    await openPanel(page, 'regional');
-    const headline = page.locator('#todayLead h3 a').first(), headlineHref = await headline.getAttribute('href');
+    await openRest(page);
+    const headline = page.locator('#gnChanges li[data-event-id] > a').first(), headlineHref = await headline.getAttribute('href');
     await headline.click();
     await page.locator('.rd-scorecard').first().waitFor();
     await page.locator("#rdTlH").waitFor();
     await page.locator('#storyReaderClose').click();
     // By link, not by node: a data refresh can repaint the list between finding the link and comparing it.
-    check(await page.evaluate(href => document.activeElement.matches('#todayLead h3 a') && document.activeElement.getAttribute('href') === href, headlineHref), `${name}: Back to Today restores headline focus`);
+    check(await page.evaluate(href => document.activeElement.matches('#gnChanges li > a') && document.activeElement.getAttribute('href') === href, headlineHref), `${name}: Back to Today restores headline focus`);
     await page.evaluate(() => { location.hash = '#map'; });
     await page.locator('#mapPresetSel').waitFor();
     if (process.env.SERVE_ROOT) {
@@ -194,18 +189,16 @@ const VIEWS = ['overview','map','following','situation','alerts','scenarios','sc
       const t = new Date().toISOString();
       const excerpt = 'Naval forces say the Strait of Hormuz is free of mines.';
       const items = [
-        {eventKey:'live-blog', title:'Hezbollah calls for protests before Lebanon cabinet meeting', summary:excerpt,
-          url:'https://example.org/region-war-live-updates-december-10', theatre:'lebanon', t},
+        {eventKey:'live-blog', title:'Iran calls emergency cabinet meeting after refinery fire', summary:excerpt,
+          url:'https://example.org/region-war-live-updates-december-10', theatre:'iran', t},
         {eventKey:'direct', title:'Hospitals reopen in Sudan after months of repairs', summary:'Doctors returned to two rebuilt hospitals in Sudan.',
           url:'https://example.org/sudan-hospitals-reopen', theatre:'sudan', t},
       ];
-      const events = items.map(report => ({key:report.eventKey, title:report.title, theatre:report.theatre, last:t, items:[report.url]}));
+      const events = items.map(report => ({key:report.eventKey, eventId:"x-"+report.eventKey, title:report.title, theatre:report.theatre, first:t, last:t, severity:3, items:[report.url]}));
       document.dispatchEvent(new CustomEvent('mena:feed-updated', {detail:{events, items}}));
     });
-    await openPanel(page, 'regional');
-    await page.locator('#todayLead h3').getByText('Hezbollah calls for protests before Lebanon cabinet meeting').waitFor();
-    check(await page.locator('#todayLead li:first-child .today-context').count() === 0, `${name}: a live-blog excerpt about a different event is omitted`);
-    check(await page.locator('#todayLead li:not(:first-child) .today-context').count() === 0, `${name}: unapproved feed text stays headline-only even for a plausible direct report`);
+    await page.locator('#gnChanges').getByText('Iran calls emergency cabinet meeting after refinery fire').waitFor();
+    check(!/free of mines/.test(await page.locator('#gnChanges').innerText()), `${name}: an excerpt about a different event is omitted`);
     check(errors.length === 0, `${name}: no page errors ${errors.slice(0, 3).join(' | ')}`);
     await ctx.close();
   }

@@ -1,4 +1,4 @@
-/* Today: the Gulf situation (map, scores, scenarios, developments), then everything else closed under More on today. Loaded last. */
+/* Today: the Gulf situation (map, scores, scenarios, developments), then the panels that add to it. Loaded last. */
 html.term #mainc#mainc [data-view="overview"] { display: block; background: none; }
 html.term #mainc#mainc [data-view="overview"][hidden] { display: none; }
 
@@ -11,34 +11,14 @@ html.term #mainc#mainc [data-view="overview"][hidden] { display: none; }
 html.term #mainc#mainc#mainc .tl-tv > .card { display: block; inline-size: auto; block-size: auto; margin: 0; padding: 0 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
 html.term #mainc#mainc#mainc .tl-tv .ch { display: flex; align-items: center; min-block-size: 44px; padding: 0 88px 0 12px; border: 0; background: none; }
 html.term #mainc#mainc#mainc .tl-tv .ch h2 { overflow: hidden; font: 600 var(--fs-md)/1.2 var(--font-reading); text-overflow: ellipsis; white-space: nowrap; }
-html.term #mainc#mainc#mainc .tl-tv :is(.tv-scope, .ch .more, .tv-lead, .tv-heads, .tv-persp, .tv-controls, .tv-credit > :not(.tv-own)) { display: none; }
+html.term #mainc#mainc#mainc .tl-tv :is(.tv-scope, .tv-lead, .tv-heads, .tv-persp, .tv-controls, .tv-credit > :not(.tv-own)) { display: none; }
 html.term #mainc#mainc#mainc .tl-tv .tv-credit { display: flex; padding: 0 12px; }
 html.term #mainc#mainc#mainc .tl-tv .tv-stage { border: 0; border-radius: 0; }
 html.term #mainc#mainc#mainc .tl-tv .tv-body { display: grid; gap: 8px; padding: 0; }
 html.term #mainc#mainc#mainc .tl-tv .tv-quick { display: flex; gap: 4px; padding: 0 8px; }
 html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { flex: 1; min-inline-size: 0; min-block-size: 32px; padding: 0 4px; }
 #mapTvClose { position: absolute; z-index: 1; inset: 6px 8px auto auto; min-block-size: 32px; }
-
-
-
-/* The rest, closed until asked for */
-html.term #mainc#mainc#mainc .tl-rest { margin: 32px 0 24px; padding: 0; border-block: 1px solid var(--line); }
-.tl-rest > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-block-size: 56px; padding: 8px 0; cursor: pointer; list-style: none; color: var(--mute); font-size: var(--fs-md); }
-.tl-rest > summary::-webkit-details-marker { display: none; }
-.tl-rest > summary h2 { margin: 0; font: 600 var(--fs-xl)/var(--lh-tight) var(--font-reading); color: var(--ink); }
-.tl-rest > summary::after { content: ""; inline-size: 8px; block-size: 8px; margin-inline: auto 8px; border: solid var(--data); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.tl-rest[open] > summary::after { transform: rotate(-135deg); }
-.tl-rest > summary:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
-.tl-rest-body { display: grid; gap: 12px; padding-block: 0 16px; }
-html.term #mainc#mainc#mainc .tl-rest-body > * { margin-block: 0; }
-.tl-rest-body > * { min-inline-size: 0; }
-/* What changed has the row to itself: every change shows in full, with no scrolling box. */
-html.term[data-density] #mainc#mainc#mainc #todayFirst#todayFirst { display: block; block-size: auto; min-height: 0; margin: 0; }
-html.term[data-density] #mainc#mainc#mainc #todayFirst#todayFirst > .card { display: block; block-size: auto; min-block-size: 0; overflow: visible; }
-html.term #mainc#mainc#mainc #todayFirst#todayFirst .today-changes-lead .today-mount { block-size: auto; max-block-size: none; overflow: visible; }
-html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: block; margin: 0; }
-
-/* The theatre panel takes a third of the page: the two lists stack beside it. */
+html.term #mainc#mainc#mainc .tl-tv .ch .more { position: absolute; z-index: 1; inset: auto 12px 6px auto; min-block-size: 24px; line-height: 24px; }
 
 @media (max-width: 839px) {
   /* A phone has no spare corner: the key, the button and the player follow the map. */
@@ -46,16 +26,7 @@ html.term #mainc#mainc#mainc .tl-rest-body .pulse-grid.pulse-grid { display: blo
   .tl-live { justify-content: center; } .tl-tv { inline-size: auto; max-inline-size: 480px; }
   #mapTvClose { min-block-size: 40px; inset-block-start: 2px; }
   html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { min-block-size: 44px; }
-  .tl-rest > summary { grid-template-columns: minmax(0, 1fr) auto; }
-  .tl-rest > summary > span { grid-area: 2 / 1; } .tl-rest > summary::after { grid-area: 1 / 2 / span 2; }
 }
-/* A marker's pop-up has the map to itself. */
-
-/* Monitor layout: the map, with panels beside it. */   
-/* latest */   
-/* brief */ 
-/* scenarios */   
-/* risk */   
 
 /* ---------- The Gulf situation: an interactive map, one score a country, the scenarios and the news behind them ---------- */
 html.term #mainc#mainc .gn { display: grid; gap: 8px; padding: 8px 0; font: 400 var(--fs-sm)/1.35 var(--font-reading); color: var(--ink); }
@@ -187,7 +158,7 @@ html.term #mainc#mainc#mainc #todayMkt .mk-move { position: static; padding-inli
 .mk-bar { display: inline-block; position: relative; inline-size: calc(100% - 88px); block-size: 10px; margin-inline-end: 8px; vertical-align: middle; background: linear-gradient(to right, transparent calc(50% - .5px), var(--mute) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
 .mk-bar::after { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 50%; inline-size: var(--move); background: var(--good); }
 .mk-bar[data-side="loss"]::after { inset-inline: auto 50%; background: var(--bad); }
-html.term #mainc#mainc#mainc .mk-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--mute); }
+html.term #mainc#mainc#mainc .gn .mk-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--mute); }
 html.term #mainc#mainc#mainc #todayMkt #todayMktNote { display: inline; } html.term #mainc#mainc#mainc #todayMkt [hidden] { display: none; }
 @media (max-width: 1199px) { html.term #mainc#mainc#mainc .mk-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 599px) {
@@ -213,16 +184,10 @@ html.term #mainc#mainc#mainc .market-rows td:nth-child(2):not([colspan]) { color
 }
 .futures-war [data-direction="up"] { color: var(--good); } .futures-war [data-direction="down"] { color: var(--bad); }
 /* Theatre risk: all theatres in view, worst first. */
-@media (min-width: 1200px) { html.term #mainc#mainc#mainc #todayStrip #tsLights { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { display: block; align-self: center; padding: 4px 8px; color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); }
-@media (min-width: 600px) and (max-width: 1199px) { html.term #mainc#mainc#mainc #todayStrip #tsLights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 599px) { html.term #mainc#mainc#mainc #todayStrip #tsLights .ts-key { grid-column: 1 / -1; } }
 
 /* Risk level: one scale, five steps */
 .gn-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; } .gn-steps i { block-size: 4px; border-radius: 2px; background: var(--line); }
 html.term #mainc#mainc .gn .gn-bars b span { font: 400 var(--fs-sm)/1 var(--font-reading); color: var(--mute); } html.term #mainc#mainc .gn .gn-bars button { align-content: start; } .gn-big > .gn-level { display: grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 8px; } .gn-level[hidden] { display: none; }
-@media (min-width: 1200px) { html.term #mainc#mainc#mainc #todayStrip #tsLights [data-dive] { grid-template-rows: auto auto auto; } }
-html.term #mainc#mainc#mainc #todayStrip #tsLights [data-dive] small { white-space: normal; }
 html.term #mainc#mainc#mainc .gn .gn-beyond { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--fs-sm); } html.term #mainc#mainc#mainc .gn .gn-beyond:empty { display: none; }
 html.term #mainc#mainc .gn .gn-beyond a { display: inline-flex; align-items: center; gap: 6px; min-block-size: 24px; color: var(--ink); } .gn-beyond b { min-inline-size: 18px; padding: 2px 4px; border-radius: 4px; text-align: center; font: 600 var(--fs-xs)/1.2 var(--font-reading); }
 html.term #mainc#mainc .gn .gn-days button { flex-direction: column; align-items: center; justify-content: end; padding-block-end: 4px; } html.term #mainc#mainc .gn .gn-days b { font: 400 var(--fs-xs)/1.2 var(--font-reading); font-variant-numeric: tabular-nums; } .gn-says { color: var(--mute); }
@@ -232,3 +197,53 @@ html.term #mainc#mainc .gn h2 a { display: inline-flex; align-items: center; min
 @media (pointer: coarse) { html.term #mainc#mainc .gn :is(h2 a, .gn-beyond a) { min-block-size: 44px; } html.term #mainc#mainc .gn #gnChanges li > a { display: block; min-block-size: 44px; } }
 @media (max-width: 1199px) { html.term #mainc#mainc#mainc .gn #gnFlow { justify-content: start; } }
 #gnChanges:not(:focus-within) li.is-cut { opacity: 0; pointer-events: none; }   /* never half a story: its trust label is on its last line */
+/* Under the first screen: the same panels, two to a row. */
+html.term #mainc#mainc#mainc .gn-lower { grid-template: none; grid-template-columns: minmax(0, 1fr); align-items: stretch; margin: 0 0 16px; padding: 0; }
+.gn-lower > .gn-p { display: flex; flex-direction: column; min-inline-size: 0; } .gn-lower .lw-b { flex: 1; min-inline-size: 0; }
+html.term #mainc#mainc .gn-lower h2 { min-inline-size: 0; } .gn-lower h2 > small { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mute); font-size: var(--fs-sm); } .gn-lower h2 > a { flex: none; }
+html.term #mainc#mainc#mainc .lw-head { display: flex; align-items: center; min-block-size: 32px; padding: 0 12px 0 0; border-bottom: 1px solid var(--line); background: none; } html.term #mainc#mainc#mainc .gn .lw-head h2 { flex: 1; border: 0; } .lw-head > details { position: relative; }
+.gn-lower ul { margin: 0; padding: 0; list-style: none; } .gn-lower .empty { margin: 0; padding: 12px; color: var(--mute); }
+.lw-rows li + li { border-top: 1px solid var(--line); }
+html.term #mainc#mainc .gn .lw-rows a { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 2px 8px; padding: 8px 12px; } html.term #mainc#mainc .gn .lw-rows a:hover { background: var(--panel2); text-decoration: none; }
+.lw-rows strong { font: 600 var(--fs-md)/1.35 var(--font-reading); } .lw-rows :is(small, time) { justify-self: end; color: var(--mute); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; } .lw-line { grid-column: 1 / -1; color: var(--mute); }
+html.term #mainc#mainc .gn #lwElse a { grid-template-columns: 24px auto auto 1fr; } #lwElse .lw-line { grid-column: 2 / -1; } .lw-lv { padding: 2px 0; border-radius: 4px; text-align: center; font: 600 var(--fs-sm)/1.2 var(--font-reading); } .lw-word { color: var(--mute); }
+html.term #mainc#mainc .gn #lwSanctions a { grid-template-columns: 1fr auto; }
+html.term #mainc#mainc#mainc .gn .lw-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--fs-sm); }
+html.term #mainc#mainc#mainc .gn .lw-rules { margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+html.term #mainc#mainc .gn .lw-lead { display: block; padding: 12px; font: 600 var(--fs-lg)/1.35 var(--font-reading); } .lw-brief li { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: var(--fs-md); } .lw-brief .conf { flex: none; }
+/* What changed: the item, its move from and to, and when. */
+html.term #mainc#mainc#mainc #todayChanges { min-block-size: 0; border: 0; background: none; } html.term #mainc#mainc#mainc #todayChanges .chg-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 84px; align-items: baseline; gap: 2px 12px; margin: 0; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); }
+html.term #mainc#mainc#mainc #todayChanges .chg-row > * { grid-column: auto; grid-row: auto; } html.term #mainc#mainc#mainc #todayChanges .chg-row > :is(.chg-type, .chg-meta) { display: none; }
+html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-title { display: block; overflow: visible; grid-area: 1 / 1; font: 500 var(--fs-md)/1.35 var(--font-reading); } html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-when { grid-area: 1 / 3; justify-self: end; color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); }
+html.term #mainc#mainc#mainc #todayChanges .chg-row > :is(.chg-delta, .chg-sev) { display: block; grid-area: 1 / 2; inline-size: auto; padding: 0; background: none; font: 600 var(--fs-md)/1.35 var(--font-reading); } html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-sev { color: var(--mute); font: 400 var(--fs-sm)/1.35 var(--font-reading); } html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-sev:has(~ .chg-delta) { display: none; }
+html.term #mainc#mainc#mainc #todayChanges .chg-vals { display: inline-flex; gap: 4px; } html.term #mainc#mainc#mainc #todayChanges :is(.chg-note, .chg-empty) { margin: 0; padding: 12px; } html.term #mainc#mainc#mainc #todayChanges .chg-more { margin: 8px 12px; border: 1px solid var(--line); font: 500 var(--fs-sm)/1.2 var(--font-reading); } html.term #mainc#mainc#mainc #todayChanges .chg-row { min-block-size: 0; }
+html.term #mainc#mainc#mainc #todayNext .tn-list li { padding: 8px 12px; } html.term #mainc#mainc#mainc #todayNext .today-trigger { margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); }
+html.term #mainc#mainc#mainc .gn-lower .gulf-hours { display: flex; margin: 0; padding: 8px 12px 0; color: var(--mute); font-size: var(--fs-sm); }
+#todayWatchCard { grid-column: 1 / -1; }
+@media (min-width: 1024px) {
+  html.term #mainc#mainc#mainc .gn-lower { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; }
+  html.term #mainc#mainc#mainc .gn-lower > [data-lower="prices"] { grid-row: span 2; align-self: start; } #todayBrief { grid-column: 1 / -1; }   /* two short lists beside the long table */
+}
+@media (min-width: 600px) { .gn-lower .lw-shut { display: none; } }
+/* With a theatre open beside the page there is room for one column. */
+html.term.theatre-open #mainc#mainc#mainc .gn-lower { grid-template-columns: minmax(0, 1fr); } html.term.theatre-open .gn-lower > .gn-p { grid-area: auto; }
+html.term #mainc#mainc#mainc .gn-lower .today-idx :is(td, td *) { white-space: nowrap; overflow-wrap: normal; } html.term #mainc#mainc#mainc .gn-lower .today-idx .mk-narrow { white-space: normal; } .mk-narrow .age-badge { white-space: nowrap; }
+@container (min-width: 480px) and (max-width: 719.9px) { #todayMkt .mk-bar { display: none; } html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 15%; } html.term #mainc#mainc#mainc #todayMkt :is(th, td):not(:first-child, :last-child) { padding-inline: 4px; } }   /* a narrow table keeps the numbers and drops the bars */ html.term #mainc#mainc#mainc #todayMkt :is(th, td):first-child { padding-inline-start: 12px; } html.term #mainc#mainc#mainc #todayMkt :is(th, td):last-child { padding-inline-end: 12px; } html.term #mainc#mainc#mainc#mainc .gn-lower thead th { letter-spacing: 0; text-transform: none; }
+.gn-lower h2 > small b { font-weight: inherit; }
+@media (max-width: 599px) { html.term #mainc#mainc#mainc #todayChanges .chg-row { grid-template-columns: minmax(0, 1fr) auto; } html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-title { grid-area: 1 / 1 / span 2; } html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-when { grid-area: 2 / 2; } }
+html.term #mainc#mainc#mainc .gn-lower .mk-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } @media (max-width: 599px) { html.term #mainc#mainc#mainc .gn-lower .mk-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html.term #mainc#mainc#mainc .gn-lower .today-idx { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-sm); } html.term #mainc#mainc#mainc .gn-lower .today-idx :is(th, td) { padding: 6px 12px; font-size: var(--fs-sm); } html.term #mainc#mainc#mainc .gn-lower .today-idx thead th { background: none; letter-spacing: 0; text-transform: none; color: var(--mute); }
+.tn-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 8px; } .tn-list li + li { border-top: 1px solid var(--line); } .tn-list time { color: var(--mute); font-size: var(--fs-sm); line-height: 1.6; } .tn-list small { grid-column: 2; color: var(--mute); } .tn-list .tn-t { font-size: var(--fs-md); } .tn-list .tn-ctx { font-size: var(--fs-sm); }
+.gn-lower .wl-alerts { display: none; }
+html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-starters, .chg-note, .chg-empty) { margin: 0; padding: 8px 12px; } html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-list, .wl-hits) { margin: 0; } html.term #mainc#mainc#mainc .gn-lower #todayWatchlist > .wl-list { padding: 0 12px 8px; } html.term #mainc#mainc#mainc .gn-lower .wl-hit { padding: 8px 12px; border-top: 1px solid var(--line); }
+@media (pointer: coarse) { html.term #mainc#mainc#mainc #todayNext .tn-t a { display: block; padding-block: 12px 4px; } html.term #mainc#mainc#mainc #todayNext .tn-list li { padding-block: 0 8px; } html.term #mainc#mainc#mainc #todayNext .tn-list time { padding-block-start: 12px; } #todayNext .tn-ctx { display: block; } #todayNext .tn-ctx i { display: none; } html.term #mainc#mainc#mainc .tl-tv .ch .more { min-block-size: 44px; line-height: 44px; } }   /* breached rules have their own line in What changed */
+@media (max-width: 599px) {   /* a closed panel shows its title and one figure; the link comes with the content */
+  html.term #mainc#mainc#mainc .gn-lower [data-pf="closed"] h2 > a, html.term #mainc#mainc#mainc .gn-lower [data-pf="closed"] .lw-head > details { display: none; }
+  .gn-lower [data-pf] h2 > small span, .gn-lower [data-pf="open"] .lw-shut, html.term #mainc#mainc#mainc #todayMkt[data-pf="closed"] #todayMktNote { display: none; } #lwChanges #lwChgKey span { display: none; } html.term #mainc#mainc#mainc#mainc .gn-lower #todayMkt :is(th, td):nth-child(4) { padding-inline-end: 12px; } .gn-lower [data-pf="open"] :is(#lwElseKey, #lwSancKey) { display: none; }
+  html.term #mainc#mainc#mainc .gn-lower h2 { white-space: nowrap; } html.term #mainc#mainc#mainc .gn-lower h2 > small { margin-inline-start: auto; }
+  html.term #mainc#mainc .gn #lwElse a { grid-template-columns: 24px minmax(0, 1fr) auto; } #lwElse .lw-word { grid-area: 1 / 3; } #lwElse small { grid-column: 2 / -1; justify-self: start; }
+  .lw-brief li { flex-direction: column; gap: 6px; }
+}
+html.term #mainc [data-ladder="Open"] { color: var(--good); } html.term #mainc [data-ladder="Conditional"] { color: var(--amber); } html.term #mainc :is([data-ladder="Restricted"], [data-ladder="Closed"]) { color: var(--bad); }
+.tn-ctx i { font-style: normal; }
+html.term #mainc#mainc#mainc .gn .lw-by { padding: 0 12px 8px; color: var(--mute); } @media (min-width: 600px) { html.term #mainc#mainc#mainc .gn .lw-by { display: none; } }   /* a phone's heading has no room to say who wrote it */

@@ -32,9 +32,6 @@ async function open(vp, mobile, hash = '') {
 /* ---- desktop ---- */
 {
   const { ctx, page, errors } = await open({ width: 1440, height: 900 }, false);
-  const chip = await page.locator('#threatChip').evaluate(e => ({ hidden: e.hidden, text: e.textContent, title: e.title, stale:e.dataset.stale }));
-  const suffix=chip.stale==="dated"?" · stale":chip.stale==="unknown"?" · date unavailable":"";
-  check(!chip.hidden && new RegExp("^Highest risk [1-5]/5"+suffix+"$").test(chip.text) && /Highest theatre level/.test(chip.title), `desktop: peak chip (${chip.text})`);
   const cov = await page.locator('#footCoverage').evaluate(e => ({ hidden: e.hidden, text: e.textContent, state: e.dataset.state }));
   check(!cov.hidden && /^News coverage: (full|partial|limited) · \d+ of \d+ feeds usable/.test(cov.text), `desktop: footer coverage line (${cov.text})`);
   const upd = await page.evaluate(() => document.getElementById('footUpdated').textContent);
@@ -98,8 +95,8 @@ async function open(vp, mobile, hash = '') {
     return { shown: !!n && getComputedStyle(n).display !== 'none', items: n ? n.querySelectorAll('[data-mn]').length : 0 };
   });
   check(nav.shown && nav.items === 6, 'phone: quick-navigation bar shows six items');
-  const hidden = await page.evaluate(() => ['openViews', 'threatChip'].every(id => getComputedStyle(document.getElementById(id)).display === 'none'));
-  check(hidden, 'phone: Views and the peak chip are hidden to keep the header clear');
+  const hidden = await page.evaluate(() => ['openViews'].every(id => getComputedStyle(document.getElementById(id)).display === 'none'));
+  check(hidden, 'phone: Views is hidden to keep the header clear');
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no horizontal overflow');
   await page.click('#mobileNav [data-mn="map"]');
   await page.waitForFunction(() => location.hash==="#map" && document.querySelector('#mobileNav .on')?.dataset.mn === 'map', null, { timeout: 5000 }).catch(() => {});

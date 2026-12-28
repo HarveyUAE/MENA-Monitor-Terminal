@@ -572,8 +572,6 @@ html.term .desk-dialog h3.kd-g { font: 600 var(--fs-xs)/var(--lh-snug) var(--fon
 /* Focus mode: Today reduced to the map and the Gulf in 60 seconds */
 html[data-focus] [data-view="overview"] > :not(.today-first):not(.risk-clock),
 html[data-focus] .terminal-foot { display: none !important; }
-html[data-focus] [data-view="overview"] .today-first { margin-block-start: 8px; }
-html[data-focus] [data-view="overview"] .today-first > .today-changes-lead { display: none !important; }
 
 .cmd-tools{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #cmdCount{color:var(--mute);font-size:var(--fs-sm)}

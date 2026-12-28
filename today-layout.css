@@ -4,59 +4,14 @@
 /* Market strip: Brent, the indicator tiles and the futures tiles read as one row of equal tiles. */
 html.term #regionalTape :is(#tsBrent, .hub-tape-link) { scroll-snap-align: start; }
 html.term #regionalTape { overflow-anchor: none; }
-#mainc [data-view="overview"] #regionalTape :is(.ts-k, .hub-tape-link > span) {
-  color: var(--mute); font: 500 12px/1.35 var(--font-reading); letter-spacing: 0; text-transform: none;
-}
 html.term #mainc #regionalTape #tsBrent { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 12px; border-right: 1px solid var(--line); }
 html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline: 12px; }
-html.term #regionalTape .ts-future {
-  display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 2px 8px;
-  color: var(--ink); text-decoration: none;
-}
-html.term #regionalTape .ts-future:hover b { text-decoration: underline; }
-html.term #regionalTape .ts-future .ts-k { grid-column: 1 / -1; }
-html.term #regionalTape .ts-future b { margin: 0; font: 600 16px/1.2 var(--font-data); color: var(--ink); }
-html.term #regionalTape .ts-future small { grid-column: 1 / -1; color: var(--mute); }
-html.term #regionalTape .ts-spot { all: unset; cursor: pointer; color: var(--mute); font: 400 11px/1.35 var(--font-reading); }
-html.term #regionalTape .ts-spot:hover { color: var(--data); text-decoration: underline; }
-html.term #regionalTape .ts-spot:focus-visible { outline: 2px solid var(--data); outline-offset: 2px; }
-html.term #regionalTape .hub-tape-link { padding: 6px 12px; }
-html.term #regionalTape .hub-tape-link > b { margin: 0; font: 600 16px/1.2 var(--font-data); color: var(--ink); }
-html.term #regionalTape .ts-move[data-move="up"] { color: light-dark(#00694d, var(--good)); }
-html.term #regionalTape .ts-move:is([data-move="dn"], [data-move="down"]) { color: light-dark(#a4332b, var(--bad)); }
 
 /* Gulf headlines: the lead story keeps its summary; the rows after it are compact so about eight fit beside the map. */
 
 /* Theatre intelligence: picture, one-line position, levels and strait status, then the latest reports.
    Both cards use the same rows, so they stay the same height. */
-.intel-board h2 { font-size: 14px; }
-html.term .intel-board .intel-card { overflow: hidden; }
-.intel-card .intel-links { display: flex; gap: 12px; margin-inline-start: auto; }
-.intel-card header a { display: inline-flex; align-items: center; min-block-size: 24px; }
-html.term .intel-card header { padding-block: 4px; }
-html.term .intel-card .intel-body {
-  display: grid; grid-template: "photo line line" auto "photo facts news" 1fr / 124px 168px minmax(0, 1fr);
-  gap: 6px 12px; align-items: stretch; padding: 0 8px 8px 0;
-}
-html.term .intel-card .sea-photo {
-  grid-area: photo; inline-size: auto; aspect-ratio: auto; border-radius: 0; margin-block-end: -8px;
-  background-size: auto 100%; background-position: 4% center;
-}
-html.term [data-corridor="redsea"] .sea-photo { background-position: 90% center; }
-.intel-card .intel-line {
-  grid-area: line; margin: 8px 0 0; color: var(--mute); font: 400 14px/1.35 var(--font-reading); min-block-size: 2.8em;
-  max-inline-size: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-html.term .intel-card .intel-levels { grid-area: facts; list-style: none; margin: 0; padding: 0; gap: 0; justify-content: start; }
-html.term .intel-card .intel-levels li { padding: 0; margin: 0; border: 0; min-block-size: 0; }
-html.term .intel-card .intel-levels li + li { border-top: 1px solid var(--line); }
-html.term #mainc #intelBoard .intel-levels a { min-block-size: 25px; font-size: 14px; color: var(--mute); white-space: nowrap; }
-html.term #mainc #intelBoard .intel-levels a b { color: var(--ink); font: 600 14px/1.35 var(--font-reading); }
-html.term #mainc #intelBoard .intel-levels a b.num { font-family: var(--font-data); }
 .intel-levels .badge { white-space: nowrap; }
-html.term .intel-card .intel-headlines { grid-area: news; gap: 0; padding-left: 12px; }
-html.term #mainc #intelBoard .intel-headlines a { flex: 1 1 auto; min-block-size: 37px; padding: 2px 0; }
-html.term #mainc #intelBoard .intel-headlines a { font-size: 14px; line-height: 1.35; }
 .intel-headlines a span { flex: 1 1 0; min-inline-size: 0; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 .intel-headlines time { flex: none; min-inline-size: 3ch; text-align: end; }
 
@@ -66,104 +21,20 @@ html.term #mainc #intelBoard .intel-headlines a { font-size: 14px; line-height: 
 html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-utility, .pulse-grid, .regional-roundup, #todayStrip, #intelBoard) { margin-block: 0; }
 
 @media (max-width: 839px) {
-  /* Phone: one scroll for the page. Panels grow to their content instead of scrolling inside it. */
-  html.term #mainc #todayFirst .today-changes-lead .today-mount { max-block-size: none !important; overflow: visible !important; }
   /* Keep the footer links above the bottom bar. */
   html.term.has-mnav .terminal-foot { padding-block-end: calc(var(--mobile-nav-height, 52px) + env(safe-area-inset-bottom, 0px) + 12px); }
   /* Thumb-sized Map buttons on compact rows, clear of the headline below them. */
 }
 
-/* Country risk rows are buttons: give each a 24px target (WCAG 2.5.8). */
-html.term #mainc .today-utility #rankMini .rrow { min-block-size: 24px; min-height: 24px; }
-
-/* Theatre risk levels: one row of tiles; the other theatres and the deep dive share the line under it. */
-html.term #todayStrip.hub-dive-studio { display: grid; grid-template-columns: auto minmax(0, 1fr); }
-html.term #todayStrip > * { grid-column: 1 / -1; min-inline-size: 0; }
-html.term #todayStrip #tsLights { padding-block: 6px; border-bottom: 1px solid var(--line); }
-html.term #todayStrip > #dossierFold[open] { grid-column: 1 / -1; }
-html.term #todayStrip #tsLights [data-dive] { min-height: 58px; padding: 4px 8px; align-content: start; }
-html.term #todayStrip > #dossierFold { grid-column: 2; }
-#dossierFold > summary { padding-block: 6px; }
-
-/* The brief's opening runs to four lines here; Read the brief has the rest. */
-.today-aibrief .tab-bl-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; padding-block: 0; margin-block: 6px; }
-/* The key already gives each theatre's level and count. */
-.today-aibrief .tab-side .bt-h .mute { display: none; }
-
 @media (min-width: 1024px) {
-  /* The three-column first row sets its own height; the older reserve left a gap under it. */
-  html.term:not([data-focus]) #todayFirst.three-columns { min-height: 0; }
-  html.term #todayStrip #tsLights [data-dive] { grid-template: "name spark level" auto "steps steps steps" auto "move move move" 14px / minmax(0, 1fr) 62px auto; }
-  html.term #todayStrip #tsLights [data-dive] .th-att-spark { grid-area: spark; margin: 0; align-self: center; }
-  html.term #todayStrip #tsLights [data-dive] .risk-steps { grid-area: steps; }
-  html.term #todayStrip #tsLights [data-dive] small { grid-area: move; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  html.term #todayStrip #tsLights [data-dive] > b { grid-area: level; }
-  /* Brief and risk notes side by side at one height. A full brief fills its side, so the desk pulse is a strip under both;
-     a short wire brief leaves room, so the pulse sits under it. */
-  .hub-exec-row > .hub-brief-col { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; }
-  .hub-exec-row #todayBrief { flex: 1; }
-  .hub-exec-row:has(#todayBrief[hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .hub-pulse { padding-block: 6px; }
-  .hub-exec-row:is(:has(#todayBrief[hidden]), :has(#todayBrief .kj)) {
-    > .hub-brief-col { display: contents; }
-    > #todayImpl { order: 1; }
-    #todayInsightsPulse { order: 2; grid-column: 1 / -1; }
-    .hub-pulse-grid { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
-    .hub-pulse-card { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; align-items: baseline; }
-    .hub-pulse-h { grid-column: 2 / -1; margin: 0; }
-    .hub-pulse-b { grid-column: 2; }
-    .hub-pulse-w { grid-column: 3; }
-  }
-  .today-aibrief .tab-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px 20px; padding-block: 8px; }
-  .today-aibrief .tab-lead .kj { gap: 4px; }
-  .today-aibrief .tab-lead .kj li { display: block; }
-  .today-aibrief .tab-lead .kj .conf { display: inline-flex; margin-inline-end: 8px; }
-  .today-aibrief .bt-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
-  .today-aibrief .bt-key a { white-space: nowrap; }
-  html.term #mainc .today-aibrief :is(.kj li, .tab-watch li), html.term #mainc .hub-exec-row .op-note-body { font-size: 14px; line-height: 1.35; }
-  html.term .today-impl > .assessment-date { padding-block: 4px; }
-  html.term #mainc .hub-pulse-card p { font-size: 14px; line-height: 1.35; }
-  .today-aibrief .tab-side .bt { margin: 0 0 8px; }
-  html.term .hub-exec-row #soWhat { padding-block: 0 6px; }
-  html.term .hub-exec-row #soWhat li { padding-block: 6px; }
 
   /* Chokepoints: one line per strait. */
-  .hub-geo-grid .ladder-mini { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 8px; }
-  .hub-geo-grid .ladder-mini a { grid-template-columns: 100px 80px minmax(0, 1fr); gap: 8px; align-items: center; min-block-size: 25px; padding: 0; }
-  .hub-geo-grid .hub-pw { padding-block: 6px; }
-  .hub-geo-grid .hub-pw-cell { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 8px; padding-block: 4px; }
-  .hub-geo-grid .hub-pw-name { grid-column: 1 / -1; }
   #freightRates tbody :is(th, td) { padding-block: 4px; font-size: 14px; }
-  .hub-geo-grid .hub-be-wrap { padding-block: 4px 8px; gap: 2px; }
-  .hub-geo-grid .hub-be-wrap { flex: 1; grid-template-rows: auto 1fr; }
-  .hub-geo-grid .hub-be-bars { gap: 2px; align-content: space-between; }
-
-  /* Scenario impacts beside the roundup. */
-  .today-outlook { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 6px; align-items: stretch; }
-  .today-outlook:has(#todayImpact[open]) { grid-template-columns: minmax(0, 1fr); }
-  html.term .today-outlook > .regional-roundup { margin: 0; }
-  .today-outlook .today-briefing { block-size: 100%; }
   /* Show whole rows, not a clipped third entry. */
   html.term #mainc .today-utility :is(#todayNext, #todayWatchlist) { max-height: 250px; }
 }
 
 /* Theatre intelligence holds its space while the feed loads. */
-#intelBoard:empty { min-block-size: 196px; }
-@media (max-width: 1199px) { #intelBoard:empty { min-block-size: 380px; } }
-@media (max-width: 599px) {
-  html.term .intel-card .intel-body { grid-template: "photo facts" auto "line line" auto "news news" auto / minmax(0, 1fr) minmax(0, 1.35fr); padding: 0 0 6px; gap: 0; }
-  html.term .intel-card .sea-photo { margin: 0; background-size: cover; background-position: 0 center; background-size: 200% auto; }
-  html.term [data-corridor="redsea"] .sea-photo { background-position: 100% center; }
-  html.term .intel-card .intel-levels { padding: 2px 8px; }
-  html.term #mainc #intelBoard .intel-levels a { min-block-size: 32px; }
-  .intel-card .intel-line { margin: 6px 8px; }
-  html.term .intel-card .intel-headlines { padding: 0 8px; border-top: 1px solid var(--line); }
-  html.term #mainc #intelBoard .intel-headlines a { flex: none; min-block-size: 36px; padding-block: 4px; }
-  .intel-card header { gap: 8px; }
-  html.term #mainc #intelBoard h3 a { font-size: 16px; }
-  .intel-card :is(h3, header a) { white-space: nowrap; }
-  #intelBoard:empty { min-block-size: 620px; }
-}
 /* Stacked layout: five headlines, then All news. */
 
 /* Theatre panel: docked beside Today or Theatres on wide screens, where the page narrows to make room and stays usable.
@@ -199,22 +70,11 @@ html.term #todayStrip > #dossierFold { grid-column: 2; }
     display: flex; flex-direction: column; border-inline-start: 1px solid var(--line); background: var(--panel); color: var(--ink);
     font: 400 14px/1.35 var(--font-reading);
   }
-  /* Today's rows in the narrower column. */
-  html.term.theatre-open[data-density]:not([data-focus]) #mainc #todayFirst.today-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); }
-  html.term.theatre-open .intel-card .intel-body { grid-template-columns: 104px 168px minmax(0, 1fr); }
-  html.term.theatre-open #todayStrip #tsLights small { font-size: 11px; }
-  html.theatre-open .hub-pulse-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 1200px) and (max-width: 1599px) {
-  html.term.theatre-open[data-density]:not([data-focus]) #mainc #todayFirst.today-first:not(.tv-top) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
-  html.term.theatre-open[data-density]:not([data-focus]) #mainc #todayFirst:not(.tv-top) .today-changes-lead { grid-column: 1 / -1; grid-row: 2; max-height: 240px; }
-  html.term.theatre-open .intel-board { grid-template-columns: minmax(0, 1fr); }
-  html.term.theatre-open #todayStrip #tsLights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  html.theatre-open .today-aibrief .bt-key { display: flex; flex-wrap: wrap; }
   /* Rows of three become two, with the third card across the full width, so no row is left with a hole. */
   html.term.theatre-open #mainc :is(.hub-geo-grid > #watchBroadcastCard, .today-utility > .card:last-child) { grid-column: 1 / -1; }
   html.theatre-open #watchBroadcastCard .tv-body { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 12px; align-items: center; }
-  html.theatre-open .hub-geo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html.term.theatre-open #mainc .view[data-view="overview"] > .today-utility { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .tp-head { flex: none; padding: 8px 12px 0; border-bottom: 1px solid var(--line); background: var(--panel2); }
