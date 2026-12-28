@@ -198,7 +198,7 @@ def merge_desk(current, incoming):
     reviewed = _parse_ts(prior.get("levelsAssessedAt"))
     incoming_time = _parse_ts(selected.get("levelsAssessedAt") or selected.get("updated"))
     if reviewed and (not incoming_time or reviewed > incoming_time):
-        for key in ("theatres", "levelsAssessedAt", "levelsModel"):
+        for key in ("theatres", "states", "levelsAssessedAt", "levelsModel"):
             if key in prior:
                 selected[key] = deepcopy(prior[key])
     return merged
@@ -339,7 +339,7 @@ def apply_holds(doc, holds):
         doc.pop("reviewDrafts")
         removed += 1
     for _, snap in _rows(cols.get("snapshot")):
-        for row in (snap.get("theatres") or {}).values():
+        for row in [*(snap.get("theatres") or {}).values(), *(snap.get("states") or {}).values()]:
             if mentions_held(row.get("refs"), holds):
                 row.update(refs=[], line="Evidence withdrawn pending review.", basis="structural")
                 removed += 1

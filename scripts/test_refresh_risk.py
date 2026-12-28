@@ -20,7 +20,7 @@ ROW_BEFORE = dict(ROW, id=2, url="https://example.com/before", publishedAt=risk.
 
 
 def fixture(tmp_path, monkeypatch, method=risk.levels.METHOD):
-    snap = dict(updated=OLD, levelsMethod=method, theatres={k: dict(level=3) for k in risk.levels.THEATRE_IDS})
+    snap = dict(updated=OLD, levelsMethod=method, states={}, theatres={k: dict(level=3) for k in risk.levels.THEATRE_IDS})
     cards = [dict(id=k, name=k, why={}, **dict.fromkeys(risk.DIMS, 4)) for k in sorted(risk.COUNTRIES)]
     score = dict(asOf=OLD, countries=cards, anchors={}, weights=dict.fromkeys(risk.DIMS, 1/6))
     doc = dict(cols=dict(snapshot=[["latest", snap]], scorecards=[["latest", score]]))
