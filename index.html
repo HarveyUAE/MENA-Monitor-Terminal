@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=1caa1a39">
+<link rel="stylesheet" href="site.css?v=809befea">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -184,7 +184,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       }).catch(function(){})</script></section>
       <section class="gn-p gn-home" aria-labelledby="gnNextT"><h2 id="gnNextT">What could happen next<a href="#scenarios">All scenarios</a></h2><div class="gn-next" id="gnNext"></div></section>
     </div>
-    <section class="gn-p gn-score" aria-labelledby="gnStatesT"><h2 id="gnStatesT">Conflict score<small id="gnScale">Security and politics, 1 calm to 10 critical</small></h2><ul class="gn-bars" id="gnStates"></ul></section>
+    <section class="gn-p gn-score" aria-labelledby="gnStatesT"><h2 id="gnStatesT">Risk level<small id="gnScale">1 calm to 5 active conflict</small></h2><ul class="gn-bars" id="gnStates"></ul></section>
     <div class="gn-deck" id="gnDeck">
       <section class="gn-p" aria-labelledby="gnFlowT"><h2 id="gnFlowT">Getting through<a href="#markets/chokepoints">All data</a></h2><div class="gn-in" id="gnFlow"></div></section>
       <section class="gn-p" aria-labelledby="gnReachT"><h2 id="gnReachT">Who it reaches<a href="#exposure">Exposure</a></h2><div class="gn-in" id="gnReach"></div></section>
@@ -934,7 +934,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       <tr><td><span class="conf low"><i><b></b><b></b><b></b></i>Low</span></td><td>Scant, questionable or fragmented information, or logic resting on significant assumptions.</td></tr></tbody></table></div>
     <div class="card"><div class="ch"><h2>Evidence grading</h2><p>Admiralty-style, set per publisher</p></div><table class="mtable"><thead><tr><th>Source reliability</th><th>Usual credibility of its reports</th></tr></thead><tbody>
       <tr><td><b>A</b> Completely reliable</td><td><b>1</b> Confirmed by other sources</td></tr><tr><td><b>B</b> Usually reliable</td><td><b>2</b> Probably true</td></tr><tr><td><b>C</b> Fairly reliable</td><td><b>3</b> Possibly true</td></tr><tr><td><b>D</b> Not usually reliable</td><td><b>4</b> Doubtful</td></tr><tr><td><b>E</b> Unreliable</td><td><b>5</b> Improbable</td></tr><tr><td><b>F</b> Cannot be judged</td><td><b>6</b> Cannot be judged</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each publisher has one grade, and its reports carry it. The credibility of a single report is not assessed, so an official notice marked A1 has not necessarily been confirmed elsewhere. Rules: official data and top wires usually A–B; Tier-1 wires resolved via Google News (Reuters, AP, Bloomberg, FT, etc.) graded B3; uncorroborated aggregators and newsletters capped at C3; partisan or state media labelled and capped at C.</p></div>
-    <div class="card"><div class="ch"><h2>Score anchors</h2><p>Each dimension, 1–10</p></div><table class="mtable"><tbody id="anchorT"></tbody></table><p class="note" style="padding:0 16px 12px" id="weightNote"></p><p class="note" style="padding:0 16px 12px">The conflict score on Today uses two of the six: Security 70%, Politics 30%. It is set at each review, about every five days; the arrow compares it with the review about a month before. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></div>
+    <div class="card"><div class="ch"><h2>Score anchors</h2><p>Each dimension, 1–10</p></div><table class="mtable"><tbody id="anchorT"></tbody></table><p class="note" style="padding:0 16px 12px" id="weightNote"></p><p class="note" style="padding:0 16px 12px">The risk level on Today is not one of these scores. It is the 1 to 5 theatre level, rated for each country in the same review. A theatre of several countries takes the highest level among them. “The worst case most likely to reach it” is the bad outcome with the highest probability among the scenario sets that bear on that country. Ship attacks are UKMTO notices of type Attack; one without a published position is counted but not drawn. A strike on land is placed at the town its headline names.</p></div>
     <div class="card"><div class="ch"><h2>Chokepoint status ladder</h2></div><table class="mtable"><tbody><tr><td><b>Open</b></td><td>Commercial traffic near normal; no attacks on transiting ships in 30 days; standard insurance.</td></tr><tr><td><b>Conditional</b></td><td>Traffic flows with material conditions: escorts, partial rerouting, elevated war-risk premiums or sporadic attacks.</td></tr><tr><td><b>Restricted</b></td><td>Traffic well below normal on the main source (over 50% down), repeated attacks on transiting ships, insurers advising essential voyages only.</td></tr><tr><td><b>Closed</b></td><td>No regular commercial transits for 7+ days, or a formal closure or blockade enforced.</td></tr></tbody></table><p class="note" style="padding:0 16px 12px">Each "criteria met" item links to its source. Transit counts are compared only with the same source's own baseline. Every page uses these four words, from the same daily review.</p></div>
     <div class="card"><div class="ch"><h2>Updates and sources</h2></div><table class="mtable"><tbody>
       <tr><td><b>News and events</b></td><td>Automated collection runs throughout the day. The News and Situation views show when their feeds were last checked. Market indicators show the date of the underlying observation.</td></tr>
@@ -1127,7 +1127,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="today-hub.js?v=b807ed79" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=1695f358" as="script">
-<link rel="preload" href="situation-now.js?v=d3110fdc" as="script">
+<link rel="preload" href="situation-now.js?v=0ae4a883" as="script">
 <link rel="preload" href="signals.js?v=67cf2fce" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1189,7 +1189,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="today-hub.js?v=b807ed79"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=1695f358" defer></script>
-<script src="situation-now.js?v=d3110fdc" defer></script>
+<script src="situation-now.js?v=0ae4a883" defer></script>
 <script src="signals.js?v=67cf2fce" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -5191,9 +5191,9 @@ function renderTodayStrip(){
     return `<li><button type="button" data-dive="${id}" aria-controls="diveDetail">
       <span>${esc(name)}</span> <b>${n||"–"}</b>
       <span class="risk-steps" aria-hidden="true" style="--level:${RC[n]||"var(--mute)"}">${[1,2,3,4,5].map(k=>k<=n?"<i></i>":"<i class=empty-step></i>").join("")}</span>
-      <small>${esc(move)}</small>
+      <small>${esc(move)}${id==="gulf"&&n>1&&arr(t.drivers).length?`<br>${esc(new Intl.ListFormat("en-GB").format(t.drivers.map(c=>CNAME[c]||c)))}`:""}</small>
       <span class="watch-sr">Explore theatre</span></button></li>`;
-  }).join("")+`<li class="ts-key">Levels rate each theatre now, 1 to 5. The conflict score on the map rates countries, 1 to 10${score?.asOf?`, reviewed ${esc(fmtD(String(score.asOf).slice(0,10)).replace(/ \d{4}$/,""))}`:""}. Small line: reports per day.</li>`);
+  }).join("")+`<li class="ts-key">The same 1 to 5 scale as the map. A theatre of several countries takes the highest level among them. Small line: reports per day.</li>`);
   selectDive(divePick.value);
   if(focused)lights.querySelector(`[data-dive="${focused}"]`)?.focus({preventScroll:true});
   const fut=liveBrentNow(),r=fut?brentRef():fiscalBrent?.settled?{date:fiscalBrent.settled[0],value:fiscalBrent.settled[1],
