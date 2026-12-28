@@ -11,7 +11,7 @@
   const band = n => n >= 1 ? [2.5, 4, 6, 8, 10].findIndex(max => n <= max) + 1 : 0;   // the bands of country-risk.js
 
   const GATES = [
-    {id:"hormuz", name:"Strait of Hormuz", short:"Hormuz", flow:"Strait of Hormuz", dark:"crossings", at:[56.25, 26.57], tag:[10, -52]},
+    {id:"hormuz", own:"strait", name:"Strait of Hormuz", short:"Hormuz", flow:"Strait of Hormuz", dark:"crossings", at:[56.25, 26.57], tag:[10, -52]},
     {id:"babelmandeb", name:"Bab el-Mandeb", short:"Bab el-Mandeb", flow:"Bab el-Mandeb Strait", dark:"babCrossings", at:[43.33, 12.58], tag:[16, -26]},
     {id:"suez", name:"Suez Canal", short:"Suez", flow:"Suez Canal", at:[32.33, 30.0], tag:[12, -12]},
   ];
@@ -75,6 +75,8 @@
     });
   }
 
+  /** Where the attacks around a strait were: "4 in the strait, 6 in the Gulf and 5 in the Gulf of Oman". */
+  function around(g) { const by = attacks().by, near = [...g.waters].sort((a, b) => (b.id === g.own) - (a.id === g.own)); return near.length ? list(near.map(w => `${by[w.id]} in ${w.name}`)) : "none"; }
   function brentMove() {
     const obs = arr(arr(data.prices?.series).find(x => x.id === "brent")?.observations).filter(o => Number.isFinite(o?.[1])), last = obs.at(-1), prior = last && obs.filter(o => Date.parse(last[0]) - Date.parse(o[0]) >= 7 * DAY).at(-1);
     return last && Date.now() - Date.parse(last[0]) < 8 * DAY ? {now:last[1], at:last[0], move:prior ? (last[1] / prior[1] - 1) * 100 : null} : null;
@@ -163,9 +165,9 @@
 
   /* What each lens shows. One subject at a time; the terrain, the straits and the countries stay. */
   const LENSES = {
-    conflict:["Conflict", () => [["hit", attacks().known ? `Ship attack, 7 days${unplaced()}` : "Ship attacks: not available right now"], ["strike", "Attack or interception on land, 24 hours"], ["lane", "Shipping lane, approximate"], ["rim", "Conflict score"]]],
+    conflict:["Conflict", () => [["hit", attacks().known ? `Ship attack, 7 days, UKMTO${unplaced()}` : ships.length ? "Ship attack with a published position; the full count is not available" : "Ship attacks: not available right now"], ["strike", "Attack or interception on land, 24 hours"], ["lane", "Shipping lane, approximate"], ["rim", "Conflict score"]]],
     shipping:["Shipping", () => [["dots", `Each dot, 10 tracked ships a week: dim is usual, bright is the week to ${day(data.flows?.through)}`], ["ring", `Port: ring is usual, disc is the week to ${day(data.flows?.ports?.through)}`], ["hit", "Ship attack, 7 days"]]],
-    energy:["Energy and cables", () => [["oil", "Oil terminal or plant"], ["gas", "Gas"], ["pipe", "Pipeline"], ["cable", "Undersea cable"], ["chip", "Oil through Hormuz in 2025, million barrels a day"]]],
+    energy:["Energy and cables", () => [["oil", "Oil terminal or plant"], ["gas", "Gas"], ["pipe", "Pipeline"], ["cable", "Undersea cable (TeleGeography, CC BY-NC-SA)"], ["chip", "Oil through Hormuz in 2025, million barrels a day"]]],
     military:["Military", () => [["us", "US base"], ["base", "Other base"], ["nuke", "Nuclear site"], ["jam", "GPS interference, 6 hours"], ["strike", "Attack or interception, 24 hours"], ["hit", "Ship attack, 7 days"]]],
   };
   const PORT_AT = {"Jebel Ali":[55.03, 25.01], Dammam:[50.2, 26.5], Hamad:[51.62, 25.0], "Ras Laffan":[51.58, 25.91], "Umm Qasr":[47.95, 30.03], "Bandar Abbas (Shahid Rajaee)":[56.21, 27.15], Fujairah:[56.36, 25.17], "Khor Fakkan":[56.36, 25.36], Sohar:[56.63, 24.5], Salalah:[54.0, 16.95], Jeddah:[39.15, 21.45]};
@@ -189,7 +191,8 @@
     ships = shipMarks().map(m => ({...m, day:back(m.when), fresh:now - Date.parse(m.when) < DAY, age:(now - Date.parse(m.when)) / DAY}));
     const oil = id => arr(data.oil?.countries).find(x => x.id === id)?.total;
     const rows = STATES.map(s => { const v = conflict(s.id), o = oil(s.id); return {id:s.id, name:s.name, chip:lens === "conflict" ? v?.now.toFixed(1) : lens === "energy" && o ? o.toFixed(1) : "", band:v?.band}; });
-    const line = g => `${g.known ? g.word : "Not assessed"}${lens === "conflict" ? (g.hits && attacks().known ? ` · ${g.hits} ${g.hits === 1 ? "attack" : "attacks"}, 7 days` : "") : lens === "shipping" && g.share != null ? ` · ${g.share}% of usual tracked ships` : ""}`;
+    // The label counts only what UKMTO places in the strait itself; attacks in the waters around it are the dots.
+    const line = g => { const n = attacks().by[g.own] || 0; return `${g.known ? g.word : "Not assessed"}${lens === "conflict" ? (n && attacks().known ? ` · ${n} ${n === 1 ? "attack" : "attacks"} in 7 days` : "") : lens === "shipping" && g.share != null ? ` · ${g.share}% of usual tracked ships` : ""}`; };
     const D = window.MENA_MAP_DATA, near = ([lo, la]) => lo > 29 && lo < 67 && la > 10 && la < 38, sites = marksOf(all), lines = [], cells = [];
     if (lens === "energy" || picked === "hormuz") for (const p of arr(D?.pipelines)) if (p[2].some(near)) lines.push({kind:"pipe", d:p[2]});
     if (lens === "energy") for (const f of arr(data.cables?.features)) for (const part of f.geometry.type === "MultiLineString" ? f.geometry.coordinates : [f.geometry.coordinates]) if (part.some(near)) lines.unshift({kind:"cable", d:part.filter((p, i) => near(p) || near(part[i - 1] || p) || near(part[i + 1] || p))});
@@ -241,7 +244,7 @@
     const v = s && conflict(s.id), news = s || g ? newsOf(id, 2) : hit ? hit.items.slice(0, 3) : [];
     const head = s ? `<b>${esc(s.name)}</b>${v ? `<em style="background:var(--lv${v.band});color:var(--lv${v.band}-ink)">${v.now.toFixed(1)}</em><small>${WORDS[v.band]}${v.change ? `, ${v.change > 0 ? "up" : "down"} ${Math.abs(v.change).toFixed(1)} since ${day(v.since)}` : ""}</small>` : ""}`
       : g ? `<b>${esc(g.name)}</b><small class="t-${g.tone}">${esc(g.word)}</small>` : ship || mark ? `<b>${esc((ship || mark).title)}</b>` : `<b>${esc(hit.name)}</b><small>${hit.items.length} ${hit.items.length === 1 ? "report" : "reports"} of an attack or interception in 24 hours</small>`;
-    const facts = g ? `<p>${g.share != null ? `${g.share}% of the ${esc(g.row.usualYear)} average for tracked ships, week to ${day(data.flows.through)}. ` : ""}${g.id !== "suez" && attacks().known ? `${g.hits} ship ${g.hits === 1 ? "attack" : "attacks"} nearby in seven days.` : ""}</p>` : ship ? `<p>${day(ship.when)}, ${clock(ship.when)} Dubai. ${esc(ship.source)}.</p>` : mark ? `<p>${esc(mark.say)}</p>` : s ? lensFacts(s) : "";
+    const facts = g ? `<p>${g.share != null ? `${g.share}% of the ${esc(g.row.usualYear)} average for tracked ships, week to ${day(data.flows.through)}. ` : ""}${g.id !== "suez" && attacks().known ? `Ship attacks reported by UKMTO in seven days: ${around(g)}.` : ""}</p>` : ship ? `<p>${day(ship.when)}, ${clock(ship.when)} Dubai. ${esc(ship.source)}.</p>` : mark ? `<p>${esc(mark.say)}</p>` : s ? lensFacts(s) : "";
     tip.innerHTML = `<header>${head}</header>${facts}${news.length ? `<ul>${news.map(brief).join("")}</ul>` : s || g ? noNews(s) : ""}`;
     tip.hidden = false; place(tip, id);
   }
@@ -279,7 +282,7 @@
     const why = arr(col("snapshot", "latest")?.chokepoints?.[g.id]?.criteria).slice(0, 3);
     return `<p class="gn-big"><b class="t-${g.tone}">${esc(g.word)}</b></p>
       ${g.row ? `<h3>Traffic</h3><i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><p><b>${g.share}%</b> of the ${esc(g.row.usualYear)} average: ${g.row.current} ships with signals on, week to ${day(data.flows.through)}.${g.dark?.current ? ` About ${g.dark.current} counting ${g.id === "hormuz" ? "small craft and " : ""}ships that go dark, week to ${day(g.dark.through)}.` : ""}</p>` : `<p>No recent ship count.</p>`}
-      <h3>Attacks in seven days</h3><p><b>${hits.known ? g.hits : "–"}</b>${g.waters.length ? `: ${esc(list(g.waters.map(w => `${hits.by[w.id]} in ${w.name}`)))}` : ""}. <small>UKMTO</small></p>
+      <h3>Ship attacks around it in seven days</h3><p>${hits.known ? esc(around(g)).replace(/^\w/, c => c.toUpperCase()) : "No current count"}. <small>UKMTO</small></p>
       ${news.length ? `<h3>Latest developments</h3><ul class="gn-list">${news.map(item).join("")}</ul>` : ""}
       ${near.length ? `<h3>Ports, ships in the week to ${day(data.flows.ports.through)}</h3><dl class="gn-facts">${near.map(r => `<div><dt>${esc(r.name.replace(/ \(.*/, ""))}</dt><dd>${r.current}, usually ${r.usual}</dd></div>`).join("")}</dl>` : ""}${out}
       <h3>Way round</h3>${g.id === "hormuz" ? `<ul>${now(/Fujairah/, "Fujairah line:")}${now(/East.West/, "Yanbu line:")}</ul>` : `<p>${esc(g.way)}</p>`}
@@ -296,7 +299,7 @@
     const glanceAt = [["Oil through Hormuz", oil ? `${oil.total.toFixed(1)} mb/d in 2025` : ""], ["Way round", oil ? s.route || "not viable" : s.fixed || ""], ["Budget balances at", be ? `$${be.toFixed(0)} oil (IMF, ${vintage()})` : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
     return `<div class="gn-big"><b>${v.now.toFixed(1)}</b><span>${WORDS[v.band]} conflict risk<small>${v.change ? `${v.change > 0 ? "Up" : "Down"} ${Math.abs(v.change).toFixed(1)}` : "No change"} since ${day(v.since)}</small></span>${spark}</div>
       ${weekStrip(s.id)}
-      ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>${t.move ? `${t.move > 0 ? "Up" : "Down"} ${Math.abs(t.move)} points since ${day(t.since)}. ` : ""}${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
+      ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>The chance of this scenario${t.move ? `, ${t.move > 0 ? "up" : "down"} ${Math.abs(t.move)} points since ${day(t.since)}` : ""}. ${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
       <h3>Latest developments</h3>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : noNews(s)}
       <h3>Behind the conflict score</h3><ul class="gn-dims">${SCORES.slice(0, 2).map(bar).join("")}</ul><p>${esc(c.why?.security || c.note || "")}</p>${pts.length > 1 ? `<p><small>At each review: ${pts.slice(-6).map(([d, n]) => `${n.toFixed(1)} on ${day(d)}`).join(", ")}.</small></p>` : ""}
       <h3>Overall country risk${all ? `: ${all.now.toFixed(1)}` : ""}</h3><ul class="gn-dims">${SCORES.slice(2).map(bar).join("")}</ul>
@@ -338,10 +341,10 @@
   }
   /** What the score means and when it was set. */
   function scale() {
-    const at = col("scorecards", "latest")?.asOf; if (!at) return none("No scores yet.");
-    return `Security and politics, 1 calm to 10 critical. ${dated("scores", at)}Assessed ${day(at)}`;
+    const at = col("scorecards", "latest")?.asOf, since = conflict("IR")?.since; if (!at) return none("No scores yet.");
+    return `Security and politics, 1 calm to 10 critical. ${dated("scores", at)}Assessed ${day(at)}${since ? `; arrows since ${day(since)}` : ""}`;
   }
-  /** How far a report can be trusted, in one or two words: [words, tone, explanation]. */
+  /** How far a report can be trusted, in a few words: [words, tone, explanation]. */
   function trust(e) {
     const v = e?.evidence || {}, n = v.independentCount || v.newsrooms || 0;
     const against = !v.contestChecked && window.MenaNewsEvidence?.dispute?.({title:e?.title, at:e?.last || e?.first}, data.feed?.items);
@@ -351,7 +354,7 @@
     if (v.partisanOnly || /state media|partisan/i.test(v.label || "")) return ["State media only", "bad", v.label];
     if (v.status === "claimed") return ["Unconfirmed claim", "bad", v.label];
     if (v.status === "attributed") return ["One side's account", "mid", v.label];
-    return n > 1 ? [`${n} newsrooms, unconfirmed`, "mid", v.label] : ["Single source", "mid", v.label];
+    return n > 1 ? [`${n} newsrooms, unconfirmed`, "mid", v.label] : [arr(e?.sources).length > 1 ? "One original report" : "Single source", "mid", v.label];
   }
   const GRADES = {A:"completely reliable", B:"usually reliable", C:"fairly reliable", D:"not usually reliable", E:"unreliable", F:"reliability cannot be judged"};
   const HOME = new Set(["hormuz", "redsea", "gulf", "iran", "iraq"]), NOTICE = /^UKMTO #/;

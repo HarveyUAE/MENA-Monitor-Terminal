@@ -7457,13 +7457,14 @@ html.term #mainc#mainc .gn #gnDetail h2 { font-size: var(--fs-lg); min-block-siz
 .gn-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; } .gn-cost :is(span, b, small) { display: block; } .gn-cost span { color: var(--mute); font-size: var(--fs-sm); }
 .gn [hidden] { display: none !important; }
 @media (min-width: 1200px) {
-  html.term #mainc#mainc .gn { grid-template-columns: minmax(0, 1fr) 400px; } .gn-top { grid-column: 1 / -1; }
+  html.term #mainc#mainc .gn { grid-template-columns: minmax(0, 1fr) 400px; } .gn-top { grid-column: 1 / -1; } .gn-score { grid-column: 1; } .gn-right { grid-area: 2 / 2 / span 2; }
   .gn-right { position: relative; } html.term #mainc#mainc#mainc .gn :is(.gn-news, .gn-detail) { flex: 1 1 200px; min-block-size: 200px; display: flex; flex-direction: column; } html.term #mainc#mainc#mainc .gn #gnChanges, .gn-body { flex: 1 1 0; min-block-size: 0; overflow-y: auto; } #gnChanges:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
 }
 @media (max-width: 839px) {
   html.term #mainc#mainc#mainc#mainc .gn-top h1 { font-size: var(--fs-lg) !important; }
   html.term #mainc#mainc#mainc .gn .gn-key { min-block-size: 60px; } .gn-tools { min-block-size: 96px; } #gnChanges li:nth-child(n+6) { display: none; } .gn.is-picked .gn-map .gt:not(.is-over) { display: none; }
   .gn-bars { grid-template-columns: repeat(3, 1fr); min-block-size: 284px; } .gn-bars li { border-top: 1px solid var(--line); } .gn-bars li:nth-child(-n+3) { border-top: 0; } .gn-bars li:nth-child(3n+1) { border-inline-start: 0 !important; }
+  html.term #mainc#mainc .gn h2 a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 8px; }
   .gn-stage { background: none; } .gn-map .tl-live { position: relative; inset: auto; margin: 8px 12px; min-block-size: 44px; } html.term #mainc#mainc .gn .gn-tabs button { min-block-size: 40px; }
 }
 html.term #mainc#mainc .gn .gn-map .tl-live { border: 1px solid var(--line); background: var(--panel); font: 600 var(--fs-sm)/1.2 var(--font-reading); }

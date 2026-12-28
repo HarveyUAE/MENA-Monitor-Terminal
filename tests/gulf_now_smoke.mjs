@@ -54,6 +54,9 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ok(rows.length && rows.every(r => r.tags >= 2 && /^\d+[mhd]$/.test(r.time) && r.href.startsWith("#")), `${rows.length} developments, each tagged and dated`);
   ok(await page.evaluate(() => document.querySelector("#gnStates").getBoundingClientRect().bottom <= innerHeight + 1 && document.querySelector(".gn-news").getBoundingClientRect().bottom <= innerHeight + 1), "it all fits one laptop screen");
 
+  const own = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length, label = await page.locator('#gnMap .gt[data-pick="hormuz"]').innerText().catch(() => page.locator('#gnMap .gt[data-pick="hormuz"]').textContent());
+  ok(own ? label.includes(`${own} ${own === 1 ? "attack" : "attacks"} in 7 days`) : !/attack/.test(label), "the strait's label counts only the attacks in the strait: " + own);
+
   /* ---------- hover and keyboard ---------- */
   const tip = page.locator("#gnTip");
   for (const id of ["SA", "KW", "OM"]) {
@@ -72,6 +75,8 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   const row = flows.rows.find(r => r.name === "Strait of Hormuz");
   ok((await page.locator("#gnDetail").innerText()).includes(`${Math.round(row.current / row.usual * 100)}% of the ${row.usualYear} average: ${row.current} ships`), "its traffic matches the published count");
   ok(await page.locator("#gnMap .marks.is-near").count() === 1, "and the map moves in");
+  const inStrait = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length;
+  ok(!inStrait || new RegExp(`${inStrait} in the strait`, "i").test(await page.locator("#gnDetail").innerText()), "the detail says how many attacks were in the strait itself: " + inStrait);
   await page.keyboard.press("Escape"); await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.activeElement.dataset.pick === "hormuz" && document.activeElement.classList.contains("gt")), "Escape goes back to the strait on the map");
   // A country: the worst case most likely to reach it, its news, both scores.
