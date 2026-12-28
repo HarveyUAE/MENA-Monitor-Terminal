@@ -449,7 +449,7 @@
     if (id && view === "overview") { if (id !== picked) pick(id); } else if (picked && (view !== "overview" || !part)) pick("");
   };
   addEventListener("hashchange", linked); linked();
-  // A country closed while another page was open: the map returns to the region as soon as Today shows again.
-  if ($("gnMap") && window.ResizeObserver) new ResizeObserver(() => { if ($("gnMap").clientWidth && shown !== picked) drawMap(gates()); }).observe($("gnMap"));
+  // Today opened from another page draws its map then; a country closed meanwhile takes the map back to the region.
+  if ($("gnMap") && window.ResizeObserver) new ResizeObserver(() => { if ($("gnMap").clientWidth && (shown !== picked || !$("gnMap").querySelector("svg"))) drawMap(gates()); }).observe($("gnMap"));
   let width = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - width) > 60) { width = innerWidth; render(); } });
 })();

@@ -102,6 +102,8 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
 {
   const {page, done} = await open({hash: "#overview/redsea"});
   ok(/^Bab el-Mandeb/.test(await page.locator("#gnDetail").innerText()), "#overview/redsea opens Bab el-Mandeb"); await done("link");
+  const news = await open({hash: "#wires"}); await news.page.evaluate(() => { location.hash = "#overview"; });
+  ok(await news.page.locator("#gnMap .marks").waitFor({timeout: 3000}).then(() => true, () => false), "Today opened from another page draws its map"); await news.done("from News");
   for (const scheme of ["dark", "light"]) {
     const phone = await open({width: 390, height: 844, touch: true, scheme});
     ok(await phone.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), scheme + " phone: no sideways scroll");
