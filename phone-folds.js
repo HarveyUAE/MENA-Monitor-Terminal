@@ -1,10 +1,11 @@
 /* Phones, compact density: long sections start closed and long lists start short, each with a clear toggle.
    This file only marks sections and lists; compact-pages.css hides them, on phone screens alone, so wider screens,
-   print and the roomier densities always show everything. Today has its own folds in today-hub.js. */
+   print and the roomier densities always show everything. */
 (() => {
   "use strict";
   // Sections that fold. `open` lists the positions that start open.
   const SECTIONS = [
+    { sel: "#todayMore > .gn-p", open: [1] },
     { sel: "#bBody > .bsec", open: [0] },
     { sel: '[data-view="brief"] .side > .card' },
     { sel: "#scCases > .case", open: [0] },

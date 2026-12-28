@@ -13,7 +13,7 @@
   const LADDER = ["open", "conditional", "restricted", "closed"];
   const REFRESH_MS = 5 * 60 * 1000;
   const FIRST_VISIT_MS = 24 * 60 * 60 * 1000;
-  const COLLAPSED_ROWS = 6;
+  const COLLAPSED_ROWS = 9;
   const MAX_WIRE_CHANGES = 5;
   const GCC = new Set(["AE", "SA", "QA", "KW", "OM", "BH"]);
   const collapsedRows = () => (window.matchMedia?.("(max-width: 839px)").matches ? 4 : COLLAPSED_ROWS);
@@ -332,10 +332,10 @@
           : "#scenarios";
         add({
           type: "scen", key: `scen:${setId}:${id}`, severity: abs >= 5 ? 4 : moved ? 3 : 2,
-          title: `${CASE_WORD[id] ? CASE_WORD[id] + " · " : ""}${meta.names?.[id] || id} (${setName})${context ? " · " + context : ""}`, label: meta.names?.[id] || id,
-          before: moved ? WEP[bandIdx(before)][1] : delta ? before + "%" : "",
-          after: moved ? WEP[bandIdx(now)][1] : delta ? now + "%" : "Unchanged at " + now + "%",
-          detail: delta ? `${before}% to ${now}%` : "",
+          title: `${meta.names?.[id] || id} (${setName})${context ? " · " + context : ""}`, label: meta.names?.[id] || id,
+          before: delta ? before + "%" : "",
+          after: delta ? now + "%" : "Unchanged at " + now + "%",
+          detail: moved ? `${WEP[bandIdx(before)][1]} to ${WEP[bandIdx(now)][1]}` : "",
           tag: setName, grade: meta.grade,
           dir: worse == null ? "neutral" : worse ? "worse" : "better", href, at: ts(meta.asOf) || cur.meta.deskAsOf,
           prov: { kind: "automated", asOf: meta.asOf }, scenario: setId,
@@ -383,7 +383,7 @@
       const name = window.MenaWatchlist?.names?.theatres?.[id] || id;
       add({
         type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
-        title: `${name} risk level ${t.level > before ? "rose" : "fell"} to ${t.level}`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
+        title: `${name} risk level`, label: name, before: String(before), after: String(t.level), dir: t.level > before ? "worse" : "better",
         href: /^[a-z][a-z0-9-]{1,20}$/.test(id) ? "#theatres/" + id : "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
         tag: name,
       });
@@ -572,6 +572,8 @@
 
   /* ---------- change log render ---------- */
   const TYPE_LABEL = { scen: "Scenario", score: "Score", theatre: "Level change", choke: "Chokepoint", record: "Official", wire: "New", reg: "Regulator", alert: "Alert", cal: "Date" };
+  // News severity is a word everywhere: 1 to 5 is the risk level, and one number must not mean two things.
+  const SEV_WORD = { 1: "Routine", 2: "Notable", 3: "Significant", 4: "Serious", 5: "Critical" };
   const DIR_WORD = { worse: "risk up", better: "risk down", neutral: "" };
   const ARROW = { worse: "▲", better: "▼", neutral: "→" };
 
@@ -592,7 +594,7 @@
     const link = item.external ? ` target="_blank" rel="noopener noreferrer"` : "";
     const when = item.at ? (item.atWord ? item.atWord + " " : "") + ago(item.at) : "";
     return `<li class="chg-row" data-type="${item.type}" data-key="${esc(item.key)}" data-sev="${item.severity}" data-prov="${prov}"${item.watch ? ' data-watch="1"' : ""}>
-      <span class="chg-sev" title="Severity ${item.severity} of 5"><span class="sr">Severity </span>${item.severity}<small aria-hidden="true">/5</small><span class="sr"> of 5</span></span>
+      <span class="chg-sev">${item.type === "wire" || item.type === "record" ? SEV_WORD[item.severity] || "" : ""}</span>
       <span class="chg-type">${esc(item.typeLabel || TYPE_LABEL[item.type] || item.type)}</span>
       <a class="chg-title" href="${esc(item.href || "#")}"${link}${item.detail && !hasVals ? ` title="${esc(item.detail)}"` : ""}>${esc(item.title)}</a>
       ${item.at ? `<time class="chg-when" datetime="${esc(new Date(item.at).toISOString())}">${esc(ago(item.at))}</time>` : ""}
@@ -619,6 +621,8 @@
         if (seen.some(row => window.MenaEvents?.sameIncident?.(event, row))) continue;
         seen.push(event);
       }
+      // Single reports are the news list above. Here: moves, official notices, new listings and rules, until asked for all.
+      if (item.type === "wire" && !item.watch) continue;
       preview.push(item);
       if (preview.length >= limit) break;
     }
@@ -649,7 +653,7 @@
       if (!items.length) {
         body = `<p class="chg-empty">No material change ${esc(baseline)}.</p>`;
       } else {
-        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : '<p class="chg-note chg-above">All changes are in the Gulf headlines.</p>'}${preview.length < items.length
+        body = `${shown.length ? `<ul class="chg-list">${shown.map(rowHtml).join("")}</ul>` : `<p class="chg-note chg-above">No level, strait, scenario or score has moved ${esc(baseline)}.</p>`}${preview.length < items.length
           ? `<button type="button" class="btn sm chg-more" data-chg-action="more" aria-expanded="${S.expanded}">${S.expanded ? "Show fewer" : "Show all " + items.length}</button>` : ""}`;
       }
       const note = items.length && baseline !== "in the last 24 hours" ? `<p class="chg-note">Changes ${esc(baseline)}.</p>` : "";

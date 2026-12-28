@@ -39,67 +39,14 @@ html.term #mainc #todayChanges .chg-sev { width: 28px; }
 html.term #mainc #todayChanges .chg-sev small { display: inline; }
 html.term #mainc #todayChanges .chg-row > .chg-sev { grid-area: 1 / 1; justify-self: center; }
 html.term #mainc #todayChanges .chg-row > .chg-title { grid-area: 1 / 2; font: 500 14px/1.35 var(--font-reading); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-html.term #mainc #todayFirst .today-changes-lead .today-mount { padding: 0 12px; min-block-size: 0 !important; }
-html.term #mainc .today-changes-lead .today-section-head { flex-wrap: nowrap; }
 
 /* Map: its own heading; the tools sit in the Theatres menu */
 .glance-map-head { flex: none; }
 
-/* Scenario table */
-
-/* 60-second line */
-html.term #mainc #todayEditorial { display: block; padding: 0; gap: 0; background: var(--panel); color: var(--ink); min-block-size: 48px; }
-#todayEditorial::before { display: none; }
-#todayEditorial summary { display: flex; align-items: center; gap: 12px; min-block-size: 48px; padding: 6px 12px 6px 16px; cursor: pointer; list-style: none; }
-#todayEditorial summary::-webkit-details-marker { display: none; }
-#todayEditorial summary:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
-#todayEditorial summary > svg { flex: none; color: var(--amber, #f5b21a); }
-html.term #mainc #todayEditorial summary h2 { flex: none; margin: 0; padding-inline-end: 12px; border-inline-end: 1px solid var(--line); font: 600 16px/1.35 var(--font-reading); color: var(--ink); letter-spacing: 0; text-transform: none; }
-.minute-line { flex: 1; min-inline-size: 0; font-size: 14px; }
-.minute-read { flex: none; padding: 4px 12px; border: 1px solid var(--data); border-radius: 4px; color: var(--data); font-size: 14px; }
-.minute-read::before { content: "Open 0:60"; } details[open] > summary > .minute-read::before { content: "Close"; }
-#todayEditorial details[open] > :not(summary) { margin: 0 16px 12px; }
-html.term #todayEditorial :is(a, h3, small, .today-editorial-head a) { color: var(--ink); } html.term #todayEditorial :is(h3, small) { color: var(--mute); }
-
-/* Tabs */
-.glance-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--gl-line); overflow-x: auto; }
-.glance-tabs button { flex: none; min-block-size: 40px; padding: 6px 24px 8px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font: 500 14px/1.35 var(--font-reading); cursor: pointer; }
-.glance-tabs button[aria-pressed="true"] { border-color: var(--data); color: var(--data); font-weight: 600; }
-.glance-tabs button:hover { color: var(--data); }
-.glance-tabs button:focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
-.glance-panel { display: grid; gap: 12px; }
-.today-outlook:not(:has(> :not([hidden]))) { display: none; }
-html.term .today-outlook { grid-template-columns: minmax(0, 1fr); }
-
-/* Theatre card: picture, name and position, figures, latest updates */
-html.term .intel-board { display: block; }
-html.term .intel-board .intel-card { display: grid; grid-template-columns: 136px minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1.6fr); gap: 0 16px; align-items: stretch; padding: 12px 12px; border: 0; border-radius: 0; background: none; overflow: visible; }
-.intel-card + .intel-card { border-top: 1px solid var(--line) !important; }
-html.term .intel-card .sea-photo { grid-area: auto; inline-size: 136px; block-size: 104px; margin: 0; border-radius: 8px; background-size: auto 142px; background-position: 0 70%; }
-html.term [data-corridor="redsea"] .sea-photo { background-position: 100% 60%; }
-html.term #mainc #intelBoard h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; } html.term #mainc #intelBoard h3 a { font: 600 16px/1.35 var(--font-reading); color: var(--ink); }
-#intelBoard h3 .badge { font-size: 12px; }
-.intel-card .intel-line { margin: 6px 0 0; min-block-size: 0; color: var(--ink); font: 400 14px/1.35 var(--font-reading); -webkit-line-clamp: 3; }
-.intel-facts, .intel-news ul { list-style: none; margin: 0; padding: 0; }
-.intel-facts, .intel-news { padding-inline-start: 16px !important; border-inline-start: 1px solid var(--line); }
-.intel-facts { display: flex; flex-direction: column; }
-.intel-facts li { margin: 0; padding: 0; } .intel-facts li + li { border-top: 1px solid var(--line); }
-html.term #mainc #intelBoard .intel-facts a { display: flex; align-items: center; gap: 12px; min-block-size: 35px; color: var(--ink); font-size: 14px; text-decoration: none; }
-.intel-facts a > span { flex: 1; } .intel-facts svg { flex: none; }
-html.term #mainc #intelBoard .intel-news h4 { margin: 0 0 2px; font: 600 14px/1.35 var(--font-reading); color: var(--ink); text-transform: none; letter-spacing: 0; }
-.intel-news li { margin: 0; padding: 0; }
-html.term #mainc #intelBoard .intel-news a { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 4px 0; min-block-size: 28px; color: var(--ink); font-size: 14px; line-height: 1.35; text-decoration: none; }
-.intel-news a::before { content: ""; inline-size: 6px; block-size: 6px; background: var(--data); translate: 0 -1px; }
-.intel-news time { color: var(--mute); font-size: 12px; white-space: nowrap; }
-html.term #mainc #intelBoard a:hover :is(span, b), html.term #mainc #intelBoard h3 a:hover { color: var(--data); }
+/* Theatre card: picture, name and position, figures { display: block; }
 
 @media (min-width: 1024px) {
-  /* Three short cards, equal height; longer lists scroll inside. */
-  html.term[data-density]:not([data-focus]) #mainc #todayFirst.today-first { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1.44fr) minmax(0, 1fr); gap: 12px; block-size: 214px; min-height: 0; }
-  html.term[data-density]:not([data-focus]) #mainc #todayFirst.today-first > .card { display: flex; flex-direction: column; block-size: 214px; min-block-size: 0; max-block-size: none; margin: 0; overflow: hidden; grid-area: auto; }
-  html.term[data-density]:not([data-focus]) #mainc #todayFirst > .today-changes-lead:has(#changesMenu[open]) { overflow: visible; }
-  html.term #mainc #todayFirst :is(.today-changes-lead .today-mount) { flex: 1; min-block-size: 0; block-size: auto; max-block-size: none; overflow-y: auto; }
-  html.term #mainc .pulse-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.21fr); gap: 12px; }
+  /* Three short cards { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1.44fr) minmax(0, 1fr); gap: 12px; block-size: 214px; min-height: 0; }
 }
 @media (min-width: 1200px) {
   html.term .terminal-nav a { position: relative; font-size: 16px; background: none !important; border: 0 !important; box-shadow: none !important; }
@@ -108,19 +55,11 @@ html.term #mainc #intelBoard a:hover :is(span, b), html.term #mainc #intelBoard 
   /* The panel is a card beside the page. */
   html.theatre-open { --tp-width: clamp(420px, 36.5vw, 620px); }
   html.term .theatre-panel:not([hidden]) { inset: calc(var(--tp-top, 53px) + 10px) 8px 10px auto; inline-size: calc(var(--tp-width) - 14px); border: 1px solid var(--gl-line, var(--line)); border-radius: 8px; overflow: hidden; }
-  html.term.theatre-open[data-density]:not([data-focus]) #mainc #todayFirst.today-first:not(.tv-top) { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1.44fr) minmax(0, 1fr); }
-  html.term.theatre-open[data-density]:not([data-focus]) #mainc #todayFirst:not(.tv-top) .today-changes-lead { grid-area: auto; }
 }
 @media (min-width: 1600px) {
   html.term #openCmd { inline-size: 340px; justify-content: flex-start; }
   .search-hint { display: inline; color: var(--mute); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #openCmd kbd { margin-inline-start: auto; }
-  html.term:not(.theatre-open) #intelBoard { display: grid; grid-template-columns: 1fr 1fr; }
-  html.term:not(.theatre-open) #intelBoard > .today-section-head { grid-column: 1 / -1; }
-  html.term:not(.theatre-open) #intelBoard .intel-card { grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.05fr); gap: 8px 12px; }
-  html.term:not(.theatre-open) #intelBoard .sea-photo { inline-size: 110px; }
-  html.term:not(.theatre-open) #intelBoard .intel-news { grid-column: 1 / -1; padding: 8px 0 0 !important; border: 0; border-top: 1px solid var(--line); }
-  html.term:not(.theatre-open) .intel-card + .intel-card { border-top: 0 !important; border-inline-start: 1px solid var(--line) !important; }
 }
 .tp-title h2 svg { vertical-align: -5px; margin-inline-end: 8px; }
 html.term .theatre-panel .tp-facts > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: center; }
@@ -131,45 +70,21 @@ html.term .tp-body .tp-list-title h3 { margin: 0; font-size: 16px; } .tp-list-ti
 @media (max-width: 839px) {
   html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+4) { display: none !important; }
   html.term #mainc #todayChanges .chg-title { min-block-size: 40px; }
-  html.term .intel-board .intel-card { grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; }
-  html.term .intel-card .sea-photo { inline-size: 96px; }
-  .intel-facts, .intel-news { grid-column: 1 / -1; padding: 0 !important; border: 0; }
-  .glance-tabs button { padding-inline: 12px; min-block-size: 44px; } .glance-tabs { gap: 0; } 
-  html.term #mainc #todayEditorial summary { flex-wrap: wrap; } .minute-line { order: 3; flex-basis: 100%; } .minute-read { margin-inline-start: auto; }
 }
-
-/* Specific settings the older sheets would otherwise win */
-html.term #mainc [data-view="overview"] #todayEditorial#todayEditorial { display: block; padding: 0; margin: 0 0 12px; min-block-size: 0; }
-html.term #mainc [data-view="overview"] .pulse-grid.pulse-grid { margin: 0; }
-html.term #mainc [data-view="overview"] > .today-first { margin-block: 0 12px; }
 html.term #mainc #todayMkt .today-section-head { flex-wrap: nowrap; }
 html.term #mainc #todayMkt #todayMktNote { display: none; }
 html.term #mainc #todayIdx :is(th, td) { height: 25px; font-size: 14px; }
 html.term #mainc #todayIdx .market-name { color: var(--ink); font-weight: 500; }
 html.term .tp-title { justify-content: flex-start; align-items: center; }
 .tp-title .tp-actions { margin-inline-start: auto; }
-.glance-tabs button { white-space: nowrap; }
 @media (max-width: 839px) {
-  .glance-tabs button { padding-inline: 8px; font-size: 14px; }
   .gulf-hours { display: none; }
 }
 
 @media (min-width: 1024px) {
-  html.term #mainc [data-view="overview"] > :is(.today-first, .pulse-grid, .glance-tabs)#todayFirst,
-  html.term #mainc [data-view="overview"] > .pulse-grid.pulse-grid,
-  html.term #mainc [data-view="overview"] > #deskPanels { margin-block: 0 8px; }
-  html.term #mainc [data-view="overview"] #todayEditorial#todayEditorial { margin-block-end: 4px; }
   html.term #mainc #todayIdx :is(th, td) { height: 24px; padding-block: 0; line-height: 1.2; }
   html.term #mainc #todayIdx .market-name { min-block-size: 24px; }
 }
-@media (min-width: 1200px) {
-  html.term.theatre-open .intel-board .intel-card { grid-template-columns: 136px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.55fr); gap: 0 12px; padding-block: 8px; }
-  html.term.theatre-open #mainc #intelBoard h3 a { font-size: 16px; }
-  html.term.theatre-open .intel-card :is(.intel-facts, .intel-news) { padding-inline-start: 12px !important; }
-}
-
-/* Brent in the header line; a quiet mark on headlines nobody has confirmed */
-#deskPanels { scroll-margin-block-start: 64px; }
 .glance-brent:is(:hover, :focus-visible) { text-decoration: underline; }
 .glance-brent :is([data-move="1"], [data-move="up"]) { color: var(--good); }
 .glance-brent :is([data-move="-1"], [data-move="down"]) { color: var(--bad); }

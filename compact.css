@@ -12,7 +12,6 @@ html.term .today-section-head h2 {
  font:600 12px/1.35 var(--font-data);letter-spacing:.065em;text-transform:uppercase
 }
 html.term .today-section-head {background:var(--panel2);padding-block:6px;border-bottom:1px solid var(--line);min-height:36px}
-html.term .today-first {align-items:stretch;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
 /* Let the briefing size the row, bounding unusually long source updates. */
 
 /* One screen on wide displays: map, the Gulf in 60 seconds and What changed share the first row. What changed takes the row height the other two set and scrolls inside, so its late load cannot push the page down. Focus mode hides it and keeps two columns. */
@@ -26,7 +25,6 @@ html.term .today-first {align-items:stretch;grid-template-columns:minmax(0,1.55f
  html.term .today-first .today-changes-lead .chg-row :is(.chg-delta,.chg-meta){grid-column:3;justify-content:flex-start;white-space:normal}
  html.term[data-focus] .today-first{grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
 }
-html.term .today-first .map-stage{flex:1 1 auto}
 html.term .today-questions{background:var(--panel);border:1px solid var(--line);gap:0;flex-wrap:nowrap;overflow:auto}
 html.term .today-questions a{flex:1 0 auto;justify-content:center;border:0;border-right:1px solid var(--line);border-radius:0;font-weight:500}
 html.term .today-questions a:hover{background:var(--panel2)}
@@ -34,17 +32,9 @@ html.term .today-questions a:hover{background:var(--panel2)}
 #regionalTape button{flex:1 0 auto;background:none;border:0;border-right:1px solid var(--line);color:var(--mute);font:12px var(--font-reading);padding:8px 12px;cursor:pointer;white-space:nowrap}
 #regionalTape::-webkit-scrollbar{display:none}
 #regionalTape button:hover{background:var(--panel2)}
-/* Reserve the quote row without painting a moving empty divider as the tape fills. */
-#regionalTape .tape-hold{visibility:hidden;pointer-events:none}
-@media(min-width:1200px){
-  html.term #regionalTape .ts-brent,html.term #regionalTape .tape-rest button{flex-grow:0}
-}
 #regionalTape b{font:500 12px var(--font-data);color:var(--data);margin:0 8px}
 #regionalTape small{font-size:11px}
-#regionalTape .tape-rest{display:contents}
-#regionalTape .ts-brent{flex:1 0 auto;min-inline-size:21rem;margin:0;display:flex;font:12px var(--font-reading);color:var(--mute);white-space:nowrap}
 @media(max-width:839px){
- html.term .today-first{grid-template-columns:minmax(0,1fr)}
  html.term .today-questions a,#regionalTape button{min-height:40px}
 }
 @media(max-width:839px){
@@ -57,24 +47,12 @@ html.term .today-questions a:hover{background:var(--panel2)}
  html.term .terminal-actions .btn.sm{padding-inline:6px}
 }
 
-/* Terminal hierarchy. Reserve accent ink for active controls and links on interaction. */
-html.term .today-first .today-section-head h2,
-html.term .today-first .map-bar h2,
 html.term .today-utility .today-section-head h2 {
   font:600 14px/1.35 var(--font-reading);
   text-transform:none;
   letter-spacing:normal;
 }
-html.term .today-first .map-bar,
-html.term .today-first .today-section-head {padding:4px 12px;min-height:40px}
-html.term #mainc .today-first :is(.chg-row a.chg-title) {
-  color:var(--ink);font:500 14px/1.35 var(--font-reading);text-decoration:none;
-}
-html.term #mainc .today-first :is(.chg-row a.chg-title):hover {color:var(--data);text-decoration:underline}
-html.term .today-first .chg-row {padding:8px 8px;column-gap:8px}
 .chg-row .chg-type {white-space:normal;overflow-wrap:anywhere;min-width:0}
-html.term .today-first .chg-row .chg-type {font:500 11px/1.35 var(--font-reading);letter-spacing:0;text-transform:none}
-html.term .today-first :is(.chg-row):hover {background:var(--panel2)}
 .gulf-update summary {font-size:12px;color:var(--mute);cursor:pointer}
 html.term .today-questions a {color:var(--mute)}
 html.term .terminal-actions > .btn:not(:hover),html.term .terminal-actions summary.btn:not(:hover,[data-current]) {background:transparent;border-color:transparent;color:var(--mute)}
@@ -92,17 +70,9 @@ html.term :is(#showSummaries,#scPick .btn,#profileFollow,.risk-controls .btn)[ar
  html.term.has-mnav {scroll-padding-top:var(--terminal-height);scroll-padding-bottom:64px}
  html.term #mobileNav .on {color:var(--data);box-shadow:inset 0 2px var(--data)}
 }
-#todayStrip #tsLights:not(:has(.ts-th)) {display:flex;align-items:center;justify-content:space-between}
-#todayStrip .ts-unchanged {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
-#todayStrip .ts-still {display:flex;align-items:center;gap:6px;min-height:32px;color:var(--ink);font-size:14px}
-#todayStrip .ts-still b {font:600 14px var(--font-data)}
-#todayStrip .ts-method {margin-block:0}
 #todayChanges .chg-meta {min-width:0;white-space:normal}
 #todayChanges .chg-meta .ev-chip {white-space:normal;overflow-wrap:anywhere;display:inline}
 #todayChanges .ev-chip::before {display:inline-block;margin-right:4px}
-@media(min-width:840px) and (max-width:1199px){
- html.term .today-first .chg-row {grid-template-columns:20px 6rem minmax(0,1fr) auto minmax(0,30%)}
-}
 
 html.term [data-view="scenarios"] .workspace-head {gap:4px 8px}
 #scBarCard > .pad {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:8px 12px}

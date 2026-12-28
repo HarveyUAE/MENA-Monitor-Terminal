@@ -6,19 +6,13 @@ html.term .view[data-view="overview"] :is(.today-hero, .today-utility, .today-sp
 }
 html.term .view[data-view="overview"] .today-section-head > span { font: 400 12px/1.35 var(--font-reading); }
 
-/* More developments: the lead story reads as a headline, not a poster. */
-html.term #mainc .today-briefing .today-story-lead h3 { font-size: 20px; line-height: 1.35; letter-spacing: 0; }
+/* More developments: the lead story reads as a headline { font-size: 20px; line-height: 1.35; letter-spacing: 0; }
 
 /* Short lists size their card; no reserved blank rows. */
 html.term .today-utility, html.term .today-utility > .card { min-block-size: 0; }
 html.term .today-utility { align-items: stretch; }
 
-.today-split {margin-block-end:var(--desk-gap, 6px)}
-.today-split > .card {margin:0;min-width:0}
-
-/* Impact table: a disclosure, open on wider screens and folded on phones. */
-.today-impact > summary { cursor: pointer; padding-block: 4px; list-style-position: inside; }
-.today-impact:not([open]) { padding-block-end: 6px; }
+/* Impact table: a disclosure { cursor: pointer; padding-block: 4px; list-style-position: inside; }
 
 /* Live TV, compact: player, one-click channel row, ownership. Perspective notes and playback options stay on the TV wall. */
 html.term .today-tv { padding: 0; }
@@ -44,32 +38,17 @@ html.term .today-mkt .today-idx tbody th { font-weight: 500; text-align: left; }
 html.term .today-mkt .today-idx .market-name { background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; min-height: 24px; text-align: left; }
 html.term .today-mkt .today-idx .market-name:hover { color: var(--data); text-decoration: underline; }
 
-/* Chokepoints and country risk: every row visible, with its move since the last assessment. */
-html.term .today-rank #rankMini { max-height: none; overflow: visible; }
-html.term .today-rank #rankMini .rrow { grid-template-columns: 88px minmax(0, 1fr) 28px 34px; gap: 8px; padding: 2px 0; font-size: 12px; min-height: 24px; }
-html.term .today-rank #rankMini .rrow .b { height: 9px; }
+/* Chokepoints and country risk: every row visible { max-height: none; overflow: visible; }
 .rk-d { font: normal 500 11px/1 var(--font-data, var(--font-reading)); font-variant-numeric: tabular-nums; text-align: right; color: var(--mute); }
 .rk-d.up { color: var(--amber); }
 .rk-d.dn { color: var(--good, var(--data)); }
-.today-rank-note { margin: 0 0 2px; font: 400 11px/1.35 var(--font-reading); color: var(--mute); text-align: right; }
-.today-rank-note:empty { display: none; }
 
 /* Assessment dates on the lower panels: one slim line. */
-html.term .today-utility .desk-panel > .assessment-date, html.term .today-utility .today-rank > .assessment-date {
+html.term .today-utility .desk-panel > .assessment-date {
   padding: 4px 8px; font-size: 12px; line-height: 1.35; margin-block-end: 4px;
 }
-html.term .today-impl > .assessment-date { margin: 6px 8px 0; }
-html.term .today-impl #soWhat { padding-block: 2px 6px; }
-html.term .today-impl #soWhat li { padding-block: 4px; }
-html.term .today-rank p.today-rank-note, html.term #todayRankNote { margin: 0 0 2px; font: 400 11px/1.35 var(--font-reading); color: var(--mute); text-align: right; }
-@media (max-width: 839px) { .today-impact > summary { min-height: 36px; display: flex; align-items: center; } }
 
-/* Keep the map, headlines and broadcast visible together on a laptop. */
-html.term #todayFirst {gap:4px}
-html.term #todayFirst > .card {min-width:0; margin:0}
-html.term #todayFirst :is(.today-section-head,.ch) {min-height:32px;padding:4px 8px;gap:6px}
-html.term #riskClock {padding:4px 8px;font-size:12px;min-block-size:24px;margin-bottom:4px}
-html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:none}
+/* Keep the map {gap:4px}
 #freightRates {padding:6px 8px;font:12px/1.35 var(--font-reading);color:var(--mute)}
 #freightRates table {width:100%;border-collapse:collapse;text-align:right}
 #freightRates th {text-align:left;font-weight:500}
@@ -90,43 +69,15 @@ html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:
 #freightRates a {color:var(--data)}
 @media(min-width:840px){
   html.term #regionalTape button {padding-block:4px;gap:2px 6px}
-  html.term #todayFirst .today-changes-lead {display:flex;flex-direction:column;contain:size;overflow:hidden;min-height:180px}
-  html.term #todayFirst .today-changes-lead #todayChanges {min-height:0!important;overflow:auto;flex:1}
-  html.term #todayFirst .chg-row {padding-block:4px}
-  html.term #todayFirst .today-mkt .today-idx :is(td,th) {padding:2px 8px}
-  html.term #todayStrip {padding:4px 8px;gap:2px}
-}
-@media(min-width:840px) and (max-width:1199px){
-  html.term #todayFirst .today-changes-lead {grid-area:2/1}
-  html.term #todayFirst .today-tv {grid-area:2/2}
-}
-@media(min-width:1200px){
-  html.term:not([data-focus]) #todayFirst {grid-template-columns:minmax(310px,1fr) minmax(390px,1.14fr) minmax(320px,1.06fr);grid-template-rows:minmax(340px,auto) auto}
-  html.term #todayFirst .today-tv {grid-area:1/3}
-  html.term #todayFirst .today-changes-lead {grid-area:2/1}
-  html.term #todayFirst .freight {grid-area:2/2}
-  html.term #todayFirst .today-mkt {grid-area:2/3}
-}
-@media(min-width:1200px){
-  html.term #todayFirst.three-columns .today-changes-lead {grid-area:1/3}
-  html.term #todayFirst.three-columns .today-tv {grid-area:2/1}
-  html.term #todayFirst.three-columns .tv-stage {max-width:390px;margin:auto}
-  html.term #todayFirst.three-columns .tv-quick {flex-wrap:nowrap;overflow-x:auto}
-  html.term #todayFirst.three-columns .tv-quick button {flex:none}
-}
-@media(max-width:839px){
-  html.term #todayFirst #todayChanges {max-height:300px;min-block-size:0!important;overflow:auto}
 }
 html.term #freightRates tbody th {text-transform:none;letter-spacing:0}
 
-/* A single ranked list, with the selection window above all three columns. */
-html.term .regional-roundup {display:block}
+/* A single ranked list {display:block}
 html.term .desk-caption {margin:0;padding:4px 8px;color:var(--mute);font:400 12px/1.35 var(--font-reading)}
 html.term #newsModeNote {flex:1 1 230px;padding:2px 6px;margin:0}
 @media(max-width:839px){html.term #newsModeNote {order:5;flex-basis:100%;padding-inline:0}}
 html.term #feed .related-reports {order:6}
 html.term #feed .related-reports :is(a,small,summary) {font-size:14px}
-html.term #todayImpl #soWhat {max-height:none;overflow:visible}
 html.term #soWhat li {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;border-top:1px solid var(--line)}
 #soWhat details {flex:1 1 260px}
 #soWhat details[open] {flex-basis:100%}
@@ -138,12 +89,6 @@ html.term #soWhat small a,html.term .related-reports summary {color:var(--data);
 .related-reports > div {display:grid;gap:2px;padding:4px 8px;border-left:2px solid var(--line);overflow-wrap:anywhere}
 html.term .related-reports > div a {font:500 14px/1.35 var(--font-reading);color:var(--ink)}
 html.term .related-reports > div a:hover {text-decoration:underline}
-@media(min-width:1024px){
-  .regional-roundup .today-stories {display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
-  html.term #mainc .regional-roundup .today-story {border-top:0;min-width:0;padding:6px 8px}
-  html.term #mainc .regional-roundup .today-story + .today-story {border-left:1px solid var(--line)}
-  html.term #mainc .regional-roundup .today-story h3 {font-size:16px;line-height:1.35}
-}
 
 /* The header stays quiet so the quote strip and reporting carry the contrast. */
 html.term .terminal-bar .terminal-brand { font: 600 16px/1.2 var(--font-reading); letter-spacing: -.02em; gap: 8px }
@@ -154,59 +99,6 @@ html.term .terminal-mark i:last-child { height:13px }
 html.term .terminal-nav a[aria-current] { background:color-mix(in srgb,var(--data) 6%,transparent); font-weight:600 }
 html.term #mtabs .nav-alert-mark:not([hidden]) { font:500 11px/1.2 var(--font-data); padding:2px 4px; height:auto; min-width:16px; border-radius:4px; background:color-mix(in srgb,currentColor 10%,transparent); color:inherit }
 html.term .terminal-actions #openCmd { font-weight:500; background:var(--panel2) }
-html.term #todayFirst { gap:6px; margin-bottom:6px }
-html.term #todayFirst :is(.today-section-head, .map-bar, .ch) { padding:4px 8px; background:var(--panel2); min-height:36px; align-items:center }
-html.term #todayFirst :is(.today-section-head, .map-bar, .ch) h2 { font:600 14px/1.35 var(--font-reading); letter-spacing:0 }
-html.term #todayFirst :is(.today-section-head, .map-bar, .ch) a.more { font:500 12px/1.35 var(--font-reading); color:var(--data); text-decoration:none; min-height:24px; display:inline-flex; align-items:center }
-html.term #todayFirst a.more:hover { text-decoration:underline }
-html.term #todayFirst .panel-symbol { width:15px; height:15px; color:var(--mute) }
-/* Compact map controls keep the visible legend tied to the map. */
-html.term #todayFirst #mapLayerToggle { font:500 12px/1.2 var(--font-reading); padding:4px 8px; min-height:36px; min-block-size:36px }
-html.term #todayFirst #mapLayerCount { color:var(--mute); font:500 11px var(--font-data) }
-html.term #todayFirst .map-bar { gap:6px }
-html.term #todayFirst #watchBroadcastCard .tv-quick { display:flex; flex-wrap:nowrap; gap:4px; min-width:0 }
-html.term #todayFirst #watchBroadcastCard .tv-quick .btn { flex:auto; min-width:0; padding-inline:4px; font:500 12px/1.35 var(--font-reading); min-height:27px }
-html.term #todayFirst #watchBroadcastCard .tv-quick .btn[aria-pressed=false] { border-color:transparent; background:var(--panel2); color:var(--mute) }
-html.term #todayFirst #watchBroadcastCard .tv-quick .btn:hover { border-color:var(--data) }
-html.term #todayFirst #watchBroadcastCard .tv-own { background:none; border:0; padding-inline:2px; font-size:12px; font-weight:500 }
-/* A single toolbar keeps the log visible at laptop widths. */
-html.term #todayFirst .today-actions { flex:0 0 auto; margin-inline-start:auto; min-height:28px; min-block-size:28px }
-html.term #todayFirst .chg-actions { flex-wrap:nowrap; gap:2px }
-html.term #todayFirst .chg-actions button { display:inline-flex; justify-content:center; align-items:center; min-height:28px; min-width:26px; padding:2px 4px }
-html.term #todayFirst #todayPeriod { font-size:12px }
-html.term #todayFirst #todayChangesCount { order:0; background:transparent; color:var(--data); padding:0; font:600 12px/1 var(--font-data) }
-html.term #todayFirst #todayChanges .chg-row { grid-template-columns:18px fit-content(19%) minmax(0,1fr); gap:2px 4px; padding:6px 8px }
-html.term #todayFirst #todayChanges :is(.chg-meta,.chg-delta) { grid-column:3; justify-content:flex-start; white-space:normal }
-html.term #todayFirst #todayChanges .chg-meta { font:400 12px/1.35 var(--font-reading) }
-html.term #todayFirst #todayChanges .chg-list { padding-bottom:0 }
-html.term #todayFirst .today-changes-lead::after { display:none }
-/* Put the publication time beside the risk assessment it describes. */
-html.term #todayStrip { padding:0; gap:0; align-items:stretch }
-#todayStrip .risk-head { flex:1 0 100%; display:flex; align-items:center; gap:4px 8px; padding:4px 8px; min-height:32px; background:var(--panel2); border-bottom:1px solid var(--line); flex-wrap:wrap }
-html.term #todayStrip .risk-head h2 { margin:0; font:600 14px/1.35 var(--font-reading) }
-html.term #todayStrip #riskClock { font:400 12px/1.35 var(--font-reading); border:0; padding:4px 0; margin:0; background:transparent; color:var(--mute) }
-html.term #todayStrip #riskClock:not([data-state=fresh]) { color:var(--amber) }
-html.term #todayStrip #threatChip { border:0; background:transparent; font:500 12px/1.35 var(--font-reading); padding:2px 4px; min-height:24px }
-html.term #todayStrip a.more { font:500 12px/1.35 var(--font-reading); color:var(--data); display:inline-flex; align-items:center; min-height:24px; text-decoration:none }
-#todayStrip a[href="#method"] { margin-left:auto }
-html.term #todayStrip .risk-head a:hover { text-decoration:underline }
-html.term #todayStrip #tsLights { padding:4px 8px; min-width:0 }
-@media(max-width:839px){
-  html.term #todayStrip #riskClock { order:4; flex-basis:100% }
-  html.term #todayStrip .risk-head { gap:2px 8px }
-}
-@media(max-width:599px){
-  html.term #todayFirst #mapStatus { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  html.term #todayFirst .map-bar { gap:4px; padding:4px 8px }
-  html.term #todayFirst .map-bar h2 { font-size:14px }
-  html.term #todayFirst .map-bar #mapLayerToggle { min-height:32px }
-  html.term #todayFirst .chg-actions button { min-height:32px; min-width:32px }
-  html.term #todayFirst #watchBroadcastCard .tv-quick { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
-}
-@media(max-width:375px){
-  html.term #todayFirst .freight .today-section-head h2 { font-size:14px }
-  html.term #todayFirst .map-bar .panel-symbol {display:none}
-}
 
 @media(min-width:1024px) and (max-width:1199px) {
   html.term .terminal-bar { grid-template-columns:auto minmax(0,1fr) auto; gap:0 8px }
@@ -217,49 +109,15 @@ html.term #todayStrip #tsLights { padding:4px 8px; min-width:0 }
 .chg-actions button[data-feedback] svg {display:none}
 .chg-actions button[data-feedback]::after {content:attr(data-feedback)}
 
-/* Keep the six regional readings on a common scale, with one shared detail. */
-html.term #todayStrip #tsLights {
+/* Keep the six regional readings on a common scale {
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:4px;padding:4px;
 }
-html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-width:0;align-self:stretch}
-#tsLights [data-dive] {
-  display:grid;grid-template-columns:1fr auto;align-content:start;gap:4px;text-align:left;
-  font:600 14px/1.2 var(--font-reading);color:var(--ink);cursor:pointer;
-  width:100%;min-height:44px;padding:6px 8px;background:none;border:1px solid transparent;
-}
-#tsLights [data-dive]:hover {background:var(--panel2)}
-#tsLights [aria-pressed=true] {background:color-mix(in srgb,var(--data) 8%,transparent);border-color:var(--data)}
-#tsLights b {font-family:var(--font-data)}
-#tsLights .risk-steps {grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.risk-steps i {background:var(--level);height:4px}
-.risk-steps .empty-step {background:var(--line)}
-#tsLights small {grid-column:1/-1;color:var(--mute);font:400 11px/1.35 var(--font-reading)}
-.dive-row,#diveDetail,#diveDetail nav {display:flex;align-items:center;gap:6px 12px}
+.dive-row {display:flex;align-items:center;gap:6px 12px}
 .dive-row {width:100%;padding:8px 8px;border-top:1px solid var(--line);font:14px/1.35 var(--font-reading)}
 .dive-row label {font-weight:600;white-space:nowrap}
-#diveDetail {flex:1;justify-content:space-between}
-#diveDetail small {color:var(--mute);margin-left:6px;font-size:12px}
-#diveDetail p {margin:2px 0 0}
-#diveDetail nav {flex-wrap:wrap;flex-shrink:0}
-#diveDetail a,#freightStory a {color:var(--data);text-decoration:none;font-weight:500}
-#diveDetail a:hover,#freightStory a:hover {text-decoration:underline}
-#diveDetail nav a {display:inline-flex;align-items:center;min-height:32px}
-#freightStory {border-top:1px solid var(--line);margin:0 8px;padding:6px 0;font:14px/1.35 var(--font-reading)}
-#freightStory span {display:block;color:var(--mute);font-size:12px}
-@media(max-width:1199px){
-  #diveDetail {display:block}
-}
 @media(max-width:839px){
-  html.term #todayStrip #tsLights {grid-template-columns:repeat(3,minmax(0,1fr))}
   .dive-row {flex-wrap:wrap}
-  #diveDetail {flex-basis:100%}
-  #todayFirst .today-tv .tv-body {padding-inline:2px}
-  #diveDetail nav a {min-height:40px}
 }
-@media(max-width:599px){
-  html.term #todayStrip #tsLights {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
 
 /* Reserve the loading space before the date, risk steps and closes arrive. */
 @media(min-width:1200px){
@@ -273,7 +131,6 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
 @media(max-width:599px){
 }
 @media(max-width:375px){
-  html.term #todayFirst #todayIdx :is(td,th) {padding-inline:4px}
   #todayIdx .market-name {white-space:normal}
   #todayMktNote {order:3;flex-basis:100%}
 }
@@ -282,7 +139,4 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
 [data-panel-group][hidden] {display:none!important}
 @media(min-width:1200px){
   html.term .view[data-view="overview"] :is(.hub-geo-grid,.hub-exec-row,.today-utility,.today-first,.pulse-grid) {gap:6px}
-}
-@media(max-width:839px){
-  #deskPanels button {flex:auto}
 }
