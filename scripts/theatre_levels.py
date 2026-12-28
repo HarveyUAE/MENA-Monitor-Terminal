@@ -419,6 +419,11 @@ def roll_up(theatres, states, prior, now):
             steps = [states[m].get("lastMet") or {} for m in rated] + [held] + ([] if whole else [row.get("lastMet") or {}])
             row["lastMet"] = {str(n): at for n in range(1, 6) if (at := max((s.get(str(n), "") for s in steps), default=""))}
         row.pop("own", None)
+        # What it would be without the strait's minimum, so it can come down again between reviews when the strait reopens.
+        bare = max(states[m].get("own") or states[m]["level"] for m in rated)
+        bare = max(bare, held_level(held, now)) if whole else max(bare, own)
+        if key == "gulf" and level > bare:
+            row["own"] = bare
         if drivers and (level != own or not row.get("line")):   # the words must describe the level shown
             lead = max((states[m] for m in drivers), key=lambda r: len(r.get("refs") or []))
             row.update(line=lead.get("line") or row.get("line", ""), refs=lead.get("refs") or [])

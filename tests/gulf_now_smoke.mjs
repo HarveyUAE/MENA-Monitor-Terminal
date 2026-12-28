@@ -63,6 +63,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   // Every development carries how far to trust it, its type and its age, and opens inside the site.
   const rows = await page.locator("#gnChanges li").evaluateAll(els => els.map(el => ({tags: el.querySelectorAll(".gn-tag").length, time: el.querySelector("time")?.textContent, href: el.querySelector("a")?.getAttribute("href")})));
   ok(rows.length && rows.every(r => r.tags >= 2 && /^\d+[mhd]$/.test(r.time) && r.href.startsWith("#")), `${rows.length} developments, each tagged and dated`);
+  ok(await page.evaluate(() => { const box = document.querySelector("#gnChanges").getBoundingClientRect(); return [...document.querySelectorAll("#gnChanges li:not(.is-cut)")].every(li => li.getBoundingClientRect().bottom <= box.bottom + 1); }), "no story is cut in half");
   ok(await page.evaluate(() => document.querySelector("#gnStates").getBoundingClientRect().bottom <= innerHeight + 1 && document.querySelector(".gn-news").getBoundingClientRect().bottom <= innerHeight + 1), "it all fits one laptop screen");
 
   const own = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length, label = await page.locator('#gnMap .gt[data-pick="hormuz"]').innerText().catch(() => page.locator('#gnMap .gt[data-pick="hormuz"]').textContent());
@@ -78,7 +79,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   await page.mouse.move(...at);
   ok(/^Yemen/.test(await tip.innerText()) && await tip.evaluate((el, b) => { const r = el.getBoundingClientRect(); return r.left >= b.x && r.right <= b.x + b.width && r.top >= b.y; }, box), "so does the map, with the card inside it");
   // Every name and number on the map answers for its own country, whatever land lies under it.
-  const owned = await page.evaluate(() => [...document.querySelectorAll("#gnMap .lab")].flatMap(g => [...g.querySelectorAll("text")].map(t => { const r = t.getBoundingClientRect(); return [g.dataset.pick, document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("[data-pick]")?.dataset.pick]; })));
+  const owned = await page.evaluate(() => [...document.querySelectorAll("#gnMap .lab")].flatMap(g => [...g.querySelectorAll("text")].map(t => { const r = t.getBoundingClientRect(); return [g.dataset.of, document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("[data-pick]")?.dataset.pick]; })));
   ok(owned.length >= 9 && owned.every(([a, b]) => a === b), "each name and number belongs to its own country: " + owned.filter(([a, b]) => a !== b).join(" "));
   await page.keyboard.press("Escape"); ok(!await tip.isVisible(), "Escape puts the card away");
   await page.mouse.move(5, 5);
@@ -115,6 +116,8 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
     ok(await page.locator("#gnMap " + mark).count() > 3 && await page.locator(`[data-maplens="${lens}"]`).getAttribute("aria-pressed") === "true" && await page.locator("#gnKey b").count() >= 3, lens + ": shows its own marks and key");
     const clash = await page.evaluate(() => { const r = [...document.querySelectorAll("#gnMap :is(.cn, .pl, .pm)")].map(t => t.getBoundingClientRect()); return r.some((a, i) => r.some((b, j) => j > i && a.left + 2 < b.right && b.left + 2 < a.right && a.top + 4 < b.bottom && b.top + 4 < a.bottom)); });
     ok(!clash, lens + ": no two names overlap");
+    const under = await page.evaluate(() => [...document.querySelectorAll("#gnMap .site[data-hover]")].filter(g => { const r = g.querySelector(".hold").getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return hit?.matches(".area"); }).length);
+    ok(under === 0, lens + ": no name's area covers a port, base or site");
     await page.screenshot({path: OUT + "gulf-" + lens + ".png"});
   }
   await page.locator('[data-maplens="shipping"]').click(); await page.locator('#gnMap [data-hover="portJebel Ali"] .hold').hover({force: true});

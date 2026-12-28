@@ -300,6 +300,17 @@ def test_countries_follow_the_strait_between_reviews_without_a_model(tmp_path):
     assert not (tmp_path / "desk.json").exists()   # nothing new, nothing written
 
 
+def test_a_closure_that_spans_a_review_still_lets_the_gulf_states_come_down(tmp_path):
+    states = {k: {"level": 4, "own": 2 if k in ("SA", "KW") else 1, "line": "is closed", "refs": [], "lastMet": {}, "assessedAt": risk.iso(NOW),
+                  "reasons": ["chokepoint floor 4"]} for k in risk.levels.MEMBERS["gulf"]}
+    theatres = {"gulf": {"level": 2, "line": "own", "reasons": [], "lastMet": {}}}
+    risk.levels.roll_up(theatres, states, {}, NOW)
+    assert (theatres["gulf"]["level"], theatres["gulf"]["own"]) == (4, 2)
+    doc = {"cols": {"snapshot": [["latest", {"theatres": theatres, "states": states, "chokepoints": {"hormuz": {"ladder": "Open"}}}]]}}
+    risk.settle_strait(doc, tmp_path, NOW)
+    assert theatres["gulf"]["level"] == 2 and "closed" not in theatres["gulf"]["line"]
+
+
 def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
     monkeypatch.setattr(risk, "PROFILE_BATCH", 1)
     rows = [[k, profile(id=k)] for k in ("AE", "SA", "QA")]

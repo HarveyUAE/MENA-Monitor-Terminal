@@ -495,8 +495,15 @@
     }
     const all = reports(), rows = source.main(all.map(x => x.r), 10).map(r => all.find(x => x.r === r)); listed = rows.map(x => x.r);
     put("gnChanges", rows.map(item).join("") || `<li class="empty">No report in the last 24 hours.</li>`);
+    whole();
     el.removeAttribute("aria-busy"); window.MenaChanges?.setAbove?.(listed);
   }
+  /** On a wide screen the list ends with the last story that fits whole. Scrolling it shows the rest, as does All news. */
+  function whole() {
+    const el = $("gnChanges"), box = el?.getBoundingClientRect(); if (!box?.height) return;
+    for (const li of el.children) li.classList.toggle("is-cut", innerWidth >= 1200 && !el.scrollTop && li !== el.firstElementChild && li.getBoundingClientRect().bottom > box.bottom + 1);
+  }
+  if ($("gnChanges")) { $("gnChanges").addEventListener("scroll", whole, {passive:true}); if (window.ResizeObserver) new ResizeObserver(whole).observe($("gnChanges")); }
   let set = "iran";
   function next() {
     const tone = {r1:"ok", r2:"ok", r3:"mid", r4:"bad", r5:"bad"}, title = {iran:"US and Iran", redsea:"Red Sea and the Houthis"}, s = col("scenarios", set);
