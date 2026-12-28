@@ -77,13 +77,17 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ok(await page.locator("#gnMap .marks.is-near").count() === 1, "and the map moves in");
   const inStrait = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length;
   ok(!inStrait || new RegExp(`${inStrait} in the strait`, "i").test(await page.locator("#gnDetail").innerText()), "the detail says how many attacks were in the strait itself: " + inStrait);
+  // Who the strait reaches: every state once, those with no way round first, each leading to its own panel.
+  const reached = await page.locator("#gnDetail .gn-reach tbody tr").allInnerTexts();
+  ok(reached.length === oil.countries.length + 1 && /^Iraq|^Kuwait/.test(reached[0]) && /^Oman/.test(reached.at(-1)), "who it reaches: " + reached.length + " states, no way round first, Oman last");
+  ok(oil.countries.every(c => reached.some(r => r.includes(c.total.toFixed(1)))), "each with the oil it sent through the strait");
   await page.keyboard.press("Escape"); await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.activeElement.dataset.pick === "hormuz" && document.activeElement.classList.contains("gt")), "Escape goes back to the strait on the map");
   // A country: the worst case most likely to reach it, its news, both scores.
   await page.locator('#gnStates [data-pick="KW"]').click(); await page.waitForTimeout(300);
   const kuwait = await page.locator("#gnDetail").innerText(), worst = col("scenarios", "iran").cases.filter(c => /r[45]/.test(c.color)).sort((a, b) => b.prob - a.prob)[0];
   ok(kuwait.includes(worst.name) && kuwait.includes(worst.prob + "%"), "Kuwait shows the worst case most likely to reach it, with its published probability");
-  ok(kuwait.includes(oil.countries.find(c => c.id === "KW").total.toFixed(1) + " million barrels") && /Overall country risk: \d/.test(kuwait), "why it reaches Kuwait, and the overall risk score");
+  ok(/How Hormuz reaches it/.test(kuwait) && kuwait.includes(oil.countries.find(c => c.id === "KW").total.toFixed(1) + " million barrels") && /None\. No pipeline takes its oil round/.test(kuwait) && /Overall country risk: \d/.test(kuwait), "why it reaches Kuwait, and the overall risk score");
   await page.evaluate(() => document.querySelector("#gnDetail .gn-body").scrollTop = 60); await page.evaluate(() => { document.querySelector("#gnDetail").dataset.h = ""; window.MenaGulfNow.render(); });
   ok(await page.evaluate(() => document.querySelector("#gnDetail").getClientRects().length && document.querySelector("#gnDetail .gn-body").scrollTop === 60 && document.activeElement.id === "gnPick"), "a refresh leaves the country open where the reader was");
   ok(await page.locator('#gnDetail a[href="#scorecards/KW"]').count() === 1, "and leads to its full profile");
@@ -132,6 +136,15 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ok(true, "only a strike or interception at a named town marks the map"); await done("strikes");
 }
 /* ---------- old, missing and hostile data ---------- */
+{
+  // Without the pipelines file a state that has a way round must never read as having none.
+  const {page, done} = await open({block: ["bypass-routes.json"]});
+  for (const [id, words] of [["SA", "Red Sea pipeline"], ["AE", "Fujairah pipeline"], ["IQ", "Almost none"]]) {
+    await page.evaluate(id => window.MenaGulfNow.pick(id), id); await page.waitForTimeout(400);
+    const text = await page.locator("#gnDetail").innerText(); ok(text.includes(words) && !/None\. No pipeline/.test(text), `without bypass-routes.json ${id} still shows its way round`);
+  }
+  await done("no pipelines");
+}
 {
   let {page, done} = await open({at: now + 3 * DAY});
   ok(/No current assessment/.test(await page.locator("#gnHead").innerText()) && !/Restricted|Closed/.test(await page.locator("#gnMap").textContent()), "three days later no strait status is shown as current"); await done("old data");
