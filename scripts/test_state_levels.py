@@ -29,18 +29,47 @@ def test_each_country_gets_reports_on_its_own_soil():
     assert set(levels.gather_evidence(feed(), {}, {}, frozenset(), NOW)) == set(levels.THEATRE_IDS), "other reviews are unchanged"
 
 
+SIX = {"SA": 4, "AE": 2, "QA": 2, "KW": 4, "BH": 1, "OM": 2}
+
+
+def rated(**changes):
+    return {key: {"level": level, "line": f"{key} line", "refs": [{"url": "x"}], "lastMet": {str(level): risk.iso(NOW)}}
+            for key, level in {**SIX, **changes}.items() if level}
+
+
 def test_a_theatre_takes_its_worst_country():
-    theatres = {"gulf": {"level": 5}, "redsea": {"level": 3}, "iran": {"level": 4}}
-    levels.roll_up(theatres, {"SA": {"level": 4}, "KW": {"level": 4}, "OM": {"level": 2}, "YE": {"level": 5}})
-    assert (theatres["gulf"]["level"], theatres["gulf"]["drivers"]) == (4, ["SA", "KW"])
+    theatres = {"gulf": {"level": 5, "line": "Own", "reasons": []}, "redsea": {"level": 3}, "iran": {"level": 4}}
+    levels.roll_up(theatres, rated(YE=5), {}, NOW)
+    gulf = theatres["gulf"]
+    assert (gulf["level"], gulf["drivers"], gulf["line"]) == (4, ["SA", "KW"], "SA line")
+    assert gulf["reasons"][0] == "highest of its countries: SA, KW" and gulf["lastMet"]["4"] == risk.iso(NOW)
     assert (theatres["redsea"]["level"], theatres["redsea"]["drivers"]) == (5, ["YE"])
     assert theatres["iran"] == {"level": 4}
 
 
+def test_a_country_without_a_rating_never_pulls_its_theatre_down():
+    theatres = {"gulf": {"level": 5}}
+    levels.roll_up(theatres, rated(SA=0, KW=0), {}, NOW)
+    assert theatres["gulf"]["level"] == 5
+
+
+def test_a_published_level_is_held_until_its_five_days_are_over():
+    for age, level in ((2, 5), (6, 4)):
+        theatres = {"gulf": {"level": 5}}
+        levels.roll_up(theatres, rated(), {"gulf": {"lastMet": {"5": risk.iso(NOW - timedelta(days=age))}}}, NOW)
+        assert theatres["gulf"]["level"] == level
+
+
 def test_red_sea_keeps_its_own_level_when_the_strait_is_worse():
     theatres = {"redsea": {"level": 5}}
-    levels.roll_up(theatres, {"YE": {"level": 4}})
+    levels.roll_up(theatres, rated(YE=4), {}, NOW)
     assert (theatres["redsea"]["level"], theatres["redsea"]["drivers"]) == (5, [])
+
+
+def test_which_countries_a_headline_puts_on_the_map():
+    assert levels.named_states("Five killed in Iraq attack, drones target Kuwait, tankers struck off Oman") == ["KW"]
+    assert levels.named_states("Air strike hits Hodeida port") == ["YE"]
+    assert levels.named_states("Beirut airport reopens; Emirates cancels flights") == []
 
 
 def rows(key, start, severity=4):
@@ -48,13 +77,14 @@ def rows(key, start, severity=4):
              "publishedAt": risk.iso(NOW - timedelta(days=n)), "grade": "B2", "label": "global", "severity": severity} for n, o in enumerate(("Reuters", "AP", "BBC"))]
 
 
-def review(old=None, skip=(), quiet=()):
+def review(old=None, skip=(), quiet=(), silent=()):
     evidence = {key: rows(key, 1 + 10 * n, 2 if key in quiet else 4) for n, key in enumerate(levels.STATE_IDS)}
     reply = {key: {"level": 5, "criterion": "Strikes on most days", "refs": [r["id"] for r in evidence[key]]}
              for key in levels.STATE_IDS if key not in (*skip, *quiet)}
+    reply.update({key: {"level": None} for key in quiet if key not in silent})
     model = Mock()
     model.complete.return_value = json.dumps({"theatres": reply}), "test"
-    return risk.state_levels({"states": old or {}}, evidence, model, NOW, [], {})
+    return risk.state_levels(old or {}, evidence, model, NOW, [], {})
 
 
 def test_levels_changes_and_quiet_countries(monkeypatch):
@@ -70,3 +100,33 @@ def test_too_few_ratings_keep_the_prior_review(monkeypatch):
     monkeypatch.setattr(risk, "check_lines", lambda *args: None)
     with pytest.raises(risk.DraftError):
         review(skip=("AE", "QA", "OM"))
+
+
+def test_calm_needs_an_answer(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    out = review(quiet=("BH", "OM"), silent=("OM",))
+    assert out["BH"]["level"] == 1 and "OM" not in out
+
+
+def test_a_failed_country_reply_leaves_the_theatres_published(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}
+    good = {"theatres": {key: {"level": 4, "criterion": "Strikes", "refs": [r["id"] for r in evidence[key]]} for key in levels.THEATRE_IDS}}
+    model = Mock()
+    model.complete.side_effect = lambda prompt, **kw: ("{}" if "## SA" in prompt else json.dumps(good), "test")
+    held = {"SA": {"level": 5, "assessedAt": risk.iso(NOW)}}
+    snap = {"updated": risk.iso(NOW), "levelsMethod": levels.METHOD, "theatres": {k: {"level": 3} for k in levels.THEATRE_IDS}, "states": held}
+    out = risk.regional(snap, evidence, model, NOW, {})
+    assert out["states"] == held and out["theatres"]["iran"]["level"] == 4 and out["theatres"]["gulf"]["level"] == 5
+
+
+def test_a_new_scale_drops_the_old_country_holds(monkeypatch):
+    monkeypatch.setattr(risk, "check_lines", lambda *args: None)
+    evidence = {key: rows(key, 1 + 10 * n) for n, key in enumerate((*levels.THEATRE_IDS, *levels.STATE_IDS))}
+    good = {"theatres": {key: {"level": 4, "criterion": "Strikes", "refs": [r["id"] for r in bucket]} for key, bucket in evidence.items()}}
+    model = Mock()
+    model.complete.return_value = json.dumps(good), "test"
+    held = {"SA": {"level": 5, "lastMet": {"5": risk.iso(NOW)}, "prev": 4, "changedAt": risk.iso(NOW)}}
+    snap = {"updated": risk.iso(NOW), "levelsMethod": 1, "theatres": {k: {"level": 5, "lastMet": {"5": risk.iso(NOW)}} for k in levels.THEATRE_IDS}, "states": held}
+    out = risk.regional(snap, evidence, model, NOW, {})
+    assert out["states"]["SA"]["level"] == 4 and "prev" not in out["states"]["SA"] and out["theatres"]["gulf"]["level"] == 4
