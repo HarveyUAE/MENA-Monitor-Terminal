@@ -290,6 +290,11 @@ def chokepoint_floor(theatre, snapshot):
     return max((LADDER_FLOOR.get((points.get(c) or {}).get("ladder"), 0) for c in CHOKE.get(theatre, ())), default=0)
 
 
+def strait_floor(state, snapshot):
+    """The Gulf states lie on Hormuz or behind it: none is rated more than one step below the strait's own minimum."""
+    return max(chokepoint_floor("hormuz", snapshot) - 1, 0) if state in MEMBERS["gulf"] else 0
+
+
 def cited(refs, rows_by_id):
     if not isinstance(refs, list):
         return []
@@ -370,7 +375,9 @@ def roll_up(theatres, states, prior, now):
     rating, or one kept from an earlier review, never pulls its theatre down: the theatre's own level then counts as well.
     """
     for key, members in MEMBERS.items():
-        rated = {m: states[m]["level"] for m in members if (states.get(m) or {}).get("level")}
+        # The page stops showing a country rating after three days, so it stops counting here too.
+        rated = {m: states[m]["level"] for m in members if (states.get(m) or {}).get("level")
+                 and (at := parse_time(states[m].get("assessedAt"))) and now - at < timedelta(days=3)}
         row = theatres.get(key)
         if not rated or not isinstance(row, dict):
             continue
@@ -405,7 +412,8 @@ def build_prompt(evidence, keys=THEATRE_IDS):
         f"{table}\n"
         "Rules: rate only what is happening inside the area the theatre covers. Ignore spillover, price effects, "
         "statements, anniversaries and wars in other theatres, even when a report mentions them. Take the highest "
-        "level whose criterion is met by the reports you cite. Drones or missiles intercepted over a state's territory "
+        "level whose criterion is met by the reports you cite. Ordinary crime, accidents, business and diplomatic visits are "
+        "not incidents. Drones or missiles intercepted over a state's territory "
         "count as strikes on it. A blockade, siege or occupation counts every day the reports show it still in force, "
         "even with no new incident. Level 5 needs reports of fighting or strikes from at least three different days, level 4 from "
         "at least two, so cite every report that shows it. A criterion needs at least one source graded B3 or "

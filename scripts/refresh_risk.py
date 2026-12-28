@@ -711,7 +711,7 @@ def rewrite_headlines(result, cited_rows, models, store):
             print(f"::notice::{key} line rewritten in place of a headline")
 
 
-def state_levels(old, evidence, models, now, used, store):
+def state_levels(old, evidence, models, now, used, store, snapshot):
     """The countries on the map, rated on the theatre criteria in the same review, so the two can never disagree."""
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
     proposals = levels.read_reply(text, levels.STATE_IDS)
@@ -723,18 +723,26 @@ def state_levels(old, evidence, models, now, used, store):
         proposal = proposals.get(key)
         answered = isinstance(proposal, dict)
         proposal = proposal if answered else {}
-        assessed = levels.decide(prior, proposal, lookup, 0, now)
-        refs = assessed["refs"]
+        floor = levels.strait_floor(key, snapshot)
+        assessed = levels.decide(prior, proposal, lookup, floor, now)
+        refs, reasons, claim = assessed["refs"], assessed["reasons"], proposal.get("level")
         # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
-        if assessed["level"] is None and answered and proposal.get("level") is None and rows and max(row.get("severity") or 0 for row in rows) < 3:
-            out[key] = dict(level=1, lastMet={}, assessedAt=iso(now), line="No incident on its soil in this week's reports.",
-                            reasons=["reports read, none of an incident"], refs=[], trend="flat")
-        elif assessed["level"] is None:
+        calm = bool(answered and rows and (claim == 1 and refs or claim is None and max(row.get("severity") or 0 for row in rows) < 3))
+        level, held = assessed["level"] or (1 if calm else None), any(r.startswith("held at") for r in reasons)
+        if level is None:
             continue   # nothing to rate it on, which is not calm
+        quiet = "No incident on its soil in this week's reports."
+        if reasons and reasons[0].startswith("chokepoint floor") and not held:
+            ladder = snapshot["chokepoints"]["hormuz"]["ladder"].lower()
+            strait = f"The Strait of Hormuz, on its coast or on its way to sea, is {ladder}, which sets this minimum."
+            line, refs = f"{quiet} {strait}" if calm else strait, []
+        elif calm and not held:
+            line, refs = quiet, []
         else:
             line = levels.optional_fields(proposal, lookup)["line"] or (newest(refs) if refs else prior.get("line", ""))
-            out[key] = dict(level=assessed["level"], lastMet=assessed["lastMet"], assessedAt=iso(now), line=line,
-                            reasons=assessed["reasons"], refs=[source(r) for r in refs] or prior.get("refs", []), trend="flat")
+        kept = prior.get("refs", []) if held and not refs else []
+        out[key] = dict(level=level, lastMet=assessed["lastMet"], assessedAt=iso(now), line=line,
+                        reasons=reasons, refs=[source(r) for r in refs] or kept, trend="flat")
         if refs:
             cited[key] = refs
         was = prior.get("level")
@@ -742,7 +750,8 @@ def state_levels(old, evidence, models, now, used, store):
             out[key].update(prev=was, changedAt=iso(now), trend="up" if out[key]["level"] > was else "down")
         elif was and prior.get("changedAt"):
             out[key].update(prev=prior["prev"], changedAt=prior["changedAt"])
-    if len(out) < len(levels.STATE_IDS) - 2:
+    # Counted on what the model answered: the strait's minimum would otherwise fill in for a failed reply.
+    if min(len(out), sum(isinstance(proposals.get(k), dict) for k in levels.STATE_IDS)) < len(levels.STATE_IDS) - 2:
         raise DraftError("Insufficient country evidence")
     if cited:
         check_lines(out, cited, models, store)
@@ -787,7 +796,7 @@ def regional(snapshot, evidence, models, now, store=None):
     asked = any(k in evidence for k in levels.STATE_IDS)
     if asked:
         try:
-            states = state_levels(states, evidence, models, now, used, store or {})
+            states = state_levels(states, evidence, models, now, used, store or {}, snapshot)
         except DraftError as error:   # the theatres stand on their own; the countries keep their last ratings
             print(f"::warning::Country levels kept: {str(error)[:160]}")
     check_lines(result, cited_rows, models, store or {})

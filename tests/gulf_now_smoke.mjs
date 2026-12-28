@@ -158,7 +158,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   await page.keyboard.press("Escape"); await page.waitForTimeout(1500); ok(await page.evaluate(() => !!document.activeElement.closest("#gnPorts")), "and closing it returns to that port"); await done("panels");
 }
 {
-  const {page, done} = await open({width:390, height:844, touch:true}); await page.locator("#gnCost").scrollIntoViewIfNeeded(); await page.waitForSelector('[data-plot="brent"]'); await page.locator('[data-plot="brent"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+  const {page, done} = await open({width:390, height:844, touch:true}); await page.locator("#gnCost").scrollIntoViewIfNeeded(); await page.waitForSelector('[data-plot="brent"]'); await page.waitForTimeout(1500); await page.locator('[data-plot="brent"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
   await page.locator('[data-plot="brent"]').tap(); await page.waitForTimeout(300); ok(/a barrel/.test(await page.locator("#gnNote").innerText()), "on a phone a tap reads the line, and the reading stays");
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the row of panels swipes without widening the page"); await done("panels on a phone");
 }

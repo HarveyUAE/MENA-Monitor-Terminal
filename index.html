@@ -920,7 +920,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <li><b>Publisher coverage.</b> “Corroborated by N newsrooms” counts independent reporting origins after grouping known wire copies and repeated reports. Multiple publishers can repeat one claim. Official records are labelled separately. Social leads do not count.</li>
 <li><b>Inside the theatre.</b> Only events in the area count. A price rise, a statement or a war next door does not raise a level.</li>
 <li><b>Breadth.</b> Level 4 needs reports from at least two days and level 5 from at least three, with two independent sources or an official record. A claim that falls short is lowered.</li>
-<li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. Other criteria can raise the theatre above this minimum.</li>
+<li><b>Chokepoint floor.</b> A theatre is never rated below the status of its chokepoint: Conditional 3, Restricted 4, Closed 5. The Gulf states lie on Hormuz or behind it, so none is rated more than one level below that minimum. Other criteria can raise the theatre above this minimum.</li>
 <li><b>Ship counts.</b> Theatre levels, chokepoint reviews and projections also weigh trackers’ estimates of ships, oil, gas and Fujairah loadings. These see only part of the traffic, so none of these moves on them alone.</li>
 <li><b>Coming down.</b> A level is lowered only after its criterion has not been met for 5 days, so one quiet day does not reset it.</li>
 <li><b>Markers.</b> ▲/▼ direction of the last level change on Today or latest review in Theatres · Risk alert: credible risk of moving up within about 30 days · Resolution opportunity: credible chance of moving down · ◎ Convergence: three or more distinct, sourced event types (for example military, maritime, energy, diplomatic) in the last 24 hours · ◇ Structural: previous assessment retained until sufficient evidence is available · Change badge: the level moved.</li>
@@ -5187,7 +5187,7 @@ function renderTodayStrip(){
     return `<li><button type="button" data-dive="${id}" aria-controls="diveDetail">
       <span>${esc(name)}</span> <b>${n||"–"}</b>
       <span class="risk-steps" aria-hidden="true" style="--level:${RC[n]||"var(--mute)"}">${[1,2,3,4,5].map(k=>k<=n?"<i></i>":"<i class=empty-step></i>").join("")}</span>
-      <small>${esc(move)}${id==="gulf"&&n>1&&arr(t.drivers).length?`<br>${esc(new Intl.ListFormat("en-GB").format(t.drivers.map(c=>CNAME[c]||c)))}`:""}</small>
+      <small>${esc(move)}${id==="gulf"&&n>1&&arr(t.drivers).length?`<br>${esc(new Intl.ListFormat("en-GB").format(t.drivers.map(c=>CNAME[c]||c)))}`:id==="gulf"&&Array.isArray(t.drivers)&&t.lastMet?.[n]?`<br>Held until ${esc(new Date(Date.parse(t.lastMet[n])+5*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"}))}`:""}</small>
       <span class="watch-sr">Explore theatre</span></button></li>`;
   }).join("")+`<li class="ts-key">The same 1 to 5 scale as the map. A theatre of several countries takes the highest level among them. Small line: reports per day.</li>`);
   selectDive(divePick.value);
