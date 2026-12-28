@@ -56,13 +56,13 @@ SCOPE = {
 # The countries the map rates one by one, on the same criteria. Iran and Iraq are theatres of their own, so their level is
 # the theatre's. A theatre made of several countries takes the highest level among them (see roll_up).
 STATES = {
-    "SA": ("Saudi Arabia", r"\b(?:Saudi|Riyadh|Jeddah|Yanbu|Dammam|Jubail|Jazan|Jizan|Najran|Aramco)"),
-    "AE": ("the United Arab Emirates", r"\b(?:UAE|U\.A\.E|Emirat|Dubai|Abu Dhabi|Fujairah|Khor Fakkan|Sharjah)"),
-    "QA": ("Qatar", r"\b(?:Qatar|Doha|Ras Laffan)"),
-    "KW": ("Kuwait", r"\bKuwait"),
-    "BH": ("Bahrain", r"\b(?:Bahrain|Manama)"),
-    "OM": ("Oman", r"(?<!Gulf of )\bOman(?!i? Sea)|\b(?:Muscat|Khasab|Sohar|Duqm|Salalah)\b"),
-    "YE": ("Yemen", r"\b(?:Yemen|Sana'?a|Taiz|Aden\b|Hodeidah|Ras Isa|Marib|Mocha)"),
+    "SA": ("Saudi Arabia", r"\b(?:Saudi|Riyadh|Jeddah|Yanbu|Dammam|Jubail|Jazan|Jizan|Najran|Abha|Khamis Mushait|Abqaiq|Ras Tanura|Aramco)\b"),
+    "AE": ("the United Arab Emirates", r"\b(?:UAE|U\.A\.E|United Arab Emirates|Emiratis?|Dubai|Abu Dhabi|Fujairah|Khor Fakkan|Sharjah|Al Dhafra)\b"),
+    "QA": ("Qatar", r"\b(?:Qataris?|Qatar|Doha|Ras Laffan|Al[- ]Udeid)\b"),
+    "KW": ("Kuwait", r"\b(?:Kuwaitis?|Kuwait|Mina (?:al-|Al )?Ahmadi)\b"),
+    "BH": ("Bahrain", r"\b(?:Bahrainis?|Bahrain|Manama)\b"),
+    "OM": ("Oman", r"(?<!Gulf of )\b(?:Omanis?|Oman)\b(?! Sea)|\b(?:Muscat|Khasab|Sohar|Duqm|Salalah)\b"),
+    "YE": ("Yemen", r"\b(?:Yemenis?|Yemen|Sana'?a|Taiz|Aden|Hodeidah?|Hudaydah|Saada|Ras Isa|Marib|Mocha)\b"),
 }
 STATE_IDS = tuple(STATES)
 STATE_SCOPE = {key: f"{name}'s own land, airspace, ports and terminals. Not attacks that {name} carries out elsewhere, and not "
@@ -166,6 +166,13 @@ def theatres_of(row):
     return home, named
 
 
+def named_states(title):
+    """The countries a headline names, leaving out a clause about a ship hit at sea: that is not on any state's soil."""
+    clauses = re.split(r"[,;:]\s", title)
+    return [key for key, (_, terms) in STATES.items()
+            if any(re.search(terms, part, re.I) and not (key != "YE" and SHIP_HIT_AT_SEA.search(part)) for part in clauses)]
+
+
 def pick(rows, theatre):
     """Up to PER_THEATRE rows: the gravest first, spread over the week, then the newest. At most PER_STORY per story,
     and per incident that several outlets report on one day in much the same words, unless the report is graver."""
@@ -262,9 +269,8 @@ def gather_evidence(feed, archive, situation, holds, now, shipping=None, states=
             if key == home or clean["severity"] >= 2:
                 buckets[key].append(clean)
         if states and home and not UKMTO_NOTICE.match(title):
-            for key, (_, terms) in STATES.items():
-                if re.search(terms, title, re.I) and not (SHIP_HIT_AT_SEA.search(title) and key != "YE"):
-                    buckets[key].append(clean)
+            for key in named_states(title) if clean["severity"] >= 2 else ():
+                buckets[key].append(clean)
 
     measured, number = estimates(shipping, now) if shipping else {}, 0
     for key in keys:
@@ -348,17 +354,35 @@ def optional_fields(proposal, rows_by_id):
     return out
 
 
-def roll_up(theatres, states):
-    """A theatre is never rated below its worst country, and one made only of countries never above it."""
+def held_level(last_met, now):
+    return max((int(step) for step, at in (last_met or {}).items() if (when := parse_time(at)) and now - when < HOLD), default=0)
+
+
+def roll_up(theatres, states, prior, now):
+    """A theatre of several countries takes the highest level among them, so the map and the list cannot disagree.
+
+    `prior` is the theatres as last published. A level they still hold is kept until it runs out, and a country without a
+    rating never pulls its theatre down: the theatre's own level then counts as well.
+    """
     for key, members in MEMBERS.items():
         rated = {m: states[m]["level"] for m in members if (states.get(m) or {}).get("level")}
         row = theatres.get(key)
         if not rated or not isinstance(row, dict):
             continue
+        own, held = row.get("level") or 0, (prior.get(key) or {}).get("lastMet") or {}
         top = max(rated.values())
-        level = top if key == "gulf" else max(top, row.get("level") or 0)
-        row["level"] = level
-        row["drivers"] = [m for m in members if rated.get(m) == level]
+        # The Gulf states theatre is its countries and nothing else; the Red Sea is also a strait and a sea.
+        level = max(top, held_level(held, now)) if key == "gulf" and len(rated) == len(members) else max(top, own)
+        drivers = [m for m in members if rated.get(m) == level]
+        if key == "gulf":
+            steps = [states[m].get("lastMet") or {} for m in rated] + [held]
+            row["lastMet"] = {str(n): at for n in range(1, 6) if (at := max((s.get(str(n), "") for s in steps), default=""))}
+        if level != own and drivers:   # the words must describe the level shown
+            lead = max((states[m] for m in drivers), key=lambda r: len(r.get("refs") or []))
+            row.update(line=lead.get("line") or row.get("line", ""), refs=lead.get("refs") or [])
+        if drivers:
+            row["reasons"] = [f"highest of its countries: {', '.join(drivers)}", *(row.get("reasons") or [])]
+        row.update(level=level, drivers=drivers)
     return theatres
 
 

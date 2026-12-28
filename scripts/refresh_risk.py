@@ -711,9 +711,8 @@ def rewrite_headlines(result, cited_rows, models, store):
             print(f"::notice::{key} line rewritten in place of a headline")
 
 
-def state_levels(snapshot, evidence, models, now, used, store):
+def state_levels(old, evidence, models, now, used, store):
     """The countries on the map, rated on the theatre criteria in the same review, so the two can never disagree."""
-    old = snapshot.get("states") or {}
     text, model = models.complete(levels.build_prompt(evidence, levels.STATE_IDS), max_tokens=24000, task="analysis")
     proposals = levels.read_reply(text, levels.STATE_IDS)
     used.append(model)
@@ -721,11 +720,14 @@ def state_levels(snapshot, evidence, models, now, used, store):
     for key in levels.STATE_IDS:
         prior, rows = deepcopy(old.get(key) or {}), evidence.get(key) or []
         lookup = {row["id"]: row for row in rows}
-        proposal = proposals.get(key) or {}
+        proposal = proposals.get(key)
+        answered = isinstance(proposal, dict)
+        proposal = proposal if answered else {}
         assessed = levels.decide(prior, proposal, lookup, 0, now)
         refs = assessed["refs"]
-        if assessed["level"] is None and rows and max(row.get("severity") or 0 for row in rows) < 3:
-            out[key] = dict(level=1, lastMet={}, assessedAt=iso(now), line="No attack or unrest reported in the past week.",
+        # Calm needs the model to have read the reports and found nothing, not a missing or a rejected answer.
+        if assessed["level"] is None and answered and proposal.get("level") is None and rows and max(row.get("severity") or 0 for row in rows) < 3:
+            out[key] = dict(level=1, lastMet={}, assessedAt=iso(now), line="No incident on its soil in this week's reports.",
                             reasons=["reports read, none of an incident"], refs=[], trend="flat")
         elif assessed["level"] is None:
             continue   # nothing to rate it on, which is not calm
@@ -781,10 +783,16 @@ def regional(snapshot, evidence, models, now, store=None):
                                trend="flat" if rescaled else "up" if new > prior["level"] else "down" if new < prior["level"] else "flat")
     if sum(v.get("assessedAt") == iso(now) for v in result.values()) < len(result) * 3 // 4:
         raise DraftError("Insufficient regional evidence")
-    states = state_levels(snapshot, evidence, models, now, used, store or {}) if any(k in evidence for k in levels.STATE_IDS) else {}
+    states = {} if rescaled else deepcopy(snapshot.get("states") or {})
+    asked = any(k in evidence for k in levels.STATE_IDS)
+    if asked:
+        try:
+            states = state_levels(states, evidence, models, now, used, store or {})
+        except DraftError as error:   # the theatres stand on their own; the countries keep their last ratings
+            print(f"::warning::Country levels kept: {str(error)[:160]}")
     check_lines(result, cited_rows, models, store or {})
     if states:
-        levels.roll_up(result, states)
+        levels.roll_up(result, states, {} if rescaled else old, now)
         for key in levels.MEMBERS:
             new, was = result[key]["level"], old[key]["level"]
             result[key]["trend"] = "flat" if rescaled else "up" if new > was else "down" if new < was else "flat"
@@ -793,7 +801,7 @@ def regional(snapshot, evidence, models, now, store=None):
             row.pop("prev", None)
             row.pop("changedAt", None)
         snapshot = dict(snapshot, levelsMethod=levels.METHOD, levelsMethodAt=iso(now))
-    return dict(snapshot, theatres=result, **({"states": states} if states else {}), levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
+    return dict(snapshot, theatres=result, **({"states": states} if asked else {}), levelsAssessedAt=iso(now), levelsModel=", ".join(dict.fromkeys(used)))
 
 
 LASTING = """This text stays on the site for a week, so describe the situation, not the day: no daily price, no count that
