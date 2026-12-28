@@ -1,52 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T04:30:39Z",
- "expiresAt": "2026-12-28T07:30:39Z",
+ "generatedAt": "2026-12-28T06:30:39Z",
+ "expiresAt": "2026-12-28T09:30:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Israeli strikes keep Gaza and Lebanon security risks in focus",
+   "headline": "US-Iran outreach coincides with renewed Saudi security claims",
    "what": {
-    "text": "In a Dec. 28 report, Mehr News said Israeli strikes in Gaza killed at least 5 Palestinians; Reuters' Dec. 28 report described a wave of Israeli strikes in eastern Lebanon.",
+    "text": "Mehr News quoted a Yemeni army spokesperson claiming strikes on Saudi targets; Kurdistan24 reported a US push for direct talks with Iran.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "why": {
-    "text": "If strikes continue across Gaza and eastern Lebanon, retaliation risks could rise and efforts to contain the fighting could become harder.",
+    "text": "If security incidents continue alongside diplomacy, they could complicate efforts to contain regional escalation.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "watch": {
-    "text": "Further strike reports and casualty updates from Gaza and eastern Lebanon would test whether the reported operations continue or widen.",
+    "text": "A public Iranian response to US outreach and further coalition notices on drone activity would test whether diplomacy is gaining traction amid security incidents.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "US-Iran diplomacy puts regional oil-risk channel in focus",
+   "headline": "Hormuz shipping risk keeps supply security in focus",
    "what": {
-    "text": "Reuters reported that oil fell as the US push for direct talks with Iran reduced Middle East tensions.",
+    "text": "Bloomberg reported oil edged lower with Hormuz flows and tanker attacks in focus; Gulf News reported oil eased and natural gas fell nearly 6%.",
     "refs": [
-     4
+     4,
+     5
     ]
    },
    "why": {
-    "text": "If talks reduce perceived regional tension, that could ease concern about energy-supply disruption; renewed security risks could keep that channel in focus.",
+    "text": "If tanker risk keeps attention on Hormuz flows despite softer prices, Asian refiners could seek to bolster supply arrangements; Bloomberg reported they are in talks to do so.",
     "refs": [
-     4,
-     3
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Khaleej Times reported an Iranian official said the US sought direct talks; Iran's response or any confirmation of contact would test whether this de-escalation channel advances.",
+    "text": "Further reporting on Hormuz flows and the status of Asian refiners’ supply talks would test whether shipping concerns are prompting supply changes.",
     "refs": [
-     2,
+     3,
      4
     ]
    }
@@ -54,34 +55,40 @@
  },
  "sources": [
   {
-   "url": "https://en.mehrnews.com/news/250411/Israeli-strikes-in-Gaza-kill-at-least-5-Palestinians",
-   "title": "Israeli strikes in Gaza kill at least 5 Palestinians",
+   "url": "https://en.mehrnews.com/news/250415/Yemeni-army-strike-Saudi-targets-in-retaliatory-attack",
+   "title": "Yemeni army strikes Saudi targets in retaliatory attack: Spox",
    "publisher": "Mehr News",
-   "publishedAt": "2026-12-28T04:04:18Z"
+   "publishedAt": "2026-12-28T06:12:06Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbVVkOEJIM1lSakhoWjBfUzhJVnh4UHVnVEZSRjlRc01DVlBCTTdPOTNIXzZuckJiQUxwMVk4WnpMUjhkYXJzbThsbGZQOXEwVTIxazktVnB3TFdNY29NVUtkX2haeUdtSjV5SmZEY18zZmRKVzJha2xUd1BtRVFyU2M2ZVZpeXUtVzFRZm1mQmdSMjZld2RFbHNDNWIyR3dNRWIxTm4tNE05ak5kN2VBcW0zTm5TcGh5TUZ2Y3phbUt4TXRfQ3c?oc=5",
-   "title": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-28T03:37:25Z"
+   "url": "https://english.aawsat.com/node/5357592",
+   "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-28T05:52:38Z"
   },
   {
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-28-2026",
-   "title": "US asked Iran for direct talks to break diplomatic stalemate: Iranian official",
-   "publisher": "Khaleej Times",
-   "publishedAt": "2026-12-28T03:30:56Z"
+   "url": "https://www.kurdistan24.net/en/story/963299/us-seeks-direct-talks-with-iran-as-trump-warns-tehran-against-further-escalation",
+   "title": "US Seeks Direct Talks With Iran as Trump Warns Tehran Against Further Escalation",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-28T05:50:13Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQjJoYTlTQm9EYndlWkVHelk3T1l6WnRTNHdIa0h4Z2h0LU5tWTNxQzhDT0JiM2Zkc1B5aDFwam5NbkRfZkFsaDBYNWpjTzM4SThWQWlHMDliMW12UGtQTTB2NU9id09mZlRpci16d1dvZ0VDTXdsTEFEbjJNSzdsWVhYcHdTaEtOMDJGUTNPSFhacVl4VDhMQU40bHZ3Q0tEOEI4dDd5ZHVCbGpsVFlwY21IckhrN3ZjQWxpdEJnOFdpUlMyd0tNOTZpY055V3dDaXkyenR5aXZjSVRRTUJfcjVSN2Q?oc=5",
-   "title": "Mideast Stocks: Most Gulf markets fall as tanker attacks, Saudi-Houthi hostilities and Iran risks weigh",
-   "publisher": "Zawya (via Google News)",
-   "publishedAt": "2026-12-28T02:57:00Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-28/asia-refiners-oil-supply-deals-2027-wti-brent-crude",
+   "title": "Asia Refiners in Talks to Bolster Oil-Supply Deals as 2027 Looms",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-28T05:36:29Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5",
-   "title": "Oil falls as US push for direct talks with Iran reduces Middle East tensions",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-28T02:24:00Z"
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
+   "title": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
+   "publisher": "Bloomberg (via Google News)",
+   "publishedAt": "2026-12-28T05:31:00Z"
+  },
+  {
+   "url": "https://gulfnews.com/business/energy/oil-prices-ease-natural-gas-plunges-nearly-6-1.500797810",
+   "title": "Oil prices ease; natural gas plunges nearly 6%",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-28T03:57:55Z"
   }
  ]
 }
