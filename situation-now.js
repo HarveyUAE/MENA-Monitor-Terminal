@@ -275,16 +275,16 @@
   let picked = "";
   function strait(g) {
     const routes = arr(data.bypass?.groups).flatMap(x => arr(x.routes)), hits = attacks();
-    const news = newsOf(g.id, 4), near = arr(data.flows?.ports?.rows).filter(r => ({hormuz:/Hormuz/, babelmandeb:/Red Sea/, suez:/^$/})[g.id].test(r.group)), oilOut = data.flows?.oilOut, seen = g.id === "hormuz" && oilOut?.current > 0 && Date.now() - Date.parse(oilOut.through) < 5 * DAY, out = seen ? `<h4>Oil seen leaving</h4><p>${(oilOut.current / 1e6).toFixed(1)} million barrels a day on ${oilOut.tankers} tankers, week to ${day(oilOut.through)}. A low estimate: most large tankers hide their signal.</p>` : "", now = (re, name) => { const r = routes.find(x => re.test(x.name)); return r ? `<li><b>${name}</b> ${esc(String(r.now).replace(/\.$/, ""))} <small>${day(r.asOf)}</small></li>` : ""; };
+    const news = newsOf(g.id, 4), near = arr(data.flows?.ports?.rows).filter(r => ({hormuz:/Hormuz/, babelmandeb:/Red Sea/, suez:/^$/})[g.id].test(r.group)), oilOut = data.flows?.oilOut, seen = g.id === "hormuz" && oilOut?.current > 0 && Date.now() - Date.parse(oilOut.through) < 5 * DAY, out = seen ? `<h3>Oil seen leaving</h3><p>${(oilOut.current / 1e6).toFixed(1)} million barrels a day on ${oilOut.tankers} tankers, week to ${day(oilOut.through)}. A low estimate: most large tankers hide their signal.</p>` : "", now = (re, name) => { const r = routes.find(x => re.test(x.name)); return r ? `<li><b>${name}</b> ${esc(String(r.now).replace(/\.$/, ""))} <small>${day(r.asOf)}</small></li>` : ""; };
     const why = arr(col("snapshot", "latest")?.chokepoints?.[g.id]?.criteria).slice(0, 3);
     return `<p class="gn-big"><b class="t-${g.tone}">${esc(g.word)}</b></p>
-      ${g.row ? `<h4>Traffic</h4><i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><p><b>${g.share}%</b> of the ${esc(g.row.usualYear)} average: ${g.row.current} ships with signals on, week to ${day(data.flows.through)}.${g.dark?.current ? ` About ${g.dark.current} counting ${g.id === "hormuz" ? "small craft and " : ""}ships that go dark, week to ${day(g.dark.through)}.` : ""}</p>` : `<p>No recent ship count.</p>`}
-      <h4>Attacks in seven days</h4><p><b>${hits.known ? g.hits : "–"}</b>${g.waters.length ? `: ${esc(list(g.waters.map(w => `${hits.by[w.id]} in ${w.name}`)))}` : ""}. <small>UKMTO</small></p>
-      ${news.length ? `<h4>Latest developments</h4><ul class="gn-list">${news.map(item).join("")}</ul>` : ""}
-      ${near.length ? `<h4>Ports, ships in the week to ${day(data.flows.ports.through)}</h4><dl class="gn-facts">${near.map(r => `<div><dt>${esc(r.name.replace(/ \(.*/, ""))}</dt><dd>${r.current}, usually ${r.usual}</dd></div>`).join("")}</dl>` : ""}${out}
-      <h4>Way round</h4>${g.id === "hormuz" ? `<ul>${now(/Fujairah/, "Fujairah line:")}${now(/East.West/, "Yanbu line:")}</ul>` : `<p>${esc(g.way)}</p>`}
-      ${g.id === "hormuz" ? `<h4>What it costs</h4><div class="gn-cost">${costs([g])}</div>` : ""}
-      ${why.length ? `<h4>Why this status</h4><ul>${why.map(c => `<li>${/^https?:/.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>` : esc(c.t)}</li>`).join("")}</ul>` : ""}
+      ${g.row ? `<h3>Traffic</h3><i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><p><b>${g.share}%</b> of the ${esc(g.row.usualYear)} average: ${g.row.current} ships with signals on, week to ${day(data.flows.through)}.${g.dark?.current ? ` About ${g.dark.current} counting ${g.id === "hormuz" ? "small craft and " : ""}ships that go dark, week to ${day(g.dark.through)}.` : ""}</p>` : `<p>No recent ship count.</p>`}
+      <h3>Attacks in seven days</h3><p><b>${hits.known ? g.hits : "–"}</b>${g.waters.length ? `: ${esc(list(g.waters.map(w => `${hits.by[w.id]} in ${w.name}`)))}` : ""}. <small>UKMTO</small></p>
+      ${news.length ? `<h3>Latest developments</h3><ul class="gn-list">${news.map(item).join("")}</ul>` : ""}
+      ${near.length ? `<h3>Ports, ships in the week to ${day(data.flows.ports.through)}</h3><dl class="gn-facts">${near.map(r => `<div><dt>${esc(r.name.replace(/ \(.*/, ""))}</dt><dd>${r.current}, usually ${r.usual}</dd></div>`).join("")}</dl>` : ""}${out}
+      <h3>Way round</h3>${g.id === "hormuz" ? `<ul>${now(/Fujairah/, "Fujairah line:")}${now(/East.West/, "Yanbu line:")}</ul>` : `<p>${esc(g.way)}</p>`}
+      ${g.id === "hormuz" ? `<h3>What it costs</h3><div class="gn-cost">${costs([g])}</div>` : ""}
+      ${why.length ? `<h3>Why this status</h3><ul>${why.map(c => `<li>${/^https?:/.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>` : esc(c.t)}</li>`).join("")}</ul>` : ""}
       <p class="gn-go"><a href="#markets/chokepoints">All chokepoint data</a></p>`;
   }
   function country(s) {
@@ -296,12 +296,12 @@
     const glanceAt = [["Oil through Hormuz", oil ? `${oil.total.toFixed(1)} mb/d in 2025` : ""], ["Way round", oil ? s.route || "not viable" : s.fixed || ""], ["Budget balances at", be ? `$${be.toFixed(0)} oil (IMF, ${vintage()})` : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
     return `<div class="gn-big"><b>${v.now.toFixed(1)}</b><span>${WORDS[v.band]} conflict risk<small>${v.change ? `${v.change > 0 ? "Up" : "Down"} ${Math.abs(v.change).toFixed(1)}` : "No change"} since ${day(v.since)}</small></span>${spark}</div>
       ${weekStrip(s.id)}
-      ${t ? `<section class="gn-threat"><h4>The worst case most likely to reach it</h4><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>${t.move ? `${t.move > 0 ? "Up" : "Down"} ${Math.abs(t.move)} points since ${day(t.since)}. ` : ""}${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
-      <h4>Latest developments</h4>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : noNews(s)}
-      <h4>Behind the conflict score</h4><ul class="gn-dims">${SCORES.slice(0, 2).map(bar).join("")}</ul><p>${esc(c.why?.security || c.note || "")}</p>
-      <h4>Overall country risk${all ? `: ${all.now.toFixed(1)}` : ""}</h4><ul class="gn-dims">${SCORES.slice(2).map(bar).join("")}</ul>
-      <h4>Key facts</h4><dl class="gn-facts">${glanceAt.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-      ${want.length ? `<h4>Risk would rise on</h4><p>${esc(want.join("; "))}</p>` : ""}${ease.length ? `<h4>And fall on</h4><p>${esc(ease.join("; "))}</p>` : ""}
+      ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>${t.move ? `${t.move > 0 ? "Up" : "Down"} ${Math.abs(t.move)} points since ${day(t.since)}. ` : ""}${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
+      <h3>Latest developments</h3>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : noNews(s)}
+      <h3>Behind the conflict score</h3><ul class="gn-dims">${SCORES.slice(0, 2).map(bar).join("")}</ul><p>${esc(c.why?.security || c.note || "")}</p>
+      <h3>Overall country risk${all ? `: ${all.now.toFixed(1)}` : ""}</h3><ul class="gn-dims">${SCORES.slice(2).map(bar).join("")}</ul>
+      <h3>Key facts</h3><dl class="gn-facts">${glanceAt.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+      ${want.length ? `<h3>Risk would rise on</h3><p>${esc(want.join("; "))}</p>` : ""}${ease.length ? `<h3>And fall on</h3><p>${esc(ease.join("; "))}</p>` : ""}
       <p class="gn-go"><a href="#scorecards/${s.id}">Full country profile</a></p>`;
   }
   function detail() {
