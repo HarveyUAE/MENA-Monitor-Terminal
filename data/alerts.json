@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-28T03:31:04Z",
+ "generated": "2026-12-28T03:45:59Z",
  "alerts": [
+  {
+   "key": "cf98bf41c5",
+   "eventId": "cf98bf41c5",
+   "title": "Middle East latest: At least 11 killed in Saudi strike in Yemen",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T03:36:11Z",
+   "updated": "2026-12-28T03:36:11Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/28/live-yemen-strike-saudi-arabia-houthis/"
+  },
   {
    "key": "e77ea3c5f9",
    "eventId": "e77ea3c5f9",
@@ -547,7 +580,7 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/"
   },
   {
-   "key": "57e323197b",
+   "key": "4ffaf79baf",
    "eventId": "57e323197b",
    "title": "Israel risks new Hezbollah war after Abu Issa assassination",
    "theatre": "lebanon",
@@ -558,25 +591,24 @@
    ],
    "severity": 5,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Yemen Online"
+     "The Jerusalem Post"
     ],
-    "outlets": 2,
+    "outlets": 1,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
+    "label": "One eligible newsroom"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-27T12:20:14Z",
+   "first": "2026-12-27T18:52:04Z",
    "updated": "2026-12-27T18:52:04Z",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5"
   },
@@ -988,40 +1020,6 @@
    "first": "2026-12-26T10:42:39Z",
    "updated": "2026-12-27T12:33:45Z",
    "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
-  },
-  {
-   "key": "fb445f62ac",
-   "eventId": "fb445f62ac",
-   "title": "Israel's Eisenkot resumes assassinations and strikes in Lebanon",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T12:08:39Z",
-   "updated": "2026-12-27T12:08:39Z",
-   "url": "https://www.newarab.com/news/israels-eisenkot-resumes-assassinations-and-strikes-lebanon"
   }
  ]
 }
