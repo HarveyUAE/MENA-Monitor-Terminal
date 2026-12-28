@@ -1,6 +1,103 @@
 {
- "generated": "2026-12-28T08:31:06Z",
+ "generated": "2026-12-28T08:46:07Z",
  "alerts": [
+  {
+   "key": "628dbdbae7",
+   "eventId": "628dbdbae7",
+   "title": "New chapter for UAE aviation: IACT signs first AeroVal agreement with Hayways",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf Business"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T08:42:34Z",
+   "updated": "2026-12-28T08:42:34Z",
+   "url": "https://gulfbusiness.com/en/2026/aviation/new-chapter-for-uae-aviation-iact-signs-first-aeroval-agreement-with-hayways/"
+  },
+  {
+   "key": "57d91d0a71",
+   "eventId": "57d91d0a71",
+   "title": "Direct talks with US meaningless without addressing sanctions: Iran",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran’s Foreign Ministry spokesperson",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T08:32:11Z",
+   "updated": "2026-12-28T08:32:11Z",
+   "url": "https://en.irna.ir/news/86361337/Direct-talks-with-US-meaningless-without-addressing-sanctions"
+  },
+  {
+   "key": "1e4bc318b7",
+   "eventId": "1e4bc318b7",
+   "title": "Iran strongly condemns US military aggression against Cuba",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-28T08:26:45Z",
+   "updated": "2026-12-28T08:30:39Z",
+   "url": "https://en.irna.ir/news/86361321/Iran-strongly-condemns-US-military-aggression-against-Cuba"
+  },
   {
    "key": "cc5625317f",
    "eventId": "cc5625317f",
@@ -99,38 +196,6 @@
    "first": "2026-12-28T07:56:15Z",
    "updated": "2026-12-28T07:56:15Z",
    "url": "https://www.aa.com.tr/en/middle-east/israeli-army-arrests-37-palestinians-including-2-journalists-in-west-bank-raids/4172998"
-  },
-  {
-   "key": "457d4d9060",
-   "eventId": "457d4d9060",
-   "title": "No foreign power can sever Iran-Iraq bond",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T06:37:23Z",
-   "updated": "2026-12-28T07:42:09Z",
-   "url": "https://en.mehrnews.com/news/250418/No-foreign-power-can-sever-Iran-Iraq-bond"
   },
   {
    "key": "41fff7e0bc",
@@ -263,6 +328,41 @@
    "first": "2026-12-27T12:20:27Z",
    "updated": "2026-12-28T07:22:38Z",
    "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
+  },
+  {
+   "key": "b733192888",
+   "eventId": "b733192888",
+   "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 6 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T07:47:22Z",
+   "updated": "2026-12-28T07:22:26Z",
+   "url": "https://english.aawsat.com/node/5357592"
   },
   {
    "key": "a4a3d392a4",
@@ -398,38 +498,6 @@
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSnRPc202YnlGVEIwRVVxanRTM1hFakk0YzZQWnI1MTZRMFZUN21OcVJSNjhuNXEtV0R2cXVmaVdiaEh0YWlzR2RBa2NpRVJIRVdERlk0Vm1rdkFSaVFYUkJzY1BHcWkxY3JiTjdxbG1pTmd5VWFsMXppSmhuTkU2X2hIX25yOWNqWFZaNGwxcnk5WjNxODh0S256S0Z5Tjd5UzVmUmd6ekZtcXlNaDlxY01oMl9lZWNncXZHeVRLTXJQSDBYZ2c?oc=5"
   },
   {
-   "key": "621fe59684",
-   "eventId": "621fe59684",
-   "title": "Monday briefing: ‘It doesn’t feel like a ceasefire’ – the reality of daily life in Gaza",
-   "theatre": "levant",
-   "tag": "Negotiations",
-   "countries": [
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T06:40:12Z",
-   "updated": "2026-12-28T06:40:12Z",
-   "url": "https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza"
-  },
-  {
    "key": "61580f217d",
    "eventId": "61580f217d",
    "title": "Six Hezbollah Chiefs of Staff Assassinated by Israel Across Syria and Lebanon",
@@ -456,7 +524,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-28T06:34:43Z",
@@ -529,79 +597,6 @@
    "first": "2026-12-27T21:49:35Z",
    "updated": "2026-12-28T05:53:19Z",
    "url": "https://www.aa.com.tr/en/middle-east/lebanon-death-toll-from-israeli-attacks-since-march-reaches-4-397-ministry/4172830"
-  },
-  {
-   "key": "b733192888",
-   "eventId": "b733192888",
-   "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat",
-     "Arab News"
-    ],
-    "outlets": 7,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T07:47:22Z",
-   "updated": "2026-12-28T05:52:38Z",
-   "url": "https://english.aawsat.com/node/5357592"
-  },
-  {
-   "key": "90d600878c",
-   "eventId": "90d600878c",
-   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE",
-    "AE",
-    "EG",
-    "BH",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Saudi Gazette"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "reactions": 5,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T17:58:37Z",
-   "updated": "2026-12-28T05:18:51Z",
-   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
   },
   {
    "key": "ca17bb792f",
