@@ -139,7 +139,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
 {
   const {page, done} = await open(); await page.locator("#gnDeck").scrollIntoViewIfNeeded(); await page.waitForSelector("#gnReach .gn-rows li");
   const bab = fixture("bab-exposure"), row = flows.rows.find(r => /Bab/.test(r.name));
-  ok(await page.locator("#gnFlow .gn-gates li").count() === 3 && (await page.locator('#gnFlow [data-pick="babelmandeb"]').innerText()).includes(Math.round(row.current / row.usual * 100) + "% of usual"), "the three straits with their share of usual traffic");
+  ok(await page.locator("#gnFlow .gn-gates li").count() === 3 && (await page.locator('#gnFlow [data-pick="babelmandeb"]').innerText()).includes(Math.round(row.current / row.usual * 100) + "% of " + row.usualYear), "the three straits with their share of usual traffic");
   ok(await page.locator("#gnPorts li").count() === flows.ports.rows.length, "every tracked port against its usual week");
   await page.click('[data-reach="babelmandeb"]'); const list = await page.locator("#gnReach li").allInnerTexts();
   ok(list.length === bab.countries.length && list.some(x => /Egypt/.test(x) && /50%/.test(x)) && await page.locator('[data-reach="babelmandeb"]').getAttribute("aria-pressed") === "true", "Bab el-Mandeb: " + list.length + " states and what is left of normal");
@@ -147,7 +147,13 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   await page.hover('#gnReach a[href="#scorecards/EG"]'); ok(/2022\/23/.test(await page.locator("#gnNote").innerText()), "pointing at a row gives its period and source");
   await page.focus('[data-plot="brent"]'); await page.keyboard.press("ArrowLeft"); const one = await page.locator("#gnNote").innerText(); await page.keyboard.press("ArrowLeft"); const two = await page.locator("#gnNote").innerText();
   ok(/\$\d+\.\d\d a barrel/.test(one) && one !== two, "arrow keys read a price line day by day"); await page.keyboard.press("Escape"); ok(await page.locator("#gnNote").isHidden(), "and Escape puts the card away");
-  await page.click('#gnPorts [data-pick="SA"]'); await page.waitForTimeout(1500); ok(await page.locator("#gnPick").evaluate(e => e.getBoundingClientRect().top >= 0 && e.getBoundingClientRect().top < innerHeight && /Saudi/.test(e.textContent)), "a port opens its country, in view"); await done("panels");
+  await page.click('#gnPorts [data-pick="SA"]'); await page.waitForTimeout(1500); ok(await page.locator("#gnPick").evaluate(e => e.getBoundingClientRect().top >= 0 && e.getBoundingClientRect().top < innerHeight && /Saudi/.test(e.textContent)), "a port opens its country, in view");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(1500); ok(await page.evaluate(() => !!document.activeElement.closest("#gnPorts")), "and closing it returns to that port"); await done("panels");
+}
+{
+  const {page, done} = await open({width:390, height:844, touch:true}); await page.locator("#gnCost").scrollIntoViewIfNeeded(); await page.waitForSelector('[data-plot="brent"]'); await page.locator('[data-plot="brent"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+  await page.locator('[data-plot="brent"]').tap(); await page.waitForTimeout(300); ok(/a barrel/.test(await page.locator("#gnNote").innerText()), "on a phone a tap reads the line, and the reading stays");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the row of panels swipes without widening the page"); await done("panels on a phone");
 }
 /* ---------- old, missing and hostile data ---------- */
 {
