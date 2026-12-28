@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "checkedOn": "2026-12-28",
+ "note": "How a disrupted Bab el-Mandeb reaches the states around the Red Sea, and the oil through both straits. Edited by hand when a source publishes a new figure. It must not follow the news. Live port calls come from portwatch.json.",
+ "oil": {
+  "unit": "mb/d", "before": "Oct–Dec 2025", "after": "Apr–Jun 2026",
+  "rows": [{"id": "hormuz", "before": 21.6, "after": 4.9}, {"id": "babelmandeb", "before": 5.4, "after": 8.1}],
+  "source": ["US EIA, August 2026", "https://www.eia.gov/outlooks/steo/archives/aug26.pdf"]
+ },
+ "countries": [
+  {"id": "SA", "name": "Saudi Arabia", "needs": "Its way round Hormuz", "text": "Crude piped to Yanbu avoids Hormuz, but cargo for Asia then passes Bab el-Mandeb.", "port": "Jeddah", "source": ["US EIA, August 2026", "https://www.eia.gov/outlooks/steo/archives/aug26.pdf"]},
+  {"id": "EG", "name": "Egypt", "needs": "Suez Canal income", "text": "Ships that avoid Bab el-Mandeb skip the canal too. It earned $4.4 billion in 2025/26, against a record $8.8 billion in 2022/23.", "now": 4.4, "usual": 8.8, "measure": "Canal income, 2025/26", "period": "of the 2022/23 record", "source": ["Central Bank of Egypt, via Enterprise", "https://enterpriseam.com/egypt/2026/10/14/egypts-bop-swings-to-a-usd-2-8-bn-surplus-in-fy-2025-26-as-fdi-covers-most-of-a-wider-current-account-gap/"], "record": ["Central Bank of Egypt, via Ahram Online", "https://english.ahram.org.eg/NewsContent/3/12/509604/Business/Economy/Egypt-BoP-records--mln-surplus-in-FY-on-record-tou.aspx"]},
+  {"id": "YE", "name": "Yemen", "needs": "Red Sea ports: 67% of imports", "text": "Its Red Sea ports took 67% of all imports in 2025. They landed 196,000 tons of fuel in January and February 2026, against 644,000 two years earlier, and none in September.", "now": 196, "usual": 644, "measure": "Fuel landed, Jan–Feb 2026", "period": "of Jan–Feb 2024", "source": ["Mokha Center, via The Defense Post", "https://thedefensepost.com/2026/12/27/yemens-red-sea-fuel-imports-fell-70-percent-amid-houthi-shipping-war-study-says/"]},
+  {"id": "JO", "name": "Jordan", "needs": "Aqaba port: 65% of imports", "text": "Aqaba is its only seaport: about 80% of exports and 65% of imports.", "source": ["ORF Middle East", "https://orfme.org/expert-speak/can-jordan-capitalise-on-the-port-of-aqaba/"]}
+ ]
+}

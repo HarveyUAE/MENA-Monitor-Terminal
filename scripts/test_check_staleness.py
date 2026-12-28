@@ -426,6 +426,15 @@ def test_the_bypass_routes_ask_to_be_checked_again(tmp_path):
     assert "25 December 2026" in cs.bypass_checks(tmp_path, datetime(2027, 3, 1, tzinfo=timezone.utc))[0]
 
 
+def test_the_bab_el_mandeb_figures_ask_to_be_checked_again_and_have_sources(tmp_path):
+    write(tmp_path / "bab-exposure.json", {"checkedOn": "2026-12-28"})
+    assert cs.bypass_checks(tmp_path, datetime(2027, 2, 1, tzinfo=timezone.utc)) == []
+    assert "28 December 2026" in cs.bypass_checks(tmp_path, datetime(2027, 3, 15, tzinfo=timezone.utc))[0]
+    table = json.loads((Path(__file__).resolve().parent.parent / "data/bab-exposure.json").read_text(encoding="utf8"))
+    assert all(row["source"][1].startswith("https://") for row in [table["oil"], *table["countries"]])
+    assert all(row["period"] and row["measure"] and row["usual"] > 0 for row in table["countries"] if "now" in row)
+
+
 def test_every_bypass_route_has_a_source_and_no_undated_flow():
     routes = [r for g in json.loads((Path(__file__).resolve().parent.parent / "data/bypass-routes.json").read_text(encoding="utf8"))["groups"] for r in g["routes"]]
     assert len(routes) == 6

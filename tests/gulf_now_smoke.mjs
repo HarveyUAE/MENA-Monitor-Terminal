@@ -78,7 +78,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   const inStrait = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length;
   ok(!inStrait || new RegExp(`${inStrait} in the strait`, "i").test(await page.locator("#gnDetail").innerText()), "the detail says how many attacks were in the strait itself: " + inStrait);
   // Who the strait reaches: every state once, those with no way round first, each leading to its own panel.
-  const reached = await page.locator("#gnDetail .gn-reach tbody tr").allInnerTexts();
+  const reached = await page.locator("#gnDetail .gn-rows li").allInnerTexts();
   ok(reached.length === oil.countries.length + 1 && /^Iraq|^Kuwait/.test(reached[0]) && /^Oman/.test(reached.at(-1)), "who it reaches: " + reached.length + " states, no way round first, Oman last");
   ok(oil.countries.every(c => reached.some(r => r.includes(c.total.toFixed(1)))), "each with the oil it sent through the strait");
   await page.keyboard.press("Escape"); await page.waitForTimeout(300);
@@ -135,6 +135,26 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   assert.deepEqual(await at(["Tanker hit by drone off Fujairah", "Doha condemns attack on shipping", "Dubai drone show lights up the bay", "Riyadh warns of new strikes", "Oil laden ship attacked in Red Sea", "UKMTO #200 · Attack · Gulf of Aden"]), ["", "", "", "", "", ""]);
   ok(true, "only a strike or interception at a named town marks the map"); await done("strikes");
 }
+/* ---------- the panels under the map ---------- */
+{
+  const {page, done} = await open(); await page.locator("#gnDeck").scrollIntoViewIfNeeded(); await page.waitForSelector("#gnReach .gn-rows li");
+  const bab = fixture("bab-exposure"), row = flows.rows.find(r => /Bab/.test(r.name));
+  ok(await page.locator("#gnFlow .gn-gates li").count() === 3 && (await page.locator('#gnFlow [data-pick="babelmandeb"]').innerText()).includes(Math.round(row.current / row.usual * 100) + "% of " + row.usualYear), "the three straits with their share of usual traffic");
+  ok(await page.locator("#gnPorts li").count() === flows.ports.rows.length, "every tracked port against its usual week");
+  await page.click('[data-reach="babelmandeb"]'); const list = await page.locator("#gnReach li").allInnerTexts();
+  ok(list.length === bab.countries.length && list.some(x => /Egypt/.test(x) && /50%/.test(x)) && await page.locator('[data-reach="babelmandeb"]').getAttribute("aria-pressed") === "true", "Bab el-Mandeb: " + list.length + " states and what is left of normal");
+  ok(await page.evaluate(() => document.activeElement.dataset.reach === "babelmandeb"), "the keyboard stays on the chosen tab");
+  await page.hover('#gnReach a[href="#scorecards/EG"]'); ok(/2022\/23/.test(await page.locator("#gnNote").innerText()), "pointing at a row gives its period and source");
+  await page.focus('[data-plot="brent"]'); await page.keyboard.press("ArrowLeft"); const one = await page.locator("#gnNote").innerText(); await page.keyboard.press("ArrowLeft"); const two = await page.locator("#gnNote").innerText();
+  ok(/\$\d+\.\d\d a barrel/.test(one) && one !== two, "arrow keys read a price line day by day"); await page.keyboard.press("Escape"); ok(await page.locator("#gnNote").isHidden(), "and Escape puts the card away");
+  await page.click('#gnPorts [data-pick="SA"]'); await page.waitForTimeout(1500); ok(await page.locator("#gnPick").evaluate(e => e.getBoundingClientRect().top >= 0 && e.getBoundingClientRect().top < innerHeight && /Saudi/.test(e.textContent)), "a port opens its country, in view");
+  await page.keyboard.press("Escape"); await page.waitForTimeout(1500); ok(await page.evaluate(() => !!document.activeElement.closest("#gnPorts")), "and closing it returns to that port"); await done("panels");
+}
+{
+  const {page, done} = await open({width:390, height:844, touch:true}); await page.locator("#gnCost").scrollIntoViewIfNeeded(); await page.waitForSelector('[data-plot="brent"]'); await page.locator('[data-plot="brent"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+  await page.locator('[data-plot="brent"]').tap(); await page.waitForTimeout(300); ok(/a barrel/.test(await page.locator("#gnNote").innerText()), "on a phone a tap reads the line, and the reading stays");
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the row of panels swipes without widening the page"); await done("panels on a phone");
+}
 /* ---------- old, missing and hostile data ---------- */
 {
   // Without the pipelines file a state that has a way round must never read as having none.
@@ -154,7 +174,7 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   ok(/could not be loaded/.test(await page.locator("#gnNext").innerText()) && !/No scenario/.test(await page.locator("#gnNext").innerText()), "a failed file is not reported as having no scenarios"); await done("no desk file");
   ({page, done} = await open({block: ["/map/shapes.json"]}));
   ok(await page.locator("#gnStates li").count() === 9 && await page.locator("#gnChanges li").count() > 0, "without the map the scores and news still show"); ok(/could not be loaded/.test(await page.locator("#gnMap").innerText()), "and the map says it could not be loaded"); await done("no map");
-  for (const name of ["portwatch", "commodities", "hormuz-exposure", "bypass-routes", "country-week", "situation", "layers/gps", "travel-advice"]) {
+  for (const name of ["portwatch", "commodities", "hormuz-exposure", "bypass-routes", "bab-exposure", "shipping", "country-week", "situation", "layers/gps", "travel-advice"]) {
     ({page, done} = await open({block: [`/data/${name}.json`]}));
     await page.locator('#gnStates [data-pick="SA"]').click(); await page.waitForTimeout(200); await page.locator('#gnMap .gt[data-pick="hormuz"]').first().click({force: true}).catch(() => {});
     ok(!/undefined|NaN|null/.test(await page.locator("#gulfNow").innerText()), `without ${name}.json nothing breaks`); await done(name);
