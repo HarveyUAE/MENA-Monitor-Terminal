@@ -388,23 +388,19 @@
     return selected.map(({event}) => event);
   }
 
-  /** The number of people a headline says were killed, or 0. */
-  function toll(title) {
-    const n = /\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?: \w+){0,2} killed\b/i.exec(title)?.[1].toLowerCase();
-    return !n ? 0 : Number(n) || ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].indexOf(n) + 2;
+  /** Two headlines in nearly the same words; linked stories may differ a little more. */
+  function alike(a, b, linked = false) {
+    const x = headlineWords(a), y = headlineWords(b), shared = [...x].filter(word => y.has(word)).length, part = shared / Math.min(x.size, y.size);
+    return shared >= 4 && part >= .75 || linked && shared >= 3 && part >= .6;
   }
-  /** Two headlines that tell the same story in much the same words. */
-  function alike(a, b) {
-    const x = headlineWords(a), y = headlineWords(b), shared = [...x].filter(word => y.has(word)).length;
-    if (toll(a) && toll(a) === toll(b) && shared >= 3) return true;   // the same toll in the same place
-    return shared >= 4 && shared / Math.min(x.size, y.size) >= .6;
-  }
-  /** The main developments on Today: one row a story, without the shipping notices the map already counts. */
+  /** The main developments on Today, without the shipping notices the map already counts. A repeat is dropped only when it is
+      plainly the same story: seeing one twice costs a line, and hiding a second attack would mislead. */
   function mainRows(rows, limit) {
-    const kept = [];
+    const kept = [], linked = (a, b) => (a.relatedEvents || []).includes(b.eventId) || (b.relatedEvents || []).includes(a.eventId);
+    const apart = (a, b) => { const x = incidentMarks(a.title).places, y = incidentMarks(b.title).places; return x.size && y.size && ![...x].some(place => y.has(place)); };
     for (const row of rows) {
       if (kept.length >= limit) break;
-      if (/^UKMTO #/.test(row.title || "") || kept.some(old => alike(old.title, row.title) || (row.relatedEvents || []).includes(old.eventId) || (old.relatedEvents || []).includes(row.eventId) || sameIncident(old, row))) continue;
+      if (/^UKMTO #/.test(row.title || "") || kept.some(old => !apart(old, row) && !conflictingLeads(old, row) && (alike(old.title, row.title, linked(old, row)) || sameIncident(old, row)))) continue;
       kept.push(row);
     }
     return kept;
@@ -604,7 +600,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, alike, toll, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, alike, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

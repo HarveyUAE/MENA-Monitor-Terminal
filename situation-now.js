@@ -368,18 +368,12 @@
     const rows = source.today(400).map(r => ({r, e:full.get(r.eventId) || r})).filter(({r}) => HOME.has(r.origin || r.theatre) && Date.now() - Date.parse(r.newFactAt || r.last) < DAY);
     sorted = {minute, today:source.today, feed:data.feed, rows}; return rows;
   }
-  /** A later report in the same story that gives another number of dead than its headline. */
-  function laterToll(e) {
-    const count = window.MenaEvents?.toll, own = count?.(e.title); if (!own) return "";
-    const line = [...arr(e.timeline)].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)), at = line.findIndex(x => x.title === e.title), next = at < 0 ? null : line.slice(at + 1).filter(x => count(x.title)).at(-1);
-    return next && count(next.title) !== own ? `<span class="gn-tag" title="${esc(`${next.source}: ${next.title}`)}">Later report: ${count(next.title)} killed</span>` : "";
-  }
   function item({r, e, past}) {
     if (past) return `<li>${/^https?:/.test(past.url || "") ? `<a href="${esc(past.url)}" target="_blank" rel="noopener">${esc(past.title)}</a>` : esc(past.title)}<p class="gn-tags">${past.outlets > 1 ? `<span class="gn-tag">${past.outlets} outlets</span>` : ""}<time datetime="${esc(past.d)}">${day(past.d)}</time></p></li>`;
     const [word, tone, why] = trust(e), at = r.newFactAt || r.last, n = Number(e.severity), names = arr(e.sources), sev = n >= 3 ? window.MenaStoryCard?.severityLabel?.(n) : "";
     const grade = Object.keys(e.grades || {}).map(g => g[0]).filter(g => GRADES[g]).sort()[0];
     return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${esc(r.title)}</a>
-      <p class="gn-tags"><span class="gn-tag" title="${esc((why || "").replace("eligible ", ""))}"><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}</span><span class="gn-tag">${esc(e.tag || "Other")}</span>${sev ? `<span class="gn-tag">${esc(sev)}</span>` : ""}${laterToll(e)}<small${grade ? ` title="Best source grade: ${grade}, ${GRADES[grade]}"` : ""}>${esc(names[0] || "")}${names.length > 1 ? ` +${names.length - 1}` : ""}</small><time datetime="${esc(at)}">${ago(at)}</time></p></li>`;
+      <p class="gn-tags"><span class="gn-tag" title="${esc((why || "").replace("eligible ", ""))}"><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}</span><span class="gn-tag">${esc(e.tag || "Other")}</span>${sev ? `<span class="gn-tag">${esc(sev)}</span>` : ""}<small${grade ? ` title="Best source grade: ${grade}, ${GRADES[grade]}"` : ""}>${esc(names[0] || "")}${names.length > 1 ? ` +${names.length - 1}` : ""}</small><time datetime="${esc(at)}">${ago(at)}</time></p></li>`;
   }
   /** Fill the list of latest developments. Until the full wire is ready the headlines already on the page (index.html) stay,
       and for two hours after their own check if the wire cannot be read. */
