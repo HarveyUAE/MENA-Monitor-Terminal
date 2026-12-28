@@ -82,13 +82,16 @@
   const PREWAR = "2026-02-27", BEGAN = "2026-02-28", QUOTES = {brent:"BZ"};
   function priceSeries(id) {
     const all = arr(arr(data.prices?.series).find(s => s.id === id)?.observations).filter(o => o?.[1] > 0), base = all.filter(o => o[0] <= PREWAR).at(-1); if (!base) return [];
-    const obs = all.filter(o => o[0] >= base[0]), q = window.MenaObservations?.quote?.(null, data.quotes?.[QUOTES[id]]), at = q && new Date(q.at * 1000).toISOString().slice(0, 10);
-    return q && at >= obs.at(-1)[0] ? [...obs.filter(o => o[0] < at), [at, q.price]] : obs;
+    const obs = all.filter(o => o[0] >= base[0]), q = window.MenaObservations?.quote?.(null, data.quotes?.[QUOTES[id]]), age = q ? Date.now() - q.at * 1000 : -1;
+    // The same rule as the Brent tile: a quote up to four days old, unless a later close is out. Its day is the Dubai day.
+    if (!(age >= 0 && age <= 4 * DAY) || new Date(q.at * 1000).toISOString().slice(0, 10) < obs.at(-1)[0]) return obs;
+    const at = new Date(q.at * 1000 + 4 * 36e5).toISOString().slice(0, 10);
+    return [...obs.filter(o => o[0] < at), [at, q.price, "quote"]];
   }
   /** The latest Brent price, its date and its move since the war began, or nothing when it is over a week old. */
   function brentMove() {
     const v = priceSeries("brent"), last = v.at(-1);
-    return v.length > 1 && Date.now() - Date.parse(last[0]) < 8 * DAY ? {now:last[1], at:last[0], move:(last[1] / v[0][1] - 1) * 100} : null;
+    return v.length > 1 && Date.now() - Date.parse(last[0]) < 8 * DAY ? {now:last[1], at:last[0], live:last[2] === "quote", move:(last[1] / v[0][1] - 1) * 100} : null;
   }
   /** Which war the page means, while the published scenarios still treat it as one. */
   function warDay() {
@@ -98,13 +101,13 @@
   function verdict(all) {
     const hits = attacks(), bad = all.filter(g => g.known && g.tone !== "ok"), fine = all.filter(g => g.known && g.tone === "ok");
     if (!all.some(g => g.known)) return asked ? {head:"No current assessment of the straits.", sub:"The figures below carry their own dates."} : {head:"Reading the situation…", sub:""};
-    const recent = Date.now() - Date.parse(data.flows?.through) < 14 * DAY, says = g => `${g.short} is ${g.says}${g.tone === "bad" && recent && g.share != null ? `, at ${g.share}% of usual traffic` : ""}`;
+    const recent = Date.now() - Date.parse(data.flows?.through) < 14 * DAY, says = g => `${g.short} is ${g.says}${g.tone === "bad" && recent && g.share != null ? `, at ${g.share}% of usual tracked ships` : ""}`;
     const head = (bad.length ? bad.map(says).join("; ") : "The straits are open") + "." + (hits.known && hits.total ? ` ${hits.total} ship ${hits.total === 1 ? "attack" : "attacks"} reported by UKMTO in seven days.` : "");
     const top = STATES.map(s => ({...s, v:level(s.id)})).filter(s => s.v?.n === 5), up = top.filter(s => s.v.was).sort((a, b) => a.v.changedAt < b.v.changedAt ? 1 : -1)[0], oil = brentMove();
     const parts = [];
-    if (top.length) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level, 5 of 5${up ? `; ${up.name} rose to it on ${day(up.v.changedAt)}` : ""}.`);
+    if (top.length) parts.push(`${list(top.map(s => s.name))} ${top.length === 1 ? "is" : "are"} at the highest risk level, 5 of 5${up ? `${top.length === 1 ? ", up" : `; ${up.name} rose`}${top.length === 1 ? ` from ${up.v.was}` : " to it"} on ${day(up.v.changedAt)}` : ""}.`);
     if (fine.length && bad.length) parts.push(list(fine.map(says)) + ".");
-    if (oil) parts.push(`Brent is $${oil.now.toFixed(2)}, ${oil.move >= 0 ? "up" : "down"} ${Math.abs(oil.move).toFixed(1)}% since the war began.`);
+    if (oil) parts.push(`Brent ${oil.live ? "is" : "closed at"} $${oil.now.toFixed(2)}${oil.live ? "" : ` on ${day(oil.at)}`}, ${oil.move >= 0 ? "up" : "down"} ${Math.abs(oil.move).toFixed(1)}% since the war began.`);
     return {head, sub:parts.join(" ")};
   }
   /** The published country score: the six dimensions at the release's own weights, with its past values. */
@@ -316,7 +319,7 @@
     const rows = STATES.filter(s => oilOf(s.id) || s.id === "OM").sort((a, b) => rank(a) - rank(b) || (oilOf(b.id)?.total || 0) - (oilOf(a.id)?.total || 0));
     return `<div class="gn-rows"><p aria-hidden="true"><span>Country</span><span>Oil sent, mb/d</span><span>Port calls vs usual</span><span>Way round</span></p><ul>${rows.map(s => {
       const o = oilOf(s.id)?.total, pc = inside(s.id), way = s.id === "OM" ? "Not needed" : roundOf(s).replace(/ pipeline$/, "");
-      return `<li><button type="button" data-pick="${s.id}" ${tip(s.name, o ? `${o.toFixed(1)} million barrels a day through Hormuz in ${data.oil.year}, before the war (IEA)` : "Its main ports lie outside the strait", pc == null ? "No tracked port inside the strait" : `Ports inside: ${portsOf(s.id).filter(r => r.group === "Inside Hormuz").map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; ")}, week to ${portDate()}`, `Way round: ${s.id === "OM" ? "not needed" : roundOf(s)}`)}><b>${esc(s.name)}</b><em>${o ? `<span>${meter(o / top * 100, "var(--data)")}<b>${o.toFixed(1)}</b></span>` : "<small>–</small>"}</em><em>${pc == null ? "<small>–</small>" : `<span>${meter(pc, left(pc))}<b>${pc}%</b></span>`}</em><span class="gn-way r${rank(s)}">${esc(way)}</span></button></li>`; }).join("")}</ul></div>`;
+      return `<li><button type="button" data-pick="${s.id}" ${tip(s.name, o ? `${o.toFixed(1)} million barrels a day through Hormuz in ${data.oil.year}, before the war (IEA)` : "Its main ports lie outside the strait", pc == null ? "No tracked port inside the strait" : `Ports inside: ${portsOf(s.id).filter(r => r.group === "Inside Hormuz").map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; ")}, week to ${portDate()}`, `Way round: ${s.id === "OM" ? "not needed" : roundOf(s)}`)}><b>${esc(s.name)}</b><em>${o ? `<span>${meter(o / top * 100, "var(--data)")}<b>${o.toFixed(1)}</b></span>` : "<small>–</small>"}</em><em>${pc == null ? "<small>–</small>" : `<span>${meter(pc, left(pc))}<b>${pc}%</b></span>`}</em><span class="gn-way r${rank(s)}">${esc(way)}</span></button></li>`; }).join("")}</ul><p class="gn-src"><small>– means none sent, or no tracked port inside the strait</small></p></div>`;
   }
   /** Ports as bars against their usual week, which is the full track. */
   const portBars = rows => `<ul class="gn-ports">${rows.map(r => { const pc = Math.round(r.current / r.usual * 100); return `<li><span>${esc(portName(r))}</span>${meter(pc, left(pc))}<b>${r.current} <small>of ${r.usual}</small></b></li>`; }).join("")}</ul>`;
@@ -326,7 +329,7 @@
   function deck(all) {
     if (!$("gnFlow")) return;
     const oil = data.bab?.oil, max = Math.max(1, ...arr(oil?.rows).flatMap(r => [r.before, r.after])), at = n => (n / max * 100).toFixed(1);
-    put("gnFlow", `<ul class="gn-gates">${all.map(g => { const step = g.row ? g.row.current - g.row.prior : 0; return `<li><button type="button" data-pick="${g.id}" ${tip(g.name, g.row ? `${g.row.current} ships with signals on, week to ${day(data.flows.through)}; usually ${g.row.usual} (${g.row.usualYear})` : "No recent ship count", g.dark?.current ? `About ${g.dark.current} counting ships that go dark` : "", `Attacks in seven days: ${attacks().known ? around(g) : "no current count"}`)}><b>${esc(g.short)}</b><span class="t-${g.tone}">${esc(g.word)}</span>${g.share == null ? "<small>No recent count</small>" : `${meter(g.share, left(g.share))}<small>${g.share}% of ${esc(g.row.usualYear)}</small><small>${step ? `${step > 0 ? "▲" : "▼"} ${Math.abs(step)} ships in a week` : "No change in a week"}</small>`}</button></li>`; }).join("")}</ul>
+    put("gnFlow", `<ul class="gn-gates">${all.map(g => { const step = g.row ? g.row.current - g.row.prior : 0; return `<li><button type="button" data-pick="${g.id}" ${tip(g.name, g.row ? `${g.row.current} ships with signals on, week to ${day(data.flows.through)}; usually ${g.row.usual} (${g.row.usualYear})` : "No recent ship count", g.dark?.current ? `About ${g.dark.current} counting ships that go dark` : "", `Attacks in seven days: ${attacks().known ? around(g) : "no current count"}`)}><b>${esc(g.short)}</b><span class="t-${g.tone}">${esc(g.word)}</span>${g.share == null ? "<small>No recent count</small>" : `<i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><small>${g.share}% of ${esc(g.row.usualYear)} ships</small><small>${step ? `${step > 0 ? "▲" : "▼"} ${Math.abs(step)} in a week` : "No change in a week"}</small>`}</button></li>`; }).join("")}</ul>
       ${oil ? `<h3>Oil through each strait, before and now</h3><ul class="gn-shift">${oil.rows.map(r => `<li ${tip(GATES.find(g => g.id === r.id).name, `${r.before} million barrels a day in ${oil.before}`, `${r.after} million in ${oil.after}`, oil.source[0])}><span>${GATES.find(g => g.id === r.id).short}</span><i aria-hidden="true"><i class="ln" style="inset-inline-start:${at(Math.min(r.before, r.after))}%;inline-size:${at(Math.abs(r.after - r.before))}%"></i><i class="was" style="inset-inline-start:${at(r.before)}%"></i><i class="now" style="inset-inline-start:${at(r.after)}%"></i></i><b><small>${r.before} to</small> ${r.after}</b></li>`).join("")}</ul><p><small>Million barrels a day, ${esc(oil.before)} to ${esc(oil.after)}. ${esc(oil.source[0])}</small></p>` : ""}`);
     put("gnReach", `<div class="gn-tabs" role="group" aria-label="Strait">${["hormuz", "babelmandeb"].map(id => `<button type="button" data-reach="${id}" aria-pressed="${id === reachOf}">${GATES.find(g => g.id === id).short}</button>`).join("")}</div>${reached(reachOf)}`);
     const ports = arr(data.flows?.ports?.rows).filter(r => r.usual > 0 && Number.isFinite(r.current)), top = 160;
@@ -383,8 +386,8 @@
       <p class="gn-go"><a href="#markets/chokepoints">All chokepoint data</a></p>`;
   }
   function country(s) {
-    const c = card(s.id), v = level(s.id), all = score(s.id), t = threat(s.id); if (!c) return `<p>${none("No current assessment.")}</p>`;
-    const news = newsOf(s.id, 5), want = arr(c.up).slice(0, 2), ease = arr(c.down).slice(0, 2), bar = ([k, label]) => `<li title="${esc(c.why?.[k] || "")}"><span>${label}</span><i class="gn-bar" aria-hidden="true"><i style="inline-size:${c[k] * 10}%;background:var(--lv${Math.min(5, Math.ceil(c[k] / 2))})"></i></i><b>${c[k]}</b></li>`;
+    const c = card(s.id), v = level(s.id), all = score(s.id), t = threat(s.id); if (!c && !v) return `<p>${none("No current assessment.")}</p>`;
+    const news = newsOf(s.id, 5), want = arr(c?.up).slice(0, 2), ease = arr(c?.down).slice(0, 2), bar = ([k, label]) => `<li title="${esc(c.why?.[k] || "")}"><span>${label}</span><i class="gn-bar" aria-hidden="true"><i style="inline-size:${c[k] * 10}%;background:var(--lv${Math.min(5, Math.ceil(c[k] / 2))})"></i></i><b>${c[k]}</b></li>`;
     const eco = k => data.economy?.indicators?.[k]?.values?.[s.id], adv = data.travel?.countries?.[s.id]?.us?.level, net = data.net?.countries?.[s.id];
     const glanceAt = [["Position", s.id === "YE" ? s.fixed : ""], [`GDP growth ${data.economy?.year || ""}`, eco("growth") != null ? `${eco("growth") > 0 ? "+" : "−"}${Math.abs(eco("growth"))}% (IMF forecast)` : ""], ["US travel advice", adv ? `Level ${adv} of 4` : ""], ["Internet", net?.share != null ? net.state === "normal" ? "Normal" : `${net.share}% of usual` : ""]].filter(r => r[1]);
     return `<div class="gn-big"><b class="gn-level" style="background:var(--lv${v?.n || 1});color:var(--lv${v?.n || 1}-ink)"${v ? "" : " hidden"}>${v?.n || ""}</b><span>${v ? v.word : "Risk level not assessed"}<small>${v ? `${v.say ? v.say + ". " : ""}Level ${v.n} of 5, assessed ${day(v.at)} ${clock(v.at)} Dubai` : ""}</small></span></div>
@@ -393,7 +396,7 @@
       ${t ? `<section class="gn-threat"><h3>The worst case most likely to reach it</h3><p><b>${esc(t.worst.name)}</b><strong>${t.worst.prob}%</strong></p><i class="gn-bar" aria-hidden="true"><i style="inline-size:${t.worst.prob}%;background:var(--bad)"></i></i><p>The chance of this scenario by ${esc(String(col("scenarios", t.set)?.horizon || "").split(/ – | - /).at(-1))}${t.move ? `, ${t.move > 0 ? "up" : "down"} ${Math.abs(t.move)} points since ${day(t.since)}` : ""}. ${esc(reach(s.id, t.set))}</p>${t.trigger ? `<p>Likelier if: ${esc(t.trigger)}.</p>` : ""}${t.likely.id !== t.worst.id ? `<p><small>Likeliest outcome now: ${esc(t.likely.name)}, ${t.likely.prob}%.</small></p>` : ""}</section>` : ""}
       ${reaches(s)}${babReaches(s)}
       <h3>Latest developments</h3>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : noNews(s)}
-      <h3>Country profile</h3><p><small>Slower-moving strengths and weaknesses, each 1 to 10${all ? `; ${all.now.toFixed(1)} overall` : ""}. Reviewed ${day(col("scorecards", "latest")?.asOf)}.</small></p><ul class="gn-dims">${SCORES.map(bar).join("")}</ul>
+      ${c ? `<h3>Country profile</h3><p><small>Slower-moving strengths and weaknesses, each 1 to 10${all ? `; ${all.now.toFixed(1)} overall` : ""}. Reviewed ${day(col("scorecards", "latest")?.asOf)}.</small></p><ul class="gn-dims">${SCORES.map(bar).join("")}</ul>` : ""}
       <h3>Key facts</h3><dl class="gn-facts">${glanceAt.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       ${want.length ? `<h3>Risk would rise on</h3><p>${esc(want.join("; "))}</p>` : ""}${ease.length ? `<h3>And fall on</h3><p>${esc(ease.join("; "))}</p>` : ""}
       <p class="gn-go"><a href="#scorecards/${s.id}">Full country profile</a></p>`;
@@ -435,12 +438,12 @@
   }
   function states() {
     return STATES.map(s => ({...s, v:level(s.id)})).sort((a, b) => (b.v?.n || 0) - (a.v?.n || 0) || (score(b.id)?.now || 0) - (score(a.id)?.now || 0)).map(({id, name, v}) =>
-      `<li><button type="button" data-pick="${id}" aria-pressed="${picked === id}"><span>${name}</span><b>${v ? v.n : "–"}${v?.was ? `<span> ${v.n > v.was ? "▲" : "▼"} from ${v.was}</span>` : ""}</b><i class="gn-steps" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= (v?.n || 0) ? ` style="background:var(--lv${v.n})"` : ""}></i>`).join("")}</i><small>${v ? v.word : "Not assessed"}</small></button></li>`).join("");
+      `<li><button type="button" data-pick="${id}" aria-pressed="${picked === id}" aria-label="${name}, ${v ? `level ${v.n} of 5, ${v.word}${v.say ? `. ${v.say}` : ""}` : "not assessed"}"><span>${name}</span><b>${v ? v.n : "–"}${v?.was ? `<span> ${v.n > v.was ? "▲" : "▼"} from ${v.was}</span>` : ""}</b><i class="gn-steps" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i${k <= (v?.n || 0) ? ` style="background:var(--lv${v.n})"` : ""}></i>`).join("")}</i><small>${v ? v.word : "Not assessed"}</small></button></li>`).join("");
   }
   /** What the score means and when it was set. */
   function scale() {
     const at = STATES.map(s => level(s.id)?.at).filter(Boolean).sort().at(-1); if (!at) return none("No current levels.");
-    return `1 calm to 5 active conflict. Assessed ${day(at)} ${clock(at)} Dubai`;
+    return `1 calm to 5 active conflict. Automated. Assessed ${day(at)} ${clock(at)} Dubai`;
   }
   /** Theatres at the two highest levels that the map does not show, so a war off its edge is not missed. */
   const ELSEWHERE = {levant:"Israel and Gaza", lebanon:"Lebanon and Syria", sudan:"Sudan", turkey:"Turkey", libya:"Libya and Maghreb", nile:"Egypt and Horn"};

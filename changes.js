@@ -383,7 +383,7 @@
       const name = window.MenaWatchlist?.names?.theatres?.[id] || id;
       add({
         type: "theatre", key: `theatre:${id}`, severity: t.level > before ? Math.max(3, Math.min(5, t.level)) : 2,
-        title: `${name} risk level`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
+        title: `${name} risk level ${t.level > before ? "rose" : "fell"} to ${t.level}`, label: name, before: "L" + before, after: "L" + t.level, dir: t.level > before ? "worse" : "better",
         href: /^[a-z][a-z0-9-]{1,20}$/.test(id) ? "#theatres/" + id : "#theatres", at: ts(t.changedAt) || cur.meta.snapAsOf, prov: { kind: "automated", asOf: cur.meta.snapAsOf }, theatre: id,
         tag: name,
       });

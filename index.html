@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=9250cb53">
+<link rel="stylesheet" href="site.css?v=a255199a">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -159,6 +159,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       </div>
       <p class="gn-key" id="gnKey"></p></section>
     </div>
+    <section class="gn-p gn-score" aria-labelledby="gnStatesT"><h2 id="gnStatesT">Risk level<small id="gnScale">1 calm to 5 active conflict</small></h2><ul class="gn-bars" id="gnStates"></ul><p class="gn-beyond" id="gnBeyond"></p></section>
     <div class="gn-right">
       <div class="tl-tv" id="mapTv" hidden><button class="btn sm" type="button" id="mapTvClose">Close TV</button></div>
       <section class="gn-p gn-detail" id="gnDetail" aria-labelledby="gnPick" hidden></section>
@@ -184,7 +185,6 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
       }).catch(function(){})</script></section>
       <section class="gn-p gn-home" aria-labelledby="gnNextT"><h2 id="gnNextT">What could happen next<a href="#scenarios">All scenarios</a></h2><div class="gn-next" id="gnNext"></div></section>
     </div>
-    <section class="gn-p gn-score" aria-labelledby="gnStatesT"><h2 id="gnStatesT">Risk level<small id="gnScale">1 calm to 5 active conflict</small></h2><ul class="gn-bars" id="gnStates"></ul><p class="gn-beyond" id="gnBeyond"></p></section>
     <div class="gn-deck" id="gnDeck">
       <section class="gn-p" aria-labelledby="gnFlowT"><h2 id="gnFlowT">Getting through<a href="#markets/chokepoints">All data</a></h2><div class="gn-in" id="gnFlow"></div></section>
       <section class="gn-p" aria-labelledby="gnReachT"><h2 id="gnReachT">Who it reaches<a href="#exposure">Exposure</a></h2><div class="gn-in" id="gnReach"></div></section>
@@ -1084,7 +1084,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=70523ff2" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=20dea3b5" as="script">
+<link rel="preload" href="changes.js?v=29aebcee" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=a1df1b57" as="script">
@@ -1122,11 +1122,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="situation.js?v=b7712cee" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e0ac0db9" as="script">
-<link rel="preload" href="today-hub.js?v=b807ed79" as="script">
+<link rel="preload" href="today-hub.js?v=c9daeedd" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=1695f358" as="script">
-<link rel="preload" href="situation-now.js?v=24c68620" as="script">
-<link rel="preload" href="signals.js?v=67cf2fce" as="script">
+<link rel="preload" href="situation-now.js?v=1ab8e485" as="script">
+<link rel="preload" href="signals.js?v=58881bd3" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
 <link rel="preload" href="phone-folds.js?v=a10926fa" as="script">
@@ -1146,7 +1146,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=70523ff2"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=20dea3b5" defer onerror="this.remove()"></script>
+<script src="changes.js?v=29aebcee" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=a1df1b57" defer onerror="this.remove()"></script>
@@ -1184,11 +1184,11 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="situation.js?v=b7712cee"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e0ac0db9"></script>
-<script src="today-hub.js?v=b807ed79"></script>
+<script src="today-hub.js?v=c9daeedd"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=1695f358" defer></script>
-<script src="situation-now.js?v=24c68620" defer></script>
-<script src="signals.js?v=67cf2fce" defer></script>
+<script src="situation-now.js?v=1ab8e485" defer></script>
+<script src="signals.js?v=58881bd3" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
 <script src="phone-folds.js?v=a10926fa" defer onerror="this.remove()"></script>
@@ -1269,7 +1269,7 @@ const fmtD=s=>{const str=String(s??"").trim();if(!str)return "";if(!dayWords.has
 const dateText=str=>{const m=str.match(/^(\d{4}-\d{2}-\d{2})(.*)$/);if(m){const d=new Date(m[1]+"T12:00:00");const span=m[2].match(/^\/(\d{1,2})$/);if(isFinite(d)&&span&&+span[1]>d.getDate()&&+span[1]<=31)return `${d.getDate()}–${+span[1]} ${d.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}`;if(isFinite(d)){const base=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});return m[2]?base+m[2]:base}}const d=new Date(str);return isFinite(d)?d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):esc(str)};
 const fmtP=s=>{s=String(s);if(/^\d{4}-\d{2}$/.test(s))return new Date(s+"-15").toLocaleDateString("en-GB",{month:"short",year:"numeric"});return fmtD(s)};
 const fmtAgo=t=>{const s=fmtT(t);return /[a-z]{3}/i.test(s)?"on "+s:s+" ago"};
-const isoT=t=>{const d=new Date(t);return isFinite(d)?d.toISOString().replace("T"," ").slice(0,16)+" UTC":""};
+const isoT=t=>{const d=new Date(t);return isFinite(d)?new Date(+d+4*36e5).toISOString().replace("T"," ").slice(0,16)+" Dubai":""};
 const toastHost=()=>document.querySelector(".desk-dialog[open]")||document.querySelector(".reader-sheet #storyReader:not([hidden])")||document.body;
 const toastUndo=(m,onUndo,ms=10000)=>{const t=document.createElement("div");t.className="toast toast-undo";t.setAttribute("role","status");const msg=document.createElement("span");msg.textContent=m;const b=document.createElement("button");b.type="button";b.className="toast-act";b.textContent="Undo";b.addEventListener("click",()=>{t.remove();onUndo()});t.append(msg,b);toastHost().appendChild(t);setTimeout(()=>t.remove(),ms);return t};
 const toast=m=>{const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;toastHost().appendChild(t);setTimeout(()=>t.remove(),4200)};
@@ -3816,8 +3816,8 @@ function shownAbove(){
 }
 /* Status and weekly ship counts for the straits on each corridor: [chokepoint id, label, PortWatch row name]. */
 const CORRIDOR_STRAITS={hormuz:[["hormuz","Strait","Strait of Hormuz"]],redsea:[["babelmandeb","Bab el-Mandeb","Bab el-Mandeb Strait"],["suez","Suez","Suez Canal"]]};
-let corridorTransits=null,transitsAsked=false;
-window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard();renderTheatrePanel();renderScShipping()}}).catch(()=>{}).finally(()=>{transitsAsked=true});
+let corridorTransits=null;
+window.menaSiteJson("data/portwatch.json",{maxAgeMs:36e5}).then(d=>{if(Array.isArray(d?.rows)){corridorTransits=d;renderIntelBoard();renderTheatrePanel();renderScShipping()}}).catch(()=>{});
 const FACT_ICON={
   risk:"M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z",
   strait:"M4 13l1.5 6h13L20 13zM7 13V8h10v5M12 8V4",
@@ -3893,7 +3893,7 @@ function theatreAnalysis(id){
   const c=freshContext(context)?context:{};
   const rr=research.map((y,j)=>[y,j]).filter(([y])=>y.theatre===id).slice(0,4);
   const tags=[flagPill(id),convPill(id),basisPill(id),chnChips(id)].filter(Boolean).join(" ");
-  return `${tags.trim()?`<p class="tp-tags">${tags}</p>`:""}${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review${arr(s.reasons).length?`<br>Level ${esc(arr(s.reasons).join(" · "))}`:""}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
+  return `${tags.trim()?`<p class="tp-tags">${tags}</p>`:""}${s.assessedAt?`<p class="note">${esc(MenaProv.assessment("snapshot",s.assessedAt))} · Automated, no human review${arr(s.reasons).length?`<br>${esc(MenaTodayHub.pure.reasonText(s.reasons))}`:""}</p>${reviewLinks(s.refs)}`:""}${s.converge?`<div class="dis" style="border-left-color:#7a4fd1"><b>Convergence:</b> ${esc(arr(s.converge.types).join(" · "))}. ${esc(s.converge.why||"")}</div>`:""}${s.line?`<div class="why"><b>Now:</b> ${esc(s.line)}</div>`:""}<p class="lead">${esc(t[4])}</p>
   ${c.asOf?`<p class="note">Context · ${esc(c.asOf)}${c.assessedAt?" · Automated, no human review":""}</p>`:""}
   ${arr(c.actors).length?`<h3 class="sub">Actors: aims, red lines, leverage</h3>${c.actors.map(a=>`<div class="actor"><b>${esc(a.name)}</b><dl><dt>Aims</dt><dd>${esc(a.aims)}</dd><dt>Red lines</dt><dd>${esc(a.redlines)}</dd><dt>Leverage</dt><dd>${esc(a.leverage)}</dd></dl></div>`).join("")}`:""}
   ${arr(c.disagree).length?`<h3 class="sub">${esc(viewsTitle(c))}</h3><p class="note">${esc(viewsNote(c))}</p>${autoNote("context")}${localAssessment(c)}${c.disagree.map(d=>disCard(d,id)).join("")}${c.deskView?`<div class="deskv">${esc(c.deskView)}</div>`:""}`:""}
@@ -4559,7 +4559,7 @@ function renderConflictPeriods(){
     const [recent,prior]=pair(id);
     return '<tr><th scope="row"><a href="#theatres/'+esc(id)+'">'+esc(name)+'</a></th><td>'+period(recent,id+"-now")+'</td><td>'+period(prior,id+"-prior")+'</td></tr>';
   }).join("");
-  box.innerHTML='<p class="note">Through '+esc(new Date(stamp).toISOString().slice(0,16).replace("T"," "))+' UTC. '+(siteFeed.coverage?.providerDegraded?'Some sources are unavailable. ':'')+'Each retained conflict story counts once per window with a published report. A story can appear in both. Expand counts for coverage. Zero means no matching reports. Counts measure coverage, not incidents or risk.</p>'+
+  box.innerHTML='<p class="note">Through '+esc(isoT(stamp))+'. '+(siteFeed.coverage?.providerDegraded?'Some sources are unavailable. ':'')+'Each retained conflict story counts once per window with a published report. A story can appear in both. Expand counts for coverage. Zero means no matching reports. Counts measure coverage, not incidents or risk.</p>'+
     '<table class="t" style="width:100%;table-layout:fixed;overflow-wrap:anywhere"><thead><tr><th scope="col">Theatre</th><th scope="col">Latest 6h</th><th scope="col">Prior 6h</th></tr></thead><tbody>'+body+'</tbody></table>';
 }
 $("conflictCompare").addEventListener("toggle",renderConflictPeriods);
@@ -5184,7 +5184,8 @@ function renderTodayStrip(){
   const gulfWhy=(t,n)=>{
     if(arr(t.drivers).length)return `<br>${esc(new Intl.ListFormat("en-GB").format(t.drivers.map(c=>CNAME[c]||c)))}`;
     const top=Math.max(0,...["SA","AE","QA","KW","BH","OM"].map(c=>Number(snap?.states?.[c]?.level)||0)),until=Date.parse(t.lastMet?.[n])+5*864e5;
-    return top&&top<n&&until>Date.now()?`<br>Held until ${new Date(until).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"})}; its countries are now at ${top} or below`:"";
+    const on=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
+    return top&&top<n&&until>Date.now()?`<br>Held from ${on(t.lastMet[n])}. Highest country now: ${top}. Can fall after ${on(until)} if nothing as serious happens`:"";
   };
   set(lights,stripTheatres().map(([id,name])=>{
     const n=lv(id),t=lvl(id),prev=Number(t.prev),days=daysSince(t.changedAt);
@@ -5195,7 +5196,7 @@ function renderTodayStrip(){
       <span class="risk-steps" aria-hidden="true" style="--level:${RC[n]||"var(--mute)"}">${[1,2,3,4,5].map(k=>k<=n?"<i></i>":"<i class=empty-step></i>").join("")}</span>
       <small>${esc(move)}${id==="gulf"&&n>1?gulfWhy(t,n):""}</small>
       <span class="watch-sr">Explore theatre</span></button></li>`;
-  }).join("")+`<li class="ts-key">The same 1 to 5 scale as the map. A theatre of several countries takes the highest level among them. Small line: reports per day.</li>`);
+  }).join("")+`<li class="ts-key">The same 1 to 5 scale as the map. A theatre of several countries takes the highest level among them. A level is held five days before it falls. Small line: reports per day.</li>`);
   selectDive(divePick.value);
   if(focused)lights.querySelector(`[data-dive="${focused}"]`)?.focus({preventScroll:true});
   const fut=liveBrentNow(),r=fut?brentRef():fiscalBrent?.settled?{date:fiscalBrent.settled[0],value:fiscalBrent.settled[1],
@@ -5213,8 +5214,7 @@ function renderTodayStrip(){
   if(strip)strip.dataset.stale=snapStale||brentStale?"dated":"fresh";
   syncTapePager();
 }
-/* Five measures at the top of More on today. */
-/* The stories already listed under Latest developments. Today's other sections leave these out, so no headline is shown twice. */
+/* The stories already listed under Main developments. Today's other sections leave these out, so no headline is shown twice. */
 const listedStories=()=>window.MenaGulfNow?.listed?.()||[];
 /* Where an event happened and how it reaches the Gulf are two facts: an Israeli vote is an Israeli story with a
    direct Gulf effect, not a Gulf story. The place comes from the event's theatre; the effect from its exposure. */

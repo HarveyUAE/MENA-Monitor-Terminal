@@ -41,6 +41,10 @@ const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Obje
   const fresh = id => now - Date.parse(points[id].assessedAt) < 36 * 36e5;
   const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"};
   if (fresh("hormuz") && points.hormuz.ladder !== "Open") ok(head.includes("Hormuz is " + says[points.hormuz.ladder]), "the headline states the published status: " + head);
+  const strait = JSON.parse(readFileSync(new URL("../data/portwatch.json", import.meta.url))).rows.find(r => r.name === "Strait of Hormuz");
+  if (fresh("hormuz") && /Restricted|Closed/.test(points.hormuz.ladder)) ok(head.includes(`at ${Math.round(strait.current / strait.usual * 100)}% of usual tracked ships`), "with its share of the usual ships");
+  const brent = [await page.locator("#gnSub").innerText(), await page.locator("#gnCost").innerText()].map(t => /\$(\d+\.\d\d)/.exec(t)?.[1]);
+  ok(brent[0] && brent[0] === brent[1], "one Brent price in the summary and the costs: " + brent);
   for (const id of ["hormuz", "babelmandeb", "suez"]) if (fresh(id)) ok((await page.locator(`#gnFlow [data-pick="${id}"]`).innerText()).includes(points[id].ladder), `${id}: the same status word as Shipping`);
   if (week.size) ok(head.includes(`${week.size} ship ${week.size === 1 ? "attack" : "attacks"} reported by UKMTO in seven days`), `it counts ${week.size} attacks, one per UKMTO notice`);
   const marks = await page.locator("#gnMap .ship").evaluateAll(els => els.map(el => el.dataset.hover.slice(4)).sort());

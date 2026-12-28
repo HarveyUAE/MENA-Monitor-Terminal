@@ -45,7 +45,7 @@ const third = await page.locator('#gnChanges li > a').nth(2).evaluate(el => { el
 release();
 await page.waitForFunction(() => !document.querySelector('#gnChanges .is-early') && document.querySelector('#gnChanges li[data-event-id]'), null, {timeout: 20000});
 check((await titles(page)).join('|') === expected.join('|'), 'the full wire replaces them with the same stories in the same order');
-check(await page.evaluate(() => document.activeElement?.closest('#gnChanges li')?.querySelector('a')?.textContent) === third, 'keyboard focus stays on the same story');
+check(await page.evaluate(() => document.activeElement?.closest('#gnChanges li')?.querySelector('a')?.textContent).then(t => t?.replace(/^[^:]{2,40} says: /, '')) === third, 'keyboard focus stays on the same story');
 check(await page.waitForFunction(() => !document.querySelector('#todayEditorial .is-early, #intelBoard .is-early') && document.querySelector('#intelBoard .intel-facts'), null, {timeout: 15000}).then(() => true, () => false), 'the full briefing and theatre cards take their places');
 check(!seen.errors.length, 'no script errors' + (seen.errors.length ? ': ' + seen.errors.join(' | ') : ''));
 await page.close();
