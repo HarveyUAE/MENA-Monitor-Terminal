@@ -13,7 +13,7 @@
   const LADDER = ["open", "conditional", "restricted", "closed"];
   const REFRESH_MS = 5 * 60 * 1000;
   const FIRST_VISIT_MS = 24 * 60 * 60 * 1000;
-  const COLLAPSED_ROWS = 9, COLLAPSED_PHONE = 6;
+  const COLLAPSED_ROWS = 9, COLLAPSED_PHONE = 8;
   const MAX_WIRE_CHANGES = 5;
   const GCC = new Set(["AE", "SA", "QA", "KW", "OM", "BH"]);
   const collapsedRows = () => (window.matchMedia?.("(max-width: 839px)").matches ? COLLAPSED_PHONE : COLLAPSED_ROWS);

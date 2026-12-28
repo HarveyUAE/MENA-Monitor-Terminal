@@ -5789,7 +5789,7 @@ html.term .theatre-panel .tp-facts > div { display: grid; grid-template-columns:
 .tp-list-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-block-end: 8px; }
 html.term .tp-body .tp-list-title h3 { margin: 0; font-size: 16px; } .tp-list-title a { color: var(--data); font-size: 14px; text-decoration: none; }
 @media (max-width: 839px) {
-  html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+6) { display: none !important; }
+  html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+9) { display: none !important; }
   html.term #mainc #todayChanges .chg-title { min-block-size: 40px; }
 }
 html.term #mainc #todayMkt .today-section-head { flex-wrap: nowrap; }
@@ -6286,7 +6286,7 @@ html.term #mainc#mainc#mainc .gn-lower .gulf-hours { display: flex; margin: 0; p
 #todayWatchCard { grid-column: 1 / -1; }
 @media (min-width: 1024px) {
   html.term #mainc#mainc#mainc .gn-lower { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; }
-  [data-lower="prices"] { grid-row: span 2; } #todayBrief { grid-column: 1 / -1; }   
+  html.term #mainc#mainc#mainc .gn-lower > [data-lower="prices"] { grid-row: span 2; align-self: start; } #todayBrief { grid-column: 1 / -1; }   
 }
 @media (min-width: 600px) { .gn-lower .lw-shut { display: none; } }
 html.term.theatre-open #mainc#mainc#mainc .gn-lower { grid-template-columns: minmax(0, 1fr); } html.term.theatre-open .gn-lower > .gn-p { grid-area: auto; }
@@ -6297,13 +6297,14 @@ html.term #mainc#mainc#mainc .gn-lower .mk-groups { grid-template-columns: repea
 html.term #mainc#mainc#mainc .gn-lower .today-idx { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-sm); } html.term #mainc#mainc#mainc .gn-lower .today-idx :is(th, td) { padding: 6px 12px; font-size: var(--fs-sm); } html.term #mainc#mainc#mainc .gn-lower .today-idx thead th { background: none; letter-spacing: 0; text-transform: none; color: var(--mute); }
 .tn-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 8px; } .tn-list li + li { border-top: 1px solid var(--line); } .tn-list time { color: var(--mute); font-size: var(--fs-sm); line-height: 1.6; } .tn-list small { grid-column: 2; color: var(--mute); } .tn-list .tn-t { font-size: var(--fs-md); } .tn-list .tn-ctx { font-size: var(--fs-sm); }
 .gn-lower .wl-alerts { display: none; }
-html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-starters, .chg-note, .chg-empty) { margin: 0; padding: 8px 12px; } html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-list, .wl-hits) { margin: 0; } html.term #mainc#mainc#mainc .gn-lower .wl-hit { padding: 8px 12px; border-top: 1px solid var(--line); }
-@media (pointer: coarse) { html.term #mainc#mainc#mainc #todayNext .tn-t a { display: block; min-block-size: 44px; } html.term #mainc#mainc#mainc .tl-tv .ch .more { min-block-size: 44px; line-height: 44px; } }   
+html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-starters, .chg-note, .chg-empty) { margin: 0; padding: 8px 12px; } html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-list, .wl-hits) { margin: 0; } html.term #mainc#mainc#mainc .gn-lower #todayWatchlist > .wl-list { padding: 0 12px 8px; } html.term #mainc#mainc#mainc .gn-lower .wl-hit { padding: 8px 12px; border-top: 1px solid var(--line); }
+@media (pointer: coarse) { html.term #mainc#mainc#mainc #todayNext .tn-t a { display: block; padding-block: 12px 4px; } html.term #mainc#mainc#mainc #todayNext .tn-list li { padding-block: 0 8px; } html.term #mainc#mainc#mainc #todayNext .tn-list time { padding-block-start: 12px; } #todayNext .tn-ctx { display: block; } #todayNext .tn-ctx i { display: none; } html.term #mainc#mainc#mainc .tl-tv .ch .more { min-block-size: 44px; line-height: 44px; } }   
 @media (max-width: 599px) {   
   html.term #mainc#mainc#mainc .gn-lower [data-pf="closed"] h2 > a, html.term #mainc#mainc#mainc .gn-lower [data-pf="closed"] .lw-head > details { display: none; }
-  .gn-lower [data-pf="closed"] h2 > small span, .gn-lower [data-pf="open"] .lw-shut, html.term #mainc#mainc#mainc #todayMkt[data-pf="closed"] #todayMktNote { display: none; } #lwChanges #lwChgKey span { display: none; }
+  .gn-lower [data-pf] h2 > small span, .gn-lower [data-pf="open"] .lw-shut, html.term #mainc#mainc#mainc #todayMkt[data-pf="closed"] #todayMktNote { display: none; } #lwChanges #lwChgKey span { display: none; } html.term #mainc#mainc#mainc#mainc .gn-lower #todayMkt :is(th, td):nth-child(4) { padding-inline-end: 12px; } .gn-lower [data-pf="open"] :is(#lwElseKey, #lwSancKey) { display: none; }
   html.term #mainc#mainc#mainc .gn-lower h2 { white-space: nowrap; } html.term #mainc#mainc#mainc .gn-lower h2 > small { margin-inline-start: auto; }
   html.term #mainc#mainc .gn #lwElse a { grid-template-columns: 24px minmax(0, 1fr) auto; } #lwElse .lw-word { grid-area: 1 / 3; } #lwElse small { grid-column: 2 / -1; justify-self: start; }
   .lw-brief li { flex-direction: column; gap: 6px; }
 }
 html.term #mainc [data-ladder="Open"] { color: var(--good); } html.term #mainc [data-ladder="Conditional"] { color: var(--amber); } html.term #mainc :is([data-ladder="Restricted"], [data-ladder="Closed"]) { color: var(--bad); }
+.tn-ctx i { font-style: normal; }

@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=b4fd25e6">
+<link rel="stylesheet" href="site.css?v=1cbf32b5">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -950,7 +950,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="taxonomy.js?v=11ff3a3f" as="script">
 <link rel="preload" href="terminal-flow.js?v=7198e1ed" as="script">
 <link rel="preload" href="english-coverage.js?v=8c613f1a" as="script">
-<link rel="preload" href="changes.js?v=264457e1" as="script">
+<link rel="preload" href="changes.js?v=9e0caa3f" as="script">
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=1d7f9cb4" as="script">
@@ -989,7 +989,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e0ac0db9" as="script">
 <link rel="preload" href="today-hub.js?v=9743508e" as="script">
-<link rel="preload" href="today-more.js?v=49fddc34" as="script">
+<link rel="preload" href="today-more.js?v=6d1208df" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
 <link rel="preload" href="situation-now.js?v=a316085c" as="script">
@@ -1013,7 +1013,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="taxonomy.js?v=11ff3a3f"></script>
 <script src="terminal-flow.js?v=7198e1ed"></script>
 <script src="english-coverage.js?v=8c613f1a"></script>
-<script src="changes.js?v=264457e1" defer onerror="this.remove()"></script>
+<script src="changes.js?v=9e0caa3f" defer onerror="this.remove()"></script>
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=1d7f9cb4" defer onerror="this.remove()"></script>
@@ -1052,7 +1052,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e0ac0db9"></script>
 <script src="today-hub.js?v=9743508e"></script>
-<script src="today-more.js?v=49fddc34"></script>
+<script src="today-more.js?v=6d1208df"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
 <script src="situation-now.js?v=a316085c" defer></script>
@@ -4678,8 +4678,8 @@ function renderTodayStatus(){
   }
 }
 const clip=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1).trimEnd()+"…":t};
-/* Shortens at the end of a sentence, or else of a word. */
-const wholeWords=(t,n)=>{t=String(t||"").trim();if(t.length<=n)return t;const cut=t.slice(0,n),stop=cut.search(/[.!?](?=[^.!?]*$)/);return stop>30?cut.slice(0,stop+1):cut.replace(/\s+\S*$/,"").replace(/[,;:]$/,"")+"…"};
+/* The whole sentences that fit, or nothing: half a sentence says nothing. */
+const wholeSentences=(t,n)=>{t=String(t||"").trim();if(t.length<=n)return t;return /^[\s\S]*[.!?](?=\s)/.exec(t.slice(0,n+1))?.[0]||""};
 const calendarShort=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"});
 function renderTodayNext(){
   
@@ -4689,7 +4689,7 @@ function renderTodayNext(){
   const rawCal=calendarItems(14);
   const cal=window.MenaTodayHub?.pure?.curateUpcoming?window.MenaTodayHub.pure.curateUpcoming(rawCal):rawCal;
   /* The five most relevant dates, read in date order. */
-  const calHtml=cal.length?`<ul class="tn-list">${cal.slice(0,5).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>`<li><time datetime="${e.date}">${e.date<today?"Now":dayLab(e.date)}</time><span class="tn-t">${safeUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(clip(e.title,110))}</a>`:esc(clip(e.title,110))}${e.context?`<span class="tn-ctx mute"> · ${esc(wholeWords(e.context,90))}</span>`:""}</span><small>${esc([e.date<today&&e.endDate?"Until "+dayLab(e.endDate):"",calendarStatus[e.status]||""].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>`:`<p class="empty">${events?"No scheduled events in the next 14 days.":calendarFailed?"Calendar temporarily unavailable.":"Checking the calendar…"}</p>`;
+  const calHtml=cal.length?`<ul class="tn-list">${cal.slice(0,5).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>`<li><time datetime="${e.date}">${e.date<today?"Now":dayLab(e.date)}</time><span class="tn-t">${safeUrl(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(clip(e.title,110))}</a>`:esc(clip(e.title,110))}${wholeSentences(e.context,110)?`<span class="tn-ctx mute"><i> · </i>${esc(wholeSentences(e.context,110))}</span>`:""}</span><small>${esc([e.date<today&&e.endDate?"Until "+dayLab(e.endDate):"",calendarStatus[e.status]||""].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul>`:`<p class="empty">${events?"No scheduled events in the next 14 days.":calendarFailed?"Calendar temporarily unavailable.":"Checking the calendar…"}</p>`;
   const watched=Object.entries(scenSets).flatMap(([id,set])=>arr(set.keyDates).filter(k=>
     /^\d{4}-\d{2}-\d{2}$/.test(k.date)&&k.date>=today&&k.date<=end&&
     !cal.some(e=>e.date===k.date&&[...toks(k.label)].filter(word=>toks(e.title).has(word)).length>=3))

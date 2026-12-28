@@ -69,8 +69,8 @@
     put("lwRules", on.length ? `<a href="#alerts"><strong>${on.length === 1 ? "One of your rules is breached" : `${on.length} of your rules are breached`}</strong> ${esc(on.slice(0, 2).map(a => a.label || a.name).filter(Boolean).join("; "))}</a>` : "");
   }
   function keys() {   // the one figure a closed panel shows on a phone
-    const n = $("todayChanges")?.dataset.moves, period = $("changesPeriod")?.textContent.startsWith("Since") ? "since your last review" : "in the last 24 hours";
-    put("lwChgKey", n ? `<b>${n === "0" ? "No" : n} ${n === "1" ? "move" : "moves"}</b><span> ${period}</span>` : "");
+    const n = $("todayChanges")?.dataset.moves, period = $("changesPeriod")?.textContent.startsWith("Since") ? "since your last review" : "at the latest reviews";
+    put("lwChgKey", n ? `<b>${n === "0" ? "No material" : n} ${n === "1" ? "move" : "moves"}</b><span> ${period}</span>` : "");
     const lead = $("todayAsset")?.querySelector("[data-group] :is(small, span):last-child")?.textContent.trim(); if (lead) text("todayMktKey", `${lead} since the war`);
     const next = $("todayNext")?.querySelector("li"); text("lwNextKey", next ? `Next ${next.querySelector("time")?.textContent || ""}` : "");
     const card = $("todayWatchCard"); if (card) card.hidden = !(window.MenaWatchlist && !window.MenaWatchlist.isEmpty()) && !window.MenaFollowing?.selectedTopics?.().length;
