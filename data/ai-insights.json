@@ -1,49 +1,50 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T22:30:40Z",
- "expiresAt": "2026-12-28T01:30:40Z",
+ "generatedAt": "2026-12-28T00:30:51Z",
+ "expiresAt": "2026-12-28T03:30:51Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon killing and reported US-Iran outreach test diplomacy",
+   "headline": "Sudan border dispute and Israeli protests add to security demands",
    "what": {
-    "text": "Semafor reported Israel killed a senior Hezbollah leader in Lebanon on 26 Dec. Separately, Middle East Eye cited an Iranian official saying the US asked Iran for direct talks.",
+    "text": "On 27 Dec, Sudan Tribune said the UN Security Council would meet over Sudan’s border crisis; also on 27 Dec, Anadolu reported Israel’s Eisenkot ordered a taskforce on protest-linked violence.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "why": {
-    "text": "If US-Iran outreach proceeds while tensions in Lebanon rise, it could complicate efforts to sustain diplomacy; the reports do not establish a direct link.",
+    "text": "If the border dispute and protest-linked violence persist, governments could face sustained pressure on security management and political attention; the reports do not establish a direct link.",
     "refs": [
-     0,
-     1
+     1,
+     0
     ]
    },
    "watch": {
-    "text": "A public confirmation, denial or further account of the direct-talk request would test whether the reported outreach is advancing; no meeting is reported as agreed.",
+    "text": "Any Security Council statement or decision on Sudan’s border crisis would test whether diplomacy is containing the dispute.",
     "refs": [
      1
     ]
    }
   },
   "markets": {
-   "headline": "Oman tanker strike puts shipping exposure in focus",
+   "headline": "Oman tanker strike puts Gulf shipping security in focus",
    "what": {
-    "text": "In a 27 Dec report, Middle East Eye said UKMTO reported a tanker struck by an unknown projectile off Khasab, Oman.",
+    "text": "On 27 Dec, Middle East Eye, citing UKMTO, reported an unknown projectile hit a tanker off Khasab, Oman; Gulf News reported JMIC warning of more Hormuz tanker attacks.",
     "refs": [
+     3,
      2
     ]
    },
    "why": {
-    "text": "If further incidents emerge around the Gulf of Oman and Hormuz, operators could face higher insurance or rerouting costs; the reports do not establish disruption.",
+    "text": "If further incidents increase operator caution, vessels could face delays or higher insurance costs, adding friction to Gulf trade; these reports do not establish such impacts.",
     "refs": [
-     2,
-     3
+     3,
+     2
     ]
    },
    "watch": {
-    "text": "Further UKMTO attack notices for the Strait of Hormuz or nearby waters would test whether the Khasab incident is isolated.",
+    "text": "A further UKMTO incident notice or JMIC maritime-risk update for Hormuz would test whether the Khasab strike is isolated or part of a continuing threat.",
     "refs": [
      3,
      2
@@ -53,28 +54,28 @@
  },
  "sources": [
   {
-   "url": "https://www.semafor.com/article/12/27/2026/israel-kills-senior-hezbollah-leader",
-   "title": "Israel kills senior Hezbollah leader",
-   "publisher": "Semafor",
-   "publishedAt": "2026-12-27T22:14:35Z"
+   "url": "https://www.aa.com.tr/en/middle-east/israel-s-eisenkot-orders-creation-of-taskforce-to-address-violence-amid-protests/4172824",
+   "title": "Israel’s Eisenkot orders creation of taskforce to address violence amid protests",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-27T23:51:13Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-asked-iran-direct-talks-says-senior-iranian-official",
-   "title": "US asked Iran for direct talks, says senior Iranian official",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-27T22:13:22Z"
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fZUo0UTY4cFdtcmc4azBTd0xfZjM3a3VOWVpCYVByWFdYZVpJd3ZqV0tQNVJOOXJ0alhCcXN2UThNR09iZGUwbTNJS3pmRHlp?oc=5",
+   "title": "U.N. Security Council to meet on Sudan border crisis as Khartoum and Addis Ababa trade blame",
+   "publisher": "Sudan Tribune (via Google News)",
+   "publishedAt": "2026-12-27T23:03:40Z"
+  },
+  {
+   "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724",
+   "title": "251 maritime incidents: JMIC warns of more attacks on tankers in Strait of Hormuz",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-27T23:00:43Z"
   },
   {
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-struck-unknown-projectile-omans-khasab-ukmto-says",
    "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
    "publisher": "Middle East Eye",
    "publishedAt": "2026-12-27T22:10:02Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents?incident=db8bfd33-0ac8-49c9-aa79-8c712a743596",
-   "title": "UKMTO #273 · Attack · Strait of Hormuz",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-27T21:25:04Z"
   }
  ]
 }
