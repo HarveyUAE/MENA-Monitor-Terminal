@@ -1,6 +1,106 @@
 {
- "generated": "2026-12-28T01:01:14Z",
+ "generated": "2026-12-28T01:16:04Z",
  "alerts": [
+  {
+   "key": "e297d7b2d9",
+   "eventId": "e297d7b2d9",
+   "title": "Sudan says 5,000 fighters attacked its eastern border with Ethiopian backing",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Sudan",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T01:10:57Z",
+   "updated": "2026-12-28T01:10:57Z",
+   "url": "https://www.aa.com.tr/en/middle-east/sudan-says-5-000-fighters-attacked-its-eastern-border-with-ethiopian-backing/4172832"
+  },
+  {
+   "key": "76d07da57e",
+   "eventId": "76d07da57e",
+   "title": "Israeli army says did not conduct 'any strikes overnight' in Beirut",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Naharnet"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Israeli army",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T01:09:46Z",
+   "updated": "2026-12-28T01:09:46Z",
+   "url": "https://www.naharnet.com/stories/en/324681-israeli-army-says-did-not-conduct-any-strikes-overnight-in-beirut"
+  },
+  {
+   "key": "956004fac4",
+   "eventId": "956004fac4",
+   "title": "Large fire near Beirut after Lebanese sources report strikes, no Israeli confirmation",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T00:57:23Z",
+   "updated": "2026-12-28T00:57:23Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZDVBU2FmeGFhTzlGUjBhMmxkU0lzM1JZZ2d1YlNrRkJ2cEdmM0V3dE9oTnBpTmdJUnNueUZzYk9tam1XUTlMd2tsSlJfNDdsd2U3WTFhdGVzOEJ1WmpUdzYyU0FhQldnTWlxYUxuVlFYMGZPOUJEWC1BampQNVVGT3gwVVpyQURFWkI4Q2JzNWh5b1lIQ1VTakM0R2R2NkFBRVMyVmIzd1lhcDBBYzBtWVpZd1dVMUp2UHBpbVV2MjdjVFdjbzA5Sg?oc=5"
+  },
   {
    "key": "46df358ba1",
    "eventId": "46df358ba1",
@@ -70,9 +170,9 @@
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBmNDBENnJTVTNQSV9keVZJaEJBVWVaRmR2VEQzWFgyYVZqNHh5b3RxREpkUDBpVXBTRXZmUjgyakJ4bHdKVjNmeVFUNDV2bTRSOUZ2ZEpNUC1pUjRSd05XRmVlY0RCUUpkcFh2NWhR?oc=5"
   },
   {
-   "key": "956004fac4",
-   "eventId": "956004fac4",
-   "title": "Three Israeli strikes target Beirut's southern suburbs, two Lebanese security sources say",
+   "key": "e7bf3bd317",
+   "eventId": "e7bf3bd317",
+   "title": "Reports in Lebanon: Displacement of Residents From Dahieh 'Following Israeli Strikes'",
    "theatre": "lebanon",
    "tag": "Conflict",
    "countries": [
@@ -86,11 +186,10 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Reuters"
+     "Ynetnews"
     ],
     "outlets": 1,
-    "origins": 1,
-    "speaker": "two Lebanese security sources",
+    "origins": 0,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -99,9 +198,9 @@
    "phase": "breaking",
    "reason": "breaking",
    "label": "",
-   "first": "2026-12-28T00:00:01Z",
-   "updated": "2026-12-28T00:00:01Z",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZDVBU2FmeGFhTzlGUjBhMmxkU0lzM1JZZ2d1YlNrRkJ2cEdmM0V3dE9oTnBpTmdJUnNueUZzYk9tam1XUTlMd2tsSlJfNDdsd2U3WTFhdGVzOEJ1WmpUdzYyU0FhQldnTWlxYUxuVlFYMGZPOUJEWC1BampQNVVGT3gwVVpyQURFWkI4Q2JzNWh5b1lIQ1VTakM0R2R2NkFBRVMyVmIzd1lhcDBBYzBtWVpZd1dVMUp2UHBpbVV2MjdjVFdjbzA5Sg?oc=5"
+   "first": "2026-12-28T00:23:49Z",
+   "updated": "2026-12-28T00:23:49Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9rYTdHdlJMWGJLWWxrbDBpR1Y4ZV82dEtZSmNjd2ZWNzVDbkRscmZjend0djhEenA1Q3Vqd216QUpFWEdyTmc1RHRVRGNSRVlxOUxiUg?oc=5"
   },
   {
    "key": "83d560082c",
@@ -136,7 +235,7 @@
    "url": "https://bsky.app/profile/spectatorindexen.bsky.social/post/3n5osuhjugl25"
   },
   {
-   "key": "286f049776",
+   "key": "75f8dbf3b5",
    "eventId": "855ffc7382",
    "title": "Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
    "theatre": "gulf",
@@ -144,10 +243,8 @@
    "countries": [
     "SA",
     "YE",
-    "AE",
     "EG",
-    "SY",
-    "BH"
+    "SY"
    ],
    "severity": 4,
    "evidence": {
@@ -163,14 +260,13 @@
     "origins": 1,
     "independentCount": 3,
     "provenance": true,
-    "reactions": 5,
     "contestChecked": true,
     "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-26T17:58:37Z",
+   "first": "2026-12-27T12:09:02Z",
    "updated": "2026-12-27T23:47:56Z",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
   },
@@ -279,7 +375,7 @@
   {
    "key": "06339d8750",
    "eventId": "06339d8750",
-   "title": "Hezbollah supporters block a major road in Beirut",
+   "title": "Weekend | Hezbollah supporters suspend Beirut airport road blockade",
    "theatre": "lebanon",
    "tag": "Sanctions",
    "countries": [
@@ -288,34 +384,33 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
+    "status": "reported",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Yemen Online",
-     "BBC News"
+     "Naharnet",
+     "Yemen Online"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "speaker": "Unnamed sources",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "reactions": 3,
     "contestChecked": true,
-    "label": "Attributed to Unnamed sources, not independently confirmed"
+    "label": "Reported by 3 newsrooms · unconfirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-27T09:05:00Z",
    "updated": "2026-12-27T21:13:32Z",
-   "url": "https://yemenonline.info/middle-east/15047"
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94LS15OWNObVk0SVNLLTRYWFIzalRpbnlxenoxMzlEUzhJbVBQclpHcUd5ZENacTkyaUp4STRQbXQzV2VvZUVvUFo5VDd3My1sZVRPR3pMOG1NQQ?oc=5"
   },
   {
-   "key": "dcbac76ae6",
+   "key": "67b2d46d37",
    "eventId": "67b2d46d37",
-   "title": "Houthis claim responsibility for attack on power transmission station in Jeddah",
+   "title": "Houthis claim responsibility for attack on Saudi power station",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -325,17 +420,17 @@
    "severity": 4,
    "evidence": {
     "status": "claimed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Khaleej Times",
-     "Reuters"
+     "Reuters",
+     "Saudi Gazette"
     ],
-    "outlets": 5,
+    "outlets": 4,
     "origins": 1,
     "speaker": "Houthis",
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Claim, not confirmed"
@@ -343,9 +438,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T03:26:50Z",
+   "first": "2026-12-27T14:28:38Z",
    "updated": "2026-12-27T20:48:06Z",
-   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-27-2026"
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
   },
   {
    "key": "ea47303676",
@@ -583,31 +678,29 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1ZRVZ3MGdEUUl6UVd2MVVJa0xfZVNzTXlxcEJ6eFNneGphYnpRY0pOaGEzOUZMQmhTcHdNc2hlcmo5WWpoWHl1V3pWcG1UUDNyNzRUaTVlVQ?oc=5"
   },
   {
-   "key": "144fb989af",
+   "key": "3fbc856cd5",
    "eventId": "a3895efeaa",
    "title": "Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "SA",
-    "YE",
-    "IL",
-    "LB"
+    "YE"
    ],
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Reuters",
-     "The New Arab"
+     "Ynetnews"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Houthi-run TV",
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthi-run TV, not independently confirmed"
@@ -615,7 +708,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T08:51:00Z",
+   "first": "2026-12-27T15:13:22Z",
    "updated": "2026-12-27T16:46:31Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
   },
@@ -724,6 +817,44 @@
    "first": "2026-12-25T18:00:15Z",
    "updated": "2026-12-27T15:18:13Z",
    "url": "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
+  },
+  {
+   "key": "974d32cf48",
+   "eventId": "974d32cf48",
+   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE",
+    "EG",
+    "BH",
+    "SY"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "reactions": 4,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-26T17:58:37Z",
+   "updated": "2026-12-27T15:13:20Z",
+   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
   },
   {
    "key": "1e3a3698d4",
@@ -888,139 +1019,6 @@
    "first": "2026-12-26T10:42:39Z",
    "updated": "2026-12-27T12:33:45Z",
    "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
-  },
-  {
-   "key": "fb445f62ac",
-   "eventId": "fb445f62ac",
-   "title": "Israel's Eisenkot resumes assassinations and strikes in Lebanon",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "LB",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T12:08:39Z",
-   "updated": "2026-12-27T12:08:39Z",
-   "url": "https://www.newarab.com/news/israels-eisenkot-resumes-assassinations-and-strikes-lebanon"
-  },
-  {
-   "key": "353c259d0e",
-   "eventId": "353c259d0e",
-   "title": "At least 103 killed in Gaza since Eisenkot assumed premiership",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The New Arab"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T12:07:26Z",
-   "updated": "2026-12-27T12:07:26Z",
-   "url": "https://www.newarab.com/news/least-103-killed-gaza-eisenkot-assumed-premiership"
-  },
-  {
-   "key": "1e4491edde",
-   "eventId": "1e4491edde",
-   "title": "Another blood-soaked weekend in Gaza sees Israel kill 14 people | Daily Sabah",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily Sabah"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T10:13:00Z",
-   "updated": "2026-12-27T10:13:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbXFSNmFYeDlDMmJYX0M4bmJtcXJWeUt3ZXAwcEVuNVNjVi1LWTVKWjh3UEM0M3ZBVHNxWTkzWDlSenRFazQxamxHMTBHbHIzYUlneG8tRkFQbWVnd0VlZUE0UXRIWTJvUFRndEp1Smh6SWlULS1lWjhLV3FBZkNFS0I1Wk9NM3VSOTNwa3RaZUpXTmVQNW1VMlFVbXp5MWlNUXVIMDN2THnSAa4BQVVfeXFMTjg5bkI2NnlkZ01hYllTRnJfaGNsbmh0WGpyeFZFWWVRUWphcGUwdjE4OTYtdk0tM2dKTmFPVzF4aGRZVEpHNi15M2NabFFUcmxjSTRNZlhRaTQ0WnlJWVp1SUxyQ2JscVJXZEhZMk9qVS1NejkwVHYtTGRFLUtOUHJvZnFKd2dYbDNGcWxQY1czTFNuQjlpR3dSU01sSmhuTl9ZQUY2MzJLN1BQcjBn?oc=5"
-  },
-  {
-   "key": "3e01569c69",
-   "eventId": "3e01569c69",
-   "title": "Saudi Airstrikes Reportedly Target Presidential Palace, Power Station in Yemen's Sanaa",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-27T09:53:38Z",
-   "updated": "2026-12-27T09:53:38Z",
-   "url": "https://yemenonline.info/special-reports/15028"
   }
  ]
 }
