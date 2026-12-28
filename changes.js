@@ -630,7 +630,7 @@
         seen.push(event);
       }
       // Reports and notices are in the news list and the attack count above. Here: what has a value before and after.
-      if (!(MOVES.has(item.type) || item.type === "alert" || item.watch)) continue;
+      if (!(MOVES.has(item.type) || item.type === "alert")) continue;
       preview.push(item);
       if (preview.length >= limit) break;
     }

@@ -98,6 +98,11 @@ try {
   await mine.goto(new URL("#overview", base).href);
   await mine.locator("#lwRules:visible").waitFor();
   assert.match(await mine.locator("#lwRules").innerText(), /One of your rules is breached\s+Any theatre at 5/);
+  // Prices never break or run into each other, whatever the width.
+  for (const width of [768, 1024, 1200]) {
+    await mine.setViewportSize({width, height: 900});
+    assert.equal(await mine.locator("#todayMkt td:visible").evaluateAll(cells => cells.filter(c => c.scrollWidth > c.clientWidth + 1 || c.offsetHeight > 64).length), 0, width + ": prices fit their cells");
+  }
   await mine.close();
 } finally {
   await browser.close();

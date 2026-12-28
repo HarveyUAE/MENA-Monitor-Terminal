@@ -44,7 +44,7 @@
     // Five batches, and the rest of the last day shown, so no batch of a day is left out without a word.
     const all = list(records.groups).filter(g => OP[g?.op]).sort((a, b) => String(b.date).localeCompare(String(a.date))), rows = all.filter((g, i) => i < 5 || g.date === all[4].date), left = all.length - rows.length;
     const late = Object.values(records.lists).filter(l => !(Date.now() - Date.parse(l.checkedAt) < 26 * 36e5));
-    key("lwSancKey", rows[0] ? `${day(rows[0].date)}, ${rows[0].count} ${rows[0].count === 1 ? "name" : "names"}` : `None in ${records.days} days`, rows[0] ? `Latest from ${records.lists[rows[0].list]?.by || rows[0].list}` : "");
+    key("lwSancKey", rows[0] ? day(rows[0].date) + (rows[0].count ? `, ${rows[0].count} ${rows[0].count === 1 ? "name" : "names"}` : "") : `None in ${records.days} days`, rows[0] ? `Latest from ${records.lists[rows[0].list]?.by || rows[0].list}` : "");
     put("lwSanctions", rows.map(g => {
       const what = Object.entries(g.types || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${(KIND[k] || KIND.unspecified)[n === 1 ? 0 : 1]}`).join(", ");
       const where = places(g.countries);
@@ -60,7 +60,7 @@
     const b = C.briefs[0], ok = b?.bottomLine && [C.dubaiISO(), C.dubaiISO(-1)].includes(b.date), at = ok ? "#brief/" + b.date : "#brief";
     if ($("lwBriefLink")) $("lwBriefLink").href = at;
     key("lwBriefKey", ok ? day(b.date) : "", ok ? `${C.briefIdentity(b).kind}, no human review` : "");
-    put("lwBrief", ok ? `<a class="lw-lead" href="${esc(at)}">${esc(C.briefIdentity(b).title)}</a><ul>${list(b.keyJudgments).filter(k => k?.t).slice(0, 3).map(k => `<li><span>${esc(judgment(k.t))}</span>${C.confChip(k.conf)}</li>`).join("")}</ul>` : `<p class="empty">${esc(C.menaDeskNone("No brief for today yet."))}</p>`);
+    put("lwBrief", ok ? `<a class="lw-lead" href="${esc(at)}">${esc(C.briefIdentity(b).title)}</a><p class="lw-by">${esc(C.briefIdentity(b).kind)}, no human review</p><ul>${list(b.keyJudgments).filter(k => k?.t).slice(0, 3).map(k => `<li><span>${esc(judgment(k.t))}</span>${C.confChip(k.conf)}</li>`).join("")}</ul>` : `<p class="empty">${esc(C.menaDeskNone("No brief for today yet."))}</p>`);
   }
 
   function rules() {

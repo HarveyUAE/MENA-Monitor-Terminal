@@ -227,7 +227,8 @@ html.term #mainc#mainc#mainc .gn-lower .gulf-hours { display: flex; margin: 0; p
 @media (min-width: 600px) { .gn-lower .lw-shut { display: none; } }
 /* With a theatre open beside the page there is room for one column. */
 html.term.theatre-open #mainc#mainc#mainc .gn-lower { grid-template-columns: minmax(0, 1fr); } html.term.theatre-open .gn-lower > .gn-p { grid-area: auto; }
-html.term #mainc#mainc#mainc .gn-lower .today-idx td { white-space: nowrap; } html.term #mainc#mainc#mainc #todayMkt :is(th, td):first-child { padding-inline-start: 12px; } html.term #mainc#mainc#mainc #todayMkt :is(th, td):last-child { padding-inline-end: 12px; } html.term #mainc#mainc#mainc#mainc .gn-lower thead th { letter-spacing: 0; text-transform: none; }
+html.term #mainc#mainc#mainc .gn-lower .today-idx :is(td, td *) { white-space: nowrap; overflow-wrap: normal; } html.term #mainc#mainc#mainc .gn-lower .today-idx .mk-narrow { white-space: normal; } .mk-narrow .age-badge { white-space: nowrap; }
+@container (min-width: 480px) and (max-width: 719.9px) { #todayMkt .mk-bar { display: none; } html.term #mainc#mainc#mainc #todayMkt thead th:nth-child(4) { inline-size: 15%; } html.term #mainc#mainc#mainc #todayMkt :is(th, td):not(:first-child, :last-child) { padding-inline: 4px; } }   /* a narrow table keeps the numbers and drops the bars */ html.term #mainc#mainc#mainc #todayMkt :is(th, td):first-child { padding-inline-start: 12px; } html.term #mainc#mainc#mainc #todayMkt :is(th, td):last-child { padding-inline-end: 12px; } html.term #mainc#mainc#mainc#mainc .gn-lower thead th { letter-spacing: 0; text-transform: none; }
 .gn-lower h2 > small b { font-weight: inherit; }
 @media (max-width: 599px) { html.term #mainc#mainc#mainc #todayChanges .chg-row { grid-template-columns: minmax(0, 1fr) auto; } html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-title { grid-area: 1 / 1 / span 2; } html.term #mainc#mainc#mainc #todayChanges .chg-row > .chg-when { grid-area: 2 / 2; } }
 html.term #mainc#mainc#mainc .gn-lower .mk-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } @media (max-width: 599px) { html.term #mainc#mainc#mainc .gn-lower .mk-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -245,3 +246,4 @@ html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-starters, .chg-no
 }
 html.term #mainc [data-ladder="Open"] { color: var(--good); } html.term #mainc [data-ladder="Conditional"] { color: var(--amber); } html.term #mainc :is([data-ladder="Restricted"], [data-ladder="Closed"]) { color: var(--bad); }
 .tn-ctx i { font-style: normal; }
+html.term #mainc#mainc#mainc .gn .lw-by { padding: 0 12px 8px; color: var(--mute); } @media (min-width: 600px) { html.term #mainc#mainc#mainc .gn .lw-by { display: none; } }   /* a phone's heading has no room to say who wrote it */

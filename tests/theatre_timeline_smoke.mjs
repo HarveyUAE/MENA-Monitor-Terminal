@@ -15,7 +15,7 @@ const filedUnder=href=>{
 };
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try {
-  for(const width of [1440,390]){
+  for(const width of [1440,768,390]){
     const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
@@ -87,14 +87,19 @@ try {
       assert(await page.locator(".tp-analysis").textContent());
       await page.click("#tpClose");
     }
-    for(const [route,target] of [["live-tv","#mapTv #watchBroadcastCard"],["next","#todayNext"]]){
+    for(const [route,target] of [["live-tv","#mapTv #watchBroadcastCard"],["next","#todayNext"],["changes","#lwChanges"],["sanctions","[data-lower=sanctions]"]]){
       await page.goto(base.href+"#overview/"+route);
       await page.waitForSelector(target);
       // Opened cold, the link shows its target on the screen.
       const cold=await browser.newPage({viewport:{width,height:900}});
       await cold.route(url=>url.origin!==base.origin,r=>r.abort());
       await cold.goto(base.href+"#overview/"+route);
-      await cold.waitForFunction(sel=>{const r=document.querySelector(sel)?.getBoundingClientRect();return r&&r.height>40&&r.top<innerHeight&&r.bottom>0},target);
+await cold.waitForFunction(sel=>{const r=document.querySelector(sel)?.getBoundingClientRect();return r&&r.height>40&&r.top<innerHeight&&r.bottom>0},target);
+      if(route!=="live-tv"){
+        await cold.waitForTimeout(3500);
+        const {top,last}=await cold.evaluate(sel=>({top:document.querySelector(sel).getBoundingClientRect().top,last:scrollY+innerHeight>=document.documentElement.scrollHeight-2}),target);
+        assert(top>=0&&(top<260||last),`${width} ${route} lands at ${Math.round(top)}px`);
+      }
       await cold.close();
     }
     assert.deepEqual(errors,[]);
