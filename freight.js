@@ -10,9 +10,8 @@
     return el;
   }
   try {
-    const response = await fetch("data/shipping.json", {cache:"no-cache"});
-    if (!response.ok) throw Error();
-    const {rates} = await response.json();
+    const path = "data/shipping.json";   // Today's cost panel reads the same file: one download serves both
+    const {rates} = await (window.menaSiteJson ? window.menaSiteJson(path) : fetch(path, {cache:"no-cache"}).then(r => { if (!r.ok) throw Error(); return r.json(); }));
     const fragment = document.createDocumentFragment();
     const table = document.createElement("table");
     fragment.append(table);
