@@ -41,10 +41,10 @@
   let data = {}, asked = false;
   const read = name => (window.menaSiteJson ? window.menaSiteJson(name, {maxAgeMs:6e4}) : fetch(name).then(r => r.ok ? r.json() : Promise.reject(r.status))).catch(() => null);
   async function load() {
-    const names = ["data/desk.json", "data/feed.json", "data/portwatch.json", "data/hormuz-exposure.json", "data/bypass-routes.json", "data/commodities.json", "data/shipping.json", "data/country-week.json", "mena-geo.json"];
+    const names = ["data/desk.json", "data/feed.json", "data/portwatch.json", "data/hormuz-exposure.json", "data/bypass-routes.json", "data/commodities.json", "data/shipping.json", "data/country-week.json", "map/shapes.json", "data/situation.json"];
     const got = await Promise.all(names.map(read));
-    const [desk, feed, flows, oil, bypass, prices, freight, week, geo] = got.map((v, i) => v || data.raw?.[i] || null);
-    data = {raw:[desk, feed, flows, oil, bypass, prices, freight, week, geo], desk, feed, flows, oil, bypass, prices, freight, week, geo};
+    const [desk, feed, flows, oil, bypass, prices, freight, week, geo, notices] = got.map((v, i) => v || data.raw?.[i] || null);
+    data = {raw:[desk, feed, flows, oil, bypass, prices, freight, week, geo, notices], desk, feed, flows, oil, bypass, prices, freight, week, geo, notices};
     asked = true; render();
   }
   const col = (name, id) => arr(data.desk?.cols?.[name]).find(row => row?.[0] === id)?.[1];
@@ -92,39 +92,82 @@
   const card = id => arr(col("scorecards", "latest")?.countries).find(c => c.id === id);
 
   /* ---------- the map ---------- */
-  function map(all) {
-    const small = $("gnMap").clientWidth < 520, W = 640, H = small ? 470 : 396, z = W / Math.max(320, $("gnMap").clientWidth) * (small ? .95 : 1.08), L0 = small ? 30.9 : 28.5, L1 = small ? 63.6 : 66;
-    const rad = d => d * Math.PI / 180, merc = la => Math.log(Math.tan(Math.PI / 4 + rad(la) / 2)), k = W / rad(L1 - L0), top = merc(31.6);
-    const P = ([lo, la]) => [(rad(lo - L0) * k).toFixed(1), ((top - merc(la)) * k).toFixed(1)].map(Number);
-    const inside = poly => arr(poly?.[0]).some(([lo, la]) => lo > L0 - 3 && lo < L1 + 3 && la > 9 && la < 34);
-    const line = pts => "M" + pts.map(p => P(p).join(",")).join("L");
-    const risk = Object.fromEntries(STATES.map(s => [s.geo, s]));
-    const land = arr(data.geo).flatMap(c => {
-      const polys = arr(c.p).filter(inside); if (!polys.length) return [];
-      const d = polys.map(poly => poly.map(ring => line(ring) + "Z").join("")).join(""), r = risk[c.n], v = r && score(r.id);
-      return [r ? `<path d="${d}" data-pick="${r.id}" class="land${picked === r.id ? " is-on" : ""}"${v ? ` style="fill:var(--lv${v.band})"` : ""}><title>${esc(r.name)}${v ? `, instability ${v.now.toFixed(1)}` : ""}</title></path>` : `<path d="${d}"/>`];
-    }).join("");
-    const at = {IR:[54.8, 29.9], SA:[44.6, 22.8], IQ:[43.3, 30.8], YE:small ? [48.6, 17.0] : [47.2, 15.9], OM:[56.6, 20.7], ...(small ? {} : {AE:[53.9, 23.2], KW:[46.4, 29.35], QA:[51.2, 24.4]})};
-    const names = STATES.filter(s => at[s.id]).map(s => { const [x, y] = P(at[s.id]), v = score(s.id); return `<text x="${x}" y="${y}" style="font-size:${12 * z}px">${esc(s.name)}${v ? `<tspan x="${x}" dy="1.25em" class="num">${v.now.toFixed(1)}</tspan>` : ""}</text>`; }).join("");
-    const pipes = picked !== "hormuz" ? "" : [[[49.68, 25.94], [46.7, 24.7], [42, 24.3], [38.05, 24.08]], [[53.6, 23.8], [55, 24.4], [56.36, 25.17]]].map(p => `<path d="${line(p)}" class="pipe"/>`).join("");
-    // One dot an attack, grouped by the water UKMTO names: an area, not a position.
-    const hits = attacks(), marks = WATERS.filter(w => hits.by[w.id]).map(w => { const [x, y] = P(w.at), n = hits.by[w.id], g = 9 * z; return `<g class="hits"><title>${n} ship ${n === 1 ? "attack" : "attacks"} in ${esc(w.name)}, seven days</title>${Array.from({length:n}, (_, i) => `<circle cx="${x + (i % 3 - (Math.min(n, 3) - 1) / 2) * g}" cy="${y + Math.floor(i / 3) * g}" r="${3 * z}"/>`).join("")}</g>`; }).join("");
-    const tags = all.map(g => {
-      const [x, y] = P(g.at), w = Math.max((small ? g.short : g.name).length, g.known ? g.word.length : 1) * 7 * z + 22, h = 38 * z, tx = Math.min(W - w - 4, x + g.tag[0]), ty = Math.max(4, Math.min(H - h - 4, y + g.tag[1] * z));
-      return `<g role="button" tabindex="0" data-pick="${g.id}" class="gt${picked === g.id ? " is-on" : ""}" aria-label="${esc(g.name)}: ${esc(g.word)}. Show the detail"><circle cx="${x}" cy="${y}" r="${6 * z}" class="gate t-${g.tone}"/><rect x="${tx}" y="${ty}" width="${w}" height="${h}" rx="4" class="tag"/><text x="${tx + 10}" y="${ty + 16 * z}" class="tn" style="font-size:${12 * z}px">${esc(small ? g.short : g.name)}</text><text x="${tx + 10}" y="${ty + 31 * z}" class="ts t-${g.tone}" style="font-size:${12 * z}px">${esc(g.known ? g.word : "–")}</text></g>`;
-    }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Map of the Gulf and its chokepoints">${land}${pipes}${names}${marks}${tags}</svg>`;
+  /** The same attacks as attacks(), where UKMTO published a position. Never placed by guess. */
+  function shipMarks(now = Date.now()) {
+    const at = new Map();
+    for (const e of arr(data.notices?.events)) { const n = /^UKMTO #(\d+) · Attack · /.exec(e.title || "")?.[1], p = arr(e.reports).find(r => Array.isArray(r.position) && r.position.every(Number.isFinite))?.position; if (n && p) at.set(n, p); }
+    return arr(data.feed?.events).flatMap(e => {
+      const m = /^UKMTO #(\d+) · Attack · (.+)$/.exec(e.title || ""), t = Date.parse(e.first);
+      return m && at.has(m[1]) && now - t < 7 * DAY && t <= now ? [{key:"ship" + m[1], at:at.get(m[1]), when:e.first, title:`Ship attacked, ${m[2].replace("Arabian Gulf", "Gulf")}`, source:`UKMTO notice ${m[1]}`}] : [];
+    });
+  }
+  const HIT = /\b(?:strikes?|struck|air ?strikes?|hits?|attack(?:s|ed)?|missiles?|drones?|shell(?:s|ed|ing)|intercept(?:s|ed)?|blasts?|explosions?)\b/i, NOT = /\b(?:den(?:y|ies|ied)|did not|warns?|vows?|threat\w*|could|may|would|plans?|condemns?|funeral|imports?|markets? fall|study|analysis)\b/i;
+  /** Strikes and attacks on land in the last day that a report puts at a named town: one mark a place. */
+  function strikeMarks() {
+    const towns = arr(window.MENA_MAP_DATA?.places), end = towns.findIndex(p => p[0] === "Iran"), found = new Map();
+    for (const e of arr(data.feed?.events)) {
+      const r = e; if (!HOME.has(e.origin) || !(e.severity >= 3) || Date.now() - Date.parse(e.newFactAt || e.last) > DAY) continue;
+      const title = (r.title || "").replace(/Saudi capital/, "Riyadh"); if (e.tag !== "Conflict" || !HIT.test(title) || NOT.test(title)) continue;
+      const town = towns.slice(0, end).find(([name, , , ...also]) => [name, ...also].some(n => /^[A-Z]/.test(n) && new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u").test(title)));
+      if (!town || /Sea|Strait|Gulf/.test(town[0]) || town[2] > 31 && town[1] < 39) continue;   // the Levant is not on this page
+      const mark = found.get(town[0]) || {key:"at" + town[0], name:town[0], at:[town[1], town[2]], items:[]}; mark.items.push({r, e}); found.set(town[0], mark);
+    }
+    return [...found.values()];
+  }
+  let shown = "", flying = false, hits = [], ships = [];
+  function drawMap(all) {
+    const box = $("gnMap"), M = window.MenaGulfMap; if (!data.geo?.states || !M || flying) return;
+    const cw = Math.round(box.clientWidth), small = cw < 520, ch = Math.round(cw * (small ? .8 : .62)); if (!cw) return;
+    ships = shipMarks(); hits = strikeMarks();
+    const rows = STATES.map(s => { const v = score(s.id); return {id:s.id, name:s.name, score:v?.now.toFixed(1), band:v?.band}; });
+    const D = window.MENA_MAP_DATA, own = STATES.find(s => s.id === picked), sites = !own ? [] : [...arr(D?.energy).filter(p => own.re.test(p[3] || "")).map(p => ({name:p[0].replace(/ (terminals?|port|processing)$/, ""), at:[p[1], p[2]]})), ...arr(D?.bases).filter(p => own.re.test(p[3] || "")).map(p => ({name:p[0].replace(/ \(.*\)/, ""), at:[p[1], p[2]], base:true}))];
+    const html = M.draw({shapes:data.geo, picked, gates:all, states:rows, ships, strikes:hits, ports:arr(data.flows?.ports?.rows), sites, cw, ch});
+    const svg = box.querySelector("svg");
+    if (svg && shown !== picked) { flying = true; shown = picked; M.fly(svg, M.view(picked, data.geo, cw, ch), () => { flying = false; drawMap(gates()); }); return; }
+    shown = picked; put("gnMap", html); $("gnBack").hidden = !picked;
+  }
+
+  /* ---------- a glance: the news of whatever the pointer or the keyboard is on ---------- */
+  const PLACE = {hormuz:/Hormuz|Gulf of Oman|Fujairah|Khasab|Larak|Bandar Abbas/i, babelmandeb:/Bab[ -]|Mandeb|Red Sea|Aden|Houthis? .*(?:ship|vessel|tanker)|Ras Isa/i, suez:/Suez|SUMED|Sukhna/i};
+  /** Latest reports on a place: the headline names it, or it is one of at most three countries the report is about. */
+  function newsOf(id, n = 3) {
+    const re = STATES.find(s => s.id === id)?.re || PLACE[id], sea = {hormuz:"hormuz", babelmandeb:"redsea"}[id], all = reports(400), weight = ({r, e}) => Number(e.severity || 0) + ((r.title || "").search(re) <= 12) + (/Conflict|Shipping/.test(e.tag) ? .5 : 0), named = all.filter(({r, e}) => re.test(r.title || "") || sea && e.tag === "Shipping" && e.origin === sea).sort((a, b) => weight(b) - weight(a)), also = all.filter(({r, e}) => !re.test(r.title || "") && arr(e.countries).includes(id) && e.countries.length <= 3);
+    return [...named, ...also].slice(0, n);
+  }
+  const brief = ({r, e}) => { const [word, tone] = trust(e); return `<li>${esc(r.title)}<span><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}, ${esc(e.tag || "Other")}, ${ago(r.newFactAt || r.last)} ago</span></li>`; };
+  const ago = t => { const m = Math.max(1, Math.round((Date.now() - Date.parse(t)) / 6e4)); return m < 60 ? m + "m" : m < 48 * 60 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
+  let over = "", still = false;
+  function glance(id, from) {
+    if (id === over) return; over = id || "";
+    const tip = $("gnTip"), s = STATES.find(x => x.id === id), g = GATES.find(x => x.id === id) && gates().find(x => x.id === id), ship = ships.find(x => x.key === id), hit = hits.find(x => x.key === id);
+    document.querySelectorAll("#gulfNow .is-over").forEach(x => x.classList.remove("is-over"));
+    if (!s && !g && !ship && !hit || (id === picked && id)) { tip.hidden = true; return; }
+    document.querySelectorAll(`#gulfNow [data-hover="${CSS.escape(id)}"], #gnStates [data-pick="${CSS.escape(id)}"]`).forEach(x => x.classList.add("is-over"));
+    const v = s && score(s.id), news = s || g ? newsOf(id) : hit ? hit.items.slice(0, 3) : [];
+    const head = s ? `<b>${esc(s.name)}</b>${v ? `<em style="background:var(--lv${v.band});color:var(--lv${v.band}-ink)">${v.now.toFixed(1)}</em><small>${WORDS[v.band]}${v.change ? `, ${v.change > 0 ? "up" : "down"} ${Math.abs(v.change).toFixed(1)} since ${day(v.since)}` : ""}</small>` : ""}`
+      : g ? `<b>${esc(g.name)}</b><small class="t-${g.tone}">${esc(g.word)}</small>` : ship ? `<b>${esc(ship.title)}</b>` : `<b>${esc(hit.name)}</b><small>${hit.items.length} ${hit.items.length === 1 ? "report" : "reports"} of an attack in 24 hours</small>`;
+    const facts = g ? `<p>${g.share != null ? `${g.share}% of its usual tracked ships. ` : ""}${g.id !== "suez" ? `${g.hits} ${g.hits === 1 ? "attack" : "attacks"} nearby in seven days.` : ""}</p>` : ship ? `<p>${day(ship.when)}, ${clock(ship.when)} Dubai. ${esc(ship.source)}.</p>` : "";
+    tip.innerHTML = `<header>${head}</header>${facts}${news.length ? `<ul>${news.map(brief).join("")}</ul>` : s || g ? "<p>No report in the last 24 hours.</p>" : ""}`;
+    tip.hidden = false; place(tip, id);
+  }
+  /** Put the card in the corner of the map that covers least of what it describes. */
+  function place(tip, id) {
+    const box = $("gnMap").getBoundingClientRect(), mark = document.querySelector(`#gnMap [data-hover="${CSS.escape(id)}"]`)?.getBoundingClientRect() || {left:0, right:0, top:0, bottom:0};
+    const w = tip.offsetWidth, h = tip.offsetHeight, m = {l:mark.left - box.left, r:mark.right - box.left, t:mark.top - box.top, b:mark.bottom - box.top};
+    const spots = [[12, 12], [box.width - w - 12, 12], [12, box.height - h - 12], [box.width - w - 12, box.height - h - 56]].map(([x, y]) => { const cover = Math.max(0, Math.min(x + w, m.r) - Math.max(x, m.l)) * Math.max(0, Math.min(y + h, m.b) - Math.max(y, m.t)); return {x, y, cost:cover * 10 + Math.hypot(x + w / 2 - (m.l + m.r) / 2, y + h / 2 - (m.t + m.b) / 2)}; }).sort((a, b) => a.cost - b.cost);
+    tip.style.left = spots[0].x + "px"; tip.style.top = Math.max(8, spots[0].y) + "px";
   }
 
   /* ---------- tables ---------- */
   let picked = "";
   function strait(g) {
     const routes = arr(data.bypass?.groups).flatMap(x => arr(x.routes)), hits = attacks();
-    const now = (re, name) => { const r = routes.find(x => re.test(x.name)); return r ? `<li><b>${name}</b> ${esc(String(r.now).replace(/\.$/, ""))} <small>${day(r.asOf)}</small></li>` : ""; };
+    const news = newsOf(g.id, 4), now = (re, name) => { const r = routes.find(x => re.test(x.name)); return r ? `<li><b>${name}</b> ${esc(String(r.now).replace(/\.$/, ""))} <small>${day(r.asOf)}</small></li>` : ""; };
     const why = arr(col("snapshot", "latest")?.chokepoints?.[g.id]?.criteria).slice(0, 3);
     return `<p class="gn-big"><b class="t-${g.tone}">${esc(g.word)}</b></p>
       ${g.row ? `<h4>Traffic</h4><i class="gn-bar" aria-hidden="true"><i class="t-${g.tone}" style="inline-size:${Math.min(100, g.share)}%"></i></i><p><b>${g.share}%</b> of the ${esc(g.row.usualYear)} average: ${g.row.current} ships with signals on, week to ${day(data.flows.through)}.${g.dark?.current ? ` About ${g.dark.current} counting ${g.id === "hormuz" ? "small craft and " : ""}ships that go dark, week to ${day(g.dark.through)}.` : ""}</p>` : `<p>No recent ship count.</p>`}
       <h4>Attacks in seven days</h4><p><b>${hits.known ? g.hits : "–"}</b>${g.waters.length ? `: ${esc(list(g.waters.map(w => `${hits.by[w.id]} in ${w.name}`)))}` : ""}. <small>UKMTO</small></p>
+      ${news.length ? `<h4>Latest developments</h4><ul class="gn-list">${news.map(item).join("")}</ul>` : ""}
       <h4>Way round</h4>${g.id === "hormuz" ? `<ul>${now(/Fujairah/, "Fujairah line:")}${now(/East.West/, "Yanbu line:")}</ul>` : `<p>${esc(g.way)}</p>`}
       ${g.id === "hormuz" ? `<h4>What it costs</h4><div class="gn-cost">${costs([g])}</div>` : ""}
       ${why.length ? `<h4>Why this status</h4><ul>${why.map(c => `<li>${/^https?:/.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>` : esc(c.t)}</li>`).join("")}</ul>` : ""}
@@ -134,25 +177,26 @@
     const c = card(s.id), v = score(s.id), oil = arr(data.oil?.countries).find(x => x.id === s.id); if (!c || !v) return "<p>No current score.</p>";
     const pts = [...v.past.filter(p => p[0] < (col("scorecards", "latest")?.asOf ? "9999" : "")), ["now", v.now]].map(p => p[1]), lo = Math.min(...pts) - .3, hi = Math.max(...pts) + .3;
     const spark = pts.length > 2 ? `<svg class="gn-spark" viewBox="0 0 120 32" aria-hidden="true"><polyline points="${pts.map((n, i) => `${(i / (pts.length - 1) * 116 + 2).toFixed(1)},${(30 - (n - lo) / (hi - lo) * 28).toFixed(1)}`).join(" ")}"/></svg>` : "";
-    const news = reports().filter(({e}) => s.re.test(e.title || "")).slice(0, 3), want = arr(c.up).slice(0, 2), ease = arr(c.down).slice(0, 2);
+    const news = newsOf(s.id, 5), want = arr(c.up).slice(0, 2), ease = arr(c.down).slice(0, 2);
     return `<div class="gn-big"><b>${v.now.toFixed(1)}</b><span>${WORDS[v.band]}<small>${v.change ? `${v.change > 0 ? "Up" : "Down"} ${Math.abs(v.change).toFixed(1)}` : "No change"} since ${day(v.since)}</small></span>${spark}</div>
       <p>${esc(c.note || "")}</p>
+      <h4>Latest developments</h4>${news.length ? `<ul class="gn-list">${news.map(item).join("")}</ul>` : "<p>No report in the last 24 hours.</p>"}
+      <h4>Behind the score</h4>
       <ul class="gn-dims">${SCORES.map(([k, label]) => `<li title="${esc(c.why?.[k] || "")}"><span>${label}</span><i class="gn-bar" aria-hidden="true"><i style="inline-size:${c[k] * 10}%;background:var(--lv${Math.min(5, Math.ceil(c[k] / 2))})"></i></i><b>${c[k]}</b></li>`).join("")}</ul>
       <h4>Exposure to the straits</h4><p>${oil ? `${oil.total.toFixed(1)} million barrels a day went through Hormuz in 2025. Way round: ${esc(s.route || "not viable")}.` : esc(s.fixed || "")}</p>
       ${want.length ? `<h4>Score would rise on</h4><p>${esc(want.join("; "))}</p>` : ""}${ease.length ? `<h4>And fall on</h4><p>${esc(ease.join("; "))}</p>` : ""}
-      ${news.length ? `<h4>Latest</h4><ul class="gn-list">${news.map(item).join("")}</ul>` : ""}
       <p class="gn-go"><a href="#risk/${s.id}">Full country profile</a></p>`;
   }
   function detail() {
     const el = $("gnDetail"), g = gates().find(x => x.id === picked), s = STATES.find(x => x.id === picked), on = !!(g || s);
-    el.hidden = !on; document.querySelectorAll("#gulfNow .gn-home").forEach(x => { x.hidden = on; });
-    if (on) put("gnDetail", `<h2 id="gnPick" tabindex="-1">${esc((g || s).name)}<button type="button" data-pick="">Back to the region</button></h2><div class="gn-body">${g ? strait(g) : country(s)}</div>`);
+    el.hidden = !on; $("gulfNow").classList.toggle("is-picked", on); document.querySelectorAll("#gulfNow .gn-home").forEach(x => { x.hidden = on; });
+    if (on) put("gnDetail", `<h2 id="gnPick" tabindex="-1">${esc((g || s).name)}<button type="button" data-pick="">Close</button></h2><div class="gn-body">${g ? strait(g) : country(s)}</div>`);
   }
   let from = null;
   function pick(id, opener) {
-    if (id) from = id; picked = id === picked ? "" : id;
+    glance(""); still = true; if (id) from = id; picked = id === picked ? "" : id;
     render();
-    if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) $("gnDetail").scrollIntoView({block:"start"}); }
+    if (picked) { $("gnPick")?.focus({preventScroll:true}); if (innerWidth < 1200) document.querySelector(".gn-stage").scrollIntoView({block:"start"}); }
     else if (opener) document.querySelector(`#gulfNow button[data-pick="${from}"], #gulfNow .gt[data-pick="${from}"]`)?.focus({preventScroll:innerWidth >= 1200});
   }
   function costs(all) {
@@ -184,10 +228,10 @@
   const GRADES = {A:"completely reliable", B:"usually reliable", C:"fairly reliable", D:"not usually reliable", E:"unreliable", F:"reliability cannot be judged"};
   const HOME = new Set(["hormuz", "redsea", "gulf", "iran", "iraq"]);
   /** Reports of the last 24 hours on the Gulf, Iran, Iraq and the two straits, in the site's own order of importance. */
-  function reports() {
+  function reports(limit = 60) {
     const source = window.MenaEvents; if (!source?.ready?.()) return [];
     const full = new Map(arr(data.feed?.events).map(e => [e.eventId, e]));
-    return source.today(60).map(r => ({r, e:full.get(r.eventId) || r})).filter(({r}) => HOME.has(r.origin || r.theatre) && Date.now() - Date.parse(r.newFactAt || r.last) < DAY);
+    return source.today(limit).map(r => ({r, e:full.get(r.eventId) || r})).filter(({r}) => HOME.has(r.origin || r.theatre) && Date.now() - Date.parse(r.newFactAt || r.last) < DAY);
   }
   function item({r, e}) {
     const [word, tone, why] = trust(e), at = r.newFactAt || r.last, n = Number(e.severity), names = arr(e.sources), sev = n >= 3 ? window.MenaStoryCard?.severityLabel?.(n) : "";
@@ -209,7 +253,7 @@
     const worse = cases.filter(c => tone[c.color] === "bad").sort((a, b) => b.prob - a.prob)[0], lead = worse?.raise?.[0];
     return `<div class="gn-tabs" role="group" aria-label="Scenario set">${["iran", "redsea"].map(id => `<button type="button" data-set="${id}" aria-pressed="${id === set}">${title[id]}</button>`).join("")}</div>${chart}
       <ul class="gn-out">${cases.map(c => { const d = prior ? c.prob - prior.p[c.id] : 0; return `<li><i class="t-${tone[c.color] || "none"}" aria-hidden="true"></i><span>${esc(c.name)}</span><small>${d ? `${d > 0 ? "▲" : "▼"} ${Math.abs(d)}` : ""}</small><b>${c.prob}%</b></li>`; }).join("")}</ul>
-      ${lead ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>Estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. Arrows show the change in a week.</small></p>`;
+      ${lead ? `<p><b>${esc(worse.name)} becomes likelier if</b> ${esc(/^(An?|The) /.test(lead) ? lead[0].toLowerCase() + lead.slice(1) : lead)}.</p>` : ""}<p><small>Estimates to ${esc((s.horizon || "").split(/ – | - /).at(-1))}. ${prior ? `Arrows show the change since ${day(prior.d)}.` : ""}</small></p>`;
   }
   const put = (id, html) => { const el = $(id); if (el && el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; } };
   function render() {
@@ -217,7 +261,7 @@
     const all = gates(), v = verdict(all), at = all.map(g => g.assessedAt).filter(Boolean).sort().at(-1);
     $("gnHead").textContent = v.head; $("gnSub").textContent = v.sub;
     $("gnAt").textContent = at ? `Automated assessment, ${day(at)} ${clock(at)} Dubai` : "";
-    put("gnMap", data.geo ? map(all) : ""); put("gnStates", states()); put("gnChanges", changes()); put("gnNext", next()); detail();
+    drawMap(all); put("gnStates", states()); put("gnChanges", changes()); put("gnNext", next()); detail();
   }
   window.MenaGulfNow = {render, attacks, gates, verdict};
   $("gulfNow")?.addEventListener("click", e => {
@@ -226,10 +270,18 @@
     else if (spot) pick(spot.dataset.pick, spot);
   });
   $("gulfNow")?.addEventListener("keydown", e => {
-    if (e.key === "Escape" && picked && !e.target.closest("#mapTv")) pick("", e.target);
+    if (e.key === "Escape" && over && !picked) glance("");
+    else if (e.key === "Escape" && picked && !e.target.closest("#mapTv")) pick("", e.target);
     else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".gt")) { e.preventDefault(); pick(e.target.dataset.pick, e.target); }
   });
+  const target = e => e.target.closest?.("#gnMap [data-hover]")?.dataset.hover || e.target.closest?.("#gnStates [data-pick]")?.dataset.pick || "";
+  $("gulfNow")?.addEventListener("pointerover", e => { if (e.pointerType === "mouse" && !still) glance(target(e)); });
+  $("gulfNow")?.addEventListener("pointermove", e => { if (still && (e.movementX || e.movementY)) { still = false; if (e.pointerType === "mouse") glance(target(e)); } });
+  $("gulfNow")?.addEventListener("pointerleave", () => glance(""));
+  $("gulfNow")?.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) glance(target(e)); });
+  $("gulfNow")?.addEventListener("focusout", () => glance(""));
+  document.addEventListener("mena:scheme", () => { if ($("gulfNow")) drawMap(gates()); });
   load(); setInterval(load, 5 * 6e4);
-  for (const type of ["mena:changes", "mena:today-map"]) document.addEventListener(type, () => put("gnChanges", changes()));
+  for (const type of ["mena:changes", "mena:today-map"]) document.addEventListener(type, () => { put("gnChanges", changes()); drawMap(gates()); });
   let width = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - width) > 60) { width = innerWidth; render(); } });
 })();
