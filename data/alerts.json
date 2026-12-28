@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-28T23:30:59Z",
+ "generated": "2026-12-28T23:46:07Z",
  "alerts": [
+  {
+   "key": "f57bee2e92",
+   "eventId": "f57bee2e92",
+   "title": "US military: We destroyed Iranian drone boat suspected of attempting to lay mines in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "US military",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T23:38:13Z",
+   "updated": "2026-12-28T23:38:13Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5OQl9VZE80eHFRR1IzX2ZrNUNyUXh5SXpZaHdZS0F5b2RQeEttTVFoaXVpMUd2YVNtX01iMFdrb21hdWQtSjYwSzZ2N1lEbm9SY1hZbg?oc=5"
+  },
   {
    "key": "af726c74aa",
    "eventId": "af726c74aa",
@@ -201,79 +235,12 @@
     "contestChecked": true,
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-28T21:45:14Z",
    "updated": "2026-12-28T21:45:14Z",
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-soldiers-kill-16-year-old-palestinian-withhold-body-west-bank"
-  },
-  {
-   "key": "264fe5c54f",
-   "eventId": "264fe5c54f",
-   "title": "UKMTO #276 · Attack · Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T21:43:01Z",
-   "updated": "2026-12-28T21:43:01Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=a0f6ff1e-df22-45fb-9abb-7b0a8fab5f91"
-  },
-  {
-   "key": "9406ba096d",
-   "eventId": "9406ba096d",
-   "title": "Syria said to message Israel, seeking direct talks on security deal",
-   "theatre": "lebanon",
-   "tag": "Markets",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Syria",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T21:43:00Z",
-   "updated": "2026-12-28T21:43:00Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWEVMSWRHUXJqd0dTbWdSZ1JKcnUtUWdMNV8xSU1YVzI0SXoxR21CSHVxVVd4NnpnWGxOSkpxVjBXNk8tR2FKaHVTUm5VWHZsdjBLbUczRlB2dV9JM1U2QkJaaDhoRnlVT0FZM0ZpRlRTUXpaMXNpS3hCN3lldWdkcXVhY2dZdnIzYzZzSUtPYTBFOThmOHBQVVYxTnZLUdIBowFBVV95cUxQWnFNWDB0Y0FTTVNwaklpYjlPaVZvclVVc1JuU3dTU29DUzh4MzJCUGlQQ1VVM2NoYzh3bVFaMDN4LUNYaGVRUTZMWUxKNE1ibDZYOE1oODBpeTVMOHNIdWxsM2NrMUpMaXo4VU40dnZQMHJ6aEpjOHdSZTBqTEx6SWdDaGhvTHdqaHhhZFAzQ05qZDRxRnZpcWtseDJUM1c2NndB?oc=5"
   },
   {
    "key": "ebabe970a1",
@@ -311,7 +278,7 @@
   {
    "key": "ef7d67763e",
    "eventId": "ef7d67763e",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -320,7 +287,7 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
+    "status": "confirmed",
     "newsrooms": 4,
     "partisanOnly": false,
     "official": false,
@@ -330,18 +297,17 @@
     ],
     "outlets": 4,
     "origins": 0,
-    "speaker": "Yemeni government",
     "independentCount": 4,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
+    "label": "Corroborated by 4 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
+   "label": "",
    "first": "2026-12-28T09:09:20Z",
    "updated": "2026-12-28T20:23:58Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
+   "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss"
   },
   {
    "key": "f4a390a3fe",
@@ -475,42 +441,6 @@
    "first": "2026-12-28T17:15:50Z",
    "updated": "2026-12-28T17:15:50Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjg4S29fZ3FGdVRreGpiUE1nSGhxSC11Ri1TM0lFenU2R3ViM19DRXdfRk9nZG5PX1ZORnJYc3pGenRkb3BNRjIxZzRYNHR6VlI5NEVGR0RnR3hFX3NEOFJ0R3U2dWRkQ2hnS3V6VWZCTHFpSlZmcjdEdlRQVXhCajk2dEJWSm9rNUdRV3AyaXpMU29CZ1RtcnNrR1R3UTBLbVRvTWJ1d0hmbnhIUXd5N1BYX1A?oc=5"
-  },
-  {
-   "key": "5cdd187870",
-   "eventId": "5cdd187870",
-   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Saudi Arabia",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
-   "updated": "2026-12-28T12:38:03Z",
-   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "8b9e92c375",
