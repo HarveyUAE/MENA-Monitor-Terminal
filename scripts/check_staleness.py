@@ -328,16 +328,25 @@ def worker_checks(base, now):
     return problems, notices
 
 
+HAND_CHECKED = {"bypass-routes.json": "Routes around the straits were last checked on {}. Check capacity and flow",
+                "bab-exposure.json": "How Bab el-Mandeb reaches each country was last checked on {}. Check each figure"}
+
+
 def bypass_checks(data, now):
-    """The routes around the straits are checked by hand, and a war changes them."""
-    path = data / "bypass-routes.json"
-    if not path.exists():
-        return []
-    try:
-        checked = datetime.strptime(json.loads(path.read_text(encoding="utf8"))["checkedOn"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    except (OSError, ValueError, KeyError, TypeError):
-        return ["data/bypass-routes.json: cannot read when it was checked"]
-    return [f"Routes around the straits were last checked on {checked:%d %B %Y}. Check capacity and flow against the sources in data/bypass-routes.json"] if now - checked > timedelta(days=60) else []
+    """The routes around the straits and who depends on them are checked by hand, and a war changes them."""
+    found = []
+    for name, words in HAND_CHECKED.items():
+        path = data / name
+        if not path.exists():
+            continue
+        try:
+            checked = datetime.strptime(json.loads(path.read_text(encoding="utf8"))["checkedOn"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        except (OSError, ValueError, KeyError, TypeError):
+            found.append(f"data/{name}: cannot read when it was checked")
+            continue
+        if now - checked > timedelta(days=60):
+            found.append(f"{words.format(f'{checked:%d %B %Y}')} against the sources in data/{name}")
+    return found
 
 
 def fatf_checks(data, now):
