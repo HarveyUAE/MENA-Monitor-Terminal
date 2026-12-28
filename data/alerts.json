@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-28T16:46:10Z",
+ "generated": "2026-12-28T17:01:07Z",
  "alerts": [
+  {
+   "key": "2122f13cc6",
+   "eventId": "2122f13cc6",
+   "title": "War and Sanctions Are Driving Iran Into the Arms of the Taliban",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "AF",
+    "IR"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T17:00:00Z",
+   "updated": "2026-12-28T17:00:00Z",
+   "url": "https://oilprice.com/Geopolitics/Asia/War-and-Sanctions-Are-Driving-Iran-Into-the-Arms-of-the-Taliban.html"
+  },
+  {
+   "key": "84633d6d75",
+   "eventId": "84633d6d75",
+   "title": "Syria Says Agreed with Lebanon to Use Damascus Airport if Beirut Disrupted",
+   "theatre": "lebanon",
+   "tag": "Other",
+   "countries": [
+    "LB",
+    "SY"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Syria",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Syria, not independently confirmed"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-28T16:46:58Z",
+   "updated": "2026-12-28T16:51:27Z",
+   "url": "https://english.aawsat.com/node/5357827"
+  },
   {
    "key": "2b91d63321",
    "eventId": "2b91d63321",
@@ -246,7 +314,7 @@
      "Al Jazeera English",
      "Arab News"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 1,
     "independentCount": 3,
     "provenance": true,
@@ -358,6 +426,40 @@
    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNdXZtMm5rME1RVXlBRGtRaXVraEtDb25vMEdVZWktd3NsTW44N003Tkl3OFNLTDFOb29PTE5EUVZhUklYcjcxZDEyUG9HWllLa3FCZUlLZVlkd1RwSUR4RTY4MXJsNWtIRkR4cXR0cHpRVC1RMkRmOFUyWmgxLVBTOGJUYlNpQ1Rpd1NtTUFuVF9rM1BnRVJ1SWNpYlJ5SnA0Y3JxdFhmR2JtRWhXQzA2NGctUkNQMjhNNXdPbklDWW85ZnVwUG9kODVOa1BuRHFoZ1hMQkhPa3BLY3c?oc=5"
   },
   {
+   "key": "b1009ebc1e",
+   "eventId": "b1009ebc1e",
+   "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T15:23:51Z",
+   "updated": "2026-12-28T15:23:51Z",
+   "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/"
+  },
+  {
    "key": "341437566e",
    "eventId": "341437566e",
    "title": "Araghchi calls for active, effective Iranian diplomatic presence in Geneva",
@@ -387,38 +489,6 @@
    "first": "2026-12-28T15:02:41Z",
    "updated": "2026-12-28T15:02:41Z",
    "url": "https://en.irna.ir/news/86361712/Araghchi-calls-for-active-effective-Iranian-diplomatic-presence"
-  },
-  {
-   "key": "62007ab84d",
-   "eventId": "62007ab84d",
-   "title": "A year after Iran’s bloody crackdown, grievances deepen and repression persists",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T14:56:01Z",
-   "updated": "2026-12-28T14:56:01Z",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSWkxY05oMF8tZzlBTjBPS0RBLUlUWlctV2RXd19VSmVoajg5ZE44N0Q2VjZxMVhKelRIV3RwcFRMMm40NFhIeHRRLWNBdk1SdDZnMUNZMjFQcXgxUE9yVzhCMGZ5OWVmektKYnk4MVc1bld6eDI0aXRqMGRLMUx6X3ljQ0xMYmZJOWVzSU91eGdqZ1ZHOGx4aWdOanVhaWJaR1J1azVhWGo2SHRrZGdoaTB1bHB1c0NqUWlFN3gzX1k3d2I5cW9nR3d3amQ?oc=5"
   },
   {
    "key": "3dc693dbdb",
@@ -456,8 +526,8 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
   },
   {
-   "key": "7198f4a706",
-   "eventId": "7198f4a706",
+   "key": "9fb44b6084",
+   "eventId": "9fb44b6084",
    "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
    "theatre": "redsea",
    "tag": "Conflict",
@@ -468,17 +538,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 2,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "The National",
-     "Arab Times"
+     "Yemen Online"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 0,
     "speaker": "Yemeni government",
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Yemeni government, not independently confirmed"
@@ -523,43 +593,7 @@
    "url": "https://en.irna.ir/news/86361597/Two-more-offending-tankers-catch-fire-in-Strait-of-Hormuz"
   },
   {
-   "key": "19d1519a5b",
-   "eventId": "19d1519a5b",
-   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE",
-    "IR",
-    "SA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Saudi Arabia",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T15:36:55Z",
-   "updated": "2026-12-28T12:38:03Z",
-   "url": "https://www.jpost.com/middle-east/article-919508"
-  },
-  {
-   "key": "669537fabc",
+   "key": "8610f8ab44",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
    "theatre": "gulf",
@@ -589,7 +623,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T14:07:27Z",
+   "first": "2026-12-27T09:53:38Z",
    "updated": "2026-12-28T11:57:20Z",
    "url": "https://english.aawsat.com/node/5357592"
   },
@@ -860,6 +894,44 @@
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVmZOQ3hBSnZrcTMxNkFPRFlSMjl0M3FGcUhWMFhYR095REJrTzhmb0JGSENOeWZFMTZ1bGxUZjhRUDA2Ry1LVDBvM0QzcEJQVUcxZmpnRmZEbHBqUkdVc21OODhYdDBIbVk3aGRWSjhtQURFVXQ4ZzduTExvT2kyU1VDYVBvMVFYZEhpMlQzQkNwcHRNQzkxQlJzYw?oc=5"
   },
   {
+   "key": "5d8fdf7c0e",
+   "eventId": "70af38cafc",
+   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "YE",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Arab Times"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran-backed Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "Attributed to Iran-backed Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-27T04:02:00Z",
+   "updated": "2026-12-28T02:25:36Z",
+   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
+  },
+  {
    "key": "ecd0b4b661",
    "eventId": "ecd0b4b661",
    "title": "Dozens dead as Israel and Hamas escalate aerial bombardments",
@@ -925,73 +997,6 @@
    "first": "2026-12-27T21:39:10Z",
    "updated": "2026-12-27T22:10:02Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-  },
-  {
-   "key": "ea47303676",
-   "eventId": "ea47303676",
-   "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-   "theatre": "gulf",
-   "tag": "Shipping",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Maritime Executive"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T20:35:00Z",
-   "updated": "2026-12-27T20:35:00Z",
-   "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
-  },
-  {
-   "key": "1e0c70b98d",
-   "eventId": "1e0c70b98d",
-   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Africanews",
-     "The Peninsula"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-26T10:42:39Z",
-   "updated": "2026-12-27T18:23:23Z",
-   "url": "https://www.africanews.com/2026/12/26/iran-says-more-tankers-caught-fire-after-hitting-mines-in-hormuz-strait/"
   }
  ]
 }
