@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T14:16:13Z",
+ "generated": "2026-12-28T14:31:09Z",
  "alerts": [
   {
    "key": "421d829834",
@@ -102,38 +102,38 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
   },
   {
-   "key": "aece83eb3b",
-   "eventId": "aece83eb3b",
-   "title": "Yemeni army says nearly 250 Houthis killed in Taiz as thousands protest siege",
+   "key": "6c783cdc58",
+   "eventId": "b10b395263",
+   "title": "Houthis launch 14 ballistic missiles, drones towards Yemen’s Taiz",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "YE",
     "IR"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "confirmed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Arab Times"
+     "Al Jazeera English",
+     "The National"
     ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Yemeni army",
-    "independentCount": 1,
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Corroborated by 3 newsrooms"
    },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T13:11:09Z",
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T20:37:26Z",
    "updated": "2026-12-28T13:32:00Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-nearly-250-houthis-killed-in-taiz-as-thousands-protest-siege/4173596"
+   "url": "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz?traffic_source=rss"
   },
   {
    "key": "3a73a78767",
@@ -367,41 +367,6 @@
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5RbUs3cWpYRUxBRWNiTEV1MHljNldBTTF5bVA5NDEwSExRX1hxN056ZlR6R3VqZkFLNDUySEhvSFdUMV9mU0V4UFg1MFpuTHpkTXZzSEdnVQ?oc=5"
   },
   {
-   "key": "5a0dfac289",
-   "eventId": "5a0dfac289",
-   "title": "Two Afghan ISIS members get life sentences in Iraq",
-   "theatre": "iraq",
-   "tag": "Markets",
-   "countries": [
-    "AF",
-    "IQ",
-    "SY"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Shafaq News",
-     "Rudaw"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-28T12:25:45Z",
-   "updated": "2026-12-28T12:56:08Z",
-   "url": "https://shafaq.com/en/Security/Two-Afghan-ISIS-members-get-life-sentences-in-Iraq"
-  },
-  {
    "key": "abbb4fc202",
    "eventId": "abbb4fc202",
    "title": "Maldives indefinitely bans entry to Israeli passport holders",
@@ -531,39 +496,40 @@
    "url": "https://en.mehrnews.com/news/250428/Iran-s-non-oil-exports-to-Turkey-up-22-in-8-months-TPOI"
   },
   {
-   "key": "6c783cdc58",
-   "eventId": "b10b395263",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "key": "2f38d20205",
+   "eventId": "2f38d20205",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "YE",
-    "IR"
+    "IR",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
+    "status": "claimed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al Jazeera English",
-     "The National"
+     "The Jerusalem Post",
+     "Yemen Online"
     ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemeni government",
-    "independentCount": 4,
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Saudi Arabia",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T20:37:26Z",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
    "updated": "2026-12-28T12:38:03Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "469b01d4ae",
@@ -600,7 +566,7 @@
   {
    "key": "cffd0ba2a1",
    "eventId": "cffd0ba2a1",
-   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
+   "title": "Gaza death toll reaches 75,000, health ministry says",
    "theatre": "levant",
    "tag": "Conflict",
    "countries": [
@@ -615,23 +581,23 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Associated Press",
-     "Arab News"
+     "Arab News",
+     "Naharnet"
     ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "Gaza’s Health Ministry",
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "health ministry",
     "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Attributed to Gaza’s Health Ministry, not independently confirmed"
+    "label": "Attributed to health ministry, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-28T11:05:25Z",
    "updated": "2026-12-28T12:22:12Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5"
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOT3NfTkt6V1pDUEFQc21leEl0cGtRaU9LWm9MU0pEQkNtWHY2YkhjdEZOaUo3ak91ZzB6eHNfeXlEdFFzX0dwekVDNTVVRTRWdlFzbDhYYm0tdDFaV0k1d29kS2lTNmlfSXpUTC1rMUNpRWQxT20xbmZGdWNRZ0ltTjl3M0hmcEg4el92YWcwNWQ4eHc0WVNUMjlFNA?oc=5"
   },
   {
    "key": "d7bc1a97fd",
@@ -1006,6 +972,38 @@
    "first": "2026-12-27T23:47:56Z",
    "updated": "2026-12-27T23:47:56Z",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
+  },
+  {
+   "key": "46df358ba1",
+   "eventId": "46df358ba1",
+   "title": "Israeli attacks killed 4,397 killed in Lebanon since last March, report says",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T21:49:35Z",
+   "updated": "2026-12-27T21:49:35Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-attacks-killed-4397-killed-lebanon-last-march-report-says"
   }
  ]
 }
