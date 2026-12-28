@@ -1778,6 +1778,10 @@ def refresh(data, models, now, holds):
             previous = None
         if kind == "regional" and snap.get("levelsAssessedAt") and "states" not in snap:   # the first review with country levels
             previous = None
+        # A strait that has just closed further lifts the countries behind it within the hour, not at the next full review.
+        if kind == "regional" and previous and now - previous >= timedelta(hours=1) and any(
+                row.get("level", 5) < levels.strait_floor(key, snap) for key, row in (snap.get("states") or {}).items()):
+            previous = None
         if previous and now-interval < previous <= now or (kind == "scenarios" and not scen_rows) \
                 or (kind == "profiles" and (not prof_rows or model_runs)) \
                 or (kind == "context" and (not ctx_doc or model_runs)) \

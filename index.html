@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css -->
-<link rel="stylesheet" href="site.css?v=83297011">
+<link rel="stylesheet" href="site.css?v=9250cb53">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -5180,6 +5180,12 @@ function renderTodayStrip(){
   const snapAsOf=regionalStamp(),snapStale=snap?.theatres&&window.MenaProv?.stale("snapshot",snapAsOf)==="dated";
   const set=(el,html)=>{if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}};
   const focused=lights.contains(document.activeElement)?document.activeElement.dataset.dive:null;
+  /* Which of its countries set the level, or, in the five days a level is held, that none of them does now. */
+  const gulfWhy=(t,n)=>{
+    if(arr(t.drivers).length)return `<br>${esc(new Intl.ListFormat("en-GB").format(t.drivers.map(c=>CNAME[c]||c)))}`;
+    const top=Math.max(0,...["SA","AE","QA","KW","BH","OM"].map(c=>Number(snap?.states?.[c]?.level)||0)),until=Date.parse(t.lastMet?.[n])+5*864e5;
+    return top&&top<n&&until>Date.now()?`<br>Held until ${new Date(until).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"})}; its countries are now at ${top} or below`:"";
+  };
   set(lights,stripTheatres().map(([id,name])=>{
     const n=lv(id),t=lvl(id),prev=Number(t.prev),days=daysSince(t.changedAt);
     const changed=prev&&n&&prev!==n&&days!=null&&days<=7;
@@ -5187,7 +5193,7 @@ function renderTodayStrip(){
     return `<li><button type="button" data-dive="${id}" aria-controls="diveDetail">
       <span>${esc(name)}</span> <b>${n||"–"}</b>
       <span class="risk-steps" aria-hidden="true" style="--level:${RC[n]||"var(--mute)"}">${[1,2,3,4,5].map(k=>k<=n?"<i></i>":"<i class=empty-step></i>").join("")}</span>
-      <small>${esc(move)}${id==="gulf"&&n>1&&arr(t.drivers).length?`<br>${esc(new Intl.ListFormat("en-GB").format(t.drivers.map(c=>CNAME[c]||c)))}`:id==="gulf"&&Array.isArray(t.drivers)&&t.lastMet?.[n]?`<br>Held until ${esc(new Date(Date.parse(t.lastMet[n])+5*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dubai"}))}`:""}</small>
+      <small>${esc(move)}${id==="gulf"&&n>1?gulfWhy(t,n):""}</small>
       <span class="watch-sr">Explore theatre</span></button></li>`;
   }).join("")+`<li class="ts-key">The same 1 to 5 scale as the map. A theatre of several countries takes the highest level among them. Small line: reports per day.</li>`);
   selectDive(divePick.value);

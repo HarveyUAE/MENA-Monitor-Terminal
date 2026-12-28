@@ -278,6 +278,26 @@ def test_refresh_reviews_profiles_weekly(tmp_path, monkeypatch):
     assert model.complete.call_count == 2                             # regional came due; profiles wait a week
 
 
+def test_a_country_below_the_straits_minimum_is_reviewed_within_the_hour(tmp_path, monkeypatch):
+    fixture(tmp_path, monkeypatch)
+    saved = json.loads((tmp_path / 'desk.json').read_text())
+    for minutes, calls in ((30, 0), (61, 1)):
+        doc = json.loads(json.dumps(saved))
+        snap = doc["cols"]["snapshot"][0][1]
+        snap.update(levelsAssessedAt=risk.iso(NOW - timedelta(minutes=minutes)), levelsMethod=risk.levels.METHOD,
+                    chokepoints={"hormuz": {"ladder": "Restricted"}}, chokepointsAssessedAt=risk.iso(NOW), states={"AE": {"level": 1}})
+        doc["cols"]["scorecards"][0][1]["asOf"] = risk.iso(NOW)
+        doc["reviewMethods"] = dict.fromkeys(("regional", "countries", "chokepoints"), risk.ANALYSIS_METHOD)
+        (tmp_path / 'desk.json').write_text(json.dumps(doc))
+        asked = Mock(side_effect=risk.DraftError("stop"))
+        monkeypatch.setattr(risk, "regional", asked)
+        try:
+            risk.refresh(tmp_path, Mock(limited=""), NOW, set())
+        except risk.DraftError:
+            pass
+        assert asked.call_count == calls
+
+
 def test_profiles_reviewed_before_the_replies_stop_are_kept(monkeypatch):
     monkeypatch.setattr(risk, "PROFILE_BATCH", 1)
     rows = [[k, profile(id=k)] for k in ("AE", "SA", "QA")]

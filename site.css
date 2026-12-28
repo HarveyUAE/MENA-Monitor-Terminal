@@ -7477,4 +7477,5 @@ html.term #mainc#mainc#mainc #todayStrip #tsLights [data-dive] small { white-spa
 html.term #mainc#mainc#mainc .gn .gn-beyond { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 6px 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--fs-sm); } html.term #mainc#mainc#mainc .gn .gn-beyond:empty { display: none; }
 html.term #mainc#mainc .gn .gn-beyond a { display: inline-flex; align-items: center; gap: 6px; min-block-size: 24px; color: var(--ink); } .gn-beyond b { min-inline-size: 18px; padding: 2px 4px; border-radius: 4px; text-align: center; font: 600 var(--fs-xs)/1.2 var(--font-reading); }
 html.term #mainc#mainc .gn .gn-days button { flex-direction: column; align-items: center; justify-content: end; padding-block-end: 4px; } html.term #mainc#mainc .gn .gn-days b { font: 400 var(--fs-xs)/1.2 var(--font-reading); font-variant-numeric: tabular-nums; } .gn-says { color: var(--mute); }
-@media (max-width: 839px) { .gn-deck > .gn-p:has(#gnCost) { order: 1; } .gn-deck > .gn-p:has(:is(#gnReach, #gnPorts)) { order: 2; } }
+@media (max-width: 839px) { .gn-deck > .gn-p:has(#gnCost) { order: 1; } .gn-deck > .gn-p:has(:is(#gnReach, #gnPorts)) { order: 2; } }   
+.gn-score h2 { flex-wrap: wrap; white-space: nowrap; column-gap: 8px; } .gn-score h2 small { white-space: normal; }
