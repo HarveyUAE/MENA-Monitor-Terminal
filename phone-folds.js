@@ -99,7 +99,7 @@
     const head = event.target.closest?.(".pf-btn, [data-pf-head]");
     const section = head?.closest("[data-pf]");
     if (!section || !matchMedia("(max-width: 599px)").matches || document.documentElement.dataset.density !== "compact") return;
-    if (!head.matches(".pf-btn") && event.target.closest("a, select, input, button, label")) return;
+    if (!head.matches(".pf-btn") && event.target.closest("a, select, input, button, label, details")) return;
     const open = section.dataset.pf !== "open";
     chosen.set(section.dataset.pfKey, open);
     setSection(section, open);

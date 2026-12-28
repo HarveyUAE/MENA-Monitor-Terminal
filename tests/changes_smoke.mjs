@@ -1,7 +1,7 @@
 // Package B smoke: change log (menaSeen.v1 diff, mark reviewed, digest) and watchlist (menaWatchlist.v1).
 // Usage: node tests/changes_smoke.mjs [baseUrl] [outDir]   (serve the repo at baseUrl first)
 // Exit code = number of failed checks. Screenshots: changes-{desktop,mobile}.png, following-{desktop,mobile}.png
-import {openPanel, openMenu} from './lib/today_panels.mjs';
+import {openRest, openMenu} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -57,13 +57,13 @@ async function openDesk(page) {
   for (const file of ['events.js', 'market-observations.js', 'changes.js']) await preview.addScriptTag({ path: path.join(ROOT_DIR, file) });
   await preview.waitForFunction(() => window.MenaChanges.isReady());
   const titles = preview.locator('.chg-title');
-  check((await titles.allTextContents()).join('|') === 'Oil prices climb|Talks resume', 'Collapsed log shows each wire incident once');
+  check(await titles.count() === 0 && /No level, strait, scenario or score has moved/.test(await preview.locator('#todayChanges').innerText()), 'Collapsed log leaves single reports to the news list');
   await preview.evaluate(() => window.MenaChanges.setAbove([{ key: 'test2' }]));
-  check((await titles.allTextContents()).join('|') === 'Oil prices climb', 'Collapsed log skips briefing stories');
+  check(await titles.count() === 0, 'Collapsed log still shows no single reports');
   await preview.getByText('Show all 3').click();
   check(await titles.count() === 3, 'Full log retains all wire reports');
   await preview.getByText('Show fewer').click();
-  check(await titles.count() === 1, 'Short expanded log can still collapse');
+  check(await titles.count() === 0, 'Short expanded log can still collapse');
   await preview.close();
   for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
@@ -105,11 +105,14 @@ async function openDesk(page) {
       check(!/last 24 hours/i.test(firstVisit.text) && firstVisit.reviewedAt === null &&
         firstVisit.titles.includes('Recent UKMTO advisory') && !firstVisit.titles.includes('Old UKMTO advisory'),
       'desktop: first visit uses a 24-hour window independent of wire catch-up time');
-      await openPanel(page, 'indicators');
-      await page.locator('#todayWatchlist').getByRole('button', { name: 'Follow Strait of Hormuz', exact: true }).click();
-      check(await page.evaluate(() => window.MenaFollowing.selectedTopics().includes('hormuz') &&
-        document.activeElement.dataset.followTopic === 'hormuz' && document.activeElement.getAttribute('aria-pressed') === 'true'),
-      'desktop: one click follows the same Hormuz topic used by briefings and keeps button focus');
+      await openRest(page);
+      check(await page.locator('#todayWatchCard').isHidden(), 'desktop: nothing followed, no empty panel');
+      await page.goto(BASE + '#following');
+      await page.getByRole('button', { name: /^Follow Strait of Hormuz$/ }).first().click();
+      check(await page.evaluate(() => window.MenaFollowing.selectedTopics().includes('hormuz') ),
+      'desktop: one click follows the same Hormuz topic used by briefings');
+      await page.goto(BASE + '#overview');
+      check(await page.locator('#todayWatchCard').waitFor({ timeout: 5000 }).then(() => true, () => false), 'desktop: a followed topic has its panel on Today');
       await openDesk(page);
       await page.evaluate(() => {
         window.__review = null;
@@ -138,7 +141,7 @@ async function openDesk(page) {
     const more = page.locator('#todayChanges .chg-more[aria-expanded="false"]');
     if (await more.count()) await more.click();
     const rows = await page.$$eval('#todayChanges .chg-row', els => els.map(e => ({ t: e.textContent.replace(/\s+/g, ' ').trim(), prov: e.dataset.prov, type: e.dataset.type })));
-    check(rows.some(r => /Escalation/.test(r.t) && new RegExp(SEEN_ESC + '.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc ${SEEN_ESC} -> current % listed`);
+    check(rows.some(r => r.type === 'scen' && new RegExp(SEEN_ESC + '.*' + CUR_ESC + '%').test(r.t)), `${name}: seeded esc ${SEEN_ESC} -> current % listed`);
     check(rows.some(r => /Kuwait security/.test(r.t) && new RegExp(`${SEEN_KW}.*${CUR_KW}`).test(r.t)), `${name}: seeded Kuwait security ${SEEN_KW} -> ${CUR_KW} listed`);
     check(!rows.some(r => r.type === 'scen' && /Red Sea/.test(r.t)), `${name}: a 1 point move inside the same ICD 203 band is not a change`);
     const graded = await page.$$eval('#todayChanges .chg-row[data-type="scen"]', els => els.map(e => e.querySelector('.chg-grade')?.textContent || ''));
@@ -173,7 +176,7 @@ async function openDesk(page) {
     await page.waitForTimeout(500);
     const after = await page.evaluate(() => ({ n: document.querySelectorAll('#todayChanges .chg-row').length, count: window.MenaChanges.count(), ev: window.__chg, empty: document.querySelector('#todayChanges .chg-empty')?.textContent || '', seen: JSON.parse(localStorage.getItem('menaSeen.v1')) }));
     check(after.n === 0 && after.count === 0 && /No material change/.test(after.empty), `${name}: after Mark all reviewed the log is empty`);
-    await openPanel(page, 'indicators');
+    await openRest(page);
     check(await page.locator("#todayWatchlist").isVisible(), name + " cleared log brings followed topics into view");
     check(await page.locator("#jumpChanges b").textContent() === "0", name + " reviewed count updates in the mobile shortcut");
     check(after.ev.includes(0) && after.seen?.scen?.iran?.esc != null, `${name}: mena:changes fired with 0 and baseline written`);

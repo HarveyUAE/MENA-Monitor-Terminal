@@ -1,5 +1,5 @@
 // Fixed Dubai midnight fixtures, independent of the live publishing schedule.
-import {openPanel} from './lib/today_panels.mjs';
+import {openRest} from './lib/today_panels.mjs';
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {readFileSync} from "node:fs";
@@ -22,14 +22,11 @@ try {
   await page.route("**/data/feed.json",r=>r.fulfill({json:{items:[],events:[],briefClaimIds:[]}}));
   await page.route("**/data/ai-brief.json",r=>r.fulfill({json:{version:2,model:"",generatedAt,brief:wire}}));
   await page.goto(base.href);
-  for(const link of ["#todayBriefLink","#todayBrief .tab-title"]){
-    await openPanel(page,"brief");
-    await page.locator("#todayBrief").waitFor();
-    assert.equal(await page.textContent("#todayBriefKind"),"Wire brief");
-    assert.equal(await page.getAttribute("#todayBriefDate","datetime"),day);
-    assert.equal(await page.textContent("#todayBrief .tab-title"),wire.title);
-    assert.equal(await page.textContent("#todayBrief .tab-bl-lead"),wire.bottomLine);
-    assert.match(await page.textContent("#todayBrief .tab-foot"),/1 source\b/);
+  for(const link of ["#lwBriefLink","#todayBrief .lw-lead"]){
+    await openRest(page);
+    await page.locator("#todayBrief .lw-lead").waitFor();
+    assert.match(await page.textContent("#lwBriefKey"),/^Today\. Wire brief/);
+    assert.equal(await page.textContent("#todayBrief .lw-lead"),wire.title);
     assert.equal(await page.getAttribute(link,"href"),"#brief/"+day);
     await page.click(link);
     await page.locator("#bBody .bl").waitFor();
@@ -56,10 +53,10 @@ try {
   desk.cols.briefs.unshift([day,full]);
   await page.goto(new URL("#overview",base).href);
   await page.reload();
-  await openPanel(page,"brief");
+  await openRest(page);
   await page.locator("#todayBrief").waitFor();
-  assert.equal(await page.textContent("#todayBrief .tab-title"),full.title);
-  assert.equal(await page.textContent("#todayBriefKind"),"AI daily brief");
+  assert.equal(await page.textContent("#todayBrief .lw-lead"),full.title);
+  assert.match(await page.textContent("#lwBriefKey"),/AI daily brief/);
   console.log("Brief identity, fallback priority, authorship and Dubai freshness passed.");
 } finally {
   await browser.close();

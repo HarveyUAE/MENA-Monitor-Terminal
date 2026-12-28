@@ -15,14 +15,6 @@
     return safe;
   };
   const arr = v => Array.isArray(v) ? v : [];
-  const clip = (t, n) => {
-    t = String(t || "").trim();
-    if (t.length <= n) return t;
-    const cut = t.slice(0, n - 1);
-    const sp = cut.lastIndexOf(" ");
-    return (sp > n * 0.6 ? cut.slice(0, sp) : cut).trimEnd().replace(/[,;:\-]+$/, "") + "…";
-  };
-
   const DANGLING_WORD = /\s+(?:a|an|the|of|to|in|on|at|by|for|from|with|as|and|or|but|that|which|who|into|over|under|after|before|during|between|ahead|amid|against|toward|towards|about|within|without|through|is|are|was|were|be|been|has|have|had)$/i;
 
   function possessive(name) {

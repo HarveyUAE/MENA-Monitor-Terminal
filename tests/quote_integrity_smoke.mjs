@@ -1,4 +1,4 @@
-import {openPanel} from './lib/today_panels.mjs';
+import {openRest} from './lib/today_panels.mjs';
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -34,28 +34,24 @@ try {
         ["2026-01-01",11.25],["2026-10-01",16.2],["2026-11-01",16.66]]}
     ]}}));
     await page.goto(base.href);
-    await openPanel(page,"indicators");
-    const spot=page.locator("#tsBrent [data-kpi=brent]");
-    await spot.filter({hasText:/83\.33/}).waitFor();
-    const front=page.locator("#tsBrent a");
-    if(futures){
-      assert.equal(await front.getAttribute("href"),"https://finance.yahoo.com/quote/BZ%3DF/");
-      assert.match(await front.innerText(),/Brent futures[\s\S]*87\.97/);
-      assert.equal(await front.getAttribute("data-kpi"),null);
-    } else assert.equal(await front.count(),0);
-    assert.match(await spot.innerText(),/15 Dec/);
+    await openRest(page);
+    // Today leads with the delayed futures quote when there is one, and with the last close, dated, when there is not.
+    await page.waitForFunction(v=>document.querySelector("#gnSub").textContent.includes(v),futures?"$87.97":"$83.33").catch(()=>{});
+    assert.match(await page.locator("#gnSub").innerText(),futures?/\$87\.97/:/\$83\.33/);
+    const spot=page.locator("#todayPrices [data-commodity-chart=brent]");
+    await page.locator("#todayAsset [data-group=energy]").click();
     await spot.click();
     await page.locator("#marketChartBody svg").waitFor();
     assert.equal(await page.locator("#drTitle").textContent(),"Brent");
     assert.match(await page.locator("#marketChartBody").textContent(),/83\.33/);
     await page.click("#drX");
     if(!futures){await page.close();continue}
-    await page.locator("#regionalTape [data-kpi=jkm]").filter({hasText:"Asian LNG (JKM)"}).waitFor();
-    assert.match(await page.locator("#regionalTape [data-kpi=hormuz]").textContent(),/Nov 2026 · 7-day avg/);
-    assert.doesNotMatch(await page.locator("#regionalTape [data-kpi=egp]").textContent(),/monthly/i);
     assert.equal(await page.evaluate(()=>marketLabel({id:"hormuz",label:"Hormuz transits",source:"IMF PortWatch"})),"Hormuz transits, all ships");
     await page.goto(new URL("#markets",base).href);
     await page.locator(".market-snapshots-summary").click();
+    await page.locator("#tape [data-kpi=jkm]").filter({hasText:"Asian LNG (JKM)"}).waitFor();
+    assert.match(await page.locator("#tape [data-kpi=hormuz]").textContent(),/Nov 2026/);
+    assert.doesNotMatch(await page.locator("#tape [data-kpi=egp]").textContent(),/monthly/i);
     assert.match(await page.locator("#tape [data-kpi=strikes]").textContent(),/Ships struck[\s\S]*1–14 Dec/);
     assert.equal(await page.locator("#tape [data-kpi=gccgdp]").count(),0);
     // The war-risk premium was last entered for July: over 30 days old, so it is not shown.

@@ -1,14 +1,9 @@
-// Today keeps everything below its first screens in one closed section, with four tabs inside, and the map and change tools
-// in two menus. Open them as a reader would.
+// The panels under Today's first screen. On a phone each starts closed (phone-folds.js); open them as a reader would.
 export async function openRest(page) {
-  const rest = page.locator("#todayMore");
-  if (!await rest.evaluate(el => el.open)) await rest.locator(":scope > summary").click();
-}
-export async function openPanel(page, key) {
-  await openRest(page);
-  const tab = page.locator(`#deskPanels [data-panel="${key}"]`);
-  await tab.click();
-  await page.locator(`#deskPanels [data-panel="${key}"][aria-pressed="true"]`).waitFor();
+  await page.locator("#todayMore").waitFor();
+  // Opened panels leave the list, so always take the first one left.
+  const closed = page.locator('#todayMore > [data-pf="closed"] .pf-btn:visible');
+  while (await closed.count()) await closed.first().click();
 }
 export async function openMenu(page, id) {
   const menu = page.locator("#" + id);

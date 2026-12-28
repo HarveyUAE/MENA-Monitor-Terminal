@@ -39,36 +39,13 @@ await page.waitForTimeout(800);
 check((await titles(page)).join('|') === expected.join('|'), 'they stay while the rest of the page starts');
 const href = await page.locator('#gnChanges li > a').first().getAttribute('href');
 check(href === top.rows[0].href && href.startsWith('#event/'), 'each opens inside the site');
-check((await page.locator('#todayEditorial .is-early .minute-line').textContent()) === 'A <b>briefing</b> title', "the briefing's title shows with them, as text");
-check((await page.locator('#intelBoard .intel-line').allTextContents()).join('|') === top.corridors.map(row => row.line).join('|') && top.corridors.length > 0, 'and so do the lines on the featured theatres');
 const third = await page.locator('#gnChanges li > a').nth(2).evaluate(el => { el.focus(); return el.textContent; });
 release();
 await page.waitForFunction(() => !document.querySelector('#gnChanges .is-early') && document.querySelector('#gnChanges li[data-event-id]'), null, {timeout: 20000});
 check((await titles(page)).join('|') === expected.join('|'), 'the full wire replaces them with the same stories in the same order');
 check(await page.evaluate(() => document.activeElement?.closest('#gnChanges li')?.querySelector('a')?.textContent).then(t => t?.replace(/^[^:]{2,40} says: /, '')) === third, 'keyboard focus stays on the same story');
-check(await page.waitForFunction(() => !document.querySelector('#todayEditorial .is-early, #intelBoard .is-early') && document.querySelector('#intelBoard .intel-facts'), null, {timeout: 15000}).then(() => true, () => false), 'the full briefing and theatre cards take their places');
 check(!seen.errors.length, 'no script errors' + (seen.errors.length ? ': ' + seen.errors.join(' | ') : ''));
 await page.close();
-
-// The desk file is held back, so that the early blocks can be focused before the full ones replace them.
-for (const [what, selector, same] of [['the briefing', '#todayEditorial summary', () => document.activeElement.matches('#todayEditorial summary')],
-  ['a theatre', '#intelBoard h3 a', () => document.activeElement.matches('#intelBoard h3 a')]]) {
-  page = await browser.newPage({viewport: {width: 1280, height: 900}});
-  let sendDesk; const desk = new Promise(resolve => { sendDesk = resolve; });
-  await page.clock.install({time: now});
-  await page.route(u => u.origin !== base.origin, r => r.abort());
-  await page.route('**/data/top.json*', r => r.fulfill({json: top}));
-  await page.route('**/data/desk.json*', async r => { await desk; await r.continue(); });
-  await page.goto(base.href, {waitUntil: 'commit'});
-  await page.waitForFunction(() => window.MenaTodayHub && document.readyState === 'complete');
-  await page.waitForTimeout(800);
-  await openRest(page);
-  await page.locator(selector).first().focus();
-  sendDesk();
-  await page.waitForFunction(() => !document.querySelector('#todayEditorial .is-early, #intelBoard .is-early') && document.querySelector('#intelBoard .intel-facts'), null, {timeout: 15000});
-  check(await page.evaluate(same), `keyboard focus stays on ${what} when the full one arrives`);
-  await page.close();
-}
 
 ({page, seen, release} = await open(top, {late: 2000}));
 check(await page.waitForSelector('#gnChanges .is-early', {timeout: 8000}).then(() => true, () => false), 'headlines that arrive after the page has started still show');
@@ -80,12 +57,6 @@ const hostile = {...top, brief: {...top.brief, title: {}}, corridors: [null, {id
 ({page, seen, release} = await open(hostile));
 await page.waitForSelector('#gnChanges .is-early');
 check((await titles(page)).join('|') === hostile.rows[0].title && !await page.locator('#gnChanges img').count(), 'markup is shown as text; outside links and old stories are left out');
-check(!await page.locator('#todayEditorial .is-early, #intelBoard .is-early').count(), 'malformed briefing and theatre rows are left out');
-await page.close();
-
-({page, seen, release} = await open({...top, brief: {...top.brief, date: new Date(now + 4 * 36e5 - 864e5).toISOString().slice(0, 10)}}));
-await page.waitForSelector('#intelBoard .is-early', {state: 'attached'});
-check(!await page.locator('#todayEditorial .is-early').count(), "yesterday's briefing is not shown as today's");
 await page.close();
 
 for (const [name, body] of [['a copy more than two hours old', {...top, lastSuccessfulCheck: new Date(now - 3 * 36e5).toISOString()}], ['a missing file', null]]) {

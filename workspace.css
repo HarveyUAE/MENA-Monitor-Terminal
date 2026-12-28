@@ -178,7 +178,7 @@ html.term #cmpCard .ch,html.term #cmpCard .tools {flex-wrap:wrap;gap:6px}
 
 /* Give the top-ranked development a distinct reading level. */
 
-/* Keep location {grid-template-columns:1fr;grid-template-areas:"lead"}
+/* Keep location, severity and map action clear of the headline at any text size. */
 @media(min-width:840px) {
   html.term .today-utility {align-items:stretch}
 }
@@ -220,6 +220,8 @@ html.term #todayChangesCount:not(:empty) {background:var(--data);color:var(--onD
 @media(max-width:375px) {
   #shortDate {display:inline}
 }
+
+/* Keep the regional shortcuts and risk links in view at phone widths. */
 @media(max-width:599px) {
   html.term .today-questions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   html.term .today-questions a {min-height:44px;padding-inline:4px;color:var(--data)}
@@ -230,10 +232,12 @@ html.term #todayChangesCount:not(:empty) {background:var(--data);color:var(--onD
 }
 #regionalTape {min-width:0;flex:1}
 
-.report-basis,.desk-panel > .assessment-date {
+/* Keep the assessment clock separate from the wire refresh. */
+.report-basis, .desk-panel > .assessment-date {
   display:block;padding:8px 12px;font:500 14px/1.55 var(--font-reading);color:var(--ink);
   border-inline-start:3px solid var(--data);background:var(--panel2);margin:0 0 8px
 }
+/* Reserve the assessment line before the snapshot arrives. */
 .desk-panel > .assessment-date.dated {
   border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--panel));color:var(--ink)
 }
@@ -241,14 +245,6 @@ html.term #todayChangesCount:not(:empty) {background:var(--data);color:var(--onD
 html.term .assessment-date.dated {color:var(--ink);border-inline-start:3px solid var(--amber);padding-inline-start:8px}
 
 /* Briefing and map first. Readers can dock changes alongside them on wide screens. */
-@media(min-width:1200px){
-  html.term .today-first:not(.three-columns) {grid-template-columns:minmax(360px,1fr) minmax(0,1.25fr)}
-  html.term .today-first:not(.three-columns) .today-changes-lead {
-    grid-area:2/1/3/-1;contain:none;overflow:visible
-  }
-  html.term .today-first:not(.three-columns) .today-changes-lead .today-mount {flex:auto;max-height:260px}
-  html.term .today-first:not(.three-columns) .today-changes-lead::after {display:none}
-}
 #scBasis {order:-35}
 #scBarCard #scMethod,.case-triggers,.report-basis {font:400 14px/1.55 var(--font-reading);color:var(--ink)}
 .case-triggers summary,#scBasis summary {cursor:pointer;color:var(--data);padding-block:8px}

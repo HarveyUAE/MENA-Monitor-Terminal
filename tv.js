@@ -289,7 +289,7 @@
     card.classList.add("tv-card");
     card.removeAttribute("aria-labelledby");
     card.innerHTML = `
-      <div class="ch"><h2 id="tvCardTitle">Live TV</h2><span class="tv-scope" id="tvCardScope"></span><a class="more" href="#tv">TV wall</a></div>
+      <div class="ch"><h2 id="tvCardTitle">Live TV</h2><span class="tv-scope" id="tvCardScope"></span><a class="more" href="#tv">All channels</a></div>
       <div class="tv-body">
         <div class="tv-stage" id="tvCardStage"></div>
         <div class="tv-meta" id="tvCardMeta"></div>

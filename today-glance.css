@@ -43,11 +43,7 @@ html.term #mainc #todayChanges .chg-row > .chg-title { grid-area: 1 / 2; font: 5
 /* Map: its own heading; the tools sit in the Theatres menu */
 .glance-map-head { flex: none; }
 
-/* Theatre card: picture, name and position, figures { display: block; }
-
-@media (min-width: 1024px) {
-  /* Three short cards { grid-template-columns: minmax(0, 1.26fr) minmax(0, 1.44fr) minmax(0, 1fr); gap: 12px; block-size: 214px; min-height: 0; }
-}
+/* Scenario table */
 @media (min-width: 1200px) {
   html.term .terminal-nav a { position: relative; font-size: 16px; background: none !important; border: 0 !important; box-shadow: none !important; }
   html.term .terminal-nav a .ed-icon { display: none; }
@@ -71,6 +67,8 @@ html.term .tp-body .tp-list-title h3 { margin: 0; font-size: 16px; } .tp-list-ti
   html.term #mainc #todayChanges:has([data-chg-action="more"][aria-expanded="false"]) .chg-row:nth-child(n+4) { display: none !important; }
   html.term #mainc #todayChanges .chg-title { min-block-size: 40px; }
 }
+
+/* Specific settings the older sheets would otherwise win */
 html.term #mainc #todayMkt .today-section-head { flex-wrap: nowrap; }
 html.term #mainc #todayMkt #todayMktNote { display: none; }
 html.term #mainc #todayIdx :is(th, td) { height: 25px; font-size: 14px; }
@@ -85,6 +83,8 @@ html.term .tp-title { justify-content: flex-start; align-items: center; }
   html.term #mainc #todayIdx :is(th, td) { height: 24px; padding-block: 0; line-height: 1.2; }
   html.term #mainc #todayIdx .market-name { min-block-size: 24px; }
 }
+
+/* Brent in the header line; a quiet mark on headlines nobody has confirmed */
 .glance-brent:is(:hover, :focus-visible) { text-decoration: underline; }
 .glance-brent :is([data-move="1"], [data-move="up"]) { color: var(--good); }
 .glance-brent :is([data-move="-1"], [data-move="down"]) { color: var(--bad); }
@@ -97,31 +97,4 @@ html.term .tp-title { justify-content: flex-start; align-items: center; }
    Standard and Reading keep the stacked layout. */
 @media (min-width: 1200px) {
   html.term[data-density="compact"] #mainc #todayIdx tbody :is(th, td) { padding-block: 0; }
-  html.term[data-density="compact"] #mainc #todayEditorial#todayEditorial#todayEditorial,
-  html.term[data-density="compact"] #mainc #todayEditorial summary { min-block-size: 40px; }
-  html.term[data-density="compact"] #mainc #todayEditorial summary { padding-block: 4px; }
-  html.term[data-density="compact"] #mainc #todayEditorial .minute-read { padding-block: 2px; }
-
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  /* The selected tab above already names this panel, and the risk panel below links to all theatres. */
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard > .today-section-head { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-card { grid-template-columns: 80px minmax(0, 1fr) minmax(max-content, 220px); grid-template-rows: auto 1fr; gap: 8px 12px; padding: 8px 12px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-card + .intel-card { border-top: 0 !important; border-inline-start: 1px solid var(--line) !important; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .sea-photo { inline-size: 80px; block-size: 80px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-about small { display: block; line-height: 1.35; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts svg { display: none; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts a > span { white-space: nowrap; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-line { margin-block-start: 4px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts { padding-inline-start: 12px !important; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-facts a { min-block-size: 32px; gap: 8px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news { grid-column: 1 / -1; padding: 4px 0 0 !important; border: 0; border-top: 1px solid var(--line); }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news h4 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news a { padding-block: 2px; min-block-size: 24px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc #intelBoard .intel-news a > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  /* Risk panel: note, other theatres and deep dive share one row */
-  html.term[data-density="compact"] #mainc #todayStrip { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; }
-  html.term[data-density="compact"] #mainc #todayStrip > * { grid-column: 1 / -1; }
-  html.term[data-density="compact"] #mainc #todayStrip > #dossierFold { grid-column: 2; }
-  html.term[data-density="compact"] #mainc #todayStrip > #dossierFold[open] { grid-column: 1 / -1; order: 2; }
 }

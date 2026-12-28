@@ -6,13 +6,9 @@ html.term .view[data-view="overview"] :is(.today-hero, .today-utility, .today-sp
 }
 html.term .view[data-view="overview"] .today-section-head > span { font: 400 12px/1.35 var(--font-reading); }
 
-/* More developments: the lead story reads as a headline { font-size: 20px; line-height: 1.35; letter-spacing: 0; }
-
 /* Short lists size their card; no reserved blank rows. */
 html.term .today-utility, html.term .today-utility > .card { min-block-size: 0; }
 html.term .today-utility { align-items: stretch; }
-
-/* Impact table: a disclosure { cursor: pointer; padding-block: 4px; list-style-position: inside; }
 
 /* Live TV, compact: player, one-click channel row, ownership. Perspective notes and playback options stay on the TV wall. */
 html.term .today-tv { padding: 0; }
@@ -38,7 +34,7 @@ html.term .today-mkt .today-idx tbody th { font-weight: 500; text-align: left; }
 html.term .today-mkt .today-idx .market-name { background: none; border: 0; padding: 0; color: var(--ink); font: inherit; cursor: pointer; min-height: 24px; text-align: left; }
 html.term .today-mkt .today-idx .market-name:hover { color: var(--data); text-decoration: underline; }
 
-/* Chokepoints and country risk: every row visible { max-height: none; overflow: visible; }
+/* Chokepoints and country risk: every row visible, with its move since the last assessment. */
 .rk-d { font: normal 500 11px/1 var(--font-data, var(--font-reading)); font-variant-numeric: tabular-nums; text-align: right; color: var(--mute); }
 .rk-d.up { color: var(--amber); }
 .rk-d.dn { color: var(--good, var(--data)); }
@@ -48,7 +44,7 @@ html.term .today-utility .desk-panel > .assessment-date {
   padding: 4px 8px; font-size: 12px; line-height: 1.35; margin-block-end: 4px;
 }
 
-/* Keep the map {gap:4px}
+/* Keep the map, headlines and broadcast visible together on a laptop. */
 #freightRates {padding:6px 8px;font:12px/1.35 var(--font-reading);color:var(--mute)}
 #freightRates table {width:100%;border-collapse:collapse;text-align:right}
 #freightRates th {text-align:left;font-weight:500}
@@ -72,7 +68,7 @@ html.term .today-utility .desk-panel > .assessment-date {
 }
 html.term #freightRates tbody th {text-transform:none;letter-spacing:0}
 
-/* A single ranked list {display:block}
+/* A single ranked list, with the selection window above all three columns. */
 html.term .desk-caption {margin:0;padding:4px 8px;color:var(--mute);font:400 12px/1.35 var(--font-reading)}
 html.term #newsModeNote {flex:1 1 230px;padding:2px 6px;margin:0}
 @media(max-width:839px){html.term #newsModeNote {order:5;flex-basis:100%;padding-inline:0}}
@@ -99,6 +95,7 @@ html.term .terminal-mark i:last-child { height:13px }
 html.term .terminal-nav a[aria-current] { background:color-mix(in srgb,var(--data) 6%,transparent); font-weight:600 }
 html.term #mtabs .nav-alert-mark:not([hidden]) { font:500 11px/1.2 var(--font-data); padding:2px 4px; height:auto; min-width:16px; border-radius:4px; background:color-mix(in srgb,currentColor 10%,transparent); color:inherit }
 html.term .terminal-actions #openCmd { font-weight:500; background:var(--panel2) }
+/* Put the publication time beside the risk assessment it describes. */
 
 @media(min-width:1024px) and (max-width:1199px) {
   html.term .terminal-bar { grid-template-columns:auto minmax(0,1fr) auto; gap:0 8px }
@@ -109,9 +106,7 @@ html.term .terminal-actions #openCmd { font-weight:500; background:var(--panel2)
 .chg-actions button[data-feedback] svg {display:none}
 .chg-actions button[data-feedback]::after {content:attr(data-feedback)}
 
-/* Keep the six regional readings on a common scale {
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:4px;padding:4px;
-}
+/* Keep the six regional readings on a common scale, with one shared detail. */
 .dive-row {display:flex;align-items:center;gap:6px 12px}
 .dive-row {width:100%;padding:8px 8px;border-top:1px solid var(--line);font:14px/1.35 var(--font-reading)}
 .dive-row label {font-weight:600;white-space:nowrap}
@@ -121,15 +116,12 @@ html.term .terminal-actions #openCmd { font-weight:500; background:var(--panel2)
 
 /* Reserve the loading space before the date, risk steps and closes arrive. */
 @media(min-width:1200px){
-  #todayStrip #tsLights:empty {min-height:64px}
   #todayMkt:has(#todayIdx .empty) {min-height:254px}
 }
 @media(max-width:599px){
   #shortDate {display:inline}
 }
 /* Reserve the second line before the News change count and alerts arrive. */
-@media(max-width:599px){
-}
 @media(max-width:375px){
   #todayIdx .market-name {white-space:normal}
   #todayMktNote {order:3;flex-basis:100%}

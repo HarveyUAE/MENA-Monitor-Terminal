@@ -50,7 +50,7 @@ async function makeContext({ vp = { width: 1440, height: 900 }, mobile = false, 
   ctx.newPage = async () => { const p = await newPage(); await p.clock.setFixedTime(FIXED); return p; };
   return ctx;
 }
-async function open(ctx, hash = '', { wait = '#todayLead' } = {}) {
+async function open(ctx, hash = '', { wait = '#gnChanges' } = {}) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -69,8 +69,8 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
     for (const [k, v] of Object.entries(bad)) localStorage.setItem(k, v);
   });
   const { page, errors } = await open(ctx);
-  await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 }).catch(() => {});
-  const r = await page.evaluate(() => ({ nav: document.querySelectorAll('#mtabs a').length, lead: !!document.querySelector('#todayLead h3 a'), view: [...document.querySelectorAll('.view')].filter(v => !v.hidden && getComputedStyle(v).display !== 'none').map(v => v.dataset.view) }));
+  await page.locator('#gnChanges li[data-event-id] > a').first().waitFor({ state: 'attached', timeout: 20000 }).catch(() => {});
+  const r = await page.evaluate(() => ({ nav: document.querySelectorAll('#mtabs a').length, lead: !!document.querySelector('#gnChanges li[data-event-id] > a'), view: [...document.querySelectorAll('.view')].filter(v => !v.hidden && getComputedStyle(v).display !== 'none').map(v => v.dataset.view) }));
   check(!errors.length, `wrong-typed storage: no page errors (${errors.join(' | ').slice(0, 160)})`);
   check(r.nav >= 4 && r.lead && r.view.join() === 'overview', `wrong-typed storage: app renders Today (nav ${r.nav}, lead ${r.lead}, view ${r.view})`);
   await page.close(); await ctx.close();
@@ -85,7 +85,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const page2 = await ctx.newPage();
   await page2.clock.install({ time: FIXED });
   await page2.goto(BASE, { waitUntil: 'domcontentloaded' });
-  await page2.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 });
+  await page2.locator('#gnChanges li[data-event-id] > a').first().waitFor({ state: 'attached', timeout: 20000 });
   await page2.waitForTimeout(2500);
   const base = { ...counts };
   for (let i = 0; i < 30; i++) { await page2.clock.runFor(60000); await page2.waitForTimeout(120); }
@@ -144,9 +144,9 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const ctx = await makeContext({ overrides: { '/data/desk.json': deskWith(d => { d.cols.news = []; d.cols.events = []; }) } });
   await ctx.route(url => url.origin === ORIGIN && /\/data\/feed\.json/.test(url.pathname), route => route.fulfill({ status: 503, body: '' }), { times: 1000 });
   const { page, errors } = await open(ctx);
-  await page.waitForFunction(() => /temporarily unavailable/.test(document.getElementById('todayLead')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
-  const text = await page.locator('#todayLead').textContent(); // below the fold, so not laid out: innerText is empty
-  check(/The ranked feed is temporarily unavailable/.test(text), `feed failure: Today reads "${text.replace(/\s+/g, ' ').slice(0, 80)}"`);
+  await page.waitForFunction(() => /unavailable right now/.test(document.getElementById('gnChanges')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+  const text = await page.locator('#gnChanges').textContent(); // below the fold, so not laid out: innerText is empty
+  check(/unavailable right now/.test(text), `feed failure: Today reads "${text.replace(/\s+/g, ' ').slice(0, 80)}"`);
   check(!errors.length, 'feed failure: no page errors');
   await page.close(); await ctx.close();
 }
@@ -213,7 +213,7 @@ const deskWith = mutate => () => { const d = readJson('data/desk.json'); mutate(
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   const notes = () => page.evaluate(() => JSON.parse(localStorage.getItem('__notes') || '[]').filter(b => /Brent above 50/.test(b)).length);
-  const load = async () => { await page.goto(BASE, { waitUntil: 'domcontentloaded' }); await page.locator('#todayLead').waitFor({ state: 'attached' }); await page.waitForTimeout(2500); };
+  const load = async () => { await page.goto(BASE, { waitUntil: 'domcontentloaded' }); await page.locator('#gnChanges').waitFor({ state: 'attached' }); await page.waitForTimeout(2500); };
   await load();
   const n1 = await notes();
   brent = 93.4; await load(); const n2 = await notes();
@@ -341,7 +341,7 @@ for (const [name, vp, mobile, limit, delay] of [['desktop', { width: 1440, heigh
   const page = await ctx.newPage();
   await page.addInitScript(CLS_PROBE);
   await page.goto(BASE, { waitUntil: 'load' });
-  await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached', timeout: 20000 });
+  await page.locator('#gnChanges li[data-event-id] > a').first().waitFor({ state: 'attached', timeout: 20000 });
   await page.waitForTimeout(3000);
   const { cls, shifts } = await page.evaluate(() => ({ cls: window.__cls, shifts: window.__shifts }));
   const worst = shifts.sort((a, b) => b[1] - a[1]).slice(0, 4).map(s => `${s[1].toFixed(3)}@${s[0]}ms ${s[2]}`).join(' | ');

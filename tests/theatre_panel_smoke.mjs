@@ -17,10 +17,10 @@ const open=async width=>{
   await page.clock.setFixedTime(new Date(Date.parse(feed.lastSuccessfulCheck||feed.checkedAt)+900000));
   await page.goto(new URL("#overview",base).href);
   await openRest(page);
-  await page.locator("[data-corridor=hormuz] .intel-news a").first().waitFor();
+  await page.locator("#lwElse li > a").first().waitFor();
   // The board is redrawn as each data file arrives; start once its links have stayed put for a second.
   await page.evaluate(()=>new Promise((done,fail)=>{
-    const card=()=>document.querySelector("[data-corridor=hormuz] h3 a");
+    const card=()=>document.querySelector('#lwElse a[href="#theatres/lebanon"]');
     let seen=card(),still=0,left=100;
     const timer=setInterval(()=>{
       const now=card();
@@ -31,17 +31,22 @@ const open=async width=>{
   return {page,errors};
 };
 const hash=page=>new URL(page.url()).hash;
-const timeline='[data-corridor="hormuz"] h3 a';
+// Today opens a theatre on its analysis; its news is one tab away.
+const timeline='#lwElse a[href="#theatres/lebanon"]',news='.tp-tabs a:has-text("News timeline")';
+const openNews=async page=>{await page.click(timeline);await page.locator('#theatrePanel .tp-analysis').waitFor();await page.click(news);await page.locator('#theatrePanel .tp-story').first().waitFor()};
 try{
   for(const width of [1280,1440,1672]){
     const {page,errors}=await open(width);
     await page.locator(timeline).scrollIntoViewIfNeeded();
     const y=await page.evaluate(()=>scrollY);
     await page.click(timeline);
-    await page.locator("#theatrePanel .tp-story").first().waitFor();
-    assert.equal(hash(page),"#overview/theatre/hormuz/region");
-    assert.equal(await page.textContent("#tpTitle"),"Iran & Strait of Hormuz");
+    await page.locator("#theatrePanel .tp-analysis").waitFor();
+    assert.equal(hash(page),"#overview/theatre/lebanon/analysis");
+    assert.match(await page.textContent("#tpTitle"),/Lebanon/);
     assert.equal(await page.evaluate(()=>document.activeElement.id),"tpTitle","focus moves to the panel");
+    await page.click(news);
+    await page.locator("#theatrePanel .tp-story").first().waitFor();
+    assert.equal(hash(page),"#overview/theatre/lebanon/news");
     assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<=2,"Today keeps its place");
     assert.ok(await page.locator('[data-view="overview"]').isVisible(),"Today stays on screen");
     assert.equal(await page.locator("dialog[open]").count(),0,"the page beside the panel stays usable");
@@ -53,16 +58,13 @@ try{
     const dates=await page.locator("#theatrePanel ol time").evaluateAll(ts=>ts.map(t=>Date.parse(t.dateTime)));
     assert.deepEqual(dates,[...dates].sort((a,b)=>b-a),"newest first");
     assert.ok(await page.locator("#theatrePanel .tp-out").evaluateAll(as=>as.every(a=>a.target==="_blank"&&/^https?:/.test(a.href))));
-    assert.equal(await page.getAttribute(".tp-foot a","href"),"#wires?theatre=hormuz");
+    assert.equal(await page.getAttribute(".tp-foot a","href"),"#wires?theatre=lebanon");
     // Tabs, coverage and another theatre swap the panel in place.
     await page.click('.tp-tabs a:has-text("Analysis")');
     await page.locator(".tp-analysis").waitFor();
-    assert.equal(hash(page),"#overview/theatre/hormuz/analysis");
-    await page.click('[data-corridor="redsea"] h3 a');
-    await page.locator('#tpTitle:has-text("Red Sea & Yemen")').waitFor();
-    await page.click('#tsLights [data-dive="iraq"]');
-    assert.equal(hash(page),"#overview/theatre/iraq/news");
-    await page.locator('#tsLights [data-dive="iraq"][aria-pressed="true"]').waitFor();
+    assert.equal(hash(page),"#overview/theatre/lebanon/analysis");
+    await page.click('#lwElse a[href="#theatres/sudan"]');
+    await page.locator('#tpTitle:has-text("Sudan")').waitFor();
     // Watching does not open the drawer.
     const watched=await page.getAttribute("#tpWatch","aria-pressed");
     await page.click("#tpWatch");
@@ -79,20 +81,20 @@ try{
     await page.locator("#tpClose").waitFor();
     await page.keyboard.press("Escape");
     assert.equal(hash(page),"#overview");
-    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/hormuz/news/region");
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/lebanon");
     // A story opens its card at the side; closing it returns to the same story in the panel.
-    await page.click(timeline);
+    await openNews(page);
     const story=page.locator('#theatrePanel .tp-story[href^="#event/"]').first(),href=await story.getAttribute("href");
     await story.click();
     await page.locator("#storyReader .rd-byline, #storyReader .rd-scorecard").first().waitFor();
-    assert.equal(hash(page),"#overview/theatre/hormuz/region","the page stays put");
+    assert.equal(hash(page),"#overview/theatre/lebanon/news","the page stays put");
     await page.locator("#storyReaderClose").click();
     await page.locator("#storyReader").waitFor({state:"hidden"});
     assert.ok(await page.locator("#theatrePanel .tp-story").first().isVisible());
     assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),href);
     // The full page link still goes to Theatres.
     await page.click("#theatrePanel [data-full]");
-    await page.waitForFunction(()=>location.hash==="#theatres/hormuz/news/region");
+    await page.waitForFunction(()=>location.hash==="#theatres/lebanon/news");
     await page.locator('[data-view="theatres"]').waitFor(); // The view changes just after the address does.
     await page.locator("#theatrePanel .tp-story").first().waitFor();
     assert.deepEqual(errors,[]);
@@ -110,8 +112,8 @@ try{
     const place=()=>page.locator(timeline).evaluate(e=>({top:e.getBoundingClientRect().top,y:scrollY,page:document.documentElement.scrollHeight}));
     const before=await place();
     await page.click(timeline);
-    await sheet.locator(".tp-story").first().waitFor();
-    assert.equal(hash(page),"#overview/theatre/hormuz/region");
+    await sheet.locator(".tp-analysis").waitFor();
+    assert.equal(hash(page),"#overview/theatre/lebanon/analysis");
     assert.equal(await page.evaluate(()=>document.activeElement.id),"tpTitle");
     const box=await sheet.evaluate(e=>{const r=e.getBoundingClientRect(),d=document.documentElement;return {left:r.left,right:r.right,height:r.height,page:d.clientWidth,wide:e.scrollWidth>e.clientWidth}});
     assert.ok(box.height>=899&&!box.wide&&box.right<=box.page+1&&box.right>=box.page-17, /* A reserved scrollbar gutter may stay. */ JSON.stringify(box));
@@ -129,7 +131,7 @@ try{
     assert.equal(hash(page),"#overview");
     const after=await place();
     assert.ok(Math.abs(after.top-before.top)<=2,"Today keeps its place "+JSON.stringify({width,before,after}));
-    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/hormuz/news/region");
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/lebanon");
     await page.click(timeline);
     await sheet.locator("#tpClose").waitFor();
     await page.keyboard.press("Escape");
@@ -139,7 +141,7 @@ try{
     await page.goBack();
     await sheet.waitFor({state:"hidden"});
     // A story opens its page; Back returns to the sheet.
-    await page.click(timeline);
+    await openNews(page);
     await sheet.locator('.tp-story[href^="#"]').first().click();
     await sheet.waitFor({state:"hidden"});
     await page.goBack();

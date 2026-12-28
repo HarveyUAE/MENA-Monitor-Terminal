@@ -1,4 +1,4 @@
-/* Today: the Gulf situation (map, scores, scenarios, developments), then everything else closed under More on today. Loaded last. */
+/* Today: the Gulf situation (map, scores, scenarios, developments), then the panels that add to it. Loaded last. */
 html.term #mainc#mainc [data-view="overview"] { display: block; background: none; }
 html.term #mainc#mainc [data-view="overview"][hidden] { display: none; }
 
@@ -11,18 +11,14 @@ html.term #mainc#mainc [data-view="overview"][hidden] { display: none; }
 html.term #mainc#mainc#mainc .tl-tv > .card { display: block; inline-size: auto; block-size: auto; margin: 0; padding: 0 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
 html.term #mainc#mainc#mainc .tl-tv .ch { display: flex; align-items: center; min-block-size: 44px; padding: 0 88px 0 12px; border: 0; background: none; }
 html.term #mainc#mainc#mainc .tl-tv .ch h2 { overflow: hidden; font: 600 var(--fs-md)/1.2 var(--font-reading); text-overflow: ellipsis; white-space: nowrap; }
-html.term #mainc#mainc#mainc .tl-tv :is(.tv-scope, .ch .more, .tv-lead, .tv-heads, .tv-persp, .tv-controls, .tv-credit > :not(.tv-own)) { display: none; }
+html.term #mainc#mainc#mainc .tl-tv :is(.tv-scope, .tv-lead, .tv-heads, .tv-persp, .tv-controls, .tv-credit > :not(.tv-own)) { display: none; }
 html.term #mainc#mainc#mainc .tl-tv .tv-credit { display: flex; padding: 0 12px; }
 html.term #mainc#mainc#mainc .tl-tv .tv-stage { border: 0; border-radius: 0; }
 html.term #mainc#mainc#mainc .tl-tv .tv-body { display: grid; gap: 8px; padding: 0; }
 html.term #mainc#mainc#mainc .tl-tv .tv-quick { display: flex; gap: 4px; padding: 0 8px; }
 html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { flex: 1; min-inline-size: 0; min-block-size: 32px; padding: 0 4px; }
 #mapTvClose { position: absolute; z-index: 1; inset: 6px 8px auto auto; min-block-size: 32px; }
-
-/* The rest { margin: 32px 0 24px; padding: 0; border-block: 1px solid var(--line); }
-/* What changed has the row to itself: every change shows in full { display: block; block-size: auto; min-height: 0; margin: 0; }
-
-/* The theatre panel takes a third of the page: the two lists stack beside it. */
+html.term #mainc#mainc#mainc .tl-tv .ch .more { position: absolute; z-index: 1; inset: auto 12px 6px auto; min-block-size: 24px; line-height: 24px; }
 
 @media (max-width: 839px) {
   /* A phone has no spare corner: the key, the button and the player follow the map. */
@@ -30,16 +26,7 @@ html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { flex: 1; min-inline-size: 0
   .tl-live { justify-content: center; } .tl-tv { inline-size: auto; max-inline-size: 480px; }
   #mapTvClose { min-block-size: 40px; inset-block-start: 2px; }
   html.term #mainc#mainc#mainc .tl-tv .tv-quick .btn { min-block-size: 44px; }
-  .tl-rest > summary { grid-template-columns: minmax(0, 1fr) auto; }
-  .tl-rest > summary > span { grid-area: 2 / 1; } .tl-rest > summary::after { grid-area: 1 / 2 / span 2; }
 }
-/* A marker's pop-up has the map to itself. */
-
-/* Monitor layout: the map, with panels beside it. */   
-/* latest */   
-/* brief */ 
-/* scenarios */   
-/* risk */   
 
 /* ---------- The Gulf situation: an interactive map, one score a country, the scenarios and the news behind them ---------- */
 html.term #mainc#mainc .gn { display: grid; gap: 8px; padding: 8px 0; font: 400 var(--fs-sm)/1.35 var(--font-reading); color: var(--ink); }
@@ -197,7 +184,6 @@ html.term #mainc#mainc#mainc .market-rows td:nth-child(2):not([colspan]) { color
 }
 .futures-war [data-direction="up"] { color: var(--good); } .futures-war [data-direction="down"] { color: var(--bad); }
 /* Theatre risk: all theatres in view, worst first. */
-@media (min-width: 1200px) { html.term #mainc#mainc#mainc #todayStrip #tsLights { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 /* Risk level: one scale, five steps */
 .gn-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; } .gn-steps i { block-size: 4px; border-radius: 2px; background: var(--line); }

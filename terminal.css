@@ -443,6 +443,7 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
   html.term .view .monitor-wire .watch-panel-head { min-height: 54px; }
 }
 
+/* Today briefing and map */
 .today-utility, .today-desk { margin-block-end: var(--desk-gap); }
 .today-section-head > span { color: var(--mute); }
 .today-section-head .more {
@@ -458,7 +459,7 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
   align-items: stretch;
 }
 .today-utility { align-items: start; }
-/* The map sits below the stories and the levels, so the top of Today is reading { grid-template-areas: "lead more"; grid-template-rows: auto; align-items: start; }
+/* The map sits below the stories and the levels, so the top of Today is reading, not a picture. */
 .today-utility > .card { margin: 0; min-width: 0; }
 .today-brief-more { grid-area: more; }
 .today-section-head {
@@ -497,10 +498,7 @@ html.term .monitor-wire .item { padding-block: var(--sp-1, 4px); }
 .today-utility .tn-list li { min-height: var(--row-h, 32px); padding: var(--sp-1, 4px) var(--desk-inset); }
 .today-utility .tn-list a { display: inline-flex; align-items: center; min-block-size: var(--target-size); }
 
-/* Status strip: theatre lights, one Brent figure {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px;
-  padding: 4px var(--desk-inset); min-block-size: 44px;
-}
+/* Status strip: theatre lights, one Brent figure, last material change. Always the first block on Today. */
 .ts-light i { flex: none; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--mute); }
 .ts-light b { font-family: var(--font-data); font-weight: var(--fw-bold, 600); font-variant-numeric: tabular-nums lining-nums; }
 .ts-light span { color: var(--mute); }
@@ -658,6 +656,7 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
 #alertForm .af-row { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-3); align-items: end; }
 #alertForm .af-row :is(select, input) { inline-size: 100%; box-sizing: border-box; block-size: 40px; }
 @media (max-width: 839px) { .today-status.today-trust > * { flex: none; } }
+/* P2: chokepoint ladder and fiscal breakeven bars */
 .be-chart { padding: var(--sp-2) var(--desk-inset) 0; }
 .be-key { margin: 0 0 var(--sp-1); color: var(--mute); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--font-reading); }
 .be-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 9.5rem; align-items: center; gap: var(--sp-2); min-block-size: 24px; }
@@ -673,7 +672,7 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 
 /* The Gulf in 60 seconds. */
 
-/* Named theatre strip: level word, direction { align-items: stretch; gap: 6px 20px; }
+/* Named theatre strip: level word, direction, days at level and the driver. */
 .ts-th { display: flex; flex-direction: column; max-inline-size: 22rem; }
 .ts-th .ts-name { color: var(--ink); font-weight: 600; }
 .ts-th .ts-word { color: var(--ink2, var(--ink)); }
@@ -681,6 +680,7 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 .ts-dir.ts-up { color: var(--bad, #8c2d1e); }
 .ts-dir.ts-down { color: var(--good, #2f6b45); }
 .ts-held, .ts-driver { color: var(--mute); font-size: var(--fs-sm,12px); line-height: 1.35; padding-inline-start: 16px; }
+/* Reserve space for the risk-level grid while it loads. */
 @media (max-width: 839px) {
   .ts-th .ts-driver { display: none; }
   .ts-held { padding-inline-start: 16px; }
@@ -702,20 +702,25 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 #rfeed > .res-line .meta { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: var(--fs-xs); color: var(--mute); }
 .res-adv { font-size: var(--fs-xs); }
 
-/* Status strip links to the method { font-size: var(--fs-xs); color: var(--mute); margin-inline-start: auto; }
+/* Status strip links to the method, and the About card on Methodology */
 .about-card .about-body { padding: 4px var(--desk-inset, 16px) 12px; display: grid; gap: 8px; max-width: 72ch; }
 .about-card .about-body p { margin: 0; line-height: 1.55; }
 #deskMenu > summary[data-current] { box-shadow: inset 0 -2px 0 var(--accent); }
 /* A standing alert has been breached for two weeks or more: amber, not red, and out of the badge */
 .pill.warn { background: color-mix(in srgb, var(--amber) 16%, transparent); color: color-mix(in srgb, var(--amber) 85%, var(--ink)); }
 .alrt.standing { opacity: .85; }
-/* One screen on wide displays: the developments, the map and What changed sit side by side { grid-column: 1 / -1; }
+
+/* First view: the three developments beside a compact map; selecting one highlights where it is. */
+/* One screen on wide displays: the developments, the map and What changed sit side by side, so the risk lights and Brent
+   come straight after them. Narrower screens keep What changed full width under the first row. */
 .today-questions { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-block-end: var(--desk-gap); }
 .today-questions a { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-sm,12px); background: var(--panel); }
 .today-questions a:hover, .today-questions a:focus-visible { border-color: var(--data); color: var(--data); }
 .ts-unchanged { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; color: var(--mute); font-size: var(--fs-sm,12px); }
 .ts-unchanged a { color: var(--mute); text-decoration: none; }
 .ts-unchanged a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Where it happened and how it reaches the Gulf are shown apart. */
 .impl-verdict { margin: 0 0 8px; }
 .impl-verdict[data-change="none"] strong { color: var(--good, #2f6b45); }
 .impl-table-wrap { overflow-x: auto; margin: 0 0 12px; }
@@ -736,7 +741,7 @@ html.term .be-row .num { font: var(--fw-bold) var(--fs-md)/var(--lh-snug) var(--
 
 /* Narrow screens: keep the brand readable; Views and the peak chip are desktop extras. */
 @media (max-width: 839px) {
-  #openViews, #toggleFocus, .threat-chip { display: none !important; }
+  #openViews, #toggleFocus { display: none !important; }
 }
 
 /* Mobile quick-navigation bar */

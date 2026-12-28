@@ -46,14 +46,14 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       await page.clock.setFixedTime(new Date(+snapshot + offset));
       await page.goto(BASE, { waitUntil: 'domcontentloaded' });
       // After 72 hours a level gives way to a dash (old_levels_smoke.mjs).
-      await page.waitForFunction(ended => ended ? document.querySelector('#tsLights b')?.textContent.trim() === '–' : /\d/.test(document.querySelector('#tsLights b')?.textContent || ''), label === 'stale');
+      await page.waitForFunction(ended => ended ? /^–/.test(document.querySelector('#lwElse .lw-lv')?.textContent || '–') && /Out of date/.test(document.querySelector('#gnNext')?.textContent || '') : /^\d/.test(document.querySelector('#lwElse .lw-lv')?.textContent || ''), label === 'stale');
       await page.waitForFunction(() => document.querySelector('#gnNext .gn-out'));
       const T = await page.evaluate(() => ({
-        stripStale: document.querySelector('#riskClock')?.dataset.state==='dated',
+        stripStale: !/^\d/.test(document.querySelector('#lwElse .lw-lv')?.textContent || ''),
         scStale: /Out of date/.test(document.querySelector('#gnNext').textContent),
       }));
       if (label === 'stale') {
-        check(T.stripStale, `${name}: status strip says the levels are out of date when the snapshot is old`);
+        check(T.stripStale, `${name}: no old level is shown as current when the snapshot is old`);
         check(T.scStale, `${name}: the Today scenario card shows a stale flag when its assessment is old`);
         await page.goto(BASE + '#scenarios', { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => /Out of date/.test(document.querySelector('#scDate').textContent));
@@ -62,16 +62,11 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         check(!T.stripStale && T.scStale, `${name}: fresh levels do not hide overdue scenarios`);
       } else {
         check(!T.stripStale && !T.scStale, `${name}: nothing is flagged stale on a fresh day`);
-        // Where views differ now lives in Today's Deep Dives Studio
-        await openRest(page);
-        if (!await page.locator('#dossierFold').evaluate(d => d.open)) await page.locator('#dossierFold > summary').click();
-        await page.locator('#diveDetail [data-dive-tab="disagree"]').click();
-        await page.locator('#ddPanel-disagree').waitFor({ state: 'visible' });
-        const D = await page.evaluate(() => {
-          const el = document.getElementById('ddPanel-disagree');
-          return { cards: el.querySelectorAll('.dd-dis-card').length, text: el.textContent || '' };
-        });
-        check(D.text.length > 0 && !/analyst/i.test(D.text), `${name}: Where views differ renders inside Today Deep Dives (${D.cards} cards)`);
+        // Where views differ lives in each theatre's analysis.
+        await page.goto(BASE + '#theatres/iran', { waitUntil: 'domcontentloaded' });
+        await page.locator('#theatrePanel .tp-analysis').waitFor();
+        const text = await page.locator('#theatrePanel .tp-analysis').textContent();
+        check(text.length > 200 && !/analyst/i.test(text), `${name}: the theatre's analysis opens`);
       }
       check(errors.length === 0, `${name} ${label}: no page errors ${errors.slice(0, 2).join(' | ')}`);
       await ctx.close();
@@ -88,7 +83,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const page = await ctx.newPage();
     await page.clock.setFixedTime(new Date(+checked + 15 * 60000));
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
+    await page.locator('#gnChanges li[data-event-id] > a').first().waitFor({ state: 'attached' });
     const L = await page.evaluate(() => {
       const now = Date.now();
       const mk = (id, title, tag, theatre, minsAgo, extra = {}) => ({ key: id, items: [{ t: new Date(now - minsAgo * 60000).toISOString(), title, tag, theatre, grade: 'A1', label: 'wire', source: extra.source || 'Reuters', countries: extra.countries || [], theatre_id: theatre }], theatre });

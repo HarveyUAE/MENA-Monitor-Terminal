@@ -16,7 +16,7 @@
     const rows = OFF_MAP.map(id => ({id, t: C.lvl(id), n: C.lv(id)})).sort((a, b) => b.n - a.n || (Date.parse(b.t.changedAt) || 0) - (Date.parse(a.t.changedAt) || 0));
     const known = rows.filter(r => r.n), stale = window.MenaProv?.stale("snapshot", C.regionalStamp()) === "dated";
     text("lwElseKey", !known.length ? "" : `${known.filter(r => r.n >= 4).length} of ${known.length} at 4 or 5. ${stale ? "Last assessed" : "Assessed"} ${day(C.regionalStamp())}`);
-    put("lwElse", !known.length ? `<li class="empty">${esc(C.menaDeskNone("No assessment of these theatres."))}</li>` : rows.map(({id, t, n}) => {
+    put("lwElse", !known.length ? `<li class="empty">${esc(stale ? `No current levels. The last assessment, on ${day(C.regionalStamp())}, is more than three days old.` : C.menaDeskNone("No assessment of these theatres."))}</li>` : rows.map(({id, t, n}) => {
       const was = Number(t.prev), at = Date.parse(t.changedAt), moved = was && was !== n && Date.now() - at < 7 * DAY;
       const since = moved ? `${n > was ? "Up" : "Down"} from ${was} on ${day(at)}` : Number.isFinite(at) ? `Since ${day(at)}` : "";
       return `<li><a href="#theatres/${id}"><b class="lw-lv" style="background:var(--lv${n || 0}, var(--soft));color:var(--lv${n || 0}-ink, var(--ink))">${n || "–"}<span class="sr-only"> of 5</span></b><strong>${esc(MenaTaxonomy.short(id))}</strong><span class="lw-word">${n ? esc(C.RN[n]) : "Not assessed"}</span><small>${esc(since)}</small><span class="lw-line">${esc(first(t.line))}</span></a></li>`;
@@ -49,7 +49,7 @@
   function brief() {
     const b = C.briefs[0], ok = b?.bottomLine && [C.dubaiISO(), C.dubaiISO(-1)].includes(b.date), at = ok ? "#brief/" + b.date : "#brief";
     if ($("lwBriefLink")) $("lwBriefLink").href = at;
-    text("lwBriefKey", ok ? (b.date === C.dubaiISO() ? "Today" : "Yesterday") + ". Written by AI, no human review" : "");
+    text("lwBriefKey", ok ? `${b.date === C.dubaiISO() ? "Today" : "Yesterday"}. ${C.briefIdentity(b).kind}, no human review` : "");
     put("lwBrief", ok ? `<a class="lw-lead" href="${esc(at)}">${esc(C.briefIdentity(b).title)}</a><ul>${list(b.keyJudgments).slice(0, 3).map(k => `<li><span>${esc(first(k.t))}</span>${C.confChip(k.conf)}</li>`).join("")}</ul>` : `<p class="empty">${esc(C.menaDeskNone("No brief for today yet."))}</p>`);
   }
 

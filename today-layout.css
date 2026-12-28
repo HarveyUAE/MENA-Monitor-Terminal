@@ -10,7 +10,7 @@ html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline: 12px; 
 /* Gulf headlines: the lead story keeps its summary; the rows after it are compact so about eight fit beside the map. */
 
 /* Theatre intelligence: picture, one-line position, levels and strait status, then the latest reports.
-   Both cards use the same rows { font-size: 14px; }
+   Both cards use the same rows, so they stay the same height. */
 .intel-levels .badge { white-space: nowrap; }
 .intel-headlines a span { flex: 1 1 0; min-inline-size: 0; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 .intel-headlines time { flex: none; min-inline-size: 3ch; text-align: end; }
@@ -27,12 +27,14 @@ html.term .view[data-view="overview"] :is(.hub-exec-row, .hub-geo-grid, .today-u
 }
 
 @media (min-width: 1024px) {
-  /* Brief and risk notes side by side at one height. A full brief fills its side, so the desk pulse is a strip under both;
-     a short wire brief leaves room { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; }
+
+  /* Chokepoints: one line per strait. */
   #freightRates tbody :is(th, td) { padding-block: 4px; font-size: 14px; }
   /* Show whole rows, not a clipped third entry. */
   html.term #mainc .today-utility :is(#todayNext, #todayWatchlist) { max-height: 250px; }
 }
+
+/* Theatre intelligence holds its space while the feed loads. */
 /* Stacked layout: five headlines, then All news. */
 
 /* Theatre panel: docked beside Today or Theatres on wide screens, where the page narrows to make room and stays usable.

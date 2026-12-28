@@ -1,7 +1,7 @@
 // Run against a local static server. Use the real MapLibre popup and map, with
 // deterministic co-located leaves so this doesn't depend on today's headlines.
 import {readFileSync} from "node:fs";
-import {openPanel} from './lib/today_panels.mjs';
+import {openRest} from './lib/today_panels.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -76,11 +76,10 @@ try {
   }
   await p.evaluate(()=>{location.hash='#overview'});
   assert.equal(await p.locator('#mtabs a').count(),4);
-  await openPanel(p,'indicators');
+  await openRest(p);
+  await p.locator('#mapTvOpen').click();
   await p.locator('#watchBroadcastCard a[href="#tv"]').waitFor();
-  assert(await p.locator('#tvCardMeta select').count());
-  // The player fills its Today column (one of three at 1440px since 22 Dec), so it stays watchable without a fixed width.
-  if(width===1440)assert.ok(await p.locator('#tvCardStage').evaluate(el=>{const w=el.getBoundingClientRect().width,c=el.closest('.card').getBoundingClientRect().width;return w>=300&&w>=c-40}));
+  await p.locator("#mapTvClose").click();
   // Every market group is in view with its lead reading before anything is opened.
   assert.equal(await p.locator('#todayAsset [data-group]').count(),8);
   await p.waitForFunction(()=>/Brent [+−]\d/.test(document.querySelector('[data-group=energy]').textContent));
@@ -98,42 +97,7 @@ try {
   await p.click('#drX');
   await p.click('[data-group=""]');
   await p.waitForSelector('#todayIdx [data-equity-chart=tasi]');
-  const freight=await p.evaluate(()=>{
-    const now=new Date().toISOString();
-    const titles=['Election results in Morocco','Cairo budget talks','Reconstruction begins in Sudan',
-      'Trial over 2020 Beirut port blast','Container freight costs rise on Asia routes'];
-    const events=titles.map((title,i)=>({key:'fixture'+i,items:['https://example.org/story-'+i],title,theatre:'gulf',last:now,tag:i>2?'Shipping':'Politics',severity:1}));
-    events.splice(4,0,{...events[4],key:"repeated",title:"Freight prices in Asia repeated",
-      newFactAt:new Date(Date.now()-48*36e5).toISOString()});
-    const original=MenaEvents.latest;
-    MenaEvents.latest=()=>events;
-    try{
-      renderTodayLead();
-      return document.querySelector('#freightStory a')?.textContent;
-    }finally{MenaEvents.latest=original;renderTodayLead()}
-  });
-  assert.equal(freight,'Container freight costs rise on Asia routes');
-  // The deep dive sits under the theatre risk levels; its picker is reached directly (no jump button).
-  await openPanel(p,'theatres');
-  await p.locator('#dossierFold > summary').click();
-  assert.equal(await p.locator('#divePick option').count(),11);
-  await p.locator('[data-dive=hormuz]').press('Enter');
-  assert.equal(await p.inputValue('#divePick'),'hormuz');
-  await p.waitForSelector('#diveDetail a[href="#wires?theatre=hormuz"]');
-  await p.click('#tsLights [data-dive=sudan]');
-  assert.equal(await p.locator('#tsLights [data-dive][aria-pressed=true]').count(),1);
-  assert.equal(await p.locator('#tsLights [data-dive="sudan"][aria-pressed=true]').count(),1);
-  // All theatres are shown, highest level first.
-  const levels=(await p.locator('#tsLights [data-dive] b').allTextContents()).map(Number);
-  assert.equal(levels.length,11);assert.deepEqual(levels,[...levels].sort((a,b)=>b-a));
-  // Every theatre with reports in the wire lists some, also when none is among the 30 events ranked for Today.
-  const held=await p.evaluate(async()=>{
-   const n={};for(const ev of (await (await fetch('data/feed.json')).json()).events)if(!ev.offTheatre&&!window.MenaEnglish?.sportsFeature?.(ev.title))for(const id of new Set([ev.origin,ev.theatre]))if(id)n[id]=(n[id]||0)+1;return n});
-  for(const id of await p.evaluate(()=>[...divePick.options].map(o=>o.value))){
-   await p.click(`#tsLights [data-dive="${id}"]`);
-   const listed=await p.locator('#diveDetail .dd-stories li').count();
-   assert.ok(held[id]?listed>0&&listed<=3:/No recent ranked reports/.test(await p.locator('#diveDetail').textContent()),`${id}: ${held[id]||0} in the wire, ${listed} listed`);
-  }
+  await openRest(p);
   const lists=await p.evaluate(async()=>{
    const push=detail=>document.dispatchEvent(new CustomEvent('mena:feed-updated',{detail}));
    const feed=await (await fetch('data/feed.json')).json(),now=Date.now();
@@ -149,27 +113,7 @@ try {
    push(feed);
    return {shared,single,repeated}});
   assert.deepEqual(lists,{shared:false,single:['Quiet theatre report'],repeated:1});
-  await p.click('#tsLights [data-dive=sudan]');
-  // A wire update that redraws the open dossier leaves a keyboard reader on the same link.
-  const kept=await p.evaluate(async()=>{
-   const link=document.querySelector('#diveDetail .dd-stories a[href]'),href=link.getAttribute('href');link.focus();
-   const feed=await (await fetch('data/feed.json')).json(),now=new Date().toISOString();
-   const fresh={theatre:'sudan',title:'A new report arrives',key:'fresh',severity:1,first:now,last:now,items:['https://example.org/fresh'],timeline:[]};
-   document.dispatchEvent(new CustomEvent('mena:feed-updated',{detail:{...feed,events:[fresh,...feed.events]}}));
-   for(let i=0;i<40&&link.isConnected;i++)await new Promise(r=>setTimeout(r,50));
-   return {redrawn:!link.isConnected,same:document.activeElement?.getAttribute('href')===href}});
-  assert.deepEqual(kept,{redrawn:true,same:true});
-  await p.click('#diveDetail [data-dive-tab="actors"]');
-  await p.waitForSelector('#ddPanel-actors');
-  await p.click('#diveDetail [data-dive-tab="disagree"]');
-  await p.waitForSelector('#ddPanel-disagree');
-  for(const chapter of ['summary','origins','actors']){
-   await p.waitForSelector('#diveDetail a[href="#reports/theatre/sudan/'+chapter+'"]');
-  }
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(process.env.SHOTS)await p.screenshot({path:'/tmp/dives'+width+'.png'});
-  await p.click('#diveDetail a[href$="/actors"]');
-  await p.waitForSelector('#guide-actors');
   assert.deepEqual(errors,[]);
   console.log('PASS Today explorer',width);
   await p.close();

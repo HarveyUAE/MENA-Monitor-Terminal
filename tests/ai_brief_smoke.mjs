@@ -2,7 +2,7 @@
 // and the folded summary paragraph. The page is served from the repo with a fixed AI brief in desk.json.
 // Usage: SERVE_ROOT=<repo> node tests/ai_brief_smoke.mjs [baseUrl] [outDir]   (page routes, no http server needed)
 // Exit code = number of failed checks.
-import {openPanel} from './lib/today_panels.mjs';
+import {openRest} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,15 +57,13 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|GL Driver|CORS/.test(m.text())) errors.push(m.text()); });
     await page.clock.setFixedTime(clock);
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await openPanel(page, 'brief');
+    await openRest(page);
     const panel = page.locator('#todayBrief');
-    await panel.waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
+    await panel.locator('.lw-lead').waitFor({ timeout: 20000 }).catch(() => {});
     check(await panel.isVisible(), `${name}: Today shows the AI daily brief panel`);
-    check((await panel.locator('h2').textContent())?.includes('AI daily brief'), `${name}: panel is labelled AI daily brief`);
-    check((await panel.locator('.tab-title').textContent()) === brief.title, `${name}: panel leads with the brief's headline`);
-    check(await panel.locator('.bt-bar').count() === 1, `${name}: panel draws the reports-by-theatre bar`);
-    check(await panel.locator('.tab-bl').count() === 0, `${name}: panel leaves the bottom line to the brief, as the Gulf briefing already has the facts`);
-    check(await panel.locator('.kj li:visible').count() === (mobile ? 2 : 3), `${name}: panel shows the top ${mobile ? 2 : 3} judgments`);
+    check(/AI daily brief, no human review/.test(await panel.locator('h2').textContent()), `${name}: panel says who wrote it`);
+    check((await panel.locator('.lw-lead').textContent()) === brief.title, `${name}: panel leads with the brief's headline`);
+    check(await panel.locator('.lw-brief li:visible').count() === 3, `${name}: panel shows the top three judgments`);
     check(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1), `${name}: panel fits the screen`);
     await panel.scrollIntoViewIfNeeded();
     await page.screenshot({ path: OUT + `today-${name}.png`, fullPage: false });
@@ -102,9 +100,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const page = await ctx.newPage();
     await page.clock.setFixedTime(clock);
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
-    await openPanel(page, 'brief');
-    check(await page.locator('#todayBrief').isHidden(), 'an old brief is not offered on Today');
+    await page.locator('#gnChanges li[data-event-id] > a').first().waitFor({ state: 'attached' });
+    await openRest(page);
+    check(!await page.locator('#todayBrief .lw-lead').count() && /No brief for today yet/.test(await page.locator('#todayBrief').textContent()), 'an old brief is not offered on Today');
     await ctx.close();
   }
   await browser.close();

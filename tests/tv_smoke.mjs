@@ -131,8 +131,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   // Manual pick turns Follow scope off.
   // The desk card shows the player and the channel select only; compare buttons, lead story and headlines stay on the wall.
   check(await page.evaluate(() => ['#tvCardHeads', '#tvCardLead', '#watchBroadcastCard .tv-alts'].every(q => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none'; })), `${name}: desk card hides compare buttons, lead story and headlines`);
-  const alt = await page.evaluate(() => [...document.querySelectorAll('#tvCardSel option')].map(o => o.value).find(v => v !== 'Al Hadath' && v !== window.MenaTV.state().channel));
-  await page.selectOption('#tvCardSel', alt);
+  await page.locator('#watchBroadcastCard .tv-quick .btn[aria-pressed="false"]').last().click();
   await page.evaluate(() => document.dispatchEvent(new CustomEvent('mena:scope', {detail: {scope: 'redsea'}})));
   await page.waitForTimeout(300);
   check(await page.evaluate(() => window.MenaTV.state().channel) !== 'Al Hadath', `${name}: manual pick pauses follow-scope`);

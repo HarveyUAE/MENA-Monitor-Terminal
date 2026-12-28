@@ -273,7 +273,6 @@
   }
 
   /* ---------- diff ---------- */
-  const CASE_WORD = { esc: "Escalation", base: "Base case", settle: "Settlement" };
   const SCOPE_THEATRE = { hormuz: "hormuz", redsea: "redsea", sanctions: "iran" };
   const SCOPE_CHOKE = { hormuz: "hormuz", redsea: "babelmandeb" };
 

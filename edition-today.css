@@ -13,11 +13,6 @@ html.term #mainc [data-view="overview"] {
 #mainc [data-view="overview"] #regionalTape .num { font-variant-numeric: tabular-nums; }
 
 /* Keep the opening three panels and the published risk strip within the desktop landing layout. */
-@media (min-width: 1200px) {
-  html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top) {
-    grid-template-rows: clamp(350px, 43vh, 460px);
-  }
-}
 
 /* Give the live feed, map and change log first priority. */
 html.term #mainc [data-view="overview"] {
@@ -29,7 +24,7 @@ html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline:8px; }
 
 /* Permanent theatre panels and daily monitors */
 html.term .view[data-view="overview"] {gap:6px}
-.intel-body,.intel-levels,.intel-headlines {display:flex;align-items:center;gap:8px}
+.intel-body, .intel-levels, .intel-headlines {display:flex;align-items:center;gap:8px}
 .intel-body {padding:8px 8px}
 .intel-levels,.intel-headlines {align-items:stretch;flex-direction:column;gap:4px;min-width:0}
 .intel-levels {flex:0 0 137px;align-self:stretch;justify-content:center}
