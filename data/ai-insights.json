@@ -1,94 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T16:30:39Z",
- "expiresAt": "2026-12-27T19:30:39Z",
+ "generatedAt": "2026-12-28T06:30:39Z",
+ "expiresAt": "2026-12-28T09:30:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran-linked tensions test Iraq’s ability to contain militia risks",
+   "headline": "US-Iran outreach coincides with renewed Saudi security claims",
    "what": {
-    "text": "The Washington Post reports Israel killed Hezbollah’s top military commander near Beirut; IRNA says Iran’s top commander argues assassinations will not weaken resistance.",
+    "text": "Mehr News quoted a Yemeni army spokesperson claiming strikes on Saudi targets; Kurdistan24 reported a US push for direct talks with Iran.",
     "refs": [
-     1,
-     0
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If the rhetoric hardens Tehran-aligned pressure, Iraq’s new command appointments could face a tougher task containing militia tensions, Reuters reports.",
+    "text": "If security incidents continue alongside diplomacy, they could complicate efforts to contain regional escalation.",
     "refs": [
      0,
-     3
+     2
     ]
    },
    "watch": {
-    "text": "Watch for an Iraqi government or military statement clarifying the new commanders’ role in handling militia tensions; Iraq-Iran talks were also reported.",
+    "text": "A public Iranian response to US outreach and further coalition notices on drone activity would test whether diplomacy is gaining traction amid security incidents.",
     "refs": [
-     3,
+     1,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Jeddah grid and Hormuz shipping risks bear watching",
+   "headline": "Hormuz shipping risk keeps supply security in focus",
    "what": {
-    "text": "Middle East Eye reports a Houthi hit on a Jeddah power station; Al Jazeera reports sailors killed and oil spills as conflict engulfs Hormuz.",
+    "text": "Bloomberg reported oil edged lower with Hormuz flows and tanker attacks in focus; Gulf News reported oil eased and natural gas fell nearly 6%.",
     "refs": [
      4,
      5
     ]
    },
    "why": {
-    "text": "If damage disrupts transmission or Hormuz incidents persist, electricity reliability and vessel operations could face added strain and costs.",
+    "text": "If tanker risk keeps attention on Hormuz flows despite softer prices, Asian refiners could seek to bolster supply arrangements; Bloomberg reported they are in talks to do so.",
     "refs": [
-     4,
-     5
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Watch for a notice on Jeddah power-station damage or service status and for further Hormuz shipping incident reports.",
+    "text": "Further reporting on Hormuz flows and the status of Asian refiners’ supply talks would test whether shipping concerns are prompting supply changes.",
     "refs": [
-     4,
-     5
+     3,
+     4
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://en.irna.ir/news/86360829/Iran-s-top-commander-says-assassinations-will-not-weaken-resistance",
-   "title": "Iran’s top commander says assassinations will not weaken resistance",
-   "publisher": "IRNA",
-   "publishedAt": "2026-12-27T16:20:20Z"
+   "url": "https://en.mehrnews.com/news/250415/Yemeni-army-strike-Saudi-targets-in-retaliatory-attack",
+   "title": "Yemeni army strikes Saudi targets in retaliatory attack: Spox",
+   "publisher": "Mehr News",
+   "publishedAt": "2026-12-28T06:12:06Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlEwQkZmWlRsYl9hYWVKSWZHbGdsbDNOOHNsbHZzeU9DUmlDLXZpb0NnZkJzMWNoVnZiQmhScHBjUUlTdWFkSUd0MU8xMF9yRHVwckZwMW9SbUh6TTJva3FCckc3MmdsMVV4YjYzRzNYTWpNWkJ3STNPOWdDV0dyRk9UWXF4UmZpcG9FQkpCbGlpcGlaN1dFZW5BMnRReXpYZlhFSGFZcEhMVURQd25xcEtIYllvQQ?oc=5",
-   "title": "Top Hezbollah military commander killed in Israeli strike near Beirut",
-   "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-27T16:02:54Z"
+   "url": "https://english.aawsat.com/node/5357592",
+   "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-28T05:52:38Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9Qc0JpdU9qSml1V2N4ejdQVVJDVERwNmpvMmRFak02bUtyMDR1WUZBZ3dhd25ZT2Mwdlc3VWhGYnFSRk1jRi0xU2pkeWE?oc=5",
-   "title": "Iraq tells Iran its sovereignty is non-negotiable in tense talks – report",
-   "publisher": "Iran International (via Google News)",
-   "publishedAt": "2026-12-27T15:57:00Z"
+   "url": "https://www.kurdistan24.net/en/story/963299/us-seeks-direct-talks-with-iran-as-trump-warns-tehran-against-further-escalation",
+   "title": "US Seeks Direct Talks With Iran as Trump Warns Tehran Against Further Escalation",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-28T05:50:13Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZmI5a3N5N0tnNWFRUFBBNDc2YTJ0M0pwQ2R5emZZZ196ZkZhVHM1QUwzME5qWUthWjJvMzA5c3Q0ekpERzdUY3psRzAzTzdIck9fdllOcnpEQk9fRFJ4VzhHY0hXRGhxRGRKaC12UXlnekxyNUFKSUswY19CRUxETzlqTEd4UURDSG8yOWpJN3hDOXJhRVpGdUdRckdSejF5akxMa3h4MWw0RGE1cGwxdW9XYnpOSkZPU0JpTUJpVmtrdUhBa3M2bTN3?oc=5",
-   "title": "Iraq appoints new military commanders amid rising tensions with Iran-backed militia",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-27T15:41:07Z"
+   "url": "https://www.bloomberg.com/news/articles/2026-12-28/asia-refiners-oil-supply-deals-2027-wti-brent-crude",
+   "title": "Asia Refiners in Talks to Bolster Oil-Supply Deals as 2027 Looms",
+   "publisher": "Bloomberg",
+   "publishedAt": "2026-12-28T05:36:29Z"
   },
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-hit-power-station-jeddah-saudi-arabia",
-   "title": "Houthis hit power station in Jeddah, Saudi Arabia",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-27T15:12:21Z"
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTZhOGN3c0IxbjhpRU1NX3R3M2IwWGRMS2M2UGNTQnFFTGJLNjZyOGszSG9wYXgwUkZZbENJQVpBUmJoZXhMWDBReXE0emhqbXo4bkNqd1hxTzdtLWRvTkhqTWtKRGVmdGZwWU4zcUt4RXNDenNkM0ZMaDY1Si1VYmdpelBEWHhkSVEtOU9oTkUzQnpuM2o2UWRGZTBPQQ?oc=5",
+   "title": "Oil Edges Lower With Hormuz Flows and Tanker Attacks in Focus",
+   "publisher": "Bloomberg (via Google News)",
+   "publishedAt": "2026-12-28T05:31:00Z"
   },
   {
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
-   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-27T15:06:02Z"
+   "url": "https://gulfnews.com/business/energy/oil-prices-ease-natural-gas-plunges-nearly-6-1.500797810",
+   "title": "Oil prices ease; natural gas plunges nearly 6%",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-28T03:57:55Z"
   }
  ]
 }
