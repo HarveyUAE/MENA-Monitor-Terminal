@@ -71,6 +71,7 @@
     const pendingTile=symbol=>`<a class="futures-pending" aria-disabled="true"><b>${contracts[symbol]} <small>${contractUnit[symbol]}</small></b>
         <span class="num">— <strong>&nbsp;</strong></span>
         <svg viewBox="0 0 100 32" aria-hidden="true"></svg>
+        <small class="futures-war">&nbsp;</small>
         <small>Loading quote…</small></a>`;
     /* The board draws at once with placeholder tiles of the same shape, so the quotes fill space that is already held and the cards below never jump. */
     const drawBoard=(pending=false)=>{
@@ -80,7 +81,7 @@
     // Before the war beside the live price, from the same series the table below uses.
     function preWarLine(symbol,price) {
       const base=rows.find(row=>row.quote===symbol),was=base&&baseline(base);
-      if(!was)return "";
+      if(!was)return '<small class="futures-war">&nbsp;</small>';
       const move=(price/was[1]-1)*100;
       return `<small class="futures-war">${was[1].toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})} before the war, <b data-direction="${move>0?"up":"down"}">${move>0?"+":"−"}${Math.abs(move).toFixed(1)}%</b></small>`;
     }
