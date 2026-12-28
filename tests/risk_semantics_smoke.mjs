@@ -30,9 +30,13 @@ try{
     page.setDefaultTimeout(12000);
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
-    await page.goto(base.href);
+    await page.goto(new URL("#map",base).href);
     await page.waitForSelector('#mapFallback a[href="#country/SA"] title',{state:"attached"});
     await page.waitForSelector("#rankMini [data-c=SA]",{state:"attached"});
+    // The country scores are one layer of the full map.
+    await page.waitForSelector("#mapPresetSel option[value=risk]",{state:"attached"});
+    await page.evaluate(()=>{const el=document.getElementById("mapPresetSel");el.value="risk";el.dispatchEvent(new Event("change",{bubbles:true}))});
+    await page.locator('#mapFallback a[href="#country/SA"] title',{hasText:"/10"}).waitFor({state:"attached"});
     for(const [id,[,value,band]] of Object.entries(fixtures)){
       const path=page.locator(`#mapFallback a[href="#country/${id}"] path`).first();
       assert.equal((await path.locator("title").textContent()).includes(value+"/10"),true,id);
@@ -49,17 +53,14 @@ try{
     await page.evaluate(()=>{
       const now=new Date().toISOString();
       const events=["redsea","hormuz"].map(theatre=>({
-        first:now,last:now,key:theatre,theatre,severity:4,
+        first:now,last:now,key:theatre,eventId:"x-"+theatre,theatre,severity:4,
         title:theatre==="redsea"?"Jazan port attacked":"Tanker damaged in Strait of Hormuz"
       }));
       MenaEvents.today=limit=>MenaEvents.todayRows({events},limit);
-      renderGulf60();
+      MenaGulfNow.render();
     });
-    for(const id of ["redsea","hormuz"]){
-      const row=page.locator(`#g60List [data-theatre="${id}"]`);
-      assert.equal(await row.locator(".event-severity").innerText(),"Severity 4 · Serious");
-      assert.equal(await row.locator(`a[href="#theatres/${id}"]`).innerText(),"Theatre 5 · Active conflict");
-    }
+    for(const id of ["redsea","hormuz"])
+      assert.match(await page.locator(`#gnChanges [data-event-id="x-${id}"] .gn-tags`).innerText(),/Serious/);
     assert.match(await page.locator("#tsLights").textContent(),/4 → 5 · Changed in the last 24h/);
     await page.goto(new URL("#theatres",base).href);
     const row=page.locator("#thGrid [data-th=gulf]");

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {chromium} from "playwright";
+import {openRest} from "./lib/today_panels.mjs";
 
 const base=new URL(process.argv[2]||"http://localhost:8765/");
 const feed=JSON.parse(readFileSync(new URL("../data/feed.json",import.meta.url)));
@@ -15,6 +16,7 @@ const open=async width=>{
   await page.route(url=>url.origin!==base.origin,r=>r.abort());
   await page.clock.setFixedTime(new Date(Date.parse(feed.lastSuccessfulCheck||feed.checkedAt)+900000));
   await page.goto(new URL("#overview",base).href);
+  await openRest(page);
   await page.locator("[data-corridor=hormuz] .intel-news a").first().waitFor();
   // The board is redrawn as each data file arrives; start once its links have stayed put for a second.
   await page.evaluate(()=>new Promise((done,fail)=>{

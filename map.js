@@ -27,12 +27,6 @@
   // HOME is only the centre/zoom used to draw the static SVG fallback; the live map always fits MENA_BOUNDS.
   const HOME = {center:[26, 25], zoom:3.1};
   const MENA_BOUNDS = [[-17.5, 12], [63.5, 42]];
-  // The Today card opens on the Gulf-weighted frame (Levant, Egypt and the Red Sea to Oman and Iran) so the UAE and Oman are not cropped.
-  // The whole region stays one step away: Explore map opens the full map, whose Reset and "Whole region" jump use MENA_BOUNDS.
-  const TODAY_BOUNDS = [[24, 10], [63.5, 40]], TODAY_BOUNDS_NARROW = [[31, 11], [61, 35]];
-  // The short map in Today's first row on wide screens: Suez to Hormuz, Bab el-Mandeb to the northern Gulf.
-  const TODAY_BOUNDS_SHORT = [[30, 13], [62, 34]];
-  const todayBounds = () => matchMedia("(max-width: 599px)").matches ? TODAY_BOUNDS_NARROW : matchMedia("(min-width: 1024px)").matches ? TODAY_BOUNDS_SHORT : TODAY_BOUNDS;
   // Region quick-jumps: [key, label, bounds].
   const REGIONS = [
     ["region", "Whole region", MENA_BOUNDS], ["gulf", "Gulf", [[46, 22], [60, 31]]], ["hormuz", "Hormuz", [[51, 23.5], [60, 28]]],
@@ -42,7 +36,7 @@
   ];
   const WINDOWS = {"1h":1, "6h":6, "24h":24, "48h":48, "72h":72, "7d":168};
   // Topic colours follow the site palette (reading.css: petrol, brick, ochre, sage, brass) at mid tones that read on
-  // both the light and the dark basemap. index.html #todayMapKey repeats them; scripts/test_site_palette.py keeps them in step.
+  // both the light and the dark basemap.
   const TAG_COLORS = {Conflict:"#b5462c", Shipping:"#2b7c87", Energy:"#c98a2b", Sanctions:"#7b5592", Regulation:"#3f7f74", Diplomacy:"#55805f", Politics:"#55805f", Negotiations:"#55805f", Humanitarian:"#8a6e5a", Other:"#8b918d", Markets:"#a99038"};
   const MARITIME_COLOR = "#0e5f6a", MARITIME_UNOFFICIAL = "#7fb8bd", CHOKEPOINT_COLOR = "#d9a648";
 
@@ -96,7 +90,6 @@
     sanctions: ["w-sanctions", "chokepoints"],
     economy: ["w-markets", "w-energy", "w-shipping", "pipelines", "chokepoints"],
     default: ["maritime", ...WIRE, "chokepoints"],
-    // Today's card: the developments over countries shaded by their risk score, so hot spots read at a glance.
     overview: ["risk", "maritime", ...WIRE, "chokepoints"],
     risk: ["risk", "chokepoints"],
     conflict: ["risk", "maritime", "w-conflict", "w-sanctions", "bases", "nuclear", "outages", "fires"],
@@ -167,8 +160,7 @@
   const state = {globe:(() => { try { return localStorage.getItem("menaMapGlobe") === "1"; } catch { return false; } })(), window:"24h", layers:new Set(PRESETS.default), preset:"default", view:null, inView:false};
   // Which worker features are configured, from WORKER/health (null until known; null/failed hides the worker layers).
   let features = null, healthPromise = null;
-  let fitTarget = MENA_BOUNDS, userMoved = false, airLoading = false, restoredLayers = false;
-  const STORE_KEY = "menaWatchMap";
+  let fitTarget = MENA_BOUNDS, userMoved = false, airLoading = false;
   const data = {wire:[], maritime:[], quakes:[], natural:[], aircraft:[], outages:[], fires:null, gps:null, airAt:0, risk:null, cables:null, loaded:{}, errors:{}};
   const available = id => {
     if (LAYERS.find(l => l[0] === id)?.[5] !== "worker") return true;
@@ -221,7 +213,7 @@
   }
   function mapHash() {
     const layers = state.preset || [...state.layers].join(".") || "none";
-    const current = state.view || (compact() ? compactView() : HOME);
+    const current = state.view || HOME;
     const {lat, lng} = mapReady ? map.getCenter() : {lat:current.center[1], lng:current.center[0]};
     const zoom = mapReady ? map.getZoom() : current.zoom;
     return `#map/${state.window}/${layers}/${lat.toFixed(2)},${lng.toFixed(2)},${zoom.toFixed(1)}`;
@@ -238,18 +230,7 @@
     if (fullMapActive()) saveTimer = setTimeout(writeHash, 250);
   }
   const fullMapActive = () => location.hash.slice(1).split("?")[0].split("/")[0] === "map";
-  const compact = () => view.parentElement?.id === "overviewMapMount";
-  const isActive = () => fullMapActive() || compact() && !$("overviewMapMount").closest(".view").hidden;
-  const scopeViews = {
-    all: {center:[44, 25], zoom:3.9, get bounds() { return todayBounds(); }, preset:"overview"},
-    hormuz: {center:[56.3,26.3],zoom:5.5,bounds:[[51,23.5],[60,28]],preset:"shipping"},
-    redsea: {center:[39.5,21],zoom:4.3,bounds:[[32,11],[45,30.5]],preset:"shipping"},
-    sanctions: {center:[48,26],zoom:4.0,bounds:[[34,12],[63,40]],preset:"conflict"},
-  };
-  let watchScope = "all";
-  let watchWindow = "24h";
-  const phone = () => compact() && matchMedia("(max-width: 839px) and (pointer: coarse)").matches;
-  const compactView = () => scopeViews[watchScope] || scopeViews.all;
+  const isActive = fullMapActive;
 
   // ---------- watchlist (menaWatchlist.v1, written by the watchlist module) ----------
   const WATCH_KEY = "menaWatchlist.v1";
@@ -278,11 +259,16 @@
   readWatch();
 
   // ---------- data ----------
-  const bandColors=["#2e7d32","#c0ca33","#fb8c00","#e53935","#8e0000"];
+  // The same five risk colours as every table (--lv1..5 in reading.css). The map library needs plain colours, so read them from the page.
+  const bandColors=()=>{
+    const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
+    const colors=[1,2,3,4,5].map(n=>{probe.style.color=`var(--lv${n})`;return getComputedStyle(probe).color});
+    probe.remove();return colors;
+  };
   function riskLegend(){
     const entries=MenaCountryRisk.ceilings.map((max,i)=>{
       const min=i?(MenaCountryRisk.ceilings[i-1]+.1).toFixed(1):"1";
-      return `<li><i class="fl" style="--c:${bandColors[i]}"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
+      return `<li><i class="fl" style="--c:var(--lv${i+1})"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
     });
     return `<div class="ml-legend"><span>Country risk / 10</span></div><ul>${entries.join("")}</ul>`;
   }
@@ -709,13 +695,13 @@
     if (!replayHours) seek(+slider.max);
     play.textContent = "Pause";
     replayTimer = setInterval(() => {
-      if (compact() || !view.getClientRects().length || document.hidden) return stopReplay();
+      if (!view.getClientRects().length || document.hidden) return stopReplay();
       seek(replayHours - 1);
     }, 1200);
   };
   const inWindow = item => {
     const age = Date.now() - item.time;
-    if (replayHours && !compact() && age < replayHours * 3600e3) return false;
+    if (replayHours && age < replayHours * 3600e3) return false;
     return age >= -5 * 60e3 && age <= (NATURAL.has(item.layer) ? DAY7 : WINDOWS[state.window] * 3600e3);
   };
   const point = (item, extra = {}) => ({type:"Feature", geometry:{type:"Point", coordinates:item.pt},
@@ -725,8 +711,7 @@
   // Aircraft are current positions, so the time window does not apply to them.
   const allItems = () => [...data.wire, ...data.maritime, ...data.quakes, ...data.natural, ...data.aircraft, ...data.outages];
   function visibleWire() {
-    // The small Today map shows severity 3 and up, so it carries consequences rather than every headline.
-    const eligible = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i) && (!compact() || !i.severity || i.severity >= 3));
+    const eligible = data.wire.filter(i => state.layers.has(i.layer) && inWindow(i));
     if (state.preset !== "default") return eligible;
     const picked = [], byTheatre = new Map();
     for (const item of eligible.filter(i => i.materialAt && inWindow({time:i.materialAt})).sort((a, b) => b.materialAt - a.materialAt)) {
@@ -804,9 +789,11 @@
   function addLayers() {
     const add = (id, src, layer) => { if (!map.getSource(id)) map.addSource(id, src); };
     add("risk", {type:"geojson", data:data.risk || {type:"FeatureCollection", features:[]}});
+    // Country names stay above the shading.
+    const names = map.getStyle().layers.find(layer => layer.type === "symbol")?.id;
     map.addLayer({id:"risk-fill", type:"fill", source:"risk", paint:{
-      "fill-color":["match", ["get", "band"], ...bandColors.flatMap((color,i)=>[i+1,color]), "#808080"],
-      "fill-opacity":0.34}});
+      "fill-color":["match", ["get", "band"], ...bandColors().flatMap((color,i)=>[i+1,color]), "#808080"],
+      "fill-opacity":0.62}}, names);
     map.addLayer({id:"risk-line", type:"line", source:"risk", paint:{"line-color":"#ffffff", "line-opacity":0.18, "line-width":0.6}});
     map.addLayer({id:"risk-watch", type:"line", source:"risk", filter:["==", ["get", "watch"], 1], paint:{"line-color":"#ffb000", "line-opacity":0.95, "line-width":2.4}});
     map.addLayer({id:"country-new", type:"line", source:"risk", filter:[">", ["coalesce", ["get", "highlights"], 0], 0],
@@ -1042,7 +1029,7 @@
       <div class="mp-meta">${layer === "cables" ? "Source: TeleGeography Submarine Cable Map (CC BY-NC-SA)" : "Approximate location from public sources"}</div>`;
   }
   // Colour of a 1..10 dimension score on the same ramp as the map.
-  const riskColor = v => bandColors[MenaCountryRisk.band(v)-1] || "#808080";
+  const riskColor = v => bandColors()[MenaCountryRisk.band(v)-1] || "#808080";
   const countryWire = id => data.wire.filter(item => inWindow(item) && item.countries.includes(id)).length;
   const countryFeature = name => data.risk?.features.find(x => x.properties.geoName === name || x.properties.name === name);
   const geoBounds = name => {
@@ -1174,7 +1161,7 @@
 
   function fallbackViewport() {
     const width = 760, height = 410;
-    const focus = state.view || (compact() ? compactView() : HOME);
+    const focus = state.view || HOME;
     const scale = 7.65 * Math.pow(2,focus.zoom - HOME.zoom);
     const project = ([lon,lat]) => [width/2+(lon-focus.center[0])*scale,height/2-(lat-focus.center[1])*scale];
     const inside = ([x,y]) => x >= 0 && y >= 0 && x <= width && y <= height;
@@ -1196,7 +1183,6 @@
     if (outlines.frame !== frame || outlines.geo !== data.geo) outlines = {frame, geo:data.geo, paths:new Map()};
     // On Today the preview map is for the eye: its pins stay out of the tab order (Expand opens the full map and its
     // list of mapped reports), and countries outside the region are not read out.
-    const skip = compact() ? ' tabindex="-1"' : "";
     const countries = data.geo.map(country=>{
       const score = data.scores?.[country.n];
       const risk = score && state.layers.has("risk") ? score.band-1 : -1;
@@ -1206,7 +1192,7 @@
       const {path, seen} = outlines.paths.get(country);
       const watched = score && watch.countries.has(score.id);
       const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score.toFixed(1)+"/10 · "+MenaCountryRisk.label(score.score) : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
-      return score && (seen || !compact()) ? `<a href="#country/${esc(score.id)}"${skip} aria-label="${esc(country.n)} risk profile">${shape}</a>` : `<g aria-hidden="true">${shape}</g>`;
+      return score ? `<a href="#country/${esc(score.id)}" aria-label="${esc(country.n)} risk profile">${shape}</a>` : `<g aria-hidden="true">${shape}</g>`;
     }).join("");
     const grid = [];
     for (let lon=-20;lon<=70;lon+=10) {
@@ -1220,45 +1206,12 @@
     // Keep the offline overview legible without a tile provider. Use interior
     // label points and reserve room for the live markers and coastal labels.
     const mapped = timed().filter(item=>inside(project(item.pt))).sort((a,b)=>b.time-a.time);
-    // A finger needs room, so on a phone reports closer than 24 pixels share one counted circle, as on the interactive map.
-    const px = 1 / (Math.min(fallback.clientWidth/width, fallback.clientHeight/height) || 1);
-    const spots = [];
-    if (phone()) for (const item of mapped) {
-      const at = project(item.pt), spot = spots.find(s=>Math.hypot(s.at[0]-at[0], s.at[1]-at[1]) < 24*px);
-      if (spot) spot.n++; else spots.push({item, at, n:1});
-    }
-    const groups = spots.filter(spot=>spot.n>1);
-    const recent = phone() ? spots.filter(spot=>spot.n===1).map(spot=>spot.item) : mapped.slice(0,45);
-    const size=compact()||fallback.clientWidth<600 ? 21 : 15;
-    const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size,groups.map(({at:[x,y]})=>({x,y,radius:12*px}))):[];
-    // A circle a strait label still covers moves just clear of it, when there is room.
-    for (const spot of groups) {
-      const r = 12*px, [x, y] = spot.at;
-      const under = ([a, b]) => crossings.some(c=>a>c.left-r && a<c.left+c.w+r && b>c.top-r && b<c.top+c.h+r);
-      if (!under(spot.at)) continue;
-      const free = crossings.flatMap(c=>[[x, c.top-r-2], [x, c.top+c.h+r+2], [c.left-r-2, y], [c.left+c.w+r+2, y]])
-        .filter(at=>at[0]>r && at[0]<width-r && at[1]>r && at[1]<height-r && !under(at) &&
-          spots.every(other=>other===spot || Math.hypot(other.at[0]-at[0], other.at[1]-at[1])>=2*r))
-        .sort((a,b)=>Math.hypot(a[0]-x, a[1]-y)-Math.hypot(b[0]-x, b[1]-y))[0];
-      if (free && Math.hypot(free[0]-x, free[1]-y) < 4*r) spot.at = free;
-    }
-    const markers = [...recent.map(item=>[...project(item.pt), 0]), ...groups.map(spot=>[...spot.at, 8*px])];
-    const names = [["Egypt",28,26],["Saudi Arabia",44,23],["Iran",54,32],["Iraq",43,33],
-      ["Türkiye",35,39],["Oman",56,20],["Yemen",47,15],["Sudan",29,16],["Libya",17,27]];
-    const labels = compact() ? names.map(([name,lon,lat])=>{
-      const [x,y]=project([lon,lat]);
-      const margin=name.length*5;
-      const yLabel=[y,y+18,y-18].find(baseline=>baseline>14 && baseline<height-14 &&
-        !crossings.some(r=>x+margin>r.left&&x-margin<r.left+r.w&&baseline>r.top&&baseline-18<r.top+r.h)&&
-        !markers.some(([mx,my,pad])=>Math.abs(mx-x)<margin+5+pad && Math.abs(my-baseline+6)<13+pad));
-      return x>margin && x<width-margin && yLabel
-        ? `<text x="${x}" y="${yLabel}" text-anchor="middle">${name}</text>` : "";
-    }).join("") : "";
-    // A finger cannot tell a strait's point from a counted circle over it, so there the circle wins. The strait's name stays a link.
-    const giveWay=(x,y)=>groups.some(({at:[a,b]})=>Math.hypot(a-x,b-y)<12*px+5)?' pointer-events="none"':"";
+    const recent = mapped.slice(0,45);
+    const size=fallback.clientWidth<600 ? 21 : 15;
+    const crossings=state.layers.has("chokepoints")?crossingLabels(project,width,height,size):[];
     const corridors=crossings.map(({name,theatre,x,y,left,top,w,h})=>
       `<a href="#theatres/${esc(theatre)}" aria-label="${esc(name)} context" class="crossing-tag">
-        <g${giveWay(x,y)}><path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/></g>
+        <g><path d="M${x} ${y}V${top>y?top:top+h}"/><circle cx="${x}" cy="${y}" r="5"/></g>
         <rect x="${left}" y="${top}" width="${w}" height="${h}" rx="4"/>
         <text x="${left+w/2}" y="${top+h/2}" text-anchor="middle" dominant-baseline="central" style="font-size:${size}px">${esc(name)}</text></a>`
     ).join("");
@@ -1290,17 +1243,12 @@
       const color = TAG_COLORS[item.tag] || LAYERS.find(layer=>layer[0]===item.layer)?.[3] || "#4fc3cf";
       const until = arrivals.get(item.id);
       const ring = until ? `<circle aria-hidden="true" class="arrival-ring" style="animation-delay:${until-Date.now()-6000}ms" cx="${x}" cy="${y}" r="7"/>` : "";
-      const reach = phone() ? `<circle class="map-reach" cx="${x}" cy="${y}" style="r:${12*px}px;stroke:none;fill:transparent"/>` : "";
-      const marker = `${ring}${reach}<circle cx="${x}" cy="${y}" r="${phone() ? 4*px : item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
-      return url ? `<a href="${esc(url)}"${skip}${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
+      const marker = `${ring}<circle cx="${x}" cy="${y}" r="${item.event?5:2.8}" fill="${color}"><title>${esc(item.title)} · ${esc(item.where || "approximate location")}</title></circle>`;
+      return url ? `<a href="${esc(url)}"${coverage?"":' target="_blank" rel="noopener"'} aria-label="${esc(item.title)}">${marker}</a>` : marker;
     }).join("");
-    const counts = groups.map(({item, at:[x,y], n})=>`<g class="fallback-group" data-map-group="${item.pt.join()}">
-        <circle cx="${x}" cy="${y}" r="${12*px}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${11*px}px">${n}</text></g>`).join("");
-    const note = !phone() ? "Approximate locations" : initializingMap ? "Loading the map…" :
-      mapUnavailable ? "The map could not be loaded. Tap to try again." : groups.length ? "Tap a number to zoom in" : "Approximate locations";
     // A refresh redraws the map: a keyboard reader on one of its links stays there.
     const focused = fallback.contains(document.activeElement) && document.activeElement.getAttribute("href");
-    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}<g class="fallback-labels" aria-hidden="true">${labels}</g>${gps}${lineLayers}${staticMarkers}${fires}<g${compact() ? ' aria-hidden="true"' : ""}>${counts}${marks}</g>${corridors}</svg><p class="fallback-map-note"${/^Tap a number/.test(note) ? ' aria-hidden="true"' : ""}>${note}</p>`;
+    fallback.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Clickable map of MENA risk and recent reports" preserveAspectRatio="xMidYMid meet"><g class="fallback-grid">${grid.join("")}</g>${countries}${gps}${lineLayers}${staticMarkers}${fires}<g>${marks}</g>${corridors}</svg><p class="fallback-map-note">Approximate locations</p>`;
     if (focused) fallback.querySelector(`a[href="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
     $("mapHome").hidden = false;
   }
@@ -1338,11 +1286,11 @@
 
   function render() {
     slider.max = WINDOWS[state.window];
-    if (replayHours && (compact() || replayHours > +slider.max)) return seek(0);
+    if (replayHours && (replayHours > +slider.max)) return seek(0);
     renderArrivals();
     shownHighlights = highlightCounts();
     renderControls();
-    if (!compact()) renderList();
+    renderList();
     if (!mapReady) fallbackMap();
     syncCrossings();
     if (!map || !map.getSource("wire")) { if (mapUnavailable) focusStory(); return; }
@@ -1451,7 +1399,6 @@
     updateStatus();
     renderHighlightLinks();
     renderLegend();
-    updateOpenHref();
   }
   function updateStatus() {
     const status = state.preset === "risk" ? "Country risk" + (layerStatus("risk").text ? " · " + layerStatus("risk").text : "") : eventStatus(visibleItems().length);
@@ -1467,16 +1414,10 @@
     if (box.innerHTML !== html) box.innerHTML = html;
     box.hidden = !html;
   }
-  function updateOpenHref() {
-    if (!compact()) return;
-    $("watchOpenMap").href = mapHash();
-    if ($("glanceMap")) $("glanceMap").href = mapHash();
-  }
-  // Items inside the current map view, used by the "In view" toggle and the landing map's status.
-  const inViewOnly = () => state.inView || compact();
+  // Items inside the current map view, used by the "In view" toggle.
   function visibleItems() {
     const all = timed();
-    if (!inViewOnly()) return all;
+    if (!state.inView) return all;
     if (!mapReady) {
       const {inside, project} = fallbackViewport();
       return all.filter(i => inside(project(i.pt)));
@@ -1515,7 +1456,7 @@
     if (!total && (!checked || refreshing)) return "Checking event sources…";
     let count;
     if (!total) count = limited.length ? "No mapped items in available coverage" : "No mapped items for selected layers";
-    else if (inViewOnly() && mapReady) count = `${shown} in view · ${total} ${state.preset === "default" ? "developments" : "total"}`;
+    else if (state.inView && mapReady) count = `${shown} in view · ${total} ${state.preset === "default" ? "developments" : "total"}`;
     else count = `${total} ${state.preset === "default" ? (total === 1 ? "development" : "developments") : (total === 1 ? "item" : "items")}`;
     return count + (limited.length ? ` · ${limited.join(", ")}` : "");
   }
@@ -1574,25 +1515,11 @@
   }
 
   // ---------- legend ----------
-  let legendSig = "", keySig = "";
-  // Always-visible key under the Today map: one dot per active layer, so the colours on the map are explained without opening the Legend.
-  function renderTodayKey(active) {
-    const key = $("todayMapKey");
-    if (!key || !compact()) return;
-    const sig = active.map(l => l[0]).join(",") + "|" + riskDate();
-    if (sig === keySig) return;
-    keySig = sig;
-    const risk = active.some(l => l[0] === "risk") ? [`<li class="mk-risk"><i class="fl" style="--c:#fb8c00"></i>Country risk · ${esc(riskDate())}</li>`] : [];
-    const items = risk.concat(active.filter(l => l[0] !== "risk").map(([, , label, color, kind]) => `<li><i class="${kind === "line" ? "ln" : kind === "fill" ? "fl" : ""}" style="--c:${color}"></i>${esc(label.replace(/ \(.*$/, ""))}</li>`));
-    if (active.some(l => l[4] === "wire")) items.push(`<li class="mk-more">Number = stories</li>`);
-    if (active.some(l => EVENT_LAYERS.has(l[0]))) items.push(`<li class="mk-more">Select a marker for details</li>`);
-    key.innerHTML = items.join("");
-  }
+  let legendSig = "";
   function renderLegend() {
     const body = $("mapLegendBody");
     if (!body) return;
     const active = LAYERS.filter(l => state.layers.has(l[0]) && available(l[0]));
-    renderTodayKey(active);
     const sig = active.map(l => l[0]).join(",") + "|" + riskDate();
     if (sig === legendSig) return;
     legendSig = sig;
@@ -1601,20 +1528,10 @@
     body.innerHTML = `${watchNote}${state.layers.has("risk") ? `${riskLegend()}<p>${esc(riskDate())} · Automated, no human review</p>` : ""}<ul>${rows}</ul>${state.preset === "default" ? `<p class="map-outline-legend">Blue outline · jurisdiction mentioned in a new material development</p><p>Developments shows selected grouped stories and maritime notices. Use All for every available layer.</p>` : ""}${active.length ? "" : "<p>No layers selected.</p>"}`;
   }
 
-  function saveLayers() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({layers:[...state.layers], window:state.window})); } catch {}
-  }
-  function savedLayers() {
-    try {
-      const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      return Array.isArray(s?.layers) ? s.layers.filter(id => LAYERS.some(l => l[0] === id) && available(id)) : null;
-    } catch { return null; }
-  }
   const matchPreset = set => Object.keys(PRESETS).find(k => { const ids = presetIds(k); return ids.length === set.size && ids.every(id => set.has(id)); }) || "";
-  function setLayers(ids, preset = "", remember = true) {
+  function setLayers(ids, preset = "") {
     const airBefore = ["aircraft-mil", "aircraft-emg", "gps"].filter(id => state.layers.has(id));
     state.layers = new Set(ids.filter(available)); state.preset = preset;
-    if (remember && compact()) saveLayers();
     render(); saveHash();
     // Fetch live air data when an air layer is newly switched on.
     if (["aircraft-mil", "aircraft-emg", "gps"].some(id => state.layers.has(id) && !airBefore.includes(id))) loadAir(true).then(render);
@@ -1622,7 +1539,7 @@
   }
   function resetView(animate = true) {
     userMoved = false; state.view = null;
-    fitTarget = compact() ? compactView().bounds : MENA_BOUNDS;
+    fitTarget = MENA_BOUNDS;
     if (mapReady) fitTo(fitTarget, {animate}); else render();
     saveHash();
   }
@@ -1651,7 +1568,7 @@
       setLayers([...next], matchPreset(next));
       return;
     }
-    if (e.target.id === "mapWindowSel") { state.window = e.target.value; if (compact()) saveLayers(); render(); saveHash(); syncRange(); }
+    if (e.target.id === "mapWindowSel") { state.window = e.target.value; render(); saveHash(); syncRange(); }
     else if (e.target.id === "mapPresetSel" && PRESETS[e.target.value]) setLayers(presetIds(e.target.value), e.target.value);
     else if (e.target.id === "mapRegion") {
       const r = REGIONS.find(x => x[0] === e.target.value);
@@ -1747,7 +1664,7 @@
     track("air", loadAir(force));
     track("outages", loadWorkerLayers());
     renderControls();
-    if (!compact()) renderList();
+    renderList();
     return refreshing;
   }
   // Marks a background feed as loading so the status does not call it unavailable before it answers.
@@ -1867,7 +1784,6 @@
     if (!style?.layers || !isActive()) throw Error("Map style unavailable");
     map = new maplibregl.Map({container:"mapCanvas", style,
       ...opts, minZoom:1.5, maxZoom:12,
-      cooperativeGestures:compact(),
       attributionControl:{compact:true, customAttribution:"Risk scores, wire and incidents: MENA Risk Terminal · USGS · NASA EONET"}});
     $("mapHome").hidden = false;
     map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
@@ -1896,14 +1812,12 @@
     collapseAttribution();
     if (!state.view) fitTo(fitTarget, {animate:false});
     // The place the reader tapped was only for opening; from here the map keeps its own position.
-    if (phone()) state.view = null;
     render();
     // The compact attribution control opens by default on small screens and covers the map; keep only its (i) button.
     map.once("idle", collapseAttribution);
     map.on("moveend", () => {
-      updateOpenHref();
       clearTimeout(moveTimer);
-      moveTimer = setTimeout(() => { if (inViewOnly()) { updateStatus(); if (!compact()) renderList(); } }, 150);
+      moveTimer = setTimeout(() => { if (state.inView) { updateStatus(); renderList(); } }, 150);
     });
     // Re-fit when the container changes size (rotation, layout change) as long as the user has not moved the map.
     if (window.ResizeObserver) {
@@ -1962,36 +1876,6 @@
     a.classList.remove("maplibregl-compact-show");
     a.removeAttribute("open");
   }
-  /* On a phone, Today starts with the drawn map: it shows the same countries, risk, straits and reports. The interactive
-     engine costs a phone about two seconds and 280 KB, so it starts when the reader taps the map or one of its buttons, or
-     pinches it (scrolling past it does neither), on the full map, and at once for a reader who chose the globe. */
-  let mapWanted = false;
-  const drawnMapServes = () => !mapWanted && phone() && !state.globe;
-  function wantMap(e) {
-    if (mapWanted || !compact() || e.type === "touchstart" && e.touches.length < 2) return;
-    // A country, strait or story on the drawn map is a link of its own.
-    if (e.type === "click" && (e.defaultPrevented || e.target.closest("a, summary, select, [data-watch-scope]"))) return;
-    mapWanted = true;
-    if (map || !isActive()) return;
-    // A counted circle opens the map at its place, where its reports separate.
-    const group = e.target.closest("[data-map-group]");
-    if (group) state.view = {center:group.dataset.mapGroup.split(",").map(Number), zoom:5.5};
-    enter();
-  }
-  // Turning the phone changes the size of a finger on the drawn map. Its height alone changes with the address bar.
-  let drawnWidth = innerWidth, turnTimer;
-  addEventListener("resize", () => {
-    if (innerWidth === drawnWidth) return;
-    drawnWidth = innerWidth;
-    clearTimeout(turnTimer);
-    turnTimer = setTimeout(() => {
-      if (mapReady || !compact() || !isActive()) return;
-      if (!mapUnavailable) enter();
-      if (data.geo) fallbackMap();
-    }, 150);
-  });
-  view.addEventListener("click", wantMap);
-  view.addEventListener("touchstart", wantMap, {passive:true});
   function enter() {
     if (fullMapActive()) readHash();
     if (!refreshTimer) {
@@ -2003,56 +1887,26 @@
       if (state.view) { userMoved = true; map.jumpTo(state.view); }
       else if (!userMoved && mapReady) fitTo(fitTarget, {animate:false});
       render();
-    } else if (!initializingMap && !drawnMapServes()) {
+    } else if (!initializingMap) {
       initializingMap = initMap().catch(() => {
         map?.remove();
         map = null;
         mapReady = false;
         // Leaving the page while it loads also ends here, and is no failure: it loads on return.
         mapUnavailable = isActive();
-        // A reader who asked for the map on a phone can ask again; until then the drawn map shows the whole region.
-        if (mapUnavailable && mapWanted && compact()) { mapWanted = false; state.view = null; }
         $("mapCanvas").classList.remove("map-ready");
       }).finally(() => { initializingMap = null; if (isActive()) render(); });
       updateStatus();
-      if (phone()) fallbackMap();
     }
   }
-  function applyWatchFilter(recenter) {
-    const target = compactView();
-    state.window = watchWindow;
-    if (recenter) {
-      state.view = null; userMoved = false; fitTarget = target.bounds;
-      // On the first visit with the default scope, keep the layers the user chose last time.
-      const saved = !restoredLayers && watchScope === "all" ? savedLayers() : null;
-      restoredLayers = true;
-      if (saved) setLayers(saved, matchPreset(new Set(saved)), false);
-      else setLayers(presetIds(target.preset), target.preset, false);
-      if (mapReady) fitTo(fitTarget, {animate:false});
-    } else render();
-  }
   function route() {
-    const next = fullMapActive() ? $("fullMapMount") :
-      !$("overviewMapMount").closest(".view").hidden ? $("overviewMapMount") : null;
-    if (!next) {
+    if (!fullMapActive()) {
       clearInterval(refreshTimer);
       refreshTimer = null;
       popup?.remove();
       return;
     }
     injectControls();
-    if (view.parentElement !== next) {
-      next.append(view);
-      view.classList.remove("ml-open");
-      $("mapLayerToggle").setAttribute("aria-expanded","false");
-      popup?.remove();
-      listHtml = "";
-      state.view = null; userMoved = false;
-      if (compact()) applyWatchFilter(true);
-      else fitTarget = MENA_BOUNDS;
-    }
-    // Plain scrolling is only gated behind Ctrl on the compact card, where the page must stay scrollable.
-    try { map?.cooperativeGestures?.[compact() ? "enable" : "disable"](); } catch {}
     enter();
     if (returnToItem && fullMapActive()) {
       const saved = returnToItem;
@@ -2077,16 +1931,6 @@
     onMap(() => map.flyTo({center:pt, zoom, duration:durationFor(700)}), `/${state.window}/${state.preset || [...state.layers].join(".") || "none"}/${pt[1]},${pt[0]},${zoom}`);
   }
   window.menaMapSig = () => `${data.aircraft.length}|${state.layers.size}|${state.window}`;
-  // Today's brief highlights a development's geography on the compact map, without leaving the page.
-  window.menaMapFocus = (pt, zoom = 5) => {
-    if (!Array.isArray(pt) || !isActive()) return false;
-    if (mapReady) { map.flyTo({center:pt, zoom, duration:durationFor(700)}); return true; }
-    // Browsers without WebGL show the drawn fallback map, which follows state.view: centre it on the place.
-    if (!data.geo) return false;
-    state.view = {center:pt, zoom};
-    fallbackMap();
-    return true;
-  };
   window.menaMapCommands = () => [
     ...Object.entries(PRESET_LABELS).map(([k, label]) => ({g:"Map", t:`Map preset: ${label}`, s:`${presetIds(k).length} layers`,
       run:() => onMap(() => setLayers(presetIds(k), k), `/${state.window}/${k}`)})),
@@ -2141,16 +1985,11 @@
         if(toggle.getAttribute("aria-expanded")==="true")view.querySelector("[data-map-layer]")?.focus();
         else toggle.focus();
       }
-    } else if (k === "f" && compact()) { e.preventDefault(); location.hash = $("watchOpenMap").getAttribute("href").slice(1); }
+    }
   }, true);
 
   document.addEventListener("mena:view",route);
   document.addEventListener("mena:watchlist", e => applyWatch(e.detail));
   window.addEventListener("storage", e => { if (e.key === WATCH_KEY) applyWatch(); });
-  document.addEventListener("mena:watch-filter",event=>{
-    watchScope=event.detail.scope;
-    watchWindow=event.detail.window;
-    if (compact()) applyWatchFilter(event.detail.recenter);
-  });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && isActive()) refresh(); });
 })();

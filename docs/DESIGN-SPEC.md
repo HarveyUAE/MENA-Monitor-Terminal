@@ -78,6 +78,18 @@ Weights 400, 500, 600. Line heights 1.2 (headings), 1.35 (rows), 1.55 (reading).
 
 Compact is the default. On desktop it sets Today's theatres side by side, uses 24px market rows and drops a panel title that only repeats the selected tab. On the other tabs, long lists run in two columns, short panels are paired, and a market instrument takes one line (`compact-pages.css`). On phones, long sections start closed, long lists start short, and any link or menu that points inside one opens it (`phone-folds.js`). Standard and Reading keep the stacked, roomier layout. Compact removes space and repetition, never information: hidden headings stay available to screen readers.
 
+## Today
+
+Today answers one question in under a minute: what is the situation across the Gulf and its chokepoints? One headline, written by rule from published data, states the straits and the attacks. Below it: one map, a conflict score for nine countries, the scenarios, and the latest developments. Everything else sits in one closed section, "More on today", and a link to anything inside it opens it first. Nothing on the first screen repeats inside it.
+
+**Show little, hold much.** The first screen carries one number a country and one status a strait. Detail comes with pointing (a card with the facts and the latest news) and with selecting (the map moves in and the side column shows the whole picture). On a phone, tapping selects.
+
+**The map is a real place.** Terrain, sea depth and night lights come from satellite and elevation data (`scripts/map-pictures`), under thin lines. Colour is kept for risk, attacks and the state of the straits. Four lenses (Conflict, Shipping, Energy and cables, Military) show one subject at a time, each with its own key; a new layer joins a lens or replaces something, never the default view. Names that would overlap are left to the card. A mark on the map has a published position or a named town; an approximate route or area says so. A headline puts a town on the map only when it reports something hit or intercepted there. What lies beyond the top edge is named at the edge. The page holds the room for each part and shows a small copy of the map picture first (`map/region-*-s.webp`), so nothing moves while the data arrives; files used only in a card or a detail are fetched when the reader first points at something.
+
+**Conflict score.** Security and politics, seven parts to three, from the published country scores; the overall score, which also weighs the economy, currency, energy and credit, stays in the country's detail and on the Risk page. "The worst case most likely to reach it" is the bad outcome with the highest probability among the scenario sets that country is exposed to (`EXPOSED` in `situation-now.js`).
+
+**News** carries how far to trust it, its type and its seriousness. Live TV opens from a button on the map: nothing streams until it is pressed. Risk uses one five-step scale, `--lv1` to `--lv5`. A first visit shows no unread or alert counts. Motion is short, starts on a choice, and stops within five seconds. Files: `situation-now.js`, `situation-map.js`, `today-lead.css`.
+
 ## Accessibility
 
 - Text contrast 4.5:1, or 3:1 from 18px and for bold text.

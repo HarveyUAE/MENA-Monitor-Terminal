@@ -97,7 +97,7 @@ const kuwait = await pick(page, 'KW');
 check(/US/.test(kuwait) && !/UK/.test(kuwait), 'an unknown UK status is left out');
 await page.close();
 ({page, seen} = await open(data, ''));
-await page.waitForSelector('#g60List a');
+await page.waitForSelector('#gnChanges li > a');
 await page.waitForTimeout(800);
 check(!seen.asked, 'Today does not ask for it');
 await browser.close();

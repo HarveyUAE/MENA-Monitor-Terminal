@@ -44,6 +44,9 @@
     if(q.symbol==="TTF=F"&&!q.retained&&now>=q.at*1000&&now-q.at*1000<6*hour)return "";
     return freshness(futures(q),now);
   }
+  /* What a reader sees. An old quote is usually a closed market, not a fault, so it reads as the last price beside its date.
+     Rules and checks keep the plain status. */
+  const shownStatus=status=>status==="Stale"?"Last price":status;
   function futures(q){
     return {label:"Brent futures",unit:"USD/bbl",source:"Yahoo Finance",
       value:q?.price,observedAt:q?.at?new Date(q.at*1000).toISOString():"",
@@ -211,6 +214,8 @@
     if(!session(id,stamp)||stamp>now)return false;
     const v=venues[id];
     if(now-stamp>=day)return true;
+    // Past midnight at the exchange, the dated session is over whatever the clock reads.
+    if(new Intl.DateTimeFormat("en-CA",{timeZone:v.zone}).format(now)>new Date(stamp).toISOString().slice(0,10))return true;
     const clock=new Intl.DateTimeFormat("en-GB",{timeZone:v.zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
     return clock.format(now)>=v.close;
   }
@@ -245,5 +250,5 @@
     return {last,prev,base,archive:[...history.values()],validLevel};
   }
 
-  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,quoteStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
+  root.MenaObservations={creditEvidence,issuanceEvidence,equityEvidence,exactValue,validRule,contractLabel,quoteStatus,shownStatus,freshness,quote,futures,evaluate,hormuzTransit,dateStamp,horizons,periodNote,comparison,eventStudy,quoteTime,price};
 })(globalThis);

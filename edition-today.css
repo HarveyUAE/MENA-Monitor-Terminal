@@ -100,40 +100,21 @@ html.term #mainc [data-view="overview"] .quote-row {
 }
 #mainc [data-view="overview"] #regionalTape .num { font-variant-numeric: tabular-nums; }
 
-html.term #mainc #todayFirst > :is(#gulf60, .today-changes-lead, .today-map) {
+html.term #mainc #todayFirst > :is(.today-changes-lead) {
   color: var(--ed-today-ivory);
   background: var(--ed-today-panel);
   border: 1px solid var(--ed-today-line);
   border-radius: 8px;
 }
-html.term #mainc #todayFirst :is(#gulf60, .today-changes-lead) .today-section-head {
+html.term #mainc #todayFirst :is(.today-changes-lead) .today-section-head {
   background: color-mix(in srgb, var(--ed-today-panel) 91%, var(--ed-today-teal));
   border-block-end: 1px solid var(--ed-today-line);
   border-radius: 8px 8px 0 0;
 }
-#mainc #todayFirst :is(#g60Title, #todayChangesTitle) { color: var(--ed-today-gold); }
-#mainc #todayFirst #g60List .g60-dev:first-child {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--ed-today-teal) 10%, transparent), transparent 85%);
-  border-inline-start: 2px solid var(--ed-today-teal);
-}
-html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
-  color: var(--ed-today-ivory);
-  font-family: var(--ed-today-serif);
-}
+#mainc #todayFirst :is(#todayChangesTitle) { color: var(--ed-today-gold); }
 #mainc #todayFirst .chg-row { border-color: var(--ed-today-line); }
-#mainc #todayFirst :is(.chg-row, .g60-dev):hover {
+#mainc #todayFirst :is(.chg-row):hover {
   background-color: color-mix(in srgb, var(--ed-today-teal) 7%, transparent);
-}
-#mainc #todayFirst .today-map .watch-map { border-radius: 8px 8px 0 0; overflow: hidden; }
-#mainc #todayFirst .today-map-filter {
-  border-block-start: 1px solid var(--ed-today-line);
-  background: var(--ed-today-panel);
-}
-#mainc #todayFirst #todayMapKey { color: var(--ed-today-muted); }
-#mainc #todayFirst .watch-scopes [aria-pressed="true"] {
-  color: var(--ed-today-teal);
-  background: color-mix(in srgb, var(--ed-today-teal) 12%, var(--ed-today-panel));
-  border-color: var(--ed-today-teal);
 }
 
 /* Keep the opening three panels and the published risk strip within the desktop landing layout. */
@@ -166,7 +147,6 @@ html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
   #todayEditorial .risk-moves a {padding-block:4px}
 }
 @media (min-width:840px) {
-  html.term #mainc .today-head {flex-wrap:wrap}
   html.term[data-density="compact"] #mainc #todayEditorial {padding-block:8px;gap:6px}
   #todayEditorial::before {opacity:.55}
 }
@@ -181,11 +161,6 @@ html.term #mainc [data-view="overview"] {
   --radius: 8px;
   gap: var(--desk-gap);
 }
-html.term #mainc .today-head { margin: 0; padding: 0; gap: 4px 12px; }
-html.term #mainc .today-head h1 { font: 600 20px/1.2 var(--font-reading); }
-html.term #mainc .today-head #todayDate { color:var(--mute); font-size:14px; }
-html.term #mainc .today-head .today-cta { flex-wrap:wrap; }
-html.term #mainc .today-head .today-cta .btn { min-height:32px; }
 html.term #mainc [data-view="overview"] :is(.quote-row,.pulse-grid,#todayEditorial) { margin:0; }
 html.term #mainc #todayEditorial {
   scroll-margin-top: calc(var(--terminal-height, 48px) + 8px);
@@ -195,53 +170,25 @@ html.term #mainc #todayEditorial .today-editorial-grid li:first-child {
   font-size:clamp(20px,1.45vw,24px);
 }
 html.term #mainc #todayFirst > .card,
-html.term #mainc #todayFirst .today-map .watch-map,
 html.term #mainc .pulse-grid > .card { border-radius:var(--radius); }
 html.term #mainc #todayFirst :is(.today-section-head,.map-bar) {
   background:var(--panel2);
   border-bottom:1px solid var(--line);
 }
-html.term #mainc #todayFirst :is(#g60Title,#todayChangesTitle,.map-bar h2) {
+html.term #mainc #todayFirst :is(#todayChangesTitle,.map-bar h2) {
   font:600 16px/1.35 var(--font-reading);
   letter-spacing:-.015em;
   color:var(--ink);
 }
 html.term #mainc #todayFirst .panel-symbol { color:var(--data); }
-html.term #mainc #todayFirst #g60List { padding:0 12px; }
-html.term #mainc #todayFirst #g60List .g60-dev {
-  padding:8px 0; gap:4px; border-inline-start:0;
-}
-html.term #mainc #todayFirst .g60-k {
-  color:var(--data); min-height:24px; align-items:center;
-}
-html.term #mainc #todayFirst .g60-dev .g60-pin { top:5px; right:0; min-block-size:25px; }
-html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {
-  font:600 clamp(20px,1.35vw,20px)/1.2 var(--ed-serif); color:var(--ink);
-}
-#mainc #todayFirst .g60-head a::after { content:" ›"; color:var(--data); }
-#mainc #todayFirst .g60-risk { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
-#mainc #todayFirst .g60-risk:empty { display:none; }
-html.term #mainc #todayFirst .g60-dev .g60-theatre { min-height:20px; color:var(--mute); }
-html.term #mainc #todayFirst .g60-dev .event-severity {
-  color:var(--ed-gold); padding:0; border:0; background:none;
-}
 @media(min-width:1200px) {
   html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top) {
     grid-template-columns:minmax(310px,1fr) minmax(410px,1.48fr) minmax(320px,1fr);
     grid-template-rows:clamp(365px,42vh,465px);
   }
-  html.term[data-density="compact"]:not([data-focus]) #mainc #todayFirst:not(.tv-top):has(#mapKeyToggle[aria-expanded="true"]) {
-    grid-template-rows:minmax(510px,auto);
-  }
-  html.term[data-density="compact"] #mainc #todayFirst #gulf60 { overflow:hidden; }
-  html.term[data-density="compact"] #mainc #todayFirst #g60List { overflow:auto; }
   html.term #mainc #todayFirst .today-changes-lead { max-height:none; }
 }
 @media(max-width:839px) {
-  html.term #mainc .today-head { gap:2px; }
-  html.term #mainc .today-head .today-cta { gap:4px; }
-  html.term #mainc #todayFirst .g60-k { min-height:32px; }
-  html.term #mainc #todayFirst .g60-dev .g60-pin { min-block-size:32px; }
 }
 html.term #mainc #regionalTape #tsBrent:has(.ts-future) { padding-inline:8px; }
 
@@ -307,7 +254,6 @@ html.term #mainc .view[data-view=overview] > .today-utility {grid-template-colum
   html.term[data-density=compact] #mainc .pulse-grid .today-section-head {min-height:33px;padding-block:4px}
 }
 @media(max-width:839px){
-  html.term[data-density=compact] #mainc #todayFirst #g60List {max-height:370px;overflow-y:auto}
   html.term[data-density=compact] #mainc #todayFirst #todayChanges {max-height:255px;overflow-y:auto}
   html.term[data-density=compact] #mainc #todayStrip #tsLights {grid-template-columns:repeat(3,minmax(0,1fr))}
 }

@@ -20,7 +20,7 @@ try {
   await page.goto(new URL("#situation/sanctions/7d",base).href);
   await page.locator("#sitSanctionsWarning").filter({hasText:"OFAC"}).waitFor();
   await page.goto(new URL("#overview",base).href);
-  await page.locator("#todayFirst").waitFor();
+  await page.locator("#gulfNow").waitFor();
   assert.equal(await page.locator(".today-head").getByText(/Sanctions coverage|Sanctions feed/).count(),0);
   await page.goto(new URL("#method/freshness",base).href);
   const center = page.locator("#dataHealthCenter");

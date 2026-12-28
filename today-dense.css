@@ -68,10 +68,6 @@ html.term .today-rank p.today-rank-note, html.term #todayRankNote { margin: 0 0 
 html.term #todayFirst {gap:4px}
 html.term #todayFirst > .card {min-width:0; margin:0}
 html.term #todayFirst :is(.today-section-head,.ch) {min-height:32px;padding:4px 8px;gap:6px}
-html.term #todayFirst .today-map {scroll-margin-top:var(--terminal-height)}
-html.term #todayFirst .g60-dev {padding-block:4px;gap:4px}
-html.term #mainc #todayFirst .g60-dev .g60-head a.g60-t {font-size:14px;line-height:1.2}
-html.term #mainc #todayFirst .g60-dev:first-child .g60-head a.g60-t {font-size:16px}
 html.term #riskClock {padding:4px 8px;font-size:12px;min-block-size:24px;margin-bottom:4px}
 html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:none}
 #freightRates {padding:6px 8px;font:12px/1.35 var(--font-reading);color:var(--mute)}
@@ -93,13 +89,7 @@ html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:
 }
 #freightRates a {color:var(--data)}
 @media(min-width:840px){
-  html.term .today-head {min-height:32px;margin-bottom:4px}
   html.term #regionalTape button {padding-block:4px;gap:2px 6px}
-  html.term #todayFirst .today-map {--watch-map-height:220px}
-  html.term #todayFirst #gulf60 {min-height:0;contain:size}
-  html.term #todayFirst #g60List {flex:1;min-height:0;scrollbar-width:thin}
-  html.term #todayFirst .today-map-filter {padding:4px 8px;gap:4px}
-  html.term #todayFirst .map-key {font-size:11px;gap:2px 8px}
   html.term #todayFirst .today-changes-lead {display:flex;flex-direction:column;contain:size;overflow:hidden;min-height:180px}
   html.term #todayFirst .today-changes-lead #todayChanges {min-height:0!important;overflow:auto;flex:1}
   html.term #todayFirst .chg-row {padding-block:4px}
@@ -116,8 +106,6 @@ html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:
   html.term #todayFirst .today-changes-lead {grid-area:2/1}
   html.term #todayFirst .freight {grid-area:2/2}
   html.term #todayFirst .today-mkt {grid-area:2/3}
-  html.term #todayFirst #todayMapKey {font:400 11px/1.35 var(--font-reading)}
-  html.term #todayFirst .watch-scopes button {padding-inline:6px;font-size:12px}
 }
 @media(min-width:1200px){
   html.term #todayFirst.three-columns .today-changes-lead {grid-area:1/3}
@@ -128,9 +116,7 @@ html.term[data-focus] #todayFirst > :is(.freight,.today-mkt,.today-tv) {display:
 }
 @media(max-width:839px){
   html.term #todayFirst #todayChanges {max-height:300px;min-block-size:0!important;overflow:auto}
-  html.term #todayFirst #todayMapKey {font:400 11px/1.35 var(--font-reading)}
 }
-html.term #todayFirst #todayMapKey li {font:400 12px/1.35 var(--font-reading)}
 html.term #freightRates tbody th {text-transform:none;letter-spacing:0}
 
 /* A single ranked list, with the selection window above all three columns. */
@@ -168,41 +154,16 @@ html.term .terminal-mark i:last-child { height:13px }
 html.term .terminal-nav a[aria-current] { background:color-mix(in srgb,var(--data) 6%,transparent); font-weight:600 }
 html.term #mtabs .nav-alert-mark:not([hidden]) { font:500 11px/1.2 var(--font-data); padding:2px 4px; height:auto; min-width:16px; border-radius:4px; background:color-mix(in srgb,currentColor 10%,transparent); color:inherit }
 html.term .terminal-actions #openCmd { font-weight:500; background:var(--panel2) }
-html.term .today-head { margin-bottom:4px }
-html.term #mainc .today-head h1[tabindex="-1"]:focus { outline:none }
-html.term .today-head #columnMode { align-items:center; gap:4px }
-html.term .today-head :is(#columnMode,#toggleFocus)[aria-pressed=false] { color:var(--mute); background:transparent; border-color:transparent }
-html.term .today-head :is(#columnMode,#toggleFocus):hover { color:var(--ink); background:var(--panel2) }
-html.term .today-head .desk-clocks { border-inline-start:1px solid var(--line); padding-inline-start:12px }
-html.term .today-head .today-cta { gap:8px }
-html.term .today-head .today-cta .public-sources-link { font-size:14px; padding:4px }
-html.term .today-head .today-cta a[href="#brief"] { min-height:28px; padding:4px 12px }
 html.term #todayFirst { gap:6px; margin-bottom:6px }
 html.term #todayFirst :is(.today-section-head, .map-bar, .ch) { padding:4px 8px; background:var(--panel2); min-height:36px; align-items:center }
 html.term #todayFirst :is(.today-section-head, .map-bar, .ch) h2 { font:600 14px/1.35 var(--font-reading); letter-spacing:0 }
 html.term #todayFirst :is(.today-section-head, .map-bar, .ch) a.more { font:500 12px/1.35 var(--font-reading); color:var(--data); text-decoration:none; min-height:24px; display:inline-flex; align-items:center }
 html.term #todayFirst a.more:hover { text-decoration:underline }
 html.term #todayFirst .panel-symbol { width:15px; height:15px; color:var(--mute) }
-html.term #todayFirst #gulf60 { border-top:1px solid var(--line) }
-html.term #todayFirst #gulf60 .desk-caption { padding:4px 8px 0; font:400 12px/1.35 var(--font-reading) }
-html.term #todayFirst #g60List { padding-inline:8px }
-html.term #todayFirst .g60-dev { padding-block:6px; gap:4px 6px }
-html.term #todayFirst .g60-k { gap:2px 8px; color:var(--mute); text-transform:none; letter-spacing:normal }
-html.term #todayFirst .g60-k time { margin-inline-start:auto; font:400 11px/1.35 var(--font-reading); color:var(--mute) }
-html.term #todayFirst .g60-lv { width:18px; height:18px; inline-size:18px; block-size:18px }
-html.term #todayFirst .g60-pin { padding-inline:4px; min-width:34px; min-height:25px; border-radius:4px; color:var(--data) }
-html.term #todayFirst .g60-dev .briefing-link a { min-height:24px; display:inline-flex; align-items:center; line-height:1.35 }
-html.term #todayFirst .g60-dev .ev-chip { font:400 12px/1.35 var(--font-reading); color:var(--mute) }
-html.term #todayFirst .g60-dev .g60-m:empty { display:none }
 /* Compact map controls keep the visible legend tied to the map. */
-#mapKeyToggle {display:none}
-html.term #todayFirst #watchOpenMap { padding:4px 6px; min-height:27px; border:0; font:500 12px/1.35 var(--font-reading) }
 html.term #todayFirst #mapLayerToggle { font:500 12px/1.2 var(--font-reading); padding:4px 8px; min-height:36px; min-block-size:36px }
 html.term #todayFirst #mapLayerCount { color:var(--mute); font:500 11px var(--font-data) }
 html.term #todayFirst .map-bar { gap:6px }
-html.term #todayFirst #watchScopes button { font:500 12px/1.35 var(--font-reading); padding-inline:6px; min-height:28px }
-html.term #todayFirst #watchScopes button[aria-pressed=false] { border-color:transparent; color:var(--mute); background:none }
-html.term #todayFirst #watchScopes button:hover { color:var(--ink); background:var(--panel2) }
 html.term #todayFirst #watchBroadcastCard .tv-quick { display:flex; flex-wrap:nowrap; gap:4px; min-width:0 }
 html.term #todayFirst #watchBroadcastCard .tv-quick .btn { flex:auto; min-width:0; padding-inline:4px; font:500 12px/1.35 var(--font-reading); min-height:27px }
 html.term #todayFirst #watchBroadcastCard .tv-quick .btn[aria-pressed=false] { border-color:transparent; background:var(--panel2); color:var(--mute) }
@@ -231,8 +192,6 @@ html.term #todayStrip a.more { font:500 12px/1.35 var(--font-reading); color:var
 html.term #todayStrip .risk-head a:hover { text-decoration:underline }
 html.term #todayStrip #tsLights { padding:4px 8px; min-width:0 }
 @media(max-width:839px){
-  html.term #todayFirst #g60List { max-height:none; max-block-size:none; overflow:visible }
-  html.term #todayFirst .g60-pin { min-height:32px; padding-inline:8px }
   html.term #todayStrip #riskClock { order:4; flex-basis:100% }
   html.term #todayStrip .risk-head { gap:2px 8px }
 }
@@ -240,22 +199,13 @@ html.term #todayStrip #tsLights { padding:4px 8px; min-width:0 }
   html.term #todayFirst #mapStatus { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   html.term #todayFirst .map-bar { gap:4px; padding:4px 8px }
   html.term #todayFirst .map-bar h2 { font-size:14px }
-  html.term #todayFirst .map-bar #mapLayerToggle, html.term #todayFirst #watchOpenMap { min-height:32px }
-  html.term #todayFirst .today-map-filter { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px; padding:4px 8px }
-  html.term #todayFirst #mapKeyToggle { display:block; grid-area:1/2; border:0; background:transparent; color:var(--data); padding:2px; min-height:28px; font:500 12px/1.2 var(--font-reading) }
-  html.term #todayFirst #todayMapKey { grid-area:1/1; min-width:0; gap:4px 4px }
-  html.term #todayFirst #mapKeyToggle[aria-expanded=false]+#todayMapKey li:not(:first-child) { display:none }
-  html.term #todayFirst #todayMapKey li { font-size:11px }
-  html.term #todayFirst #watchScopes { display:flex; flex-wrap:wrap; gap:4px }
-  html.term #todayFirst #watchWindow { width:auto; min-height:32px; padding:2px 4px }
-  html.term #todayFirst #watchScopes button { min-height:32px; padding-inline:4px }
+  html.term #todayFirst .map-bar #mapLayerToggle { min-height:32px }
   html.term #todayFirst .chg-actions button { min-height:32px; min-width:32px }
   html.term #todayFirst #watchBroadcastCard .tv-quick { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
 @media(max-width:375px){
   html.term #todayFirst .freight .today-section-head h2 { font-size:14px }
   html.term #todayFirst .map-bar .panel-symbol {display:none}
-  html.term #todayFirst #watchScopes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 
 @media(min-width:1024px) and (max-width:1199px) {
@@ -328,15 +278,10 @@ html.term #todayStrip #tsLights > li {display:grid;padding:0;border:none;min-wid
   #todayMkt:has(#todayIdx .empty) {min-height:254px}
 }
 @media(max-width:599px){
-  #todayDate {display:none}
   #shortDate {display:inline}
-  html.term .today-head .today-cta {gap:4px}
-  html.term .today-head .today-cta :is(#openDives,a[href="#brief"]) {padding-inline:6px;font-size:12px}
 }
 /* Reserve the second line before the News change count and alerts arrive. */
 @media(max-width:599px){
-  html.term .today-head > div {flex-basis:100%;justify-content:space-between}
-  html.term .today-head .today-about {flex-basis:100%}
 }
 @media(max-width:375px){
   html.term #todayFirst #todayIdx :is(td,th) {padding-inline:4px}

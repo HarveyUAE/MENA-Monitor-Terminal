@@ -429,7 +429,7 @@
         const stamp = new Date(q.at*1000);
         if (!Number.isFinite(+stamp)) continue;
         const date = root.MenaObservations.quoteTime(+stamp);
-        const state = q.retained ? "Retained" : Date.now()-stamp>3600e3 ? "Stale" : "Delayed";
+        const state = q.retained ? "Retained" : Date.now()-stamp>3600e3 ? "Last price" : "Delayed";
         const inner = `<span>${esc(label)}</span><b>${sym === "GC" ? "$" + Math.round(q.price).toLocaleString("en-GB") : "$" + q.price.toFixed(2)}<span class="tape-unit">${esc(unit)}</span></b><small>${move ? `<span class="ts-move" data-move="${dir}">${esc(move)}</span> · ` : ""}${state} · ${date}</small>${spark}`;
         items.push(safeUrl(url) ? `<a class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} · ${state}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="hub-tape-link" data-hub-quote="${sym}" title="Yahoo Finance · ${sym}=F · ${date} · ${state}">${inner}</span>`);
       }

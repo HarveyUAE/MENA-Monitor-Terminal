@@ -256,7 +256,6 @@ table.t a{color:var(--ink);font-weight:600;text-decoration:none}table.t a:hover{
 @media(max-width:839px){.tvwall{grid-template-columns:1fr}}
 .snapban{margin:0 0 8px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--data) 45%,var(--line));background:color-mix(in srgb,var(--data) 10%,var(--panel));border-radius:8px;font-size:var(--fs-md,14px)}
 .relb{font:inherit;font-size:var(--fs-xs,11px);font-weight:600;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--data);cursor:pointer}
-.scm{margin-bottom:12px}.scmh{display:block;font-weight:var(--fw-bold,600);font-size:var(--fs-md,14px);color:var(--ink);text-decoration:none;margin-bottom:6px}.scmh:hover{color:var(--data)}
 .dchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .dchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-left:3px solid var(--sc);border-radius:8px;padding:4px 8px;font-size:var(--fs-sm,12px);background:var(--panel2)}
 .dchip .to{display:inline-flex;align-items:center;gap:4px;color:var(--mute)}.dchip .to::before{content:"→";margin-right:2px}.dchip .to i{width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -436,7 +435,7 @@ html.term .pill,html.term .grade,html.term .flag,html.term .convb{font-family:va
 :where([data-density="compact"]) .brow{padding:4px 12px;font-size:var(--fs-md,14px)}
 :where([data-density="compact"]) table.t th,:where([data-density="compact"]) table.t td{padding:6px 8px;font-size:var(--fs-md,14px)}
 @supports not (scrollbar-color:auto){html,.scroll,.heatwrap,.feed.tall,.drawer .db,.rail,.cmd ul{scrollbar-width:auto}html::-webkit-scrollbar,.scroll::-webkit-scrollbar,.heatwrap::-webkit-scrollbar,.feed.tall::-webkit-scrollbar,.drawer .db::-webkit-scrollbar,.rail::-webkit-scrollbar,.cmd ul::-webkit-scrollbar{width:10px;height:10px}html::-webkit-scrollbar-thumb,.scroll::-webkit-scrollbar-thumb,.heatwrap::-webkit-scrollbar-thumb,.feed.tall::-webkit-scrollbar-thumb,.drawer .db::-webkit-scrollbar-thumb,.rail::-webkit-scrollbar-thumb,.cmd ul::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:4px}html::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track,.heatwrap::-webkit-scrollbar-track,.feed.tall::-webkit-scrollbar-track,.drawer .db::-webkit-scrollbar-track,.rail::-webkit-scrollbar-track,.cmd ul::-webkit-scrollbar-track{background:var(--scrollbar-track)}}
-.ov-changes{margin-bottom:12px}.ov-change-items{margin:0;padding-inline-start:20px}.ov-change-items li+li{margin-top:4px}@media(max-width:839px),(any-pointer:coarse){#nPrimaryOnly{min-block-size:44px}}.ov-changes .pad>*+*{margin-top:8px}.ov-changes summary{cursor:pointer;color:var(--data);font-size:var(--fs-md,14px)}.scm .scenario-review{display:block;margin-top:8px;font-size:var(--fs-sm,12px)}
+.ov-changes{margin-bottom:12px}.ov-change-items{margin:0;padding-inline-start:20px}.ov-change-items li+li{margin-top:4px}@media(max-width:839px),(any-pointer:coarse){#nPrimaryOnly{min-block-size:44px}}.ov-changes .pad>*+*{margin-top:8px}.ov-changes summary{cursor:pointer;color:var(--data);font-size:var(--fs-md,14px)}
 .ovgrid{align-items:start}
 .grid.ovgrid [data-pid]{order:var(--panel-order)}
 @media(max-width:375px){.view[data-view="overview"] .acts .btn{padding-inline:8px;font-size:var(--fs-sm,12px)}}

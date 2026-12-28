@@ -388,6 +388,24 @@
     return selected.map(({event}) => event);
   }
 
+  /** Two headlines in nearly the same words; linked stories may differ a little more. */
+  function alike(a, b, linked = false) {
+    const x = headlineWords(a), y = headlineWords(b), shared = [...x].filter(word => y.has(word)).length, part = shared / Math.min(x.size, y.size);
+    return shared >= 4 && part >= .75 || linked && shared >= 3 && part >= .6;
+  }
+  /** The main developments on Today, without the shipping notices the map already counts. A repeat is dropped only when it is
+      plainly the same story: seeing one twice costs a line, and hiding a second attack would mislead. */
+  function mainRows(rows, limit) {
+    const kept = [], linked = (a, b) => (a.relatedEvents || []).includes(b.eventId) || (b.relatedEvents || []).includes(a.eventId);
+    const apart = (a, b) => { const x = incidentMarks(a.title).places, y = incidentMarks(b.title).places; return x.size && y.size && ![...x].some(place => y.has(place)); };
+    for (const row of rows) {
+      if (kept.length >= limit) break;
+      if (/^UKMTO #/.test(row.title || "") || kept.some(old => !apart(old, row) && !conflictingLeads(old, row) && (alike(old.title, row.title, linked(old, row)) || sameIncident(old, row)))) continue;
+      kept.push(row);
+    }
+    return kept;
+  }
+
   /* One row of the Today table is the compact story card (story-card.js) plus the timeline toggle and its detail. */
   function rowHtml(ev, w) {
     const open = ev.key === expandedKey;
@@ -582,7 +600,7 @@
     }, REFRESH_MS);
   }
 
-  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
+  window.MenaEvents = { render, rowsFrom, todayRows, currentDevelopment, balanceLeads, today: limit => todayRows(wire, limit), main: mainRows, alike, distinctRows, sameIncident, relatedGroups, gulfFirst, freshLead, coverageHref, leadReport, leadUrl,
     latest: () => events.slice(), inTheatre: id => inTheatre(id).slice(), ready: () => loaded || failed, failed: () => failed, version: 1 };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

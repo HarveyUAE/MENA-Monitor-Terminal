@@ -27,9 +27,14 @@ test("keeps severe, recent stories, each incident once, with a link into the sit
 });
 
 test("a material Gulf event leads, as on the page", () => {
-  const rows = pick([event("a", "Clashes in Khartoum", 1, { theatre: "sudan" }),
+  const rows = pick([event("a", "Clashes in Basra", 1, { theatre: "iraq" }),
     event("b", "Drones hit Ruwais refinery", 2, { theatre: "gulf", material: { gulf: true, kind: "gcc-security" } })]);
   assert.equal(rows[0].id, "b");
+});
+
+test("only the theatres Today lists are kept, and only the last day", () => {
+  assert.equal(pick([event("a", "Clashes in Khartoum", 1, { theatre: "sudan" }), event("b", "Drones hit Ruwais refinery", 2, { theatre: "gulf" }),
+    event("c", "Explosion reported in Isfahan", 25)]).map(row => row.id).join(), "b");
 });
 
 test("an empty wire gives an empty list, not an old one", () => {
@@ -73,8 +78,8 @@ test("lead balance requires a close, confirmed outcome and protects urgent first
 
 test("fallback reports use the supplied clock and respect individual exclusions", () => {
   const report = (title, hours, more={}) => ({title,url:"https://example.org/"+title,severity:5,
-    t:new Date(now-hours*hour).toISOString(), ...more});
-  const items = [report("Excluded",1,{digestEligible:false}),report("Future",-1),report("Old",36),report("Eligible",2)];
+    theatre:"iran", t:new Date(now-hours*hour).toISOString(), ...more});
+  const items = [report("Excluded",1,{digestEligible:false}),report("Future",-1),report("Old",25),report("Eligible",2)];
   assert.equal(topStories({items},site,now).rows.map(r=>r.title).join(), "Eligible");
 });
 
@@ -86,4 +91,14 @@ test("first paint and story cards retain the dispute even with several reporters
     assert.equal(row.caution, caution);
     assert.equal(site.MenaStoryCard.evidenceShort(evidence).text, caution + " · Closure");
   }
+});
+
+test("the main developments drop a plain repeat and never a second attack", () => {
+  const { MenaEvents: events } = modules(), now = new Date().toISOString();
+  const main = (...rows) => events.main(rows.map(([title, relatedEvents = []], i) => ({ title, relatedEvents, eventId: "e" + i, key: "k" + i, theatre: "redsea", first: now, last: now, severity: 4 })), 10).length;
+  assert.equal(main(["Saudi air defences intercept Houthi drones over Riyadh"], ["Saudi Arabia's air defences intercept Houthi drones over Riyadh"]), 1);
+  assert.equal(main(["Houthi drone strike hits power station in Jeddah"], ["Houthi drone strike hits power station in Riyadh"]), 2, "two cities");
+  assert.equal(main(["Seven killed in Saudi strike on Taiz, Yemen"], ["Seven killed in Saudi strike on Sanaa, Yemen"]), 2, "the same toll in two cities");
+  assert.equal(main(["Houthi drone downed near Riyadh as fighting intensifies"], ["Saudi air strikes target Houthis in Taiz", ["e0"]]), 2, "linked, but two events");
+  assert.equal(main(["UKMTO #300 · Attack · Gulf of Oman"], ["Tanker struck off Fujairah"]), 1, "the map counts the notices");
 });

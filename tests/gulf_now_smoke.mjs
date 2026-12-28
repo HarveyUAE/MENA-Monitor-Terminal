@@ -1,0 +1,156 @@
+// The first screen of Today: the situation in the Gulf. Its figures are recomputed here from the published files, so a wrong
+// count fails. Also: old and missing data, the four lenses, news on hover, close-ups, the keyboard, and untrusted text.
+// Usage: node tests/gulf_now_smoke.mjs [baseUrl] [outDir]
+import assert from "node:assert/strict";
+import {mkdirSync, readFileSync} from "node:fs";
+import {chromium} from "playwright";
+
+const base = new URL(process.argv[2] || "http://localhost:8765/");
+const OUT = (process.argv[3] || "tests/out") + "/";
+mkdirSync(OUT, {recursive: true});
+const fixture = name => JSON.parse(readFileSync(new URL("../data/" + name + ".json", import.meta.url)));
+const feed = fixture("feed"), desk = fixture("desk"), flows = fixture("portwatch"), oil = fixture("hormuz-exposure"), situation = fixture("situation");
+const col = (name, id) => desk.cols[name].find(row => row[0] === id)[1];
+const now = Date.parse(feed.lastSuccessfulCheck) + 15 * 60e3, DAY = 864e5;
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {});
+let passed = 0; const ok = (value, message) => { assert.ok(value, message); console.log("PASS " + message); passed++; };
+
+async function open({width = 1440, height = 900, touch = false, at = now, block = [], give = {}, hash = "", scheme = "dark"} = {}) {
+  const context = await browser.newContext({viewport: {width, height}, isMobile: touch, hasTouch: touch, reducedMotion: "reduce"});
+  await context.addInitScript(s => localStorage.setItem("color-scheme", s), scheme);
+  const page = await context.newPage(), errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.clock.setFixedTime(at);
+  await page.route(u => u.origin !== base.origin, r => r.abort());
+  for (const name of block) await page.route(u => u.pathname.endsWith(name), r => r.fulfill({status: 503, body: ""}));
+  for (const [name, body] of Object.entries(give)) await page.route(u => u.pathname.endsWith(name), r => r.fulfill({json: body}));
+  await page.goto(new URL("/" + hash, base).href);
+  await page.waitForFunction(() => window.MenaEvents?.ready() && !/^Reading/.test(document.getElementById("gnHead").textContent), null, {timeout: 20000});
+  await page.waitForTimeout(700);
+  return {page, errors, done: async what => { assert.deepEqual(errors, [], what + ": no script errors"); await context.close(); }};
+}
+
+/* ---------- the figures ---------- */
+const attack = /^UKMTO #(\d+) · Attack · (.+)$/;
+const week = new Map(feed.events.flatMap(e => { const m = attack.exec(e.title || ""), t = Date.parse(e.first); return m && now - t < 7 * DAY && t <= now ? [[m[1], m[2]]] : []; }));
+const places = new Set(situation.events.flatMap(e => attack.exec(e.title || "") && e.reports.some(r => Array.isArray(r.position)) ? [attack.exec(e.title)[1]] : []));
+const IDS = ["IR", "SA", "AE", "IQ", "KW", "QA", "BH", "OM", "YE"], cards = Object.fromEntries(col("scorecards", "latest").countries.map(c => [c.id, c]));
+{
+  const {page, done} = await open();
+  const head = await page.locator("#gnHead").innerText(), points = col("snapshot", "latest").chokepoints;
+  const fresh = id => now - Date.parse(points[id].assessedAt) < 36 * 36e5;
+  if (fresh("hormuz") && !/open|recovering/.test(points.hormuz.status)) ok(head.includes("Hormuz is " + points.hormuz.status), "the headline states the published status: " + head);
+  if (week.size) ok(head.includes(`${week.size} ship ${week.size === 1 ? "attack" : "attacks"} reported by UKMTO in seven days`), `it counts ${week.size} attacks, one per UKMTO notice`);
+  const marks = await page.locator("#gnMap .ship").evaluateAll(els => els.map(el => el.dataset.hover.slice(4)).sort());
+  assert.deepEqual(marks, [...week.keys()].filter(n => places.has(n)).sort()); ok(true, `only the ${marks.length} attacks with a published position are drawn`);
+  const bars = await page.locator("#gnDays button").evaluateAll(els => els.reduce((n, el) => n + +/: (\d+) ship/.exec(el.getAttribute("aria-label"))[1], 0));
+  ok(bars === week.size, "the seven days add up to the same count");
+  const shown = await page.locator("#gnStates li").evaluateAll(els => els.map(el => [el.querySelector("button").dataset.pick, el.querySelector("b").textContent]));
+  for (const [id, value] of shown) assert.equal(value, ((cards[id].security * 7 + cards[id].political * 3) / 10).toFixed(1), id);
+  ok(shown.length === IDS.length && shown.every(([, v], i) => !i || +v <= +shown[i - 1][1]), "conflict scores are seven parts security to three politics, highest first");
+  ok(/Assessed \d+ \w+/.test(await page.locator("#gnScale").innerText()), "and carry their date");
+  // Every development carries how far to trust it, its type and its age, and opens inside the site.
+  const rows = await page.locator("#gnChanges li").evaluateAll(els => els.map(el => ({tags: el.querySelectorAll(".gn-tag").length, time: el.querySelector("time")?.textContent, href: el.querySelector("a")?.getAttribute("href")})));
+  ok(rows.length && rows.every(r => r.tags >= 2 && /^\d+[mhd]$/.test(r.time) && r.href.startsWith("#")), `${rows.length} developments, each tagged and dated`);
+  ok(await page.evaluate(() => document.querySelector("#gnStates").getBoundingClientRect().bottom <= innerHeight + 1 && document.querySelector(".gn-news").getBoundingClientRect().bottom <= innerHeight + 1), "it all fits one laptop screen");
+
+  const own = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length, label = await page.locator('#gnMap .gt[data-pick="hormuz"]').innerText().catch(() => page.locator('#gnMap .gt[data-pick="hormuz"]').textContent());
+  ok(own ? label.includes(`${own} ${own === 1 ? "attack" : "attacks"} in 7 days`) : !/attack/.test(label), "the strait's label counts only the attacks in the strait: " + own);
+
+  /* ---------- hover and keyboard ---------- */
+  const tip = page.locator("#gnTip");
+  for (const id of ["SA", "KW", "OM"]) {
+    await page.locator(`#gnStates [data-pick="${id}"]`).hover();
+    ok(await tip.isVisible() && (await tip.locator("header b").innerText()) === (await page.locator(`#gnStates [data-pick="${id}"] span`).innerText()), id + ": pointing at a country names it at once");
+  }
+  const box = await page.locator("#gnMap").boundingBox(), at = await page.evaluate(() => { const r = document.querySelector('#gnMap .land[data-pick="YE"]').getBoundingClientRect(); for (let x = r.x; x < r.right; x += 6) for (let y = r.y; y < r.bottom; y += 6) if (document.elementFromPoint(x, y)?.closest("[data-hover]")?.dataset.hover === "YE") return [x, y]; });
+  await page.mouse.move(...at);
+  ok(/^Yemen/.test(await tip.innerText()) && await tip.evaluate((el, b) => { const r = el.getBoundingClientRect(); return r.left >= b.x && r.right <= b.x + b.width && r.top >= b.y; }, box), "so does the map, with the card inside it");
+  await page.keyboard.press("Escape"); ok(!await tip.isVisible(), "Escape puts the card away");
+  await page.mouse.move(5, 5);
+  await page.locator('#gnMap .gt[data-pick="hormuz"]').focus(); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
+  ok(await tip.isVisible() && /Hormuz/.test(await tip.innerText()), "a strait reached with the keyboard shows its card");
+  await page.keyboard.press("Enter"); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => document.activeElement.id === "gnPick") && /^Strait of Hormuz/.test(await page.locator("#gnDetail").innerText()), "Enter opens it and moves there");
+  const row = flows.rows.find(r => r.name === "Strait of Hormuz");
+  ok((await page.locator("#gnDetail").innerText()).includes(`${Math.round(row.current / row.usual * 100)}% of the ${row.usualYear} average: ${row.current} ships`), "its traffic matches the published count");
+  ok(await page.locator("#gnMap .marks.is-near").count() === 1, "and the map moves in");
+  const inStrait = [...week.values()].filter(where => /Strait of Hormuz/.test(where)).length;
+  ok(!inStrait || new RegExp(`${inStrait} in the strait`, "i").test(await page.locator("#gnDetail").innerText()), "the detail says how many attacks were in the strait itself: " + inStrait);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => document.activeElement.dataset.pick === "hormuz" && document.activeElement.classList.contains("gt")), "Escape goes back to the strait on the map");
+  // A country: the worst case most likely to reach it, its news, both scores.
+  await page.locator('#gnStates [data-pick="KW"]').click(); await page.waitForTimeout(300);
+  const kuwait = await page.locator("#gnDetail").innerText(), worst = col("scenarios", "iran").cases.filter(c => /r[45]/.test(c.color)).sort((a, b) => b.prob - a.prob)[0];
+  ok(kuwait.includes(worst.name) && kuwait.includes(worst.prob + "%"), "Kuwait shows the worst case most likely to reach it, with its published probability");
+  ok(kuwait.includes(oil.countries.find(c => c.id === "KW").total.toFixed(1) + " million barrels") && /Overall country risk: \d/.test(kuwait), "why it reaches Kuwait, and the overall risk score");
+  await page.evaluate(() => document.querySelector("#gnDetail .gn-body").scrollTop = 60); await page.evaluate(() => { document.querySelector("#gnDetail").dataset.h = ""; window.MenaGulfNow.render(); });
+  ok(await page.evaluate(() => document.querySelector("#gnDetail").getClientRects().length && document.querySelector("#gnDetail .gn-body").scrollTop === 60 && document.activeElement.id === "gnPick"), "a refresh leaves the country open where the reader was");
+  ok(await page.locator('#gnDetail a[href="#scorecards/KW"]').count() === 1, "and leads to its full profile");
+  ok(/At each review: (?:\d+\.\d on \d+ \w+(?:, )?)+\./.test(kuwait) && kuwait.includes(await page.locator('#gnStates [data-pick="KW"] b').innerText() + " on "), "its score at each review is listed with its date");
+  await page.evaluate(() => { location.hash = "#wires"; }); await page.waitForTimeout(500); await page.evaluate(() => { location.hash = "#overview"; }); await page.waitForTimeout(700);
+  ok(await page.locator("#gnMap .marks.is-near").count() === 0 && await page.locator("#gnBack").isHidden() && await page.locator("#gnDetail").isHidden(), "coming back to Today shows the region again");
+
+  /* ---------- lenses ---------- */
+  for (const [lens, mark] of [["shipping", '.site[data-hover^="port"]'], ["energy", ".ln-cable"], ["military", '.site[data-hover^="ba"]'], ["conflict", ".rim"]]) {
+    await page.locator(`[data-maplens="${lens}"]`).click(); await page.locator("#gnMap " + mark).first().waitFor({state: "attached"});
+    ok(await page.locator("#gnMap " + mark).count() > 3 && await page.locator(`[data-maplens="${lens}"]`).getAttribute("aria-pressed") === "true" && await page.locator("#gnKey b").count() >= 3, lens + ": shows its own marks and key");
+    const clash = await page.evaluate(() => { const r = [...document.querySelectorAll("#gnMap :is(.cn, .pl, .pm)")].map(t => t.getBoundingClientRect()); return r.some((a, i) => r.some((b, j) => j > i && a.left + 2 < b.right && b.left + 2 < a.right && a.top + 4 < b.bottom && b.top + 4 < a.bottom)); });
+    ok(!clash, lens + ": no two names overlap");
+    await page.screenshot({path: OUT + "gulf-" + lens + ".png"});
+  }
+  await page.locator('[data-maplens="shipping"]').click(); await page.locator('#gnMap [data-hover="portJebel Ali"] .hold').hover({force: true});
+  const jebel = flows.ports.rows.find(r => r.name === "Jebel Ali");
+  ok((await tip.innerText()).includes(`${jebel.current} ships in the week`) && (await tip.innerText()).includes(String(jebel.usual)), "a port's card gives its count and its usual");
+  await done("wide screen");
+}
+/* ---------- a link to a strait, a phone, light colours ---------- */
+{
+  const {page, done} = await open({hash: "#overview/redsea"});
+  ok(/^Bab el-Mandeb/.test(await page.locator("#gnDetail").innerText()), "#overview/redsea opens Bab el-Mandeb"); await done("link");
+  const news = await open({hash: "#wires"}); await news.page.evaluate(() => { location.hash = "#overview"; });
+  ok(await news.page.locator("#gnMap .marks").waitFor({timeout: 3000}).then(() => true, () => false), "Today opened from another page draws its map"); await news.done("from News");
+  for (const scheme of ["dark", "light"]) {
+    const phone = await open({width: 390, height: 844, touch: true, scheme});
+    ok(await phone.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), scheme + " phone: no sideways scroll");
+    ok(await phone.page.locator("#gnMap image").first().getAttribute("href") === `map/region-${scheme}-s.webp`, scheme + " phone: the map matches the colours");
+    await phone.page.locator('#gnMap .gt[data-pick="hormuz"] .tag').tap(); await phone.page.waitForTimeout(400);
+    ok(await phone.page.evaluate(() => document.querySelector("#gnMap").getBoundingClientRect().top < innerHeight / 2 && document.querySelector("#gnDetail").getBoundingClientRect().top < innerHeight), scheme + " phone: a tap opens the strait with the map still in view");
+    await phone.page.locator("#gnBack").tap(); await phone.page.waitForTimeout(700);
+    await phone.page.evaluate(() => { const el = document.querySelector('#gnMap .land[data-pick="SA"]'), b = el.getBoundingClientRect(); el.dispatchEvent(new MouseEvent("click", {bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2})); }); await phone.page.waitForTimeout(700);
+    await phone.page.locator("#gnBack").tap(); await phone.page.waitForTimeout(900);
+    ok(await phone.page.evaluate(() => { const r = document.querySelector("#gnMap").getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }), scheme + " phone: going back to the region keeps the map in view");
+    await phone.page.screenshot({path: OUT + `gulf-phone-${scheme}.png`}); await phone.done(scheme + " phone");
+  }
+}
+/* ---------- which headlines put a mark on land ---------- */
+{
+  const {page, done} = await open();
+  const at = titles => page.evaluate(all => all.map(t => window.MenaGulfNow.strikeAt(t, window.MENA_MAP_DATA.places)?.[0] || ""), titles);
+  assert.deepEqual(await at(["Missile strikes Riyadh suburb overnight", "Drones hit Jeddah power station", "Air strikes on Sanaa kill four", "Explosions heard in Erbil"]), ["Riyadh", "Jeddah", "Sanaa", "Erbil"]);
+  assert.deepEqual(await at(["Tanker hit by drone off Fujairah", "Doha condemns attack on shipping", "Dubai drone show lights up the bay", "Riyadh warns of new strikes", "Oil laden ship attacked in Red Sea", "UKMTO #200 · Attack · Gulf of Aden"]), ["", "", "", "", "", ""]);
+  ok(true, "only a strike or interception at a named town marks the map"); await done("strikes");
+}
+/* ---------- old, missing and hostile data ---------- */
+{
+  let {page, done} = await open({at: now + 3 * DAY});
+  ok(/No current assessment/.test(await page.locator("#gnHead").innerText()) && !/Restricted|Closed/.test(await page.locator("#gnMap").textContent()), "three days later no strait status is shown as current"); await done("old data");
+  ({page, done} = await open({give: {"/data/feed.json": {...feed, lastSuccessfulCheck: new Date(now - 9 * 36e5).toISOString()}}}));
+  ok(!/ship attack/.test(await page.locator("#gnHead").innerText()) && !await page.locator("#gnDays button").count() && !/0 attacks|0 ship/.test(await page.locator("#gulfNow").innerText()), "a feed that stopped nine hours ago gives no count of attacks"); await done("stopped feed");
+  ({page, done} = await open({block: ["/data/desk.json", "/data/ai-brief.json"]}));
+  ok(/could not be loaded/.test(await page.locator("#gnNext").innerText()) && !/No scenario/.test(await page.locator("#gnNext").innerText()), "a failed file is not reported as having no scenarios"); await done("no desk file");
+  ({page, done} = await open({block: ["/map/shapes.json"]}));
+  ok(await page.locator("#gnStates li").count() === 9 && await page.locator("#gnChanges li").count() > 0, "without the map the scores and news still show"); ok(/could not be loaded/.test(await page.locator("#gnMap").innerText()), "and the map says it could not be loaded"); await done("no map");
+  for (const name of ["portwatch", "commodities", "hormuz-exposure", "bypass-routes", "country-week", "situation", "layers/gps", "travel-advice"]) {
+    ({page, done} = await open({block: [`/data/${name}.json`]}));
+    await page.locator('#gnStates [data-pick="SA"]').click(); await page.waitForTimeout(200); await page.locator('#gnMap .gt[data-pick="hormuz"]').first().click({force: true}).catch(() => {});
+    ok(!/undefined|NaN|null/.test(await page.locator("#gulfNow").innerText()), `without ${name}.json nothing breaks`); await done(name);
+  }
+  const bad = '<img src=x onerror="window.hit=1">', hostile = structuredClone(feed);
+  for (const e of hostile.events) { e.title = attack.test(e.title) ? e.title + bad : bad + e.title; e.tag = e.tag === "Conflict" ? "Conflict" : bad; e.sources = [bad]; if (e.evidence) e.evidence.label = '"' + bad; }
+  ({page, done} = await open({give: {"/data/feed.json": hostile}}));
+  await page.locator('#gnStates [data-pick="SA"]').hover(); await page.locator('#gnStates [data-pick="SA"]').click(); await page.waitForTimeout(300);
+  ok(!await page.evaluate(() => window.hit) && !await page.locator('#gulfNow img[src="x"]').count(), "markup in a headline is shown as text"); await done("hostile text");
+}
+await browser.close();
+console.log(`Gulf situation passed ${passed} checks`);

@@ -42,7 +42,7 @@ html.term #mainc .workspace-head {
   background:transparent; padding-block:8px 8px;gap:8px 16px;
   border-bottom:1px solid var(--line);margin-bottom:12px;
 }
-html.term #mainc :is(.workspace-head,.today-head) h1 {
+html.term #mainc :is(.workspace-head) h1 {
   font:600 24px/1.2 var(--ed-serif);
   letter-spacing:-.035em;color:var(--ink);
 }
@@ -74,13 +74,11 @@ html.term #mainc :is([data-view="method"],[data-view="following"],[data-view="al
   padding:12px 16px;line-height:1.55;
 }
 html.term #mainc :is([data-view="method"],[data-view="event"],[data-view="review"]) .pad {padding:16px;line-height:1.55}
-html.term #mainc .today-head #todayDate {font-size:14px;color:var(--ed-gold);font-weight:500}
 @media(min-width:1200px){
   html.term {--terminal-height:60px}
   html.term .terminal-bar {padding-inline:20px;gap:24px}
   html.term #mtabs a {padding:8px 12px;min-height:40px}
   html.term .main>.inner {padding-inline:20px}
-  html.term #mainc .today-head {margin-block:6px 8px}
 }
 @media(max-width:1199px){.ed-icon{display:none}}
 @media(max-width:839px){
@@ -90,8 +88,6 @@ html.term #mainc .today-head #todayDate {font-size:14px;color:var(--ed-gold);fon
   html.term #mainc .workspace-title p {font-size:14px}
   html.term #mainc :is(.workspace-subnav,.section-nav) a {padding:8px 8px}
   html.term #mainc .card>.ch {padding:8px 8px}
-  html.term #mainc .today-head h1 {font-size:20px}
-  html.term #mainc .today-head {flex-wrap:wrap}
 }
 html.term #countryMatrix table.t th {background:var(--panel2);color:var(--mute);padding-block:12px}
 html.term #countryMatrix table.t td {padding-block:8px;font-variant-numeric:tabular-nums}

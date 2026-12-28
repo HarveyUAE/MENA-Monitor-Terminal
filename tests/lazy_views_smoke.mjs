@@ -34,11 +34,13 @@ const PAGES = [
 ];
 const browser = await chromium.launch();
 const page = await browser.newPage({viewport: {width: 1280, height: 900}});
+// A returning reader: a first visit shows no unread counts.
+await page.addInitScript(() => { localStorage.menaLastVisit ??= JSON.stringify(Date.now() - 12 * 3600e3); });
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 await page.route(u => u.origin !== base.origin, r => r.abort());
 await page.goto(base.href);
-await page.waitForSelector('#g60List a');
+await page.waitForSelector('#gnChanges li > a');
 await page.waitForSelector('#mtabs [data-nav-badge="news"]:not([hidden])', {timeout: 15000})
   .then(() => check(true, 'News is marked as holding unread stories although its list is not drawn'), () => check(false, 'News is marked as holding unread stories although its list is not drawn'));
 await page.waitForTimeout(1500);
@@ -54,7 +56,7 @@ for (const [view, hash, sel, least] of PAGES) {
 }
 // Data that changes while a page is hidden.
 await page.evaluate(() => { location.hash = '#overview'; });
-await page.waitForSelector('#g60List a');
+await page.waitForSelector('#gnChanges li > a');
 const other = await page.evaluate(() => {
   const row = [...document.querySelectorAll('#rankMini [data-c]')].at(-1);
   row.click();
@@ -74,7 +76,7 @@ const open = async (setup = async () => {}) => {
   return p;
 };
 const palette = await open();
-await palette.waitForSelector('#g60List a');
+await palette.waitForSelector('#gnChanges li > a');
 await palette.keyboard.press('Control+k');
 await palette.keyboard.type('three theatres at level');
 await palette.waitForTimeout(300);

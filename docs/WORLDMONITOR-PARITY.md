@@ -17,7 +17,7 @@ different product (worldwide versus MENA) and is covered under "Not adopted".
 | Footer news-coverage status | Footer line: coverage state, feeds usable, stories | Added |
 | Mobile bottom tab bar | Today, Map, Search, Alerts, More (phones only) | Added |
 | Workspace tabs ("Main +") | Saved views: name and keep up to eight pages, map views or countries in the Views dialog (stored in the browser, no account) | Added |
-| Focus mode | **Focus** button: Today shows only the map and the Gulf in 60 seconds; Esc exits; remembered | Added |
+| Focus mode | Removed: Today itself now opens on one lead and one large map | Not needed |
 | Rearrangeable panels | Arrange panels: reorder, resize, add, remove, drag; now reachable from **Views** | Already had, surfaced |
 | Shareable URL state | Map view, window and preset are in the URL hash | Already had |
 | AI world brief with citations | "The Gulf in 60 seconds" and the daily brief, with sources | Already had |

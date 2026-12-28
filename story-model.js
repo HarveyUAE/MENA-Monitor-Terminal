@@ -181,14 +181,7 @@
       const html=storyListHtml(list,"",c=>`<span class="sc-links">${window.MenaStoryLinks.for(c.ranked).scenarios.filter(x=>x.set===set&&validScenChip(c,x)).slice(0,2).map(x=>E.chipLink(x.href,x.indicator||"Scenario",x.direction==="lower"?"Would lower this indicator":"Would raise this indicator")).join("")}</span>`);
       const box=E.$("scNewsList");if(box.innerHTML!==html)box.innerHTML=html;
     }
-    function renderTodayLinks(scopeArg){
-      const WATCH_FEED={hormuz:{theatre:"hormuz"},redsea:{theatre:"redsea"},sanctions:{topic:"Sanctions"},levant:{theatre:"levant"}};
-      const scope=typeof scopeArg==="string"?scopeArg:document.querySelector("[data-watch-scope][aria-pressed='true']")?.dataset.watchScope||"all";
-      for(const a of document.querySelectorAll("[data-watch-wire-link]")){
-        a.href=window.MenaStoryLinks.feedHref(WATCH_FEED[scope]||{});
-        const name=scope==="all"||!WATCH_FEED[scope]?"":MenaTaxonomy.scopeLabel(scope,scope);
-        a.textContent=name?`All ${name} stories`:"Full wire";
-      }
+    function renderTodayLinks(){
       const country=E.$("countryNewsAll");
       if(country){country.href=E.ovCtry!=="all"&&E.CNAME[E.ovCtry]?window.MenaStoryLinks.feedHref({country:E.ovCtry}):"#wires";country.textContent=E.ovCtry!=="all"&&E.CNAME[E.ovCtry]?`All ${E.CNAME[E.ovCtry]} stories →`:"Full wire →"}
     }

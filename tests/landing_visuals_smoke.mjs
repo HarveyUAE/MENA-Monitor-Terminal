@@ -1,7 +1,7 @@
 // Landing visuals smoke: risk-level strip (published levels only), market tiles, scenario bars, map key, polish items, P2 charts.
 // Usage: SERVE_ROOT=<repo> node tests/landing_visuals_smoke.mjs [baseUrl] [outDir]   (page routes, no http server needed)
 // Exit code = number of failed checks.
-import {openPanel, openMenu} from './lib/today_panels.mjs';
+import {openPanel, openRest} from './lib/today_panels.mjs';
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,9 +36,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
     await page.locator('#todayLead h3 a').first().waitFor({ state: 'attached' });
     await openPanel(page, 'indicators');
-    check(await page.locator('#gulf60 a[href="#wires?triage=all"]').isVisible(), name + ' direct News entry');
+    check(await page.locator('#gulfNow a[href^="#wires"]').isVisible(), name + ' direct News entry');
     check(await page.locator('#todayPulse, #tsChange').count() === 0, name + ' single risk summary and change feed');
-    check(await page.locator('#todayMapKey').evaluateAll(els => els.length === 1 && els.every(el => el.scrollWidth <= el.clientWidth + 1)), name + ' map key fits');
+    check(await page.locator('#gnKey').evaluate(el => el.scrollWidth <= el.clientWidth + 1), name + ' map key fits');
     if (mobile) {
       const tape = page.locator('#regionalTape');
       await page.click('#nextQuotes');
@@ -46,21 +46,20 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
       check(await tape.evaluate(el => el.scrollWidth > el.clientWidth), 'Mobile market control advances the tape');
     }
     // polish: intro, trust, no shift of order
-    check(await page.locator('.today-about').count() === 1 && /Risk levels, scenarios and markets for the Gulf and wider MENA\./.test(await page.locator('.today-about').textContent()), `${name}: site description present in markup`);
-    if (!mobile) check(await page.locator('.today-about a[href="#brief"]').isVisible(), `${name}: call to action visible`);
     const foot = (await page.locator('footer.terminal-foot').textContent()).replace(/\s+/g, ' ').trim();
     check(await page.locator('#todayTrust').count() === 0 && /^For information only\. Public sources; not investment advice or credit ratings\./.test(foot), `${name}: no trust line; footnote carries the disclaimer (${foot})`);
     // 3. markets: the indicator tiles that repeated the strip at the top of Today are gone; Markets keeps them.
-    check(await page.locator('#todayDesk').isHidden() && await page.locator('#todayScen').isVisible() && await page.locator('#todayRisk').isVisible(), `${name}: scenarios and risk sit on Today, with no "More panels" drawer`);
+    check(await page.locator('#todayDesk').isHidden() && await page.locator('#gnNext').isVisible() && await page.locator('#todayRisk').isVisible(), `${name}: scenarios and risk sit on Today, with no "More panels" drawer`);
     // 4. scenarios
-    await page.locator('#scMini tbody tr').first().waitFor();
-    const scenarios = () => page.evaluate(() => [...document.querySelectorAll('#scMini tbody tr')].map(r => ({ name: r.querySelector('th').textContent.trim(), pct: r.querySelector('.sc-prob').textContent, word: r.querySelector('.wep').textContent.trim(), why: r.querySelector('p').textContent })));
-    const S = await scenarios();
-    check(S.length >= 3 && S.every(r => /^\d+%$/.test(r.pct) && /chance|likely|certain/i.test(r.word) && r.name && r.why), `${name}: each scenario shows its probability, the word for it and a takeaway (${S.map(r => r.pct)})`);
+    await page.locator('#gnNext .gn-out li').first().waitFor();
+    const scenarios = () => page.evaluate(() => [...document.querySelectorAll('#gnNext .gn-out li')].map(r => ({ name: r.querySelector('span').textContent.trim(), pct: r.querySelector('b').textContent, move: r.querySelector('small').textContent })));
+    const S = await scenarios(), shown = desk.cols.scenarios.find(r => r[0] === 'iran')[1].cases;
+    check(S.length >= 3 && S.every((r, i) => r.pct === shown[i].prob + '%' && r.name === shown[i].name && /^(|[▲▼] \d+)$/.test(r.move)), `${name}: each scenario shows its published probability and last move (${S.map(r => r.pct)})`);
     check(S.reduce((sum, r) => sum + parseFloat(r.pct), 0) === 100, `${name}: the shown scenarios add up to 100%`);
-    await page.locator('#scMini [data-sc-mini][aria-pressed="false"]').click();
+    check(/likelier if/.test(await page.locator('#gnNext').innerText()) && /Automated estimates/.test(await page.locator('#gnNext').innerText()), `${name}: what would raise the worst case, and that the estimates are automated`);
+    await page.locator('#gnNext [data-set="redsea"]').click();
     const S2 = await scenarios();
-    check(S2.length >= 3 && S2[0].name !== S[0].name && await page.evaluate(() => document.activeElement.dataset.scMini && document.activeElement.getAttribute('aria-pressed') === 'true'), `${name}: the second scenario set opens in place and keeps focus`);
+    check(S2.length >= 3 && S2[0].name !== S[0].name && await page.evaluate(() => document.activeElement.dataset.set === 'redsea' && document.activeElement.getAttribute('aria-pressed') === 'true'), `${name}: the second scenario set opens in place and keeps focus`);
     // The movement indicator fires only when a case changes band, never for a 1 or 2 point drift.
     const BM = await page.evaluate(() => {
       const d = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), b = window.MenaScenarioBands;
@@ -78,14 +77,6 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const rates = JSON.parse(fs.readFileSync(path.join(ROOT,"data/shipping.json"),"utf8")).rates;
     const moves = await page.locator("#freightRates tbody td:last-child").allTextContents();
     check(moves.length===rates.length && moves.every((v,i)=>parseFloat(v)===rates[i].changePct),name+": freight moves match the published baseline");
-    if (!mobile) check(await page.evaluate(()=>Math.abs(document.querySelector(".today-changes-lead").offsetTop-document.querySelector("#gulf60").offsetTop)<5),"What changed and Gulf briefing share the first row");
-    // map key + frame (collapsed by default behind #mapKeyToggle to save space above the fold)
-    check(await page.locator('#mapKeyToggle').getAttribute('aria-expanded') === 'false' && await page.locator('#todayMapKey').isHidden(), `${name}: map key starts collapsed behind toggle`);
-    await openMenu(page, 'mapMenu');
-    await page.locator('#mapKeyToggle').click();
-    const key = await page.locator('#todayMapKey li').allTextContents();
-    check(key.length >= 6 && await page.locator('#todayMapKey').isVisible(), `${name}: map key opens with ${key.length} entries`);
-    await page.locator('#mapKeyToggle').click();
     // calendar: ongoing shows Now, never a past date
     const tn = await page.locator('#todayNext .tn-list time').allTextContents();
     check(tn.length > 0 && !tn.some(t => /^5 Dec$/.test(t.trim())), `${name}: Next 14 days shows no past start dates (${tn.join(', ')})`);
@@ -127,6 +118,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     check(B.rows >= 8 && /Brent/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent line (${B.rows} rows)`);
     // Order: the brief beside the map and What changed/OSINT, then Deep Dives Studio, then more developments
     await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await openRest(page);
     await page.locator('#tsLights button[data-dive]').first().waitFor();
     await page.waitForFunction(() => /\$\d/.test(document.getElementById('tsBrent')?.textContent || '') && /\d/.test(document.querySelector('#tsLights b')?.textContent || ''));
     const brentSeries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/commodities.json'), 'utf8')).series.find(x => x.id === 'brent');
@@ -139,10 +131,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const ST = await page.evaluate(() => {
       const top = sel => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
       return {
-        order: [top('#gulf60'), top('.today-changes-lead'), top('#todayStrip')],
-        mapBeside: Math.abs(top('#gulf60') - top('.today-map')) < 40 || innerWidth < 900,
-        changesBeside: innerWidth >= 1100 && Math.abs(top('#gulf60') - top('.today-changes-lead')) < 40,
-        brentLine: document.getElementById('glanceBrent').textContent, brentInView: top('#glanceBrent') < innerHeight,
+        order: [top('#gulfNow'), top('.today-changes-lead'), top('#todayStrip')],
+        mapBeside: Math.abs(top('.gn-map') - top('.gn-home')) < 40 || innerWidth < 1200,
+        brentLine: document.getElementById('glanceBrent').textContent,
         changeTitleW: document.querySelector('.today-changes-lead .chg-title')?.getBoundingClientRect().width ?? Infinity,
         heads: [document.getElementById('todayChangesTitle').textContent, document.getElementById('todayLeadTitle').textContent],
         lights: [...document.querySelectorAll('#tsLights button[data-dive]')].map(a => ({ id: a.dataset.dive, text: (a.getAttribute('aria-label') || a.textContent).replace(/\s+/g, ' ').trim() })),
@@ -153,15 +144,9 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
         em: document.querySelector('#todayStrip').textContent.includes('\u2014'),
       };
     });
-    check((ST.changesBeside || ST.order[0] < ST.order[1]) && ST.order[1] < ST.order[2] && ST.mapBeside && (name !== 'desktop' || ST.changesBeside), `${name}: brief beside the map${name === 'desktop' ? ' and What changed' : ', then What changed'}, then Deep Dives Studio, then more developments`);
-    if (!mobile) {
-      await openMenu(page, "mapMenu");
-      await page.locator("#columnMode").click();
-      check(await page.evaluate(() => Math.abs(document.querySelector("#watchBroadcastCard").getBoundingClientRect().top - document.querySelector("#gulf60").getBoundingClientRect().top) < 40), "TV toggle swaps Live TV into row 1");
-      await page.locator("#columnMode").click();
-    }
+    check(ST.order[0] < ST.order[1] && ST.order[1] < ST.order[2] && ST.mapBeside, `${name}: the situation, then What changed, then the theatre levels`);
     // Panel order on Today is checked in tests/today_layout_smoke.mjs.
-    check(ST.brentInView && ST.brentLine.includes(obsValue.toFixed(2)), `${name}: Brent is on the first screen (${ST.brentLine})`);
+    check(ST.brentLine.includes(obsValue.toFixed(2)), `${name}: Brent is among the key measures (${ST.brentLine})`);
     check(ST.changeTitleW > 160, `${name}: What changed titles have room to read (${Math.round(ST.changeTitleW)}px)`);
     check(ST.heads.join('|') === 'What changed|Regional roundup', `${name}: headings (${ST.heads})`);
     const strip = ['gulf', 'hormuz', 'iran', 'redsea', 'iraq', 'levant'];

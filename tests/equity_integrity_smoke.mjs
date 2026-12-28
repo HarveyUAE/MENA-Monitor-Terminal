@@ -1,3 +1,4 @@
+import {openRest} from "./lib/today_panels.mjs";
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -48,6 +49,7 @@ try{
   await page.goto(base.href,{waitUntil:"domcontentloaded"});
   const today=id=>page.locator(`#todayIdx tr:has([data-equity-chart="${id}"])`);
   const markets=id=>page.locator(`#mkIdx tr:has([data-equity-chart="${id}"])`);
+  await openRest(page);
   await today('tasi').waitFor();
   assert.equal(await today('fadgi').count(),0);
   assert.equal(await today('legacy').count(),0);
@@ -87,6 +89,7 @@ try{
   await cached.route(u=>u.origin!==base.origin,r=>r.abort());
   await cached.route('**/data/desk.json*',r=>r.fulfill({json:desk}));
   await cached.goto(base.href,{waitUntil:'domcontentloaded'});
+  await openRest(cached);
   await cached.locator('#todayIdx [data-equity-chart=legacy]').waitFor();
   assert.match(await cached.locator('#todayMktNote').textContent(),/Unverified/);
   assert.deepEqual(await cached.locator('#todayIdx tbody td').allTextContents(),['11,000','—','20 Dec']);

@@ -195,8 +195,8 @@ for (const width of [1440, 390]) {
 
   // Today: the lead story and a timeline row open the reader, Back returns to Today; its "all stories" links carry the filter on screen.
   await page.goto(new URL("#overview", base).href);
-  await page.waitForSelector("#g60List h3 a, #todayLead h3 a");
-  await page.locator("#g60List h3 a, #todayLead h3 a").first().click();
+  await page.waitForSelector("#gnChanges li > a, #todayLead h3 a");
+  await page.locator("#gnChanges li > a, #todayLead h3 a").first().click();
   await page.waitForSelector("#storyReader .rd-scorecard");
   assert.equal(new URL(page.url()).hash, "#overview");
   await page.click("#storyReaderClose");

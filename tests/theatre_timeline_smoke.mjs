@@ -1,4 +1,5 @@
 // Run against the local static server with CHROMIUM_PATH set when needed.
+import {openRest} from "./lib/today_panels.mjs";
 import {openPanel} from './lib/today_panels.mjs';
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -24,6 +25,7 @@ try {
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
     await page.clock.setFixedTime(new Date(Date.parse(feed.lastSuccessfulCheck||feed.checkedAt)+900000));
     await page.goto(base.href);
+    await openRest(page);
     await page.waitForSelector("#tsLights button");
     assert.equal(await page.locator(".intel-card:visible").count(),2);
     for(const [key,label] of [["hormuz","Iran & Strait of Hormuz"],["redsea","Red Sea & Yemen"]]){
@@ -46,7 +48,7 @@ try {
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const compact=await page.evaluate(()=>document.body.scrollHeight);
-    await page.locator('#todayFirst a[aria-label="Strait of Hormuz context"]:visible').first().waitFor();
+    await page.locator('#gnMap [aria-label^="Strait of Hormuz"]').first().waitFor();
     await page.goto(base.href+"#theatres/hormuz");
     await page.waitForSelector(".tp-analysis");
     await page.click('.tp-tabs a:has-text("News timeline")');

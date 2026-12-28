@@ -10,7 +10,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try{
   for(const width of [1440,390,320]){
     const page=await browser.newPage({viewport:{width,height:820},deviceScaleFactor:0.65});
-    await page.clock.setFixedTime(new Date("2026-12-21T20:00:00Z"));
+    await page.clock.setFixedTime(new Date("2026-12-21T20:00:00Z"));   // the day of the index closes; the feed may be newer
     await withIndexCloses(page);
   // Lower panels start folded on a phone. These checks read their contents, so open them as a returning reader would.
   await page.addInitScript(() => { try { localStorage.setItem('menaTodayOpen.v1', JSON.stringify(["#todayInsightsPulse","#todayImpl","#todayChokeFreight","#todayBreakevens",".pulse-impact","#todayRisk",".today-briefing"])); } catch { /* blank frame */ } });
@@ -18,16 +18,16 @@ try{
     page.on('pageerror',e=>errors.push(e.message));
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     await page.goto(base.href);
-    await page.waitForSelector('#g60List h3 a');
+    await page.waitForSelector('#gnStates li');
     assert.equal(await page.locator('.terminal-brand').innerText(),'MENA Monitor');
     assert.ok(await page.locator('#todayDesk').isHidden(),'no More panels drawer');
-    for(const [tab,id] of [['','todayScen'],['','todayMkt'],['brief','todayImpl'],['indicators','watchBroadcastCard'],['indicators','todayRisk']]){
+    for(const [tab,id] of [['','gnNext'],['theatres','todayMkt'],['brief','todayImpl'],['indicators','watchBroadcastCard'],['indicators','todayRisk']]){
       if(tab)await openPanel(page,tab);
       await page.locator('#'+id).scrollIntoViewIfNeeded();
       assert.ok(await page.locator('#'+id).isVisible(),id+' visible');
     }
-    await page.locator('#scMini tbody tr').first().waitFor();
-    assert.ok(await page.locator('#scMini tbody tr').count()>=3);
+    await page.locator('#gnNext .gn-out li').first().waitFor();
+    assert.ok(await page.locator('#gnNext .gn-out li').count()>=3);
     await page.locator('#todayLadder li').first().waitFor();
     assert.ok(await page.locator('#rankMini .rrow:visible').count()<=8,'country risk keeps to the top eight');
     // Gulf markets: one row per index with its close and its move on the previous close.

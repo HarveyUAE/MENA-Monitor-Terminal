@@ -98,9 +98,9 @@ try {
     assert.equal(await ways.locator("dd").filter({hasNot:page.locator("a[href^='https://']")}).count(),0,"each route has a source");
     await fits();
     await page.goto(new URL('#overview',base).href);
-    await page.waitForSelector('#g60List h3 a');
+    await page.waitForSelector('#gnChanges li > a');
     await fits();
-    await page.click('#g60List h3 a');
+    await page.click('#gnChanges li > a');
     await page.waitForSelector('.rd-scorecard');
     await page.waitForSelector('.rd-links a[href^="#signals"]');
     const today = page.url();
@@ -113,7 +113,7 @@ try {
     await page.click('#osBack');
     await page.waitForURL(today);
     await page.locator("#storyReader").waitFor({state:"hidden"});
-    await page.waitForSelector('#g60List h3 a');
+    await page.waitForSelector('#gnChanges li > a');
     assert.match(await page.title(),/Today · MENA Monitor$/);
     assert.deepEqual(errors,[]);
     console.log('Public sources, retry, filters, event links and layout passed at',width);

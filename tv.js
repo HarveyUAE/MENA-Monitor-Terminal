@@ -6,7 +6,7 @@
  *                        (created inside [data-view="tv"] if the shell has not provided it)
  * Data: data/tv.json (built by scripts/refresh_tv.py), data/feed.json, data/desk.json (optional desk.tv).
  * Storage: menaTv.v1 {mode:"youtube"|"direct", slots:[name x4], autoScope:true}; migrates menaTvMode/menaTvWall.
- * Events in: mena:scope / mena:watch-filter {scope}, mena:view, mena:feed-updated, mena:desk-updated.
+ * Events in: mena:scope {scope}, mena:view, mena:feed-updated, mena:desk-updated.
  * Today autoplays muted, preferring allowlisted HLS. The TV wall stays click-to-play.
  */
 (() => {
@@ -380,6 +380,36 @@
     return hit.sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, limit);
   }
   /* A headline opens the same story reader as everywhere else when the page has one for it, and the publisher otherwise. */
+  /* The player on Today's map. The card itself moves, so there is only ever one player; closing it puts the card back.
+     An open player is remembered, and opens again by itself only on a wide screen that is not saving data. */
+  const DOCK_KEY = "menaWatchLive";
+  let dockHome = null;
+  function dockTv(open, { remember = true, focus = true } = {}) {
+    const card = $("watchBroadcastCard"), host = $("mapTv"), opener = $("mapTvOpen");
+    if (!card || !host || open === !!dockHome) return;
+    if (open) {
+      dockHome = { mark: Object.assign(document.createElement("p"), { className: "card empty", textContent: "Live TV is open on the map." }), hidden: card.hidden };
+      card.before(dockHome.mark);
+      host.append(card);
+      card.hidden = false;
+    } else {
+      stopCard();
+      dockHome.mark.replaceWith(card);
+      card.hidden = dockHome.hidden;
+      dockHome = null;
+    }
+    host.hidden = !open; opener.hidden = open;
+    opener.setAttribute("aria-expanded", String(open));
+    if (remember) try { localStorage.setItem(DOCK_KEY, open ? "1" : "0"); } catch (e) { /* private window */ }
+    if (open && card.dataset.tvReady) { cardNear = true; renderCardStage(); }
+    if (focus) (open ? $("mapTvClose") : opener).focus({ preventScroll: true });
+  }
+  function reopenDock() {
+    let kept = "";
+    try { kept = localStorage.getItem(DOCK_KEY); } catch (e) { /* private window */ }
+    if (/^#overview\/live-tv/.test(location.hash)) return;   // that link leads to the card itself
+    if (kept === "1" && matchMedia("(min-width: 1024px)").matches && !navigator.connection?.saveData) dockTv(true, { remember: false, focus: false });
+  }
   function headlineLink(x) {
     const reader = window.MenaBriefings?.wireHref?.(x.url);
     if (reader) return `<a href="${esc(reader)}" data-wire-url="${esc(x.url)}">${esc(x.title)}</a>`;
@@ -651,8 +681,8 @@
     if (!(t instanceof Element)) return;
     const tvScope = t.closest("[data-tv-scope]");
     if (tvScope) { applyScope(tvScope.dataset.tvScope, { force: true }); window.MenaTerminalFlow?.replaceCurrent?.("#tv" + (tvScope.dataset.tvScope === "all" ? "" : "?scope=" + tvScope.dataset.tvScope)); return; }
-    const scopeBtn = t.closest("[data-watch-scope]");
-    if (scopeBtn) { setTimeout(() => applyScope(scopeBtn.dataset.watchScope), 0); return; }
+    if (t.closest("#mapTvOpen")) { dockTv(true); return; }
+    if (t.closest("#mapTvClose")) { dockTv(false); return; }
     if (t.closest("[data-tv-cardplay]")) { playCard(); return; }
     const sp = t.closest("[data-tv-slotplay]");
     if (sp) { playSlot(+sp.dataset.tvSlotplay); return; }
@@ -715,17 +745,14 @@
   function init() {
     injectCss();
     loadPrefs();
-    const pressed = document.querySelector("[data-watch-scope][aria-pressed='true']");
-    if (pressed) st.scope = SCOPES[pressed.dataset.watchScope] ? pressed.dataset.watchScope : "all";
+    $("mapTv")?.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); dockTv(false); } });
     document.addEventListener("click", onClick);
     document.addEventListener("change", onChange);
     document.addEventListener("input",e=>{if(e.target.id==="tvQuery")filterDirectory()});
     const onScope = (e) => { const s = e.detail?.scope; if (s) applyScope(s); };
     document.addEventListener("mena:scope", onScope);
-    document.addEventListener("mena:watch-filter", onScope);
     document.addEventListener("mena:view", () => setTimeout(sync, 0));
     document.addEventListener("mena:desk-panel", sync);
-    new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ["data-focus"] });
     window.addEventListener("hashchange", () => setTimeout(sync, 0));
     document.addEventListener("mena:feed-updated", (e) => {
       if (Array.isArray(e.detail?.items)) st.feed = Object.assign({}, st.feed, { items: e.detail.items });
@@ -736,13 +763,14 @@
     window.addEventListener("online", () => { if (shown($("tvCardStage")) && !st.cardPlaying) refresh(); });
     window.addEventListener("pagehide", () => { stopCard(); stopWall(); stopCamera(); });
     scopeFromHash();
-    refresh();
+    refresh().then(() => setTimeout(reopenDock, 1500));   // after the page itself has drawn
   }
 
   window.MenaTV = {
     findChannel,
     version: 1,
     state: () => ({ scope: st.scope, channel: st.cardName, mode: st.mode, slots: st.slots.slice(), auto: st.auto, playing: st.cardPlaying }),
+    dock: dockTv,
     setScope: (s) => applyScope(s, { force: true }),
     select: (n) => setCardChannel(n, { manual: true }),
     channels: () => JSON.parse(JSON.stringify(channels())),

@@ -65,32 +65,9 @@
     b.title = "Start with a view"; b.addEventListener("click", open);
     host.insertBefore(b, host.firstChild);
   }
-  /* Focus mode: Today shows only the map and the Gulf headlines. Stored in the browser; Esc or the button turns it off. */
-  var FOCUS = "menaFocus.v1";
-  function setFocus(on) {
-    document.documentElement.toggleAttribute("data-focus", on);
-    try { localStorage.setItem(FOCUS, on ? "1" : "0"); } catch (e) {}
-    var b = document.getElementById("toggleFocus");
-    if (b) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Exit focus" : "Focus"; }
-  }
-  function addFocus() {
-    var host = document.querySelector(".today-cta");
-    if (!host || document.getElementById("toggleFocus")) return;
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "btn sm"; b.id = "toggleFocus"; b.textContent = "Focus";
-    b.setAttribute("aria-pressed", "false"); b.title = "Show only the map and the Gulf headlines on Today";
-    b.addEventListener("click", function () { setFocus(!document.documentElement.hasAttribute("data-focus")); });
-    host.insertBefore(b, host.firstChild);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.documentElement.hasAttribute("data-focus") && !document.querySelector("dialog[open]")) setFocus(false);
-    });
-    var on = false; try { on = localStorage.getItem(FOCUS) === "1"; } catch (e) {}
-    setFocus(on);
-  }
   window.MenaStartView = {open: open};
   function init() {
     addButton();
-    addFocus();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 })();

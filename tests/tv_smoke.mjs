@@ -1,7 +1,6 @@
 // Live TV smoke (package E).
 // Usage: ROOT=<repo> node tests/tv_smoke.mjs [baseUrl] [outDir]
 // With ROOT set, the repo is served through Playwright page routes at http://localhost:8765/ (no http server).
-import {openMenu} from './lib/today_panels.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 const require = createRequire(import.meta.url);
@@ -114,21 +113,19 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   await page.waitForSelector('#watchBroadcastCard video');
   // Scope switch changes channel.
   const before = await page.evaluate(() => window.MenaTV.state().channel);
-  await openMenu(page, 'mapMenu');
-  await page.click('[data-watch-scope="redsea"]');
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('mena:scope', {detail: {scope: 'redsea'}})));
   await page.waitForTimeout(600);
   const red = await page.evaluate(() => window.MenaTV.state());
   check(before === 'Al Jazeera English' && red.channel === 'Al Hadath', `${name}: scope Red Sea selects Al Hadath (${before} -> ${red.channel})`);
-  // Opening the menu can scroll the card away; the new channel starts when it is back on screen.
   await page.evaluate(() => document.getElementById('watchBroadcastCard').scrollIntoView());
   await page.waitForSelector('#watchBroadcastCard iframe', { timeout: 5000 }).catch(() => {});
   check(await page.evaluate(() => document.querySelector('#watchBroadcastCard iframe')?.dataset.tvFrame === 'Al Hadath'), `${name}: scope change replaces the previous player`);
-  await page.click('[data-watch-scope="sanctions"]');
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('mena:scope', {detail: {scope: 'sanctions'}})));
   await page.waitForTimeout(400);
   check(await page.evaluate(() => window.MenaTV.state().channel) === 'Bloomberg TV', `${name}: scope Gulf sanctions selects Bloomberg TV`);
   const heads = await page.evaluate(() => document.querySelectorAll('#tvCardHeads li').length);
   check(heads >= 1 && heads <= 3, `${name}: scope headlines shown (${heads})`);
-  await page.click('[data-watch-scope="all"]');
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('mena:scope', {detail: {scope: 'all'}})));
   await page.waitForTimeout(400);
 
   // Manual pick turns Follow scope off.
@@ -136,8 +133,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   check(await page.evaluate(() => ['#tvCardHeads', '#tvCardLead', '#watchBroadcastCard .tv-alts'].every(q => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none'; })), `${name}: desk card hides compare buttons, lead story and headlines`);
   const alt = await page.evaluate(() => [...document.querySelectorAll('#tvCardSel option')].map(o => o.value).find(v => v !== 'Al Hadath' && v !== window.MenaTV.state().channel));
   await page.selectOption('#tvCardSel', alt);
-  await openMenu(page, 'mapMenu');
-  await page.click('[data-watch-scope="redsea"]');
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('mena:scope', {detail: {scope: 'redsea'}})));
   await page.waitForTimeout(300);
   check(await page.evaluate(() => window.MenaTV.state().channel) !== 'Al Hadath', `${name}: manual pick pauses follow-scope`);
   await page.evaluate(() => window.MenaTV.setScope('all'));
