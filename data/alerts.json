@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T19:01:10Z",
+ "generated": "2026-12-28T19:16:00Z",
  "alerts": [
   {
    "key": "6a259ee296",
@@ -275,6 +275,38 @@
    "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss"
   },
   {
+   "key": "2854f96b19",
+   "eventId": "2854f96b19",
+   "title": "Netanyahu urges fresh protests against Israeli PM Eisenkot",
+   "theatre": "levant",
+   "tag": "Politics",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-28T18:15:45Z",
+   "updated": "2026-12-28T18:15:45Z",
+   "url": "https://gulfnews.com/world/mena/netanyahu-urges-fresh-protests-against-israeli-pm-eisenkot-1.500798827"
+  },
+  {
    "key": "84f73e6e70",
    "eventId": "af98e36fba",
    "title": "UN's Guterres says cross-border attacks in Sudan must stop",
@@ -437,36 +469,41 @@
    "url": "https://libyaherald.com/2026/12/rome-court-ruling-halts-seizure-of-libyan-embassy-accounts-and-disclosure-of-its-banking-data/"
   },
   {
-   "key": "6128baf810",
-   "eventId": "6128baf810",
-   "title": "Yemen: Houthi Missile Kills Top Yemeni General in Push to Break Siege of Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
+   "key": "7023789f0c",
+   "eventId": "51cd414e87",
+   "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
+   "theatre": "lebanon",
+   "tag": "Politics",
    "countries": [
-    "YE"
+    "LB",
+    "IL",
+    "IQ",
+    "PK"
    ],
-   "severity": 3,
+   "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Yemen Online"
+     "Al Jazeera English",
+     "The Jerusalem Post"
     ],
-    "outlets": 2,
+    "outlets": 11,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Hezbollah",
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Hezbollah, not independently confirmed"
    },
-   "phase": "developing",
-   "reason": "developing",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-28T17:07:36Z",
-   "updated": "2026-12-28T17:56:57Z",
-   "url": "https://yemenonline.info/special-reports/15059"
+   "first": "2026-12-28T03:33:01Z",
+   "updated": "2026-12-28T17:56:20Z",
+   "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
   },
   {
    "key": "eb34490bf0",
@@ -635,108 +672,6 @@
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTUhWVDhjOE1UcmFiWmVQNVV0OU41WEJrbXU5TDRtQlAySy1tcFJsYXQ2cHVIZ1dWaFhFMV9NQ19zVEdxR1BSa01paFJHc1lESkhuck9KRnVMdkY2X2hQdUY4dElRTGpvWTRhZG9uRkhvQWFDSGtudjBkMUx4OU9sbUZsZ2VQZ0VnWVM0QlhHdnBvUVItcW44ZUl0MXBWQ0t3SHhEWFp2c3lxLW5SNHN4WnZyWDR0Njk5T1E?oc=5"
   },
   {
-   "key": "c1f32ddb8a",
-   "eventId": "c1f32ddb8a",
-   "title": "Netanyahu accuses Eisenkot of leading Israel toward dictatorship over protest crackdown",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Netanyahu",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T17:09:53Z",
-   "updated": "2026-12-28T17:09:53Z",
-   "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-28/ty-article/.premium/netanyahu-calls-government-dictatorial-as-arab-leaders-warn-of-incitement/000001a2-bd77-dcd0-adbf-bd77ca390000"
-  },
-  {
-   "key": "bd19dcc574",
-   "eventId": "bd19dcc574",
-   "title": "Yemeni army says it repels hours-long Houthi attack on eastern front of Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Yemeni army",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-28T17:09:32Z",
-   "updated": "2026-12-28T17:09:32Z",
-   "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-it-repels-hours-long-houthi-attack-on-eastern-front-of-taiz/4173904"
-  },
-  {
-   "key": "7023789f0c",
-   "eventId": "51cd414e87",
-   "title": "Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "IL",
-    "IQ",
-    "PK"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The Jerusalem Post"
-    ],
-    "outlets": 11,
-    "origins": 0,
-    "speaker": "Hezbollah",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Hezbollah, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T03:33:01Z",
-   "updated": "2026-12-28T16:51:05Z",
-   "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
-  },
-  {
    "key": "58cc04ce8c",
    "eventId": "58cc04ce8c",
    "title": "Fears mount over imminent execution of two Iranian prisoners",
@@ -767,41 +702,6 @@
    "first": "2026-12-28T16:15:50Z",
    "updated": "2026-12-28T16:15:50Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjg4S29fZ3FGdVRreGpiUE1nSGhxSC11Ri1TM0lFenU2R3ViM19DRXdfRk9nZG5PX1ZORnJYc3pGenRkb3BNRjIxZzRYNHR6VlI5NEVGR0RnR3hFX3NEOFJ0R3U2dWRkQ2hnS3V6VWZCTHFpSlZmcjdEdlRQVXhCajk2dEJWSm9rNUdRV3AyaXpMU29CZ1RtcnNrR1R3UTBLbVRvTWJ1d0hmbnhIUXd5N1BYX1A?oc=5"
-  },
-  {
-   "key": "9fb44b6084",
-   "eventId": "9fb44b6084",
-   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "Arab Times"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Yemeni government",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemeni government, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T09:09:20Z",
-   "updated": "2026-12-28T13:32:00Z",
-   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
   },
   {
    "key": "7d6fc43cf9",
@@ -872,7 +772,7 @@
    "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
-   "key": "5840c7b18d",
+   "key": "6477c8ce70",
    "eventId": "b733192888",
    "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
    "theatre": "gulf",
@@ -902,7 +802,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-27T14:07:27Z",
+   "first": "2026-12-27T14:11:54Z",
    "updated": "2026-12-28T11:57:20Z",
    "url": "https://english.aawsat.com/node/5357592"
   },
@@ -1004,6 +904,107 @@
    "first": "2026-12-28T11:15:53Z",
    "updated": "2026-12-28T11:15:53Z",
    "url": "https://en.mehrnews.com/news/250425/2-violating-oil-tankers-exploded-in-north-Khasab-west-Hormuz"
+  },
+  {
+   "key": "50a2eb837b",
+   "eventId": "50a2eb837b",
+   "title": "Iran Steps Up Attacks on Ships in the Middle East",
+   "theatre": "iran",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "OilPrice"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T10:25:00Z",
+   "updated": "2026-12-28T10:25:00Z",
+   "url": "https://oilprice.com/Energy/Energy-General/Iran-Steps-Up-Attacks-on-Ships-in-the-Middle-East.html"
+  },
+  {
+   "key": "9fb44b6084",
+   "eventId": "9fb44b6084",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Yemeni government",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T09:09:20Z",
+   "updated": "2026-12-28T09:09:20Z",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
+  },
+  {
+   "key": "61580f217d",
+   "eventId": "61580f217d",
+   "title": "Six Hezbollah Chiefs of Staff Assassinated by Israel Across Syria and Lebanon",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "LB",
+    "SY"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T06:34:43Z",
+   "updated": "2026-12-28T06:34:43Z",
+   "url": "https://english.aawsat.com/node/5357600"
   }
  ]
 }
