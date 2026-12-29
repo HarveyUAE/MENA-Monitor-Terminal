@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T03:01:02Z",
+ "generated": "2026-12-29T03:15:59Z",
  "alerts": [
   {
    "key": "2c1e4b7f56",
@@ -8,7 +8,6 @@
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR",
     "OM",
     "US"
    ],
@@ -69,70 +68,40 @@
    "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947"
   },
   {
-   "key": "88dd8eb361",
+   "key": "95d5af875a",
    "eventId": "c5c0851888",
-   "title": "Yemen: 5 Civilians Killed, 9 Injured in Houthi Attacks on Taiz",
+   "title": "Saudi Arabia accused of deadly strike on Yemen market as 11 killed, 21 wounded",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
     "YE",
-    "IR"
+    "IR",
+    "SA"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "claimed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "The Jerusalem Post",
      "Yemen Online"
     ],
     "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Saudi Arabia",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Claim, not confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T10:13:03Z",
+   "label": "GCC security",
+   "first": "2026-12-27T15:36:55Z",
    "updated": "2026-12-29T02:22:17Z",
-   "url": "https://yemenonline.info/special-reports/15050"
-  },
-  {
-   "key": "25c87fb9e8",
-   "eventId": "25c87fb9e8",
-   "title": "Israeli prime minister backs 2-year state budget, warns of security challenges",
-   "theatre": "levant",
-   "tag": "Markets",
-   "countries": [
-    "IL",
-    "SY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Gadi Eisenkot",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T02:02:26Z",
-   "updated": "2026-12-29T02:02:26Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-prime-minister-backs-2-year-state-budget-warns-of-security-challenges/4174103"
+   "url": "https://www.jpost.com/middle-east/article-919508"
   },
   {
    "key": "5a4ffeca0c",
@@ -233,38 +202,6 @@
    "first": "2026-12-29T01:32:00Z",
    "updated": "2026-12-29T01:32:00Z",
    "url": "https://maritime-executive.com/article/iran-continues-harassing-tanker-traffic-with-three-more-strikes"
-  },
-  {
-   "key": "b64838a2ea",
-   "eventId": "b64838a2ea",
-   "title": "Oil steadies as Hormuz shipping risks persist, Iran talks remain stalled",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Investing.com"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T01:02:10Z",
-   "updated": "2026-12-29T01:02:10Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVVNXTFg1Y2FKU3RhSTNMX3dSZkswVHBjd0EzWnEwNENON2pVXzE5NEI0V3dDVE51YWNyU1FBSF9PcGpRekNQVmE1RlZGTjB2X3FtQ3o2RElkMVhlSE93OEpLQXFwTFJmMm1QM2dzZHE0V0NZNktNTk1uQlFLR2FFbHhBbWlmbzc1azhnekNRX01vTG56TS1ZbVhxblI4ZFdqUFVCRzNvZElVUDBseE5RX1NyVVcyQXlBZHBPMXNEWWpsTFY0REE?oc=5"
   },
   {
    "key": "cea8999b55",
@@ -809,9 +746,9 @@
   {
    "key": "1d12eb12a0",
    "eventId": "1d12eb12a0",
-   "title": "Saudi Airstrikes Reportedly Target Presidential Palace, Power Station in Yemen's Sanaa",
-   "theatre": "gulf",
-   "tag": "Energy",
+   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
     "SA",
     "YE"
@@ -823,10 +760,11 @@
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Yemen Online"
+     "Asharq Al-Awsat"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
+    "speaker": "Coalition",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
@@ -834,10 +772,49 @@
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "",
+   "label": "GCC security",
    "first": "2026-12-27T09:53:38Z",
    "updated": "2026-12-27T15:12:21Z",
-   "url": "https://yemenonline.info/special-reports/15028"
+   "url": "https://english.aawsat.com/node/5357415"
+  },
+  {
+   "key": "acc90c3e89",
+   "eventId": "acc90c3e89",
+   "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "EnterpriseAM",
+     "The Defense Post"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "reactions": 1,
+    "unverifiedFigures": [
+     "injured"
+    ],
+    "contestChecked": true,
+    "label": "Reported incident · figures not corroborated"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-26T18:39:22Z",
+   "updated": "2026-12-27T12:09:02Z",
+   "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/"
   },
   {
    "key": "d35a34308b",
@@ -1005,6 +982,39 @@
    "first": "2026-12-22T21:22:05Z",
    "updated": "2026-12-22T21:22:05Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=f105c142-bb7e-4bb0-9f13-43231f331b9f"
+  },
+  {
+   "key": "6209df2ff4",
+   "eventId": "6209df2ff4",
+   "title": "UKMTO #262 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T11:16:11Z",
+   "updated": "2026-12-22T11:16:11Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda"
   }
  ]
 }
