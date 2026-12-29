@@ -1132,15 +1132,38 @@
     },
     "indicator": "Tankers struck in Hormuz (month to date)"
    }
+  },
+  "7157b4e52d495c93091e": {
+   "evidenceVersion": "f615467b05baa4621ace",
+   "generatedAt": "2026-12-29T13:58:37Z",
+   "model": "openai/gpt-6-luna",
+   "what": {
+    "text": "Al Jazeera English reports that former Israeli prime minister Naftali Bennett submitted a bill to designate Qatar an “enemy state”; he alleged Qatar was running a worldwide propaganda campaign against Israel but offered no evidence.",
+    "refs": [
+     "71776fcd0e6eb540dfa8"
+    ]
+   },
+   "why": {
+    "text": "If the bill advances, it could increase scrutiny of Qatar-related transactions in sanctions screening, though the report does not say it would impose sanctions.",
+    "refs": [
+     "71776fcd0e6eb540dfa8"
+    ]
+   },
+   "watch": {
+    "text": "Check whether the bill advances in Israel’s legislature.",
+    "refs": []
+   }
   }
  },
  "storySimilarity": {
   "model": "openai/text-embedding-3-small",
-  "at": 1798551037.832794,
+  "at": 1798552717.308252,
   "keys": [
    "bbc9824861c6ad9a3b4020213674d5a0faa7296e0d5a964a6d619eec13d25c27",
    "df66be2bd45765607fd3cb69ad9518d4b1bb6130bbb1ec836ecb328c84cbab39",
+   "05328acce2388efdcec3e0fe912462a2a80b70698d5ac2d1e0fdaec3499cb828",
    "ab6aa5216cc51e4eb1c537b3791815ef7cbe88e0f1cfc03b25af082073e1f160",
+   "bc50931affb9aedfe16dbc99d53196cfeee099bd212a0388b53a2a18d1262387",
    "e31193e331271f7ef90088aa5c15670827ea26f16571e5f817f29df27000fab3",
    "ba25050eb5abb6077f10fd2e3f7470a34ae166900467b768afba04ea67c88c32",
    "7d8e363910b3824460a3abe6db2ce96a1cd0949c3d3f1391766cdabcd5fbe881",
@@ -1163,10 +1186,13 @@
    "0df37baec34c1ac516c1f29e2bd43b37cd86e8325e833ad95920e3d1604eed0a",
    "cf2424827cc866a5addfa54d78d6e8a56df21f8cedbbd0ae91612a273cf1c441",
    "098b549bff4b5616842968f9e791eb33e11652440c8b357cf1368f3550ee73fa",
+   "198b5413a982aa2ef724670724cdafe88d56232589fa7542b8f71e3d9b577f47",
    "4aa0b59369abea4c9f73dc3d2af0984c353092056f066e278114711db4c4c893",
    "962e89c4b776bae5c91e73ae1215e3a14fb7f09d94477cf5a66c174a2e42eef7",
    "bb348bb014f7c4e025e1e12ec7bb0b217ea88086e1f8a9af993a4414f99bf7d2",
    "b2bb35de017e8a202ecbc1b6558fa0aaf0db747347e9e5c195928beee139d04d",
+   "480314ec1c3f61eb508d1c6502eae50cd06300934ad2e596a672e9ffbdd3015c",
+   "b0522880fc9a619f004a600c7da72655fe267727069fe09d937a67f818f5f7a2",
    "cf92764e6540e4fe5bfbaef1dca3f336b99195d3904156b6d54776a83d1a0b1a",
    "50132f5684901fbc73814b5a3fe88c8dd07d420444e7a783c9da7b6c2fe039e0",
    "b28f9b0c2abf33448141c452352f45dc794bc20743d1868d697b80593ef4dd11",
@@ -1181,6 +1207,8 @@
    "942a863c5cba8908a58d8627821f04fd1375248f296e34d42d90ccc855e3111a",
    "7510de7a388170518f7c92d6f33f696640676f2a31f3756e1d508bdaa21b0d91",
    "36f975bb840cc38238ee12da7212da8443d00c53c3b74f04f71254659c0e388f",
+   "c6e7d196024aa09c4a5ffa42fa7f68447539f0661ae797be01530cad02cf4825",
+   "1a85258bfe212f35e1ddea475d7fe4e2bea3aca2a09b35ce22095ea9f6370cd0",
    "3af6a9060da84d359de0dd2c9e2c2488bbd1aa96ac5afc9e592014e9a1241ced",
    "198da6d3c96b69cf5527f2db7a17eec3d75eaf4cfe15f56ba6218772a6bd1762",
    "449dfa2ced565f72a35c475917e56822c9bc6dd30ca5940b6095ea8b4694de68",
@@ -1190,235 +1218,288 @@
    "a48d8af20fffb151c234bd5af4682161f03786921800931c950b83f18484f198",
    "565b17e3c78d45c72ba3bce99b4a24cff3114bf0a3ca76b88f5a3b27688d4e94",
    "da30374c294539fc71973a433f48a301b30cf44da4a79d4db3cdbad5d08afde1",
-   "8ea1730e1da8d1ffce9d0198f3dedab1358a9b9d1def7ce38ee64a2994b8d653",
-   "cd0432bba707d8d6e280626c6b465209eb5526e6bc5560fc73f699a0bba6f4c1",
-   "4b214c1a8f538c5e984eda4f14778bb4ead5ebbedb070bdffb240113f86e4f71",
-   "3673d956e16d70b1387029435ea493db610d8fd3c34f656f43ced3a7ba40db2f",
-   "0c0f6f67cc2c95f6fb25534e3fca5ebf0cc48f2dc97f67646fa213bbbabfd5f6",
-   "0950fb6f001247283c27db46425e14461cdc3d726261ada02a7d51471dc97393",
-   "798b06fcd63cc9e6ae53ba7e7b962811626ba8cddf6d0fd9030b7927354c52e1",
-   "b9a9b8cf6cc301b28cb962dccb2fe287e9d1c5bdbdbf84b2b6e9047e51c2e114"
+   "8ea1730e1da8d1ffce9d0198f3dedab1358a9b9d1def7ce38ee64a2994b8d653"
   ],
   "edges": [
    [
-    23,
-    55,
-    0.9936
-   ],
-   [
-    4,
-    23,
+    6,
+    25,
     0.992
    ],
    [
-    27,
-    55,
-    0.9914
-   ],
-   [
-    23,
-    27,
+    25,
+    30,
     0.9912
    ],
    [
-    4,
-    55,
-    0.9896
-   ],
-   [
-    4,
-    27,
+    6,
+    30,
     0.9893
    ],
    [
-    6,
-    23,
+    8,
+    25,
     0.8269
    ],
    [
-    4,
     6,
-    0.823
+    8,
+    0.8229
    ],
    [
-    6,
-    55,
-    0.8174
-   ],
-   [
-    6,
-    27,
+    8,
+    30,
     0.8161
    ],
    [
-    7,
-    19,
-    0.7465
-   ],
-   [
-    51,
-    53,
-    0.7125
-   ],
-   [
-    3,
-    48,
-    0.6933
-   ],
-   [
-    3,
-    9,
-    0.6895
-   ],
-   [
-    9,
-    33,
-    0.6871
-   ],
-   [
-    3,
-    16,
-    0.6869
-   ],
-   [
-    7,
-    20,
-    0.6826
-   ],
-   [
-    32,
-    44,
-    0.6675
-   ],
-   [
-    5,
-    7,
-    0.6671
+    2,
+    22,
+    0.7819
    ],
    [
     2,
-    31,
-    0.667
+    9,
+    0.7467
    ],
    [
-    17,
-    41,
-    0.6541
+    9,
+    21,
+    0.7465
+   ],
+   [
+    22,
+    27,
+    0.7201
+   ],
+   [
+    9,
+    27,
+    0.7034
+   ],
+   [
+    1,
+    27,
+    0.7017
    ],
    [
     5,
-    52,
-    0.6441
+    55,
+    0.6933
+   ],
+   [
+    2,
+    25,
+    0.6919
+   ],
+   [
+    5,
+    11,
+    0.6894
+   ],
+   [
+    2,
+    6,
+    0.6875
+   ],
+   [
+    11,
+    38,
+    0.6871
+   ],
+   [
+    5,
+    18,
+    0.6868
+   ],
+   [
+    2,
+    30,
+    0.6839
+   ],
+   [
+    9,
+    22,
+    0.6827
+   ],
+   [
+    2,
+    27,
+    0.6793
+   ],
+   [
+    37,
+    51,
+    0.6675
+   ],
+   [
+    7,
+    9,
+    0.6671
    ],
    [
     3,
+    36,
+    0.6669
+   ],
+   [
+    19,
+    46,
+    0.6541
+   ],
+   [
+    27,
+    49,
+    0.6525
+   ],
+   [
+    5,
+    27,
+    0.6515
+   ],
+   [
     7,
+    59,
+    0.644
+   ],
+   [
+    2,
+    21,
+    0.642
+   ],
+   [
+    5,
+    9,
     0.6379
    ],
    [
     1,
-    20,
-    0.6358
+    22,
+    0.6357
    ],
    [
-    19,
-    20,
+    21,
+    22,
     0.6349
    ],
    [
-    21,
-    46,
-    0.6327
+    23,
+    53,
+    0.6323
    ],
    [
-    52,
-    56,
-    0.6316
+    2,
+    49,
+    0.6322
    ],
    [
-    21,
-    34,
+    23,
+    39,
     0.6303
    ],
    [
-    15,
-    31,
+    17,
+    36,
     0.6288
    ],
    [
-    2,
-    15,
-    0.6274
-   ],
-   [
-    6,
-    20,
-    0.6234
-   ],
-   [
-    22,
-    42,
-    0.617
-   ],
-   [
-    39,
-    41,
-    0.6166
-   ],
-   [
-    2,
+    3,
     17,
-    0.6121
-   ],
-   [
-    20,
-    23,
-    0.612
-   ],
-   [
-    38,
-    42,
-    0.6092
-   ],
-   [
-    2,
-    41,
-    0.6074
-   ],
-   [
-    1,
-    7,
-    0.6063
+    0.6273
    ],
    [
     4,
-    20,
+    27,
+    0.6256
+   ],
+   [
+    2,
+    8,
+    0.6239
+   ],
+   [
+    8,
+    22,
+    0.6234
+   ],
+   [
+    9,
+    49,
+    0.6198
+   ],
+   [
+    32,
+    54,
+    0.6197
+   ],
+   [
+    24,
+    47,
+    0.617
+   ],
+   [
+    44,
+    46,
+    0.6166
+   ],
+   [
+    3,
+    19,
+    0.612
+   ],
+   [
+    22,
+    25,
+    0.612
+   ],
+   [
+    43,
+    47,
+    0.6092
+   ],
+   [
+    18,
+    49,
+    0.6075
+   ],
+   [
+    3,
+    46,
+    0.6073
+   ],
+   [
+    21,
+    49,
+    0.6069
+   ],
+   [
+    1,
+    9,
+    0.6063
+   ],
+   [
+    6,
+    22,
     0.6061
    ],
    [
     1,
-    3,
+    5,
     0.6045
    ],
    [
-    20,
-    55,
-    0.6039
-   ],
-   [
-    20,
-    27,
+    22,
+    30,
     0.6029
    ],
    [
-    47,
-    58,
-    0.6025
+    36,
+    46,
+    0.6019
    ],
    [
-    31,
-    41,
-    0.6019
+    13,
+    18,
+    0.6
    ]
   ]
  }
