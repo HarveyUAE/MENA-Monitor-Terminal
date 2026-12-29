@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-29T15:01:21Z",
+ "generated": "2026-12-29T15:16:06Z",
  "alerts": [
+  {
+   "key": "22e942c2d4",
+   "eventId": "22e942c2d4",
+   "title": "Arab Parliament Praises Saudi Arabia's Approach to Human Rights",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T15:13:25Z",
+   "updated": "2026-12-29T15:13:25Z",
+   "url": "https://english.aawsat.com/node/5358160"
+  },
+  {
+   "key": "81161925da",
+   "eventId": "cffd0ba2a1",
+   "title": "Gaza death toll passes 75,000, Health Ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Associated Press"
+    ],
+    "outlets": 11,
+    "origins": 1,
+    "speaker": "Health Ministry",
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Health Ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T20:50:00Z",
+   "updated": "2026-12-29T15:01:05Z",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
+  },
   {
    "key": "43376cfdcc",
    "eventId": "43376cfdcc",
@@ -33,6 +101,39 @@
    "first": "2026-12-29T14:59:19Z",
    "updated": "2026-12-29T14:59:19Z",
    "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-eight-arrested-for-allegedly-holding-18-domestic-workers-captive-in-basement-1.500799737"
+  },
+  {
+   "key": "65b73e319d",
+   "eventId": "65b73e319d",
+   "title": "Explosions reported near Ethiopian military base amid tensions with Sudan",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "ET",
+    "SD"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Explosions",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T14:53:03Z",
+   "updated": "2026-12-29T14:53:03Z",
+   "url": "https://www.aa.com.tr/en/africa/explosions-reported-near-ethiopian-military-base-amid-tensions-with-sudan/4174854"
   },
   {
    "key": "a02edf68f6",
@@ -455,40 +556,6 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-catches-fire-after-projectile-strike-strait-hormuz"
   },
   {
-   "key": "7d7eaadc44",
-   "eventId": "7d7eaadc44",
-   "title": "Iraqi PM Orders Dismantling of Al-Nujaba Brigade, Integration of Fighters into PMF",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Al Arabiya English"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T13:11:00Z",
-   "updated": "2026-12-29T13:33:00Z",
-   "url": "https://www.kurdistan24.net/en/story/963685/iraqi-pm-orders-dismantling-of-al-nujaba-brigade-integration-of-fighters-into-pmf"
-  },
-  {
    "key": "be57e1b2f5",
    "eventId": "be57e1b2f5",
    "title": "Iran airs photos of protesters it killed as 'martyrs' of a foreign coup",
@@ -722,38 +789,6 @@
    "url": "https://shafaq.com/en/Security/Projectile-explodes-near-tanker-off-Iraq-s-Faw"
   },
   {
-   "key": "0cdae2f35b",
-   "eventId": "0cdae2f35b",
-   "title": "Egyptian authorities arrest and deport YouTuber after he secretly climbed the Great Pyramid of Giza",
-   "theatre": "nile",
-   "tag": "Politics",
-   "countries": [
-    "EG"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf Daily News (Bahrain)"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T13:03:45Z",
-   "updated": "2026-12-29T13:03:45Z",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxON2F1aTIzVkp3eG5UQm5rZnVHTE5ES2xERlBsSTByTVFfYkNkZHhYdFV5Tk5NeDg5V3hQbEJNbk1XNThmV2hXTXZud2tQNmw3XzAtQ2NNTloyQzRNVDAtaXdjZXQycnBUQkNfa2REM3FJdU9Nc2hOdFZIdkZQT2dfSkxaeWI5d01MUFV3NjF0ajRNV1QtanNWSWw0eUpiQ1l6Wng3eFFHbkk2NFYwWXZsajVoT1pka1lsOE9OQXZHQjZ2MWIzYTd2QndGLWNmM3hfN2VOMDNENzU?oc=5"
-  },
-  {
    "key": "0df48f6225",
    "eventId": "0df48f6225",
    "title": "Israel killed 1,535 Palestinians, including 259 children, in 2026: Rights group",
@@ -890,42 +925,6 @@
    "first": "2026-12-28T22:59:48Z",
    "updated": "2026-12-29T11:46:28Z",
    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
-  },
-  {
-   "key": "81161925da",
-   "eventId": "cffd0ba2a1",
-   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "Associated Press"
-    ],
-    "outlets": 9,
-    "origins": 1,
-    "speaker": "health ministry",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to health ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T20:50:00Z",
-   "updated": "2026-12-29T11:41:27Z",
-   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
   },
   {
    "key": "8db3b98d91",
