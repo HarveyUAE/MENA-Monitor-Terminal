@@ -1551,11 +1551,6 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   .view[data-view="alerts"] > .grid > .card.c7:not([data-desk]) { grid-column: 8 / span 5; grid-row: 2; }
   .view[data-view="alerts"] > .grid > .card.c5 { position: sticky; top: calc(var(--terminal-height, 44px) + var(--desk-gap)); }
   .view[data-view="alerts"] .actx ul { max-height: 10rem; overflow: auto; }
-  .view[data-view="scorecards"] > .grid { grid-template-rows: auto 1fr; }
-  .view[data-view="scorecards"] > .grid > .card.c7:first-child { grid-row: 1 / span 2; }
-  .view[data-view="scorecards"] > .grid > #profCard { grid-column: 8 / span 5; grid-row: 1; }
-  .view[data-view="scorecards"] > .grid > .card.c5:has(#scoreConf) { grid-column: 8 / span 5; grid-row: 2; }
-  .view[data-view="scorecards"] > .grid > .card.c7:has(#scoreKac) { grid-column: span 12; }
   .view[data-view="brief"] .workspace-split > .side { position: sticky; top: calc(var(--terminal-height, 44px) + var(--desk-gap)); max-block-size: calc(100dvh - var(--terminal-height, 44px) - 2 * var(--desk-gap)); overflow: auto; }
   .view[data-view="method"] .mgrid { display: block; columns: 2 560px; column-gap: var(--desk-gap); }
   .view[data-view="method"] .mgrid > .card { break-inside: avoid; margin: 0 0 var(--desk-gap); display: block; }
@@ -5907,8 +5902,6 @@ html.term #mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-titl
   html.term #mainc#mainc#mainc#mainc #heat:not(.single) :is(thead th, thead th button) { padding-inline: 0; font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; text-align: center; }
   html.term #mainc#mainc#mainc#mainc #heat:not(.single) thead th.cn { inline-size: 22%; }
   html.term #mainc#mainc#mainc#mainc #heat:not(.single) thead th.cn button { text-align: start; }
-  html.term #mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:first-child { grid-column: 1 / span 7; }
-  html.term #mainc#mainc#mainc [data-view="scorecards"] > .grid > #profCard { grid-column: 8 / span 5; }
 }
 @media (min-width: 840px) { html.term #mainc#mainc#mainc [data-view="scenarios"] .workspace-head > .scen-set { order: 0; } html.term #mainc#mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-actions { order: 1; margin-inline-start: auto; } }
 .how-to > summary { padding: var(--sp-2) var(--sp-3); color: var(--data); font: 500 var(--fs-md)/var(--lh-snug) var(--font-reading); cursor: pointer; }
@@ -5974,8 +5967,6 @@ html.term .view[data-market=overview] .market-rows .basis .sep { display: none; 
   html.term[data-density="compact"] #mainc#mainc .os-source small { display: inline-block; margin-inline-start: 8px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scenarios"] > .grid > #scHistCard { grid-column: span 8; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scenarios"] > .grid > .card:has(> #scWild) { grid-column: span 4; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #countryNews) { grid-column: span 7; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #scoreKac) { grid-column: span 5; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters > :is(:nth-child(-n+2),:last-child) { grid-column: 1 / -1; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
@@ -6314,7 +6305,14 @@ html.term #mainc#mainc#mainc .ex-list a { color: var(--ink); text-decoration: no
 html.term #mainc#mainc#mainc .ex-table tbody th { font-weight: 600; } html.term #mainc#mainc#mainc .ex-table .ex-meter { max-inline-size: 120px; } html.term #mainc#mainc#mainc#mainc .ex-table .ex-more td { padding: 0 12px 8px; border: 0; } html.term #mainc#mainc#mainc .ex-table .ex-more:hover { background: none; }
 html.term #mainc#mainc#mainc .ex-table .ex-more details > div { margin-block: 4px; max-inline-size: 90ch; } .ex-table th:first-child { inline-size: 14%; }
 @media (min-width: 1024px) { .ex-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-@media (min-width: 1024px) { html.term #mainc#mainc#mainc #profCard { grid-row: span 2; } }
+@media (min-width: 1024px) {   
+  html.term:not(.theatre-open) #mainc#mainc#mainc [data-view="scorecards"] > .grid { grid-template-rows: auto auto 1fr; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:has(#scoreConf) { grid-area: 3 / 8 / auto / span 5; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #scoreKac) { grid-column: 1 / -1; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:first-child { grid-area: 1 / 1 / auto / span 7; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc #profCard { grid-area: 1 / 8 / span 2 / span 5; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc #scoreNews { grid-area: 2 / 1 / span 2 / span 7; }
+}
 html.term #mainc#mainc#mainc .risk-scale { display: flex; align-items: center; gap: 8px; } html.term #mainc#mainc#mainc .risk-scale li { flex: none; padding: 0; color: var(--mute); font: 400 var(--fs-sm)/1.2 var(--font-reading); } html.term #mainc#mainc#mainc .risk-scale .cs-ramp { display: flex; flex: 0 1 240px; } .cs-ramp i { flex: 1; block-size: 8px; }
 html.term #mainc#mainc#mainc #heat .lvn { inline-size: 72px; text-align: center; } .lvn-short { display: none; }
 @media (max-width: 599px) { .lvn-long { display: none; } .lvn-short { display: inline; } html.term #mainc#mainc#mainc #heat .lvn { inline-size: 48px; } }
@@ -6338,3 +6336,8 @@ html.term #mainc#mainc#mainc#mainc #scGrid > .card > .ch > .more + .more { margi
   .ex-table tr[data-country] th { grid-column: 1; } .ex-table tr[data-country] td[data-l]:not(:nth-child(2))::before { content: attr(data-l); display: block; color: var(--mute); font-size: var(--fs-sm); } .ex-more { display: block; }
 }
 @media (pointer: coarse) { html.term #mainc#mainc#mainc .ex-chip { min-block-size: 44px; padding: 0 12px; } .ex summary:not(.ch) { min-block-size: 44px; align-content: center; } html.term #mainc#mainc#mainc #thGrid .an-table .theatre-name { min-block-size: 44px; } .an-rows a { display: block; padding-block: 8px; } }
+@media (max-width: 599px) {   
+  html.term[data-density="compact"] #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) [data-pf] > .ch { min-block-size: 44px; padding-inline-end: 48px; }
+  html.term #mainc#mainc#mainc#mainc #heat.single :is(thead th, thead th button) { padding-inline: 0; font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc#mainc #heat.single thead th:last-child { padding-inline-start: 8px; }
+}
+html.term #mainc#mainc#mainc#mainc#mainc [data-view="scorecards"] :is(th, th button, h3, h4, .advice-head, dt) { letter-spacing: 0; text-transform: none; }

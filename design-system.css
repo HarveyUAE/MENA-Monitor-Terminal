@@ -160,8 +160,6 @@ html.term #mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-titl
   html.term #mainc#mainc#mainc#mainc #heat:not(.single) :is(thead th, thead th button) { padding-inline: 0; font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; text-align: center; }
   html.term #mainc#mainc#mainc#mainc #heat:not(.single) thead th.cn { inline-size: 22%; }
   html.term #mainc#mainc#mainc#mainc #heat:not(.single) thead th.cn button { text-align: start; }
-  html.term #mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:first-child { grid-column: 1 / span 7; }
-  html.term #mainc#mainc#mainc [data-view="scorecards"] > .grid > #profCard { grid-column: 8 / span 5; }
 }
 /* The scenario header: the set comes first because it decides the title below it */
 @media (min-width: 840px) { html.term #mainc#mainc#mainc [data-view="scenarios"] .workspace-head > .scen-set { order: 0; } html.term #mainc#mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-actions { order: 1; margin-inline-start: auto; } }

@@ -64,7 +64,14 @@ html.term #mainc#mainc#mainc .ex-table .ex-more details > div { margin-block: 4p
 @media (min-width: 1024px) { .ex-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 
 /* Country scores */
-@media (min-width: 1024px) { html.term #mainc#mainc#mainc #profCard { grid-row: span 2; } }
+@media (min-width: 1024px) {   /* scores and news on the left, the chosen country beside them */
+  html.term:not(.theatre-open) #mainc#mainc#mainc [data-view="scorecards"] > .grid { grid-template-rows: auto auto 1fr; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:has(#scoreConf) { grid-area: 3 / 8 / auto / span 5; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #scoreKac) { grid-column: 1 / -1; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc [data-view="scorecards"] > .grid > .card:first-child { grid-area: 1 / 1 / auto / span 7; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc #profCard { grid-area: 1 / 8 / span 2 / span 5; }
+  html.term:not(.theatre-open) #mainc#mainc#mainc #scoreNews { grid-area: 2 / 1 / span 2 / span 7; }
+}
 html.term #mainc#mainc#mainc .risk-scale { display: flex; align-items: center; gap: 8px; } html.term #mainc#mainc#mainc .risk-scale li { flex: none; padding: 0; color: var(--mute); font: 400 var(--fs-sm)/1.2 var(--font-reading); } html.term #mainc#mainc#mainc .risk-scale .cs-ramp { display: flex; flex: 0 1 240px; } .cs-ramp i { flex: 1; block-size: 8px; }
 html.term #mainc#mainc#mainc #heat .lvn { inline-size: 72px; text-align: center; } .lvn-short { display: none; }
 @media (max-width: 599px) { .lvn-long { display: none; } .lvn-short { display: inline; } html.term #mainc#mainc#mainc #heat .lvn { inline-size: 48px; } }
@@ -88,3 +95,8 @@ html.term #mainc#mainc#mainc#mainc #scGrid > .card > .ch > .more + .more { margi
   .ex-table tr[data-country] th { grid-column: 1; } .ex-table tr[data-country] td[data-l]:not(:nth-child(2))::before { content: attr(data-l); display: block; color: var(--mute); font-size: var(--fs-sm); } .ex-more { display: block; }
 }
 @media (pointer: coarse) { html.term #mainc#mainc#mainc .ex-chip { min-block-size: 44px; padding: 0 12px; } .ex summary:not(.ch) { min-block-size: 44px; align-content: center; } html.term #mainc#mainc#mainc #thGrid .an-table .theatre-name { min-block-size: 44px; } .an-rows a { display: block; padding-block: 8px; } }
+@media (max-width: 599px) {   /* folding headings keep room for their arrow */
+  html.term[data-density="compact"] #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) [data-pf] > .ch { min-block-size: 44px; padding-inline-end: 48px; }
+  html.term #mainc#mainc#mainc#mainc #heat.single :is(thead th, thead th button) { padding-inline: 0; font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; } html.term #mainc#mainc#mainc#mainc #heat.single thead th:last-child { padding-inline-start: 8px; }
+}
+html.term #mainc#mainc#mainc#mainc#mainc [data-view="scorecards"] :is(th, th button, h3, h4, .advice-head, dt) { letter-spacing: 0; text-transform: none; }

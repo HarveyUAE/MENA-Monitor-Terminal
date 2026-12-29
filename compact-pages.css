@@ -24,8 +24,6 @@
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scenarios"] > .grid > .card:has(> #scWild) { grid-column: span 4; }
 
   /* Country risk: headlines beside the assumptions */
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #countryNews) { grid-column: span 7; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #scoreKac) { grid-column: span 5; }
 
   /* Exposure: short filter rows share a line; the wire sits beside the dated triggers */
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }

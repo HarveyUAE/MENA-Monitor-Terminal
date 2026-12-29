@@ -35,8 +35,8 @@ async function run(width) {
   }
 
   await open("#scorecards", "#heat tbody tr");
-  assert.deepEqual(await page.locator("#riskScale li").evaluateAll(list => list.map(e => e.textContent.replace(/\s+/g, " ").trim().split(" ")[0])).then(a => a.map(t => t.replace(/[\d.–-]+.*/, ""))),
-    ["Minimal", "Moderate", "Elevated", "Severe", "Critical"]);
+  // One hue from 1 to 10: the scores carry no band names, so they are not read as risk levels.
+  assert.deepEqual(await page.locator("#riskScale li:not(.cs-ramp)").allTextContents(), ["1 strong", "10 weak"]);
   const order = await page.evaluate(() => document.getElementById("riskScale").getBoundingClientRect().bottom <= document.getElementById("heat").getBoundingClientRect().top);
   assert.ok(order, "the scale is above the scores");
   const wrap = page.locator(".heatwrap");
