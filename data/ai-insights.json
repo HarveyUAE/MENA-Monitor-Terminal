@@ -1,88 +1,87 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T06:30:42Z",
- "expiresAt": "2026-12-29T09:30:42Z",
+ "generatedAt": "2026-12-29T08:30:40Z",
+ "expiresAt": "2026-12-29T11:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Lebanon’s flight fallback puts regional coordination to a practical test",
+   "headline": "Gaza damage reports and Iran’s talks stance test regional diplomacy",
    "what": {
-    "text": "Asharq Al-Awsat reported Saudi talks with Syrian and Turkish counterparts on regional developments; Kurdistan24 said Syria and Lebanon agreed to use Damascus airport if Beirut flights are disrupted.",
+    "text": "The Peninsula reported the UN’s account of escalating Gaza bombing, civilian casualties and damage to UN facilities; Haaretz reported Iran rejected direct US talks absent sanctions and blockade relief.",
     "refs": [
-     2,
-     3
+     1,
+     4
     ]
    },
    "why": {
-    "text": "If Beirut flights are disrupted, the Damascus fallback could preserve some connectivity; Saudi contacts with Syria and Turkey may offer a channel for regional coordination, though no link is reported.",
+    "text": "If these positions persist, humanitarian coordination in Gaza and US-Iran diplomacy could face further strain, narrowing options to contain regional tensions.",
     "refs": [
-     2,
-     3
+     1,
+     4
     ]
    },
    "watch": {
-    "text": "A Lebanese or Syrian notice of an actual diversion to Damascus would test whether the fallback is operational; The National reported flights could be diverted if needed.",
+    "text": "Further UN reporting on Gaza and any Iranian or US diplomatic response on direct talks would test whether the pressures ease.",
     "refs": [
-     3,
+     1,
      4
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz shipping reports revive exposure for energy cargoes",
+   "headline": "Hormuz attacks keep energy shipping risk in focus",
    "what": {
-    "text": "The Peninsula reported a Qatar LNG carrier was hit by unidentified objects in Hormuz; Khaleej Times said tanker attacks revived supply concerns and oil prices rose.",
+    "text": "Reuters said oil prices rose as Hormuz tanker attacks revived supply concerns; OilPrice reported another Qatari LNG carrier hit in the strait.",
     "refs": [
-     0,
-     1
+     3,
+     2
     ]
    },
    "why": {
-    "text": "If further incidents disrupt transit, LNG and oil cargoes could face higher shipping and insurance costs; the reports do not establish a sustained disruption.",
+    "text": "If further incidents threaten cargo movements, supply concerns could persist; South Korea’s approved expanded naval mission near Hormuz may become a visible security response.",
     "refs": [
-     0,
-     1
+     3,
+     0
     ]
    },
    "watch": {
-    "text": "Follow-up reports on the carrier’s condition and any further Hormuz shipping incidents would test whether the risk is extending beyond the reported strike.",
+    "text": "Details or an official notice on South Korea’s expanded mission would show whether the approval translates into a visible shipping-security step.",
     "refs": [
-     0,
-     1
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRnFmbnZKMnFmbWFzcEhVZkxQNEVlMElOM0VBRGdKd3BVd2NPUThtbzUxc1NiUVE5aUpJV29Rc29jRTdNLUhlSHhmanlMSGJfd0tiNk0xeHNhS05kVDdmd0UtRE9WcW90RG8zS0RFbzRpaVpmQ0FWZXVmOFVNcE9vai1SdDAxbk4yaWVQQ1VLcnhOel9ZUVl4WGtXcVFjM3owbG9SSjh3OEdqVVpDQjRlamVGZjlXWlVnQTNiWWdtNm1JQQ?oc=5",
-   "title": "Qatar's LNG carrier hit by multiple unidentified objects in Strait of Hormuz",
+   "url": "https://www.al-monitor.com/originals/2026/12/south-korean-parliament-approves-expanded-naval-mission-near-hormuz",
+   "title": "South Korean parliament approves expanded naval mission near Hormuz",
+   "publisher": "Al-Monitor",
+   "publishedAt": "2026-12-29T07:46:32Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORi1pOWxuenptMjBvR2UzS3hucFNPNF9jbEx4cXZjeE9qUHFfbXA1ZUE1WlF2R3F4TWZhbDlwYkFCODItdFM2dlZDR0FJOVdIZzIzWkFuWW9vYnQtQWpkWmtmNEJMWkVzSmdMWU1GN1pieWtxSGhBOWdMZnpRcE1teG95bHVMNTZQQ3QzbThiQlRhT2NIQ251RjFjNGJSU0tyamNhaGNuWElJWEVhQVlUaFg4VDd1YWx5S2VsbXdXUUJsZWFuR3ltZ0duUQ?oc=5",
+   "title": "Escalating bombing in Gaza causes civilian casualties and damages UN facilities: UN",
    "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-29T06:12:41Z"
+   "publishedAt": "2026-12-29T07:36:09Z"
   },
   {
-   "url": "https://www.khaleejtimes.com/business/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern",
-   "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
-   "publisher": "Khaleej Times",
-   "publishedAt": "2026-12-29T06:05:23Z"
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Another-Qatari-LNG-Carrier-Hit-in-the-Strait-of-Hormuz.html",
+   "title": "Another Qatari LNG Carrier Hit in the Strait of Hormuz",
+   "publisher": "OilPrice",
+   "publishedAt": "2026-12-29T07:30:00Z"
   },
   {
-   "url": "https://english.aawsat.com/node/5357968",
-   "title": "Saudi FM Discusses Regional Developments with Syrian, Turkish Counterparts",
-   "publisher": "Asharq Al-Awsat",
-   "publishedAt": "2026-12-29T05:53:18Z"
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+   "title": "Oil prices rise as Hormuz tanker attacks revive supply concerns",
+   "publisher": "Reuters (via Google News)",
+   "publishedAt": "2026-12-29T07:27:30Z"
   },
   {
-   "url": "https://www.kurdistan24.net/en/story/963555/syria-and-lebanon-agree-to-use-damascus-airport-if-beirut-flights-are-disrupted",
-   "title": "Syria and Lebanon Agree to Use Damascus Airport if Beirut Flights Are Disrupted",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-29T05:43:24Z"
-  },
-  {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/29/damascus-airport-could-be-used-for-mea-flights-if-needed-officials-say/",
-   "title": "Lebanese flights could be diverted to Damascus airport if needed, officials say",
-   "publisher": "The National",
-   "publishedAt": "2026-12-29T05:32:22Z"
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQU0tjTVBuWXdxTGE4eGxyaGcwWEQ3MjFDaXRGSG5pWEtiWk85YzMzZ2EyaVJoN1ZGZDl1djRVUHpfcmRkVlUtVlRkSVFnQnc5NTh1U2JBVWpUS3N5dEVCUDllaEJNSFhFNUpqZDdrNVFZU1UtT2FBbnBuUTQ0eWZ1WUgtOHJ2OUIweFdWUlBjZTItbVBFRGdqeXZoTXBZTHplOG1JdmRpQmpCeGt3NzRTdzEySDJsVzRLaVFvRkQ0QXljT2NkaUVaOE03V2VPQ2pnNG9ZdFhZeEpEOWpicXdNUkxOZFVyS1FqeXhIbEJsREtocnAtOFAwWW5pRkdYekUxblVBMS16bngtSWZt?oc=5",
+   "title": "Iran Rejects U.S. Direct Talks Offer Unless Sanctions and Naval Blockade End",
+   "publisher": "Haaretz (via Google News)",
+   "publishedAt": "2026-12-29T07:13:00Z"
   }
  ]
 }
