@@ -145,9 +145,9 @@ try{
     const credit=table.locator("tbody tr").filter({hasText:/^Credit/});
     assert.match(await credit.innerText(),/judgment|no direct|unsourced/i);
     assert.equal(await credit.locator("[data-url],a").count(),0);
-    assert.match(await table.locator("tbody tr").filter({hasText:/^Security/}).innerText(),/Changed.*2026-12-25/);
+    assert.match(await table.locator("tbody tr").filter({hasText:/^Security/}).innerText(),/Changed.*Evidence of 25 Dec/);
     const energy=table.locator("tbody tr").filter({hasText:/^Energy/});
-    assert.match(await energy.innerText(),/No new citation.*Last supported 2026-12-11/);
+    assert.match(await energy.innerText(),/No new citation.*Last supported 11 Dec/);
     assert.equal(await energy.locator('a[href="https://example.org/old"]').count(),1);
     await verifySource(table,countrySource);
     const rules=await page.locator("#alertList [data-alert-id]").count();
