@@ -2422,7 +2422,7 @@ function marketAnswers(){
 }
 function renderMarketHead(){
   if(later("markets",renderMarketHead))return;
-  if(!window.MenaAnswers?.markets)return;
+  if(!commodities||!window.MenaAnswers?.markets)return;   // the price tables start last
   const all=marketAnswers(),[title,sub]=all[marketSection]||[],tab=$("marketPicker").selectedOptions[0]?.textContent;
   $("marketTitle").textContent=title||(marketSection==="overview"?"Markets":tab);$("marketSub").textContent=title?sub:"";
   const html=[["chokepoints","Shipping"],["breakevens","Fiscal and credit"],["calendar","Calendar"]].filter(([id])=>all[id][0]).map(([id,name])=>`<li><a href="#markets/${id}">${name}</a><span>${esc(all[id][0])}</span></li>`).join("");
@@ -2437,7 +2437,7 @@ async function loadMarketFiles(){
 }
 document.addEventListener("mena:view",loadMarketFiles);
 document.addEventListener("mena:prices",renderMarketHead);
-document.addEventListener("mena:market-section",()=>{renderIndices();commodities.render();renderMarketHead()});
+document.addEventListener("mena:market-section",()=>{renderIndices();commodities?.render();renderMarketHead()});
 /* Today's compact market monitor: each index's latest close and its move on the close before it.
    A close is stale once its exchange has missed more than one session up to the newest close on the board (UAE
    exchanges trade Monday to Friday, the others Sunday to Thursday). Stale rows are left out and return once a
@@ -5882,6 +5882,7 @@ document.addEventListener("mena:situation-updated",()=>{
 });
 const marketChart=window.MenaMarketChart.start({esc,openDrawer,saveFile,chartPng,toast,formatDate:fmtP});
 var commodities = window.startMenaCommodities({getJson:getSiteJson,esc,link,chart:marketChart});
+renderMarketHead();
 getSiteJson("data/country-indicators.json").then(data=>{
   if(data?.version===1 && Number.isInteger(data.year) && /^\d{4}-\d{2}$/.test(data.vintage) &&
     imfColumns.every(([key])=>data.indicators?.[key]?.values && safeUrl(data.indicators[key].sourceUrl))) imfData=data;
