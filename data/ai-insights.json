@@ -1,52 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T02:30:45Z",
- "expiresAt": "2026-12-29T05:30:45Z",
+ "generatedAt": "2026-12-29T04:30:56Z",
+ "expiresAt": "2026-12-29T07:30:56Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Gaza war pressure tests Morocco-Israel ties",
+   "headline": "Proxy disarmament pressure and Sudan border tensions test regional diplomacy",
    "what": {
-    "text": "On 29 Dec, France 24 reported Gaza’s Health Ministry put the war death toll at 75,000; Al Jazeera English reported renewed opposition in Morocco to ties with Israel amid the war.",
+    "text": "On 29 December, The National reported a push to disarm Iran’s proxies; separately, Al Jazeera reported thousands fleeing fighting on the Sudan-Ethiopia border as tensions rise.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "why": {
-    "text": "If the war continues to fuel public opposition, Morocco’s government could face pressure that complicates its relationship with Israel.",
+    "text": "If both pressures persist, regional governments could face added security-coordination demands and less room for mediation across separate crises.",
     "refs": [
-     1,
+     0,
      2
     ]
    },
    "watch": {
-    "text": "A future Moroccan government statement or diplomatic step on ties with Israel would test whether the opposition affects policy; none is reported as scheduled.",
+    "text": "A further displacement count or official Sudan-Ethiopia border statement, and any concrete proxy-disarmament decision, would test whether these pressures are deepening.",
     "refs": [
-     2
+     2,
+     0
     ]
    }
   },
   "markets": {
-   "headline": "Iran-US impasse keeps oil-shipping risks in focus",
+   "headline": "Iranian oil tankers reported stranded off Iran",
    "what": {
-    "text": "On 29 Dec, Iran International reported UANI’s estimate of at least 53 tankers carrying Iranian oil off Iran’s coast; Reuters reported on 28 Dec that Iran conditioned talks on sanctions relief and an end to the US naval blockade.",
+    "text": "Gulf News reported 53 Iranian oil tankers stranded off Iran; Iran International cited UANI saying at least 53 tankers carrying Iranian oil remain off the coast.",
     "refs": [
-     0,
+     1,
      3
     ]
    },
    "why": {
-    "text": "If the diplomatic impasse and shipping risks persist, movement of Iranian crude could face disruption, potentially affecting oil trade flows.",
+    "text": "If the tankers remain unable to move, Iranian crude exports could face continued constraints and shipping risks could persist; the reports do not establish how long the situation will last.",
     "refs": [
-     0,
+     1,
      3
     ]
    },
    "watch": {
-    "text": "A subsequent UANI tanker count or an Iranian or US statement on sanctions or talks would test whether the impasse is changing oil-shipping conditions; no update is reported as scheduled.",
+    "text": "A new tanker count or shipping notice would test whether the reported backlog is persisting or easing.",
     "refs": [
-     0,
+     1,
      3
     ]
    }
@@ -54,28 +55,28 @@
  },
  "sources": [
   {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/29/fight-to-disarm-irans-proxies-nears-climax-across-middle-east/",
+   "title": "Iran's proxies face year of reckoning as disarmament push gathers pace",
+   "publisher": "The National",
+   "publishedAt": "2026-12-29T04:00:00Z"
+  },
+  {
+   "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947",
+   "title": "53 Iranian oil tankers stranded off coast as US blockade squeezes Tehran: report",
+   "publisher": "Gulf News",
+   "publishedAt": "2026-12-29T02:29:38Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
+   "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-29T02:11:39Z"
+  },
+  {
    "url": "https://www.iranintl.com/en/202612298442",
    "title": "At least 53 tankers carrying Iranian oil remain off Iran’s coast, UANI says",
    "publisher": "Iran International",
    "publishedAt": "2026-12-29T01:41:29Z"
-  },
-  {
-   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says",
-   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
-   "publisher": "France 24",
-   "publishedAt": "2026-12-29T00:47:40Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss",
-   "title": "Morocco’s Israel ties face public opposition over Gaza war",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-29T00:11:14Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-   "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-28T23:42:23Z"
   }
  ]
 }
