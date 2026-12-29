@@ -1,6 +1,37 @@
 {
- "generated": "2026-12-29T21:31:00Z",
+ "generated": "2026-12-29T21:46:02Z",
  "alerts": [
+  {
+   "key": "bd0d513fed",
+   "eventId": "bd0d513fed",
+   "title": "Being poor in Iran: Inflation exceeds 100% as basic food prices surge over 300%",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T21:32:48Z",
+   "updated": "2026-12-29T21:32:48Z",
+   "url": "https://www.iranintl.com/en/202612296287"
+  },
   {
    "key": "eef7d586d2",
    "eventId": "eef7d586d2",
@@ -106,7 +137,7 @@
   {
    "key": "1534fb41d4",
    "eventId": "1534fb41d4",
-   "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+   "title": "Yemen’s Houthis claim 4 attacks on Saudi energy facilities, airport",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -120,21 +151,21 @@
     "partisanOnly": true,
     "official": false,
     "confirmers": [],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "speaker": "Yemen's Houthis",
+    "speaker": "Yemen’s Houthis",
     "independentCount": 0,
     "provenance": true,
-    "sourceScope": "Partisan media only",
+    "sourceScope": "Partisan or state media only",
     "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
+    "label": "Unverified claim · Partisan or state media only"
    },
-   "phase": "breaking",
+   "phase": "developing",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T21:19:15Z",
-   "updated": "2026-12-29T21:19:15Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia"
+   "updated": "2026-12-29T21:22:58Z",
+   "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-claim-4-attacks-on-saudi-energy-facilities-airport/4175126"
   },
   {
    "key": "f5ab653bad",
@@ -963,40 +994,6 @@
    "first": "2026-12-29T05:43:22Z",
    "updated": "2026-12-29T15:30:33Z",
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
-  },
-  {
-   "key": "d1c73f07ac",
-   "eventId": "d1c73f07ac",
-   "title": "Tanker attacked off Iraq, another in Hormuz, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T13:22:50Z",
-   "updated": "2026-12-29T14:28:18Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5"
   }
  ]
 }
