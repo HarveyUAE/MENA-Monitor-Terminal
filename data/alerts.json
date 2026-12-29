@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-29T11:39:01Z",
+ "generated": "2026-12-29T11:45:58Z",
  "alerts": [
+  {
+   "key": "767729fbe2",
+   "eventId": "767729fbe2",
+   "title": "UKMTO · Attack · Northern Arabian Gulf",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T11:44:23Z",
+   "updated": "2026-12-29T11:44:23Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=9ba189c0-a9da-4be2-84b8-1562d21563a1"
+  },
+  {
+   "key": "af9f184ef0",
+   "eventId": "af9f184ef0",
+   "title": "FM reaffirms Egypt’s support for Lebanon, rejects Israeli violations of its sovereignty",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "EG",
+    "LB",
+    "IL"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T11:29:23Z",
+   "updated": "2026-12-29T11:42:25Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZmVrTHY2U19hX3pVSk9HM3E4OFV6U0NPTXRKakstaHdKOVJnb2tLZFhFa1JMd3lTQ2xyLWE4V21VVzJwVzltWTlHRkljTEtGWGJPamE1WGEyYVZIeDZUeWdlMFV6WjVRR0E2bnZvc2diYlhmcUxiaXliaHI4cUpoa09aZ1VvVG0ybFNpUHM3MVFOaHpZUjF4blFCdGhtcXY0QlluSmE3Qzg5SGlGM1paTWF5clNvd1R5d0tB?oc=5"
+  },
   {
    "key": "74bceac38d",
    "eventId": "cffd0ba2a1",
@@ -107,38 +174,6 @@
    "first": "2026-12-29T10:35:13Z",
    "updated": "2026-12-29T11:33:00Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQak5BTXFFUFRNSU0yb3dldHRHUEI3RHBTRERSZUhTbjVTU2NfWDhSc3dfYXRTS2prODJBS2ROZFVCR2VfdjdkR3RkbXBHWlVsdG9kbDdXQnVvcXZCOE1VTFhwY0Rid2pZZ0RZMC1fb1pGT0RQWVY3R3BOMzdMRV9TU2NtZ19VU3NmU1NDbDI0MWhPaFcyLUZveGI2TXVOODRxU2lmVmFxV1pvSFhmbW84aHZzdFpQS1RkSXdFY2JDZGg5SGc?oc=5"
-  },
-  {
-   "key": "af9f184ef0",
-   "eventId": "af9f184ef0",
-   "title": "Egypt’s top diplomat reaffirms support for Lebanon’s sovereignty in call with Lebanese premier",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "EG",
-    "LB"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T11:29:23Z",
-   "updated": "2026-12-29T11:29:23Z",
-   "url": "https://www.aa.com.tr/en/middle-east/egypt-s-top-diplomat-reaffirms-support-for-lebanon-s-sovereignty-in-call-with-lebanese-premier/4174550"
   },
   {
    "key": "0f2f8c13f6",
@@ -762,71 +797,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNkllSzFZdTBZcVlGNVQxUmIzN3JlUGVCdUdDVjZuMHZZVEpqTlRlUUhCcGRHaC11TTlFOUF0NWZWa1owTVE1RFBDTjB3dy1EOUtvSlVPemdhQ1hLczNlRzBkZzVCaTluYWtWWEV2T0ZaWklyRV9zZVExbUxzTUpvV09VNVM4ZThtNUN6UUtzZmtDMDYyVkQzY1A3V0tJZHN1eUFaYk9CN0vSAa4BQVVfeXFMUDA2eHQ4NlBsMDZaeXhXSk1xNVBrQ01OcFp4OWNpaXpkdUtBUFVydkxjNW4xN0JvX09SeVhQckNKc0xrY29od0JYMzF4TGIzSi1aZllfRlJWZ0pZcTJQSTJPZjJNd2gtdmdhNkVEOVJqcHAtNWFId2hJQmxQbDhxWkJVRko2QzhqVWxpLWlLWld6VTZac2dsUDZLTVQ4cGNqZ0lmanZ6YnA4SlEzRTdn?oc=5"
   },
   {
-   "key": "d69a1dcafc",
-   "eventId": "d69a1dcafc",
-   "title": "UAE sends aid convoy to Gaza under Dh37 million winter relief drive",
-   "theatre": "levant",
-   "tag": "Markets",
-   "countries": [
-    "AE",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T09:42:05Z",
-   "updated": "2026-12-29T09:42:05Z",
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/29/uae-sends-aid-convoy-to-gaza-under-dh37-million-winter-relief-drive/"
-  },
-  {
-   "key": "2d2dc62fc1",
-   "eventId": "2d2dc62fc1",
-   "title": "Yemen: 12 Civilians Injured in Houthi Sniper Fire and Shelling in Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T09:41:07Z",
-   "updated": "2026-12-29T09:41:07Z",
-   "url": "https://yemenonline.info/special-reports/15068"
-  },
-  {
    "key": "61e13ef1cd",
    "eventId": "61e13ef1cd",
    "title": "Oil shrugs off Cuba strikes despite risk of Hormuz replay",
@@ -993,6 +963,41 @@
    "first": "2026-12-29T05:45:00Z",
    "updated": "2026-12-29T07:25:55Z",
    "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
+  },
+  {
+   "key": "b1009ebc1e",
+   "eventId": "3bec4cdc97",
+   "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "speaker": "Iran",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T15:23:51Z",
+   "updated": "2026-12-29T07:13:38Z",
+   "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/"
   }
  ]
 }
