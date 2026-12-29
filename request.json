@@ -1,95 +1,12 @@
 {
- "shots": [
-  {
-   "hash": "markets",
-   "w": 1440,
-   "h": 1000,
-   "name": "m-over-1440",
-   "wait": 5000,
-   "full": true
-  },
-  {
-   "hash": "markets/indices",
-   "w": 1440,
-   "h": 900,
-   "name": "m-idx-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1440,
-   "h": 900,
-   "name": "m-com-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 1440,
-   "h": 900,
-   "name": "m-cal-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 1440,
-   "h": 900,
-   "name": "m-fis-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "h": 900,
-   "name": "m-shp-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets",
-   "w": 390,
-   "h": 844,
-   "name": "m-over-390",
-   "wait": 5000,
-   "full": true
-  },
-  {
-   "hash": "markets/indices",
-   "w": 390,
-   "h": 844,
-   "name": "m-idx-390",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 390,
-   "h": 844,
-   "name": "m-com-390",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "h": 844,
-   "name": "m-fis-390",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "h": 844,
-   "name": "m-shp-390",
-   "wait": 4000,
-   "full": true
-  }
+ "shots": [],
+ "smokes": [
+  "workspaces_smoke",
+  "market_study_smoke",
+  "equity_integrity_smoke",
+  "explanations_smoke",
+  "market_provider_smoke"
  ],
- "smokes": [],
  "ref": "claude/markets-overview",
- "id": "1798544180"
+ "id": "1798544240"
 }
