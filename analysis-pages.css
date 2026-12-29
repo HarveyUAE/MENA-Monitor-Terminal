@@ -171,6 +171,7 @@ html.term #mainc#mainc#mainc#mainc#mainc :is(#mkIss, #freightRates) .num { text-
 .mk-notes { margin: 0; padding: 0; list-style: none; } .mk-notes li { padding: 8px 12px; font: 400 var(--fs-md)/1.4 var(--font-reading); } .mk-notes li + li { border-top: 1px solid var(--line); }
 @media (min-width: 1200px) { html.term #mainc#mainc#mainc #marketFinance > .grid > .c7 { grid-column: span 7; } html.term #mainc#mainc#mainc #marketFinance > .grid > .c5 { grid-column: span 5; } } html.term #mainc#mainc#mainc #freightRates > :is(div, small) { padding: 4px 12px; }
 @media (max-width: 1023px) { #mkIss :is(th, td):is(:nth-child(6), :nth-child(7)) { display: none; } #mkIss th:nth-child(1) { inline-size: 9%; } #mkIss th:nth-child(2) { inline-size: 27%; } #mkIss th:nth-child(3) { inline-size: 19%; } #mkIss th:nth-child(4) { inline-size: 12%; } #mkIss th:nth-child(5) { inline-size: auto; } #mkIss th:nth-child(8) { inline-size: 15%; } }
+@media (min-width: 840px) and (max-width: 1199px) { .mkt .mkt-p365 { display: none; } html.term #mainc#mainc#mainc#mainc#mainc #mkCom thead th:first-child { inline-size: 22%; } }
 @media (max-width: 839px) { .mkt :is(.mkt-pytd, .mkt-p365, .mkt-when) { display: none; } html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th:first-child { inline-size: 28%; } }
 @media (max-width: 599px) {
   .mkt :is(.mkt-before, .mkt-p1, .mkt-p7, .mkt-pytd, .mkt-p365, .mkt-when, .mkt-src, .mk-bar), .mk-straits .mk-wide, .mk-be .mk-be-bar { display: none; } .mkt:not(:has(.mkt-p30)) .mkt-p7 { display: table-cell; }
@@ -184,3 +185,4 @@ html.term #mainc#mainc#mainc#mainc#mainc :is(#mkIss, #freightRates) .num { text-
   #mkIss tbody th { grid-area: 1 / 1; } #mkIss td:nth-child(4) { grid-area: 1 / 2; } #mkIss td:nth-child(3) { grid-area: 2 / 1; } #mkIss td:nth-child(1) { grid-area: 2 / 2; text-align: end; } #mkIss td:nth-child(5) { grid-area: 3 / 1; } #mkIss td:nth-child(8) { grid-area: 3 / 2; text-align: end; }
   #mkCredit th:nth-child(n) { inline-size: auto; } #mkCredit :is(th, td):nth-child(2) { display: none; }
 }
+@media (max-width: 375px) { html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th:first-child { inline-size: 32%; } html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th.mkt-now { inline-size: 29%; } }
