@@ -1,0 +1,50 @@
+name: Review screens
+# Throwaway: draws the pages of one commit so reviewers can look at them before a merge. Never merged to main.
+on:
+  push:
+    branches: [claude/screens]
+permissions:
+  contents: write
+concurrency:
+  group: screens
+  cancel-in-progress: true
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: ask
+      - name: Read the request
+        id: req
+        run: echo "ref=$(jq -r .ref ask/request.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ steps.req.outputs.ref }}
+          path: site
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-chromium-${{ runner.os }}
+      - name: Install Playwright
+        run: |
+          cd ask && npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          ln -s "$PWD/node_modules" ../site/node_modules
+      - name: Draw
+        run: |
+          mkdir -p out
+          (cd site && python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          sleep 1
+          cd ask && OUT=../out SITE=../site node run.mjs 2>&1 | tee ../out/log.txt || true
+      - name: Keep
+        run: |
+          cd out && git init -q -b claude/screens-out .
+          git config user.name "Claude" && git config user.email "noreply@anthropic.com"
+          jq -r '.id' ../ask/request.json > id.txt
+          git add -A && git commit -qm "Review screens"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/screens-out
