@@ -9,7 +9,7 @@
     { sel: "#bBody > .bsec", open: [0] },
     { sel: '[data-view="brief"] .side > .card' },
     { sel: "#scCases > .case", open: [0] },
-    { sel: '[data-view="scenarios"] > .grid > div.card:not(#scBarCard)' },
+    { sel: '[data-view="scenarios"] > .grid > div.card' },
     { sel: '[data-view="scorecards"] > .grid > .card:not(:first-child, #profCard, #cmpCard)' },
     { sel: "#exposureMount .ex-sec", open: [0] },
     { sel: "#marketEventStudy" },

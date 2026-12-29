@@ -61,7 +61,7 @@ try {
     assert.match(await page.locator("#dataUpdateRows").innerText(),/Last successful fetch/i);
     await page.goto(new URL("#scenarios?set=iran",base).href);
     await page.locator("#scCases .case").first().waitFor();
-    assert.match(await page.locator("#scMethod").innerText(),bad?/unavailable/i:/automated judgments/i);
+    assert.match(await page.locator("#scMethod").textContent(),bad?/unavailable/i:/automated judgments/i);
     const pct=await page.locator("#scCases .pp-pct").allTextContents();
     assert.equal(pct.reduce((a,x)=>a+parseFloat(x),0),bad?0:100);
     const trigger=page.locator(".case-triggers summary").first();

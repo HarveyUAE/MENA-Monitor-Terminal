@@ -223,8 +223,7 @@ select.btn{padding-right:24px}
 .splink{all:unset;cursor:pointer;color:var(--ink);text-decoration:none;font-size:var(--fs-md,14px)}
 .splink:hover,.splink:focus-visible{text-decoration:underline;color:var(--data)}
 .splink:focus-visible{outline:2px solid var(--data);outline-offset:2px}
-.sp-more{margin-top:var(--sp-2,8px)}.sp-more>.sp{margin-top:var(--sp-2,8px)}
-.sp-more>summary,.state-more>summary,.src-more summary{cursor:pointer;color:var(--data);font-size:var(--fs-sm,12px);font-weight:var(--fw-medium,500);display:flex;align-items:center;min-block-size:var(--target-size,32px);width:fit-content}
+.state-more>summary,.src-more summary{cursor:pointer;color:var(--data);font-size:var(--fs-sm,12px);font-weight:var(--fw-medium,500);display:flex;align-items:center;min-block-size:var(--target-size,32px);width:fit-content}
 .state-more{display:block}.state-more p{margin:var(--sp-1,4px) 0 0}
 #scState{max-width:none}#scState>:not(details){max-width:var(--measure,72ch)}.state-more p{max-width:var(--measure,72ch)}
 .srclink{font-size:var(--fs-md,14px);vertical-align:baseline;font-weight:500;color:var(--ink);text-decoration:none}
@@ -240,7 +239,7 @@ table.t a{color:var(--ink);font-weight:600;text-decoration:none}table.t a:hover{
 .tvrow td{vertical-align:middle}
 .tvrow input{accent-color:var(--data);width:16px;height:16px}
 .label{font:600 var(--fs-xs,11px) var(--font-reading);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:nowrap}
-.ths{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--desk-gap,8px)}.thtab tbody tr:hover{background:var(--panel2)}
+.ths{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--desk-gap,8px)}
 .th{padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;font-size:var(--fs-md,14px);color:var(--ink);cursor:pointer}
 .th:hover{border-color:var(--data)}
 .th header{display:flex;justify-content:space-between;gap:8px;align-items:start}

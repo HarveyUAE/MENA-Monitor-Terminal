@@ -52,9 +52,6 @@ html.term #mainc#mainc #since { padding-block: 0; }
   html.term #mainc#mainc#mainc#mainc thead :is(th, th button, th a) { white-space: normal; letter-spacing: 0; }
 }
 /* Below the desktop layouts each theatre row is a card with its own inset */
-@media (max-width: 839px) {
-  html.term #mainc#mainc#mainc .card .thtab :is(th, td):is(:first-child, :last-child) { padding-inline: 0; }
-}
 
 /* Section header. One bar on every page: section name, then its tabs from the same x position, then status or actions.
    News, Markets and Methodology use the section name as the title. Analysis pages add their own title under the bar. */
@@ -174,7 +171,6 @@ html.term #mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-titl
 .how-to > :is(dl, .note) { margin: 0; padding: 0 var(--sp-3) var(--sp-2); }
 .how-to dd { max-inline-size: 80ch; }
 html.term #scCases .pp-k { color: var(--mute); font: 400 var(--fs-sm)/var(--lh-snug) var(--font-reading); }
-html.term #mainc#mainc .th-how { max-inline-size: 110ch; margin: 0 0 var(--sp-2); font-size: var(--fs-sm); }
 .source-notes { display: grid; gap: var(--sp-1); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
 .source-notes b { color: var(--ink); }
 #countryHead th small { display: block; margin-block-start: 2px; color: var(--mute); font: 400 var(--fs-xs)/var(--lh-snug) var(--font-reading); letter-spacing: 0; text-transform: none; white-space: normal; }
@@ -212,7 +208,6 @@ html.term .view[data-market=overview] .idx-day-in { display: block; }
 html.term #mainc#mainc [data-view="reports"] .desk-caption { padding-inline: 0; }
 html.term #mainc#mainc [data-view="reports"] .guide-library section > h2 { font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); margin-block-end: var(--sp-1); }
 html.term #mainc#mainc [data-view="reports"] .guide-library section > .note { margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
-html.term #thGrid .thtab .badge { white-space: nowrap; }
 html.term #mainc#mainc .risk-plot .note, html.term #mainc#mainc #riskPlot .note { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term #mainc#mainc .news-desk[data-saved-empty] :is(.wire-layout, .wire-stream, #feed) { min-block-size: 0; background: none; }
 html.term #mainc#mainc .news-desk[data-saved-empty] { min-block-size: 0; }

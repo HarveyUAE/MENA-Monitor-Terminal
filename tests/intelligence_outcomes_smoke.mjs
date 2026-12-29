@@ -110,7 +110,7 @@ try{
     const card=page.locator('#scCases [data-case-key="iran|esc"]');
     await card.waitFor();
     if(width<760) await card.locator(".pf-btn[aria-expanded=false]").click();
-    assert.equal(await card.locator(".sp-more").evaluate(el=>el.open),true);
+    assert.equal(await card.locator(".case-more").evaluate(el=>el.open),true);
     assert.equal(await card.locator(".meter").count(),0);
     assert.deepEqual((await card.locator(".sp li .pill").allTextContents()).map(t=>t.trim()),["Observed","Weakens","Watch","Supports"]);
     await page.evaluate(()=>document.fonts.ready);
@@ -121,6 +121,7 @@ try{
     assert.match(await review.innerText(),/Latest review.*38% to 41%/);
     assert.match(await review.innerText(),/Additional route closure/);
     assert.deepEqual(await review.locator("a").evaluateAll(links=>links.map(a=>a.href)),["https://example.org/move"]);
+    if(!await card.locator(".case-more").evaluate(el=>el.open))await card.locator(".case-more > summary").click();
     assert.match(await card.innerText(),/Background.*23 Dec/i);
     assert.match(await card.innerText(),/Further strikes/);
     assert.doesNotMatch(await card.innerText(),/Signposts observed|3 of 4/i);

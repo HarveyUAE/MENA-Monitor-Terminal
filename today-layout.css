@@ -140,9 +140,3 @@ html.term .tp-body h3 { margin: 8px 0 0; font: 600 14px/1.35 var(--font-reading)
 .theatre-panel :is(a, button, h2, .tp-body):focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
 .tp-title h2:focus { outline: none; }
 /* The Theatres table beside an open panel. */
-@media (min-width: 1200px) {
-  html.theatre-open #thGrid .thtab .badge { white-space: nowrap; }
-  html.theatre-open #thGrid .thtab th:nth-child(1) { width: 19%; }
-  html.theatre-open #thGrid .thtab th:nth-child(2) { width: 17%; }
-  html.theatre-open #thGrid .thtab th:nth-child(3) { width: 15%; }
-}

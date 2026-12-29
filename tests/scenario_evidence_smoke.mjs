@@ -25,6 +25,7 @@ try{
     await page.route("**/data/desk.json*",r=>r.fulfill({json:desk}));
     await page.goto(new URL("#scenarios?set=redsea",base).href);
     const card=page.locator("#scCases article").first(),details=card.locator(".status-evidence");
+    await card.locator(".case-more > summary").click();
     await details.locator("summary").click();
     assert.equal(await details.count(),1);
     assert.equal(await card.getByText(sign.text,{exact:true}).getAttribute("data-url"),original);
