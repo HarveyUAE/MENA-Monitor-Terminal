@@ -1,6 +1,41 @@
 {
- "generated": "2026-12-29T05:01:11Z",
+ "generated": "2026-12-29T05:16:09Z",
  "alerts": [
+  {
+   "key": "99f9604411",
+   "eventId": "99f9604411",
+   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "OM",
+    "GB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T13:00:10Z",
+   "updated": "2026-12-29T05:06:41Z",
+   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
+  },
   {
    "key": "f4a390a3fe",
    "eventId": "3bec4cdc97",
@@ -270,7 +305,7 @@
    "url": "https://yemenonline.info/special-reports/15054"
   },
   {
-   "key": "7e8950c8c0",
+   "key": "7b23e483ac",
    "eventId": "7e8950c8c0",
    "title": "Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Mocha",
    "theatre": "redsea",
@@ -282,17 +317,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The National",
-     "Reuters"
+     "Reuters",
+     "Ynetnews"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Houthi-run Saba",
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Houthi-run Saba, not independently confirmed"
@@ -300,44 +335,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-28T03:47:19Z",
+   "first": "2026-12-28T22:59:48Z",
    "updated": "2026-12-29T02:18:37Z",
    "url": "https://www.jpost.com/middle-east/article-919634"
-  },
-  {
-   "key": "99f9604411",
-   "eventId": "99f9604411",
-   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T13:00:10Z",
-   "updated": "2026-12-28T22:39:35Z",
-   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
   },
   {
    "key": "9ef93ffb57",
@@ -639,38 +639,6 @@
    "first": "2026-12-27T21:25:03Z",
    "updated": "2026-12-28T11:36:00Z",
    "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing"
-  },
-  {
-   "key": "9f857c6d89",
-   "eventId": "9f857c6d89",
-   "title": "2 violating oil tankers exploded in north Khasab, west Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "OM"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T11:15:53Z",
-   "updated": "2026-12-28T11:15:53Z",
-   "url": "https://en.mehrnews.com/news/250425/2-violating-oil-tankers-exploded-in-north-Khasab-west-Hormuz"
   },
   {
    "key": "50a2eb837b",
@@ -1006,6 +974,39 @@
    "first": "2026-12-22T08:58:00Z",
    "updated": "2026-12-22T08:58:00Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=313fa1f4-13e7-4527-ae53-3b5a616dc0d9"
+  },
+  {
+   "key": "7de0499981",
+   "eventId": "7de0499981",
+   "title": "UKMTO #260 · Attack · Southern Red Sea",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "GB",
+    "SA"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "material",
+   "label": "GCC security",
+   "first": "2026-12-22T07:51:43Z",
+   "updated": "2026-12-22T07:51:43Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=f77ff9b5-5867-4314-8ab5-6da580f78124"
   }
  ]
 }
