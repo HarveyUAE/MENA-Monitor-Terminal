@@ -1,27 +1,27 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T18:30:44Z",
- "expiresAt": "2026-12-29T21:30:44Z",
+ "generatedAt": "2026-12-29T20:31:39Z",
+ "expiresAt": "2026-12-29T23:31:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Gaza toll and Iran-Iraq contacts keep regional diplomacy in focus",
+   "headline": "Humanitarian pressure spans Gaza and South Sudan",
    "what": {
-    "text": "On Dec 29, The Washington Post said Gaza’s Health Ministry put deaths above 75,000; Mehr reported Iran and Iraq’s foreign ministers held a second call this week.",
+    "text": "Al Jazeera reports MSF suspended operations at two South Sudan clinics after staff faced threats; The Washington Post says Gaza’s Health Ministry reported the war death toll had passed 75,000.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If Gaza’s toll continues to rise while Iran-Iraq ministerial contact persists, pressure for regional de-escalation could grow; the reports do not link the developments.",
+    "text": "If clinic suspensions persist as Gaza’s reported toll rises, aid providers could face greater pressure to sustain care and respond to humanitarian needs.",
     "refs": [
-     1,
-     0
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Watch for a further Iran-Iraq foreign-ministry readout and a new Gaza Health Ministry toll statement; neither is reported as scheduled.",
+    "text": "A further MSF update on clinic operations and the next Gaza Health Ministry toll statement would test this; neither is reported as scheduled.",
     "refs": [
      0,
      1
@@ -29,22 +29,23 @@
    }
   },
   "markets": {
-   "headline": "Hormuz tanker claim puts shipping risk in focus",
+   "headline": "Tanker incidents put shipping exposure in focus",
    "what": {
-    "text": "On Dec 29, Anadolu reported Iran’s claim of a tanker fire after a mine strike in the Strait of Hormuz; Energy Intelligence reported Syria had restarted Russian oil imports.",
+    "text": "Shafaq News reported Iran’s account that a mine set a “violating” tanker ablaze in Hormuz; Yemen Online separately reported a mysterious explosion near an oil tanker off Iraq.",
     "refs": [
      2,
      3
     ]
    },
    "why": {
-    "text": "If the reported Hormuz incident leads carriers to exercise caution, shipping disruption could affect energy flows; the report does not establish a wider interruption.",
+    "text": "If either report is confirmed and incidents persist, shipping operators could face greater route and operational risk, potentially complicating energy trade.",
     "refs": [
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "Watch for a further Hormuz shipping notice or clarification of Iran’s account, and follow-up reporting on Syria’s Russian oil imports; neither is reported as scheduled.",
+    "text": "Follow-up incident confirmations or navigational notices for Hormuz and waters off Iraq would test whether shipping exposure persists; no notice is reported as scheduled.",
     "refs": [
      2,
      3
@@ -54,28 +55,28 @@
  },
  "sources": [
   {
-   "url": "https://en.mehrnews.com/news/250465/Iran-Iraq-FMs-hold-second-call-this-week",
-   "title": "Iran, Iraq FMs hold second call this week",
-   "publisher": "Mehr News",
-   "publishedAt": "2026-12-29T18:03:00Z"
+   "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
+   "title": "MSF suspends South Sudan clinics after staff attacks",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-29T20:01:23Z"
   },
   {
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
    "title": "Gaza death toll passes 75,000, Health Ministry says",
    "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-29T18:01:22Z"
+   "publishedAt": "2026-12-29T19:31:22Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/-non-compliant-tanker-catches-fire-after-hitting-naval-mine-in-strait-of-hormuz-iran/4175006",
-   "title": "‘Non-compliant’ tanker catches fire after hitting naval mine in Strait of Hormuz: Iran",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-29T17:59:54Z"
+   "url": "https://shafaq.com/en/World/Iran-Mine-sets-violating-tanker-ablaze-in-Hormuz",
+   "title": "Iran: Mine sets \"violating\" tanker ablaze in Hormuz",
+   "publisher": "Shafaq News",
+   "publishedAt": "2026-12-29T19:25:14Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9CYmhNM0xTYVVZSnljMUg2aGFlLWwtQUY1VEo1WmQ0YnhUd2QzVTZnZ3NxbmtRUm1fR1UxZDEwVEZMZlNMVDAzYl96RHFadmljYWZnRjNEX29WN1lSVlhUdnI2WnlDMU9JWGlGdGYtaDFNdw?oc=5",
-   "title": "Syria Restarts Russian Oil Imports",
-   "publisher": "Energy Intelligence (via Google News)",
-   "publishedAt": "2026-12-29T17:13:25Z"
+   "url": "https://yemenonline.info/middle-east/15082",
+   "title": "Mysterious Explosion Near Oil Tanker Off the Iraqi Coast",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-29T18:47:27Z"
   }
  ]
 }
