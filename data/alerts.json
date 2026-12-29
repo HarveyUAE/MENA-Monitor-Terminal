@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-29T22:01:02Z",
+ "generated": "2026-12-29T22:16:00Z",
  "alerts": [
+  {
+   "key": "1a3d1633e9",
+   "eventId": "1a3d1633e9",
+   "title": "UKMTO #279 · Attack · Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T22:05:45Z",
+   "updated": "2026-12-29T22:05:45Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=da37d29a-5102-4d2f-90c9-6d8bee2d2ba5"
+  },
   {
    "key": "2fad79c52e",
    "eventId": "2fad79c52e",
@@ -362,7 +394,7 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "developing",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T20:13:22Z",
@@ -463,7 +495,7 @@
     "contestChecked": true,
     "label": "Unverified claim · Partisan media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T20:10:30Z",
@@ -496,7 +528,7 @@
     "contestChecked": true,
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T20:05:54Z",
@@ -971,39 +1003,6 @@
    "first": "2026-12-29T12:54:34Z",
    "updated": "2026-12-29T12:54:34Z",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9iVnV4LV9mRkg0WXNMMWplVkVnZEdnc3F5SG1lV2p3YjdwYVFzZk9Eel81VHlEb2FTNWJ3X1pvelF2aU1CZjB5NC1ZSEFLSmdwNmY5V3loYXdScUFiTnlfRHpoZTY2TGQtQnBVdmQtRQ?oc=5"
-  },
-  {
-   "key": "287c93eb2a",
-   "eventId": "287c93eb2a",
-   "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T12:35:32Z",
-   "updated": "2026-12-29T12:35:32Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   }
  ]
 }
