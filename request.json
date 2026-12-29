@@ -1,58 +1,180 @@
 {
  "shots": [
   {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
-   "name": "breakevens390o",
-   "noshot": true
+   "hash": "markets",
+   "w": 839,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov839"
   },
   {
-   "hash": "markets/chokepoints",
-   "w": 390,
-   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
-   "name": "chokepoints390o",
-   "noshot": false
+   "hash": "markets",
+   "w": 840,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov840"
   },
   {
-   "hash": "markets/commodities",
-   "w": 390,
-   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
-   "name": "commodities390o",
-   "noshot": true
+   "hash": "markets",
+   "w": 1023,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1023"
   },
   {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
-   "name": "ship1440o"
+   "hash": "markets",
+   "w": 1024,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1024"
+  },
+  {
+   "hash": "markets",
+   "w": 1199,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1199"
+  },
+  {
+   "hash": "markets",
+   "w": 1200,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1200"
+  },
+  {
+   "hash": "markets",
+   "w": 1280,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1280"
+  },
+  {
+   "hash": "markets",
+   "w": 1366,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1366"
   },
   {
    "hash": "markets",
    "w": 1440,
-   "store": {
-    "theme": "light"
-   },
-   "js": "(()=>{const k=Object.keys(localStorage);document.documentElement.dataset.theme='light';return [k,document.documentElement.className,document.documentElement.outerHTML.slice(0,200)]})()",
-   "name": "lightov"
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1440"
+  },
+  {
+   "hash": "markets",
+   "w": 1536,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1536"
+  },
+  {
+   "hash": "markets",
+   "w": 1680,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1680"
+  },
+  {
+   "hash": "markets",
+   "w": 1920,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "ov1920"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 600,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-indices600"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 840,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-indices840"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1200,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-indices1200"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 600,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-commodities600"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 840,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-commodities840"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1200,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-commodities1200"
   },
   {
    "hash": "markets/breakevens",
-   "w": 1440,
-   "store": {
-    "theme": "light"
-   },
-   "js": "(()=>{const k=Object.keys(localStorage);document.documentElement.dataset.theme='light';return [k,document.documentElement.className,document.documentElement.outerHTML.slice(0,200)]})()",
-   "name": "lightbreakevens"
+   "w": 600,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-breakevens600"
   },
   {
-   "hash": "markets/calendar/x",
-   "w": 1440,
-   "js": "(()=>{const f=q=>{const e=document.querySelector(q);if(!e)return q;const c=getComputedStyle(e);return [q,c.fontFamily.slice(0,25),c.fontSize,c.fontWeight,c.textDecorationLine,c.color]};return [f('#marketNews .sc-title'),f('.tl-news a'),f('#mkIdx .mkt-now b'),f('#mkIss .num'),f('#evAll a')]})()",
-   "name": "css",
-   "noshot": true
+   "hash": "markets/breakevens",
+   "w": 840,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-breakevens840"
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1200,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-breakevens1200"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 600,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-chokepoints600"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 840,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-chokepoints840"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 1200,
+   "js": "(()=>{const out=[];for(const t of document.querySelectorAll(\".mkt,.mk-be,.mk-straits,.an-table\")){if(!t.offsetWidth)continue;const c=t.closest(\".card\").getBoundingClientRect();const cut=[...t.querySelectorAll(\"thead th\")].filter(x=>x.offsetWidth&&x.getBoundingClientRect().right>c.right+1).map(x=>x.textContent+\"+\"+Math.round(x.getBoundingClientRect().right-c.right));out.push((t.id||t.className)+\" w\"+Math.round(t.getBoundingClientRect().width)+\"/card\"+Math.round(c.width)+\" cut:\"+cut.join(\",\"))}return innerWidth+\" | \"+out.join(\" ; \")})()",
+   "noshot": true,
+   "name": "markets-chokepoints1200"
+  },
+  {
+   "hash": "markets",
+   "w": 1280,
+   "full": false,
+   "name": "ov1280"
   }
  ],
- "ref": "claude/markets-overview",
- "id": "1798545519b"
+ "ref": "2ed8832fd0e753cc5a946595dc0934269effdd07",
+ "id": "1798545712b"
 }
