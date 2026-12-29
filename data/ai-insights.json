@@ -1,53 +1,53 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T20:31:39Z",
- "expiresAt": "2026-12-29T23:31:39Z",
+ "generatedAt": "2026-12-29T22:31:42Z",
+ "expiresAt": "2026-12-30T01:31:42Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Humanitarian pressure spans Gaza and South Sudan",
+   "headline": "Disarmament pressures diverge in Iraq and Lebanon",
    "what": {
-    "text": "Al Jazeera reports MSF suspended operations at two South Sudan clinics after staff faced threats; The Washington Post says Gaza’s Health Ministry reported the war death toll had passed 75,000.",
+    "text": "On 29 Dec, Al Jazeera reported Hezbollah supporters blocked roads in Beirut over disarmament; Shafaq News reported a source said Kataib Hezbollah joined a disarmament process.",
     "refs": [
-     0,
-     1
+     2,
+     0
     ]
    },
    "why": {
-    "text": "If clinic suspensions persist as Gaza’s reported toll rises, aid providers could face greater pressure to sustain care and respond to humanitarian needs.",
+    "text": "If Iraq’s process advances while Lebanon’s disarmament push meets street resistance, governments could face different paths for containing armed groups and limiting unrest.",
     "refs": [
      0,
-     1
+     2
     ]
    },
    "watch": {
-    "text": "A further MSF update on clinic operations and the next Gaza Health Ministry toll statement would test this; neither is reported as scheduled.",
+    "text": "Watch for an Iraqi government account of the reported talks and for further roadblocks in Beirut; either could clarify whether engagement or protest is moving.",
     "refs": [
-     0,
-     1
+     1,
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Tanker incidents put shipping exposure in focus",
+   "headline": "Fuel costs and sanctions enforcement shape energy-trade risks",
    "what": {
-    "text": "Shafaq News reported Iran’s account that a mine set a “violating” tanker ablaze in Hormuz; Yemen Online separately reported a mysterious explosion near an oil tanker off Iraq.",
+    "text": "On 29 Dec, Gulf Daily News highlighted plentiful crude but expensive fuels; Iran International, citing the WSJ, said sanctions had not stopped a Singapore businessman aiding Iran’s oil trade.",
     "refs": [
-     2,
-     3
+     3,
+     4
     ]
    },
    "why": {
-    "text": "If either report is confirmed and incidents persist, shipping operators could face greater route and operational risk, potentially complicating energy trade.",
+    "text": "If fuel costs remain high despite crude availability and sanctions leakage continues, energy costs and the effectiveness of trade restrictions could remain policy concerns.",
     "refs": [
-     2,
-     3
+     3,
+     4
     ]
    },
    "watch": {
-    "text": "Follow-up incident confirmations or navigational notices for Hormuz and waters off Iraq would test whether shipping exposure persists; no notice is reported as scheduled.",
+    "text": "Watch for further sanctions-enforcement notices or reporting on Iran-linked oil trading, alongside updated fuel-cost coverage, to test whether restrictions or price pressures are changing.",
     "refs": [
-     2,
+     4,
      3
     ]
    }
@@ -55,28 +55,34 @@
  },
  "sources": [
   {
-   "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
-   "title": "MSF suspends South Sudan clinics after staff attacks",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-29T20:01:23Z"
-  },
-  {
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
-   "title": "Gaza death toll passes 75,000, Health Ministry says",
-   "publisher": "The Washington Post (via Google News)",
-   "publishedAt": "2026-12-29T19:31:22Z"
-  },
-  {
-   "url": "https://shafaq.com/en/World/Iran-Mine-sets-violating-tanker-ablaze-in-Hormuz",
-   "title": "Iran: Mine sets \"violating\" tanker ablaze in Hormuz",
+   "url": "https://shafaq.com/en/Iraq/Source-Kataib-Hezbollah-joins-disarmament-process",
+   "title": "Source: Kataib Hezbollah joins disarmament process",
    "publisher": "Shafaq News",
-   "publishedAt": "2026-12-29T19:25:14Z"
+   "publishedAt": "2026-12-29T21:58:26Z"
   },
   {
-   "url": "https://yemenonline.info/middle-east/15082",
-   "title": "Mysterious Explosion Near Oil Tanker Off the Iraqi Coast",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-29T18:47:27Z"
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTUlQMkRSb0JCaDF3LTU4dFJtVDN1VkVNeUpSRU5GQWdjWG5BdVZNLUZ2V3BfYmlhUTdtZE80VU5ORzZlLWxfSF9FQ25OZ3k4eFpnV3VCS3E2aE9na01jWXJVay1SYmN2aWxUbV8tOU1wbVlpa1BXTjRMaURuTV9BVmF0Vll2Tjd3U2Y4RVhIbEY5Sm5XVlpEMU1fRk9Dckw2WUJteDFMZk9EOUhoOFM5enhFWE13M2YwekdvZG9IaDFUYWQwYjVkcA?oc=5",
+   "title": "Iraqi PM meets Kataib Hezbollah chief in talks yielding ‘positive outcomes’, group says",
+   "publisher": "Arab News (via Google News)",
+   "publishedAt": "2026-12-29T21:44:11Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss",
+   "title": "Hezbollah supporters block Beirut roads over push to disarm group",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-29T21:39:58Z"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WV1hHcGNVeTJ4QV90RHFDOHo3LXhZNjlUaHhFN2RkSnZKOFB0QzRiUmF3VTFNZGJfSUc2TkVxQ2NPMF82eExxSHR0eHVDdjhFcDU4?oc=5",
+   "title": "International Business: Plentiful crude oil but expensive fuels",
+   "publisher": "Gulf Daily News (Bahrain) (via Google News)",
+   "publishedAt": "2026-12-29T21:02:17Z"
+  },
+  {
+   "url": "https://www.iranintl.com/en/202612291644",
+   "title": "US sanctions failed to stop Singapore businessman from aiding Iran’s oil trade - WSJ",
+   "publisher": "Iran International",
+   "publishedAt": "2026-12-29T19:10:35Z"
   }
  ]
 }
