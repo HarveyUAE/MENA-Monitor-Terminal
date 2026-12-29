@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T10:31:04Z",
+ "generated": "2026-12-29T10:45:57Z",
  "alerts": [
   {
    "key": "a4b4c48e77",
@@ -37,6 +37,40 @@
    "first": "2026-12-29T02:00:01Z",
    "updated": "2026-12-29T10:30:07Z",
    "url": "https://gulfbusiness.com/en/2026/news/indian-seafarer-killed-in-strait-of-hormuz-drone-attack/"
+  },
+  {
+   "key": "9ac803404b",
+   "eventId": "b4e3854c2b",
+   "title": "Israeli occupation forces kill 10-year old Palestinian girl in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press",
+     "Egypt Independent"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T07:27:00Z",
+   "updated": "2026-12-29T10:30:00Z",
+   "url": "https://www.egyptindependent.com/israeli-occupation-forces-kill-10-year-old-palestinian-girl-in-gaza/"
   },
   {
    "key": "7b23e483ac",
@@ -670,103 +704,6 @@
    "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
   },
   {
-   "key": "c9ed342c53",
-   "eventId": "c9ed342c53",
-   "title": "Blackouts cost Iran's workers their jobs as middlemen keep grip on South Pars",
-   "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T08:33:48Z",
-   "updated": "2026-12-29T08:33:48Z",
-   "url": "https://www.iranintl.com/en/202612295268"
-  },
-  {
-   "key": "16dec057f6",
-   "eventId": "16dec057f6",
-   "title": "Trump's Strikes Risk DC Backlash, Saudi Share Sale, More",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T08:31:56Z",
-   "updated": "2026-12-29T08:31:56Z",
-   "url": "https://www.bloomberg.com/news/audio/2026-12-29/trump-s-strikes-risk-dc-backlash-saudi-share-sale-more"
-  },
-  {
-   "key": "b4e3854c2b",
-   "eventId": "b4e3854c2b",
-   "title": "Israeli occupation forces kill 10-year old Palestinian girl in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Egypt Independent"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T21:45:14Z",
-   "updated": "2026-12-29T08:13:04Z",
-   "url": "https://www.egyptindependent.com/israeli-occupation-forces-kill-10-year-old-palestinian-girl-in-gaza/"
-  },
-  {
    "key": "6d003888be",
    "eventId": "6d003888be",
    "title": "Escalating bombing in Gaza causes civilian casualties and damages UN facilities: UN",
@@ -833,9 +770,9 @@
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9nZWtvSTAtMmhqa1Y3NGl6eEl3b0pHbFZvcEJjZVZITWpkNkZUNmhZcnJLMGhQM3B5OHZCX3hkbHQxc2tMUVZSUFJkeGM5dUVLTVk3Yg?oc=5"
   },
   {
-   "key": "9de2225e01",
+   "key": "d06b94d951",
    "eventId": "9de2225e01",
-   "title": "Trump invokes Iran, drone threats to explain US attack on Cuba",
+   "title": "After US strikes Cuba, Iran says Trump a threat to global peace",
    "theatre": "iran",
    "tag": "Conflict",
    "countries": [
@@ -844,27 +781,28 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Al-Monitor",
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "The New Arab"
     ],
-    "outlets": 3,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 3,
+    "speaker": "Iran",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Attributed to Iran, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-28T15:45:38Z",
+   "first": "2026-12-29T05:45:00Z",
    "updated": "2026-12-29T07:25:55Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/trump-invokes-iran-drone-threats-explain-us-attack-cuba"
+   "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
   },
   {
    "key": "b1009ebc1e",
@@ -1003,6 +941,71 @@
    "first": "2026-12-27T21:39:10Z",
    "updated": "2026-12-29T02:57:42Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+  },
+  {
+   "key": "43f62552c7",
+   "eventId": "43f62552c7",
+   "title": "53 Iranian oil tankers stranded off coast as US blockade squeezes Tehran: report",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T02:29:38Z",
+   "updated": "2026-12-29T02:29:38Z",
+   "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947"
+  },
+  {
+   "key": "0a32bf86f0",
+   "eventId": "0a32bf86f0",
+   "title": "Sudan criticises UN Security Council over closed-door border meeting",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "SD"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Sudan Tribune"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T23:27:43Z",
+   "updated": "2026-12-28T23:27:43Z",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1DUnBERWtwM0l6TUJ4c1d5MjJEMVFNLWZiN2RLeUhGMHJmNFNwcjhNREpndl92UUt6V3lkYkpZWW0zcWFJY3EyR2FNQjF5N25T?oc=5"
   }
  ]
 }
