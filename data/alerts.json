@@ -1,6 +1,105 @@
 {
- "generated": "2026-12-29T08:02:51Z",
+ "generated": "2026-12-29T08:16:03Z",
  "alerts": [
+  {
+   "key": "b4e3854c2b",
+   "eventId": "b4e3854c2b",
+   "title": "Israeli occupation forces kill 10-year old Palestinian girl in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Egypt Independent"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T21:45:14Z",
+   "updated": "2026-12-29T08:13:04Z",
+   "url": "https://www.egyptindependent.com/israeli-occupation-forces-kill-10-year-old-palestinian-girl-in-gaza/"
+  },
+  {
+   "key": "75d6b773b7",
+   "eventId": "75d6b773b7",
+   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "AE",
+    "IN"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T08:00:13Z",
+   "updated": "2026-12-29T08:00:13Z",
+   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
+  },
+  {
+   "key": "53d1210b84",
+   "eventId": "53d1210b84",
+   "title": "Lebanon enters 2027 facing threats of Israeli war, civil unrest",
+   "theatre": "lebanon",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "LB"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T07:59:34Z",
+   "updated": "2026-12-29T07:59:34Z",
+   "url": "https://www.newarab.com/analysis/lebanon-enters-2027-facing-threats-israeli-war-civil-unrest"
+  },
   {
    "key": "7789889348",
    "eventId": "7789889348",
@@ -33,6 +132,71 @@
    "first": "2026-12-29T07:58:18Z",
    "updated": "2026-12-29T07:58:18Z",
    "url": "https://www.aa.com.tr/en/middle-east/iran-says-us-attack-on-cuba-aims-to-conceal-its-strategic-failures-against-tehran/4174250"
+  },
+  {
+   "key": "5cb4698dce",
+   "eventId": "5cb4698dce",
+   "title": "Chinese firms manage over two-thirds of Iraq’s oil output",
+   "theatre": "iraq",
+   "tag": "Energy",
+   "countries": [
+    "CN",
+    "IQ"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T07:57:56Z",
+   "updated": "2026-12-29T07:57:56Z",
+   "url": "https://shafaq.com/en/Economy/Chinese-firms-manage-over-two-thirds-of-Iraq-s-oil-output"
+  },
+  {
+   "key": "669dd2cb87",
+   "eventId": "669dd2cb87",
+   "title": "Kuwait arrests 8 for locking up 18 female domestic workers in basement",
+   "theatre": "gulf",
+   "tag": "Politics",
+   "countries": [
+    "KW"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Khaleej Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T07:57:27Z",
+   "updated": "2026-12-29T07:57:27Z",
+   "url": "https://www.khaleejtimes.com/world/gulf/kuwait-arrests-8-locking-up-18-domestic-workers-basement"
   },
   {
    "key": "2093fee648",
@@ -233,38 +397,6 @@
    "first": "2026-12-29T05:06:41Z",
    "updated": "2026-12-29T07:29:48Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9nZWtvSTAtMmhqa1Y3NGl6eEl3b0pHbFZvcEJjZVZITWpkNkZUNmhZcnJLMGhQM3B5OHZCX3hkbHQxc2tMUVZSUFJkeGM5dUVLTVk3Yg?oc=5"
-  },
-  {
-   "key": "9ac803404b",
-   "eventId": "9ac803404b",
-   "title": "Israeli army kills 10-year-old Palestinian girl, blows up buildings in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T07:27:00Z",
-   "updated": "2026-12-29T07:27:00Z",
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-kills-10-year-old-palestinian-girl-blows-up-buildings-in-gaza/4174210"
   },
   {
    "key": "e701356bae",
@@ -591,39 +723,6 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/29/one-million-drones-and-10000-robots-israels-new-plan-for-future-warfare/"
   },
   {
-   "key": "6bc579686c",
-   "eventId": "6bc579686c",
-   "title": "Jordan Evacuates 41st Group of Sick Gaza Children for Treatment",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "JO",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Jordan News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T06:05:40Z",
-   "updated": "2026-12-29T06:05:40Z",
-   "url": "https://www.jordannews.jo/Section-109/News/Jordan-Evacuates-41st-Group-of-Sick-Gaza-Children-for-Treatment-60580"
-  },
-  {
    "key": "df266224f2",
    "eventId": "df266224f2",
    "title": "Khamenei advisor urges Cuba to respond to US strikes, Araghchi warns of global threat",
@@ -833,38 +932,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
   },
   {
-   "key": "71317e67b7",
-   "eventId": "71317e67b7",
-   "title": "Israeli soldiers kill 16-year-old Palestinian in West Bank, withhold body",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T21:45:14Z",
-   "updated": "2026-12-28T21:45:14Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-soldiers-kill-16-year-old-palestinian-withhold-body-west-bank"
-  },
-  {
    "key": "ebabe970a1",
    "eventId": "ebabe970a1",
    "title": "Houthis report 204 Saudi strikes in 24 hours",
@@ -929,71 +996,6 @@
    "first": "2026-12-28T17:57:00Z",
    "updated": "2026-12-28T17:57:00Z",
    "url": "https://libyaherald.com/2026/12/rome-court-ruling-halts-seizure-of-libyan-embassy-accounts-and-disclosure-of-its-banking-data/"
-  },
-  {
-   "key": "a9afd8a5dd",
-   "eventId": "a9afd8a5dd",
-   "title": "Saudi attacks on Yemen kill, wound civilians, including children, Houthis say",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Houthis",
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T17:33:00Z",
-   "updated": "2026-12-28T17:33:00Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-attacks-targeted-civilians-killed-children-yemen-houthis-say"
-  },
-  {
-   "key": "58cc04ce8c",
-   "eventId": "58cc04ce8c",
-   "title": "Fears mount over imminent execution of two Iranian prisoners",
-   "theatre": "iran",
-   "tag": "Other",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T17:15:50Z",
-   "updated": "2026-12-28T17:15:50Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcjg4S29fZ3FGdVRreGpiUE1nSGhxSC11Ri1TM0lFenU2R3ViM19DRXdfRk9nZG5PX1ZORnJYc3pGenRkb3BNRjIxZzRYNHR6VlI5NEVGR0RnR3hFX3NEOFJ0R3U2dWRkQ2hnS3V6VWZCTHFpSlZmcjdEdlRQVXhCajk2dEJWSm9rNUdRV3AyaXpMU29CZ1RtcnNrR1R3UTBLbVRvTWJ1d0hmbnhIUXd5N1BYX1A?oc=5"
   }
  ]
 }
