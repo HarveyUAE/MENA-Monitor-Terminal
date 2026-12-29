@@ -55,12 +55,12 @@
     return `${words(high.map(r => r.name))} ${high.length === 1 ? "is" : "are"} the most vulnerable GCC ${high.length === 1 ? "state" : "states"} at ${high[0].score.toFixed(1)} of 10, ${words(low.map(r => r.name))} the least at ${low[0].score.toFixed(1)}.`;
   }
   const pc = v => `${Math.abs(v).toFixed(1)}%`, way = (v, up = "up", down = "down") => `${v < 0 ? down : up} ${pc(v)}`, signed = v => `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${pc(v)}`;
-  const much = v => v >= 90 && v < 115 ? "about twice its pre-war price" : v >= 185 && v < 215 ? "about three times its pre-war price" : `${pc(v)} ${v < 0 ? "less" : "more"} than before the war`;
+  const level = v => v >= 90 && v < 115 ? "about double" : v >= 185 && v < 215 ? "about triple" : "", gap = v => `${pc(v)} ${v < 0 ? "less" : "more"}`;
   /** prices: [{id, name, move, month}], indices: [{name, move}], changes in percent since the war began and over a month. */
   function markets(prices, indices) {
     const get = id => list(prices).find(p => p.id === id && Number.isFinite(p.move)), gas = get("ttf"), oil = get("brent"), rows = list(indices).filter(r => Number.isFinite(r.move)), up = rows.filter(r => r.move > 0).length;
-    const price = gas && oil ? `${oil.name} costs ${much(oil.move)} and ${gas.name} ${much(gas.move).replace(/ than before the war$/, "")}` : gas || oil ? `${(gas || oil).name} costs ${much((gas || oil).move)}` : "";
-    const stocks = rows.length > 2 ? `${up} of ${rows.length} regional stock markets ${up === 1 ? "is" : "are"} above ${up === 1 ? "its" : "their"} pre-war close` : "";
+    const one = gas || oil, price = gas && oil ? `${oil.name} costs ${gap(oil.move)} than before the war and ${gas.name} ${level(gas.move) || gap(gas.move)}` : one ? `${one.name} costs ${level(one.move) ? level(one.move) + " its price" : gap(one.move) + " than"} before the war` : "";
+    const stocks = rows.length > 2 ? `${up} of ${rows.length} regional stock markets ${up === 1 ? "is" : "are"} above ${up === 1 ? "its" : "their"} last close before the war` : "";
     return price || stocks ? [price, stocks].filter(Boolean).join("; ") + "." : "";
   }
   /** One price and how it has moved lately: {price, day, week}. */
@@ -105,9 +105,9 @@
     return says[row?.status] ? `Hormuz is ${says[row.status]}${counts ? ": " + counts : ""}.` : counts ? `Hormuz: ${counts}.` : "";
   }
   /** What the desk wrote about a strait, without the clauses on counts: the table beside it has newer ones. */
-  const strait = text => String(text || "").split(/;\s+|(?<=[.!?])\s+/).filter(part => part && !/\b(counts?|crossings?|transits?|supplied|retained)\b/i.test(part)).map(part => part.trim().replace(/[.;]*$/, ".").replace(/^./, c => c.toUpperCase())).join(" ");
+  const strait = text => String(text || "").split(/;\s+|(?<=[.!?])\s+/).filter(part => part && !/\b(counts?|crossings?|supplied|retained)\b/i.test(part)).map(part => part.trim().replace(/[.;]*$/, ".").replace(/^./, c => c.toUpperCase())).join(" ");
   /** A research house's shorthand in words. */
-  const finance = text => String(text || "").replace(/\b([1-4])Q(?:20)?(\d\d)\b/g, "Q$1 20$2").replace(/\b9M(?:20)?(\d\d)\b/g, "the first nine months of 20$1").replace(/\b([1-4])Q\b/g, "Q$1")
+  const finance = text => String(text || "").replace(/^[a-z]/, c => c.toUpperCase()).replace(/\b([1-4])Q(?:20)?(\d\d)\b/g, "Q$1 20$2").replace(/\b9M(?:20)?(\d\d)\b/g, "the first nine months of 20$1").replace(/\b([1-4])Q\b/g, "Q$1")
     .replace(/\bq\/q\b/gi, "on the quarter").replace(/\by\/y\b/gi, "on the year").replace(/\bYTD\b/g, "this year").replace(/\bincl\.\s/g, "including ").replace(/\bGRE\b/g, "state-owned company").replace(/\bUST\b/g, "US Treasuries").replace(/(\d)bp\b/g, "$1 bp").replace(/>\s?(?=USD|~|\d)/g, "over ").replace(/~\s?(?=USD|\d)/g, "about ");
   /** rows: [{name, status, share}] for the straits, share as a percentage of a usual week. */
   function straits(rows) {
