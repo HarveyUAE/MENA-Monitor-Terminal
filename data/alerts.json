@@ -1,6 +1,137 @@
 {
- "generated": "2026-12-29T20:01:09Z",
+ "generated": "2026-12-29T20:16:09Z",
  "alerts": [
+  {
+   "key": "b59414f61d",
+   "eventId": "7e8950c8c0",
+   "title": "Yemen's Houthis say Saudi airstrike kills 37 in Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Yemen Online"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-29T10:24:20Z",
+   "updated": "2026-12-29T20:13:22Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
+  },
+  {
+   "key": "e31ced10f2",
+   "eventId": "e31ced10f2",
+   "title": "Air strikes target Ras Isa port in Yemen's Hodeidah",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:10:30Z",
+   "updated": "2026-12-29T20:10:30Z",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/air-strikes-target-ras-isa-port-yemens-hodeidah"
+  },
+  {
+   "key": "b57ec6cebf",
+   "eventId": "b57ec6cebf",
+   "title": "Saudi-led coalition says it destroyed Houthi missile, drone component workshops",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Saudi-led coalition",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:05:54Z",
+   "updated": "2026-12-29T20:05:54Z",
+   "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-houthi-missile-drone-component-workshops/4175070"
+  },
+  {
+   "key": "f0baed05ed",
+   "eventId": "f0baed05ed",
+   "title": "Kuwait's Security Forces Descend on Wafra, Mahboula and Fahaheel in Massive Crackdown",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T20:00:00Z",
+   "updated": "2026-12-29T20:00:00Z",
+   "url": "https://www.arabtimesonline.com/news/kuwaits-security-forces-descend-on-wafra-mahboula-and-fahaheel-in-massive-crackdown/"
+  },
   {
    "key": "415a3a52fd",
    "eventId": "415a3a52fd",
@@ -136,7 +267,7 @@
    "url": "https://www.arabtimesonline.com/news/kuwait-police-seize-kd-90000-worth-of-fireworks-in-jahra-home-raid/"
   },
   {
-   "key": "15a119f4da",
+   "key": "254e7195f4",
    "eventId": "15a119f4da",
    "title": "Iran: Mine sets \"violating\" tanker ablaze in Hormuz",
    "theatre": "hormuz",
@@ -155,17 +286,17 @@
      "Shafaq News",
      "Daily Sabah"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
     "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
     "label": "Reported by 2 newsrooms · unconfirmed"
    },
-   "phase": "sustained",
+   "phase": "developing",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-29T17:59:54Z",
+   "first": "2026-12-29T18:22:50Z",
    "updated": "2026-12-29T19:25:14Z",
    "url": "https://shafaq.com/en/World/Iran-Mine-sets-violating-tanker-ablaze-in-Hormuz"
   },
@@ -202,41 +333,6 @@
    "first": "2026-12-29T19:10:35Z",
    "updated": "2026-12-29T19:10:35Z",
    "url": "https://www.iranintl.com/en/202612291644"
-  },
-  {
-   "key": "7b23e483ac",
-   "eventId": "7e8950c8c0",
-   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-28T22:59:48Z",
-   "updated": "2026-12-29T19:10:08Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha"
   },
   {
    "key": "31b7bb6361",
@@ -471,71 +567,6 @@
    "first": "2026-12-29T18:37:01Z",
    "updated": "2026-12-29T18:37:01Z",
    "url": "https://www.jpost.com/middle-east/article-919736"
-  },
-  {
-   "key": "bd0d513fed",
-   "eventId": "bd0d513fed",
-   "title": "The rising cost of being poor in Iran: What the latest inflation figures reveal",
-   "theatre": "iran",
-   "tag": "Markets",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T18:21:38Z",
-   "updated": "2026-12-29T18:21:38Z",
-   "url": "https://www.iranintl.com/en/202612296287"
-  },
-  {
-   "key": "8b03cae7b7",
-   "eventId": "8b03cae7b7",
-   "title": "IDF says 5 Hamas operatives killed in Gaza; terror org said to demand end to strikes",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "IDF",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T18:09:25Z",
-   "updated": "2026-12-29T18:09:25Z",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTng3RmNmbWxDX1RyTFd0QzBWRTFodUhIYmxBMFhBMDdmM0pwSEpPYm9mdWt4VGFiQnd0OV9NVERCc2ZjTkdEU2xqelJaaE9nVVFIbm1wTlZrN2JONGkycC1ZY2lPb2V6dWFGMkxZNFFZSnNUaUJyNTE3S0J5dENGb3N2M3I3TVV3MXkxTXpiclhRbHJZdHpyaE9KX3hKQ3BJYndhVWtXWkJmRTFjdnBIdGtkeWHSAboBQVVfeXFMTWFYWm8takdEQmxwMWN4X28zbVVUd2Mtc2pzbHhsWk9FRmJIYXdKNXRlU2gxSkZqWVZFNUpCbjRQejZESlQyd1p1aXdDWVF2eFN0Z1FEdHpzekVrd1RQQW9nZmRsUXlEeFhFQlBhUUJEeG1YalllTzVBV0hLc1o5UldfT1M1eTVjVXZrcDQtelJmaWxTbW9DVnVUdmoyaUl1RnNoWmRyREhlNzhoUTJoRWpqX2hkQVJxY213?oc=5"
   },
   {
    "key": "233743915a",
@@ -973,41 +1004,6 @@
    "first": "2026-12-29T08:56:53Z",
    "updated": "2026-12-29T12:11:20Z",
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
-  },
-  {
-   "key": "1700858361",
-   "eventId": "8db3b98d91",
-   "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Doha News",
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "Nakilat",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Nakilat, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T05:27:52Z",
-   "updated": "2026-12-29T11:34:59Z",
-   "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
   }
  ]
 }
