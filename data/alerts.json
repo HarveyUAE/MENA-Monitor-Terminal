@@ -1,6 +1,42 @@
 {
- "generated": "2026-12-29T00:46:01Z",
+ "generated": "2026-12-29T00:55:49Z",
  "alerts": [
+  {
+   "key": "cea8999b55",
+   "eventId": "cffd0ba2a1",
+   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Al Jazeera English"
+    ],
+    "outlets": 12,
+    "origins": 1,
+    "speaker": "health ministry",
+    "independentCount": 8,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to health ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T11:50:56Z",
+   "updated": "2026-12-29T00:47:40Z",
+   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
+  },
   {
    "key": "840c6409e3",
    "eventId": "840c6409e3",
@@ -207,41 +243,6 @@
    "first": "2026-12-27T21:39:10Z",
    "updated": "2026-12-28T22:17:50Z",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-  },
-  {
-   "key": "cea8999b55",
-   "eventId": "cffd0ba2a1",
-   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 8,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Haaretz"
-    ],
-    "outlets": 12,
-    "origins": 1,
-    "speaker": "Gaza’s Health Ministry",
-    "independentCount": 8,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Gaza’s Health Ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T11:50:56Z",
-   "updated": "2026-12-28T21:59:32Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5"
   },
   {
    "key": "71317e67b7",
@@ -489,19 +490,19 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "Arab News"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
