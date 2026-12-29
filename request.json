@@ -1,68 +1,184 @@
 {
  "shots": [
   {
-   "hash": "markets/chokepoints",
+   "hash": "wires",
+   "w": 1440,
+   "h": 1000,
+   "name": "n-stories-1440",
+   "wait": 5000
+  },
+  {
+   "hash": "wires/wire",
+   "w": 1440,
+   "h": 1000,
+   "name": "n-wire-1440",
+   "wait": 5000
+  },
+  {
+   "hash": "situation",
+   "w": 1440,
+   "h": 1000,
+   "name": "n-time-1440",
+   "wait": 5000
+  },
+  {
+   "hash": "wires/saved",
+   "w": 1440,
+   "h": 1000,
+   "name": "n-saved-1440",
+   "wait": 4000
+  },
+  {
+   "hash": "signals",
+   "w": 1440,
+   "h": 1000,
+   "name": "n-src-1440",
+   "wait": 5000,
+   "full": true
+  },
+  {
+   "hash": "countries",
+   "w": 1440,
+   "h": 1000,
+   "name": "a-data-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "brief",
+   "w": 1440,
+   "h": 1000,
+   "name": "a-brief-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "reports",
+   "w": 1440,
+   "h": 1000,
+   "name": "a-res-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "map",
+   "w": 1440,
+   "h": 900,
+   "name": "t-map-1440",
+   "wait": 9000
+  },
+  {
+   "hash": "tv",
+   "w": 1440,
+   "h": 900,
+   "name": "t-tv-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "following",
+   "w": 1440,
+   "h": 900,
+   "name": "t-watch-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "alerts",
+   "w": 1440,
+   "h": 900,
+   "name": "t-alerts-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "ask",
+   "w": 1440,
+   "h": 900,
+   "name": "t-ask-1440",
+   "wait": 3000,
+   "full": true
+  },
+  {
+   "hash": "method",
+   "w": 1440,
+   "h": 900,
+   "name": "t-method-1440",
+   "wait": 3000,
+   "full": true
+  },
+  {
+   "hash": "wires",
    "w": 390,
    "h": 844,
-   "name": "m-shp-390",
-   "wait": 4000,
-   "full": true
+   "name": "n-stories-390",
+   "wait": 5000
   },
   {
-   "hash": "markets",
-   "w": 1024,
-   "h": 800,
-   "name": "m-over-1024",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets",
-   "w": 768,
-   "h": 1000,
-   "name": "m-over-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 768,
-   "h": 1000,
-   "name": "m-com-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 768,
-   "h": 1000,
-   "name": "m-shp-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 768,
-   "h": 1000,
-   "name": "m-fis-768",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "markets/breakevens",
+   "hash": "situation",
    "w": 390,
    "h": 844,
-   "name": "m-fis-390b",
-   "wait": 4000,
-   "full": true,
-   "js": "document.querySelectorAll('#marketFinance .pf-btn').forEach(b=>b.click())"
+   "name": "n-time-390",
+   "wait": 5000
+  },
+  {
+   "hash": "signals",
+   "w": 390,
+   "h": 844,
+   "name": "n-src-390",
+   "wait": 5000
+  },
+  {
+   "hash": "countries",
+   "w": 390,
+   "h": 844,
+   "name": "a-data-390",
+   "wait": 4000
+  },
+  {
+   "hash": "brief",
+   "w": 390,
+   "h": 844,
+   "name": "a-brief-390",
+   "wait": 4000
+  },
+  {
+   "hash": "reports",
+   "w": 390,
+   "h": 844,
+   "name": "a-res-390",
+   "wait": 4000
+  },
+  {
+   "hash": "tv",
+   "w": 390,
+   "h": 844,
+   "name": "t-tv-390",
+   "wait": 4000
+  },
+  {
+   "hash": "following",
+   "w": 390,
+   "h": 844,
+   "name": "t-watch-390",
+   "wait": 4000
+  },
+  {
+   "hash": "alerts",
+   "w": 390,
+   "h": 844,
+   "name": "t-alerts-390",
+   "wait": 4000
+  },
+  {
+   "hash": "method",
+   "w": 390,
+   "h": 844,
+   "name": "t-method-390",
+   "wait": 3000
   }
  ],
- "smokes": [
-  "workspaces_smoke",
-  "market_study_smoke",
-  "equity_integrity_smoke"
- ],
+ "smokes": [],
  "ref": "claude/markets-overview",
- "id": "1798544502"
+ "id": "1798544620"
 }
