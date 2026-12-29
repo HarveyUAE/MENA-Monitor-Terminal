@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-29T15:31:08Z",
+ "generated": "2026-12-29T15:46:10Z",
  "alerts": [
+  {
+   "key": "efca92f18d",
+   "eventId": "efca92f18d",
+   "title": "Iran boosts arms, cash to Iraq's Kataib Hezbollah as terror proxy faces government pressure",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T15:06:31Z",
+   "updated": "2026-12-29T15:36:14Z",
+   "url": "https://www.jpost.com/middle-east/article-919713"
+  },
+  {
+   "key": "77052879c6",
+   "eventId": "77052879c6",
+   "title": "Report: Factory Hezbollah says caused Dahieh blasts shut since 2024",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Naharnet"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:53:57Z",
+   "updated": "2026-12-29T15:35:35Z",
+   "url": "https://www.naharnet.com/stories/en/324726-report-factory-hezbollah-says-caused-dahieh-blasts-shut-since-2024"
+  },
   {
    "key": "6250ede5d2",
    "eventId": "6250ede5d2",
@@ -365,38 +432,6 @@
    "url": "https://english.aawsat.com/node/5358137"
   },
   {
-   "key": "8a3cb03234",
-   "eventId": "8a3cb03234",
-   "title": "Iran, Russia expanded bilateral ties, regional and int’l cooperation in 2026: Envoy",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR",
-    "RU"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T14:25:13Z",
-   "updated": "2026-12-29T14:25:13Z",
-   "url": "https://en.irna.ir/news/86362798/Iran-Russia-expanded-bilateral-ties-regional-and-int-l-cooperation"
-  },
-  {
    "key": "51298e1cf5",
    "eventId": "51298e1cf5",
    "title": "Iran to accelerate production of drones and missiles: Defense minister",
@@ -528,162 +563,6 @@
    "url": "https://english.aawsat.com/node/5358057"
   },
   {
-   "key": "379ceda8dc",
-   "eventId": "379ceda8dc",
-   "title": "Trump’s proposed remittance ban threatens a lifeline for Somali families already facing hunger",
-   "theatre": "nile",
-   "tag": "Humanitarian",
-   "countries": [
-    "SO",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T13:46:00Z",
-   "updated": "2026-12-29T13:46:00Z",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPa2h3eFBuSDVQZFd0RmtJSzZHbDIzOVZXT2tOd3dUT2FNLTB5NnhVMjg4c1ZqVXpVZ3ZWLVg5UFhRODRGbFFULV9vYkRBV0lFN3RielEwWWd5blhtdDlxQ3dJXzVZLUpqanlKZ2QwZ0ZPSkRFaktHMnRjc1FrMjFZdF9YVzVtenduQUZtb3ZGWF9OdkFtTVhZ?oc=5"
-  },
-  {
-   "key": "ea87b7076c",
-   "eventId": "ea87b7076c",
-   "title": "Libya’s Prime Minister Abdulhamid Al-Dbeihah to Deliver Keynote Address at Libya Energy & Economic Summit (LEES) 2027",
-   "theatre": "libya",
-   "tag": "Energy",
-   "countries": [
-    "LY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Zawya"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T13:41:00Z",
-   "updated": "2026-12-29T13:41:00Z",
-   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPanBpZ2xLOXljbkZPM3gzMlpMazZuRVVqRWpDb1M5YnVBWnl1SlN2bXRiM2NHWDJhbnpuV3dKcEM5aUlvbXpmRVVzUi13SmZPaWxlNTI1MDdNOHF4U0pSREhCTG9OQ0lTYjAyempQV3dhaVpwUGJpVFVTLUR5UmtKYkRLOWhmNlhqTmxkUF9NYzZOVnZXSGl3cUZkU3UzTkoxRkVXNXVZTTBRODNMLXZybC02dUVNcFRQdUJ6UlpIM09xOV9KSGpoWVprOTlWdHdaQS1ZVmtIb0RLWUVnOVVQYU10dzlUam1YYzFhUnA1YXVPcENKOWFzTk43VVI5SjR4TVZ0TDFWcDBhNHFDZlE?oc=5"
-  },
-  {
-   "key": "8e2f4fa7a2",
-   "eventId": "8e2f4fa7a2",
-   "title": "YEAR-ENDER - Türkiye's economy balances growth, inflation fight and external shocks in 2026",
-   "theatre": "turkey",
-   "tag": "Markets",
-   "countries": [
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T13:38:02Z",
-   "updated": "2026-12-29T13:38:02Z",
-   "url": "https://www.aa.com.tr/en/economy/year-ender-turkiyes-economy-balances-growth-inflation-fight-and-external-shocks-in-2026/4174766"
-  },
-  {
-   "key": "b59b4d63c6",
-   "eventId": "b59b4d63c6",
-   "title": "Tanker catches fire after projectile strike in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T13:36:28Z",
-   "updated": "2026-12-29T13:36:28Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-catches-fire-after-projectile-strike-strait-hormuz"
-  },
-  {
-   "key": "be57e1b2f5",
-   "eventId": "be57e1b2f5",
-   "title": "Iran airs photos of protesters it killed as 'martyrs' of a foreign coup",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T13:30:58Z",
-   "updated": "2026-12-29T13:30:58Z",
-   "url": "https://www.iranintl.com/en/202612298520"
-  },
-  {
    "key": "d1c73f07ac",
    "eventId": "d1c73f07ac",
    "title": "Tanker attacked off Iraq, another in Hormuz, UKMTO says",
@@ -786,7 +665,7 @@
    "url": "https://www.aa.com.tr/en/middle-east/israel-killed-1-535-palestinians-including-259-children-in-2026-rights-group/4174721"
   },
   {
-   "key": "f00ce68fbb",
+   "key": "498636b129",
    "eventId": "3bec4cdc97",
    "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
    "theatre": "iran",
@@ -816,7 +695,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "Sanctions",
-   "first": "2026-12-28T23:13:08Z",
+   "first": "2026-12-29T04:28:28Z",
    "updated": "2026-12-29T12:54:34Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5"
   },
@@ -992,6 +871,138 @@
    "first": "2026-12-29T11:10:50Z",
    "updated": "2026-12-29T11:10:50Z",
    "url": "https://en.mehrnews.com/news/250453/Saudi-attack-on-Yemeni-market-martyrs-at-least-30-injures-12"
+  },
+  {
+   "key": "a178bb606f",
+   "eventId": "a178bb606f",
+   "title": "WHO: 2,874 Killed, 13,521 Injured in Yemen's Military Escalation Since August",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T10:51:28Z",
+   "updated": "2026-12-29T10:51:28Z",
+   "url": "https://yemenonline.info/special-reports/15071"
+  },
+  {
+   "key": "6ff35fd7bd",
+   "eventId": "6ff35fd7bd",
+   "title": "260 Houthis dead in Taiz while Hormuz drone strike kills sailor | Daily Sabah",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T09:46:00Z",
+   "updated": "2026-12-29T09:46:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNkllSzFZdTBZcVlGNVQxUmIzN3JlUGVCdUdDVjZuMHZZVEpqTlRlUUhCcGRHaC11TTlFOUF0NWZWa1owTVE1RFBDTjB3dy1EOUtvSlVPemdhQ1hLczNlRzBkZzVCaTluYWtWWEV2T0ZaWklyRV9zZVExbUxzTUpvV09VNVM4ZThtNUN6UUtzZmtDMDYyVkQzY1A3V0tJZHN1eUFaYk9CN0vSAa4BQVVfeXFMUDA2eHQ4NlBsMDZaeXhXSk1xNVBrQ01OcFp4OWNpaXpkdUtBUFVydkxjNW4xN0JvX09SeVhQckNKc0xrY29od0JYMzF4TGIzSi1aZllfRlJWZ0pZcTJQSTJPZjJNd2gtdmdhNkVEOVJqcHAtNWFId2hJQmxQbDhxWkJVRko2QzhqVWxpLWlLWld6VTZac2dsUDZLTVQ4cGNqZ0lmanZ6YnA4SlEzRTdn?oc=5"
+  },
+  {
+   "key": "6d003888be",
+   "eventId": "6d003888be",
+   "title": "Escalating bombing in Gaza causes civilian casualties and damages UN facilities: UN",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Peninsula"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "UN",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T07:36:09Z",
+   "updated": "2026-12-29T07:36:09Z",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORi1pOWxuenptMjBvR2UzS3hucFNPNF9jbEx4cXZjeE9qUHFfbXA1ZUE1WlF2R3F4TWZhbDlwYkFCODItdFM2dlZDR0FJOVdIZzIzWkFuWW9vYnQtQWpkWmtmNEJMWkVzSmdMWU1GN1pieWtxSGhBOWdMZnpRcE1teG95bHVMNTZQQ3QzbThiQlRhT2NIQ251RjFjNGJSU0tyamNhaGNuWElJWEVhQVlUaFg4VDd1YWx5S2VsbXdXUUJsZWFuR3ltZ0duUQ?oc=5"
+  },
+  {
+   "key": "d06b94d951",
+   "eventId": "9de2225e01",
+   "title": "After US strikes Cuba, Iran says Trump a threat to global peace",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T05:45:00Z",
+   "updated": "2026-12-29T07:25:55Z",
+   "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
   }
  ]
 }
