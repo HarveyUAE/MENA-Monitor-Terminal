@@ -2,123 +2,46 @@
  "shots": [
   {
    "hash": "exposure",
-   "w": 1024,
-   "name": "ex-1024"
-  },
-  {
-   "hash": "exposure",
-   "w": 820,
-   "name": "ex-820"
-  },
-  {
-   "hash": "exposure",
    "w": 1440,
-   "store": {
-    "color-scheme": "light"
-   },
-   "name": "ex-light"
-  },
-  {
-   "hash": "exposure",
-   "w": 390,
-   "store": {
-    "color-scheme": "light"
-   },
-   "name": "ex-light-390"
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "js": "document.querySelector('.ex-more[data-more=KW] details').open=true;document.querySelector('.ex-route details').open=true;document.querySelector('.ex-filters').open=true",
-   "name": "ex-open"
-  },
-  {
-   "hash": "exposure",
-   "w": 390,
-   "js": "document.querySelector('.ex-more[data-more=KW] details').open=true;document.querySelector('.ex-filters').open=true",
-   "name": "ex-open-390"
-  },
-  {
-   "hash": "scorecards",
-   "w": 1024,
-   "name": "sc-1024"
-  },
-  {
-   "hash": "scorecards",
-   "w": 820,
-   "name": "sc-820"
-  },
-  {
-   "hash": "scorecards",
-   "w": 1440,
-   "store": {
-    "color-scheme": "light"
-   },
-   "name": "sc-light"
-  },
-  {
-   "hash": "scorecards",
-   "w": 390,
-   "store": {
-    "color-scheme": "light"
-   },
-   "name": "sc-light-390"
-  },
-  {
-   "hash": "scorecards/IR",
-   "w": 1440,
-   "name": "sc-IR",
-   "full": false
-  },
-  {
-   "hash": "scorecards/IR",
-   "w": 390,
-   "name": "sc-IR-390",
-   "full": false
-  },
-  {
-   "hash": "scorecards",
-   "w": 1440,
-   "js": "document.querySelector('[data-risk-view=chart]').click()",
-   "name": "sc-chart",
-   "full": false
-  },
-  {
-   "hash": "scorecards",
-   "w": 390,
-   "js": "document.querySelector('[data-risk-view=chart]').click()",
-   "name": "sc-chart-390",
-   "full": false
-  },
-  {
-   "hash": "scorecards",
-   "w": 1440,
-   "js": "document.querySelectorAll('#heat tbody input[type=checkbox]').forEach((x,i)=>{if(i<2)x.click()})",
-   "name": "sc-cmp"
-  },
-  {
-   "hash": "overview",
-   "w": 1440,
-   "store": {
-    "color-scheme": "light"
-   },
-   "name": "ov-light"
-  },
-  {
-   "hash": "scorecards",
-   "w": 390,
+   "name": "t1",
    "noshot": true,
-   "name": "sc-measure",
-   "js": "(()=>{const w=document.querySelector('.heatwrap');const r=w.getBoundingClientRect();return JSON.stringify({wrapH:r.height,scrollH:w.scrollHeight,ov:getComputedStyle(w).overflowY,rows:document.querySelectorAll('#heat tbody tr').length,cs:getComputedStyle(document.querySelector('#heat tbody input')).width,btn:[...document.querySelectorAll('#profCard .ch button,#scorecards button, #heatDimension,#riskView button')].map(b=>[b.textContent,Math.round(b.getBoundingClientRect().height),Math.round(b.getBoundingClientRect().width)])})})()"
+   "js": "(()=>[...document.querySelectorAll('#exposureMount .ex-table details')].map(d=>{d.open=true;return d.innerText.slice(0,900)}).join('\\n=====\\n'))()"
+  },
+  {
+   "hash": "scorecards",
+   "w": 390,
+   "name": "t2",
+   "noshot": true,
+   "js": "(()=>{const t=[...document.querySelectorAll('table')].filter(x=>x.offsetParent)[0];let e=t,o=[];while(e&&e!==document.body){const c=getComputedStyle(e);if(/auto|scroll|hidden/.test(c.overflowY+c.overflowX))o.push(e.className+' '+e.clientHeight+'/'+e.scrollHeight+' '+c.overflowY);e=e.parentElement}return o.join(' | ')})()"
+  },
+  {
+   "hash": "scorecards",
+   "w": 1440,
+   "name": "t3",
+   "noshot": true,
+   "js": "(()=>{document.querySelectorAll('details').forEach(d=>d.open=true);return document.querySelector('main').innerText.slice(0,9000)})()"
+  },
+  {
+   "hash": "exposure",
+   "w": 390,
+   "name": "phone-first",
+   "full": false
   },
   {
    "hash": "exposure",
    "w": 1440,
-   "noshot": true,
-   "name": "ex-measure",
-   "js": "(()=>{const g=s=>{const e=document.querySelector(s);const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]};return JSON.stringify({h1:g('#exposureTitle'),row:g('tr[data-country]'),more:g('.ex-more'),cards:[...document.querySelectorAll('.ex-route')].map(x=>Math.round(x.getBoundingClientRect().height)),news:g('.ex-wire'),pair:g('.ex-pair')})})()"
+   "name": "exp-egjo",
+   "js": "(()=>{for(const id of ['EG','JO','YE']){document.querySelector('[data-ex=\"countries\"][data-id=\"'+id+'\"]').click()}})()",
+   "wait": 1200
+  },
+  {
+   "hash": "scorecards",
+   "w": 390,
+   "name": "dim",
+   "js": "(()=>[...document.querySelectorAll('select')].filter(s=>s.offsetParent).map(s=>s.id+':'+s.value).join())()",
+   "noshot": true
   }
  ],
  "ref": "claude/exposure-scores",
- "id": "1798539166"
+ "id": "1798539260"
 }
