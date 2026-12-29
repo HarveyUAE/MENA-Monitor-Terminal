@@ -1,6 +1,104 @@
 {
- "generated": "2026-12-29T18:16:16Z",
+ "generated": "2026-12-29T18:31:02Z",
  "alerts": [
+  {
+   "key": "15a119f4da",
+   "eventId": "15a119f4da",
+   "title": "‘Non-compliant’ tanker catches fire after hitting naval mine in Strait of Hormuz: Iran",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan or state media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan or state media only"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T17:59:54Z",
+   "updated": "2026-12-29T18:22:50Z",
+   "url": "https://www.aa.com.tr/en/middle-east/-non-compliant-tanker-catches-fire-after-hitting-naval-mine-in-strait-of-hormuz-iran/4175006"
+  },
+  {
+   "key": "cdb3c2f54b",
+   "eventId": "cffd0ba2a1",
+   "title": "Gaza death toll passes 75,000, Health Ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The Washington Post"
+    ],
+    "outlets": 8,
+    "origins": 0,
+    "speaker": "Health Ministry",
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Health Ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T00:47:40Z",
+   "updated": "2026-12-29T18:22:37Z",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
+  },
+  {
+   "key": "bd0d513fed",
+   "eventId": "bd0d513fed",
+   "title": "The rising cost of being poor in Iran: What the latest inflation figures reveal",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T18:21:38Z",
+   "updated": "2026-12-29T18:21:38Z",
+   "url": "https://www.iranintl.com/en/202612296287"
+  },
   {
    "key": "8b03cae7b7",
    "eventId": "8b03cae7b7",
@@ -34,73 +132,6 @@
    "first": "2026-12-29T18:09:25Z",
    "updated": "2026-12-29T18:09:25Z",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTng3RmNmbWxDX1RyTFd0QzBWRTFodUhIYmxBMFhBMDdmM0pwSEpPYm9mdWt4VGFiQnd0OV9NVERCc2ZjTkdEU2xqelJaaE9nVVFIbm1wTlZrN2JONGkycC1ZY2lPb2V6dWFGMkxZNFFZSnNUaUJyNTE3S0J5dENGb3N2M3I3TVV3MXkxTXpiclhRbHJZdHpyaE9KX3hKQ3BJYndhVWtXWkJmRTFjdnBIdGtkeWHSAboBQVVfeXFMTWFYWm8takdEQmxwMWN4X28zbVVUd2Mtc2pzbHhsWk9FRmJIYXdKNXRlU2gxSkZqWVZFNUpCbjRQejZESlQyd1p1aXdDWVF2eFN0Z1FEdHpzekVrd1RQQW9nZmRsUXlEeFhFQlBhUUJEeG1YalllTzVBV0hLc1o5UldfT1M1eTVjVXZrcDQtelJmaWxTbW9DVnVUdmoyaUl1RnNoWmRyREhlNzhoUTJoRWpqX2hkQVJxY213?oc=5"
-  },
-  {
-   "key": "cdb3c2f54b",
-   "eventId": "cffd0ba2a1",
-   "title": "Gaza death toll passes 75,000, Health Ministry says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 7,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The Washington Post"
-    ],
-    "outlets": 9,
-    "origins": 0,
-    "speaker": "Health Ministry",
-    "independentCount": 7,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Health Ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T00:47:40Z",
-   "updated": "2026-12-29T18:01:22Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
-  },
-  {
-   "key": "15a119f4da",
-   "eventId": "15a119f4da",
-   "title": "‘Non-compliant’ tanker catches fire after hitting naval mine in Strait of Hormuz: Iran",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T17:59:54Z",
-   "updated": "2026-12-29T17:59:54Z",
-   "url": "https://www.aa.com.tr/en/middle-east/-non-compliant-tanker-catches-fire-after-hitting-naval-mine-in-strait-of-hormuz-iran/4175006"
   },
   {
    "key": "c4048f0db7",
@@ -438,39 +469,6 @@
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9CYmhNM0xTYVVZSnljMUg2aGFlLWwtQUY1VEo1WmQ0YnhUd2QzVTZnZ3NxbmtRUm1fR1UxZDEwVEZMZlNMVDAzYl96RHFadmljYWZnRjNEX29WN1lSVlhUdnI2WnlDMU9JWGlGdGYtaDFNdw?oc=5"
   },
   {
-   "key": "eb1a150ad3",
-   "eventId": "eb1a150ad3",
-   "title": "Death toll keeps rising in Gaza despite Israel’s change of leadership",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Guardian"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T17:13:00Z",
-   "updated": "2026-12-29T17:13:00Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQanhub0dpRlprQzhFakU1ekVCRmZZMl82UU5OS0toMGp5TzJaOHNhamZGTFRXN3RNaGhkcnNUeFYzQ0N0NGNVb2lDcHBxUTN5cXdFMlNBZkduLUNvSWhzVDN4aWQzak90QVV0NHNpQkUyZE9uSDdNVDR0c1VyY1I1YjlmYjhkaUJsWE5vNGhYSFNBRmVFTWhTSEZuVWFBSU5PRjBVbVA4QWRqbjYxNnR1UQ?oc=5"
-  },
-  {
    "key": "7b23e483ac",
    "eventId": "7e8950c8c0",
    "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
@@ -735,40 +733,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUGVTMnlBdkk3WUY2eVhiQTZURTQ0dldaalRvTi11THRYWEo4ek4yemNGOC1VNFBRcmxYdi1BRTRSRUlaYnRJYzllSVNEQ3YxdXN6NUpyb2E3WERlU2NJUXVoUUJFY1NhMjZIM1ZVanJ4R0RzWHBrWkZZblhFWFJsZGpvYTlTUG9xOTY5M2ZyVTlnWTJGaEZpbDZDZThZUzlaRjktZTB4VWMyNWFjUnBkMkQ5NFY?oc=5"
   },
   {
-   "key": "ae700d009b",
-   "eventId": "ae700d009b",
-   "title": "Rezaei Says Cuba Strike Reveals US 'Despair' Over Iran War",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Rezaei",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T16:20:12Z",
-   "updated": "2026-12-29T16:20:12Z",
-   "url": "https://www.kurdistan24.net/en/story/963736/rezaei-says-cuba-strike-reveals-us-despair-over-iran-war"
-  },
-  {
    "key": "5d32fff254",
    "eventId": "5d32fff254",
    "title": "Qatar’s LNG Fleet Comes Under Mounting Attack as Hormuz Shipping Crisis Deepens",
@@ -1000,6 +964,41 @@
    "first": "2026-12-29T13:47:01Z",
    "updated": "2026-12-29T13:47:01Z",
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqV1I3VU9oYm80SzYxMGRRaHpNeUsxZzBNcU96SmtmT0t2MlZlc3dUZmRQaG9JOEgzdWs3cjMwck5GMG5wLWxTQlgtTHlreFZBSGpoREhHbFc?oc=5"
+  },
+  {
+   "key": "1b8f4b3604",
+   "eventId": "1b8f4b3604",
+   "title": "Projectile explodes near tanker off Iraq's Faw",
+   "theatre": "iraq",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "IraqiNews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T12:14:45Z",
+   "updated": "2026-12-29T13:18:21Z",
+   "url": "https://shafaq.com/en/Security/Projectile-explodes-near-tanker-off-Iraq-s-Faw"
   }
  ]
 }
