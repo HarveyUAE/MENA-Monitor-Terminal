@@ -1,94 +1,86 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T10:30:40Z",
- "expiresAt": "2026-12-29T13:30:40Z",
+ "generatedAt": "2026-12-29T12:31:39Z",
+ "expiresAt": "2026-12-29T15:31:39Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Gaza death toll rises as regional aid convoys continue",
+   "headline": "Iraqi order and Lebanon incidents raise escalation risk",
    "what": {
-    "text": "Middle East Eye reported Gaza’s death toll had exceeded 75,000; Ahram Online reported Egypt sent another aid convoy.",
+    "text": "In Dec. 29 reports, Anadolu said Iraq's premier ordered two paramilitary units to cut ties with an Iran-backed group; separately, it reported a drone blast and army shelling near two towns in southern Lebanon.",
     "refs": [
-     0,
+     3,
      1
     ]
    },
    "why": {
-    "text": "If deaths continue while relief relies on convoy deliveries, neighboring governments may face pressure to sustain aid and seek dependable access.",
+    "text": "If Baghdad's order alters armed-group alignments while Israeli fire in southern Lebanon persists, the risk of wider regional escalation could rise.",
     "refs": [
-     0,
+     3,
      1
     ]
    },
    "watch": {
-    "text": "Further Egyptian or UAE convoy reports, alongside any Gaza aid-access update, would test whether regional relief is being sustained.",
+    "text": "Track any Iraqi follow-up on the units and any Hezbollah response after Ghalibaf's reported statement backing its right to respond to Sharaf's killing; either would test escalation.",
     "refs": [
-     1,
+     3,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz vessel incidents sharpen focus on export routing",
+   "headline": "Hormuz vessel strike puts energy shipping in focus",
    "what": {
-    "text": "Doha News reported a Qatari LNG carrier was hit in Hormuz; Kuwait Times separately reported an Indian sailor was killed in a drone attack on a ship there.",
+    "text": "On Dec. 29, Yemen Online reported Nakilat said its LNG carrier was struck in the Strait of Hormuz; the crew were unharmed.",
     "refs": [
-     5,
-     3
+     0
     ]
    },
    "why": {
-    "text": "If incidents continue, operators could have more reason to consider alternative export routes; gCaptain reported Iraq tested a second oil cargo through Syria as a Hormuz workaround.",
+    "text": "If vessel-security concerns persist around Hormuz, operators could review LNG transit plans, potentially adding friction to energy shipping.",
     "refs": [
-     5,
-     4
+     0
     ]
    },
    "watch": {
-    "text": "Further Iraqi cargo movements through Syria or new reports of Hormuz vessel damage would test whether exporters are adapting to the risk.",
+    "text": "Watch for a UKMTO follow-up to its Northern Arabian Gulf attack notice and any Nakilat update on the Hormuz vessel; either would test whether shipping disruption persists.",
     "refs": [
      4,
-     5
+     0
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/news/gaza-genocide-death-toll-exceeds-75000-israel-kills-doctor",
-   "title": "With killing of doctor, death toll of Israel's genocide in Gaza exceeds 75,000",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-29T10:02:09Z"
+   "url": "https://yemenonline.info/gulf-news/15074",
+   "title": "Qatari LNG Carrier Struck in Strait of Hormuz, Crew Unharmed: Nakilat",
+   "publisher": "Yemen Online",
+   "publishedAt": "2026-12-29T12:16:50Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcnMzTldLZ3RsLTRpVjBud3lNQVkyZUk1NnFuZUdUWXFNTWw3b2VZLVQ5Q2VjQ2MzM0d4aXQ2NEZ6cjh0cE42MjVyTG9LZTc1ajZlc2xxZ3R3bTJlRml2SEs2VGh3dDM4OVk1UmctWDM1UDFjN04zY3RsYVFvUVZUWDl3MUtYNlNLLWJQbTFZSXFtbm5pQkZ2Y0hNVkI5RkJsaDZ2ZHNBdVZhdjRsc1ZLOEFYU09QeFZBREZJ?oc=5",
-   "title": "Egypt sends 344th Gaza aid convoy carrying over 1,253 tons of supplies - War on Gaza - War on Gaza",
-   "publisher": "Ahram Online (via Google News)",
-   "publishedAt": "2026-12-29T09:58:05Z"
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-drone-explodes-over-home-in-southern-lebanon-as-army-shells-outskirts-of-2-towns/4174645",
+   "title": "Israeli drone explodes over home in southern Lebanon as army shells outskirts of 2 towns",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-29T12:13:56Z"
   },
   {
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/29/uae-sends-aid-convoy-to-gaza-under-dh37-million-winter-relief-drive/",
-   "title": "UAE sends aid convoy to Gaza under Dh37 million winter relief drive",
-   "publisher": "The National",
-   "publishedAt": "2026-12-29T09:42:05Z"
+   "url": "https://www.naharnet.com/stories/en/324718-ghalibaf-says-hezbollah-has-legitimate-right-to-respond-to-sharaf-killing",
+   "title": "Ghalibaf says Hezbollah has 'legitimate right' to respond to Sharaf killing",
+   "publisher": "Naharnet",
+   "publishedAt": "2026-12-29T12:11:20Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZXpNTXkwVjdHUkVUeEQwZ0l2MVZlWnNRTGdON0hsSTZfNmlUaGVnajRoMlVHaWZwRFJnT3FmSnd5UUJJN1pfZlp2eDVBeXFGVHItcjBtS1JiNXJvTi0yX012bzViX1RQaUhLelQyb2JKVGNvNHNfUTh0SlVfeUIzdmRvbTlHNWY4ZHFzenVZUXpzcFltRXlGdG4yS0ZSVXNDdFdXNDZXRElrVVVFQVHSAbIBQVVfeXFMTWFKVlJ3bnloanRtNnJZX0pvZ2hiQWFGVEk0YTBiM3BMWWtTenctMEQ0R2ExTmx1YUQtQktZT19yX01INUl6UXRPQkc4eXRBVV9OcUxwSkZqQVZNVmZncTdMb3hxY2syRm1jd0MyMkd0U2xLMFlKMnB1azNQUU1wZmhuQWNlRHVqMERfSFY0T2Y2cG1nMnUyNFdmUWRXUlpTS0NIWHZWaldYY1JyYl9HQzNRdw?oc=5",
-   "title": "Indian sailor killed in drone attack on ship in Strait of Hormuz",
-   "publisher": "Kuwait Times (via Google News)",
-   "publishedAt": "2026-12-29T09:36:11Z"
+   "url": "https://www.aa.com.tr/en/middle-east/iraqi-premier-orders-2-paramilitary-units-to-cut-ties-with-iran-backed-armed-group/4174571",
+   "title": "Iraqi premier orders 2 paramilitary units to cut ties with Iran-backed armed group",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-29T11:44:32Z"
   },
   {
-   "url": "https://gcaptain.com/iraq-tests-hormuz-workaround-with-second-oil-cargo-through-syria/",
-   "title": "Iraq Tests Hormuz Workaround With Second Oil Cargo Through Syria",
-   "publisher": "gCaptain",
-   "publishedAt": "2026-12-29T08:56:22Z"
-  },
-  {
-   "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
-   "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
-   "publisher": "Doha News",
-   "publishedAt": "2026-12-29T08:45:55Z"
+   "url": "https://www.ukmto.org/recent-incidents?incident=9ba189c0-a9da-4be2-84b8-1562d21563a1",
+   "title": "UKMTO #277 · Attack · Northern Arabian Gulf",
+   "publisher": "UKMTO",
+   "publishedAt": "2026-12-29T11:44:23Z"
   }
  ]
 }
