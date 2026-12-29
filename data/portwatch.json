@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T20:45:55+00:00",
+  "checked": "2026-12-29T21:18:56+00:00",
   "ok": true,
   "crossings": {
     "source": "hormuz.data-tracking.net",
@@ -7,12 +7,12 @@
     "through": "2026-12-28",
     "prior": 155,
     "current": 207,
-    "checked": "2026-12-29T20:45:55+00:00",
+    "checked": "2026-12-29T21:18:56+00:00",
     "day": {
-      "total": 26,
-      "inbound": 15,
+      "total": 25,
+      "inbound": 14,
       "outbound": 11,
-      "to": "2026-12-29T20:31:26+00:00"
+      "to": "2026-12-29T21:01:18+00:00"
     }
   },
   "oilOut": {
@@ -38,6 +38,13 @@
     "prior": 2490848,
     "priorLoadings": 10,
     "ships": [
+      {
+        "name": "C. CHALLENGER",
+        "flag": "KR",
+        "barrels": 2186421,
+        "left": "2026-12-29",
+        "to": "KRUSN"
+      },
       {
         "name": "KARACHI",
         "flag": "PK",
@@ -86,13 +93,6 @@
         "barrels": 1146986,
         "left": "2026-12-18",
         "to": "MY PGG FOR ORDER"
-      },
-      {
-        "name": "XIN MAO YANG",
-        "flag": "SG",
-        "barrels": 2141778,
-        "left": "2026-12-18",
-        "to": "JIE YANG"
       }
     ],
     "usual": 1200000,
