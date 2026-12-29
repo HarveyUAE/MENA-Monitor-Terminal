@@ -97,10 +97,10 @@ async function run(width) {
   assert.match(await page.locator("#marketTitle").innerText(), /since the war began/);
   L("the note under the index table explains every period it shows");
 
-  await open("#markets/commodities", '#commodityRows [data-commodity-chart="brent"]');
-  const bases = new Set(await page.locator("#commodityRows .basis").evaluateAll(list => list.map(e => e.firstChild.textContent)));
+  await open("#markets/commodities", '#mkCom [data-commodity-chart="brent"]');
+  const bases = new Set(await page.locator("#mkCom .basis").evaluateAll(list => list.map(e => e.firstChild.textContent)));
   for (const word of ["Spot", "Monthly average"]) assert.ok(bases.has(word), `${word} in ${[...bases]}`);
-  assert.equal(await page.locator("#commodityRows .basis").count(), await page.locator("#commodityRows tr:has(.market-name)").count());
+  assert.equal(await page.locator("#mkCom .basis").count(), await page.locator("#mkCom tr:has(.market-name)").count());
   L("every price says what kind of price it is");
 
   await open("#markets/shipping", "#cpLadder .cprow");

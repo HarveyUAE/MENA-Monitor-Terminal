@@ -58,8 +58,8 @@
       `LNG and LPG, ${ships(gas.ships, "carrier", "carriers")} found to have left`, gas?.ships);
     add("hormuz", cargo, "Dry cargo through Hormuz", () => `${ships(cargo.current, "ship", "ships")} a week`, () =>
       `Bulk, container and general cargo: at least ${millions(cargo.tonsIn)} tonnes in, ${millions(cargo.tonsOut)} out, as some ships give no size`, cargo?.tonsIn, cargo?.tonsOut);
-    add("gulf", port, "Crude loaded at Fujairah, outside Hormuz", () => `${millions(port.current)} barrels a day`, () =>
-      `${ships(port.loadings, "tanker", "tankers")}, against ${millions(port.prior)} on ${port.priorLoadings} the week before${whole(port.usual) ? `; the source gives ${millions(port.usual)} as the 2025 average` : ""}. Leaves out mid-size tankers at the port, which may carry fuel oil`, port?.loadings, port?.prior, port?.priorLoadings);
+    add("gulf", port, "Crude loaded at Fujairah, outside Hormuz", () => `${millions(port.current)} barrels a day${port.prior !== port.current ? `, ${port.current > port.prior ? "up" : "down"} from ${millions(port.prior)}` : ""}`, () =>
+      `${ships(port.loadings, "tanker", "tankers")}, against ${port.priorLoadings} the week before${whole(port.usual) ? `; the source gives ${millions(port.usual)} as the 2025 average` : ""}. Leaves out mid-size tankers at the port, which may carry fuel oil`, port?.loadings, port?.prior, port?.priorLoadings);
     add("gulf", port?.atSea && {...port.atSea, through:port.through}, "Oil moved between ships in the Gulf of Oman, then exported", () => `${millions(port.atSea.current)} barrels a day`, () =>
       `${ships(port.atSea.transfers, "transfer", "transfers")}, less barrels already counted at Hormuz or Fujairah`, port?.atSea?.transfers);
     add("redsea", bab, "Bab el-Mandeb crossings", () => `${bab.current} a week`, () => "Also counts ships whose signal disappeared on the way");
@@ -78,8 +78,8 @@
     return `bound for ${PORTS.has(code) ? `${countryOf(code)} (${text})` : text}`;
   }
 
-  function trackerTable(data, {theatres = null, ships = true, title = "Oil and ships, 7 days to"} = {}, nowMs = Date.now()) {
-    const rows = trackerRows(data, theatres, nowMs);
+  function trackerTable(data, {theatres = null, ships = true, crossings = true, title = "Oil and ships, 7 days to"} = {}, nowMs = Date.now()) {
+    const rows = trackerRows(data, theatres, nowMs).filter(r => crossings || !/crossings/i.test(r.label));
     if (!rows.length) return "";
     const day = value => shortDay.format(Date.parse(value)), through = rows.map(r => r.through).sort().at(-1);
     const left = ships && (!theatres || theatres.includes("gulf")) && nowMs - Date.parse(data.fujairah?.through || "") < 5 * 864e5 ? arr(data.fujairah.ships)

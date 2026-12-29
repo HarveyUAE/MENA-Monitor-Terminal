@@ -53,16 +53,6 @@ html.term .os-tools :is(.btn,input) {min-block-size:36px}
  #osJump{display:inline-flex;min-height:40px}
  .os-info>a {display:none}
 }
-.pw-bypass dl{display:grid;gap:4px;margin:0}
-.pw-bypass dt{font-weight:600;margin-block-start:8px}
-.pw-bypass dt span{display:block;font-weight:400}
-.pw-bypass dd{margin:0}
-.pw-bypass dd p{margin:0 0 4px}
-.pw-bypass h3{margin:12px 0 0;font-size:var(--fs-md)}
-#cpLadder .ladder {grid-template-columns:1fr 1.5fr 1.4fr 1fr}
-#cpLadder .ladder span {white-space:nowrap}
-@media(max-width:375px){
- #cpLadder .ladder {grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
 }
 
 /* Only one expanded desk tool shares the space below Today. */

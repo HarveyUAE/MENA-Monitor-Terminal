@@ -351,8 +351,6 @@ html.wide-view .inner { max-width: 2240px; }
 .corridor-status[data-status="Open"] { color: var(--good); }
 .corridor-status[data-status="Conditional"] { color: var(--amber); }
 .corridor-status:is([data-status="Restricted"], [data-status="Closed"]) { color: var(--bad); }
-.desk-resources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
-.desk-resources .risk-hormuz .pad { padding: 8px 8px; }
 #countryNews { max-height: none; overflow: visible; }
 @media (max-width: 839px) { #countryNews { max-height: 24rem; overflow: auto; } }
 #layoutBtn[aria-expanded="true"] { color: var(--data); border-color: var(--data); }

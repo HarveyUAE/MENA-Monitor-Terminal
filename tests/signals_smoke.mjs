@@ -71,6 +71,7 @@ try {
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);
     await page.locator("#chokepointDetails .pw-ports tbody tr").first().waitFor({state:"attached"});
+    await page.locator("#chokepointDetails .pw-bypass tbody tr").first().waitFor({state:"attached"});
     // On a phone the later panels start closed.
     await page.locator('#chokepointDetails > [data-pf="closed"] .pf-btn').evaluateAll(folds=>folds.filter(fold=>fold.offsetWidth).forEach(fold=>fold.click()));
     const rows=await page.locator("#chokepointDetails .ship-est > ul > li").allInnerTexts();

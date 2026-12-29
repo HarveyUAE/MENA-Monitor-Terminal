@@ -18,7 +18,7 @@ try{
     await page.route(u=>u.origin!==base.origin,r=>r.abort());
     await page.route("**/data/commodities.json*",r=>r.fulfill({json:history}));
     await page.goto(new URL("#markets/commodities",base).href);
-    const row=page.locator("#commodityRows tr:has([data-commodity-chart=jkm])");
+    const row=page.locator("#mkCom tr:has([data-commodity-chart=jkm])");
     await row.waitFor();
     assert.match(await row.locator(".mkt-src").textContent(),/Yahoo Finance$/);
     assert.match(await page.locator("#commodityBasis").innerText(),/Asian LNG: the dollar unit is inferred from earlier closes/);

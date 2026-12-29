@@ -155,7 +155,7 @@ html.term .event-brief .workspace-title h1 {
 .market-comparisons { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px 8px; }
 .market-detail > summary { cursor: pointer; font-weight: 600; padding: 8px; }
 .market-detail[open] > summary { border-bottom: 1px solid var(--line); }
-.market-detail > .grid, .market-detail > .desk-resources { margin: 6px; }
+.market-detail > .grid { margin: 6px; }
 #eventCalendar .evl { max-height: 20rem; overflow: auto; }
 #eventCalendar #evStatus { margin: 0; padding-block: 4px; }
 .market-chart-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; margin-bottom: 8px; }
@@ -440,7 +440,7 @@ html.term[data-density="compact"] .workspace-title time { margin-top: 2px; }
 /* Citation marker: one 11px superscript everywhere. A button that reuses .fn as a source-title link carries .fn-link (or .srclink) and reads as a link. */
 html.term .fn { font: var(--fw-bold) var(--fs-xs)/1 var(--font-reading); vertical-align: super; }
 html.term :is(.fn.fn-link, button.fn.srclink) { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--font-reading); vertical-align: baseline; color: var(--ink); }
-html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .evd, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
+html.term :is(.dchip, .dchip .to, .ex-chip, .impl-src, .impl-cc, .sit-pin, .snapban, .actx, .tvlead, .up, .lv, .chg-delta) { font-size: var(--fs-sm); }
 html.term :is(.stance, .stale, .status, .flag, .prov-flag, .span.stale) { font-size: var(--fs-xs); font-weight: 600; }
 html.term :is(.impl-ind, .impl-mkt, button.market-name, td, label) { font-size: var(--fs-md); }
 html.term button.market-name { font-weight: var(--fw-bold); }
@@ -473,15 +473,14 @@ html.term .map-new { font-size: var(--fs-xs); font-weight: 600; }
 /* One line-height per role: inline runs inherit the paragraph strut, so snug here never shrinks a prose line. */
 html.term :is(.view, .event-paper, dialog) :is(span, small, b, strong, em, a, time, button, summary, th, td, dt, dd, label, h2, h3, h4) { line-height: var(--lh-snug); }
 /* Controls and strong inline text use the one bold weight (600 stays for uppercase labels and chips only). */
-html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset button, button.btn, .rev, td a, .evd, .today-context-label) { font-weight: var(--fw-bold); }
+html.term :is(.view, .event-paper, dialog) :is(.btn, .btn.sm, .ib, .preset button, button.btn, .rev, td a, .today-context-label) { font-weight: var(--fw-bold); }
 html.term .view .sig :is(span, b) { font-weight: var(--fw-bold); }
 
 /* ---------- Pass 2 (package A): one line-height per size and role ----------
    Titles 1.2, rows and meta 1.35, paragraphs 1.55. Weight 600 is for uppercase labels and chips; everything else 400/500/650. */
-html.term :is(.ev-tg, .snapban, #mapStatus, a.more, .evd, .watch-observed, .ev-sev, .chg-delta, .chg-vals, .kpi .lab, #fresh, #fresh span, div.mute, .mute) { line-height: var(--lh-snug); }
+html.term :is(.ev-tg, .snapban, #mapStatus, a.more, .watch-observed, .ev-sev, .chg-delta, .chg-vals, .kpi .lab, #fresh, #fresh span, div.mute, .mute) { line-height: var(--lh-snug); }
 html.term .view :is(.ev-tg, .snapban) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.snapban, .ev-tg, #mapStatus) { font-size: var(--fs-sm); line-height: var(--lh-snug) !important; }
-html.term :is(.evd) { font-weight: var(--fw-bold); }
 html.term :is(.ev-sev, .kpi .lab, #markCaughtUp b, .review-note h4, :is(.view, .desk-dialog) h4) { font-size: var(--fs-xs); line-height: var(--lh-snug) !important; font-weight: 600; }
 html.term :is(.watch-observed, #fresh span, .view div.mute) { font-size: var(--fs-sm); line-height: var(--lh-snug); font-weight: var(--fw-regular); }
 html.term :is(.chg-delta, .chg-vals) { font-weight: var(--fw-bold); }
