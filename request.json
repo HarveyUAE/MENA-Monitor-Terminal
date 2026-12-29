@@ -2,34 +2,35 @@
  "shots": [
   {
    "hash": "exposure",
-   "w": 390,
-   "h": 844,
-   "name": "exposure-390"
+   "w": 600,
+   "h": 900,
+   "name": "raw600",
+   "full": false
   },
   {
    "hash": "exposure",
-   "w": 700,
+   "w": 600,
    "h": 900,
-   "name": "exposure-700"
+   "name": "fix600",
+   "full": false,
+   "js": "(()=>{const s=document.createElement('style');s.textContent='@media (max-width:839px){html.term #mainc#mainc#mainc#mainc .ex .ex-table .ex-word + small{display:none}}';document.head.append(s);return getComputedStyle(document.querySelector('.ex-table .ex-word + small')).display})()"
   },
   {
-   "hash": "scorecards",
+   "hash": "exposure",
    "w": 390,
-   "h": 844,
-   "name": "scorecards-390"
+   "h": 1100,
+   "name": "fix390",
+   "full": false,
+   "js": "(()=>{const s=document.createElement('style');s.textContent='@media (max-width:839px){html.term #mainc#mainc#mainc#mainc .ex .ex-table .ex-word + small{display:none}}';document.head.append(s);return getComputedStyle(document.querySelector('.ex-table .ex-word + small')).display})()"
   },
   {
-   "hash": "scorecards",
-   "w": 700,
+   "hash": "exposure",
+   "w": 838,
    "h": 900,
-   "name": "scorecards-700"
+   "name": "raw838",
+   "full": false
   }
  ],
- "smokes": [
-  "transmission_smoke",
-  "phone_folds_smoke",
-  "explanations_smoke"
- ],
- "ref": "claude/exposure-scores",
- "id": "1798542030"
+ "ref": "34216fee",
+ "id": "1798542179"
 }
