@@ -2,22 +2,6 @@
  "shots": [
   {
    "hash": "exposure",
-   "w": 1440
-  },
-  {
-   "hash": "exposure",
-   "w": 390
-  },
-  {
-   "hash": "exposure",
-   "w": 1024
-  },
-  {
-   "hash": "exposure",
-   "w": 820
-  },
-  {
-   "hash": "exposure",
    "w": 1440,
    "js": "for(const i of ['KW','hormuz'])document.querySelector(`[data-open=${i}]`).click();document.querySelector('[data-ex-act=filter]').click()",
    "name": "exposure-open-1440"
@@ -29,58 +13,84 @@
    "name": "exposure-open-390"
   },
   {
-   "hash": "exposure",
+   "hash": "#markets",
    "w": 1440,
-   "store": {
-    "color-scheme": "light"
-   },
-   "name": "exposure-light"
+   "h": 900,
+   "name": "mk-1440"
   },
   {
-   "hash": "scorecards",
-   "w": 1440
-  },
-  {
-   "hash": "scorecards",
-   "w": 390
-  },
-  {
-   "hash": "scorecards",
-   "w": 820
-  },
-  {
-   "hash": "scorecards/IR",
-   "w": 1440,
-   "full": false
-  },
-  {
-   "hash": "scorecards",
+   "hash": "#markets",
    "w": 390,
-   "js": "document.querySelector('[data-risk-view=chart]').click()",
-   "name": "score-chart-390",
-   "full": false
+   "h": 844,
+   "name": "mk-390"
   },
   {
-   "hash": "scenarios",
+   "hash": "#markets/indices",
    "w": 1440,
-   "full": false
+   "h": 900,
+   "name": "mk-indices-1440"
   },
   {
-   "hash": "theatres",
+   "hash": "#markets/indices",
+   "w": 390,
+   "h": 844,
+   "name": "mk-indices-390"
+  },
+  {
+   "hash": "#markets/commodities",
    "w": 1440,
-   "full": false
+   "h": 900,
+   "name": "mk-commodities-1440"
+  },
+  {
+   "hash": "#markets/commodities",
+   "w": 390,
+   "h": 844,
+   "name": "mk-commodities-390"
+  },
+  {
+   "hash": "#markets/calendar",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-calendar-1440"
+  },
+  {
+   "hash": "#markets/calendar",
+   "w": 390,
+   "h": 844,
+   "name": "mk-calendar-390"
+  },
+  {
+   "hash": "#markets/breakevens",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-breakevens-1440"
+  },
+  {
+   "hash": "#markets/breakevens",
+   "w": 390,
+   "h": 844,
+   "name": "mk-breakevens-390"
+  },
+  {
+   "hash": "#markets/chokepoints",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-chokepoints-1440"
+  },
+  {
+   "hash": "#markets/chokepoints",
+   "w": 390,
+   "h": 844,
+   "name": "mk-chokepoints-390"
   }
  ],
  "smokes": [
-  "exposure_smoke",
   "transmission_smoke",
-  "risk_smoke",
   "country_integrity_smoke",
-  "risk_semantics_smoke",
-  "workspaces_smoke",
-  "alerts_search_tv_smoke",
-  "connectivity_smoke"
+  "exposure_smoke",
+  "risk_smoke"
  ],
  "ref": "claude/exposure-scores",
- "id": "1798540530"
+ "id": "1798540709"
 }
