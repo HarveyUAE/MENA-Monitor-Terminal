@@ -37,75 +37,12 @@
    "full": true
   },
   {
-   "hash": "countries",
+   "hash": "wires",
    "w": 1440,
    "h": 1000,
-   "name": "a-data-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "brief",
-   "w": 1440,
-   "h": 1000,
-   "name": "a-brief-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "reports",
-   "w": 1440,
-   "h": 1000,
-   "name": "a-res-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "map",
-   "w": 1440,
-   "h": 900,
-   "name": "t-map-1440",
-   "wait": 9000
-  },
-  {
-   "hash": "tv",
-   "w": 1440,
-   "h": 900,
-   "name": "t-tv-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "following",
-   "w": 1440,
-   "h": 900,
-   "name": "t-watch-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "alerts",
-   "w": 1440,
-   "h": 900,
-   "name": "t-alerts-1440",
-   "wait": 4000,
-   "full": true
-  },
-  {
-   "hash": "ask",
-   "w": 1440,
-   "h": 900,
-   "name": "t-ask-1440",
-   "wait": 3000,
-   "full": true
-  },
-  {
-   "hash": "method",
-   "w": 1440,
-   "h": 900,
-   "name": "t-method-1440",
-   "wait": 3000,
-   "full": true
+   "name": "n-filter-1440",
+   "wait": 5000,
+   "js": "document.getElementById('nfilToggle').click()"
   },
   {
    "hash": "wires",
@@ -129,56 +66,19 @@
    "wait": 5000
   },
   {
-   "hash": "countries",
-   "w": 390,
-   "h": 844,
-   "name": "a-data-390",
-   "wait": 4000
-  },
-  {
-   "hash": "brief",
-   "w": 390,
-   "h": 844,
-   "name": "a-brief-390",
-   "wait": 4000
-  },
-  {
-   "hash": "reports",
-   "w": 390,
-   "h": 844,
-   "name": "a-res-390",
-   "wait": 4000
-  },
-  {
-   "hash": "tv",
-   "w": 390,
-   "h": 844,
-   "name": "t-tv-390",
-   "wait": 4000
-  },
-  {
-   "hash": "following",
-   "w": 390,
-   "h": 844,
-   "name": "t-watch-390",
-   "wait": 4000
-  },
-  {
-   "hash": "alerts",
-   "w": 390,
-   "h": 844,
-   "name": "t-alerts-390",
-   "wait": 4000
-  },
-  {
-   "hash": "method",
-   "w": 390,
-   "h": 844,
-   "name": "t-method-390",
-   "wait": 3000
+   "hash": "wires",
+   "w": 1024,
+   "h": 800,
+   "name": "n-stories-1024",
+   "wait": 5000
   }
  ],
- "smokes": [],
- "ref": "claude/markets-overview",
- "id": "1798544620"
+ "smokes": [
+  "official_records_smoke",
+  "signals_smoke",
+  "wire_controls_smoke",
+  "news_reader_smoke"
+ ],
+ "ref": "claude/news-tabs",
+ "id": "1798545079"
 }
