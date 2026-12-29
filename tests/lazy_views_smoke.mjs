@@ -60,7 +60,7 @@ await page.waitForSelector('#gnChanges li > a');
 const other = 'Morocco';
 await page.evaluate(() => { location.hash = '#scorecards/MA'; });
 await page.waitForTimeout(300);
-check(await page.locator('#profT').textContent() === other, `and shows the change (${other}) when it opens`);
+check((await page.locator('#profT').textContent()).startsWith(other + ', '), `and shows the change (${other}) when it opens`);
 // An alert chosen in the command palette opens on the first visit to Alerts.
 const open = async (setup = async () => {}) => {
   const p = await browser.newPage({viewport: {width: 1280, height: 900}});
