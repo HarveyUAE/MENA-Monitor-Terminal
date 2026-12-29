@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-29T20:46:25Z",
+ "generated": "2026-12-29T21:01:11Z",
  "alerts": [
+  {
+   "key": "3f1b02fd12",
+   "eventId": "3f1b02fd12",
+   "title": "Iraqi PM meets Kataib Hezbollah chief in bid to defuse stand-off with government",
+   "theatre": "iraq",
+   "tag": "Politics",
+   "countries": [
+    "IQ",
+    "IR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T20:57:43Z",
+   "updated": "2026-12-29T20:57:43Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/29/iraqi-pm-meets-kataib-hezbollah-chief-in-bid-to-defuse-stand-off-with-government/"
+  },
+  {
+   "key": "1a7ec0b62a",
+   "eventId": "1a7ec0b62a",
+   "title": "Boursa Kuwait closes higher",
+   "theatre": "gulf",
+   "tag": "Markets",
+   "countries": [
+    "KW"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T20:44:00Z",
+   "updated": "2026-12-29T20:44:00Z",
+   "url": "https://www.arabtimesonline.com/news/boursa-kuwait-closes-higher-114830/"
+  },
   {
    "key": "9e62156c28",
    "eventId": "9e62156c28",
@@ -68,38 +133,6 @@
    "url": "https://shafaq.com/en/Iraq/Iran-reportedly-boosts-support-for-Kataib-Hezbollah-after-al-Zaidi-s-crackdown"
   },
   {
-   "key": "d750b1125a",
-   "eventId": "d750b1125a",
-   "title": "Hamas extends Khalil al-Hayya’s term by two years, postpones internal elections - report",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "PS"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T18:46:17Z",
-   "updated": "2026-12-29T20:27:51Z",
-   "url": "https://www.jpost.com/middle-east/article-919747"
-  },
-  {
    "key": "e4f6b76af7",
    "eventId": "e4f6b76af7",
    "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
@@ -112,26 +145,61 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 4,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Asharq Al-Awsat",
      "The Times of Israel"
     ],
-    "outlets": 4,
+    "outlets": 5,
     "origins": 0,
-    "independentCount": 4,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 4 newsrooms"
+    "label": "Corroborated by 5 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T08:43:00Z",
-   "updated": "2026-12-29T20:23:31Z",
+   "updated": "2026-12-29T20:28:00Z",
    "url": "https://english.aawsat.com/node/5358131"
+  },
+  {
+   "key": "9e08e454af",
+   "eventId": "a4b4c48e77",
+   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IN",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 7,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "Corroborated by 7 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-29T07:48:47Z",
+   "updated": "2026-12-29T20:23:25Z",
+   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   },
   {
    "key": "e31ced10f2",
@@ -429,7 +497,7 @@
    "url": "https://www.iranintl.com/en/202612291644"
   },
   {
-   "key": "7b23e483ac",
+   "key": "b59414f61d",
    "eventId": "7e8950c8c0",
    "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
    "theatre": "redsea",
@@ -441,17 +509,17 @@
    "severity": 4,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 3,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
+     "Reuters",
+     "Yemen Online"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 1,
     "speaker": "Yemen's Houthis",
-    "independentCount": 3,
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Yemen's Houthis, not independently confirmed"
@@ -459,42 +527,9 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "GCC security",
-   "first": "2026-12-28T22:59:48Z",
+   "first": "2026-12-29T10:24:20Z",
    "updated": "2026-12-29T19:10:08Z",
    "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha"
-  },
-  {
-   "key": "31b7bb6361",
-   "eventId": "31b7bb6361",
-   "title": "US envoy likens Cuba to Houthis at emergency UN meeting",
-   "theatre": "redsea",
-   "tag": "Politics",
-   "countries": [
-    "US",
-    "YE"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T18:52:52Z",
-   "updated": "2026-12-29T18:52:52Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/us-envoy-likens-cuba-to-houthis-at-emergency-un-meeting?traffic_source=rss"
   },
   {
    "key": "1b8f4b3604",
@@ -764,41 +799,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
   },
   {
-   "key": "9e08e454af",
-   "eventId": "a4b4c48e77",
-   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "IN",
-    "AE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 6,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "The National"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "independentCount": 6,
-    "provenance": true,
-    "reactions": 1,
-    "contestChecked": true,
-    "label": "Corroborated by 6 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-29T07:48:47Z",
-   "updated": "2026-12-29T14:36:16Z",
-   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
-  },
-  {
    "key": "d1c73f07ac",
    "eventId": "d1c73f07ac",
    "title": "Tanker attacked off Iraq, another in Hormuz, UKMTO says",
@@ -968,38 +968,39 @@
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
   },
   {
-   "key": "978f14cae8",
-   "eventId": "978f14cae8",
-   "title": "Iran Says 3 Oil Tankers Struck Mines in Strait of Hormuz",
+   "key": "1700858361",
+   "eventId": "8db3b98d91",
+   "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
-    "IR",
-    "US"
+    "QA",
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
+     "Doha News",
      "Asharq Al-Awsat"
     ],
-    "outlets": 1,
+    "outlets": 5,
     "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 1,
+    "speaker": "Nakilat",
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Nakilat, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-29T03:19:00Z",
+   "first": "2026-12-29T05:27:52Z",
    "updated": "2026-12-29T11:34:59Z",
-   "url": "https://english.aawsat.com/node/5358062"
+   "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
   }
  ]
 }
