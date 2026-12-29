@@ -1,6 +1,6 @@
 /* The analysis pages, in the panels of Today: one sentence first, then the figures, then the detail on request. Loaded last. */
 html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) .workspace-title h1 { max-inline-size: 60ch; font: 600 var(--fs-xl)/1.3 var(--font-reading); letter-spacing: 0; text-wrap: balance; }
-html.term #mainc#mainc#mainc .an-sub { margin: 2px 0 0; color: var(--mute); font: 400 var(--fs-md)/1.4 var(--font-reading); } html.term #mainc#mainc#mainc .an-sub :is(span, time) { display: inline; font: inherit; color: inherit; } html.term #mainc#mainc#mainc .an-sub .stale-flag { color: var(--amber); }
+html.term #mainc#mainc#mainc .an-sub { display: block; margin: 2px 0 0; -webkit-line-clamp: none; overflow: visible; color: var(--mute); font: 400 var(--fs-md)/1.4 var(--font-reading); } html.term #mainc#mainc#mainc .an-sub :is(span, time) { display: inline; font: inherit; color: inherit; } html.term #mainc#mainc#mainc .an-sub .stale-flag { color: var(--amber); }
 html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) .card { border-radius: 4px; }
 html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) :is(.card > .ch, .dcard > summary.ch) { min-block-size: 32px; block-size: auto; padding: 0 12px; list-style: none; background: none; border-bottom: 1px solid var(--line); }
 html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) .dcard:not([open]) > summary.ch { border-bottom: 0; }
@@ -46,6 +46,28 @@ html.term #mainc#mainc#mainc #scCases .top h2::before { content: ""; display: in
 html.term #mainc#mainc#mainc #scCases .case > :not(.top, .pf-btn) { margin: 0; padding: 8px 12px 0; background: none; border: 0; } html.term #mainc#mainc#mainc #scCases .case > :last-child { padding-block-end: 12px; }
 html.term #mainc#mainc#mainc #scCases .pp-pct { color: var(--ink); font: 600 var(--fs-xl)/1 var(--font-reading); }
 @media (min-width: 1024px) { html.term #mainc#mainc#mainc#mainc#mainc #scGrid > #scHistCard { grid-column: span 8; } html.term #mainc#mainc#mainc#mainc#mainc #scGrid > #scOdds { grid-column: span 4; } }
+/* Exposure */
+.ex { display: grid; gap: 8px; color: var(--ink); font: 400 var(--fs-md)/1.4 var(--font-reading); } .ex p { margin: 0; } .ex small { display: block; color: var(--mute); font-size: var(--fs-sm); } .ex .mute { color: var(--mute); }
+html.term #mainc#mainc#mainc#mainc .ex .card { margin: 0; padding: 0; } .ex-body { display: grid; gap: 8px; padding: 12px; } html.term #mainc#mainc#mainc .ex-note { margin: 0; padding: 8px 12px; color: var(--mute); font-size: var(--fs-sm); } html.term #mainc#mainc#mainc .ex-body .ex-note { padding: 0; }
+.ex-routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 276px), 1fr)); gap: 8px; } .ex-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+html.term #mainc#mainc#mainc .ex-route .ch { display: flex; justify-content: space-between; } .ex-share b { font: 600 var(--fs-xl)/1 var(--font-reading); font-variant-numeric: tabular-nums; }
+.ex-meter { display: block; block-size: 4px; margin-block: 6px 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c) var(--w), var(--line) 0); }
+.ex summary:not(.ch) { min-block-size: 24px; color: var(--data); cursor: pointer; } html.term #mainc#mainc#mainc .ex .ex-market { padding: 0 12px; }
+html.term #mainc#mainc#mainc .ex-chip { min-block-size: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); font: 400 var(--fs-sm)/1.2 var(--font-reading); cursor: pointer; } html.term #mainc#mainc#mainc .ex-chip[aria-pressed="true"] { border-color: var(--data); color: var(--data); } html.term #mainc#mainc#mainc .ex-chip:disabled { opacity: .5; cursor: default; }
+.ex-head, .ex-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } .ex-lab { min-inline-size: 72px; color: var(--mute); font-size: var(--fs-sm); }
+.ex-pair { display: grid; gap: 8px; align-items: start; } .ex-list { margin: 0; padding: 0; list-style: none; } .ex-list li { padding: 8px 0; overflow-wrap: anywhere; } .ex-list li + li { border-top: 1px solid var(--line); } .ex-sec > .ex-list li, .ex-sec > details { padding-inline: 12px; }
+html.term #mainc#mainc#mainc .ex-list a { color: var(--ink); text-decoration: none; } html.term #mainc#mainc#mainc .ex-list a:hover { text-decoration: underline; }
+.ex-lv { display: inline-block; min-inline-size: 20px; padding: 2px 4px; border-radius: 4px; text-align: center; font: 600 var(--fs-sm)/1.2 var(--font-reading); }
+.ex-word[data-tone="bad"] { color: var(--bad); } .ex-word[data-tone="amber"] { color: var(--amber); } .ex-word[data-tone="good"] { color: var(--good); }
+html.term #mainc#mainc#mainc .ex-table tbody th { font-weight: 600; } html.term #mainc#mainc#mainc .ex-table .ex-meter { max-inline-size: 120px; } html.term #mainc#mainc#mainc#mainc .ex-table .ex-more td { padding: 0 12px 8px; border: 0; } html.term #mainc#mainc#mainc .ex-table .ex-more:hover { background: none; }
+html.term #mainc#mainc#mainc .ex-table .ex-more details > div { margin-block: 4px; max-inline-size: 90ch; } .ex-table th:first-child { inline-size: 14%; }
+@media (min-width: 1024px) { .ex-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+/* Country scores */
+@media (min-width: 1024px) { html.term #mainc#mainc#mainc #profCard { grid-row: span 2; } }
+html.term #mainc#mainc#mainc .risk-scale { display: flex; align-items: center; gap: 8px; } html.term #mainc#mainc#mainc .risk-scale li { flex: none; padding: 0; color: var(--mute); font: 400 var(--fs-sm)/1.2 var(--font-reading); } html.term #mainc#mainc#mainc .risk-scale .cs-ramp { display: flex; flex: 0 1 240px; } .cs-ramp i { flex: 1; block-size: 8px; }
+html.term #mainc#mainc#mainc #heat .lvn { inline-size: 72px; text-align: center; } .lvn-short { display: none; }
+@media (max-width: 599px) { .lvn-long { display: none; } .lvn-short { display: inline; } html.term #mainc#mainc#mainc #heat .lvn { inline-size: 48px; } }
 @media (max-width: 599px) {
   #thGrid .an-table :is(tbody, th, td) { display: block; } #thGrid .an-table thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
   html.term #mainc#mainc#mainc #thGrid .an-table tr[data-th] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; padding: 8px 12px; border-block-start: 1px solid var(--line); }
@@ -60,3 +82,9 @@ html.term #mainc#mainc#mainc #scCases .pp-pct { color: var(--ink); font: 600 var
 @media (max-width: 599px) { html.term #mainc#mainc#mainc#mainc #thGrid .an-nw { display: none; } }   /* both links are in the opened theatre */
 @media (max-width: 1023px) { html.term #mainc#mainc#mainc#mainc#mainc #scGrid > #scOdds { order: -1; } }
 html.term #mainc#mainc#mainc#mainc #scGrid > .card > .ch > .more + .more { margin-inline-start: 0; }
+@media (max-width: 839px) {
+  .ex-table :is(tbody, td) { display: block; } .ex-table thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+  html.term #mainc#mainc#mainc .ex-table tr[data-country] { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 12px 8px; border-block-start: 1px solid var(--line); } html.term #mainc#mainc#mainc#mainc .ex-table tr[data-country] :is(th, td) { inline-size: auto; padding: 0; border: 0; }
+  .ex-table tr[data-country] th { grid-column: 1; } .ex-table tr[data-country] td[data-l]:not(:nth-child(2))::before { content: attr(data-l); display: block; color: var(--mute); font-size: var(--fs-sm); } .ex-more { display: block; }
+}
+@media (pointer: coarse) { html.term #mainc#mainc#mainc .ex-chip { min-block-size: 44px; padding: 0 12px; } .ex summary:not(.ch) { min-block-size: 44px; align-content: center; } html.term #mainc#mainc#mainc #thGrid .an-table .theatre-name { min-block-size: 44px; } .an-rows a { display: block; padding-block: 8px; } }

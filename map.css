@@ -65,11 +65,11 @@
 #mapFallback svg{display:block;width:100%;height:100%}
 #mapFallback .fallback-grid path{stroke:light-dark(#b3cad9,#244758);stroke-width:.7;fill:none}
 #mapFallback .fallback-land{fill:light-dark(#f5f3e9,#233a40);stroke:light-dark(#829eab,#48616b);stroke-width:.6}
-#mapFallback .fallback-land.risk-0{fill:var(--lv1)}
-#mapFallback .fallback-land.risk-1{fill:var(--lv2)}
-#mapFallback .fallback-land.risk-2{fill:var(--lv3)}
-#mapFallback .fallback-land.risk-3{fill:var(--lv4)}
-#mapFallback .fallback-land.risk-4{fill:var(--lv5)}
+#mapFallback .fallback-land.risk-0{fill:var(--cs1)}
+#mapFallback .fallback-land.risk-1{fill:var(--cs2)}
+#mapFallback .fallback-land.risk-2{fill:var(--cs3)}
+#mapFallback .fallback-land.risk-3{fill:var(--cs4)}
+#mapFallback .fallback-land.risk-4{fill:var(--cs5)}
 #mapFallback a:hover .fallback-land,#mapFallback a:focus .fallback-land{stroke:var(--data);stroke-width:1.7}
 #mapFallback circle{stroke:light-dark(#233e4c,#def0ee);stroke-width:.6}
 #mapFallback a:hover circle,#mapFallback a:focus circle{stroke-width:2;r:6}

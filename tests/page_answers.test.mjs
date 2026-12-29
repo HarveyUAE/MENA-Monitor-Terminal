@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import "../page-answers.js";
-const {scenarios, theatres, levels, since} = globalThis.MenaAnswers;
+const {exposure, scores, scenarios, theatres, levels, since} = globalThis.MenaAnswers;
 const now = Date.parse("2026-12-29T12:00:00Z");
 const set = {cases: [{id: "a", name: "Armed stalemate", prob: 55}, {id: "b", name: "War", prob: 45}], history: [{d: "2026-12-18", p: {a: 40, b: 60}}, {d: "2026-12-19", p: {a: 46, b: 54}}, {d: "2026-12-27", p: {a: 53, b: 47}}, {d: "2026-12-28", p: {a: 55, b: 45}}]};
 
@@ -37,4 +37,13 @@ test("a missing or broken record gives no line, never a flat one", () => {
   assert.deepEqual(levels([...one, {theatre: "iran", from: 4, to: 5, at: "2026-12-28T05:00:00Z"}], "iran", 5, {now}), []);
   assert.deepEqual(levels([], "iran", 5, {now, changedAt: "2026-12-29T04:00:00Z"}), []);
   assert.deepEqual(levels(one, "iran", 0, {now}), []);
+});
+test("exposure names who has no way round, and scores compare the Gulf states", () => {
+  const rows = [{name: "Bahrain", oil: .2, way: "None"}, {name: "Kuwait", oil: 2.4, way: "None"}, {name: "Iraq", oil: 3.6, way: "Almost none"}, {name: "UAE", oil: 3.2, way: "Fujairah pipeline"}, {name: "Oman", oil: 0, way: "Not needed"}];
+  assert.equal(exposure(rows, 4), "Kuwait and Bahrain have no way round Hormuz for oil, and Iraq almost none; 4% of its usual tracked ships pass.");
+  assert.equal(exposure(rows), "Kuwait and Bahrain have no way round Hormuz for oil, and Iraq almost none.");
+  assert.equal(exposure([]), "");
+  const all = [{id: "BH", name: "Bahrain", score: 6.3}, {id: "AE", name: "UAE", score: 3.8}, {id: "OM", name: "Oman", score: 3.8}, {id: "IR", name: "Iran", score: 9.5}];
+  assert.equal(scores(all, ["BH", "AE", "OM"]), "Bahrain is the most vulnerable Gulf state at 6.3 of 10, Oman and UAE the least at 3.8.");
+  assert.equal(scores([], ["BH"]), "");
 });

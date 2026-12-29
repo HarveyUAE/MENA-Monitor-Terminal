@@ -67,7 +67,7 @@ try{
     await page.keyboard.press("Escape");
     for(const id of ["JO","SA","AE"]){
       await page.goto(new URL("#exposure?country="+id,base).href);
-      const cell=page.locator('.ex-table tr:has(a[href="#scorecards/'+id+'"]) .ex-detail');
+      const cell=page.locator('.ex-table tr[data-more="'+id+'"] .ex-detail');
       await cell.waitFor();
       const text=await cell.textContent();
       assert.doesNotMatch(text,/Removed/);

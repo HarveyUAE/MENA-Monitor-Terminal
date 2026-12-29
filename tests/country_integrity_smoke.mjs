@@ -87,10 +87,9 @@ try {
   await go("#exposure");
   const exposure = id => page.locator('#exposureMount .ex-table tr:has(a[href="#scorecards/'+id+'"])');
   await exposure("KW").waitFor();
-  assert.equal(await exposure("KW").locator("td.n").innerText(),"7.0");
+  assert.match(await exposure("KW").innerText(),/Kuwait/);
   if (await exposure("EG").count()) {
-    assert.match(await exposure("EG").locator("td.n").innerText(),/n\/a|unavailable|not assessed|—/i);
-    assert.doesNotMatch(await exposure("EG").locator(".ex-change").innerText(),/\d/);
+    assert.doesNotMatch(await exposure("EG").innerText(),/\d\.\d(?! mb)/);
   }
 
   await go("#map/24h/risk");

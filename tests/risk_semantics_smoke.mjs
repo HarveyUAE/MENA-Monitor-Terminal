@@ -65,8 +65,8 @@ try{
     assert.match(await row.innerText(),/Up from 4 on \d+ \w+/);
     await page.goto(new URL("#exposure",base).href);
     const sa=page.locator('.ex-table tr:has(a[href="#scorecards/SA"])');
-    assert.equal(await sa.locator(".n").innerText(),"4.4");
-    assert.match(await sa.locator(".ex-change").innerText(),/\+0\.2/);
+    const level=desk.cols.snapshot[0][1].states?.SA?.level;
+    if(level&&Date.now()-Date.parse(desk.cols.snapshot[0][1].states.SA.assessedAt)<72*36e5)assert.equal(await sa.locator(".ex-lv").innerText(),String(level));
     assert.deepEqual(errors,[]);
     console.log(width+"px country score consistency, fallback map, event and theatre labels passed");
     await page.close();

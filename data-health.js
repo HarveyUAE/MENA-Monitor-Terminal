@@ -48,7 +48,7 @@
       ["Regional risk review", dates("snapshot", row => row.levelsAssessedAt)],
       ["Daily brief", dates("briefs", row => row.publishedAt || row.generatedAt || row.date)],
       ["Scenario assessment", dates("scenarios", row => row.asOf)],
-      ["Country risk assessment", dates("scorecards", row => row.asOf)],
+      ["Country scores", dates("scorecards", row => row.asOf)],
       ["Research publication", dates("research", row => row.date)],
       ["Gulf equities collector check", dates("markets", row => row.autoCheckedAt)],
     ];

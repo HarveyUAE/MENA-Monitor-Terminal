@@ -16,14 +16,14 @@ test("all half-tenths round up, from integer dimensions and historical releases"
   }
 });
 
-test("the published dimension anchors are also the displayed score categories",()=>{
-  for(const [anchor,name] of [[2,"Minimal"],[4,"Moderate"],[6,"Elevated"],[8,"Severe"],[10,"Critical"]])
-    assert.equal(risk.label(anchor),name);
+test("a score is shown as a number out of ten, and each published anchor ends its own step",()=>{
+  for(const anchor of [2,4,6,8,10])assert.equal(risk.label(anchor),anchor+" of 10");
+  assert.equal(risk.label(0),"Not scored");
   for(const [i,max] of risk.ceilings.entries()){
     assert.equal(risk.band(max),i+1);
     if(max<10)assert.equal(risk.band(max+.1),i+2);
   }
-  assert.equal(risk.label(null),"Not assessed");
+  assert.equal(risk.label(null),"Not scored");
 });
 
 test("mixed historical precision and same-day updates do not invent country risk changes",()=>{

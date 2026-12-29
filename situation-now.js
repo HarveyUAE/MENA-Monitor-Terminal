@@ -533,7 +533,15 @@
     drawMap(all); put("gnStates", states()); $("gnScale").textContent = scale(); put("gnBeyond", beyond()); put("gnLens", lenses()); put("gnDays", daily()); changes(); put("gnNext", next()); deck(all); detail();
     if (over && !$("gnTip").hidden) { const id = over; over = ""; glance(id); }   // an open card gains what has just arrived
   }
-  window.MenaGulfNow = {render, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
+  /** A Gulf country's dependence on Hormuz, for the Exposure page. The files are the caller's, so the page need not have been on Today first. */
+  function exposure(id, files) {
+    const s = STATES.find(x => x.id === id); if (!s) return null;
+    const total = arr(files.oil?.countries).find(c => c.id === id)?.total, t = files.flows?.ports?.through, fresh = Date.now() - Date.parse(t) < 21 * DAY;
+    const ports = arr(files.flows?.ports?.rows).filter(r => HOMEPORT[portName(r)] === id && r.group === "Inside Hormuz" && r.usual > 0 && Number.isFinite(r.current)), usual = ports.reduce((n, r) => n + r.usual, 0);
+    return {id, name:s.name, oil:Number.isFinite(total) ? total : 0, way:id === "OM" ? "Not needed" : roundOf(s), rank:["none", "almost none"].includes(s.route) ? 0 : id === "IR" ? 1 : s.route ? 2 : 3,
+      ports:fresh && usual ? Math.round(ports.reduce((n, r) => n + r.current, 0) / usual * 100) : null, detail:ports.map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; "), through:fresh ? day(t) : ""};
+  }
+  window.MenaGulfNow = {render, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
   $("gulfNow")?.addEventListener("click", e => {
     const look = e.target.closest("[data-maplens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), side = e.target.closest("[data-reach]"), spot = e.target.closest("[data-pick]");
     if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); want(lens); }

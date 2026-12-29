@@ -79,12 +79,12 @@ async function run(width) {
   L("a level change and the review direction are separate");
 
   await open("#exposure", ".ex-table tbody tr");
-  assert.match(await page.locator(".ex-scope").innerText(), /Showing[\s\S]*UAE[\s\S]*all sectors/);
+  assert.match(await page.locator(".ex-scope").innerText(), /Showing[\s\S]*UAE[\s\S]*all straits/);
+  await page.locator(".ex-filters > summary").click();
   await page.locator('[data-ex-act="gcc"]').click();
-  await page.locator(".ex-chip").filter({ hasText: /^Banks$/ }).click();
-  assert.match(await page.locator(".ex-scope").innerText(), /Banks/);
-  if (width < 600) await page.locator('#exposureMount [data-desk="scenarios"] > .pf-btn').click();
-  assert.match(await page.locator("#exposureMount").innerText(), /same whichever countries you select/);
+  await page.locator(".ex-chip").filter({ hasText: /^Hormuz$/ }).click();
+  assert.match(await page.locator(".ex-scope").innerText(), /Bahrain, Hormuz$/);
+  assert.match(await page.locator("#exposureMount").innerText(), /Oil: million barrels a day in \d{4}, before the war, IEA/);
   L("exposure states its scope");
 
   await open("#reports", "#guideLibraryTitle");

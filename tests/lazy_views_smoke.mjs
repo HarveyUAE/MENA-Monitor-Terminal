@@ -98,7 +98,7 @@ await broken.evaluate(() => {
   location.hash = '#scorecards';
 });
 await broken.waitForTimeout(500);
-check(await broken.locator('#heat tbody tr').count() >= 10 && /^(\(\d+\) )?Country risk/.test(await broken.title()), 'one failed drawing leaves the rest of the page and its title in place');
+check(await broken.locator('#heat tbody tr').count() >= 10 && /^(\(\d+\) )?Country scores/.test(await broken.title()), 'one failed drawing leaves the rest of the page and its title in place');
 await broken.evaluate(() => { delete document.querySelector('#countryNews').innerHTML; location.hash = '#overview'; });
 await broken.waitForTimeout(300);
 await broken.evaluate(() => { location.hash = '#scorecards'; });

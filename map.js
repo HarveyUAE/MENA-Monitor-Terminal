@@ -42,7 +42,7 @@
 
   // id, group, label, color, kind. Wire layers are one per tag so each can be toggled.
   const LAYERS = [
-    ["risk", "Intelligence", "Country risk score", "#e57373", "fill"],
+    ["risk", "Intelligence", "Country score", "#e57373", "fill"],
     ["maritime", "Intelligence", "Maritime incidents", MARITIME_COLOR, "point"],
     // Regulation is excluded from the wire feed (see README), so it gets no layer of its own.
     // "Diplomacy" is the old default topic; its reports now draw on the Politics layer.
@@ -99,7 +99,7 @@
     all: LAYERS.map(l => l[0]),
     minimal: ["risk", "maritime", "chokepoints"],
   };
-  const PRESET_LABELS = {default:"Developments", overview:"Developments and risk", risk:"Country risk", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
+  const PRESET_LABELS = {default:"Developments", overview:"Developments and risk", risk:"Country scores", conflict:"Conflict", shipping:"Shipping", energy:"Energy", military:"Military", all:"All", minimal:"Minimal"};
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = raw => { try { const u = new URL(raw); return u.protocol === "https:" && !u.username && !u.password ? u.href : ""; } catch { return ""; } };
@@ -259,18 +259,20 @@
   readWatch();
 
   // ---------- data ----------
-  // The same five risk colours as every table (--lv1..5 in reading.css). The map library needs plain colours, so read them from the page.
+  // The country scores' own hue (--cs1..5 in reading.css), so a score is never read as a 1 to 5 risk level. The map library needs plain colours, so read them from the page.
+  // A mixed colour computes to color(srgb r g b), which the map library cannot read.
+  const plain=color=>{const m=/^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)/.exec(color);return m?`rgb(${m.slice(1).map(v=>Math.round(v*255)).join(",")})`:color};
   const bandColors=()=>{
     const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
-    const colors=[1,2,3,4,5].map(n=>{probe.style.color=`var(--lv${n})`;return getComputedStyle(probe).color});
+    const colors=[1,2,3,4,5].map(n=>{probe.style.color=`var(--cs${n})`;return plain(getComputedStyle(probe).color)});
     probe.remove();return colors;
   };
   function riskLegend(){
     const entries=MenaCountryRisk.ceilings.map((max,i)=>{
       const min=i?(MenaCountryRisk.ceilings[i-1]+.1).toFixed(1):"1";
-      return `<li><i class="fl" style="--c:var(--lv${i+1})"></i>${MenaCountryRisk.label(max)} · ${min}–${max}</li>`;
+      return `<li><i class="fl" style="--c:var(--cs${i+1})"></i>${min}–${max}</li>`;
     });
-    return `<div class="ml-legend"><span>Country risk / 10</span></div><ul>${entries.join("")}</ul>`;
+    return `<div class="ml-legend"><span>Country score, 1 strong to 10 weak</span></div><ul>${entries.join("")}</ul>`;
   }
   function riskScores(release) {
     const out = {};
@@ -980,8 +982,8 @@
       const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
         `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
       const n = countryWire(p.id);
-      return `<b>${esc(p.name)}</b><div class="mp-score">Risk score <strong>${Number(p.score).toFixed(1)}</strong>/10 · ${MenaCountryRisk.label(p.score)} · ${esc(p.trend || "")}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
-        ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 minimal to 10 critical">${bars}</div>` : ""}
+      return `<b>${esc(p.name)}</b><div class="mp-score">Vulnerability score <strong>${Number(p.score).toFixed(1)}</strong>/10${p.trend ? " · " + esc(p.trend) : ""}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
+        ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 strong to 10 weak">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
         <div class="mp-meta">${n} related ${n === 1 ? "story" : "stories"}</div>
         <div class="mp-acts"><button class="btn sm" type="button" data-map-zoom-country="${esc(p.geoName || p.name)}">Zoom to country</button>
@@ -1401,7 +1403,7 @@
     renderLegend();
   }
   function updateStatus() {
-    const status = state.preset === "risk" ? "Country risk" + (layerStatus("risk").text ? " · " + layerStatus("risk").text : "") : eventStatus(visibleItems().length);
+    const status = state.preset === "risk" ? "Country scores" + (layerStatus("risk").text ? " · " + layerStatus("risk").text : "") : eventStatus(visibleItems().length);
     setText($("mapStatus"), status);
     $("mapRetry").hidden = !mapUnavailable;
     $("mapRetry").disabled = !!initializingMap;
