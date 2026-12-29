@@ -1,6 +1,75 @@
 {
- "generated": "2026-12-29T15:46:10Z",
+ "generated": "2026-12-29T16:01:02Z",
  "alerts": [
+  {
+   "key": "538571e712",
+   "eventId": "538571e712",
+   "title": "3 Airstrikes Target Telecommunications Network in Yemen’s Dhamar, Houthi Media Reports",
+   "theatre": "redsea",
+   "tag": "Other",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Yemen Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Houthi Media",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T15:52:02Z",
+   "updated": "2026-12-29T15:52:02Z",
+   "url": "https://yemenonline.info/special-reports/15076"
+  },
+  {
+   "key": "9ef93ffb57",
+   "eventId": "9ef93ffb57",
+   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Kurdistan24"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T21:39:10Z",
+   "updated": "2026-12-29T15:47:29Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+  },
   {
    "key": "efca92f18d",
    "eventId": "efca92f18d",
@@ -10,7 +79,8 @@
    "countries": [
     "IQ",
     "IR",
-    "US"
+    "US",
+    "AE"
    ],
    "severity": 1,
    "evidence": {
@@ -22,7 +92,7 @@
      "The Jerusalem Post",
      "Reuters"
     ],
-    "outlets": 2,
+    "outlets": 3,
     "origins": 1,
     "independentCount": 2,
     "provenance": true,
@@ -33,8 +103,79 @@
    "reason": "developing",
    "label": "",
    "first": "2026-12-29T15:06:31Z",
-   "updated": "2026-12-29T15:36:14Z",
+   "updated": "2026-12-29T15:46:31Z",
    "url": "https://www.jpost.com/middle-east/article-919713"
+  },
+  {
+   "key": "d06b94d951",
+   "eventId": "9de2225e01",
+   "title": "After US strikes Cuba, Iran says Trump a threat to global peace",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US",
+    "PS",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "The New Arab"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T05:45:00Z",
+   "updated": "2026-12-29T15:46:05Z",
+   "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
+  },
+  {
+   "key": "eecaf4cfc8",
+   "eventId": "eecaf4cfc8",
+   "title": "Trump Blames US Political Divisions For Stalling Iran Deal",
+   "theatre": "iran",
+   "tag": "Markets",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Kurdistan24"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Trump",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T15:45:51Z",
+   "updated": "2026-12-29T15:45:51Z",
+   "url": "https://www.kurdistan24.net/en/story/963727/trump-blames-us-political-divisions-for-stalling-iran-deal"
   },
   {
    "key": "77052879c6",
@@ -330,39 +471,6 @@
    "first": "2026-12-29T14:48:16Z",
    "updated": "2026-12-29T14:48:16Z",
    "url": "https://www.aa.com.tr/en/turkiye/turkiye-uk-trade-ties-set-to-hinge-on-updated-free-trade-agreement-in-2027/4174848"
-  },
-  {
-   "key": "72be21b569",
-   "eventId": "72be21b569",
-   "title": "Most Gulf bourses rise despite U.S.-Iran tensions, shipping attacks",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T13:51:12Z",
-   "updated": "2026-12-29T14:41:00Z",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOT01qeG9iNlFyc3ItRlUxYnltVzU5OWExekNjS2Y1aEhQaTBVTE5pVk5rQ04wa0R2Q3NPVm8tMnhqTWp0aVprWE5EZnpUVWNJeHdubTRfTFI5NnZuZlBhMXVmekRQbWhxNWFzZzNicHB1MGxmb2VENll0M3BFQzhzUldrQ3JicGtwcEhoa1VrQ0h2UFhTVkE3Q2VaM3ZROFczcTZwSw?oc=5"
   },
   {
    "key": "9e08e454af",
@@ -903,106 +1011,6 @@
    "first": "2026-12-29T10:51:28Z",
    "updated": "2026-12-29T10:51:28Z",
    "url": "https://yemenonline.info/special-reports/15071"
-  },
-  {
-   "key": "6ff35fd7bd",
-   "eventId": "6ff35fd7bd",
-   "title": "260 Houthis dead in Taiz while Hormuz drone strike kills sailor | Daily Sabah",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Daily Sabah"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T09:46:00Z",
-   "updated": "2026-12-29T09:46:00Z",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNkllSzFZdTBZcVlGNVQxUmIzN3JlUGVCdUdDVjZuMHZZVEpqTlRlUUhCcGRHaC11TTlFOUF0NWZWa1owTVE1RFBDTjB3dy1EOUtvSlVPemdhQ1hLczNlRzBkZzVCaTluYWtWWEV2T0ZaWklyRV9zZVExbUxzTUpvV09VNVM4ZThtNUN6UUtzZmtDMDYyVkQzY1A3V0tJZHN1eUFaYk9CN0vSAa4BQVVfeXFMUDA2eHQ4NlBsMDZaeXhXSk1xNVBrQ01OcFp4OWNpaXpkdUtBUFVydkxjNW4xN0JvX09SeVhQckNKc0xrY29od0JYMzF4TGIzSi1aZllfRlJWZ0pZcTJQSTJPZjJNd2gtdmdhNkVEOVJqcHAtNWFId2hJQmxQbDhxWkJVRko2QzhqVWxpLWlLWld6VTZac2dsUDZLTVQ4cGNqZ0lmanZ6YnA4SlEzRTdn?oc=5"
-  },
-  {
-   "key": "6d003888be",
-   "eventId": "6d003888be",
-   "title": "Escalating bombing in Gaza causes civilian casualties and damages UN facilities: UN",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Peninsula"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "UN",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T07:36:09Z",
-   "updated": "2026-12-29T07:36:09Z",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORi1pOWxuenptMjBvR2UzS3hucFNPNF9jbEx4cXZjeE9qUHFfbXA1ZUE1WlF2R3F4TWZhbDlwYkFCODItdFM2dlZDR0FJOVdIZzIzWkFuWW9vYnQtQWpkWmtmNEJMWkVzSmdMWU1GN1pieWtxSGhBOWdMZnpRcE1teG95bHVMNTZQQ3QzbThiQlRhT2NIQ251RjFjNGJSU0tyamNhaGNuWElJWEVhQVlUaFg4VDd1YWx5S2VsbXdXUUJsZWFuR3ltZ0duUQ?oc=5"
-  },
-  {
-   "key": "d06b94d951",
-   "eventId": "9de2225e01",
-   "title": "After US strikes Cuba, Iran says Trump a threat to global peace",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T05:45:00Z",
-   "updated": "2026-12-29T07:25:55Z",
-   "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
   }
  ]
 }
