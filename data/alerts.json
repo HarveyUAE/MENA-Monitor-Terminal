@@ -1,6 +1,71 @@
 {
- "generated": "2026-12-29T14:46:09Z",
+ "generated": "2026-12-29T15:01:21Z",
  "alerts": [
+  {
+   "key": "43376cfdcc",
+   "eventId": "43376cfdcc",
+   "title": "Kuwait: Eight arrested for allegedly holding 18 domestic workers captive in basement",
+   "theatre": "gulf",
+   "tag": "Other",
+   "countries": [
+    "AE",
+    "KW"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T14:59:19Z",
+   "updated": "2026-12-29T14:59:19Z",
+   "url": "https://gulfnews.com/world/gulf/kuwait/kuwait-eight-arrested-for-allegedly-holding-18-domestic-workers-captive-in-basement-1.500799737"
+  },
+  {
+   "key": "a02edf68f6",
+   "eventId": "a02edf68f6",
+   "title": "Türkiye-UK trade ties set to hinge on updated Free Trade Agreement in 2027",
+   "theatre": "turkey",
+   "tag": "Markets",
+   "countries": [
+    "GB",
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T14:48:16Z",
+   "updated": "2026-12-29T14:48:16Z",
+   "url": "https://www.aa.com.tr/en/turkiye/turkiye-uk-trade-ties-set-to-hinge-on-updated-free-trade-agreement-in-2027/4174848"
+  },
   {
    "key": "72be21b569",
    "eventId": "72be21b569",
@@ -642,7 +707,7 @@
      "Shafaq News",
      "IraqiNews"
     ],
-    "outlets": 4,
+    "outlets": 3,
     "origins": 0,
     "independentCount": 2,
     "provenance": true,
@@ -655,38 +720,6 @@
    "first": "2026-12-29T12:14:45Z",
    "updated": "2026-12-29T13:18:21Z",
    "url": "https://shafaq.com/en/Security/Projectile-explodes-near-tanker-off-Iraq-s-Faw"
-  },
-  {
-   "key": "4e6d505ebc",
-   "eventId": "4e6d505ebc",
-   "title": "Gaza border Kibbutz rejects turning freed hostage's home into Oct. 7 memorial",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T13:06:00Z",
-   "updated": "2026-12-29T13:06:00Z",
-   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQc29lT2dsOUpoeV9TSnBNMXJHRHRuNlFaZ0x4NGRhUjJTNzltRmFYc2huNFp2QXhEYnNxaFZYbjd1aEpuY0U1QU1xd3ExUkVveDFmRVZtY1FKcUJPUzg1VllFVWJmeXBtVFBTT1B5dzJLY3VNOFJyTklWaEtMYmo0NTNvcEVOem5ISHVHS0dGazFjRnJ5a2VHUzhZWXc0bmc4QkxVQVRhdnV0TDgxYVhPS0VNazh3WVVhWFhXcTV4b0w5QjJzVFQxc1FXOENtdHVHQXhlM2tlM0pHSGJCTTZkT2dSOVlXdkZVSEoxMzctcnBJaXlpZHZIOTJfRTJsa0NGWWw0WFR5dWtMUjNzQmxzRw?oc=5"
   },
   {
    "key": "0cdae2f35b",
@@ -746,77 +779,12 @@
     "contestChecked": true,
     "label": "Unverified claim · State media only"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T13:00:36Z",
    "updated": "2026-12-29T13:00:36Z",
    "url": "https://www.aa.com.tr/en/middle-east/israel-killed-1-535-palestinians-including-259-children-in-2026-rights-group/4174721"
-  },
-  {
-   "key": "2fdc408437",
-   "eventId": "2fdc408437",
-   "title": "UKMTO #278 · Attack · Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T12:54:56Z",
-   "updated": "2026-12-29T12:54:56Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=a501e298-33e4-483b-870f-a0b8fc8f4503"
-  },
-  {
-   "key": "c9d47149e1",
-   "eventId": "c9d47149e1",
-   "title": "Egypt Warns Attack on Sudan Would Be Treated as Assault on Egypt",
-   "theatre": "nile",
-   "tag": "Conflict",
-   "countries": [
-    "EG",
-    "SD"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Defense Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T12:54:44Z",
-   "updated": "2026-12-29T12:54:44Z",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBsWEFhaDl6TFlrRjBjenlRTlVQOUJ6ajZIczE1RHpLZmd1aTBXZUVhbENrWnlCTGdBSXpDM3R2MkFzTXFNSjZOYk5SSUFKM1MtM3Z2RnowUmxOT2FSOFVKMUxhS2FuTWtiZjdqU2xaX0E?oc=5"
   },
   {
    "key": "f00ce68fbb",
@@ -854,132 +822,180 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5"
   },
   {
-   "key": "8b72160718",
-   "eventId": "8b72160718",
-   "title": "Get The Total Crude Supply For December 2022 In Iran Resource Library Profile",
+   "key": "2597259f18",
+   "eventId": "2597259f18",
+   "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
    "theatre": "iran",
-   "tag": "Energy",
-   "countries": [
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "S&P Global Marketplace"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T12:54:31Z",
-   "updated": "2026-12-29T12:54:31Z",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRjBydWRvbEdVZ015am9oZ2VFWDBqbjVRVzdvYmMzNkF5dVlKQ3RnT1dsdHd1aVcxQWI2cEd0OFZ4MHoyRDhpTndva2tNeVdoT2t2U3h0RFdfS0xyTXZrTS1OVmFfV2Y2WVpGcW5yQ1FwZE4tYVdvUkZWREZ5eGpidmVzOA?oc=5"
-  },
-  {
-   "key": "77052879c6",
-   "eventId": "77052879c6",
-   "title": "Report: Factory Hezbollah says caused Dahieh blasts shut since 2024",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Naharnet"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T12:53:57Z",
-   "updated": "2026-12-29T12:53:57Z",
-   "url": "https://www.naharnet.com/stories/en/324726-report-factory-hezbollah-says-caused-dahieh-blasts-shut-since-2024"
-  },
-  {
-   "key": "13d22950b8",
-   "eventId": "13d22950b8",
-   "title": "Turkish Ballistic Missile That Hunts Moving Targets Enters Service",
-   "theatre": "turkey",
    "tag": "Conflict",
    "countries": [
-    "TR"
+    "LB",
+    "IL",
+    "IR"
    ],
-   "severity": 3,
+   "severity": 5,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
+    "status": "attributed",
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Defense Post"
+     "L'Orient Today",
+     "Naharnet"
     ],
-    "outlets": 1,
+    "outlets": 2,
     "origins": 0,
-    "independentCount": 1,
+    "speaker": "Ghalibaf",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "One eligible newsroom"
+    "label": "Attributed to Ghalibaf, not independently confirmed"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-29T12:51:59Z",
-   "updated": "2026-12-29T12:51:59Z",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE50LTZWOU5ieGM5MnI0SFVkT2pzRjVlMEJNbnhkYkRyVVYxbGlhZU0yc3ZnWEpSSndBTWF6ZVFCS2ZqVEZzTUZ1R3Q3QUZudFMwUC04M3RkQS14SEpCNlQxbmFBZkdqMDBpb2t3NA?oc=5"
+   "first": "2026-12-29T08:56:53Z",
+   "updated": "2026-12-29T12:11:20Z",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
   },
   {
-   "key": "91a65d6af7",
-   "eventId": "91a65d6af7",
-   "title": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.01%",
-   "theatre": "gulf",
-   "tag": "Markets",
+   "key": "7b23e483ac",
+   "eventId": "7e8950c8c0",
+   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
    "countries": [
-    "SA"
+    "SA",
+    "YE"
    ],
-   "severity": 2,
+   "severity": 4,
    "evidence": {
     "status": "reported",
     "newsrooms": 1,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "Investing.com"
+     "Reuters"
     ],
-    "outlets": 1,
-    "origins": 0,
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T22:59:48Z",
+   "updated": "2026-12-29T11:46:28Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
+  },
+  {
+   "key": "81161925da",
+   "eventId": "cffd0ba2a1",
+   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 7,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "Associated Press"
+    ],
+    "outlets": 9,
+    "origins": 1,
+    "speaker": "health ministry",
+    "independentCount": 7,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to health ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
    "label": "",
-   "first": "2026-12-29T12:47:26Z",
-   "updated": "2026-12-29T12:47:26Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQ2xsVk5aQ3dBZDFmZzJENHJBeEdvUlJTb09kTEtlSVVQa29ZVG5uSUNFTHJVYjd6clgxNmNsOHlnV0l0V1FScDFyZTVJRDlJb2VYR2NWQmhQMnZWS0tuNlhXQUZ0SVhWajc5UXI0bEhMRy1TZUpaUkRlZGNkRXZrcXBRY2RiZjdOSTJ2Z1FianZmaVU1LUdpZDgxRFZtdFcyYktZUXUtZG83ZHRoaXJOamc1eVNiUWxrVlBtNFozOHZzR29QZUE?oc=5"
+   "first": "2026-12-28T20:50:00Z",
+   "updated": "2026-12-29T11:41:27Z",
+   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
+  },
+  {
+   "key": "8db3b98d91",
+   "eventId": "8db3b98d91",
+   "title": "Iran Says 3 Oil Tankers Struck Mines in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "QA",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 6,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Doha News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 7,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 6,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T23:51:59Z",
+   "updated": "2026-12-29T11:34:59Z",
+   "url": "https://english.aawsat.com/node/5358062"
+  },
+  {
+   "key": "0a32bf86f0",
+   "eventId": "0a32bf86f0",
+   "title": "Sudan criticises UN Security Council over closed-door border meeting",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "SD",
+    "ET"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Sudan Tribune",
+     "The Defense Post"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T23:27:43Z",
+   "updated": "2026-12-29T11:21:26Z",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1DUnBERWtwM0l6TUJ4c1d5MjJEMVFNLWZiN2RLeUhGMHJmNFNwcjhNREpndl92UUt6V3lkYkpZWW0zcWFJY3EyR2FNQjF5N25T?oc=5"
   }
  ]
 }
