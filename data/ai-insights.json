@@ -1,53 +1,52 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T22:30:45Z",
- "expiresAt": "2026-12-29T01:30:45Z",
+ "generatedAt": "2026-12-29T00:30:40Z",
+ "expiresAt": "2026-12-29T03:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran’s conditions and Syria’s security overture point to separate tracks",
+   "headline": "Syria outreach and Gaza toll shape a strained regional backdrop",
    "what": {
-    "text": "On 28 Dec, Yemen Online said Iran made talks with Washington conditional on sanctions relief and ending the naval blockade; separately, The Times of Israel reported Syria wants to discuss a security accord with Israel.",
+    "text": "On Dec. 28, Al Jazeera reported Gaza’s war death toll at 75,000; separately, The Times of Israel reported Syria was said to have messaged Israel seeking direct security talks.",
     "refs": [
-     3,
-     2
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If both positions hold, diplomacy may split into separate tracks: US-Iran talks hinge on sanctions and the blockade, while Syrian-Israeli security contacts could develop independently.",
+    "text": "If the reported outreach leads to confirmed contact, it could create a separate security channel; Gaza’s reported toll may keep the conflict central to regional diplomacy.",
     "refs": [
      3,
-     2
+     1
     ]
    },
    "watch": {
-    "text": "A public US response to Tehran’s conditions or a stated next step in Syrian-Israeli security talks would test whether either track advances; neither report identifies a scheduled step.",
+    "text": "Look for public confirmation of Syria-Israel contact and any Israeli update on Gaza force levels; The Times of Israel reported a planned Gaza force reduction for 2027.",
     "refs": [
      3,
-     2
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz tanker attack puts shipping continuity in focus",
+   "headline": "Separate tanker strikes put Hormuz transit under scrutiny",
    "what": {
-    "text": "On 28 Dec, UKMTO issued an attack notice for the Strait of Hormuz; Middle East Eye reported UKMTO said an unknown projectile hit a tanker in Hormuz.",
+    "text": "On Dec. 28, The Jerusalem Post said UKMTO reported a tanker struck by a projectile near Oman; it separately reported a second tanker strike in a distinct incident.",
     "refs": [
-     1,
      0
     ]
    },
    "why": {
-    "text": "If attacks continue on this route, tanker transits and energy cargo movements could face disruption; the reports do not establish a broader interruption.",
+    "text": "If further UKMTO notices or operator advisories point to repeated disruption, tanker transit friction could affect energy shipping and trade through Hormuz.",
     "refs": [
-     1,
-     0
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "A subsequent UKMTO incident notice or update on the tanker would test whether the incident remains isolated; these reports identify no follow-up.",
+    "text": "Further UKMTO attack notices or any published transit guidance would test whether the strikes remain isolated.",
     "refs": [
-     1,
+     2,
      0
     ]
    }
@@ -55,10 +54,16 @@
  },
  "sources": [
   {
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-hit-unknown-projectile-hormuz-ukmto",
-   "title": "Tanker hit by 'unknown projectile' in Hormuz: UKMTO",
-   "publisher": "Middle East Eye",
-   "publishedAt": "2026-12-28T21:55:56Z"
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919633",
+   "title": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-28T22:39:35Z"
+  },
+  {
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
+   "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-28T21:59:32Z"
   },
   {
    "url": "https://www.ukmto.org/recent-incidents?incident=a0f6ff1e-df22-45fb-9abb-7b0a8fab5f91",
@@ -67,16 +72,16 @@
    "publishedAt": "2026-12-28T21:43:01Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOOGtxQ1VPV3h5VkZQSXJxZGw1dUhHXzNuSmxVeEhlYnVBTE0wVHZ5M3UwQzdLaDBhUUdHSHE4XzZLT2tVOTgtU28tQjFjWFFlNUFBTzBxeWJXb0g1QmpWUEJCMF9iSVdscTZubjd4QXRzZThORi13N3NkZWU0REpfel8tVWJXbEZDQ2Q4ZFZxN0g3dEN1UGFmbk1nMTFPMVBUeFRKV3BfNFBaQ2pHTzdQV0pGMkhJWDVwbHFvNTVva05xMWdtVklvY1hCaWhfQU4wRGRDYlBTVGZiVnY2X2l3?oc=5",
-   "title": "Syria says it understands Israel's 'security needs' after Oct. 7, wants to discuss security accord -- report",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWEVMSWRHUXJqd0dTbWdSZ1JKcnUtUWdMNV8xSU1YVzI0SXoxR21CSHVxVVd4NnpnWGxOSkpxVjBXNk8tR2FKaHVTUm5VWHZsdjBLbUczRlB2dV9JM1U2QkJaaDhoRnlVT0FZM0ZpRlRTUXpaMXNpS3hCN3lldWdkcXVhY2dZdnIzYzZzSUtPYTBFOThmOHBQVVYxTnZLUdIBowFBVV95cUxQWnFNWDB0Y0FTTVNwaklpYjlPaVZvclVVc1JuU3dTU29DUzh4MzJCUGlQQ1VVM2NoYzh3bVFaMDN4LUNYaGVRUTZMWUxKNE1ibDZYOE1oODBpeTVMOHNIdWxsM2NrMUpMaXo4VU40dnZQMHJ6aEpjOHdSZTBqTEx6SWdDaGhvTHdqaHhhZFAzQ05qZDRxRnZpcWtseDJUM1c2NndB?oc=5",
+   "title": "Syria said to message Israel, seeking direct talks on security deal",
    "publisher": "The Times of Israel (via Google News)",
-   "publishedAt": "2026-12-28T20:50:12Z"
+   "publishedAt": "2026-12-28T21:43:00Z"
   },
   {
-   "url": "https://yemenonline.info/middle-east/15062",
-   "title": "Iran Conditions Talks with Washington on Lifting Sanctions and Naval Blockade",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-28T18:54:02Z"
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS05FcmNwRFk1Q1NaTjZTTTJKVmZvRzlXQzMxcFBPZUlCV2RtQ2lJd1JZWGRUVFp4cndHNUlqUnptRUhpYi1xT2Frb1ZDNWdDOFR5QzZmS0NWNWQ4WUJuSXNYOFo0blNDbWVzZ180YndQUXZfTHpYUVN6bEYyNmYwNzZvOE4yTDI5X1R2ajdQalRSclV5VEhUS3NXMExLN3I2aXRiVUFlSnU3cHFsZGU0bEwySdIBuAFBVV95cUxNeWFWRDJ4a25LbV9Hd24xYUFGVFQydlBJM0VJR21yR1V5V2JsS0hDTUpGWW96bnl0ejM3RGphYzBlbmY0eXpkWnN3R0dDZnR3NFRMdjVwMTI4Q0JaakgxM2N2Y0dYejRYaHRac3Fad1dBdFI0bzB4b0lxTTk0dDhFWjZvRWR2ZXotUngtVnVqaUI5TjlBUlpXSUxvaU1femlfQ1F4MDMwYV9UVUZCSHR3ZE5XN0I5eF9R?oc=5",
+   "title": "IDF to reduce forces in Gaza in 2027, easing burden on reservists, boosting training",
+   "publisher": "The Times of Israel (via Google News)",
+   "publishedAt": "2026-12-28T21:09:16Z"
   }
  ]
 }
