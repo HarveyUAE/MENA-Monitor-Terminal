@@ -6110,4 +6110,4 @@ html.term #mainc#mainc#mainc#mainc#mainc :is(#mkIss, #freightRates) .num { text-
   #mkIss tbody th { grid-area: 1 / 1; } #mkIss td:nth-child(4) { grid-area: 1 / 2; } #mkIss td:nth-child(3) { grid-area: 2 / 1; } #mkIss td:nth-child(1) { grid-area: 2 / 2; text-align: end; } #mkIss td:nth-child(5) { grid-area: 3 / 1; } #mkIss td:nth-child(8) { grid-area: 3 / 2; text-align: end; }
   #mkCredit th:nth-child(n) { inline-size: auto; } #mkCredit :is(th, td):nth-child(2) { display: none; }
 }
-@media (max-width: 375px) { html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th:first-child { inline-size: 32%; } html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th.mkt-now { inline-size: 29%; } }
+@media (max-width: 375px) { html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th:first-child { inline-size: 32%; } html.term #mainc#mainc#mainc#mainc#mainc .mkt thead th.mkt-now { inline-size: 27%; } html.term #mainc#mainc#mainc#mainc#mainc .mkt td:is(.mkt-now, .mkt-move, .mkt-p7, .mkt-p30), html.term #mainc#mainc#mainc#mainc#mainc .mkt td:is(.mkt-now, .mkt-move, .mkt-p7, .mkt-p30) :is(b, span, strong) { font-size: var(--fs-sm); } }
