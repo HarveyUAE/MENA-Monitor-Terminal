@@ -2,114 +2,34 @@
  "shots": [
   {
    "hash": "exposure",
-   "w": 1440,
-   "h": 900,
-   "name": "ex-1440"
-  },
-  {
-   "hash": "scorecards",
-   "w": 1440,
-   "h": 900,
-   "name": "sc-1440"
-  },
-  {
-   "hash": "exposure",
-   "w": 1024,
-   "h": 800,
-   "name": "ex-1024"
-  },
-  {
-   "hash": "scorecards",
-   "w": 1024,
-   "h": 800,
-   "name": "sc-1024"
-  },
-  {
-   "hash": "exposure",
-   "w": 640,
-   "h": 900,
-   "name": "ex-640"
-  },
-  {
-   "hash": "scorecards",
-   "w": 640,
-   "h": 900,
-   "name": "sc-640"
-  },
-  {
-   "hash": "exposure",
    "w": 390,
    "h": 844,
-   "name": "ex-390"
+   "name": "exposure-390"
+  },
+  {
+   "hash": "exposure",
+   "w": 700,
+   "h": 900,
+   "name": "exposure-700"
   },
   {
    "hash": "scorecards",
    "w": 390,
    "h": 844,
-   "name": "sc-390"
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "js": "for(const i of ['OM','hormuz'])document.querySelector(`[data-open=${i}]`)?.click()",
-   "name": "ex-open-1440"
-  },
-  {
-   "hash": "exposure",
-   "w": 390,
-   "js": "for(const i of ['OM','hormuz'])document.querySelector(`[data-open=${i}]`)?.click()",
-   "name": "ex-open-390"
+   "name": "scorecards-390"
   },
   {
    "hash": "scorecards",
-   "w": 1440,
-   "js": "document.querySelectorAll('[data-view=scorecards] details').forEach(d=>d.open=true)",
-   "name": "sc-open-1440"
-  },
-  {
-   "hash": "markets/indices",
-   "w": 1440,
+   "w": 700,
    "h": 900,
-   "name": "mk-indices"
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1440,
-   "h": 900,
-   "name": "mk-commodities"
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 1440,
-   "h": 900,
-   "name": "mk-calendar"
-  },
-  {
-   "hash": "markets/breakevens",
-   "w": 1440,
-   "h": 900,
-   "name": "mk-breakevens"
-  },
-  {
-   "hash": "markets/chokepoints",
-   "w": 1440,
-   "h": 900,
-   "name": "mk-chokepoints"
+   "name": "scorecards-700"
   }
  ],
  "smokes": [
   "transmission_smoke",
-  "country_integrity_smoke",
-  "exposure_smoke",
-  "risk_smoke",
-  "risk_semantics_smoke",
-  "countries_smoke",
-  "failed_data_smoke",
-  "travel_advice_smoke",
-  "explanations_smoke",
   "phone_folds_smoke",
-  "design_system_smoke"
+  "explanations_smoke"
  ],
  "ref": "claude/exposure-scores",
- "id": "1798541880"
+ "id": "1798542030"
 }
