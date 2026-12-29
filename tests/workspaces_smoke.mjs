@@ -32,7 +32,7 @@ try {
     // One index a market here; Kuwait's second index stays in Indices.
     assert.equal(await page.locator('#mkIdx [data-equity-chart=kw_all]').count(),0);
     assert.equal(await page.isVisible('#eventCalendar'),false);
-    for(const [target,id] of [['indices','marketIndices'],['commodities','marketCommodities'],['calendar','eventCalendar'],['breakevens','mkBreakevenCard'],['chokepoints','chokepointDetails']]){
+    for(const [target,id] of [['indices','marketIndices'],['commodities','marketCommodities'],['calendar','eventCalendar'],['breakevens','mkBreakevenCard'],['chokepoints','straitStatus']]){
       if(width<=760)await page.selectOption('#marketPicker','#markets/'+target);
       else await page.locator('#marketNav a[href="#markets/'+target+'"]').click();
       await page.waitForURL('**/#markets/'+target);
