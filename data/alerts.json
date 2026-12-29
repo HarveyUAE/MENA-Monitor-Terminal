@@ -1,10 +1,75 @@
 {
- "generated": "2026-12-29T06:46:04Z",
+ "generated": "2026-12-29T07:01:08Z",
  "alerts": [
   {
-   "key": "e63b999d9c",
-   "eventId": "e63b999d9c",
-   "title": "Qatar's LNG carrier hit by multiple unidentified objects in Strait of Hormuz",
+   "key": "7d4d8cf80f",
+   "eventId": "7d4d8cf80f",
+   "title": "UN’S Guterres concerned about escalation of fighting in Sudan’s Gedaref",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "SD"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Radio Tamazuj"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T06:53:48Z",
+   "updated": "2026-12-29T06:53:48Z",
+   "url": "https://www.radiotamazuj.org/en/news/article/uns-guterres-concerned-about-escalation-of-fighting-in-sudans-gedaref"
+  },
+  {
+   "key": "4578d0e199",
+   "eventId": "4578d0e199",
+   "title": "Iran war latest: Drone attack kills Indian sailor on Antigua and Barbuda-flagged ship",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IN",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The National"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T06:49:24Z",
+   "updated": "2026-12-29T06:49:24Z",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/29/live-indian-sailor-killed-ship-iran-war/"
+  },
+  {
+   "key": "00203270de",
+   "eventId": "00203270de",
+   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
@@ -12,27 +77,27 @@
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
+    "status": "confirmed",
+    "newsrooms": 3,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "The Peninsula",
-     "Al Jazeera English"
+     "Al Jazeera English",
+     "Arab News"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 0,
-    "independentCount": 2,
+    "independentCount": 3,
     "provenance": true,
     "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
+    "label": "Corroborated by 3 newsrooms"
    },
    "phase": "developing",
    "reason": "severity",
    "label": "Shipping and energy",
-   "first": "2026-12-29T05:56:35Z",
-   "updated": "2026-12-29T06:38:17Z",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRnFmbnZKMnFmbWFzcEhVZkxQNEVlMElOM0VBRGdKd3BVd2NPUThtbzUxc1NiUVE5aUpJV29Rc29jRTdNLUhlSHhmanlMSGJfd0tiNk0xeHNhS05kVDdmd0UtRE9WcW90RG8zS0RFbzRpaVpmQ0FWZXVmOFVNcE9vai1SdDAxbk4yaWVQQ1VLcnhOel9ZUVl4WGtXcVFjM3owbG9SSjh3OEdqVVpDQjRlamVGZjlXWlVnQTNiWWdtNm1JQQ?oc=5"
+   "first": "2026-12-29T05:43:22Z",
+   "updated": "2026-12-29T06:37:58Z",
+   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
   },
   {
    "key": "1d586ad4e2",
@@ -230,38 +295,6 @@
    "first": "2026-12-28T15:40:51Z",
    "updated": "2026-12-29T05:45:00Z",
    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZUNPS19YeDJlOWRPWXA1TmZjcE1LVzBNd25xTi1HSG90blB0U0xtMzQ2OTIzMzQzYk5oeEJoSWttUFNZSmFCTTg5OHVRWEVDQjZJSG1tNXBTQ1Bqd2I4UFZZUUwtVUpqODBzVHBxMGQxY2wwVEVnQzVhcGtHZUF5OXVXVlR2eFBxTUhScjY2ZE92X0ZGV1VvV0s5aXZYWVFUYmp0MWZVWmNYOXNMY0trd1h1bnhadHpOY2g1YXA5S3BrRG50TVl6eFAzVVlZYW9Cc01INg?oc=5"
-  },
-  {
-   "key": "298a2242b7",
-   "eventId": "298a2242b7",
-   "title": "Qatari Gas Transport company confirms tanker hit in Strait of Hormuz Monday",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T05:43:22Z",
-   "updated": "2026-12-29T05:43:22Z",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQT3MyOHVvd0h2aHdkd045U19ielRZRXZ5eU9NWU50RUU5R0xjVHV3cjFEeExtTEprSmZfbGZFWTd3MC1fR3dBQ2Q3RTVLQUIyS2pNdjBtblFnWVA4YmdHTnpyWUgtNmRHdnJqd1U5akpBbC1TOEtwZGpPREc1ZldobW1rLVE0akRqdXVvcVc2ZGoya0l2LWVodUFSZTZ4cDBaYnZnX0Q1YlhjM3J0RzBmalIzSndoMEpwODBwMA?oc=5"
   },
   {
    "key": "ddaac324f1",
@@ -969,42 +1002,6 @@
    "first": "2026-12-25T15:02:24Z",
    "updated": "2026-12-25T15:02:24Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=6d457f0b-fc9c-42bd-a350-aaab1592e709"
-  },
-  {
-   "key": "066766440b",
-   "eventId": "2f1be64f6a",
-   "title": "UKMTO #267 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "amendment": {
-     "sourceId": "7c2938f9b732db9fa8752f759c0a37d812f2c0a8d1a1b851fbcf029c7449babd",
-     "label": "UKMTO update 001"
-    },
-    "label": "Corrected notice · UKMTO update 001"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-24T09:56:38Z",
-   "updated": "2026-12-24T09:56:38Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=9ab667fe-666c-46f7-9c98-b8874197cabd"
   }
  ]
 }
