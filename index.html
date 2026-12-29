@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=5770f1ce">
+<link rel="stylesheet" href="site.css?v=58b365e0">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -971,8 +971,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="situation.js?v=626f0d01" as="script">
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e54033d4" as="script">
-<link rel="preload" href="today-hub.js?v=acd801cd" as="script">
-<link rel="preload" href="page-answers.js?v=66c49a4e" as="script">
+<link rel="preload" href="today-hub.js?v=1768b369" as="script">
+<link rel="preload" href="page-answers.js?v=3bee5599" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
@@ -1035,8 +1035,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="situation.js?v=626f0d01"></script>
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e54033d4"></script>
-<script src="today-hub.js?v=acd801cd"></script>
-<script src="page-answers.js?v=66c49a4e"></script>
+<script src="today-hub.js?v=1768b369"></script>
+<script src="page-answers.js?v=3bee5599"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
@@ -2533,14 +2533,14 @@ function drawMarkets(){
   ].filter(Boolean).join(" · ");
   /* What the desk wrote, less its own shorthand: a gap is a dash and a source is its publisher's name. */
   const cell=v=>{const s=String(v??"").replace(/\s*\(stale\)/gi,"").trim();return !s||/^(—|-|n\/?a\b.*)$/i.test(s)?'<span class="mute">–</span>':esc(s)};
-  const press=(url,source,title)=>{const name=String(source||"Source").split(/[;,(/]||\s+via\s|\s+\d/)[0].trim().replace(/\s+(headlines?|analysis|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*)$/i,"").trim()||"Source";
+  const press=(url,source,title)=>{const name=String(source||"Source").split(/[;,(/]|\s+via\s|\s+\d/)[0].trim().replace(/\s+(headlines?|analysis|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*)$/i,"").trim()||"Source";
     return safeUrl(url)?`<button class="fn fn-link" data-url="${esc(url)}" data-title="${esc(title)}" title="${esc(source||"")}">${esc(name)}</button>`:esc(name)};
   $("mkCreditTitle").textContent=Cr.some(c=>c.cds)?"Credit ratings and default swaps":"Credit ratings";
   $("mkCreditNote").textContent="The last action found for each"+(credit.withheld?`; ${credit.withheld} readings left out as too old or without a level`:"");
   const terms=S.map(d=>[d.pricing,d.tenor,d.type].join(" ")).join(" "),key=[[/\bIPTs?\b/,"IPT is initial price thoughts"],[/\bIPGs?\b/,"IPG is initial price guidance"],[/\bJLMs?\b/,"JLM is a bank arranging the sale"],[/\bPerp/i,"Perp is a bond with no end date"],[/NC\d/,"NC is the number of years before the issuer can repay early"],[/\bAT1\b/,"AT1 is bank debt that absorbs losses first"],[/\bUST|\bT\+/,"UST or T is the US Treasury yield"]].filter(([re])=>re.test(terms)).map(([,words])=>words);
   $("mkIssKey").textContent=key.length?key.join("; ")+".":"";$("mkIssKey").hidden=!key.length;
   $("mkIss").innerHTML=S.length?`<thead><tr><th scope="col">Date</th><th scope="col">Issuer</th><th scope="col">Type</th><th scope="col" class="num">Size, millions</th><th scope="col">Pricing</th><th scope="col">Tenor</th><th scope="col">Cover</th><th scope="col">Source</th></tr></thead><tbody>${[...S].sort((a,b)=>String(b.date).localeCompare(a.date)).map(d=>`<tr><td class="an-nw">${esc(calendarShort(d.date+"T08:00:00Z"))}</td><th scope="row">${esc(d.issuer)} <small>${esc(CNAME[d.country]||d.country||"")}</small></th><td>${cell(String(d.type||"").replace(/^GRE$/i,"state-owned company").replace(/^./,c=>c.toUpperCase()))}</td><td class="num an-nw">${d.size==null?(d.conflict?"Conflicting":"Unknown"):num(d.size)} ${esc(d.currency)}</td><td>${cell(d.pricing)}</td><td class="mk-wide">${cell(d.tenor)}</td><td class="mk-wide">${cell(d.cover)}</td><td>${press(d.url,d.source,d.issuer)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No new bonds or sukuk on record.</td></tr></tbody>`;
-  $("mkCredit").innerHTML=Cr.length?`<thead><tr><th scope="col">Who is rated</th><th scope="col">Rating</th><th scope="col">Date</th><th scope="col">Source</th></tr></thead><tbody>${Cr.map(c=>({c,...creditRow(c)})).map(({c,who,value,older})=>`<tr><th scope="row">${esc(who.startsWith("Abu Dhabi")?who:CNAME[c.country]||c.country)}${who&&!who.startsWith("Abu Dhabi")?` <small>${esc(who)}</small>`:""}</th><td>${esc(value)}</td><td>${esc(creditDate(c))}${older?' <small>older</small>':""}</td><td>${press(c.url,c.source,(CNAME[c.country]||c.country)+" "+c.metric)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent rating or credit default swap reading.</td></tr></tbody>`;
+  $("mkCredit").innerHTML=Cr.length?`<thead><tr><th scope="col">Who is rated</th><th scope="col">Rating</th><th scope="col">Date</th><th scope="col">Source</th></tr></thead><tbody>${Cr.map(c=>({c,...creditRow(c)})).map(({c,who,value,older})=>`<tr><th scope="row">${esc(who.startsWith("Abu Dhabi")?who:CNAME[c.country]||c.country)}${who&&!who.startsWith("Abu Dhabi")?` <small>${esc(who)}</small>`:""}</th><td>${esc(value)}</td><td>${esc(creditDate(c))}${older?' <small class="mk-older">older</small>':""}</td><td>${press(c.url,c.source,(CNAME[c.country]||c.country)+" "+c.metric)}</td></tr>`).join("")}</tbody>`:`<tbody><tr><td class="empty">No recent rating or credit default swap reading.</td></tr></tbody>`;
   $("mkAgg").innerHTML=A.length?A.map(a=>{const [,who,text]=/^([^:]{3,60}):\s*([\s\S]+)$/.exec(a.t)||[,"",a.t],name=who.replace(/\s*\(via ([^,)]+),\s*([^)]+)\)/," <small>$2, via $1</small>");
     return `<li><b>${who?name.split(" <small>").map((part,i)=>i?"<small>"+esc(part.replace("</small>",""))+"</small>":esc(part)).join(" "):"Regional total"}</b><span>${esc(window.MenaAnswers.finance(text))}${safeUrl(a.url)?` <button class="fn" data-url="${esc(a.url)}" data-title="${esc(who||"Regional total")}">Source ↗</button>`:""}</span></li>`}).join(""):`<li class="empty">No regional totals on record.</li>`;
 }

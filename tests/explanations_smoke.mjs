@@ -93,7 +93,9 @@ async function run(width) {
   L("research separates our work from other publishers");
 
   await open("#markets/indices", "#mkIdx [data-equity-chart]");
-  assert.match(await page.locator("#indexBasis").innerText(), /27 Feb 2026[\s\S]*YTD/);
+  const basis = await page.locator("#indexBasis").innerText(), heads = await page.locator("#mkIdx thead th:visible").allInnerTexts();
+  assert.match(basis, /27 Feb 2026/);
+  for (const period of ["1D", "1W", "1M", "YTD", "1Y"]) assert.equal(new RegExp(`\\b${period}\\b`).test(basis), heads.includes(period), period + " is explained when it is shown, and only then");
   assert.match(await page.locator("#marketTitle").innerText(), /since the war began/);
   L("the note under the index table explains every period it shows");
 
