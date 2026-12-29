@@ -1,82 +1,88 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T04:30:56Z",
- "expiresAt": "2026-12-29T07:30:56Z",
+ "generatedAt": "2026-12-29T06:30:42Z",
+ "expiresAt": "2026-12-29T09:30:42Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Proxy disarmament pressure and Sudan border tensions test regional diplomacy",
+   "headline": "Lebanon’s flight fallback puts regional coordination to a practical test",
    "what": {
-    "text": "On 29 December, The National reported a push to disarm Iran’s proxies; separately, Al Jazeera reported thousands fleeing fighting on the Sudan-Ethiopia border as tensions rise.",
+    "text": "Asharq Al-Awsat reported Saudi talks with Syrian and Turkish counterparts on regional developments; Kurdistan24 said Syria and Lebanon agreed to use Damascus airport if Beirut flights are disrupted.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    },
    "why": {
-    "text": "If both pressures persist, regional governments could face added security-coordination demands and less room for mediation across separate crises.",
+    "text": "If Beirut flights are disrupted, the Damascus fallback could preserve some connectivity; Saudi contacts with Syria and Turkey may offer a channel for regional coordination, though no link is reported.",
     "refs": [
-     0,
-     2
+     2,
+     3
     ]
    },
    "watch": {
-    "text": "A further displacement count or official Sudan-Ethiopia border statement, and any concrete proxy-disarmament decision, would test whether these pressures are deepening.",
+    "text": "A Lebanese or Syrian notice of an actual diversion to Damascus would test whether the fallback is operational; The National reported flights could be diverted if needed.",
     "refs": [
-     2,
-     0
+     3,
+     4
     ]
    }
   },
   "markets": {
-   "headline": "Iranian oil tankers reported stranded off Iran",
+   "headline": "Hormuz shipping reports revive exposure for energy cargoes",
    "what": {
-    "text": "Gulf News reported 53 Iranian oil tankers stranded off Iran; Iran International cited UANI saying at least 53 tankers carrying Iranian oil remain off the coast.",
+    "text": "The Peninsula reported a Qatar LNG carrier was hit by unidentified objects in Hormuz; Khaleej Times said tanker attacks revived supply concerns and oil prices rose.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If the tankers remain unable to move, Iranian crude exports could face continued constraints and shipping risks could persist; the reports do not establish how long the situation will last.",
+    "text": "If further incidents disrupt transit, LNG and oil cargoes could face higher shipping and insurance costs; the reports do not establish a sustained disruption.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "A new tanker count or shipping notice would test whether the reported backlog is persisting or easing.",
+    "text": "Follow-up reports on the carrier’s condition and any further Hormuz shipping incidents would test whether the risk is extending beyond the reported strike.",
     "refs": [
-     1,
-     3
+     0,
+     1
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/29/fight-to-disarm-irans-proxies-nears-climax-across-middle-east/",
-   "title": "Iran's proxies face year of reckoning as disarmament push gathers pace",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRnFmbnZKMnFmbWFzcEhVZkxQNEVlMElOM0VBRGdKd3BVd2NPUThtbzUxc1NiUVE5aUpJV29Rc29jRTdNLUhlSHhmanlMSGJfd0tiNk0xeHNhS05kVDdmd0UtRE9WcW90RG8zS0RFbzRpaVpmQ0FWZXVmOFVNcE9vai1SdDAxbk4yaWVQQ1VLcnhOel9ZUVl4WGtXcVFjM3owbG9SSjh3OEdqVVpDQjRlamVGZjlXWlVnQTNiWWdtNm1JQQ?oc=5",
+   "title": "Qatar's LNG carrier hit by multiple unidentified objects in Strait of Hormuz",
+   "publisher": "The Peninsula (via Google News)",
+   "publishedAt": "2026-12-29T06:12:41Z"
+  },
+  {
+   "url": "https://www.khaleejtimes.com/business/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern",
+   "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
+   "publisher": "Khaleej Times",
+   "publishedAt": "2026-12-29T06:05:23Z"
+  },
+  {
+   "url": "https://english.aawsat.com/node/5357968",
+   "title": "Saudi FM Discusses Regional Developments with Syrian, Turkish Counterparts",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-29T05:53:18Z"
+  },
+  {
+   "url": "https://www.kurdistan24.net/en/story/963555/syria-and-lebanon-agree-to-use-damascus-airport-if-beirut-flights-are-disrupted",
+   "title": "Syria and Lebanon Agree to Use Damascus Airport if Beirut Flights Are Disrupted",
+   "publisher": "Kurdistan24",
+   "publishedAt": "2026-12-29T05:43:24Z"
+  },
+  {
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/29/damascus-airport-could-be-used-for-mea-flights-if-needed-officials-say/",
+   "title": "Lebanese flights could be diverted to Damascus airport if needed, officials say",
    "publisher": "The National",
-   "publishedAt": "2026-12-29T04:00:00Z"
-  },
-  {
-   "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947",
-   "title": "53 Iranian oil tankers stranded off coast as US blockade squeezes Tehran: report",
-   "publisher": "Gulf News",
-   "publishedAt": "2026-12-29T02:29:38Z"
-  },
-  {
-   "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
-   "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise",
-   "publisher": "Al Jazeera English",
-   "publishedAt": "2026-12-29T02:11:39Z"
-  },
-  {
-   "url": "https://www.iranintl.com/en/202612298442",
-   "title": "At least 53 tankers carrying Iranian oil remain off Iran’s coast, UANI says",
-   "publisher": "Iran International",
-   "publishedAt": "2026-12-29T01:41:29Z"
+   "publishedAt": "2026-12-29T05:32:22Z"
   }
  ]
 }
