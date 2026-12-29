@@ -1,78 +1,68 @@
 {
  "shots": [
   {
-   "hash": "exposure",
-   "w": 1440,
-   "noshot": true,
-   "name": "A-details",
-   "js": "(async()=>{const m=document.getElementById('exposureMount');const o=id=>m.querySelector(`tr[data-more=\"${id}\"] details`);o('KW').open=true;o('QA').open=true;[...o('KW').querySelectorAll('details')].find(d=>/^Drivers/.test(d.querySelector('summary').textContent)).open=true;const state=()=>[...m.querySelectorAll('details[open]')].map(d=>(d.closest('tr')?.dataset.more||'-')+': '+d.querySelector('summary').textContent.slice(0,60));const before=state();document.dispatchEvent(new Event('mena:desk-updated'));await new Promise(r=>setTimeout(r,1500));const same=state();const orig=window.menaSiteJson;window.menaSiteJson=(p,x)=>p==='data/feed.json'?orig(p,x).then(f=>{const e=f.events.find(e=>(e.countries||[]).includes('IR')&&e.digestEligible!==false);return {...f,events:[{...e,countries:['KW'],newFactAt:new Date(Date.now()-6e4).toISOString()},...f.events]}}):orig(p,x);document.dispatchEvent(new Event('mena:desk-updated'));await new Promise(r=>setTimeout(r,1500));return {before,same,afterOneNewKuwaitStory:state()}})()"
+   "hash": "scorecards",
+   "w": 390,
+   "full": false,
+   "js": "document.querySelector('.heatwrap').scrollIntoView({block:'start'});window.scrollBy(0,-60)",
+   "name": "sc-390-scroll"
   },
   {
    "hash": "exposure",
-   "w": 1440,
-   "noshot": true,
-   "name": "B-failed-files",
-   "js": "(async()=>{const orig=window.menaSiteJson;const row=id=>[...document.querySelectorAll(`tr[data-country=\"${id}\"] td`)].map(t=>t.dataset.l+'='+t.textContent.trim()).join(' | ');const out={};for(const bad of [['data/portwatch.json'],['data/hormuz-exposure.json'],['data/portwatch.json','data/hormuz-exposure.json']]){window.menaSiteJson=(p,x)=>bad.includes(p)?Promise.reject(new Error('x')):orig(p,x);document.dispatchEvent(new Event('mena:desk-updated'));await new Promise(r=>setTimeout(r,1500));out[bad.join('+')]={title:document.getElementById('exposureTitle').textContent,sub:document.getElementById('exposureSub').textContent,SA:row('SA'),QA:row('QA'),order:[...document.querySelectorAll('tr[data-country]')].map(r=>r.dataset.country).join(','),note:[...document.querySelectorAll('.ex-sec .ex-note')][0].textContent}}window.menaSiteJson=(p,x)=>p==='data/portwatch.json'?orig(p,x).then(f=>({...f,ports:{...f.ports,through:'2026-11-20'}})):orig(p,x);document.dispatchEvent(new Event('mena:desk-updated'));await new Promise(r=>setTimeout(r,1500));out.oldPorts={QA:row('QA')};return out})()"
+   "w": 390,
+   "full": false,
+   "js": "document.querySelector('.ex-filters').open=true;document.querySelector('.ex-filters').scrollIntoView({block:'start'});window.scrollBy(0,-60)",
+   "name": "ex-390-filter"
   },
   {
    "hash": "exposure",
-   "w": 1440,
-   "noshot": true,
-   "name": "C-time",
-   "js": "(()=>{const t=[];for(let i=0;i<6;i++){const a=performance.now();document.dispatchEvent(new Event('mena:watchlist'));t.push(Math.round(performance.now()-a))}return {ms:t,nodes:document.querySelectorAll('#exposureMount *').length,links:document.querySelectorAll('#exposureMount .ex-list a').length,html:document.getElementById('exposureMount').innerHTML.length}})()"
+   "w": 390,
+   "full": false,
+   "js": "document.querySelector('.ex-table').scrollIntoView({block:'start'});window.scrollBy(0,-60)",
+   "name": "ex-390-table"
+  },
+  {
+   "hash": "scorecards",
+   "w": 390,
+   "full": false,
+   "js": "(()=>{const h=[...document.querySelectorAll('[data-view=scorecards] .ch')].find(x=>/Assessment detail/.test(x.textContent));h.querySelector('.pf-btn')?.click();h.scrollIntoView({block:'start'});window.scrollBy(0,-60)})()",
+   "name": "sc-390-detail"
   },
   {
    "hash": "exposure",
+   "w": 390,
+   "noshot": true,
+   "name": "ex-touch",
+   "js": "(()=>{const o=[];document.querySelectorAll('#exposureMount a,#exposureMount button,#exposureMount summary').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&r.height<44)o.push([e.textContent.trim().slice(0,28),Math.round(r.width),Math.round(r.height)])});return JSON.stringify(o.slice(0,40))})()"
+  },
+  {
+   "hash": "scorecards",
+   "w": 390,
+   "noshot": true,
+   "name": "sc-touch",
+   "js": "(()=>{const o=[];document.querySelectorAll('[data-view=scorecards] a,[data-view=scorecards] button,[data-view=scorecards] input,[data-view=scorecards] summary').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&r.height<44)o.push([(e.textContent.trim()||e.getAttribute('aria-label')||'').slice(0,28),Math.round(r.width),Math.round(r.height)])});return JSON.stringify(o.slice(0,60))})()"
+  },
+  {
+   "hash": "scorecards",
    "w": 1440,
    "noshot": true,
-   "name": "C-time-tr",
-   "js": "(()=>{const orig=MenaGulfNow.trust;let n=0,ms=0;MenaGulfNow.trust=e=>{const a=performance.now();const r=orig(e);ms+=performance.now()-a;n++;return r};document.dispatchEvent(new Event('mena:watchlist'));return {trustCalls:n,trustMs:Math.round(ms)}})()"
+   "name": "sc-geo",
+   "js": "(()=>{const g=e=>{if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.x*10)/10,Math.round(r.y*10)/10,Math.round(r.width),Math.round(r.height*10)/10]};const q=s=>g(document.querySelector(s));const f=s=>{const e=document.querySelector(s);return e?getComputedStyle(e).font.slice(0,60):null};return JSON.stringify({sub:q('[data-view=scorecards] .an-sub'),wt:q('[data-view=scorecards] .workspace-title'),disp:getComputedStyle(document.querySelector('[data-view=scorecards] .workspace-title')).display+' '+getComputedStyle(document.querySelector('[data-view=scorecards] .workspace-title')).gridTemplateColumns,ch1:q('[data-view=scorecards] .grid>.card:first-child>.ch'),ch2:q('#profCard>.ch'),cap:q('#dimt caption'),th:q('#dimt th'),thF:f('#dimt th'),heatTh:f('#heat thead th button'),news:f('#countryNews li a, #countryNews li button, #countryNews h3'),newsLi:document.querySelector('#countryNews li')?.innerHTML.slice(0,300),seg:q('#riskView'),prof:q('#profCard')})})()"
   },
   {
    "hash": "exposure",
-   "w": 1440,
-   "name": "D-empty",
-   "store": {
-    "menaExposure.v1": "{\"countries\":[],\"sectors\":[\"Banks\"],\"chokes\":[]}"
-   },
-   "js": "(()=>{const f=document.querySelector('.ex-filters');return {open:f.open,text:document.querySelector('.ex-empty')?.textContent,scope:document.querySelector('.ex-scope').textContent,clearDisabled:document.querySelector('[data-ex-act=clear]').disabled}})()"
+   "w": 820,
+   "full": false,
+   "name": "ex-820-v"
   },
   {
-   "hash": "exposure",
-   "w": 1440,
-   "noshot": true,
-   "name": "D-focus",
-   "js": "(()=>{document.querySelector('.ex-filters > summary').click();const b=document.querySelector('[data-ex-act=gcc]');b.focus();b.click();return {active:document.activeElement.tagName,open:document.querySelector('.ex-filters').open}})()"
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "noshot": true,
-   "name": "D-grid",
-   "js": "(()=>{document.querySelector('.ex-filters').open=true;const f=document.querySelector('.ex-filters');return {display:getComputedStyle(f).display,cols:getComputedStyle(f).gridTemplateColumns,sum:f.querySelector('summary').getBoundingClientRect().width,body:f.querySelector('.ex-body').getBoundingClientRect().width,w:f.getBoundingClientRect().width}})()"
-  },
-  {
-   "hash": "scorecards/KW",
-   "w": 1440,
-   "noshot": true,
-   "name": "E-onepager",
-   "js": "(()=>{const r=MenaCountryRisk;return {label:r.label(5.4),drawer:document.getElementById('drawer').open,title:document.getElementById('scoreTitle').textContent,doc:document.title,h3:document.querySelector('#drawer .cp-tiles')?.textContent.slice(0,200)}})()"
-  },
-  {
-   "hash": "exposure?country=EG",
-   "w": 1440,
-   "noshot": true,
-   "name": "F-EG",
-   "js": "(()=>({row:[...document.querySelectorAll('tr[data-country] td')].map(t=>t.dataset.l+'='+t.textContent.trim()),title:document.getElementById('exposureTitle').textContent}))()"
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "noshot": true,
-   "name": "G-count",
-   "js": "(async()=>{const orig=window.menaSiteJson;window.menaSiteJson=(p,x)=>p==='data/desk.json'?orig(p,x).then(d=>{const c=structuredClone(d);for(const [,q] of c.cols.profiles)q.assessedAt=new Date(Date.now()-36e5).toISOString();return c}):orig(p,x);document.dispatchEvent(new Event('mena:desk-updated'));await new Promise(r=>setTimeout(r,1500));const d=document.querySelector('tr[data-more=IR] details');return {summary:d.querySelector('summary').textContent,storyLinksInside:d.querySelectorAll('.ex-list a').length}})()"
+   "hash": "overview",
+   "w": 390,
+   "js": "(()=>{const p=[...document.querySelectorAll('h2,h3')].find(x=>/Who it reaches/.test(x.textContent));p.scrollIntoView({block:'start',inline:'center'});window.scrollBy(0,-60)})()",
+   "full": false,
+   "name": "ov-390-who"
   }
  ],
- "ref": "92272951",
- "id": "1798539320"
+ "ref": "claude/exposure-scores",
+ "id": "1798539869"
 }
