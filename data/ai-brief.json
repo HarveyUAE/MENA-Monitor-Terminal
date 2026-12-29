@@ -1,102 +1,120 @@
 {
  "version": 2,
  "groundingVersion": 1,
- "generatedAt": "2026-12-28T03:00:53Z",
+ "generatedAt": "2026-12-29T01:01:02Z",
  "model": "openai/gpt-6.1-terra, openai/gpt-6.2-sol",
  "window": "24h",
- "sourceCount": 57,
+ "sourceCount": 58,
  "brief": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "depth": "deep",
-  "title": "Oil traders weigh US outreach to Iran against shipping risks in Hormuz",
-  "bottomLine": "US Vice President JD Vance and Treasury Secretary Scott Bessent sent Iran a written proposal for direct negotiations, dated 5 December and reportedly delivered around 10 December, Shafaq News reported, citing Axios. The Jerusalem Post also cited Axios as reporting that the US sought talks within days. A tanker travelling into the Strait of Hormuz reported being struck by an unknown projectile 18 nautical miles north-east of Khasab, Oman, UKMTO said on 27 December.",
+  "title": "Tanker strikes test Hormuz shipping as Iran sets terms for US talks",
+  "bottomLine": "On 28 December off Oman, UKMTO reported a strike on an outbound tanker east of Kumzar that injured a crew member and a separate strike north of Khasab where the crew was reported safe. The ships were leaving Hormuz as the US sought direct talks, but gCaptain reported that Iran’s Foreign Ministry would not negotiate unless sanctions were lifted and the US naval blockade ended. For Gulf oil exporters, buyers could put more weight on a dependable delivery date than on a lower price.",
   "leadRefs": [
    0,
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
   ],
-  "change": "The US proposal was already in view; what changed on 28 December was the market response reported by Reuters, not the status of negotiations. Gulf News reported that flights resumed at Beirut airport on 27 December, but The National reported that Hezbollah supporters blocked the airport roads again later that day.",
+  "change": "UKMTO’s 28 December reports document two separate strikes on ships leaving the strait, one east of Kumzar and the other north of Khasab, Oman. The US proposal was already known, but gCaptain has now reported the conditions Iran’s Foreign Ministry set for starting talks.",
   "keyNumbers": [
    {
-    "label": "Brent crude futures (Feb 2027)",
-    "value": "$90.80/bbl",
-    "change": "little changed on the session, 28 Dec 06:31 Dubai",
-    "url": "https://finance.yahoo.com/quote/BZG27.NYM/"
+    "label": "Gold futures (Feb 2027)",
+    "value": "$3,616.60/oz",
+    "change": "up 0.4% on the session, 29 Dec 04:45 Dubai",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/"
    },
    {
     "label": "Ships attacked, 7 days",
-    "value": "15",
+    "value": "17",
     "change": "UKMTO attack records",
     "url": "https://www.ukmto.org/recent-incidents"
    },
    {
-    "label": "Gold futures (Feb 2027)",
-    "value": "$3,615.20/oz",
-    "change": "down 0.9% on the session, 28 Dec 06:35 Dubai",
-    "url": "https://finance.yahoo.com/quote/GC%3DF/"
-   },
-   {
     "label": "TASI close",
-    "value": "9,765.00",
-    "change": "down 0.66% on 27 Dec",
+    "value": "9,749.17",
+    "change": "down 0.16% on 28 Dec",
     "url": "https://finance.yahoo.com/quote/%5ETASI.SR/history/"
    },
    {
     "label": "DFM General Index close",
-    "value": "6,841.36",
-    "change": "down 0.32% on 25 Dec",
+    "value": "6,921.61",
+    "change": "up 1.17% on 28 Dec",
     "url": "https://finance.yahoo.com/quote/DFMGI.AE/history/"
-   },
-   {
-    "label": "Hormuz transits, week",
-    "value": "26",
-    "change": "26 the week before, to 20 Dec. 4% of 2025 average, AIS signals only",
-    "url": "https://portwatch.imf.org/"
    },
    {
     "label": "Crude loaded at Fujairah, estimate",
     "value": "1.0m barrels a day",
-    "change": "2.5m the week before, to 27 Dec. For comparison, 1.0 million barrels a day found to have left through Hormuz, a low estimate",
+    "change": "2.5m the week before, to 28 Dec. For comparison, 1.0 million barrels a day found to have left through Hormuz, a low estimate",
     "url": "https://hormuz.data-tracking.net/"
    }
   ],
-  "onePara": "Reuters reported on 27 December that Iran plans to put almost 13% of its next public budget towards military capabilities, so any talks would begin with defence spending still a priority. The Houthis claimed an attack on a Saudi power station on 27 December, Reuters reported, and Gulf News placed the target in Jeddah. Naharnet reported blasts in south Beirut on the night of 27 to 28 December: Hezbollah lawmaker Ibrahim al-Moussawi blamed a chemical reaction at a shoe factory, and Israel denied carrying out strikes there, contrary to an earlier Gulf News report. Iraq appointed new navy and air defence commanders on 27 December after raising its alert level following threats from Kataib Hezbollah, Reuters reported. The National reported a mobilisation in eastern Sudan on 27 December, adding a military demand on local authorities as people fled fighting near the Ethiopian border, according to The New Arab. Egypt plans to charge crude tankers more to use Suez from March 2027, Ahram Online reported, even though IMF PortWatch still records far fewer weekly crossings than in 2023.",
+  "onePara": "",
   "keyJudgments": [
    {
-    "t": "Armed stalemate is likely at 55 per cent: the reports do not establish a blockade or agreement. Shafaq News reported a written US proposal, but Rudaw reported that Revolutionary Guards media said Iran ignored it. UKMTO’s tanker report and Reuters’ account of Iran’s military budget plans support the assumption that both sides can stay under pressure without moving quickly to a settlement. An agreement would change that assessment.",
+    "t": "Armed stalemate is likely at 55 per cent, with the blockade and Hormuz restrictions persisting, strikes staying intermittent and no agreement.",
     "conf": "moderate",
+    "why": "UKMTO’s two outbound strike reports and the US military’s account, reported by Ynetnews, of destroying an Iranian drone boat show continuing pressure at sea, while Iran’s stated terms show no common agenda for talks. The assessment assumes that neither side turns intermittent military action into a sustained campaign.",
+    "flip": "A signed framework to ease the blockade and restore normal traffic through Hormuz would change that.",
     "s": [
      0,
      1,
      2,
      3,
      4,
+     11,
+     12,
+     5,
+     6,
+     7,
      8,
-     6
+     9,
+     10
     ],
     "evidence": [
      {
-      "point": "US Vice President JD Vance and Treasury Secretary Scott Bessent sent Iran a written proposal for direct negotiations, dated 5 December and reportedly delivered around 10 December, Shafaq News reported, citing Axios. The Jerusalem Post also cited Axios as reporting that the US sought talks within days. Rudaw reported that Revolutionary Guards media said Iran ignored the proposal.",
+      "point": "On 28 December, an unidentified projectile struck an outbound tanker nine nautical miles east of Kumzar, Oman, injuring one crew member, UKMTO said. The projectile hit the starboard side of the bridge as the vessel was completing its transit of the Strait of Hormuz, according to the agency.",
       "s": [
        0,
-       1,
-       2
+       1
       ]
      },
      {
-      "point": "A tanker travelling into the Strait of Hormuz reported being struck by an unknown projectile 18 nautical miles north-east of Khasab, Oman, UKMTO said on 27 December. The maritime agency said all crew were safe and accounted for, and no environmental impact had been reported. Reuters also reported the incident, citing UKMTO.",
+      "point": "On 28 December, UKMTO reported a separate strike on a tanker seven nautical miles north of Khasab, Oman, while it was travelling out of the Strait of Hormuz. A verified source told the agency that an unknown projectile had hit the vessel; the crew were reported safe.",
       "s": [
+       2,
        3,
        4
       ]
      },
      {
-      "point": "Iran plans to devote almost 13% of next year's public budget to bolstering military capabilities, President Masoud Pezeshkian said on 27 December, Reuters reported. Gulf Times also reported the planned allocation. Reuters said the war with the United States was putting pressure on Iran's finances.",
+      "point": "On 28 December, the US military said it had destroyed an Iranian drone boat that it suspected was attempting to lay mines in the Strait of Hormuz, Ynetnews reported. gCaptain also reported the destruction of an Iranian drone and said the Trump administration had previously dismissed the Hormuz mine threat.",
+      "s": [
+       11,
+       12
+      ]
+     },
+     {
+      "point": "Doha News reported an Axios account that Washington had proposed direct talks with Iran, bypassing regional mediators including Qatar. On Monday, Iranian state television cited an unnamed security official as saying the proposal had reached Tehran through Iraq, Qatar and the United Arab Emirates, Shafaq News reported. The Guardian reported that Iran dismissed the leak of the proposal as spin before ‘another attack’.",
+      "s": [
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "point": "On 28 December in Tehran, Iran’s Foreign Ministry said it would not negotiate with the US unless sanctions were lifted and the US naval blockade ended, gCaptain reported. Spokesperson Esmaeil Baghaei said Washington’s message had sought direct talks but excluded discussion of the blockade, according to The Jerusalem Post.",
       "s": [
        8,
-       6
+       9,
+       10
       ]
      }
     ],
@@ -107,85 +125,91 @@
     }
    },
    {
-    "t": "It is unlikely that Saudi air defences alone will prevent civilian disruption if Houthi attacks continue.",
+    "t": "It is likely that a halt to Saudi–Houthi cross-border strikes alone would leave the battle for Taiz unresolved.",
     "conf": "moderate",
-    "why": "Saudi authorities said falling debris killed civilians in Riyadh on 26 December, Egypt Independent reported; Reuters reported the Houthi claim of an attack on a Saudi power station on 27 December. The judgement assumes that interceptions can reduce direct hits without eliminating danger on the ground.",
-    "flip": "A sustained period of interceptions without harm to civilians or infrastructure would weaken that judgement.",
+    "why": "Gulf News reported drone interceptions in western Saudi Arabia and attributed the launches to the Houthis, while The National reported a Houthi push to seize the besieged area in Taiz and Al Jazeera reported the death of a commander trying to break the siege. The judgment assumes that a cross-border deal would not settle who controls Taiz.",
+    "flip": "A deal that also provides for lifting the siege would change that.",
     "s": [
-     11,
-     12,
-     13,
-     14,
-     15
+     15,
+     16,
+     19,
+     20,
+     21
     ],
     "evidence": [
      {
-      "point": "The Houthis claimed responsibility for an attack on a Saudi power station, Reuters reported on 27 December. Gulf News identified the target as electricity infrastructure in Jeddah, in the kingdom's western region, and described the Yemeni group as backed by Iran.",
+      "point": "Saudi air defences intercepted and destroyed several drones heading towards the kingdom's western region, Gulf News reported on 28 December. The paper attributed the launches to Yemen's Houthis, against whom Saudi Arabia leads a coalition fighting in the neighbouring country.",
       "s": [
-       11,
-       12
+       15,
+       16
       ]
      },
      {
-      "point": "On 26 December, debris from an intercepted Houthi missile killed two women and wounded 24 other people in Riyadh, Saudi authorities said, according to Egypt Independent. Saudi Civil Defence said the women were Syrian and Egyptian, while the UAE foreign ministry condemned the attack, Khaleej Times reported.",
+      "point": "By 28 December, Yemeni government forces had accused the Houthis of firing a ballistic missile that hit a market in Taiz and killed at least 18 people, The National reported. The paper said the Houthis had stepped up efforts to seize the besieged area.",
       "s": [
-       13,
-       14,
-       15
+       19
+      ]
+     },
+     {
+      "point": "Al Jazeera reported on 28 December that Major-General Hamdi Shukri, a Yemeni commander leading troops against the Houthis, had been killed in Taiz. Yemen Online attributed his death to a Houthi missile and said he died of severe wounds. The Yemeni presidency said he was leading the battle to break the city's siege.",
+      "s": [
+       20,
+       21
       ]
      }
     ]
    },
    {
-    "t": "It is unlikely that Iraq’s command changes alone will prevent armed groups from drawing Kuwait into further security incidents.",
+    "t": "It is unlikely that Baghdad can turn the proposed airport takeover into a quick settlement with the Kurdistan Region.",
     "conf": "moderate",
-    "flip": "A verifiable agreement putting militia operations under state command would change that judgement.",
+    "why": "The National reported a recommendation to transfer control of the airports in Erbil and Sulaymaniyah, while sources told Shafaq News that disputed Kurdistan Region provisions could delay the federal budget. The judgment assumes that agreement on trade controls would not settle how federal money is allocated.",
+    "flip": "A federal and regional agreement covering both airport control and spending would change that.",
     "s": [
-     42,
-     43,
-     44,
      45,
-     46
+     46,
+     47
     ],
     "evidence": [
      {
-      "point": "On 27 December, Iraq appointed new navy and air defence commanders, a day after raising security and military readiness to its highest level, Reuters reported via Al-Monitor. Reuters said the alert followed threats by Iran-backed Kataib Hezbollah. Shafaq News, citing a security source, named the commanders as Saad Oraibi and Mohammed Rashid.",
-      "s": [
-       42,
-       43,
-       44
-      ]
-     },
-     {
-      "point": "Kataib Hezbollah said on 25 December that it had attacked a US military base in Kuwait the previous day, IraqiNews reported. Yemen Online also reported the Iraqi militia’s claim of responsibility for an attack on Kuwait, while IraqiNews described the group as Iran-backed.",
+      "point": "On 28 December, a committee appointed by Iraq’s prime minister recommended that Baghdad take control of the airports in Erbil and Sulaymaniyah in the autonomous Kurdistan Region, The National reported. Rudaw also reported that a federal delegation recommended a Baghdad takeover of the region’s airports and border crossings; The National linked the airport proposal to a crackdown on oil smuggling.",
       "s": [
        45,
        46
       ]
+     },
+     {
+      "point": "Iraq’s cabinet is unlikely to vote on the draft 2027 federal budget at Tuesday’s session, informed sources told Shafaq News on 28 December. Approval is likely to be delayed until early next year, they said, with ministers expected instead to review disputed provisions concerning the Kurdistan Region.",
+      "s": [
+       47
+      ]
      }
     ]
    },
    {
-    "t": "It is likely that difficulty reaching communities will limit what additional relief funding can achieve in Sudan and South Sudan if fighting continues.",
+    "t": "It is likely that access to Beirut airport will remain unreliable even if the reported Israeli strikes in Lebanon subside.",
     "conf": "moderate",
-    "why": "The National reported a mobilisation in eastern Sudan on 27 December, and The New Arab reported that people had fled fighting near the Ethiopian border. Separately, UN News reported on 27 December that relief was already hard to deliver in South Sudan, where funding alone would not guarantee access.",
+    "why": "L’Orient Today reported Israeli strikes in Lebanon and, separately, disruption to airport access on 28 December after The National reported renewed roadblocks in Beirut on 27 December. The judgment assumes that a reduction in strikes would not by itself end the protests.",
+    "flip": "A sustained reopening of the airport roads would change that.",
     "s": [
-     51,
-     52,
-     55
+     30,
+     31,
+     35,
+     36
     ],
     "evidence": [
      {
-      "point": "In Sudan’s eastern Kasala region, the governor declared a general mobilisation in the army-controlled region, The National reported on 27 December. Separately, The New Arab reported that thousands had fled eastern Sudan as fighting near the Ethiopian border raised fears of a new front in the civil war.",
+      "point": "On 28 December, L’Orient Today reported that Israeli strikes had killed Hezbollah’s military chief in Lebanon. Al-Monitor described Prime Minister Gadi Eisenkot’s approach to Lebanon as a combination of diplomacy and efforts to curb the group’s military buildup, which it said placed Beirut in a difficult position.",
       "s": [
-       51,
-       52
+       30,
+       31
       ]
      },
      {
-      "point": "As famine threatens South Sudan, UN News reported on 27 December that mothers were going hungry and that the experiences of three women showed the human cost of the crisis. It said conflict, extreme weather, shrinking humanitarian assistance and difficulties reaching people were deepening hunger.",
+      "point": "On 27 December, Hezbollah supporters resumed blocking several roads in central Beirut, including the Ring Road, The National reported. On 28 December, L’Orient Today reported that road blockades were disrupting access to Beirut airport. The reports show the disruption continuing into the following day.",
       "s": [
-       55
+       30,
+       35,
+       36
       ]
      }
     ]
@@ -196,28 +220,44 @@
     "h": "Iran and Hormuz",
     "points": [
      {
-      "t": "US Vice President JD Vance and Treasury Secretary Scott Bessent sent Iran a written proposal for direct negotiations, dated 5 December and reportedly delivered around 10 December, Shafaq News reported, citing Axios. The Jerusalem Post also cited Axios as reporting that the US sought talks within days. Rudaw reported that Revolutionary Guards media said Iran ignored the proposal.",
-      "why": "Direct negotiations could provide a channel to discuss military action and restrictions on shipping through Hormuz. If the proposal produces no talks, each side may have fewer opportunities to prevent a confrontation at sea from escalating.",
+      "t": "On 28 December, an unidentified projectile struck an outbound tanker nine nautical miles east of Kumzar, Oman, injuring one crew member, UKMTO said. The projectile hit the starboard side of the bridge as the vessel was completing its transit of the Strait of Hormuz, according to the agency.",
+      "why": "A strike on a ship's bridge could interrupt navigation on a route for Gulf exports. If crews and insurers judge the outbound passage more dangerous, freight and insurance costs may rise, increasing the cost of delivering oil to global buyers.",
       "s": [
        0,
-       1,
-       2
+       1
       ]
      },
      {
-      "t": "A tanker travelling into the Strait of Hormuz reported being struck by an unknown projectile 18 nautical miles north-east of Khasab, Oman, UKMTO said on 27 December. The maritime agency said all crew were safe and accounted for, and no environmental impact had been reported. Reuters also reported the incident, citing UKMTO.",
-      "why": "The strike could add to shipping companies' security and insurance costs on a route used for Gulf exports. Even without reported environmental damage, repeated incidents may deter vessels from transiting the strait.",
+      "t": "On 28 December, UKMTO reported a separate strike on a tanker seven nautical miles north of Khasab, Oman, while it was travelling out of the Strait of Hormuz. A verified source told the agency that an unknown projectile had hit the vessel; the crew were reported safe.",
+      "why": "A separate strike on the outbound route could increase shipowners' perception that the danger is not confined to a single vessel or location. If that deters sailings, Gulf exporters may face delays and buyers could have to compete for alternative supplies.",
       "s": [
+       2,
        3,
        4
       ]
      },
      {
-      "t": "Iran said four oil tankers described as “violating” vessels exploded after hitting mines in the Strait of Hormuz, The Peninsula reported on 27 December. The claim came during Iran's war with the United States, which Reuters reported was putting pressure on Iranian finances.",
-      "why": "If operators consider the reported mine threat credible, they may seek to avoid the strait or demand higher insurance cover. That could constrain Gulf exports even without independent confirmation of what damaged the vessels.",
+      "t": "On 28 December, the US military said it had destroyed an Iranian drone boat that it suspected was attempting to lay mines in the Strait of Hormuz, Ynetnews reported. gCaptain also reported the destruction of an Iranian drone and said the Trump administration had previously dismissed the Hormuz mine threat.",
+      "why": "The reported destruction could reduce the immediate threat from that boat, but suspected mine-laying may prompt route inspections and delay traffic. Continued US operations could also increase the risk of a direct encounter with Iranian forces in the strait.",
+      "s": [
+       11,
+       12
+      ]
+     },
+     {
+      "t": "Doha News reported an Axios account that Washington had proposed direct talks with Iran, bypassing regional mediators including Qatar. On Monday, Iranian state television cited an unnamed security official as saying the proposal had reached Tehran through Iraq, Qatar and the United Arab Emirates, Shafaq News reported. The Guardian reported that Iran dismissed the leak of the proposal as spin before ‘another attack’.",
       "s": [
        5,
-       6
+       6,
+       7
+      ]
+     },
+     {
+      "t": "Khaleej Times reported that Trump said the US had not seen activity at Iran’s Pickaxe Mountain. The Jerusalem Post reported that Trump renewed a threat to strike the site, saying: ‘They can’t do a damn thing about it.’",
+      "why": "A US strike on the site could provoke Iranian retaliation and increase risks to Gulf shipping.",
+      "s": [
+       13,
+       14
       ]
      }
     ]
@@ -226,36 +266,41 @@
     "h": "Saudi Arabia, the Houthis and the Gulf states",
     "points": [
      {
-      "t": "Saudi forces struck and damaged four more product tankers at Ras Isa, a fuel port in Houthi-controlled northwestern Yemen, Maritime Executive reported on 27 December. The Saudi-led coalition accused the vessels of smuggling supplies to the Houthis through the Red Sea port, according to gCaptain.",
-      "why": "Damage to tankers could restrict fuel deliveries through the port and increase shipping and insurance costs in the Red Sea. It may also give the coalition leverage over the Houthis, but could put further pressure on civilian fuel supplies in areas they control.",
+      "t": "Saudi air defences intercepted and destroyed several drones heading towards the kingdom's western region, Gulf News reported on 28 December. The paper attributed the launches to Yemen's Houthis, against whom Saudi Arabia leads a coalition fighting in the neighbouring country.",
+      "why": "Further drone launches could raise the cost of protecting Saudi infrastructure and disrupt business if air defences fail. They may also make Riyadh less willing to scale back its operations in Yemen.",
       "s": [
-       9,
-       10
+       15,
+       16
       ]
      },
      {
-      "t": "The Houthis claimed responsibility for an attack on a Saudi power station, Reuters reported on 27 December. Gulf News identified the target as electricity infrastructure in Jeddah, in the kingdom's western region, and described the Yemeni group as backed by Iran.",
-      "why": "An attack on power infrastructure could raise the cost of protecting Saudi cities and industry. Further disruption could affect energy-intensive businesses and strengthen the Houthis' bargaining position if they can sustain pressure on the kingdom.",
+      "t": "By 28 December, at least 10 people had been killed in a reported Saudi attack on the Yemeni port city of Mocha, Houthi-run Saba said, according to The Jerusalem Post. The Saudi government media office did not immediately respond to a request for comment.",
+      "why": "A Saudi strike on Mocha, if confirmed, could deepen the threat to Yemen's Red Sea ports and raise shipping and insurance costs. The reported deaths could also make a Saudi-Houthi ceasefire harder to negotiate.",
       "s": [
-       11,
-       12
+       17,
+       18
       ]
      },
      {
-      "t": "On 26 December, debris from an intercepted Houthi missile killed two women and wounded 24 other people in Riyadh, Saudi authorities said, according to Egypt Independent. Saudi Civil Defence said the women were Syrian and Egyptian, while the UAE foreign ministry condemned the attack, Khaleej Times reported.",
-      "why": "Civilian deaths from an interception could increase pressure on Saudi authorities to prevent further launches, rather than rely solely on air defences. That could make a reduction in strikes harder to negotiate and raise the risk of further attacks and responses.",
+      "t": "By 28 December, Yemeni government forces had accused the Houthis of firing a ballistic missile that hit a market in Taiz and killed at least 18 people, The National reported. The paper said the Houthis had stepped up efforts to seize the besieged area.",
+      "why": "If fighting for Taiz intensifies, it could prolong Yemen's war and increase pressure on Saudi Arabia to sustain its military involvement. That could make a negotiated halt to cross-border strikes harder to secure.",
       "s": [
-       13,
-       14,
-       15
+       19
       ]
      },
      {
-      "t": "A strike on a market in Yemen's Taiz governorate killed people on 27 December, Reuters reported. Houthi-run Al Masirah TV blamed Saudi Arabia, while Reuters later reported that the Houthis and Yemeni government forces traded blame. In an earlier report, Reuters said Saudi Arabia did not immediately respond to a request for comment.",
-      "why": "The competing accusations leave responsibility for the strike disputed and could make it harder for the Houthis and Yemeni government forces to agree on protecting people in Taiz.",
+      "t": "By 27 December, the Saudi-led coalition had targeted four more ships at Yemen's Ras Isa fuel port on the Red Sea, gCaptain reported. The coalition accused the vessels of smuggling supplies to the Houthis through the port, according to the report.",
+      "why": "Targeting ships accused of supplying the Houthis could deter other vessels from serving Yemeni ports, raising freight and insurance costs. If fuel imports are disrupted, the effects could extend to transport and the wider economy.",
       "s": [
-       16,
-       17
+       16
+      ]
+     },
+     {
+      "t": "Al Jazeera reported on 28 December that Major-General Hamdi Shukri, a Yemeni commander leading troops against the Houthis, had been killed in Taiz. Yemen Online attributed his death to a Houthi missile and said he died of severe wounds. The Yemeni presidency said he was leading the battle to break the city's siege.",
+      "why": "His death could disrupt command of government forces seeking to break the siege of Taiz. If the offensive slows, the Houthis could retain leverage in any negotiations over the city and the wider conflict.",
+      "s": [
+       20,
+       21
       ]
      }
     ]
@@ -264,52 +309,35 @@
     "h": "Energy, shipping and markets",
     "points": [
      {
-      "t": "Reuters reported on 28 December that oil fell, linking the move to a US push for direct talks with Iran. In later delayed quotes, Yahoo Finance put February 2027 Brent futures at $90.80 a barrel, little changed on the session, and WTI at $80.98, up 0.1%.",
-      "why": "A diplomatic risk premium may ease if traders expect less disruption to Gulf supply. Prices could reverse if those expectations change, particularly while the availability of seaborne exports is uncertain.",
+      "t": "OilPrice reported on 28 December that Iraq's oil ministry denied reports that Baghdad was considering leaving OPEC. Iraq had sought a larger production quota from Saudi Arabia but was turned down, and came out of November's OPEC+ meeting without an increase, the outlet said.",
+      "why": "A larger quota could give Iraq room to increase oil revenue if it can raise output and find buyers. The denial may ease concerns about an immediate departure, but the quota disagreement could still complicate collective supply management.",
       "s": [
-       18,
-       19,
-       20
-      ]
-     },
-     {
-      "t": "Egypt's Suez Canal will raise crude oil tanker surcharges by 10% from March 2027, Ahram Online reported. IMF PortWatch counted 301 vessel transits through the canal in the week to 20 December, against 298 the week before and a weekly average of 516 in 2023. PortWatch misses ships with transponders off.",
-      "why": "Higher surcharges could increase the cost of moving crude through Suez, although the effect on each voyage would depend on the existing charge. Buyers and charterers may weigh the added cost against alternatives while tracked traffic is below its 2023 average.",
-      "s": [
-       21,
        22
       ]
      },
      {
-      "t": "Israel's central bank governor, Amir Yaron, is to step down nearly two years early, Reuters reported on 28 December. In reporting his early departure on 27 December, The New Arab said he had warned of economic challenges, rising war costs and the need for urgent fiscal reforms.",
-      "why": "His departure could add to uncertainty for bond investors if it coincides with difficult fiscal decisions. Higher war spending may increase borrowing needs, potentially raising financing costs and limiting the government's room to support the economy.",
+      "t": "Egypt must pay the International Monetary Fund about $5.7bn over the four years of its new economic programme, Daily News Egypt reported on 28 December. The government unveiled the programme at Cairo University on 24 December. It is Egypt's first such programme since its IMF loan arrangement expired.",
       "s": [
-       23,
+       23
+      ]
+     },
+     {
+      "t": "Israel plans to reassess its natural gas export policy as local energy needs for artificial intelligence grow, Reuters reported on 28 December. The available report gives no details of a decision to restrict exports or of the scale of any potential change.",
+      "why": "If the review eventually limits exports, buyers could need alternative fuel supplies, potentially increasing competition for gas from Gulf producers. A review alone does not establish a change in contracted volumes or a shortage.",
+      "s": [
        24
       ]
      },
      {
-      "t": "By 25 December, Libya's Arabian Gulf Oil Company had announced that operations had resumed at the Al-Hamada field, Libya Herald reported. The announcement followed an enforced closure; the available report extract gives no production figure or length for the closure.",
-      "why": "The restart could support Libyan crude supply and export revenue, but its effect on global supply may be hard to gauge without knowing the field's output or how much production was lost during the closure.",
+      "t": "Hormuz.data-tracking.net counted 199 Strait of Hormuz crossings in the week to 28 December. Its tally includes small vessels such as tugs and yachts, as well as ships whose signals disappeared on the way. The figure for recent days could still rise.",
       "s": [
        25
       ]
      },
      {
-      "t": "In the week to 27 December, hormuz.data-tracking.net counted 192 crossings of the Strait of Hormuz, including ships whose signals disappeared on the way.",
+      "t": "Gulf stocks were mixed as investors weighed the prospects of a US-Iran breakthrough, Reuters reported. On 28 December, the TASI fell 0.16% and the DFM General Index rose 1.17%. February 2027 WTI crude futures were up 0.2% at $80.09 a barrel, according to delayed Yahoo Finance data.",
       "s": [
-       26
-      ]
-     }
-    ]
-   },
-   {
-    "h": "Sanctions and economic statecraft",
-    "points": [
-     {
-      "t": "Lebanese authorities said flights resumed at Beirut airport earlier on 27 December after Hezbollah supporters lifted an 18-hour blockade of roads around the facility, Yemen Online and Gulf News reported. Emirates said it had cancelled four flights because operations at the airport were suspended, Khaleej Times reported.",
-      "why": "Further disruption to airport access could interrupt business travel and time-sensitive cargo links with Gulf markets. Airlines may need to adjust schedules if roads are blocked again, adding costs for passengers and freight operators.",
-      "s": [
+       26,
        27,
        28,
        29
@@ -318,46 +346,52 @@
     ]
    },
    {
+    "h": "Sanctions and economic statecraft",
+    "points": [
+     {
+      "t": "On 28 December in Tehran, Iran’s Foreign Ministry said it would not negotiate with the US unless sanctions were lifted and the US naval blockade ended, gCaptain reported. Spokesperson Esmaeil Baghaei said Washington’s message had sought direct talks but excluded discussion of the blockade, according to The Jerusalem Post.",
+      "why": "Iran’s conditions could make talks harder to start if Washington will not put the blockade on the agenda. Prolonged restrictions could also raise shipping and insurance costs for Gulf trade, with costs potentially passed on to customers beyond the region.",
+      "s": [
+       8,
+       9,
+       10
+      ]
+     }
+    ]
+   },
+   {
     "h": "Israel, Gaza, Lebanon and Syria",
     "points": [
      {
-      "t": "Israel killed Hezbollah military commander Bilal Abu Issa in a strike south of Beirut on 26 December, The Jerusalem Post and France 24 reported. Israel’s military said it targeted him at a hideout in the Mount Lebanon area, and Hezbollah confirmed his death, France 24 said.",
-      "why": "The killing could test the US-mediated ceasefire cited by The New Arab. Retaliation or further Israeli strikes may draw the two sides into a wider war, increasing security risks for Gulf states and regional aviation.",
+      "t": "On 28 December, L’Orient Today reported that Israeli strikes had killed Hezbollah’s military chief in Lebanon. Al-Monitor described Prime Minister Gadi Eisenkot’s approach to Lebanon as a combination of diplomacy and efforts to curb the group’s military buildup, which it said placed Beirut in a difficult position.",
+      "why": "The reported loss of a senior commander could disrupt Hezbollah’s military organisation, but further strikes may also complicate diplomacy with Beirut. Gulf states could face greater pressure to support Lebanese stability if fighting widens.",
       "s": [
        30,
-       31,
-       32
+       31
       ]
      },
      {
-      "t": "Three explosions were heard in south Beirut on the night of 27-28 December, Naharnet reported. Hezbollah lawmaker Ibrahim al-Moussawi said a chemical reaction caused a fire in a shoe factory, while Israel denied strikes in the area; Gulf News had reported that Israel launched strikes.",
-      "why": "If the blasts are treated as an attack before their cause is established, pressure for retaliation could rise. That could increase the risk of a wider Lebanon-Israel confrontation with consequences for Gulf travel and regional security.",
+      "t": "On 28 December, Gaza’s Health Ministry said the death toll in the territory had reached 75,000, covering the war since October 2023, according to France 24 and Al Jazeera. France 24 reported that continued Israeli strikes had killed at least 1,849 Palestinians since the US-brokered ceasefire began, while thousands more remained missing beneath rubble.",
+      "why": "Continuing deaths could increase pressure on Gulf governments to seek a stronger ceasefire and more aid access. They may also complicate regional diplomacy with Israel if Arab governments face demands to take a firmer position.",
       "s": [
+       32,
        33,
-       34,
-       35
+       34
       ]
      },
      {
-      "t": "Gaza’s civil defence said Israeli forces killed four people in Gaza, including a girl, Ahram Online and Arab News reported. The New Arab reported that at least 103 people had been killed in Gaza since Eisenkot became prime minister.",
-      "why": "The deaths could increase pressure on Gulf governments to press Israel and its partners to stop the fighting, potentially constraining diplomatic engagement with Israel.",
+      "t": "On 28 December, several explosions rocked Beirut’s southern suburbs, sending residents fleeing, France 24 reported. Hezbollah said a chemical reaction in a shoe factory caused the blasts. Initial media reports citing unnamed sources had suggested Israeli strikes, according to France 24 and Khaleej Times.",
+      "why": "Conflicting early accounts of blasts in Beirut could increase the risk of miscalculation if either side responds before the cause is established. That could complicate efforts to contain Israel-Lebanon fighting, with implications for Gulf diplomacy.",
       "s": [
-       36,
        37,
        38
       ]
      },
      {
-      "t": "On 27 December, Hezbollah supporters resumed blocking roads to Beirut’s Rafic Hariri International Airport, The National reported. It said flights to and from Beirut had been suspended for six hours because of the riots.",
-      "why": "Further roadblocks could disrupt access to the airport even if flights continue, complicating travel to and from Lebanon.",
+      "t": "On 26 December, riots broke out at an anti-government demonstration in Tel Aviv and 100 people were arrested, France 24 reported. On 27 December, Prime Minister Gadi Eisenkot ordered an interministerial task force to tackle violence. The New Arab reported separately that he was considering involving the Shin Bet in tackling violent protests by Netanyahu supporters.",
+      "why": "A wider confrontation between the government and Netanyahu’s supporters could divert political attention from security decisions on Lebanon and Gaza. If the protests persist, Gulf governments dealing with Israel may also face a less predictable negotiating partner.",
       "s": [
-       39
-      ]
-     },
-     {
-      "t": "Trump said he asked Eisenkot to normalise Israel’s ties with Syria at a meeting the previous week, The Times of Israel and Ynetnews reported.",
-      "why": "The request could open a diplomatic track between Israel and Syria, but talks would depend on both sides’ willingness to engage.",
-      "s": [
+       39,
        40,
        41
       ]
@@ -368,8 +402,8 @@
     "h": "Iraq and Turkey",
     "points": [
      {
-      "t": "On 27 December, Iraq appointed new navy and air defence commanders, a day after raising security and military readiness to its highest level, Reuters reported via Al-Monitor. Reuters said the alert followed threats by Iran-backed Kataib Hezbollah. Shafaq News, citing a security source, named the commanders as Saad Oraibi and Mohammed Rashid.",
-      "why": "The changes could alter how Baghdad directs air and maritime security if its standoff with the militia deepens. They may also signal an effort to tighten control over forces responsible for protecting trade routes, although their effect on operations is not yet clear.",
+      "t": "Asharq Al-Awsat reported on 28 December that Baghdad had arrested members of Kataib Hezbollah’s Shura Council and said their confessions shed light on tanker attacks. The New Arab reported that Iranian mediation had secured a temporary truce between Iraq’s government and the faction; Shafaq News said the terms of the understanding were disputed.",
+      "why": "A truce could ease pressure on Baghdad as it deals with armed groups, but disputed terms may leave the government with limited leverage over factional activity and security around the oil trade.",
       "s": [
        42,
        43,
@@ -377,27 +411,25 @@
       ]
      },
      {
-      "t": "Kataib Hezbollah said on 25 December that it had attacked a US military base in Kuwait the previous day, IraqiNews reported. Yemen Online also reported the Iraqi militia’s claim of responsibility for an attack on Kuwait, while IraqiNews described the group as Iran-backed.",
-      "why": "If similar attacks continue, Kuwait could face higher security costs and US facilities in the Gulf may require more protection. The claim also raises the risk that tensions involving Iraqi armed groups spill across borders.",
+      "t": "On 28 December, a committee appointed by Iraq’s prime minister recommended that Baghdad take control of the airports in Erbil and Sulaymaniyah in the autonomous Kurdistan Region, The National reported. Rudaw also reported that a federal delegation recommended a Baghdad takeover of the region’s airports and border crossings; The National linked the airport proposal to a crackdown on oil smuggling.",
+      "why": "Federal control could give Baghdad more leverage over cross-border trade, but the proposed transfer may also sharpen disputes with the regional government if it resists losing control of the airports.",
       "s": [
        45,
        46
       ]
      },
      {
-      "t": "On 27 December, Shafaq News reported that a drone had crashed at a Khabat Organization of Iranian Kurdistan camp in Topzawa, Erbil province. Reuters, citing sources, described an explosive-laden drone hitting an Iranian Kurdish opposition camp. Shafaq quoted party spokesperson Afsaneh Rahimi as saying the drone broke into pieces without exploding and caused no casualties.",
-      "why": "Further incidents could raise security costs for organisations and companies in the area and complicate Baghdad’s management of security in Iraqi Kurdistan. They could also affect investor perceptions of northern Iraq, even without an identified attacker.",
+      "t": "Iraq’s cabinet is unlikely to vote on the draft 2027 federal budget at Tuesday’s session, informed sources told Shafaq News on 28 December. Approval is likely to be delayed until early next year, they said, with ministers expected instead to review disputed provisions concerning the Kurdistan Region.",
+      "why": "A delay could prolong uncertainty over federal spending and leave the disputed Kurdistan provisions unresolved for longer.",
       "s": [
-       47,
-       48,
-       49
+       47
       ]
      },
      {
-      "t": "On 27 December, Iraqi authorities arrested more than 15 people in a raid on the North Oil Company in Kirkuk, Rudaw reported. Its headline did not say what prompted the operation, what the detainees were accused of or whether oil production was affected.",
-      "why": "If the raid disrupts operations or points to wider problems at the company, it could add uncertainty for buyers of Iraqi oil. The available report does not establish a production impact, so any price effect would depend on what happens next.",
+      "t": "The US is looking at Turkish shipyards as potential builders of warships, The Defense Post reported on 28 December. It described the prospect as part of deepening defence ties between Washington and Ankara, putting Turkey’s shipbuilding industry in the frame for US military procurement.",
+      "why": "A contract would give Turkish shipyards US military work, but the report does not say whether any orders have been placed.",
       "s": [
-       50
+       48
       ]
      }
     ]
@@ -406,33 +438,29 @@
     "h": "Sudan, Egypt, the Horn and North Africa",
     "points": [
      {
-      "t": "In Sudan’s eastern Kasala region, the governor declared a general mobilisation in the army-controlled region, The National reported on 27 December. Separately, The New Arab reported that thousands had fled eastern Sudan as fighting near the Ethiopian border raised fears of a new front in the civil war.",
-      "why": "Mobilisation may draw resources away from other fronts while displaced families need shelter and aid. If fighting spreads across eastern Sudan, Gulf donors and investors could face higher humanitarian costs and greater uncertainty over access.",
+      "t": "On 28 December, Sudan recalled its ambassador to Ethiopia and closed the Galabat crossing, Radio Dabanga reported. The National reported that Sudan’s military-backed government said it had repelled an offensive it claimed was launched from Ethiopia.",
       "s": [
+       49,
+       50,
        51,
        52
       ]
      },
      {
-      "t": "In the US on 27 December, President Donald Trump announced plans to ban money transfers to Somalia, saying the measure was aimed at stopping funds reaching criminals and terrorist groups, Gulf News reported. Bloomberg described his planned executive order as targeting transfers of what he called ‘looted’ welfare money.",
-      "why": "A broad ban could deprive Somali households of income and reduce funds available for local spending and business, with potential spillovers for Gulf trading partners. The economic effect would depend on which transfers are covered and how the measure is enforced.",
+      "t": "Saddam Haftar was sworn in as commander-in-chief of the eastern Libyan National Army by 28 December, replacing his father, The New Arab and Asharq Al-Awsat reported. Libya’s parliament speaker, Al-Salheen Abdel-Nabi, congratulated him and called for a unified military under his command, Libya Review reported.",
+      "why": "A bid to place a unified military under Saddam Haftar could complicate negotiations over a single chain of command if other Libyan factions oppose his leadership. For Gulf governments, the choice of whom to engage could affect their leverage over any military settlement.",
       "s": [
        53,
-       54
-      ]
-     },
-     {
-      "t": "As famine threatens South Sudan, UN News reported on 27 December that mothers were going hungry and that the experiences of three women showed the human cost of the crisis. It said conflict, extreme weather, shrinking humanitarian assistance and difficulties reaching people were deepening hunger.",
-      "why": "Less assistance and difficulty reaching communities could leave more families without food and force people to move in search of help. A worsening crisis may increase demand for Gulf-funded relief and put pressure on neighbouring countries if people cross borders.",
-      "s": [
+       54,
        55
       ]
      },
      {
-      "t": "Egypt’s New Urban Communities Authority has approved an online system for issuing ministerial decisions on planning and subdividing investment projects, Daily News Egypt reported on 27 December. The system is due to take effect on 1 February 2027, as part of an effort to speed up project approvals and improve the investment environment.",
-      "why": "Moving decisions online could shorten approval times for investment projects, but the effect will depend on how quickly decisions are issued.",
+      "t": "On 28 December, Reuters and Middle East Eye reported that Trump was seeking to ban remittances from the US to Somalia. The reports provided do not specify when such a ban might take effect, how it would be enforced or which transfers it would cover.",
+      "why": "If imposed, a ban could reduce money reaching Somali households and increase demand for other sources of support, including funds from the Gulf. Restrictions could also push transfers towards informal channels, making payments harder to monitor.",
       "s": [
-       56
+       56,
+       57
       ]
      }
     ]
@@ -441,337 +469,349 @@
   "gulf": [
    {
     "channel": "energy",
-    "t": "If Hormuz sailings stay unpredictable, Gulf exporters could offer wider delivery windows rather than commit to fixed arrival dates. That would favour buyers that can hold enough stock to absorb delays.",
+    "t": "If Israel’s gas export review leads buyers to seek replacement supplies, Gulf producers could gain leverage with customers able to take their cargoes. If Hormuz stays restricted, producers’ ability to secure those sales could depend on whether buyers can tolerate delays.",
     "s": [
-     3,
-     4,
-     26
-    ]
-   },
-   {
-    "channel": "shipping",
-    "t": "If insurers extend extra charges beyond vessels calling at Ras Isa, Gulf charterers using Suez could pay more for cover on top of Egypt’s planned crude tanker surcharge. The combined cost would depend on which voyages insurers classify as exposed, not just on the canal tariff.",
-    "s": [
-     9,
-     10,
-     21,
-     22
-    ]
-   },
-   {
-    "channel": "capital",
-    "t": "If a US ban interrupts household transfers to Somalia, Gulf suppliers that sell on credit could face slower payments from Somali customers. That exposure would come through customers’ cash flow even if transfers from Gulf countries fall outside the measure.",
-    "s": [
-     53,
-     54
-    ]
-   },
-   {
-    "channel": "security",
-    "t": "If a militia claims another attack in Kuwait, Gulf governments could share findings about where it was launched separately from evidence of who ordered it. That would let them coordinate protection for US facilities without treating a claim of responsibility as proof.",
-    "s": [
-     42,
-     43,
-     44,
-     45,
-     46
-    ]
-   }
-  ],
-  "implications": {
-   "investors": [
-    "If Israel names a successor to Amir Yaron before setting out how it will pay for the war, government bond investors should look to the borrowing plan rather than the appointment for signals on longer-dated debt.",
-    "If Egypt’s online planning system goes live on 1 February 2027, property developers could tie spending commitments to decisions actually issued through it rather than to the date they file."
-   ],
-   "policy": [
-    "If the US and Iran open direct talks, they could discuss arrangements for reporting shipping incidents without making that work contingent on agreeing how to verify Iran’s stated ban on nuclear weapons.",
-    "If airport roads in Beirut are blocked again, Lebanese authorities could issue separate notices on road access and flights so passengers do not take a resumption of flights to mean they can reach the terminal.",
-    "If Egypt wants to measure the effect of the Suez surcharge, it should compare crude tanker transits before and after the increase takes effect in March 2027 rather than use the tracked total for all vessels."
-   ]
-  },
-  "implicationRefs": {
-   "investors": [
-    [
-     23,
-     24
-    ],
-    [
-     56
-    ]
-   ],
-   "policy": [
-    [
      0,
      1,
      2,
      3,
      4,
+     24
+    ]
+   },
+   {
+    "channel": "shipping",
+    "t": "If operators hold ships in Gulf ports rather than risk an outbound passage, importers could face longer waits even if inbound sailings are not restricted. Vessels waiting to leave would be unavailable for their next voyages, leaving importers with fewer ships to book.",
+    "s": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     25
+    ]
+   },
+   {
+    "channel": "capital",
+    "t": "If a US ban covers transfers to Somalia handled by firms outside the US, Gulf payment firms could have to distinguish US-funded transfers from locally funded payments. If the rules are unclear, even permitted transfers could take longer while firms verify where the money came from.",
+    "s": [
+     56,
+     57
+    ]
+   }
+  ],
+  "implications": {
+   "investors": [
+    "If a large share of Egypt’s $5.7bn in IMF payments falls early in the four-year programme, holders of Egyptian debt should assess near-term funding needs rather than spread the sum evenly across the term.",
+    "If Iraq’s cabinet defers a vote on the draft 2027 budget, contractors that rely on federal payments should check which projects can proceed under existing allocations.",
+    "If the US starts procurement from Turkish shipyards, investors should look for funded orders and delivery schedules before counting the work as future revenue."
+   ],
+   "policy": [
+    "If Washington wants direct talks to start, it should establish whether the blockade can be discussed before deciding who carries the next message.",
+    "If Baghdad pursues federal control of the airports in Erbil and Sulaymaniyah to curb oil smuggling, it should decide whether it needs to run the terminals or only set and enforce cargo inspection rules.",
+    "If Gulf governments seek a stronger Gaza ceasefire, they should ask for separate reporting on deaths from new strikes and the recovery of people missing under rubble, so the cumulative toll is not mistaken for a measure of current violence."
+   ]
+  },
+  "implicationRefs": {
+   "investors": [
+    [
+     23
+    ],
+    [
+     47
+    ],
+    [
+     48
+    ]
+   ],
+   "policy": [
+    [
+     5,
+     6,
      7,
-     6
+     8,
+     9,
+     10
     ],
     [
-     27,
-     28,
-     29,
-     39
+     45,
+     46
     ],
     [
-     21,
-     22
+     32,
+     33,
+     34
     ]
    ]
   },
   "redHerrings": [
    {
-    "risk": "Treating Iran’s account of four tanker explosions in Hormuz as verified",
-    "why": "The Peninsula reported Iran’s claim that four tankers hit mines. UKMTO did not identify what struck the tanker off Khasab, and its separate report does not corroborate Iran’s account.",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-   },
-   {
-    "risk": "Treating Saudi responsibility for the Taiz market strike as established",
-    "why": "Houthi-run Al Masirah TV blamed Saudi Arabia, but Reuters later reported that the Houthis and Yemeni government forces traded blame. The reporting does not establish who carried out the strike.",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5"
+    "risk": "Treating the US military’s suspicion of mine-laying as an explanation for the tanker strikes",
+    "why": "Ynetnews reported that the US military suspected the Iranian boat was trying to lay mines. UKMTO reported an unidentified projectile in each separate tanker strike and did not link either one to the boat.",
+    "url": "https://www.ukmto.org/recent-incidents?incident=460b8c61-8831-4cc7-aa92-dc48e677f74d"
    }
   ],
   "underRadar": [
    {
-    "risk": "Mistaking counted crossings for predictable passage through Hormuz",
-    "why": "The weekly count from hormuz.data-tracking.net includes vessels whose signals disappeared on the way. It records movement but cannot tell charterers how reliably vessels can make a scheduled arrival.",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+    "risk": "A higher Hormuz crossing count masking how little is known about cargo flows",
+    "why": "Hormuz.data-tracking.net counts tugs, yachts and vessels whose signals disappear, so a rise in the total would not by itself show that more oil is getting through.",
+    "url": "https://hormuz.data-tracking.net/"
+   },
+   {
+    "risk": "An eastern Libyan succession being treated as agreement on a national command",
+    "why": "Asharq Al-Awsat and The New Arab reported that Saddam Haftar took command of the eastern Libyan National Army. Libya Review reported the parliament speaker’s call for a unified military under him, but the endorsement does not establish consent outside the east.",
+    "url": "https://libyareview.com/70632/libyas-parliament-speaker-calls-for-unified-military-under-saddam-haftar/"
    }
   ],
-  "watchRefs": [],
-  "questionsRefs": [],
-  "watch": [],
-  "questions": [],
+  "watchRefs": [
+   [
+    47
+   ]
+  ],
+  "questionsRefs": [
+   [
+    56,
+    57
+   ]
+  ],
+  "watch": [
+   "At Tuesday’s Iraqi cabinet session, watch whether ministers vote on the draft 2027 budget or only review the disputed Kurdistan Region provisions; a review without a vote would leave federal spending plans unsettled."
+  ],
+  "questions": [
+   "Which transfers from the US to Somalia would the proposed ban cover?"
+  ],
   "sources": [
    {
-    "t": "The Jerusalem Post: Trump administration seeks direct talks with Iran 'within days' to prevent escalation - report",
-    "url": "https://www.jpost.com/middle-east/article-919520"
+    "t": "UKMTO: UKMTO #275 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents?incident=460b8c61-8831-4cc7-aa92-dc48e677f74d"
    },
    {
-    "t": "Shafaq News: Vance and Bessent propose direct talks with Iran",
-    "url": "https://shafaq.com/en/World/Vance-and-Bessent-propose-direct-talks-with-Iran"
+    "t": "Shafaq News: Crew member injured in Hormuz tanker strike",
+    "url": "https://shafaq.com/en/World/Crew-member-injured-in-Hormuz-tanker-strike"
    },
    {
-    "t": "Rudaw (via Google News): Iran ignored US proposal for direct talks to avoid escalation: IRGC media",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMkQ2WVI5R3hMb2ZEQzNESVBWdllZbVp6Y2ljQmppRG5oRkpBTDVMYzd2cTdqRDhoZnNBUXZhTk5ZSmNQT3UxVzlpSTFyc0dIUS10OWx2TVhsbzV5TlUxSEd4VnREMEVoM2NCbDlhUHdfaE8yLTliRmNveE5yQXNRTkx0Qkk2cERFZXlRUmk4bHpLZkluOWZaQi1DYW1XNzFiUXpka2FlZXdCaFJZNW1BRFlDVDc3eU55YUNvaFEtcWZnOUdR?oc=5"
+    "t": "UKMTO: UKMTO #276 · Attack · Strait of Hormuz",
+    "url": "https://www.ukmto.org/recent-incidents?incident=a0f6ff1e-df22-45fb-9abb-7b0a8fab5f91"
    },
    {
-    "t": "Reuters (via Google News): Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+    "t": "The Jerusalem Post: Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
+    "url": "https://www.jpost.com/middle-east/iran-news/article-919633"
    },
    {
-    "t": "UKMTO: UKMTO #273 · Attack · Strait of Hormuz",
-    "url": "https://www.ukmto.org/recent-incidents?incident=db8bfd33-0ac8-49c9-aa79-8c712a743596"
+    "t": "Gulf News: Two tankers struck off Oman in single day as Hormuz tensions escalate",
+    "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
    },
    {
-    "t": "The Peninsula (via Google News): Iran says 4 'violating' oil tankers explode after hitting mines in Hormuz Strait",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSnRPc202YnlGVEIwRVVxanRTM1hFakk0YzZQWnI1MTZRMFZUN21OcVJSNjhuNXEtV0R2cXVmaVdiaEh0YWlzR2RBa2NpRVJIRVdERlk0Vm1rdkFSaVFYUkJzY1BHcWkxY3JiTjdxbG1pTmd5VWFsMXppSmhuTkU2X2hIX25yOWNqWFZaNGwxcnk5WjNxODh0S256S0Z5Tjd5UzVmUmd6ekZtcXlNaDlxY01oMl9lZWNncXZHeVRLTXJQSDBYZ2c?oc=5"
+    "t": "Doha News: Trump administration secretly approached Iran to propose direct negotiations: Axios",
+    "url": "https://dohanews.co/trump-administration-secretly-approached-iran-to-propose-direct-negotiations-axios/"
    },
    {
-    "t": "Al-Monitor: Iran prioritises military spending as war squeezes finances",
-    "url": "https://www.al-monitor.com/originals/2026/12/iran-prioritises-military-spending-war-squeezes-finances"
+    "t": "Shafaq News: Tehran answered US talks offer, Iranian official says",
+    "url": "https://shafaq.com/en/World/Tehran-answered-US-talks-offer-Iranian-official-says"
    },
    {
-    "t": "The Defense Post (via Google News): Iran’s Foreign Minister Says Nuclear Weapons Ban Remains in Force",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbVZWeFdoU1FjNVpJRGVpalVxSm1Rd2xIdE4xODg4VGJrQnRLNDBNTHl0Vm5hZDlwRHNQOU0tRVVoaThCZzktZjZrdF9vd1RIU2dvZ1RwY2ludXRMUy00ZXVLWFRkTzR5dXhtRWhualc0OHdUZjRvTWI5RHpFV3poWGhOdUliWDBRT3FudEpWZ2JSUVJ5bnNhaDlVaXFtSThwWk9xR1Nn?oc=5"
+    "t": "The Guardian: Iran dismisses leaked US talks proposal as spin before ‘another attack’",
+    "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks"
    },
    {
-    "t": "Gulf Times: Iran prioritises military spending in budget as war squeezes finances",
-    "url": "https://www.gulf-times.com/article/740985/business/iran-prioritises-military-spending-in-budget-as-war-squeezes-finances"
+    "t": "Yemen Online: Iran Conditions Talks with Washington on Lifting Sanctions and Naval Blockade",
+    "url": "https://yemenonline.info/middle-east/15062"
    },
    {
-    "t": "gCaptain: Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
-    "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
+    "t": "gCaptain: Iran Says No Talks With Washington Until Naval Blockade Ends",
+    "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/"
    },
    {
-    "t": "Maritime Executive: Saudi Forces Hit Four More Tankers at Ras Isa",
-    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
+    "t": "The Jerusalem Post: Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
+    "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
+   },
+   {
+    "t": "Ynetnews (via Google News): US military: We destroyed Iranian drone boat suspected of attempting to lay mines in Strait of Hormuz",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5OQl9VZE80eHFRR1IzX2ZrNUNyUXh5SXpZaHdZS0F5b2RQeEttTVFoaXVpMUd2YVNtX01iMFdrb21hdWQtSjYwSzZ2N1lEbm9SY1hZbg?oc=5"
+   },
+   {
+    "t": "gCaptain (via Google News): U.S. Destroys Another Iranian Mine-Laying Drone Days After Trump Administration Dismisses Hormuz Mine Threat",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdDBiN3RxbExwa1ZVZFBvcHF5Q0hUS3BiQUZhLVJHNWVreTNuVFVFeTRxUHRINTFiQ0RvRzY0MVM5eHFlYVBXX3Jwb0w0VUE1eTVnRVA3ZkZKQUFIbU04WFo3UTNtUzhHOVJwYVVFUkpoUktIRGkwdmxNM0NQUGdnb2VYN19oU0RtOVA4dnlBdWsxMVlUOWdVbTBmd3ZnVGlmRFU0ZUVONVN3OXc5NHU2QkVwT25BaTVaNWZOZnBsYkY4MHF6VGRyRw?oc=5"
+   },
+   {
+    "t": "The Jerusalem Post: 'They can't do a damn thing about it': Trump renews threat to strike Iran's Pickaxe Mountain",
+    "url": "https://www.jpost.com/middle-east/iran-news/article-919604"
+   },
+   {
+    "t": "Khaleej Times: Trump says US has not seen activity at Iran's Pickaxe Mountain",
+    "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-28-2026"
    },
    {
     "t": "Gulf News: Saudi Arabia intercepts Houthi drones after Jeddah power station attack",
     "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-intercepts-houthi-drones-after-jeddah-power-station-attack-1.500797764"
    },
    {
-    "t": "Reuters (via Google News): Houthis claim responsibility for attack on Saudi power station",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5"
+    "t": "gCaptain: Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+    "url": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/"
    },
    {
-    "t": "AP News (via Google News): Debris from intercepted missile kills 2 women in Saudi capital as Houthis are blamed",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ2EzWk4xZlU4Z2dmTEl0TU45cXpzZHhpUWt6Vm9abVJmOEd2TVpsbzZiX0xQWTdNUXMyVkVHODZfVkxDS0FRUHowTkUwakNZeTNiUFFlUno3N2R4cmJRMmo4YnpFZWt4eC1tTHJ5eUpSZ3ZCbVdteUNIX1BoY2UzQVVNVm9wSnJoMHBNZE9CNEhLc2NMNjlZOVIxcUlVV2cwSFlF?oc=5"
+    "t": "Ynetnews (via Google News): Report in Yemen: At least 10 killed in Saudi strike on port city of Mokha",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ySUQxVDg3OGl1N2tLMVZ6M1VxWVR6dGxoZ0hZWE10UnE4R25DeGxYMFo0NXFTMVdXOV96aUx6VWZDTGdOTFNnSG9JQnlnRmhMS0VCTg?oc=5"
    },
    {
-    "t": "Egypt Independent: Two women killed from intercepted Huthi missile over Riyadh region, Saudi Arabia says",
-    "url": "https://www.egyptindependent.com/two-women-killed-from-intercepted-huthi-missile-over-riyadh-region-saudi-arabia-says/"
+    "t": "The Jerusalem Post: Houthi-run Saba says at least 10 killed in reported Saudi attack on Yemen's Mocha",
+    "url": "https://www.jpost.com/middle-east/article-919634"
    },
    {
-    "t": "Khaleej Times: UAE strongly condemns Houthi group's targeting of Riyadh in Saudi Arabia",
-    "url": "https://www.khaleejtimes.com/uae/uae-condemns-houthi-targeting-riyadh-saudi-arabia"
+    "t": "The National: Yemeni government says Houthi missile killed 18 people in Taiz market",
+    "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/"
    },
    {
-    "t": "Reuters (via Google News): Houthis, Yemeni government forces exchange blame over deadly Taiz market strike",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxjcDlMYnJsLTZya2ZhSjlfMTdiT3hpdUZudmdmR1JYclFDVmhual9sQklSN3lFQ2lLRW0ybm5QU3BTZ1ZMMUZoV2VCSWltWDBmNTBmcG9EUWtrNzRYQ0VLYTR1dDA5ZDJCekZWTVI4Tl9pQThHcTItZXlOUHVDRFlaRFl6Uld1WlJza24yNzA5Q0ZzLVoyalpBMnlpWUs1ckQ0QjhxdzlTanRB?oc=5"
+    "t": "Al Jazeera English: Yemeni army commander leading troops against Houthis killed in Taiz",
+    "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss"
    },
    {
-    "t": "Al-Monitor: Eleven killed in Saudi strike in Yemen, Houthi-run TV reports",
-    "url": "https://www.al-monitor.com/originals/2026/12/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
+    "t": "Yemen Online: Yemen: Houthi Missile Kills Top Yemeni General in Push to Break Siege of Taiz",
+    "url": "https://yemenonline.info/special-reports/15059"
    },
    {
-    "t": "Reuters (via Google News): Oil falls as US push for direct talks with Iran reduces Middle East tensions",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWmFwNFh2THdWeVR2em1ZZjhqbklYa3E0bmpEZDI1TWtVV05YVmdZbDdkai1NdU1aRENSQ19CLVN3cDh2Qy1WVFlJUGhvZDljSmlSWlpac0hjNmNqZEtwcjhhVWRieVRIVERVaGN5WlRka0Q0bHNuWEpYVExfcGh0dTJnVno5MHdHZWYxd3FfZnBLaXJ6Sjc5Y1RGdFhwNlZVaFJENERlV2gyYW1pMTJTRHVaTExDeVBzeUVVVEtR?oc=5"
+    "t": "OilPrice: Why Iraq Won't Leave OPEC in 2027",
+    "url": "https://oilprice.com/Energy/Crude-Oil/Why-Iraq-Wont-Leave-OPEC-in-2027.html"
    },
    {
-    "t": "Yahoo Finance, delayed: Brent crude futures (Feb 2027) at $90.80/bbl, little changed on the session",
-    "url": "https://finance.yahoo.com/quote/BZG27.NYM/"
+    "t": "Daily News Egypt: Egypt’s post-IMF growth plan begins with $5.7bn due to the Fund by 2030",
+    "url": "https://dailynewsegypt.com/2026/12/28/egypt-post-imf-growth-plan-begins-with-5-7bn-due-to-fund-by-2030/"
    },
    {
-    "t": "Yahoo Finance, delayed: WTI crude futures (Feb 2027) at $80.98/bbl, up 0.1% on the session",
-    "url": "https://finance.yahoo.com/quote/CL%3DF/"
+    "t": "Reuters (via Google News): Israel to reassess natural gas export policy as local AI energy needs grow",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGQ0VlFUZFRENWFrQmRkUHlkWF9CVk91cjdpb0g0Wi1PNUxNRkxFbEJCLWtOMnlTMWZnN0ZNRE1qQkMxVC0xS29ZcXRhdzdURkY1RzFkMFpvYWp2TVJaY2haR0FkbzF4UndDLUtialowbVpIQ0pKcVRpYlNyVWktUWRycnVEU19vVGcyOG9BZmVrT2J0UVpXbzRXOG1ySGNOVnZPYWs4cnNmWkVwbGRac0Q1ejVSWWh4UHJjZQ?oc=5"
    },
    {
-    "t": "Ahram Online (via Google News): Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORE1zb2g2WmV2ZEl0Z2FaUjRXeTdLM3NyaGh1TDFVdzc1bGxXMTNnV0lqYzFXZkE2Zl9yRjRhdkFFTTFDZHdkdWJEOWY2NGZPcHFvZldDVzlwenBlcHU0WDJDUWdIZUxFYy1CRWhtUkZyeUJMN2JNbmVlNUlvOU1XaGEtQmZwRVpUT3NPZmJUVUJqdGRhTVozMzhKdGc1dXlSLVBKYkZwYXByVGQzbFZrRVd3?oc=5"
-   },
-   {
-    "t": "IMF PortWatch: Suez Canal: 301 vessel transits in the week to 20 Dec, against 298 the week before and an average of 516 a week in 2023. That is 58% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
-    "url": "https://portwatch.imf.org/"
-   },
-   {
-    "t": "Reuters (via Google News): Israel central bank chief to step down nearly two years early",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTThmc2ZfRFFUeHhhR01pbnRjRTVDOGxyUkp0bmROUEJZWlBWaVczbTZhb3hUZ0txVnRIa2lQZHNfWVE5T2laNXFsNnhiU2x3WXNrdU1wbEZPcHZjLU1OS05Nem1MVHU1ZGNDRU5tdmdjZks0X2tGSGlOZkhCRG1VaDJhZWlJdHVhdVJEZ3JxX1ZNMVp5OWdpeVQ4cTBSMGt4MDlCT0Vuaw?oc=5"
-   },
-   {
-    "t": "The New Arab: Israel central bank chief to step down, warns of challenges",
-    "url": "https://www.newarab.com/news/israel-central-bank-chief-step-down-warns-challenges"
-   },
-   {
-    "t": "Libya Herald: Arabian Gulf Oil Company announces resumption of operations at Al-Hamada Field after end of enforced closure",
-    "url": "https://libyaherald.com/2026/12/arabian-gulf-oil-company-announces-resumption-of-operations-at-al-hamada-field-after-end-of-enforced-closure/"
-   },
-   {
-    "t": "hormuz.data-tracking.net: Hormuz crossings: hormuz.data-tracking.net, a tracker that also counts ships whose signal disappeared on the way, found 192 crossings in the week to 27 Dec. It includes small vessels such as tugs and yachts, so it is not comparable with the PortWatch count, and recent days can still rise",
+    "t": "hormuz.data-tracking.net: Hormuz crossings: hormuz.data-tracking.net, a tracker that also counts ships whose signal disappeared on the way, found 199 crossings in the week to 28 Dec. It includes small vessels such as tugs and yachts, so it is not comparable with the PortWatch count, and recent days can still rise",
     "url": "https://hormuz.data-tracking.net/"
    },
    {
-    "t": "Yemen Online: Beirut Airport Resumes Flights After 18-Hour Road Blockade",
-    "url": "https://yemenonline.info/middle-east/15037"
+    "t": "Reuters (via Google News): Gulf stocks mixed as investors weigh US-Iran breakthrough prospects",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMXdHRV95RmRWTkM3VEg1SklybEdOeG1iazg0THhkejhveE9TMDZOcnpoVFUyemp6ZE91WUVhekhLUnAtTkFYYTBac3ZDdVhJUWZYWlJlSE5FalBGb0dybTNfQUtrUTlRaEh3Q0NYRGkxU3p6ZFBlMlRtTUQ5X0xxUmowdTdxQ2RXSm9yZ3VjbndHSXZYZ2lIdWZXR3JISGxsMjZGdTk3VE5hTXZL?oc=5"
    },
    {
-    "t": "Gulf News: Beirut airport reopens after Hezbollah blockade; Emirates cancels flights, flydubai reports delays",
-    "url": "https://gulfnews.com/world/mena/beirut-airport-reopens-after-hezbollah-blockade-emirates-cancels-flights-flydubai-reports-delays-1.500797035"
+    "t": "Yahoo Finance, delayed: WTI crude futures (Feb 2027) at $80.09/bbl, up 0.2% on the session",
+    "url": "https://finance.yahoo.com/quote/CL%3DF/"
    },
    {
-    "t": "Khaleej Times: Emirates cancels some flights to Beirut amid blockade, suspension of operations",
-    "url": "https://www.khaleejtimes.com/business/aviation/emirates-flights-beirut-suspended-blockade-december-27-28"
+    "t": "Yahoo Finance: TASI closed at 9,749.17 on 2026-12-28, down 0.16%",
+    "url": "https://finance.yahoo.com/quote/%5ETASI.SR/history/"
    },
    {
-    "t": "The Jerusalem Post (via Google News): Israel risks new Hezbollah war after Abu Issa assassination",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5"
+    "t": "Yahoo Finance: DFM General Index closed at 6,921.61 on 2026-12-28, up 1.17%",
+    "url": "https://finance.yahoo.com/quote/DFMGI.AE/history/"
    },
    {
-    "t": "The New Arab: Israel's Eisenkot resumes assassinations and strikes in Lebanon",
-    "url": "https://www.newarab.com/news/israels-eisenkot-resumes-assassinations-and-strikes-lebanon"
+    "t": "L'Orient Today (via Google News): Israeli strikes hit Aley and Bekaa districts, kill Hezbollah military chief; road blockades disrupt Beirut airport: Everything you need to know this Monday",
+    "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOSHY3RHQwQUxMTk4xdjV4ejFubFEycXk0YjlyMC1lWlBiYWg2bk44VG1qLVl6aVRLeDhrcXNQWjBHNjNHclhpbEU2ZXVYeDFxcjRoSUhpN0hUdGp5TGlqbGQ2NEhWNUxTNnJvNWlnWXlnZktqN29OcWJvWFVOWGk2cjdYeEpWQXpnaThtdm1udkx0aGVJc1E1UFBUQzg1b0o0QW1FbjJIWEJKS3MwUlhtT29CdG01RUhkZU9TOVZuS2RfWU53VFVTcWl1Z2F3YTFQUFdoa0w4Z2t3WmtSMm5XQ0czX1RqY1lCcXN0Qy1oWllPWi1DMDN6RnI0c0JjVmswSXNGYlp1YmVBbS0xQ0VyY052RlpkZWxUUDVra0x4ZTF2a3lyQlhkWTI1QQ?oc=5"
    },
    {
-    "t": "France 24: Hezbollah commander killed near Beirut",
-    "url": "https://www.france24.com/en/hezbollah-commander-killed-near-beirut"
+    "t": "Al-Monitor: Eisenkot’s dual strategy in Lebanon: Strike Hezbollah, advance diplomacy",
+    "url": "https://www.al-monitor.com/originals/2026/12/eisenkots-dual-strategy-lebanon-strike-hezbollah-advance-diplomacy"
    },
    {
-    "t": "Gulf News: Israel launches fresh strikes on Beirut as explosions rock Hezbollah stronghold",
-    "url": "https://gulfnews.com/world/mena/israel-launches-fresh-strikes-on-beirut-as-explosions-rock-hezbollah-stronghold-1.500797761"
+    "t": "France 24: Death toll in Gaza Strip reaches 75,000, health ministry says",
+    "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
    },
    {
-    "t": "The Jerusalem Post (via Google News): IDF denies attacking Lebanon after reports of strikes on Hezbollah stronghold in Beirut",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBmNDBENnJTVTNQSV9keVZJaEJBVWVaRmR2VEQzWFgyYVZqNHh5b3RxREpkUDBpVXBTRXZmUjgyakJ4bHdKVjNmeVFUNDV2bTRSOUZ2ZEpNUC1pUjRSd05XRmVlY0RCUUpkcFh2NWhR?oc=5"
+    "t": "Al Jazeera English: 75,000 Palestinians killed in Israel’s genocidal war on Gaza",
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss"
    },
    {
-    "t": "Naharnet: Hezbollah says Dahieh blasts caused by shoe factory fire",
-    "url": "https://www.naharnet.com/stories/en/324682-hezbollah-says-dahieh-blasts-caused-by-shoe-factory-fire"
+    "t": "Gulf News: Gaza reports 75,000 deaths since start of Israel war",
+    "url": "https://gulfnews.com/world/mena/gaza-reports-75000-deaths-since-start-of-israel-war-1.500798778"
    },
    {
-    "t": "The New Arab: At least 103 killed in Gaza since Eisenkot assumed premiership",
-    "url": "https://www.newarab.com/news/least-103-killed-gaza-eisenkot-assumed-premiership"
+    "t": "The National: Beirut in turmoil as Hezbollah supporters resume riots",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/28/beirut-prepares-for-renewed-hezbollah-protests-after-turbulent-weekend/"
    },
    {
-    "t": "Ahram Online (via Google News): Israeli forces kill four in Gaza including girl: Civil defense - War on Gaza - War on Gaza",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOLU9zWHVUaUtiYVFqSGlrUUZIWmw1NEFJY3kxWGF5OE5mZEpQMjE1QzVad1M2UDFMWkpiNlhmd2RPY2ppWHNHVEVESkhfaHVBNy05WFdrQVd4OVJGcjFlc0FCVzJ2RHdFa0xuQlpHd0N5bWtpd1duSnlPWENmWmEtRGxtT2dHeGlmX0E0MFloSXpiOWNFU1M2VFZKSmN1MkZfRHEzT2hsRWdadEVMTG5uV2xUZDQyR1ptLU1z?oc=5"
+    "t": "Yemen Online: Hezbollah Resumes Blocking Roads in Beirut , Vows Continued Escalation",
+    "url": "https://yemenonline.info/middle-east/15049"
    },
    {
-    "t": "Arab News (via Google News): Israeli forces kill 4 in Gaza, including girl: civil defense",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQb1FJNnQ0cTJFcWdwWU1kZG9PdnFMY1VRWXdOdXVpVlQzdmRlbU00WE1oTjF3WWRlVE4tdms5YVI3ZmR0ZXBPRnBUNl90QjRiTy1JQUpkSk40ZVVjX242LXpoS3hlWmJHdENad0lJalZ1MDhZbDlMeVhRdVIwczA4OWhOeUMwRDVaZGZZdWhFUUtwb3c2M1ZTMTVRWlo5Q0o4aERPelJB?oc=5"
+    "t": "France 24: Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
+    "url": "https://www.france24.com/en/middle-east/20261228-live-explosions-in-south-beirut-caused-by-factory-chemical-reaction-hezbollah-says"
    },
    {
-    "t": "The National: Travel chaos grips Beirut as Hezbollah renews blockades",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/27/travel-chaos-grips-beirut-as-hezbollah-renews-blockades/"
+    "t": "Khaleej Times: Explosions in south Beirut caused by factory chemical reaction, Hezbollah says",
+    "url": "https://www.khaleejtimes.com/world/mena/explosions-south-beirut-factory-chemical-reaction"
    },
    {
-    "t": "The Times of Israel (via Google News): Trump says he asked Eisenkot to normalize ties with Syria during meeting last week",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOM29RNWhXSWxEblhVajFVeHNzYkxuNGJBUXZjZy1wcUN3b05TV2ttSWMtaVp0SG5SbkJxejB1RDVEU1J4cjhpSUJ1U0xsRGRqak5ZTFNmbjJPa2JTMllqR1dmNE1Ham1uUl9kNHRhamRneXlVbnUwY1dMWU81blZrRTB6Zmw0c3J6R0RuSmdXX2RNZXEzSU40UzVEbm5YMjhkMHE3MzdLWjAyTXVLMEYtRjJlb9IBuAFBVV95cUxQWkhtU0RQZ0RQN3dwNW52RkxhMzNERHBwcGNycnIxc1VFdjYzRTVJMXpEU2pqaGphR21UeEhkeHJieWlyX05xbVY4Z3FhVHlhSlNnaS1SWjFNamI3aGtiOWh3RUFCNGRQMjFEbHIwX0o2SjhUanlNOG5lM2MwMzk4N1dIUFRLRFRjOGpBTWNTdWVCOTdiU3NiLUxTb1lFY0xReHoyLTdOSWs2QXBKbWVzazhBUXdrcVpS?oc=5"
+    "t": "France 24: Israel's Eisenkot orders task force to tackle violence after 100 arrested during anti-govt riots",
+    "url": "https://www.france24.com/en/middle-east/20261228-israel-s-eisenkot-orders-task-force-to-tackle-violence-after-100-arrested-during-anti-govt-riots"
    },
    {
-    "t": "Ynetnews (via Google News): Trump says he asked Eisenkot to normalize ties with Syria, backs Hezbollah strike",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4yejFHem1jX2h2ZXdWZjVfbGFMa1piU3p1dzVkUHZacG5hUlJpdVo0SWlpeGc1QXR3SVlvYS1hNVJFdC13RjRaZVQ3MUxqZjV1RFV1UHZB?oc=5"
+    "t": "Khaleej Times: Israeli PM Eisenkot creates task force to tackle violence after 100 arrested during riots",
+    "url": "https://www.khaleejtimes.com/world/mena/israel-pm-eisenkot-task-force-tackle-violence-100-arrested-riots"
    },
    {
-    "t": "Al-Monitor: Iraq appoints new navy and air defence commanders amid heightened security alert",
-    "url": "https://www.al-monitor.com/originals/2026/12/iraq-appoints-new-navy-and-air-defence-commanders-amid-heightened-security-alert"
+    "t": "The New Arab: Israel's Eisenkot eyes Shin Bet role in tackling protests",
+    "url": "https://www.newarab.com/news/israels-eisenkot-eyes-shin-bet-role-tackling-protests"
    },
    {
-    "t": "Shafaq News: New naval, air defense commanders appointed in Iraq",
-    "url": "https://shafaq.com/en/Security/New-naval-air-defense-commanders-appointed-in-Iraq"
+    "t": "Asharq Al-Awsat: Baghdad Arrests Kataib Hezbollah Shura Council Members as Confessions Shed Light on Tanker Attacks",
+    "url": "https://english.aawsat.com/node/5357791"
    },
    {
-    "t": "Al-Monitor: Iraq appoints new military commanders amid rising tensions with Iran-backed militia",
-    "url": "https://www.al-monitor.com/originals/2026/12/iraq-appoints-new-military-commanders-amid-rising-tensions-iran-backed-militia"
+    "t": "The New Arab: Iran brokers temporary truce between Iraq and Kataib Hezbollah",
+    "url": "https://www.newarab.com/news/iran-brokers-temporary-truce-between-iraq-and-kataib-hezbollah"
    },
    {
-    "t": "Yemen Online: Iraq’s Kataib Hezbollah claims attack on Kuwait",
-    "url": "https://yemenonline.info/middle-east/15004"
+    "t": "Shafaq News: Kataib Hezbollah standoff eases, but Tehran remains central to the outcome",
+    "url": "https://shafaq.com/en/Report/Kataib-Hezbollah-standoff-eases-but-Tehran-remains-central-to-the-outcome"
    },
    {
-    "t": "IraqiNews: Iran-backed Kataib Hezbollah claims responsibility for Kuwait attack",
-    "url": "https://www.iraqinews.com/iraq-war/iran-backed-kataib-hezbollah-claims-responsibility-for-kuwait-attack/"
+    "t": "The National: Iraq seeks control of two Kurdish airports in smuggling crackdown",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/28/iraq-seeks-control-of-two-kurdish-airports-in-smuggling-crackdown/"
    },
    {
-    "t": "Arab News (via Google News): Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZzN2ZzNGWERlemZwOFpqTkQyMkNxU1ZFNzJVTlFvQnhHbm04cHpHU3V2V2EwYTRISmp6SlpackI2U0liUmRHOTFoWmlwRkxYNlZ4NS1FRHpyTUxtTjc4cDFnX0g2cDNYNW1va2xzaGxfUldJWEtEQXZ4aGlXUmRVbkFXVC1OSjV5V0xOVExzeTVjLXl2LVdSS0hIY3JCZGVRM3gtUGU4SEsydktwei1DSFVZaENHN2pUeUVZUmpmRFptQkxGYXFsVg?oc=5"
+    "t": "Rudaw (via Google News): Federal delegation recommends Baghdad take over Kurdistan Region airports, border crossings",
+    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1JSWVVa0N4TXAwSk8ycGdMSzVxcHZ1d3pTRFJpb1QyYWFiLXJPZmlSWnVUVUVseE9kWnlCOUF0blZicE1fUG5jVXQ4ekl6RlNGQ0xad0JZVlhaOFVxWmlNX0hsTQ?oc=5"
    },
    {
-    "t": "Reuters (via Google News): Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOeDVhZlFMeWwzZ3MxOC1pUE9mcnQzV1lkWWsxVUJXVGI5X2xuVjRaQ2EyWWtxaXFWYU5oTktmMUN0VGJVNjlNTDlORFdtd2tYZzJNUklrcVc5OVZzRHpFUWJsNjVRTnNVUlhIR28xSXVTb19kWVBrQVQwX3VtdVBzaE9Yd1hYWnBlbmtGWnJ2NmtGYlBCbHFZVTlqSm5wZFFTNXpmSkkzbzVMZ21veF9maWhzWXlLZG5WRHZ6cFZJdzM3SE04cjhveS1RSEVPWVVuOXc?oc=5"
+    "t": "Shafaq News: Iraqi Cabinet unlikely to vote on 2027 budget Tuesday",
+    "url": "https://shafaq.com/en/Iraq/Iraqi-Cabinet-unlikely-to-vote-on-2027-budget-Tuesday"
    },
    {
-    "t": "Shafaq News: Drone targets Iranian Kurdish opposition site near Erbil",
-    "url": "https://shafaq.com/en/Kurdistan/Drone-targets-Iranian-Kurdish-opposition-site-near-Erbil"
+    "t": "The Defense Post (via Google News): US Eyes Turkish Shipyards to Build Warships as Defense Ties Deepen",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBhT0dSZ0ZxbjRRYktQWTVmTEw2TjIwZlVDcFFJNngwMnZNV004YU50TXJYdURIa29TX1B6OVdaUEd4dFczdzRwT3BkLTFkMzZPSURTRGo1SmlqMEk5NzZDVXdMWHU5bU9kM2lqa3h0LUItSlI5SE04WkpVYmZ2Zw?oc=5"
    },
    {
-    "t": "Rudaw (via Google News): Iraqi authorities arrest over 15 in raid on North Oil Company in Kirkuk",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTW0xay1WeFZsdUZ6cWNqRzhERWRROEp4RVhvRU9OV1JwZFBtQU5uOEwya28xdl9rSWs3QjBDdU5LNW1kOG9uSVBucnp1VWw1dzVVRlNON3VJMWtBRzM4SFdRaVNvVUh6TmlUeXlYSXFxRDU3bE94dVQ3ZWZyU1BLZ1MwUEJIUGpZeWF1VXZBSTNVTExCQlZ5MjBNbkk2WHBnXzlQTnM3V2g3WTQyREFDbEpoQVc5NEhxek1rUE96a1VaZTg?oc=5"
+    "t": "Radio Dabanga: Sudan recalls ambassador from Ethiopia, closes Galabat border crossing",
+    "url": "https://www.dabangasudan.org/en/all-news/article/sudan-recalls-ambassador-from-ethiopia-closes-galabat-border-crossing"
    },
    {
-    "t": "The New Arab: Thousands flee as fighting rages near Sudan-Ethiopia border",
-    "url": "https://www.newarab.com/news/thousands-flee-fighting-rages-near-sudan-ethiopia-border"
+    "t": "Radio Tamazuj: Sudan recalls ambassador to Ethiopia after border conflict",
+    "url": "https://www.radiotamazuj.org/en/news/article/sudan-recalls-ambassador-to-ethiopia-after-border-conflict"
    },
    {
-    "t": "The National: Sudan's Kasala region declares general mobilisation as fears grow of RSF advances",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/27/sudans-kasala-region-declares-general-mobilisation-as-fears-grow-of-rsf-advances/"
+    "t": "The National: Sudan's military-backed government claims major RSF offensive thwarted",
+    "url": "https://www.thenationalnews.com/news/mena/2026/12/28/sudans-military-backed-government-claims-major-rsf-offensive-thwarted/"
    },
    {
-    "t": "Bloomberg: Trump Plans Ban on Transfer of ‘Looted’ Welfare Money to Somalia",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-27/trump-plans-ban-on-transfer-of-looted-welfare-money-to-somalia"
+    "t": "Asharq Al-Awsat: Saudi Arabia, Five Countries Urge De-escalation in Sudan, Stress Stability",
+    "url": "https://english.aawsat.com/node/5357590"
    },
    {
-    "t": "Gulf News: Trump announces ban on 'remittances' from US to Somalia",
-    "url": "https://gulfnews.com/world/americas/trump-announces-ban-on-remittances-from-us-to-somalia-1.500797718"
+    "t": "Libya Review: Libya’s Parliament Speaker Calls for Unified Military Under Saddam Haftar",
+    "url": "https://libyareview.com/70632/libyas-parliament-speaker-calls-for-unified-military-under-saddam-haftar/"
    },
    {
-    "t": "UN News: ‘My baby cries day and night’: Mothers go hungry as famine threatens South Sudan",
-    "url": "https://news.un.org/feed/view/en/story/2026/12/1169072"
+    "t": "The New Arab: New commander-in-chief of eastern Libya's army sworn in",
+    "url": "https://www.newarab.com/news/new-commander-chief-eastern-libyas-army-sworn"
    },
    {
-    "t": "Daily News Egypt: Egypt to introduce online system for ministerial real estate approvals in February 2027",
-    "url": "https://dailynewsegypt.com/2026/12/27/egypt-to-introduce-online-system-for-ministerial-real-estate-approvals-in-february-2027/"
+    "t": "Asharq Al-Awsat: Saddam Haftar Sworn in as Commander-in-Chief of Eastern Libyan National Army",
+    "url": "https://english.aawsat.com/node/5357830"
+   },
+   {
+    "t": "Reuters (via Google News): Trump seeks to ban remittances from US to Somalia",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORy04X1FzeGQ2cGNlNllDM195ejBrbHZPV09rd0FyckFFOHI3WG44Nl9wVldaeGt5UWpIaGVlY25DNkM1VnBPcHJmNGZOLVlEaXZTS0U5RjlZT3Z6VHpNRXViSi01bGhPSVZsOUpRempjcTJOaXVlMlo0NGhuYWhQdWxCejQ3TUt3dy1CWENtS2pmZXI2QzR1MThsd084ejh6YTkw?oc=5"
+   },
+   {
+    "t": "Middle East Eye: Trump wants to ban US remittances to Somalia",
+    "url": "https://www.middleeasteye.net/news/trump-wants-ban-us-remittances-somalia"
    }
   ],
   "verification": {
