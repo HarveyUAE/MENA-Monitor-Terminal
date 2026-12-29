@@ -982,7 +982,7 @@
       const bars = dims.filter(([k]) => Number.isFinite(Number(p[k]))).map(([k, label]) =>
         `<div class="mp-dim"><span>${label}</span><i style="--w:${Math.max(0, Math.min(10, Number(p[k]))) * 10}%;--c:${riskColor(Number(p[k]))}"></i><b>${esc(p[k])}</b></div>`).join("");
       const n = countryWire(p.id);
-      return `<b>${esc(p.name)}</b><div class="mp-score">Vulnerability score <strong>${Number(p.score).toFixed(1)}</strong>/10${p.trend ? " · " + esc(p.trend) : ""}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
+      return `<b>${esc(p.name)}</b><div class="mp-score">Vulnerability score <strong>${Number(p.score).toFixed(1)}</strong> of 10${p.trend ? " · " + esc(p.trend) : ""}</div><div class="mp-meta">${esc(riskDate())} · Automated, no human review</div>
         ${bars ? `<div class="mp-dims" aria-label="Score by dimension, 1 strong to 10 weak">${bars}</div>` : ""}
         <p>${esc(p.note)}</p>
         <div class="mp-meta">${n} related ${n === 1 ? "story" : "stories"}</div>
@@ -1193,7 +1193,7 @@
         seen:country.p.some(poly=>poly.some(ring=>ring.some(pt=>inside(project(pt)))))});
       const {path, seen} = outlines.paths.get(country);
       const watched = score && watch.countries.has(score.id);
-      const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · risk "+score.score.toFixed(1)+"/10 · "+MenaCountryRisk.label(score.score) : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
+      const shape = `<path d="${path}" class="fallback-land${risk >= 0 ? " risk-"+risk : ""}${shownHighlights.has(score?.id) ? " country-new" : ""}${watched ? " watched" : ""}" fill-rule="evenodd"><title>${esc(country.n)}${risk>=0 ? " · vulnerability score "+score.score.toFixed(1)+" of 10" : ""}${watched ? " · on your watchlist" : ""}</title></path>`;
       return score ? `<a href="#country/${esc(score.id)}" aria-label="${esc(country.n)} risk profile">${shape}</a>` : `<g aria-hidden="true">${shape}</g>`;
     }).join("");
     const grid = [];

@@ -42,10 +42,10 @@ test("mixed historical precision and same-day updates do not invent country risk
 
 test("a country link counts only one dated new fact per incident with an addressable story",()=>{
   const since=Date.parse("2026-01-02"),now=Date.parse("2026-01-04");
-  const event={eventId:"a",title:"Report",severity:3,countries:["EG"],first:"2026-01-03",incidentKey:"key"};
+  const event={eventId:"a",title:"Report",severity:4,countries:["EG"],first:"2026-01-03",incidentKey:"key"};
   const rows=[event,{...event,eventId:"b",newFactAt:"2026-01-03T14:00Z"},
     ...[{eventId:"a/b"},{first:"2026-01-02",last:"2026-01-03"},{newFactAt:"bad"},
-        {first:"2026-01-05"},{severity:2},{countries:["KW"]}].map(x=>({...event,incidentKey:null,...x}))];
+        {first:"2026-01-05"},{severity:3},{countries:["KW"]}].map(x=>({...event,incidentKey:null,...x}))];
   assert.deepEqual(risk.developments(rows,"EG",since,now).map(r=>r.event.eventId),["b"]);
 });
 test("ambiguous scores, identity swaps and incompatible history cannot distort the published scale",()=>{

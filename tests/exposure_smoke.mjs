@@ -35,7 +35,7 @@ for (const [name, vp, mobile] of [['desktop',{width:1440,height:900},false],['mo
   }
   check(await page.evaluate(() => !!document.querySelector('#exposureMount [data-ex-root]')), `${name}: exposure renders into #exposureMount`);
   await page.evaluate(() => document.getElementById('exposureMount').scrollIntoView());
-  await page.click('#exposureMount .ex-filters > summary');
+  await page.click('#exposureMount [data-ex-act="filter"]');
   await page.click('#exposureMount [data-ex-act="watch"]');
   await page.waitForTimeout(500);
   const R = await page.evaluate(() => {
@@ -45,6 +45,26 @@ for (const [name, vp, mobile] of [['desktop',{width:1440,height:900},false],['mo
   });
   check(R.rows.length === 2 && R.rows.some(r => /Kuwait/.test(r)) && R.rows.some(r => /Bahrain/.test(r)), `${name}: KW and BH rows (${R.rows[0]?.slice(0,60)})`);
   check(R.prov >= 1 && R.provCount === 0 && !/Automated ·/.test(R.provText), `${name}: sections carry data-prov but show no chips (${R.prov} sections, ${R.provCount} chips)`);
+  // An opened row, the keyboard and the reader's place survive a refresh, even when the counts in it move.
+  await page.click('#exposureMount [data-open="KW"]');
+  await page.locator('#ex-KW details summary').first().click();
+  await page.focus('#exposureMount [data-open="KW"]');
+  await page.evaluate(() => document.dispatchEvent(new Event('mena:desk-updated')));
+  await page.waitForTimeout(600);
+  const K = await page.evaluate(() => ({kw:!document.getElementById('ex-KW').hidden, inner:!!document.querySelector('#ex-KW details[open]'), bh:!document.getElementById('ex-BH').hidden, bhInner:!!document.querySelector('#ex-BH details[open]'), at:document.activeElement?.dataset.open}));
+  check(K.kw && K.inner && !K.bh && !K.bhInner && K.at === 'KW', `${name}: only the opened country stays open after a refresh (${JSON.stringify(K)})`);
+  // A file that fails must not read as "none".
+  await page.route(/portwatch\.json|hormuz-exposure\.json/, r => r.abort());
+  await page.evaluate(() => { localStorage.setItem('menaExposure.v1', JSON.stringify({countries:['SA','QA'], chokes:[]})); });
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#exposureMount tr[data-country="SA"]');
+  await page.waitForTimeout(800);
+  const gone = await page.locator('#exposureMount tr[data-country="SA"]').innerText();
+  check((gone.match(/Unavailable/g) || []).length >= 2 && !/None/.test(gone), `${name}: failed files read as unavailable (${gone.replace(/\s+/g, ' ')})`);
+  await page.unroute(/portwatch\.json|hormuz-exposure\.json/);
+  await page.evaluate(() => { localStorage.setItem('menaExposure.v1', JSON.stringify({countries:['KW','BH'], chokes:['hormuz']})); });
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#exposureMount tr[data-country="KW"]');
   await page.locator('#exposureMount').screenshot({path:OUT+`exposure-${name}.png`});
   // Map watchlist highlight: the risk-watch layer exists and filters to watched countries.
   await page.evaluate(() => { location.hash = '#map'; });

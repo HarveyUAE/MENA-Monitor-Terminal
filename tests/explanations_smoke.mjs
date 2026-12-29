@@ -80,7 +80,7 @@ async function run(width) {
 
   await open("#exposure", ".ex-table tbody tr");
   assert.match(await page.locator(".ex-scope").innerText(), /Showing[\s\S]*UAE[\s\S]*all straits/);
-  await page.locator(".ex-filters > summary").click();
+  await page.locator('[data-ex-act="filter"]').click();
   await page.locator('[data-ex-act="gcc"]').click();
   await page.locator(".ex-chip").filter({ hasText: /^Hormuz$/ }).click();
   assert.match(await page.locator(".ex-scope").innerText(), /Bahrain, Hormuz$/);

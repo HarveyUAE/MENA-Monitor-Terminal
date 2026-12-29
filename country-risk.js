@@ -81,7 +81,7 @@
     if(!Number.isFinite(since)||since>now||!Array.isArray(events))return out;
     for(const event of events){
       const at=Date.parse(event?.newFactAt||event?.first);
-      if(!(at>since&&at<=now)||!Number.isInteger(event.severity)||event.severity<3||event.severity>5||
+      if(!(at>since&&at<=now)||!Number.isInteger(event.severity)||event.severity<4||event.severity>5||
          !Array.isArray(event.countries)||!event.countries.includes(id)||!event.title||
          !/^[A-Za-z0-9_-]{1,40}$/.test(event.eventId||""))continue;
       out.push({event,at});

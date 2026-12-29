@@ -41,17 +41,18 @@
     }
     return out;
   }
-  /** rows: MenaGulfNow.exposure() for the Gulf; share: ships through Hormuz now as a share of its usual week. */
-  function exposure(rows, share) {
+  /** rows: MenaGulfNow.exposure() for the Gulf. */
+  function exposure(rows) {
     const sends = list(rows).filter(r => r?.oil > 0).sort((a, b) => b.oil - a.oil), none = sends.filter(r => /^none$/i.test(r.way)).map(r => r.name), nearly = sends.filter(r => /^almost none$/i.test(r.way)).map(r => r.name);
     if (!none.length) return "";
-    return `${words(none)} ${none.length === 1 ? "has" : "have"} no way round Hormuz for oil${nearly.length ? `, and ${words(nearly)} almost none` : ""}${Number.isFinite(share) ? `; ${share}% of its usual tracked ships pass` : ""}.`;
+    return `${words(none)} ${none.length === 1 ? "has" : "have"} no way round Hormuz for oil${nearly.length ? `, and ${words(nearly)} almost none` : ""}.`;
   }
-  /** rows: [{id, name, score}] for all countries; gulf: the ids to compare first. */
-  function scores(rows, gulf) {
-    const valid = list(rows).filter(r => r.score >= 1), here = valid.filter(r => gulf.includes(r.id)).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)); if (here.length < 2) return "";
+  /** rows: [{id, name, score}] for all countries; group: the ids to compare, here the six GCC states. Weakest first. */
+  const weakest = (rows, group) => list(rows).filter(r => r.score >= 1 && group.includes(r.id)).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  function scores(rows, group) {
+    const here = weakest(rows, group); if (here.length < 2) return "";
     const high = here.filter(r => r.score === here[0].score), low = here.filter(r => r.score === here.at(-1).score); if (high.length === here.length) return "";
-    return `${words(high.map(r => r.name))} ${high.length === 1 ? "is" : "are"} the most vulnerable Gulf ${high.length === 1 ? "state" : "states"} at ${high[0].score.toFixed(1)} of 10, ${words(low.map(r => r.name))} the least at ${low[0].score.toFixed(1)}.`;
+    return `${words(high.map(r => r.name))} ${high.length === 1 ? "is" : "are"} the most vulnerable GCC ${high.length === 1 ? "state" : "states"} at ${high[0].score.toFixed(1)} of 10, ${words(low.map(r => r.name))} the least at ${low[0].score.toFixed(1)}.`;
   }
-  root.MenaAnswers = {exposure, scores, scenarios, since, theatres, levels, words, day};
+  root.MenaAnswers = {exposure, scores, weakest, scenarios, since, theatres, levels, words, day};
 })(typeof window === "undefined" ? globalThis : window);

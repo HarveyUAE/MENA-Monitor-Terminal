@@ -56,7 +56,7 @@ try{
     await page.reload();
     await page.waitForSelector('.ex-table tbody tr');
     assert.deepEqual(await compared(),['BH','KW']);
-    await page.click('.ex-filters > summary');
+    await page.click('[data-ex-act=filter]');
     await page.click('[data-ex-act=gcc]');
     assert.equal(await page.locator('.ex-table tr[data-country]').count(),6);
     await page.goto(new URL('#theatres',base).href);

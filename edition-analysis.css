@@ -15,15 +15,15 @@ html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="s
   gap: var(--analysis-gap);
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
-  :is(.market-panel, .futures-board, #scBarCard, #scCases > .case, #scHistCard, #profCard, #heatDimension ~ .tools, #thGrid > .scroll, .ex-filters, .ex-sec) {
+  :is(.market-panel, .futures-board, #scBarCard, #scCases > .case, #scHistCard, #profCard, #heatDimension ~ .tools, #thGrid > .scroll) {
   min-width: 0;
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
-  :is(.market-rows, .market-study table, #ranges, #impact, #heat, #dimt, #cmpTable, .ex-table, .case-estimate, .futures-strip) {
+  :is(.market-rows, .market-study table, #ranges, #impact, #heat, #dimt, #cmpTable, .case-estimate, .futures-strip) {
   font-variant-numeric: tabular-nums lining-nums;
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
-  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .ex-table) thead th {
+  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable) thead th {
   background: var(--analysis-inset);
   color: var(--analysis-muted);
   border-block-end: 1px solid var(--analysis-rule);
@@ -31,7 +31,7 @@ html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="s
   letter-spacing: .055em;
 }
 html.term .view:is([data-view="markets"], [data-view="scenarios"], [data-view="scorecards"], [data-view="exposure"], [data-view="theatres"])
-  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable, .ex-table) tbody > tr:nth-child(even) {
+  :is(.market-rows, .market-study table, #impact, #dimt, #cmpTable) tbody > tr:nth-child(even) {
   background: color-mix(in srgb, var(--analysis-inset) 66%, transparent);
 }
 
@@ -135,28 +135,6 @@ html.term [data-view="countries"] #cty tr:nth-child(even) { background: var(--an
 html.term [data-view="countries"] #cty th[scope="row"] { background: transparent; color: var(--analysis-text); }
 html.term [data-view="countries"] #cty .t-meta { color: var(--analysis-muted); }
 
-/* Exposure: keep selection controls together and allow evidence columns to breathe. */
-html.term [data-view="exposure"] [data-ex-root] { display: grid; gap: var(--analysis-gap); }
-html.term [data-view="exposure"] #exposureMount :is(.ex-filters, .ex-sec) {
-  background: var(--analysis-panel);
-  border: 1px solid var(--analysis-rule);
-  border-radius: 8px;
-  margin: 0;
-  padding: 8px 8px;
-}
-html.term [data-view="exposure"] #exposureMount .ex-filters { background: var(--analysis-inset); }
-html.term [data-view="exposure"] .ex-sec h3 { color: var(--analysis-text); font: 600 20px/1.2 var(--analysis-serif); }
-html.term [data-view="exposure"] .ex-head { gap: 4px 8px; margin-block-end: 4px; }
-html.term [data-view="exposure"] #exposureMount .ex-pick { gap: 2px 4px; }
-html.term [data-view="exposure"] .ex-pick .ex-lab { color: var(--analysis-muted); }
-html.term [data-view="exposure"] #exposureMount .ex-chip:focus-visible {
-  outline: 2px solid var(--analysis-teal);
-  outline-offset: 1px;
-}
-html.term [data-view="exposure"] .ex-table td.n { font-size: 16px; font-weight: 600; }
-html.term [data-view="exposure"] .ex-case .n { color: var(--analysis-gold); }
-html.term [data-view="exposure"] .ex-scroll { overflow-x: auto; }
-
 /* Theatres: reading column for the assessment, compact risk and review columns. */
 html.term [data-view="theatres"] #thGrid > .scroll {
   background: var(--analysis-panel);
@@ -166,12 +144,6 @@ html.term [data-view="theatres"] #thGrid > .scroll {
 
 @media (min-width: 840px) {
   html.term [data-view="countries"] #countryMatrix :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: end; }
-}
-
-@media (max-width: 839px) {
-  html.term [data-view="exposure"] #exposureMount .ex-table .ex-change { grid-column: auto; }
-  html.term [data-view="exposure"] #exposureMount .ex-table .ex-trend { grid-column: 2; justify-self: end; }
-  html.term [data-view="exposure"] #exposureMount .ex-table .dims { white-space: normal; }
 }
 
 @media (max-width: 839px) {
@@ -185,7 +157,6 @@ html.term [data-view="theatres"] #thGrid > .scroll {
   html.term [data-view="countries"] #countryMatrix #cty :is(th, td) { padding: 0; }
   html.term [data-view="countries"] #cty tr { gap: 4px 8px; }
   html.term [data-view="countries"] #cty td:nth-child(n+4) { grid-template-columns: minmax(76px, 28%) minmax(0, 1fr); }
-  html.term [data-view="exposure"] .ex-pick:not(:has([data-ex="countries"])) .ex-lab { flex: 0 0 78px; min-width: 0; }
 }
 /* Reflow the event study by instrument while keeping its column headers accessible. */
 @media(max-width:839px){
