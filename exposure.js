@@ -103,13 +103,13 @@
     const years=unique(routes().map(id=>strait(id)?.usualYear).filter(Boolean)).sort(), at=reviewed.sort((a,b)=>parseDate(a)-parseDate(b)).at(-1);
     return `<section class="ex-sec card an-p ex-path"><div class="ch"><h2>${routes().length===1?"The strait":"The straits"}</h2><small>${at?`Status reviewed ${date(at)}`:"Status review unavailable"}</small><a class="more" href="#markets/chokepoints">All shipping measures</a></div>
       <table class="ex-straits an-table"><thead><tr><th scope="col">Strait</th><th scope="col">Status</th><th scope="col">Ships, of a usual week</th><th scope="col"><span class="watch-sr">Actions</span></th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="ex-note">${flows?.through?`Ships with signals on, week to ${esc(sd(flows.through))}, against ${years.length===2&&years[1]-years[0]>1?years.join(" and "):years.join(" and ")||"a usual year"}, ${link("https://portwatch.imf.org/","IMF PortWatch")}. It misses ships with signals off and counts ships, not cargo.${failed?" Its latest check failed, so these are the last good figures.":""}`:"Ship counts are unavailable."}</p>
+      <p class="ex-note">${flows?.through?`Ships with signals on, week to ${esc(sd(flows.through))}, against ${years.length>1?years.map(y=>`${y} for ${window.MenaAnswers.words(routes().filter(id=>strait(id)?.usualYear===y).map(id=>({hormuz:"Hormuz",babelmandeb:"Bab el-Mandeb",suez:"Suez"})[id]))}`).join(", "):years[0]||"a usual year"}, ${link("https://portwatch.imf.org/","IMF PortWatch")}. It misses ships with signals off and counts ships, not cargo.${failed?" Its latest check failed, so these are the last good figures.":""}`:"Ship counts are unavailable."}</p>
       <details class="ex-market"><summary>Brent futures · ${quote}</summary>
       <p>${esc(obs.source)}. A higher futures price alone does not show that a state earns more: compare it with what was loaded.</p>
       <a href="#markets/commodities">Energy prices</a> · <a href="#markets/breakevens">Fiscal assumptions</a> · <a href="#markets/indices">Equities</a></details></section>`;
   }
   function channelText(p,k){
-    const ev=p?.exposureEvidence?.[k], label=k==="hormuz"?"Hormuz":k==="redsea"?"Red Sea corridor":"Oil price";
+    const ev=p?.exposureEvidence?.[k], label=k==="hormuz"?"Hormuz":k==="redsea"?"Red Sea exposure":"A higher oil price";
     const refs=arr(ev?.refs).map(r=>link(r?.url,r?.publisher||r?.title||"Source")).filter(Boolean);
     const basis=ev?ev.basisAt:p?.assessedAt||p?.asOf;
     let text=p?.exposure?.[k];
@@ -117,7 +117,9 @@
     else if(!text||ev?.status==="unavailable")text="No assessment";
     else if(!Number.isFinite(parseDate(basis))||parseDate(basis)>Date.now()||
       Date.now()-parseDate(basis)>30*864e5)text="Profile unavailable for current use";
-    return `<div><b>${label}</b> ${esc(String(text).replace(/\s*\(prior judgment unchanged\)/gi,""))}${ev?.status==="carried"?" · Carried forward · "+date(ev.basisAt):""}
+    const known=RATING[/^([a-z]+):/i.exec(text)?.[1]?.toLowerCase()], word=known&&k!=="hormuz"?", "+known[0].toLowerCase():"";   // the table's own word; the strait's columns are figures, so it has none
+    text=String(text).replace(/\s*\(prior judgment unchanged\)/gi,"").replace(known?/^[a-z]+:\s*/i:/^$/,"").replace(/^./,x=>x.toUpperCase());
+    return `<div><b>${label}${word}.</b> ${esc(text)}${ev?.status==="carried"?" · Carried forward · "+date(ev.basisAt):""}
       ${refs.length&&["carried","cited"].includes(ev?.status)?`<small>${date(ev.supportedOn)} · ${refs.join(" · ")}</small>`:""}</div>`;
   }
   function baseline(id){
@@ -138,16 +140,16 @@
     const refs=arr(p?.sources).map(r=>link(r?.url,r?.t||"Source")).filter(Boolean);
     const recent=wireRows().filter(({t,it})=>t>parseDate(stamp)&&arr(it.countries).includes(c.id));
     const valid=arr(p?.whatMoves).length||arr(p?.watch).length||refs.length;
-    return `<div class="ex-note">Profile · ${prov(stamp,"profiles")}</div>
+    return `<div class="ex-note ex-stamp">${prov(stamp,"profiles")}</div>
       ${p?.profileNotice?`<p class="ex-note">${esc(p.profileNotice)}</p>`:""}
       ${keys.map(k=>channelText(p,k)).join("")}
-      ${keys.some(k=>p?.exposure?.[k]&&!arr(p.exposureEvidence?.[k]?.refs).length)?'<small>Profile judgment · one or more channels lack a direct citation.</small>':""}
+      ${keys.some(k=>p?.exposure?.[k]&&!arr(p.exposureEvidence?.[k]?.refs).length)?'<small>Our judgment. At least one of these lines has no source of its own.</small>':""}
       ${baseline(c.id)}
       ${valid?`<details><summary>Drivers and watch points</summary>
       ${arr(p.whatMoves).map(w=>`<p><b>${esc(w?.driver)}</b> · ${esc(w?.sensitivity)} sensitivity<br>${esc(w?.why)}</p>`).join("")}
       ${arr(p.watch).map(w=>`<p>${esc(w)}</p>`).join("")}
       <small>Profile sources cover the wider assessment.</small>${refs.map(l=>`<p>${l}</p>`).join("")}</details>`:""}
-      ${recent.length?`<details><summary>${recent.length} linked since profile review · 72h wire</summary>${storyList(recent)}</details>`:""}`;
+      ${recent.length?`<details><summary>${recent.length} ${recent.length===1?"report":"reports"} since that review, last 72 hours</summary>${storyList(recent)}</details>`:""}`;
   }
   // ----- selection -----
   function watchlist() { const w = lsGet(WATCH_KEY); return w && typeof w === "object" ? w : {}; }
@@ -199,30 +201,35 @@
   function countryTable(cs, profs) {
     const files={oil,flows}, rows=cs.map(c=>({c,p:profs[c.id],gulf:window.MenaGulfNow?.exposure?.(c.id,files)||null}));
     // Least able to avoid the strait first, then by how much oil it sent through it.
-    rows.sort((a,b)=>(a.gulf?.rank??9)-(b.gulf?.rank??9)||(b.gulf?.oil||0)-(a.gulf?.oil||0));
+    const RED=["high","medium","low","none"], red0=p=>{const i=RED.indexOf(/^([a-z]+):/i.exec(p?.exposure?.redsea||"")?.[1]?.toLowerCase());return i<0?9:i};
+    rows.sort(routes().includes("hormuz")?(a,b)=>(a.gulf?.rank??9)-(b.gulf?.rank??9)||(b.gulf?.oil||0)-(a.gulf?.oil||0):(a,b)=>red0(a.p)-red0(b.p));
+    // What the way round can take, from the route file.
+    const way0=arr(arr(bypass?.groups).find(g=>g?.around==="Strait of Hormuz")?.routes), PIPE={SA:/about ([\d.]+) of it for export/.exec(way0.find(r=>r.carries==="Saudi crude")?.capacity||"")?.[1],AE:/([\d.]+) mb\/d$/.exec(way0.find(r=>r.carries==="UAE crude")?.capacity||"")?.[1]};
+    for(const id in PIPE)PIPE[id]=PIPE[id]?`up to ${PIPE[id]} mb/d`:"";
     const top=Math.max(1,...arr(oil?.countries).map(c=>c.total)), hormuz=routes().includes("hormuz"), red=routes().some(id=>id!=="hormuz");
     const gone='<span class="mute">Unavailable</span>', portsKnown=parseDate(flows?.ports?.through)<=Date.now()&&Date.now()-parseDate(flows?.ports?.through)<21*864e5;
-    const heads=[["Country"],["Risk level now","Level"],...(hormuz?[[`Oil sent through Hormuz, ${oil?.year||"2025"}`,"Oil sent"],["Ports inside it, of usual","Ports"],["Way round it","Way round"]]:[]),...(red?[["Red Sea exposure","Red Sea"]]:[]),["Net effect on oil income","Oil income"]];
+    const heads=[["Country"],["Risk level now","Level"],...(hormuz?[[`Oil sent through Hormuz, ${oil?.year||"2025"}`,"Oil sent"],["Port calls inside it, of usual","Ports"],["Way round it","Way round"]]:[]),...(red?[["Red Sea exposure","Red Sea"]]:[]),["Effect of a higher oil price","Oil price"]];
     const judged=heads.length-(hormuz?5:2), span=heads.length-(phone.matches?judged:0);   // a phone hides the judgment columns
     const body=rows.map(({c,p,gulf})=>{
       const level=window.menaCountryLevel?.(c.id), lng=/(\d+)% of its LNG/.exec(arr(oil?.countries).find(x=>x?.id===c.id)?.lng||"")?.[1];
+      const inGulf=GULF.includes(c.id), away="<span class=\"mute\">Not on the Gulf</span>";
       const cells=[level?`<b class="ex-lv" style="background:var(--lv${level.n});color:var(--lv${level.n}-ink)" title="${esc(level.title)}">${level.n}</b><span class="ex-wide"> ${esc(level.word)}</span>`:'<span class="mute">Not rated</span>',
-        ...(hormuz?[!gulf?'<span class="mute">None</span>':!arr(oil?.countries).length?gone:gulf.oil?`<span class="ex-fig"><span>${gulf.oil.toFixed(1)}<span class="ex-wide"> mb/d</span></span>${bar(gulf.oil/top*100,"var(--data)")}</span>${lng?`<small>and ${lng}% of its LNG</small>`:""}`:'<span class="mute">None</span>',
-          !gulf?'<span class="mute">Not on the Gulf</span>':!portsKnown?gone:gulf.ports==null?`<span class="mute"><span class="ex-wide">${c.id==="OM"?"Ports are outside":"Not tracked"}</span><span class="ex-brief">–</span></span>`:`<span class="ex-fig" title="${esc(gulf.detail)}"><span>${gulf.ports}%</span>${bar(gulf.ports)}</span>`,
-          gulf?`<span class="ex-word" data-tone="${wayTone(gulf.way)}">${esc(gulf.way.replace(/ pipeline$/,""))}<span class="ex-wide">${/ pipeline$/.test(gulf.way)?" pipeline":""}</span></span>`:'<span class="mute">Not needed</span>']:[]),
+        ...(hormuz?[!inGulf?'<span class="mute">None</span>':!gulf||!arr(oil?.countries).length?gone:gulf.oil?`<span class="ex-fig"><span>${gulf.oil.toFixed(1)}<span class="ex-wide"> mb/d</span></span>${bar(gulf.oil/top*100,"var(--data)")}</span>${lng?`<small><span class="ex-wide">and ${lng}% of its LNG</span><span class="ex-brief">+${lng}% of LNG</span></small>`:""}`:'<span class="mute">None</span>',
+          !inGulf?away:!gulf||!portsKnown?gone:gulf.ports==null?`<span class="mute"><span class="ex-wide">${c.id==="OM"?"Ports are outside":"Not tracked"}</span><span class="ex-brief">–</span></span>`:`<span class="ex-fig" title="${esc(gulf.detail)}"><span>${gulf.ports}%</span>${bar(gulf.ports)}</span>`,
+          gulf?`<span class="ex-word" data-tone="${wayTone(gulf.way)}">${esc(gulf.way.replace(/ pipeline$/,""))}<span class="ex-wide">${/ pipeline$/.test(gulf.way)?" pipeline":""}</span></span>${PIPE[c.id]?`<small class="ex-wide">${PIPE[c.id]}</small>`:""}`:inGulf?gone:'<span class="mute">Not needed</span>']:[]),
         ...(red?[rating(p,"redsea")]:[]),rating(p,"oilPrice")];
       return `<tr data-country="${esc(c.id)}"><th scope="row">${opener(c.id,c.name,"Reasons, sources and news on")}<a href="#scorecards/${esc(c.id)}">${esc(c.name)}</a></th>${cells.map((x,i)=>`<td${i>(hormuz?3:0)?' class="ex-judged"':""}>${x}</td>`).join("")}</tr>
         ${more(c.id,span,exposureCell(c,p))}`;
     }).join("");
     const port=rows.find(r=>r.gulf?.through)?.gulf.through;
     return `<div class="ex-scroll"><table class="ex-table an-table"><thead><tr>${heads.map(([long,brief],i)=>`<th scope="col"${i>(hormuz?4:1)?' class="ex-judged"':""}>${brief?`<span class="ex-wide">${esc(long)}</span><span class="ex-brief">${esc(brief)}</span>`:esc(long)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
-      <p class="ex-note">${hormuz&&oil?.year?`Oil: million barrels a day in ${esc(oil.year)}, before the war, IEA. `:""}${hormuz&&port?`Ports: calls in the week to ${esc(port)}, against ${esc(flows?.ports?.year||"")}, IMF PortWatch. <span class="ex-brief">A dash means no tracked port inside. </span>`:""}<span class="ex-judged-note">Net effect: whether a higher oil price outweighs lost sales and war costs.</span></p>`;
+      <p class="ex-note">${hormuz&&oil?.year?`Oil: million barrels a day in ${esc(oil.year)}, before the war, IEA. `:""}${hormuz&&port?`Ports: calls in the week to ${esc(port)}, against ${esc(flows?.ports?.year||"")}, IMF PortWatch. <span class="ex-brief">A dash means no tracked port inside. </span>`:""}<span class="ex-judged-note">A higher oil price: whether it outweighs lost sales and war costs.</span></p>`;
   }
   function countrySection(chosen,all,missing,profs,canWatch){
     const stamps=chosen.map(c=>profs[c.id]?.assessedAt||profs[c.id]?.asOf).filter(d=>Number.isFinite(parseDate(d))).sort((a,b)=>parseDate(a)-parseDate(b)), old=window.MenaProv?.stale("profiles",stamps[0])==="dated";
     const open=filtersOpen||!chosen.length;
     return `<section class="ex-sec card an-p" data-desk="scores" data-prov="automated"><div class="ch"><h2>Country by country</h2>
-        <small class="ex-judged-note">${stamps.length?`Judgments from ${esc(sd(stamps[0]))}${old?", now out of date":""}. Automated, no human review`:"No current judgments"}</small>
+        <small class="ex-judged-note">${stamps.length?`Last two columns judged ${esc(sd(stamps[0]))}${old?", now out of date":""}. Automated, no human review`:"No current judgments"}</small>
         <button type="button" class="ex-chip" data-ex-act="filter" aria-expanded="${open}" aria-controls="exFilters">Choose countries</button></div>
       <div class="ex-filters ex-body" id="exFilters"${open?"":" hidden"}>
       <p class="ex-scope" role="status">Showing ${chosen.length ? esc(chosen.map(c => c.name).join(", ")) : "no countries"}, ${sel.chokes.length?esc(CHOKES.filter(([id])=>sel.chokes.includes(id)).map(([,n])=>n).join(", ")):"all straits"}</p>
@@ -230,7 +237,7 @@
         <button type="button" class="ex-chip" data-ex-act="gulf">All Gulf</button>
         <button type="button" class="ex-chip" data-ex-act="gcc">GCC</button>
         <button type="button" class="ex-chip" data-ex-act="watch"${canWatch ? "" : " disabled"} title="${canWatch ? "Use countries and straits from your watchlist" : "No matching watchlist entries"}">Use my watchlist</button>
-        <button type="button" class="ex-chip" data-ex-act="clear"${sel.countries.length||sel.chokes.length ? "" : " disabled"}>Clear</button></div>
+        <button type="button" class="ex-chip" data-ex-act="clear"${sel.countries.length||sel.chokes.length ? "" : ' aria-disabled="true"'}>Clear</button></div>
       ${chips("Countries", "countries", all.map(c => [c.id, c.name]), sel.countries)}
       ${chips("Straits", "chokes", CHOKES, sel.chokes)}
       ${missing.length ? `<p class="ex-note" role="status">No profile for ${esc(missing.join(", "))}.</p>` : ""}</div>
@@ -256,10 +263,10 @@
     return `<ul class="ex-list">${rows.slice(0,5).join("")}</ul>`+(rows.length>5?`<details><summary>Show ${rows.length-5} more</summary><ul class="ex-list">${rows.slice(5).join("")}</ul></details>`:"");
   }
   function eventSection(cs){
-    const list=wireRows().map(r=>({...r,hit:cs.filter(c=>arr(r.it.countries).includes(c.id)).map(c=>c.name)})).filter(r=>r.hit.length);
+    const list=wireRows().filter(({it})=>/^(Energy|Shipping|Sanctions|Negotiations)$/.test(it.tag)||it.tag==="Conflict"&&Number(it.severity)>=3||Number(it.severity)>=4).map(r=>({...r,hit:cs.filter(c=>arr(r.it.countries).includes(c.id)).map(c=>c.name)})).filter(r=>r.hit.length);
     return `<section class="ex-sec ex-wire card an-p"><div class="ch"><h2>News on these countries</h2><small>${list.length} in 72 hours</small><a class="more" href="#wires">All news</a></div>
       ${list.length?storyList(list):'<p class="ex-note">No matching stories in the available data.</p>'}
-      <p class="ex-note">${wireHealth()}. Newest first, by the countries a report names, so some are reactions from abroad.</p></section>`;
+      <p class="ex-note">${wireHealth()}. Energy, shipping, sanctions, talks and serious conflict, newest first. A report counts when it names a country, so some are reactions from abroad.</p></section>`;
   }
   function triggerSection(cs,profs){
     const today=new Date(Date.now()+4*3600e3).toISOString().slice(0,10);
@@ -309,7 +316,7 @@
     const w=normalize(watchlist()), wc=w.countries.filter(id=>all.some(c=>c.id===id));
     const canWatch=wc.length||w.chokes.length;
     const expanded=new Set([...mount.querySelectorAll("details[open]>summary")].map(detailKey));
-    const at=mount.contains(document.activeElement)?document.activeElement:null, key=at&&["data-open","data-ex-act","data-id","data-route-alert"].filter(a=>at.hasAttribute(a)).map(a=>`[${a}="${CSS.escape(at.getAttribute(a))}"]`)[0];
+    const at=mount.contains(document.activeElement)?document.activeElement:null, key=at&&["data-open","data-ex-act","data-id","data-route-alert","href"].filter(a=>at.hasAttribute(a)).map(a=>`[${a}="${CSS.escape(at.getAttribute(a))}"]`)[0];
     const ship=strait("hormuz"), share=ship?.usual>0?Math.round(ship.current/ship.usual*100):null;
     document.getElementById("exposureTitle").textContent=window.MenaAnswers?.exposure(GULF.map(id=>window.MenaGulfNow?.exposure?.(id,{oil,flows})))||"Exposure";
     document.getElementById("exposureSub").textContent=ship?`${ship.current} ships with signals on crossed Hormuz in the week to ${sd(flows.through)}${share==null?"":`, ${share}% of a usual week in ${ship.usualYear}`}. IMF PortWatch and IEA.`:"";
@@ -334,7 +341,7 @@
       else if (act.dataset.exAct === "gcc") sel.countries=GCC.slice();
       else if (act.dataset.exAct === "clear") sel = {countries: [], chokes: []};
       else if (act.dataset.exAct === "watch") sel=normalize(watchlist());
-      save(); render(); return;
+      filtersOpen=true; save(); render(); return;
     }
     const b = e.target.closest("[data-ex]");
     if (!b || !mount.contains(b)) return;

@@ -35,6 +35,7 @@ const pick = async (page, id) => {
   await page.locator(`#heat button[data-c="${id}"]`).evaluate(el => el.closest('tr').querySelectorAll('td')[2].click());
   await page.waitForSelector(`#prof [data-travel-advice="${id}"]`, {state: 'attached'});
   await page.waitForTimeout(100);
+  await page.locator('#prof [data-advice]').evaluate(el => { el.open = true; });
   return page.locator('#prof [data-travel-advice]').innerText();
 };
 let {page, seen} = await open(data);

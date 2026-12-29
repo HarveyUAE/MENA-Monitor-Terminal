@@ -132,7 +132,6 @@ html.term #mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-titl
 .risk-key { padding: var(--sp-2) var(--sp-3) 0; }
 .risk-scale { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .risk-scale li { flex: 1 1 0; min-inline-size: 0; padding: 2px var(--sp-1); border-radius: 2px; font: 400 var(--fs-xs)/var(--lh-snug) var(--font-reading); text-align: center; }
-.risk-scale b { display: block; font-weight: var(--fw-bold); }
 .risk-key .note { margin: 6px 0 0; }
 .risk-plot { padding: var(--sp-2) var(--sp-3) var(--sp-3); }
 .risk-plot[hidden] { display: none; }

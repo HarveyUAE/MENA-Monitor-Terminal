@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=65c25803">
+<link rel="stylesheet" href="site.css?v=f25269bb">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -378,13 +378,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <div class="card c7"><div class="ch"><h2>Vulnerability scores</h2>
       <div class="segmented" id="riskView" role="group" aria-label="Show scores as"><button type="button" data-risk-view="table" aria-pressed="true">Table</button><button type="button" data-risk-view="chart" aria-pressed="false">Chart</button></div>
       <select class="btn sm" id="heatDimension" aria-label="Dimensions shown"><option value="all">All dimensions</option></select>
-      <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><p class="note" id="riskHow"></p></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Vulnerability scores by country"><table class="heat" id="heat"><caption class="empty">Loading…</caption></table></div></div>
-    <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" ></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div></div>
-    <div class="card c7" id="scoreNews"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),28px);padding:2px 24px 2px 8px"></select><a class="more" id="countryNewsAll" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
+      <div class="tools"><button class="btn sm" id="jumpCompare" disabled>Compare up to 4</button><button class="btn sm" id="toExposure" disabled>View exposure</button></div></div><div class="risk-key"><ul class="risk-scale" id="riskScale" aria-label="Score bands"></ul><details class="how-to"><summary>How to read this</summary><p id="riskHow"></p><div id="scoreConf"></div></details></div><div class="risk-plot" id="riskPlot" hidden></div><div class="pad heatwrap" tabindex="0" role="region" aria-label="Vulnerability scores by country"><table class="heat" id="heat"><caption class="empty">Loading…</caption></table></div></div>
+    <div class="card c5" id="profCard"><div class="ch"><h2 id="profT">Profile</h2><small id="profAvg"></small><div class="tools"><button class="btn sm" id="profOpen">Full profile</button><button class="ib" data-png="radar" title="Download as PNG">↓ PNG</button><button class="ib" id="onePager" title="Country one-pager PDF">↓ One-pager</button></div></div><div class="fig" id="radar" ></div><div class="pad" id="prof" style="border-top:1px solid var(--line)"></div><div id="detSide"></div></div>
     <div class="card c12" id="cmpCard" hidden><div class="ch"><h2 id="cmpT">Comparison</h2><div class="tools"><a class="btn sm" id="cmpEconomy" href="#countries">Compare economies →</a><button class="ib" data-png="cmpRadar" title="Download as PNG">↓ PNG</button><button class="ib" id="cmpClear">Clear</button></div></div><div class="grid" style="gap:0"><div class="c5"><div class="fig" id="cmpRadar" style="height:300px"></div></div><div class="c7 scroll" tabindex="0" role="region" aria-label="Country comparison table" style="border-left:1px solid var(--line)"><table class="t" id="cmpTable"></table></div></div></div>
-    <div class="card c12"><div class="ch"><h2 id="detT">Assessment detail</h2><div class="tools" id="detChal"></div></div><div class="grid" style="gap:0"><div class="c7" style="border-right:1px solid var(--line)"><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div><div class="c5 pad" id="detSide"></div></div></div>
-    <div class="card c5"><div class="ch"><h2>Evidence coverage</h2><span class="pf-summary" id="scoreLevel"></span></div><div class="pad" id="scoreConf"></div></div>
-    <div class="card c12" id="scoreHistCard"><div class="ch"><h2>Score over time</h2><div class="tools"><button class="ib" data-png="scoreHist" title="Download as PNG">↓ PNG</button></div></div><div id="scoreHistBox"></div></div>
+    <div class="card c7" id="detCard"><div class="ch"><h2 id="detT">Reasons</h2><div class="tools" id="detChal"></div></div><div class="scroll" tabindex="0" role="region" aria-label="Dimension scores detail"><table class="t dimt" id="dimt"></table></div></div>
+    <div class="card c5" id="scoreNews"><div class="ch"><h2 id="ctryNewsT">Headlines by country</h2><div class="tools"><select class="btn sm" id="ovCtry" aria-label="Filter headlines by country" style="min-block-size:max(var(--target-size),28px);padding:2px 24px 2px 8px"></select><a class="more" id="countryNewsAll" href="#wires" style="margin-left:8px">Full wire →</a></div></div><ul class="list" id="countryNews"><li class="empty">Loading…</li></ul></div>
+    <details class="card c12 dcard" id="scoreHistCard"><summary class="ch"><h2>Score over time</h2><small id="scoreHistSpan"></small></summary><div class="tools" style="justify-content:flex-end;padding:8px 12px 0"><button class="ib" data-png="scoreHist" title="Download as PNG">↓ PNG</button></div><div id="scoreHistBox"></div></details>
     <details class="card c12 advice-card" id="issuerCard"><summary>Financial issuer coverage by country and risk dimension</summary><div class="pad" id="issuerTable"><p class="mute">Loading coverage…</p></div></details>
     <details class="card c12 advice-card" id="adviceCard"><summary>Official travel advice for all 20 countries</summary><div id="adviceTable"><p class="empty">Loading…</p></div></details>
   </div>
@@ -950,7 +949,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="events.js?v=80fe550f" as="script">
 <link rel="preload" href="implications.js?v=f54832bb" as="script">
 <link rel="preload" href="tv.js?v=1d7f9cb4" as="script">
-<link rel="preload" href="exposure.js?v=9ee02977" as="script">
+<link rel="preload" href="exposure.js?v=593e8d50" as="script">
 <link rel="preload" href="storylines.js?v=af1e7986" as="script">
 <link rel="preload" href="wire-context.js?v=ec3bfab5" as="script">
 <link rel="preload" href="news-evidence.js?v=02c6ad5d" as="script">
@@ -989,7 +988,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
-<link rel="preload" href="situation-now.js?v=c29c29f5" as="script">
+<link rel="preload" href="situation-now.js?v=edd241b4" as="script">
 <link rel="preload" href="signals.js?v=58881bd3" as="script">
 <link rel="preload" href="official.js?v=c624980f" as="script">
 <link rel="preload" href="mobile-nav.js?v=1f9fbcd8" as="script">
@@ -1014,7 +1013,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="events.js?v=80fe550f" defer onerror="this.remove()"></script>
 <script src="implications.js?v=f54832bb" defer onerror="this.remove()"></script>
 <script src="tv.js?v=1d7f9cb4" defer onerror="this.remove()"></script>
-<script src="exposure.js?v=9ee02977" defer onerror="this.remove()"></script>
+<script src="exposure.js?v=593e8d50" defer onerror="this.remove()"></script>
 <script src="storylines.js?v=af1e7986"></script>
 <script src="wire-context.js?v=ec3bfab5"></script>
 <script src="news-evidence.js?v=02c6ad5d"></script>
@@ -1053,7 +1052,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
-<script src="situation-now.js?v=c29c29f5" defer></script>
+<script src="situation-now.js?v=edd241b4" defer></script>
 <script src="signals.js?v=58881bd3" defer></script>
 <script src="official.js?v=c624980f" defer></script>
 <script src="mobile-nav.js?v=1f9fbcd8" defer onerror="this.remove()"></script>
@@ -2965,7 +2964,7 @@ function menaCountryLevel(id){
 window.menaCountryLevel=menaCountryLevel;
 function renderScore(){const s=score;if(!s){
     clearRiskDetail();
-    for(const id of ["scoreLevel","scoreConf","riskPlot","scoreHistBox","riskHow","riskScale"])$(id).replaceChildren();
+    for(const id of ["scoreConf","riskPlot","scoreHistBox","riskHow","riskScale"])$(id).replaceChildren();
     $("cmpCard").hidden=true;$("heat").parentElement.hidden=false;
     assessmentDate($("scoreDate"),"scores",null);const none=menaDeskNone("No scorecards yet.");$("heat").innerHTML=`<caption class="empty">${none}</caption>`;return}const D=dims();
   assessmentDate($("scoreDate"),"scores",s.asOf);
@@ -2999,17 +2998,16 @@ function renderScore(){const s=score;if(!s){
   renderRiskPlot(sorted,columns,moved);
   const sourceCount=cs.reduce((sum,c)=>sum+dims().filter(k=>riskBasis(c,k).url).length,0);
   fillIssuerCoverage();
-  $("scoreLevel").textContent=sourceCount+" / "+cs.length*dims().length+" linked";
   const bare=cs.filter(c=>!dims().some(k=>riskBasis(c,k).url)).map(c=>c.name);
-  $("scoreConf").innerHTML='<p>'+sourceCount+' of '+cs.length*dims().length+' dimensions link to a source. Coverage measures traceability, not confidence.</p>'+
+  $("scoreConf").innerHTML='<p>'+sourceCount+' of '+cs.length*dims().length+' scores link to a source. That says how well a score can be traced, not how sure it is.</p>'+(s.method?'<p>'+esc(s.method)+'</p>':"")+
     '<dl class="kv">'+(bare.length?'<dt>No source for any</dt><dd>'+esc(bare.join(", "))+'</dd>':"")+'<dt>Latest change</dt><dd>'+esc(arr(s.changes).at(-1)?.text||"—")+'</dd></dl>'+reviewNoteHtml(s);
   renderProfile();renderCompare();drawScoreHist();renderAnchors();renderC()}
 /* The key sits above the table so a first look already has the bands, what a change is measured from and what a click does. */
 function renderRiskKey(columns,dates){
-  $("riskScale").innerHTML=`<li>1 strong</li><li class="cs-ramp" aria-hidden="true">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<i style="background:${heatBg(v)}"></i>`).join("")}</li><li>10 weak</li>`;
+  $("riskScale").innerHTML=`<li>1 strong</li><li class="cs-ramp" aria-hidden="true">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<i style="background:${heatBg(v)}"></i>`).join("")}</li><li>10 weak</li><li>Score: strength over months. Level: events now.</li>`;
   const single=columns.length===1&&dims().length>1;
   const since=dates.size===1?" Change is the move in the overall score since "+fmtD([...dates][0])+".":scoreHist()?" Change is the move in the overall score since the previous assessment.":"";
-  $("riskHow").textContent=(single?DN[columns[0]]+" is one of six dimensions, each scored 1 to 10.":"The score says how strong or weak a country is over months: the weighted average of six dimensions, each 1 to 10. The risk level is how severe events are now, 1 to 5.")+since+" A dash means the country has no daily level. Select a name to open its profile, or tick up to four to compare."+(score.excluded?" Excluded "+score.excluded+" incomplete or duplicate entries.":"");
+  $("riskHow").textContent=(single?DN[columns[0]]+" is one of six dimensions, each scored 1 to 10.":"The score says how strong or weak a country is over months: the weighted average of six dimensions, each 1 to 10. The risk level says how severe events are now, 1 to 5.")+since+" A dash means the country has no daily level. Select a name to open its profile, or tick up to four to compare."+(score.excluded?" Excluded "+score.excluded+" incomplete or duplicate entries.":"");
 }
 let riskView=store.get("menaRiskView","table")==="chart"?"chart":"table";
 /* The same scores as positions on one 1–10 axis. The line spans a country's lowest and highest dimension. */
@@ -3026,7 +3024,7 @@ function renderRiskPlot(rows,columns,moved){
     <ol>${ordered.map(c=>{
       const value=Number(c[key]),scores=dims().map(k=>Number(c[k])).filter(Number.isFinite),low=Math.min(...scores),high=Math.max(...scores);
       const extremes=v=>dims().filter(k=>Number(c[k])===v).map(k=>DN[k]||k).join(", ");
-      const tip=`${c.name}: ${value.toFixed(1)}, ${MenaCountryRisk.label(value)}`+(one?"":`. Lowest ${low} (${extremes(low)}), highest ${high} (${extremes(high)})`);
+      const tip=`${c.name}: ${MenaCountryRisk.label(value)}`+(one?"":`. Lowest ${low} (${extremes(low)}), highest ${high} (${extremes(high)})`);
       return `<li class="rp-row" title="${esc(tip)}"><button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id===selC}">${esc(c.name)}</button><div class="rp-track">${[4,7].map(v=>`<s style="left:${at(v)}%"></s>`).join("")}${one?"":`<i class="rp-range" style="left:${at(low)}%;width:${at(high)-at(low)}%"></i>`}<i class="rp-dot" style="left:${at(value)}%"></i></div><span class="rp-value"><b>${value.toFixed(1)}</b> ${one?"":moved(c)}</span><span class="sr-only">${esc(tip)}</span></li>`;
     }).join("")}</ol>`;
 }
@@ -3119,7 +3117,7 @@ function fillTravelAdvice(id){
 function clearRiskDetail(){
   for(const id of ["prof","dimt","detChal","detSide","radar"])$(id).replaceChildren();
   $("onePager").disabled=true;
-  $("profT").textContent=CNAME[selC]||"Profile";
+  $("profT").textContent=CNAME[selC]||"Profile";$("profAvg").textContent="";
   $("detT").textContent="Assessment unavailable"+(CNAME[selC]?" for "+CNAME[selC]:"");
 }
 function updateCountryWire(){
@@ -3139,13 +3137,13 @@ function countryDevelopments(c,opened=false){
   const checked=wireChecked(siteFeed);
   const limited=siteWireFailed||siteFeed?.coverage?.servedStale||siteFeed?.coverage?.state==="partial"||
     siteFeed?.coverage?.state==="unavailable"||!checked||checked>now||now-checked>WIRE_DELAY;
-  const label=limited&&checked?"Limited wire":"Live wire";
-  const heading=issue||(rows.length?rows.length+" serious or critical "+(rows.length===1?"story":"stories"):limited?"Coverage limited · no matches in saved data":"No serious or critical story")+" linked to "+esc(c.name)+" since review";
-  const note="Wire checked "+esc(MenaProv.fmtFull(checked))+" · seriousness 4 and 5 of 5 · latest new fact since "+esc(MenaProv.fmtFull(score.asOf))+". Links include reactions and exposure abroad. Scores change on review.";
-  const list=rows.map(({event,at})=>'<li><a href="'+MenaStoryLinks.storyHref(event.eventId)+'">'+esc(event.title)+'</a><br>Level '+event.severity+'/5 · '+esc(MenaProv.fmtFull(new Date(at).toISOString()))+'</li>').join("");
+  const since=" since the "+calendarShort(from)+" review";
+  const heading=issue?issue+(issue==="Loading…"?"":". No count of serious stories on "+esc(c.name)):
+    (rows.length?rows.length+" serious "+(rows.length===1?"story":"stories")+" on "+esc(c.name)+since:"No serious story on "+esc(c.name)+" found"+since)+"."+(limited?" News coverage is partial.":"");
+  const note="Seriousness 4 and 5 of 5, news checked "+esc(MenaProv.fmtFull(checked))+". Some are reactions from abroad. Scores change only at a review.";
+  const list=rows.map(({event,at})=>'<li><a href="'+MenaStoryLinks.storyHref(event.eventId)+'">'+esc(event.title)+'</a><br>Seriousness '+event.severity+' of 5 · '+esc(MenaProv.fmtFull(new Date(at).toISOString()))+'</li>').join("");
   return '<div data-id="'+esc(c.id)+'" class="sc-wire-pulse'+(list&&!issue?' is-active':'')+'">'+(list&&!issue?
-    '<details data-country="'+esc(c.id)+'"'+(opened?' open':'')+'><summary>'+label+' · '+heading+'</summary>'+note+'<ol>'+list+'</ol></details>':
-    label+' · '+heading+(issue?'':'<br>'+note))+'<a href="#wires?country='+esc(c.id)+'">All country news →</a></div>';
+    '<details data-country="'+esc(c.id)+'"'+(opened?' open':'')+'><summary>'+heading+'</summary><p>'+note+'</p><ol>'+list+'</ol></details>':heading)+' <a href="#wires?country='+esc(c.id)+'">All '+esc(c.name)+' news</a></div>';
 }
 function scoreSummary(c){
   const keys=dims(),high=Math.max(...keys.map(k=>c[k])),move=MenaCountryRisk.change(score,c);
@@ -3157,19 +3155,20 @@ function scoreSummary(c){
     (sample?'<br>Review sample · '+esc(sample.selected)+' of '+esc(sample.eligible)+' eligible stories · '+esc(sample.origins)+' origins':'')+'</p>';
 }
 function renderProfile(){const cs=arr(score?.countries);const c=cs.find(x=>x.id===selC);if(!c)return clearRiskDetail();$("onePager").disabled=false;followProfileCountry(c.id);const D=dims();const avg=Object.fromEntries(D.map(k=>[k,cs.reduce((a,x)=>a+(Number(x[k])||0),0)/cs.length]));
+  const adviceOpen=!!$("prof").querySelector("[data-advice]")?.open;
   const pulseHtml=countryDevelopments(c,$("prof").querySelector("details[open]")?.dataset.country===c.id);
-  $("profT").textContent=c.name;
-  $("prof").innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><b class="num num-2xl">${overall(c).toFixed(1)}</b><span class="mute t-body">overall · average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}</span></div>${scoreSummary(c)}${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?`<p class="note">${esc(score.method)}</p>${reviewLinks(c.reviewSources)}`:""}<div data-fatf="${esc(c.id)}"></div><div data-travel-advice="${esc(c.id)}"></div>`;fillTravelAdvice(c.id);
-  $("detT").textContent="Assessment detail: "+c.name;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
+  $("profT").textContent=`${c.name}, ${overall(c).toFixed(1)} of 10`;$("profAvg").textContent=`average ${(cs.reduce((a,x)=>a+overall(x),0)/cs.length).toFixed(1)}`;
+  $("prof").innerHTML=`${scoreSummary(c)}${pulseHtml}<p>${esc(c.note)}</p>${c.basisDates?reviewLinks(c.reviewSources):""}<div data-fatf="${esc(c.id)}"></div><details data-advice${adviceOpen?" open":""}><summary>Official travel advice and embassy alerts</summary><div data-travel-advice="${esc(c.id)}"></div></details>`;fillTravelAdvice(c.id);
+  $("detT").textContent=`Why ${c.name} scores ${overall(c).toFixed(1)}`;$("detChal").innerHTML=chalBtn("score:"+c.id,"Score · "+c.name).replace("hov","");
   const basis=Object.fromEntries(D.map(k=>[k,riskBasis(c,k)]));
   const src=Object.fromEntries(D.map(k=>[k,basis[k].url]));
   const dimensionBasis=k=>{
     if(basis[k].withdrawn)return '<div class="mute">Source withdrawn</div>';
     const evidence=c.dimensionEvidence?.[k];
-    if(!evidence)return c.basisDates?.[k]&&safeUrl(src[k])?'<div class="mute">'+(arr(c.revisedDimensions).includes(k)?"Changed":arr(c.restatedDimensions).includes(k)?"Held":"Retained")+' · Basis '+esc(c.basisDates[k])+'</div>':"";
+    if(!evidence)return c.basisDates?.[k]&&safeUrl(src[k])?'<div class="mute">'+(arr(c.revisedDimensions).includes(k)?"Changed":arr(c.restatedDimensions).includes(k)?"Held":"Retained")+' · Evidence of '+esc(calendarShort(c.basisDates[k]))+'</div>':"";
     if(evidence.status==="cited"&&!basis[k].url)return '<div class="mute">Citation unavailable</div>';
     const status=({cited:"Cited this review",carried:"Carried forward",uncited:"No new citation",withdrawn:"Source withdrawn"})[evidence.status]||"Coverage unknown";
-    const last=Date.parse(evidence.supportedOn)<=Date.parse(score.asOf)?' · Last supported '+esc(evidence.supportedOn):"";
+    const last=Date.parse(evidence.supportedOn)<=Date.parse(score.asOf)?' · Last supported '+esc(calendarShort(evidence.supportedOn)):"";
     const prior=evidence.status==="uncited"&&last&&safeUrl(evidence.lastSource?.url)?' · Previous evidence '+evidenceLinks([evidence.lastSource.url]):"";
     const shift=Number.isInteger(evidence.before)&&evidence.after===c[k]&&evidence.before!==c[k]?evidence.before+" → "+c[k]+" · ":"";
     return '<div class="mute">'+shift+status+last+prior+'</div>';
@@ -3201,10 +3200,10 @@ function renderCompare(){
   $("cmpEconomy").href="#countries/compare/"+sel.map(c=>c.id).join(",");
   drawRadar($("cmpRadar"),sel.map((c,i)=>({c,col:CMPC[i],w:2.5})));
   $("cmpTable").innerHTML=`<thead><tr><th>Dimension</th>${sel.map((c,i)=>`<th style="color:${CMPC[i]}">${esc(c.name)}</th>`).join("")}<th>Spread</th></tr></thead><tbody>${[...D,"overall"].map(k=>{const v=sel.map(c=>k==="overall"?+overall(c).toFixed(1):Number(c[k]));const mx=Math.max(...v),mn=Math.min(...v);return `<tr><td><b>${k==="overall"?"Overall":DN[k]||k}</b></td>${v.map(x=>`<td style="${x===mx&&mx!==mn?"font-weight:var(--fw-bold,600);color:var(--bad)":""}">${esc(x)}</td>`).join("")}<td>${(mx-mn).toFixed(1)}</td></tr>`}).join("")}</tbody>`}
-function drawScoreHist(){const box=$("scoreHistBox");if(!score)return;const h=arr(score.history),cs=arr(score.countries);const pngBtn=$("scoreHistCard")?.querySelector('[data-png="scoreHist"]');if(pngBtn)pngBtn.hidden=h.length<3;if(h.length<3){box.innerHTML=`<div class="pad"><p>Tracking since ${esc(fmtD(h[0]?.d||""))}. The trend chart appears after three assessments; current overall scores are in the heatmap.</p></div>`;return}
-  if(offscreen(box))return;
-  box.innerHTML=`<div class="fig" id="scoreHist" style="height:240px"></div>`;const el=$("scoreHist"),W=el.clientWidth,H=el.clientHeight;const m={l:30,r:110,t:14,b:26};const iw=W-m.l-m.r,ih=H-m.t-m.b,n=h.length;const x=i=>m.l+i*iw/(n-1),y=v=>m.t+ih-((v-1)/9)*ih;let s="";[2,4,6,8,10].forEach(v=>s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`);
-  h.forEach((p,i)=>{if(!i||i===n-1||iw/(n-1)*i>56&&iw-x(i)+m.l>56&&(i<2||x(i)-x(i-1)>56))s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i?i===n-1?"end":"middle":"start"}" font-size="12" fill="var(--mute)">${esc(fmtD(p.d))}</text>`});
+function drawScoreHist(){const box=$("scoreHistBox");if(!score)return;$("scoreHistSpan").textContent=arr(score.history).length?`${arr(score.history).length} reviews since ${fmtD(score.history[0].d)}`:"";const h=arr(score.history),cs=arr(score.countries);const pngBtn=$("scoreHistCard")?.querySelector('[data-png="scoreHist"]');if(pngBtn)pngBtn.hidden=h.length<3;if(h.length<3){box.innerHTML=`<div class="pad"><p>Tracking since ${esc(fmtD(h[0]?.d||""))}. The trend chart appears after three assessments; current overall scores are in the heatmap.</p></div>`;return}
+  if(offscreen(box)||!$("scoreHistCard").open)return;
+  box.innerHTML=`<div class="fig" id="scoreHist" style="height:240px"></div>`;const el=$("scoreHist"),W=el.clientWidth,H=el.clientHeight;const m={l:30,r:110,t:14,b:26};const iw=W-m.l-m.r,ih=H-m.t-m.b,n=h.length,days=h.map(p=>Date.parse(p.d)),span=days[n-1]-days[0];const x=i=>m.l+(span>0?(days[i]-days[0])/span:i/(n-1))*iw,y=v=>m.t+ih-((v-1)/9)*ih;let s="";[2,4,6,8,10].forEach(v=>s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`);
+  h.forEach((p,i)=>{if(!i||i===n-1||x(i)-m.l>104&&m.l+iw-x(i)>104&&(i<2||x(i)-x(i-1)>104))s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i?i===n-1?"end":"middle":"start"}" font-size="12" fill="var(--mute)">${esc(fmtD(p.d))}</text>`});
   cs.forEach(c=>{const pts=h.map((p,i)=>p.o?.[c.id]==null?null:[x(i),y(MenaCountryRisk.round(p.o[c.id]))]).filter(Boolean);const sel=c.id===selC||cmpSel.includes(c.id),col=sel?"var(--data)":"color-mix(in srgb,var(--mute) 45%,transparent)";if(pts.length>1)s+=`<path d="${pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("")}" fill="none" stroke="${col}" stroke-width="${sel?3:1.3}"/>`;const L=pts[pts.length-1];if(L&&sel)s+=`<text class="halo2" x="${L[0]+8}" y="${L[1]+4}" font-size="12" font-weight="700" fill="var(--ink)">${esc(c.name)}</text>`});
   el.innerHTML=`<svg role="img" aria-label="${esc(`Overall scores from ${fmtD(h[0].d)} to ${fmtD(h.at(-1).d)}, 1 strong to 10 weak`)}" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`}
 $("heat").addEventListener("click",e=>{const cb=e.target.closest("input[data-cmp]");if(cb){e.stopPropagation();const id=cb.dataset.cmp;if(cb.checked){if(cmpSel.length>=4){cb.checked=false;toast("Compare up to four countries");return}cmpSel=[...cmpSel,id]}else cmpSel=cmpSel.filter(x=>x!==id);store.set("menaCmp",cmpSel);renderCompare();return}const th=e.target.closest("th button[data-k]");if(th){sortKey=th.dataset.k;store.set("menaSort",sortKey);renderScore();$("heat").querySelector("th[aria-sort] button")?.focus({preventScroll:true});return}const b=e.target.closest("td.cn button");if(b){selC=b.dataset.c;renderScore();openCountry(selC);return}
@@ -3212,7 +3211,7 @@ $("heat").addEventListener("click",e=>{const cb=e.target.closest("input[data-cmp
   const row=e.target.closest("tbody tr")?.querySelector("button[data-c]");
   if(row&&!e.target.closest("td.cn")&&row.dataset.c!==selC){selC=row.dataset.c;renderScore()}});
 $("cmpClear").addEventListener("click",()=>{cmpSel=[];store.set("menaCmp",cmpSel);renderScore()});
-const ro3=new ResizeObserver(()=>{if(score&&curView()==="scorecards"){renderProfile();renderCompare();drawScoreHist()}});ro3.observe($("radar"));ro3.observe($("cmpRadar"));ro3.observe($("scoreHistBox"));
+const ro3=new ResizeObserver(()=>{if(score&&curView()==="scorecards"){renderProfile();renderCompare();drawScoreHist()}});ro3.observe($("radar"));ro3.observe($("cmpRadar"));$("scoreHistCard").addEventListener("toggle",()=>{if($("scoreHistCard").open)drawScoreHist()});
 function renderAnchors(){if(later("method",renderAnchors))return;const a=score?.anchors||{};$("anchorT").innerHTML=Object.entries(a).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(String(v).replace(/^\w+: (.)/,(m,c)=>c.toUpperCase()))}</td></tr>`).join("")||`<tr><td class="mute">Anchors appear with the scorecard data.</td></tr>`;const W=score?.weights;const wn=W?"Overall = weighted mean: "+Object.entries(W).map(([k,v])=>(DN[k]||k)+" "+Math.round(v*100)+"%").join(", ")+".":"";const sm=analysisLanguage(score?.method||"");$("weightNote").textContent=[wn,sm,"Displayed scores round to tenths, with ties rounded up. Changes compare displayed scores across assessment days. Unchanged dimensions retain zero change when an earlier release rounded a tie down."].filter(Boolean).join(" ")}
 
 /* ---------- wires ---------- */
@@ -4373,7 +4372,7 @@ function renderC(){if(later("countries",renderC))return;
   else if(sort==="fiscal")rows.sort((a,b)=>(b.be?.val??-1)-(a.be?.val??-1));
   $("countryCount").textContent=countrySelection.length?rows.length+" selected":rows.length+" of "+C.length;
   $("countryReset").hidden=countrySelection.length>0||!query&&bloc==="All"&&sort==="region"&&!economy;
-  const headers=["Country","Risk / 10","Fiscal breakeven",...(economy?[...imfColumns.map(([,label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
+  const headers=["Country","Score of 10","Fiscal breakeven",...(economy?[...imfColumns.map(([,label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
   const month=v=>v?fmtP(v):"";
   const basis=["","Assessed "+(score?.asOf?fmtD(String(score.asOf).slice(0,10)):"date unavailable"),fiscalData?fiscalData.year+" · IMF, "+month(fiscalData.vintage):"",
     ...(economy?[...imfColumns.map(([key])=>imfData?`${imfData.year}, ${key==="growth"||key==="inflation"?"annual":"% of GDP"}\u00a0· IMF, ${month(imfData.vintage)}`:""),"Text review, not these figures"]:[])];
@@ -4385,7 +4384,7 @@ function renderC(){if(later("countries",renderC))return;
     /* A breakeven is the oil price that balances an exporter's budget, so an importer has none. */
     const noBreakeven=/import/i.test(c[2])?"Not applicable":"No IMF estimate";
     return `<tr><th scope="row"><button class="fn fn-link" data-prof="${id}">${esc(c[0])}</button> <small>${id}</small><a href="${esc(c[7])}" target="_blank" rel="noopener" class="t-meta">Central bank ↗</a></th>
-      <td data-l="Score / 10">${risk==null?'<span class="mute">Not scored</span>':`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} risk ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
+      <td data-l="Score of 10">${risk==null?'<span class="mute">Not scored</span>':`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} vulnerability score ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
       <td data-l="Fiscal breakeven">${be?link(be.sourceUrl,"$"+be.val.toFixed(1)+"/bbl")+`<small class="be-basis">${esc(be.year)}, IMF ${esc(fmtP(be.vintage))}</small>`:`<span class="mute"${noBreakeven==="Not applicable"?' title="Not an oil exporter"':""}>${noBreakeven}</span>`}</td>${cells}</tr>`;
   }).join("")||`<tr><td colspan="${headers.length}" class="empty">No matching countries.</td></tr>`;
   $("countryDates").innerHTML=[
@@ -4561,7 +4560,7 @@ async function buildPdf(d=packData()){await loadJs("https://cdnjs.cloudflare.com
   chapter(d.market);
   d.scenarios.forEach(chapter);
   if(d.cs.length){need(84+19*d.cs.length);h2("Country vulnerability scores (1 strong - 10 weak, weighted)");text(d.scoreDate,10);const cols=["Country","Overall"].concat(D.map(k=>DN[k]||k)),cw=[100].concat(cols.slice(1).map(()=>(W-2*M-100)/(cols.length-1)));need(24);let x=M;doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(86,100,117);cols.forEach((c,i)=>{doc.text(c,x+(i?cw[i]/2:0),K.st.y,{align:i?"center":"left"});x+=cw[i]});K.st.y+=8;
-    d.cs.forEach(c=>{need(20);x=M;[c.name,c.overall].concat(D.map(k=>c[k])).forEach((v,i)=>{if(i){doc.setFillColor(...hex(solidHeat(v)));doc.roundedRect(x+2,K.st.y,cw[i]-4,16,2,2,"F");doc.setTextColor(...(sev(v)<=5?[14,27,41]:[255,255,255]));doc.setFont("helvetica","bold");doc.text(String(i===1?Number(v).toFixed(1):v),x+cw[i]/2,K.st.y+11.5,{align:"center"})}else{doc.setTextColor(20,30,42);doc.setFont("helvetica","bold");doc.text(plain(v),x,K.st.y+11.5)}x+=cw[i]});K.st.y+=19})}
+    d.cs.forEach(c=>{need(20);x=M;[c.name,c.overall].concat(D.map(k=>c[k])).forEach((v,i)=>{if(i){doc.setFillColor(...hex(solidHeat(v)));doc.roundedRect(x+2,K.st.y,cw[i]-4,16,2,2,"F");doc.setTextColor(14,27,41);doc.setFont("helvetica","bold");doc.text(String(i===1?Number(v).toFixed(1):v),x+cw[i]/2,K.st.y+11.5,{align:"center"})}else{doc.setTextColor(20,30,42);doc.setFont("helvetica","bold");doc.text(plain(v),x,K.st.y+11.5)}x+=cw[i]});K.st.y+=19})}
   if(d.cs.length)chapter(d.coverage);
   h2("Daily brief");arr(d.b.sections).forEach(s=>{text(s.h,11,{bold:true});arr(s.points).forEach(p=>text("- "+ptxt(p)+(arr(p.s).length?" ["+p.s.map(i=>+i+1).join(",")+"]":""),10,{indent:8,after:2}));K.st.y+=3});
   if(d.r.title){h2("Deep dive: "+d.r.title);text(d.r.summary,10.5,{after:6});arr(d.r.keyFindings).forEach((k,i)=>text(`${i+1}. ${k}`,10,{after:3}));arr(d.r.sections).forEach(s=>{text(s.h,11,{bold:true});text(s.body,10)})}
@@ -5726,8 +5725,8 @@ function buildRefs(question){
     contextOnly:{latestReview:latestCaseReview(set,c),background:MenaScenarioReview.background(set,MenaProv.fmtFull),threshold:set.resolution?.criteria?.[c.id]||c.threshold,signposts:arr(c.signposts).map(x=>[x.text,x.status,x.direction||"unclear"]),markets:c.markets}
   })));
   const countries=arr(score?.countries).map(c=>({...assessed,k:"Country assessment",at:score.asOf,
-    t:c.name+" · "+overall(c).toFixed(1)+"/10",u:terminalSource("scorecards/"+encodeURIComponent(c.id)),
-    detail:"Weighted risk score · "+riskLinks(c)+" · "+MenaProv.stale("scores",score.asOf),
+    t:c.name+" · "+overall(c).toFixed(1)+" of 10",u:terminalSource("scorecards/"+encodeURIComponent(c.id)),
+    detail:"Weighted vulnerability score · "+riskLinks(c)+" · "+MenaProv.stale("scores",score.asOf),
     contextOnly:Object.fromEntries(dims().map(k=>[k,c[k]]))}));
   const theatres=Object.entries(snap?.theatres||{}).filter(([,v])=>!v.ended).map(([id,v])=>({...assessed,k:"Theatre assessment",
     t:(TM[id]?.[1]||id)+" · level "+v.level+"/5",at:v.assessedAt||snap.levelsAssessedAt,

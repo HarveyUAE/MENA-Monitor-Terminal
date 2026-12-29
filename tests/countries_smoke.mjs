@@ -64,7 +64,7 @@ try{
         assert.equal(new URL(profile.url()).hash,href);
       }
       await profile.close();
-      assert.match(pulse,count?new RegExp(`(Live|Limited) wire · ${count} serious or critical`):/No serious or critical story|Coverage limited|Wire ends before/,`${id}: ${count} expected, "${pulse}"`);
+      assert.match(pulse,count?new RegExp(`^${count} serious (story|stories) on `):/No serious story on|Wire ends before/,`${id}: ${count} expected, "${pulse}"`);
       console.log(`${id} counts ${count} severe events`);
     }
     await page.click('#countryReset');

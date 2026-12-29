@@ -19,6 +19,7 @@ for(const [id,[values]] of Object.entries(fixtures)){
 scores.asOf="2026-12-20T17:32:27Z";
 scores.history=[{d:"2026-11-27",o:{SA:4.2,OM:3.6}},{d:"2026-12-20",o:{SA:4.35,OM:3.55}}];
 for(const id of ["redsea","hormuz"])snapshot.theatres[id].level=5;
+snapshot.states={...snapshot.states,SA:{...snapshot.states?.SA,level:4,assessedAt:new Date(Date.now()-3600000).toISOString()}};
 Object.assign(snapshot.theatres.gulf,{level:5,prev:4,trend:"flat",changedAt:new Date(Date.now()-3600000).toISOString()});
 
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--disable-webgl"]});
@@ -65,8 +66,7 @@ try{
     assert.match(await row.innerText(),/Up from 4 on \d+ \w+/);
     await page.goto(new URL("#exposure",base).href);
     const sa=page.locator('.ex-table tr:has(a[href="#scorecards/SA"])');
-    const level=desk.cols.snapshot[0][1].states?.SA?.level;
-    if(level&&Date.now()-Date.parse(desk.cols.snapshot[0][1].states.SA.assessedAt)<72*36e5)assert.equal(await sa.locator(".ex-lv").innerText(),String(level));
+    assert.equal(await sa.locator(".ex-lv").innerText(),"4");
     assert.deepEqual(errors,[]);
     console.log(width+"px country score consistency, fallback map, event and theatre labels passed");
     await page.close();

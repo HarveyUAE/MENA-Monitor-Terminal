@@ -98,7 +98,7 @@ try {
     assert.doesNotMatch(await root.textContent(),/canal toll revenue/i,"a new profile date cannot renew expired carried evidence");
     assert.ok(await root.locator('a[href="'+sourceURL+'"],[data-url="'+sourceURL+'"]').count(),"cited mechanism needs a source");
     for(const id of ["hormuz","babelmandeb","suez"]) assert.equal(await route(id).count(),1,id+" route migration");
-    assert.match(await root.locator(".ex-market summary").innerText(),/Brent futures.*Stale.*74\.25 USD\/bbl/i);
+    assert.match(await root.locator(".ex-market summary").innerText(),/Brent futures.*Last price.*74\.25 USD\/bbl/i);
     const wire=root.locator(".ex-wire");
     assert.equal(await wire.locator('a[href="#wires/story/facade0001"]').count(),1);
     assert.equal(await root.locator('[data-more="babelmandeb"] a[href="#wires/story/facade0006"]').count(),1,"route-only report uses first publication");
