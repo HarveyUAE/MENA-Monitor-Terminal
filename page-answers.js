@@ -144,6 +144,13 @@
     const top = places(all), one = top.length === 1;
     return `${all.length} ${all.length === 1 ? "development" : "developments"} in ${span}${one ? ` on ${top[0][0]}` : top.length ? `, ${top[0][1]} of them on ${top[0][0]}` : ""}; the latest at ${clock(Math.max(...all.map(r => r.at)))}.`;
   }
+  /** tags: the topic of each item on the map. */
+  function map(tags, span) {
+    const all = list(tags), n = new Map(); if (!all.length || !span) return "";
+    for (const tag of all) if (tag && !/^(Other|Report|Official record)$/.test(tag)) n.set(tag, (n.get(tag) || 0) + 1);
+    const top = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 2);
+    return `${all.length} ${all.length === 1 ? "development" : "developments"} mapped in ${span}${top.length ? `, ${words(top.map(([tag, k], i) => `${k}${i ? "" : " of them"} on ${tag.toLowerCase()}`))}` : ""}.`;
+  }
   /** ships and warnings are counts, or null when their file could not be read. */
   function sources({ships, warnings, days = 7}) {
     const said = [Number.isInteger(ships) ? `${ships || "No"} ${ships === 1 ? "ship" : "ships"} on a sanctions list crossed Hormuz in the past ${days} days` : "",
@@ -181,5 +188,5 @@
     const all = list(rows), top = places(all).slice(0, 2), last = Math.max(...all.map(r => Date.parse(r.date)).filter(Number.isFinite)); if (!all.length || !Number.isFinite(last)) return "";
     return `${all.length} ${all.length === 1 ? "piece" : "pieces"} of outside research${top.length === 2 ? `, led by ${top[0][0]} with ${top[0][1]} and ${top[1][0]} with ${top[1][1]}` : ""}; the newest from ${day(last)}.`;
   }
-  root.MenaAnswers = {economies, growth, research, calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
+  root.MenaAnswers = {map, economies, growth, research, calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, price, indices, leaders, commodities, above, calendar, fiscal, dubai, hormuz, strait, finance, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

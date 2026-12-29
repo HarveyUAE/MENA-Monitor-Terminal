@@ -249,10 +249,10 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </details>
 </section>
 
-<section class="view" data-view="map" hidden>
+<section class="view an-view" data-view="map" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Regional map</h1></div>
-    <a class="timeline-link" id="mapTimeline" href="#situation">Situation timeline →</a>
+    <div class="analysis-nav"><p class="section-label">Map</p><a class="timeline-link" id="mapTimeline" href="#situation">Show as a timeline</a></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="mapTitle">Regional map</h1><p class="an-sub">A dot takes the colour of its topic, and a number is a group of stories. Ship attacks sit where UKMTO places them; other positions are approximate.</p></div>
   </header>
   <div id="fullMapMount">
   <div class="mapview" id="mapWorkspace">
@@ -266,7 +266,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <div class="map-shell">
     <aside class="map-layers" aria-label="Map layers"><div id="mapLayers"></div></aside>
     <div class="map-stage"><div id="mapFallback" aria-label="Regional map with source links"></div><div id="mapCanvas" role="region" aria-label="Interactive map of MENA risk events"></div><button class="btn sm" type="button" id="mapHome" hidden>Reset view</button></div>
-    <aside class="map-feed" aria-label="Events on the map"><h2>Mapped developments</h2><div id="mapActivity" hidden></div><ol id="mapList"></ol></aside>
+    <aside class="map-feed" aria-label="Events on the map"><h2>On the map</h2><div id="mapActivity" hidden></div><ol id="mapList"></ol></aside>
   </div>
   </div>
   </div>
@@ -2112,7 +2112,9 @@ function renderChoke(){/* Chokepoint notes stop showing once they are more than 
       ${level&&c?.figure?`<p>${esc(c.figure)}</p>`:""}</li>`;
   }).join("");
   drawChoke();
+  document.dispatchEvent(new Event("mena:straits"));
 }
+window.menaStraitStatus=id=>cpSt(id)?.[0]||"";
 /* Also on the Hormuz theatre page, which can be open before Markets has been. */
 function transitTable(tr=snap?.transits){return tr?`<thead><tr><th>Source</th><th>Scope</th><th>Count</th><th>vs own baseline</th></tr></thead><tbody>${arr(tr.sources).map(x=>`<tr><td>${safeUrl(x.url)?`<button class="fn fn-link" data-url="${esc(x.url)}" data-title="${esc(x.source)}">${esc(x.source)}</button>`:esc(x.source)}${x.via?`<div class="mute">${esc(x.via)}</div>`:""}</td><td>${esc(x.scope)}</td><td><b>${esc(x.value)}</b> <span class="mute">${esc(x.unit)}</span></td><td>${x.pct!=null?`<div style="display:flex;gap:6px;align-items:center"><div style="width:80px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 18%,transparent)"><div style="width:${Math.min(100,x.pct)}%;height:8px;border-radius:4px;background:var(--bad)"></div></div><span>${esc(x.pct)}% of ${esc(x.baseline)}</span></div>`:'<span class="mute">no own baseline published</span>'}</td></tr>`).join("")}</tbody>`:""}
 function drawChoke(){
