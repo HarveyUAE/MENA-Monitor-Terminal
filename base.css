@@ -239,7 +239,7 @@ table.t a{color:var(--ink);font-weight:600;text-decoration:none}table.t a:hover{
 .tvrow td{vertical-align:middle}
 .tvrow input{accent-color:var(--data);width:16px;height:16px}
 .label{font:600 var(--fs-xs,11px) var(--font-reading);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:nowrap}
-.ths{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--desk-gap,8px)}.thtab tbody tr:hover{background:var(--panel2)}
+.ths{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--desk-gap,8px)}
 .th{padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;font-size:var(--fs-md,14px);color:var(--ink);cursor:pointer}
 .th:hover{border-color:var(--data)}
 .th header{display:flex;justify-content:space-between;gap:8px;align-items:start}

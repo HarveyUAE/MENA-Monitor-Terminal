@@ -27,17 +27,6 @@
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #countryNews) { grid-column: span 7; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #scoreKac) { grid-column: span 5; }
 
-  /* Theatres: name, type and links on two lines; "More" sits at the end of the assessment */
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab thead th:first-child { inline-size: 24%; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab thead th:nth-child(3) { inline-size: 11%; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody th { padding-block: 6px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody td { padding-block: 6px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .theatre-name { display: block; font-size: var(--fs-lg); min-block-size: 24px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody th > .mute { display: inline-block; margin-inline-end: 12px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .theatre-paths { display: inline-flex; margin: 0; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .th-now { position: relative; padding-inline-end: 64px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .th-more { position: absolute; inset: auto 8px 4px auto; }
-
   /* Exposure: short filter rows share a line; the wire sits beside the dated triggers */
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters > :is(:nth-child(-n+2),:last-child) { grid-column: 1 / -1; }
@@ -112,10 +101,4 @@
   /* Exposure: each filter is one row that scrolls sideways */
   html.term[data-density="compact"] #mainc#mainc .ex-pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   html.term[data-density="compact"] #mainc#mainc .ex-pick > * { flex: none; }
-
-  /* Theatres: type and links share a line; "More" and the channels share a line */
-  html.term[data-density="compact"] #mainc#mainc .thtab .theatre-name { display: block; }
-  html.term[data-density="compact"] #mainc#mainc .thtab tbody th > .mute { display: inline-block; margin-inline-end: 12px; }
-  html.term[data-density="compact"] #mainc#mainc .thtab .theatre-paths { display: inline-flex; margin: 0; }
-  html.term[data-density="compact"] #mainc#mainc#mainc .thtab tr[data-th] > td:last-child { margin-block-start: -40px; margin-inline-start: 64px; min-block-size: 36px; display: flex; align-items: center; justify-content: end; pointer-events: none; }
 }

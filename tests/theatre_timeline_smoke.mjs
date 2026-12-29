@@ -65,10 +65,12 @@ try {
     await page.click("#tpClose");
     assert.equal(new URL(page.url()).hash,"#theatres");
     // From the table: a link, then a row; focus returns to what opened it.
-    await page.click('#thGrid [data-th="hormuz"] a[href="#theatres/hormuz/news"]');
-    await page.waitForSelector("#theatrePanel .tp-story");
-    await page.click("#tpClose");
-    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/hormuz/news");
+    if(await page.isVisible('#thGrid [data-th="hormuz"] a[href="#theatres/hormuz/news"]')){   // on a phone these links are in the opened theatre
+      await page.click('#thGrid [data-th="hormuz"] a[href="#theatres/hormuz/news"]');
+      await page.waitForSelector("#theatrePanel .tp-story");
+      await page.click("#tpClose");
+      assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#theatres/hormuz/news");
+    }
     await page.locator('#thGrid [data-th="iran"] .theatre-name').click();
     await page.waitForSelector(".tp-analysis");
     assert.equal(new URL(page.url()).hash,"#theatres/iran");

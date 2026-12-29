@@ -247,3 +247,10 @@ html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-starters, .chg-no
 html.term #mainc [data-ladder="Open"] { color: var(--good); } html.term #mainc [data-ladder="Conditional"] { color: var(--amber); } html.term #mainc :is([data-ladder="Restricted"], [data-ladder="Closed"]) { color: var(--bad); }
 .tn-ctx i { font-style: normal; }
 html.term #mainc#mainc#mainc .gn .lw-by { padding: 0 12px 8px; color: var(--mute); } @media (min-width: 600px) { html.term #mainc#mainc#mainc .gn .lw-by { display: none; } }   /* a phone's heading has no room to say who wrote it */
+/* A theatre open beside the page leaves the width of a tablet, so the first screen takes the tablet order. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html.term.theatre-open #mainc#mainc#mainc .gn { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  html.term.theatre-open #mainc#mainc .gn-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.term.theatre-open #mainc#mainc .gn-right { grid-area: auto; }
+  html.term.theatre-open #mainc#mainc#mainc .gn :is(.gn-news, .gn-detail) { flex: none; } html.term.theatre-open #mainc#mainc#mainc .gn #gnChanges { flex: none; max-block-size: 400px; }
+}

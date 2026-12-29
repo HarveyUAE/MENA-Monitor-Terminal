@@ -707,7 +707,7 @@ table.t a{color:var(--ink);font-weight:600;text-decoration:none}table.t a:hover{
 .tvrow td{vertical-align:middle}
 .tvrow input{accent-color:var(--data);width:16px;height:16px}
 .label{font:600 var(--fs-xs,11px) var(--font-reading);color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:nowrap}
-.ths{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--desk-gap,8px)}.thtab tbody tr:hover{background:var(--panel2)}
+.ths{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--desk-gap,8px)}
 .th{padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;font-size:var(--fs-md,14px);color:var(--ink);cursor:pointer}
 .th:hover{border-color:var(--data)}
 .th header{display:flex;justify-content:space-between;gap:8px;align-items:start}
@@ -2998,17 +2998,9 @@ html.term .view .advice-table a:not(.btn):not(.more):not([role="button"]) {font-
 .sc-basis-stale {display:inline-block;margin-inline-start:6px;padding:0 4px;border-radius:4px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 12%,var(--panel));color:var(--amber);font:600 11px/1.35 var(--font-data)}
 html.term .card:has(>.heatwrap)>.ch {flex-wrap:wrap;gap:4px}
 .risk-controls {display:flex;gap:4px;flex-wrap:wrap;padding-block:4px}
-html.term #thGrid .thtab {table-layout:fixed;width:100%;min-width:0}
-#thGrid .thtab th:nth-child(1) {width:18%}
-#thGrid .thtab th:nth-child(2) {width:15%}
-#thGrid .thtab th:nth-child(3) {width:14%}
-#thGrid .thtab th:nth-child(5) {width:15%}
-html.term #thGrid .thtab td {vertical-align:top;white-space:normal;padding:8px 8px;overflow-wrap:anywhere}
 .theatre-name {color:var(--ink);font:600 14px/1.35 var(--font-reading);padding:0;text-align:left;cursor:pointer;border:0;background:transparent}
 .theatre-name:hover {color:var(--data)}
 #thGrid [data-th] {cursor:pointer}
-.theatre-flags {display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-#thGrid .thtab :is(.convb,.badge,.flag) {white-space:normal}
 #thGrid .th-now {font:400 14px/1.35 var(--font-reading)}
 #thGrid .th-now:not(.open) .clamp4 {-webkit-line-clamp:2}
 #thGrid .th-more {margin:0;font-size:12px;min-block-size:22px}
@@ -3025,12 +3017,11 @@ html.term #thGrid .thtab td {vertical-align:top;white-space:normal;padding:8px 8
 #exposureMount .ex-case .n {color:var(--data)}
 #exposureMount .ex-table tbody th {text-transform:none;letter-spacing:0;font:600 14px var(--font-reading)}
 @media(max-width:839px){
- #thGrid .thtab :is(tbody,td),#exposureMount .ex-table tbody {display:block}
- #thGrid .thtab thead,#exposureMount .ex-table thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- #thGrid .thtab tr[data-th],#exposureMount .ex-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
- html.term #thGrid .thtab tr[data-th] td,#exposureMount .ex-table tbody :is(th,td) {border:0;padding:0}
- #thGrid .thtab tr[data-th] td:nth-child(n+3),#exposureMount .ex-table tbody :is(.ex-detail,.dims) {grid-column:1/-1}
- #thGrid .theatre-flags {display:inline-flex;margin-left:6px}
+ #exposureMount .ex-table tbody {display:block}
+ #exposureMount .ex-table thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #exposureMount .ex-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
+ #exposureMount .ex-table tbody :is(th,td) {border:0;padding:0}
+ #exposureMount .ex-table tbody :is(.ex-detail,.dims) {grid-column:1/-1}
  #exposureMount .ex-table {min-width:0;display:block}
  #exposureMount .ex-table .ex-trend {color:var(--mute);font-size:12px}
  #exposureMount .ex-table .ex-trend::before {content:"Trend · "}
@@ -5144,23 +5135,6 @@ html.term [data-view="theatres"] #thGrid > .scroll {
   border-radius: 8px;
   overflow-x: auto;
 }
-html.term [data-view="theatres"] #thGrid .thtab tbody :is(th, td) { padding: 8px 8px; vertical-align: top; }
-html.term [data-view="theatres"] .thtab th[scope="row"] {
-  background: transparent;
-  text-align: start;
-  text-transform: none;
-  letter-spacing: normal;
-  font-weight: 400;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-html.term [data-view="theatres"] .thtab .theatre-name {
-  color: var(--analysis-text);
-  text-align: start;
-  font: 600 16px/1.35 var(--font-reading);
-}
-html.term [data-view="theatres"] .thtab .th-now { line-height: 1.55; }
-html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); }
 @media (min-width: 840px) {
   html.term [data-view="countries"] #countryMatrix :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: end; }
 }
@@ -5168,9 +5142,6 @@ html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); 
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-change { grid-column: auto; }
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-trend { grid-column: 2; justify-self: end; }
   html.term [data-view="exposure"] #exposureMount .ex-table .dims { white-space: normal; }
-  html.term [data-view="theatres"] #thGrid .thtab tr[data-th] { gap: 4px 8px; }
-  html.term [data-view="theatres"] #thGrid .thtab tr[data-th] :is(th, td) { border: 0; padding: 0; }
-  html.term [data-view="theatres"] #thGrid .thtab th[scope="row"] { width: auto; }
 }
 @media (max-width: 839px) {
   html.term [data-view="scenarios"] #scCases > .case,
@@ -5223,14 +5194,11 @@ html.term #mainc :is(.analysis-tabs,#marketNav) a {
 html.term #mainc :is(.analysis-tabs,#marketNav) a:is(:hover,[aria-current]) {
   color:var(--data);border-bottom-color:currentColor;background:color-mix(in srgb,var(--data) 6%,transparent)
 }
-#thGrid .theatre-paths {display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:4px}
-#thGrid .theatre-paths a {font:500 14px/1.55 var(--font-reading)}
 html.term [data-market=calendar] #eventCalendar {order:-1}
 @media(max-width:839px){
   html.term #mainc :is(.analysis-nav select,#marketPicker) {min-height:44px;min-width:145px;font-size:16px}
   html.term #mainc .workspace-head .news-modes {flex:1 0 100%;justify-content:space-between;order:2}
   html.term #mainc .workspace-head .news-modes .btn {font-size:14px;padding-inline:4px;min-height:40px;flex:auto}
-  #thGrid .theatre-paths a {padding-block:4px}
   #mkBeChart .be-row {grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin-block:8px}
   #mkBeChart .be-track {grid-column:1/-1;grid-row:2;height:10px}
   #mkBeChart .be-row .num {grid-column:2;grid-row:1;font-size:14px}
@@ -5729,12 +5697,6 @@ html.term .tp-body h3 { margin: 8px 0 0; font: 600 14px/1.35 var(--font-reading)
 .tp-foot a { min-block-size: 24px; font-weight: 600; text-decoration: none; }
 .theatre-panel :is(a, button, h2, .tp-body):focus-visible { outline: 2px solid var(--data); outline-offset: -2px; }
 .tp-title h2:focus { outline: none; }
-@media (min-width: 1200px) {
-  html.theatre-open #thGrid .thtab .badge { white-space: nowrap; }
-  html.theatre-open #thGrid .thtab th:nth-child(1) { width: 19%; }
-  html.theatre-open #thGrid .thtab th:nth-child(2) { width: 17%; }
-  html.theatre-open #thGrid .thtab th:nth-child(3) { width: 15%; }
-}
 /* today-glance.css */
 html.term .view[data-view="overview"] { --gl-line: color-mix(in srgb, var(--data) 26%, var(--line)); }
 html.term #mainc [data-view="overview"] > * { margin-block: 0 12px; }
@@ -5846,9 +5808,6 @@ html.term #mainc#mainc #since { padding-block: 0; }
 @media (max-width: 375px) {
   html.term #mainc#mainc#mainc#mainc thead :is(th, th button, th a) { white-space: normal; letter-spacing: 0; }
 }
-@media (max-width: 839px) {
-  html.term #mainc#mainc#mainc .card .thtab :is(th, td):is(:first-child, :last-child) { padding-inline: 0; }
-}
 html.term #mainc#mainc#mainc#mainc .workspace-head h1,
 html.term #mainc#mainc#mainc#mainc .section-label {
   margin: 0;
@@ -5955,7 +5914,6 @@ html.term #mainc#mainc [data-view="scenarios"] .workspace-head > .workspace-titl
 .how-to > :is(dl, .note) { margin: 0; padding: 0 var(--sp-3) var(--sp-2); }
 .how-to dd { max-inline-size: 80ch; }
 html.term #scCases .pp-k { color: var(--mute); font: 400 var(--fs-sm)/var(--lh-snug) var(--font-reading); }
-html.term #mainc#mainc .th-how { max-inline-size: 110ch; margin: 0 0 var(--sp-2); font-size: var(--fs-sm); }
 .source-notes { display: grid; gap: var(--sp-1); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
 .source-notes b { color: var(--ink); }
 #countryHead th small { display: block; margin-block-start: 2px; color: var(--mute); font: 400 var(--fs-xs)/var(--lh-snug) var(--font-reading); letter-spacing: 0; text-transform: none; white-space: normal; }
@@ -5985,7 +5943,6 @@ html.term .view[data-market=overview] .idx-day-in { display: block; }
 html.term #mainc#mainc [data-view="reports"] .desk-caption { padding-inline: 0; }
 html.term #mainc#mainc [data-view="reports"] .guide-library section > h2 { font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); margin-block-end: var(--sp-1); }
 html.term #mainc#mainc [data-view="reports"] .guide-library section > .note { margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
-html.term #thGrid .thtab .badge { white-space: nowrap; }
 html.term #mainc#mainc .risk-plot .note, html.term #mainc#mainc #riskPlot .note { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term #mainc#mainc .news-desk[data-saved-empty] :is(.wire-layout, .wire-stream, #feed) { min-block-size: 0; background: none; }
 html.term #mainc#mainc .news-desk[data-saved-empty] { min-block-size: 0; }
@@ -6018,15 +5975,6 @@ html.term .view[data-market=overview] .market-rows .basis .sep { display: none; 
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scenarios"] > .grid > .card:has(> #scWild) { grid-column: span 4; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #countryNews) { grid-column: span 7; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc [data-view="scorecards"] > .grid > .card:has(> #scoreKac) { grid-column: span 5; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab thead th:first-child { inline-size: 24%; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab thead th:nth-child(3) { inline-size: 11%; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody th { padding-block: 6px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody td { padding-block: 6px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .theatre-name { display: block; font-size: var(--fs-lg); min-block-size: 24px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab tbody th > .mute { display: inline-block; margin-inline-end: 12px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .theatre-paths { display: inline-flex; margin: 0; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .th-now { position: relative; padding-inline-end: 64px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .thtab .th-more { position: absolute; inset: auto 8px 4px auto; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex-filters > :is(:nth-child(-n+2),:last-child) { grid-column: 1 / -1; }
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .ex { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
@@ -6081,10 +6029,6 @@ html.term .view[data-market=overview] .market-rows .basis .sep { display: none; 
   html.term[data-density="compact"] #mainc#mainc #feed .sc-why { display: none; }
   html.term[data-density="compact"] #mainc#mainc .ex-pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   html.term[data-density="compact"] #mainc#mainc .ex-pick > * { flex: none; }
-  html.term[data-density="compact"] #mainc#mainc .thtab .theatre-name { display: block; }
-  html.term[data-density="compact"] #mainc#mainc .thtab tbody th > .mute { display: inline-block; margin-inline-end: 12px; }
-  html.term[data-density="compact"] #mainc#mainc .thtab .theatre-paths { display: inline-flex; margin: 0; }
-  html.term[data-density="compact"] #mainc#mainc#mainc .thtab tr[data-th] > td:last-child { margin-block-start: -40px; margin-inline-start: 64px; min-block-size: 36px; display: flex; align-items: center; justify-content: end; pointer-events: none; }
 }
 /* today-lead.css */
 html.term #mainc#mainc [data-view="overview"] { display: block; background: none; }
@@ -6306,7 +6250,13 @@ html.term #mainc#mainc#mainc .gn-lower #todayWatchlist :is(.wl-starters, .chg-no
 }
 html.term #mainc [data-ladder="Open"] { color: var(--good); } html.term #mainc [data-ladder="Conditional"] { color: var(--amber); } html.term #mainc :is([data-ladder="Restricted"], [data-ladder="Closed"]) { color: var(--bad); }
 .tn-ctx i { font-style: normal; }
-html.term #mainc#mainc#mainc .gn .lw-by { padding: 0 12px 8px; color: var(--mute); } @media (min-width: 600px) { html.term #mainc#mainc#mainc .gn .lw-by { display: none; } }
+html.term #mainc#mainc#mainc .gn .lw-by { padding: 0 12px 8px; color: var(--mute); } @media (min-width: 600px) { html.term #mainc#mainc#mainc .gn .lw-by { display: none; } }   
+@media (min-width: 1200px) and (max-width: 1599px) {
+  html.term.theatre-open #mainc#mainc#mainc .gn { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  html.term.theatre-open #mainc#mainc .gn-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.term.theatre-open #mainc#mainc .gn-right { grid-area: auto; }
+  html.term.theatre-open #mainc#mainc#mainc .gn :is(.gn-news, .gn-detail) { flex: none; } html.term.theatre-open #mainc#mainc#mainc .gn #gnChanges { flex: none; max-block-size: 400px; }
+}
 /* analysis-pages.css */
 html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) .workspace-title h1 { max-inline-size: 60ch; font: 600 var(--fs-xl)/1.3 var(--font-reading); letter-spacing: 0; text-wrap: balance; }
 html.term #mainc#mainc#mainc .an-sub { margin: 2px 0 0; color: var(--mute); font: 400 var(--fs-md)/1.4 var(--font-reading); } html.term #mainc#mainc#mainc .an-sub :is(span, time) { display: inline; font: inherit; color: inherit; } html.term #mainc#mainc#mainc .an-sub .stale-flag { color: var(--amber); }
@@ -6327,17 +6277,20 @@ html.term #mainc#mainc#mainc #thGrid .an-table .theatre-name { padding: 0; borde
 html.term #mainc#mainc#mainc #thGrid .an-table th small a { color: var(--data); }
 .an-table th:nth-child(1) { inline-size: 24%; } .an-lv .badge { white-space: nowrap; } #thGrid .an-table thead th:nth-child(2) { inline-size: 21%; } #thGrid .an-table thead th:nth-child(3) { inline-size: 14%; }
 .an-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-inline-size: 140px; margin-block: 6px 2px; } .an-steps i { block-size: 4px; border-radius: 2px; background: var(--line); }
-.an-line svg { display: block; max-inline-size: 100%; block-size: 40px; } html.term #mainc#mainc#mainc .an-table .theatre-moved { color: var(--ink); }
+.an-line svg { display: block; inline-size: 100%; max-inline-size: 160px; block-size: 40px; } html.term #mainc#mainc#mainc#mainc .an-line small { display: flex; justify-content: space-between; max-inline-size: 160px; font-size: var(--fs-xs); } html.term #mainc#mainc#mainc#mainc#mainc .an-table thead th small { display: inline; } html.term #mainc#mainc#mainc .an-table .theatre-moved { color: var(--ink); }
 html.term #mainc#mainc#mainc #thGrid .th-now p { margin: 0; } html.term #mainc#mainc#mainc #thGrid .th-now .th-more { margin: 0; min-block-size: 24px; }
 html.term #mainc#mainc#mainc .dcard > summary.ch::marker { content: ""; } html.term #mainc#mainc#mainc .dcard > summary.ch h2::before { content: none; }
 html.term #mainc#mainc#mainc #theatreTools > .pad { display: grid; gap: 8px; } html.term #mainc#mainc#mainc #theatreTools .note { margin: 0; }
 @media (min-width: 1200px) { html.term:not(.theatre-open) #mainc#mainc#mainc .ths:has(#lvLog:not([hidden])) { grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); } }
+html.term #mainc#mainc#mainc #conflictFacets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; } html.term #mainc#mainc#mainc #conflictFacets[hidden] { display: none; }
+html.term.theatre-open #mainc#mainc#mainc [data-view="theatres"] .workspace-title { flex: 1 0 100%; }
 html.term #mainc#mainc#mainc #scGrid { gap: 8px; } html.term #mainc#mainc#mainc#mainc#mainc #scGrid > * { grid-column: 1 / -1; order: 0; } html.term #mainc#mainc#mainc :is(#scHistCard, #scOdds) { grid-column: 1 / -1; }
 html.term #mainc#mainc#mainc #scHistBox .fig { block-size: 260px; }
 html.term #mainc#mainc#mainc #scJump { display: block; margin: 0; padding: 0; border: 0; } html.term #mainc#mainc#mainc #scJump[hidden] { display: none; }
 html.term #mainc#mainc#mainc #scJump button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 12px; inline-size: 100%; padding: 12px; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); font: 400 var(--fs-md)/1.35 var(--font-reading); text-align: start; cursor: pointer; }
 html.term #mainc#mainc#mainc #scJump button:hover { background: var(--panel2); } html.term #mainc#mainc#mainc#mainc#mainc #scJump b { color: var(--ink); font: 600 var(--fs-xl)/1 var(--font-reading); font-variant-numeric: tabular-nums; }
 #scJump i { grid-column: 1 / -1; block-size: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c) var(--w), var(--line) 0); } #scJump small { grid-column: 1 / -1; color: var(--mute); font-size: var(--fs-sm); }
+html.term #mainc#mainc#mainc #scState { padding: 8px 12px; } html.term #mainc#mainc#mainc #scState[hidden] { display: none; } html.term #mainc#mainc#mainc #scHistCard { align-self: stretch; display: flex; flex-direction: column; } html.term #mainc#mainc#mainc #scHistBox { flex: 1; } html.term #mainc#mainc#mainc #scCases .case-review a { display: inline-block; min-block-size: 24px; line-height: 24px; }
 html.term #mainc#mainc#mainc #scSince { margin: 0; padding: 8px 12px; }
 html.term #mainc#mainc#mainc #scCases { gap: 8px; } html.term #mainc#mainc#mainc#mainc#mainc #scCases .case { padding: 0; border-block-start: 1px solid var(--line); }
 html.term #mainc#mainc#mainc#mainc#mainc #scCases .top h2 { font: 600 var(--fs-md)/1.2 var(--font-reading); } html.term #mainc#mainc#mainc #scCases .top { min-block-size: 32px; padding: 0 12px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
@@ -6349,6 +6302,13 @@ html.term #mainc#mainc#mainc #scCases .pp-pct { color: var(--ink); font: 600 var
   #thGrid .an-table :is(tbody, th, td) { display: block; } #thGrid .an-table thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
   html.term #mainc#mainc#mainc #thGrid .an-table tr[data-th] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; padding: 8px 12px; border-block-start: 1px solid var(--line); }
   html.term #mainc#mainc#mainc #thGrid .an-table tbody tr[data-th] :is(th, td) { inline-size: auto; padding: 0; border: 0; } html.term #mainc#mainc#mainc #thGrid .an-table tr[data-th] :is(th, .th-now) { grid-column: 1 / -1; }
-  .an-line svg { block-size: 32px; } html.term #mainc#mainc#mainc#mainc #thGrid .an-table tbody th { display: flex; align-items: center; justify-content: space-between; gap: 8px; } html.term #mainc#mainc#mainc #thGrid .an-table .th-now .th-more { min-block-size: 32px; }
+  .an-line svg { block-size: 32px; } html.term #mainc#mainc#mainc #scCases .case[data-pf="closed"] .case-estimate { padding-block-end: 8px; } html.term #mainc#mainc#mainc#mainc #thGrid .an-table tbody th { display: flex; align-items: center; justify-content: space-between; gap: 8px; } 
 }
-@media (pointer: coarse) { html.term #mainc#mainc#mainc #thGrid .an-table .theatre-name { min-block-size: 44px; } .an-rows a { display: block; padding-block: 8px; } }
+@media (max-width: 839px) {   
+  html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) :is(.card > .ch, .dcard > summary.ch) { padding-block: 8px; }
+  html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) .dcard > summary.ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; } .dcard > summary.ch > * { grid-column: 1; } html.term #mainc#mainc#mainc .dcard > summary.ch::after { grid-area: 1 / 2 / span 2; }
+}
+@media (pointer: coarse) { html.term #mainc#mainc#mainc#mainc#mainc :is([data-view="scenarios"], [data-view="theatres"], [data-view="exposure"], [data-view="scorecards"]) .card > .ch { min-block-size: 44px; } html.term #mainc#mainc#mainc #thGrid .an-nw a, html.term #mainc#mainc#mainc #thGrid .th-now .th-more { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 4px; } #thGrid .an-nw a + a { margin-inline-start: 8px; } html.term #mainc#mainc#mainc #thGrid .an-table .theatre-name { min-block-size: 44px; } .an-rows a { display: block; padding-block: 8px; } }
+@media (max-width: 599px) { html.term #mainc#mainc#mainc#mainc #thGrid .an-nw { display: none; } }   
+@media (max-width: 1023px) { html.term #mainc#mainc#mainc#mainc#mainc #scGrid > #scOdds { order: -1; } }
+html.term #mainc#mainc#mainc#mainc #scGrid > .card > .ch > .more + .more { margin-inline-start: 0; }

@@ -64,13 +64,15 @@ try {
     await page.goto(new URL("#theatres",base).href);
     // Each row also links its news timeline; the deep-dive link is the one into the reports.
     const links=page.locator('#thGrid tr[data-th] .th-dive[href^="#reports/"]');
-    await links.first().waitFor();
+    await links.first().waitFor({state:"attached"});
     const targets=await links.evaluateAll(els=>els.map(a=>[a.closest("tr").dataset.th,a.hash]));
     assert.equal(targets.length,11);
     for(const [id,hash] of targets)assert.equal(hash,"#reports/theatre/"+id);
-    await page.locator('#thGrid [data-th="iran"] .th-dive[href^="#reports/"]').click();
+    // On a phone the row leaves its links to the opened theatre.
+    if(await links.first().isVisible())await page.locator('#thGrid [data-th="iran"] .th-dive[href^="#reports/"]').click();
+    else{await page.locator('#thGrid [data-th="iran"] .theatre-name').click();await page.locator('#theatrePanel .tp-more a[href="#reports/theatre/iran"]').click()}
     await page.waitForURL("**/#reports/theatre/iran");
-    assert.equal(await page.locator("dialog[open]").count(),0);
+    await page.waitForFunction(()=>!document.querySelector("dialog[open]"));
     await page.locator('.guide-header a[href$="/research"]').click();
     await page.waitForFunction(()=>document.activeElement?.id==="guide-research");
     const published=page.locator('#guide-research a[href="#reports/iran"]');

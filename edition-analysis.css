@@ -163,23 +163,6 @@ html.term [data-view="theatres"] #thGrid > .scroll {
   border-radius: 8px;
   overflow-x: auto;
 }
-html.term [data-view="theatres"] #thGrid .thtab tbody :is(th, td) { padding: 8px 8px; vertical-align: top; }
-html.term [data-view="theatres"] .thtab th[scope="row"] {
-  background: transparent;
-  text-align: start;
-  text-transform: none;
-  letter-spacing: normal;
-  font-weight: 400;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-html.term [data-view="theatres"] .thtab .theatre-name {
-  color: var(--analysis-text);
-  text-align: start;
-  font: 600 16px/1.35 var(--font-reading);
-}
-html.term [data-view="theatres"] .thtab .th-now { line-height: 1.55; }
-html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); }
 
 @media (min-width: 840px) {
   html.term [data-view="countries"] #countryMatrix :is(th, td):is(:nth-child(2), :nth-child(3)) { text-align: end; }
@@ -189,9 +172,6 @@ html.term [data-view="theatres"] .thtab .th-dive { color: var(--analysis-teal); 
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-change { grid-column: auto; }
   html.term [data-view="exposure"] #exposureMount .ex-table .ex-trend { grid-column: 2; justify-self: end; }
   html.term [data-view="exposure"] #exposureMount .ex-table .dims { white-space: normal; }
-  html.term [data-view="theatres"] #thGrid .thtab tr[data-th] { gap: 4px 8px; }
-  html.term [data-view="theatres"] #thGrid .thtab tr[data-th] :is(th, td) { border: 0; padding: 0; }
-  html.term [data-view="theatres"] #thGrid .thtab th[scope="row"] { width: auto; }
 }
 
 @media (max-width: 839px) {
@@ -252,14 +232,11 @@ html.term #mainc :is(.analysis-tabs,#marketNav) a {
 html.term #mainc :is(.analysis-tabs,#marketNav) a:is(:hover,[aria-current]) {
   color:var(--data);border-bottom-color:currentColor;background:color-mix(in srgb,var(--data) 6%,transparent)
 }
-#thGrid .theatre-paths {display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:4px}
-#thGrid .theatre-paths a {font:500 14px/1.55 var(--font-reading)}
 html.term [data-market=calendar] #eventCalendar {order:-1}
 @media(max-width:839px){
   html.term #mainc :is(.analysis-nav select,#marketPicker) {min-height:44px;min-width:145px;font-size:16px}
   html.term #mainc .workspace-head .news-modes {flex:1 0 100%;justify-content:space-between;order:2}
   html.term #mainc .workspace-head .news-modes .btn {font-size:14px;padding-inline:4px;min-height:40px;flex:auto}
-  #thGrid .theatre-paths a {padding-block:4px}
   #mkBeChart .be-row {grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin-block:8px}
   #mkBeChart .be-track {grid-column:1/-1;grid-row:2;height:10px}
   #mkBeChart .be-row .num {grid-column:2;grid-row:1;font-size:14px}

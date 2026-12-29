@@ -32,7 +32,7 @@ test('curateUpcoming deduplicates recurring series to next occurrence and priori
 });
 
 test('reasonText says how a level was set in plain words and leaves unknown notes alone', () => {
-  assert.equal(pure.reasonText(['held at 5: criterion last met 2026-12-26, hold until 2026-12-31']), 'Held at 5: last met on 26 Dec. It can fall after 31 Dec if nothing as serious happens.');
+  assert.equal(pure.reasonText(['held at 5: criterion last met 2026-12-26, hold until 2026-12-31']), 'Stays at 5 until at least 31 Dec. The last event this serious was on 26 Dec.');
   assert.equal(pure.reasonText(['highest of its countries: SA, KW', 'criterion 4 met']), "Set by its highest country: Saudi Arabia, Kuwait. This week's reports meet level 4.");
   assert.equal(pure.reasonText(['A new note']), 'A new note');
 });
