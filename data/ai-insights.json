@@ -1,86 +1,82 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T12:31:39Z",
- "expiresAt": "2026-12-29T15:31:39Z",
+ "generatedAt": "2026-12-29T14:30:42Z",
+ "expiresAt": "2026-12-29T17:30:42Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iraqi order and Lebanon incidents raise escalation risk",
+   "headline": "State-authority tensions in Lebanon and Iraq bear watching",
    "what": {
-    "text": "In Dec. 29 reports, Anadolu said Iraq's premier ordered two paramilitary units to cut ties with an Iran-backed group; separately, it reported a drone blast and army shelling near two towns in southern Lebanon.",
+    "text": "Asharq Al-Awsat reports Hezbollah barred Lebanese authorities from inspecting the Beirut blast site; The Jerusalem Post reports Iraq is moving to disarm Iran-allied groups amid Tehran-Baghdad misunderstandings.",
     "refs": [
-     3,
-     1
+     0,
+     2
     ]
    },
    "why": {
-    "text": "If Baghdad's order alters armed-group alignments while Israeli fire in southern Lebanon persists, the risk of wider regional escalation could rise.",
+    "text": "If access remains blocked in Lebanon while Iraqi disarmament advances amid Iran-Iraq friction, security decisions could face sharper political resistance in both countries.",
     "refs": [
-     3,
-     1
+     0,
+     2
     ]
    },
    "watch": {
-    "text": "Track any Iraqi follow-up on the units and any Hezbollah response after Ghalibaf's reported statement backing its right to respond to Sharaf's killing; either would test escalation.",
+    "text": "Whether Lebanese authorities gain access to the blast site and what decision Iraq takes on disarmament would test that risk; neither outcome is reported as settled.",
     "refs": [
-     3,
+     0,
      2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz vessel strike puts energy shipping in focus",
+   "headline": "Visitor flows and airport plans put travel economies in focus",
    "what": {
-    "text": "On Dec. 29, Yemen Online reported Nakilat said its LNG carrier was struck in the Strait of Hormuz; the crew were unharmed.",
+    "text": "Enab Baladi says Syria’s ministry counted 6.2 million visitors in nine months; Al Jazeera reports optimism over a potential economic boost from Lebanon’s second airport.",
     "refs": [
-     0
+     1,
+     3
     ]
    },
    "why": {
-    "text": "If vessel-security concerns persist around Hormuz, operators could review LNG transit plans, potentially adding friction to energy shipping.",
+    "text": "If Syria’s visitor flow is sustained, it could support tourism-linked activity; if advanced, Lebanon’s second-airport plans could add travel capacity.",
     "refs": [
-     0
+     1,
+     3
     ]
    },
    "watch": {
-    "text": "Watch for a UKMTO follow-up to its Northern Arabian Gulf attack notice and any Nakilat update on the Hormuz vessel; either would test whether shipping disruption persists.",
+    "text": "Further official visitor figures from Syria and a public status update or decision on Lebanon’s second airport would test whether these travel-economy signals persist.",
     "refs": [
-     4,
-     0
+     1,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://yemenonline.info/gulf-news/15074",
-   "title": "Qatari LNG Carrier Struck in Strait of Hormuz, Crew Unharmed: Nakilat",
-   "publisher": "Yemen Online",
-   "publishedAt": "2026-12-29T12:16:50Z"
+   "url": "https://english.aawsat.com/node/5358131",
+   "title": "Hezbollah Bars Lebanese Authorities From Inspecting Beirut Blast Site",
+   "publisher": "Asharq Al-Awsat",
+   "publishedAt": "2026-12-29T14:15:40Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/israeli-drone-explodes-over-home-in-southern-lebanon-as-army-shells-outskirts-of-2-towns/4174645",
-   "title": "Israeli drone explodes over home in southern Lebanon as army shells outskirts of 2 towns",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-29T12:13:56Z"
+   "url": "https://english.enabbaladi.net/archives/2026/12/6-2-million-visited-syria-in-nine-months-ministry-says/",
+   "title": "6.2 Million Visited Syria in Nine Months, Ministry Says",
+   "publisher": "Enab Baladi",
+   "publishedAt": "2026-12-29T14:11:19Z"
   },
   {
-   "url": "https://www.naharnet.com/stories/en/324718-ghalibaf-says-hezbollah-has-legitimate-right-to-respond-to-sharaf-killing",
-   "title": "Ghalibaf says Hezbollah has 'legitimate right' to respond to Sharaf killing",
-   "publisher": "Naharnet",
-   "publishedAt": "2026-12-29T12:11:20Z"
+   "url": "https://www.jpost.com/middle-east/article-919695",
+   "title": "Tehran sees 'misunderstandings' with Baghdad as Iraq moves to disarm Iran-allied terror groups",
+   "publisher": "The Jerusalem Post",
+   "publishedAt": "2026-12-29T13:46:52Z"
   },
   {
-   "url": "https://www.aa.com.tr/en/middle-east/iraqi-premier-orders-2-paramilitary-units-to-cut-ties-with-iran-backed-armed-group/4174571",
-   "title": "Iraqi premier orders 2 paramilitary units to cut ties with Iran-backed armed group",
-   "publisher": "Anadolu Agency",
-   "publishedAt": "2026-12-29T11:44:32Z"
-  },
-  {
-   "url": "https://www.ukmto.org/recent-incidents?incident=9ba189c0-a9da-4be2-84b8-1562d21563a1",
-   "title": "UKMTO #277 · Attack · Northern Arabian Gulf",
-   "publisher": "UKMTO",
-   "publishedAt": "2026-12-29T11:44:23Z"
+   "url": "https://www.aljazeera.com/features/2026/12/29/lebanons-second-airport-brings-optimism-over-potential-economic-boost?traffic_source=rss",
+   "title": "Lebanon’s second airport brings optimism over potential economic boost",
+   "publisher": "Al Jazeera English",
+   "publishedAt": "2026-12-29T13:00:27Z"
   }
  ]
 }
