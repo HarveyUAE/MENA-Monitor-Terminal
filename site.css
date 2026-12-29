@@ -340,7 +340,7 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 .map-range span{font:600 11px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-right:6px}
 .map-range button{font:600 11px/1 var(--mono,monospace);padding:4px 8px;background:transparent;color:inherit;border:1px solid transparent;border-radius:4px;cursor:pointer}
 .map-range button:hover{border-color:var(--line,#24344a)}
-.map-range button.on{background:#19d3a2;color:#04130f}
+.map-range button.on{border-color:currentColor;color:light-dark(#0b6b62,#61e0c8)}
 .map-range button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
 @media (max-width:839px){.map-range span{display:none}.map-range{top:6px;left:6px}}
 .ml-i{box-sizing:border-box;flex:none;padding:0;min-width:14px;max-width:14px;min-height:14px;max-height:14px;display:inline-grid;place-items:center;width:14px;height:14px;margin-left:6px;border:1px solid var(--mute,#8aa0b5);border-radius:50%;font:italic 600 11px/1 serif;color:var(--mute,#8aa0b5);cursor:help;position:relative;vertical-align:middle}
@@ -349,7 +349,7 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 @media (max-width:839px){.map-range{padding:2px 4px;gap:0;top:4px;left:4px}.map-range button{font-size:11px;padding:4px 4px}}
 .map-proj{color:#edf3f5;position:absolute;top:8px;right:8px;z-index:5;display:flex;gap:2px;padding:4px;background:rgba(8,16,28,.82);border:1px solid var(--line,#24344a);border-radius:4px;backdrop-filter:blur(4px)}
 .map-proj button{font:600 11px/1 var(--mono,monospace);padding:4px 8px;background:transparent;color:inherit;border:1px solid transparent;border-radius:4px;cursor:pointer}
-.map-proj button.on{background:#19d3a2;color:#04130f}
+.map-proj button.on{border-color:currentColor;color:#61e0c8}
 .map-proj button:focus-visible{outline:2px solid #19d3a2;outline-offset:1px}
 .map-proj [data-fs]{font-size:14px;padding:4px 8px}
 .map-stage:fullscreen{background:var(--bg,#0a121d)}
@@ -397,6 +397,7 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
   @keyframes news-arrival{from{transform:scale(.65);opacity:1}to{transform:scale(2.4);opacity:0}}
 }
 #mapActivity{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;font-variant-numeric:tabular-nums}
+#mapActivity p{margin:0;color:var(--mute)}
 .activity-bars,.activity-axis,.activity-mix{display:flex;gap:4px}
 .activity-bars{align-items:end;height:38px;margin:6px 0 4px}
 .activity-bars span{flex:1;background:light-dark(#2b7c87,#61c9c5);border-radius:2px 2px 0 0;min-height:1px}
@@ -455,7 +456,10 @@ html.term .situation .sit-coverage[open]{margin:0 0 8px}
 .map-replay summary { cursor: pointer; }
 .map-replay input { width: 100%; }
 .map-feed .map-replay button { display:inline-flex; width:auto; padding:4px 8px; border:1px solid var(--line); }
-.map-crossing, #mapFallback .crossing-tag {color:#ffce76}
+.map-crossing, #mapFallback .crossing-tag {color:#c6d3da}
+.map-crossing[data-status="Open"], #mapFallback .crossing-tag[data-status="Open"] {color:#6cc08b}
+.map-crossing[data-status="Conditional"], #mapFallback .crossing-tag[data-status="Conditional"] {color:#e8b75a}
+.map-crossing:is([data-status="Restricted"],[data-status="Closed"]), #mapFallback .crossing-tag:is([data-status="Restricted"],[data-status="Closed"]) {color:#f0806e}
 .map-crossing {
   display:block; padding:4px 8px; background:#102030; border:1px solid currentColor;
   border-radius:4px; font:600 12px/1.35 var(--font-reading); white-space:nowrap;
@@ -4305,7 +4309,6 @@ html.term #mainc .btn.pri {background:var(--data);color:var(--bg);font-weight:60
 html.term #mainc :is(input[type="search"],textarea,select){border-color:var(--line);border-radius:8px}
 html.term #mainc .item:hover {background:color-mix(in srgb,var(--data) 5%,var(--panel))}
 html.term #mainc :is(.map-feed,.map-layers,.map-shell) {border-radius:8px}
-html.term #mainc .map-feed h2 {font:600 20px/1.35 var(--ed-serif)}
 html.term #mainc .map-feed li {padding-block:4px}
 html.term #mainc #aq {background:var(--bg);font:400 16px/1.55 var(--font-reading);padding:16px;min-height:145px}
 html.term #mainc .ask {background:linear-gradient(145deg,var(--panel2),var(--panel) 60%);padding:clamp(12px,2vw,24px)}
