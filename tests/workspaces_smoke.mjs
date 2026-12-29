@@ -8,7 +8,7 @@ const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:pr
 try {
   for(const width of [1440,390,320]){
     const page=await browser.newPage({viewport:{width,height:900}});
-    await withIndexCloses(page);
+    await withIndexCloses(page,{anchors:true});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(url=>url.origin!==base.origin,r=>r.abort());
@@ -17,12 +17,12 @@ try {
     }}));
     await page.goto(new URL('#markets',base).href);
     await page.locator('#mkIdx [data-equity-chart]').first().waitFor();
-    await page.locator('#commodityRows button[data-commodity-chart=brent]').waitFor();
+    await page.locator('#mkCom button[data-commodity-chart=brent]').waitFor();
     // The title answers the page's question from the same files as the tables.
-    await page.locator('#marketTitle').filter({hasText:/pre-war/}).waitFor();
+    await page.locator('#marketTitle').filter({hasText:/before the war|pre-war/}).waitFor();
     assert.match(await page.locator('#marketAlsoList').innerText(),/Shipping[\s\S]*Hormuz[\s\S]*Fiscal and credit[\s\S]*Calendar/);
     assert.equal(await page.locator('#marketNav [aria-current]').textContent(),'Overview');
-    assert.match(await page.locator('#commodityRows').textContent(),/Brent crude[\s\S]*USD\/bbl/);
+    assert.match(await page.locator('#mkCom').textContent(),/Brent crude[\s\S]*USD\/bbl/);
     const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     const tablesFit=async()=>assert.deepEqual(await page.locator('.mkt:visible, .mk-be:visible, .mk-straits:visible').evaluateAll(
       nodes=>nodes.flatMap(n=>[...n.querySelectorAll('th,td')].filter(c=>c.offsetWidth&&(c.scrollWidth>c.clientWidth+1||c.getBoundingClientRect().right>n.closest('.card').getBoundingClientRect().right+1)).map(c=>c.textContent.trim().slice(0,40)))
@@ -38,7 +38,7 @@ try {
       await page.waitForURL('**/#markets/'+target);
       await page.locator('#marketNav a[href="#markets/'+target+'"][aria-current]').waitFor({state:'attached'});
       await page.locator('#'+id+' h2').first().waitFor();
-      // This fixture's pre-war closes are not the checked ones, so Indices has no comparison to lead with and keeps its name.
+      // This fixture's closes are weeks old, so they answer nothing about now and Indices keeps its name.
       if(target==='indices')assert.equal(await page.locator('#marketTitle').innerText(),'Indices');
       else assert.match(await page.locator('#marketTitle').innerText(),/^.{20,}\.$/,target+' opens on an answer');
       assert.equal(await page.isVisible('#marketNews'),false,'news stays in the overview');
@@ -46,16 +46,17 @@ try {
         for(const order of ['gain','loss']){
           await page.selectOption('#indexOrder',order);
           const numbers=(await page.locator('#mkIdx .mkt-move > span').allTextContents()).map(x=>parseFloat(x.replace('\u2212','-'))).filter(Number.isFinite);
+          assert.ok(numbers.length>1,'the move since the war is there to sort by');
           assert.deepEqual(numbers,[...numbers].sort((a,b)=>order==='gain'?b-a:a-b));
         }
       }
       assert.equal(await page.locator('#marketIndices:visible,#marketCommodities:visible,#eventCalendar:visible,#marketFinance:visible,#marketChokepoints:visible').count(),1);
       if(target==="commodities"){
-        await page.locator('#commodityRows [data-commodity-chart=sugar]').waitFor();
+        await page.locator('#mkCom [data-commodity-chart=sugar]').waitFor();
         await page.selectOption('#commodityFilter','softs');
-        assert.equal(await page.locator('#commodityRows tr').count(),3);
+        assert.equal(await page.locator('#mkCom tr').count(),3);
         for(const id of ['coffee','cocoa','sugar']){
-          const row=page.locator(`#commodityRows tr:has([data-commodity-chart="${id}"])`);
+          const row=page.locator(`#mkCom tr:has([data-commodity-chart="${id}"])`);
           assert.match(await row.textContent(),/USD\/kg[\s\S]*Yahoo Finance[\s\S]*(daily close|delayed)/);
           assert.match(await row.locator('small a').getAttribute('href'),/^https:\/\//);
         }
@@ -144,6 +145,32 @@ try {
     assert.deepEqual(await cells.allTextContents(),["1 Nov 2026","Brent","80","2 Oct 2026","Brent","77"]);
     await chart.close();
   }
+  // Every width between a phone and a wide screen keeps the last column on the panel, with the published files.
+  for(const width of [600,768,840,1024,1200,1280,1366,1440]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    await page.route(url=>url.origin!==base.origin,r=>r.abort());
+    for(const target of ['','/indices','/commodities','/breakevens']){
+      await page.goto(new URL('#markets'+target,base).href);
+      await page.locator(target==='/breakevens'?'#mkBreakeven .fiscal-country':target==='/indices'?'#mkIdx [data-equity-chart]':'#mkCom [data-commodity-chart]').first().waitFor();
+      assert.deepEqual(await page.locator('.mkt:visible, .mk-be:visible').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().right>n.closest('.card').getBoundingClientRect().right+1).map(n=>n.id)),[],'tables fit '+(target||'the overview')+' at '+width);
+    }
+    await page.close();
+  }
+  // A title speaks for now: six weeks after the last update nothing on file can answer it.
+  {
+    const page=await browser.newPage();
+    await page.clock.setFixedTime(new Date(Date.now()+42*864e5));
+    await page.route(url=>url.origin!==base.origin,r=>r.abort());
+    await page.goto(new URL('#markets',base).href);
+    await page.locator('#mkCom [data-commodity-chart]').first().waitFor();
+    assert.equal(await page.locator('#marketTitle').innerText(),'Markets');
+    for(const [target,name] of [['indices','Indices'],['commodities','Commodities'],['chokepoints','Shipping']]){
+      await page.goto(new URL('#markets/'+target,base).href);
+      await page.locator('#marketTitle').filter({hasText:name}).waitFor();
+    }
+    await page.locator('#cpLadder').filter({hasText:/unavailable|No strait assessment/i}).waitFor();
+    await page.close();
+  }
   // Source gaps must not turn a previous observation into a fresh price.
   const page=await browser.newPage();
   await page.route(url=>url.origin!==base.origin,r=>r.abort());
@@ -153,10 +180,10 @@ try {
   ]}}));
   await page.goto(new URL('#markets/commodities',base).href);
   await page.selectOption('#commodityFilter','softs');
-  await page.locator('#commodityRows [data-commodity-chart=coffee]').waitFor();
-  assert.match(await page.locator('#commodityRows .age-badge').textContent(),/Retained.*months old/);
-  assert.equal(await page.locator('#commodityRows td[colspan]').filter({hasText:"Unavailable"}).count(),2);
-  await page.click('#commodityRows [data-commodity-chart=coffee]');
+  await page.locator('#mkCom [data-commodity-chart=coffee]').waitFor();
+  assert.match(await page.locator('#mkCom .age-badge').textContent(),/last check failed.*months old/);
+  assert.equal(await page.locator('#mkCom td[colspan]').filter({hasText:"Unavailable"}).count(),2);
+  await page.click('#mkCom [data-commodity-chart=coffee]');
   await page.selectOption("#marketChartRange","30");
   assert.match(await page.locator("#marketChartBasis").innerText(),/baseline unavailable/);
   await page.selectOption("#marketChartScale","change");

@@ -24,7 +24,7 @@ const PAGES = [
   ['method', '#method', '#anchorT tr', 3],
   ['markets', '#markets/calendar', '#evAll > li', 1],
   ['markets', '#markets/indices', '#mkIdx [data-equity-chart]', 3],
-  ['markets', '#markets/commodities', '#commodityRows [data-commodity-chart]', 5],
+  ['markets', '#markets/commodities', '#mkCom [data-commodity-chart]', 5],
   ['markets', '#markets/chokepoints', '#cpLadder .cprow', 3],
   ['markets', '#markets/breakevens', '#mkBreakeven .fiscal-country', 5],
   ['reports', '#reports', '#rfeed > li.item', 5],

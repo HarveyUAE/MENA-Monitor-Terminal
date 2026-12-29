@@ -37,10 +37,21 @@
   };
   /* Markets sets every period side by side, so no period has to be chosen before a move can be read. */
   const PERIODS=[["1","1D"],["7","1W"],["30","1M"],["ytd","YTD"],["365","1Y"]];
-  window.menaMarketTable=(first,rows,{full=false,empty="",caption="",body="",date=""}={})=>{
-    /* A period that no row can show is left out. A phone keeps four columns, so a cell across the row is split after the fourth. */
-    const periods=PERIODS.slice(0,full?5:3).filter(([p])=>rows.some(r=>r.moves?.[p]!=null)),spare=periods.length+(full?1:0),none='<span class="mute">–</span>';
-    const scale=Math.max(.01,...rows.map(r=>Math.abs(r.move||0)));
+  /* A period that no row can show is left out. */
+  const shownPeriods=(rows,full)=>PERIODS.slice(0,full?5:3).filter(([p])=>rows.some(r=>r.moves?.[p]!=null));
+  /* What each column is measured from. A sentence about a column carries that column's class, so it goes when the column does. */
+  window.menaPeriodNote=(rows,full,{monthly=false,quoted=false}={})=>{
+    const names=shownPeriods(rows,full).filter(([p])=>["7","30","365"].includes(p)).map(([,name])=>name),has=p=>shownPeriods(rows,full).some(([q])=>q===p);
+    return `Since the war compares with the last ${quoted?"price":"close"} on or before 27 Feb 2026${monthly?", or with the January average for a monthly price":""}.`+
+      (has("1")?` <span class="n-p1">1D is the change on the previous close.</span>`:"")+
+      (names.length?` <span class="n-wide">${window.MenaAnswers.words(names)} compare with the last ${quoted?"price":"close"} at least that long ago.</span><span class="n-phone">1${has("30")?"M":"W"} compares with the last ${quoted?"price":"close"} at least that long ago.</span>`:"")+
+      (has("ytd")?` <span class="n-pytd">YTD compares with the last ${quoted?"price":"close"} of the year before.</span>`:"");
+  };
+  window.menaMarketTable=(first,rows,{full=false,empty="",caption="",date=""}={})=>{
+    /* A phone keeps four columns, so a cell across the row is split after the fourth. */
+    const periods=shownPeriods(rows,full),spare=periods.length+(full?1:0),none='<span class="mute">–</span>';
+    /* A rate moves in basis points, so it has no bar beside the percentages. */
+    const scale=Math.max(.01,...rows.map(r=>r.rate?0:Math.abs(r.move||0)));
     const change=(v,r,digits=1)=>{
       if(v==null||!Number.isFinite(v))return none;
       const size=r.rate?Math.abs(Math.round(v))+" bp":Math.abs(v).toFixed(digits)+"%",flat=!parseFloat(size);
@@ -48,17 +59,17 @@
     };
     let group="";
     const line=r=>{
-      const head=r.group&&r.group!==group?`<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-when" colspan="${spare}"></td></tr>`:"";
+      const head=r.group&&r.group!==group?`${group?"</tbody><tbody>":""}<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-when" colspan="${spare}"></td></tr>`:"";
       group=r.group||group;
       if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="3" class="mute">Unavailable</td><td class="mkt-when" colspan="${spare}"></td></tr>`;
       return head+`<tr><th scope="row">${r.name}${r.sub?` <small>${r.sub}</small>`:""}</th>
-        <td class="num mkt-before"${r.beforeTitle?` title="${r.beforeTitle}"`:""}>${r.before?`${r.before}${full?` <small>${r.beforeDate}</small>`:""}`:none}</td>
-        <td class="num mkt-now">${!full&&r.date&&r.date!==date?`<small>${r.date}</small> `:""}<b>${r.now}</b></td>
-        <td class="num mkt-move">${r.move==null?none:`<i class="mk-bar" aria-hidden="true" data-side="${r.move<0?"loss":"gain"}"${r.neutral?" data-neutral":""} style="--move:${(50*Math.abs(r.move)/scale).toFixed(1)}%"></i>${change(r.move,r)}`}</td>
+        <td class="num mkt-before"${r.beforeTitle?` title="${r.beforeTitle}"`:""}>${r.before?`${full&&r.beforeDate?`<small>${r.beforeDate}</small> `:""}${r.before}`:none}</td>
+        <td class="num mkt-now"><b>${r.now}</b>${r.date&&r.date!==date||r.age?`<small class="mkt-day">${r.date!==date?r.date:""}${r.age?`${r.date!==date?", ":""}<span class="age-badge">${r.age}</span>`:""}</small>`:""}</td>
+        <td class="num mkt-move">${r.move==null?none:r.rate?change(r.move,r):`<i class="mk-bar" aria-hidden="true" data-side="${r.move<0?"loss":"gain"}"${r.neutral?" data-neutral":""} style="--move:${(50*Math.abs(r.move)/scale).toFixed(1)}%"></i>${change(r.move,r)}`}</td>
         ${periods.map(([p])=>`<td class="num mkt-p${p}">${change(r.moves?.[p],r,p==="1"?2:1)}</td>`).join("")}
         ${full?`<td class="mkt-when">${r.when}</td>`:""}</tr>`;
     };
-    return (caption?`<caption class="watch-sr">${caption}</caption>`:"")+`<thead><tr><th scope="col">${first}</th><th scope="col" class="num mkt-before">Before the war</th><th scope="col" class="num mkt-now">Latest</th><th scope="col" class="num mkt-move">Since the war</th>${periods.map(([p,name])=>`<th scope="col" class="num mkt-p${p}">${name}</th>`).join("")}${full?'<th scope="col" class="mkt-when">Latest reading</th>':""}</tr></thead><tbody${body?` id="${body}"`:""}>${rows.map(line).join("")||`<tr><td class="empty" colspan="4">${empty}</td></tr>`}</tbody>`;
+    return (caption?`<caption class="watch-sr">${caption}</caption>`:"")+`<thead><tr><th scope="col">${first}</th><th scope="col" class="num mkt-before">Before the war</th><th scope="col" class="num mkt-now">Latest</th><th scope="col" class="num mkt-move">Since the war</th>${periods.map(([p,name])=>`<th scope="col" class="num mkt-p${p}">${name}</th>`).join("")}${full?'<th scope="col" class="mkt-when">Latest reading</th>':""}</tr></thead><tbody>${rows.map(line).join("")||`<tr><td class="empty" colspan="4">${empty}</td></tr>`}</tbody>`;
   };
   // The reading that speaks for each group on its button, so a reader sees what is inside before opening it.
   const leads={energy:["brent","Brent"],food:["wheat","Wheat"],softs:["cocoa","Cocoa"],metals:["gold","Gold"],fertiliser:["urea","Urea"],rates:["fed-upper","Fed rate"],fx:["egp","EGP per $"]};
@@ -140,13 +151,16 @@
     /* What kind of price a row holds. A quote, a settlement, a spot price and a monthly mean are not interchangeable. */
     const basisOf=row=>row.live?"Futures, delayed":row.type==="Futures"?"Futures daily close":row.type||(row.monthly?"Monthly average":"Daily reading");
     const liveBasis=row=>row.live&&row.type!=="Futures"?row.type+", delayed":basisOf(row);
+    /* A price before and after is written to the same number of decimals, so the two can be read down the column. */
+    const decimals=(...values)=>{const n=Math.max(...values.map(v=>(format.format(v).split(".")[1]||"").length)),f=new Intl.NumberFormat("en-GB",{minimumFractionDigits:n,maximumFractionDigits:n});return v=>f.format(v)};
+    const recent=(row,now)=>row.monthly||now-dateStamp(row.points.at(-1)[0])<5*864e5;
     const shortDay=row=>new Intl.DateTimeFormat("en-GB",{day:row.monthly?undefined:"numeric",month:"short",timeZone:"UTC"}).format(new Date(row.points.at(-1)[0]+"T00:00:00Z")).replace(" ","\u00a0");
     /* The prices that speak for the Gulf: its own crude, what it sells, what it eats, and the dollar its pegs follow. */
     const LEAD=["brent","dubai-crude","wti","ttf","jkm","gold","aluminium","wheat","urea","fed-upper","egp","try"];
     /* The changes a row can honestly show: a rolling change needs a reading of the last few days, and a change to a new
        futures contract is not a day's move. */
     function movesOf(row,now) {
-      const fresh=row.status!=="retained"&&(row.monthly||now-dateStamp(row.points.at(-1)[0])<5*864e5);
+      const fresh=row.status!=="retained"&&recent(row,now);
       const at=period=>fresh?comparison(row,period):null,day=at("1"),rolled=day&&row.namedHistory?.from>day.base[0];
       return {...Object.fromEntries(["7","30","ytd","365"].map(period=>[period,at(period)?.change??null])),
         "1":!fresh||row.monthly?null:Number.isFinite(row.live?.change)?row.live.change:rolled?null:day?.change??null};
@@ -154,15 +168,16 @@
     const sinceWar=row=>row.points.length?comparison({...row,prewar:baseline(row)},"war")?.change??null:null;
     function tableRow(row,now,full) {
       if(!row.points.length)return {name:esc(row.name),missing:true};
-      const last=row.points.at(-1),was=baseline(row),age=ageLabel(row,last,now),estimate=row.labels?.[last[0]];
+      const last=row.points.at(-1),was=baseline(row),estimate=row.labels?.[last[0]],write=decimals(...(was?[was[1],last[1]]:[last[1]]));
+      const age=ageLabel(row,last,now).replace(/^Retained/,"last check failed");
       const contract=row.live?.contract?MenaObservations.contractLabel(row.live):row.sources[last[0]]?.contract||"";
       const url=row.live?window.menaFuturesUrl(row.quote,row.live):row.sources[last[0]]?.url||row.sourceUrl||row.url;
       const source=row.sourceLabel==="World Bank Pink Sheet"?"World Bank":(row.sourceLabel||row.source||"Source unavailable").replace(/ · USD inferred.*$/,"");
       return {name:`<button type="button" class="market-name" data-commodity-chart="${row.id}">${esc(row.name)}</button>`,
         sub:esc(row.unit)+(full?(contract?", "+esc(contract):"")+`<span class="mkt-src"> · ${link(url,source)}</span>`:""),
-        before:was?format.format(was[1]):"",beforeDate:was&&was[0]!=="2026-02-27"?esc(shortDay({points:[was],monthly:row.monthly})):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
-        now:estimate?esc(estimate):format.format(last[1]),date:shortDay(row)+(estimate?" est.":""),
-        when:`<span class="basis">${esc(liveBasis(row))}</span> <small>${row.live?dubai(row.live.at).replace(/ \d{4}(?= )/,""):shortDay(row)}${estimate?", estimate":""}${/old/.test(age)?`, <span class="age-badge">${age}</span>`:""}</small>`,
+        before:was?write(was[1]):"",beforeDate:was&&was[0]!=="2026-02-27"?esc(shortDay({points:[was],monthly:row.monthly})):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
+        now:estimate?esc(estimate):write(last[1]),date:shortDay(row)+(estimate?" est.":""),age,
+        when:`<span class="basis">${esc(liveBasis(row))}</span> <small>${row.live?dubai(row.live.at).replace(/ \d{4}(?= )/,""):shortDay(row)}${estimate?", estimate":""}${age?`, <span class="age-badge">${age}</span>`:""}</small>`,
         move:sinceWar(row),moves:movesOf(row,now),rate:row.rate,neutral:row.rate||groups.fx.includes(row.id)};
     }
     function render() {
@@ -177,10 +192,11 @@
         const shown=keys.map(id=>rows.find(row=>row.id===id)||(softNames[id]&&rows.length?{name:softNames[id],points:[]}:null)).filter(Boolean);
         const at=Math.max(0,...shown.map(row=>row.live?.at||0)),newest=shown.filter(row=>row.points.length).map(row=>row.points.at(-1)[0]).sort().at(-1);
         document.getElementById("commodityDate").textContent=at?"Futures to "+dubai(at).replace(" ·",",").replace(/ \d{4},/,","):newest?"To "+shortDate(newest):"";
-        basisNote.textContent="Since the war compares with the last price on or before 27 Feb 2026, 1D with the close before, "+(short?"1W and 1M":"1W, 1M and 1Y")+" with the last price at least that long ago"+(short?"":", YTD with the last price of the year before")+". Rates move in basis points (bp)."+
+        const lines=shown.map(row=>({...tableRow(row,now,!short),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""}));
+        basisNote.innerHTML=window.menaPeriodNote(lines,!short,{quoted:true,monthly:shown.some(row=>row.monthly)})+(shown.some(row=>row.rate)?" Rates move in basis points (bp).":"")+
           (shown.some(row=>/USD inferred/.test(row.sourceLabel))?" Dubai crude and Asian LNG: the dollar unit is inferred from earlier closes.":"");
-        const html=window.menaMarketTable("Price",shown.map(row=>({...tableRow(row,now,!short),group:titled?esc(categories[Object.keys(groups).find(key=>groups[key].includes(row.id))]):""})),
-          {full:!short,body:"commodityRows",caption:"Prices before the war and now, with the change over each period",date:newest?shortDay({points:[[newest]]}):"",
+        const html=window.menaMarketTable("Price",lines,
+          {full:!short,caption:"Prices before the war and now, with the change over each period",date:newest?shortDay({points:[[newest]]}):"",
             empty:'Commodity data unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button>'});
         if(table.dataset.html!==html){
           const held=table.contains(document.activeElement)?document.activeElement.dataset.commodityChart:null;
@@ -282,12 +298,12 @@
       }
       if(!group)return;
       const html=window.menaPriceTable("Benchmark",groups[group].map(id=>rows.find(row=>row.id===id)).filter(row=>row?.points.length).map(row=>{
-        const last=row.points.at(-1),was=baseline(row),age=ageLabel(row,last,now),estimate=row.labels?.[last[0]];
+        const last=row.points.at(-1),was=baseline(row),age=ageLabel(row,last,now),estimate=row.labels?.[last[0]],write=decimals(...(was?[was[1],last[1]]:[last[1]]));
         const neutral=row.rate||groups.fx.includes(row.id);
         const session=movesOf(row,now)["1"];
         return {name:`<button type="button" class="market-name" data-commodity-chart="${row.id}" title="${esc(row.sourceLabel||row.source||"")}">${esc(row.name)}</button> <small>${esc(row.unit)}</small>`,
-          before:was?format.format(was[1]):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
-          now:estimate?esc(estimate):format.format(last[1]),move:change(row),rate:row.rate,
+          before:was?write(was[1]):"",beforeTitle:was?esc(date(was[0],row)):"No reading before the war",
+          now:estimate?esc(estimate):write(last[1]),move:change(row),rate:row.rate,
           day:session==null?"":`<span class="${neutral?"":session<0?"pct-neg":session>0?"pct-pos":""}">${session>0?"+":session<0?"−":""}${row.rate?Math.abs(Math.round(session))+" bp":Math.abs(session).toFixed(2)+"%"}</span>`,
           age,neutral,date:shortDay(row)+(estimate?" est.":"")};
       }),'Prices unavailable. <button type="button" class="btn sm" data-commodity-retry>Retry</button>',`${esc(categories[group])}: price before the war, latest price and the change between them`);
@@ -323,10 +339,13 @@
     enter();
     return {
       applyQuotes,preview,render,
-      /* The daily prices behind the one-sentence titles: the change since the war and over a month. */
+      /* The daily prices behind the one-sentence titles. A price more than a few days old answers nothing about now, so it is left out. */
       facts() {
         const now=new Date(),short={ttf:"Dutch gas",jkm:"Asian LNG",brent:"Brent"};
-        return rows.filter(row=>row.points.length&&!row.monthly).map(row=>({id:row.id,name:short[row.id]||row.name,group:Object.keys(groups).find(key=>groups[key].includes(row.id)),move:sinceWar(row),month:movesOf(row,now)["30"]}));
+        return rows.filter(row=>row.points.length&&!row.monthly&&row.type!=="Spot"&&recent(row,now)).map(row=>{
+          const moves=movesOf(row,now);
+          return {id:row.id,name:short[row.id]||row.name,group:Object.keys(groups).find(key=>groups[key].includes(row.id)),price:row.points.at(-1)[1],move:sinceWar(row),day:moves["1"],week:moves["7"],month:moves["30"]};
+        });
       },
       async open(id,opts) {await load();show(id,undefined,undefined,opts?.mark);},
       async latest(id) {

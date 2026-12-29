@@ -255,14 +255,13 @@
   function paintMarkets(mount, data) {
     mount.textContent = "";
     // Every value is checked and escaped by trackerTable() before it is written.
-    const html = window.MenaTodayHub?.pure?.trackerTable?.(data);
+    const html = window.MenaTodayHub?.pure?.trackerTable?.(data, {crossings: false});   // the straits table gives the crossings
     if (html) {
-      const box = panel(mount, "Oil and cargo that got out", ""), all = data.crossings?.current, week = data.rows?.find(r => /Hormuz/.test(r.name))?.current;
+      const box = panel(mount, "Oil and cargo that got out", "");
       box.insertAdjacentHTML("beforeend", html);
       const head = box.querySelector(".ship-est-head");
       box.querySelector(".ch small").textContent = head.textContent.replace(/^.*, /, "").replace(/^./, c => c.toUpperCase());
       head.remove();
-      if (Number.isSafeInteger(all) && Number.isSafeInteger(week)) box.append(el("p", `Why ${all} crossings here and ${week} above: this source counts every crossing, small vessels and ships that went silent on the way included, for a later week. PortWatch counts only ships it can see from their signals.`, "note"));
     }
     ports(mount, data?.ports);
   }

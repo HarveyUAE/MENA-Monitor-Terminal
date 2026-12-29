@@ -8,7 +8,7 @@ try{
   await page.clock.setFixedTime(new Date("2026-12-22T13:30:00Z"));
   await page.route(url=>url.origin!==base.origin,route=>route.abort());
   await page.goto(new URL("#markets/commodities",base).href,{waitUntil:"domcontentloaded"});
-  await page.locator("#commodityRows [data-commodity-chart=brent]").waitFor();
+  await page.locator("#mkCom [data-commodity-chart=brent]").waitFor();
   await page.locator("#marketEventStudy > summary").click();
   const brent=page.locator("#marketStudyResults tr").filter({hasText:"Brent crude"});
   await brent.waitFor();
@@ -21,7 +21,7 @@ try{
   await page.locator("#marketStudyDate").fill("2026-12-22");
   await page.locator("#marketStudyResults tr").filter({hasText:/^TASI/}).getByText("21 Dec 2026").waitFor();
   // Every period stands side by side, against the fixed pre-war date. A phone keeps the move since the war and the month.
-  const row=text=>page.locator("#commodityRows tr:has(.market-name)").filter({hasText:text}).first();
+  const row=text=>page.locator("#mkCom tr:has(.market-name)").filter({hasText:text}).first();
   assert.match(await row("Brent crude").locator(".mkt-move").innerText(),/[+\u2212]\d+\.\d%/);
   assert.match(await row("Brent crude").locator(".mkt-before").getAttribute("title"),/27 Feb 2026/);
   assert.match(await row("Dutch TTF gas").innerText(),/EUR\/MWh[\s\S]*%/);
