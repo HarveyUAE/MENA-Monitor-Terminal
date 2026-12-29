@@ -1,20 +1,6 @@
 {
  "shots": [
   {
-   "hash": "markets/breakevens",
-   "w": 390,
-   "h": 844,
-   "name": "m-fis-390",
-   "wait": 4000
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 768,
-   "h": 1000,
-   "name": "m-com-768",
-   "wait": 4000
-  },
-  {
    "hash": "markets/commodities",
    "w": 1024,
    "h": 800,
@@ -22,17 +8,17 @@
    "wait": 4000
   },
   {
-   "hash": "markets/breakevens",
-   "w": 768,
-   "h": 1000,
-   "name": "m-fis-768",
+   "hash": "markets/commodities",
+   "w": 320,
+   "h": 700,
+   "name": "m-com-320",
    "wait": 4000
   },
   {
-   "hash": "markets/breakevens",
-   "w": 1024,
-   "h": 800,
-   "name": "m-fis-1024",
+   "hash": "markets",
+   "w": 320,
+   "h": 700,
+   "name": "m-over-320",
    "wait": 4000,
    "full": true
   }
@@ -41,5 +27,5 @@
   "workspaces_smoke"
  ],
  "ref": "claude/markets-overview",
- "id": "1798544921b"
+ "id": "1798545019b"
 }
