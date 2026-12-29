@@ -1,6 +1,40 @@
 {
- "generated": "2026-12-29T03:15:59Z",
+ "generated": "2026-12-29T03:31:05Z",
  "alerts": [
+  {
+   "key": "1d586ad4e2",
+   "eventId": "1d586ad4e2",
+   "title": "U.S. Destroys Another Iranian Mine-Laying Drone Days After Trump Administration Dismisses Hormuz Mine Threat",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "gCaptain",
+     "Arab Times"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T23:38:13Z",
+   "updated": "2026-12-29T03:19:00Z",
+   "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/"
+  },
   {
    "key": "2c1e4b7f56",
    "eventId": "2c1e4b7f56",
@@ -136,40 +170,6 @@
    "first": "2026-12-29T02:00:01Z",
    "updated": "2026-12-29T02:00:01Z",
    "url": "https://www.thenationalnews.com/news/uae/2026/12/29/the-stories-of-2026-anguish-of-families-of-sailors-killed-in-iran-attacks-in-strait-of-hormuz/"
-  },
-  {
-   "key": "f57bee2e92",
-   "eventId": "f57bee2e92",
-   "title": "US military: We destroyed Iranian drone boat suspected of attempting to lay mines in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "US military",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T23:38:13Z",
-   "updated": "2026-12-29T01:54:43Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5OQl9VZE80eHFRR1IzX2ZrNUNyUXh5SXpZaHdZS0F5b2RQeEttTVFoaXVpMUd2YVNtX01iMFdrb21hdWQtSjYwSzZ2N1lEbm9SY1hZbg?oc=5"
   },
   {
    "key": "60c5a03645",
@@ -744,77 +744,40 @@
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   },
   {
-   "key": "1d12eb12a0",
+   "key": "a80a9e2b36",
    "eventId": "1d12eb12a0",
-   "title": "Coalition: Houthi Militia Attacks Power Transformer at Electricity Transmission Station in Jeddah",
+   "title": "Iran-backed Houthis Say Saudi Strikes Hit Presidential Palace, Power Plant in Sanaa",
    "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Coalition",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-27T09:53:38Z",
-   "updated": "2026-12-27T15:12:21Z",
-   "url": "https://english.aawsat.com/node/5357415"
-  },
-  {
-   "key": "acc90c3e89",
-   "eventId": "acc90c3e89",
-   "title": "THIS MORNING: Two women killed, 24 injured by intercepted missile debris in Riyadh",
-   "theatre": "gulf",
-   "tag": "Conflict",
+   "tag": "Energy",
    "countries": [
     "SA",
     "YE",
-    "AE"
+    "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "reported",
+    "status": "attributed",
     "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "EnterpriseAM",
-     "The Defense Post"
+     "Arab Times",
+     "Yemen Online"
     ],
     "outlets": 2,
     "origins": 0,
+    "speaker": "Iran-backed Houthis",
     "independentCount": 2,
     "provenance": true,
-    "reactions": 1,
-    "unverifiedFigures": [
-     "injured"
-    ],
     "contestChecked": true,
-    "label": "Reported incident · figures not corroborated"
+    "label": "Attributed to Iran-backed Houthis, not independently confirmed"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-26T18:39:22Z",
-   "updated": "2026-12-27T12:09:02Z",
-   "url": "https://enterpriseam.com/ksa/2026/12/27/this-morning-two-women-killed-24-injured-by-intercepted-missile-debris-in-riyadh/"
+   "label": "",
+   "first": "2026-12-27T04:02:00Z",
+   "updated": "2026-12-27T15:12:21Z",
+   "url": "https://www.arabtimesonline.com/news/iran-backed-houthis-say-saudi-strikes-hit-presidential-palace-power-plant-in-sanaa/"
   },
   {
    "key": "d35a34308b",
@@ -1015,6 +978,39 @@
    "first": "2026-12-22T11:16:11Z",
    "updated": "2026-12-22T11:16:11Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda"
+  },
+  {
+   "key": "27117ff009",
+   "eventId": "27117ff009",
+   "title": "UKMTO #261 · Attack · Gulf of Oman",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "AE",
+    "GB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UKMTO"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-22T08:58:00Z",
+   "updated": "2026-12-22T08:58:00Z",
+   "url": "https://www.ukmto.org/recent-incidents?incident=313fa1f4-13e7-4527-ae53-3b5a616dc0d9"
   }
  ]
 }
