@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-29T19:16:02Z",
+ "generated": "2026-12-29T19:31:06Z",
  "alerts": [
+  {
+   "key": "15a119f4da",
+   "eventId": "15a119f4da",
+   "title": "Iran: Mine sets \"violating\" tanker ablaze in Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Shafaq News",
+     "Daily Sabah"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T17:59:54Z",
+   "updated": "2026-12-29T19:25:14Z",
+   "url": "https://shafaq.com/en/World/Iran-Mine-sets-violating-tanker-ablaze-in-Hormuz"
+  },
+  {
+   "key": "b6f89c5b51",
+   "eventId": "b6f89c5b51",
+   "title": "US sanctions failed to stop Singapore businessman from aiding Iran’s oil trade - WSJ",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "CN",
+    "IR",
+    "SG",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T19:10:35Z",
+   "updated": "2026-12-29T19:10:35Z",
+   "url": "https://www.iranintl.com/en/202612291644"
+  },
   {
    "key": "31b7bb6361",
    "eventId": "31b7bb6361",
@@ -236,37 +304,6 @@
    "url": "https://www.jpost.com/middle-east/article-919736"
   },
   {
-   "key": "15a119f4da",
-   "eventId": "15a119f4da",
-   "title": "‘Non-compliant’ tanker catches fire after hitting naval mine in Strait of Hormuz: Iran",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan or state media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan or state media only"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T17:59:54Z",
-   "updated": "2026-12-29T18:22:50Z",
-   "url": "https://www.aa.com.tr/en/middle-east/-non-compliant-tanker-catches-fire-after-hitting-naval-mine-in-strait-of-hormuz-iran/4175006"
-  },
-  {
    "key": "cdb3c2f54b",
    "eventId": "cffd0ba2a1",
    "title": "Gaza death toll passes 75,000, Health Ministry says",
@@ -280,17 +317,17 @@
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 6,
+    "newsrooms": 5,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "The Washington Post"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
     "speaker": "Health Ministry",
-    "independentCount": 6,
+    "independentCount": 5,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to Health Ministry, not independently confirmed"
@@ -567,71 +604,6 @@
    "url": "https://english.aawsat.com/node/5358131"
   },
   {
-   "key": "64958f5623",
-   "eventId": "64958f5623",
-   "title": "Holes in Hezbollah's account of explosion, arson put group at odds with the Lebanese - analysi",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB",
-    "SY"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T17:18:40Z",
-   "updated": "2026-12-29T17:18:40Z",
-   "url": "https://www.jpost.com/middle-east/article-919723"
-  },
-  {
-   "key": "03d5df9bd3",
-   "eventId": "03d5df9bd3",
-   "title": "Israel's state prosecutor urges court to reject election fraud allegations",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Haaretz"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T17:17:04Z",
-   "updated": "2026-12-29T17:17:04Z",
-   "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-29/ty-article/.premium/israels-state-prosecutor-urges-court-to-reject-election-fraud-allegations/000001a2-c26d-da91-afeb-eaff55fb0000"
-  },
-  {
    "key": "7b23e483ac",
    "eventId": "7e8950c8c0",
    "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
@@ -845,20 +817,20 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 8,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 8,
-    "origins": 1,
-    "independentCount": 8,
+    "outlets": 7,
+    "origins": 0,
+    "independentCount": 7,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 8 newsrooms"
+    "label": "Corroborated by 7 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
@@ -999,6 +971,42 @@
    "first": "2026-12-29T12:35:32Z",
    "updated": "2026-12-29T12:35:32Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
+  },
+  {
+   "key": "2597259f18",
+   "eventId": "2597259f18",
+   "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "LB",
+    "IL",
+    "IR"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "L'Orient Today",
+     "Naharnet"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "Ghalibaf",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Ghalibaf, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T08:56:53Z",
+   "updated": "2026-12-29T12:11:20Z",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
   }
  ]
 }
