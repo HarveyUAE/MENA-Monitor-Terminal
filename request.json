@@ -2,35 +2,47 @@
  "shots": [
   {
    "hash": "exposure",
-   "w": 600,
-   "h": 900,
-   "name": "raw600",
-   "full": false
-  },
-  {
-   "hash": "exposure",
-   "w": 600,
-   "h": 900,
-   "name": "fix600",
-   "full": false,
-   "js": "(()=>{const s=document.createElement('style');s.textContent='@media (max-width:839px){html.term #mainc#mainc#mainc#mainc .ex .ex-table .ex-word + small{display:none}}';document.head.append(s);return getComputedStyle(document.querySelector('.ex-table .ex-word + small')).display})()"
-  },
-  {
-   "hash": "exposure",
    "w": 390,
-   "h": 1100,
-   "name": "fix390",
-   "full": false,
-   "js": "(()=>{const s=document.createElement('style');s.textContent='@media (max-width:839px){html.term #mainc#mainc#mainc#mainc .ex .ex-table .ex-word + small{display:none}}';document.head.append(s);return getComputedStyle(document.querySelector('.ex-table .ex-word + small')).display})()"
+   "name": "ex390",
+   "js": "JSON.stringify([...document.querySelectorAll('.ex-table tbody tr[data-country]')].map(r=>[r.dataset.country,[...r.querySelectorAll('small')].map(s=>s.className+'|'+getComputedStyle(s).display+'|'+s.innerText)]))"
   },
   {
    "hash": "exposure",
-   "w": 838,
-   "h": 900,
-   "name": "raw838",
-   "full": false
+   "w": 900,
+   "name": "ex900"
+  },
+  {
+   "hash": "exposure",
+   "w": 1440,
+   "name": "exfocus",
+   "noshot": true,
+   "js": "(async()=>{const o=[];const q=s=>document.querySelector('#exposureMount '+s);const A=()=>document.activeElement?.outerHTML.slice(0,110);q('[data-ex-act=filter]').focus();q('[data-ex-act=filter]').click();q('[data-ex-act=clear]').focus();q('[data-ex-act=clear]').click();o.push(['clear',A()]);q('[data-ex-act=gcc]').focus();q('[data-ex-act=gcc]').click();o.push(['gcc',A()]);q('[data-ex-act=clear]').click();q('[data-ex-act=gulf]').focus();q('[data-ex-act=gulf]').click();o.push(['gulf',A(),q('#exFilters').hidden]);const re=()=>document.dispatchEvent(new Event('mena:watchlist'));const l=q('.ex-wire .ex-list a');l.focus();const h=l.getAttribute('href');re();o.push(['news link',h,A(),document.querySelectorAll('#exposureMount a[href=\"'+h+'\"]').length]);const ns=[...document.querySelectorAll('#exposureMount .ex-wire .ex-list a')];let lost=0;for(let i=0;i<ns.length;i++){const x=[...document.querySelectorAll('#exposureMount .ex-wire > .ex-list a')][i];if(!x)break;x.focus();re();if(document.activeElement===document.body)lost++}o.push(['lost of visible news links',lost]);const s=q('.ex-table a[href=\"#scorecards/SA\"]');s.focus();re();o.push(['SA',A()]);return JSON.stringify(o)})()"
+  },
+  {
+   "hash": "exposure",
+   "w": 1440,
+   "name": "exred",
+   "js": "(()=>{const q=s=>document.querySelector('#exposureMount '+s);q('[data-ex-act=filter]').click();q('[data-id=babelmandeb]').click();q('[data-id=YE]')?.click();q('[data-id=EG]')?.click();q('[data-open=SA]').click();return [...document.querySelectorAll('.ex-table tbody tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' ')).join(' ## ')})()"
+  },
+  {
+   "hash": "exposure",
+   "w": 1440,
+   "name": "exye",
+   "js": "(()=>{const q=s=>document.querySelector('#exposureMount '+s);q('[data-ex-act=filter]').click();q('[data-id=YE]')?.click();q('[data-id=EG]')?.click();q('[data-open=OM]').click();q('[data-open=YE]')?.click();return [...document.querySelectorAll('.ex-table tbody tr')].filter(r=>!r.hidden).map(r=>r.innerText.replace(/\\s+/g,' ')).join(' ## ').slice(0,6000)})()"
+  },
+  {
+   "hash": "scorecards",
+   "w": 1440,
+   "name": "sc1440",
+   "js": "(async()=>{const d=document.querySelector('#scoreHistCard');const before=!!document.querySelector('#scoreHist svg');d.querySelector('summary').click();await new Promise(r=>setTimeout(r,500));const s=document.querySelector('#scoreHist svg');return JSON.stringify([before,s?.getAttribute('width'),s?.getAttribute('height'),[...s.querySelectorAll('text')].map(t=>t.textContent+'@'+t.getAttribute('x')),document.querySelector('.sc-wire-pulse').innerText,document.querySelector('#scoreHistSpan').textContent])})()"
+  },
+  {
+   "hash": "scorecards",
+   "w": 390,
+   "name": "sc390",
+   "js": "(async()=>{const d=document.querySelector('#scoreHistCard');const a=[d.dataset.pf,d.open];d.querySelector('summary').click();await new Promise(r=>setTimeout(r,600));const s=document.querySelector('#scoreHist svg');return JSON.stringify([a,d.dataset.pf,d.open,s?.getAttribute('width'),s?getComputedStyle(document.querySelector('#scoreHistBox')).display:null])})()"
   }
  ],
  "ref": "34216fee",
- "id": "1798542179"
+ "id": "1798542579"
 }
