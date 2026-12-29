@@ -107,7 +107,9 @@ Today answers one question in under a minute: what is the situation across the G
 
 **Order:** the answer, the figures behind it, the short reasons, then closed panels for method, assumptions and history. A change on a scenario is measured from the same day here and on Today (`MenaAnswers.since`).
 
-**Scenarios** use green, amber and red for good, in-between and bad outcomes, as on Today, always beside the name and number. **Theatres** show the level, five steps, the daily levels since the scale last changed, and why a level is held. Styles: `analysis-pages.css`. Pages not yet moved to this pattern keep the older one until they are.
+**Every period side by side.** A price table shows the move since the war with a bar, then one day, one week and one month (`menaMarketTable` in `commodities.js`). A period that no row can show is left out. A phone keeps the latest price, the move since the war and one month. A page that opens on several tables gives each question one panel, and links to the sections with one line that is that section's own title.
+
+**Scenarios** use green, amber and red for good, in-between and bad outcomes, as on Today, always beside the name and number. **Theatres** show the level, five steps, the daily levels since the scale last changed, and why a level is held. Styles: `analysis-pages.css`. A page joins the pattern with the class `an-view` on its section. Pages not yet moved keep the older styles until they are.
 
 ## Accessibility
 
