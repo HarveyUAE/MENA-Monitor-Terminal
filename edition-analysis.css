@@ -102,7 +102,6 @@ html.term .view:is([data-view="scorecards"], [data-view="scenarios"]) :is(#radar
 html.term [data-view="scorecards"] #prof :is(h3, dt) { color: var(--analysis-teal); }
 
 /* Economic data: align comparable figures and keep country labels distinct. */
-html.term [data-view="countries"] .country-controls { margin-block: 6px 8px; }
 html.term [data-view="countries"] #countryMatrix table.t :is(th, td) { padding-block: 6px; }
 html.term [data-view="countries"] #countryMatrix #countryHead th {
   background: var(--analysis-inset);

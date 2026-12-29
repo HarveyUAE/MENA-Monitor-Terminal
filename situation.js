@@ -271,7 +271,7 @@
       selected = current?.id;
       const {kept, under} = repeats(events), again = events.length - kept.length;
       const spans = {"1h":"the past hour", "6h":"the past 6 hours", "24h":"the past 24 hours", "48h":"the past 48 hours", "72h":"the past 72 hours", "7d":"the past 7 days"};
-      byId("situationTitle").textContent = window.MenaAnswers?.timeline(events.map(ev => ({place:scopeNames[ev.scope]?.replace(/^Strait of /,"") || "", at:Date.parse(activity(ev))})), {span:spans[state.window], clock:at => date(at)}) || "Timeline";
+      byId("situationTitle").textContent = window.MenaAnswers?.timeline(events.map(ev => ({place:scopeNames[ev.scope]?.replace(/^Strait of /,"") || "", at:Date.parse(activity(ev))})), {span:spans[state.window], clock:at => date(new Date(at).toISOString())}) || "Timeline";
       byId("situationSub").textContent = "Dated reports and official notices on Hormuz, the Red Sea and Gulf sanctions, newest first. Times are Dubai time.";
       byId("sitCount").textContent = snapshot ? `${events.length} ${events.length===1?"entry":"entries"}${again ? `, ${again} likely the same incident as another` : ""}` : "";
       let lastDay;

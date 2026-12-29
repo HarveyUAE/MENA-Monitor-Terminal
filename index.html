@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=a60c35eb">
+<link rel="stylesheet" href="site.css?v=f0607419">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -597,30 +597,28 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </div>
 </section>
 
-<section class="view" data-view="brief" data-desk="briefs" hidden>
+<section class="view an-view" data-view="brief" data-desk="briefs" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><span class="ai-tag" id="bTag" hidden></span><time id="bDate"></time><span role="status" id="briefNotice"></span></div><div class="acts workspace-actions"><button class="btn" id="bEmail" title="Copy a plain-text version for email">Copy for email</button><button class="btn" id="bPdf">Brief PDF</button><button class="btn" id="bCite">Copy citation</button><div class="menu"><button class="btn pri exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="bTitle">Daily brief</h1><p class="an-sub"><span id="bTag" hidden></span> <time id="bDate"></time> <span id="bReview"></span> <span role="status" id="briefNotice"></span></p></div><div class="acts workspace-actions" role="group" aria-label="Brief navigation">
+      <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
+      <select id="briefJump" class="btn sm" aria-label="Go to a section of the brief"></select>
+      <button type="button" class="btn sm" id="briefSources">Sources</button>
+      <div class="menu"><button class="btn sm exp" aria-haspopup="dialog" aria-controls="exportDialog" aria-expanded="false">Export</button></div></div>
   </header>
-  <p class="assessment-date" id="bReview"></p>
-  <nav class="reading-tools" aria-label="Brief navigation">
-    <select id="briefEdition" class="btn sm" aria-label="Brief edition"></select>
-    <select id="briefJump" class="btn sm" aria-label="Jump to brief section"></select>
-    <button type="button" class="btn sm" id="briefSources">Sources</button>
-  </nav>
   <div class="brief workspace-split">
     <article class="card workspace-reading" id="bBody"><p class="empty">Loading the latest brief…</p></article>
     <aside class="side">
-      <div class="card pad"><h3>Watch in the next 72 hours</h3><ul id="bWatch"><li class="mute">—</li></ul></div>
-      <div class="card pad" id="bSrcCard"><h3>Sources</h3><ol id="bSrc"><li class="mute">—</li></ol></div>
-      <div class="card pad" id="rhCard" hidden><h3>Red herrings</h3><p class="note" style="margin:2px 0 0" id="rhWeek"></p><ul class="rh" id="rhList"></ul><h3 style="margin-top:12px">Under the radar</h3><ul class="rh" id="urList"></ul></div>
-      <div class="card pad" id="bArchCard" hidden><h3>Archive</h3><div class="arch" id="bArch"></div></div>
+      <div class="card an-p"><div class="ch"><h3>Watch in the next 72 hours</h3></div><ul class="pad" id="bWatch"><li class="mute">Nothing listed.</li></ul></div>
+      <div class="card an-p" id="rhCard" hidden><div class="ch"><h3>Red herrings</h3><small id="rhWeek"></small></div><ul class="rh pad" id="rhList"></ul><div class="ch"><h3>Under the radar</h3></div><ul class="rh pad" id="urList"></ul></div>
+      <details class="card dcard" id="bSrcCard"><summary class="ch"><h3>Sources</h3><small id="bSrcCount"></small></summary><ol class="pad" id="bSrc"><li class="mute">No sources listed.</li></ol></details>
+      <div class="card an-p" id="bArchCard" hidden><div class="ch"><h3>Earlier briefs</h3></div><div class="arch pad" id="bArch"></div></div>
     </aside>
   </div>
 </section>
 
-<section class="view" data-view="reports" data-desk="reports" hidden>
+<section class="view an-view" data-view="reports" data-desk="reports" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1">Research</h1><p class="desk-caption">Our deep dives and theatre guides, then research from other publishers.</p></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="researchHeading">Research</h1><p class="an-sub" id="researchSub">Our deep dives and theatre guides, then research from other publishers, newest first.</p></div><div class="acts workspace-actions"><button class="btn" id="rCite">Copy citation</button></div>
   </header>
   <div class="reading-tools" id="libraryTools">
     <input id="librarySearch" type="search" placeholder="Search titles, topics and publishers" aria-label="Search research">
@@ -628,16 +626,6 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <button class="btn sm" id="resetLibrary" type="button" hidden>Reset</button>
     <span id="libraryCount" role="status"></span>
   </div>
-  <details class="card research-library" id="issueDossiers" hidden>
-    <summary class="pad">Issue dossiers</summary>
-    <form class="filters" id="dossierForm">
-      <label>Theatre <select class="btn sm" id="dossierTheatre"><option value="">All theatres</option></select></label>
-      <label>Topic <input id="dossierTopic" type="search" maxlength="80" placeholder="e.g. tanker attacks"></label>
-      <button type="submit" class="btn sm">Find evidence</button>
-    </form>
-    <p id="dossierStatus" class="note pad" role="status">Choose a theatre, enter a topic, or combine both.</p>
-    <div id="dossierEvidence"></div>
-  </details>
   <div class="card guide-library" id="guideLibrary" hidden><p role="status">Loading research…</p></div>
     <section class="card research-library" id="researchLibrary" hidden aria-labelledby="researchTitle">
       <div class="ch"><h2 id="researchTitle">Research from other publishers</h2><p id="researchCount"></p></div>
@@ -652,6 +640,16 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
         <ul class="list" id="researchSources"></ul>
       </details>
     </section>
+  <details class="card research-library dcard" id="issueDossiers" hidden>
+    <summary class="ch"><h2>Find evidence on one issue</h2><small>Reports, research and records together</small></summary>
+    <form class="filters" id="dossierForm">
+      <label>Theatre <select class="btn sm" id="dossierTheatre"><option value="">All theatres</option></select></label>
+      <label>Topic <input id="dossierTopic" type="search" maxlength="80" placeholder="e.g. tanker attacks"></label>
+      <button type="submit" class="btn sm">Find evidence</button>
+    </form>
+    <p id="dossierStatus" class="note pad" role="status">Choose a theatre, enter a topic, or combine both.</p>
+    <div id="dossierEvidence"></div>
+  </details>
   <article class="card guide-sheet" id="guideSheet" hidden></article>
   <div class="reps workspace-split" id="repsBox" hidden>
     <article class="card rbody workspace-reading" id="rbody"></article>
@@ -713,11 +711,12 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   <div id="exposureMount" data-mount="exposure"><p class="empty" data-a-fallback>The exposure lens is not available in this build.</p></div>
 </section>
 
-<section class="view" data-view="countries" hidden>
+<section class="view an-view" data-view="countries" hidden>
   <header class="workspace-head">
-    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1></div><div class="tabs workspace-actions" id="blocs" aria-label="Country groups"></div>
+    <div class="workspace-title"><h1 tabindex="-1" id="countryHeading">Country data</h1><p class="an-sub" id="countrySub"></p></div>
   </header>
-  <div class="country-controls">
+  <div class="card an-p" id="countryCard"><div class="country-controls">
+    <div class="tabs" id="blocs" role="group" aria-label="Country groups"></div>
     <input type="search" id="countryQuery" placeholder="Country, code or currency" aria-label="Find country, code or currency">
     <select class="btn sm" id="countryMode" aria-label="Compare indicators"><option value="structure">Structure</option><option value="economy">Economy</option></select>
     <select class="btn sm" id="countrySort" aria-label="Sort countries"><option value="region">By region</option><option value="name">Name A–Z</option><option value="risk">Highest risk</option><option value="fiscal">Highest breakeven</option></select>
@@ -725,8 +724,8 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <span id="countryCount" role="status"></span>
     <button class="btn sm" id="countryReset" hidden>Reset</button>
   </div>
-  <div class="card scroll" tabindex="0" id="countryMatrix" role="region" aria-label="Country comparison"><table class="t"><thead id="countryHead"></thead><tbody id="cty"></tbody></table></div>
-  <ul class="note source-notes" id="countryDates" aria-label="Sources and dates"></ul>
+  <div tabindex="0" id="countryMatrix" role="region" aria-label="Country comparison"><table class="t an-table"><thead id="countryHead"></thead><tbody id="cty"></tbody></table></div>
+  <ul class="note source-notes" id="countryDates" aria-label="Sources and dates"></ul></div>
 </section>
 
 <section class="view" data-view="method" hidden>
@@ -915,8 +914,13 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
   </div>
 </dialog>
 <dialog class="desk-dialog export-dialog" id="exportDialog" hidden aria-labelledby="exportTitle">
-  <header class="overlay-head"><h2 id="exportTitle">Export weekly pack</h2><button class="btn sm" id="exportClose" type="button">Close</button></header>
+  <header class="overlay-head"><h2 id="exportTitle">Export</h2><button class="btn sm" id="exportClose" type="button">Close</button></header>
   <div class="overlay-body export-options">
+    <div id="exportBrief" hidden><h3>This daily brief</h3>
+      <button class="btn" type="button" id="bEmail"><b>Copy for email</b><small>Plain text</small></button>
+      <button class="btn" type="button" id="bPdf"><b>PDF</b><small>This brief with its sources</small></button>
+      <button class="btn" type="button" id="bCite"><b>Copy citation</b><small>Title and date</small></button></div>
+    <h3>Weekly pack</h3>
     <p id="exportScope"></p>
     <button class="btn" type="button" data-x="pdf"><b>PDF</b><small>Printable report with sources</small></button>
     <button class="btn" type="button" data-x="pptx"><b>PowerPoint</b><small>Brief, markets, scenarios and scorecards</small></button>
@@ -968,7 +972,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <link rel="preload" href="map-data.js?v=fc071ce5" as="script">
 <link rel="preload" href="map.js?v=e54033d4" as="script">
 <link rel="preload" href="today-hub.js?v=6134ee26" as="script">
-<link rel="preload" href="page-answers.js?v=925563c9" as="script">
+<link rel="preload" href="page-answers.js?v=32c7e62f" as="script">
 <link rel="preload" href="today-more.js?v=41915ff3" as="script">
 <link rel="preload" href="start-view.js?v=20034652" as="script">
 <link rel="preload" href="situation-map.js?v=ecc0688f" as="script">
@@ -1032,7 +1036,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <script src="map-data.js?v=fc071ce5"></script>
 <script src="map.js?v=e54033d4"></script>
 <script src="today-hub.js?v=6134ee26"></script>
-<script src="page-answers.js?v=925563c9"></script>
+<script src="page-answers.js?v=32c7e62f"></script>
 <script src="today-more.js?v=41915ff3"></script>
 <script src="start-view.js?v=20034652" defer onerror="this.remove()"></script>
 <script src="situation-map.js?v=ecc0688f" defer></script>
@@ -2250,7 +2254,7 @@ function renderLedger(s,audit){
   $("ledger").innerHTML=`<table class="t"><thead><tr><th>Date</th>${arr(s.cases).map(c=>`<th>${esc(c.name)}</th>`).join("")}</tr></thead>
     <tbody>${audit.rows.slice().reverse().map(([d,values])=>`<tr><td>${esc(fmtD(d))}</td>${values.map(v=>`<td>${v}%</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
-function renderRH(b){const rh=arr(b?.redHerrings),ur=arr(b?.underRadar);$("rhCard").hidden=!(rh.length||ur.length);$("rhWeek").textContent=b?.rhWeek?"Week of "+fmtD(b.rhWeek):"";const li=(x,i,_,key="redHerrings.")=>`<li><b>${esc(x.risk)}</b>${esc(x.why)}${updMark(b,key+i)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(x.risk)}">[src]</button>`:""}</li>`;$("rhList").innerHTML=rh.map(li).join("");$("urList").innerHTML=ur.map((x,i)=>li(x,i,0,"underRadar.")).join("")}
+function renderRH(b){const rh=arr(b?.redHerrings),ur=arr(b?.underRadar);$("rhCard").hidden=!(rh.length||ur.length);$("rhWeek").textContent=b?.rhWeek?"Week of "+fmtD(b.rhWeek):"";const li=(x,i,_,key="redHerrings.")=>`<li><b>${esc(x.risk)}</b>${esc(x.why)}${updMark(b,key+i)} ${safeUrl(x.url)?`<button class="fn" data-url="${esc(x.url)}" data-title="${esc(x.risk)}">[src]</button>`:""}</li>`;$("rhList").innerHTML=rh.map(li).join("");$("urList").innerHTML=ur.map((x,i)=>li(x,i,0,"underRadar.")).join("");for(const [id,rows] of [["rhList",rh],["urList",ur]])$(id).hidden=$(id).previousElementSibling.hidden=!rows.length}
 let att=null;const attDays=()=>arr(att?.days).length;const attCount=id=>{const d=arr(att?.days).slice(-1)[0];return d?.counts?.[id]??0};
 
 /* ---------- Market charts ---------- */
@@ -3377,6 +3381,7 @@ function renderResearch({reset=false}={}){
     matchesLibrary([x.title,x.org,x.author,x.summary,TM[x.theatre]?.[1],...arr(x.topics)].join(" ")));
   const entries=curateResearch(candidates).filter(([item])=>!select.value||(select.value==="__background"?item.label==="background":item.org===select.value));
   $("researchCount").dataset.count=entries.length;
+  if(!select.value&&!$("librarySearch").value.trim()&&location.hash==="#reports")$("researchHeading").textContent=MenaAnswers.research(entries.map(([x])=>({place:MenaTaxonomy.short(x.theatre,""),date:x.date})))||"Research";
   const citations=researchRIS(entries.map(([item])=>item));
   $("researchExport").disabled=!citations;
   $("researchExport").onclick=()=>{
@@ -4033,10 +4038,12 @@ function jumpToReading(node){
   node.scrollIntoView({block:"start"});
 }
 $("briefEdition").addEventListener("change",e=>{location.hash=e.target.value});
-$("briefSources").addEventListener("click",()=>jumpToReading($("bSrcCard").querySelector("h3")));
+const briefHeadings=()=>document.querySelectorAll("#bBody h3,.brief .side .card:not([hidden]) > .ch h3");
+$("briefSources").addEventListener("click",()=>{$("bSrcCard").open=true;jumpToReading($("bSrcCard").querySelector("h3"))});
 $("briefJump").addEventListener("change",e=>{
-  const heading=document.querySelectorAll("#bBody h3,.brief .side .card:not([hidden]) > h3")[Number(e.target.value)];
+  const heading=briefHeadings()[Number(e.target.value)];
   e.target.selectedIndex=0;
+  const fold=heading?.closest("details");if(fold)fold.open=true;
   jumpToReading(heading);
 });
 /* desk.json carries only the newest briefs; older editions live in data/briefs-archive.json, fetched the first time a
@@ -4065,6 +4072,12 @@ function briefTheatres(b){const byUrl=new Map([...arr(siteFeed?.items),...news].
 function briefTheatreBar(b,max=6,brief=false){const rows=briefTheatres(b);if(rows.length<2)return "";const top=rows.slice(0,max),rest=rows.slice(max).reduce((a,r)=>a+r.n,0);
   const col=r=>r.level?RC[r.level]:"var(--mute)";const word=r=>r.level?`level ${r.level}, ${RN[r.level]}`:"level not assessed";
   return `<div class="bt"><p class="bt-h">Reports by theatre <span class="mute">· length is the share of reports; colour and L show today's level</span></p><div class="bt-bar" role="img" aria-label="${esc(top.map(r=>`${r.name}: ${r.n} reports, ${word(r)}`).join("; "))}">${top.map(r=>`<i style="flex:${r.n};background:${col(r)}" title="${esc(`${r.name} · ${r.n} reports · ${word(r)}`)}"></i>`).join("")}${rest?`<i style="flex:${rest};background:var(--line)" title="Other theatres"></i>`:""}</div><ul class="bt-key">${top.map(r=>`<li><a href="#theatres/${esc(r.id)}" title="${esc(word(r))}"><i style="background:${col(r)}"></i>${esc(r.name)} <b class="bt-lv">${r.level?"L"+r.level:"–"}</b> <span class="mute">${r.n}${brief?"":`<span class="bt-unit">${r.n===1?" report":" reports"}</span>`}</span></a></li>`).join("")}</ul></div>`}
+/* The figures stand as they were when the brief was written; Today carries the newest ones. */
+function briefFigures(b){
+  const at=Date.parse(b.generatedAt||""),bar=briefTheatreBar(b);
+  if(!bar&&!arr(b.keyNumbers).length)return "";
+  return `<section class="bsec"><h3><span>In figures</span></h3>${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyNumbers).length&&Number.isFinite(at)?`<p class="note">As they stood when the brief was written, ${esc(gulfTime(at))}. Today has the latest.</p>`:""}${bar}</section>`;
+}
 function judgmentBasis(k,fns){
   const refs=arr(k.evidence);
   const asOf=k.scenario?.assessedAt;
@@ -4106,19 +4119,19 @@ function renderBrief(){const list=allBriefs();const b=list.find(x=>x.date===selD
   $("bTitle").innerHTML=esc(title)+updMark(b,"title");
   $("bTag").textContent=kind;
   $("bTag").hidden=title===kind;
-  $("bReview").textContent=note+". No human review. Check the dated sources below.";
+  $("bReview").textContent=note+". No human review, so check the dated sources.";
   {const bd=$("bDate");bd.textContent=(b.date?new Date(b.date+"T06:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"");b.date?bd.setAttribute("datetime",b.date):bd.removeAttribute("datetime")}
   const sources=arr(b.sources);
   $("briefEdition").replaceChildren(...list.map((item,i)=>new Option((i?"":"Latest · ")+fmtD(item.date),i?"brief/"+item.date:"brief",false,item===b)));
-  $("briefSources").textContent="Sources ("+sources.length+")";
+  $("briefSources").textContent="Sources ("+sources.length+")";$("bSrcCount").textContent=sources.length||"";
   $("briefSources").disabled=!sources.length;
   const fns=s=>arr(s).filter(i=>Number.isInteger(i)&&sources[i]&&safeUrl(sources[i].url)).map(i=>`<button class="fn" data-src="${+i}" title="${esc(sources[i].t)}" aria-label="Source ${i+1}, ${esc(sources[i].t)}">[${+i+1}]</button>`).join("");
-  $("bBody").innerHTML=`${briefUpdHtml(b)}<p class="bl">${esc(b.bottomLine)}${fns(b.leadRefs)}${updMark(b,"bottomLine")}</p>${b.change?`<p class="b-change"><b>Since the last brief</b> ${esc(b.change)}${updMark(b,"change")}</p>`:""}${briefTheatreBar(b)}${arr(b.keyNumbers).length?`<div class="knum">${b.keyNumbers.map(k=>`<div><small>${esc(k.label)}</small><b>${esc(k.value)}</b><span>${esc(k.change||"")}${safeUrl(k.url||k.source)?` <button class="fn" data-url="${esc(k.url||k.source)}" data-title="${esc(k.label)}">[src]</button>`:""}</span></div>`).join("")}</div>`:""}${arr(b.keyJudgments).length?`<section class="bsec"><h3><span>Key judgments</span></h3><ul class="kj">${b.keyJudgments.map((k,i)=>`<li>${confChip(k.conf)}<div><span>${esc(k.t)}${updMark(b,"keyJudgments."+i)}${(arr(k.evidence).length?"":fns(k.s))}</span>${judgmentBasis(k,fns)}${k.why?`<p class="b-why"><b>Basis</b> ${esc(k.why)}</p>`:""}${k.flip?`<p class="b-why"><b>Would change it</b> ${esc(k.flip)}</p>`:""}</div></li>`).join("")}</ul>${briefOdds(b)}</section>`:""}${soWhat(b,fns)}`+(arr(b.gulf).length?`<section class="bsec"><h3><span>What it means for the Gulf</span></h3><ul>${b.gulf.map((p,i)=>`<li><b>${esc(String(p.channel||"").replace(/^./,c=>c.toUpperCase()))}:</b> ${esc(p.t)}${updMark(b,"gulf."+i)}${fns(p.s)}</li>`).join("")}</ul></section>`:"")+arr(b.sections).map((s,i)=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map((p,n)=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${updMark(b,`sections.${i}.${n}`)}${fns(p.s)}${p.why?`<p class="b-why"><b>Why it matters</b> ${esc(p.why)}</p>`:""}</li>`).join("")}</ul></section>`).join("")+briefTail(b,fns);
+  $("bBody").innerHTML=`${briefUpdHtml(b)}<p class="bl">${esc(b.bottomLine)}${fns(b.leadRefs)}${updMark(b,"bottomLine")}</p>${b.change?`<p class="b-change"><b>Since the last brief</b> ${esc(b.change)}${updMark(b,"change")}</p>`:""}${arr(b.keyJudgments).length?`<section class="bsec"><h3><span>Key judgments</span></h3><ul class="kj">${b.keyJudgments.map((k,i)=>`<li>${confChip(k.conf)}<div><span>${esc(k.t)}${updMark(b,"keyJudgments."+i)}${(arr(k.evidence).length?"":fns(k.s))}</span>${judgmentBasis(k,fns)}${k.why?`<p class="b-why"><b>Basis</b> ${esc(k.why)}</p>`:""}${k.flip?`<p class="b-why"><b>Would change it</b> ${esc(k.flip)}</p>`:""}</div></li>`).join("")}</ul>${briefOdds(b)}</section>`:""}${briefFigures(b)}${soWhat(b,fns)}`+(arr(b.gulf).length?`<section class="bsec"><h3><span>What it means for the Gulf</span></h3><ul>${b.gulf.map((p,i)=>`<li><b>${esc(String(p.channel||"").replace(/^./,c=>c.toUpperCase()))}:</b> ${esc(p.t)}${updMark(b,"gulf."+i)}${fns(p.s)}</li>`).join("")}</ul></section>`:"")+arr(b.sections).map((s,i)=>`<section class="bsec"><h3><span>${esc(s.h)}</span></h3><ul>${arr(s.points).map((p,n)=>typeof p==="string"?`<li>${esc(p)}</li>`:`<li>${esc(p.t)}${updMark(b,`sections.${i}.${n}`)}${fns(p.s)}${p.why?`<p class="b-why"><b>Why it matters</b> ${esc(p.why)}</p>`:""}</li>`).join("")}</ul></section>`).join("")+briefTail(b,fns);
   const watchRows=arr(b.watch),watchCard=$("bWatch")?.closest(".card");if(watchCard)watchCard.hidden=!watchRows.length;
-  $("bWatch").innerHTML=watchRows.map((x,i)=>`<li>${esc(x)}${fns(b.watchRefs?.[i])}${updMark(b,"watch."+i)}</li>`).join("");{const srcRow=(x,i)=>{const m=news.find(n=>n.url===x.url)||research.find(n=>n.url===x.url);return `<li><button class="fn srclink" data-src="${i}">${esc(x.t)}</button> ${primaryEvidence(x.url)} ${m?`<span class="mute">${esc(m.t?fmtT(m.t):fmtD(m.date))}</span>`:""}</li>`};const SRC=arr(b.sources),CAP=8,srcCard=$("bSrcCard");if(srcCard)srcCard.hidden=!SRC.length;$("bSrc").innerHTML=SRC.slice(0,CAP).map(srcRow).join("")+(SRC.length>CAP?`<li class="src-more"><details><summary>All ${SRC.length} sources</summary><ol start="${CAP+1}">${SRC.slice(CAP).map((x,i)=>srcRow(x,i+CAP)).join("")}</ol></details></li>`:"")}
+  $("bWatch").innerHTML=watchRows.map((x,i)=>`<li>${esc(x)}${fns(b.watchRefs?.[i])}${updMark(b,"watch."+i)}</li>`).join("");{const srcRow=(x,i)=>{const m=news.find(n=>n.url===x.url)||research.find(n=>n.url===x.url);return `<li><button class="fn srclink" data-src="${i}">${esc(x.t)}</button> ${primaryEvidence(x.url)} ${m?`<span class="mute">${esc(m.t?fmtT(m.t):fmtD(m.date))}</span>`:""}</li>`};const SRC=arr(b.sources),srcCard=$("bSrcCard");if(srcCard)srcCard.hidden=!SRC.length;$("bSrc").innerHTML=SRC.map(srcRow).join("")}
   renderRH(b);$("bArchCard").hidden=list.length<2;$("bArch").innerHTML=list.map(x=>`<a class="btn sm" href="#brief/${esc(x.date)}" ${x.date===b.date?'aria-current="page"':""}>${esc(fmtD(x.date))}</a>`).join("");
-  const sections=document.querySelectorAll("#bBody h3,.brief .side .card:not([hidden]) > h3");
-  $("briefJump").replaceChildren(new Option("Jump to section",""),...Array.from(sections,(h,i)=>new Option(h.textContent.trim(),i)));
+  const sections=briefHeadings();
+  $("briefJump").replaceChildren(new Option("Go to a section",""),...Array.from(sections,(h,i)=>new Option(h.textContent.trim(),i)));
 }
 $("bCite").addEventListener("click",()=>{const b=allBriefs().find(x=>x.date===selDate)||briefs[0];if(b)copyText(`MENA Monitor, "${b.title}", daily brief, ${fmtD(b.date)}.`)});
 const theatreGuideHref=(id,chapter)=>TM[id]?window.MenaTheatreGuides.guideHref(id,chapter):"";
@@ -4155,6 +4168,8 @@ function renderReports(){
   $("researchLibrary").hidden=parts.length!==1;
   $("repsBox").hidden=!published;
   $("rCite").hidden=!published;
+  if(parts.length>1)$("researchHeading").textContent="Research";
+  $("researchSub").hidden=parts.length!==1;
   $("libraryTools").hidden=parts.length!==1;
   $("issueDossiers").hidden=parts.length!==1;
   if(parts.length===1&&$("dossierTheatre").options.length===1){
@@ -4379,7 +4394,7 @@ function showCountrySection(parts){
   const ids=[...new Set((parts[2]||"").split(",").filter(id=>Object.values(CID).includes(id)))];
   countrySelection=parts[1]==="compare"&&ids.length>=2&&ids.length<=4?ids:[];
   const comparing=countrySelection.length>0;
-  $("countryHeading").textContent=comparing?countrySelection.map(id=>CNAME[id]||id).join(" · "):"Country data";
+  $("countryHeading").textContent=comparing?countrySelection.map(id=>CNAME[id]||id).join(" · "):"Country data";   // renderC() puts the answer here when nothing is being compared
   if(comparing&&previous!==countrySelection.join(","))$("countryMode").value="economy";
   if(!comparing&&previous){
     bloc="All";$("countryQuery").value="";
@@ -4404,24 +4419,28 @@ function renderC(){if(later("countries",renderC))return;
   else if(sort==="fiscal")rows.sort((a,b)=>(b.be?.val??-1)-(a.be?.val??-1));
   $("countryCount").textContent=countrySelection.length?rows.length+" selected":rows.length+" of "+C.length;
   $("countryReset").hidden=countrySelection.length>0||!query&&bloc==="All"&&sort==="region"&&!economy;
-  const headers=["Country","Score of 10","Fiscal breakeven",...(economy?[...imfColumns.map(([,label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
+  const headers=["Country","Score of 10","Budget breakeven",...(economy?[...imfColumns.map(([,label])=>label),"Profile date"]:["Energy","Currency regime","State capital","Key exposure"])];
   const month=v=>v?fmtP(v):"";
-  const basis=["","Assessed "+(score?.asOf?fmtD(String(score.asOf).slice(0,10)):"date unavailable"),fiscalData?fiscalData.year+" · IMF, "+month(fiscalData.vintage):"",
+  const basis=["","Assessed "+(score?.asOf?fmtD(String(score.asOf).slice(0,10)):"date unavailable"),fiscalData?"USD a barrel, "+fiscalData.year+" · IMF, "+month(fiscalData.vintage):"",
     ...(economy?[...imfColumns.map(([key])=>imfData?`${imfData.year}, ${key==="growth"||key==="inflation"?"annual":"% of GDP"}\u00a0· IMF, ${month(imfData.vintage)}`:""),"Text review, not these figures"]:[])];
   $("countryHead").innerHTML="<tr>"+headers.map((h,i)=>`<th scope="col"${economy&&i>2&&i<7?' class="cd-col"':""}>${h}${basis[i]?`<small>${esc(basis[i])}</small>`:""}</th>`).join("")+"</tr>";
   $("cty").innerHTML=rows.map(({c,id,risk,be,profile})=>{
+    const bank=`<a href="${esc(c[7])}" target="_blank" rel="noopener" class="t-meta" aria-label="${esc(c[0])} central bank">Central bank ↗</a>`;
     const cells=economy
       ?imfColumns.map(([key,label,own])=>`<td class="cd-col" data-l="${label}"><div>${imfCell(id,key,own)}</div></td>`).join("")+`<td data-l="Profile date">${profile?.asOf?esc(profile.asOf):'<span class="mute">No profile</span>'}</td>`
-      :[c[2],c[3],c[5],c[6]].map((v,i)=>`<td data-l="${headers[i+3]}">${v?esc(v):'<span class="mute">Not recorded</span>'}</td>`).join("");
+      :[c[2],c[3],c[5],c[6]].map((v,i)=>`<td data-l="${headers[i+3]}">${v?esc(v):'<span class="mute">Not recorded</span>'}${i===1?" "+bank:""}</td>`).join("");
     /* A breakeven is the oil price that balances an exporter's budget, so an importer has none. */
     const noBreakeven=/import/i.test(c[2])?"Not applicable":"No IMF estimate";
-    return `<tr><th scope="row"><button class="fn fn-link" data-prof="${id}">${esc(c[0])}</button> <small>${id}</small><a href="${esc(c[7])}" target="_blank" rel="noopener" class="t-meta">Central bank ↗</a></th>
+    return `<tr><th scope="row"><button class="fn fn-link" data-prof="${id}">${esc(c[0])}</button> <small>${id}</small></th>
       <td data-l="Score of 10">${risk==null?'<span class="mute">Not scored</span>':`<button class="btn sm" data-goc="${id}" aria-label="${esc(c[0])} vulnerability score ${risk.toFixed(1)} of 10" style="background:${heatBg(risk)};color:${heatInk(risk)};border:0">${risk.toFixed(1)}</button>`}</td>
-      <td data-l="Fiscal breakeven">${be?link(be.sourceUrl,"$"+be.val.toFixed(1)+"/bbl")+`<small class="be-basis">${esc(be.year)}, IMF ${esc(fmtP(be.vintage))}</small>`:`<span class="mute"${noBreakeven==="Not applicable"?' title="Not an oil exporter"':""}>${noBreakeven}</span>`}</td>${cells}</tr>`;
+      <td class="num" data-l="Budget breakeven">${be?`<b class="cd-num">$${be.val.toFixed(1)}</b>`:`<span class="mute"${noBreakeven==="Not applicable"?' title="Not an oil exporter"':""}>${noBreakeven}</span>`}</td>${cells}</tr>`;
   }).join("")||`<tr><td colspan="${headers.length}" class="empty">No matching countries.</td></tr>`;
+  $("countrySub").textContent=economy?"IMF projections, one year and one outlook for every country, beside the vulnerability score.":"What each economy lives on, how its currency is managed and what could hurt it. Select a country for its profile.";
+  if(!countrySelection.length)$("countryHeading").textContent=economy?MenaAnswers.growth(rows.map(r=>({name:r.c[0],value:imfData?.indicators?.growth?.values?.[r.id]})),imfData?.year)||"Country data":
+    MenaAnswers.economies(rows.map(r=>({exports:/export/i.test(r.c[2])&&!/halted/i.test(r.c[2])||!!r.be,peg:/pegged to USD/.test(r.c[3])})))||"Country data";
   $("countryDates").innerHTML=[
-    `<li><b>Risk</b> ${esc(MenaProv.assessment("scores",score?.asOf))}. <a href="#scorecards">Scores and rationale</a></li>`,
-    fiscalData&&`<li><b>Fiscal breakeven</b> Oil price that balances the ${fiscalData.year} budget. ${link(fiscalData.sourceUrl,"IMF Regional Economic Outlook, "+fmtP(fiscalData.vintage))}. "Not applicable" means the country is not an oil exporter.</li>`,
+    `<li><b>Score</b> ${esc(MenaProv.assessment("scores",score?.asOf))}. <a href="#scorecards">Scores and rationale</a></li>`,
+    fiscalData&&`<li><b>Budget breakeven</b> The oil price that balances the ${fiscalData.year} budget. ${link(fiscalData.sourceUrl,"IMF Regional Economic Outlook, "+fmtP(fiscalData.vintage))}. "Not applicable" means the country is not an oil exporter.</li>`,
     economy&&imfData&&`<li><b>Economy</b> ${imfData.year} projections from the IMF World Economic Outlook, ${esc(fmtP(imfData.vintage))}: ${imfColumns.map(([key,label])=>link(imfData.indicators[key].sourceUrl,label.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()))).join(", ")}. "No IMF figure" means the IMF publishes no projection.</li>`,
     economy&&`<li><b>Profile date</b> When the country's written profile was last reviewed. It is not the date of the figures in this table.</li>`,
     !economy&&`<li><b>Energy, currency, state capital and exposure</b> Reference descriptions without a reading date. Each country's central bank link has the current currency regime.</li>`,
@@ -4517,12 +4536,14 @@ function closeExport(){
 }
 document.querySelectorAll(".exp").forEach(button=>{
   button.addEventListener("click",()=>{
+    $("exportBrief").hidden=curView()!=="brief";
     $("exportScope").textContent="Scenario set · "+(scenSets[scenSel]?.title||scen?.title||"Unavailable")+". Change the selection in Scenarios.";
     if(showDeskDialog(exportDialog,exportDialog.querySelector("[data-x]"),button))button.setAttribute("aria-expanded","true");
   });
 });
 $("exportClose").addEventListener("click",closeExport);
 exportDialog.addEventListener("click",event=>{
+  if(event.target.closest("#exportBrief button"))return closeExport();
   const option=event.target.closest("[data-x]");
   if(!option)return;
   closeExport();

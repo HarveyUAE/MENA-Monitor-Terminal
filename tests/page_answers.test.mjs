@@ -94,3 +94,13 @@ test("the News pages open on what is in the list below", () => {
   assert.equal(calm("M/V AL TARF SUFFERED A SECURITY INCIDENT, AND IS ON FIRE IN 24-52.56N 056-32.83E."), "M/V Al Tarf suffered a security incident, and is on fire in 24-52.56N 056-32.83E.");
   assert.equal(calm("VESSEL ADRIFT IN GULF OF ADEN."), "Vessel adrift in Gulf of Aden.");
 });
+
+test("Country data and Research open on what they hold", () => {
+  const {economies, growth, research} = globalThis.MenaAnswers;
+  assert.equal(economies([{exports: true, peg: true}, {exports: true, peg: true}, {exports: false, peg: false}]), "2 of 3 economies export oil or gas, and 2 peg their currency to the dollar.");
+  assert.equal(economies([{exports: true, peg: true}]), "", "one country is not a comparison");
+  assert.equal(growth([{name: "Libya", value: 7.04}, {name: "Iran", value: -6.1}, {name: "Syria", value: null}], 2026), "Libya grows fastest in 2026, at 7.0%, and Iran shrinks most, at \u22126.1%, in IMF projections.");
+  assert.equal(growth([{name: "Libya", value: 7}, {name: "Oman", value: 1.2}], 2026), "Libya grows fastest in 2026, at 7.0%, and Oman slowest, at 1.2%, in IMF projections.");
+  assert.equal(research([{place: "Iran", date: "2026-12-29"}, {place: "Iran", date: "2026-12-28"}, {place: "Iraq", date: "2026-12-20"}]), "3 pieces of outside research, led by Iran with 2 and Iraq with 1; the newest from 29 Dec.");
+  assert.equal(research([]), "");
+});

@@ -60,7 +60,7 @@ html.term #mainc#mainc#mainc#mainc .section-label {
   font: var(--fw-bold) var(--fs-2xl)/var(--lh-tight) var(--ed-serif);
   letter-spacing: -.02em;
 }
-html.term #mainc#mainc#mainc#mainc .workspace-head:has(> .analysis-nav) h1:not(#bTitle) { font-size: var(--fs-xl); }
+html.term #mainc#mainc#mainc#mainc .workspace-head:has(> .analysis-nav) h1 { font-size: var(--fs-xl); }
 html.term #mainc#mainc#mainc .workspace-head .workspace-title:has(> .section-label) h1 { position: absolute; }
 @media (min-width: 840px) {
   html.term #mainc#mainc#mainc .workspace-head { gap: var(--sp-1) var(--sp-4); padding-block: 6px; justify-content: flex-start; }
@@ -103,7 +103,7 @@ html.term #mainc#mainc#mainc .workspace-head .workspace-title:has(> .section-lab
   html.term #mainc#mainc#mainc .workspace-head > :is(.workspace-actions, .timeline-link, .wire-status, #osBack, #followingRefresh):first-of-type { margin-inline-start: auto; }
 }
 @media (max-width: 839px) {
-  html.term #mainc#mainc#mainc#mainc .workspace-head :is(h1:not(#bTitle), .section-label) { font-size: var(--fs-xl); }
+  html.term #mainc#mainc#mainc#mainc .workspace-head :is(h1, .section-label) { font-size: var(--fs-xl); }
 }
 
 /* A choice between data sets is a labelled control, never another row of tabs */
@@ -193,7 +193,7 @@ html.term #mainc#mainc #feed > .saved-empty { display: grid; justify-items: star
 #cty .cd-num { font: 600 var(--fs-md)/var(--lh-snug) var(--font-data); font-variant-numeric: tabular-nums; }
 @media (min-width: 840px) { html.term #countryMatrix#countryMatrix .cd-col { text-align: end; } }
 html.term #mainc#mainc [data-view="reports"] .desk-caption { padding-inline: 0; }
-html.term #mainc#mainc [data-view="reports"] .guide-library section > h2 { font: 600 var(--fs-lg)/var(--lh-snug) var(--font-reading); margin-block-end: var(--sp-1); }
+html.term #mainc#mainc [data-view="reports"] .guide-library section > h2 { font: 600 var(--fs-md)/var(--lh-snug) var(--font-reading); margin-block-end: var(--sp-1); }
 html.term #mainc#mainc [data-view="reports"] .guide-library section > .note { margin: 0 0 var(--sp-2); padding: 0; font-size: var(--fs-sm); }
 html.term #mainc#mainc .risk-plot .note, html.term #mainc#mainc #riskPlot .note { font-size: var(--fs-sm); line-height: var(--lh-snug); }
 html.term #mainc#mainc .news-desk[data-saved-empty] :is(.wire-layout, .wire-stream, #feed) { min-block-size: 0; background: none; }

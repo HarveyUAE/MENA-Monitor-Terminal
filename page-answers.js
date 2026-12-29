@@ -146,5 +146,21 @@
       .replace(/\b\d{4}z\b/g, t => t.toUpperCase()).replace(/\b(\d{1,2} )(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/g, (_, d, m) => d + m[0].toUpperCase() + m.slice(1))
       .replace(/\b(?:oman|iran|iraq|hormuz|fujairah|kuwait|qatar|bahrain|pakistan|yemen|djibouti|saudi arabia|red sea|gulf of [a-z]+|strait of [a-z]+|(?:persian|arabian) gulf|arabian sea)\b/gi, w => w.replace(/(^| )(?!of\b)[a-z]/g, c => c.toUpperCase()));
   }
-  root.MenaAnswers = {calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits, words, day};
+  /** rows: [{exports, peg}] for the countries listed. */
+  function economies(rows) {
+    const all = list(rows), sells = all.filter(r => r.exports).length, peg = all.filter(r => r.peg).length; if (all.length < 2) return "";
+    return `${sells} of ${all.length} economies export oil or gas, and ${peg || "none"} ${peg === 1 ? "pegs its" : peg ? "peg their" : "pegs its"} currency to the dollar.`;
+  }
+  /** rows: [{name, value}], value in percent a year. */
+  function growth(rows, year) {
+    const known = list(rows).filter(r => Number.isFinite(r.value)).sort((a, b) => b.value - a.value); if (known.length < 2 || !year) return "";
+    const pct = v => (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1) + "%", low = known.at(-1), top = known[0];
+    return `${top.name} grows fastest in ${year}, at ${pct(top.value)}, and ${low.name} ${low.value < 0 ? "shrinks most" : "slowest"}, at ${pct(low.value)}, in IMF projections.`;
+  }
+  /** rows: [{place, date}] of outside research, newest first. */
+  function research(rows) {
+    const all = list(rows), top = places(all).slice(0, 2), last = Math.max(...all.map(r => Date.parse(r.date)).filter(Number.isFinite)); if (!all.length || !Number.isFinite(last)) return "";
+    return `${all.length} ${all.length === 1 ? "piece" : "pieces"} of outside research${top.length === 2 ? `, led by ${top[0][0]} with ${top[0][1]} and ${top[1][0]} with ${top[1][1]}` : ""}; the newest from ${day(last)}.`;
+  }
+  root.MenaAnswers = {economies, growth, research, calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

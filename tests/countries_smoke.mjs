@@ -13,14 +13,16 @@ try{
     await page.waitForSelector('#cty [data-goc=KW]');
     await page.locator('#countryDates li').filter({hasText:'IMF Regional Economic Outlook'}).waitFor();
     // An importer has no breakeven, and an exporter without an estimate says so. Neither is a bare dash.
-    assert.equal(await page.locator('#cty tr:has([data-goc=JO]) [data-l="Fiscal breakeven"]').textContent(),'Not applicable');
+    assert.equal(await page.locator('#cty tr:has([data-goc=JO]) [data-l="Budget breakeven"]').textContent(),'Not applicable');
     assert.equal(await page.locator('#cty td').filter({hasText:/^—$/}).count(),0);
+    assert.match(await page.locator('#countryHeading').innerText(),/^\d+ of 20 economies export oil or gas, and \d+ peg their currency to the dollar\.$/);
     await page.click('#blocs [data-b=GCC]');
     assert.equal(await page.locator('#cty tr').count(),6);
     await page.selectOption('#countrySort','risk');
     const risk=(await page.locator('#cty [data-goc]').allTextContents()).map(Number);
     assert.deepEqual(risk,[...risk].sort((a,b)=>b-a));
     await page.selectOption('#countryMode','economy');
+    assert.match(await page.locator('#countryHeading').innerText(),/grows fastest in \d{4}, at .*%, in IMF projections\.$/);
     // Comparable figures: one source, one outlook, dated in the heading and linked below the table.
     assert.match(await page.locator('#countryHead').textContent(),/Inflation\d{4}, annual\s· IMF, \w+ \d{4}/);
     assert.match(await page.locator('#cty tr:has([data-goc=KW]) [data-l="Inflation"]').textContent(),/^[+−]?\d+\.\d%$/);

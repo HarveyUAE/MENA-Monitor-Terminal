@@ -37,7 +37,7 @@ async function run(width) {
   await page.route("**/data/news.json", r => r.fulfill({ json: index }));
   await page.route("**/data/wire-archive.json", r => r.fulfill({ status: 404, body: "" }));
   await load("#wires/saved");
-  await page.getByText("No longer on the wire").waitFor();
+  await page.getByText("No longer on the wire", { exact: true }).waitFor();
   assert.equal(await cards.count(), 2);
   const kept = cards.nth(1);
   assert.equal(await kept.locator(".sc-title").innerText(), saved[0].title);
