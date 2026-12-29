@@ -1,6 +1,38 @@
 {
- "generated": "2026-12-29T16:24:42Z",
+ "generated": "2026-12-29T16:31:13Z",
  "alerts": [
+  {
+   "key": "343c253b78",
+   "eventId": "343c253b78",
+   "title": "Attacking Cuba shows US desperation to escape Iran war",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T16:12:40Z",
+   "updated": "2026-12-29T16:25:56Z",
+   "url": "https://en.mehrnews.com/news/250463/Attacking-Cuba-shows-US-desperation-to-escape-Iran-war"
+  },
   {
    "key": "ae700d009b",
    "eventId": "ae700d009b",
@@ -100,38 +132,6 @@
    "first": "2026-12-29T16:15:00Z",
    "updated": "2026-12-29T16:15:00Z",
    "url": "https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html"
-  },
-  {
-   "key": "343c253b78",
-   "eventId": "343c253b78",
-   "title": "Attacking Cuba shows US desperation to escape Iran war",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T16:12:40Z",
-   "updated": "2026-12-29T16:12:40Z",
-   "url": "https://en.mehrnews.com/news/250463/Attacking-Cuba-shows-US-desperation-to-escape-Iran-war"
   },
   {
    "key": "6c4da9dcc8",
@@ -268,40 +268,37 @@
    "url": "https://yemenonline.info/special-reports/15076"
   },
   {
-   "key": "9ef93ffb57",
-   "eventId": "9ef93ffb57",
-   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
+   "key": "b59b4d63c6",
+   "eventId": "b59b4d63c6",
+   "title": "Tanker struck by projectile in Strait of Hormuz: UKMTO",
    "theatre": "hormuz",
    "tag": "Shipping",
    "countries": [
     "GB",
-    "OM",
     "IR"
    ],
    "severity": 4,
    "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
     "official": false,
-    "confirmers": [
-     "Reuters",
-     "Kurdistan24"
-    ],
-    "outlets": 6,
-    "origins": 1,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
     "speaker": "UKMTO",
-    "independentCount": 3,
+    "independentCount": 0,
     "provenance": true,
+    "sourceScope": "Partisan or state media only",
     "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
+    "label": "Unverified claim · Partisan or state media only"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T21:39:10Z",
+   "label": "",
+   "first": "2026-12-29T13:36:28Z",
    "updated": "2026-12-29T15:47:29Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+   "url": "https://en.mehrnews.com/news/250462/Tanker-struck-by-projectile-in-Strait-of-Hormuz-UKMTO"
   },
   {
    "key": "276233b8c7",
@@ -356,7 +353,7 @@
      "The Jerusalem Post",
      "Reuters"
     ],
-    "outlets": 3,
+    "outlets": 4,
     "origins": 1,
     "independentCount": 2,
     "provenance": true,
@@ -736,38 +733,6 @@
    "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   },
   {
-   "key": "da0631339e",
-   "eventId": "da0631339e",
-   "title": "Saudi Stocks Close Flat on Tuesday",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T14:28:01Z",
-   "updated": "2026-12-29T14:28:01Z",
-   "url": "https://english.aawsat.com/node/5358137"
-  },
-  {
    "key": "4799921770",
    "eventId": "4799921770",
    "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
@@ -799,6 +764,40 @@
    "first": "2026-12-29T05:43:22Z",
    "updated": "2026-12-29T13:55:00Z",
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+  },
+  {
+   "key": "7b23e483ac",
+   "eventId": "7e8950c8c0",
+   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T22:59:48Z",
+   "updated": "2026-12-29T13:53:54Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha"
   },
   {
    "key": "2f98719b95",
@@ -833,6 +832,38 @@
    "first": "2026-12-29T08:13:04Z",
    "updated": "2026-12-29T13:47:18Z",
    "url": "https://english.aawsat.com/node/5358057"
+  },
+  {
+   "key": "2f33cf9e14",
+   "eventId": "2f33cf9e14",
+   "title": "At least 28 people killed by strike in Yemen - Region - World",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T13:47:01Z",
+   "updated": "2026-12-29T13:47:01Z",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqV1I3VU9oYm80SzYxMGRRaHpNeUsxZzBNcU96SmtmT0t2MlZlc3dUZmRQaG9JOEgzdWs3cjMwck5GMG5wLWxTQlgtTHlreFZBSGpoREhHbFc?oc=5"
   },
   {
    "key": "d1c73f07ac",
@@ -970,42 +1001,6 @@
    "first": "2026-12-29T04:28:28Z",
    "updated": "2026-12-29T12:54:34Z",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5"
-  },
-  {
-   "key": "2597259f18",
-   "eventId": "2597259f18",
-   "title": "Ghalibaf says Hezbollah has 'legitimate right' to retaliate for assassination of its military chief",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "LB",
-    "IL",
-    "IR"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "L'Orient Today",
-     "Naharnet"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Ghalibaf",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Ghalibaf, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T08:56:53Z",
-   "updated": "2026-12-29T12:11:20Z",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
   }
  ]
 }
