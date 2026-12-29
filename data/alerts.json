@@ -1,6 +1,107 @@
 {
- "generated": "2026-12-29T22:46:00Z",
+ "generated": "2026-12-29T23:01:06Z",
  "alerts": [
+  {
+   "key": "9e62156c28",
+   "eventId": "9e62156c28",
+   "title": "Houthi-run organization calls for evacuation of all Saudi ports on Red Sea",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "OilPrice"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T20:13:22Z",
+   "updated": "2026-12-29T22:51:38Z",
+   "url": "https://www.jpost.com/middle-east/article-919755"
+  },
+  {
+   "key": "9ef93ffb57",
+   "eventId": "9ef93ffb57",
+   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "OM",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Kurdistan24"
+    ],
+    "outlets": 6,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-27T21:39:10Z",
+   "updated": "2026-12-29T22:47:23Z",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
+  },
+  {
+   "key": "1939860277",
+   "eventId": "1939860277",
+   "title": "Houthi attacks kill 2 civilians, injure 7 in southwestern Yemen",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T22:45:50Z",
+   "updated": "2026-12-29T22:45:50Z",
+   "url": "https://www.aa.com.tr/en/middle-east/houthi-attacks-kill-2-civilians-injure-7-in-southwestern-yemen/4175146"
+  },
   {
    "key": "2fad79c52e",
    "eventId": "2fad79c52e",
@@ -38,76 +139,6 @@
    "url": "https://www.al-monitor.com/originals/2026/12/exclusive-trump-was-briefed-israeli-intelligence-asserting-cuba-drone-threat"
   },
   {
-   "key": "9e62156c28",
-   "eventId": "9e62156c28",
-   "title": "Houthi-run organization calls for evacuation of all Saudi ports on Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "OilPrice"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T20:13:22Z",
-   "updated": "2026-12-29T22:42:46Z",
-   "url": "https://www.jpost.com/middle-east/article-919755"
-  },
-  {
-   "key": "9ef93ffb57",
-   "eventId": "9ef93ffb57",
-   "title": "Tanker struck by unknown projectile off Oman's Khasab, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "OM",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Kurdistan24"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to UKMTO, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-27T21:39:10Z",
-   "updated": "2026-12-29T22:38:39Z",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPek92Mkx0aHluQzlVbGlLdEpDQ19OUndzdWdwU1J2dFBPU190am1BT0FMaDFHaFo5YnNQaWcwbEtvcEhqOW9EWWZsM0d6UEJDV3pmbkM2R1NaNkluaElRaHprV0Y2SHR5dFZZMXdyWjh4VThWRUtUa29fa2xuVVBibVZJbXR0LWo1aU54Mlk5Ty13aWxiVGdDb08yNDFVbkxvaE5vbVVwYk9CQUh5Mno0cDQ4ay1FNHRF?oc=5"
-  },
-  {
    "key": "9dfc355472",
    "eventId": "9dfc355472",
    "title": "Gaza death toll passes 75,000, Health Ministry says",
@@ -141,36 +172,6 @@
    "first": "2026-12-29T11:25:11Z",
    "updated": "2026-12-29T22:31:22Z",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
-  },
-  {
-   "key": "f6e8ac67f6",
-   "eventId": "b59b4d63c6",
-   "title": "Tanker reportedly hit in Strait of Hormuz, no casualties",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Ynetnews"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T22:27:52Z",
-   "updated": "2026-12-29T22:27:52Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5iMHBySk5teUVsYUxqT043MmlRQTBKZU5SaVdQbUp3dmhVRmtlQURRbVJtWEQ2eDNQZXBRd1ZoZ3otbHBMSVMxQWNfRDNjR1ZEb3cxcA?oc=5"
   },
   {
    "key": "d1c73f07ac",
@@ -372,41 +373,6 @@
    "url": "https://www.theguardian.com/world/2026/dec/29/death-toll-rising-gaza-despite-change-israel-change-of-government"
   },
   {
-   "key": "cc03f6a4a4",
-   "eventId": "cc03f6a4a4",
-   "title": "IDF: Troops in northern Gaza killed Palestinian who crossed Yellow Line, posed 'immediate threat'",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "IL",
-    "PS"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Times of Israel",
-     "Ynetnews"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "IDF",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to IDF, not independently confirmed"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T20:57:27Z",
-   "updated": "2026-12-29T21:10:34Z",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPZEk5YjRibXl1Z19nSm1HZlpMY210VUtPZ0VLRWNYZko2bjA1dkZnaU5NRnMwbXotYU14WC02T1JwYzdMd1B5dzZ1SzE1U3dRcm5WZExHR2FySTNWcklCcEsxc21aT2UxbGNiSG1JejR1UE90cHZDVHNjOW1ueHZKc3lCNk43a04ybEp6eFQtR3ZlMTZOLWdkcUU2N2lPUWh6VElMUXhXMGdBd01QM240dDdsMkM0bXZmOFdTbnB3UnpqaUxlSEFpd1JqdEt0RE41dEVMc1d3?oc=5"
-  },
-  {
    "key": "7b6725c3e5",
    "eventId": "7b6725c3e5",
    "title": "Rawan Was Just 10… The Story of a Little Girl Reminding the World of the Tragedy of 22,000 Palestinian Children Killed",
@@ -476,7 +442,7 @@
    "eventId": "a4b4c48e77",
    "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
    "theatre": "hormuz",
-   "tag": "Conflict",
+   "tag": "Shipping",
    "countries": [
     "IN",
     "AE"
@@ -484,24 +450,24 @@
    "severity": 4,
    "evidence": {
     "status": "confirmed",
-    "newsrooms": 7,
+    "newsrooms": 6,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "Gulf News",
      "The National"
     ],
-    "outlets": 7,
+    "outlets": 6,
     "origins": 0,
-    "independentCount": 7,
+    "independentCount": 6,
     "provenance": true,
     "reactions": 1,
     "contestChecked": true,
-    "label": "Corroborated by 7 newsrooms"
+    "label": "Corroborated by 6 newsrooms"
    },
    "phase": "sustained",
    "reason": "severity",
-   "label": "GCC security",
+   "label": "Shipping and energy",
    "first": "2026-12-29T07:48:47Z",
    "updated": "2026-12-29T20:23:25Z",
    "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
@@ -1004,6 +970,41 @@
    "first": "2026-12-29T12:35:32Z",
    "updated": "2026-12-29T12:35:32Z",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
+  },
+  {
+   "key": "1700858361",
+   "eventId": "8db3b98d91",
+   "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "QA",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Doha News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "Nakilat",
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Nakilat, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T05:27:52Z",
+   "updated": "2026-12-29T11:34:59Z",
+   "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
   }
  ]
 }
