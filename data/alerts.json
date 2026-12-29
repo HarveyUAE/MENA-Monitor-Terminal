@@ -1,6 +1,203 @@
 {
- "generated": "2026-12-29T07:16:11Z",
+ "generated": "2026-12-29T07:31:08Z",
  "alerts": [
+  {
+   "key": "00203270de",
+   "eventId": "00203270de",
+   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "QA"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 4 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T05:43:22Z",
+   "updated": "2026-12-29T07:30:00Z",
+   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+  },
+  {
+   "key": "42d4fb58b7",
+   "eventId": "42d4fb58b7",
+   "title": "Iran: 3 oil tankers attacked in Strait of Hormuz",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "IR",
+    "OM"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ynetnews"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T05:06:41Z",
+   "updated": "2026-12-29T07:29:48Z",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9nZWtvSTAtMmhqa1Y3NGl6eEl3b0pHbFZvcEJjZVZITWpkNkZUNmhZcnJLMGhQM3B5OHZCX3hkbHQxc2tMUVZSUFJkeGM5dUVLTVk3Yg?oc=5"
+  },
+  {
+   "key": "9ac803404b",
+   "eventId": "9ac803404b",
+   "title": "Israeli army kills 10-year-old Palestinian girl, blows up buildings in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T07:27:00Z",
+   "updated": "2026-12-29T07:27:00Z",
+   "url": "https://www.aa.com.tr/en/middle-east/israeli-army-kills-10-year-old-palestinian-girl-blows-up-buildings-in-gaza/4174210"
+  },
+  {
+   "key": "e701356bae",
+   "eventId": "e701356bae",
+   "title": "Turkish benchmark stock index up at Tuesday’s open",
+   "theatre": "turkey",
+   "tag": "Markets",
+   "countries": [
+    "TR"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T07:19:42Z",
+   "updated": "2026-12-29T07:19:42Z",
+   "url": "https://www.aa.com.tr/en/turkiye/turkish-benchmark-stock-index-up-at-tuesday-s-open/4174202"
+  },
+  {
+   "key": "016371f994",
+   "eventId": "016371f994",
+   "title": "Science minister describes US-Israeli confrontation with Iran as war against technology",
+   "theatre": "iran",
+   "tag": "Politics",
+   "countries": [
+    "IL",
+    "IR",
+    "US"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T07:17:16Z",
+   "updated": "2026-12-29T07:17:16Z",
+   "url": "https://en.irna.ir/news/86362274/Science-minister-describes-US-Israeli-confrontation-with-Iran"
+  },
+  {
+   "key": "f4a390a3fe",
+   "eventId": "3bec4cdc97",
+   "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "gCaptain"
+    ],
+    "outlets": 7,
+    "origins": 1,
+    "speaker": "Iran",
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Iran, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Sanctions",
+   "first": "2026-12-28T10:26:49Z",
+   "updated": "2026-12-29T07:13:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5"
+  },
   {
    "key": "d1907f3e25",
    "eventId": "d1907f3e25",
@@ -162,39 +359,6 @@
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVVNXTFg1Y2FKU3RhSTNMX3dSZkswVHBjd0EzWnEwNENON2pVXzE5NEI0V3dDVE51YWNyU1FBSF9PcGpRekNQVmE1RlZGTjB2X3FtQ3o2RElkMVhlSE93OEpLQXFwTFJmMm1QM2dzZHE0V0NZNktNTk1uQlFLR2FFbHhBbWlmbzc1azhnekNRX01vTG56TS1ZbVhxblI4ZFdqUFVCRzNvZElVUDBseE5RX1NyVVcyQXlBZHBPMXNEWWpsTFY0REE?oc=5"
   },
   {
-   "key": "00203270de",
-   "eventId": "00203270de",
-   "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "Arab News"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T05:43:22Z",
-   "updated": "2026-12-29T06:37:58Z",
-   "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
-  },
-  {
    "key": "1d586ad4e2",
    "eventId": "1d586ad4e2",
    "title": "U.S. Destroys Another Iranian Mine-Laying Drone Days After Trump Administration Dismisses Hormuz Mine Threat",
@@ -214,7 +378,7 @@
      "gCaptain",
      "Khaleej Times"
     ],
-    "outlets": 6,
+    "outlets": 5,
     "origins": 0,
     "independentCount": 5,
     "provenance": true,
@@ -392,175 +556,6 @@
    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZUNPS19YeDJlOWRPWXA1TmZjcE1LVzBNd25xTi1HSG90blB0U0xtMzQ2OTIzMzQzYk5oeEJoSWttUFNZSmFCTTg5OHVRWEVDQjZJSG1tNXBTQ1Bqd2I4UFZZUUwtVUpqODBzVHBxMGQxY2wwVEVnQzVhcGtHZUF5OXVXVlR2eFBxTUhScjY2ZE92X0ZGV1VvV0s5aXZYWVFUYmp0MWZVWmNYOXNMY0trd1h1bnhadHpOY2g1YXA5S3BrRG50TVl6eFAzVVlZYW9Cc01INg?oc=5"
   },
   {
-   "key": "ddaac324f1",
-   "eventId": "ddaac324f1",
-   "title": "Iran: 3 oil tankers attacked in Strait of Hormuz",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "OM",
-    "QA"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Kurdistan24",
-     "Ynetnews"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Reported by 2 newsrooms · unconfirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T04:43:54Z",
-   "updated": "2026-12-29T05:42:36Z",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9nZWtvSTAtMmhqa1Y3NGl6eEl3b0pHbFZvcEJjZVZITWpkNkZUNmhZcnJLMGhQM3B5OHZCX3hkbHQxc2tMUVZSUFJkeGM5dUVLTVk3Yg?oc=5"
-  },
-  {
-   "key": "aaeb5e0ebb",
-   "eventId": "aaeb5e0ebb",
-   "title": "McDonald’s Oman contributes OMR 31.4 million to GDP and supports 2,130 jobs",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "OM"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Times of Oman"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T05:26:00Z",
-   "updated": "2026-12-29T05:26:00Z",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNS3ZnMWtxcks0ODNVc3JNYlQxS2Z2c3B0S3dDMUx2NGdOWjFWY2JTY1JxRU9DMnFFV0QzU1p6bkNlMjVKQ0t2Nm1qWHlRWWgwV1BiUGJfQkRYR0xtejd0OVlNaHdHd3ZfY1dVVFpRcnc0a0habVBiaC1LWERFZExUekRVbXhWNUVqSkZTeC1MWlRIb2QydEUtcEs2RVM3dThuOU5QX1kzb3VGNDZKaEZZQw?oc=5"
-  },
-  {
-   "key": "821fb3ebd7",
-   "eventId": "821fb3ebd7",
-   "title": "Saudi Prince Alwaleed’s Firm Sells $2 Billion of Global Stocks",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T05:24:21Z",
-   "updated": "2026-12-29T05:24:21Z",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-29/saudi-prince-alwaleed-s-firm-sells-2-billion-of-global-stocks"
-  },
-  {
-   "key": "99f9604411",
-   "eventId": "99f9604411",
-   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "OM",
-    "GB",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Gulf News",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T13:00:10Z",
-   "updated": "2026-12-29T05:06:41Z",
-   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
-  },
-  {
-   "key": "f4a390a3fe",
-   "eventId": "3bec4cdc97",
-   "title": "Iran rejects Vance, Bessent proposal, says no talks with US unless sanctions, naval blockade ended",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "gCaptain"
-    ],
-    "outlets": 6,
-    "origins": 1,
-    "speaker": "Baghaei",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Baghaei, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Sanctions",
-   "first": "2026-12-28T10:26:49Z",
-   "updated": "2026-12-29T04:46:29Z",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
-  },
-  {
    "key": "cea8999b55",
    "eventId": "cffd0ba2a1",
    "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
@@ -630,38 +625,6 @@
    "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947"
   },
   {
-   "key": "1dbcab8d0b",
-   "eventId": "c5c0851888",
-   "title": "11 Civilians Killed, Over 20 Injured in Deadly Strike on Market in Yemen’s Taiz",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Yemen Online"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T12:38:03Z",
-   "updated": "2026-12-29T02:22:17Z",
-   "url": "https://yemenonline.info/special-reports/15054"
-  },
-  {
    "key": "7b23e483ac",
    "eventId": "7e8950c8c0",
    "title": "Houthi-run Saba claims at least 15 killed in Saudi strike on Yemen's Mocha",
@@ -695,6 +658,41 @@
    "first": "2026-12-28T22:59:48Z",
    "updated": "2026-12-29T02:18:37Z",
    "url": "https://www.jpost.com/middle-east/article-919634"
+  },
+  {
+   "key": "99f9604411",
+   "eventId": "99f9604411",
+   "title": "Two tankers struck off Oman in single day as Hormuz tensions escalate",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "OM",
+    "GB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "Reuters"
+    ],
+    "outlets": 5,
+    "origins": 1,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-28T13:00:10Z",
+   "updated": "2026-12-28T22:39:35Z",
+   "url": "https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892"
   },
   {
    "key": "9ef93ffb57",
