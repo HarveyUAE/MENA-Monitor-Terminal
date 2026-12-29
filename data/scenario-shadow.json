@@ -2,11 +2,11 @@
  "version": 1,
  "method": 1,
  "mode": "shadow",
- "generatedAt": "2026-12-28T15:17:45Z",
+ "generatedAt": "2026-12-29T09:17:11Z",
  "model": "openai/gpt-6.2-sol",
  "summary": {
-  "agree": 2,
-  "differ": 0,
+  "agree": 1,
+  "differ": 1,
   "unreviewed": 0
  },
  "sets": {
@@ -27,142 +27,118 @@
     "settle": 7
    },
    "proposed": {
-    "base": 58,
-    "esc": 38,
+    "base": 56,
+    "esc": 40,
     "settle": 4
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 58,
-     "note": "UKMTO reported another tanker hit in Hormuz, and Gulf News reported a warning of further attacks. Continued shipping disruption and Iran's conditions for talks favor a stalemate over a deal.",
+     "prob": 56,
+     "note": "Doha News reports that Nakilat’s Bu Samra was hit in Hormuz on 28 Dec, but ships are still passing. The tracker hormuz.data-tracking.net estimates 205 crossings in the week to 28 Dec, including small craft; the count may rise.",
      "refs": [
       {
-       "title": "UKMTO #274 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents?incident=cfaff492-8a7e-4559-8617-21ec7ee783bf",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-28T07:04:43Z",
-       "grade": "A1",
-       "origin": "UKMTO",
-       "label": "official"
-      },
-      {
-       "title": "251 maritime incidents: JMIC warns of more attacks on tankers in Strait of Hormuz",
-       "url": "https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-27T23:00:43Z",
+       "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
+       "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
+       "publisher": "Doha News",
+       "publishedAt": "2026-12-29T08:45:55Z",
        "grade": "B3",
-       "origin": "Gulf News",
+       "origin": "Doha News",
        "label": "regional"
       },
       {
-       "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-28T11:22:35Z",
-       "grade": "B3",
-       "origin": "Reuters",
-       "label": "aggregator"
+       "title": "Hormuz crossings: hormuz.data-tracking.net, a tracker that also counts ships whose signal disappeared on the way, found 205 crossings in the week to 28 Dec. It includes small vessels such as tugs and yachts, so it is not comparable with the PortWatch count, and recent days can still rise",
+       "url": "https://hormuz.data-tracking.net/",
+       "publisher": "hormuz.data-tracking.net",
+       "publishedAt": "2026-12-28T23:59:59+00:00",
+       "grade": "",
+       "origin": "hormuz.data-tracking.net",
+       "label": "estimate"
       }
      ]
     },
     "esc": {
-     "prob": 38,
-     "note": "UKMTO did not identify who struck the tanker. Reports of Houthi activity targeting Saudi Arabia do not establish an Iranian strike, and none of the reports shows a qualifying US campaign.",
+     "prob": 40,
+     "note": "Gulf News reports a fatal ship attack in Hormuz on 28 Dec. By 29 Dec the US said it had destroyed an Iranian drone suspected of laying mines there, Khaleej Times reported. Neither incident meets the escalation threshold.",
      "refs": [
       {
-       "title": "UKMTO #274 · Attack · Strait of Hormuz",
-       "url": "https://www.ukmto.org/recent-incidents?incident=cfaff492-8a7e-4559-8617-21ec7ee783bf",
-       "publisher": "UKMTO",
-       "publishedAt": "2026-12-28T07:04:43Z",
-       "grade": "A1",
-       "origin": "UKMTO",
-       "label": "official"
-      },
-      {
-       "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
-       "url": "https://english.aawsat.com/node/5357592",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-28T05:52:38Z",
+       "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+       "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-29T08:00:13Z",
        "grade": "B3",
-       "origin": "Asharq Al-Awsat",
+       "origin": "Gulf News",
        "label": "regional"
       },
       {
-       "title": "Saudi Arabia intercepts Houthi drones after Jeddah power station attack",
-       "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-intercepts-houthi-drones-after-jeddah-power-station-attack-1.500797764",
-       "publisher": "Gulf News",
-       "publishedAt": "2026-12-28T01:59:57Z",
+       "title": "US says it destroyed Iranian drone suspected of laying mines in Strait of Hormuz",
+       "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-29-2026",
+       "publisher": "Khaleej Times",
+       "publishedAt": "2026-12-29T03:24:03Z",
        "grade": "B3",
-       "origin": "Gulf News",
+       "origin": "Khaleej Times",
        "label": "regional"
       }
      ]
     },
     "settle": {
      "prob": 4,
-     "note": "Asharq Al-Awsat reported that Iran received a US message, but Reuters reported that Iran set conditions for talks, and The Guardian reported that Tehran dismissed the proposal. No signed framework was reported.",
+     "note": "Reuters reported that on 28 Dec Iran’s Foreign Ministry ruled out talks unless sanctions were lifted and the US naval blockade ended. No signed framework was reported.",
      "refs": [
       {
-       "title": "Iran Says Received 'Message' from US on Direct Talks",
-       "url": "https://english.aawsat.com/node/5357645",
-       "publisher": "Asharq Al-Awsat",
-       "publishedAt": "2026-12-28T09:15:42Z",
-       "grade": "B3",
-       "origin": "Asharq Al-Awsat",
-       "label": "regional"
-      },
-      {
        "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-       "publisher": "Reuters (via Google News)",
-       "publishedAt": "2026-12-28T11:22:35Z",
+       "url": "https://www.al-monitor.com/originals/2026/12/iran-says-no-talks-us-unless-sanctions-lifted-naval-blockade-ended",
+       "publisher": "Al-Monitor",
+       "publishedAt": "2026-12-29T04:46:29Z",
        "grade": "B3",
        "origin": "Reuters",
-       "label": "aggregator"
-      },
-      {
-       "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
-       "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
-       "publisher": "The Guardian",
-       "publishedAt": "2026-12-28T12:06:48Z",
-       "grade": "B3",
-       "origin": "The Guardian",
-       "label": "global"
+       "label": "regional"
       }
      ]
     }
    },
-   "signposts": [],
+   "signposts": [
+    {
+     "case": "esc",
+     "n": 1,
+     "text": "Casualties on commercial vessels: MT AL TARF hit off Shinas on 24 December left two Indian crew missing and three injured (Gulf News).",
+     "published": "seen",
+     "direction": "supports",
+     "priorDirection": "unclear",
+     "proposed": "seen",
+     "refs": [
+      {
+       "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+       "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-29T08:00:13Z",
+       "grade": "B3",
+       "origin": "Gulf News",
+       "label": "regional"
+      }
+     ]
+    }
+   ],
    "state": {
-    "text": "On 28 December, Reuters reported that Iran ruled out talks unless sanctions are lifted and the naval blockade ends, while UKMTO issued a late report of an outbound tanker hit in Hormuz. IMF PortWatch estimated that transits in the week to 20 December were 4% of its 2025 average, counting only ships broadcasting their positions.",
+    "text": "Gulf News reported that a seafarer died after the 28 December attack on the MV Ocean Freedom in the Strait of Hormuz. Reuters reported that on 28 December Iran’s Foreign Ministry ruled out talks with the US unless sanctions were lifted and the US naval blockade ended.",
     "refs": [
      {
+      "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+      "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230",
+      "publisher": "Gulf News",
+      "publishedAt": "2026-12-29T08:00:13Z",
+      "grade": "B3",
+      "origin": "Gulf News",
+      "label": "regional"
+     },
+     {
       "title": "Iran says no talks with US unless sanctions lifted, naval blockade ended",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQV2NoR0FWcDU3VlM0RDZZTllLRmNYWHJpTnhzWTdOMXF0VlVhWS1IU2JXYXlFUm1kNU0zSnd5aTZ6VlFfTk9WUHBBZkdIeU05OE9GNFdncnY0ME1XTFVaVlRsWlFrYnlQYnZsbkVjMGZmdXFnUnhnWnlybmcwZmFKNjBJUmlXQWRoWE5uSVQ2WTIwOWpZV0h5T0tBTnd4QnBPUFQ5LVhKUmdRN1FXRmUzLTNobUJrc3FmcUROY1VDVkpjODQ?oc=5",
-      "publisher": "Reuters (via Google News)",
-      "publishedAt": "2026-12-28T11:22:35Z",
+      "url": "https://www.al-monitor.com/originals/2026/12/iran-says-no-talks-us-unless-sanctions-lifted-naval-blockade-ended",
+      "publisher": "Al-Monitor",
+      "publishedAt": "2026-12-29T04:46:29Z",
       "grade": "B3",
       "origin": "Reuters",
-      "label": "aggregator"
-     },
-     {
-      "title": "UKMTO #274 · Attack · Strait of Hormuz",
-      "url": "https://www.ukmto.org/recent-incidents?incident=cfaff492-8a7e-4559-8617-21ec7ee783bf",
-      "publisher": "UKMTO",
-      "publishedAt": "2026-12-28T07:04:43Z",
-      "grade": "A1",
-      "origin": "UKMTO",
-      "label": "official"
-     },
-     {
-      "title": "Strait of Hormuz: 26 vessel transits in the week to 20 Dec, against 26 the week before and an average of 599 a week in 2025. That is 4% of 2025 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
-      "url": "https://portwatch.imf.org/",
-      "publisher": "IMF PortWatch",
-      "publishedAt": "2026-12-20T23:59:59+00:00",
-      "grade": "",
-      "origin": "IMF PortWatch",
-      "label": "estimate"
+      "label": "regional"
      }
     ]
    },
@@ -204,25 +180,16 @@
     "settle": 2
    },
    "proposed": {
-    "base": 57,
-    "esc": 41,
+    "base": 59,
+    "esc": 39,
     "settle": 2
    },
    "reasons": [],
    "cases": {
     "base": {
-     "prob": 57,
-     "note": "Maritime Executive reported more Saudi strikes on tankers at Yemen’s Ras Isa port by 27 Dec. Those strikes and the drone interceptions reported by Asharq Al-Awsat favor continued fighting short of an export crisis.",
+     "prob": 59,
+     "note": "Assuming the Iran stalemate, Asharq Al-Awsat's report of fresh drone interceptions and Gulf News's report of a Jeddah power station attack favor continued fighting over an export crisis.",
      "refs": [
-      {
-       "title": "Saudi Forces Hit Four More Tankers at Ras Isa",
-       "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa",
-       "publisher": "Maritime Executive",
-       "publishedAt": "2026-12-27T20:35:00Z",
-       "grade": "B3",
-       "origin": "Maritime Executive",
-       "label": "business"
-      },
       {
        "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
        "url": "https://english.aawsat.com/node/5357592",
@@ -231,12 +198,21 @@
        "grade": "B3",
        "origin": "Asharq Al-Awsat",
        "label": "regional"
+      },
+      {
+       "title": "Saudi Arabia intercepts Houthi drones after Jeddah power station attack",
+       "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-intercepts-houthi-drones-after-jeddah-power-station-attack-1.500797764",
+       "publisher": "Gulf News",
+       "publishedAt": "2026-12-28T01:59:57Z",
+       "grade": "B3",
+       "origin": "Gulf News",
+       "label": "regional"
       }
      ]
     },
     "esc": {
-     "prob": 41,
-     "note": "Gulf News reported an attack on a Jeddah power station by 28 Dec, but did not report an export halt. The Bab el-Mandeb trackers give weekly estimates, not a daily count of commercial transits.",
+     "prob": 39,
+     "note": "Gulf News reported a Jeddah power station attack, not an export halt. hormuz.data-tracking.net estimated 303 Bab el-Mandeb crossings in the week to 28 Dec, including ships whose signals disappeared, with no daily breakdown.",
      "refs": [
       {
        "title": "Saudi Arabia intercepts Houthi drones after Jeddah power station attack",
@@ -248,19 +224,10 @@
        "label": "regional"
       },
       {
-       "title": "Bab el-Mandeb Strait: 200 vessel transits in the week to 20 Dec, against 184 the week before and an average of 518 a week in 2023. That is 39% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
-       "url": "https://portwatch.imf.org/",
-       "publisher": "IMF PortWatch",
-       "publishedAt": "2026-12-20T23:59:59+00:00",
-       "grade": "",
-       "origin": "IMF PortWatch",
-       "label": "estimate"
-      },
-      {
-       "title": "Bab el-Mandeb, by a second tracker: 328 crossings in the week to 27 Dec",
+       "title": "Bab el-Mandeb, by a second tracker: 303 crossings in the week to 28 Dec",
        "url": "https://hormuz.data-tracking.net/",
        "publisher": "hormuz.data-tracking.net",
-       "publishedAt": "2026-12-27T23:59:59+00:00",
+       "publishedAt": "2026-12-28T23:59:59+00:00",
        "grade": "",
        "origin": "hormuz.data-tracking.net",
        "label": "estimate"
@@ -269,7 +236,38 @@
     },
     "settle": {
      "prob": 2,
-     "note": "Asharq Al-Awsat’s 28 Dec report of drone interceptions over Saudi Arabia points to continued hostilities. None of the reports records a public truce announcement.",
+     "note": "No change. Asharq Al-Awsat reported fresh drone interceptions, and The Jerusalem Post reported Saba's claim of a Saudi strike in Mocha. Neither report points to an announced truce.",
+     "refs": [
+      {
+       "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
+       "url": "https://english.aawsat.com/node/5357592",
+       "publisher": "Asharq Al-Awsat",
+       "publishedAt": "2026-12-28T05:52:38Z",
+       "grade": "B3",
+       "origin": "Asharq Al-Awsat",
+       "label": "regional"
+      },
+      {
+       "title": "Houthi-run Saba claims at least 15 killed in Saudi strike on Yemen's Mocha",
+       "url": "https://www.jpost.com/middle-east/article-919634",
+       "publisher": "The Jerusalem Post",
+       "publishedAt": "2026-12-28T22:59:48Z",
+       "grade": "B3",
+       "origin": "The Jerusalem Post",
+       "label": "regional"
+      }
+     ]
+    }
+   },
+   "signposts": [
+    {
+     "case": "base",
+     "n": 2,
+     "text": "23 Dec: Coalition intercepts a cruise missile and UAV aimed toward western Saudi Arabia (Asharq Al-Awsat).",
+     "published": "seen",
+     "direction": "supports",
+     "priorDirection": "unclear",
+     "proposed": "seen",
      "refs": [
       {
        "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
@@ -282,10 +280,9 @@
       }
      ]
     }
-   },
-   "signposts": [],
+   ],
    "state": {
-    "text": "On 28 Dec, Asharq Al-Awsat reported that the coalition intercepted Houthi drones headed toward western Saudi Arabia and the Riyadh region. IMF PortWatch estimated 200 Bab el-Mandeb transits in the week to 20 Dec, 39% of its 2023 average, counting only ships broadcasting their positions.",
+    "text": "By 28 Dec, Asharq Al-Awsat reported that the coalition had intercepted Houthi drones headed toward western Saudi Arabia and the Riyadh region. Separately, The Jerusalem Post reported that by 28 Dec Houthi-run Saba had blamed a Saudi strike for at least 15 deaths in Mocha, Yemen; the Saudi government media office did not immediately respond.",
     "refs": [
      {
       "title": "Coalition Destroys Houthi Drones Launched toward Western Saudi Arabia, Riyadh Region",
@@ -297,13 +294,13 @@
       "label": "regional"
      },
      {
-      "title": "Bab el-Mandeb Strait: 200 vessel transits in the week to 20 Dec, against 184 the week before and an average of 518 a week in 2023. That is 39% of 2023 average for ships broadcasting their position; PortWatch misses ships with transponders off, so real traffic may be higher",
-      "url": "https://portwatch.imf.org/",
-      "publisher": "IMF PortWatch",
-      "publishedAt": "2026-12-20T23:59:59+00:00",
-      "grade": "",
-      "origin": "IMF PortWatch",
-      "label": "estimate"
+      "title": "Houthi-run Saba claims at least 15 killed in Saudi strike on Yemen's Mocha",
+      "url": "https://www.jpost.com/middle-east/article-919634",
+      "publisher": "The Jerusalem Post",
+      "publishedAt": "2026-12-28T22:59:48Z",
+      "grade": "B3",
+      "origin": "The Jerusalem Post",
+      "label": "regional"
      }
     ]
    },
