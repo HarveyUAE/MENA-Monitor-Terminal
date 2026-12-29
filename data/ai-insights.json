@@ -1,86 +1,81 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T16:31:36Z",
- "expiresAt": "2026-12-29T19:31:36Z",
+ "generatedAt": "2026-12-29T18:30:44Z",
+ "expiresAt": "2026-12-29T21:30:44Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Iran diplomacy and Iraq militia pressure keep regional de-escalation in focus",
+   "headline": "Gaza toll and Iran-Iraq contacts keep regional diplomacy in focus",
    "what": {
-    "text": "On 29 Dec, Kurdistan24 reported Trump blamed US political divisions for stalling an Iran deal.",
+    "text": "On Dec 29, The Washington Post said Gaza’s Health Ministry put deaths above 75,000; Mehr reported Iran and Iraq’s foreign ministers held a second call this week.",
     "refs": [
-     3
-    ]
-   },
-   "why": {
-    "text": "If talks remain stalled while Iran boosts arms and cash to an Iraqi militia facing government pressure, as Reuters reports, regional de-escalation could become harder.",
-    "refs": [
-     2,
-     3
-    ]
-   },
-   "watch": {
-    "text": "A further public US-Iran negotiating statement, alongside any Iraqi government response to pressure on the militia, would test this; Reuters reports the pressure and Kurdistan24 reports Trump's claim.",
-    "refs": [
-     2,
-     3
-    ]
-   }
-  },
-  "markets": {
-   "headline": "Hormuz shipping risk puts energy prices in focus",
-   "what": {
-    "text": "The Peninsula reports oil prices rose after Hormuz shipping attacks; OilPrice says tensions kept Brent above $90 into year-end.",
-    "refs": [
-     4,
+     1,
      0
     ]
    },
    "why": {
-    "text": "If further attacks increase shipping risk, energy prices could remain exposed to concerns about trade through the Strait.",
+    "text": "If Gaza’s toll continues to rise while Iran-Iraq ministerial contact persists, pressure for regional de-escalation could grow; the reports do not link the developments.",
     "refs": [
      1,
      0
     ]
    },
    "watch": {
-    "text": "Further UKMTO notices of tanker incidents in the Strait would test whether shipping risk persists.",
+    "text": "Watch for a further Iran-Iraq foreign-ministry readout and a new Gaza Health Ministry toll statement; neither is reported as scheduled.",
     "refs": [
+     0,
      1
+    ]
+   }
+  },
+  "markets": {
+   "headline": "Hormuz tanker claim puts shipping risk in focus",
+   "what": {
+    "text": "On Dec 29, Anadolu reported Iran’s claim of a tanker fire after a mine strike in the Strait of Hormuz; Energy Intelligence reported Syria had restarted Russian oil imports.",
+    "refs": [
+     2,
+     3
+    ]
+   },
+   "why": {
+    "text": "If the reported Hormuz incident leads carriers to exercise caution, shipping disruption could affect energy flows; the report does not establish a wider interruption.",
+    "refs": [
+     2
+    ]
+   },
+   "watch": {
+    "text": "Watch for a further Hormuz shipping notice or clarification of Iran’s account, and follow-up reporting on Syria’s Russian oil imports; neither is reported as scheduled.",
+    "refs": [
+     2,
+     3
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html",
-   "title": "Hormuz Tensions Keep Brent Above $90 Into Year-End",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-29T16:15:00Z"
-  },
-  {
-   "url": "https://en.mehrnews.com/news/250462/Tanker-struck-by-projectile-in-Strait-of-Hormuz-UKMTO",
-   "title": "Tanker struck by projectile in Strait of Hormuz: UKMTO",
+   "url": "https://en.mehrnews.com/news/250465/Iran-Iraq-FMs-hold-second-call-this-week",
+   "title": "Iran, Iraq FMs hold second call this week",
    "publisher": "Mehr News",
-   "publishedAt": "2026-12-29T15:47:29Z"
+   "publishedAt": "2026-12-29T18:03:00Z"
   },
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-iran-boosts-arms-and-cash-iraqi-militia-ally-facing-government-pressure",
-   "title": "Exclusive-Iran boosts arms and cash to Iraqi militia ally facing government pressure",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-29T15:46:31Z"
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5",
+   "title": "Gaza death toll passes 75,000, Health Ministry says",
+   "publisher": "The Washington Post (via Google News)",
+   "publishedAt": "2026-12-29T18:01:22Z"
   },
   {
-   "url": "https://www.kurdistan24.net/en/story/963727/trump-blames-us-political-divisions-for-stalling-iran-deal",
-   "title": "Trump Blames US Political Divisions For Stalling Iran Deal",
-   "publisher": "Kurdistan24",
-   "publishedAt": "2026-12-29T15:45:51Z"
+   "url": "https://www.aa.com.tr/en/middle-east/-non-compliant-tanker-catches-fire-after-hitting-naval-mine-in-strait-of-hormuz-iran/4175006",
+   "title": "‘Non-compliant’ tanker catches fire after hitting naval mine in Strait of Hormuz: Iran",
+   "publisher": "Anadolu Agency",
+   "publishedAt": "2026-12-29T17:59:54Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdmozaElIYXNmUmx2cXFuUUYyc19ZSW83QUNmXzZoeWZuRzFNTkp2eVRjdGN2eThPZE5pQlpFVml6ZzUtYllUYlRMU19HTVhuRVlBNEgxZFRoMkpZTmhMSGpscW5ZRUt6Z3d2NU84M2VEWWhQS3pMakEyNW9EUlR2X2xuTnVjSXFhaTc3d0laaWpHeDkyWVktUmVtX3gwSVE?oc=5",
-   "title": "Oil prices rise following Hormuz shipping attacks",
-   "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-29T14:38:20Z"
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9CYmhNM0xTYVVZSnljMUg2aGFlLWwtQUY1VEo1WmQ0YnhUd2QzVTZnZ3NxbmtRUm1fR1UxZDEwVEZMZlNMVDAzYl96RHFadmljYWZnRjNEX29WN1lSVlhUdnI2WnlDMU9JWGlGdGYtaDFNdw?oc=5",
+   "title": "Syria Restarts Russian Oil Imports",
+   "publisher": "Energy Intelligence (via Google News)",
+   "publishedAt": "2026-12-29T17:13:25Z"
   }
  ]
 }
