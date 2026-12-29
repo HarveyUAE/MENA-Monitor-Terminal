@@ -1,6 +1,73 @@
 {
- "generated": "2026-12-29T17:01:15Z",
+ "generated": "2026-12-29T17:15:59Z",
  "alerts": [
+  {
+   "key": "7b23e483ac",
+   "eventId": "7e8950c8c0",
+   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Yemen Online"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T22:59:48Z",
+   "updated": "2026-12-29T17:06:09Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha"
+  },
+  {
+   "key": "e08e8955b5",
+   "eventId": "e08e8955b5",
+   "title": "Israel’s attorney general warns of ‘dangerous’ incitement against Arab population",
+   "theatre": "levant",
+   "tag": "Other",
+   "countries": [
+    "IL"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Associated Press"
+    ],
+    "outlets": 1,
+    "origins": 1,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T17:05:00Z",
+   "updated": "2026-12-29T17:05:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQYjNtT1c4UE55U3I5UjM1YkJLcHUxYmxsODVMNllmSENlaVRWRHJfZ1VEWFJXUVpNbEl4RGluUmNhVEZIRUh5MEwtZEpwVXd0VFhrT0Q5X0lOb19ieV9HbnJoeUJtRUdycFpSNlVscG5JUzVpNXgxUzBFa1JZV0gtM0hJWGZmdkVfTHJiOWpEaXpaRUloZXYtQ0V0SG16bTExTzhHWXNYT25pVi1EN2xfMUlpT1RLZWVMUnlZ?oc=5"
+  },
   {
    "key": "ecbcb05fb2",
    "eventId": "ecbcb05fb2",
@@ -331,42 +398,6 @@
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUGVTMnlBdkk3WUY2eVhiQTZURTQ0dldaalRvTi11THRYWEo4ek4yemNGOC1VNFBRcmxYdi1BRTRSRUlaYnRJYzllSVNEQ3YxdXN6NUpyb2E3WERlU2NJUXVoUUJFY1NhMjZIM1ZVanJ4R0RzWHBrWkZZblhFWFJsZGpvYTlTUG9xOTY5M2ZyVTlnWTJGaEZpbDZDZThZUzlaRjktZTB4VWMyNWFjUnBkMkQ5NFY?oc=5"
   },
   {
-   "key": "efca92f18d",
-   "eventId": "efca92f18d",
-   "title": "Iran boosts arms, cash to Iraq's Kataib Hezbollah as terror proxy faces government pressure",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US",
-    "AE"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T15:06:31Z",
-   "updated": "2026-12-29T16:32:17Z",
-   "url": "https://www.jpost.com/middle-east/article-919713"
-  },
-  {
    "key": "c78dc2a1a8",
    "eventId": "c78dc2a1a8",
    "title": "National Security Adviser to meet with Vance. Report: Trump still considering resuming combat with Iran soon",
@@ -599,7 +630,7 @@
    "url": "https://www.jpost.com/middle-east/iran-news/article-919716"
   },
   {
-   "key": "81161925da",
+   "key": "cdb3c2f54b",
    "eventId": "cffd0ba2a1",
    "title": "Gaza death toll passes 75,000, Health Ministry says",
    "theatre": "levant",
@@ -617,10 +648,10 @@
     "official": false,
     "confirmers": [
      "France 24",
-     "Associated Press"
+     "The Washington Post"
     ],
-    "outlets": 10,
-    "origins": 1,
+    "outlets": 9,
+    "origins": 0,
     "speaker": "Health Ministry",
     "independentCount": 7,
     "provenance": true,
@@ -630,7 +661,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-28T20:50:00Z",
+   "first": "2026-12-29T00:47:40Z",
    "updated": "2026-12-29T15:59:09Z",
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
   },
@@ -765,43 +796,6 @@
    "url": "https://www.iranintl.com/en/202612294243"
   },
   {
-   "key": "d06b94d951",
-   "eventId": "9de2225e01",
-   "title": "After US strikes Cuba, Iran says Trump a threat to global peace",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US",
-    "PS",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English",
-     "The New Arab"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "speaker": "Iran",
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T05:45:00Z",
-   "updated": "2026-12-29T15:46:05Z",
-   "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
-  },
-  {
    "key": "4799921770",
    "eventId": "4799921770",
    "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
@@ -932,38 +926,6 @@
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPREJLMU4tbks0VVNtTDRNbkx6MkhBYmx6Z05keXU3QUtSWVlBd0lMZHZJZWVrbWNTMVYtTngtblNqYVlXOEc2MDdPQzVpbTJ3bVRfVkpqX2kybHlGWWZuYWQydS0yRWpGTjJUc042Y3lXTTNBUk5IbHQ5N0UyVVBJUFdud1FaRm8yYU1yTkcxdTJYclNsM1N0LWF3bmViQl9pb0F2RlhyQlJJMkJIR1pv?oc=5"
   },
   {
-   "key": "22e942c2d4",
-   "eventId": "22e942c2d4",
-   "title": "Arab Parliament Praises Saudi Arabia's Approach to Human Rights",
-   "theatre": "gulf",
-   "tag": "Politics",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Asharq Al-Awsat"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T15:13:25Z",
-   "updated": "2026-12-29T15:13:25Z",
-   "url": "https://english.aawsat.com/node/5358160"
-  },
-  {
    "key": "65b73e319d",
    "eventId": "65b73e319d",
    "title": "Explosions reported near Ethiopian military base amid tensions with Sudan",
@@ -995,6 +957,41 @@
    "first": "2026-12-29T14:53:03Z",
    "updated": "2026-12-29T14:53:03Z",
    "url": "https://www.aa.com.tr/en/africa/explosions-reported-near-ethiopian-military-base-amid-tensions-with-sudan/4174854"
+  },
+  {
+   "key": "9e08e454af",
+   "eventId": "a4b4c48e77",
+   "title": "Indian seafarer’s death in Hormuz attack: Consulate in Dubai offers support to family",
+   "theatre": "hormuz",
+   "tag": "Conflict",
+   "countries": [
+    "IN",
+    "AE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 8,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News",
+     "The National"
+    ],
+    "outlets": 8,
+    "origins": 1,
+    "independentCount": 8,
+    "provenance": true,
+    "reactions": 1,
+    "contestChecked": true,
+    "label": "Corroborated by 8 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-29T07:48:47Z",
+   "updated": "2026-12-29T14:36:16Z",
+   "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230"
   }
  ]
 }
