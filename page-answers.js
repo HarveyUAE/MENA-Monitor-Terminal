@@ -144,7 +144,7 @@
       .replace(/\b(m\/[vt]|vessel|tanker|barge) ([a-z0-9' -]+?)(?=,| (?:suffered|is|was|has|reported|sank|in|and|along|unlit|adrift)\b|\.|$)/gi, (all, kind, ship) => /^(adrift|in|is|was)\b/i.test(ship) ? all : (/\//.test(kind) ? kind.toUpperCase() : kind) + " " + name(ship))
       .replace(/\b\d{1,3}-[\d.]+[nsew]\b/g, p => p.toUpperCase()).replace(/\b(?:gps|gnss|ais|racon|odas)\b/gi, w => w.toUpperCase())
       .replace(/\b\d{4}z\b/g, t => t.toUpperCase()).replace(/\b(\d{1,2} )(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/g, (_, d, m) => d + m[0].toUpperCase() + m.slice(1))
-      .replace(/\b(?:oman|iran|iraq|hormuz|fujairah|kuwait|qatar|bahrain|pakistan|yemen|djibouti|saudi arabia|red sea|gulf of [a-z]+|strait of [a-z]+|[a-z]+ gulf)\b/gi, w => w.replace(/(^| )(?!of\b)[a-z]/g, c => c.toUpperCase()));
+      .replace(/\b(?:oman|iran|iraq|hormuz|fujairah|kuwait|qatar|bahrain|pakistan|yemen|djibouti|saudi arabia|red sea|gulf of [a-z]+|strait of [a-z]+|(?:persian|arabian) gulf|arabian sea)\b/gi, w => w.replace(/(^| )(?!of\b)[a-z]/g, c => c.toUpperCase()));
   }
   root.MenaAnswers = {calm, news, wire, saved, timeline, sources, notice, exposure, scores, weakest, scenarios, since, theatres, levels, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);
