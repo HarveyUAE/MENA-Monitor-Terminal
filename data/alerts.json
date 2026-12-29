@@ -1,6 +1,39 @@
 {
- "generated": "2026-12-29T02:31:10Z",
+ "generated": "2026-12-29T02:45:59Z",
  "alerts": [
+  {
+   "key": "43f62552c7",
+   "eventId": "43f62552c7",
+   "title": "53 Iranian oil tankers stranded off coast as US blockade squeezes Tehran: report",
+   "theatre": "iran",
+   "tag": "Energy",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Gulf News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T02:29:38Z",
+   "updated": "2026-12-29T02:29:38Z",
+   "url": "https://gulfnews.com/business/energy/53-iranian-oil-tankers-stranded-off-coast-as-us-blockade-squeezes-tehran-report-1.500798947"
+  },
   {
    "key": "c5c0851888",
    "eventId": "c5c0851888",
@@ -276,7 +309,7 @@
   {
    "key": "7e8950c8c0",
    "eventId": "7e8950c8c0",
-   "title": "Houthi-run Saba says at least 10 killed in reported Saudi attack on Yemen's Mocha",
+   "title": "Houthi-run Saba says at least 15 killed in Saudi strike on Yemen's Mocha",
    "theatre": "redsea",
    "tag": "Conflict",
    "countries": [
@@ -743,6 +776,41 @@
    "url": "https://maritime-executive.com/article/saudi-forces-hit-four-more-tankers-at-ras-isa"
   },
   {
+   "key": "6e9affdfbc",
+   "eventId": "6e9affdfbc",
+   "title": "Riyadh deputy emir performs funeral prayers for two women killed in Houthi terrorist attack",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "EG",
+    "SA",
+    "SY",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Saudi Gazette"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-27T15:13:20Z",
+   "updated": "2026-12-27T15:13:20Z",
+   "url": "https://saudigazette.com.sa/article/667255/saudi-arabia/riyadh-deputy-emir-performs-funeral-prayers-for-victims-of-houthi-terrorist-attack"
+  },
+  {
    "key": "d35a34308b",
    "eventId": "d35a34308b",
    "title": "UKMTO #271 · Attack · Central Arabian Gulf",
@@ -941,72 +1009,6 @@
    "first": "2026-12-22T11:16:11Z",
    "updated": "2026-12-22T11:16:11Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=1cbea1f8-0e6b-4620-a396-c630f41baeda"
-  },
-  {
-   "key": "27117ff009",
-   "eventId": "27117ff009",
-   "title": "UKMTO #261 · Attack · Gulf of Oman",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "AE",
-    "GB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-22T08:58:00Z",
-   "updated": "2026-12-22T08:58:00Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=313fa1f4-13e7-4527-ae53-3b5a616dc0d9"
-  },
-  {
-   "key": "7de0499981",
-   "eventId": "7de0499981",
-   "title": "UKMTO #260 · Attack · Southern Red Sea",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "GB",
-    "SA"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 0,
-    "partisanOnly": false,
-    "official": true,
-    "confirmers": [
-     "UKMTO"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Official record"
-   },
-   "phase": "sustained",
-   "reason": "material",
-   "label": "GCC security",
-   "first": "2026-12-22T07:51:43Z",
-   "updated": "2026-12-22T07:51:43Z",
-   "url": "https://www.ukmto.org/recent-incidents?incident=f77ff9b5-5867-4314-8ab5-6da580f78124"
   }
  ]
 }
