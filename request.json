@@ -2,17 +2,57 @@
  "shots": [
   {
    "hash": "markets/breakevens",
-   "w": 320,
-   "h": 700,
-   "name": "m-fis-320",
-   "wait": 4000
+   "w": 390,
+   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
+   "name": "breakevens390o",
+   "noshot": true
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 390,
+   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
+   "name": "chokepoints390o",
+   "noshot": false
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 390,
+   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
+   "name": "commodities390o",
+   "noshot": true
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 1440,
+   "js": "(()=>{document.querySelectorAll('[data-view=\"markets\"] [data-pf=\"closed\"] > .ch').forEach(e=>{if(e.getClientRects().length)(e.querySelector('button')||e).click()});document.querySelectorAll('[data-view=\"markets\"] details').forEach(d=>d.open=true);const o=[];document.querySelector('[data-view=\"markets\"]').querySelectorAll('*').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>40&&getComputedStyle(e).overflowX!='visible'&&!e.classList.contains('watch-sr'))o.push([e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30),e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX,(e.textContent||'').trim().slice(0,40)])});return o})()",
+   "name": "ship1440o"
+  },
+  {
+   "hash": "markets",
+   "w": 1440,
+   "store": {
+    "theme": "light"
+   },
+   "js": "(()=>{const k=Object.keys(localStorage);document.documentElement.dataset.theme='light';return [k,document.documentElement.className,document.documentElement.outerHTML.slice(0,200)]})()",
+   "name": "lightov"
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1440,
+   "store": {
+    "theme": "light"
+   },
+   "js": "(()=>{const k=Object.keys(localStorage);document.documentElement.dataset.theme='light';return [k,document.documentElement.className,document.documentElement.outerHTML.slice(0,200)]})()",
+   "name": "lightbreakevens"
+  },
+  {
+   "hash": "markets/calendar/x",
+   "w": 1440,
+   "js": "(()=>{const f=q=>{const e=document.querySelector(q);if(!e)return q;const c=getComputedStyle(e);return [q,c.fontFamily.slice(0,25),c.fontSize,c.fontWeight,c.textDecorationLine,c.color]};return [f('#marketNews .sc-title'),f('.tl-news a'),f('#mkIdx .mkt-now b'),f('#mkIss .num'),f('#evAll a')]})()",
+   "name": "css",
+   "noshot": true
   }
  ],
- "smokes": [
-  "workspaces_smoke",
-  "sources_smoke",
-  "signals_smoke"
- ],
  "ref": "claude/markets-overview",
- "id": "1798545278b"
+ "id": "1798545519b"
 }
