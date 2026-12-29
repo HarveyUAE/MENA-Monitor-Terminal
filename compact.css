@@ -136,31 +136,7 @@ html.term .card:has(>.heatwrap)>.ch {flex-wrap:wrap;gap:4px}
 #thGrid .th-now {font:400 14px/1.35 var(--font-reading)}
 #thGrid .th-now:not(.open) .clamp4 {-webkit-line-clamp:2}
 #thGrid .th-more {margin:0;font-size:12px;min-block-size:22px}
-#exposureMount :is(.ex-sec,.ex-filters) {background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin:0 0 var(--desk-gap)}
-#exposureMount .ex-sec h3 {padding-bottom:8px;border-bottom:1px solid var(--line);font-size:14px}
-#exposureMount .ex-pick {display:flex;align-items:baseline}
-#exposureMount .ex-chip {background:transparent;border-color:transparent;color:var(--mute)}
-#exposureMount .ex-chip:is([aria-pressed=true],:hover) {background:color-mix(in srgb,var(--data) 9%,var(--panel));color:var(--data);border-color:var(--line)}
-#exposureMount .ex-head .ex-chip {border-color:var(--line)}
-#exposureMount .ex-set h4 {font:600 14px/1.35 var(--font-reading);text-transform:none;letter-spacing:normal}
-#exposureMount .ex-cases {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#exposureMount .ex-cases>li {padding:8px;background:var(--panel2);border:1px solid var(--line);font:400 14px/1.35 var(--font-reading)}
-#exposureMount .ex-case {border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
-#exposureMount .ex-case .n {color:var(--data)}
-#exposureMount .ex-table tbody th {text-transform:none;letter-spacing:0;font:600 14px var(--font-reading)}
 @media(max-width:839px){
- #exposureMount .ex-table tbody {display:block}
- #exposureMount .ex-table thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- #exposureMount .ex-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
- #exposureMount .ex-table tbody :is(th,td) {border:0;padding:0}
- #exposureMount .ex-table tbody :is(.ex-detail,.dims) {grid-column:1/-1}
- #exposureMount .ex-table {min-width:0;display:block}
- #exposureMount .ex-table .ex-trend {color:var(--mute);font-size:12px}
- #exposureMount .ex-table .ex-trend::before {content:"Trend · "}
- #exposureMount .ex-table .ex-change {grid-column:1/-1}
- #exposureMount .ex-cases {grid-template-columns:1fr}
- #exposureMount .ex-pick {gap:4px}
- #exposureMount .ex-chip {padding:0 8px;min-height:36px}
  html.term #heat th.cn {width:40%}
  html.term #heat:not(.single) th.cn {width:135px}
  html.term #heat td.cn button {min-height:32px}
@@ -172,7 +148,6 @@ html.term #heat th button {box-sizing:border-box;white-space:nowrap;font-size:11
 @media(max-width:839px){
  html.term [data-view="scorecards"] .workspace-title {flex:1 1 10rem}
  html.term [data-view="scorecards"] .workspace-actions {flex:0 0 auto;margin:0}
- #exposureMount .ex-head>span {flex-basis:100%}
 }
 
 #alertList .alrt{gap:4px 8px;padding:8px 12px}

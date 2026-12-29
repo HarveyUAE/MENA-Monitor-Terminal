@@ -16,14 +16,14 @@ test("all half-tenths round up, from integer dimensions and historical releases"
   }
 });
 
-test("the published dimension anchors are also the displayed score categories",()=>{
-  for(const [anchor,name] of [[2,"Minimal"],[4,"Moderate"],[6,"Elevated"],[8,"Severe"],[10,"Critical"]])
-    assert.equal(risk.label(anchor),name);
+test("a score is shown as a number out of ten, and each published anchor ends its own step",()=>{
+  for(const anchor of [2,4,6,8,10])assert.equal(risk.label(anchor),anchor+" of 10");
+  assert.equal(risk.label(0),"Not scored");
   for(const [i,max] of risk.ceilings.entries()){
     assert.equal(risk.band(max),i+1);
     if(max<10)assert.equal(risk.band(max+.1),i+2);
   }
-  assert.equal(risk.label(null),"Not assessed");
+  assert.equal(risk.label(null),"Not scored");
 });
 
 test("mixed historical precision and same-day updates do not invent country risk changes",()=>{
@@ -42,10 +42,10 @@ test("mixed historical precision and same-day updates do not invent country risk
 
 test("a country link counts only one dated new fact per incident with an addressable story",()=>{
   const since=Date.parse("2026-01-02"),now=Date.parse("2026-01-04");
-  const event={eventId:"a",title:"Report",severity:3,countries:["EG"],first:"2026-01-03",incidentKey:"key"};
+  const event={eventId:"a",title:"Report",severity:4,countries:["EG"],first:"2026-01-03",incidentKey:"key"};
   const rows=[event,{...event,eventId:"b",newFactAt:"2026-01-03T14:00Z"},
     ...[{eventId:"a/b"},{first:"2026-01-02",last:"2026-01-03"},{newFactAt:"bad"},
-        {first:"2026-01-05"},{severity:2},{countries:["KW"]}].map(x=>({...event,incidentKey:null,...x}))];
+        {first:"2026-01-05"},{severity:3},{countries:["KW"]}].map(x=>({...event,incidentKey:null,...x}))];
   assert.deepEqual(risk.developments(rows,"EG",since,now).map(r=>r.event.eventId),["b"]);
 });
 test("ambiguous scores, identity swaps and incompatible history cannot distort the published scale",()=>{

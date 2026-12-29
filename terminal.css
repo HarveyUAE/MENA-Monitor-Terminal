@@ -616,12 +616,6 @@ html.term #eventCalendar .evl { max-height: none; overflow: visible; }
   .view[data-view="alerts"] > .grid > .card.c7:not([data-desk]) { grid-column: 8 / span 5; grid-row: 2; }
   .view[data-view="alerts"] > .grid > .card.c5 { position: sticky; top: calc(var(--terminal-height, 44px) + var(--desk-gap)); }
   .view[data-view="alerts"] .actx ul { max-height: 10rem; overflow: auto; }
-  /* Scorecards: Confidence and evidence sits under the profile */
-  .view[data-view="scorecards"] > .grid { grid-template-rows: auto 1fr; }
-  .view[data-view="scorecards"] > .grid > .card.c7:first-child { grid-row: 1 / span 2; }
-  .view[data-view="scorecards"] > .grid > #profCard { grid-column: 8 / span 5; grid-row: 1; }
-  .view[data-view="scorecards"] > .grid > .card.c5:has(#scoreConf) { grid-column: 8 / span 5; grid-row: 2; }
-  .view[data-view="scorecards"] > .grid > .card.c7:has(#scoreKac) { grid-column: span 12; }
   /* Daily brief: the side rail sticks and scrolls */
   .view[data-view="brief"] .workspace-split > .side { position: sticky; top: calc(var(--terminal-height, 44px) + var(--desk-gap)); max-block-size: calc(100dvh - var(--terminal-height, 44px) - 2 * var(--desk-gap)); overflow: auto; }
   /* Methodology: two-column masonry */

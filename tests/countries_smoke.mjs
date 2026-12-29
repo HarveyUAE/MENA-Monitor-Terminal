@@ -41,7 +41,7 @@ try{
       const [id,count]=await page.evaluate(async()=>{
         const [feed,desk]=await Promise.all(['feed','desk'].map(name=>fetch(`data/${name}.json`).then(r=>r.json())));
         const score=desk.cols.scorecards.find(([key])=>key==='latest')[1],n={},from=Date.parse(score.asOf);
-        for(const ev of feed.events)if(Number(ev.severity)>=3&&Date.parse(ev.newFactAt||ev.first)>from&&Date.parse(ev.newFactAt||ev.first)<=Date.now()&&ev.eventId)
+        for(const ev of feed.events)if(Number(ev.severity)>=4&&Date.parse(ev.newFactAt||ev.first)>from&&Date.parse(ev.newFactAt||ev.first)<=Date.now()&&ev.eventId)
           for(const c of ev.countries||[])if(score.countries.some(x=>x.id===c))(n[c]??=new Set()).add(ev.incidentKey||ev.eventId);
         return Object.entries(n).map(([k,v])=>[k,v.size]).sort((x,y)=>y[1]-x[1])[0]||['IR',0];
       });
@@ -64,7 +64,7 @@ try{
         assert.equal(new URL(profile.url()).hash,href);
       }
       await profile.close();
-      assert.match(pulse,count?new RegExp(`(Live|Limited) wire · ${count} high-severity`):/No high-severity events|Coverage limited|Wire ends before/,`${id}: ${count} expected, "${pulse}"`);
+      assert.match(pulse,count?new RegExp(`^${count} serious (story|stories) on `):/No serious story on|Wire ends before/,`${id}: ${count} expected, "${pulse}"`);
       console.log(`${id} counts ${count} severe events`);
     }
     await page.click('#countryReset');

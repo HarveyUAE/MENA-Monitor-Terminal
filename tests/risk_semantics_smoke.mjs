@@ -19,6 +19,7 @@ for(const [id,[values]] of Object.entries(fixtures)){
 scores.asOf="2026-12-20T17:32:27Z";
 scores.history=[{d:"2026-11-27",o:{SA:4.2,OM:3.6}},{d:"2026-12-20",o:{SA:4.35,OM:3.55}}];
 for(const id of ["redsea","hormuz"])snapshot.theatres[id].level=5;
+snapshot.states={...snapshot.states,SA:{...snapshot.states?.SA,level:4,assessedAt:new Date(Date.now()-3600000).toISOString()}};
 Object.assign(snapshot.theatres.gulf,{level:5,prev:4,trend:"flat",changedAt:new Date(Date.now()-3600000).toISOString()});
 
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--disable-webgl"]});
@@ -35,10 +36,10 @@ try{
     // The country scores are one layer of the full map.
     await page.waitForSelector("#mapPresetSel option[value=risk]",{state:"attached"});
     await page.evaluate(()=>{const el=document.getElementById("mapPresetSel");el.value="risk";el.dispatchEvent(new Event("change",{bubbles:true}))});
-    await page.locator('#mapFallback a[href="#country/SA"] title',{hasText:"/10"}).waitFor({state:"attached"});
+    await page.locator('#mapFallback a[href="#country/SA"] title',{hasText:"of 10"}).waitFor({state:"attached"});
     for(const [id,[,value,band]] of Object.entries(fixtures)){
       const path=page.locator(`#mapFallback a[href="#country/${id}"] path`).first();
-      assert.equal((await path.locator("title").textContent()).includes(value+"/10"),true,id);
+      assert.equal((await path.locator("title").textContent()).includes(value+" of 10"),true,id);
       assert.match(await path.getAttribute("class"),new RegExp("risk-"+(band-1)));
     }
     // The risk table is drawn when its page opens.
@@ -65,8 +66,7 @@ try{
     assert.match(await row.innerText(),/Up from 4 on \d+ \w+/);
     await page.goto(new URL("#exposure",base).href);
     const sa=page.locator('.ex-table tr:has(a[href="#scorecards/SA"])');
-    assert.equal(await sa.locator(".n").innerText(),"4.4");
-    assert.match(await sa.locator(".ex-change").innerText(),/\+0\.2/);
+    assert.equal(await sa.locator(".ex-lv").innerText(),"4");
     assert.deepEqual(errors,[]);
     console.log(width+"px country score consistency, fallback map, event and theatre labels passed");
     await page.close();

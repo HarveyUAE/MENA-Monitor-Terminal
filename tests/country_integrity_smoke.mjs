@@ -87,10 +87,9 @@ try {
   await go("#exposure");
   const exposure = id => page.locator('#exposureMount .ex-table tr:has(a[href="#scorecards/'+id+'"])');
   await exposure("KW").waitFor();
-  assert.equal(await exposure("KW").locator("td.n").innerText(),"7.0");
+  assert.match(await exposure("KW").innerText(),/Kuwait/);
   if (await exposure("EG").count()) {
-    assert.match(await exposure("EG").locator("td.n").innerText(),/n\/a|unavailable|not assessed|—/i);
-    assert.doesNotMatch(await exposure("EG").locator(".ex-change").innerText(),/\d/);
+    assert.doesNotMatch(await exposure("EG").innerText(),/\d\.\d(?! mb)/);
   }
 
   await go("#map/24h/risk");
@@ -99,15 +98,15 @@ try {
   const labels = await paths.evaluateAll(rows => rows.map(r=>[r.textContent,r.getAttribute("class")]));
   const kuwait = labels.find(([t])=>t.startsWith("Kuwait"));
   const egypt = labels.find(([t])=>t.startsWith("Egypt"));
-  assert.match(kuwait[0],/risk 7\.0\/10/);
+  assert.match(kuwait[0],/vulnerability score 7\.0 of 10/);
   assert.doesNotMatch(egypt[1],/risk-\d/);
-  assert.doesNotMatch(egypt[0],/\d+\.\d+\/10/);
+  assert.doesNotMatch(egypt[0],/\d+\.\d+ of 10/);
 
   await go("?direct=1#scorecards/EG");
   await page.locator('#drawer[open] #drTitle').waitFor();
   assert.equal(await page.locator('#drawer #drTitle').innerText(),"Egypt");
   assert.doesNotMatch(await page.locator("#drawer").innerText(),
-    /Risk\s+\d.*\/10/,"incomplete profile cannot borrow another country's risk");
+    /(?:risk|score)\s+\d.*(?:\/| of )10/i,"incomplete profile cannot borrow another country's risk");
   await page.locator("#drawer #drX").click();
   const detail = await page.locator("#detT").textContent();
   assert.ok(/Egypt/i.test(detail) && /unavailable|not assessed/i.test(detail),

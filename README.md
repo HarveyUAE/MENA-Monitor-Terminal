@@ -108,7 +108,7 @@ In **Markets → Fiscal breakeven oil prices**, the annual figures come from Tab
 ## Key capabilities
 
 - **Command centre**: Market tape with interactive chart cards (rebase, CSV/PNG export), interactive MENA risk map, live alert rules (with local rules + browser notifications), 7-day risk calendar (`.ics` export), chokepoint status ladder, 60-second BLUF morning read, and customizable grid layout.
-- **20-country risk scorecards & deep links**: All 20 MENA economies scored across 6 weighted dimensions (political, security, macro, FX, energy, credit) with radar charts, country comparisons, PDF one-pagers, and shareable `#country/<ISO2>` URLs.
+- **20-country risk scorecards & deep links**: All 20 MENA economies scored across 6 weighted dimensions (political, security, macro, FX, energy, credit) with bar profiles, country comparisons, PDF one-pagers, and shareable `#country/<ISO2>` URLs.
 - **11-theatre context**: Actors, redlines, leverage, dated differences between published views, and desk views across Hormuz, Iran, the Red Sea, Israel and Gaza, the Gulf states with oil and markets, Iraq, Lebanon and Syria, Sudan, Turkey, Libya and the Maghreb, and Egypt with the Nile and the Horn. Retired theatre ids are mapped to the theatre that now covers them in `data/taxonomy.json` (`merged`).
 - **Live TV wall**: official YouTube embeds (youtube-nocookie, muted by default) with funding labels, scope-aware channel choice, and opt-in direct streams for three channels.
 

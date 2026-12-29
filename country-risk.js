@@ -3,11 +3,11 @@
   "use strict";
   const names={political:"Political",security:"Security",macro:"Macro",fx:"FX",energy:"Energy",credit:"Credit"};
   const dimensions=release=>release?.dims?.length?release.dims:Object.keys(names);
-  const bands=["Not assessed","Minimal","Moderate","Elevated","Severe","Critical"];
   // Keep the existing lower cuts and include each published anchor in its own band.
   const ceilings=[2.5,4,6,8,10];
   const band=value=>value>=1&&value<=10?ceilings.findIndex(max=>value<=max)+1:0;
-  const label=value=>bands[band(value)];
+  // Words such as "Elevated" belong to the 1 to 5 risk level. A score is only ever a number out of ten.
+  const label=value=>band(value)?`${Number(value)} of 10`:"Not scored";
   const hundredths=value=>Math.round(Number(value)*100);
   const tenths=units=>Math.floor((units+5)/10);
   const round=value=>tenths(hundredths(value))/10;
@@ -81,7 +81,7 @@
     if(!Number.isFinite(since)||since>now||!Array.isArray(events))return out;
     for(const event of events){
       const at=Date.parse(event?.newFactAt||event?.first);
-      if(!(at>since&&at<=now)||!Number.isInteger(event.severity)||event.severity<3||event.severity>5||
+      if(!(at>since&&at<=now)||!Number.isInteger(event.severity)||event.severity<4||event.severity>5||
          !Array.isArray(event.countries)||!event.countries.includes(id)||!event.title||
          !/^[A-Za-z0-9_-]{1,40}$/.test(event.eventId||""))continue;
       out.push({event,at});

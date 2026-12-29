@@ -38,7 +38,7 @@
       return {name,status:reading.value?snap.chokepoints[key].ladder:"Unavailable",date:reading.value?format(reading.stamp):""};
     });
     const value=risk.score(s,c);
-    return {id,name:c.name,rows,held,overall:value.toFixed(1),band:risk.label(value),
+    return {id,name:c.name,rows,held,overall:value.toFixed(1),
       assessment:assessment("scores",s.asOf),created:format(now),note:held?"Evidence withdrawn. Scores show the last published assessment.":c.note,
       up:held?[]:list(c.up).slice(),down:held?[]:list(c.down).slice(),forecast,routes,
       full:terminalSource("scorecards/"+id),outlook:terminalSource("scenarios?set=iran"),shipping:terminalSource("markets/chokepoints")};
@@ -66,19 +66,19 @@
       });
     }
     doc.setFillColor(ink).rect(0,0,596,92,"F");
-    put("MENA MONITOR   /   COUNTRY RISK",32,25,9,"#A4E3D7",true);
+    put("MENA MONITOR   /   COUNTRY SCORES",32,25,9,"#A4E3D7",true);
     put(m.name,32,55,23,white,true,365);
-    put(m.overall+" / 10",437,41,21,white,true,124);
-    put((m.held?"Last published · ":"")+m.band,435,57,9,white,true,128);
+    put(m.overall+" of 10",437,41,21,white,true,124);
+    put(m.held?"Last published score":"Vulnerability score",435,57,9,white,true,128);
     put(m.assessment+"   ·   Automated judgment",32,77,10,white);
     put(m.note,32,110,10,m.held?warn:ink,false,530,3);
     put("EVIDENCE   /   "+m.rows.filter(r=>r.url).length+" OF 6 DIMENSIONS LINKED",32,156,9,teal,true);
-    put("Weighted overall   ·   1 low to 10 critical",362,156,9,muted,false,201);
+    put("Weighted overall   ·   1 strong to 10 weak",362,156,9,muted,false,201);
     m.rows.forEach((r,i)=>{
       const y=166+i*65;
       bar(y);
       put(r.name,32,y+16,11,ink,true,110);
-      put(r.value+"/10   ·   "+r.weight+"% weight",32,y+32,9,muted,false,110);
+      put(r.value+" of 10   ·   "+r.weight+"% weight",32,y+32,9,muted,false,110);
       if(r.url)put("Open report",32,y+48,9,teal,true,110,1,r.url);
       put(r.basis,145,y+14,8.5,r.withdrawn?warn:muted,true,418);
       put(r.text,145,y+27,9.2,ink,false,418,4);
@@ -101,7 +101,7 @@
       put(r.date,32+i*180,758,8.5,muted,false,170);
     });
     bar(774);
-    put("Full assessment, radar and assumptions",32,792,10,teal,true,290,1,m.full);
+    put("Full assessment and sources",32,792,10,teal,true,290,1,m.full);
     put("Exported "+m.created,354,792,9,muted,false,210);
     put("Ellipses indicate excerpts. Links open the current Terminal or the cited report.",32,811,8.5,muted);
   }

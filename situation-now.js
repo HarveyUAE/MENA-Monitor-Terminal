@@ -458,7 +458,7 @@
     if (v.status === "disputed" || against) return [v.contest?.state === "unresolved" ? "Unresolved" : "Disputed", "bad", against ? `Another report disputes this: ${against.title} (${against.source})` : v.label];
     if (v.official) return ["Official record", "ok", v.label];
     if (v.status === "confirmed") return [`Confirmed by ${n}`, "ok", v.label];
-    if (v.partisanOnly || /state media|partisan/i.test(v.label || "")) return ["State media only", "bad", v.label];
+    if (v.partisanOnly || /state media|partisan/i.test(v.label || "")) return [v.sourceScope || "Partisan or state media only", "bad", v.label];
     if (v.status === "claimed") return ["Unconfirmed claim", "bad", v.label];
     if (v.status === "attributed") return ["One side's account", "mid", v.label];
     return n > 1 ? [`${n} newsrooms, unconfirmed`, "mid", v.label] : [arr(e?.sources).length > 1 ? "One original report" : "Single source", "mid", v.label];
@@ -478,7 +478,7 @@
     if (past) return `<li>${/^https?:/.test(past.url || "") ? `<a href="${esc(past.url)}" target="_blank" rel="noopener">${esc(past.title)}</a>` : esc(past.title)}<p class="gn-tags">${past.outlets > 1 ? `<span class="gn-tag">${past.outlets} outlets</span>` : ""}<time datetime="${esc(past.d)}">${day(past.d)}</time></p></li>`;
     const [word, tone, why] = trust(e), at = r.newFactAt || r.last, n = Number(e.severity), names = arr(e.sources), sev = n >= 3 ? window.MenaStoryCard?.severityLabel?.(n) : "";
     const grade = Object.keys(e.grades || {}).map(g => g[0]).filter(g => GRADES[g]).sort()[0];
-    return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${word === "State media only" && names[0] ? `<span class="gn-says">${esc(names[0])} says:</span> ` : ""}${esc(r.title)}</a>
+    return `<li data-event-id="${esc(r.eventId || r.key)}"><a href="${esc(window.MenaEvents.coverageHref(r) || "#wires")}">${/^(state|partisan)[a-z ]* media only$/i.test(word) && names[0] ? `<span class="gn-says">${esc(names[0])} says:</span> ` : ""}${esc(r.title)}</a>
       <p class="gn-tags"><span class="gn-tag" title="${esc((why || "").replace("eligible ", ""))}"><i class="t-${tone}" aria-hidden="true"></i>${esc(word)}</span><span class="gn-tag">${esc(e.tag || "Other")}</span>${sev ? `<span class="gn-tag">${esc(sev)}</span>` : ""}<small${grade ? ` title="Best source grade: ${grade}, ${GRADES[grade]}"` : ""}>${esc(names[0] || "")}${names.length > 1 ? ` +${names.length - 1}` : ""}</small><time datetime="${esc(at)}">${ago(at)}</time></p></li>`;
   }
   /** Fill the list of latest developments. Until the full wire is ready the headlines already on the page (index.html) stay,
@@ -533,7 +533,15 @@
     drawMap(all); put("gnStates", states()); $("gnScale").textContent = scale(); put("gnBeyond", beyond()); put("gnLens", lenses()); put("gnDays", daily()); changes(); put("gnNext", next()); deck(all); detail();
     if (over && !$("gnTip").hidden) { const id = over; over = ""; glance(id); }   // an open card gains what has just arrived
   }
-  window.MenaGulfNow = {render, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
+  /** A Gulf country's dependence on Hormuz, for the Exposure page. The files are the caller's, so the page need not have been on Today first. */
+  function exposure(id, files) {
+    const s = STATES.find(x => x.id === id); if (!s) return null;
+    const total = arr(files.oil?.countries).find(c => c.id === id)?.total, t = files.flows?.ports?.through, fresh = Date.now() - Date.parse(t) < 21 * DAY;
+    const ports = arr(files.flows?.ports?.rows).filter(r => HOMEPORT[portName(r)] === id && r.group === "Inside Hormuz" && r.usual > 0 && Number.isFinite(r.current)), usual = ports.reduce((n, r) => n + r.usual, 0);
+    return {id, name:s.name, oil:Number.isFinite(total) ? total : 0, way:id === "OM" ? "Not needed" : roundOf(s), rank:["none", "almost none"].includes(s.route) ? 0 : id === "IR" ? 1 : s.route ? 2 : 3,
+      ports:fresh && usual ? Math.round(ports.reduce((n, r) => n + r.current, 0) / usual * 100) : null, detail:ports.map(r => `${portName(r)} ${r.current}, usually ${r.usual}`).join("; "), through:fresh ? day(t) : ""};
+  }
+  window.MenaGulfNow = {render, trust, exposure, attacks, gates, verdict, level, threat, listed:() => listed, strikeAt, pick:id => pick(id)};
   $("gulfNow")?.addEventListener("click", e => {
     const look = e.target.closest("[data-maplens]"), date = e.target.closest("[data-day]"), tab = e.target.closest("[data-set]"), side = e.target.closest("[data-reach]"), spot = e.target.closest("[data-pick]");
     if (look) { lens = look.dataset.maplens; glance(""); for (const b of $("gnLens").children) b.setAttribute("aria-pressed", b === look); $("gnDays").hidden = lens !== "conflict"; drawMap(gates()); want(lens); }

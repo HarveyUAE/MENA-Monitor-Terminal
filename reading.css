@@ -89,6 +89,8 @@ html.term[data-density="compact"] { --gap: 6px; }
   --lv4: light-dark(#8b3122, #c2512b); --lv4-ink: light-dark(#ffffff, #ffffff);
   --lv5: light-dark(#5a1717, #d8342c); --lv5-ink: light-dark(#ffffff, #ffffff);
 
+  /* Country scores, 1 strong to 10 weak: one hue, never the risk colours. */
+  --cs1: color-mix(in srgb, var(--data) 12%, var(--panel));  --cs2: color-mix(in srgb, var(--data) 21%, var(--panel));  --cs3: color-mix(in srgb, var(--data) 30%, var(--panel));  --cs4: color-mix(in srgb, var(--data) 39%, var(--panel));  --cs5: color-mix(in srgb, var(--data) 48%, var(--panel));
   /* Scenario cases: the colours of the outcomes on Today, good, in between and bad.
      The name and the number always stand beside the colour. */
   --sc1: var(--good); --sc1-ink: var(--panel);

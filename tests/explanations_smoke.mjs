@@ -35,8 +35,8 @@ async function run(width) {
   }
 
   await open("#scorecards", "#heat tbody tr");
-  assert.deepEqual(await page.locator("#riskScale li").evaluateAll(list => list.map(e => e.textContent.replace(/\s+/g, " ").trim().split(" ")[0])).then(a => a.map(t => t.replace(/[\d.–-]+.*/, ""))),
-    ["Minimal", "Moderate", "Elevated", "Severe", "Critical"]);
+  // One hue from 1 to 10: the scores carry no band names, so they are not read as risk levels.
+  assert.deepEqual(await page.locator("#riskScale li:not(.cs-ramp)").allTextContents(), ["1 strong", "10 weak"]);
   const order = await page.evaluate(() => document.getElementById("riskScale").getBoundingClientRect().bottom <= document.getElementById("heat").getBoundingClientRect().top);
   assert.ok(order, "the scale is above the scores");
   const wrap = page.locator(".heatwrap");
@@ -79,12 +79,12 @@ async function run(width) {
   L("a level change and the review direction are separate");
 
   await open("#exposure", ".ex-table tbody tr");
-  assert.match(await page.locator(".ex-scope").innerText(), /Showing[\s\S]*UAE[\s\S]*all sectors/);
+  assert.match(await page.locator(".ex-scope").innerText(), /Showing[\s\S]*UAE[\s\S]*all straits/);
+  await page.locator('[data-ex-act="filter"]').click();
   await page.locator('[data-ex-act="gcc"]').click();
-  await page.locator(".ex-chip").filter({ hasText: /^Banks$/ }).click();
-  assert.match(await page.locator(".ex-scope").innerText(), /Banks/);
-  if (width < 600) await page.locator('#exposureMount [data-desk="scenarios"] > .pf-btn').click();
-  assert.match(await page.locator("#exposureMount").innerText(), /same whichever countries you select/);
+  await page.locator(".ex-chip").filter({ hasText: /^Hormuz$/ }).click();
+  assert.match(await page.locator(".ex-scope").innerText(), /Bahrain, Hormuz$/);
+  assert.match(await page.locator("#exposureMount").innerText(), /Oil: million barrels a day in \d{4}, before the war, IEA/);
   L("exposure states its scope");
 
   await open("#reports", "#guideLibraryTitle");

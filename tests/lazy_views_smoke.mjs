@@ -60,7 +60,7 @@ await page.waitForSelector('#gnChanges li > a');
 const other = 'Morocco';
 await page.evaluate(() => { location.hash = '#scorecards/MA'; });
 await page.waitForTimeout(300);
-check(await page.locator('#profT').textContent() === other, `and shows the change (${other}) when it opens`);
+check((await page.locator('#profT').textContent()).startsWith(other + ', '), `and shows the change (${other}) when it opens`);
 // An alert chosen in the command palette opens on the first visit to Alerts.
 const open = async (setup = async () => {}) => {
   const p = await browser.newPage({viewport: {width: 1280, height: 900}});
@@ -98,7 +98,7 @@ await broken.evaluate(() => {
   location.hash = '#scorecards';
 });
 await broken.waitForTimeout(500);
-check(await broken.locator('#heat tbody tr').count() >= 10 && /^(\(\d+\) )?Country risk/.test(await broken.title()), 'one failed drawing leaves the rest of the page and its title in place');
+check(await broken.locator('#heat tbody tr').count() >= 10 && /^(\(\d+\) )?Country scores/.test(await broken.title()), 'one failed drawing leaves the rest of the page and its title in place');
 await broken.evaluate(() => { delete document.querySelector('#countryNews').innerHTML; location.hash = '#overview'; });
 await broken.waitForTimeout(300);
 await broken.evaluate(() => { location.hash = '#scorecards'; });

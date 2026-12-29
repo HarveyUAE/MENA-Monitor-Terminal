@@ -20,7 +20,7 @@ try{
     await page.waitForSelector("#heat tbody tr");
     if(width<760)assert.ok(await page.locator("#heat").evaluate(e=>e.clientWidth<=e.parentElement.clientWidth));
     await page.selectOption('#heatDimension','energy');
-    assert.equal(await page.locator('#heat th').nth(2).innerText().then(t=>t.toLowerCase()),'energy');
+    assert.equal(await page.locator('#heat th').nth(3).innerText().then(t=>t.toLowerCase()),'energy');
     await fits();
     const expected=[];
     for(const id of ['KW','BH']){
@@ -47,15 +47,18 @@ try{
     await page.goto(new URL('#scorecards',base).href);
     await page.click('#toExposure');
     await page.waitForSelector('.ex-table tbody tr');
-    assert.deepEqual(await page.locator('.ex-table td.n').allInnerTexts(),expected);
-    assert.equal(await page.locator('.ex-change').count(),0);
+    // The two countries compared, and no score: this page shows today's risk level instead.
+    const compared=()=>page.locator('.ex-table tr[data-country]').evaluateAll(rows=>rows.map(r=>r.dataset.country).sort());
+    assert.deepEqual(await compared(),['BH','KW']);
+    assert.equal(await page.locator('.ex-table').getByText(expected[0],{exact:true}).count(),0);
     await fits();
     assert.ok(await page.locator('.ex-scroll').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
     await page.reload();
     await page.waitForSelector('.ex-table tbody tr');
-    assert.deepEqual(await page.locator('.ex-table td.n').allInnerTexts(),expected);
+    assert.deepEqual(await compared(),['BH','KW']);
+    await page.click('[data-ex-act=filter]');
     await page.click('[data-ex-act=gcc]');
-    assert.equal(await page.locator('.ex-table tbody tr').count(),6);
+    assert.equal(await page.locator('.ex-table tr[data-country]').count(),6);
     await page.goto(new URL('#theatres',base).href);
     await page.click('#theatreFilters [data-scope=high]');
     await page.waitForSelector('#thGrid .badge');

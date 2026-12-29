@@ -2,7 +2,7 @@
   "use strict";
 
   const routeLabels = {overview:"Today",wires:"News",situation:"Situation",following:"Watchlist",
-    map:"Map",theatres:"Theatres",scorecards:"Country risk",countries:"Country data",brief:"Daily brief",reports:"Research"};
+    map:"Map",theatres:"Theatres",scorecards:"Country scores",countries:"Country data",brief:"Daily brief",reports:"Research"};
   const rowSelector="[data-news-key]";
   const focusTargets=["[data-save]","[data-rd]","[data-follow-topic]","a[href]","button"];
   const listIds=["feed","rfeed","topNews","sitList","todayEvents"];
