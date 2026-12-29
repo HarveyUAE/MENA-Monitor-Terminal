@@ -88,7 +88,9 @@ try {
     await count(2);
     assert.match(await page.title(),/Open sources · MENA Monitor$/);
     await page.goto(new URL("#markets/chokepoints",base).href);
-    await page.waitForSelector("#chokepointDetails .pw-ports tbody tr");
+    await page.locator("#chokepointDetails .pw-ports tbody tr").first().waitFor({state:"attached"});
+    // On a phone the later panels start closed.
+    for(const fold of await page.locator('#chokepointDetails > [data-pf="closed"] .pf-btn:visible').all())await fold.click();
     const ports=page.locator('#marketChokepoints table[aria-label="Estimated weekly ship calls at ports"]').first();
     assert.deepEqual((await ports.locator("tr").allInnerTexts()).map(t=>t.replace(/\s+/g," ").trim().toLowerCase()),["port latest week week before usual week in 2025","inside hormuz","jebel ali 39 28 177","red sea","<b>yanbu</b> 0 0 25"]);
     assert.equal(await page.locator('.os-side table[aria-label="Estimated weekly ship calls at ports"]').count(),0);

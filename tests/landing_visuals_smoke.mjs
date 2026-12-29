@@ -81,7 +81,7 @@ const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json:
     const A = await page.evaluate(() => { const a = document.getElementById('afOp').getBoundingClientRect(), v = document.getElementById('afVal').getBoundingClientRect(); return { gap: v.left - a.right, dh: Math.abs(a.height - v.height) }; });
     check(A.gap >= 4 && A.dh < 2, `${name}: Alerts When and Value controls do not overlap and align (${A.gap.toFixed(0)}px, dh ${A.dh})`);
     // markets view: fiscal chart
-    await page.goto(BASE + '#markets/breakevens'); await page.locator('#marketFinance[open]').waitFor();
+    await page.goto(BASE + '#markets/breakevens'); await page.locator('#marketFinance').waitFor();
     await page.locator('#mkBreakeven tbody tr').first().waitFor();
     const B = await page.evaluate(() => ({ rows: document.querySelectorAll('#mkBreakeven tbody tr').length, key: document.querySelector('#mkBeNote')?.textContent }));
     check(B.rows >= 8 && /Brent/.test(B.key), `${name}: fiscal breakeven bars with labelled Brent line (${B.rows} rows)`);

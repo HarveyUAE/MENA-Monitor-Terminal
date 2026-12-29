@@ -96,7 +96,7 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
 <meta name="mena-worker" content="https://mena-desk.mena-terminal.workers.dev">
 <meta name="mena-turnstile" content="">
 <!-- styles: situation.css map.css base.css terminal.css overlays.css reading.css theatre-guides.css changes.css tv.css compact.css news-nav.css story.css markets.css workspace.css news.css today-dense.css today-hub.css edition.css edition-today.css edition-news.css edition-analysis.css navigation-refine.css pulse.css redesign-news.css redesign-reader.css today-layout.css today-glance.css design-system.css compact-pages.css today-lead.css analysis-pages.css -->
-<link rel="stylesheet" href="site.css?v=5573a87d">
+<link rel="stylesheet" href="site.css?v=9fe09537">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -402,16 +402,16 @@ else window.menaTop=fetch("data/top.json",{cache:"no-cache"}).then(function(r){r
     <section class="card an-p" id="marketCommodities" aria-labelledby="marketCommoditiesTitle">
       <div class="ch"><h2 id="marketCommoditiesTitle">Energy, metals, food and money</h2><small id="commodityDate"></small><a class="more" href="#markets/commodities">All prices</a><select class="btn sm" id="commodityFilter" aria-label="Commodity category"></select></div>
       <table class="mkt an-table" id="mkCom"><tbody id="commodityRows"><tr><td class="empty">Loading prices…</td></tr></tbody></table>
-      <p class="note" id="commodityBasis"></p>
+      <p class="note" id="commodityBasis">Since the war compares with the last price on or before 27 Feb 2026, 1D with the close before, 1W and 1M with the last price at least that long ago. Rates move in basis points (bp). Dubai crude and Asian LNG: the dollar unit is inferred from earlier closes.</p>
       <details class="how-to"><summary>Kinds of price</summary><p><b>Futures, delayed</b> can still change today. <b>Futures daily close</b> is the day's official close. <b>Spot</b> is the price for delivery now. <b>Monthly average</b> is a whole month's mean, so it lags the market. A change can include the move to a new futures contract.</p></details>
       <div class="market-comparisons"><button type="button" class="btn sm" data-commodity-chart="compare">Compare oil</button><button type="button" class="btn sm" data-commodity-chart="gas">Compare gas</button></div>
     </section>
     <section id="marketIndices" class="card an-p" data-desk="markets" aria-labelledby="marketEquitiesTitle">
       <div class="ch"><h2 id="marketEquitiesTitle">Gulf and Egypt stocks</h2><small id="indexDate"></small><a class="more" href="#markets/indices">All indices</a><select class="btn sm" id="indexOrder" aria-label="Sort regional indices"><option value="default">Usual order</option><option value="gain">Biggest gains first</option><option value="loss">Biggest falls first</option><option value="recent">Latest close first</option></select></div>
       <table class="mkt an-table" id="mkIdx"><tbody><tr><td class="empty">Loading index closes…</td></tr></tbody></table>
-      <p class="note" id="indexBasis"></p>
+      <p class="note" id="indexBasis">Verified closes only. A dash means one of the two closes is missing.</p>
     </section>
-    <section class="card an-p" id="marketAlso" aria-labelledby="marketAlsoTitle"><div class="ch"><h2 id="marketAlsoTitle">Also in Markets</h2></div><ul id="marketAlsoList"></ul></section>
+    <section class="card an-p" id="marketAlso" aria-labelledby="marketAlsoTitle"><div class="ch"><h2 id="marketAlsoTitle">Also in Markets</h2></div><ul id="marketAlsoList"><li class="empty">Loading…</li></ul></section>
     <section class="card an-p" id="marketNews" aria-labelledby="marketNewsTitle" hidden>
       <div class="ch"><h2 id="marketNewsTitle">Market news</h2><a class="more" href="#wires?topic=Markets" id="marketNewsAll">All market news</a></div>
       <ul class="list story-list" id="marketNewsList"></ul>
@@ -2426,8 +2426,8 @@ function renderMarketHead(){
   const all=marketAnswers(),[title,sub]=all[marketSection]||[],tab=$("marketPicker").selectedOptions[0]?.textContent;
   $("marketTitle").textContent=title||(marketSection==="overview"?"Markets":tab);$("marketSub").textContent=title?sub:"";
   const html=[["chokepoints","Shipping"],["breakevens","Fiscal and credit"],["calendar","Calendar"]].filter(([id])=>all[id][0]).map(([id,name])=>`<li><a href="#markets/${id}">${name}</a><span>${esc(all[id][0])}</span></li>`).join("");
-  $("marketAlso").hidden=marketSection!=="overview"||!html;
-  if($("marketAlsoList").innerHTML!==html)$("marketAlsoList").innerHTML=html;
+  $("marketAlso").hidden=marketSection!=="overview";
+  if(html&&$("marketAlsoList").innerHTML!==html)$("marketAlsoList").innerHTML=html;
 }
 async function loadMarketFiles(){
   if(curView()!=="markets")return;
