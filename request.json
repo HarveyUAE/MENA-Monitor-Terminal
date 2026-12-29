@@ -3,28 +3,142 @@
   {
    "hash": "exposure",
    "w": 1440,
-   "name": "an-exp-open",
-   "js": "(()=>{document.querySelectorAll('#exposureMount details').forEach(d=>{const t=d.innerText.slice(0,40);if(/UAE|Oman|Saudi|Bab/.test(t))d.open=true});return document.querySelector('#exposureMount').innerText.slice(0,9000)})()"
+   "name": "focus",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));q('[data-ex-act=filter]').click();const g=q('[data-ex-act=gcc]');g.focus();g.click();const x=act();const c=q('[data-ex-act=clear]');c.focus();c.click();return JSON.stringify({gcc:x,clear:act(),chooserOpen:!q('#exFilters').hidden})})()",
+   "noshot": true
   },
   {
-   "hash": "overview",
+   "hash": "exposure",
    "w": 1440,
+   "name": "emptyGcc",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));const was=!q('#exFilters').hidden;const g=q('[data-ex-act=gcc]');g.focus();g.click();return JSON.stringify({openBefore:was,openAfter:!q('#exFilters').hidden,focus:act()})})()",
    "noshot": true,
-   "js": "(()=>document.querySelector('main').innerText.slice(0,9000))()"
+   "store": {
+    "menaExposure.v1": "{\"countries\": [], \"chokes\": []}"
+   }
   },
   {
-   "hash": "markets/chokepoints",
+   "hash": "exposure",
    "w": 1440,
-   "wait": 3000,
-   "name": "an-mkchoke"
+   "name": "yemen",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return JSON.stringify(rows())})()",
+   "noshot": true,
+   "store": {
+    "menaExposure.v1": "{\"countries\": [\"YE\", \"EG\", \"KW\", \"OM\", \"JO\"], \"chokes\": []}"
+   }
   },
   {
-   "hash": "markets/commodities",
+   "hash": "exposure",
    "w": 1440,
-   "wait": 3000,
-   "name": "an-mkcom"
+   "name": "noGulf",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));delete window.MenaGulfNow;document.dispatchEvent(new Event('mena:watchlist'));return JSON.stringify([rows(),q('#exposureTitle').innerText])})()",
+   "noshot": true,
+   "store": {
+    "menaExposure.v1": "{\"countries\": [\"KW\", \"QA\"], \"chokes\": []}"
+   }
+  },
+  {
+   "hash": "exposure?route=suez",
+   "w": 1440,
+   "name": "suezOrder",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return JSON.stringify(rows())})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure?country=XX",
+   "w": 1440,
+   "name": "badCountry",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return document.querySelector('#exposureMount').innerText.slice(0,500)})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 390,
+   "name": "w390",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 600,
+   "name": "w600",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 640,
+   "name": "w640",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 768,
+   "name": "w768",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 839,
+   "name": "w839",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 1024,
+   "name": "w1024",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 1199,
+   "name": "w1199",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 1200,
+   "name": "w1200",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure?route=suez",
+   "w": 390,
+   "name": "w390suez",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan,head:t.tHead.innerText})})()",
+   "noshot": true
+  },
+  {
+   "hash": "countries",
+   "w": 1440,
+   "name": "countries",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return q('#countryHead').innerText.replace(/\\s+/g,' ')})()",
+   "noshot": true
+  },
+  {
+   "hash": "scorecards",
+   "w": 1440,
+   "name": "chart",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));q('[data-risk-view=chart]').click();return [...document.querySelectorAll('#riskPlot .rp-row[title]')].slice(0,3).map(x=>x.title).join(' | ')})()",
+   "noshot": true
+  },
+  {
+   "hash": "exposure",
+   "w": 1440,
+   "name": "linkFocus",
+   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));q('[data-open=KW]').click();const s=q('#ex-KW summary');s.focus();const x=document.activeElement.tagName;document.dispatchEvent(new Event('mena:watchlist'));return x+' -> '+document.activeElement.tagName})()",
+   "noshot": true,
+   "store": {
+    "menaExposure.v1": "{\"countries\": [\"KW\"], \"chokes\": []}"
+   }
   }
  ],
  "ref": "efe4af0b",
- "id": "1798540930"
+ "id": "1798541382"
 }
