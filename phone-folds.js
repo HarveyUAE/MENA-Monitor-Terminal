@@ -110,7 +110,7 @@
   const mark = () => { queued = false; markSections(); markLists(); };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
   const watcher = new MutationObserver(queue);
-  for (const id of ["bBody", "scCases", "exposureMount", ...Object.keys(LISTS)])
+  for (const id of ["bBody", "scCases", "exposureMount", "chokepointDetails", ...Object.keys(LISTS)])
     if ($(id)) watcher.observe($(id), { childList: true, subtree: id === "exposureMount" });
   document.addEventListener("DOMContentLoaded", queue);
   mark();
