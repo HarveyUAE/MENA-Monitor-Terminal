@@ -1,6 +1,140 @@
 {
- "generated": "2026-12-29T11:01:11Z",
+ "generated": "2026-12-29T11:16:02Z",
  "alerts": [
+  {
+   "key": "9ac803404b",
+   "eventId": "b4e3854c2b",
+   "title": "Israeli Fire Kills 10-year-old in Gaza",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Asharq Al-Awsat",
+     "Associated Press"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 3 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T07:27:00Z",
+   "updated": "2026-12-29T11:14:19Z",
+   "url": "https://english.aawsat.com/node/5358057"
+  },
+  {
+   "key": "7b23e483ac",
+   "eventId": "7e8950c8c0",
+   "title": "Houthi-run Saba claims at least 15 killed in Saudi strike on Yemen's Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Yemen Online"
+    ],
+    "outlets": 4,
+    "origins": 0,
+    "speaker": "Houthi-run Saba",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Claim, not confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T22:59:48Z",
+   "updated": "2026-12-29T11:13:40Z",
+   "url": "https://www.jpost.com/middle-east/article-919634"
+  },
+  {
+   "key": "d8d1631146",
+   "eventId": "d8d1631146",
+   "title": "Saudi attack on Yemeni market martyrs at least 30, injures 12",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "State media only",
+    "contestChecked": true,
+    "label": "Unverified claim · State media only"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T11:10:50Z",
+   "updated": "2026-12-29T11:10:50Z",
+   "url": "https://en.mehrnews.com/news/250453/Saudi-attack-on-Yemeni-market-martyrs-at-least-30-injures-12"
+  },
+  {
+   "key": "1223bbef31",
+   "eventId": "1223bbef31",
+   "title": "Saudi Cabinet vows firm defense of Kingdom against missile, drone attacks",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "SA"
+   ],
+   "severity": 2,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Arabiya English"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T10:58:00Z",
+   "updated": "2026-12-29T10:58:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQMTZGS2NGbXY2Q2tkYjQzLURobUJWbmxXNGZYZEdheTc3NU5uV1B3VzVGVm54WnZXWTI1SXpwN3hncngzeHdES1FHRUk0VzBwRnFDU2otMGpqeTZkYzZ6emt3dXpGMmNmcnBwSlgyUkM2c3FQcTZLS0psaVJmaEtULW9jUzFVSW1DLWYzUXVlRTdIWmVpUkV4al9iTnd6czBCVkNZeklxQ05aZzNHbFJRX09VOENreVc1aUgzWTdoNWo0cEwwc2VrVnU4QdIB0AFBVV95cUxQbHBQeWs5UUg1UWxBREdVdzJKTlVjX1BzREpsZk9DMXRwLVRiS2ptYUI4OUVaWVQtd3BaRVBFRUZ5QURWZmlNTGg3X3ppcnJfeG80R1UyMVFya3BqUDZvTjZ3Q0J5N2RQUEsxRlZYQXJ6dEhERFp2dENXU0R4ZmExakp3WDZMX1RLbnEwWEIyTmZvUmUzai0ybFRtR1lwWUpCSkxvWFd5MHJ6UjgwdlZQblpHMHlKTW50WmotNmxJdUx0OWNiakdCZ2F6bDROb0g2?oc=5"
+  },
   {
    "key": "8c37fdef5d",
    "eventId": "8c37fdef5d",
@@ -30,6 +164,41 @@
    "first": "2026-12-29T10:53:35Z",
    "updated": "2026-12-29T10:53:35Z",
    "url": "https://www.gov.uk/government/publications/russian-oil-services-ban"
+  },
+  {
+   "key": "9045105dba",
+   "eventId": "9045105dba",
+   "title": "Tehran sees 'misunderstandings' with Baghdad as Iraq moves to disarm Iran-allied groups",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Khaleej Times"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T10:46:26Z",
+   "updated": "2026-12-29T10:52:38Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/tehran-sees-misunderstandings-baghdad-iraq-moves-disarm-iran-allied-groups"
   },
   {
    "key": "a178bb606f",
@@ -166,76 +335,7 @@
    "url": "https://gulfbusiness.com/en/2026/news/indian-seafarer-killed-in-strait-of-hormuz-drone-attack/"
   },
   {
-   "key": "94105db890",
-   "eventId": "b4e3854c2b",
-   "title": "Israeli occupation forces kill 10-year old Palestinian girl in Gaza",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Associated Press",
-     "Egypt Independent"
-    ],
-    "outlets": 3,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T21:45:14Z",
-   "updated": "2026-12-29T10:30:00Z",
-   "url": "https://www.egyptindependent.com/israeli-occupation-forces-kill-10-year-old-palestinian-girl-in-gaza/"
-  },
-  {
-   "key": "7b23e483ac",
-   "eventId": "7e8950c8c0",
-   "title": "Houthi-run Saba claims at least 15 killed in Saudi strike on Yemen's Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Yemen Online"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "Houthi-run Saba",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-28T22:59:48Z",
-   "updated": "2026-12-29T10:24:20Z",
-   "url": "https://www.jpost.com/middle-east/article-919634"
-  },
-  {
-   "key": "8cd2815d73",
+   "key": "74bceac38d",
    "eventId": "cffd0ba2a1",
    "title": "Gaza war death toll reaches 75,000, says health ministry",
    "theatre": "levant",
@@ -255,7 +355,7 @@
      "France 24",
      "Haaretz"
     ],
-    "outlets": 15,
+    "outlets": 13,
     "origins": 1,
     "speaker": "health ministry",
     "independentCount": 10,
@@ -266,7 +366,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-28T12:12:00Z",
+   "first": "2026-12-28T17:02:16Z",
    "updated": "2026-12-29T10:20:18Z",
    "url": "https://www.khaleejtimes.com/world/mena/gaza-war-death-toll-reaches-75000-israel-october-7-attacks"
   },
@@ -402,6 +502,38 @@
    "url": "https://www.iraqinews.com/iraq/iraq-advances-plans-for-million-ton-iron-production-plant-in-basra/"
   },
   {
+   "key": "6ff35fd7bd",
+   "eventId": "6ff35fd7bd",
+   "title": "260 Houthis dead in Taiz while Hormuz drone strike kills sailor | Daily Sabah",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Daily Sabah"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T09:46:00Z",
+   "updated": "2026-12-29T09:46:00Z",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNkllSzFZdTBZcVlGNVQxUmIzN3JlUGVCdUdDVjZuMHZZVEpqTlRlUUhCcGRHaC11TTlFOUF0NWZWa1owTVE1RFBDTjB3dy1EOUtvSlVPemdhQ1hLczNlRzBkZzVCaTluYWtWWEV2T0ZaWklyRV9zZVExbUxzTUpvV09VNVM4ZThtNUN6UUtzZmtDMDYyVkQzY1A3V0tJZHN1eUFaYk9CN0vSAa4BQVVfeXFMUDA2eHQ4NlBsMDZaeXhXSk1xNVBrQ01OcFp4OWNpaXpkdUtBUFVydkxjNW4xN0JvX09SeVhQckNKc0xrY29od0JYMzF4TGIzSi1aZllfRlJWZ0pZcTJQSTJPZjJNd2gtdmdhNkVEOVJqcHAtNWFId2hJQmxQbDhxWkJVRko2QzhqVWxpLWlLWld6VTZac2dsUDZLTVQ4cGNqZ0lmanZ6YnA4SlEzRTdn?oc=5"
+  },
+  {
    "key": "c87cddfebf",
    "eventId": "c87cddfebf",
    "title": "Iraqi Minister To Kurdistan24: Budget Approval Delayed To Next Week, 'No Problem With Kurdistan Region'",
@@ -498,38 +630,6 @@
    "first": "2026-12-29T09:41:07Z",
    "updated": "2026-12-29T09:41:07Z",
    "url": "https://yemenonline.info/special-reports/15068"
-  },
-  {
-   "key": "43859ff35e",
-   "eventId": "43859ff35e",
-   "title": "Al-Wigh Economic Zone holds economic symposium on boosting its role in Libya’s transit trade",
-   "theatre": "libya",
-   "tag": "Markets",
-   "countries": [
-    "LY"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Libya Herald"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T09:38:00Z",
-   "updated": "2026-12-29T09:38:00Z",
-   "url": "https://libyaherald.com/2026/12/al-wigh-economic-zone-holds-economic-symposium-on-boosting-its-role-in-libyas-transit-trade/"
   },
   {
    "key": "61e13ef1cd",
@@ -664,69 +764,6 @@
    "first": "2026-12-29T09:16:44Z",
    "updated": "2026-12-29T09:16:44Z",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5qS296M2lldUpwUDJTWnNFNW9hWm9YZDNseEJnS3NheVY5akFnRVJucGZSbmhsRUJtelB6NzczMThLWEFXeUdad0hpVkZNTkkz?oc=5"
-  },
-  {
-   "key": "ac9bc39fb4",
-   "eventId": "ac9bc39fb4",
-   "title": "Salva Kiir seeks to extend 15-year rule in South Sudan election",
-   "theatre": "sudan",
-   "tag": "Politics",
-   "countries": [
-    "SS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Al Jazeera English"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T09:05:38Z",
-   "updated": "2026-12-29T09:05:38Z",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/salva-kiir-seeks-to-extend-15-year-rule-in-south-sudan-election?traffic_source=rss"
-  },
-  {
-   "key": "d3f8c97def",
-   "eventId": "d3f8c97def",
-   "title": "Palestine voices solidarity with Cuba, calls for de-escalation",
-   "theatre": "levant",
-   "tag": "Other",
-   "countries": [
-    "PS"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "State media only",
-    "contestChecked": true,
-    "label": "Unverified claim · State media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T09:02:50Z",
-   "updated": "2026-12-29T09:02:50Z",
-   "url": "https://www.aa.com.tr/en/middle-east/palestine-voices-solidarity-with-cuba-calls-for-de-escalation/4174378"
   },
   {
    "key": "2597259f18",
@@ -964,40 +1001,6 @@
    "first": "2026-12-29T05:43:22Z",
    "updated": "2026-12-29T06:37:58Z",
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
-  },
-  {
-   "key": "1d586ad4e2",
-   "eventId": "1d586ad4e2",
-   "title": "U.S. Destroys Another Iranian Mine-Laying Drone Days After Trump Administration Dismisses Hormuz Mine Threat",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Khaleej Times"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 5 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T23:38:13Z",
-   "updated": "2026-12-29T06:27:57Z",
-   "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/"
   }
  ]
 }
