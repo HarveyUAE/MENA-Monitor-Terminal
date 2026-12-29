@@ -1,6 +1,74 @@
 {
- "generated": "2026-12-29T19:31:06Z",
+ "generated": "2026-12-29T19:46:15Z",
  "alerts": [
+  {
+   "key": "cdb3c2f54b",
+   "eventId": "cffd0ba2a1",
+   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL",
+    "US"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 4,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "France 24",
+     "The Washington Post"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "health ministry",
+    "independentCount": 4,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to health ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T00:47:40Z",
+   "updated": "2026-12-29T19:31:22Z",
+   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
+  },
+  {
+   "key": "5965bf5b27",
+   "eventId": "5965bf5b27",
+   "title": "Kuwait Police Seize KD 90,000 Worth of Fireworks in Jahra Home Raid",
+   "theatre": "gulf",
+   "tag": "Conflict",
+   "countries": [
+    "KW"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Arab Times"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T19:26:00Z",
+   "updated": "2026-12-29T19:26:00Z",
+   "url": "https://www.arabtimesonline.com/news/kuwait-police-seize-kd-90000-worth-of-fireworks-in-jahra-home-raid/"
+  },
   {
    "key": "15a119f4da",
    "eventId": "15a119f4da",
@@ -68,6 +136,41 @@
    "first": "2026-12-29T19:10:35Z",
    "updated": "2026-12-29T19:10:35Z",
    "url": "https://www.iranintl.com/en/202612291644"
+  },
+  {
+   "key": "7b23e483ac",
+   "eventId": "7e8950c8c0",
+   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Jerusalem Post",
+     "Reuters"
+    ],
+    "outlets": 4,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Yemen's Houthis, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T22:59:48Z",
+   "updated": "2026-12-29T19:10:08Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha"
   },
   {
    "key": "31b7bb6361",
@@ -304,42 +407,6 @@
    "url": "https://www.jpost.com/middle-east/article-919736"
   },
   {
-   "key": "cdb3c2f54b",
-   "eventId": "cffd0ba2a1",
-   "title": "Gaza death toll passes 75,000, Health Ministry says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 5,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The Washington Post"
-    ],
-    "outlets": 6,
-    "origins": 0,
-    "speaker": "Health Ministry",
-    "independentCount": 5,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Health Ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T00:47:40Z",
-   "updated": "2026-12-29T18:22:37Z",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
-  },
-  {
    "key": "bd0d513fed",
    "eventId": "bd0d513fed",
    "title": "The rising cost of being poor in Iran: What the latest inflation figures reveal",
@@ -437,106 +504,6 @@
    "url": "https://www.newarab.com/news/eisenkot-skip-davos-deal-pro-netanyahu-protests"
   },
   {
-   "key": "09a4a458db",
-   "eventId": "09a4a458db",
-   "title": "Trump says US nearing deal with Iran as Tehran plans to ramp up missile, drone production",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "speaker": "Trump",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T17:56:21Z",
-   "updated": "2026-12-29T17:56:21Z",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQSWJLaU53b2VlRGl2VnduX1l0Zy11TldudThhR0xiYXprRmg1RUt6dV9vZXp1X0xRcm9UczJYd083YWVVSnZaVTAxRk1qUlFOT2psRzRSbTVZQ1BJWjJKcnEzX3dWcmFLb3JsM2trRlpnY2NTSVlNNExQQjJETFlfb2RJRTBVR01wTUMxaFByQ3g4NlJaUkJibVNTUDNWTHktSDlDU2FvblRhWnY2cGYtMlJneVZjNVBJTHdnOW9ad01aOVp2TTFRaFVNNXJGSzA4Y3JPcjVRaHlsQQ?oc=5"
-  },
-  {
-   "key": "ecbcc2a347",
-   "eventId": "ecbcc2a347",
-   "title": "Turkish sources deny reports country hid Hamas chief al-Hayya over fears of Israeli assassination",
-   "theatre": "levant",
-   "tag": "Politics",
-   "countries": [
-    "IL",
-    "PS",
-    "TR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T17:46:55Z",
-   "updated": "2026-12-29T17:46:55Z",
-   "url": "https://www.jpost.com/middle-east/article-919728"
-  },
-  {
-   "key": "91a65d6af7",
-   "eventId": "91a65d6af7",
-   "title": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.01%",
-   "theatre": "gulf",
-   "tag": "Markets",
-   "countries": [
-    "SA"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Investing.com"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T17:43:35Z",
-   "updated": "2026-12-29T17:43:35Z",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQ2xsVk5aQ3dBZDFmZzJENHJBeEdvUlJTb09kTEtlSVVQa29ZVG5uSUNFTHJVYjd6clgxNmNsOHlnV0l0V1FScDFyZTVJRDlJb2VYR2NWQmhQMnZWS0tuNlhXQUZ0SVhWajc5UXI0bEhMRy1TZUpaUkRlZGNkRXZrcXBRY2RiZjdOSTJ2Z1FianZmaVU1LUdpZDgxRFZtdFcyYktZUXUtZG83ZHRoaXJOamc1eVNiUWxrVlBtNFozOHZzR29QZUE?oc=5"
-  },
-  {
    "key": "233743915a",
    "eventId": "233743915a",
    "title": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran",
@@ -562,8 +529,8 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
-   "reason": "breaking",
+   "phase": "sustained",
+   "reason": "material",
    "label": "Sanctions",
    "first": "2026-12-29T17:31:00Z",
    "updated": "2026-12-29T17:31:00Z",
@@ -602,41 +569,6 @@
    "first": "2026-12-29T08:43:00Z",
    "updated": "2026-12-29T17:22:00Z",
    "url": "https://english.aawsat.com/node/5358131"
-  },
-  {
-   "key": "7b23e483ac",
-   "eventId": "7e8950c8c0",
-   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Reuters"
-    ],
-    "outlets": 4,
-    "origins": 1,
-    "speaker": "Yemen's Houthis",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Yemen's Houthis, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-28T22:59:48Z",
-   "updated": "2026-12-29T17:06:09Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-say-saudi-airstrike-kills-28-mocha"
   },
   {
    "key": "ecbcb05fb2",
@@ -1007,6 +939,75 @@
    "first": "2026-12-29T08:56:53Z",
    "updated": "2026-12-29T12:11:20Z",
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaVFFUWlPeEJDUzREOVBpYXRtSEFac2UwdjJYRnQ0dkVMZHBNcG5WSUNaVGlVVVdGa2lsOTU5T3RwM19jNVI0VWY2NlhNSVJ0al9EVER0b3g5TXJEMlhuYS12d1cwYlFxa1J6b2FyVzhkdS1JMEczZTAtZlhlUmg0MDA3QWNrOEdrRGJ2SHRjZEpPV1VoNXRvZDRwUzZFY1JaZjlOX28yRUpVQTNEZVI0NWh4Q2xpaWJXeVAyaHAwNThPeW9ZTm04RTExRE1oUEx2SGFrSlZPc2NvSXhRczhHeDg1X2c?oc=5"
+  },
+  {
+   "key": "1700858361",
+   "eventId": "8db3b98d91",
+   "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "QA",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 5,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Doha News",
+     "Asharq Al-Awsat"
+    ],
+    "outlets": 5,
+    "origins": 0,
+    "speaker": "Nakilat",
+    "independentCount": 5,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Nakilat, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T05:27:52Z",
+   "updated": "2026-12-29T11:34:59Z",
+   "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/"
+  },
+  {
+   "key": "0a32bf86f0",
+   "eventId": "0a32bf86f0",
+   "title": "Sudan criticises UN Security Council over closed-door border meeting",
+   "theatre": "sudan",
+   "tag": "Politics",
+   "countries": [
+    "SD",
+    "ET"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Sudan Tribune",
+     "The Defense Post"
+    ],
+    "outlets": 2,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Reported by 2 newsrooms · unconfirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-28T23:27:43Z",
+   "updated": "2026-12-29T11:21:26Z",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1DUnBERWtwM0l6TUJ4c1d5MjJEMVFNLWZiN2RLeUhGMHJmNFNwcjhNREpndl92UUt6V3lkYkpZWW0zcWFJY3EyR2FNQjF5N25T?oc=5"
   }
  ]
 }
