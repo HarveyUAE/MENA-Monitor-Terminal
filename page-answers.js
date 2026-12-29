@@ -54,5 +54,44 @@
     const high = here.filter(r => r.score === here[0].score), low = here.filter(r => r.score === here.at(-1).score); if (high.length === here.length) return "";
     return `${words(high.map(r => r.name))} ${high.length === 1 ? "is" : "are"} the most vulnerable GCC ${high.length === 1 ? "state" : "states"} at ${high[0].score.toFixed(1)} of 10, ${words(low.map(r => r.name))} the least at ${low[0].score.toFixed(1)}.`;
   }
-  root.MenaAnswers = {exposure, scores, weakest, scenarios, since, theatres, levels, words, day};
+  const pc = v => `${Math.abs(v).toFixed(1)}%`, way = (v, up = "up", down = "down") => `${v < 0 ? down : up} ${pc(v)}`, signed = v => `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${pc(v)}`;
+  const cost = v => v >= 90 && v < 115 ? "costs about twice its pre-war price" : v >= 185 && v < 215 ? "costs about three times its pre-war price" : `costs ${pc(v)} ${v < 0 ? "less" : "more"} than before the war`;
+  /** prices: [{id, name, move, month}], indices: [{name, move}], changes in percent since the war began and over a month. */
+  function markets(prices, indices) {
+    const get = id => list(prices).find(p => p.id === id && Number.isFinite(p.move)), gas = get("ttf"), oil = get("brent"), rows = list(indices).filter(r => Number.isFinite(r.move)), up = rows.filter(r => r.move > 0).length;
+    const price = gas && oil ? `${gas.name} ${cost(gas.move)} and ${oil.name} ${pc(oil.move)} ${oil.move < 0 ? "less" : "more"}` : gas || oil ? `${(gas || oil).name} ${cost((gas || oil).move)}` : "";
+    const stocks = rows.length > 2 ? `${up} of ${rows.length} regional stock markets ${up === 1 ? "is" : "are"} above ${up === 1 ? "its" : "their"} pre-war close` : "";
+    return price || stocks ? [price, stocks].filter(Boolean).join("; ") + "." : "";
+  }
+  function month(prices, ids) {
+    const rows = ids.map(id => list(prices).find(p => p.id === id && Number.isFinite(p.month))).filter(Boolean);
+    return rows.length ? `Over a month ${words(rows.map(r => `${r.name} is ${way(r.month)}`))}.` : "";
+  }
+  const ends = rows => { const s = list(rows).filter(r => Number.isFinite(r.move)).sort((a, b) => b.move - a.move); return s.length > 2 ? [s[0], s.at(-1)] : null; };
+  function indices(rows) {
+    const e = ends(rows); if (!e) return ""; const [top, low] = e;
+    if (low.move >= 0) return `Every regional market is above its pre-war close, from ${top.name}, ${way(top.move)}, to ${low.name}, ${way(low.move)}.`;
+    if (top.move <= 0) return `No regional market is above its pre-war close: ${top.name} is ${way(top.move)}, ${low.name} ${way(low.move)}.`;
+    return `${top.name} has gained the most since the war began, ${pc(top.move)}; ${low.name} has lost the most, ${pc(low.move)}.`;
+  }
+  const leaders = rows => { const e = ends(rows); return e ? `${e[0].name} leads at ${signed(e[0].move)}, ${e[1].name} trails at ${signed(e[1].move)}.` : ""; };
+  function commodities(rows) {
+    const e = ends(rows); if (!e) return ""; const [top, low] = e;
+    return `${top.name} has ${top.move < 0 ? "fallen the least" : "risen the most"} since the war began, ${pc(top.move)}; ${low.name} has ${low.move < 0 ? "fallen the most" : "risen the least"}, ${pc(low.move)}.`;
+  }
+  const above = (rows, what) => { const r = list(rows).filter(x => Number.isFinite(x.move)); return r.length ? `${r.filter(x => x.move > 0).length} of ${r.length} ${what}.` : ""; };
+  /** items: dated events, soonest first. */
+  const calendar = items => list(items).length ? `Next on the calendar: ${items[0].title}, ${items[0].when}.` : "";
+  /** brent: the price now; rows: [{name, value, stuck}], the budget breakeven of each exporter and whether its oil can leave. */
+  function fiscal(brent, rows) {
+    const known = list(rows).filter(r => r.value > 0); if (!(brent > 0) || !known.length) return "";
+    const over = known.filter(r => brent > r.value), stuck = over.filter(r => r.stuck).map(r => r.name).sort();
+    return `At $${Math.round(brent)} Brent is above the budget breakeven of ${over.length} of ${known.length} exporters, on price alone${stuck.length ? `; ${words(stuck)} cannot ship ${stuck.length === 1 ? "its" : "their"} usual volumes` : ""}.`;
+  }
+  /** rows: [{name, status, share}] for the three straits, share as a percentage of a usual week. */
+  function straits(rows) {
+    const says = {Open:"open", Conditional:"open with conditions", Restricted:"restricted", Closed:"closed"}, known = list(rows).filter(r => says[r.status]);
+    return known.length ? known.map((r, i) => `${r.name} is ${says[r.status]}${Number.isFinite(r.share) ? `, at ${r.share}%${i ? "" : " of a usual week's ships"}` : ""}`).join("; ") + "." : "";
+  }
+  root.MenaAnswers = {exposure, scores, weakest, scenarios, since, theatres, levels, markets, month, indices, leaders, commodities, above, calendar, fiscal, straits, words, day};
 })(typeof window === "undefined" ? globalThis : window);

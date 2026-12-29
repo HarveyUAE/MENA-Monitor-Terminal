@@ -26,10 +26,6 @@
   /* Country risk: headlines beside the assumptions */
 
   /* Markets, Indices and Commodities tabs: one line per instrument, dates in their own column */
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows th small { display: inline; margin-inline-start: 8px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows td small { display: inline-block; inline-size: 120px; margin: 0; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="commodities"] .market-rows td:nth-child(3) small { inline-size: 256px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view:is([data-market="indices"], [data-market="commodities"]) .market-rows tbody :is(th, td) { padding-block: 2px; }
 
   /* Daily brief: judgments and bullets in two columns, each a comfortable line length */
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc #bBody .bsec > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; max-inline-size: none; }
@@ -38,8 +34,6 @@
   html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc #bBody .kj > li { display: block; }
 
   /* Markets overview: the source sits beside the index name, so each index takes two lines, not three */
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="overview"] #marketIndices .market-rows th small { display: inline; margin-inline-start: 8px; }
-  html.term[data-density="compact"]:not(.theatre-open) #mainc#mainc .view[data-market="overview"] .market-rows tbody :is(th, td) { padding-block: 2px; }
 
   /* Windows */
   html.term[data-density="compact"] #cmdRes [role="option"] { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-block-size: 28px; padding-block: 2px; }

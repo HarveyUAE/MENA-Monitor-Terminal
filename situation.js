@@ -235,25 +235,6 @@
         `${limited?"Limited coverage: "+reasons.join(", "):"Coverage checked"} · ${healthy.length}/${relevant.length} feeds · ${date(snapshot.checkedAt)}` :
         loadFailed ? "Coverage unavailable" : "Checking coverage…"};
     }
-    function renderHormuz() {
-      const panel = byId("riskHormuz");
-      if (!panel) return;
-      const expanded = Boolean(panel.querySelector("details")?.open);
-      const snapshot = desk();
-      const corridor = snapshot?.chokepoints?.hormuz;
-      const history = [...(corridor?.history || [])].sort((a,b) => String(b.d).localeCompare(String(a.d)));
-      const latest = history[0];
-      const transits = (snapshot?.transits?.sources || []).filter(row => row.value && row.unit && validUrl(row.url));
-      rendering(panel, corridor ? `
-        <p><strong>Status: ${esc(corridor.ladder || "Unavailable")}</strong></p>
-        ${corridor.figure ? `<p>${esc(corridor.figure)}</p>` : ""}
-        <details${expanded?" open":""}><summary>Transit observations and sources</summary>
-        ${latest ? `<p>Latest status on record · ${esc(date(latest.d, "day"))} · ${esc(latest.level)}. ${esc(latest.why || "")} ${latest.url ? evidenceLink("Source", latest.url) : ""}</p>` : ""}
-        <p class="risk-transit-note">Observation periods and vessel classes differ. A like-for-like daily change is unavailable.</p>
-        ${transits.length ? `<ul class="sit-sources">${transits.slice(0,3).map(row => `<li>${evidenceLink(row.source,row.url)} · ${esc(row.value)} ${esc(row.unit)} · ${esc(row.scope)}</li>`).join("")}</ul>` : '<p class="mute">Dated transit observations unavailable.</p>'}
-        </details>
-        <p><a href="#theatres/hormuz">Read the Hormuz outlook</a></p>` : '<p class="mute">The automated corridor assessment is unavailable.</p>');
-    }
     function render() {
       const state = locationState();
       if (!state.active) return;
@@ -380,7 +361,6 @@
         return;
       }
       render();
-      renderHormuz();
       if (!snapshot || Date.now()-lastAttempt>300000) refresh();
       if (!nextLoad) nextLoad=setInterval(()=>{if (!document.hidden) refresh();},300000);
     }
@@ -397,7 +377,6 @@
       title.scrollIntoView({block:"center"});
     });
     $check.addEventListener("click",refresh);
-    document.addEventListener("mena:desk-updated",renderHormuz);
     document.addEventListener("mena:feed-updated",()=>{if(locationState().active)render()});
     document.addEventListener("mena:implications-ready",()=>{if (locationState().active) render();});
     $list.addEventListener("click", event=>{

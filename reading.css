@@ -144,35 +144,14 @@ html.term .event-brief .workspace-title h1 {
 .event-paper [dir="rtl"] { unicode-bidi: isolate; }
 .event-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-[data-view="markets"] .grid { align-items: start; }
-[data-view="markets"] .market-tape .tape {
-  grid-template-columns: none; grid-auto-flow: column;
-  grid-auto-columns: minmax(7.3rem, 1fr); overflow-x: auto; overscroll-behavior-x: contain;
-}
-[data-view="markets"] .market-tape .kpi { border-bottom: 0; border-inline-end: 1px solid var(--line); }
 /* While the wire loads, its list already reaches past the fold, so the page footer is never pulled into view and then pushed away. */
 #feed:has(> .feed-loading) { min-block-size: 100vh; }
-.market-panel .scroll { max-block-size: none; }
 /* The index table fills after the page has drawn, so its box is held at about its usual size and the calendar below it stays put. */
-.market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 9 * 2.75rem); }
-@media (max-width: 1199px) {
-  .market-panel .scroll { max-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
-  .market-panel .scroll:has(> #mkIdx) { min-block-size: calc(var(--panel-head-h) + 8 * var(--row-h)); }
-}
-.market-rows { min-width: 0; }
-.market-rows :is(th, td) { padding: 4px 8px; }
-.market-rows thead th { position: sticky; top: 0; background: var(--panel2); z-index: 1; }
-.market-rows th[scope="row"] { text-align: start; }
-.market-rows tbody td { white-space: nowrap; }
-.market-rows small { display: block; color: var(--mute); font: var(--fs-sm) var(--font-reading); }
 .market-name {
   background: none; border: 0; color: var(--ink); padding: 0;
   text-align: start; font-weight: 600; cursor: pointer;
 }
 .market-name:hover, .market-name:focus-visible { color: var(--data); text-decoration: underline; }
-.market-rows [data-direction="up"] { color: var(--good); }
-.market-rows [data-direction="down"] { color: var(--bad); }
-.market-basis { padding-inline: 8px; margin-block: 4px; }
 .market-comparisons { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px 8px; }
 .market-detail > summary { cursor: pointer; font-weight: 600; padding: 8px; }
 .market-detail[open] > summary { border-bottom: 1px solid var(--line); }

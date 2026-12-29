@@ -45,7 +45,7 @@ html.term .today-pair { grid-template-columns: minmax(0, 1fr); }
 .analysis-tabs a[aria-current="page"] { color: var(--ink); border-color: var(--data); background: color-mix(in srgb, var(--data) 14%, var(--panel)); font-weight: 600; }
 @media (min-width: 840px) {
   .analysis-nav .analysis-tabs { display: flex; }
-  .analysis-nav > select[aria-label="Analysis section"] { display: none; }
+  .analysis-nav > select { display: none; }
   
 }
 

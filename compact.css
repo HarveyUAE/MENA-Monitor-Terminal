@@ -76,22 +76,11 @@ html.term #scCases .case .pp-w {font:600 14px/1.35 var(--font-reading);color:var
 html.term #scCases .pp-pct {font:500 14px var(--font-data);color:var(--data)}
 html.term #scCases .case .thr {border-color:var(--line);padding-left:8px}
 html.term #scCases .sp li {grid-template-columns:6rem minmax(0,1fr)}
-html.term #marketNav a[aria-current] {color:var(--data);border-color:var(--data)}
-html.term [data-view="markets"] .market-rows :is(th,td):not(:first-child) {text-align:right;font-variant-numeric:tabular-nums}
-html.term [data-view="markets"] .market-rows tbody tr:hover {background:var(--panel2)}
-html.term [data-view="markets"] .market-panel .ch {flex-wrap:wrap;gap:4px}
-html.term [data-view="markets"] .market-panel .ch h2 {font-size:14px}
-html.term .futures-note {font-size:12px;padding:4px 12px}
-@media(min-width:840px){
- html.term [data-view="markets"] .workspace-title {flex:0 0 auto}
-}
 @media(max-width:839px){
  #scJump {display:grid;gap:2px;width:100%}
  #scJump button {display:flex;justify-content:space-between;text-align:left;color:var(--ink);background:var(--panel2);border:0;padding:8px;font:500 14px var(--font-reading)}
  #scJump b {font-family:var(--font-data);color:var(--data)}
  html.term #scQ {display:block;white-space:normal}
- html.term #marketNav {flex-wrap:wrap}
- html.term #marketNav a {padding-inline:8px}
 }
 
 /* Risk workspaces */

@@ -196,63 +196,78 @@
   const date = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
   const day = 86400000;
   let loading = false, last = 0;
+  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  // One panel in Markets, in the same frame as the rest of the page.
+  function panel(mount, title, small, link) {
+    const box = el("section", null, "card an-p"), head = el("div", null, "ch");
+    head.append(el("h2", title), el("small", small || ""));
+    if (link) { const a = el("a", link[0], "more"); a.href = link[1]; head.append(a); }
+    box.append(head); mount.append(box);
+    return box;
+  }
   // Calls at ports, to show cargo moving to the coast outside Hormuz. Small numbers, so no percentages.
   function ports(mount, data) {
     const end = Date.parse(data?.through), rows = (data?.rows || []).filter(r => [r.usual, r.prior, r.current].every(v => Number.isSafeInteger(v) && v >= 0));
     if (!Number.isFinite(end) || !rows.length || Date.now() - end > 21 * day) return;
-    const line = (text, cls) => { const p = document.createElement("p"); p.textContent = text; if (cls) p.className = cls; mount.append(p); };
-    const head = document.createElement("div"), title = document.createElement("strong");
-    head.className = "pw-head"; title.textContent = "Ship calls at ports / week"; head.append(title); mount.append(head);
-    line(date.format(end - 6 * day) + " \u2013 " + date.format(end) + " vs the week before (UTC)", Date.now() - end > 12 * day ? "os-warning" : "");
-    const table = document.createElement("table");
-    table.className = "pw-ports";
+    const box = panel(mount, "Ships calling at ports", "Week to " + dayOf.format(end));
+    if (Date.now() - end > 12 * day) box.append(el("p", "No newer count has been published.", "note os-warning"));
+    const table = el("table", null, "an-table pw-ports");
     table.setAttribute("aria-label", "Estimated weekly ship calls at ports");
-    table.innerHTML = `<thead><tr><th>Port</th><th>${Number(data.year)} average</th><th>Prior</th><th>Latest</th></tr></thead>`;
+    table.innerHTML = `<thead><tr><th scope="col">Port</th><th scope="col" class="num">Latest week</th><th scope="col" class="num">Week before</th><th scope="col" class="num">Usual week in ${Number(data.year)}</th></tr></thead>`;
     for (const group of [...new Set(rows.map(r => r.group))]) {
-      const body = table.createTBody(), label = document.createElement("th");
-      label.colSpan = 4; label.scope = "rowgroup"; label.className = "mute"; label.textContent = group;
+      const body = table.createTBody(), label = el("th", group);
+      label.colSpan = 4; label.scope = "rowgroup"; label.className = "mute";
       body.insertRow().append(label);
       for (const r of rows.filter(x => x.group === group)) {
-        const tr = body.insertRow(), th = document.createElement("th");
-        th.scope = "row"; th.textContent = r.name; tr.append(th);
-        for (const v of [r.usual, r.prior, r.current]) tr.insertCell().textContent = v;
+        const tr = body.insertRow(), th = el("th", r.name);
+        th.scope = "row"; tr.append(th);
+        for (const v of [r.current, r.prior, r.usual]) { const td = tr.insertCell(); td.textContent = v; td.className = "num"; }
       }
     }
-    mount.append(table);
-    line("Ships seen calling by satellite and shore receivers. One with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: almost no calls have been counted there since August, when tankers were reported hiding theirs.");
+    box.append(table, el("p", "Counted by satellite and shore receivers. A ship with its signal off is missed, so 0 does not mean a port is closed. Red Sea calls may be well undercounted. Yanbu is left out: almost no calls have been counted there since August, when tankers were reported hiding theirs.", "note"));
   }
   // Ways around the straits: data/bypass-routes.json, checked by hand against the sources it names (check_staleness.py asks after 60 days).
   // The list began as World Monitor's, which sends Gulf cargo round the Cape; a ship inside the Gulf cannot get there.
   function bypass(mount, data, calls) {
     if (data?.version !== 1 || !Array.isArray(data.groups)) return;
-    const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
-    const day = value => dayOf.format(Date.parse(value + "T00:00:00Z"));
-    const head = el("div", "", "pw-head"), box = el("div", "", "pw-bypass");
-    head.append(el("strong", "Ways around the straits"));
-    const map = el("a", "Pipelines on the map"); map.href = "#map/24h/pipelines/26,46,4"; head.append(map);
-    box.append(head, el("p", "mb/d is million barrels a day. Each figure has its own date. Checked " + day(data.checkedOn) + "."));
+    const on = value => dayOf.format(Date.parse(value + "T00:00:00Z"));
+    const box = panel(mount, "Ways round the straits", "Checked " + on(data.checkedOn), ["Pipelines on the map", "#map/24h/pipelines/26,46,4"]);
+    const table = el("table", null, "an-table pw-bypass");
+    table.innerHTML = '<thead><tr><th scope="col">Route</th><th scope="col">Carries</th><th scope="col">Now</th><th scope="col">Limit</th></tr></thead>';
     for (const group of data.groups) {
-      box.append(el("h3", group.around));
-      const list = el("dl");
+      const body = table.createTBody(), label = el("th", "Round the " + group.around);
+      label.colSpan = 4; label.scope = "rowgroup"; label.className = "mute";
+      body.insertRow().append(label);
       for (const r of group.routes) {
-        const term = el("dt", r.name), port = r.port && calls?.rows?.find(x => x.name === r.port);
-        term.append(el("span", r.path, "mute"));
-        const text = el("dd");
-        const row = (label, value) => { const p = el("p"); p.append(el("b", label + " "), value); text.append(p); return p; };
-        row("Carries", r.carries + ". Capacity: " + r.capacity + ".");
-        row(r.asOf ? day(r.asOf) : "Now", r.now + ".");
-        if (port) row("Ship calls at " + port.name, `${port.current} in the week to ${day(calls.through)}, against ${port.usual} in an average week of ${calls.year}.`);
-        const last = row("Limit", r.limit + " ");
-        r.sources.forEach(([name, url], i) => { if (!/^https:\/\//.test(url)) return; const a = el("a", name); a.href = url; a.target = "_blank"; a.rel = "noopener"; last.append(i ? ", " : "", a); });
-        list.append(term, text);
+        const tr = body.insertRow(), port = r.port && calls?.rows?.find(x => x.name === r.port), name = el("th", r.name);
+        name.scope = "row"; name.append(el("small", r.path)); tr.append(name);
+        const carries = tr.insertCell(), now = tr.insertCell(), limit = tr.insertCell();
+        carries.append(r.carries, el("small", r.capacity));
+        now.append(r.now + ".", el("small", (r.asOf ? on(r.asOf) : "No date") + (port ? `. ${port.name} had ${port.current} ship calls in the week to ${on(calls.through)}, against a usual ${port.usual}` : "")));
+        limit.append(r.limit, el("small"));
+        r.sources.forEach(([label, url]) => { if (!/^https:\/\//.test(url)) return; const a = el("a", label); a.href = url; a.target = "_blank"; a.rel = "noopener"; limit.lastChild.append(limit.lastChild.childNodes.length ? ", " : "", a); });
       }
-      box.append(list);
-      if (group.none) box.append(el("p", group.none));
     }
-    mount.append(box);
+    box.append(table, el("p", [...data.groups.map(g => g.none), "mb/d is million barrels a day."].filter(Boolean).join(" "), "note"));
   }
   const dayOf = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+  // Markets shows the straits in its own table (index.html drawChoke), so only what that table leaves out is drawn here.
+  function paintMarkets(mount, data) {
+    mount.textContent = "";
+    // Every value is checked and escaped by trackerTable() before it is written.
+    const html = window.MenaTodayHub?.pure?.trackerTable?.(data);
+    if (html) {
+      const box = panel(mount, "Oil and cargo that got out", ""), all = data.crossings?.current, week = data.rows?.find(r => /Hormuz/.test(r.name))?.current;
+      box.insertAdjacentHTML("beforeend", html);
+      const head = box.querySelector(".ship-est-head");
+      box.querySelector(".ch small").textContent = head.textContent.replace(/^.*, /, "").replace(/^./, c => c.toUpperCase());
+      head.remove();
+      if (Number.isSafeInteger(all) && Number.isSafeInteger(week)) box.append(el("p", `Why ${all} crossings here and ${week} above: this source counts every crossing, small vessels and ships that went silent on the way included, for a later week. PortWatch counts only ships it can see from their signals.`, "note"));
+    }
+    ports(mount, data?.ports);
+  }
   function paint(mount, data) {
+    if (markets.contains(mount)) return paintMarkets(mount, data);
     const end = Date.parse(data?.through);
     mount.innerHTML = '<div class="pw-head"><strong>All tracked vessel transits / week</strong><a target="_blank" rel="noopener" href="https://portwatch.imf.org/">IMF PortWatch</a></div>';
     const note = text => {
@@ -293,11 +308,10 @@
     mount.insertAdjacentHTML("beforeend", window.MenaTodayHub?.pure?.trackerTable?.(data) || "");
     const checkedText=Number.isFinite(checked)?" Source checked "+date.format(checked)+".":"";
     note("Seven daily AIS estimates summed per passage. Ships with no AIS signal may be missed."+(normal?" Normal year: the weekly average of the last full year before each passage was disrupted.":"")+" The Vortexa figure is a daily tanker average for a separate period and vessel population."+checkedText);
-    if (markets.contains(mount)) ports(mount, data.ports);
   }
   async function refresh(){
     if(loading || document.hidden || Date.now()-last<300000 ||
-       ![...mounts].some(m=>!m.closest("[hidden]") && (!markets.contains(m)||markets.open)))return;
+       ![...mounts].some(m=>!m.closest("[hidden]") && (!markets.contains(m)||!markets.hidden)))return;
     loading = true;
     try {
       const data = await window.menaSiteJson("data/portwatch.json");
@@ -307,7 +321,7 @@
       if(data)last=Date.now();
     }finally{loading=false}
   }
-  markets.addEventListener("toggle",refresh);
+  document.addEventListener("mena:market-section",refresh);
   document.addEventListener("mena:view",refresh);
   document.addEventListener("visibilitychange",refresh);
   setInterval(refresh,300000);
