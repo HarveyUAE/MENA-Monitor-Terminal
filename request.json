@@ -1,16 +1,69 @@
 {
- "shots": [],
+ "shots": [
+  {
+   "hash": "markets",
+   "w": 1440,
+   "name": "overview-1440"
+  },
+  {
+   "hash": "markets",
+   "w": 390,
+   "name": "overview-390"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1440,
+   "name": "indices-1440"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 390,
+   "name": "indices-390"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1440,
+   "name": "commodities-1440"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 390,
+   "name": "commodities-390"
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1440,
+   "name": "breakevens-1440"
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 390,
+   "name": "breakevens-390"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 1440,
+   "name": "chokepoints-1440"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 390,
+   "name": "chokepoints-390"
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 1440,
+   "name": "calendar-1440"
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 390,
+   "name": "calendar-390"
+  }
+ ],
  "smokes": [
-  "workspaces_smoke",
-  "explanations_smoke",
-  "equity_integrity_smoke",
-  "lazy_views_smoke",
-  "robustness_smoke",
-  "landing_visuals_smoke",
-  "desk_smoke",
-  "quote_integrity_smoke",
-  "phone_folds_smoke"
+  "workspaces_smoke"
  ],
  "ref": "claude/markets-overview",
- "id": "1798546461b"
+ "id": "1798546687b"
 }
