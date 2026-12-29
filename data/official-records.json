@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T07:45:27Z",
+ "generatedAt": "2026-12-29T20:30:38Z",
  "sanctions": {
   "days": 45,
   "lists": {
@@ -9,7 +9,7 @@
     "name": "US sanctions list (SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-29T07:45:27Z",
+    "checkedAt": "2026-12-29T20:30:38Z",
     "total": 19821,
     "regional": 6190,
     "publishedAt": "2026-12-18T00:00:00Z"
@@ -19,7 +19,7 @@
     "name": "US consolidated list (non-SDN)",
     "url": "https://ofac.treasury.gov/recent-actions",
     "ok": true,
-    "checkedAt": "2026-12-29T07:45:27Z",
+    "checkedAt": "2026-12-29T20:30:38Z",
     "total": 1068,
     "regional": 56,
     "publishedAt": "2026-11-04T00:00:00Z"
@@ -29,7 +29,7 @@
     "name": "UK sanctions list",
     "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
     "ok": true,
-    "checkedAt": "2026-12-29T07:45:27Z",
+    "checkedAt": "2026-12-29T20:30:38Z",
     "total": 6478,
     "regional": 1668,
     "publishedAt": "2026-12-23T00:00:00Z"
@@ -39,7 +39,7 @@
     "name": "UN Security Council list",
     "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
     "ok": true,
-    "checkedAt": "2026-12-29T07:45:27Z",
+    "checkedAt": "2026-12-29T20:30:38Z",
     "total": 1008,
     "regional": 442,
     "publishedAt": "2026-12-29T00:00:05Z"
@@ -50,8 +50,8 @@
     "url": "https://www.sanctionsmap.eu/",
     "additionsOnly": true,
     "ok": false,
-    "checkedAt": "2026-12-29T07:45:27Z",
-    "laws": 21,
+    "checkedAt": "2026-12-29T20:30:38Z",
+    "laws": 20,
     "unread": [
      {
       "celex": "32026R2836",
@@ -1036,9 +1036,9 @@
   "name": "US National Geospatial-Intelligence Agency",
   "url": "https://msi.nga.mil/NavWarnings",
   "ok": true,
-  "checkedAt": "2026-12-29T07:45:27Z",
-  "asOf": "2026-12-28T15:35:00Z",
-  "read": 394,
+  "checkedAt": "2026-12-29T20:30:38Z",
+  "asOf": "2026-12-29T15:25:00Z",
+  "read": 396,
   "items": [
    {
     "id": "HYDROPAC 3837/2026",
@@ -1113,17 +1113,30 @@
     "text": "ARABIAN SEA.\nGULF OF OMAN.\nSTRAIT OF HORMUZ.\nU.A.E.\nDNC 10.\nGPS, GNSS, AND AIS INTERFERENCE REPORTED IN\nVICINITY OF FUJAIRAH (25-07.33N 056-20.05E).\nVESSELS ARE ADVISED TO NAVIGATE WITH EXTREME\nCAUTION."
    },
    {
-    "id": "HYDROPAC 3851/2026",
-    "area": "redsea",
-    "areaName": "Red Sea and Gulf of Aden",
+    "id": "HYDROLANT 2605/2026",
+    "area": "maghreb",
+    "areaName": "North African coast",
     "kind": "exercise",
-    "issuedAt": "2026-12-27T18:29:00Z",
-    "until": "2026-12-29T15:00:00Z",
+    "issuedAt": "2026-12-29T01:27:00Z",
+    "until": "2026-12-31T00:59:00Z",
     "at": [
-     21.422,
-     39.167
+     29.883,
+     -10.25
     ],
-    "text": "RED SEA.\nSAUDI ARABIA.\n1. HAZARDOUS OPERATIONS 0400Z TO 1400Z\n   DAILY 28 AND 29 DEC IN AREA BOUND BY\n   21-25.30N 039-10.00E, 21-23.10N 039-06.40E,\n   21-23.10N 038-58.30E, 21-13.24N 038-58.30E.\n2. CANCEL THIS MSG 291500Z DEC 26."
+    "text": "NORTH ATLANTIC.\nMOROCCO.\n1. HAZARDOUS OPERATIONS 300001Z TO 302359Z DEC\n   IN AREAS BOUND BY:\n   A. 29-53.00N 010-15.00W, 30-13.15N 010-15.05W,\n      30-11.60N 010-23.52W, 30-08.59N 010-29.38W,\n      30-03.55N 010-34.90W, 29-58.06N 010-37.45W,\n      29-53.04N 010-38.36W.\n   B. 26-50.00N 014-00.00W, 26-50.00N 014-22.36W,\n      26-57.65N 014-20.62W, 27-04.27N 014-15.70W,\n      27-08.60N 014-08.43W, 27-10.00N 014-00.00W.\n2. CANCEL THIS MSG 310059Z DEC 26."
+   },
+   {
+    "id": "HYDROPAC 3866/2026",
+    "area": "arabian",
+    "areaName": "Arabian Sea",
+    "kind": "exercise",
+    "issuedAt": "2026-12-28T18:23:00Z",
+    "until": "2027-01-29T20:00:00Z",
+    "at": [
+     24.6,
+     61.751
+    ],
+    "text": "ARABIAN SEA.\nPAKISTAN.\n1. HAZARDOUS OPERATIONS 0300Z TO 1900Z DAILY\n   01 THRU 29 JAN 27 EXCEPT SATURDAYS AND SUNDAYS\n   IN AREAS BOUND BY:\n   A. 24-24.30N 066-42.00E, 24-19.00N 066-58.00E,\n      24-00.00N 066-39.00E, 24-11.00N 066-27.00E.\n   B. 24-36.02N 062-30.03E, 24-36.02N 063-15.03E,\n      24-21.02N 063-15.03E, 24-21.02N 062-30.03E.\n   C. 24-36.02N 061-45.03E, 24-36.02N 062-30.03E,\n      24-21.02N 062-30.03E, 24-21.02N 061-45.03E.\n   D. 24-22.00N 066-27.00E, 24-16.30N 066-33.00E,\n      24-10.30N 066-27.00E, 24-16.18N 066-20.50E.\n2. CANCEL THIS MSG 292000Z JAN 27."
    },
    {
     "id": "HYDROPAC 3519/2026",
@@ -1149,6 +1162,19 @@
      38.914
     ],
     "text": "RED SEA.\nSAUDI ARABIA.\nHAZARDOUS OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE IN AREA BOUND BY\n21-31.95N 038-54.85E, 21-29.50N 038-47.80E,\n21-19.60N 038-51.70E, 21-21.60N 038-57.50E,\n21-23.45N 038-58.20E."
+   },
+   {
+    "id": "HYDROPAC 3865/2026",
+    "area": "hormuz",
+    "areaName": "Gulf and Hormuz",
+    "kind": "hazard",
+    "issuedAt": "2026-12-28T17:01:00Z",
+    "until": "2027-01-25T00:01:00Z",
+    "at": [
+     26.489,
+     51.974
+    ],
+    "text": "PERSIAN GULF.\nBAHRAIN.\n1. PIPELINE OPERATIONS IN PROGRESS UNTIL 24 JAN 27\n   BY BARGE MC DERMOTT DB30 IN AREA BOUND BY\n   26-29.34N 051-58.43E, 26-28.26N 052-02.12E,\n   26-27.46N 052-03.43E, 26-16.38N 051-51.45E,\n   26-19.54N 051-47.63E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3540/26.\n3. CANCEL THIS MSG 250001Z JAN 27."
    },
    {
     "id": "HYDROPAC 3846/2026",
@@ -1210,31 +1236,6 @@
      56.538
     ],
     "text": "STRAIT OF HORMUZ.\nOMAN.\nDIDAMAR LIGHT IN 26-28.60N 056-32.30E.\nUNLIT AND RACON INOPERATIVE."
-   },
-   {
-    "id": "HYDROPAC 3545/2026",
-    "area": "hormuz",
-    "areaName": "Gulf and Hormuz",
-    "kind": "hazard",
-    "issuedAt": "2026-11-30T01:23:00Z",
-    "until": "2027-01-01T00:01:00Z",
-    "at": [
-     25.957,
-     51.547
-    ],
-    "text": "PERSIAN GULF.\nBAHRAIN.\n1. CABLE OPERATIONS IN PROGRESS UNTIL\n   31 DEC BY M/V HONG KUN MEI GUI\n   ALONG TRACKLINE JOINING\n   25-57.40N 051-32.80E, 25-58.20N 051-33.20E,\n   25-58.60N 051-34.10E, 25-58.50N 051-40.00E,\n   25-58.90N 051-41.70E, 25-58.90N 051-48.10E,\n   25-52.30N 051-53.30E, 25-51.60N 051-55.70E,\n   25-51.90N 051-55.60E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 010001Z JAN 27."
-   },
-   {
-    "id": "HYDROPAC 3540/2026",
-    "area": "hormuz",
-    "areaName": "Gulf and Hormuz",
-    "kind": "hazard",
-    "issuedAt": "2026-11-29T14:21:00Z",
-    "at": [
-     26.468,
-     51.951
-    ],
-    "text": "PERSIAN GULF.\nBAHRAIN.\nPIPELINE OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE\nBY BARGE MC DERMOTT DB30 IN AREA BOUND BY\n26-28.10N 051-57.06E, 26-24.71N 052-00.73E,\n26-11.03N 051-45.59E, 26-14.45N 051-42.07E.\nTWO MILE BERTH REQUESTED."
    },
    {
     "id": "HYDROPAC 3539/2026",
