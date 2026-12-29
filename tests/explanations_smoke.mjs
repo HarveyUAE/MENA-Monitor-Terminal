@@ -107,7 +107,8 @@ async function run(width) {
 
   await open("#markets/shipping", "#cpLadder .cprow");
   assert.equal(await page.locator('#marketNav a[aria-current]').getAttribute("href"), "#markets/chokepoints");
-  assert.match(await page.locator("#marketTitle").innerText(), /Hormuz is[\s\S]*Bab el-Mandeb is[\s\S]*Suez is/);
+  assert.match(await page.locator("#marketTitle").innerText(), /^Hormuz(?: is|:)/);
+  assert.match(await page.locator("#marketSub").innerText(), /Bab el-Mandeb is[\s\S]*Suez is/);
   const evidence = page.locator("#cpLadder .cp-evidence").first();
   assert.equal(await evidence.locator("li").first().isVisible(), false);
   const promised = Number((await evidence.locator("summary").innerText()).match(/(\d+) reports?/)[1]);

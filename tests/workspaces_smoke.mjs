@@ -54,7 +54,7 @@ try {
       if(target==="commodities"){
         await page.locator('#mkCom [data-commodity-chart=sugar]').waitFor();
         await page.selectOption('#commodityFilter','softs');
-        assert.equal(await page.locator('#mkCom tr').count(),3);
+        assert.equal(await page.locator('#mkCom tbody tr').count(),3);
         for(const id of ['coffee','cocoa','sugar']){
           const row=page.locator(`#mkCom tr:has([data-commodity-chart="${id}"])`);
           assert.match(await row.textContent(),/USD\/kg[\s\S]*Yahoo Finance[\s\S]*(daily close|delayed)/);
