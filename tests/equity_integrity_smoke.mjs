@@ -58,7 +58,7 @@ try{
   assert.match(await markets('legacy').textContent(),/Unverified/);
   assert.equal(await markets('legacy').locator('a').getAttribute('href'),'https://finance.yahoo.com/quote/DFMGI.AE/');
   assert.deepEqual(await markets('kw_premier').locator('td a').allTextContents(),['24 Feb']);
-  assert.match(await markets('kw_premier').locator('td').first().textContent(),/^9,155\.77/);
+  assert.match(await markets('kw_premier').locator('td').first().textContent(),/9,155\.77$/);
   assert.match(await markets('fadgi').textContent(),/Unverified/);
   assert.equal(await markets('kw_all').locator('.mkt-move').textContent(),'–');
   for(const [id,country,,,,expected] of cases.slice(0,3)){
