@@ -1,144 +1,50 @@
 {
  "shots": [
   {
-   "hash": "exposure",
-   "w": 1440,
-   "name": "focus",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));q('[data-ex-act=filter]').click();const g=q('[data-ex-act=gcc]');g.focus();g.click();const x=act();const c=q('[data-ex-act=clear]');c.focus();c.click();return JSON.stringify({gcc:x,clear:act(),chooserOpen:!q('#exFilters').hidden})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "name": "emptyGcc",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));const was=!q('#exFilters').hidden;const g=q('[data-ex-act=gcc]');g.focus();g.click();return JSON.stringify({openBefore:was,openAfter:!q('#exFilters').hidden,focus:act()})})()",
-   "noshot": true,
-   "store": {
-    "menaExposure.v1": "{\"countries\": [], \"chokes\": []}"
-   }
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "name": "yemen",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return JSON.stringify(rows())})()",
-   "noshot": true,
-   "store": {
-    "menaExposure.v1": "{\"countries\": [\"YE\", \"EG\", \"KW\", \"OM\", \"JO\"], \"chokes\": []}"
-   }
-  },
-  {
-   "hash": "exposure",
-   "w": 1440,
-   "name": "noGulf",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));delete window.MenaGulfNow;document.dispatchEvent(new Event('mena:watchlist'));return JSON.stringify([rows(),q('#exposureTitle').innerText])})()",
-   "noshot": true,
-   "store": {
-    "menaExposure.v1": "{\"countries\": [\"KW\", \"QA\"], \"chokes\": []}"
-   }
-  },
-  {
-   "hash": "exposure?route=suez",
-   "w": 1440,
-   "name": "suezOrder",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return JSON.stringify(rows())})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure?country=XX",
-   "w": 1440,
-   "name": "badCountry",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return document.querySelector('#exposureMount').innerText.slice(0,500)})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
-   "w": 390,
-   "name": "w390",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
-   "w": 600,
-   "name": "w600",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
-   "w": 640,
-   "name": "w640",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
-   "w": 768,
-   "name": "w768",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
-   "w": 839,
-   "name": "w839",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
+   "hash": "scorecards",
    "w": 1024,
-   "name": "w1024",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
+   "name": "ux-sc-1024",
+   "js": "JSON.stringify([...document.querySelectorAll('#heat thead th')].map(t=>[t.innerText,t.scrollWidth,t.clientWidth,Math.max(...[...t.querySelectorAll('*')].map(x=>x.scrollWidth),0)]))"
   },
   {
-   "hash": "exposure",
-   "w": 1199,
-   "name": "w1199",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure",
+   "hash": "scorecards",
    "w": 1200,
-   "name": "w1200",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const s=q('.ex-scroll'),t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({scroll:[s.scrollWidth,s.clientWidth],doc:[document.documentElement.scrollWidth,innerWidth],table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan})})()",
-   "noshot": true
-  },
-  {
-   "hash": "exposure?route=suez",
-   "w": 390,
-   "name": "w390suez",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));document.querySelectorAll('[data-open]').forEach(b=>b.click());const t=q('.ex-table'),d=q('.ex-table .ex-detail');return JSON.stringify({table:t.getBoundingClientRect().width,detail:d.getBoundingClientRect().width,span:d.colSpan,head:t.tHead.innerText})})()",
-   "noshot": true
-  },
-  {
-   "hash": "countries",
-   "w": 1440,
-   "name": "countries",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));return q('#countryHead').innerText.replace(/\\s+/g,' ')})()",
-   "noshot": true
+   "name": "ux-sc-1200",
+   "js": "JSON.stringify([getComputedStyle(document.querySelector('[data-view=scorecards] > .grid')).gap,getComputedStyle(document.querySelector('#gulfNow')||document.body).gap,[...document.querySelectorAll('#heat thead th')].map(t=>[t.innerText,t.scrollWidth,t.clientWidth])])"
   },
   {
    "hash": "scorecards",
    "w": 1440,
-   "name": "chart",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));q('[data-risk-view=chart]').click();return [...document.querySelectorAll('#riskPlot .rp-row[title]')].slice(0,3).map(x=>x.title).join(' | ')})()",
-   "noshot": true
+   "name": "ux-sc-light",
+   "store": {
+    "color-scheme": "light"
+   }
+  },
+  {
+   "hash": "scorecards",
+   "w": 640,
+   "name": "ux-sc-640"
+  },
+  {
+   "hash": "exposure",
+   "w": 640,
+   "name": "ux-ex-640"
   },
   {
    "hash": "exposure",
    "w": 1440,
-   "name": "linkFocus",
-   "js": "(()=>{const q=s=>document.querySelector(s),act=()=>{const a=document.activeElement;return a?.dataset?.exAct||a?.dataset?.open||a?.tagName};const rows=()=>[...document.querySelectorAll('.ex-table tr[data-country]')].map(r=>r.innerText.replace(/\\s+/g,' '));q('[data-open=KW]').click();const s=q('#ex-KW summary');s.focus();const x=document.activeElement.tagName;document.dispatchEvent(new Event('mena:watchlist'));return x+' -> '+document.activeElement.tagName})()",
+   "name": "ux-ex-m",
    "noshot": true,
-   "store": {
-    "menaExposure.v1": "{\"countries\": [\"KW\"], \"chokes\": []}"
-   }
+   "js": "JSON.stringify([...document.querySelectorAll('#exposureMount .ch a.more, #exposureMount .ch h2, .ex-straits tbody th, .ex-table tbody th a')].slice(0,14).map(e=>{const s=getComputedStyle(e);return [e.innerText,s.fontSize,s.fontWeight,s.color]}).concat([...document.querySelectorAll('.ex-open')].slice(0,1).map(e=>[e.offsetWidth,e.offsetHeight])))"
+  },
+  {
+   "hash": "overview",
+   "w": 1440,
+   "name": "ux-ov-m",
+   "noshot": true,
+   "js": "JSON.stringify([...document.querySelectorAll('.gn h2 a, .gn-rows button > b')].slice(0,10).map(e=>{const s=getComputedStyle(e);return [e.innerText,s.fontSize,s.fontWeight,s.color]}))"
   }
  ],
- "ref": "efe4af0b",
- "id": "1798541382"
+ "ref": "claude/exposure-scores",
+ "id": "1798541597"
 }
