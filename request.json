@@ -1,84 +1,119 @@
 {
  "shots": [
   {
-   "hash": "wires",
+   "hash": "overview",
    "w": 1440,
    "h": 1000,
-   "name": "n-stories-1440",
-   "wait": 5000
-  },
-  {
-   "hash": "wires/wire",
-   "w": 1440,
-   "h": 1000,
-   "name": "n-wire-1440",
-   "wait": 5000
-  },
-  {
-   "hash": "situation",
-   "w": 1440,
-   "h": 1000,
-   "name": "n-time-1440",
-   "wait": 5000
-  },
-  {
-   "hash": "wires/saved",
-   "w": 1440,
-   "h": 1000,
-   "name": "n-saved-1440",
-   "wait": 4000
-  },
-  {
-   "hash": "signals",
-   "w": 1440,
-   "h": 1000,
-   "name": "n-src-1440",
-   "wait": 5000,
+   "name": "today-1440",
+   "wait": 7000,
    "full": true
   },
   {
-   "hash": "wires",
+   "hash": "markets",
    "w": 1440,
    "h": 1000,
-   "name": "n-filter-1440",
-   "wait": 5000,
-   "js": "document.getElementById('nfilToggle').click()"
+   "name": "overview-1440",
+   "wait": 4000,
+   "full": true
   },
   {
-   "hash": "wires",
+   "hash": "markets/indices",
+   "w": 1440,
+   "h": 1000,
+   "name": "indices-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1440,
+   "h": 1000,
+   "name": "commodities-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 1440,
+   "h": 1000,
+   "name": "calendar-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1440,
+   "h": 1000,
+   "name": "fiscal-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 1440,
+   "h": 1000,
+   "name": "shipping-1440",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "overview",
    "w": 390,
    "h": 844,
-   "name": "n-stories-390",
-   "wait": 5000
+   "name": "today-390",
+   "wait": 7000,
+   "full": true
   },
   {
-   "hash": "situation",
+   "hash": "markets",
    "w": 390,
    "h": 844,
-   "name": "n-time-390",
-   "wait": 5000
+   "name": "overview-390",
+   "wait": 4000,
+   "full": true
   },
   {
-   "hash": "signals",
+   "hash": "markets/indices",
    "w": 390,
    "h": 844,
-   "name": "n-src-390",
-   "wait": 5000
+   "name": "indices-390",
+   "wait": 4000,
+   "full": true
   },
   {
-   "hash": "wires",
-   "w": 1024,
-   "h": 800,
-   "name": "n-stories-1024",
-   "wait": 5000
+   "hash": "markets/commodities",
+   "w": 390,
+   "h": 844,
+   "name": "commodities-390",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 390,
+   "h": 844,
+   "name": "calendar-390",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 390,
+   "h": 844,
+   "name": "fiscal-390",
+   "wait": 4000,
+   "full": true
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 390,
+   "h": 844,
+   "name": "shipping-390",
+   "wait": 4000,
+   "full": true
   }
  ],
- "smokes": [
-  "official_records_smoke",
-  "signals_smoke",
-  "wire_controls_smoke",
-  "news_reader_smoke"
- ],
- "ref": "claude/news-tabs",
- "id": "1798545079"
+ "smokes": [],
+ "ref": "claude/markets-overview",
+ "id": "1798545188"
 }
