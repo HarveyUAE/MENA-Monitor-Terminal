@@ -1,138 +1,142 @@
 {
- "generated": "2026-12-29T21:46:02Z",
+ "generated": "2026-12-29T22:01:02Z",
  "alerts": [
   {
-   "key": "bd0d513fed",
-   "eventId": "bd0d513fed",
-   "title": "Being poor in Iran: Inflation exceeds 100% as basic food prices surge over 300%",
-   "theatre": "iran",
-   "tag": "Markets",
+   "key": "2fad79c52e",
+   "eventId": "2fad79c52e",
+   "title": "Exclusive-Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+   "theatre": "levant",
+   "tag": "Other",
    "countries": [
+    "IL",
+    "US",
     "IR"
    ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T21:32:48Z",
-   "updated": "2026-12-29T21:32:48Z",
-   "url": "https://www.iranintl.com/en/202612296287"
-  },
-  {
-   "key": "eef7d586d2",
-   "eventId": "eef7d586d2",
-   "title": "US envoy to UN says Cuba’s weapons ‘mirror’ Iran's",
-   "theatre": "iran",
-   "tag": "Negotiations",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 0,
-    "partisanOnly": true,
-    "official": false,
-    "confirmers": [],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 0,
-    "provenance": true,
-    "sourceScope": "Partisan media only",
-    "contestChecked": true,
-    "label": "Unverified claim · Partisan media only"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T21:25:27Z",
-   "updated": "2026-12-29T21:25:27Z",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-envoy-un-alleges-cubas-weapons-mirror-iranian-designs"
-  },
-  {
-   "key": "cdb3c2f54b",
-   "eventId": "cffd0ba2a1",
-   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL",
-    "US"
-   ],
-   "severity": 5,
+   "severity": 3,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 4,
+    "newsrooms": 2,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
-     "France 24",
-     "The Washington Post"
-    ],
-    "outlets": 5,
-    "origins": 0,
-    "speaker": "health ministry",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to health ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T00:47:40Z",
-   "updated": "2026-12-29T21:24:24Z",
-   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
-  },
-  {
-   "key": "868429945c",
-   "eventId": "868429945c",
-   "title": "Iraqi PM meets Kataib Hezbollah chief in bid to defuse stand-off with government",
-   "theatre": "iraq",
-   "tag": "Politics",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 2,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The National",
-     "The Jerusalem Post"
+     "Reuters",
+     "Ynetnews"
     ],
     "outlets": 3,
-    "origins": 0,
-    "independentCount": 3,
+    "origins": 1,
+    "speaker": "Unnamed sources",
+    "independentCount": 2,
     "provenance": true,
     "contestChecked": true,
-    "label": "Corroborated by 3 newsrooms"
+    "label": "Attributed to Unnamed sources, not independently confirmed"
    },
    "phase": "developing",
    "reason": "developing",
    "label": "",
-   "first": "2026-12-29T19:58:59Z",
-   "updated": "2026-12-29T21:24:21Z",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/29/iraqi-pm-meets-kataib-hezbollah-chief-in-bid-to-defuse-stand-off-with-government/"
+   "first": "2026-12-29T21:43:43Z",
+   "updated": "2026-12-29T21:51:08Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/exclusive-trump-was-briefed-israeli-intelligence-asserting-cuba-drone-threat"
+  },
+  {
+   "key": "d4b6b8afca",
+   "eventId": "d4b6b8afca",
+   "title": "United States Strike on Cuba Draws Sharp Condemnation in Security Council as Washington Targets ‘Houthis of Caribbean’ in Its ‘Backyard’",
+   "theatre": "redsea",
+   "tag": "Politics",
+   "countries": [
+    "US",
+    "YE"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 0,
+    "partisanOnly": false,
+    "official": true,
+    "confirmers": [
+     "UN Press"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 0,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Official record"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T21:43:09Z",
+   "updated": "2026-12-29T21:43:09Z",
+   "url": "https://press.un.org/en/2026/sc16560.doc.htm"
+  },
+  {
+   "key": "f5ab653bad",
+   "eventId": "f5ab653bad",
+   "title": "Hezbollah supporters block Beirut roads over push to disarm group",
+   "theatre": "lebanon",
+   "tag": "Politics",
+   "countries": [
+    "LB"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Al Jazeera English",
+     "Arab News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T18:46:03Z",
+   "updated": "2026-12-29T21:39:58Z",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss"
+  },
+  {
+   "key": "9dfc355472",
+   "eventId": "9dfc355472",
+   "title": "Gaza death toll passes 75,000, Health Ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Washington Post",
+     "Hurriyet Daily News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Health Ministry",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Health Ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T11:25:11Z",
+   "updated": "2026-12-29T21:24:24Z",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
   },
   {
    "key": "1534fb41d4",
@@ -166,38 +170,6 @@
    "first": "2026-12-29T21:19:15Z",
    "updated": "2026-12-29T21:22:58Z",
    "url": "https://www.aa.com.tr/en/middle-east/yemen-s-houthis-claim-4-attacks-on-saudi-energy-facilities-airport/4175126"
-  },
-  {
-   "key": "f5ab653bad",
-   "eventId": "f5ab653bad",
-   "title": "Hezbollah supporters block Beirut roads in renewed protest over seized explosives shipment",
-   "theatre": "lebanon",
-   "tag": "Politics",
-   "countries": [
-    "LB"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab News"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T18:46:03Z",
-   "updated": "2026-12-29T21:17:16Z",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNeVhqZ21aako4MjVCTk1Lc25RWGE0THVHVXhydjFrNnJmSlgyTW4wZXQ3cUxpelR0elpUQTNENC0tejU0NkFUU3ozUVZtUGRtYTB6bkJSZVVuUk4zb25Sc1hIQlJzdG9xazNGcGIzNnZpdUJfa2lfQ0hrUTVFS1RmQ3V2VmZWQXZGZXE5VzV6Q3BieHdHZkNzT19EOE9MblVudXcxMnkwOUFBeU5BZF9sSGs0Rk5aSmVxOWVIUXFIRnNXcFdQTWhSVnBlX1M2Z3ct?oc=5"
   },
   {
    "key": "ecbcb05fb2",
@@ -530,101 +502,6 @@
    "first": "2026-12-29T20:05:54Z",
    "updated": "2026-12-29T20:05:54Z",
    "url": "https://www.aa.com.tr/en/middle-east/saudi-led-coalition-says-it-destroyed-houthi-missile-drone-component-workshops/4175070"
-  },
-  {
-   "key": "f0baed05ed",
-   "eventId": "f0baed05ed",
-   "title": "Kuwait's Security Forces Descend on Wafra, Mahboula and Fahaheel in Massive Crackdown",
-   "theatre": "gulf",
-   "tag": "Conflict",
-   "countries": [
-    "KW"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Arab Times"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T20:00:00Z",
-   "updated": "2026-12-29T20:00:00Z",
-   "url": "https://www.arabtimesonline.com/news/kuwaits-security-forces-descend-on-wafra-mahboula-and-fahaheel-in-massive-crackdown/"
-  },
-  {
-   "key": "b9f471ce10",
-   "eventId": "b9f471ce10",
-   "title": "Araghchi acknowledges ‘misunderstandings’ with Baghdad as tanker attacks persist",
-   "theatre": "iraq",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR"
-   ],
-   "severity": 3,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Rudaw"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T19:56:12Z",
-   "updated": "2026-12-29T19:56:12Z",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB3YVdNNnFyMkQzdEpGNWkyMDROcFBzUzl6LUR5RnFiOXBfWEJqVlBqdUd5bmFmenN2cURCUWRRdXNwZHlEQWgtd0hLci1ocndvNVEyWXdDNG5EVTVoMWVuOUIzVQ?oc=5"
-  },
-  {
-   "key": "11f1f5022f",
-   "eventId": "11f1f5022f",
-   "title": "Oil prices dip despite Gulf tanker attacks",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [],
-   "severity": 2,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 1,
-    "origins": 1,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "breaking",
-   "reason": "breaking",
-   "label": "",
-   "first": "2026-12-29T19:54:37Z",
-   "updated": "2026-12-29T19:54:37Z",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5"
   },
   {
    "key": "5965bf5b27",
@@ -994,6 +871,139 @@
    "first": "2026-12-29T05:43:22Z",
    "updated": "2026-12-29T15:30:33Z",
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+  },
+  {
+   "key": "d1c73f07ac",
+   "eventId": "d1c73f07ac",
+   "title": "Tanker attacked off Iraq, another in Hormuz, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T13:22:50Z",
+   "updated": "2026-12-29T14:28:18Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5"
+  },
+  {
+   "key": "2f33cf9e14",
+   "eventId": "2f33cf9e14",
+   "title": "At least 28 people killed by strike in Yemen - Region - World",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Ahram Online"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T13:47:01Z",
+   "updated": "2026-12-29T13:47:01Z",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqV1I3VU9oYm80SzYxMGRRaHpNeUsxZzBNcU96SmtmT0t2MlZlc3dUZmRQaG9JOEgzdWs3cjMwck5GMG5wLWxTQlgtTHlreFZBSGpoREhHbFc?oc=5"
+  },
+  {
+   "key": "b5ba1b0adb",
+   "eventId": "b5ba1b0adb",
+   "title": "Iran Says Direct US Talks Meaningless Without Sanctions, Blockade Relief",
+   "theatre": "iran",
+   "tag": "Sanctions",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Defense Post"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "speaker": "Iran",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:54:34Z",
+   "updated": "2026-12-29T12:54:34Z",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9iVnV4LV9mRkg0WXNMMWplVkVnZEdnc3F5SG1lV2p3YjdwYVFzZk9Eel81VHlEb2FTNWJ3X1pvelF2aU1CZjB5NC1ZSEFLSmdwNmY5V3loYXdScUFiTnlfRHpoZTY2TGQtQnBVdmQtRQ?oc=5"
+  },
+  {
+   "key": "287c93eb2a",
+   "eventId": "287c93eb2a",
+   "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
+   "theatre": "iran",
+   "tag": "Conflict",
+   "countries": [
+    "IR",
+    "US"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Bloomberg"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T12:35:32Z",
+   "updated": "2026-12-29T12:35:32Z",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   }
  ]
 }
