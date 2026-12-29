@@ -1,50 +1,115 @@
 {
  "shots": [
   {
+   "hash": "exposure",
+   "w": 1440,
+   "h": 900,
+   "name": "ex-1440"
+  },
+  {
+   "hash": "scorecards",
+   "w": 1440,
+   "h": 900,
+   "name": "sc-1440"
+  },
+  {
+   "hash": "exposure",
+   "w": 1024,
+   "h": 800,
+   "name": "ex-1024"
+  },
+  {
    "hash": "scorecards",
    "w": 1024,
-   "name": "ux-sc-1024",
-   "js": "JSON.stringify([...document.querySelectorAll('#heat thead th')].map(t=>[t.innerText,t.scrollWidth,t.clientWidth,Math.max(...[...t.querySelectorAll('*')].map(x=>x.scrollWidth),0)]))"
-  },
-  {
-   "hash": "scorecards",
-   "w": 1200,
-   "name": "ux-sc-1200",
-   "js": "JSON.stringify([getComputedStyle(document.querySelector('[data-view=scorecards] > .grid')).gap,getComputedStyle(document.querySelector('#gulfNow')||document.body).gap,[...document.querySelectorAll('#heat thead th')].map(t=>[t.innerText,t.scrollWidth,t.clientWidth])])"
-  },
-  {
-   "hash": "scorecards",
-   "w": 1440,
-   "name": "ux-sc-light",
-   "store": {
-    "color-scheme": "light"
-   }
-  },
-  {
-   "hash": "scorecards",
-   "w": 640,
-   "name": "ux-sc-640"
+   "h": 800,
+   "name": "sc-1024"
   },
   {
    "hash": "exposure",
    "w": 640,
-   "name": "ux-ex-640"
+   "h": 900,
+   "name": "ex-640"
+  },
+  {
+   "hash": "scorecards",
+   "w": 640,
+   "h": 900,
+   "name": "sc-640"
+  },
+  {
+   "hash": "exposure",
+   "w": 390,
+   "h": 844,
+   "name": "ex-390"
+  },
+  {
+   "hash": "scorecards",
+   "w": 390,
+   "h": 844,
+   "name": "sc-390"
   },
   {
    "hash": "exposure",
    "w": 1440,
-   "name": "ux-ex-m",
-   "noshot": true,
-   "js": "JSON.stringify([...document.querySelectorAll('#exposureMount .ch a.more, #exposureMount .ch h2, .ex-straits tbody th, .ex-table tbody th a')].slice(0,14).map(e=>{const s=getComputedStyle(e);return [e.innerText,s.fontSize,s.fontWeight,s.color]}).concat([...document.querySelectorAll('.ex-open')].slice(0,1).map(e=>[e.offsetWidth,e.offsetHeight])))"
+   "js": "for(const i of ['OM','hormuz'])document.querySelector(`[data-open=${i}]`)?.click()",
+   "name": "ex-open-1440"
   },
   {
-   "hash": "overview",
+   "hash": "exposure",
+   "w": 390,
+   "js": "for(const i of ['OM','hormuz'])document.querySelector(`[data-open=${i}]`)?.click()",
+   "name": "ex-open-390"
+  },
+  {
+   "hash": "scorecards",
    "w": 1440,
-   "name": "ux-ov-m",
-   "noshot": true,
-   "js": "JSON.stringify([...document.querySelectorAll('.gn h2 a, .gn-rows button > b')].slice(0,10).map(e=>{const s=getComputedStyle(e);return [e.innerText,s.fontSize,s.fontWeight,s.color]}))"
+   "js": "document.querySelectorAll('[data-view=scorecards] details').forEach(d=>d.open=true)",
+   "name": "sc-open-1440"
+  },
+  {
+   "hash": "markets/indices",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-indices"
+  },
+  {
+   "hash": "markets/commodities",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-commodities"
+  },
+  {
+   "hash": "markets/calendar",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-calendar"
+  },
+  {
+   "hash": "markets/breakevens",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-breakevens"
+  },
+  {
+   "hash": "markets/chokepoints",
+   "w": 1440,
+   "h": 900,
+   "name": "mk-chokepoints"
   }
  ],
+ "smokes": [
+  "transmission_smoke",
+  "country_integrity_smoke",
+  "exposure_smoke",
+  "risk_smoke",
+  "risk_semantics_smoke",
+  "countries_smoke",
+  "failed_data_smoke",
+  "travel_advice_smoke",
+  "explanations_smoke",
+  "phone_folds_smoke",
+  "design_system_smoke"
+ ],
  "ref": "claude/exposure-scores",
- "id": "1798541597"
+ "id": "1798541880"
 }
