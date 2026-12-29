@@ -1,87 +1,94 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T08:30:40Z",
- "expiresAt": "2026-12-29T11:30:40Z",
+ "generatedAt": "2026-12-29T10:30:40Z",
+ "expiresAt": "2026-12-29T13:30:40Z",
  "model": "openai/gpt-6-luna",
  "cards": {
   "watch": {
-   "headline": "Gaza damage reports and Iran’s talks stance test regional diplomacy",
+   "headline": "Gaza death toll rises as regional aid convoys continue",
    "what": {
-    "text": "The Peninsula reported the UN’s account of escalating Gaza bombing, civilian casualties and damage to UN facilities; Haaretz reported Iran rejected direct US talks absent sanctions and blockade relief.",
+    "text": "Middle East Eye reported Gaza’s death toll had exceeded 75,000; Ahram Online reported Egypt sent another aid convoy.",
     "refs": [
-     1,
-     4
+     0,
+     1
     ]
    },
    "why": {
-    "text": "If these positions persist, humanitarian coordination in Gaza and US-Iran diplomacy could face further strain, narrowing options to contain regional tensions.",
+    "text": "If deaths continue while relief relies on convoy deliveries, neighboring governments may face pressure to sustain aid and seek dependable access.",
     "refs": [
-     1,
-     4
+     0,
+     1
     ]
    },
    "watch": {
-    "text": "Further UN reporting on Gaza and any Iranian or US diplomatic response on direct talks would test whether the pressures ease.",
+    "text": "Further Egyptian or UAE convoy reports, alongside any Gaza aid-access update, would test whether regional relief is being sustained.",
     "refs": [
      1,
-     4
+     2
     ]
    }
   },
   "markets": {
-   "headline": "Hormuz attacks keep energy shipping risk in focus",
+   "headline": "Hormuz vessel incidents sharpen focus on export routing",
    "what": {
-    "text": "Reuters said oil prices rose as Hormuz tanker attacks revived supply concerns; OilPrice reported another Qatari LNG carrier hit in the strait.",
+    "text": "Doha News reported a Qatari LNG carrier was hit in Hormuz; Kuwait Times separately reported an Indian sailor was killed in a drone attack on a ship there.",
     "refs": [
-     3,
-     2
+     5,
+     3
     ]
    },
    "why": {
-    "text": "If further incidents threaten cargo movements, supply concerns could persist; South Korea’s approved expanded naval mission near Hormuz may become a visible security response.",
+    "text": "If incidents continue, operators could have more reason to consider alternative export routes; gCaptain reported Iraq tested a second oil cargo through Syria as a Hormuz workaround.",
     "refs": [
-     3,
-     0
+     5,
+     4
     ]
    },
    "watch": {
-    "text": "Details or an official notice on South Korea’s expanded mission would show whether the approval translates into a visible shipping-security step.",
+    "text": "Further Iraqi cargo movements through Syria or new reports of Hormuz vessel damage would test whether exporters are adapting to the risk.",
     "refs": [
-     0
+     4,
+     5
     ]
    }
   }
  },
  "sources": [
   {
-   "url": "https://www.al-monitor.com/originals/2026/12/south-korean-parliament-approves-expanded-naval-mission-near-hormuz",
-   "title": "South Korean parliament approves expanded naval mission near Hormuz",
-   "publisher": "Al-Monitor",
-   "publishedAt": "2026-12-29T07:46:32Z"
+   "url": "https://www.middleeasteye.net/news/gaza-genocide-death-toll-exceeds-75000-israel-kills-doctor",
+   "title": "With killing of doctor, death toll of Israel's genocide in Gaza exceeds 75,000",
+   "publisher": "Middle East Eye",
+   "publishedAt": "2026-12-29T10:02:09Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORi1pOWxuenptMjBvR2UzS3hucFNPNF9jbEx4cXZjeE9qUHFfbXA1ZUE1WlF2R3F4TWZhbDlwYkFCODItdFM2dlZDR0FJOVdIZzIzWkFuWW9vYnQtQWpkWmtmNEJMWkVzSmdMWU1GN1pieWtxSGhBOWdMZnpRcE1teG95bHVMNTZQQ3QzbThiQlRhT2NIQ251RjFjNGJSU0tyamNhaGNuWElJWEVhQVlUaFg4VDd1YWx5S2VsbXdXUUJsZWFuR3ltZ0duUQ?oc=5",
-   "title": "Escalating bombing in Gaza causes civilian casualties and damages UN facilities: UN",
-   "publisher": "The Peninsula (via Google News)",
-   "publishedAt": "2026-12-29T07:36:09Z"
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcnMzTldLZ3RsLTRpVjBud3lNQVkyZUk1NnFuZUdUWXFNTWw3b2VZLVQ5Q2VjQ2MzM0d4aXQ2NEZ6cjh0cE42MjVyTG9LZTc1ajZlc2xxZ3R3bTJlRml2SEs2VGh3dDM4OVk1UmctWDM1UDFjN04zY3RsYVFvUVZUWDl3MUtYNlNLLWJQbTFZSXFtbm5pQkZ2Y0hNVkI5RkJsaDZ2ZHNBdVZhdjRsc1ZLOEFYU09QeFZBREZJ?oc=5",
+   "title": "Egypt sends 344th Gaza aid convoy carrying over 1,253 tons of supplies - War on Gaza - War on Gaza",
+   "publisher": "Ahram Online (via Google News)",
+   "publishedAt": "2026-12-29T09:58:05Z"
   },
   {
-   "url": "https://oilprice.com/Latest-Energy-News/World-News/Another-Qatari-LNG-Carrier-Hit-in-the-Strait-of-Hormuz.html",
-   "title": "Another Qatari LNG Carrier Hit in the Strait of Hormuz",
-   "publisher": "OilPrice",
-   "publishedAt": "2026-12-29T07:30:00Z"
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/29/uae-sends-aid-convoy-to-gaza-under-dh37-million-winter-relief-drive/",
+   "title": "UAE sends aid convoy to Gaza under Dh37 million winter relief drive",
+   "publisher": "The National",
+   "publishedAt": "2026-12-29T09:42:05Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
-   "title": "Oil prices rise as Hormuz tanker attacks revive supply concerns",
-   "publisher": "Reuters (via Google News)",
-   "publishedAt": "2026-12-29T07:27:30Z"
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZXpNTXkwVjdHUkVUeEQwZ0l2MVZlWnNRTGdON0hsSTZfNmlUaGVnajRoMlVHaWZwRFJnT3FmSnd5UUJJN1pfZlp2eDVBeXFGVHItcjBtS1JiNXJvTi0yX012bzViX1RQaUhLelQyb2JKVGNvNHNfUTh0SlVfeUIzdmRvbTlHNWY4ZHFzenVZUXpzcFltRXlGdG4yS0ZSVXNDdFdXNDZXRElrVVVFQVHSAbIBQVVfeXFMTWFKVlJ3bnloanRtNnJZX0pvZ2hiQWFGVEk0YTBiM3BMWWtTenctMEQ0R2ExTmx1YUQtQktZT19yX01INUl6UXRPQkc4eXRBVV9OcUxwSkZqQVZNVmZncTdMb3hxY2syRm1jd0MyMkd0U2xLMFlKMnB1azNQUU1wZmhuQWNlRHVqMERfSFY0T2Y2cG1nMnUyNFdmUWRXUlpTS0NIWHZWaldYY1JyYl9HQzNRdw?oc=5",
+   "title": "Indian sailor killed in drone attack on ship in Strait of Hormuz",
+   "publisher": "Kuwait Times (via Google News)",
+   "publishedAt": "2026-12-29T09:36:11Z"
   },
   {
-   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQU0tjTVBuWXdxTGE4eGxyaGcwWEQ3MjFDaXRGSG5pWEtiWk85YzMzZ2EyaVJoN1ZGZDl1djRVUHpfcmRkVlUtVlRkSVFnQnc5NTh1U2JBVWpUS3N5dEVCUDllaEJNSFhFNUpqZDdrNVFZU1UtT2FBbnBuUTQ0eWZ1WUgtOHJ2OUIweFdWUlBjZTItbVBFRGdqeXZoTXBZTHplOG1JdmRpQmpCeGt3NzRTdzEySDJsVzRLaVFvRkQ0QXljT2NkaUVaOE03V2VPQ2pnNG9ZdFhZeEpEOWpicXdNUkxOZFVyS1FqeXhIbEJsREtocnAtOFAwWW5pRkdYekUxblVBMS16bngtSWZt?oc=5",
-   "title": "Iran Rejects U.S. Direct Talks Offer Unless Sanctions and Naval Blockade End",
-   "publisher": "Haaretz (via Google News)",
-   "publishedAt": "2026-12-29T07:13:00Z"
+   "url": "https://gcaptain.com/iraq-tests-hormuz-workaround-with-second-oil-cargo-through-syria/",
+   "title": "Iraq Tests Hormuz Workaround With Second Oil Cargo Through Syria",
+   "publisher": "gCaptain",
+   "publishedAt": "2026-12-29T08:56:22Z"
+  },
+  {
+   "url": "https://dohanews.co/qatari-lng-carrier-hit-in-hormuz-days-after-qatars-un-letters-over-al-shamal/",
+   "title": "Qatari LNG carrier hit in Hormuz days after Qatar’s UN letters over Al Shamal",
+   "publisher": "Doha News",
+   "publishedAt": "2026-12-29T08:45:55Z"
   }
  ]
 }
