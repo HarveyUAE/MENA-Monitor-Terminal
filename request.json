@@ -15,48 +15,6 @@
    "wait": 4500
   },
   {
-   "hash": "markets/indices",
-   "w": 1440,
-   "h": 900,
-   "name": "ix-1440",
-   "wait": 4500
-  },
-  {
-   "hash": "markets/indices",
-   "w": 390,
-   "h": 900,
-   "name": "ix-390",
-   "wait": 4500
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 1440,
-   "h": 900,
-   "name": "co-1440",
-   "wait": 4500
-  },
-  {
-   "hash": "markets/commodities",
-   "w": 390,
-   "h": 900,
-   "name": "co-390",
-   "wait": 4500
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 1440,
-   "h": 900,
-   "name": "ca-1440",
-   "wait": 4500
-  },
-  {
-   "hash": "markets/calendar",
-   "w": 390,
-   "h": 900,
-   "name": "ca-390",
-   "wait": 4500
-  },
-  {
    "hash": "markets/breakevens",
    "w": 1440,
    "h": 900,
@@ -87,9 +45,10 @@
  ],
  "smokes": [
   "workspaces_smoke",
+  "explanations_smoke",
   "signals_smoke",
-  "explanations_smoke"
+  "sources_smoke"
  ],
  "ref": "claude/markets-overview",
- "id": "1798546175b"
+ "id": "1798546337b"
 }
