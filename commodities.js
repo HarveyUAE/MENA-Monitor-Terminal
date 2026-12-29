@@ -62,9 +62,10 @@
       const head=r.group&&r.group!==group?`${group?"</tbody><tbody>":""}<tr class="mkt-group"><th scope="rowgroup" colspan="4">${r.group}</th><td class="mkt-when" colspan="${spare}"></td></tr>`:"";
       group=r.group||group;
       if(r.missing)return head+`<tr><th scope="row">${r.name}</th><td colspan="3" class="mute">Unavailable</td><td class="mkt-when" colspan="${spare}"></td></tr>`;
+      const on=r.date&&r.date!==date?r.date:"";   // the panel's own date is not repeated in a row
       return head+`<tr><th scope="row">${r.name}${r.sub?` <small>${r.sub}</small>`:""}</th>
         <td class="num mkt-before"${r.beforeTitle?` title="${r.beforeTitle}"`:""}>${r.before?`${full&&r.beforeDate?`<small>${r.beforeDate}</small> `:""}${r.before}`:none}</td>
-        <td class="num mkt-now"><b>${r.now}</b>${r.date&&r.date!==date||r.age?`<small class="mkt-day">${r.date!==date?r.date:""}${r.age?`${r.date!==date?", ":""}<span class="age-badge">${r.age}</span>`:""}</small>`:""}</td>
+        <td class="num mkt-now"><b>${r.now}</b>${on||r.age?`<small class="mkt-day">${on}${r.age?`${on?", ":""}<span class="age-badge">${r.age}</span>`:""}</small>`:""}</td>
         <td class="num mkt-move">${r.move==null?none:r.rate?change(r.move,r):`<i class="mk-bar" aria-hidden="true" data-side="${r.move<0?"loss":"gain"}"${r.neutral?" data-neutral":""} style="--move:${(50*Math.abs(r.move)/scale).toFixed(1)}%"></i>${change(r.move,r)}`}</td>
         ${periods.map(([p])=>`<td class="num mkt-p${p}">${change(r.moves?.[p],r,p==="1"?2:1)}</td>`).join("")}
         ${full?`<td class="mkt-when">${r.when}</td>`:""}</tr>`;
