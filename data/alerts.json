@@ -1,16 +1,48 @@
 {
- "generated": "2026-12-29T22:31:01Z",
+ "generated": "2026-12-29T22:39:41Z",
  "alerts": [
   {
-   "key": "b59b4d63c6",
+   "key": "9dfc355472",
+   "eventId": "9dfc355472",
+   "title": "Gaza death toll passes 75,000, Health Ministry says",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 3,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The Washington Post",
+     "Hurriyet Daily News"
+    ],
+    "outlets": 3,
+    "origins": 0,
+    "speaker": "Health Ministry",
+    "independentCount": 3,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to Health Ministry, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T11:25:11Z",
+   "updated": "2026-12-29T22:31:22Z",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdC1kdU5qcXFYMlluQWV1a29NTXhiaGZaTmRuZ214bDRnRENUQnhuTWdrUnFTX2dCcEhFTGplcVJiRXFpeXpVVnF0ckRyanFHaUUtc0hhV043cWZKRGh2Y3Z3MUhwSlluVGVETm1jdC14SGVaZW1TY1dqVjlQMHNMRzQteTYxc2hNNnRaM1VOd0xFck93b092c1k4N3N2OVk?oc=5"
+  },
+  {
+   "key": "f6e8ac67f6",
    "eventId": "b59b4d63c6",
    "title": "Tanker reportedly hit in Strait of Hormuz, no casualties",
    "theatre": "hormuz",
    "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IR"
-   ],
+   "countries": [],
    "severity": 4,
    "evidence": {
     "status": "reported",
@@ -20,19 +52,54 @@
     "confirmers": [
      "Ynetnews"
     ],
-    "outlets": 3,
+    "outlets": 1,
     "origins": 0,
     "independentCount": 1,
     "provenance": true,
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "sustained",
+   "phase": "breaking",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-29T13:36:28Z",
+   "first": "2026-12-29T22:27:52Z",
    "updated": "2026-12-29T22:27:52Z",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5iMHBySk5teUVsYUxqT043MmlRQTBKZU5SaVdQbUp3dmhVRmtlQURRbVJtWEQ2eDNQZXBRd1ZoZ3otbHBMSVMxQWNfRDNjR1ZEb3cxcA?oc=5"
+  },
+  {
+   "key": "d1c73f07ac",
+   "eventId": "d1c73f07ac",
+   "title": "Tanker attacked off Iraq, another in Hormuz, UKMTO says",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IQ"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "attributed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Arab News"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "UKMTO",
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Attributed to UKMTO, not independently confirmed"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "Shipping and energy",
+   "first": "2026-12-29T13:22:50Z",
+   "updated": "2026-12-29T22:20:24Z",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5"
   },
   {
    "key": "1a3d1633e9",
@@ -167,42 +234,6 @@
    "first": "2026-12-29T18:46:03Z",
    "updated": "2026-12-29T21:39:58Z",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss"
-  },
-  {
-   "key": "cdb3c2f54b",
-   "eventId": "9dfc355472",
-   "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
-   "theatre": "levant",
-   "tag": "Conflict",
-   "countries": [
-    "PS",
-    "IL",
-    "US"
-   ],
-   "severity": 5,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 3,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "France 24",
-     "The Washington Post"
-    ],
-    "outlets": 3,
-    "origins": 0,
-    "speaker": "health ministry",
-    "independentCount": 3,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to health ministry, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T00:47:40Z",
-   "updated": "2026-12-29T21:24:24Z",
-   "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
   },
   {
    "key": "1534fb41d4",
@@ -838,6 +869,39 @@
    "url": "https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/"
   },
   {
+   "key": "070c75f091",
+   "eventId": "070c75f091",
+   "title": "Tanker struck by projectile in Strait of Hormuz: UKMTO",
+   "theatre": "hormuz",
+   "tag": "Shipping",
+   "countries": [
+    "GB",
+    "IR"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "claimed",
+    "newsrooms": 0,
+    "partisanOnly": true,
+    "official": false,
+    "confirmers": [],
+    "outlets": 2,
+    "origins": 0,
+    "speaker": "UKMTO",
+    "independentCount": 0,
+    "provenance": true,
+    "sourceScope": "Partisan or state media only",
+    "contestChecked": true,
+    "label": "Unverified claim · Partisan or state media only"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T13:36:28Z",
+   "updated": "2026-12-29T15:47:29Z",
+   "url": "https://en.mehrnews.com/news/250462/Tanker-struck-by-projectile-in-Strait-of-Hormuz-UKMTO"
+  },
+  {
    "key": "4799921770",
    "eventId": "4799921770",
    "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
@@ -869,40 +933,6 @@
    "first": "2026-12-29T05:43:22Z",
    "updated": "2026-12-29T15:30:33Z",
    "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
-  },
-  {
-   "key": "d1c73f07ac",
-   "eventId": "d1c73f07ac",
-   "title": "Tanker attacked off Iraq, another in Hormuz, UKMTO says",
-   "theatre": "hormuz",
-   "tag": "Shipping",
-   "countries": [
-    "GB",
-    "IQ"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "speaker": "UKMTO",
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-29T13:22:50Z",
-   "updated": "2026-12-29T14:28:18Z",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOElRUjVVUnhMYUE4MG43dXpBRnNsYkwxelJ2dkVlZXlnM1B6Rk9zOG5SWUhRaG1QVUhsd2hnOEZJYjlxNEEtWXNpWktKRmtZVEc4eXJtSmhoX3V5Y2x6cXA0LXlPU3RQQko3Y05YV2NyNnk1M1ExSUp6NGU0RXZIOHdhTV9VM25ELS05TUc3TTBrV2xiQkhFYzVGUEV4elJlTVN2ZzVuRQ?oc=5"
   },
   {
    "key": "2f33cf9e14",
@@ -969,39 +999,6 @@
    "first": "2026-12-29T12:54:34Z",
    "updated": "2026-12-29T12:54:34Z",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9iVnV4LV9mRkg0WXNMMWplVkVnZEdnc3F5SG1lV2p3YjdwYVFzZk9Eel81VHlEb2FTNWJ3X1pvelF2aU1CZjB5NC1ZSEFLSmdwNmY5V3loYXdScUFiTnlfRHpoZTY2TGQtQnBVdmQtRQ?oc=5"
-  },
-  {
-   "key": "287c93eb2a",
-   "eventId": "287c93eb2a",
-   "title": "Oil Steadies With US-Iran Deadlock and Attacks on Ships in Focus",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "reported",
-    "newsrooms": 1,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg"
-    ],
-    "outlets": 1,
-    "origins": 0,
-    "independentCount": 1,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "One eligible newsroom"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-29T12:35:32Z",
-   "updated": "2026-12-29T12:35:32Z",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONkdNaURmRktGQVVBQnlJUTY5b3MySDY1WkhtZnBXTzItUUp1R19RRHV0bXNfVnN5alRXTDIyc0NYSV9pMk91VXUyQVZaRXRZalZHVmk4alVLR0J0U0FUMjN4NEE5bFl3MFM0MmNUZDFqRGNCVkdCZEpaMkR1Qm5EX2JXOG8yMWdxbnd2bTJoVmdrVFhiTUE5VnY2ckUxZw?oc=5"
   }
  ]
 }
