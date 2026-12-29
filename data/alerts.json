@@ -1,10 +1,44 @@
 {
- "generated": "2026-12-29T11:45:58Z",
+ "generated": "2026-12-29T12:01:17Z",
  "alerts": [
+  {
+   "key": "7b23e483ac",
+   "eventId": "7e8950c8c0",
+   "title": "Yemen's Houthis say Saudi airstrike kills 28 in Mocha",
+   "theatre": "redsea",
+   "tag": "Conflict",
+   "countries": [
+    "SA",
+    "YE"
+   ],
+   "severity": 4,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters"
+    ],
+    "outlets": 2,
+    "origins": 1,
+    "speaker": "Yemen's Houthis",
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "sustained",
+   "reason": "severity",
+   "label": "GCC security",
+   "first": "2026-12-28T22:59:48Z",
+   "updated": "2026-12-29T11:46:28Z",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV21raHNRM2VLTFpoX2h1MWhSc2FsdGRzc2lCMG5ra0JBM1lpMTk1Y3djNXBoVjNxeDVEVHVfeGg5bDR4elkyM29kamJMbHF5cVJIMUFOeVFYNC11aHE1S1gxcld6LXhJNjJ5cXd2UWwxY2U3ejJLb0xzNTdQelhjSlZreWpJS25WQ0M4Z1JaMjBoZXpsNUZZbURhUmdVeUd3MGV1dTd6WV9ZckpyWjZ1aThMQ1dNbGZqWWtibE9na3dXQmxheGtGcg?oc=5"
+  },
   {
    "key": "767729fbe2",
    "eventId": "767729fbe2",
-   "title": "UKMTO · Attack · Northern Arabian Gulf",
+   "title": "UKMTO #277 · Attack · Northern Arabian Gulf",
    "theatre": "hormuz",
    "tag": "Conflict",
    "countries": [
@@ -33,6 +67,38 @@
    "first": "2026-12-29T11:44:23Z",
    "updated": "2026-12-29T11:44:23Z",
    "url": "https://www.ukmto.org/recent-incidents?incident=9ba189c0-a9da-4be2-84b8-1562d21563a1"
+  },
+  {
+   "key": "5eb4eaffbb",
+   "eventId": "5eb4eaffbb",
+   "title": "MSF temporarily closes clinics in South Sudan after attacks",
+   "theatre": "sudan",
+   "tag": "Conflict",
+   "countries": [
+    "SS"
+   ],
+   "severity": 3,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "The New Arab"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "breaking",
+   "label": "",
+   "first": "2026-12-29T11:43:21Z",
+   "updated": "2026-12-29T11:43:21Z",
+   "url": "https://www.newarab.com/news/msf-temporarily-closes-clinics-south-sudan-after-attacks"
   },
   {
    "key": "af9f184ef0",
@@ -69,7 +135,7 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZmVrTHY2U19hX3pVSk9HM3E4OFV6U0NPTXRKakstaHdKOVJnb2tLZFhFa1JMd3lTQ2xyLWE4V21VVzJwVzltWTlHRkljTEtGWGJPamE1WGEyYVZIeDZUeWdlMFV6WjVRR0E2bnZvc2diYlhmcUxiaXliaHI4cUpoa09aZ1VvVG0ybFNpUHM3MVFOaHpZUjF4blFCdGhtcXY0QlluSmE3Qzg5SGlGM1paTWF5clNvd1R5d0tB?oc=5"
   },
   {
-   "key": "74bceac38d",
+   "key": "7d24c1fe6b",
    "eventId": "cffd0ba2a1",
    "title": "Death toll in Gaza Strip reaches 75,000, health ministry says",
    "theatre": "levant",
@@ -82,17 +148,17 @@
    "severity": 5,
    "evidence": {
     "status": "attributed",
-    "newsrooms": 8,
+    "newsrooms": 7,
     "partisanOnly": false,
     "official": false,
     "confirmers": [
      "France 24",
      "Haaretz"
     ],
-    "outlets": 11,
+    "outlets": 10,
     "origins": 1,
     "speaker": "health ministry",
-    "independentCount": 8,
+    "independentCount": 7,
     "provenance": true,
     "contestChecked": true,
     "label": "Attributed to health ministry, not independently confirmed"
@@ -100,7 +166,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-28T17:02:16Z",
+   "first": "2026-12-28T17:49:00Z",
    "updated": "2026-12-29T11:41:27Z",
    "url": "https://www.france24.com/en/middle-east/20261229-death-toll-in-gaza-strip-reaches-75-000-health-ministry-says"
   },
@@ -176,6 +242,41 @@
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQak5BTXFFUFRNSU0yb3dldHRHUEI3RHBTRERSZUhTbjVTU2NfWDhSc3dfYXRTS2prODJBS2ROZFVCR2VfdjdkR3RkbXBHWlVsdG9kbDdXQnVvcXZCOE1VTFhwY0Rid2pZZ0RZMC1fb1pGT0RQWVY3R3BOMzdMRV9TU2NtZ19VU3NmU1NDbDI0MWhPaFcyLUZveGI2TXVOODRxU2lmVmFxV1pvSFhmbW84aHZzdFpQS1RkSXdFY2JDZGg5SGc?oc=5"
   },
   {
+   "key": "9045105dba",
+   "eventId": "9045105dba",
+   "title": "Tehran sees 'misunderstandings' with Baghdad as Iraq moves to disarm Iran-allied groups",
+   "theatre": "iraq",
+   "tag": "Conflict",
+   "countries": [
+    "IQ",
+    "IR",
+    "US"
+   ],
+   "severity": 1,
+   "evidence": {
+    "status": "confirmed",
+    "newsrooms": 2,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Reuters",
+     "Khaleej Times"
+    ],
+    "outlets": 3,
+    "origins": 1,
+    "independentCount": 2,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "Corroborated by 2 newsrooms"
+   },
+   "phase": "developing",
+   "reason": "developing",
+   "label": "",
+   "first": "2026-12-29T10:46:26Z",
+   "updated": "2026-12-29T11:29:00Z",
+   "url": "https://www.al-monitor.com/originals/2026/12/tehran-sees-misunderstandings-baghdad-iraq-moves-disarm-iran-allied-groups"
+  },
+  {
    "key": "0f2f8c13f6",
    "eventId": "0f2f8c13f6",
    "title": "Bangladesh to Sign Deal for Turkish T129 Attack Helicopters: Report",
@@ -208,7 +309,7 @@
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uZ2hqQnR1eVBtbF92bUhJUWFfS29ENWxXUldOMVNaWTV5eDdxV3FrV3VHMnNoU21MbjEzQVJ5S1FDWEZIRWhWbE1DNmtST0FPQXk2Qk9UX3lpWWswZHVDVTBSN2lUcW4tN2lHZnFPYld3R3BrM25oUFRWVnhIRDA?oc=5"
   },
   {
-   "key": "9677ae35f1",
+   "key": "2f98719b95",
    "eventId": "b4e3854c2b",
    "title": "Israeli Fire Kills 10-year-old in Gaza",
    "theatre": "levant",
@@ -237,7 +338,7 @@
    "phase": "sustained",
    "reason": "severity",
    "label": "",
-   "first": "2026-12-28T21:45:14Z",
+   "first": "2026-12-29T08:13:04Z",
    "updated": "2026-12-29T11:26:41Z",
    "url": "https://english.aawsat.com/node/5358057"
   },
@@ -305,6 +406,39 @@
    "first": "2026-12-29T11:25:31Z",
    "updated": "2026-12-29T11:25:31Z",
    "url": "https://www.thenationalnews.com/news/mena/2026/12/29/lebanon-probes-beirut-blasts-as-doubts-grow-over-hezbollahs-shoe-factory-fire-account/"
+  },
+  {
+   "key": "9dfc355472",
+   "eventId": "9dfc355472",
+   "title": "Gaza death toll hits 75,000 as Palesitnians face another year of uncertainty",
+   "theatre": "levant",
+   "tag": "Conflict",
+   "countries": [
+    "IL",
+    "PS"
+   ],
+   "severity": 5,
+   "evidence": {
+    "status": "reported",
+    "newsrooms": 1,
+    "partisanOnly": false,
+    "official": false,
+    "confirmers": [
+     "Hurriyet Daily News"
+    ],
+    "outlets": 1,
+    "origins": 0,
+    "independentCount": 1,
+    "provenance": true,
+    "contestChecked": true,
+    "label": "One eligible newsroom"
+   },
+   "phase": "breaking",
+   "reason": "severity",
+   "label": "",
+   "first": "2026-12-29T11:25:11Z",
+   "updated": "2026-12-29T11:25:11Z",
+   "url": "https://www.hurriyetdailynews.com/gaza-death-toll-hits-75-000-as-palesitnians-face-another-year-of-uncertainty-231150"
   },
   {
    "key": "0a32bf86f0",
@@ -436,41 +570,6 @@
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNR1hEMGo4RndhWDlUcG9FaUdjWjR5YkNSS3R2bzFvX21CbjV1Q2xseTFqMUY4M2VmaGdZZTNwUDUxUmZPbTJKUHlfTW0xWjJsQm5xdk5VdG51YzlFWWV1ak1fS1djc3Z3MXNSdGg0S19SbmxzSlB1SFBpbnl2VDZTMw?oc=5"
   },
   {
-   "key": "7b23e483ac",
-   "eventId": "7e8950c8c0",
-   "title": "Houthi-run Saba claims at least 15 killed in Saudi strike on Yemen's Mocha",
-   "theatre": "redsea",
-   "tag": "Conflict",
-   "countries": [
-    "SA",
-    "YE"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "claimed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "The Jerusalem Post",
-     "Yemen Online"
-    ],
-    "outlets": 4,
-    "origins": 0,
-    "speaker": "Houthi-run Saba",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Claim, not confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "GCC security",
-   "first": "2026-12-28T22:59:48Z",
-   "updated": "2026-12-29T11:13:40Z",
-   "url": "https://www.jpost.com/middle-east/article-919634"
-  },
-  {
    "key": "d8d1631146",
    "eventId": "d8d1631146",
    "title": "Saudi attack on Yemeni market martyrs at least 30, injures 12",
@@ -564,41 +663,6 @@
    "first": "2026-12-29T10:53:35Z",
    "updated": "2026-12-29T10:53:35Z",
    "url": "https://www.gov.uk/government/publications/russian-oil-services-ban"
-  },
-  {
-   "key": "9045105dba",
-   "eventId": "9045105dba",
-   "title": "Tehran sees 'misunderstandings' with Baghdad as Iraq moves to disarm Iran-allied groups",
-   "theatre": "iran",
-   "tag": "Conflict",
-   "countries": [
-    "IQ",
-    "IR",
-    "US"
-   ],
-   "severity": 1,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Reuters",
-     "Khaleej Times"
-    ],
-    "outlets": 2,
-    "origins": 1,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "developing",
-   "reason": "developing",
-   "label": "",
-   "first": "2026-12-29T10:46:26Z",
-   "updated": "2026-12-29T10:52:38Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/tehran-sees-misunderstandings-baghdad-iraq-moves-disarm-iran-allied-groups"
   },
   {
    "key": "a178bb606f",
@@ -789,46 +853,12 @@
     "contestChecked": true,
     "label": "One eligible newsroom"
    },
-   "phase": "breaking",
+   "phase": "sustained",
    "reason": "severity",
    "label": "",
    "first": "2026-12-29T09:46:00Z",
    "updated": "2026-12-29T09:46:00Z",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNkllSzFZdTBZcVlGNVQxUmIzN3JlUGVCdUdDVjZuMHZZVEpqTlRlUUhCcGRHaC11TTlFOUF0NWZWa1owTVE1RFBDTjB3dy1EOUtvSlVPemdhQ1hLczNlRzBkZzVCaTluYWtWWEV2T0ZaWklyRV9zZVExbUxzTUpvV09VNVM4ZThtNUN6UUtzZmtDMDYyVkQzY1A3V0tJZHN1eUFaYk9CN0vSAa4BQVVfeXFMUDA2eHQ4NlBsMDZaeXhXSk1xNVBrQ01OcFp4OWNpaXpkdUtBUFVydkxjNW4xN0JvX09SeVhQckNKc0xrY29od0JYMzF4TGIzSi1aZllfRlJWZ0pZcTJQSTJPZjJNd2gtdmdhNkVEOVJqcHAtNWFId2hJQmxQbDhxWkJVRko2QzhqVWxpLWlLWld6VTZac2dsUDZLTVQ4cGNqZ0lmanZ6YnA4SlEzRTdn?oc=5"
-  },
-  {
-   "key": "61e13ef1cd",
-   "eventId": "61e13ef1cd",
-   "title": "Oil shrugs off Cuba strikes despite risk of Hormuz replay",
-   "theatre": "hormuz",
-   "tag": "Conflict",
-   "countries": [
-    "US",
-    "IR"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "confirmed",
-    "newsrooms": 2,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "Bloomberg",
-     "Al-Monitor"
-    ],
-    "outlets": 2,
-    "origins": 0,
-    "independentCount": 2,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Corroborated by 2 newsrooms"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "Shipping and energy",
-   "first": "2026-12-28T16:59:13Z",
-   "updated": "2026-12-29T09:36:26Z",
-   "url": "https://www.al-monitor.com/originals/2026/12/oil-shrugs-cuba-strikes-despite-risk-hormuz-replay"
   },
   {
    "key": "2597259f18",
@@ -963,41 +993,6 @@
    "first": "2026-12-29T05:45:00Z",
    "updated": "2026-12-29T07:25:55Z",
    "url": "https://www.newarab.com/news/after-us-strikes-cuba-iran-says-trump-threat-global-peace"
-  },
-  {
-   "key": "b1009ebc1e",
-   "eventId": "3bec4cdc97",
-   "title": "Iran Says No Talks With Washington Until Naval Blockade Ends",
-   "theatre": "iran",
-   "tag": "Sanctions",
-   "countries": [
-    "IR",
-    "US"
-   ],
-   "severity": 4,
-   "evidence": {
-    "status": "attributed",
-    "newsrooms": 4,
-    "partisanOnly": false,
-    "official": false,
-    "confirmers": [
-     "gCaptain",
-     "Reuters"
-    ],
-    "outlets": 5,
-    "origins": 1,
-    "speaker": "Iran",
-    "independentCount": 4,
-    "provenance": true,
-    "contestChecked": true,
-    "label": "Attributed to Iran, not independently confirmed"
-   },
-   "phase": "sustained",
-   "reason": "severity",
-   "label": "",
-   "first": "2026-12-28T15:23:51Z",
-   "updated": "2026-12-29T07:13:38Z",
-   "url": "https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/"
   }
  ]
 }
